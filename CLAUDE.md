@@ -1,0 +1,52 @@
+# Independent Kerala — Alternate History Simulation
+
+## What this project is
+A deep simulation of the history of Kerala as a separate kingdom from 1757, sovereign from
+15 August 1947, continuing to the present day. The end product is a Wikipedia-style set of linked
+pages covering wars, politics, acts, economy, society, culture, sport, geography — everything a real
+country's encyclopaedia coverage would have.
+
+The starting material is `timeline/_baseline-draft.md`, a rough draft that needs correcting against
+real history.
+
+## Roles
+- **The user is the guide.** They set direction and have the final say on canon.
+- **You do most of the work:** research, simulation, writing, engineering, quality control.
+
+## How to work: your judgement first
+Everything in this folder other than the goals and the few firm rules below is a **suggestion**.
+The commands in `.claude/commands/`, the agents in `.claude/agents/`, `sim/SPEC.md`, the folder layout
+and the style guide are starting points written before the project began. You are expected to think
+about the best way to do each task and to deviate, redesign, add or discard methods, tools, file
+structures, engines and workflows whenever a better approach exists. If you change how the project
+works, update the relevant file so future sessions know, and mention it to the user in a line.
+
+## Goals (what good looks like)
+1. **Grounded.** Real-world facts are accurate and sourced. The alternate parts follow plausibly from
+   their causes.
+2. **Deep.** Every period covers all the domains a real history would: political, military,
+   diplomatic, economic, fiscal, social, caste, religious, demographic, migration, education,
+   health, culture, sport, science, infrastructure, environment, geography, law.
+3. **Quantified where it can be.** Anything measurable is produced by simulation using real data as
+   a baseline, rather than invented. You decide on the fly what deserves a simulation and build
+   whatever engines, models or tools you need (see `sim/SPEC.md` for ideas).
+4. **Consistent.** People, dates, numbers and storylines never contradict each other.
+5. **Navigable.** The result reads like a real encyclopaedia, with dense hyperlinks.
+6. **Continuous.** Each session can pick up where the last one stopped.
+
+## Firm rules (keep these)
+- **Canon belongs to the user.** Propose new canon and get approval before treating it as final.
+  Never silently change approved canon. For small, obvious details inside an approved event you can
+  use judgement and note it.
+- **Never invent real-world facts.** If unsure about a real person, date or figure, research it or say
+  you are unsure.
+- **Don't fudge simulations.** If a result needs to change, change an explicit, logged assumption or
+  shock — not the output.
+- **Keep the project resumable.** Keep some kind of current-state summary (suggested:
+  `state/world-state.md`) and a log of decisions, and commit work to git regularly.
+- **Don't delete work**; archive it.
+
+## Conventions in use (change them if you find better ones)
+- Event markers: (R) real · (◇) real but altered · (◆) alternate · (S) simulation output with run id.
+- Wikilinks: `[[Page Title]]`.
+- See `canon/style-guide.md` for page formats.
