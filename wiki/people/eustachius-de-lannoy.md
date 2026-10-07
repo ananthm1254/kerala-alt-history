@@ -1,0 +1,27 @@
+---
+title: Eustachius De Lannoy
+type: person
+status: real
+born: 1715
+died: 1777
+tags:
+- military
+related: []
+sim_runs: []
+stub: true
+---
+
+# Eustachius De Lannoy
+
+**Eustachius De Lannoy** (1715–1777): Dutch naval officer captured at Colachel (1741) who entered Travancore service and trained its army on European lines as Valiya Kapithan.
+
+| | |
+|---|---|
+| Status | real |
+| Born | 1715 |
+| Died | 1777 |
+| Our-world article | [Wikipedia](https://en.wikipedia.org/wiki/Eustachius_De_Lannoy) |
+
+*As in our history.*
+
+*This article is a stub. Expand it with `/article`.*

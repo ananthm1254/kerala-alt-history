@@ -47,7 +47,12 @@ sim_runs: []
 - Body sections (use those that fit): lead paragraph (bold the title), infobox table, Background,
   Course/Provisions, Aftermath/Reception, Legacy, See also, Notes.
 - Link with `[[Page Title]]` (Obsidian style). A link to a page that does not exist yet is fine;
-  it goes onto the "wanted pages" list.
+  it goes onto the "wanted pages" list. Alternative names go in the page's `aliases:` frontmatter
+  or in `wiki/_meta/entities.yaml` → `aliases:`; the build then links them too.
+- Extra frontmatter in use: `born`, `died` (people), `tags` (e.g. `monarch-travancore`, `dewan`; the
+  list pages are generated from these), `guide: true` (baseline item not yet confirmed by
+  simulation), `stub: true` (remove when the article is written).
+- Build/preview: see `.claude/commands/build-wiki.md`.
 - Neutral encyclopaedic tone. In-universe voice: write as a Wikipedia editor in 2026 of this world.
 - Real-history pages that are unchanged can be short, with a note "As in our history" and a link to
   the real Wikipedia article.

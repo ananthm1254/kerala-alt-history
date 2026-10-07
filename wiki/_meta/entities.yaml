@@ -1,0 +1,184 @@
+# Seed entities for wiki stubs (bootstrap 2026-10-07). Generated pages go to wiki/<category>/<slug>.md
+# and are NOT overwritten once they exist (edit the page, not this file).
+# status: real | altered-real | alternate. guide: true = ◆/◇ baseline item not yet confirmed by simulation.
+# Summaries contain only verified real facts or the approved premise/butterfly treatment.
+# tags: monarch-travancore, dewan, resident, reformer, politician, ruler-foreign, ...
+
+people:
+  - {title: Marthanda Varma, born: 1706, died: 1758, status: real, tags: [monarch-travancore], enwiki: Marthanda_Varma, summary: "Maharaja of Travancore (r. 1729–1758), founder of the modern Travancore state; annexed the petty principalities of southern Kerala, defeated the Dutch at Colachel (1741) and dedicated the kingdom to Sri Padmanabha (1750)."}
+  - {title: Dharma Raja, born: 1724, died: 1798, status: altered-real, tags: [monarch-travancore], enwiki: Dharma_Raja, summary: "Karthika Thirunal Rama Varma, Maharaja of Travancore (r. 1758–1798). In this history he completes the absorption of Cochin and receives Malabar in 1792."}
+  - {title: Balarama Varma, born: 1782, died: 1810, status: real, tags: [monarch-travancore], enwiki: Balarama_Varma_I, summary: "Maharaja of Travancore (r. 1798–1810), whose reign saw the 1805 subsidiary treaty and Velu Thampi's revolt."}
+  - {title: Gowri Lakshmi Bayi, born: 1791, died: 1815, status: real, tags: [monarch-travancore], enwiki: Gowri_Lakshmi_Bayi, summary: "Rani of Travancore (r. 1810–1815); with Col. John Munro as Dewan she reorganised the administration and prohibited the sale of slaves (1812)."}
+  - {title: Gowri Parvathi Bayi, born: 1802, died: 1853, status: real, tags: [monarch-travancore, regent], enwiki: Gowri_Parvathi_Bayi, summary: "Regent of Travancore (1815–1829) for Swathi Thirunal; her 1817 rescript committed state funds to education."}
+  - {title: Swathi Thirunal, born: 1813, died: 1846, status: real, tags: [monarch-travancore], enwiki: Swathi_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (full powers 1829–1846), composer and patron of music and letters; founded the Trivandrum observatory (1837)."}
+  - {title: Uthram Thirunal, born: 1814, died: 1860, status: real, tags: [monarch-travancore], enwiki: Uthram_Thirunal_Marthanda_Varma, summary: "Maharaja of Travancore (r. 1846–1860); slavery was abolished in 1855."}
+  - {title: Ayilyam Thirunal, born: 1832, died: 1880, status: real, tags: [monarch-travancore], enwiki: Ayilyam_Thirunal, summary: "Maharaja of Travancore (r. 1860–1880), whose Dewan T. Madhava Rao carried out the great reforms."}
+  - {title: Visakham Thirunal, born: 1837, died: 1885, status: real, tags: [monarch-travancore], enwiki: Visakham_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (r. 1880–1885); promoted tapioca as a food crop."}
+  - {title: Moolam Thirunal, born: 1857, died: 1924, status: real, tags: [monarch-travancore], enwiki: Moolam_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (r. 1885–1924); created the Legislative Council (1888) and the Sree Moolam Popular Assembly (1904)."}
+  - {title: Sethu Lakshmi Bayi, born: 1895, died: 1985, status: real, tags: [monarch-travancore, regent], enwiki: Sethu_Lakshmi_Bayi, summary: "Regent of Travancore (1924–1931) during Chithira Thirunal's minority."}
+  - {title: Chithira Thirunal, born: 1912, died: 1991, status: altered-real, tags: [monarch-travancore], enwiki: Chithira_Thirunal_Balarama_Varma, summary: "Maharaja of Travancore from 1924 (full powers 1931); issued the Temple Entry Proclamation (1936). In this history he becomes constitutional monarch of sovereign Kerala on 15 August 1947."}
+  - {title: Eustachius De Lannoy, born: 1715, died: 1777, status: real, tags: [military], enwiki: Eustachius_De_Lannoy, summary: "Dutch naval officer captured at Colachel (1741) who entered Travancore service and trained its army on European lines as Valiya Kapithan."}
+  - {title: Ayyappan Marthanda Pillai, status: altered-real, tags: [dewan], summary: "Dalawa (chief minister) of Travancore 1756–1763, successor of Ramayyan Dalawa; in this history he leads the 1757 northern expedition to relieve Cochin (butterfly E1)."}
+  - {title: Ramayyan Dalawa, died: 1756, status: real, tags: [dewan], enwiki: Ramayyan_Dalawa, summary: "Dalawa of Travancore (1737–1756), Marthanda Varma's chief minister and general."}
+  - {title: Raja Kesavadas, born: 1745, died: 1799, status: real, tags: [dewan], enwiki: Raja_Kesavadas, summary: "Dewan of Travancore under Dharma Raja; bought Cranganore and Ayacotta from the Dutch (1789)."}
+  - {title: Velu Thampi Dalawa, born: 1765, died: 1809, status: altered-real, tags: [dewan], enwiki: Velu_Thampi_Dalawa, summary: "Dalawa of Travancore (1802–1809) who led the 1808–09 revolt against the East India Company (Kundara Proclamation, January 1809). The scale and outcome of the revolt are simulated in this history (E8)."}
+  - {title: Paliath Achan, status: real, tags: [cochin], enwiki: Paliath_Achan, summary: "Hereditary chief minister of the Kingdom of Cochin. A Paliath Achan joined Velu Thampi's revolt in 1808."}
+  - {title: Pazhassi Raja, born: 1753, died: 1805, status: altered-real, tags: [malabar], enwiki: Pazhassi_Raja, summary: "Kerala Varma of the Kottayam (Malabar) royal house, who fought the East India Company over Wayanad revenue until his death in 1805. In this history his conflict is with Travancore and its outcome is simulated (E6)."}
+  - {title: Hyder Ali, born: 1720, died: 1782, status: real, tags: [ruler-foreign], enwiki: Hyder_Ali, summary: "De facto ruler of Mysore from 1761; conquered Malabar in 1766."}
+  - {title: Tipu Sultan, born: 1751, died: 1799, status: real, tags: [ruler-foreign], enwiki: Tipu_Sultan, summary: "Ruler of Mysore (1782–1799); attacked the Travancore Lines in December 1789, which began the Third Anglo-Mysore War; killed at Seringapatam."}
+  - {title: Charles Cornwallis, status: real, tags: [british], enwiki: Charles_Cornwallis,_1st_Marquess_Cornwallis, summary: "Governor-General of India (1786–1793) who commanded in the Third Anglo-Mysore War. In this history he assigns Malabar to Travancore in 1792."}
+  - {title: John Munro, status: real, tags: [resident, dewan], enwiki: "John_Munro,_9th_of_Teaninich", summary: "British Resident in Travancore and Cochin (1810–1819) and Dewan of Travancore (1811–1814)."}
+  - {title: T. Madhava Rao, born: 1828, died: 1891, status: real, tags: [dewan], enwiki: T._Madhava_Rao, summary: "Dewan of Travancore (1857–1872), reformer of courts, revenue, roads and schools."}
+  - {title: Hermann Gundert, born: 1814, died: 1893, status: real, tags: [scholar], enwiki: Hermann_Gundert, summary: "German missionary and linguist at Tellicherry who published Rajyasamacharam (1847), the first Malayalam newspaper, and a Malayalam–English dictionary."}
+  - {title: Chattampi Swamikal, born: 1853, died: 1924, status: real, tags: [reformer], enwiki: Chattampi_Swamikal, summary: "Hindu sage and social reformer."}
+  - {title: Narayana Guru, born: 1856, died: 1928, status: real, tags: [reformer], enwiki: Narayana_Guru, summary: "Spiritual leader and social reformer; consecrated the Aruvippuram Siva idol (1888); inspired the SNDP Yogam (1903)."}
+  - {title: Ayyankali, born: 1863, died: 1941, status: real, tags: [reformer], enwiki: Ayyankali, summary: "Leader of the Pulaya community and founder of the Sadhu Jana Paripalana Sangham (1907)."}
+  - {title: Vakkom Moulavi, born: 1873, died: 1932, status: real, tags: [reformer, journalist], enwiki: Vakkom_Moulavi, summary: "Muslim reformer who founded the newspaper Swadeshabhimani (1905)."}
+  - {title: K. Ramakrishna Pillai, born: 1878, died: 1916, status: real, tags: [journalist], enwiki: K._Ramakrishna_Pillai, summary: "Editor of Swadeshabhimani from 1906, banished from Travancore in 1910."}
+  - {title: Raja Ravi Varma, born: 1848, died: 1906, status: real, tags: [artist], enwiki: Raja_Ravi_Varma, summary: "Painter."}
+  - {title: Mannathu Padmanabhan, born: 1878, died: 1970, status: real, tags: [reformer], enwiki: Mannathu_Padmanabhan, summary: "Founder of the Nair Service Society (1914)."}
+  - {title: Kumaran Asan, born: 1873, died: 1924, status: real, tags: [poet], enwiki: Kumaran_Asan, summary: "Malayalam poet and SNDP leader."}
+  - {title: Vallathol Narayana Menon, born: 1878, died: 1958, status: real, tags: [poet], enwiki: Vallathol_Narayana_Menon, summary: "Malayalam poet; founded Kerala Kalamandalam (1930)."}
+  - {title: K. Kelappan, born: 1889, died: 1971, status: altered-real, tags: [politician], enwiki: K._Kelappan, summary: "Nationalist and reformer who led the 1931–32 Guruvayur Satyagraha. In this history a leader of the Kerala national movement (E17)."}
+  - {title: C. Sankaran Nair, born: 1857, died: 1934, status: altered-real, tags: [politician, jurist], enwiki: C._Sankaran_Nair, summary: "Malabar-born jurist and President of the Indian National Congress (1897) in our history. As a Kerala subject here, his career is simulated."}
+  - {title: C. P. Ramaswamy Iyer, born: 1879, died: 1966, status: altered-real, tags: [dewan], enwiki: C._P._Ramaswami_Iyer, summary: "Dewan of Travancore from 1936. In this history the office of Dewan is abolished in 1946."}
+  - {title: Pattom Thanu Pillai, born: 1885, died: 1970, status: altered-real, tags: [politician], enwiki: Pattom_A._Thanu_Pillai, summary: "State Congress leader; a likely early candidate for Prime Minister of Kerala (elections simulated)."}
+  - {title: E. M. S. Namboodiripad, born: 1909, died: 1998, status: altered-real, tags: [politician], enwiki: E._M._S._Namboodiripad, summary: "Socialist and communist leader; in this history active in the Communist Party of Kerala (E19)."}
+  - {title: A. K. Gopalan, born: 1904, died: 1977, status: altered-real, tags: [politician], enwiki: A._K._Gopalan, summary: "Communist leader from Malabar; career simulated."}
+  - {title: P. Krishna Pillai, born: 1906, died: 1948, status: altered-real, tags: [politician], enwiki: P._Krishna_Pillai, summary: "Led the Pinarayi conference (December 1939) that founded the communist party in Kerala."}
+  - {title: V. K. Krishna Menon, born: 1896, died: 1974, status: altered-real, tags: [diplomat], enwiki: V._K._Krishna_Menon, summary: "Calicut-born leader of the India League in London; in this history a Kerala subject whose role is open."}
+  - {title: K. M. Panikkar, born: 1895, died: 1963, status: altered-real, tags: [diplomat, scholar], enwiki: K._M._Panikkar, summary: "Historian and diplomat; whether he serves India or Kerala is simulated."}
+  - {title: V. P. Menon, born: 1893, died: 1966, status: altered-real, tags: [civil-servant], enwiki: V._P._Menon, summary: "Civil servant (in our history the architect of princely-state integration); a Kerala subject here, career simulated."}
+
+places:
+  - {title: Travancore, status: altered-real, enwiki: Travancore, summary: "Southern kingdom of the Venad line; core of the Kingdom of Travancore and Kerala and, from 1800, its Travancore division."}
+  - {title: Kingdom of Cochin, status: altered-real, enwiki: Kingdom_of_Cochin, summary: "Kingdom of the Perumpadappu house, absorbed by Travancore through the Instrument of Union (1764) in this history; later the Cochin division."}
+  - {title: Malabar, status: altered-real, enwiki: Malabar_District, summary: "Northern Kerala, conquered by Mysore (1766) and assigned to Travancore by the Treaty of Seringapatam (1792) in this history; the Malabar division."}
+  - {title: Canara division, status: alternate, enwiki: South_Canara, summary: "South Canara from Kasaragod to the Mulki river, including Mangalore, awarded to Kerala in 1799 (premise). 1901 population of the taluks concerned: 751,024 (Imperial Gazetteer)."}
+  - {title: Trivandrum, status: real, enwiki: Thiruvananthapuram, summary: "Capital of Travancore from 1795."}
+  - {title: Padmanabhapuram, status: real, enwiki: Padmanabhapuram_Palace, summary: "Capital of Travancore until 1795."}
+  - {title: Cochin, status: real, enwiki: Kochi, summary: "Port city on the Cochin backwaters."}
+  - {title: Fort Cochin, status: altered-real, enwiki: Fort_Kochi, summary: "Dutch fortress town (to 1795), then held by a Company garrison; a British enclave until the 1947 Kerala Independence Act in this history (E11)."}
+  - {title: Calicut, status: real, enwiki: Kozhikode, summary: "Seat of the Zamorin; fell to Hyder Ali in 1766."}
+  - {title: Cannanore, status: altered-real, enwiki: Kannur, summary: "Seat of the Arakkal house; subsidiary-force cantonment in this history."}
+  - {title: Tellicherry, status: altered-real, enwiki: Thalassery, summary: "English factory town; ceded to Travancore in 1792 for a pepper contract in this history (E11)."}
+  - {title: Mangalore, status: altered-real, enwiki: Mangalore, summary: "Port and northern commercial city of the Canara division (1901: 44,108)."}
+  - {title: Kasaragod, status: altered-real, enwiki: Kasaragod, summary: "Southernmost taluk of South Canara (1901: 231,280), part of the Canara division here."}
+  - {title: Alappuzha, status: real, enwiki: Alappuzha, summary: "Port and later coir-manufacturing centre."}
+  - {title: Quilon, status: real, enwiki: Kollam, summary: "Port town; terminus of the 1904 railway to Shencottah."}
+  - {title: Thrissur, status: real, enwiki: Thrissur, summary: "Temple city in Cochin, occupied by the Zamorin's forces in the 1750s."}
+  - {title: Palakkad, status: real, enwiki: Palakkad, summary: "Town and kingdom commanding the Palakkad Gap; its Raja called in Hyder Ali in 1757."}
+  - {title: Palakkad Gap, status: real, enwiki: Palakkad_Gap, summary: "The main pass through the Western Ghats between Kerala and the Coimbatore plain."}
+  - {title: Wayanad, status: real, enwiki: Wayanad_district, summary: "Upland region contested by Pazhassi Raja; coffee country from the 1830s."}
+  - {title: Munnar, status: real, enwiki: Munnar, summary: "High-range plantation district; Kannan Devan concession 1877, first tea 1880."}
+  - {title: Laccadive Islands, status: altered-real, enwiki: Lakshadweep, summary: "Islands held by the Arakkal house; brought into the kingdom by Arakkal vassalage in 1794 here (E9)."}
+  - {title: Amindivi Islands, status: altered-real, enwiki: Aminidivi, summary: "Northern Laccadive group (1901: 3,608), Tipu's from 1787; with the Canara cession here (1799)."}
+  - {title: Minicoy, status: altered-real, enwiki: Minicoy, summary: "Southernmost island, held by the Arakkal house."}
+  - {title: Mahé, status: real, enwiki: Mahé,_India, summary: "French settlement inside Malabar; seized by the Company in 1779, returned to France in 1817; transfer after 1947 is a storyline (E10)."}
+  - {title: Anjengo, status: altered-real, enwiki: Anchuthengu, summary: "English factory in Travancore; British enclave until 1947 here."}
+  - {title: Tangasseri, status: altered-real, enwiki: Thangassery, summary: "Former Dutch/British enclave at Quilon; British until 1947 here."}
+  - {title: Cranganore, status: real, enwiki: Kodungallur, summary: "Fort bought from the Dutch with Ayacotta on 31 July 1789 for Rs 3 lakh."}
+  - {title: Travancore Lines, status: altered-real, enwiki: Nedumkotta, summary: "The Nedumkotta fortified line guarding Travancore's northern frontier; extended across the Thrissur approaches in this history (1765)."}
+  - {title: Mulki River, status: alternate, enwiki: Shambhavi_River, summary: "Northern boundary of the Canara division from 1799 (premise)."}
+  - {title: Gudalur, status: altered-real, enwiki: Gudalur, summary: "Nilgiri-Wynad; part of Malabar until ceded to the Crown/Madras in 1877 here (user decision)."}
+  - {title: Periyar, status: real, enwiki: Periyar_River, summary: "Kerala's longest river; the 1886 lease let Madras divert its headwaters to Madurai."}
+  - {title: Vaikom, status: real, enwiki: Vaikom, summary: "Temple town; site of the 1924–25 satyagraha."}
+  - {title: Guruvayur, status: real, enwiki: Guruvayur, summary: "Temple town in Malabar; site of the 1931–32 satyagraha."}
+  - {title: Eranad, status: real, enwiki: Eranad_taluk, summary: "Malabar taluk at the centre of Mappila agrarian unrest in our history."}
+  - {title: Kottayam, status: real, enwiki: Kottayam, summary: "Town of the CMS mission and press (1821)."}
+
+acts:
+  - {title: Instrument of Union (1764), date: 1764, status: alternate, guide: false, summary: "Act by which the Kingdom of Cochin yielded sovereignty to Travancore (premise anchor)."}
+  - {title: Kundara Proclamation, date: 1809-01-11, status: real, enwiki: Kundara_Proclamation, summary: "Velu Thampi's call to arms against the East India Company."}
+  - {title: Slave Trade Proclamation (1812), date: 1812, status: real, summary: "Rani Gowri Lakshmi Bayi's prohibition of the sale and purchase of slaves (agrestic slaves excepted)."}
+  - {title: Royal Rescript of 1817, date: 1817, status: real, summary: "Regent Gowri Parvathi Bayi's commitment of state funds to education."}
+  - {title: Slavery Abolition Proclamation (1855), date: 1855-06-24, status: altered-real, summary: "Abolition of slavery in Travancore; extended to Malabar and Canara in this history (E16)."}
+  - {title: Upper Cloth Proclamation (1859), date: 1859-07-26, status: real, summary: "Allowed Channar women to cover the upper body."}
+  - {title: Pandarapattam Proclamation, date: 1865, status: real, enwiki: Pandarapattam_Proclamation, summary: "Gave tenants on crown (pandaravaka) lands ownership rights."}
+  - {title: Malabar Tenancy Act (1887), date: 1887, status: alternate, guide: true, summary: "Baseline guide: tenancy protection for Malabar under Kerala law."}
+  - {title: Press Regulation Act (1910), date: 1910, status: alternate, guide: true, summary: "Baseline guide: press law passed after the Swadeshabhimani affair."}
+  - {title: Local Self-Government Act (1923), date: 1923, status: alternate, guide: true, summary: "Baseline guide: local bodies act."}
+  - {title: Kerala Constitution Act, 1932, date: 1932, status: altered-real, summary: "Created a bicameral legislature with communal safeguards (premise anchor), modelled on Travancore's real 1932 regulation (Sri Mulam Assembly, 72 members; Sri Chitra State Council, 37)."}
+  - {title: Temple Entry Proclamation, date: 1936-11-12, status: altered-real, enwiki: Temple_Entry_Proclamation, summary: "Opened state temples to all Hindus regardless of caste; extended across Malabar and Canara here (E16)."}
+  - {title: Kerala Independence Act, 1947, date: 1947, status: alternate, summary: "Act under which Kerala became sovereign on 15 August 1947 (premise anchor); transfers Fort Cochin, Anjengo and Tangasseri."}
+
+treaties:
+  - {title: Treaty of Mavelikkara, date: 1753, status: real, enwiki: Treaty_of_Mavelikkara, summary: "Treaty between Travancore and the Dutch East India Company."}
+  - {title: Cochin–Travancore Alliance, date: 1757, status: altered-real, enwiki: "Cochin–Travancore_Alliance_(1761)", summary: "Alliance against the Zamorin; real 1761–62, brought forward to 1757 in this history (E1)."}
+  - {title: Treaty of Madras (1769), date: 1769, status: real, enwiki: Treaty_of_Madras, summary: "Ended the First Anglo-Mysore War on the status quo."}
+  - {title: Treaty of Mangalore, date: 1784, status: real, enwiki: Treaty_of_Mangalore, summary: "Ended the Second Anglo-Mysore War on the status quo."}
+  - {title: Treaty of Seringapatam, date: 1792, status: altered-real, enwiki: Treaty_of_Seringapatam, summary: "Ended the Third Anglo-Mysore War; Tipu ceded half his territory. Here Malabar is assigned to Travancore (premise anchor)."}
+  - {title: Subsidiary Treaty of 1805, date: 1805, status: altered-real, summary: "Treaty with the East India Company (additional subsidy Rs 401,655); here the Resident reports to Calcutta (premise anchor)."}
+  - {title: Periyar Lease Agreement, date: 1886-10-29, status: altered-real, enwiki: Mullaperiyar_Dam, summary: "Lease letting Madras divert Periyar water; 99 years here (real: 999), expiring 1985 (E15)."}
+  - {title: Treaty of Friendship (Kerala–India), date: 1947, status: alternate, summary: "Treaty between sovereign Kerala and India (premise anchor)."}
+
+wars:
+  - {title: Battle of Colachel, date: 1741, status: real, enwiki: Battle_of_Colachel, summary: "Travancore's victory over the Dutch East India Company."}
+  - {title: Travancore–Zamorin War, date: 1757, status: alternate, guide: true, summary: "Travancore's northern campaign to relieve Cochin from the Zamorin (E1); outcome to be simulated."}
+  - {title: First Anglo-Mysore War, date: 1767, status: real, enwiki: First_Anglo-Mysore_War, summary: "War of 1767–1769 between Mysore and the East India Company."}
+  - {title: Second Anglo-Mysore War, date: 1780, status: real, enwiki: Second_Anglo-Mysore_War, summary: "War of 1780–1784."}
+  - {title: Third Anglo-Mysore War, date: 1790, status: altered-real, enwiki: Third_Anglo-Mysore_War, summary: "War of 1790–1792 begun by Tipu's attack on Travancore; ends with Malabar assigned to Travancore here."}
+  - {title: Fourth Anglo-Mysore War, date: 1799, status: altered-real, enwiki: Fourth_Anglo-Mysore_War, summary: "War of 1798–1799 in which Tipu fell; South Canara to the Mulki river goes to Kerala here."}
+  - {title: Battle of Nedumkotta, date: 1789-12-29, status: real, enwiki: Battle_of_Nedumkotta, summary: "Tipu's assault on the Travancore Lines, repulsed."}
+  - {title: Velu Thampi's revolt, date: 1808, status: altered-real, enwiki: Travancore_rebellion, summary: "Revolt of 1808–1809 against the East India Company; scale simulated here (E8)."}
+  - {title: Pazhassi revolts, date: 1793, status: altered-real, enwiki: Pazhassi_Raja, summary: "Revenue conflict in Wayanad; with Travancore rather than the Company here (E6)."}
+  - {title: Malabar rising of 1921, date: 1921, status: altered-real, enwiki: Malabar_rebellion, summary: "Real Malabar Rebellion (1921). Here scale comes from the unrest engine plus the Khilafat shock; no Wagon Tragedy (E13)."}
+  - {title: Punnapra-Vayalar uprising, date: 1946-10, status: altered-real, enwiki: Punnapra-Vayalar_uprising, summary: "Alappuzha labour uprising of October 1946; its trigger is simulated here (E20)."}
+  - {title: Vaikom Satyagraha, date: 1924-03-30, status: real, enwiki: Vaikom_Satyagraha, summary: "Campaign for the right to use the roads around the Vaikom temple; ended 23 November 1925 with three of four roads opened."}
+  - {title: Guruvayur Satyagraha, date: 1931, status: altered-real, enwiki: Guruvayur_Satyagraha, summary: "Temple-entry campaign led by K. Kelappan (1931–32)."}
+  - {title: Kerala salt satyagraha, date: 1930, status: altered-real, summary: "Protest against the state salt monopoly in sympathy with Gandhi's Salt March (E18)."}
+
+institutions:
+  - {title: Nair Brigade, status: real, enwiki: Nair_Brigade, summary: "The army of Travancore."}
+  - {title: Popular Assembly of Kerala, status: altered-real, enwiki: Sree_Moolam_Popular_Assembly, summary: "Kingdom-wide extension of the real Sree Moolam Popular Assembly (1904), with elected members from 1904–05 (user canon)."}
+  - {title: Legislative Council of Travancore, status: real, enwiki: Travancore_Legislative_Council, summary: "Created 1888 with eight nominated members, the first in an Indian state."}
+  - {title: SNDP Yogam, status: real, enwiki: Sree_Narayana_Dharma_Paripalana_Yogam, summary: "Ezhava reform organisation founded 15 May 1903."}
+  - {title: Nair Service Society, status: real, enwiki: Nair_Service_Society, summary: "Founded 1914 by Mannathu Padmanabhan."}
+  - {title: Sadhu Jana Paripalana Sangham, status: real, enwiki: Sadhu_Jana_Paripalana_Sangham, summary: "Founded 1907 by Ayyankali."}
+  - {title: University of Kerala, status: altered-real, enwiki: University_of_Kerala, summary: "Real University of Travancore (1937), renamed in 1957; named University of Kerala from its foundation here (E22)."}
+  - {title: Maharaja's College, Trivandrum, status: real, enwiki: University_College_Thiruvananthapuram, summary: "First-grade college from 1866."}
+  - {title: CMS Press, status: real, enwiki: CMS_Press, summary: "Founded at Kottayam in 1821, where Benjamin Bailey cut Malayalam type."}
+  - {title: Basel Mission, status: real, enwiki: Basel_Mission, summary: "Arrived in Mangalore in 1834; press (1841) and tile factory (1865)."}
+  - {title: Trivandrum Observatory, status: real, enwiki: Trivandrum_Observatory, summary: "Founded 1837."}
+  - {title: Kerala State Congress, status: alternate, guide: true, summary: "Kingdom-wide nationalist movement (E17); baseline guide: demands responsible government in 1938."}
+  - {title: Communist Party of Kerala, status: alternate, guide: true, summary: "Founded at Pinarayi (December 1939) here as a separate party (E19)."}
+  - {title: Swadeshabhimani, status: real, enwiki: Swadeshabhimani, summary: "Newspaper founded 19 January 1905 by Vakkom Moulavi."}
+  - {title: Rajyasamacharam, status: real, enwiki: Rajyasamacharam, summary: "First Malayalam newspaper (1847), Gundert."}
+  - {title: Malayala Manorama, status: real, enwiki: Malayala_Manorama, summary: "Company founded 1888; newspaper from 1890."}
+  - {title: Kerala Kalamandalam, status: real, enwiki: Kerala_Kalamandalam, summary: "Arts school founded 1930 by Vallathol."}
+  - {title: Madras Railway, status: altered-real, enwiki: Madras_Railway, summary: "Built the Palakkad Gap line (1861–62) — under a concession from Kerala here (E14)."}
+  - {title: Pallivasal Hydro-Electric Project, status: real, enwiki: Pallivasal_Hydro_Electric_Project, summary: "Kerala's first hydro-electric scheme (1940)."}
+
+# Alternative names that should link to a page (used by the wiki build's auto-linker and [[...]] resolver)
+aliases:
+  Velu Thampi Dalawa: [Velu Thampi]
+  John Munro: [Munro, Col. John Munro]
+  T. Madhava Rao: [Madhava Rao]
+  Raja Kesavadas: [Kesavadas]
+  Hermann Gundert: [Gundert]
+  K. Kelappan: [Kelappan]
+  Hyder Ali: [Hyder]
+  Tipu Sultan: [Tipu]
+  Charles Cornwallis: [Cornwallis]
+  Eustachius De Lannoy: [De Lannoy]
+  Pazhassi Raja: [Pazhassi]
+  Dharma Raja: [Karthika Thirunal Rama Varma]
+  Marthanda Varma: [Anizham Thirunal Marthanda Varma]
+  K. Ramakrishna Pillai: [Ramakrishna Pillai]
+  Kingdom of Cochin: [Cochin State]
+  Travancore Lines: [Nedumkotta lines, northern lines]
+  Kerala Constitution Act, 1932: [Kerala Constitution Act]
+  Kerala Independence Act, 1947: [Kerala Independence Act]
+  Instrument of Union (1764): [Instrument of Union]
+  Treaty of Madras (1769): [Treaty of Madras]
+  Subsidiary Treaty of 1805: [subsidiary treaty, subsidiary alliance]
+  Periyar Lease Agreement: [Periyar lease]
+  Communist Party of Kerala: []
+  Popular Assembly of Kerala: [Sree Moolam Popular Assembly, Popular Assembly]
+  University of Kerala: [University of Travancore]
+  SNDP Yogam: [SNDP]
+  Nair Service Society: [NSS]
+  Laccadive Islands: [Laccadives]
+  Malabar rising of 1921: [Malabar Rebellion]
+  Punnapra-Vayalar uprising: [Punnapra-Vayalar]
+  Eranad: [Eranad]
