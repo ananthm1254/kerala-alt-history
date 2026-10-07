@@ -1,0 +1,70 @@
+"""Military engine (v1): battle and siege outcome probabilities, 18th–early 19th century South Asia.
+
+Combat power of a side::
+
+    CP = (E * regular + q * irregular) ** alpha * (F if defending fortified works else 1) * mods
+
+with ``regular`` = drilled infantry/cavalry (Company, French, Mysore, Maratha and Travancore drilled
+battalions), ``irregular`` = levies, feudal cavalry, undrilled Nair militia, and ``E`` = Qe if the
+regular core is European-officered (Company or French), else 1. The backtest showed that without E
+the model is no better than a coin flip: outcomes 1746–1803 turned on officering, not headcount.
+q, F, Qe and the logistic slope beta are fitted on 17 real engagements 1746–1803
+(``sim/data/manual/battles.csv``)::
+
+    P(A wins) = 1 / (1 + exp(-beta * ln(CP_A / CP_B)))
+
+``mods`` are multiplicative modifiers passed by the caller as explicit, logged shocks: monsoon
+season (campaigning in Kerala June–September), leadership, supply, surprise. Their default values
+are documented assumptions (A-M1..A-M3), not fitted.
+
+Casualties: a draw from the real casualty ratios in the calibration set (loser ~ 10–30% of force,
+winner ~ 2–10%), scaled by the margin of victory — a light model (A-M4).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+MONSOON_ATTACKER = 0.6   # A-M1: attacker CP multiplier June–Sept in Kerala (Tipu withdrew 1790)
+SUPPLY_POOR = 0.75       # A-M2
+SURPRISE = 1.3           # A-M3
+
+
+@dataclass(frozen=True)
+class MilParams:
+    q: float = 0.1        # value of one irregular relative to one regular
+    Qe: float = 3.0       # European-officered regular relative to other drilled regular
+    alpha: float = 1.0    # returns to numbers
+    F: float = 3.0        # fortification multiplier for defenders
+    beta: float = 2.0     # logistic slope
+
+
+def combat_power(regular: float, irregular: float, fortified: bool, p: MilParams, mods: float = 1.0,
+                 european_led: bool = False) -> float:
+    base = max((p.Qe if european_led else 1.0) * regular + p.q * irregular, 1.0) ** p.alpha
+    return base * (p.F if fortified else 1.0) * mods
+
+
+def p_win(a: dict, b: dict, p: MilParams) -> float:
+    """a, b: dict(regular, irregular, fortified=False, mods=1.0, european_led=False). Returns P(a wins).
+    Kerala's own drilled battalions count as European-led only while European officers command
+    them (De Lannoy era) — an explicit, logged input."""
+    ca = combat_power(a["regular"], a.get("irregular", 0), a.get("fortified", False), p, a.get("mods", 1.0),
+                      a.get("european_led", False))
+    cb = combat_power(b["regular"], b.get("irregular", 0), b.get("fortified", False), p, b.get("mods", 1.0),
+                      b.get("european_led", False))
+    return float(1 / (1 + np.exp(-p.beta * np.log(ca / cb))))
+
+
+def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator) -> dict:
+    pa = p_win(a, b, p)
+    a_won = bool(rng.random() < pa)
+    margin = pa if a_won else 1 - pa          # how expected the result was
+    winner_loss = rng.uniform(0.02, 0.10) * (1.5 - margin)
+    loser_loss = rng.uniform(0.10, 0.30) * (0.5 + margin)
+    na = a["regular"] + a.get("irregular", 0)
+    nb = b["regular"] + b.get("irregular", 0)
+    return {"p_a": pa, "a_won": a_won, "upset": margin < 0.35,
+            "casualties_a": round(na * (winner_loss if a_won else loser_loss)),
+            "casualties_b": round(nb * (loser_loss if a_won else winner_loss))}

@@ -1,0 +1,24 @@
+run_id: init-1757-s1757
+engine: init
+period: '1757'
+seed: 1757
+date_run: '2026-10-07'
+inputs:
+  demography:
+    cbr: 0.04
+    cdr_pre: 0.03509
+    cdr_floor: 0.012
+    T0: 2025.83276
+    D: 53.74501
+    w: 60.0
+    f:
+    - 0.0
+    - 0.28067
+    - 0.1129
+    conv: 0.0
+    conv_units:
+    - travancore
+    - cochin
+    mission_year: 1813
+  fiscal_rho: 2.106
+shocks: []

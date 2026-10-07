@@ -1,0 +1,7 @@
+meta:
+  fitted: '2026-10-07'
+  by: backtests/bt_fiscal.py
+  units: 1810 rupees per head
+values:
+  rho: 2.106
+  reform_step_1865: 0.965

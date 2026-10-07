@@ -26,6 +26,21 @@ guide the simulation may change, with approval (butterfly rule P-1).
 - 1946: universal-franchise election, first Prime Minister, Dewan's office abolished.
 - 15 Aug 1947: sovereign constitutional monarchy; Treaty of Friendship with India.
 
+## Target condition at 1947 (user direction, 2026-10-07)
+At independence Kerala emerges as a **reformed liberal democracy, in much better shape than its
+neighbours** (Madras, Mysore, Ceylon, India as a whole): elected and responsible government, rule of
+law, civil liberties, a wide franchise, and better literacy, health and living standards.
+
+How this is honoured without fudging:
+- It is reached through **inputs**: reforming rulers and Dewans, sustained spending on education
+  and health, tenancy reform, an early and widening franchise, a free press. Each is logged as a
+  policy assumption or shock in `sim/` with its reason.
+- Comparisons are made against **real** neighbour data (Madras Presidency, Mysore, Ceylon, British
+  India). Real Travancore–Cochin already led India on literacy, so the target is plausible.
+- At every simulated period Claude reports progress against measurable indicators (literacy, crude
+  death rate, income per head, franchise share, revenue per head). If the numbers fall short,
+  Claude proposes policy levers or shocks for approval, and never edits outputs.
+
 ## Territory (decided 2026-10-07)
 - **Travancore division**: real Travancore, including Kanyakumari/Nanjinad and the Devikulam/Peermade
   high ranges.

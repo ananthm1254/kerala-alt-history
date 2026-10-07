@@ -1,7 +1,59 @@
 # Engine Registry
 
-Claude Code: list every engine you build here so future sessions can find and reuse it.
+Python package `sim/kerala_sim` (Python 3.14, venv at `.venv`, deps in `requirements.txt`).
+Full backtest output: `sim/backtests/REPORT.md`. Frozen parameters: `sim/params/*.yaml`.
+
+## How to run (from `sim/`)
+```
+../.venv/Scripts/python backtests/run_all.py        # all backtests -> REPORT.md, refreezes params
+../.venv/Scripts/python -m pytest tests -q          # unit tests
+PYTHONPATH=. ../.venv/Scripts/python -m kerala_sim.calibrate   # 1757 starting state (init-1757-s1757)
+```
+Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/runs/<id>/`, row in
+`sim/runs/LOG.md`). Narrative enters only as shocks (`sim/shocks/*.yaml`, see `kerala_sim/shocks.py`):
+`real.yaml` holds real-world shocks; alternate and policy shocks need user approval.
+
+## Registry
 
 | Engine | Covers | Main data sources | Backtest result | Last changed |
 |---|---|---|---|---|
-| *(none yet — built during /bootstrap)* | | | | |
+| `engines/demography.py` v1 | Population by division × community (Hindu/Christian/Muslim), births, deaths, conversion, migration shocks; public-health index (PHI) sets mortality-transition timing | Travancore censuses 1816–1941, Cochin 1875–1941, Malabar & South Canara 1871–1941, Imperial Gazetteer 1901 taluks & religion, Maddison India pop (1921 divide) | Fit RMSE 3.1% (≤1921). Holdout 1931/41: Travancore −2.8/+3.3%, Cochin +3.2/+10.7%, Malabar +3.9/+11.4%, S. Canara 1941 +23.6% → **FAIL at ±5%** for 20–40-yr horizons in British districts. Religion shares within ~1 pt; Malabar Muslim 1951 out-of-sample 32.6% vs 33.5% | 2026-10-07 |
+| `engines/climate.py` v1.1 | SW monsoon anomaly Kerala & Canara; flood/drought flags; real 1901–2015, epoch block-bootstrap otherwise, famine years from drought pool | IMD subdivision rainfall 1901–2015, all-India area-weighted rainfall, famine timeline | Leave-one-epoch-out: 3/4 epochs inside 95% envelope; 1924 flood flagged → **PASS**. Finding: single-year bootstrap rejected (KS p=0.03, 0.007) — multidecadal epochs and post-1959 drying | 2026-10-07 |
+| `engines/economy.py` v1 | Fiscal revenue (rho × capacity × pop × CPI); rice output/price and food-crisis mortality (assumption-based); pepper prices | Nagam Aiya, *Travancore State Manual* (1906) revenue 1807–1903; Allen–Studer S. India CPI & rice; VOC Amsterdam pepper 1650–1790 | Fiscal: real revenue/head stable at Rs 2.1 (1810 prices) 1807–1903; holdout 1903 −10.8% → **PASS (±15%)**. 1931 +50% → model invalid after ~1910 (needs v2). Agriculture/food: **untested** (no pre-1950 Kerala yield data yet) | 2026-10-07 |
+| `engines/military.py` v1 | Battle/siege outcome probability, casualties; modifiers for monsoon, supply, surprise | 17 real engagements 1746–1803 (Wikipedia infoboxes) | LOO Brier 0.229 vs 0.246 (headcount) / 0.25 (coin) → **PASS, weak**. Key fitted fact: European-officered regulars ≈ 4.8× other drilled regulars. Misses Nedumkotta 1789 (predicted Tipu 74%) | 2026-10-07 |
+| `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
+
+## Planned (build when the story reaches them)
+| Engine | Needed by | Notes |
+|---|---|---|
+| Agrarian unrest (butterfly P-3) | ~1800 (Malabar settlement) | rent burden × price × harvest → outbreak hazard; calibrate on real Mappila outbreaks 1836–1921 under British tenure, then run under Kerala tenure |
+| Literacy and schooling | ~1817 rescript | diffusion by community & division driven by education spending; data: census literacy 1875–1951 |
+| Elections (restricted franchise) | **1904–05** (user canon: elections from early 1900s) | constituency model with property/education franchise widening over time; communal electorates after 1932 |
+| PHI from spending | ~1800 | map health/education spend per head to PHI; calibrate on real Travancore vs Madras spending |
+| Migration | ~1830 (plantations), 1900+ (Ceylon/Malaya/Bombay) | fixes the British-district holdout failure |
+| Trade & pepper 1790–1947 | 1790 | data gap D-2: 19th-century pepper/coffee/coir price series |
+| Fiscal v2 | ~1910 | income, customs, excise; 20th-century price index |
+
+## Assumption register
+| Id | Assumption | Where |
+|---|---|---|
+| A-D1 | CBR 40‰ constant until fertility decline (post-1950) | demography |
+| A-D2 | No net migration between divisions unless a shock says so | demography |
+| A-D3 | Religion differentials constant, fitted on Travancore 1881–1921 | demography |
+| A-D4 | 1816–1857 counts are undercounts (implied coverage ~55–65%); lower bounds only | demography, calibrate |
+| A-D5 | Cochin 1881 composition = 1901 shares; South Canara = 1951 shares | demography backtest |
+| A-D6 | Christian differential starts with the 1813 Charter Act | demography |
+| A-F1 | Real revenue per head constant (Rs 2.1, 1810 prices) unless a reform shock changes it | economy |
+| A-F2 | Annexed divisions start at 50% administrative capacity, half-life 8 years | economy |
+| A-E1–3 | Rice output elasticities, price response, food-crisis mortality (untested) | economy |
+| A-M1–4 | Monsoon attacker ×0.6, poor supply ×0.75, surprise ×1.3, casualty ranges | military |
+| C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
+
+## Data gaps
+| Id | Gap | Effect |
+|---|---|---|
+| D-1 | Cochin 1911/1921 order to verify against census report | small |
+| D-2 | Pepper and other export prices 1790–1947 | trade/fiscal after 1790 |
+| D-3 | Literacy series by division 1875–1951 | needed for literacy engine and 1947 target |
+| D-4 | Travancore revenue 1910–1947 by head (Administration Reports on archive.org, see SOURCES) | fiscal v2 |
+| D-5 | 1918 influenza mortality by district (to check the fitted 8.4%/3.1%) | demography |

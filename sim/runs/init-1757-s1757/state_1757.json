@@ -1,0 +1,73 @@
+{
+ "as_of": "1757-01",
+ "run_id": "init-1757-s1757",
+ "population": {
+  "travancore": {
+   "total": 1032000,
+   "low": 726000,
+   "high": 1230000,
+   "shares_pct": {
+    "hindu": 83.9,
+    "christian": 12.0,
+    "muslim": 4.1
+   }
+  },
+  "cochin": {
+   "total": 250000,
+   "low": 173000,
+   "high": 300000,
+   "shares_pct": {
+    "hindu": 81.7,
+    "christian": 13.6,
+    "muslim": 4.8
+   }
+  },
+  "malabar": {
+   "total": 1023000,
+   "low": 707000,
+   "high": 1230000,
+   "shares_pct": {
+    "hindu": 82.4,
+    "christian": 0.8,
+    "muslim": 16.8
+   }
+  },
+  "canara": {
+   "total": 262000,
+   "low": 176000,
+   "high": 320000,
+   "shares_pct": {
+    "hindu": 79.6,
+    "christian": 4.5,
+    "muslim": 15.9
+   }
+  }
+ },
+ "revenue": {
+  "travancore_rs": 2297000.0,
+  "cochin_rs_if_fully_administered": 555551.222,
+  "cpi_rel_1810": 1.057
+ },
+ "army": {
+  "travancore_total": 50000,
+  "travancore_drilled": 10000,
+  "source": "Wikipedia 'Nair Brigade' / 'Battle of Colachel' (Orme: 10,000 Nairs disciplined in the European method); De Lannoy commanding (d. 1777)"
+ },
+ "pepper": {
+  "amsterdam_fl_per_pond_1757": 0.701,
+  "amsterdam_fl_per_pond_1747_56_mean": 0.514,
+  "voc_qty_pond_1757": 1512532.0
+ },
+ "phi": {
+  "travancore": 0.0,
+  "cochin": 0.0,
+  "malabar": 0.0,
+  "canara": 0.0
+ },
+ "capacity": {
+  "travancore": 1.0,
+  "cochin": 0.5,
+  "malabar": null,
+  "canara": null
+ }
+}

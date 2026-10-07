@@ -1,0 +1,45 @@
+# Real-world shocks used by canon runs (kind: real). Values come from the backtests
+# (sim/params/demography.yaml) or sourced data; change only via a logged recalibration.
+# Alternate and policy shocks go in separate files (alternate-<period>.yaml, policy-<period>.yaml)
+# and need user approval before canon runs use them.
+
+- id: famine-1876-78
+  years: [1876, 1877]
+  engine: demography
+  target: excess_mortality
+  op: add
+  value: 0.02326
+  kind: real
+  reason: "Great Famine of 1876-78 (Madras/Mysore). Excess mortality fitted on South Canara 1871-81 (bt_demography)."
+  approved: true
+
+- id: influenza-1918
+  years: [1918]
+  engine: demography
+  target: excess_mortality
+  op: add
+  value: 0.08433            # at PHI = 0; engine scales by (1 - 0.62961 * PHI) — see note
+  kind: real
+  reason: "1918 influenza pandemic. Fitted on 1911-21 decade (Malabar/Canara PHI=0, Travancore/Cochin PHI~1). Likely absorbs other 1911-21 Malabar losses."
+  phi_scaling: 0.62961
+  approved: true
+
+- id: india-mortality-divide-1921
+  years: {from: 1921, to: 1951}
+  engine: demography
+  target: excess_mortality
+  op: add
+  value: -0.00694
+  kind: real
+  reason: "End of the epidemic/famine mortality era in India (Davis 1951). Size from all-India growth change 1881-1911 vs 1921-41 (Maddison 2023)."
+  approved: true
+
+- id: subsidy-1805
+  years: {from: 1805, to: 1947}
+  engine: fiscal
+  target: subsidy_extra_rs
+  op: add
+  value: 401655
+  kind: real
+  reason: "Additional subsidy under the 1805 treaty (Wikipedia 'Travancore rebellion'). In this world payable to Calcutta (butterfly E8)."
+  approved: true

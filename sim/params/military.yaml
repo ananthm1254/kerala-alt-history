@@ -1,0 +1,8 @@
+meta:
+  fitted: '2026-10-07'
+  by: backtests/bt_military.py
+values:
+  q: 0.21
+  F: 2.27
+  Qe: 4.77
+  beta: 1.65

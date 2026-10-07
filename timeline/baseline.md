@@ -15,8 +15,9 @@ Corrections: `research/baseline-corrections.md`. Butterfly rules: `canon/butterf
 
 ## The Northern Conquest (1757–1766)
 
-- **1757** – (R) The Zamorin overruns most of Cochin. (R) Komi Achan of Palakkad calls in Hyder Ali,
-  then *faujdar* of Dindigul, who forces an indemnity on the Zamorin. (◇ E1) Cochin appeals to
+- **1757** – (R) The Zamorin overruns most of Cochin. (R) The Raja (Achan) of Palakkad calls in Hyder
+  Ali, then *faujdar* of Dindigul, who forces an indemnity on the Zamorin. (R) The Paliath Achan
+  of Cochin leads Cochin's diplomacy with Travancore. (◇ E1) Cochin appeals to
   Travancore. With Marthanda Varma ailing, Dewan Ayyappan Marthanda Pillai and Eustachius De Lannoy
   march north, expel the Zamorin and garrison Cochin's forts (real: 1761–62).
 - **1758** – (R) Marthanda Varma dies (7 July) and Karthika Thirunal Rama Varma, "Dharma Raja",

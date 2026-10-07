@@ -1,0 +1,45 @@
+year,unit,total,hindu,christian,muslim,quality,source,note
+1816,travancore,906587,752371,112158,42058,low,"Census of India 1931 Vol XXVIII Travancore pt I pp.327,331 via Wikipedia Religion_in_Kerala","early count; undercount likely (lower bound)"
+1836,travancore,1280668,,,,low,"Travancore census via Wikipedia Travancore historical populations","early count; lower bound"
+1854,travancore,1262647,,,,low,"Travancore census via Wikipedia Travancore historical populations","early count; lower bound"
+1875,travancore,2311379,,,,medium,"Travancore census 1875 (Wikipedia Travancore; Nagam Aiya 1906)","first regular census"
+1881,travancore,2401158,1755610,498542,146909,high,"Report on the Census of Travancore 1881 pp.135,258",
+1891,travancore,2557736,1871864,526911,158823,high,"Report on the Census of Travancore 1891 pp.10-11,683",
+1901,travancore,2952157,2063798,697387,190566,high,"Census of India 1931 Vol XXVIII Travancore",
+1911,travancore,3428975,2298390,903868,226617,high,"Census of India 1931 Vol XXVIII Travancore",
+1921,travancore,4006062,2562301,1172934,270478,high,"Census of India 1931 Vol XXVIII Travancore",
+1931,travancore,5095973,3137795,1604475,353274,high,"Census of India 1931 Vol XXVIII Travancore",
+1941,travancore,6070018,3671480,1963808,434150,high,"Census of India 1941 Travancore Vol XXV pp.124-125",
+1875,cochin,601114,,,,medium,"Cochin census (Imperial Gazetteer) via search 2026-10-07",
+1881,cochin,600278,,,,high,"Cochin census (Imperial Gazetteer)",
+1891,cochin,722906,,,,high,"Cochin census (Imperial Gazetteer)",
+1901,cochin,812025,,,,high,"Census of India 1901 Vol XX Cochin",
+1911,cochin,918110,,,,medium,"Cochin census","search snippet listed 1911/1921 swapped; monotone order adopted. VERIFY against 1921 Cochin census report"
+1921,cochin,979080,,,,medium,"Cochin census","see 1911 note"
+1931,cochin,1205016,,,,high,"Cochin census",
+1941,cochin,1422875,,,,high,"Cochin census",
+1837,malabar,1170000,,,,low,"derived: Clementson/Statistics of Malabar via KeralaEconomy.com 'Economic History of Kerala 1800-1947' (non-agri workers 4.3% of pop)","rough derived estimate; lower bound"
+1857,malabar,1560000,,,,low,"derived: 1.87 lakh agrestic slaves = 12% of pop (same source)","rough derived estimate"
+1871,malabar,2261250,1637823,32336,581594,high,"Madras census 1871 (Cornish); Official Administration of the Madras Presidency p.327; religion shares 72.43/1.43/25.72% from Wikipedia Religion_in_Kerala","includes Nilgiri-Wynad (transferred 1877) and enclaves Fort Cochin/Anjengo/Tangasseri"
+1881,malabar,2365035,,,,high,"Official Administration of the Madras Presidency p.327",
+1891,malabar,2652565,,,,high,"same",
+1901,malabar,2800555,,,,high,"same",
+1911,malabar,3015119,,,,high,"same",
+1921,malabar,3098871,,,,high,"same",
+1931,malabar,3533944,,,,high,"same",
+1941,malabar,3929425,,,,high,"same",
+1871,south_canara,918362,,,,high,"Wikipedia South Canara / Imperial Gazetteer",
+1881,south_canara,959514,,,,high,"same",
+1891,south_canara,1056081,,,,high,"same",
+1901,south_canara,1134713,,,,high,"Imperial Gazetteer vol 14",
+1941,south_canara,1523516,,,,medium,"Wikipedia Demographics of Madras Presidency (other page gives 1,522,016)",
+1891,canara_south_of_mulki,682096,,,,high,"Imperial Gazetteer: Kasaragod 210,323 + Mangalore 302,624 + Uppinangadi 165,427 + Amindivi 3,722",
+1901,canara_south_of_mulki,751024,,,,high,"Imperial Gazetteer: Kasaragod 231,280 (v15) + Mangalore 334,294 (v17) + Uppinangadi 181,842 (v24) + Amindivi 3,608 (v5)",
+1901,kerala_1956,6389545,4378305,891767,1119473,high,"Census of India via Wikipedia Religion_in_Kerala (present Kerala boundaries)",
+1911,kerala_1956,7127284,4762393,1101289,1263602,high,"same",
+1921,kerala_1956,7788573,5052039,1376354,1360180,high,"same",
+1931,kerala_1956,9502118,6021982,1856024,1624112,high,"same",
+1941,kerala_1956,10847274,6699600,2263888,1883786,high,"same","Wikipedia Demographics page gives 11,031,541 total"
+1901,cochin_shares,812025,560297,198239,56842,medium,"Imperial Gazetteer vol X 'Cochin State': ~69% Hindu/Animist, 7% Musalman, >24% Christian; Christians 198,239 exact","hindu and muslim derived from rounded shares"
+1901,malabar_shares,2800555,1904377,56011,840167,medium,"Imperial Gazetteer vol XVII 'Malabar': of every 100, 68 Hindu, 30 Musalman, 2 Christian","derived from rounded shares"
+1951,south_canara_shares,1748991,1164478,154786,425180,high,"Wikipedia South Canara: 66.58% Hindu, 24.31% Muslim, 8.85% Christian","used as approximation for 1881-1901 composition (assumption A-D5)"

@@ -1,0 +1,17 @@
+meta:
+  fitted: '2026-10-07'
+  by: backtests/bt_demography.py
+  window: census points to 1921
+values:
+  cbr: 0.04
+  cdr_floor: 0.012
+  cdr_pre: 0.03509
+  T0: 2025.83276
+  D: 53.74501
+  w: 60.0
+  e_famine: 0.02326
+  e_flu: 0.08433
+  k_flu: 0.62961
+  f_christian: 0.28067
+  f_muslim: 0.1129
+  conv: 0.0

@@ -1,0 +1,18 @@
+battle,year,a_side,a_regular,a_irregular,b_side,b_regular,b_irregular,b_fortified,a_won,a_eur,b_eur,reliability,source,note
+Adyar,1746,French,1050,0,Carnatic (Nawab),0,10000,0,1.0,1,0,medium,Wikipedia infobox (raw 2026-10-07),350 French + 700 sepoys; A attacked across river
+Ambur,1749,French-Chanda Sahib,400,35600,Carnatic (Anwaruddin),0,20000,0,1.0,1,0,low,Wikipedia infobox,"36,000 total incl. 400 French"
+Arcot (siege),1751,Franco-Carnatic besiegers,420,7000,British garrison,500,1000,1,0.0,1,1,medium,Wikipedia infobox,A = besiegers; garrison held
+Plassey,1757,East India Company,3100,0,Bengal (Siraj),50,50000,0,1.0,1,0,medium,Wikipedia infobox,
+Wandiwash,1760,British,4330,0,French-Maratha,3850,3000,0,1.0,1,1,medium,Wikipedia infobox,
+Panipat III,1761,Durrani-Rohilla,0,75800,Maratha,9000,55000,0,1.0,0,0,medium,Wikipedia infobox,9000 Gardi drilled infantry counted regular
+Buxar,1764,East India Company,17072,0,Mughal-Awadh-Bengal,0,40112,0,1.0,1,0,medium,Wikipedia infobox,EIC force mostly sepoys
+Pollilur,1780,Mysore,5000,6000,British (Baillie),3853,0,0,1.0,0,1,low,Wikipedia infobox,"Mysore 11,000 total; drilled share assumed ~45% (assumption)"
+Porto Novo,1781,British (Coote),8000,0,Mysore (Hyder),10000,30000,0,1.0,1,0,low,Wikipedia infobox,"Mysore ~40,000; drilled share assumed 25% (assumption)"
+Siege of Mangalore,1783,Mysore besiegers,15000,85000,British garrison,2700,0,1,1.0,0,1,low,Wikipedia infobox,"Mysore 100,000 (probably inflated); garrison capitulated after ~9 months"
+Siege of Cuddalore,1783,British besiegers,12000,0,French garrison,9000,0,1,0.5,1,1,medium,Wikipedia infobox,inconclusive (peace intervened)
+Kharda,1795,Maratha,0,83000,Nizam,0,100000,0,1.0,0,0,low,Wikipedia infobox,Nizam had some drilled battalions (Raymond) - treated irregular
+Nedumkotta,1789,Mysore (Tipu),8000,42000,Travancore Lines,0,30000,1,0.0,0,0,low,Wikipedia infobox,infobox sides ambiguous; A = attacker repulsed 29 Dec 1789
+Seringapatam (siege),1799,British-Nizam,34000,16000,Mysore,20000,10000,1,1.0,1,0,medium,Wikipedia infobox,
+Assaye,1803,British (Wellesley),9500,0,Maratha (Scindia-Bhonsle),10800,45000,0,1.0,1,0,medium,Wikipedia infobox,irregulars midpoint of ranges
+Laswari,1803,British (Lake),10000,0,Maratha (Scindia),14000,0,0,1.0,1,0,medium,Wikipedia infobox,
+Delhi,1803,British (Lake),4500,0,Maratha (Scindia),19000,0,0,1.0,1,0,medium,Wikipedia infobox,

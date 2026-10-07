@@ -1,0 +1,20 @@
+# Decision Log
+
+Newest first. Canon decisions are the user's; method decisions are Claude's (changeable, noted
+here so later sessions know why).
+
+| Date | Decision | By | Where recorded |
+|---|---|---|---|
+| 2026-10-07 | **1947 target:** Kerala emerges at independence as a reformed liberal democracy in much better shape than its neighbours. Reached through logged policy inputs, never by editing outputs | user | premise.md |
+| 2026-10-07 | **Elections from the early 1900s:** an elected Popular Assembly from 1904–05 on a widening franchise | user | premise.md, baseline 1904 |
+| 2026-10-07 | Post-1947 questions (language, currency, defence, citizenship, party system) deferred until the simulation reaches c. 1940–47 | user | premise.md |
+| 2026-10-07 | Borders: real c.1800 Malabar district lines; Nilgiri-Wynad (Gudalur) ceded to the Crown/Madras in 1877; Canara to the Mulki river | user | premise.md |
+| 2026-10-07 | Butterfly rules P-1..P-3, E1–E24 and person decisions approved as proposed | user | butterfly-rules.md |
+| 2026-10-07 | People rule: Kerala-born people exist by default, careers re-simulated (P-2) | user | butterfly-rules.md |
+| 2026-10-07 | Premise anchors fixed; other ◆ baseline events are a guide (P-1) | user | butterfly-rules.md |
+| 2026-10-07 | Fact-check corrections approved (all) | user | research/baseline-corrections.md |
+| 2026-10-07 | **Simulation starts in 1757** (year by year to 1947, then monthly) | user | premise.md |
+| 2026-10-07 | Method: Python package `sim/kerala_sim`; frozen parameters in `sim/params`; shocks-only narrative input; real weather 1901–2015 | Claude | sim/ENGINES.md |
+| 2026-10-07 | Method: "public-health index" (PHI) links state spending to mortality timing, calibrated on the real Travancore-vs-Malabar contrast; this is the main lever for the 1947 target | Claude | engines/demography.py |
+| 2026-10-07 | Method: `timeline/baseline.md` replaces the draft (archived in `timeline/archive/`); simulated years go to `timeline/<year>.md` and supersede the baseline for that year | Claude | timeline/baseline.md |
+| 2026-10-07 | Fix: removed the name "Komi Achan" from the 1757 Palakkad entry (the title belonged to Cochin's Paliath Achan; the source was muddled) | Claude | timeline/baseline.md |

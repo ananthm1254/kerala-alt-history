@@ -1,0 +1,13 @@
+fiscal_year,year,gross_revenue_rs,kind,quality,source,note
+1807-08,1807,3000000,gross,low,"Nagam Aiya, Travancore State Manual (1906) vol III p.406","OCR reads '80 and 29 lakhs' for revenue and expenditure; 30 lakhs assumed (OCR error); verify against scan"
+1809-10,1809,2850000,gross,medium,"Travancore State Manual (1906) vol III p.406","'28 1/2 lakhs' in round numbers"
+1812-13,1812,3400000,gross,medium,"Travancore State Manual (1906) vol III p.406","second year of Munro"
+1821-22,1821,3900000,gross,medium,"Travancore State Manual (1906) vol III p.406","decade 1821-31 opened with 39 lakhs"
+1831-40,1835,3725000,gross_mid,low,"Travancore State Manual (1906) vol III p.406","decade range 34.5-40 lakhs; midpoint"
+1841-50,1845,4000000,gross_mid,low,"Travancore State Manual (1906) vol III p.407","decade range 38-42 lakhs; midpoint"
+1850s,1855,3396869,gross_min,medium,"Travancore State Manual (1906) vol III p.407","minimum revenue in 1850-57; deficit, Rs 5 lakh temple loan Jan 1856"
+1875,1875,4132909,six_heads,medium,"Travancore State Manual (1906) vol III ch. on incidence of taxation","land, salt, customs, stamps, abkari, tobacco only (not total)"
+1903-04,1903,7641450,six_heads,high,"Travancore State Manual (1906) vol III","land, salt, customs, stamps, abkari, tobacco"
+1903-04,1903,10201853,gross,high,"Travancore State Manual (1906) vol III p.406","total revenue; expenditure Rs 1,06,24,320"
+1931,1931,25000000,gross,low,"Wikipedia Travancore (Chithira Thirunal reign: 'a little over Rs 2 1/2 crore')","approximate"
+1949,1949,95000000,gross,low,"Wikipedia Travancore ('over Rs 9 1/2 crore' by end of reign)","approximate; wartime and postwar inflation"

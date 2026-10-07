@@ -1,7 +1,27 @@
 # Data Sources
 
-Record every real-world dataset used: name, URL, what it contains, date accessed, adjustments made.
-See `sim/SPEC.md` §4 for starting points.
+Raw files are in `sim/data/raw/` (unchanged), hand-entered sourced tables in `sim/data/manual/`
+(each row carries its source), derived tables in `sim/data/processed/` (built by
+`kerala_sim.data.build_processed()`).
 
 | Dataset | URL | Contents | Accessed | Notes |
 |---|---|---|---|---|
+| IMD sub-division monthly rainfall 1901–2015 | data.gov.in "Rainfall in India" (mirror: github.com/Charan-34/RAINFALL-TREND-ANALYSIS-IN-INDIA-1901-2015-) | Monthly/seasonal rainfall, 36 subdivisions incl. KERALA, COASTAL KARNATAKA | 2026-10-07 | `raw/imd_subdivision_rainfall_1901-2015.csv`; 528,115 bytes, identical to the data.gov.in file. IITM 1871–2016 series is behind a login (IRI Data Library) |
+| IMD all-India area-weighted rainfall 1901–2015 | mirror: github.com/Ashu-Alt-hash/Rainfall_Area-Wt_India_1901-2015 | All-India monthly/seasonal | 2026-10-07 | `raw/imd_allindia_areawt_1901-2015.csv` |
+| Maddison Project Database 2023 | https://dataverse.nl/api/access/datafile/421302 | GDP per head (2011$) and population by country | 2026-10-07 | `raw/mpd2023_web.xlsx`; India, Sri Lanka, UK, Indonesia, Malaysia extracted |
+| Allen & Studer, Prices and wages in India 1595–1930 (v2) | https://gpih.ucdavis.edu/files/India_Allen-Studer_v2,pl.xls | Southern India rice price (g silver/kg), CPI, wages | 2026-10-07 | `raw/india_allen_studer_v2.xls`, sheet "south", cols 72 (rice) and 85 (cpi-ind) |
+| VOC auction sales, Amsterdam 1650–1790 (de Zwart) | https://gpih.ucdavis.edu/files/VOC_auction_sales_1650-1790_(Pim_de_Zwart).xlsx | Prices and quantities incl. black pepper | 2026-10-07 | `raw/voc_auction_sales_1650-1790.xlsx` |
+| Allen, London prices 1259–1914 | https://gpih.ucdavis.edu/files/Allen_London_South_Eng_1259-1914.xlsx | London prices & CPI | 2026-10-07 | downloaded for later use (no pepper column found) |
+| Travancore censuses 1816–1941 (via Wikipedia "Travancore", "Religion in Kerala", citing Census of India 1931 vol XXVIII, 1941 vol XXV, Travancore census reports 1881, 1891) | en.wikipedia.org/wiki/Travancore ; /wiki/Religion_in_Kerala | Totals and religion | 2026-10-07 | `manual/census.csv` |
+| Malabar district censuses 1871–1951 | en.wikipedia.org/wiki/Malabar_District (citing *Official Administration of the Madras Presidency* p.327) | Totals | 2026-10-07 | 1871 includes Nilgiri-Wynad |
+| South Canara censuses | en.wikipedia.org/wiki/South_Canara ; Demographics of Madras Presidency | Totals 1871–1901, 1941, 1951 religion | 2026-10-07 | 1911–31 missing |
+| Cochin State censuses 1875–1941 | Imperial Gazetteer via web search | Totals | 2026-10-07 | D-1: verify 1911/1921 order |
+| Kerala (1956 boundaries) by religion 1901–1941 | en.wikipedia.org/wiki/Religion_in_Kerala (Census of India) | Totals and religion | 2026-10-07 | cross-check |
+| *Imperial Gazetteer of India* (1908) vols V, X, XV, XVII, XXIV | archive.org: imperialgazettee05grea, …10grea, …15grea, …17greauoft, …24grea | 1901 taluk populations (Kasaragod 231,280; Mangalore 334,294; Uppinangadi 181,842; Amindivi 3,608), Cochin and Malabar religion shares, vaccination rates | 2026-10-07 | OCR text; figures checked by reading the passages |
+| Nagam Aiya, *The Travancore State Manual* (1906), vol III | archive.org: dli.ernet.29166 | Travancore gross revenue 1807–1903, incidence of taxation 1875/1903 | 2026-10-07 | `manual/travancore_revenue.csv`; 1807-08 figure has an OCR ambiguity |
+| Travancore Administration Reports 1872–1947 | archive.org (pli.kerala.rare.*, tdl.*), listed by search 2026-10-07 | Annual revenue, expenditure, vital statistics | — | Not yet extracted (D-4) |
+| "Economic History of Kerala 1800–1947, Part I: Malabar" | https://keralaeconomy.com/admin/pdfs/ECONOMIC.pdf | Malabar 1837 non-agricultural share, 1857 agrestic slaves (12%), 1880s land-tax distribution | 2026-10-07 | Derived lower-bound population estimates |
+| Timeline of major famines in India during British rule | en.wikipedia.org/wiki/Timeline_of_major_famines_in_India_during_British_rule | Famine years and regions | 2026-10-07 | `manual/famines_india.csv` |
+| Battle infoboxes (17 engagements 1746–1803) | en.wikipedia.org (raw wikitext) | Strengths, results | 2026-10-07 | `raw/wikipedia_battle_infoboxes_2026-10-07.json`, curated in `manual/battles.csv` (drilled shares and European-officered flags are judgements, noted per row) |
+| Travancore army c. 1750s | en.wikipedia.org/wiki/Nair_Brigade (Orme) | 50,000 men; 10,000 drilled Nairs | 2026-10-07 | calibrate.py |
+| 1805 subsidy | en.wikipedia.org/wiki/Travancore_rebellion | Additional subsidy Rs 401,655; arrears Rs 662,669 | 2026-10-07 | shocks/real.yaml |
