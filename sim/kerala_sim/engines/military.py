@@ -57,6 +57,34 @@ def p_win(a: dict, b: dict, p: MilParams) -> float:
     return float(1 / (1 + np.exp(-p.beta * np.log(ca / cb))))
 
 
+def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Generator,
+             attrition: float = 0.03) -> dict:
+    """A campaign = a sequence of engagements fought by one field force (v1.1, 2026-10-08).
+
+    ``attacker``: dict(regular, irregular, european_led, mods). Each stage: dict(name, regular,
+    irregular, fortified, mods) for the defender, plus optional ``attacker_mods`` (e.g. surprise).
+    Losses are split pro rata between regulars and irregulars; between stages the force loses
+    ``attrition`` (A-M5: sickness, desertion, garrisons left behind). The campaign stops at the
+    first defeat (the force falls back). Returns per-stage results and the surviving force."""
+    force = {"regular": float(attacker["regular"]), "irregular": float(attacker.get("irregular", 0))}
+    out = []
+    for i, st in enumerate(stages):
+        if i:
+            force = {k: v * (1 - attrition) for k, v in force.items()}
+        a = {**force, "european_led": attacker.get("european_led", False),
+             "mods": attacker.get("mods", 1.0) * st.get("attacker_mods", 1.0)}
+        r = resolve(a, st, p, rng)
+        n = force["regular"] + force["irregular"]
+        loss_frac = r["casualties_a"] / n if n else 0
+        force = {k: v * (1 - loss_frac) for k, v in force.items()}
+        out.append({"stage": st["name"], **r, "force_after_regular": round(force["regular"]),
+                    "force_after_irregular": round(force["irregular"])})
+        if not r["a_won"]:
+            break
+    return {"stages": out, "completed": all(s["a_won"] for s in out) and len(out) == len(stages),
+            "force": force}
+
+
 def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator) -> dict:
     pa = p_win(a, b, p)
     a_won = bool(rng.random() < pa)

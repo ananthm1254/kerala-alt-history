@@ -1,0 +1,28 @@
+{
+ "attacker": {
+  "regular": 3985.413652562644,
+  "irregular": 18999.234290061766,
+  "european_led": true,
+  "mods": 1.0
+ },
+ "zamorin_total": 11935.770906302658,
+ "stages_in": [
+  {
+   "name": "Paravur (field battle)",
+   "regular": 0,
+   "irregular": 5371.096907836196
+  },
+  {
+   "name": "Siege of Cranganore",
+   "regular": 0,
+   "irregular": 1790.3656359453987,
+   "fortified": true
+  },
+  {
+   "name": "Thrissur",
+   "regular": 0,
+   "irregular": 6385.637434871922,
+   "fortified": true
+  }
+ ]
+}

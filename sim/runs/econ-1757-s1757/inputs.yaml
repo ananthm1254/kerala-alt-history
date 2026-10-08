@@ -1,0 +1,10 @@
+run_id: econ-1757-s1757
+engine: econ
+period: '1757'
+seed: 1757
+date_run: '2026-10-08'
+inputs:
+  rho: 2.106
+  campaign_cost_rs: 121365.27717834176
+  rice_index: 0.9332500525520071
+shocks: []

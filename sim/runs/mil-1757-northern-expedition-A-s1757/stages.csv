@@ -1,0 +1,4 @@
+stage,p_a,a_won,upset,casualties_a,casualties_b,force_after_regular,force_after_irregular
+Paravur (field battle),0.9931385405619941,True,False,720,1657,3861,18404
+Siege of Cranganore,0.9951900753549271,True,False,939,713,3582,17076
+Thrissur,0.957322003420442,True,False,396,956,3406,16236

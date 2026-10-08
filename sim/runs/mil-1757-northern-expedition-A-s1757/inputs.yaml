@@ -1,0 +1,38 @@
+run_id: mil-1757-northern-expedition-A-s1757
+engine: mil
+period: '1757'
+seed: 1757
+date_run: '2026-10-08'
+inputs:
+  option: A-after-monsoon
+  months: Oct-Dec 1757
+  monsoon: false
+  hyder: true
+  force_ranges:
+    trav_regular:
+    - 3000
+    - 5000
+    trav_irregular:
+    - 8000
+    - 15000
+    cochin_irregular:
+    - 2000
+    - 5000
+  zamorin_in_cochin:
+  - 12000
+  - 25000
+  split:
+    field: 0.45
+    cranganore: 0.15
+    thrissur: 0.4
+  hyder_drain:
+  - 0.75
+  - 0.95
+  params:
+    q: 0.21
+    Qe: 4.77
+    alpha: 1.0
+    F: 2.27
+    beta: 1.65
+  attrition: 0.03
+shocks: []

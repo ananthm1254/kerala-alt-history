@@ -1,0 +1,11 @@
+run_id: demog-1757-s1757
+engine: demog
+period: '1757'
+seed: 1757
+date_run: '2026-10-08'
+inputs: {}
+shocks:
+- famine-1876-78
+- influenza-1918
+- india-mortality-divide-1921
+- subsidy-1805
