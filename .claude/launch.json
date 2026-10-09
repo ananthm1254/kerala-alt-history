@@ -6,6 +6,12 @@
       "runtimeExecutable": ".venv/Scripts/python",
       "runtimeArgs": ["tools/build_wiki.py", "--serve"],
       "port": 8000
+    },
+    {
+      "name": "wiki (Linux/macOS)",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["tools/build_wiki.py", "--serve"],
+      "port": 8000
     }
   ]
 }

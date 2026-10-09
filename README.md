@@ -51,6 +51,12 @@ These files give it goals, firm rules and ideas, not a fixed procedure.
    ```
    or begin earlier (e.g. `/simulate 1757`) if you want to rebuild the pre-independence period in depth.
 
+### Python environment
+Windows: `py -m venv .venv` then `.venv\Scripts\pip install -r requirements.txt`.
+Linux/macOS: `python3 -m venv .venv` then `.venv/bin/pip install -r requirements.txt`.
+Check with `python -m pytest sim/tests` and `python tools/build_wiki.py` (wiki goes to `site/`).
+In Claude Code cloud sessions, `.claude/hooks/session-start.sh` does this automatically.
+
 ## Day-to-day use
 
 - `/simulate <period>` — the main loop. Claude researches, proposes events across all domains, runs
