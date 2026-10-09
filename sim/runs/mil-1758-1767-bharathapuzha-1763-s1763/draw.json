@@ -1,16 +1,16 @@
 {
  "attacker": {
   "regular": 0,
-  "irregular": 9306.004915090592,
+  "irregular": 13560.566676395036,
   "european_led": false,
   "mods": 1.0
  },
  "stages_in": [
   {
    "name": "Bharathapuzha crossing",
-   "regular": 5945.475272255317,
-   "irregular": 13746.49274426085,
-   "european_led": true,
+   "regular": 5249.711419989562,
+   "irregular": 9788.67212623413,
+   "european_led": false,
    "mods": 1.0
   }
  ]

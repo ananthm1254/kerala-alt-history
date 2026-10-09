@@ -1,0 +1,24 @@
+{
+ "attacker": {
+  "regular": 5051.01068918988,
+  "irregular": 12709.609121721933,
+  "european_led": true,
+  "mods": 1.0
+ },
+ "stages_in": [
+  {
+   "name": "Nedumkotta line",
+   "regular": 5721.818464553102,
+   "irregular": 16824.29604686372,
+   "fortified": true,
+   "european_led": false
+  },
+  {
+   "name": "Cochin fallback",
+   "regular": 3433.091078731861,
+   "irregular": 10094.577628118232,
+   "fortified": false,
+   "european_led": false
+  }
+ ]
+}
