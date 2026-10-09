@@ -1,7 +1,7 @@
-run_id: mil-1758-1767-hyder-thrissur-1766-s1758
+run_id: mil-1758-1767-bharathapuzha-1763-s1763
 engine: mil
 period: 1758-1767
-seed: 1758
+seed: 1763
 date_run: '2026-10-09'
 inputs:
   zam_1763:
@@ -17,10 +17,10 @@ inputs:
     - 16000
   hyder:
     regular:
-    - 6000
+    - 4000
     - 10000
     irregular:
-    - 15000
+    - 8000
     - 25000
   hyder_eur_led_p: 0.5
   line:
@@ -30,6 +30,7 @@ inputs:
     irregular:
     - 10000
     - 20000
+  trav_eur_led_p: 0.5
   params:
     q: 0.21
     Qe: 4.77

@@ -13,5 +13,11 @@ inputs:
     irregular: 1.5
   cochin_union: 1764
   capacity: A-F2
+  cochin_cap_pre_union:
+    '1758': 0.7
+    '1759': 0.8
+    '1760': 0.9
+  rice_rule: 'A-F4: total revenue x min(1, rice index)'
   tribute_scenario_rs: 200000
+  tribute_paid_if_line_falls: true
 shocks: []

@@ -6,11 +6,13 @@ date_run: '2026-10-09'
 inputs:
   war_deaths:
     '1763':
-      travancore: 734
-      cochin: 183
+      travancore: 551
+      cochin: 137
+      malabar: 5070
     '1766':
-      travancore: 408
-      cochin: 408
+      travancore: 4218
+      cochin: 4218
+      malabar: 5145
   start: demog-1757-s1757 Jan 1758
 shocks:
 - famine-1876-78
