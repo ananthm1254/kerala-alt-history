@@ -1,0 +1,40 @@
+run_id: mil-1758-1767-bharathapuzha-1763-s1758
+engine: mil
+period: 1758-1767
+seed: 1758
+date_run: '2026-10-09'
+inputs:
+  zam_1763:
+    irregular:
+    - 9000
+    - 16000
+  def_1763:
+    regular:
+    - 4000
+    - 6000
+    irregular:
+    - 9000
+    - 16000
+  hyder:
+    regular:
+    - 6000
+    - 10000
+    irregular:
+    - 15000
+    - 25000
+  hyder_eur_led_p: 0.5
+  line:
+    regular:
+    - 4000
+    - 6500
+    irregular:
+    - 10000
+    - 20000
+  params:
+    q: 0.21
+    Qe: 4.77
+    alpha: 1.0
+    F: 2.27
+    beta: 1.65
+  attrition: 0.03
+shocks: []
