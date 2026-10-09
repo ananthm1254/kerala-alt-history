@@ -20,4 +20,6 @@ stub: true
 
 *Real, but its course differs in this history (see [[Butterfly rules]]).*
 
-*This article is a stub. Expand it with `/article`.*
+In 1757, with Marthanda Varma ailing, he obtained the king's sanction for the northern expedition and directed the [[Travancore–Zamorin War]] with [[Eustachius De Lannoy]] as field commander. See [[Cochin–Travancore Alliance]].
+
+*Stub: expand with `/article`.*

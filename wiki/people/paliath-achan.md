@@ -20,4 +20,6 @@ stub: true
 
 *As in our history.*
 
-*This article is a stub. Expand it with `/article`.*
+In 1757 the Paliath Achan led Cochin's appeal to Travancore against the Zamorin's occupation and negotiated the [[Cochin–Travancore Alliance]].
+
+*Stub: expand with `/article`.*

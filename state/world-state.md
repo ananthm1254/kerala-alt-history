@@ -1,6 +1,6 @@
 # World State
 
-*As of: **January 1757** (simulation start). Population and revenue figures are calibration
+*As of: **end of 1757** (1757 simulated and approved 2026-10-09; see `timeline/1757.md`). Baseline below is the Jan 1757 start unless marked. Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -12,6 +12,16 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   *Padmanabhadasa*.
 - **Cochin:** the Raja of the Perumpadappu house, with the Paliath Achan as hereditary chief
   minister. Most of Cochin's territory has been occupied by the Zamorin since c. 1755.
+
+## Changes during 1757 (approved 2026-10-09)
+- **Cochin:** the Zamorin's forces are expelled (Oct–Dec 1757, runs `mil-1757-northern-expedition-A-s1757`).
+  Travancore garrisons Cochin's forts (Paravur, Cranganore approaches, Thrissur); Cochin stays
+  formally independent until the 1758 revenue pledge and the 1764 Instrument of Union (anchor).
+- **Cochin–Travancore Alliance** concluded (Oct 1757). Dutch (Fort Cochin, Cranganore) neutral.
+- **Casualties:** Travancore 2,055, Zamorin 3,326. Campaign cost Rs 1.21 lakh (5.7% of Rs 21.4 lakh revenue).
+- **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
+- **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
+- The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
 
 ## Constitution and institutions
 Absolute monarchy with a strong Dalawa (chief minister) and a centralised revenue system built

@@ -5,8 +5,7 @@ status: altered-real
 date: 1757
 tags: []
 related: []
-sim_runs: []
-stub: true
+sim_runs: [mil-1757-northern-expedition-A-s1757]
 ---
 
 # Cochin–Travancore Alliance
@@ -21,4 +20,4 @@ stub: true
 
 *Real, but its course differs in this history (see [[Butterfly rules]]).*
 
-*This article is a stub. Expand it with `/article`.*
+Concluded in October 1757 (butterfly E1; real: 1761–62) between [[Travancore]] and [[Cochin]], negotiated for Cochin by the [[Paliath Achan]]. Travancore agreed to expel the Zamorin's forces ([[Travancore–Zamorin War]]); Cochin's forts were garrisoned by Travancore. Cochin stayed formally independent. Its revenues were pledged in 1758 and its sovereignty yielded in the [[Instrument of Union]] (1764).
