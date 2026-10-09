@@ -1,0 +1,19 @@
+run_id: demog-1758-1767-s1758
+engine: demog
+period: 1758-1767
+seed: 1758
+date_run: '2026-10-09'
+inputs:
+  war_deaths:
+    '1763':
+      travancore: 734
+      cochin: 183
+    '1766':
+      travancore: 408
+      cochin: 408
+  start: demog-1757-s1757 Jan 1758
+shocks:
+- famine-1876-78
+- influenza-1918
+- india-mortality-divide-1921
+- subsidy-1805

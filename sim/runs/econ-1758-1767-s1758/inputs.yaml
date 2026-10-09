@@ -1,0 +1,17 @@
+run_id: econ-1758-1767-s1758
+engine: econ
+period: 1758-1767
+seed: 1758
+date_run: '2026-10-09'
+inputs:
+  pledge_share: 0.5
+  garrison:
+    regular: 2000
+    irregular: 3000
+  cost_rs_month:
+    regular: 3.0
+    irregular: 1.5
+  cochin_union: 1764
+  capacity: A-F2
+  tribute_scenario_rs: 200000
+shocks: []

@@ -1,0 +1,24 @@
+{
+ "attacker": {
+  "regular": 6174.859951480339,
+  "irregular": 24727.376361276583,
+  "european_led": false,
+  "mods": 1.0
+ },
+ "stages_in": [
+  {
+   "name": "Thrissur line",
+   "regular": 5695.175980093161,
+   "irregular": 15653.760462329481,
+   "fortified": true,
+   "european_led": true
+  },
+  {
+   "name": "Cochin fallback",
+   "regular": 3417.1055880558965,
+   "irregular": 9392.256277397688,
+   "fortified": false,
+   "european_led": true
+  }
+ ]
+}
