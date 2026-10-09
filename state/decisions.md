@@ -5,6 +5,8 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-09 | **1757 approved:** northern expedition timed Oct–Dec 1757 (option A, after the monsoon); clean 3/3 victory (seeded draw); Cochin stays formally independent under a Travancore garrison (user chose option A; clean win and garrison are Claude's recommendations, accepted by the user's go-ahead) | user | timeline/1757.md |
+| 2026-10-09 | Fix: the stage named "Siege of Cranganore" in the sim is an abstraction. Cranganore's fort was Dutch (sold to Travancore 1789), so canon says the Zamorin's stockade on its approaches is stormed, not the fort | Claude | timeline/1757.md |
 | 2026-10-07 | **1947 target:** Kerala emerges at independence as a reformed liberal democracy in much better shape than its neighbours. Reached through logged policy inputs, never by editing outputs | user | premise.md |
 | 2026-10-07 | **Elections from the early 1900s:** an elected Popular Assembly from 1904–05 on a widening franchise | user | premise.md, baseline 1904 |
 | 2026-10-07 | Post-1947 questions (language, currency, defence, citizenship, party system) deferred until the simulation reaches c. 1940–47 | user | premise.md |

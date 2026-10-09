@@ -114,7 +114,10 @@ treaties:
 
 wars:
   - {title: Battle of Colachel, date: 1741, status: real, enwiki: Battle_of_Colachel, summary: "Travancore's victory over the Dutch East India Company."}
-  - {title: Travancore–Zamorin War, date: 1757, status: alternate, guide: true, summary: "Travancore's northern campaign to relieve Cochin from the Zamorin (E1); outcome to be simulated."}
+  - {title: Travancore–Zamorin War, date: 1757, status: alternate, summary: "Travancore's Oct–Dec 1757 campaign that expelled the Zamorin's forces from Cochin (E1); won in three engagements (run mil-1757-northern-expedition-A-s1757)."}
+  - {title: Battle of Paravur, date: 1757-10, status: alternate, summary: "Opening field battle of the Travancore–Zamorin War."}
+  - {title: Action at the Cranganore Stockade, date: 1757-11, status: alternate, summary: "Second engagement of the Travancore–Zamorin War; the Dutch fort was not involved."}
+  - {title: Relief of Thrissur, date: 1757-12, status: alternate, summary: "Final engagement of the Travancore–Zamorin War."}
   - {title: First Anglo-Mysore War, date: 1767, status: real, enwiki: First_Anglo-Mysore_War, summary: "War of 1767–1769 between Mysore and the East India Company."}
   - {title: Second Anglo-Mysore War, date: 1780, status: real, enwiki: Second_Anglo-Mysore_War, summary: "War of 1780–1784."}
   - {title: Third Anglo-Mysore War, date: 1790, status: altered-real, enwiki: Third_Anglo-Mysore_War, summary: "War of 1790–1792 begun by Tipu's attack on Travancore; ends with Malabar assigned to Travancore here."}

@@ -24,4 +24,6 @@ stub: true
 
 *As in our history.*
 
-*This article is a stub. Expand it with `/article`.*
+In the [[Travancore–Zamorin War]] (1757) he commanded the drilled battalions at [[Battle of Paravur]], the [[Action at the Cranganore Stockade]] and the [[Relief of Thrissur]]. His presence is why the simulation counts Travancore's regulars as European-led.
+
+*Stub: expand with `/article`.*

@@ -19,4 +19,6 @@ stub: true
 
 *As in our history.*
 
-*This article is a stub. Expand it with `/article`.*
+In 1757 the Zamorin's stockade on the approaches was stormed ([[Action at the Cranganore Stockade]]); the Dutch fort stayed neutral.
+
+*Stub: expand with `/article`.*

@@ -19,4 +19,6 @@ stub: true
 
 *As in our history.*
 
-*This article is a stub. Expand it with `/article`.*
+The Zamorin's forces were driven out in December 1757 ([[Relief of Thrissur]]).
+
+*Stub: expand with `/article`.*

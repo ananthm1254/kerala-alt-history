@@ -4,9 +4,9 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 
 | Storyline | Started | Next likely development | Status |
 |---|---|---|---|
-| Cochin appeal and the northern expedition (E1) | 1757 | Dalawa Ayyappan Marthanda Pillai and De Lannoy march north; Zamorin's response (military engine) | **next** |
+| Cochin appeal and the northern expedition (E1) | 1757 | Expedition won (Oct–Dec 1757). Next: 1758 revenue pledge, Cochin court factions (1759), Zamorin's reaction | open |
 | Hyder Ali in south Malabar | 1757 | Hyder's 1766 conquest of Malabar; tribute demand on Travancore-held Cochin (E3) | open |
-| Marthanda Varma's health and succession | 1757 | Death July 1758; Dharma Raja's accession | open |
+| Marthanda Varma's health and succession | 1757 | Death 7 July 1758; Dharma Raja's accession | **next** |
 | Pepper monopoly vs Dutch Cochin | 1743 | Dutch pepper precedence deal (baseline 1761) | open |
 | Malabar land tenure under Kerala (P-3) | 1792 | Revenue settlement design; unrest engine | open |
 | Elections from 1904–05 (user canon) | 1904 | Franchise design; elections engine needed | open |
