@@ -6,8 +6,8 @@ date_run: '2026-10-12'
 inputs:
   start: runs/demog-1758-1767-s1758/jan1768.json
   war_deaths_1776:
-    travancore: 33
-    cochin: 33
+    travancore: 57
+    cochin: 57
 shocks:
 - famine-1876-78
 - influenza-1918

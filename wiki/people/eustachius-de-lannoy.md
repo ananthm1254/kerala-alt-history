@@ -26,4 +26,6 @@ stub: true
 
 In the [[Travancore–Zamorin War]] (1757) he commanded the drilled battalions at [[Battle of Paravur]], the [[Action at the Cranganore Stockade]] and the [[Relief of Thrissur]]. His presence is why the simulation counts Travancore's regulars as European-led.
 
+He died at Udayagiri on 1 June 1777 and was buried in the fort chapel; the fort was once called *Dillanai Kottai* after him. No European successor was appointed.
+
 *Stub: expand with `/article`.*

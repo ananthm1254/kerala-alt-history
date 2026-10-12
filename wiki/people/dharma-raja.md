@@ -26,4 +26,6 @@ stub: true
 
 Succeeded his uncle [[Marthanda Varma]] on 7 July 1758. In his first decade he absorbed Cochin ([[Instrument of Union (1764)]]), began Nedumkotta with De Lannoy (1762), refused [[Hyder Ali]]'s tribute demand in 1766 and paid it after the line fell. Patron of Kathakali and credited with attakathas (some attributions disputed).
 
+He withheld Hyder's tribute from 1770, refused the 1776 demand for arrears, and gave asylum to the Raja of Kottayam, the Zamorin's heir Kishen Raja and about 19,000 Malabar refugees (1773–74).
+
 *Stub: expand with `/article`.*

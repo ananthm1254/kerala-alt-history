@@ -58,7 +58,7 @@ def p_win(a: dict, b: dict, p: MilParams) -> float:
 
 
 def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Generator,
-             attrition: float = 0.03) -> dict:
+             attrition: float = 0.03, loser_cap: float | None = None) -> dict:
     """A campaign = a sequence of engagements fought by one field force (v1.1, 2026-10-08).
 
     ``attacker``: dict(regular, irregular, european_led, mods). Each stage: dict(name, regular,
@@ -73,7 +73,7 @@ def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Ge
             force = {k: v * (1 - attrition) for k, v in force.items()}
         a = {**force, "european_led": attacker.get("european_led", False),
              "mods": attacker.get("mods", 1.0) * st.get("attacker_mods", 1.0)}
-        r = resolve(a, st, p, rng)
+        r = resolve(a, st, p, rng, loser_cap)
         n = force["regular"] + force["irregular"]
         loss_frac = r["casualties_a"] / n if n else 0
         force = {k: v * (1 - loss_frac) for k, v in force.items()}
@@ -85,7 +85,10 @@ def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Ge
             "force": force}
 
 
-def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator) -> dict:
+def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator, loser_cap: float | None = None) -> dict:
+    """``loser_cap`` (A-M6, v1.2 2026-10-12): if set, the loser's casualties are capped at ``loser_cap`` x the
+    winner's headcount, so a small garrison cannot inflict 40% losses on a much larger attacker. Default None keeps
+    v1.1 behaviour (runs before 1768 were made without it)."""
     pa = p_win(a, b, p)
     a_won = bool(rng.random() < pa)
     margin = pa if a_won else 1 - pa          # how expected the result was
@@ -93,6 +96,12 @@ def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator) -> dict:
     loser_loss = rng.uniform(0.10, 0.30) * (0.5 + margin)
     na = a["regular"] + a.get("irregular", 0)
     nb = b["regular"] + b.get("irregular", 0)
+    ca = na * (winner_loss if a_won else loser_loss)
+    cb = nb * (loser_loss if a_won else winner_loss)
+    if loser_cap is not None:
+        if a_won:
+            cb = min(cb, loser_cap * na)
+        else:
+            ca = min(ca, loser_cap * nb)
     return {"p_a": pa, "a_won": a_won, "upset": margin < 0.35,
-            "casualties_a": round(na * (winner_loss if a_won else loser_loss)),
-            "casualties_b": round(nb * (loser_loss if a_won else winner_loss))}
+            "casualties_a": round(ca), "casualties_b": round(cb)}

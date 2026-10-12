@@ -24,4 +24,6 @@ stub: true
 
 *Real, but its course differs in this history (see [[Butterfly rules]]).*
 
-*This article is a stub. Expand it with `/article`.*
+From 1774 he resisted Mysore in Wayanad and the Kottayam hills, while the head of his house took asylum in Travancore (1773).
+
+*Stub: expand with `/article`.*
