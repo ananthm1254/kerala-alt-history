@@ -47,6 +47,15 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-F2 | Annexed divisions start at 50% administrative capacity, half-life 8 years | economy |
 | A-E1–3 | Rice output elasticities, price response, food-crisis mortality (untested) | economy |
 | A-M1–4 | Monsoon attacker ×0.6, poor supply ×0.75, surprise ×1.3, casualty ranges | military |
+| A-F4 | Total revenue scaled by min(1, rice output index) in bad harvest years (ad hoc) | y1758_1767 |
+| A-P1 | Zamorin 1763 force: 9,000–16,000 irregular; Travancore field force 4,000–6,000 drilled + 9,000–16,000 irregular | y1758_1767 |
+| A-P2 | Hyder 1766: 4,000–10,000 drilled + 8,000–25,000 irregular (low end = the one reported figure, 12,000); European-led 50% | y1758_1767 |
+| A-P3 | Cochin pledge 50% of revenue 1758–63; standing garrison 2,000 drilled + 3,000 irregular; Rs 1.26 lakh/yr | y1758_1767 |
+| A-P4 | P(Travancore drilled core counts as European-led) = 0.5. Result is very sensitive (Hyder 5%–76%) | y1758_1767 |
+| A-P5 | Defenders' dead split Travancore:Cochin 80:20 (1763), 50:50 (1766); Zamorin's dead come off Malabar | y1758_1767 |
+| A-P6 | 0.5% of Malabar population dead or fled in the 1766 conquest (unsourced) | y1758_1767 |
+| A-P7 | Cochin war-damage capacity 0.7/0.8/0.9 in 1758–60 | y1758_1767 |
+| A-P8 | Tribute to Hyder Rs 2 lakh a year, 1766–67, paid only if the line falls (weak source) | y1758_1767 |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
 ## Data gaps

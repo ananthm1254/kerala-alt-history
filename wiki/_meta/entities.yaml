@@ -78,7 +78,7 @@ places:
   - {title: Anjengo, status: altered-real, enwiki: Anchuthengu, summary: "English factory in Travancore; British enclave until 1947 here."}
   - {title: Tangasseri, status: altered-real, enwiki: Thangassery, summary: "Former Dutch/British enclave at Quilon; British until 1947 here."}
   - {title: Cranganore, status: real, enwiki: Kodungallur, summary: "Fort bought from the Dutch with Ayacotta on 31 July 1789 for Rs 3 lakh."}
-  - {title: Travancore Lines, status: altered-real, enwiki: Nedumkotta, summary: "The Nedumkotta fortified line guarding Travancore's northern frontier; extended across the Thrissur approaches in this history (1765)."}
+  - {title: Travancore Lines, status: altered-real, enwiki: Nedumkotta, summary: "The Nedumkotta fortified line guarding Travancore's northern frontier; begun 1762; brought forward and breached by Hyder Ali in 1766 in this history."}
   - {title: Mulki River, status: alternate, enwiki: Shambhavi_River, summary: "Northern boundary of the Canara division from 1799 (premise)."}
   - {title: Gudalur, status: altered-real, enwiki: Gudalur, summary: "Nilgiri-Wynad; part of Malabar until ceded to the Crown/Madras in 1877 here (user decision)."}
   - {title: Periyar, status: real, enwiki: Periyar_River, summary: "Kerala's longest river; the 1886 lease let Madras divert its headwaters to Madurai."}
@@ -117,6 +117,8 @@ wars:
   - {title: Travancore–Zamorin War, date: 1757, status: alternate, summary: "Travancore's Oct–Dec 1757 campaign that expelled the Zamorin's forces from Cochin (E1); won in three engagements (run mil-1757-northern-expedition-A-s1757)."}
   - {title: Battle of Paravur, date: 1757-10, status: alternate, summary: "Opening field battle of the Travancore–Zamorin War."}
   - {title: Action at the Cranganore Stockade, date: 1757-11, status: alternate, summary: "Second engagement of the Travancore–Zamorin War; the Dutch fort was not involved."}
+  - {title: Battle of the Bharathapuzha (1763), date: 1763, status: alternate, summary: "The Zamorin's second offensive, broken by De Lannoy; followed by the real 1763-64 peace here."}
+  - {title: Battle of Nedumkotta (1766), date: 1766-04, status: alternate, summary: "Hyder Ali breaks the unfinished Nedumkotta line and reaches Cochin before the monsoon; tribute follows."}
   - {title: Relief of Thrissur, date: 1757-12, status: alternate, summary: "Final engagement of the Travancore–Zamorin War."}
   - {title: First Anglo-Mysore War, date: 1767, status: real, enwiki: First_Anglo-Mysore_War, summary: "War of 1767–1769 between Mysore and the East India Company."}
   - {title: Second Anglo-Mysore War, date: 1780, status: real, enwiki: Second_Anglo-Mysore_War, summary: "War of 1780–1784."}

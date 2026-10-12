@@ -5,6 +5,9 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-12 | **1758–1767 approved** with all recommended options: D1 accept the seeded 1766 draw (Hyder breaks Nedumkotta, tribute paid); D2 keep P(Travancore core European-led)=0.5 (A-P4); D3 the real 1763–64 Zamorin peace (Rs 1.5 lakh) happens here; D4 Nedumkotta replaces the invented 'Thrissur line' (begun 1762, brought forward); D5 keep 'Ayyappan Marthanda Pillai' with a note on 'Martandan Bagavathi Pillai'. | user | timeline/1758.md–1767.md |
+| 2026-10-12 | Fix: the 1757 world-state wrongly said the Travancore Lines existed in 1757; Nedumkotta was begun in 1762 | Claude | state/world-state.md |
+| 2026-10-12 | Method: each military run now has its own seed (1763, 1766) so draws are independent; assumptions A-P1..A-P8 and A-F4 registered in ENGINES.md | Claude | sim/ENGINES.md |
 | 2026-10-09 | **1757 approved:** northern expedition timed Oct–Dec 1757 (option A, after the monsoon); clean 3/3 victory (seeded draw); Cochin stays formally independent under a Travancore garrison (user chose option A; clean win and garrison are Claude's recommendations, accepted by the user's go-ahead) | user | timeline/1757.md |
 | 2026-10-09 | Fix: the stage named "Siege of Cranganore" in the sim is an abstraction. Cranganore's fort was Dutch (sold to Travancore 1789), so canon says the Zamorin's stockade on its approaches is stormed, not the fort | Claude | timeline/1757.md |
 | 2026-10-07 | **1947 target:** Kerala emerges at independence as a reformed liberal democracy in much better shape than its neighbours. Reached through logged policy inputs, never by editing outputs | user | premise.md |
