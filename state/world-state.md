@@ -1,6 +1,6 @@
 # World State
 
-*As of: **end of 1757** (1757–1767 simulated and approved; see `timeline/1757.md`–`1767.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1768' below overrides them.** Population and revenue figures are calibration
+*As of: **end of 1757** (1757–1777 simulated and approved; see `timeline/1757.md`–`1777.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1778' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -23,10 +23,21 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
 
+## State at 1 January 1778 (approved 2026-10-12)
+- **Head of state:** Dharma Raja (r. from 1758). Dalawa: **Vadiswaran Subramanya Iyer** (1776–80); before him Krishna Gopalayyan (1768–76).
+- **Army:** about 50,000. **De Lannoy died 1 June 1777**; no European successor. Since the 1766 draw the sims count Travancore's drilled core as not European-led (A-P4 carried forward).
+- **Defence:** Nedumkotta was completed in 1775 (Krishnankotta near Kodungallur, along the Chalakudy river to the Anamalai hills), with a fortified Thrissur outpost to its north that **held against Sardar Khan in 1776**. Mysore holds Chettuva, Paponetty and the Cranganore Raja's lands, outside the line.
+- **Mysore:** tribute paid 1766–69, withheld from 1770; Hyder's 1776 demand for arrears was refused. **Arrears on Mysore's books: Rs 16 lakh (1770–77).** Hyder now faces the Marathas, and the Second Anglo-Mysore War comes in 1780.
+- **Malabar:** under Mysore since 1773–74. Exiles in Travancore: the Raja of Kottayam (at Kallara, near Vaikom), Kishen Raja of the Zamorin's house, and about 19,000 refugees (mostly Hindu). Pazhassi Raja has resisted Mysore in Wayanad since 1774.
+- **Population (1 Jan 1778):** Travancore 1.151 M, Cochin 0.279 M, Malabar 1.118 M, Canara (south of Mulki) 0.297 M. Group-level figures are in `sim/runs/demog-1768-1777-refuse-s1768/jan1778_groups.json`.
+- **Revenue 1777:** Rs 32.2 lakh gross (nominal), Rs 30.9 lakh net of the garrison. Cochin's administrative capacity is 0.84.
+- **Religion:** Mar Dionysius I (reconsecrated 1770) heads the Malankara Church; Mar Kurilose's Thozhiyur line dates from 1772. Paulinus a S. Bartholomaeo has been at Verapoly since 1776.
+- **Pressure points:** Mysore's arrears claim; the exiled Malabar chiefs; the army after De Lannoy; Dutch weakness (Chettuva lost to Mysore).
+
 ## State at 1 January 1768 (approved 2026-10-12)
 - **Head of state:** Maharaja Karthika Thirunal Rama Varma, Dharma Raja (r. from 7 July 1758). Dalawa: Subbayyan Dalawa (1763–68); before him Ayyappan Marthanda Pillai (also given as Martandan Bagavathi Pillai; identity unconfirmed). Chief general: De Lannoy.
 - **Territory:** Travancore plus **all of Cochin** (Instrument of Union, 1764, anchor). The Cochin house keeps Thripunithura and an advisory role for the Paliath Achan; Paravur and Alangad ceded 1762. Fort Cochin stays Dutch; Cranganore's fort stays Dutch (to 1789).
-- **Zamorin:** beaten in 1757 and 1763, paid Rs 1.5 lakh and made peace 1763–64; the line died with Hyder's 1766 conquest of Malabar (the Zamorin dies in his palace).
+- **Zamorin:** beaten in 1757 and 1763, paid Rs 1.5 lakh and made peace 1763–64; the reigning Zamorin died in 1766 as Hyder took Calicut; his successor Kishen Raja fought on and fled to Travancore in 1774.
 - **Hyder Ali:** ruler of Mysore from 1761, took Malabar in 1766, **broke Nedumkotta and overran Cochin's plain in spring 1766** (seeded draw, 34% chance), withdrew with the monsoon. Dharma Raja pays him **Rs 2 lakh a year** (assumed, 1766–67; weak source); whether it continues after the 1769 Treaty of Madras is open.
 - **Defence:** Nedumkotta (begun 1762, Kodungallur–Annamalai alignment) is partly built and breached; the drilled army (De Lannoy) took about 8,400 casualties in 1766. Standing garrison in the north: 2,000 drilled and 3,000 irregular.
 - **Population (1 Jan 1768):** Travancore 1.077 M, Cochin 0.258 M, Malabar 1.071 M, Canara (south of Mulki) 0.280 M.

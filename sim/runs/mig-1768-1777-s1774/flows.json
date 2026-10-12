@@ -1,89 +1,16 @@
 {
  "total": 18984.55954912307,
- "shocks": [
-  {
-   "id": "refugees-1773-malabar",
-   "years": [
-    1773
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": -7593.823819649228,
-   "divisions": [
-    "malabar"
-   ],
-   "kind": "sim"
-  },
-  {
-   "id": "refugees-1773-travancore",
-   "years": [
-    1773
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": 5315.676673754459,
-   "divisions": [
-    "travancore"
-   ],
-   "kind": "sim"
-  },
-  {
-   "id": "refugees-1773-cochin",
-   "years": [
-    1773
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": 2278.1471458947685,
-   "divisions": [
-    "cochin"
-   ],
-   "kind": "sim"
-  },
-  {
-   "id": "refugees-1774-malabar",
-   "years": [
-    1774
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": -11390.735729473841,
-   "divisions": [
-    "malabar"
-   ],
-   "kind": "sim"
-  },
-  {
-   "id": "refugees-1774-travancore",
-   "years": [
-    1774
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": 7973.515010631689,
-   "divisions": [
-    "travancore"
-   ],
-   "kind": "sim"
-  },
-  {
-   "id": "refugees-1774-cochin",
-   "years": [
-    1774
-   ],
-   "engine": "demography",
-   "target": "net_migration",
-   "op": "add",
-   "value": 3417.220718842152,
-   "divisions": [
-    "cochin"
-   ],
-   "kind": "sim"
-  }
- ]
+ "by_year": {
+  "1773": 7593.823819649228,
+  "1774": 11390.735729473841
+ },
+ "split": {
+  "travancore": 0.7,
+  "cochin": 0.3
+ },
+ "mix": {
+  "hindu": 0.95,
+  "christian": 0.02,
+  "muslim": 0.03
+ }
 }

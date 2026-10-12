@@ -23,4 +23,6 @@ inputs:
     irregular: 3000
   capacity: A-F2
   rice_rule: A-F4
+  costs_cpi_indexed: true
+  works_seed: 1775
 shocks: []

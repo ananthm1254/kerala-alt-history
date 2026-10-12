@@ -21,4 +21,6 @@ stub: true
 
 The Zamorin's forces were driven out in December 1757 ([[Relief of Thrissur]]).
 
+Abandoned when Hyder broke Nedumkotta (1766), re-occupied in 1767, fortified as an outpost north of the line, and held against Sardar Khan in 1776 ([[Siege of Thrissur (1776)]]).
+
 *Stub: expand with `/article`.*

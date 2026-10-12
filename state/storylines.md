@@ -5,7 +5,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Storyline | Started | Next likely development | Status |
 |---|---|---|---|
 | Cochin appeal and the northern expedition (E1) | 1757 | **Resolved 1764** (Instrument of Union). Cochin's administrative integration continues (capacity 0.5 in 1764) | resolved 1764 |
-| Hyder Ali and Mysore tribute (E3) | 1757 | Hyder broke Nedumkotta in 1766; tribute Rs 2 lakh paid 1766–67. Next: First Mysore War 1767–69, Treaty of Madras, whether tribute continues, raid of 1774, Malabar chiefs' exile | **next** |
+| Hyder Ali and Mysore tribute (E3) | 1757 | Tribute paid 1766–69, withheld from 1770, 1776 demand refused (Sardar Khan stopped at Thrissur). Arrears Rs 16 lakh. Next: Second Anglo-Mysore War 1780–84; Travancore's stance; Tipu (1782) and the 1789 assault (E4) | **next** |
 | Marthanda Varma's health and succession | 1757 | **Resolved 1758** (Dharma Raja) | resolved 1758 |
 | Pepper monopoly vs Dutch Cochin | 1743 | Dutch accepted precedence 1761. Next: VOC decline, Fort Cochin's fate; add a pepper-revenue term to the fiscal engine | open |
 | Malabar land tenure under Kerala (P-3) | 1792 | Revenue settlement design; unrest engine | open |
@@ -18,8 +18,12 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Canara: Tulu/Konkani identity and language status | 1799 | Language policy after 1947 | open |
 | Mappila tenancy grievances | 1792 | Driven by the unrest engine (E12, E13) | open |
 | Malayalis abroad (Ceylon, Malaya, Burma) | 1941 | Citizenship law after 1947 | open |
-| Nedumkotta (Travancore Lines) | 1762 | Rebuild after the 1766 breach; completion c. 1775 in our history | open |
-| Malabar refugees and exiled chiefs in Travancore | 1766 | Migration engine; chiefs' return after Hyder | open |
-| Mahé: British, Kadathanad Raja, France | 1761 | French return c. 1765 (E10) | open |
+| Nedumkotta (Travancore Lines) | 1762 | Completed 1775; Thrissur outpost held in 1776. Next: Tipu's assault, Dec 1789 (E4) | open |
+| Malabar refugees and exiled chiefs in Travancore | 1766 | About 19,000 refugees 1773–74; Kottayam raja and Kishen Raja (Zamorin's house) in exile. Next: pensions, return after 1792 | open |
+| Mahé: British, Kadathanad Raja, France | 1761 | French return c. 1765; British take it again in 1779 (E10) | open |
 | Dalawa identity 1756–63 | 1758 | Confirm whether Ayyappan Marthanda Pillai = Martandan Bagavathi Pillai | open |
-| Depth gaps 1758–67 | 1758 | caste, religion, law, education, health, migration, trade beyond pepper | open |
+| Depth gaps | 1758 | Still thin: caste, land tenure, law, coinage, the Dalawas' administration, health. Pass done for 1758–67 (2026-10-12) | open |
+| Army after De Lannoy (d. 1777) | 1777 | Hire a European commander? (affects A-P4 for 1789) | open |
+| Pazhassi Raja's resistance to Mysore | 1774 | Leads into E6 after 1792 | open |
+| Dutch decline on the coast | 1776 | Chettuva lost to Mysore; Fourth Anglo-Dutch War 1780–84; Cranganore sale 1789 | open |
+| Syrian Christian churches | 1765 | Dionysius I; Thozhiyur line; Kariattil and Paremmakkal's journey to Rome (1778) | open |
