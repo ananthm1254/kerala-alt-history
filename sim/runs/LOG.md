@@ -12,3 +12,10 @@
 | mil-1758-1767-hyder-thrissur-1766-s1766 | 2026-10-09 | mil | 1758-1767 | 1766 | — | hyder-thrissur-1766: attacker won stage 1; completed=True; att cas 1331, def cas 8436; MC P(stage1)=0.337 |
 | demog-1758-1767-s1758 | 2026-10-09 | demog | 1758-1767 | 1758 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805 | Jan 1768: travancore 1.077M, cochin 0.258M, malabar 1.071M, canara 0.280M |
 | econ-1758-1767-s1758 | 2026-10-09 | econ | 1758-1767 | 1758 | — | Total revenue 1758 Rs 26.9 lakh -> 1767 Rs 31.0 lakh; war cost 1763 0.91 lakh, 1766 1.70 lakh; tribute scenario Rs 2 lakh = 7.5% of 1766 revenue |
+| clim-1768-1777-s1768 | 2026-10-12 | clim | 1768-1777 | 1768 | — | 1768: +18%; 1769: -17%; 1770: +8%; 1771: +4%; 1772: -11%; 1773: -3%; 1774: -4%; 1775: -4%; 1776: +40%; 1777: -4% |
+| mil-1768-1777-sardar-khan-1776-s1776 | 2026-10-12 | mil | 1768-1777 | 1776 | — | Sardar Khan 1776 (if refused): Thrissur holds; line holds; Mysore cas 3589, defenders 66; MC P(line falls)=0.085 |
+| mig-1768-1777-s1774 | 2026-10-12 | mig | 1768-1777 | 1774 | — | Malabar refugees 1773-74: 18,985 (40% 1773, 60% 1774), 70% to Travancore, 30% to Cochin |
+| demog-1768-1777-pay-arrears-s1768 | 2026-10-12 | demog | 1768-1777 | 1768 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805 | [pay-arrears] Jan 1778: travancore 1.151M, cochin 0.279M, malabar 1.118M, canara 0.297M |
+| demog-1768-1777-refuse-s1768 | 2026-10-12 | demog | 1768-1777 | 1768 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805 | [refuse] Jan 1778: travancore 1.151M, cochin 0.279M, malabar 1.118M, canara 0.297M |
+| econ-1768-1777-pay-arrears-s1768 | 2026-10-12 | econ | 1768-1777 | 1768 | — | [pay-arrears] revenue 1768 Rs 33.8 lakh -> 1777 Rs 32.2 lakh; 1776 net Rs 20.8 lakh; 10-yr net sum Rs 303 lakh |
+| econ-1768-1777-refuse-s1768 | 2026-10-12 | econ | 1768-1777 | 1768 | — | [refuse] revenue 1768 Rs 33.8 lakh -> 1777 Rs 32.2 lakh; 1776 net Rs 31.9 lakh; 10-yr net sum Rs 316 lakh |

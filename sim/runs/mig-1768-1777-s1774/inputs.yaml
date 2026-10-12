@@ -1,0 +1,16 @@
+run_id: mig-1768-1777-s1774
+engine: mig
+period: 1768-1777
+seed: 1774
+date_run: '2026-10-12'
+inputs:
+  refugees:
+  - 10000
+  - 30000
+  split:
+    travancore: 0.7
+    cochin: 0.3
+  years:
+  - 1773
+  - 1774
+shocks: []

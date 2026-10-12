@@ -1,0 +1,38 @@
+run_id: mil-1768-1777-sardar-khan-1776-s1776
+engine: mil
+period: 1768-1777
+seed: 1776
+date_run: '2026-10-12'
+inputs:
+  sardar_total:
+  - 9000
+  - 11000
+  drilled_share:
+  - 0.3
+  - 0.6
+  mysore_eur_p: 0.5
+  thrissur:
+    regular:
+    - 800
+    - 1800
+    irregular:
+    - 2000
+    - 4000
+  line:
+    regular:
+    - 4500
+    - 7000
+    irregular:
+    - 10000
+    - 20000
+  trav_eur_p: 0.5
+  monsoon_attacker: 0.6
+  params:
+    q: 0.21
+    Qe: 4.77
+    alpha: 1.0
+    F: 2.27
+    beta: 1.65
+  attrition: 0.03
+  applies_if_policy: refuse
+shocks: []

@@ -1,0 +1,13 @@
+run_id: demog-1768-1777-pay-arrears-s1768
+engine: demog
+period: 1768-1777
+seed: 1768
+date_run: '2026-10-12'
+inputs:
+  start: runs/demog-1758-1767-s1758/jan1768.json
+  war_deaths_1776: {}
+shocks:
+- famine-1876-78
+- influenza-1918
+- india-mortality-divide-1921
+- subsidy-1805
