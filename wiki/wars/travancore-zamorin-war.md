@@ -29,6 +29,9 @@ Travancore waited out the monsoon and marched in October. A simulation compared 
 2. [[Action at the Cranganore Stockade]] (November): the Zamorin's fortified position falls.
 3. [[Relief of Thrissur]] (December): the last Zamorin force leaves the temple city.
 
+## Later
+The Zamorin tried again in 1763 ([[Battle of the Bharathapuzha (1763)]]) and made peace in 1763-64.
+
 ## Aftermath
 Travancore garrisoned Cochin's forts. The campaign cost about Rs 1.21 lakh, 5.7% of annual revenue. The pledge of Cochin's revenues (1758) and the [[Instrument of Union]] (1764) follow.
 

@@ -10,7 +10,7 @@ stub: true
 
 # Travancore Lines
 
-**Travancore Lines**: The Nedumkotta fortified line guarding Travancore's northern frontier; extended across the Thrissur approaches in this history (1765).
+**Travancore Lines**: The Nedumkotta fortified line guarding Travancore's northern frontier; begun 1762; brought forward and breached by Hyder Ali in 1766 in this history.
 
 | | |
 |---|---|
@@ -19,4 +19,6 @@ stub: true
 
 *Real, but its course differs in this history (see [[Butterfly rules]]).*
 
-*This article is a stub. Expand it with `/article`.*
+**Nedumkotta** was begun in 1762 by [[Dharma Raja]] and [[Eustachius De Lannoy]], as in our history, along an alignment from Kodungallur on the coast to the Annamalai hills. After the 1764 [[Instrument of Union]] Travancore held both sides of the line and pushed the work forward. In spring 1766 [[Hyder Ali]] broke it in the [[Battle of Nedumkotta (1766)]] and overran Cochin's plain before the monsoon. The line had to be rebuilt; in our history it was completed about 1775 and tested again in 1789 ([[Battle of Nedumkotta]]).
+
+*Stub: expand with `/article`.*

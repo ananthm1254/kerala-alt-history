@@ -1,6 +1,6 @@
 # World State
 
-*As of: **end of 1757** (1757 simulated and approved 2026-10-09; see `timeline/1757.md`). Baseline below is the Jan 1757 start unless marked. Population and revenue figures are calibration
+*As of: **end of 1757** (1757–1767 simulated and approved; see `timeline/1757.md`–`1767.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1768' below overrides them.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,17 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1768 (approved 2026-10-12)
+- **Head of state:** Maharaja Karthika Thirunal Rama Varma, Dharma Raja (r. from 7 July 1758). Dalawa: Subbayyan Dalawa (1763–68); before him Ayyappan Marthanda Pillai (also given as Martandan Bagavathi Pillai; identity unconfirmed). Chief general: De Lannoy.
+- **Territory:** Travancore plus **all of Cochin** (Instrument of Union, 1764, anchor). The Cochin house keeps Thripunithura and an advisory role for the Paliath Achan; Paravur and Alangad ceded 1762. Fort Cochin stays Dutch; Cranganore's fort stays Dutch (to 1789).
+- **Zamorin:** beaten in 1757 and 1763, paid Rs 1.5 lakh and made peace 1763–64; the line died with Hyder's 1766 conquest of Malabar (the Zamorin dies in his palace).
+- **Hyder Ali:** ruler of Mysore from 1761, took Malabar in 1766, **broke Nedumkotta and overran Cochin's plain in spring 1766** (seeded draw, 34% chance), withdrew with the monsoon. Dharma Raja pays him **Rs 2 lakh a year** (assumed, 1766–67; weak source); whether it continues after the 1769 Treaty of Madras is open.
+- **Defence:** Nedumkotta (begun 1762, Kodungallur–Annamalai alignment) is partly built and breached; the drilled army (De Lannoy) took about 8,400 casualties in 1766. Standing garrison in the north: 2,000 drilled and 3,000 irregular.
+- **Population (1 Jan 1768):** Travancore 1.077 M, Cochin 0.258 M, Malabar 1.071 M, Canara (south of Mulki) 0.280 M.
+- **Revenue 1767:** Rs 31.0 lakh gross (nominal), net of tribute Rs 27.7 lakh. Amsterdam pepper 0.84 guilders per pond (rising from 0.43 in 1761).
+- **Foreign:** British hold Mahé until about 1765 (handed to the Kadathanad Raja, then returned to France). Dutch accept Travancore's pepper precedence (1761). Friendly contact with the Company at Anjengo and Tellicherry.
+- **Pressure points:** Mysore (tribute, further raids), exiled Malabar chiefs in Travancore, Cochin's integration (capacity 0.5 in 1764, 0.8 by about 1780).
 
 ## Constitution and institutions
 Absolute monarchy with a strong Dalawa (chief minister) and a centralised revenue system built
@@ -63,7 +74,7 @@ war losses, so the true value is probably in the upper band.
 
 ## Military
 About 50,000 men, of whom about 10,000 are Nairs "disciplined in the method of European infantry"
-(Orme), under De Lannoy. The Travancore Lines (Nedumkotta) guard the northern frontier. Military
+(Orme), under De Lannoy. Northern frontier defences are being built (Nedumkotta was only begun in 1762). Military
 engine: European-officered regulars count ≈ 4.8× other drilled troops. Travancore's drilled
 battalions are De Lannoy-led, so they count as European-led while he commands (an explicit input).
 
@@ -82,7 +93,7 @@ Kalaripayattu, and snake-boat races on the backwaters. *(Champions and records s
 simulation produces them.)*
 
 ## Infrastructure
-Backwater waterways, the Travancore Lines, the Padmanabhapuram palace-fort (the capital), the
+Backwater waterways, Nedumkotta (from 1762), the Padmanabhapuram palace-fort (the capital), the
 Udayagiri fort and arsenal, and roads along the coast.
 
 ## Key real-world context (India, region, world)

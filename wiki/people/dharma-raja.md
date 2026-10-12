@@ -24,4 +24,6 @@ stub: true
 
 *Real, but its course differs in this history (see [[Butterfly rules]]).*
 
-*This article is a stub. Expand it with `/article`.*
+Succeeded his uncle [[Marthanda Varma]] on 7 July 1758. In his first decade he absorbed Cochin ([[Instrument of Union (1764)]]), began Nedumkotta with De Lannoy (1762), refused [[Hyder Ali]]'s tribute demand in 1766 and paid it after the line fell. Patron of Kathakali and credited with attakathas (some attributions disputed).
+
+*Stub: expand with `/article`.*
