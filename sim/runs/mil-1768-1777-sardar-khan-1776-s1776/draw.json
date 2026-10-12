@@ -1,0 +1,24 @@
+{
+ "attacker": {
+  "regular": 4527.984254597702,
+  "irregular": 4595.327685110934,
+  "european_led": false,
+  "mods": 0.6
+ },
+ "stages_in": [
+  {
+   "name": "Thrissur outpost",
+   "regular": 1069.5263295753407,
+   "irregular": 2129.833899643187,
+   "fortified": true,
+   "european_led": true
+  },
+  {
+   "name": "Nedumkotta line",
+   "regular": 5291.877569538442,
+   "irregular": 16821.202951552703,
+   "fortified": true,
+   "european_led": true
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+run_id: econ-1768-1777-pay-arrears-s1768
+engine: econ
+period: 1768-1777
+seed: 1768
+date_run: '2026-10-12'
+inputs:
+  policy: pay Rs 2 lakh x 6 years arrears in 1776; no invasion
+  tribute_paid:
+    '1768': 200000
+    '1769': 200000
+  arrears_years:
+  - 1770
+  - 1771
+  - 1772
+  - 1773
+  - 1774
+  - 1775
+  line_works_rs:
+  - 30000
+  - 60000
+  garrison:
+    regular: 2000
+    irregular: 3000
+  capacity: A-F2
+  rice_rule: A-F4
+shocks: []

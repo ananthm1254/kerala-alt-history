@@ -1,0 +1,7 @@
+run_id: clim-1768-1777-s1768
+engine: clim
+period: 1768-1777
+seed: 1768
+date_run: '2026-10-12'
+inputs: {}
+shocks: []
