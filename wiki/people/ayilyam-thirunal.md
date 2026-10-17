@@ -55,11 +55,16 @@ Early in 1872 Madhava Rao left office after a break with the king, on a pension 
 ### Later reign, 1872–1877
 The [[Legislative Council of Kerala]] first sat in 1875, and the [[Census of 1875]] counted all four divisions.[^tl75] In the same year [[Kerala Varma Valiya Koil Thampuran]], husband of the Rani Lakshmi Bayi of the royal house, was arrested with the Resident's sanction over a court intrigue and held at Alappuzha; the affair cost the crown standing in the kingdom's political model.[^tl75] During the [[Great Famine of 1876–1878 in Kerala|Great Famine]] the government banned rice exports and opened relief works in Canara and Malabar.[^tl76] In 1877 the Nilgiri-Wynad tract was ceded to the Crown (see [[Cession of South-East Wynad]]), and [[Nanoo Pillai]] succeeded Seshayya Sastri as Dewan.[^tl77]
 
+### Last years, 1878–1880
+In 1878 his government decided the main measures of the next decade: the abolition of the last caste taxes, the opening of the temple roads, a railway from Ernakulam to Kollam on a loan, elected municipal councils, and new colleges.[^a78] Revenue stayed low, at Rs 131.6 lakh in 1878, because the famine-held prices of 1876–1878 remained in the price average on which it was assessed.[^a78] At Calicut the Zamorin's school became the Kerala Vidyasala, open to Hindu boys of every caste.[^a78]
+
+In 1879 smallpox vaccination was made compulsory in Travancore, at first in public places, against the resistance of Muslims and Namboodiris.[^a79] The monsoon fell 27% short, with slight famine mortality, and the year ended in deficit.[^a79] The same year the [[Seminary case]] was filed at the Alappuzha court, and J. D. Munro formed the planters' society in the [[Kannan Devan Hills]], where tea was first planted.[^a79]
+
 ### Patronage
 [[Raja Ravi Varma]] came to his court about 1862, aged about 14.[^tl62] He was himself a writer, credited with *Meenaketanacharitram* and a Malayalam version of *Sakuntalam*.[^ppl]
 
 ## Death and succession
-Ayilyam Thirunal died on 30 May 1880 and was succeeded by his brother [[Visakham Thirunal]], who retired Nanoo Pillai and released Kerala Varma.[^tl80] The years 1878–1880 are covered in the timeline for those years.
+Ayilyam Thirunal died on 30 May 1880 and was succeeded by his brother [[Visakham Thirunal]], who retired Nanoo Pillai and released Kerala Varma.[^tl80] The last caste taxes were abolished in 1880; the timeline does not settle whether before or after his death (see [[Abolition of caste taxes (1880)]]).[^tl80]
 
 ## See also
 - [[T. Madhava Rao]]
@@ -67,7 +72,7 @@ Ayilyam Thirunal died on 30 May 1880 and was succeeded by his brother [[Visakham
 - [[Education in Kerala]]
 
 ## Notes
-His dates, his reign, Madhava Rao's reforms and the break of 1872 follow our history. In our history his reign is known for the reforms of Madhava Rao in Travancore alone; here they extended to all four divisions. The roads, forced-labour and public-service measures, the council, the railway, the four-division census and the famine relief belong to this history. This article covers his reign in detail to 1877.
+His dates, his reign, Madhava Rao's reforms and the break of 1872 follow our history. In our history his reign is known for the reforms of Madhava Rao in Travancore alone; here they extended to all four divisions. The roads, forced-labour and public-service measures, the council, the railway, the four-division census and the famine relief belong to this history. This article covers his whole reign.
 
 ## References
 {{references}}
@@ -89,3 +94,5 @@ His dates, his reign, Madhava Rao's reforms and the break of 1872 follow our his
 [^tl75]: Approved timeline, 1875.
 [^tl76]: Approved timeline, 1876.
 [^tl77]: Approved timeline, 1877.
+[^a78]: Approved timeline, 1878 (decisions D1–D5; simulation run `econ-1878-1887-s1878`).
+[^a79]: Approved timeline, 1879.

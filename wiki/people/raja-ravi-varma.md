@@ -13,7 +13,7 @@ aliases: [Ravi Varma]
 
 # Raja Ravi Varma
 
-This article covers his life to 1877 in detail.
+This article covers his life to 1887 in detail.
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -41,14 +41,15 @@ In 1866 he married Bhageerathi Bayi of Mavelikkara, then aged 12. Her elder sist
 In 1873 he won the Governor's gold medal at the Madras Fine Arts Exhibition for *Nair Lady at the Toilet*, also known as *Nair Lady Adorning Her Hair*; by one account the same painting received a certificate of merit at the Vienna exhibition of that year.[^tl73][^res2] He is said to have won first prizes at Madras for *Tamil Lady Playing the Swarbat* in 1874 and for *Shakuntala Patralekhan* in 1876; both rest on weak sources.[^res2]
 
 ## Later life
-After Ayilyam Thirunal's death in 1880 he fell out of favour with [[Visakham Thirunal]]. [[T. Madhava Rao]], then Dewan of Baroda, invited him to the investiture of Sayajirao III in 1880, which began his patronage at Baroda.[^tl80]
+### Baroda, 1880–1887
+After Ayilyam Thirunal's death in 1880 he fell out of favour with [[Visakham Thirunal]], by one account over a misstep connected with his painting *Sita Bhumi Pravesh*.[^res2] [[T. Madhava Rao]], then Dewan of Baroda, invited him to the investiture of Sayajirao III in 1880, which began his patronage at Baroda.[^tl80] From 1881 he worked on paintings for Baroda with his brother C. Raja Raja Varma.[^res2] He spent much of the decade away from the Travancore court; the timeline records no Kerala commission for him in 1880–1887.[^r87]
 
 ## See also
 - [[Ayilyam Thirunal]]
 - [[Kerala Varma Valiya Koil Thampuran]]
 
 ## Notes
-His life and works follow our history. His later career, from 1880, is covered in the timeline for those years.
+His life and works follow our history. His career after 1887 is covered in the timeline for those years.
 
 ## References
 {{references}}
@@ -59,3 +60,4 @@ His life and works follow our history. His later career, from 1880, is covered i
 [^tl66]: Approved timeline, 1866.
 [^tl73]: Approved timeline, 1873 (the Vienna certificate is weak).
 [^tl80]: Approved timeline, 1880.
+[^r87]: Approved timeline, 1880–1887.

@@ -13,8 +13,8 @@ people:
   - {title: Swathi Thirunal, born: 1813, died: 1846, status: altered-real, tags: [monarch-travancore], enwiki: Swathi_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (full powers 1829–1846), composer and patron of music and letters; founded the Trivandrum observatory (1837)."}
   - {title: Uthram Thirunal, born: 1814, died: 1860, status: altered-real, tags: [monarch-travancore], enwiki: Uthram_Thirunal_Marthanda_Varma, summary: "Maharaja of Travancore and Kerala (r. 1846–1860); in this history his reign saw the Emancipation Proclamation (1850), the Ernad court and the University of Kerala (1857)."}
   - {title: Ayilyam Thirunal, born: 1832, died: 1880, status: real, tags: [monarch-travancore], enwiki: Ayilyam_Thirunal, summary: "Maharaja of Travancore and Kerala (r. 1860–1880); his reign saw Madhava Rao's reforms, the Kerala State Railway, the Legislative Council (1875) and famine relief (1876–77)."}
-  - {title: Visakham Thirunal, born: 1837, died: 1885, status: real, tags: [monarch-travancore], enwiki: Visakham_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (r. 1880–1885); promoted tapioca as a food crop."}
-  - {title: Moolam Thirunal, born: 1857, died: 1924, status: real, tags: [monarch-travancore], enwiki: Moolam_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (r. 1885–1924); created the Legislative Council (1888) and the Sree Moolam Popular Assembly (1904)."}
+  - {title: Visakham Thirunal, born: 1837, died: 1885, status: altered-real, tags: [monarch-travancore], enwiki: Visakham_Thirunal_Rama_Varma, summary: "Maharaja of Travancore and Kerala (r. 1880–1885); his reign abolished the last caste taxes (1880), opened the temple roads (1882) and saw the first municipal elections (1884)."}
+  - {title: Moolam Thirunal, born: 1857, died: 1924, status: real, tags: [monarch-travancore], enwiki: Moolam_Thirunal_Rama_Varma, summary: "Maharaja of Travancore and Kerala from 1885; the Periyar lease (1886, 99 years) was signed in his reign. Later life not yet simulated."}
   - {title: Sethu Lakshmi Bayi, born: 1895, died: 1985, status: real, tags: [monarch-travancore, regent], enwiki: Sethu_Lakshmi_Bayi, summary: "Regent of Travancore (1924–1931) during Chithira Thirunal's minority."}
   - {title: Chithira Thirunal, born: 1912, died: 1991, status: altered-real, tags: [monarch-travancore], enwiki: Chithira_Thirunal_Balarama_Varma, summary: "Maharaja of Travancore from 1924 (full powers 1931); issued the Temple Entry Proclamation (1936). In this history he becomes constitutional monarch of sovereign Kerala on 15 August 1947."}
   - {title: Eustachius De Lannoy, born: 1715, died: 1777, status: real, tags: [military], enwiki: Eustachius_De_Lannoy, summary: "Dutch naval officer captured at Colachel (1741) who entered Travancore service and trained its army on European lines as Valiya Kapithan."}
@@ -30,8 +30,8 @@ people:
   - {title: John Munro, status: real, tags: [resident, dewan], enwiki: "John_Munro,_9th_of_Teaninich", summary: "British Resident in Travancore and Cochin (1810–1819) and Dewan of Travancore (1811–1814)."}
   - {title: T. Madhava Rao, born: 1828, died: 1891, status: real, tags: [dewan], enwiki: T._Madhava_Rao, summary: "Dewan of Travancore (1857–1872), reformer of courts, revenue, roads and schools."}
   - {title: Hermann Gundert, born: 1814, died: 1893, status: real, tags: [scholar], enwiki: Hermann_Gundert, summary: "German missionary and linguist at Tellicherry who published Rajyasamacharam (1847), the first Malayalam newspaper, and a Malayalam–English dictionary."}
-  - {title: Chattampi Swamikal, born: 1853, died: 1924, status: real, tags: [reformer], enwiki: Chattampi_Swamikal, summary: "Hindu sage and social reformer."}
-  - {title: Narayana Guru, born: 1856, died: 1928, status: real, tags: [reformer], enwiki: Narayana_Guru, summary: "Spiritual leader and social reformer; consecrated the Aruvippuram Siva idol (1888); inspired the SNDP Yogam (1903)."}
+  - {title: Chattampi Swamikal, born: 1853, died: 1924, status: real, tags: [reformer], enwiki: Chattampi_Swamikal, summary: "Hindu sage and social reformer (b. 1853, Kannammoola); met the young Narayana Guru about 1882."}
+  - {title: Narayana Guru, born: 1856, died: 1928, status: real, tags: [reformer], enwiki: Narayana_Guru, summary: "Ezhava spiritual teacher from Chempazhanthy (Nanu Asan); in our history consecrated the Aruvippuram Siva idol (1888) and inspired the SNDP Yogam (1903)."}
   - {title: Ayyankali, born: 1863, died: 1941, status: real, tags: [reformer], enwiki: Ayyankali, summary: "Leader of the Pulaya community and founder of the Sadhu Jana Paripalana Sangham (1907)."}
   - {title: Vakkom Moulavi, born: 1873, died: 1932, status: real, tags: [reformer, journalist], enwiki: Vakkom_Moulavi, summary: "Muslim reformer who founded the newspaper Swadeshabhimani (1905)."}
   - {title: K. Ramakrishna Pillai, born: 1878, died: 1916, status: real, tags: [journalist], enwiki: K._Ramakrishna_Pillai, summary: "Editor of Swadeshabhimani from 1906, banished from Travancore in 1910."}
@@ -64,6 +64,9 @@ people:
   - {title: Mampuram Thangal, born: 1752, died: 1845, status: real, tags: [religious-leader], enwiki: Alavi_Thangal, summary: "Sayyid Alavi Thangal of Mampuram, the Mappilas' most revered religious leader (d. 1844/45)."}
   - {title: Kuriakose Elias Chavara, born: 1805, died: 1871, status: real, tags: [clergy, reformer], enwiki: Kuriakose_Elias_Chavara, summary: "Syro-Malabar priest; St Joseph's Press and Sanskrit school at Mannanam (1846); congregation founded 1855 (CMI)."}
   - {title: Ayya Vaikundar, born: 1809, status: real, tags: [reformer], enwiki: Ayya_Vaikundar, summary: "Nadar religious leader of south Travancore whose Ayyavazhi movement began in 1833."}
+  - {title: V. Ramiengar, born: 1826, died: 1887, status: altered-real, tags: [dewan], enwiki: V._Ramiengar, summary: "Former Madras official; Dewan of Travancore and Kerala (1880–1887)."}
+  - {title: T. Rama Rao, born: 1831, status: real, tags: [dewan], enwiki: T._Rama_Rao_(administrator), summary: "Travancore official; Dewan from 1887."}
+  - {title: T. Govinda Menon, status: altered-real, tags: [dewan-peishcar], enwiki: T._Govinda_Menon, summary: "Dewan Peishcar of the Cochin division from 1880 (Dewan of Cochin 1879–89 in our history)."}
   - {title: Irayimman Thampi, born: 1782, status: real, tags: [poet], enwiki: Irayimman_Thampi, summary: "Poet and composer at Swathi Thirunal's court; wrote the lullaby Omanathinkal Kidavo (1813)."}
   - {title: A. Seshayya Sastri, born: 1828, died: 1903, status: altered-real, tags: [dewan], enwiki: A._Seshayya_Sastri, summary: "Dewan of Travancore and Kerala (May 1872 – 1877); later Dewan of Pudukkottai (1878–1894)."}
   - {title: Nanoo Pillai, born: 1827, died: 1886, status: real, tags: [dewan], enwiki: Nanoo_Pillai, summary: "Dewan of Travancore and Kerala (1877–1880), of Neyyoor."}
@@ -105,6 +108,7 @@ places:
   - {title: Vaikom, status: real, enwiki: Vaikom, summary: "Temple town; site of the 1924–25 satyagraha."}
   - {title: Guruvayur, status: real, enwiki: Guruvayur, summary: "Temple town in Malabar; site of the 1931–32 satyagraha."}
   - {title: Eranad, status: real, enwiki: Eranad_taluk, summary: "Malabar taluk at the centre of Mappila agrarian unrest in our history."}
+  - {title: Kannan Devan Hills, status: altered-real, enwiki: Kannan_Devan_Hills, summary: "High Range tract leased to J. D. Munro in 1877; tea from 1879–80."}
   - {title: Kottayam, status: real, enwiki: Kottayam, summary: "Town of the CMS mission and press (1821)."}
 
 acts:
@@ -117,7 +121,6 @@ acts:
   - {title: Emancipation Proclamation (1850), date: 1850, status: alternate, summary: "Abolished all slavery in the four divisions, with compensation bonds to owners, house-plots for the freed and penal equality (replaces the real 1855 Travancore proclamation; the old 1855 stub is archived)."}
   - {title: Dress Proclamation of 1859, date: 1859, status: altered-real, summary: "Ended all restrictions of dress and ornament by caste in the four divisions (real 26 July 1859 proclamation allowed Nadar women only a jacket or coarse cloth)."}
   - {title: Pandarapattam Proclamation, date: 1865, status: altered-real, enwiki: Pandarapattam_Proclamation, summary: "Pattom Proclamation: tenants of state (pandaravaka) lands became owners; in every division here (Travancore only in our history)."}
-  - {title: Malabar Tenancy Act (1887), date: 1887, status: alternate, guide: true, summary: "Baseline guide: tenancy protection for Malabar under Kerala law."}
   - {title: Press Regulation Act (1910), date: 1910, status: alternate, guide: true, summary: "Baseline guide: press law passed after the Swadeshabhimani affair."}
   - {title: Local Self-Government Act (1923), date: 1923, status: alternate, guide: true, summary: "Baseline guide: local bodies act."}
   - {title: Kerala Constitution Act, 1932, date: 1932, status: altered-real, summary: "Created a bicameral legislature with communal safeguards (premise anchor), modelled on Travancore's real 1932 regulation (Sri Mulam Assembly, 72 members; Sri Chitra State Council, 37)."}
@@ -125,6 +128,8 @@ acts:
   - {title: Malabar Settlement of 1792, date: 1792, status: alternate, summary: "Made the Malabar rajas hereditary karyakkar keeping a fifth of the revenue, and confirmed cultivating tenants in occupancy."}
   - {title: Kerala Independence Act, 1947, date: 1947, status: alternate, summary: "Act under which Kerala became sovereign on 15 August 1947 (premise anchor); transfers Fort Cochin, Anjengo and Tangasseri."}
   - {title: Slaves' Protection Regulation of 1824, date: 1824, status: alternate, summary: "Required registration of agrestic slaves, forbade parting their families and gave them a right of complaint to the courts."}
+  - {title: Abolition of caste taxes (1880), date: 1880, status: alternate, summary: "Ended the last taxes levied on castes as such (about 0.5% of revenue)."}
+  - {title: Temple Roads Proclamation (1882), date: 1882, status: alternate, summary: "Opened the roads round temples to every caste; temple entry untouched."}
   - {title: Dress Proclamation of 1829, date: 1829-02, status: altered-real, summary: "Allowed any woman of any caste or religion to wear the kuppayam jacket; ended the Channar disturbances."}
 
   - {title: Public Roads Proclamation (1865), date: 1865, status: alternate, summary: "Opened the public roads to every caste; temple roads excepted."}
@@ -139,7 +144,7 @@ treaties:
   - {title: Treaty of Mangalore, date: 1784, status: real, enwiki: Treaty_of_Mangalore, summary: "Ended the Second Anglo-Mysore War on the status quo."}
   - {title: Treaty of Seringapatam, date: 1792, status: altered-real, enwiki: Treaty_of_Seringapatam, summary: "Ended the Third Anglo-Mysore War; Tipu ceded half his territory. Here Malabar is assigned to Travancore (premise anchor)."}
   - {title: Subsidiary Treaty of 1805, date: 1805, status: altered-real, summary: "Treaty with the East India Company (additional subsidy Rs 401,655); here the Resident reports to Calcutta (premise anchor)."}
-  - {title: Periyar Lease Agreement, date: 1886-10-29, status: altered-real, enwiki: Mullaperiyar_Dam, summary: "Lease letting Madras divert Periyar water; 99 years here (real: 999), expiring 1985 (E15)."}
+  - {title: Periyar Lease Agreement, date: 1886-10-29, status: altered-real, enwiki: Mullaperiyar_Dam, summary: "Lease (29 October 1886) of about 8,000 acres of the Periyar valley to the Secretary of State for the Madras irrigation dam; 99 years here (real: 999), expiring 1985 (E15); Rs 40,000 a year."}
   - {title: Treaty of Friendship (Kerala–India), date: 1947, status: alternate, summary: "Treaty between sovereign Kerala and India (premise anchor)."}
 
   - {title: Cession of South-East Wynad, date: 1877-03-31, status: altered-real, summary: "Treaty ceding the Nilgiri-Wynad tract (Gudalur; about 17,000 people) to the Crown, effective 31 March 1877 (taken); other terms not settled in canon."}
@@ -174,6 +179,7 @@ wars:
   - {title: Landholders' rising of 1853, date: 1853, status: alternate, summary: "Jenmi-financed rising in Malabar against emancipation and the Ernad court; crushed."}
   - {title: Mappila outbreaks, date: 1836, status: altered-real, summary: "Small martyr outbreaks in south Malabar; fewer under Kerala's 1792 tenure, met with accommodation from 1850."}
   - {title: Kerala and the Indian Rebellion of 1857, date: 1857, status: alternate, summary: "A Kerala contingent of about 2,000 garrisoned Madras posts in 1857–58."}
+  - {title: Temple trustees' rising of 1882, date: 1882, status: alternate, summary: "Rising of private temple trustees against the temple roads proclamation; crushed."}
   - {title: Cholera epidemic of 1818–1819, date: 1818-09, status: altered-real, summary: "First cholera pandemic on the Malabar coast; about 55,000 deaths in the kingdom (simulated)."}
 
   - {title: Jenmi rising of 1870, date: 1870, status: alternate, summary: "Rising of about 2,100 retainers of the Malabar jenmis against the 1867 tenancy regulation and the end of oozhiyam; crushed (928 rebel, 41 government casualties)."}
@@ -203,12 +209,31 @@ institutions:
   - {title: Government Press (Thiruvananthapuram), status: alternate, summary: "State press opened in 1834 (1838 in our history); printed proclamations, school-books and a Malayalam gazette."}
   - {title: Kottayam Seminary, status: real, enwiki: Orthodox_Theological_Seminary, summary: "Seminary of the Malankara church at Kottayam; foundation 1813, classes from 1815."}
   - {title: Synod of Mavelikkara, date: 1836-01-16, status: real, summary: "Synod of the Malankara church (16 January 1836) that broke with the CMS missionaries."}
+  - {title: Municipal councils of Kerala, date: 1884, status: alternate, summary: "Town councils of eleven towns, half elected by ratepayers from 1884."}
+  - {title: "Medical School, Thiruvananthapuram", date: 1883, status: alternate, summary: "State medical school opened in 1883."}
+  - {title: "Sanskrit College, Thiruvananthapuram", date: 1885, status: altered-real, summary: "State Sanskrit college opened in 1885 (c. 1889 in our history)."}
+  - {title: "Women's College, Thiruvananthapuram", date: 1886, status: altered-real, summary: "State women's college opened in 1886 from the Fort girls' school of 1864."}
+  - {title: Kerala Mithram, date: 1881, status: real, enwiki: Kerala_Mithram, summary: "Malayalam newspaper, Cochin, 1881 (Devji Bhimji; Kandathil Varghese Mappillai)."}
+  - {title: Kerala Pathrika, date: 1884, status: real, summary: "Malayalam newspaper, Calicut, 1884 (C. Kunhirama Menon)."}
+  - {title: Deepika, date: 1887, status: real, enwiki: Deepika, summary: "Nasrani Deepika, Malayalam newspaper, Mannanam, 15 April 1887."}
+  - {title: Kerala State Railway, date: 1868, status: alternate, summary: "State railway Pattambi–Ernakulam (1868) and Ernakulam–Alappuzha–Kollam (1885, on a loan)."}
   - {title: Education in Kerala, status: alternate, summary: "Survey of education in the kingdom from 1795."}
   - {title: Caste reform in Kerala, status: alternate, summary: "Survey of caste reform in the kingdom from 1812."}
   - {title: Kerala State Railway, status: alternate, summary: "State broad-gauge line Pattambi–Thrissur–Ernakulam (about 65 miles), built 1863–67 for about Rs 1 crore, opened 1868."}
   - {title: Coir industry in Kerala, status: altered-real, summary: "Coir manufacture at Alappuzha from Darragh, Smail & Co.'s factory (1859)."}
   - {title: Census of 1875, date: 1875-05-18, status: altered-real, summary: "First census of all four divisions (18 May 1875)."}
   - {title: Great Famine of 1876–1878 in Kerala, date: 1876, status: altered-real, summary: "Famine in Canara and Malabar; rice-export ban, relief works and tapioca (Rs 15 lakh a year in 1876–77)."}
+
+# 1878–1887 pages in other categories (wiki writer, 2026-10-17); the pages already exist, so no stubs are made
+infrastructure:
+  - {title: Mullaperiyar Dam, date: 1887, status: altered-real, enwiki: Mullaperiyar_Dam, summary: "Masonry dam on the upper Periyar built by Madras under the 1886 lease; begun 1887."}
+economy:
+  - {title: "Finances of the Kingdom of Kerala, 1838–1887", status: alternate, summary: "Revenue, spending, reserve and deficits of the kingdom, 1838–1887 (fiscal model)."}
+society:
+  - {title: Census of 1881, date: 1881-02-17, status: altered-real, summary: "Second census of the kingdom, all four divisions (17 February 1881)."}
+religion:
+  - {title: Seminary case, date: 1879, status: real, summary: "Suit of 1879 by Joseph Mar Dionysius to recover the Old Seminary, Kottayam, from the reform party."}
+  - {title: Quod iam pridem, date: 1887-05-20, status: real, summary: "Leo XIII's brief creating the Syro-Malabar vicariates of Trichur and Kottayam (20 May 1887)."}
 
 # Alternative names that should link to a page (used by the wiki build's auto-linker and [[...]] resolver)
 aliases:
@@ -258,3 +283,14 @@ aliases:
   Sayyid Fazl: [Fazl Thangal, Fazal Thangal]
   William Cullen: [General Cullen]
   Vemuri Krishna Rao: [V. Krishna Rao]
+  V. Ramiengar: [Ramiengar, V. Ram Iyengar]
+  T. Rama Rao: [Rama Rao]
+  Visakham Thirunal: [Visakham Thirunal Rama Varma]
+  Moolam Thirunal: [Moolam Thirunal Rama Varma, Sree Moolam Thirunal]
+  Narayana Guru: [Sree Narayana Guru, Nanu Asan]
+  Temple Roads Proclamation (1882): [Temple Roads Proclamation]
+  Municipal councils of Kerala: [Municipal elections of 1884]
+  Deepika: [Nasrani Deepika]
+  Quod iam pridem: [Syro-Malabar vicariates of 1887]
+  "Finances of the Kingdom of Kerala, 1838–1887": [Treasury of Kerala]
+  Kannan Devan Hills: [Kannan Devan concession]

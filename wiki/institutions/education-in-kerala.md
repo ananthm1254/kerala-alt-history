@@ -5,17 +5,17 @@ status: alternate
 date: 1795
 tags: [survey]
 related: [royal-rescript-of-1817, maharaja-s-college, government-press, cms-press, kottayam-seminary, gowri-parvathi-bayi, swathi-thirunal, caste-reform-in-kerala, university-of-kerala, uthram-thirunal, mappila-schools, malayalam-newspapers, kuriakose-elias-chavara]
-sim_runs: [soc-1788-1797-s1788, soc-1798-1807-s1798, soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, econ-1818-1827-s1818, econ-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1838-1847-s1838, soc-1848-1857-s1848, econ-1838-1847-s1838, econ-1848-1857-s1848, pol-1838-1847-grow-free-womb-tolerate-s1840]
+sim_runs: [soc-1878-1887-s1878, econ-1878-1887-s1878, soc-1788-1797-s1788, soc-1798-1807-s1798, soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, econ-1818-1827-s1818, econ-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1838-1847-s1838, soc-1848-1857-s1848, econ-1838-1847-s1838, econ-1848-1857-s1848, pol-1838-1847-grow-free-womb-tolerate-s1840]
 aliases: [Education in Travancore, History of education in Kerala]
 ---
 
 # Education in Kerala
 
-This article covers education from 1795 to 1857. For the college at Thiruvananthapuram, see [[Maharaja's College]].
+This article covers education from 1795 to 1887. For the college at Thiruvananthapuram, see [[Maharaja's College]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
-<div class="infobox-title">Education in Kerala, 1795–1857</div>
+<div class="infobox-title">Education in Kerala, 1795–1887</div>
 <div class="infobox-sub">Kingdom of Travancore and Kerala</div>
 
 | | |
@@ -35,6 +35,7 @@ This article covers education from 1795 to 1857. For the college at Thiruvananth
 | 1837 | 13.5% / 0.6%[^soc28] |
 | 1867 | 21.4% / 4.6%[^e67] |
 | 1877 | 25.7% / 7.8%[^e77] |
+| 1887 | 30.5% / 11.9%[^x87] |
 | 1847 | 15.5% / 1.4%[^soc38] |
 | 1857 | 18.0% / 2.6%[^soc48] |
 
@@ -45,6 +46,8 @@ This article covers education from 1795 to 1857. For the college at Thiruvananth
 By the end of 1837 the state schools offered 6.9 places for every 100 children of school age. Male literacy in the Travancore division had risen from 10.8% in 1797 to 13.5%, and literacy among Ezhava, Tiyya and Nadar men from under 1% to 2.9%.[^soc] Each extension of schooling to the lower castes met resistance from savarna conservatives, which in 1817 took the form of an armed rising.[^pol17]
 
 Between 1838 and 1857 the programme grew again under Swathi Thirunal and [[Uthram Thirunal]]: a normal school for vernacular teachers (1841), English schools in four towns (1843), [[Mappila schools]] in the Arabic script (1852), colleges at Calicut (1855) and Mangalore (1857), and the [[University of Kerala]], chartered in 1857. By 1857 the state schools offered 13.8 places for every 100 children of school age, and male literacy in Travancore reached 18.0%.[^soc48]
+
+In 1878–1887, under [[Visakham Thirunal]] and [[Moolam Thirunal]], spending rose again, more taluk English schools were opened, and a medical school (1883), a Sanskrit college (1885) and a women's college (1886) were founded at Thiruvananthapuram. By 1887 the state schools offered 31.5 places for every 100 children of school age, and male literacy in Travancore reached 30.5%.[^x87]
 
 ## Before 1817
 
@@ -138,8 +141,24 @@ The Text Book Committee was formed in 1867 under [[Kerala Varma Valiya Koil Tham
 ### Position in 1877
 At the end of 1877 male literacy was 25.7% in Travancore, 24.1% in Cochin, 20.4% in Malabar and 21.5% in Canara, and female literacy between 6.0% and 7.8%. Among men in Travancore, 47% of savarnas could read, 34% of Christians, 14% of Muslims, 15.3% of Ezhavas, Tiyyas and Nadars, and 8.2% of the former slave castes, against 43%, 29%, 12%, 10.9% and 5.3% ten years before.[^e67][^e77]
 
+## Under Visakham Thirunal and Moolam Thirunal, 1878–1887
+
+### Village schools and girls
+In 1878 the government decided to raise school spending from Rs 0.13 to Rs 0.16 a head by 1887, and girls' access, measured as a share of boys', from 0.65 to 0.75.[^x78] Spending on schools rose from Rs 9.8 lakh in 1878 to Rs 13.1 lakh in 1887, and state school places from 25.6 to 31.5 per 100 children of school age.[^x78econ][^x78soc] With the [[Abolition of caste taxes (1880)|abolition of the last caste taxes]] (1880) and the [[Temple Roads Proclamation (1882)|opening of the temple roads]] (1882), exclusion from schools no longer counted among the caste disabilities in the society model.[^x87]
+
+### English schools and colleges
+More taluk English schools were opened in 1880, at Rs 30,000 a year in 1837 prices, and English-school pupils rose from about 3,000 to about 4,300. About 290 pupils matriculated each year from 1880, against about 200 before, and the colleges produced about 72 graduates a year from 1884, against about 51.[^x78][^x78eng] At Calicut the Zamorin's school became the Kerala Vidyasala in 1878, open to Hindu boys of every caste, and at Mangalore the Jesuits founded St Aloysius College in 1880, in this history a college of the [[University of Kerala]].[^x78tl][^x80]
+
+Three new institutions opened at Thiruvananthapuram: a [[Medical School, Thiruvananthapuram|medical school]] (1883, Rs 25,000 a year), a [[Sanskrit College, Thiruvananthapuram|Sanskrit college]] (1885, Rs 10,000) and a [[Women's College, Thiruvananthapuram|women's college]] (1886, Rs 15,000), the last grown from the Fort girls' school of 1864.[^x87a]
+
+### Print
+Three Malayalam newspapers were founded in the decade: [[Kerala Mithram]] at Cochin (1881), [[Kerala Pathrika]] at Calicut (1884) and [[Deepika]] at Mannanam (1887). With the state gazette, print reached about 62% of the literate by 1887, against half in 1877.[^x87]
+
+### Position in 1887
+At the end of 1887 male literacy was 30.5% in Travancore, 28.7% in Cochin, 24.7% in Malabar and 25.4% in Canara, and female literacy 11.9%, 11.0%, 10.2% and 9.3%. Among men in Travancore, 52% of savarnas could read, 40% of Christians, 17% of Muslims, 19.8% of Ezhavas, Tiyyas and Nadars, and 11.3% of the former slave castes. Among Muslim men in Malabar the figure was 23.5%, against about 16.5% elsewhere.[^x87]
+
 ## Comparison with our history
-In our history the 1817 rescript was funded with a few thousand rupees, and the state schools were open only to caste Hindus and Christians.[^rr] The English school opened in 1834, as here, but became a college only in 1866; the first high school at Madras opened in 1841.[^tl36] The Government Press opened in 1838, and the first Malayalam periodical dates from 1847.[^tl34] Children of the slave castes were admitted to state schools only in 1907–1914.[^tl35] Male literacy in Travancore in 1837 is put at about 12% on the real path, against 13.5% here.[^st] In our history there was no normal school or district English schools in the 1840s, and Travancore's colleges were affiliated to the University of Madras, incorporated on 5 September 1857; the University of Travancore was founded only in 1937.[^res38]
+In our history the 1817 rescript was funded with a few thousand rupees, and the state schools were open only to caste Hindus and Christians.[^rr] The English school opened in 1834, as here, but became a college only in 1866; the first high school at Madras opened in 1841.[^tl36] The Government Press opened in 1838, and the first Malayalam periodical dates from 1847.[^tl34] Children of the slave castes were admitted to state schools only in 1907–1914.[^tl35] Male literacy in Travancore in 1837 is put at about 12% on the real path, against 13.5% here.[^st] In our history there was no normal school or district English schools in the 1840s, and Travancore's colleges were affiliated to the University of Madras, incorporated on 5 September 1857; the University of Travancore was founded only in 1937.[^res38] Trivandrum's Sanskrit college is commonly dated 1889 and its women's college to 1897; in this history they came in 1885 and 1886.[^x78tl]
 
 ## See also
 - [[Royal Rescript of 1817]]
@@ -153,7 +172,7 @@ In our history the 1817 rescript was funded with a few thousand rupees, and the 
 - [[Malayalam newspapers]]
 
 ## Notes
-The traditional schools, the missions, the rescript's date and principle, the mission girls' schools, the CMS press, the English school of 1834 and its first head follow our history. The Huzur school of 1795, the funding and opening of the rescript schools, the state girls' classes, the state's printing at the CMS press, the English class of 1825, the schools for slaves' children, the college department of 1836 and the Government Press of 1834 belong to this history. The normal school, the district English schools, the Mappila schools, the Calicut and Mangalore colleges and the university of 1857 also belong to this history. Literacy figures come from the society model, calibrated on the Travancore censuses of 1875–1921.[^tl97]
+The traditional schools, the missions, the rescript's date and principle, the mission girls' schools, the CMS press, the English school of 1834 and its first head follow our history. The Huzur school of 1795, the funding and opening of the rescript schools, the state girls' classes, the state's printing at the CMS press, the English class of 1825, the schools for slaves' children, the college department of 1836 and the Government Press of 1834 belong to this history. The normal school, the district English schools, the Mappila schools, the Calicut and Mangalore colleges and the university of 1857 also belong to this history. The medical school (1883), the Sanskrit college (1885) and the women's college (1886) belong to this history; the newspapers of the 1880s follow ours. Literacy figures come from the society model, calibrated on the Travancore censuses of 1875–1921.[^tl97]
 
 ## References
 {{references}}
@@ -216,3 +235,11 @@ The traditional schools, the missions, the rescript's date and principle, the mi
 [^e68]: Approved timeline, 1868.
 [^e75]: Approved timeline, 1873 and 1875.
 [^e77]: Approved timeline, 1877 (simulation run `soc-1868-1877-s1868`).
+[^x78]: Approved timeline, 1878 (decision D5, assumption A-AC6).
+[^x78tl]: Approved timeline, 1878; real-history research notes for 1873–1887.
+[^x80]: Approved timeline, 1880.
+[^x87]: Approved timeline, 1887 (simulation run `soc-1878-1887-s1878`).
+[^x87a]: Approved timeline, 1883, 1885 and 1886 (assumption A-AC6).
+[^x78econ]: Simulation run `econ-1878-1887-s1878`.
+[^x78eng]: Simulation run `econ-1878-1887-s1878` (file `english.csv`).
+[^x78soc]: Simulation run `soc-1878-1887-s1878`.

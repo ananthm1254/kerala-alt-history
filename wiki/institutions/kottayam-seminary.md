@@ -36,6 +36,7 @@ Relations between the missionaries and the Malankara church cooled in the 1830s.
 - [[Benjamin Bailey]]
 - [[CMS Press]]
 - [[Synod of Mavelikkara]]
+- [[Seminary case]]
 
 ## Notes
 The seminary's history to 1837 follows our history. Its later history, including the division of property between the church and the mission, has not yet been written.

@@ -5,17 +5,17 @@ status: alternate
 date: 1812
 tags: [survey]
 related: [slave-trade-proclamation-1812, royal-rescript-of-1817, slaves-protection-regulation-1824, dress-proclamation-of-1829, channar-revolt, jenmi-resistance-of-1824, conservative-risings-of-1816-1817, ayya-vaikundar, education-in-kerala, reddi-rao, free-birth-proclamation-1843, emancipation-proclamation-1850, conservative-rising-of-1838, landholders-rising-of-1853]
-sim_runs: [soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1818-1827-grow-s1822, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1838-1847-s1838, soc-1848-1857-s1848, pol-1838-1847-grow-free-womb-tolerate-s1840, pol-1848-1857-abolish-1850-accommodate-s1850]
+sim_runs: [soc-1878-1887-s1878, pol-1878-1887-roads-1882-elected-1884-s1880, soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1818-1827-grow-s1822, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1838-1847-s1838, soc-1848-1857-s1848, pol-1838-1847-grow-free-womb-tolerate-s1840, pol-1848-1857-abolish-1850-accommodate-s1850]
 aliases: [Caste reform, Caste reforms in Travancore]
 ---
 
 # Caste reform in Kerala
 
-This article covers caste reform from 1812 to 1857. For schooling, see [[Education in Kerala]].
+This article covers caste reform from 1812 to 1887. For schooling, see [[Education in Kerala]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
-<div class="infobox-title">Caste reform in Kerala, 1812–1857</div>
+<div class="infobox-title">Caste reform in Kerala, 1812–1887</div>
 <div class="infobox-sub">Kingdom of Travancore and Kerala</div>
 
 | | |
@@ -41,6 +41,8 @@ This article covers caste reform from 1812 to 1857. For schooling, see [[Educati
 The reforms came from above, through the Ranis, the Resident [[John Munro]], the Dewan [[Reddi Rao]], the regent [[Gowri Parvathi Bayi]] and [[Swathi Thirunal]]. They were pressed from below by the lower castes, above all the Nadars of the south, and resisted by savarna conservatives, temple trustees and jenmis, who rose in arms three times.[^tl]
 
 Between 1838 and 1857 the crown tolerated [[Ayya Vaikundar]], freed the children of slaves by the [[Free Birth Proclamation (1843)]] and abolished slavery in all four divisions, with compensation and house-plots, by the [[Emancipation Proclamation (1850)]]. Savarna conservatives rose in 1838 and the Malabar landholders in 1853, and both risings were crushed. The disabilities index fell to 0.53 by the end of 1857.[^tl38][^tl50][^soc48]
+
+Between 1878 and 1887 the last caste taxes were abolished (1880) and the roads round temples opened to every caste (1882). The trustees of private temples rose against the opening of the roads and were defeated. By 1887 the disabilities index stood at 0.13, and temple entry was the only legal disability left.[^d87]
 
 ## Background
 In the 18th century the caste order of Kerala carried untouchability and distance pollution, and agrestic slavery was widespread.[^st] Lower castes paid poll taxes, were barred from ornaments and from certain styles of dress, and were excluded from schools. In the society model every disability was still in force in 1807, with an index of 1.00.[^tl07] Missionary work among the Nadars and Pulayas of south Travancore began in 1806.[^tl06]
@@ -109,6 +111,17 @@ The disabilities index fell from 0.53 at the start of 1858 to 0.44 at the end of
 ### Resistance
 The savarna conservatives' grievance peaked at 1.63 in 1865 and rose again to 1.78 in 1871, when the hazards of a conservative rising and of obstruction by officials were each put at 22%; none occurred.[^c65][^c71] The jenmis of Malabar rose in 1870 against the tenancy law and the end of unpaid labour, and were defeated (see [[Jenmi rising of 1870]]).[^c70]
 
+## Reforms under Visakham Thirunal and Moolam Thirunal, 1878–1887
+
+### Caste taxes and the temple roads
+Small Ezhava agitations for the temple roads broke out in the Cochin division in 1880 and in Travancore in 1881, with yearly hazards in the society model of 1.4% and 3.1%.[^d81] In 1880 the [[Abolition of caste taxes (1880)|last caste taxes were abolished]], at a cost of about 0.5% of revenue; the measure raised the savarna conservatives' yearly hazard of a rising to 6.3%, but none occurred.[^d78] In 1882 the [[Temple Roads Proclamation (1882)]] of [[Visakham Thirunal]] opened the roads round temples to every caste and voided the distance rules on them, but left entry to the temples untouched.[^d82]
+
+### The trustees' rising
+The proclamation raised the grievance of the trustees of private and family temples from 0.35 to 0.93 in the political model, and the yearly hazard of a rising by them to 22%. About 4,800 men under the trustees rose in central Travancore and were beaten by about 2,190 Kerala regulars and 1,100 men of the subsidiary force, with 1,212 casualties against 45. The lands of the rebel trustees' temples were placed under the Devaswom department (see [[Temple trustees' rising of 1882]]). The savarna conservatives, whose hazard was 21% that year, did not join.[^d82][^dpol]
+
+### Position in 1887
+The disabilities index fell from 0.23 at the end of 1877 to 0.19 after the abolition of the caste taxes and 0.13 after the opening of the temple roads; it stood at 0.13 at the end of 1887. Only temple entry remained among the legal disabilities, and caste salience had fallen to 0.36.[^d87] After 1882 the yearly hazard of an Ezhava agitation fell to about 1%, and organised caste conflict gave way to the politics of temple entry and of places in the public service.[^d87] Literacy among Ezhava, Tiyya and Nadar men in Travancore rose to 19.8%, and among men of the former slave castes to 11.3%.[^d87] The grievances of the savarna conservatives (1.53), the jenmis (1.37) and the temple trustees (0.81) remained high.[^d87]
+
 ## Backlash
 Each reform added to the grievance of the groups that lost by it. Temple trustees rose in 1816, savarna conservatives in 1817 and the Malabar jenmis in 1824; all three risings were put down.[^tl] At the start of 1828 the jenmis' grievance stood at 1.76, the Malabar nobles' at 1.46, the temple trustees' at 1.13 and the savarna conservatives' at 0.96.[^tl27]
 
@@ -128,6 +141,9 @@ In the 1830s the admission of slaves' children and the college department added 
 | 1857 | 0.53 | 0.67 |
 | 1867 | 0.44 | 0.59 |
 | 1877 | 0.23 | 0.44 |
+| 1880 | 0.19 | 0.41 |
+| 1882 | 0.13 | 0.37 |
+| 1887 | 0.13 | 0.36 |
 
 The disabilities index measures the combined weight of the legal and customary disabilities of the lower castes, from 1.00 (all in force) to 0; caste salience is a companion measure of the weight of caste in social life. Both come from the kingdom's society model.[^soc]
 
@@ -140,9 +156,12 @@ The disabilities index measures the combined weight of the legal and customary d
 - [[Emancipation Proclamation (1850)]]
 - [[Conservative rising of 1838]]
 - [[Landholders' rising of 1853]]
+- [[Abolition of caste taxes (1880)]]
+- [[Temple Roads Proclamation (1882)]]
+- [[Temple trustees' rising of 1882]]
 
 ## Notes
-The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channar disturbances, a dress proclamation of 1829 and Ayya Vaikundar follow our history. In our history the slave-trade ban applied in Travancore only, the poll-tax relief only to Devaswom ryots, the state schools were closed to the lower castes, there was no slave regulation before abolition in 1853–1855, and the 1829 proclamation allowed only Nadar Christian women a jacket.[^res] The 1813 and 1835 agitations, the risings of 1816, 1817 and 1824 and the schools for slaves' children belong to this history. The toleration of Vaikundar, the Free Birth and Emancipation proclamations, the Cochin and Travancore agitations of 1842, 1846 and 1855, and the risings of 1838 and 1853 also belong to this history; in our history Vaikundar was arrested in 1838, and Travancore abolished slavery only in 1853–1855, without compensation.[^res38] The society model is known to draw organised lower-caste agitations too rarely; this is recorded as a weakness, not corrected.[^tl22]
+The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channar disturbances, a dress proclamation of 1829 and Ayya Vaikundar follow our history. In our history the slave-trade ban applied in Travancore only, the poll-tax relief only to Devaswom ryots, the state schools were closed to the lower castes, there was no slave regulation before abolition in 1853–1855, and the 1829 proclamation allowed only Nadar Christian women a jacket.[^res] The 1813 and 1835 agitations, the risings of 1816, 1817 and 1824 and the schools for slaves' children belong to this history. The toleration of Vaikundar, the Free Birth and Emancipation proclamations, the Cochin and Travancore agitations of 1842, 1846 and 1855, and the risings of 1838 and 1853 also belong to this history; in our history Vaikundar was arrested in 1838, and Travancore abolished slavery only in 1853–1855, without compensation.[^res38] The abolition of the caste taxes in 1880, the temple roads proclamation of 1882 and the trustees' rising belong to this history; in our history the roads round the Vaikom temple were still closed in 1924.[^d78] The society model is known to draw organised lower-caste agitations too rarely; this is recorded as a weakness, not corrected.[^tl22]
 
 ## References
 {{references}}
@@ -196,3 +215,8 @@ The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channa
 [^soc38]: Simulation run `soc-1838-1847-s1838`.
 [^soc48]: Simulation run `soc-1848-1857-s1848`.
 [^pol38]: Simulation run `pol-1838-1847-grow-free-womb-tolerate-s1840`.
+[^d78]: Approved timeline, 1878 (decisions D1 and D2, assumptions A-AC1 and A-AC2).
+[^d81]: Approved timeline, 1880 and 1881 (simulation run `soc-1878-1887-s1878`).
+[^d82]: Approved timeline, 1882.
+[^dpol]: Simulation run `pol-1878-1887-roads-1882-elected-1884-s1880`.
+[^d87]: Approved timeline, 1887 (simulation run `soc-1878-1887-s1878`).
