@@ -1,0 +1,24 @@
+{
+ "attacker": {
+  "regular": 4002.076445021413,
+  "irregular": 11061.56650782737,
+  "european_led": false,
+  "mods": 1.0
+ },
+ "stages_in": [
+  {
+   "name": "Chettuva fort",
+   "regular": 667.7300208183883,
+   "irregular": 1028.9564148200293,
+   "fortified": true,
+   "european_led": false
+  },
+  {
+   "name": "Cranganore lands",
+   "regular": 1227.602125835445,
+   "irregular": 2106.637620399511,
+   "fortified": false,
+   "european_led": false
+  }
+ ]
+}

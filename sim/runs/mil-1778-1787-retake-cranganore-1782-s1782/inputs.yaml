@@ -1,0 +1,40 @@
+run_id: mil-1778-1787-retake-cranganore-1782-s1782
+engine: mil
+period: 1778-1787
+seed: 1782
+date_run: '2026-10-17'
+inputs:
+  force:
+    regular:
+    - 3000
+    - 5000
+    irregular:
+    - 6000
+    - 12000
+  chettuva:
+    regular:
+    - 300
+    - 1000
+    irregular:
+    - 1000
+    - 3000
+  cranganore_lands:
+    regular:
+    - 500
+    - 1500
+    irregular:
+    - 2000
+    - 5000
+  mysore_eur_p: 0.2
+  trav_eur_led: false
+  loser_cap: 0.5
+  mc_seed: 17778
+  params:
+    q: 0.21
+    Qe: 4.77
+    alpha: 1.0
+    F: 2.27
+    beta: 1.65
+  attrition: 0.03
+  applies_if_policy: ally-retake
+shocks: []
