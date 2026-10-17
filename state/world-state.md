@@ -25,11 +25,11 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 
 ## State at 1 January 1818 (approved 2026-10-17, autonomous run)
 - **Head of state:** Swathi Thirunal (b. 16 Apr 1813), under the regency of **Rani Gowri Parvathi Bayi** (from 1815). **Dewan: Reddi Rao** (from Sept 1817). **Resident: Col. John Munro** (Dewan himself 1811–14).
-- **Velu Thampi's revolt (1809):** crushed in three months; he died at Mannadi; the Paliath Achan was deported; the Nair battalions were disbanded. Malabar and Pazhassi stayed out. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Indemnity Rs 15.1 lakh; arrears cleared by 1815.
+- **Velu Thampi's revolt (1809):** crushed in three months; he died at Mannadi; the Paliath Achan was deported; the Nair battalions were disbanded. Malabar and Pazhassi stayed out. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Indemnity Rs 15.1 lakh; arrears cleared by 1811.
 - **Reforms in force:** new courts in all four divisions (1811); state temple administration (1811); slave-trade ban in all divisions (1812); vaccination (1813, Malabar and Canara from 1815); ornaments and caste-tax reforms for all avarna ryots (1817); the **funded, open Royal Rescript (1817)**, with state village schools open to Ezhava, Tiyya and Nadar children in separate classes, at Rs 0.012 a head.
 - **Opposition:** the 1816 temple trustees' rising and the 1817 conservative rising against the open schools were both suppressed. Grievance remains high among savarna conservatives and temple trustees.
 - **Population (1 Jan 1818):** Travancore 1.430 M, Cochin 0.350 M, Malabar 1.414 M, Canara 0.372 M (**3.57 M**). PHI 0.05 in Travancore and Cochin, 0.02 in Malabar and Canara.
-- **Revenue 1817:** Rs 63.9 lakh; subsidy Rs 13.0 lakh (23%); no arrears.
+- **Revenue 1817:** Rs 63.9 lakh; subsidy Rs 10.7 lakh (fixed in 1805); no arrears; surplus Rs 6.2 lakh.
 - **Society** (`sim/runs/soc-1808-1817-s1808/state_jan1818.json`): male literacy about 10% (Malabar 9%), female 0.1%. Caste disabilities index 0.95, with partial relief from 1818. Missions: LMS in the south, CMS at Kottayam (1816–17). One Nadar agitation (1813).
 - **Pressure points:** savarna resistance to the open schools; the temple trustees; the CMS and the Syrian church; Nadar dress rights; Mappila tenancy; cholera (from 1818).
 
@@ -39,7 +39,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **War record:** **the Lines held against Tipu in both December 1789 and April 1790** (a 25% draw; in our history they were breached). Travancore fought the Third and Fourth Mysore Wars as a Company ally.
 - **Malabar settlement:** the rajas are hereditary karyakkar collecting under a Kerala survey and keeping a fifth. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Cultivating tenants, Mappilas included, are confirmed in occupancy. Grievance runs among the nobles, jenmis and Cochin chiefs.
 - **Modernisation:** Kesavadas's programme survives his fall (d. 1799): Alappuzha port, Chalai bazaar, canals, the Udayagiri arsenal, a salaried revenue service and the Huzur school for writers (1795). Risings: the 1799 march on the capital (Nampoothiri dismissed) and the 1804 Nair brigade mutiny (crushed: 2,423 rebel casualties).
-- **Treaty:** 1805 subsidiary treaty; the Resident reports to Calcutta. The subsidy is Rs 11.9 lakh (23% of revenue), **paid in full, no arrears** (real Travancore owed Rs 6.6 lakh). The surplus is thin: Rs 1.3 lakh in 1807.
+- **Treaty:** 1805 subsidiary treaty; the Resident reports to Calcutta. The subsidy is Rs 10.7 lakh (23% of 1804 revenue, fixed by the treaty), **paid in full, no arrears** (real Travancore owed Rs 6.6 lakh). The surplus is thin: Rs 2.6 lakh in 1807.
 - **Population (1 Jan 1808):** Travancore 1.350 M, Cochin 0.330 M, Malabar 1.325 M, Canara 0.349 M (**3.35 M**). Groups are in `sim/runs/demog-1798-1807-s1798/jan1808_groups.json`.
 - **Revenue 1807:** Rs 52.5 lakh (Travancore 23.7, Cochin 5.7, Malabar 18.8, Canara 4.3).
 - **Society** (`sim/runs/soc-1798-1807-s1798/state_jan1808.json`): male literacy about 11% (Malabar 9%), female 0.1%; all caste disabilities in force; LMS mission in south Travancore from 1806. No state vernacular schools yet.

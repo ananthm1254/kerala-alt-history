@@ -1,0 +1,9 @@
+run_id: pol-1818-1827-grow-s1822
+engine: pol
+period: 1818-1827
+seed: 1822
+date_run: '2026-10-17'
+inputs:
+  budget: grow
+  slave_reg: 1824
+shocks: []

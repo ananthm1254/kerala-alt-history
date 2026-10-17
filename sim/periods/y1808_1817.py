@@ -32,6 +32,7 @@ import yaml as _y
 _prev = _y.safe_load(open("runs/econ-1798-1807-s1798/inputs.yaml"))["inputs"]
 ORD_SHARE = float(_prev["ordinary_costs_share"])   # drawn in econ-1798-1807-s1798 (A-U10)
 SUB_SHARE = float(_prev["sub_share"])              # drawn in econ-1798-1807-s1798 (A-U9)
+SUB_FIXED = float(pd.read_csv("runs/econ-1798-1807-s1798/fiscal.csv").set_index("year").loc[1805, "subsidy_due_rs"])
 CPI_WINDOW = 5
 LOSER_CAP = 0.5
 u = pk.u
@@ -327,7 +328,7 @@ def main(canon: bool):
             elif rv_draw["guerrilla"]:
                 rev["malabar"] *= 1 - rev_loss * WAYANAD_SHARE
         total = sum(rev.values())
-        sub = max(SUB_SHARE * prev_total, SUB_FLOOR)
+        sub = SUB_FIXED                    # A-U9b: the 1805 treaty sum (review-cycle fix: was re-indexed to revenue yearly)
         war = 0.0
         if rv_draw["revolt"] and y in (1808, 1809):   # the rising began in late December: 1/8 of the cost in 1808
             share_y = 0.125 if y == 1808 else 0.875

@@ -262,7 +262,9 @@ def main(canon: bool):
             prog = 0.0
         else:
             prog = 160000                     # contract rupees (review fix: not CPI-scaled)
-        sub = PRIOR_SUBSIDY if y < 1805 else max(share * (prev_total or total), PRIOR_SUBSIDY + real_extra)
+        if y == 1805:           # A-U9b: fixed by the treaty at 1805 (sized on 1804 revenue), not re-indexed yearly
+            sub_1805 = max(share * (prev_total or total), PRIOR_SUBSIDY + real_extra)
+        sub = PRIOR_SUBSIDY if y < 1805 else sub_1805
         war = px * (4 * (f4["regular"] * 3.0 + f4["irregular"] * 1.5) if y == 1799 else 0.0)
         war += px * 12 * pzf["regular"] * 3.0 if y in pz_years else 0.0
         ordinary = ord_share * total

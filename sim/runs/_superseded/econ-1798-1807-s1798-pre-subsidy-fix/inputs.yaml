@@ -1,0 +1,15 @@
+run_id: econ-1798-1807-s1798
+engine: econ
+period: 1798-1807
+seed: 1798
+date_run: '2026-10-17'
+inputs:
+  line: centralise
+  sub_share: 0.23438955619688007
+  real_extra_1805: 401655
+  ordinary_costs_share: 0.7175675670437947
+  canara_cap:
+  - 0.45
+  - 10
+  cpi_window: 5
+shocks: []

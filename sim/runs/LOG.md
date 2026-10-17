@@ -47,3 +47,9 @@
 | demog-1808-1817-s1808 | 2026-10-17 | demog | 1808-1817 | 1808 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805 | Jan 1818: travancore 1.430M, cochin 0.350M, malabar 1.414M, canara 0.372M |
 | econ-1808-1817-s1808 | 2026-10-17 | econ | 1808-1817 | 1808 | — | revenue 1808 Rs 59.7 lakh -> 1817 Rs 63.9 lakh; indemnity Rs 15.1 lakh; schools 1817 Rs 0.21 lakh; arrears end-1817 Rs 0.0 lakh |
 | soc-1808-1817-s1808 | 2026-10-17 | soc | 1808-1817 | 1808 | — | 1817 literacy (M/F): canara 10.7%/0.1%, cochin 10.5%/0.1%, malabar 8.6%/0.1%, travancore 11.1%/0.1%; disabilities {'canara': 0.95, 'cochin': 0.95, 'malabar': 0.95, 'travancore': 0.95}; caste agitations: 1 (1813 travancore avarna) |
+| clim-1818-1827-s1818 | 2026-10-17 | clim | 1818-1827 | 1818 | — | 1818: +4%; 1819: -9%; 1820: -4%; 1821: -11%; 1822: -9%; 1823: -9%; 1824: -10%; 1825: +7%; 1826: -3%; 1827: -7% |
+| epi-1818-1827-s1818 | 2026-10-17 | epi | 1818-1827 | 1818 | — | Cholera excess mortality 1818 1.05%, 1819 0.52% |
+| demog-1818-1827-s1818 | 2026-10-17 | demog | 1818-1827 | 1818 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805; cholera-1818; cholera-1819 | Jan 1828: travancore 1.516M, cochin 0.372M, malabar 1.490M, canara 0.392M |
+| econ-1818-1827-s1818 | 2026-10-17 | econ | 1818-1827 | 1818 | — | revenue 1818 Rs 62.7 lakh -> 1827 Rs 89.0 lakh; schools 1827 Rs 0.98 lakh; arrears end-1827 Rs 0.0 lakh |
+| pol-1818-1827-grow-s1822 | 2026-10-17 | pol | 1818-1827 | 1822 | — | events: 1824 jenmis rising (h=0.255) suppressed |
+| soc-1818-1827-s1818 | 2026-10-17 | soc | 1818-1827 | 1818 | — | 1827 literacy (M/F): canara 11.2%/0.2%, cochin 11.3%/0.2%, malabar 9.1%/0.2%, travancore 12.0%/0.3%; Ezhava-Tiyya men (Trav) 1.6%; disabilities {'canara': 0.7, 'cochin': 0.7, 'malabar': 0.7, 'travancore': 0.7}; identity {'canara': 0.011, 'cochin': 0.011, 'malabar': 0.011, 'travancore': 0.011}; caste agitations: 0 |

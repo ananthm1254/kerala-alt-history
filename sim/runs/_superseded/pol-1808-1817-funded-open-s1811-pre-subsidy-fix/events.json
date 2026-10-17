@@ -1,0 +1,34 @@
+[
+ {
+  "year": 1815,
+  "group": "jenmis",
+  "hazard": 0.020630841312729613,
+  "kind": "disturbance"
+ },
+ {
+  "year": 1815,
+  "group": "mappila_tenants",
+  "hazard": 0.006395094376367869,
+  "kind": "disturbance"
+ },
+ {
+  "year": 1816,
+  "group": "temple_trustees",
+  "hazard": 0.13632638678793674,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.0159992973431089,
+  "rebel_cas": 340,
+  "company_cas": 150
+ },
+ {
+  "year": 1817,
+  "group": "savarna_conservatives",
+  "hazard": 0.4684042471941596,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.02128896436544005,
+  "rebel_cas": 1142,
+  "company_cas": 113
+ }
+]
