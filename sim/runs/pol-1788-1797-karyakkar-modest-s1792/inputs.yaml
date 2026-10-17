@@ -23,18 +23,18 @@ inputs:
     direct: 0.9
   legit: 0.7 (Dharma Raja)
   society_params:
-    T: 18.43439375370521
+    T: 25.00000000000001
     trad_m:
-      savarna: 0.3033750271123468
-      avarna: 0.0010117110614796694
+      savarna: 0.3221659282726693
+      avarna: 0.005390479441433942
       bonded: 0.0
-      christian: 0.10027145049478639
-      muslim: 0.022823594969142533
+      christian: 0.15283506735551936
+      muslim: 0.06582444440540922
     trad_f:
-      savarna: 1.2072258281177559e-29
+      savarna: 0.005000000000077744
       avarna: 0.0
       bonded: 0.0
-      christian: 7.019864072342606e-29
+      christian: 2.591486008917142e-14
       muslim: 0.0
     w:
       savarna: 1.0
@@ -58,6 +58,7 @@ inputs:
     a_conv: 2.0
     a_econ: 1.0
     c0: 0.35
+    tau: 0.12
     gamma: 1.5
     r_identity: 0.08
 shocks: []

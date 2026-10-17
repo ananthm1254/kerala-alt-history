@@ -2,16 +2,16 @@ meta:
   fitted: '2026-10-17'
   by: backtests/bt_society.py
   quality: weak (8 targets, [B]/[C])
-  rms_rel_error: 0.1584793499266012
+  rms_rel_error: 0.18143871643816703
 values:
-  T: 18.43439375370521
-  trad_m_savarna: 0.3033750271123468
-  trad_m_avarna: 0.0010117110614796694
+  T: 25.00000000000001
+  trad_m_savarna: 0.3221659282726693
+  trad_m_avarna: 0.005390479441433942
   trad_m_bonded: 0.0
-  trad_m_christian: 0.10027145049478639
-  trad_m_muslim: 0.022823594969142533
-  trad_f_savarna: 1.2072258281177559e-29
+  trad_m_christian: 0.15283506735551936
+  trad_m_muslim: 0.06582444440540922
+  trad_f_savarna: 0.005000000000077744
   trad_f_avarna: 0.0
   trad_f_bonded: 0.0
-  trad_f_christian: 7.019864072342606e-29
+  trad_f_christian: 2.591486008917142e-14
   trad_f_muslim: 0.0

@@ -44,8 +44,8 @@ TARGETS = [  # (year, key, value, weight)
     (1875, ("avarna", "m"), 0.03, 0.7), (1891, ("avarna", "m"), 0.121, 0.7), (1901, ("savarna", "m"), 0.45, 0.4),
 ]
 FIT = ["T", "sav_m", "ava_m", "chr_m", "mus_m", "sav_f", "chr_f"]
-X0 = [35, 0.35, 0.03, 0.15, 0.05, 0.02, 0.005]
-LB = [15, 0.1, 0.0, 0.02, 0.0, 0.0, 0.0]
+X0 = [30, 0.35, 0.03, 0.15, 0.05, 0.02, 0.005]
+LB = [25, 0.1, 0.0, 0.02, 0.0, 0.005, 0.0]   # T >= 25 (all-ages literacy turns over faster than adults, but not 18); savarna women >= 0.5% (review fix)
 UB = [60, 0.7, 0.10, 0.4, 0.2, 0.08, 0.05]
 
 

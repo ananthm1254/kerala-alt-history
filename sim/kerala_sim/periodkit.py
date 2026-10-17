@@ -65,7 +65,7 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
     Returns yearly rows and caste-agitation events."""
     rows, events = [], []
     cpi = economy.cpi_rel_smooth(y, 5)
-    for d, g in groups.items():
+    for d, g in sorted(groups.items()):
         pol = policy.get(d, {})
         for item in pol.get("abolish", []):
             if item in st["in_force"][d]:

@@ -20,14 +20,14 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | `engines/demography.py` v1 | Population by division × community (Hindu/Christian/Muslim), births, deaths, conversion, migration shocks; public-health index (PHI) sets mortality-transition timing | Travancore censuses 1816–1941, Cochin 1875–1941, Malabar & South Canara 1871–1941, Imperial Gazetteer 1901 taluks & religion, Maddison India pop (1921 divide) | Fit RMSE 3.1% (≤1921). Holdout 1931/41: Travancore −2.8/+3.3%, Cochin +3.2/+10.7%, Malabar +3.9/+11.4%, S. Canara 1941 +23.6% → **FAIL at ±5%** for 20–40-yr horizons in British districts. Religion shares within ~1 pt; Malabar Muslim 1951 out-of-sample 32.6% vs 33.5% | 2026-10-07 |
 | `engines/climate.py` v1.2 (epochs carried across periods, 2026-10-17) | SW monsoon anomaly Kerala & Canara; flood/drought flags; real 1901–2015, epoch block-bootstrap otherwise, famine years from drought pool | IMD subdivision rainfall 1901–2015, all-India area-weighted rainfall, famine timeline | Leave-one-epoch-out: 3/4 epochs inside 95% envelope; 1924 flood flagged → **PASS**. Finding: single-year bootstrap rejected (KS p=0.03, 0.007) — multidecadal epochs and post-1959 drying | 2026-10-07 |
 | `engines/economy.py` v1 | Fiscal revenue (rho × capacity × pop × CPI); rice output/price and food-crisis mortality (assumption-based); pepper prices | Nagam Aiya, *Travancore State Manual* (1906) revenue 1807–1903; Allen–Studer S. India CPI & rice; VOC Amsterdam pepper 1650–1790 | Fiscal: real revenue/head stable at Rs 2.1 (1810 prices) 1807–1903; holdout 1903 −10.8% → **PASS (±15%)**. 1931 +50% → model invalid after ~1910 (needs v2). Agriculture/food: **untested** (no pre-1950 Kerala yield data yet) | 2026-10-07 |
-| `engines/military.py` v1.2 | Battle/siege outcome probability, casualties; modifiers for monsoon, supply, surprise | 17 real engagements 1746–1803 (Wikipedia infoboxes) | LOO Brier 0.229 vs 0.246 (headcount) / 0.25 (coin) → **PASS, weak**. Key fitted fact: European-officered regulars ≈ 4.8× other drilled regulars. Misses Nedumkotta 1789 (predicted Tipu 74%) | 2026-10-07 |
+| `engines/military.py` v1.3 (regular_european, 2026-10-17) | Battle/siege outcome probability, casualties; modifiers for monsoon, supply, surprise | 17 real engagements 1746–1803 (Wikipedia infoboxes) | LOO Brier 0.229 vs 0.246 (headcount) / 0.25 (coin) → **PASS, weak**. Key fitted fact: European-officered regulars ≈ 4.8× other drilled regulars. Misses Nedumkotta 1789 (predicted Tipu 74%) | 2026-10-07 |
+| `engines/society.py` v1 (2026-10-17) | Literacy by division × stratum (savarna/avarna/bonded/Christian/Muslim) × sex; reform grievance and revolt hazard; caste disabilities, aspiration and agitation hazard; caste salience; Malayalam civic identity | Census literacy (Travancore 1875–1921, Ezhava 1875/91, Namboothiri 1901); caste shares 1875/81; revolt frequency in Travancore 1758–1809 and reforming states (Egypt, Ottoman, Meiji, Madagascar) | Literacy: **weak fit** (8 targets, T at its 25-yr bound); 1901 M 22.4/21.0, F 3.2/3.1; 1921 M 33.4/38.0, F 11.7/17.3 (low); Ezhava 1891 6.1/12.1 (low). Reform and caste blocks: **loose calibration only** (no event series) | 2026-10-17 |
 | `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
 
 ## Planned (build when the story reaches them)
 | Engine | Needed by | Notes |
 |---|---|---|
 | Agrarian unrest (butterfly P-3) | ~1800 (Malabar settlement) | rent burden × price × harvest → outbreak hazard; calibrate on real Mappila outbreaks 1836–1921 under British tenure, then run under Kerala tenure |
-| Literacy and schooling | ~1817 rescript | diffusion by community & division driven by education spending; data: census literacy 1875–1951 |
 | Elections (restricted franchise) | **1904–05** (user canon: elections from early 1900s) | constituency model with property/education franchise widening over time; communal electorates after 1932 |
 | PHI from spending | ~1800 | map health/education spend per head to PHI; calibrate on real Travancore vs Madras spending |
 | Migration | ~1830 (plantations), 1900+ (Ceylon/Malaya/Bombay) | fixes the British-district holdout failure |
@@ -74,6 +74,19 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-R6 | Escapees 500–3,000 by sea: 50% Malabar (Tellicherry), 30% Cochin, 20% Travancore | y1778_1787 |
 | A-R7 | Northern mobilisation 1780–84: 1,000–2,000 drilled and 2,000–4,000 irregular above the garrison | y1778_1787 |
 | A-F6 | From 1778, revenue and costs follow a 5-year trailing mean CPI (`cpi_window=5`) | economy, y1778_1787 |
+| A-S1 | Hindu strata shares by division (Travancore 31.5/52/16.5 savarna/avarna/bonded; Cochin 30/52/18; Malabar 27/58/15; Canara 35/45/20) from the 1875/81 censuses (Canara rough) | society, periodkit |
+| A-S2–S3 | Literacy turnover T and traditional schooling rates, fitted (params/society.yaml); T bounded at ≥25 yr; savarna women's traditional literacy ≥0.5% | society |
+| A-S4–S5 | Take-up of state (w) and mission (m) school places by stratum | society |
+| A-S7–S8 | A vernacular school place costs Rs 4 a year (1810 prices); school-age share 14% | society |
+| A-S9 | Grievance decay 0.30, h0 0.005, k 1.2, acute term 0.4 × this year's new blow (revised 2026-10-17 after first runs: a slow-build-only model could not give the real 1799 march or 1804 mutiny; see decisions.md) | society |
+| A-S11 | Legitimacy multiplier: revered long reign 0.7; young king under factions 1.3; regency backed by the Resident 1.0 | period scripts |
+| A-S12–S14b | Caste aspiration weights (literacy 1.5, converts 2.0, econ 1.0), c0 0.35, gamma 1.5, tension threshold 0.12 | society |
+| A-S15 | Identity growth r 0.08 × print reach | society |
+| A-S16 | Disability weights (slavery .20, slave trade .05, dress .10, roads .12, temples .13, schools .12, offices .10, caste taxes .08, forced labour .10) | society |
+| A-S17 | The real schooling path used for calibration (state/mission places, girls' access, caste openness by year) | bt_society |
+| A-S18 | Lower-caste economic mobility index (avarna 0.1 from 1788, 0.12 from 1808) | period scripts |
+| A-T1–T13 | 1788–97: Tipu's assaults, Company battalions out of the fight, devastation, refugees/conversions, field force, subsidy, Malabar settlement and programme options, Pazhassi, Huzur school, Periyar, Sakthan Thampuran (details in timeline/1788.md–1797.md and the script) | y1788_1797 |
+| A-U1–U11 | 1798–1807: political lines, grievance schedule, young-king legitimacy, event forces, Pazhassi war model, Fourth Mysore War contingent, Canara capacity, captives' return, subsidy 20–30% of revenue, ordinary costs 70–78%, LMS presence | y1798_1807 |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
