@@ -14,7 +14,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Periyar lease (99 years from 1886) expires | 1886 | Negotiation with Madras/Tamil Nadu before 1985 | open |
 | Fort Cochin, Anjengo, Tangasseri: British enclaves until 1947 | 1795 | Settle in 1947 Independence Act (E11) | open |
 | Mahé (French) | 1817 | Transfer after 1947 (E10) | open |
-| Gudalur/Nilgiri-Wynad cession | 1877 | Treaty with the Crown (premise) | open |
+| Gudalur/Nilgiri-Wynad cession | 1877 | **Ceded 1877** (about 17,000 people). Treaty's other terms not yet set in canon | resolved 1877 |
 | Canara: Tulu/Konkani identity and language status | 1799 | Language policy after 1947 | open |
 | Mappila tenancy grievances | 1792 | Ernad court (1850), Mappila schools (1852), Sayyid Fazl kept; Malabar and Canara Tenancy Regulation 1867. Outbreaks: 1, 4, 0 by decade. Next: the 1870s–80s outbreaks of our history | open |
 | Malayalis abroad (Ceylon, Malaya, Burma) | 1941 | Citizenship law after 1947 | open |
@@ -34,7 +34,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Mappila grievance in south Malabar (E12) | 1790 | Tenants confirmed in occupancy (1792); jenmis restored to title. Next: unrest engine | open |
 | Malayalam print and identity (user direction) | 1772 | Government Press and Malayalam gazette 1834; identity among the literate 0.049 by 1837. Next: newspapers, a Malayalam grammar and dictionary (Bailey 1846, Gundert) | open |
 | Education and university (user direction) | 1817 | University of Kerala chartered 1857 (examining); four colleges; first matriculation 1857. Next: first graduates (1861), vernacular grant-in-aid, textbooks | open |
-| Caste reform (user direction) | 1812 | Slave trade banned 1812; ornaments and caste taxes eased 1817; schools opened; jacket for all 1829; free birth 1843; emancipation 1850; dress freed 1859; public roads 1865. Disabilities 0.44 by 1867. Next: office, oozhiyam, temple roads and entry | open |
+| Caste reform (user direction) | 1812 | Slave trade banned 1812; ornaments and caste taxes eased 1817; schools opened; jacket for all 1829; free birth 1843; emancipation 1850; dress freed 1859; public roads 1865. Disabilities 0.44 by 1867; oozhiyam ended 1870, office opened 1871: 0.23 by 1877. Next: temple roads and entry, the last caste taxes | open |
 | Treasury reserve | 1818 | Capped at one year's revenue from 1830; the excess goes to public works (Rs 78 lakh 1830–37). The Resident may press for a loan | open |
 | Ayya Vaikundar and Ayyavazhi | 1833 | Tolerated, never arrested (1838); died a free teacher 1851. Next: the Ayyavazhi after him | open |
 | Agrestic slavery | 1812 | **Resolved 1850**: Emancipation Proclamation (bonds, house-plots); landholders' rising crushed 1853. Next: freedmen's land and labour | resolved 1850 |
@@ -44,3 +44,5 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Kerala and the Crown after 1857 | 1857 | Contingent garrisoned Madras posts. Next: Queen's Proclamation, sanad, subsidy and Residency terms | open |
 | Kerala State Railway | 1863 | Pattambi–Ernakulam built 1863–67, opens 1868. Next: extensions south to Alappuzha and Kollam | open |
 | Land tenure | 1865 | Pattom (1865) everywhere; Jenmi–Kudiyan and the Malabar tenancy regulation (1867). Next: jenmi reaction; Logan's era | open |
+| Legislative Council | 1875 | Nominated council (1875). Next: elected municipal councils; toward the elected assembly of 1904 (canon) | open |
+| Kerala Varma's internment | 1875 | Held from 1875 (our history: released 1880) | open |
