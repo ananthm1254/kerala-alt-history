@@ -44,8 +44,22 @@ sim_runs: []
 ---
 ```
 
-- Body sections (use those that fit): lead paragraph (bold the title), infobox table, Background,
-  Course/Provisions, Aftermath/Reception, Legacy, See also, Notes.
+- **Articles follow Wikipedia's format and style exactly** (user instruction, 2026-10-17). In order:
+  1. `# Title`, then an optional hatnote: a short italic line ending in `{: .hatnote }` on its own line.
+  2. An **infobox** floated right:
+     `<div class="infobox" markdown="1">`, `<div class="infobox-title">…</div>`, optional
+     `<div class="infobox-sub">…</div>` group headers, and two-column `| | |` tables. Close it with `</div>`.
+  3. A **lead** of one to three paragraphs that opens with the bolded title and summarises the whole article.
+  4. Sections in Wikipedia order. For wars: Background, Course of the war, Aftermath. For people: Early
+     life, Career, Death, Legacy. For acts and treaties: Background, Provisions or Terms, Aftermath. Then See also, Notes and References.
+  5. **Citations** as footnotes `[^key]`, listed after a `## References` heading that holds the marker
+     `{{references}}`. Every number cites a real source or a sim run id.
+  - Write in an encyclopaedic, neutral, past-tense register: no bullet-point prose in the body, and no (R)/(◆) markers
+    in articles. The status chip under the title and a Notes section say what is alternate.
+  - The site theme (`tools/wiki.css`) imitates Wikipedia's Vector 2022 skin: Contents on the left, serif
+    headings, and a grey infobox. Red links mark pages not yet written.
+  - Template: `wiki/wars/second-anglo-mysore-war.md`. Older pages written before 2026-10-17 are still in the old format and
+    should be converted when next touched.
 - Link with `[[Page Title]]` (Obsidian style). A link to a page that does not exist yet is fine;
   it goes onto the "wanted pages" list. Alternative names go in the page's `aliases:` frontmatter
   or in `wiki/_meta/entities.yaml` → `aliases:`; the build then links them too.

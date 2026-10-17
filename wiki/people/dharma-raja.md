@@ -29,3 +29,5 @@ Succeeded his uncle [[Marthanda Varma]] on 7 July 1758. In his first decade he a
 He withheld Hyder's tribute from 1770, refused the 1776 demand for arrears, and gave asylum to the Raja of Kottayam, the Zamorin's heir Kishen Raja and about 19,000 Malabar refugees (1773–74).
 
 *Stub: expand with `/article`.*
+
+**1778–87:** Dharma Raja kept Travancore formally out of the Second Anglo-Mysore War until 1782, while quietly shipping rice to besieged Tellicherry. He then declared for the Company, armed the exiled Malabar princes, and sent a contingent of about 3,800 men with Fullarton (1783). The [[Treaty of Mangalore]] (1784) named him a friend and ally of the Company. His Dalawa from 1780 was Mullan Chempakaraman Pillai. His Kathakali plays and the treatise *Balaramabharatam* belong to his reign.

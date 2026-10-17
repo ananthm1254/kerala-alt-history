@@ -1,0 +1,72 @@
+/* Encyclopaedia look modelled on Wikipedia's Vector 2022 skin (fonts, colours, infobox, headings).
+   Edit here; build_wiki.py copies this file into the site. */
+:root {
+  --wp-link: #3366cc; --wp-link-visited: #6a60b0; --wp-red: #d73333; --wp-border: #a2a9b1;
+  --wp-box-bg: #f8f9fa; --wp-text: #202122; --wp-head-bg: #ccccff;
+}
+[data-md-color-scheme=slate] {
+  --wp-link: #88a3e8; --wp-link-visited: #a799cd; --wp-red: #fd7865; --wp-border: #54595d;
+  --wp-box-bg: #202122; --wp-text: #eaecf0; --wp-head-bg: #2a2f5a;
+  --md-default-bg-color: #101418;
+}
+body, .md-typeset { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, "Helvetica Neue", Arial, sans-serif; }
+.md-typeset { font-size: 0.875rem; line-height: 1.6; color: var(--wp-text); }
+.md-typeset a { color: var(--wp-link); }
+.md-typeset a:visited { color: var(--wp-link-visited); }
+.md-typeset a:hover { text-decoration: underline; }
+/* headings: serif title and section heads with a rule, as on Wikipedia */
+.md-typeset h1, .md-typeset h2 {
+  font-family: "Linux Libertine", "Georgia", "Times", "Source Serif Pro", serif; font-weight: normal;
+  color: var(--wp-text); border-bottom: 1px solid var(--wp-border); padding-bottom: .15em; margin-bottom: .25em;
+}
+.md-typeset h1 { font-size: 1.8em; margin-top: 0; }
+.md-typeset h2 { font-size: 1.5em; margin-top: 1.2em; }
+.md-typeset h3 { font-size: 1.2em; font-weight: bold; color: var(--wp-text); margin-top: 1em; }
+.md-typeset .tagline { font-size: .875em; color: #54595d; margin: -.2em 0 1em; }
+[data-md-color-scheme=slate] .md-typeset .tagline { color: #a2a9b1; }
+.md-typeset .hatnote { font-style: italic; padding-left: 1.6em; margin-bottom: .6em; }
+/* red links for pages not written yet */
+.wanted { color: var(--wp-red); cursor: help; }
+/* infobox */
+.md-typeset .infobox {
+  float: right; clear: right; width: 20em; margin: 0 0 1em 1.4em; padding: .2em;
+  border: 1px solid var(--wp-border); background: var(--wp-box-bg); font-size: 88%; line-height: 1.5em;
+}
+.md-typeset .infobox .infobox-title { font-size: 125%; font-weight: bold; text-align: center; padding: .2em; }
+.md-typeset .infobox .infobox-sub { background: var(--wp-head-bg); text-align: center; font-weight: bold; padding: .1em; }
+.md-typeset .infobox .md-typeset__scrollwrap, .md-typeset .infobox .md-typeset__table { margin: 0; display: block; }
+.md-typeset .infobox table:not([class]) { display: table; width: 100%; border: 0; box-shadow: none; font-size: 100%; background: transparent; }
+.md-typeset .infobox table:not([class]) thead { display: none; }
+.md-typeset .infobox table:not([class]) td { border: 0; padding: .2em .4em; vertical-align: top; }
+.md-typeset .infobox table:not([class]) td:first-child { font-weight: bold; width: 38%; }
+.md-typeset .infobox table:not([class]) tr:hover { background: transparent; }
+@media (max-width: 720px) { .md-typeset .infobox { float: none; width: auto; margin: 0 0 1em 0; } }
+/* ordinary tables: wikitable */
+.md-typeset table:not([class]) { border: 1px solid var(--wp-border); border-radius: 0; font-size: 100%; background: var(--wp-box-bg); }
+.md-typeset table:not([class]) th { background: #eaecf0; border: 1px solid var(--wp-border); }
+[data-md-color-scheme=slate] .md-typeset table:not([class]) th { background: #27292d; }
+.md-typeset table:not([class]) td { border: 1px solid var(--wp-border); }
+/* footnotes as Wikipedia references */
+.md-typeset .footnote { font-size: 90%; }
+.md-typeset .footnote-ref { font-size: 75%; }
+.md-typeset sup { line-height: 1; }
+/* status chips and header */
+.status{display:inline-block;font-size:.75em;padding:0 .45rem;border-radius:.6rem;font-weight:600;margin-left:.4em}
+.status-real{background:#e3f1ea;color:#1e6b46}.status-altered-real{background:#fff1d6;color:#8a5a00}
+.status-alternate{background:#f6e3ea;color:#8c1d4a}
+[data-md-color-scheme=slate] .status-real{background:#1e3b2e;color:#9fd8b8}
+[data-md-color-scheme=slate] .status-altered-real{background:#3d3018;color:#f1c97a}
+[data-md-color-scheme=slate] .status-alternate{background:#3d1d2a;color:#f0a7c3}
+.md-header { box-shadow: 0 1px 0 var(--wp-border); }
+.md-header__title { font-family: "Linux Libertine", "Georgia", "Times", serif; }
+.md-nav__title { font-weight: bold; }
+/* Wikipedia layout: Contents on the left, site navigation on the right */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--secondary { order: -1; }
+  .md-sidebar--primary { order: 2; }
+}
+.md-nav--secondary .md-nav__title { font-size: .8rem; color: var(--wp-text); }
+.md-typeset .infobox .infobox-sub p { margin: 0; }
+.md-typeset .footnote { color: var(--wp-text); }
+.md-typeset .footnote > hr { display: none; }
+.md-typeset .hatnote { font-size: .95em; }

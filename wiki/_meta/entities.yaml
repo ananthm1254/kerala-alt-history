@@ -50,6 +50,9 @@ people:
   - {title: K. M. Panikkar, born: 1895, died: 1963, status: altered-real, tags: [diplomat, scholar], enwiki: K._M._Panikkar, summary: "Historian and diplomat; whether he serves India or Kerala is simulated."}
   - {title: V. P. Menon, born: 1893, died: 1966, status: altered-real, tags: [civil-servant], enwiki: V._P._Menon, summary: "Civil servant (in our history the architect of princely-state integration); a Kerala subject here, career simulated."}
 
+  - {title: Joseph Kariattil, born: 1742, died: 1786, status: real, tags: [clergy], enwiki: Kariyattil_Yawsep, summary: "Syrian Catholic Archbishop of Cranganore (appointed 1782, consecrated Lisbon 1783); died in Goa in 1786."}
+  - {title: Paremmakkal Thoma, born: 1736, died: 1799, status: real, tags: [clergy, writer], enwiki: Paremmakkal_Thoma_Kathanar, summary: "Syrian Catholic priest, author of Varthamanappusthakam, governor of the Cranganore archdiocese from 1786."}
+  - {title: Mullan Chempakaraman Pillai, status: real, tags: [dewan], summary: "Dalawa of Travancore from 1780 (end date unconfirmed)."}
 places:
   - {title: Travancore, status: altered-real, enwiki: Travancore, summary: "Southern kingdom of the Venad line; core of the Kingdom of Travancore and Kerala and, from 1800, its Travancore division."}
   - {title: Kingdom of Cochin, status: altered-real, enwiki: Kingdom_of_Cochin, summary: "Kingdom of the Perumpadappu house, absorbed by Travancore through the Instrument of Union (1764) in this history; later the Cochin division."}
@@ -88,6 +91,7 @@ places:
   - {title: Kottayam, status: real, enwiki: Kottayam, summary: "Town of the CMS mission and press (1821)."}
 
 acts:
+  - {title: Angamaly Padiyola, date: 1787, status: real, enwiki: Angamaly_Padiyola, summary: "Covenant of 84 Pazhayakur churches (1 February 1787) pledging loyalty to Paremmakkal Thoma."}
   - {title: Instrument of Union (1764), date: 1764, status: alternate, guide: false, summary: "Act by which the Kingdom of Cochin yielded sovereignty to Travancore (premise anchor)."}
   - {title: Kundara Proclamation, date: 1809-01-11, status: real, enwiki: Kundara_Proclamation, summary: "Velu Thampi's call to arms against the East India Company."}
   - {title: Slave Trade Proclamation (1812), date: 1812, status: real, summary: "Rani Gowri Lakshmi Bayi's prohibition of the sale and purchase of slaves (agrestic slaves excepted)."}
@@ -113,6 +117,7 @@ treaties:
   - {title: Treaty of Friendship (Kerala–India), date: 1947, status: alternate, summary: "Treaty between sovereign Kerala and India (premise anchor)."}
 
 wars:
+  - {title: Captivity of the Canara Christians, date: 1784, status: real, enwiki: Captivity_of_Mangalorean_Catholics_at_Seringapatam, summary: "Tipu's deportation of Canara's Christians to Seringapatam (1784–1799)."}
   - {title: Battle of Colachel, date: 1741, status: real, enwiki: Battle_of_Colachel, summary: "Travancore's victory over the Dutch East India Company."}
   - {title: Travancore–Zamorin War, date: 1757, status: alternate, summary: "Travancore's Oct–Dec 1757 campaign that expelled the Zamorin's forces from Cochin (E1); won in three engagements (run mil-1757-northern-expedition-A-s1757)."}
   - {title: Battle of Paravur, date: 1757-10, status: alternate, summary: "Opening field battle of the Travancore–Zamorin War."}
