@@ -5,6 +5,8 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-17 | **Wiki hosting:** the user asked for a private github.io page. Private Pages needs GitHub Enterprise Cloud, so the user chose a private claude.ai artifact instead: https://claude.ai/artifact/Juv3FGBHZx17m3PTaTAi9M (republish after each period with `tools/stage_wiki_artifact.py`) | user | tools/stage_wiki_artifact.py |
+| 2026-10-17 | **Wiki articles follow Wikipedia's exact format and style** (infobox, lead, sections, footnote references); the site theme imitates Wikipedia's Vector 2022 skin | user | canon/style-guide.md, tools/wiki.css |
 | 2026-10-17 | **1778–1787 approved as recommended:** D1 Company ally from 1782 with a contingent under Fullarton (no retake); D2 no European commander; D3 no arrears demand 1782–87; D4 keep the Canara model and recalibrate in 1799; D5 Chempakaraman Pillai from 1780, end date open; D6 exiled princes armed and sent north in 1782, back after 1784; D7 adopt A-F6 (5-year trailing CPI) | user | timeline/1778–1787 |
 | 2026-10-17 | Climate engine v1.2: epochs carried across period scripts (Opus review found 1778–87 re-drew the 1770–99 epoch). The approved 1768–69 draws came from a different epoch than 1758–67; left as is for the user to decide | Claude | sim/kerala_sim/engines/climate.py |
 | 2026-10-17 | Tooling: installed mkdocs, mkdocs-material and roamlinks (pinned in requirements.txt); build_wiki.py falls back to mkdocs on PATH. The site now builds | Claude | tools/build_wiki.py |
