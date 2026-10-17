@@ -12,6 +12,6 @@ inputs:
     girls: 0.1
   sub_share: 0.23438955619688007
   ord_share: 0.7175675670437947
-  indemnity_share: 0.2053280555063183
+  indemnity_share: 0.2522828503972259
   cpi_window: 5
 shocks: []

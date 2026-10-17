@@ -87,6 +87,7 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-S18 | Lower-caste economic mobility index (avarna 0.1 from 1788, 0.12 from 1808) | period scripts |
 | A-T1–T13 | 1788–97: Tipu's assaults, Company battalions out of the fight, devastation, refugees/conversions, field force, subsidy, Malabar settlement and programme options, Pazhassi, Huzur school, Periyar, Sakthan Thampuran (details in timeline/1788.md–1797.md and the script) | y1788_1797 |
 | A-U1–U11 | 1798–1807: political lines, grievance schedule, young-king legitimacy, event forces, Pazhassi war model, Fourth Mysore War contingent, Canara capacity, captives' return, subsidy 20–30% of revenue, ordinary costs 70–78%, LMS presence | y1798_1807 |
+| A-V1–V14 | 1808–17: Velu Thampi revolt probability, joiners, forces and who defends, reform grievances with standing hurt, rescript options, missions, PHI slope from vaccination, Company always prevails, reform costs, fates, war revenue loss, killed share, disturbance rule, Nair battalion saving (details in timeline/1808.md and the script) | y1808_1817 |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 

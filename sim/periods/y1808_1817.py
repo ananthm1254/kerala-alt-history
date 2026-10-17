@@ -44,7 +44,7 @@ P_REVOLT = (0.55, 0.85)
 # A-V2: who joins. Paliath Achan (Cochin): real, 0.8. Malabar nobles: P = 0.15 + 0.15 x their grievance (E8 "may join").
 # Pazhassi (karyakkar of Wayanad, anti-Company): 0.4.
 P_PALIATH = 0.8
-P_PAZHASSI = 0.4
+P_PAZHASSI = 0.2          # review fix: a loyal karyakkar with no war against the Company behind him (was 0.4)
 # A-V3: forces. Real: 20,000-30,000 Nairs with 18 guns at Quilon vs Chalmers; Cochin attack ~3,000 vs Hewitt;
 # St Leger's column via Aramboly. Company regulars are European-officered.
 QUILON = {"rebels": {"regular": (2000, 4000), "irregular": (18000, 26000)},
@@ -60,8 +60,15 @@ INDEMNITY_SHARE = (0.15, 0.30)          # war indemnity as a share of a year's r
 # captured and exiled 0.15, escapes abroad 0.05. Pazhassi if he joined: killed 0.55, captured/exiled 0.25,
 # holds out in the Wayanad forests 0.20 (then the A-U5 guerrilla model continues next period).
 FATE_VT = {"dies": 0.80, "exiled": 0.15, "escapes": 0.05}
-FATE_PZ = {"killed": 0.55, "exiled": 0.25, "holds out": 0.20}
+# Pazhassi, if he joins: the A-U5 guerrilla model each year from 1809: P(killed) 0.12-0.25, P(captured and exiled)
+# 0.08-0.15, P(negotiated surrender) 0.05-0.10 (lower than A-U5's deal: he broke faith)
+PZ_KILL = (0.12, 0.25)
+PZ_CAPTURE = (0.08, 0.15)
+PZ_DEAL = (0.05, 0.10)
+PZ_LOSS = (150, 400)
+KILLED_SHARE = (0.4, 0.5)              # A-V12: share of engine casualties (killed + wounded) who die
 WAR_REVENUE_LOSS = (0.10, 0.20)         # A-V11: revenue lost in 1809 in divisions where fighting took place
+WAYANAD_SHARE = 0.05                    # Wayanad's share of Malabar (people and revenue) for a Pazhassi-only rising
 
 # --- A-V4: reforms 1810-17 (real items, with ◆ extensions recommended for the user's directions)
 REFORMS = {
@@ -73,7 +80,12 @@ REFORMS = {
 HURT = {"devaswom_takeover": {"temple_trustees": 0.8}, "courts": {"nair_chiefs": 0.2, "officials": 0.2},
         "slave_trade_ban": {"jenmis": 0.3}, "rescript_open": {"temple_trustees": 0.3, "savarna_conservatives": 0.6},
         "ornaments": {"savarna_conservatives": 0.2}, "caste_taxes_partial": {"savarna_conservatives": 0.1}}
-LEGIT = {1808: 1.3, 1809: 1.4, 1810: 1.3, **{y: 1.0 for y in range(1811, 1818)}}   # Gowri Lakshmi Bayi, Munro behind her
+LEGIT = {1808: 1.3, 1809: 1.4, 1810: 1.3, **{y: 1.2 for y in range(1811, 1815)}, **{y: 1.25 for y in range(1815, 1818)}}
+# review fix: a foreign Dewan (Munro 1811-14) and a regency for an infant (1815-) raise the multiplier above 1
+STANDING = 0.3          # A-V4b: each reform keeps hurting its opponents at 30% of its first-year weight while in force
+DISTURBANCE_BELOW = 0.03  # A-V13: an event drawn at a hazard below 3% is a local disturbance, not fought out
+RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
+          "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
 
 # --- A-V5: the 1817 rescript as implemented (user decides; recommended 'funded-open')
 RESCRIPTS = {
@@ -90,18 +102,30 @@ MISSIONS = {"travancore": {1808: 0.05, 1813: 0.08, 1817: 0.14}, "cochin": {1816:
 # Malabar and Canara lag (vaccination extended from 1815, 0.008/yr)
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 GARRISON = {"regular": 2000, "irregular": 3000}
+SUB_FLOOR = 240310 + 401655              # the 1795 subsidy plus the real 1805 addition (A-U9 floor)
+NAIR_BN_SAVING = 0.02                    # A-V14: ordinary costs fall 2 points of revenue after the Nair battalions are disbanded
 COST_RS_MONTH = {"regular": 3.0, "irregular": 1.5}
 ECON_INDEX = {"avarna": 0.12, "bonded": 0.0}
 P_MIL = params.military()
 
 
-def battle(rng, cfg, mods=1.0):
-    a = {k: u(rng, v) for k, v in cfg["rebels"].items()}
-    a["mods"] = mods
-    d = {k: u(rng, v) for k, v in cfg["company"].items()}
-    d.setdefault("regular", 0.0); d["irregular"] = 0.0
+def battle(rng, cfg, mods=1.0, rebels_defend=False, fortified=False):
+    """A-V3b (review fix): who defends and whether the defender is fortified. Returns rebel-centred fields:
+    ``rebels_win``, ``p_rebels``, ``rebel_cas``, ``company_cas``."""
+    reb = {k: u(rng, v) for k, v in cfg["rebels"].items()}
+    co = {k: u(rng, v) for k, v in cfg["company"].items()}
+    co.setdefault("regular", 0.0); co["irregular"] = 0.0
+    if rebels_defend:
+        a, d = {**co, "mods": mods}, {**reb, "fortified": fortified}
+    else:
+        a, d = {**reb, "mods": mods}, {**co, "fortified": fortified}
     r = military.resolve(a, d, P_MIL, rng, LOSER_CAP)
-    return {"rebels": sum(v for k, v in a.items() if k != "mods"), "company": d.get("regular_european", 0) + d["regular"], **r}
+    rw = (not r["a_won"]) if rebels_defend else r["a_won"]
+    return {"rebels": sum(reb.values()), "company": co.get("regular_european", 0) + co["regular"],
+            "rebels_defend": rebels_defend, "fortified": fortified, "rebels_win": bool(rw),
+            "p_rebels": (1 - r["p_a"]) if rebels_defend else r["p_a"],
+            "rebel_cas": r["casualties_b"] if rebels_defend else r["casualties_a"],
+            "company_cas": r["casualties_a"] if rebels_defend else r["casualties_b"]}
 
 
 def revolt(rng, G_nobles: float):
@@ -111,22 +135,32 @@ def revolt(rng, G_nobles: float):
     joins = {"paliath": bool(rng.random() < P_PALIATH),
              "malabar_nobles": bool(rng.random() < min(0.6, 0.15 + 0.15 * G_nobles)),
              "pazhassi": bool(rng.random() < P_PAZHASSI)}
-    fights = {"quilon": battle(rng, QUILON)}
+    fights = {"quilon": battle(rng, QUILON)}                                     # rebels attack the cantonment
     if joins["paliath"]:
-        fights["cochin"] = battle(rng, COCHIN, mods=1.3)        # night surprise (real: Bolghatty, Dec 1808)
-    fights["aramboly"] = battle(rng, ARAMBOLY)
-    malabar = joins["malabar_nobles"] or joins["pazhassi"]
-    if malabar:
-        cfg = {k: dict(v) for k, v in MALABAR_FRONT.items()}
-        if not joins["malabar_nobles"]:
-            cfg["rebels"] = {"regular": (200, 600), "irregular": (2000, 5000)}     # Pazhassi's Wayanad men alone
-        fights["malabar"] = battle(rng, cfg)
-    wins = sum(f["a_won"] for f in fights.values())
+        fights["cochin"] = battle(rng, COCHIN, fortified=True)                  # attack on Fort Cochin (19 Jan)
+    fights["aramboly"] = battle(rng, ARAMBOLY, rebels_defend=True, fortified=True)   # Company forces the rebels' lines
+    if joins["malabar_nobles"]:
+        fights["malabar"] = battle(rng, MALABAR_FRONT)
+    guerrilla = None
+    if joins["pazhassi"]:                                                        # A-U5 guerrilla model (review fix)
+        guerrilla = {"years": [], "fate": "holds out"}
+        for y in range(1809, 1818):
+            guerrilla["years"].append(y)
+            r = rng.random(); pk_ = u(rng, PZ_KILL); pd_ = u(rng, PZ_CAPTURE); pdl = u(rng, PZ_DEAL)
+            if r < pk_:
+                guerrilla["fate"] = f"killed {y}"; break
+            if r < pk_ + pd_:
+                guerrilla["fate"] = f"captured and exiled {y}"; break
+            if r < pk_ + pd_ + pdl:
+                guerrilla["fate"] = f"negotiated surrender {y}"; break
+    wins = sum(f["rebels_win"] for f in fights.values())
     # A-V8: the Company always prevails in the end (it can bring the Madras army); rebel wins prolong the war
-    months = 3 + 2 * wins + (3 if malabar else 0)
+    months = 3 + 2 * wins + (3 if joins["malabar_nobles"] else 0)
     return {"revolt": True, "p_revolt": p_rev, "joins": joins, "fights": fights, "rebel_wins": wins, "months": months,
-            "rebel_cas": sum(f["casualties_a"] for f in fights.values()),
-            "company_cas": sum(f["casualties_b"] for f in fights.values())}
+            "guerrilla": guerrilla,
+            "rebel_cas_south": sum(f["rebel_cas"] for k, f in fights.items() if k != "malabar"),
+            "rebel_cas_malabar": fights["malabar"]["rebel_cas"] if "malabar" in fights else 0,
+            "company_cas": sum(f["company_cas"] for f in fights.values())}
 
 
 def mc(G_nobles):
@@ -135,8 +169,9 @@ def mc(G_nobles):
     for _ in range(N_MC):
         r = revolt(rng, G_nobles)
         rows.append({"revolt": r["revolt"], **({"malabar": r["joins"]["malabar_nobles"], "pazhassi": r["joins"]["pazhassi"],
-                     "wins": r["rebel_wins"], "months": r["months"], "rebel_cas": r["rebel_cas"],
-                     "company_cas": r["company_cas"]} if r["revolt"] else {})})
+                     "wins": r["rebel_wins"], "months": r["months"], "rebel_cas": r["rebel_cas_south"] + r["rebel_cas_malabar"],
+                     "company_cas": r["company_cas"], "cochin_falls": r["fights"].get("cochin", {}).get("rebels_win", False),
+                     "aramboly_holds": r["fights"]["aramboly"]["rebels_win"]} if r["revolt"] else {})})
     return pd.DataFrame(rows)
 
 
@@ -152,7 +187,8 @@ def main(canon: bool):
     rv = m[m.revolt == True]
     print(f"1808-09: P(revolt)={m.revolt.mean():.3f}; given revolt: P(Malabar nobles)={rv.malabar.mean():.3f} "
           f"P(Pazhassi)={rv.pazhassi.mean():.3f}; rebel wins mean {rv.wins.mean():.2f}; months median {rv.months.median():.0f}; "
-          f"rebel cas median {rv.rebel_cas.median():.0f}, Company {rv.company_cas.median():.0f}")
+          f"rebel cas median {rv.rebel_cas.median():.0f}, Company {rv.company_cas.median():.0f}; "
+          f"P(Cochin falls)={rv.cochin_falls.mean():.3f} P(Aramboly holds)={rv.aramboly_holds.mean():.3f}")
     if not canon:
         return
     rng_soc = np.random.default_rng(18177)
@@ -167,22 +203,26 @@ def main(canon: bool):
 
     with Run("mil", "1808-1817", 1808, tag="velu-thampi-revolt", inputs={
             "p_revolt": P_REVOLT, "p_paliath": P_PALIATH, "p_pazhassi": P_PAZHASSI, "G_malabar_nobles": G0.get("malabar_nobles"),
-            "quilon": QUILON, "cochin": COCHIN, "aramboly": ARAMBOLY, "malabar": MALABAR_FRONT, "mc_seed": MC_SEED}) as run:
+            "quilon": QUILON, "cochin": COCHIN, "aramboly": ARAMBOLY, "malabar": MALABAR_FRONT, "mc_seed": MC_SEED,
+            "civil_loss": CIVIL_LOSS, "indemnity": INDEMNITY_SHARE, "fate_vt": FATE_VT, "pz": [PZ_KILL, PZ_CAPTURE, PZ_DEAL],
+            "war_revenue_loss": WAR_REVENUE_LOSS, "killed_share": KILLED_SHARE}) as run:
         rv_draw = revolt(run.rng, G0.get("malabar_nobles", 0.0))
         civ = u(run.rng, CIVIL_LOSS) if rv_draw["revolt"] else 0.0
         indem = u(run.rng, INDEMNITY_SHARE) if rv_draw["revolt"] else 0.0
         rev_loss = u(run.rng, WAR_REVENUE_LOSS) if rv_draw["revolt"] else 0.0
         fates = {}
+        killed = u(run.rng, KILLED_SHARE)
         if rv_draw["revolt"]:
             fates["velu_thampi"] = str(run.rng.choice(list(FATE_VT), p=list(FATE_VT.values())))
-            if rv_draw["joins"]["pazhassi"]:
-                fates["pazhassi"] = str(run.rng.choice(list(FATE_PZ), p=list(FATE_PZ.values())))
-        rv_draw["fates"] = fates; rv_draw["revenue_loss_1809"] = rev_loss
+            if rv_draw["guerrilla"]:
+                fates["pazhassi"] = rv_draw["guerrilla"]["fate"]
+                rv_draw["guerrilla"]["losses"] = {y: u(run.rng, PZ_LOSS) for y in rv_draw["guerrilla"]["years"]}
+        rv_draw["fates"] = fates; rv_draw["revenue_loss_1809"] = rev_loss; rv_draw["killed_share"] = killed
         run.save_json("draw", {**rv_draw, "civil_loss": civ, "indemnity_share": indem}); run.save_table("monte_carlo", m)
         if rv_draw["revolt"]:
             run.summary = (f"Revolt (P={rv_draw['p_revolt']:.2f}); joins {rv_draw['joins']}; "
-                           + "; ".join(f"{k}: {'rebels win' if f['a_won'] else 'rebels beaten'} (P={f['p_a']:.2f}, {f['rebels']:,.0f} v {f['company']:,.0f}, "
-                                       f"cas {f['casualties_a']}/{f['casualties_b']})" for k, f in rv_draw["fights"].items())
+                           + "; ".join(f"{k}: {'rebels win' if f['rebels_win'] else 'rebels beaten'} (P(rebels)={f['p_rebels']:.2f}, {f['rebels']:,.0f} v {f['company']:,.0f}, "
+                                       f"cas rebels {f['rebel_cas']}/Company {f['company_cas']})" for k, f in rv_draw["fights"].items())
                            + f"; {rv_draw['months']} months; civil loss {civ:.2%}; indemnity {indem:.0%} of revenue; revenue loss 1809 {rev_loss:.0%}; fates {fates}")
         else:
             run.summary = f"No revolt (P={rv_draw['p_revolt']:.2f})"
@@ -197,11 +237,15 @@ def main(canon: bool):
             G["nair_chiefs"] = G.get("nair_chiefs", 0.0) * 0.3          # leaders dead or exiled; chiefs cowed
         rows, events = [], []
         active = set()
+        def key_of(item):
+            return "rescript_open" if (item == "rescript" and RESCRIPTS[RESCRIPT]["open"]["avarna"] > 0) else item
         for y in YEARS:
             hurt = {}
+            for item in active:                       # standing hurt of reforms already in force
+                for g, h in HURT.get(key_of(item), {}).items():
+                    hurt[g] = hurt.get(g, 0.0) + STANDING * h
             for item in REFORMS.get(y, []):
-                key = "rescript_open" if (item == "rescript" and RESCRIPTS[RESCRIPT]["open"]["avarna"] > 0) else item
-                for g, h in HURT.get(key, {}).items():
+                for g, h in HURT.get(key_of(item), {}).items():
                     hurt[g] = hurt.get(g, 0.0) + h
                 active.add(item)
             hurt["malabar_nobles"] = hurt.get("malabar_nobles", 0.0) + 0.35
@@ -214,32 +258,45 @@ def main(canon: bool):
                     break                     # the revolt itself is these years' event
                 h = society.revolt_hazard(sp, v, LEGIT[y], acute.get(g, 0.0))
                 if run.rng.random() < h:
-                    events.append({"year": y, "group": g, "hazard": h})
+                    ev = {"year": y, "group": g, "hazard": h}
+                    if h < DISTURBANCE_BELOW:
+                        ev["kind"] = "disturbance"
+                    else:
+                        f = battle(run.rng, RISING)
+                        ev.update(kind="rising", rebels_win=f["rebels_win"], p_rebels=f["p_rebels"],
+                                  rebel_cas=f["rebel_cas"], company_cas=f["company_cas"])
+                    events.append(ev)
             rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}})
         pol = pd.DataFrame(rows)
         run.save_table("grievance", pol); run.save_json("events", events)
-        run.summary = "events after the revolt: " + (", ".join(f"{e['year']} {e['group']} (h={e['hazard']:.2f})" for e in events) or "none")
+        run.summary = "events after the revolt: " + (", ".join(f"{e['year']} {e['group']} {e['kind']} (h={e['hazard']:.3f})"
+                                                                + (f" {'rebels win' if e['rebels_win'] else 'suppressed'}" if e['kind'] == 'rising' else "")
+                                                                for e in events) or "none")
         print(run.summary)
 
     # ---------------- demography (PHI path from 1813)
     shocks = shk.load(["real"])
     start = json.load(open(START))
     with Run("demog", "1808-1817", SEED, shocks=[s["id"] for s in shocks],
-             inputs={"start": START, "phi_slope": PHI_SLOPE, "revolt_dead": rv_draw.get("rebel_cas", 0), "civil_loss": civ}) as run:
+             inputs={"start": START, "phi_slope": PHI_SLOPE, "civil_loss": civ, "killed_share": rv_draw.get("killed_share")}) as run:
         dp = params.demography()
         divs = {k: demography.Division(k, dict(v)) for k, v in start.items()}
         rows = []
         phi_path = {d: (lambda y, d=d: phi(d, y)) for d in divs}
         for y in YEARS:
             rows.append(demography.project(divs, range(y, y + 1), dp, shocks + pk.food_shocks(y, anom, can), phi_path=phi_path))
-            if y == 1809 and rv_draw["revolt"]:
-                war_divs = ["travancore", "cochin"] + (["malabar"] if "malabar" in rv_draw["fights"] else [])
-                for k in war_divs:
-                    d = divs[k]; tot = d.total
-                    dead = civ * tot + (rv_draw["rebel_cas"] * (0.7 if k == "travancore" else 0.15) if k != "malabar"
-                                        else rv_draw["fights"]["malabar"]["casualties_a"])
-                    for g in demography.GROUPS:
-                        d.pop[g] -= dead * d.pop[g] / tot
+            dead = {}
+            if y == 1809 and rv_draw["revolt"]:      # rebels' dead: 80% Travancore, 20% Cochin; civilians in the war zones
+                ks = rv_draw["killed_share"]
+                dead["travancore"] = 0.8 * rv_draw["rebel_cas_south"] * ks + civ * divs["travancore"].total
+                dead["cochin"] = 0.2 * rv_draw["rebel_cas_south"] * ks + civ * divs["cochin"].total
+                dead["malabar"] = rv_draw["rebel_cas_malabar"] * ks + (civ * WAYANAD_SHARE * divs["malabar"].total if rv_draw["guerrilla"] else 0.0)
+            if rv_draw.get("guerrilla") and y in rv_draw["guerrilla"].get("losses", {}):
+                dead["malabar"] = dead.get("malabar", 0.0) + rv_draw["guerrilla"]["losses"][y] * rv_draw["killed_share"]
+            for k, n in dead.items():
+                d = divs[k]; tot = d.total
+                for g in demography.GROUPS:
+                    d.pop[g] -= n * d.pop[g] / tot
         df = pd.concat(rows)
         run.save_table("flows", df)
         run.save_json("jan1818", {k: d.total for k, d in divs.items()})
@@ -252,7 +309,8 @@ def main(canon: bool):
     cap = {"cochin": economy.capacity_path(1764, YEARS), "malabar": economy.capacity_path(1792, YEARS, 0.45, 10),
            "canara": economy.capacity_path(1799, YEARS, 0.45, 10)}
     sub_base = pd.read_csv(PRIOR_ECON).subsidy_due_rs.iloc[-1]
-    rows, prev_total, arrears = [], None, 0.0
+    _p = pd.read_csv(PRIOR_ECON)
+    rows, prev_total, arrears = [], float(_p.total_rs.iloc[-1]), float(_p.arrears_rs.iloc[-1])   # review fix: seed 1807
     rs_head = RESCRIPTS[RESCRIPT]["rs_per_head"]
     for y in YEARS:
         ri = min(1.0, economy.rice_output_index(anom[y])); rk = min(1.0, economy.rice_output_index(can[y]))
@@ -262,18 +320,25 @@ def main(canon: bool):
             rev[k] = economy.revenue(pops.loc[y, k], y, params.fiscal(), cap=cap[k][y], cpi_window=CPI_WINDOW) * ri
         rev["canara"] = economy.revenue(pops.loc[y, "canara"], y, params.fiscal(), cap=cap["canara"][y], cpi_window=CPI_WINDOW) * rk
         if y == 1809 and rv_draw["revolt"]:
-            for k in ["travancore", "cochin"] + (["malabar"] if "malabar" in rv_draw["fights"] else []):
+            for k in ("travancore", "cochin"):
                 rev[k] *= 1 - rev_loss
+            if "malabar" in rv_draw["fights"]:
+                rev["malabar"] *= 1 - rev_loss
+            elif rv_draw["guerrilla"]:
+                rev["malabar"] *= 1 - rev_loss * WAYANAD_SHARE
         total = sum(rev.values())
-        sub = SUB_SHARE * (prev_total or total)
+        sub = max(SUB_SHARE * prev_total, SUB_FLOOR)
         war = 0.0
-        if rv_draw["revolt"] and y in (1808, 1809):
-            war = px * rv_draw["months"] / 2 * (GARRISON["regular"] * 3.0 + GARRISON["irregular"] * 1.5) * 4
+        if rv_draw["revolt"] and y in (1808, 1809):   # the rising began in late December: 1/8 of the cost in 1808
+            share_y = 0.125 if y == 1808 else 0.875
+            war = px * rv_draw["months"] * share_y * (GARRISON["regular"] * COST_RS_MONTH["regular"]
+                                                      + GARRISON["irregular"] * COST_RS_MONTH["irregular"]) * 4
         indemnity = indem * total if (rv_draw["revolt"] and y == 1809) else 0.0
-        schools = rs_head * px / economy.cpi_rel(1817) * economy.cpi_rel(1757) * sum(pops.loc[y, k] for k in rev) if y >= 1817 else 0.0
+        schools = (rs_head * economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+                   * sum(pops.loc[y, k] for k in rev) * (0.5 if y == 1817 else 1.0)) if y >= 1817 else 0.0   # June 1817
         reform_cost = (0.01 * total if y >= 1811 else 0.0)            # A-V9: Munro's courts and police, ~1% of revenue
         prog = 160000                 # contract rupees
-        ordinary = ORD_SHARE * total
+        ordinary = (ORD_SHARE - (NAIR_BN_SAVING if (rv_draw["revolt"] and y >= 1810) else 0.0)) * total
         available = total - ordinary - prog - war - indemnity - schools - reform_cost
         paid = min(sub + arrears, max(available, 0.0))
         arrears = sub + arrears - paid
@@ -301,10 +366,11 @@ def main(canon: bool):
         policy = {}
         for d in g:
             mis = np.interp(y, list(MISSIONS.get(d, {1800: 0.0}).keys()), list(MISSIONS.get(d, {1800: 0.0}).values()))
-            pol_d = {"econ": ECON_INDEX, "converts": {"avarna": mis, "bonded": mis * 0.8}, "mission": mis * 0.1,
-                     "state_rs": (3000 * px if d == "travancore" else 0.0)}
+            pol_d = {"econ": ECON_INDEX, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
+                     "state_rs": 0.0}            # the Huzur school is a higher school, not in literacy
             if y >= 1817:
-                pol_d["state_rs"] += rsc["rs_per_head"] * px / economy.cpi_rel(1817) * economy.cpi_rel(1757) * sum(g[d].values())
+                pol_d["state_rs"] += (rsc["rs_per_head"] * economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+                                      * sum(g[d].values()) * (0.5 if y == 1817 else 1.0))
                 pol_d["open"] = rsc["open"]; pol_d["girls"] = rsc["girls"]
             ab = []
             if y == 1812:
@@ -315,8 +381,9 @@ def main(canon: bool):
         srows += r; sev += e
         if y == 1817:   # partial removals (weights halved): ornaments ban and caste taxes for Ezhavas and others
             st.setdefault("partial", {})
-            for d in st["in_force"]:
-                st["partial"][d] = {"dress_codes": 0.5, "caste_taxes": 0.5}
+            for d in st["in_force"]:   # Travancore/Cochin real (extended to all ryots); Malabar/Canara an E16 extension
+                st["partial"][d] = {"dress_codes": 0.5, "caste_taxes": 0.5,
+                                    "school_exclusion": 0.65 if RESCRIPTS[RESCRIPT]["open"]["avarna"] > 0 else 1.0}
     sdf = pd.DataFrame(srows)
     with Run("soc", "1808-1817", SEED, inputs={"prior": PRIOR_SOC, "rescript": rsc, "missions": MISSIONS, "phi_slope": PHI_SLOPE}) as run:
         run.save_table("society", sdf); run.save_json("events", sev)

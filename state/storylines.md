@@ -24,12 +24,14 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Dalawa identity 1756–63 | 1758 | Confirm whether Ayyappan Marthanda Pillai = Martandan Bagavathi Pillai | open |
 | Depth gaps | 1758 | Still thin: caste, land tenure, law, coinage, the Dalawas' administration, health. Pass done for 1758–67 (2026-10-12) | open |
 | Army after De Lannoy (d. 1777) | 1777 | Company battalions 1788; subsidiary force from 1795/1805; Nair brigade mutiny crushed 1804 | open |
-| Pazhassi Raja (E6) | 1774 | Karyakkar of Kottayam (1792) and Wayanad (1803); loyal so far. Next: does he join Velu Thampi (1808–09)? | open |
+| Pazhassi Raja (E6) | 1774 | Karyakkar of Kottayam (1792) and Wayanad (1803); stayed out of the 1809 revolt. Next: old age, succession of the Kottayam house | open |
 | Dutch decline on the coast | 1776 | Chettuva lost to Mysore; cut off from Batavia in the Fourth Anglo-Dutch War (1780–84); Van Angelbeek governor from 1783. Next: Cranganore and Ayacotta sale (1789) | open |
 | Syrian Christian churches | 1765 | Kariattil consecrated 1783 and died in Goa 1786; Angamaly Padiyola 1787; Paremmakkal governs from Angamaly. Next: Padroado conflict, Dionysius I | open |
 | Canara Christians in captivity | 1784 | About 7,600 modelled survivors held at Seringapatam; about 1,500 escaped by sea. Next: return after 1799 (E7); recalibrate Canara's Christian baseline (D4) | open |
 | Climate epoch inconsistency 1768–69 | 2026-10-17 | Approved 1768–69 monsoons came from a different epoch than the rest of their block (bug fixed in climate v1.2). Re-run or leave? User to decide | open |
 | Modernisation programme (user direction) | 1792 | Kesavadas's modest programme survived his fall; grievance among Nair chiefs, Cochin chiefs, Malabar nobles. Next: Munro era (1810s), rescript 1817 | open |
-| Velu Thampi and the Resident (E8) | 1802 | No arrears here, but a larger subsidy and Resident interference. Next: 1808–09 | **next** |
+| Velu Thampi and the Resident (E8) | 1802 | **Resolved 1809**: revolt crushed; Velu Thampi died at Mannadi | resolved 1809 |
 | Mappila grievance in south Malabar (E12) | 1790 | Tenants confirmed in occupancy (1792); jenmis restored to title. Next: unrest engine | open |
 | Malayalam print and identity | 1772 | No Malayalam press in Kerala yet. Next: CMS press 1821 | open |
+| Education (user direction) | 1817 | Rescript funded and open to avarna children; a conservative rising crushed in 1817. Next: budget growth, girls' classes, an English class, a college | open |
+| Caste reform (user direction) | 1812 | Slave trade banned; ornaments and caste taxes eased; schools opened to avarna. Next: Channar dress agitations (1822, 1827–29), protection of agrestic slaves | open |

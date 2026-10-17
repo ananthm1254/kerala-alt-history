@@ -18,8 +18,8 @@ inputs:
     canara:
     - 1815
     - 0.008
-  revolt_dead: 6465
-  civil_loss: 0.005398435506776867
+  civil_loss: 0.005155177589890113
+  killed_share: 0.491071973489221
 shocks:
 - famine-1876-78
 - influenza-1918

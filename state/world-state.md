@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1808** (1757–1807 simulated and approved; see `timeline/1757.md`–`1807.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1808' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1818** (1757–1817 simulated and approved; see `timeline/1757.md`–`1817.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1818' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,16 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1818 (approved 2026-10-17, autonomous run)
+- **Head of state:** Swathi Thirunal (b. 16 Apr 1813), under the regency of **Rani Gowri Parvathi Bayi** (from 1815). **Dewan: Reddi Rao** (from Sept 1817). **Resident: Col. John Munro** (Dewan himself 1811–14).
+- **Velu Thampi's revolt (1809):** crushed in three months; he died at Mannadi; the Paliath Achan was deported; the Nair battalions were disbanded. Malabar and Pazhassi stayed out. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Indemnity Rs 15.1 lakh; arrears cleared by 1815.
+- **Reforms in force:** new courts in all four divisions (1811); state temple administration (1811); slave-trade ban in all divisions (1812); vaccination (1813, Malabar and Canara from 1815); ornaments and caste-tax reforms for all avarna ryots (1817); the **funded, open Royal Rescript (1817)**, with state village schools open to Ezhava, Tiyya and Nadar children in separate classes, at Rs 0.012 a head.
+- **Opposition:** the 1816 temple trustees' rising and the 1817 conservative rising against the open schools were both suppressed. Grievance remains high among savarna conservatives and temple trustees.
+- **Population (1 Jan 1818):** Travancore 1.430 M, Cochin 0.350 M, Malabar 1.414 M, Canara 0.372 M (**3.57 M**). PHI 0.05 in Travancore and Cochin, 0.02 in Malabar and Canara.
+- **Revenue 1817:** Rs 63.9 lakh; subsidy Rs 13.0 lakh (23%); no arrears.
+- **Society** (`sim/runs/soc-1808-1817-s1808/state_jan1818.json`): male literacy about 10% (Malabar 9%), female 0.1%. Caste disabilities index 0.95, with partial relief from 1818. Missions: LMS in the south, CMS at Kottayam (1816–17). One Nadar agitation (1813).
+- **Pressure points:** savarna resistance to the open schools; the temple trustees; the CMS and the Syrian church; Nadar dress rights; Mappila tenancy; cholera (from 1818).
 
 ## State at 1 January 1808 (approved 2026-10-17, autonomous run)
 - **Head of state:** Balarama Varma (r. from Feb 1798, b. 1782), weak and ruled by palace factions. **Dalawa: Velu Thampi** (from 1802): harsh centraliser, enemy of corrupt officials, now also the face of the Company's subsidy. Resident: Colin Macaulay.
