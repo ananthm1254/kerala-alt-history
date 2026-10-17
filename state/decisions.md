@@ -5,6 +5,7 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-17 | Fixes to approved 1878–87 text after the final re-run (found by the wiki writer): Periyar 8,000 acres and Rs 40,000 (1886); 1879 deficit Rs 2.3 lakh; Seminary case wording (Mathews Mar Athanasius d. 1877); Govinda Menon 1880 in the state summary | Claude | timeline/1879.md, 1886.md |
 | 2026-10-17 | Fix to approved text: timeline/1850.md said "five-year bonds"; the approved decision D1 and A-Z1b are ten-year bonds (found by the wiki writer) | Claude | timeline/1850.md |
 | 2026-10-17 | **1878–1887 approved autonomously** (recommended options): caste taxes ended 1880; temple roads opened 1882; railway to Kollam on a 4.5% loan (1880–84); elected municipal councils 1884; medical school, Sanskrit college, women's college; Periyar lease 1886 for 99 years (canon) at the real rent (rent level left open to the user). Draws: a rising of private temple trustees (1882) crushed; no Mappila outbreak | user (autonomous) | timeline/1878.md |
 | 2026-10-17 | Review fixes 1878–87 (method): railway reasoning corrected (revenue option overdraws by Rs 3.4 lakh; loan option taken), railway gain logged as pessimistic; Periyar rent Rs 40,000 as net income; vaccination boost Travancore only, no medical-school boost, PHI capped at 1.0; held famine prices logged through 1882; costs and reforms logged in run inputs; A-Y9b: a deficit beyond the reserve must be financed explicitly | Claude | sim/periods/y1878_1887.py, periodkit |
