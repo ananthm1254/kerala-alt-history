@@ -89,6 +89,7 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-U1–U11 | 1798–1807: political lines, grievance schedule, young-king legitimacy, event forces, Pazhassi war model, Fourth Mysore War contingent, Canara capacity, captives' return, subsidy 20–30% of revenue, ordinary costs 70–78%, LMS presence | y1798_1807 |
 | A-V1–V14 | 1808–17: Velu Thampi revolt probability, joiners, forces and who defends, reform grievances with standing hurt, rescript options, missions, PHI slope from vaccination, Company always prevails, reform costs, fates, war revenue loss, killed share, disturbance rule, Nair battalion saving (details in timeline/1808.md and the script) | y1808_1817 |
 | A-W1–W10 | 1818–27: cholera (weighted to the ports), rescript budget, girls' access, missions, print reach, slaves' protection regulation, Malabar resurvey and roads, extra opposition grievances, Pazhassi mortality, Channar anchors (details in timeline/1818.md and the script) | y1818_1827 |
+| A-X1–X11 | 1828–37: programme options, dress settlement, Canara relief, Amara Sullia, Mappila hazard, missions, print, hospital PHI, slave-children schools, reserve rule, option switches (details in timeline/1828.md and the script). A-W9b: age-specific mortality for Pazhassi | y1828_1837 |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 

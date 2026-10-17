@@ -16,16 +16,31 @@ inputs:
       savarna_conservatives: 0.25
       temple_trustees: 0.1
     rs:
-      college: 30000
+      college: 15000
       press: 15000
       observatory: 20000
       hospital: 15000
       survey: 25000
+    open:
+      avarna:
+      - 0.5
+      - 0.7
+      bonded:
+      - 0.0
+      - 0.1
+    girls:
+    - 0.18
+    - 0.28
+    print:
+      '1827': 0.05
+      '1829': 0.07
+      '1834': 0.09
+      '1837': 0.13
   dress: jacket-for-all
   canara_relief: true
   legit:
     '1828': 1.25
-    '1829': 0.8
+    '1829': 1.25
     '1830': 0.8
     '1831': 0.8
     '1832': 0.8

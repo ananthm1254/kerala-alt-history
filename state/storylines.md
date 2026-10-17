@@ -24,7 +24,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Dalawa identity 1756–63 | 1758 | Confirm whether Ayyappan Marthanda Pillai = Martandan Bagavathi Pillai | open |
 | Depth gaps | 1758 | Still thin: caste, land tenure, law, coinage, the Dalawas' administration, health. Pass done for 1758–67 (2026-10-12) | open |
 | Army after De Lannoy (d. 1777) | 1777 | Company battalions 1788; subsidiary force from 1795/1805; Nair brigade mutiny crushed 1804 | open |
-| Pazhassi Raja (E6) | 1774 | Karyakkar of Kottayam (1792) and Wayanad (1803); stayed out of the 1809 revolt. Next: old age, succession of the Kottayam house | open |
+| Pazhassi Raja (E6) | 1774 | **Resolved 1834**: loyal karyakkar to the end; died aged 81; the Kottayam heir succeeds | resolved 1834 |
 | Dutch decline on the coast | 1776 | Chettuva lost to Mysore; cut off from Batavia in the Fourth Anglo-Dutch War (1780–84); Van Angelbeek governor from 1783. Next: Cranganore and Ayacotta sale (1789) | open |
 | Syrian Christian churches | 1765 | Kariattil consecrated 1783 and died in Goa 1786; Angamaly Padiyola 1787; Paremmakkal governs from Angamaly. Next: Padroado conflict, Dionysius I | open |
 | Canara Christians in captivity | 1784 | About 7,600 modelled survivors held at Seringapatam; about 1,500 escaped by sea. Next: return after 1799 (E7); recalibrate Canara's Christian baseline (D4) | open |
@@ -32,7 +32,9 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Modernisation programme (user direction) | 1792 | Kesavadas's modest programme survived his fall; grievance among Nair chiefs, Cochin chiefs, Malabar nobles. Next: Munro era (1810s), rescript 1817 | open |
 | Velu Thampi and the Resident (E8) | 1802 | **Resolved 1809**: revolt crushed; Velu Thampi died at Mannadi | resolved 1809 |
 | Mappila grievance in south Malabar (E12) | 1790 | Tenants confirmed in occupancy (1792); jenmis restored to title. Next: unrest engine | open |
-| Malayalam print and identity | 1772 | CMS press 1821; Malayalam printing from c.1824; state books printed there. Next: state press | open |
-| Education (user direction) | 1817 | Rescript funded and open to avarna children; a conservative rising crushed in 1817. Next: budget growth, girls' classes, an English class, a college | open |
+| Malayalam print and identity (user direction) | 1772 | Government Press and Malayalam gazette 1834; identity among the literate 0.049 by 1837. Next: newspapers, a Malayalam grammar and dictionary (Bailey 1846, Gundert) | open |
+| Education and university (user direction) | 1817 | Rescript at Rs 0.035 a head (1837); English school 1834; college department 1836. Next: a full college, then a University of Kerala (E22) | open |
 | Caste reform (user direction) | 1812 | Slave trade banned; ornaments and caste taxes eased; schools opened to avarna; slaves' protection regulation (1824). Channar clashes 1822, 1827–. Next: the 1829 dress settlement | open |
-| Treasury reserve | 1818 | About Rs 65 lakh by 1827, kept for the adult king. Next: Swathi Thirunal's programme | open |
+| Treasury reserve | 1818 | Capped at one year's revenue from 1830; the excess goes to public works (Rs 78 lakh 1830–37). The Resident may press for a loan | open |
+| Ayya Vaikundar and Ayyavazhi | 1833 | Anti-caste movement among the Nadars. Next: the 1838 arrest in our history; does jacket-for-all change it? | open |
+| Agrestic slavery | 1812 | Trade banned 1812; protection 1824; state slaves' children schooled 1835. Next: abolition (1853–55 in our history) | open |

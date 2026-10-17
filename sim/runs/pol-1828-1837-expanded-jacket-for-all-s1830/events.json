@@ -1,5 +1,11 @@
 [
  {
+  "year": 1834,
+  "group": "pazhassi",
+  "kind": "death",
+  "effect": "dies in old age; the Kottayam house's heir succeeds as karyakkar"
+ },
+ {
   "year": 1835,
   "group": "jenmis",
   "hazard": 0.021182571734759324,
@@ -11,17 +17,17 @@
   "p_reach": 0.37602166249999996,
   "kind": "rising",
   "rebels_win": false,
-  "p_rebels": 0.09824029688405038,
-  "rebel_cas": 1213,
-  "company_cas": 93,
-  "rebels": 5697.749549304105,
+  "p_rebels": 0.020838764506079313,
+  "rebel_cas": 766,
+  "company_cas": 98,
+  "rebels": 2995.5211552780784,
   "rebel_force": {
-   "regular": 165.74713780890542,
-   "irregular": 5532.002411495199
+   "regular": 8.31186287832255,
+   "irregular": 2987.2092923997557
   },
   "government_force": {
-   "regular_european": 706.2362074186562,
-   "regular": 1719.1677089179561,
+   "regular_european": 886.7433215541128,
+   "regular": 2324.5009043106998,
    "irregular": 0.0
   }
  }
