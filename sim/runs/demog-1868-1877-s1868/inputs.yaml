@@ -1,0 +1,33 @@
+run_id: demog-1868-1877-s1868
+engine: demog
+period: 1868-1877
+seed: 1868
+date_run: '2026-10-17'
+inputs:
+  start: runs/demog-1858-1867-s1858/jan1868_groups.json
+  phi_slope:
+    travancore:
+    - 1813
+    - 0.012
+    cochin:
+    - 1813
+    - 0.012
+    malabar:
+    - 1815
+    - 0.008
+    canara:
+    - 1815
+    - 0.008
+  phi_boost:
+    '1837': 0.02
+    '1865': 0.02
+  famine: relief
+  cession:
+    year: 1877
+    share: 0.008
+shocks:
+- influenza-1918
+- india-mortality-divide-1921
+- subsidy-1805
+- famine-1876-78-canara
+- famine-1876-78-malabar
