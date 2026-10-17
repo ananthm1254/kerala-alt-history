@@ -1,0 +1,58 @@
+{
+ "revolt": true,
+ "p_revolt": 0.7835256365208946,
+ "joins": {
+  "paliath": true,
+  "malabar_nobles": false,
+  "pazhassi": true
+ },
+ "fights": {
+  "quilon": {
+   "rebels": 28386.65127976411,
+   "company": 2763.1908547813186,
+   "p_a": 0.3453773176575086,
+   "a_won": false,
+   "upset": false,
+   "casualties_a": 1382,
+   "casualties_b": 181
+  },
+  "cochin": {
+   "rebels": 3378.9969462493377,
+   "company": 892.3938885962366,
+   "p_a": 0.07978982516692885,
+   "a_won": true,
+   "upset": true,
+   "casualties_a": 429,
+   "casualties_b": 109
+  },
+  "aramboly": {
+   "rebels": 12172.949893197032,
+   "company": 5801.221139237767,
+   "p_a": 0.05402353375543121,
+   "a_won": false,
+   "upset": false,
+   "casualties_a": 2901,
+   "casualties_b": 282
+  },
+  "malabar": {
+   "rebels": 4561.174766933529,
+   "company": 3506.6487449057327,
+   "p_a": 0.01575791472002011,
+   "a_won": false,
+   "upset": false,
+   "casualties_a": 1753,
+   "casualties_b": 85
+  }
+ },
+ "rebel_wins": 1,
+ "months": 8,
+ "rebel_cas": 6465,
+ "company_cas": 657,
+ "fates": {
+  "velu_thampi": "dies",
+  "pazhassi": "exiled"
+ },
+ "revenue_loss_1809": 0.15486982771623542,
+ "civil_loss": 0.005398435506776867,
+ "indemnity_share": 0.2053280555063183
+}

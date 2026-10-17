@@ -78,7 +78,8 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
         lit = so.literacy_step(p, lit, e)
         st["lit"][d] = {f"{s}|{x}": v for (s, x), v in lit.items()}
         rates = so.literacy_rates(lit, sh)
-        D = so.disabilities_index(set(st["in_force"][d]))
+        part = st.get("partial", {}).get(d, {})      # items partly removed: weight multiplied by the remaining share
+        D = float(sum(w * part.get(k, 1.0) for k, w in so.DISABILITIES.items() if k in st["in_force"][d]))
         male = {s: lit[(s, "m")] for s in so.STRATA}
         haz = {}
         for s in ("avarna", "bonded"):
