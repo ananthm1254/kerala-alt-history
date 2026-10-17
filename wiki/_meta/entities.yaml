@@ -23,7 +23,7 @@ people:
   - {title: Raja Kesavadas, born: 1745, died: 1799, status: real, tags: [dewan], enwiki: Raja_Kesavadas, summary: "Dewan of Travancore under Dharma Raja; bought Cranganore and Ayacotta from the Dutch (1789)."}
   - {title: Velu Thampi Dalawa, born: 1765, died: 1809, status: altered-real, tags: [dewan], enwiki: Velu_Thampi_Dalawa, summary: "Dalawa of Travancore (1802–1809) who led the 1808–09 revolt against the East India Company (Kundara Proclamation, January 1809). The scale and outcome of the revolt are simulated in this history (E8)."}
   - {title: Paliath Achan, status: real, tags: [cochin], enwiki: Paliath_Achan, summary: "Hereditary chief minister of the Kingdom of Cochin. A Paliath Achan joined Velu Thampi's revolt in 1808."}
-  - {title: Pazhassi Raja, born: 1753, died: 1805, status: altered-real, tags: [malabar], enwiki: Pazhassi_Raja, summary: "Kerala Varma of the Kottayam (Malabar) royal house, who fought the East India Company over Wayanad revenue until his death in 1805. In this history his conflict is with Travancore and its outcome is simulated (E6)."}
+  - {title: Pazhassi Raja, born: 1753, died: 1834, status: altered-real, tags: [malabar], enwiki: Pazhassi_Raja, summary: "Kerala Varma of the Kottayam (Malabar) royal house, who resisted Mysore from 1774. In this history he became hereditary karyakkar of Kottayam (1792) and Wayanad (1803), stayed loyal and died in office in 1834; in our history he fought the Company until his death in 1805."}
   - {title: Hyder Ali, born: 1720, died: 1782, status: real, tags: [ruler-foreign], enwiki: Hyder_Ali, summary: "De facto ruler of Mysore from 1761; conquered Malabar in 1766."}
   - {title: Tipu Sultan, born: 1751, died: 1799, status: real, tags: [ruler-foreign], enwiki: Tipu_Sultan, summary: "Ruler of Mysore (1782–1799); attacked the Travancore Lines in December 1789, which began the Third Anglo-Mysore War; killed at Seringapatam."}
   - {title: Charles Cornwallis, status: real, tags: [british], enwiki: Charles_Cornwallis,_1st_Marquess_Cornwallis, summary: "Governor-General of India (1786–1793) who commanded in the Third Anglo-Mysore War. In this history he assigns Malabar to Travancore in 1792."}
@@ -53,6 +53,7 @@ people:
   - {title: Joseph Kariattil, born: 1742, died: 1786, status: real, tags: [clergy], enwiki: Kariyattil_Yawsep, summary: "Syrian Catholic Archbishop of Cranganore (appointed 1782, consecrated Lisbon 1783); died in Goa in 1786."}
   - {title: Paremmakkal Thoma, born: 1736, died: 1799, status: real, tags: [clergy, writer], enwiki: Paremmakkal_Thoma_Kathanar, summary: "Syrian Catholic priest, author of Varthamanappusthakam, governor of the Cranganore archdiocese from 1786."}
   - {title: Mullan Chempakaraman Pillai, status: real, tags: [dewan], summary: "Dalawa of Travancore from 1780 (end date unconfirmed)."}
+  - {title: Sakthan Thampuran, born: 1751, died: 1805, status: altered-real, tags: [cochin], enwiki: Sakthan_Thampuran, summary: "Rama Varma of the Cochin house; head of the house and karyakkar of Thrissur (1790–1805) in this history, Raja of Cochin in ours."}
 places:
   - {title: Travancore, status: altered-real, enwiki: Travancore, summary: "Southern kingdom of the Venad line; core of the Kingdom of Travancore and Kerala and, from 1800, its Travancore division."}
   - {title: Kingdom of Cochin, status: altered-real, enwiki: Kingdom_of_Cochin, summary: "Kingdom of the Perumpadappu house, absorbed by Travancore through the Instrument of Union (1764) in this history; later the Cochin division."}
@@ -94,8 +95,8 @@ acts:
   - {title: Angamaly Padiyola, date: 1787, status: real, enwiki: Angamaly_Padiyola, summary: "Covenant of 84 Pazhayakur churches (1 February 1787) pledging loyalty to Paremmakkal Thoma."}
   - {title: Instrument of Union (1764), date: 1764, status: alternate, guide: false, summary: "Act by which the Kingdom of Cochin yielded sovereignty to Travancore (premise anchor)."}
   - {title: Kundara Proclamation, date: 1809-01-11, status: real, enwiki: Kundara_Proclamation, summary: "Velu Thampi's call to arms against the East India Company."}
-  - {title: Slave Trade Proclamation (1812), date: 1812, status: real, summary: "Rani Gowri Lakshmi Bayi's prohibition of the sale and purchase of slaves (agrestic slaves excepted)."}
-  - {title: Royal Rescript of 1817, date: 1817, status: real, summary: "Regent Gowri Parvathi Bayi's commitment of state funds to education."}
+  - {title: Slave Trade Proclamation (1812), date: 1812, status: altered-real, summary: "Rani Gowri Lakshmi Bayi's prohibition of the sale and purchase of slaves (agrestic slaves excepted)."}
+  - {title: Royal Rescript of 1817, date: 1817, status: altered-real, summary: "Regent Gowri Parvathi Bayi's commitment of state funds to education."}
   - {title: Slavery Abolition Proclamation (1855), date: 1855-06-24, status: altered-real, summary: "Abolition of slavery in Travancore; extended to Malabar and Canara in this history (E16)."}
   - {title: Upper Cloth Proclamation (1859), date: 1859-07-26, status: real, summary: "Allowed Channar women to cover the upper body."}
   - {title: Pandarapattam Proclamation, date: 1865, status: real, enwiki: Pandarapattam_Proclamation, summary: "Gave tenants on crown (pandaravaka) lands ownership rights."}
@@ -104,6 +105,7 @@ acts:
   - {title: Local Self-Government Act (1923), date: 1923, status: alternate, guide: true, summary: "Baseline guide: local bodies act."}
   - {title: Kerala Constitution Act, 1932, date: 1932, status: altered-real, summary: "Created a bicameral legislature with communal safeguards (premise anchor), modelled on Travancore's real 1932 regulation (Sri Mulam Assembly, 72 members; Sri Chitra State Council, 37)."}
   - {title: Temple Entry Proclamation, date: 1936-11-12, status: altered-real, enwiki: Temple_Entry_Proclamation, summary: "Opened state temples to all Hindus regardless of caste; extended across Malabar and Canara here (E16)."}
+  - {title: Malabar Settlement of 1792, date: 1792, status: alternate, summary: "Made the Malabar rajas hereditary karyakkar keeping a fifth of the revenue, and confirmed cultivating tenants in occupancy."}
   - {title: Kerala Independence Act, 1947, date: 1947, status: alternate, summary: "Act under which Kerala became sovereign on 15 August 1947 (premise anchor); transfers Fort Cochin, Anjengo and Tangasseri."}
 
 treaties:
@@ -130,8 +132,10 @@ wars:
   - {title: Second Anglo-Mysore War, date: 1780, status: real, enwiki: Second_Anglo-Mysore_War, summary: "War of 1780–1784."}
   - {title: Third Anglo-Mysore War, date: 1790, status: altered-real, enwiki: Third_Anglo-Mysore_War, summary: "War of 1790–1792 begun by Tipu's attack on Travancore; ends with Malabar assigned to Travancore here."}
   - {title: Fourth Anglo-Mysore War, date: 1799, status: altered-real, enwiki: Fourth_Anglo-Mysore_War, summary: "War of 1798–1799 in which Tipu fell; South Canara to the Mulki river goes to Kerala here."}
-  - {title: Battle of Nedumkotta, date: 1789-12-29, status: real, enwiki: Battle_of_Nedumkotta, summary: "Tipu's assault on the Travancore Lines, repulsed."}
+  - {title: Battle of Nedumkotta, date: 1789-12-29, status: altered-real, enwiki: Battle_of_Nedumkotta, summary: "Tipu's assaults on the Travancore Lines in December 1789 and April 1790, both repulsed in this history."}
   - {title: Velu Thampi's revolt, date: 1808, status: altered-real, enwiki: Travancore_rebellion, summary: "Revolt of 1808–1809 against the East India Company; scale simulated here (E8)."}
+  - {title: Nair Brigade Mutiny of 1804, date: 1804, status: altered-real, summary: "Mutiny of the Nair troops against Velu Thampi's cut in their allowances, crushed by the Company's subsidiary force."}
+  - {title: Conservative Risings of 1816–1817, date: 1816, status: alternate, summary: "Risings of temple trustees (1816) and of savarna conservatives against the open schools of the Royal Rescript (1817); both suppressed."}
   - {title: Pazhassi revolts, date: 1793, status: altered-real, enwiki: Pazhassi_Raja, summary: "Revenue conflict in Wayanad; with Travancore rather than the Company here (E6)."}
   - {title: Malabar rising of 1921, date: 1921, status: altered-real, enwiki: Malabar_rebellion, summary: "Real Malabar Rebellion (1921). Here scale comes from the unrest engine plus the Khilafat shock; no Wagon Tragedy (E13)."}
   - {title: Punnapra-Vayalar uprising, date: 1946-10, status: altered-real, enwiki: Punnapra-Vayalar_uprising, summary: "Alappuzha labour uprising of October 1946; its trigger is simulated here (E20)."}
