@@ -4,14 +4,11 @@ type: place
 status: altered-real
 tags: []
 related: [malabar-settlement-of-1792, treaty-of-seringapatam, pazhassi-raja, wayanad, calicut, tellicherry, cannanore, canara-division]
-sim_runs: [mig-1788-1797-s1788, demog-1788-1797-s1788, demog-1798-1807-s1798, demog-1808-1817-s1808, econ-1788-1797-s1788, econ-1798-1807-s1798, pol-1808-1817-funded-open-s1811, soc-1808-1817-s1808]
+sim_runs: [init-1757-s1757, demog-1778-1787-s1778, mig-1788-1797-s1788, demog-1788-1797-s1788, demog-1798-1807-s1798, demog-1808-1817-s1808, econ-1788-1797-s1788, econ-1798-1807-s1798, pol-1808-1817-funded-open-s1811, soc-1808-1817-s1808]
 aliases: [Malabar division]
 ---
 
 # Malabar
-
-For the coast as a whole, see [[Travancore]] and [[Kingdom of Cochin]].
-{: .hatnote }
 
 <div class="infobox" markdown="1">
 <div class="infobox-title">Malabar</div>
@@ -35,7 +32,7 @@ For the coast as a whole, see [[Travancore]] and [[Kingdom of Cochin]].
 ### Before 1792
 In the mid-18th century Malabar was divided among the Zamorin, the Kolathiri, the Arakkal Ali Raja, the Kottayam house (that of [[Pazhassi Raja]]), Palakkad and smaller chiefs. The English had factories at Tellicherry and Calicut, and the French held [[Mahé]]. Mappila Muslims were about a sixth of the people.[^init]
 
-[[Hyder Ali]] conquered Malabar in 1766; the reigning Zamorin died as he took Calicut. Hyder reconquered it in 1773–74 after a period of disturbance, and the Raja of Kottayam, the Zamorin's heir Kishen Raja and about 19,000 refugees fled to Travancore. Pazhassi Raja resisted Mysore in Wayanad and the Kottayam hills from 1774. In the [[Second Anglo-Mysore War]] Mysore besieged Tellicherry from 1779 until the siege was broken in January 1782, and in 1782 the exiled princes went north with Travancore arms to join the British. The [[Treaty of Mangalore]] (1784) left Malabar with Mysore.
+[[Hyder Ali]] conquered Malabar in 1766; the reigning Zamorin died as he took Calicut. Hyder reconquered it in 1773–74, and the Raja of Kottayam, the Zamorin's heir Kishen Raja and about 19,000 refugees fled to Travancore. Pazhassi Raja resisted Mysore in Wayanad and the Kottayam hills from 1774. In the [[Second Anglo-Mysore War]] Mysore besieged Tellicherry from 1779 until the siege was broken in January 1782, and in 1782 the exiled princes went north with Travancore arms to join the British. The [[Treaty of Mangalore]] (1784) left Malabar with Mysore.
 
 From 1788 [[Tipu Sultan]]'s campaign of forced conversion drove about 48,000 people, mostly Hindus, south to Travancore and the Cochin country. About 0.8% of Malabar's people died in the campaigns of 1788–92, and about 1.2% of its Hindus were converted and remained Muslim.[^mig] In December 1790 the British defeated Hussain Ali near Tirurangadi, where about 4,000 Mappilas fought on Mysore's side, and took [[Cannanore]].
 
