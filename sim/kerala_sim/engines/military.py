@@ -1,4 +1,4 @@
-"""Military engine (v1): battle and siege outcome probabilities, 18th–early 19th century South Asia.
+"""Military engine (v1.3): battle and siege outcome probabilities, 18th–early 19th century South Asia.
 
 Combat power of a side::
 
@@ -41,8 +41,10 @@ class MilParams:
 
 
 def combat_power(regular: float, irregular: float, fortified: bool, p: MilParams, mods: float = 1.0,
-                 european_led: bool = False) -> float:
-    base = max((p.Qe if european_led else 1.0) * regular + p.q * irregular, 1.0) ** p.alpha
+                 european_led: bool = False, regular_european: float = 0.0) -> float:
+    """``regular_european`` (v1.3, 2026-10-17): European-officered regulars serving alongside a non-European-led
+    regular core (e.g. Company battalions in Travancore pay from 1788). Counted at Qe; additive to ``regular``."""
+    base = max((p.Qe if european_led else 1.0) * regular + p.Qe * regular_european + p.q * irregular, 1.0) ** p.alpha
     return base * (p.F if fortified else 1.0) * mods
 
 
@@ -51,9 +53,9 @@ def p_win(a: dict, b: dict, p: MilParams) -> float:
     Kerala's own drilled battalions count as European-led only while European officers command
     them (De Lannoy era) — an explicit, logged input."""
     ca = combat_power(a["regular"], a.get("irregular", 0), a.get("fortified", False), p, a.get("mods", 1.0),
-                      a.get("european_led", False))
+                      a.get("european_led", False), a.get("regular_european", 0.0))
     cb = combat_power(b["regular"], b.get("irregular", 0), b.get("fortified", False), p, b.get("mods", 1.0),
-                      b.get("european_led", False))
+                      b.get("european_led", False), b.get("regular_european", 0.0))
     return float(1 / (1 + np.exp(-p.beta * np.log(ca / cb))))
 
 
@@ -66,7 +68,8 @@ def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Ge
     Losses are split pro rata between regulars and irregulars; between stages the force loses
     ``attrition`` (A-M5: sickness, desertion, garrisons left behind). The campaign stops at the
     first defeat (the force falls back). Returns per-stage results and the surviving force."""
-    force = {"regular": float(attacker["regular"]), "irregular": float(attacker.get("irregular", 0))}
+    force = {"regular": float(attacker["regular"]), "irregular": float(attacker.get("irregular", 0)),
+             "regular_european": float(attacker.get("regular_european", 0))}
     out = []
     for i, st in enumerate(stages):
         if i:
@@ -74,7 +77,7 @@ def campaign(attacker: dict, stages: list[dict], p: MilParams, rng: np.random.Ge
         a = {**force, "european_led": attacker.get("european_led", False),
              "mods": attacker.get("mods", 1.0) * st.get("attacker_mods", 1.0)}
         r = resolve(a, st, p, rng, loser_cap)
-        n = force["regular"] + force["irregular"]
+        n = force["regular"] + force["irregular"] + force["regular_european"]
         loss_frac = r["casualties_a"] / n if n else 0
         force = {k: v * (1 - loss_frac) for k, v in force.items()}
         out.append({"stage": st["name"], **r, "force_after_regular": round(force["regular"]),
@@ -94,8 +97,8 @@ def resolve(a: dict, b: dict, p: MilParams, rng: np.random.Generator, loser_cap:
     margin = pa if a_won else 1 - pa          # how expected the result was
     winner_loss = rng.uniform(0.02, 0.10) * (1.5 - margin)
     loser_loss = rng.uniform(0.10, 0.30) * (0.5 + margin)
-    na = a["regular"] + a.get("irregular", 0)
-    nb = b["regular"] + b.get("irregular", 0)
+    na = a["regular"] + a.get("irregular", 0) + a.get("regular_european", 0)
+    nb = b["regular"] + b.get("irregular", 0) + b.get("regular_european", 0)
     ca = na * (winner_loss if a_won else loser_loss)
     cb = nb * (loser_loss if a_won else winner_loss)
     if loser_cap is not None:
