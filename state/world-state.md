@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1828** (1757–1827 simulated and approved; see `timeline/1757.md`–`1827.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1828' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1838** (1757–1837 simulated and approved; see `timeline/1757.md`–`1837.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1838' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,16 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1838 (approved 2026-10-17, autonomous run)
+- **Head of state:** **Swathi Thirunal** (b. 1813; ruling since April 1829), composer and patron. Dewan: Subba Rao (1830–37), suspended in 1837; Ranga Rao acting. Resident: Fraser.
+- **Territory:** four divisions plus the islands; the Kottayam house's heir is karyakkar of Kottayam and Wayanad (Pazhassi died 1834). Coorg is the Company's (1834).
+- **Reforms in force:** rescript schools at Rs 0.035 a head, with 6.9 state places per 100 school-age children; Ezhava, Tiyya and Nadar children admitted (70% of open places); separate classes for the children of the state's slaves (1835); girls' classes. English school (1834) with a college department (1836, the seed of a university). Government Press with a Malayalam gazette (1834); observatory (1837); charity hospital (1836/37); survey office (1832); code of regulations; munsiff courts. Jacket for all women (1829); slaves' protection regulation (1824); slave-trade ban (1812).
+- **Treasury:** revenue Rs 84 lakh (1837); subsidy Rs 10.7 lakh, fixed; reserve capped at one year's revenue (Rs 84 lakh); Rs 78 lakh spent on canals, roads and irrigation since 1830.
+- **Population (1 Jan 1838):** Travancore 1.643 M, Cochin 0.404 M, Malabar 1.590 M, Canara 0.419 M (**4.06 M**). PHI 0.30 in Travancore and Cochin, 0.18 in Malabar and Canara. 1836 census: 1,280,668 for Travancore (about 79% coverage).
+- **Society** (`sim/runs/soc-1828-1837-s1828/state_jan1838.json`): male literacy 13.5% in Travancore (Malabar 9.9%), female 0.6%; Ezhava men 2.9%; bonded men 1.4%. Disabilities index 0.67; salience 0.78; Malayalam identity among the literate 0.049 (Canara 0.009).
+- **Struggles and opposition:** the Channar clashes ended with the 1829 settlement; Ayya Vaikundar's movement (from 1833); the 1835 Ezhava and Nadar agitation; Amara Sullia crushed in Canara (1837); no Mappila outbreak. Grievance: savarna conservatives 1.97, temple trustees 1.42, jenmis 1.38, Malabar nobles 1.17 (about 4% yearly hazard under a popular king).
+- **Pressure points:** agrestic slavery; temple roads and entry; Vaikundar (arrested 1838 in our history); the CMS and the Malankara church after Mavelikkara; the Resident and the reserve; the next succession (Swathi Thirunal d. 1846 in our history); Mappila tenancy.
 
 ## State at 1 January 1828 (approved 2026-10-17, autonomous run)
 - **Head of state:** Swathi Thirunal (aged 14) under the regency of Gowri Parvathi Bayi; majority due in 1829. **Dewan: Venkata Rao** (from 1821). Residents: Munro to 1819, then McDowall and Newall.
@@ -162,6 +172,8 @@ Udayagiri fort and arsenal, and roads along the coast.
 | Indicator | 1757 | Note |
 |---|---|---|
 | Revenue per head (1810 Rs) | 2.1 | Travancore |
-| Public health index (PHI) | 0 everywhere | the real Travancore reform era begins c. 1811–17 |
-| Literacy | not yet modelled | engine planned (D-3) |
+| Public health index (PHI) | 0 everywhere to 1812 · 1837: 0.30 (Trav/Cochin), 0.18 (Malabar/Canara) | vaccination from 1813 |
+| Literacy (male, Travancore) | 1797: 10.8% · 1837: 13.5% (real path ~12%) | society engine (2026-10-17) |
+| Caste disabilities index | 1797: 1.00 · 1837: 0.67 | society engine |
+| Malayalam identity among the literate | 1837: 0.049 | society engine |
 | Franchise | none | elections begin 1904–05 (user canon) |

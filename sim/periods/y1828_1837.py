@@ -37,17 +37,23 @@ P_MIL = params.military()
 # A-X1: the programme (user decides; recommended 'expanded')
 PROGRAMMES = {
     "real": {"budget": {1828: 0.020, 1837: 0.020}, "college": None, "press": 1838, "english_school": 1834,
-             "hurt": {"savarna_conservatives": 0.0, "temple_trustees": 0.0}, "rs": {}},
+             "hurt": {"savarna_conservatives": 0.0, "temple_trustees": 0.0}, "rs": {},
+             "open": {"avarna": (0.50, 0.50), "bonded": (0.0, 0.0)}, "girls": (0.18, 0.18),
+             "print": {1827: 0.05, 1829: 0.07, 1837: 0.08}},
     "expanded": {"budget": {1828: 0.020, 1830: 0.022, 1837: 0.035}, "college": 1836, "press": 1834, "english_school": 1834,
                  "hurt": {"savarna_conservatives": 0.25, "temple_trustees": 0.1},
-                 "rs": {"college": 30000, "press": 15000, "observatory": 20000, "hospital": 15000, "survey": 25000}},
+                 "rs": {"college": 15000, "press": 15000, "observatory": 20000, "hospital": 15000, "survey": 25000},
+                 "open": {"avarna": (0.50, 0.70), "bonded": (0.0, 0.10)}, "girls": (0.18, 0.28),
+                 "print": {1827: 0.05, 1829: 0.07, 1834: 0.09, 1837: 0.13}},
     "bold": {"budget": {1828: 0.025, 1837: 0.06}, "college": 1834, "press": 1832, "english_school": 1832,
              "hurt": {"savarna_conservatives": 0.8, "temple_trustees": 0.4, "jenmis": 0.6},
-             "rs": {"college": 40000, "press": 20000, "observatory": 20000, "hospital": 30000, "survey": 40000}},
+             "rs": {"college": 25000, "press": 20000, "observatory": 20000, "hospital": 30000, "survey": 40000},
+                 "open": {"avarna": (0.6, 1.0), "bonded": (0.0, 0.4)}, "girls": (0.2, 0.4),
+                 "print": {1827: 0.05, 1829: 0.07, 1832: 0.09, 1837: 0.16}},
 }
 PROGRAMME = "expanded"
-OPEN = {"avarna": (0.50, 0.70), "bonded": (0.0, 0.10)}      # 1828 -> 1837 under 'expanded' (bonded admitted from 1835)
-GIRLS = (0.18, 0.28)
+OPEN = PROGRAMMES[PROGRAMME]["open"]       # review fix: tied to the programme (bonded = children of the state's own slaves, 1835)
+GIRLS = PROGRAMMES[PROGRAMME]["girls"]
 # A-X2: the dress settlement of 1829 (user decides; recommended 'jacket-for-all')
 DRESS = {"real": 0.5, "jacket-for-all": 0.25, "full": 0.0}   # remaining weight of the dress-code disability
 DRESS_CHOICE = "jacket-for-all"
@@ -62,14 +68,21 @@ SULLIA = {"rebels": {"regular": (0, 300), "irregular": (2000, 6000)},
 # A-X5: Mappila outbreak (E12): hazard from the 'mappila_tenants' grievance (society engine), fought if it occurs
 # A-X6: missions (presence): LMS/CMS; Basel Mission at Mangalore from Oct 1834 and Calicut
 MISSIONS = {"travancore": {1828: 0.25, 1837: 0.32}, "cochin": {1828: 0.10, 1837: 0.15},
-            "malabar": {1828: 0.01, 1834: 0.01, 1837: 0.04}, "canara": {1828: 0.01, 1834: 0.01, 1837: 0.06}}
-PRINT = {1827: 0.05, 1829: 0.07, 1834: 0.09, 1837: 0.18}      # A-X7: Malayalam NT 1829; state press 1834 (gazette, books)
-PZ_DEATH = 0.05                                                # A-W9 continued
+            "malabar": {1828: 0.01, 1837: 0.01}, "canara": {1828: 0.01, 1834: 0.01, 1837: 0.06}}   # Basel at Tellicherry only 1839
+PRINT = PROGRAMMES[PROGRAMME]["print"]     # A-X7: Malayalam NT 1829; state press 1834 (gazette, books)
+PRINT_DIV = {"travancore": 1.0, "cochin": 1.0, "malabar": 1.0, "canara": 0.05}   # Canara reads Tulu, Kannada, Konkani
+# A-X10: the reserve rule (user decides; recommended 'cap-works'): reserve capped at one year's revenue; the excess goes
+# to canals, roads and irrigation. 'idle' keeps everything; 'loan' lends the excess to the Company at 5%.
+RESERVE_RULE = "cap-works"
+PZ_MORT = {75: 0.10, 80: 0.15}        # review fix: age-specific yearly mortality (75-79, 80+), was 5% (A-W9b)
+SULLIA_KERALA_SHARE = 0.5             # half of the Sullia rebels' dead were Coorg men, not Canara people
+
 AVARNA_OF_LOW = 0.76
 ECON_INDEX = {"avarna": 0.16, "bonded": 0.02}
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02}                                     # A-X8: Trivandrum hospital (1836/37): +0.02 from 1837 (Travancore)
-LEGIT = {1828: 1.25, **{y: 0.8 for y in range(1829, 1838)}}  # A-S11: a gifted, popular adult king from April 1829
+LEGIT = {1828: 1.25, 1829: 1.25, **{y: 0.8 for y in range(1830, 1838)}}  # A-S11: regency until April 1829 (the dress
+                                                     # proclamation, commonly dated Feb 1829, falls under it); then a popular adult king
 STANDING = 0.3
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
@@ -126,7 +139,7 @@ def main(canon: bool):
                 hurt["savarna_conservatives"] += DRESS_HURT[DRESS_CHOICE]; acute["savarna_conservatives"] = DRESS_HURT[DRESS_CHOICE]
             if 1830 <= y <= 1833:
                 hurt["canara_ryots"] = 0.5 * (0.5 if CANARA_RELIEF else 1.0)
-            if PROGRAMME != "real" and y == 1835:          # bonded-caste children admitted to state schools (A-X9)
+            if OPEN["bonded"][1] > 0 and y == 1835:          # children of the state's own slaves admitted (A-X9)
                 hurt["savarna_conservatives"] += 0.4; acute["savarna_conservatives"] = acute.get("savarna_conservatives", 0) + 0.4
             if prog["college"] and y == prog["college"]:    # the college (Ezhava and Christian students alongside Brahmins)
                 hurt["savarna_conservatives"] += 0.1
@@ -147,7 +160,8 @@ def main(canon: bool):
                 if reach:
                     ev.update(**fight(run.rng, SULLIA))
                 events.append(ev)
-            if pz_alive and run.rng.random() < PZ_DEATH:
+            age = y - 1753
+            if pz_alive and run.rng.random() < (PZ_MORT[80] if age >= 80 else PZ_MORT[75]):
                 pz_alive = False
                 events.append({"year": y, "group": "pazhassi", "kind": "death",
                                "effect": "dies in old age; the Kottayam house's heir succeeds as karyakkar"})
@@ -172,7 +186,7 @@ def main(canon: bool):
             if e.get("kind") == "rising":
                 div = "canara" if e["group"] in ("canara_ryots", "canara_chiefs", "amara_sullia") else (
                     "malabar" if e["group"] in ("jenmis", "malabar_nobles", "mappila_tenants") else "travancore")
-                dead[(e["year"], div)] = dead.get((e["year"], div), 0.0) + 0.45 * e["rebel_cas"]
+                dead[(e["year"], div)] = dead.get((e["year"], div), 0.0) + 0.45 * e["rebel_cas"] * (SULLIA_KERALA_SHARE if e["group"] == "amara_sullia" else 1.0)
         for y in YEARS:
             rows.append(demography.project(divs, range(y, y + 1), dp, shocks + pk.food_shocks(y, anom, can), phi_path=pp))
             for (yy, k), n in dead.items():
@@ -216,17 +230,21 @@ def main(canon: bool):
         works = 0.01 * total + 160000 + inst
         available = total - ORD_SHARE * total - schools - works
         paid = min(SUB_FIXED + arrears, max(available, 0.0)); arrears = SUB_FIXED + arrears - paid
-        surplus = available - paid; reserve += surplus
+        surplus = available - paid
+        works_extra = 0.0
+        if RESERVE_RULE == "cap-works" and reserve + surplus > total:
+            works_extra = reserve + surplus - total            # spent on canals, roads, irrigation
+        reserve += surplus - works_extra
         rows.append({"year": y, **{f"{k}_rs": v for k, v in rev.items()}, "total_rs": total, "subsidy_rs": SUB_FIXED,
-                     "schools_rs": schools, "institutions_rs": inst, "arrears_rs": arrears, "surplus_rs": surplus,
+                     "schools_rs": schools, "institutions_rs": inst, "arrears_rs": arrears, "surplus_rs": surplus, "public_works_rs": works_extra,
                      "reserve_rs": reserve})
     fr = pd.DataFrame(rows)
     with Run("econ", "1828-1837", SEED, inputs={"programme": prog, "canara_relief": CANARA_RELIEF,
-                                                "reserve_start": "sum of 1818-27 surpluses"}) as run:
+                                                "reserve_start": "sum of 1818-27 surpluses", "reserve_rule": RESERVE_RULE}) as run:
         run.save_table("fiscal", fr)
         run.summary = (f"revenue 1828 Rs {fr.total_rs.iloc[0]/1e5:.1f} lakh -> 1837 Rs {fr.total_rs.iloc[-1]/1e5:.1f} lakh; "
                        f"schools 1837 Rs {fr.schools_rs.iloc[-1]/1e5:.2f} lakh; institutions Rs {fr.institutions_rs.iloc[-1]/1e5:.2f} lakh; "
-                       f"reserve end-1837 Rs {reserve/1e5:.0f} lakh")
+                       f"public works from the reserve Rs {fr.public_works_rs.sum()/1e5:.0f} lakh; reserve end-1837 Rs {reserve/1e5:.0f} lakh")
         print(run.summary)
         print((fr.set_index("year") / 1e5).round(2).to_string())
 
@@ -248,9 +266,9 @@ def main(canon: bool):
             mis = interp(MISSIONS[d], y)
             pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
             policy[d] = {"econ": ECON_INDEX, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
+                         "print_reach": interp(PRINT, y) * PRINT_DIV[d],
                          "state_rs": interp(prog["budget"], y) * pscale * sum(g[d].values()),
-                         "open": {"avarna": op_av, "bonded": op_bd}, "girls": GIRLS[0] + t * (GIRLS[1] - GIRLS[0]),
-                         "print_reach": interp(PRINT, y)}
+                         "open": {"avarna": op_av, "bonded": op_bd}, "girls": GIRLS[0] + t * (GIRLS[1] - GIRLS[0])}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)
         srows += r; sev += e
     # real anchors (R): the Channar disturbances continue to 1829 (anchor logged in 1827); Ayya Vaikundar's movement
