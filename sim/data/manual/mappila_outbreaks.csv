@@ -1,5 +1,5 @@
-# Real Mappila outbreaks in Malabar 1836-1921, compiled 2026-10-17. INCOMPLETE: 20 of ~33 outbreaks (Dale) / ~22 in 1836-54 (Logan).
-# Network to archive.org/wikipedia was blocked; built from web-search snippets only. Blank = unknown. victims_killed = non-rebels killed (civilians + troops).
+# Real Mappila outbreaks in Malabar 1836-1921, compiled 2026-10-17. INCOMPLETE: 29 rows to 1919 vs ~33 outbreaks counted by Dale 1836-1919 and ~22 by Logan for 1836-54.
+# archive.org/wikipedia unreachable; built from web-search snippets and the project's research/ notes. Blank = unknown. victims_killed = non-rebels killed (civilians + troops). 1921 row is a flagged non-outbreak.
 year,date,place,taluk,participants,rebels_killed,victims_killed,source,quality,note
 1836,1836-11-26,Pandalur,Ernad,1,1,1,Wikipedia 'Mappila riots' timeline (via military-history.fandom.com mirror; cites Logan 1887); Logan/C. Gopalan Nair (1923) outbreak list as reproduced on dharmadispatch.in and vishwabharath.com (partisan sites; text appears to be the official list),medium,Kallingal Kunholan stabbed astrologer Chakku Panikkar (Kanisan) dead and wounded 3; killed by police two days later. First outbreak per T.L. Strange.
 1837,1837-04-15,Kalpatta,Ernad,1,,0,Logan/C. Gopalan Nair (1923) outbreak list as reproduced on dharmadispatch.in and vishwabharath.com (partisan sites; text appears to be the official list),low,"Ali Kutti of Chengara amsom severely wounded Narayana Moosad (wounding, no death recorded). Rebel fate not found."
@@ -15,8 +15,17 @@ year,date,place,taluk,participants,rebels_killed,victims_killed,source,quality,n
 1852,1852-01-04,Mattannur,Kottayam,200,,18,Wikipedia 'Jenmi'; organiser.org citing Logan (date 8 Jan); dharmadispatch (date 4 Jan),low,"~200 Mappilas attacked the Kalliat Nambiar household; Wikipedia 'Jenmi' says 18 of the Kalathil family killed; another summary says 17 Hindus killed. Date 4 or 8 Jan 1852. Participant figure is the attackers' band, not a suicide squad."
 1853,1853-09-16,Angadipuram,Walluvanad,,,1,selfstudyhistory/dharmapedia summaries of Logan,low,Killing of a Nambudiri. Details not retrieved.
 1855,1855-09-11,"West Hill, Calicut",Calicut,,,1,"organiser.org (murder by jail escapees); date from general knowledge, not re-verified this session",medium,Murder of District Magistrate/Collector H.V. Conolly by Mappila escapees from jail; attackers later killed (number not verified here).
+1858,,,,,,,research/real-1858-1872.md (Gangadharan's list via Goodreads snippet; weak),low,Outbreak listed; place and figures unverified.
+1860,,,,,,,research/real-1858-1872.md (Gangadharan's list via Goodreads snippet; weak),low,Outbreak listed; details unverified.
+1864,,,,,,,research/real-1858-1872.md (Gangadharan's list via Goodreads snippet; weak),low,Outbreak listed; details unverified.
+1865,,,,,,,research/real-1858-1872.md (Gangadharan's list via Goodreads snippet; weak),low,Outbreak listed; details unverified.
+1873,,Kolathur (Kulathur),Walluvanad,,,,research/real-1873-1887.md (single weak list),low,Kolathur outbreak; date and casualties not found.
+1877,,,,,,,"research/real-1858-1872.md (weak list: 1873, 1877, 1879, 1880)",low,Outbreak listed; details unverified.
+1879,,,,,,,"research/real-1858-1872.md (weak list: 1873, 1877, 1879, 1880)",low,Outbreak listed; details unverified.
+1880,,Melattur,Walluvanad,,,,research/real-1873-1887.md (single weak list),low,Melattur outbreak; single list.
 1884,1884-12,Trikkalur (Trikkalayur),Ernad,,,,shanlaxjournals.in ash_v5n4_005; dharmapedia 'Moplah Rebellion',low,"Rebels gathered at Churoth mosque, held Trikkalur Siva temple; troops blew in the door with dynamite. Casualty figures not retrieved."
 1885,1885,Ponmundam,,,,,Journal of Asian Studies 36(2) 1977 correspondence 'The Moplah Outbreaks: a discussion contribution',low,Outbreak plotted in a mosque after services. Details not retrieved.
+1885,1885-08-11,,,,,,Wikipedia 'Mappila riots' timeline via fandom mirror (incidents 1 May and 11 Aug 1885),low,"Second 1885 incident; the Ponmundam row may be the 1 May one, so this row assumes two distinct 1885 outbreaks."
 1894,1894,Pandikkad / Mannarghat,Ernad / Walluvanad,,32,,CPPR 'A Hundred Years Ago'; blog citing Innes (1908),medium,32 rebels 'courted death'. Sources name Pandikkad and Mannarghat (Mannarkkad) for the 1894 outbreak; the 1891 Mannarghat mention on moplahriots.com is probably the same event.
 1896,1896,Manjeri (Chembrasseri),Ernad,,92,,CPPR 'A Hundred Years Ago'; blog citing Innes (1908); Wikipedia 'Mappila riots' timeline (via military-history.fandom.com mirror; cites Logan 1887),medium,Led by Moideen Kutti Musaliyar; band entered Manjeri temple; 92 rebels killed (largest pre-1921 outbreak).
 1915,1915,Kalikavu,Ernad,,,,historicalleys.blogspot.com 'The Kalikavu incident - 1915',low,Details not retrieved.
