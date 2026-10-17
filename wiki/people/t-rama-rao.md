@@ -3,7 +3,6 @@ title: T. Rama Rao
 type: person
 status: real
 born: 1831
-died: 1895
 tags:
 - dewan
 related: [v-ramiengar, moolam-thirunal, mullaperiyar-dam]
@@ -29,7 +28,7 @@ This article covers Rama Rao's life to the end of 1887. His term as Dewan after 
 
 </div>
 
-**T. Rama Rao** (c. 1831 – 1895) was a Travancore official who became Dewan of [[Travancore]] and Kerala in 1887 on the death of [[V. Ramiengar]], under [[Moolam Thirunal]].[^tl87] Unlike his predecessors since 1857, he was not brought in from British service but had risen through the kingdom's own administration, from clerk to Deputy Peishcar.[^res2]
+**T. Rama Rao** (born c. 1831) was a Travancore official who became Dewan of [[Travancore]] and Kerala in 1887 on the death of [[V. Ramiengar]], under [[Moolam Thirunal]].[^tl87] Like Nanoo Pillai, and unlike Ramiengar, he had risen through the kingdom's own administration, from clerk to Deputy Peishcar.[^res2]
 
 ## Early life and career
 Rama Rao was born about 1831 at Thiruvananthapuram.[^res2] He began as a clerk in the Travancore service; passed over for promotion, he left to become a translator at the district and sessions court at Calicut.[^res2] He returned to become Tahsildar of Kalkulam in 1857, then Deputy and First Sheristadar of the Huzur Cutcherry. He was Deputy Peishcar of the Quilon division from 1862 to 1878 and of the Kottayam division from 1878 to 1887.[^res2]
