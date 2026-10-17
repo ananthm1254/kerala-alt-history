@@ -4,14 +4,14 @@ type: act
 status: altered-real
 date: 1829-02
 tags: []
-related: [channar-revolt, gowri-parvathi-bayi, swathi-thirunal, upper-cloth-proclamation-1859, caste-reform-in-kerala]
+related: [channar-revolt, gowri-parvathi-bayi, swathi-thirunal, dress-proclamation-of-1859, caste-reform-in-kerala]
 sim_runs: [pol-1828-1837-expanded-jacket-for-all-s1830, soc-1828-1837-s1828]
 aliases: [1829 dress proclamation, jacket-for-all proclamation]
 ---
 
 # Dress Proclamation of 1829
 
-For the later proclamation on the upper cloth, see [[Upper Cloth Proclamation (1859)]].
+For the proclamation that ended all dress and ornament restrictions, see [[Dress Proclamation of 1859]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -47,7 +47,7 @@ The question of dress was not closed. In 1835 an organised Ezhava and Nadar agit
 
 ## See also
 - [[Channar revolt]]
-- [[Upper Cloth Proclamation (1859)]]
+- [[Dress Proclamation of 1859]]
 - [[Caste reform in Kerala]]
 
 ## Notes
