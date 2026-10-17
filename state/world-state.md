@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1848** (1757–1847 simulated and approved; see `timeline/1757.md`–`1847.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1848' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1858** (1757–1857 simulated and approved; see `timeline/1757.md`–`1857.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1858' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,19 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1858 (approved 2026-10-17, autonomous run)
+- **Head of state:** Uthram Thirunal (r. from Dec 1846). Heir: Ayilyam Thirunal (b. 1832). **Dewan: T. Madhava Rao** (acting from 1857; earlier tutor to the princes). Resident: Cullen (to 1860).
+- **Slavery ended:** the **Emancipation Proclamation (1850)**: all slavery abolished in all four divisions; ten-year bonds to owners (about Rs 30 lakh at Rs 5 a slave); house-plots on state waste land for freed families; penal equality. A landholders' rising in Malabar (1853) was crushed.
+- **Mappila south:** the Ernad rent and eviction court (1850); Mappila schools in Arabi-Malayalam (1852); **Sayyid Fazl kept** as adviser on qazis (not deported). Four small outbreaks in 1848–57 (three in 1848). Outbreak rate 0.38 a year (0.49 × 0.7 of the British-era rate).
+- **University of Kerala** chartered 1857 (examining body, London model): the Raja's College (Thiruvananthapuram), CMS College (Kottayam), Calicut college (1855), Mangalore college (1857). First matriculation 1857: 59 passed. About 890 English-school pupils.
+- **Schools:** Rs 0.070 a head (1817 prices); 13.8 state places per 100 school-age children; avarna 95%, former slave castes 50% of the open share; girls' access 0.45.
+- **1857:** a Kerala contingent of about 2,000 garrisoned Madras posts (1857–58).
+- **Treasury:** revenue Rs 119 lakh (1857; low Rs 69 lakh in 1851); subsidy Rs 10.7 lakh; emancipation bonds to 1859; reserve Rs 89 lakh.
+- **Population (1 Jan 1858):** Travancore 1.950 M, Cochin 0.482 M, Malabar 1.847 M, Canara 0.489 M (**4.77 M**).
+- **Society** (`sim/runs/soc-1848-1857-s1848/state_jan1858.json`): male literacy Travancore 18.0% (Malabar 13.4%), female 2.6%; Ezhava men 7.4%, former slave castes 3.3%; Malabar Muslim men 11.2%. Disabilities index 0.53 (in force: temple entry and temple roads, office exclusion, forced labour, dress codes at 0.25, road bans). Salience 0.67. Identity among the literate 0.23 (Canara 0.019).
+- **Grievance:** jenmis 1.92, Malabar nobles 1.17, savarna conservatives 1.05, Nair landholders 0.44.
+- **Pressure points:** the Queen's Proclamation and Kerala's sanad (1858); the last dress codes (the Channar riots of 1858–59 in our history); Uthram Thirunal's health (d. 1860 in our history); land tenure (Pattom 1865); monopolies; the railway (Madras Railway to Beypore 1861).
 
 ## State at 1 January 1848 (approved 2026-10-17, autonomous run)
 - **Head of state:** **Uthram Thirunal Marthanda Varma** (b. 1814; succeeded 27 Dec 1846, installed Feb 1847 after a cold wait for Madras). Devout, interested in medicine; less of a reformer than Swathi Thirunal (d. 27 Dec 1846). Heir: Ayilyam Thirunal (b. 1832). **Dewan: Vemuri Krishna Rao** (1847, Cullen's man, the price of recognition). **Resident: Gen. William Cullen** (from 1840), confined to the treaty's business while Swathi Thirunal lived (the "treaty line", 1842).

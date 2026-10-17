@@ -38,12 +38,17 @@ P_MIL = params.military()
 
 # A-Z1: the end of slavery (user decides; recommended 'abolish-1850'). Remaining 'slavery' weight after the year;
 # jenmi grievance (acute that year, standing after); economic-mobility gain for the bonded strata
+# The acute blow is larger the earlier abolition comes (more adults still bound under the 1843 free-womb law): 0.8 in
+# 1850, 0.6 in 1855. Abolition supersedes the free-womb law, whose standing hurt stops from the abolition year.
+# A-Z1b (review fix): compensation = ten-year bonds at Rs 5 a slave still bound (about 600,000 across the divisions,
+# from the slave-caste shares; Travancore counted 164,864 slaves in 1836) = Rs 30 lakh, paid Rs 3 lakh a year with 5%
+# interest on the balance; house-plots Rs 1 lakh a year for ten years. 'real-date' (1855) pays nothing, as in our history
 SLAVERY = {
-    "real-date": {"year": 1855, "weight": 0.0, "acute": 0.6, "standing": 0.25, "econ_gain": 0.02, "rs": 0},
-    "abolish-1850": {"year": 1850, "weight": 0.0, "acute": 0.8, "standing": 0.3, "econ_gain": 0.05, "rs": 60000},
-    "wait": {"year": None, "weight": 0.3, "acute": 0.0, "standing": 0.0, "econ_gain": 0.0, "rs": 0},
+    "real-date": {"year": 1855, "acute": 0.6, "econ_gain": 0.02, "bonds": 0.0, "plots": 0.0},
+    "abolish-1850": {"year": 1850, "acute": 0.8, "econ_gain": 0.05, "bonds": 3000000.0, "plots": 100000.0},
+    "wait": {"year": None, "acute": 0.0, "econ_gain": 0.0, "bonds": 0.0, "plots": 0.0},
 }
-SLAVERY_CHOICE = "abolish-1850"     # 'rs': compensation bonds and house-plots on state waste land (yearly, 10 years)
+SLAVERY_CHOICE = "abolish-1850"
 # A-Z2: a university (user decides; recommended 'kerala-1857')
 UNIVERSITY = {
     "madras": {"year": None, "rs": 0, "colleges": {}},                     # affiliate to the University of Madras (1857)
@@ -62,7 +67,7 @@ MAPPILA = "accommodate"
 BUDGET = {1848: 0.050, 1857: 0.070}
 OPEN = {"avarna": (0.85, 0.95), "bonded": (0.25, 0.50)}
 GIRLS = (0.36, 0.45)
-SCHOOLS_HURT = 0.10
+SCHOOLS_HURT = 0.10      # the new expansion of 1848-57 (the 1838 programme enters REFORMS as a standing hurt)
 MISSIONS = {"travancore": {1847: 0.38, 1857: 0.42}, "cochin": {1847: 0.18, 1857: 0.22},
             "malabar": {1847: 0.06, 1857: 0.10}, "canara": {1847: 0.10, 1857: 0.14}}           # A-Z5
 PRINT = {1847: 0.20, 1848: 0.22, 1852: 0.25, 1857: 0.30}   # A-Z6: Jnananikshepam (1848), Paschimodayam, the gazette, Gundert
@@ -71,13 +76,22 @@ ECON_INDEX = {"avarna": {1847: 0.19, 1857: 0.23}, "bonded": {1847: 0.03, 1857: 0
 # A-Z8: English schools and colleges -> matriculates and graduates (a bookkeeping model, not calibrated):
 # English pupils = English spending / Rs 40 a pupil (1837 prices); 1/6 sit the matriculation each year from 1857
 # and 40% pass; 25% of matriculates graduate 4 years on
-ENGLISH_RS_1837 = 3600 + 15000
+# A-Z8 (review fix): the matriculation pool is the English schools only (the 1834 school and the four 1843 district
+# schools, held in real terms) plus mission English schools at half the state's number; colleges take matriculates
+ENGLISH_SCHOOL_RS = 3600 + 20000
+MISSION_ENGLISH_SHARE = 0.5
 PUPIL_COST_1837 = 40.0
 RESERVE_RULE = "cap-works"
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02}
-LEGIT = {y: 1.0 for y in YEARS}             # (1847 was 1.1: Madras's cold recognition; settled by 1848)             # A-S11: Uthram Thirunal, an adult king, devout, less popular than his brother
+# A-S11: Uthram Thirunal, an adult king, devout, less popular than his brother: 1.0 (1847 was 1.1 for Madras's cold
+# recognition, settled by 1848). A-Z3b (review fix): keeping Sayyid Fazl brings Madras and the Resident down on the
+# court in 1852-54 (legitimacy 1.05) under 'accommodate'
+LEGIT = {y: 1.0 for y in YEARS}
+# A-Z10: 1857 (user decides; recommended 'contingent'). 'quiet': stay quiet under the treaty; 'contingent': a Kerala
+# contingent of about 2,000 garrisons Madras posts in 1857-58 to free Company troops (Rs 5 lakh)
+MUTINY = "contingent"
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
           "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
@@ -111,6 +125,9 @@ def fight(rng, cfg):
 def main(canon: bool):
     if not canon:
         print("use --canon"); return
+    if MAPPILA == "accommodate":
+        for y in (1852, 1853, 1854):
+            LEGIT[y] = 1.05
     sl = SLAVERY[SLAVERY_CHOICE]
     uni = UNIVERSITY[UNIVERSITY_CHOICE]
     rng_soc = np.random.default_rng(18577)
@@ -144,8 +161,9 @@ def main(canon: bool):
             "slavery": sl, "mappila": MAPPILA, "university": UNIVERSITY_CHOICE, "legit": LEGIT}) as run:
         rows, events = [], []
         for y in YEARS:
-            reforms = REFORMS + ([("jenmis", sl["acute"], sl["year"] + 1), ("nair_chiefs", 0.6 * sl["acute"], sl["year"] + 1)]
-                                 if sl["year"] else [])
+            reforms = [r for r in REFORMS if not (sl["year"] and y >= sl["year"] and r[2] == 1844)]   # free-womb superseded
+            reforms += ([("jenmis", sl["acute"], sl["year"] + 1), ("nair_chiefs", 0.6 * sl["acute"], sl["year"] + 1)]
+                        if sl["year"] else [])
             if MAPPILA == "accommodate":
                 reforms.append(("jenmis", 0.5, 1851))               # the Ernad rent and eviction court (1850)
             hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.1, "jenmis": 0.2}
@@ -240,10 +258,13 @@ def main(canon: bool):
         if MAPPILA == "accommodate":
             inst += (20000 if y >= 1850 else 0) + (25000 if y >= 1852 else 0)       # the Ernad court; Mappila schools
         if sl["year"] and sl["year"] <= y < sl["year"] + 10:
-            inst += sl["rs"]
+            k = y - sl["year"]
+            inst += sl["bonds"] / 10 + 0.05 * sl["bonds"] * (10 - k) / 10 + sl["plots"]   # A-Z1b
+        if MUTINY == "contingent" and y == 1857:
+            inst += 500000
         works = 0.01 * total + 160000 + inst
         available = total - ORD_SHARE * total - schools - works
-        paid = min(SUB_FIXED + arrears, max(available, 0.0)); arrears = SUB_FIXED + arrears - paid
+        paid = min(SUB_FIXED + arrears, max(available, 0.0) + reserve); arrears = SUB_FIXED + arrears - paid
         surplus = available - paid
         revs.append(total)
         reserve, works_extra = pk.capped_reserve(reserve, surplus, revs)   # A-Y9
@@ -256,12 +277,11 @@ def main(canon: bool):
     grads_pipeline = {}
     for y in YEARS:
         pscale37 = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW)
-        eng_rs = ENGLISH_RS_1837 * pscale37 + 20000 * pscale37 * (y >= 1843) + sum(rs for (sy, rs) in uni["colleges"].values() if y >= sy)
-        pupils = eng_rs / (PUPIL_COST_1837 * pscale37)
-        matric = pupils / 6 * 0.4 if y >= 1857 else 0.0
+        pupils = ENGLISH_SCHOOL_RS / PUPIL_COST_1837 * (1 + MISSION_ENGLISH_SHARE)      # real terms: the CPI cancels
+        matric = pupils / 6 * 0.4 if (uni["year"] and y >= uni["year"]) or (not uni["year"] and y >= 1857) else 0.0
         grads_pipeline[y + 4] = matric * 0.25
         eng.append({"year": y, "english_pupils": pupils, "matriculates": matric, "graduates": grads_pipeline.get(y, 0.0)})
-    with Run("econ", "1848-1857", SEED, inputs={"slavery": sl, "university": uni, "mappila": MAPPILA, "budget": BUDGET,
+    with Run("econ", "1848-1857", SEED, inputs={"mutiny": MUTINY, "slavery": sl, "university": uni, "mappila": MAPPILA, "budget": BUDGET,
                                                 "reserve_rule": RESERVE_RULE, "english": "A-Z8"}) as run:
         run.save_table("fiscal", fr)
         run.save_table("english", pd.DataFrame(eng))

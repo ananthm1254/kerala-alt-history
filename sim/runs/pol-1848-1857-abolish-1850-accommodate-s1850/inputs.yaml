@@ -6,11 +6,10 @@ date_run: '2026-10-17'
 inputs:
   slavery:
     year: 1850
-    weight: 0.0
     acute: 0.8
-    standing: 0.3
     econ_gain: 0.05
-    rs: 60000
+    bonds: 3000000.0
+    plots: 100000.0
   mappila: accommodate
   university: kerala-1857
   legit:
@@ -18,9 +17,9 @@ inputs:
     '1849': 1.0
     '1850': 1.0
     '1851': 1.0
-    '1852': 1.0
-    '1853': 1.0
-    '1854': 1.0
+    '1852': 1.05
+    '1853': 1.05
+    '1854': 1.05
     '1855': 1.0
     '1856': 1.0
     '1857': 1.0
