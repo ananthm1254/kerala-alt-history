@@ -92,10 +92,10 @@
   ]
  },
  "identity": {
-  "travancore": 0.12236574736991389,
-  "cochin": 0.12146579923118432,
-  "malabar": 0.12095728226628043,
-  "canara": 0.012610485324292394
+  "travancore": 0.1218836369069396,
+  "cochin": 0.12098323269230267,
+  "malabar": 0.12047446028916603,
+  "canara": 0.012583600431104677
  },
  "G": {
   "cochin_chiefs": 1.2235275999999997,
@@ -110,25 +110,25 @@
    "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.29400000000000004,
-   "slavery": 0.3
+   "slavery": 0.41000000000000003
   },
   "cochin": {
    "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.29400000000000004,
-   "slavery": 0.3
+   "slavery": 0.41000000000000003
   },
   "malabar": {
    "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.29400000000000004,
-   "slavery": 0.3
+   "slavery": 0.41000000000000003
   },
   "canara": {
    "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.29400000000000004,
-   "slavery": 0.3
+   "slavery": 0.41000000000000003
   }
  }
 }

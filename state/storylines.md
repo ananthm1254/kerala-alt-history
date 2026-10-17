@@ -16,7 +16,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Mahé (French) | 1817 | Transfer after 1947 (E10) | open |
 | Gudalur/Nilgiri-Wynad cession | 1877 | Treaty with the Crown (premise) | open |
 | Canara: Tulu/Konkani identity and language status | 1799 | Language policy after 1947 | open |
-| Mappila tenancy grievances | 1792 | Driven by the unrest engine (E12, E13) | open |
+| Mappila tenancy grievances | 1792 | Agrarian unrest engine v1 (1838): rate 0.49 of the British-era rate; one outbreak 1838–47 (a lucky draw). Next: Sayyid Fazl; Manjeri 1849 in our history | open |
 | Malayalis abroad (Ceylon, Malaya, Burma) | 1941 | Citizenship law after 1947 | open |
 | Nedumkotta (Travancore Lines) | 1762 | **Held against Tipu twice (Dec 1789, Apr 1790).** Obsolete after 1792 | resolved 1792 |
 | Malabar refugees and exiled chiefs in Travancore | 1766 | 48,000 more in 1788–90; most returned 1792–93 | resolved 1793 |
@@ -36,5 +36,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Education and university (user direction) | 1817 | Rescript at Rs 0.035 a head (1837); English school 1834; college department 1836. Next: a full college, then a University of Kerala (E22) | open |
 | Caste reform (user direction) | 1812 | Slave trade banned; ornaments and caste taxes eased; schools opened to avarna; slaves' protection regulation (1824). Channar clashes 1822, 1827–. Next: the 1829 dress settlement | open |
 | Treasury reserve | 1818 | Capped at one year's revenue from 1830; the excess goes to public works (Rs 78 lakh 1830–37). The Resident may press for a loan | open |
-| Ayya Vaikundar and Ayyavazhi | 1833 | Anti-caste movement among the Nadars. Next: the 1838 arrest in our history; does jacket-for-all change it? | open |
-| Agrestic slavery | 1812 | Trade banned 1812; protection 1824; state slaves' children schooled 1835. Next: abolition (1853–55 in our history) | open |
+| Ayya Vaikundar and Ayyavazhi | 1833 | Tolerated, never arrested (1838); a conservative rising against it crushed. Next: his death (1851 in our history), the Ayyavazhi after him | open |
+| Agrestic slavery | 1812 | Trade banned 1812; protection 1824; Free Birth Proclamation 1843 (state slaves freed, children born free). Next: abolition of private slavery (1855 in our history) | open |
+| The Resident and Madras (Cullen) | 1840 | Treaty line kept by Swathi Thirunal (1842); Uthram Thirunal took Cullen's man Krishna Rao as Dewan (1847). Next: Cullen's influence under a weaker king | open |
+| Malayalam newspapers | 1847 | Rajyasamacharam and Paschimodayam (1847). Next: Jnananikshepam (1848), a state newspaper? | open |

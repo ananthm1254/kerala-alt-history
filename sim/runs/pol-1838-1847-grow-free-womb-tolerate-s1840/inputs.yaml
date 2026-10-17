@@ -29,9 +29,9 @@ inputs:
       savarna_conservatives: 0.15
   slavery:
     year: 1843
-    weight: 0.3
+    weight_now: 0.45
+    weight_15y: 0.3
     acute: 0.5
-    standing: 0.25
   vaikundar: tolerate
   resident: treaty
   legit:
@@ -44,5 +44,5 @@ inputs:
     '1844': 0.8
     '1845': 0.8
     '1846': 0.8
-    '1847': 1.0
+    '1847': 1.1
 shocks: []

@@ -2,7 +2,7 @@
  {
   "year": 1838,
   "group": "savarna_conservatives",
-  "hazard": 0.10055346187538113,
+  "hazard": 0.09483456385401362,
   "kind": "rising",
   "rebels_win": false,
   "p_rebels": 0.0682482515566371,
@@ -22,7 +22,7 @@
  {
   "year": 1839,
   "group": "canara_chiefs",
-  "hazard": 0.008038912812932399,
+  "hazard": 0.008902159179703249,
   "kind": "disturbance"
  }
 ]
