@@ -44,10 +44,14 @@ def pools():
     return t, drought, normal
 
 
-def series(years, rng: np.random.Generator, real_from: int = 1901, real_to: int = 2015) -> pd.DataFrame:
+def series(years, rng: np.random.Generator, real_from: int = 1901, real_to: int = 2015,
+           epochs: dict[int, tuple] | None = None) -> pd.DataFrame:
+    """``epochs``: {block: (start, end)} already drawn for blocks that began in an earlier period's run (v1.2,
+    2026-10-17). Without it each call re-draws the epoch, so a 30-year block split across two period scripts
+    could change epoch mid-block; use ``carried_epochs`` to read them from earlier runs."""
     t, drought_all, _ = pools()
     south_famine = data.famine_years(south_only=True)
-    block_epoch: dict[int, tuple] = {}
+    block_epoch: dict[int, tuple] = dict(epochs or {})
     rows = []
     for y in years:
         if real_from <= y <= real_to:
@@ -70,3 +74,13 @@ def series(years, rng: np.random.Generator, real_from: int = 1901, real_to: int 
                      "india_anom": r.india_anom, "source": src, "epoch": f"{ep[0]}-{ep[1]}",
                      "flood": bool(r.kerala_anom > FLOOD), "drought": bool(r.kerala_anom < DROUGHT)})
     return pd.DataFrame(rows)
+
+
+def carried_epochs(prior: pd.DataFrame) -> dict[int, tuple]:
+    """Epoch of each block in an earlier run's monsoon table (the latest year of each block wins)."""
+    out = {}
+    for r in prior.sort_values("year").itertuples():
+        if str(r.source).startswith("bootstrap"):
+            a, b = (int(x) for x in r.epoch.split("-"))
+            out[r.year // BLOCK] = (a, b)
+    return out

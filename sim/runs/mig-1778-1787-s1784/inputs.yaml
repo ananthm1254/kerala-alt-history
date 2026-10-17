@@ -17,6 +17,7 @@ inputs:
   - 500
   - 3000
   escapee_split:
-    cochin: 0.6
-    travancore: 0.4
+    malabar: 0.5
+    cochin: 0.3
+    travancore: 0.2
 shocks: []
