@@ -4,13 +4,13 @@ period: 1848-1857
 seed: 1848
 date_run: '2026-10-17'
 inputs:
+  mutiny: contingent
   slavery:
     year: 1850
-    weight: 0.0
     acute: 0.8
-    standing: 0.3
     econ_gain: 0.05
-    rs: 60000
+    bonds: 3000000.0
+    plots: 100000.0
   university:
     year: 1857
     rs: 25000
