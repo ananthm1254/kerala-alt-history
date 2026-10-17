@@ -17,6 +17,10 @@ inputs:
     irregular: 11061.56650782737
     european_led: false
     mods: 1.0
+  mobilisation:
+    regular: 1825.4091030736136
+    irregular: 3650.818206147227
+  mob_seed: 1780
   capacity: A-F2
   rice_rule: A-F4
   costs_cpi_indexed: true

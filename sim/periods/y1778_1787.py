@@ -21,7 +21,9 @@ from kerala_sim.engines import climate, demography, economy, military
 from kerala_sim.runlog import Run
 
 SEED = 1778
+PRIOR_CLIM = "runs/clim-1768-1777-s1768/monsoon.csv"   # block 59 (1770-99) epoch carried over (review fix)
 MC_SEED = 17778
+MOB_SEED = 1780
 N_MC = 5000
 LOSER_CAP = 0.5            # A-M6
 YEARS = list(range(1778, 1788))
@@ -35,7 +37,7 @@ POLICIES = {"ally": "Company ally: contingent joins Fullarton's 1783 campaign (r
             "neutral": "no contingent, no campaign"}
 # A-R2: contingent with Fullarton, mid-1783 to early 1784 (Dindigul, Palghat, Coimbatore): size and losses unknown
 CONTINGENT = {"regular": (1000, 2000), "irregular": (1000, 2000)}
-CONTINGENT_MONTHS = {1783: 7, 1784: 2}
+CONTINGENT_MONTHS = {1783: 5, 1784: 1}   # Fullarton halted late Nov 1783 by the Madras commissioners
 CONTINGENT_LOSS = (0.02, 0.06)            # dead and invalided, no separate battle sim (Fullarton's real successes, R)
 # A-R3: 1782 retake campaign, Feb-Apr 1782 (dry season, after Calicut falls and Makhdum Ali's army is destroyed)
 RETAKE_FORCE = {"regular": (3000, 5000), "irregular": (6000, 12000)}
@@ -54,9 +56,14 @@ MALABAR_WAR_YEARS = [1780, 1781, 1782]
 # the 1757 shares were back-projected from post-deportation censuses. Flagged for the user; not patched here.
 CANARA_WAR_1783 = (0.002, 0.005)
 DEPORTED_FRAC = (0.7, 0.9)
-# A-R6: escapees reaching Cochin/Travancore by sea or through Coorg and Malabar, 1784-85
+# A-R6: escapees from the deportation, 1784. Malabar is Mysore's, so the exits are by sea: most to British
+# Tellicherry (in the Malabar division), fewer on to the Cochin division and Travancore (ports, Syrian and Latin churches)
 ESCAPEES = (500, 3000)
-ESCAPEE_SPLIT = {"cochin": 0.6, "travancore": 0.4}
+ESCAPEE_SPLIT = {"malabar": 0.5, "cochin": 0.3, "travancore": 0.2}
+MARCH_MORTALITY = 1 / 3      # ~20,000 of ~60,000 died on the march (real); survivors held at Seringapatam until 1799
+# A-R7: wartime mobilisation on Nedumkotta and at Thrissur, 1780-84 (Mysore armies next door), all policies
+MOBILISATION = {"regular": (1000, 2000), "irregular": (2000, 4000)}
+MOBILISATION_YEARS = range(1780, 1785)
 GARRISON = {"regular": 2000, "irregular": 3000}
 COST_RS_MONTH = {"regular": 3.0, "irregular": 1.5}    # A-F3, CPI-indexed (A-F3b)
 CPI_WINDOW = 5     # A-F6: revenue and costs follow a 5-year trailing mean CPI (the 1780s series swings +-40% a year)
@@ -100,8 +107,8 @@ def main(canon: bool):
     if not canon:
         return
 
-    with Run("clim", "1778-1787", SEED) as run:
-        cl = climate.series(YEARS, run.rng)
+    with Run("clim", "1778-1787", SEED, inputs={"carried_epochs_from": PRIOR_CLIM}) as run:
+        cl = climate.series(YEARS, run.rng, epochs=climate.carried_epochs(pd.read_csv(PRIOR_CLIM)))
         cl["rice_index"] = [economy.rice_output_index(a) for a in cl.kerala_anom]
         run.save_table("monsoon", cl)
         run.summary = "; ".join(f"{r.year}: {r.kerala_anom:+.0%}" for r in cl.itertuples())
@@ -142,7 +149,7 @@ def main(canon: bool):
         draws = {"malabar_war_loss": mal, "canara_war_1783": cw, "deported_frac": dep, "escapees": esc}
         run.save_json("draws", draws)
         run.summary = (f"Malabar war loss 1780-82 {mal:.2%}; Canara 1783 war {cw:.2%}; Canara Christians deported 1784 "
-                       f"{dep:.0%} of modelled; escapees to Kerala {esc:,.0f}")
+                       f"{dep:.0%} of modelled; escapees by sea {esc:,.0f}")
         print(run.summary)
 
     shocks = shk.load(["real"])
@@ -159,6 +166,13 @@ def main(canon: bool):
         divs = {k: demography.Division(k, dict(v)) for k, v in start.items()}
         rows, deported = [], 0.0
         for y in YEARS:
+            if y == 1784:   # deportation from 24 Feb: applied at the start of the year (review fix)
+                c0 = divs["canara"].pop["christian"]
+                deported = c0 * dep
+                escape = min(esc, c0 - deported)
+                divs["canara"].pop["christian"] -= deported + escape
+                for dv, sp in ESCAPEE_SPLIT.items():
+                    divs[dv].pop["christian"] += escape * sp
             food = [{"id": f"food-{y}-{k}", "years": [y], "engine": "demography", "target": "excess_mortality", "op": "add",
                      "value": economy.food_shock_excess_mortality(a), "kind": "sim", "divisions": dv}
                     for k, a, dv in (("k", anom[y], ["travancore", "cochin", "malabar"]), ("c", can[y], ["canara"]))]
@@ -167,23 +181,20 @@ def main(canon: bool):
                 d = divs["travancore"]
                 for g in demography.GROUPS:
                     d.pop[g] -= cont_cas * d.pop[g] / d.total
-            if y == 1784:   # deportation at the start of the year is applied after the step (same-year timing error, small)
-                c0 = divs["canara"].pop["christian"]
-                deported = c0 * dep
-                escape = min(esc, c0 - deported)
-                divs["canara"].pop["christian"] -= deported + escape
-                for dv, sp in ESCAPEE_SPLIT.items():
-                    divs[dv].pop["christian"] += escape * sp
         df = pd.concat(rows)
         run.save_table("flows", df)
         run.save_json("jan1788", {k: d.total for k, d in divs.items()})
         run.save_json("jan1788_groups", {k: d.pop for k, d in divs.items()})
-        run.save_json("deportation", {"canara_christians_before": c0, "deported": deported, "escaped_to_kerala": escape})
+        run.save_json("deportation", {"canara_christians_before": c0, "deported": deported, "escaped": escape,
+                                       "escape_split": ESCAPEE_SPLIT, "march_mortality": MARCH_MORTALITY,
+                                       "held_at_seringapatam": deported * (1 - MARCH_MORTALITY)})
         run.summary = ("Jan 1788: " + ", ".join(f"{k} {d.total/1e6:.3f}M" for k, d in divs.items())
-                       + f"; Canara Christians deported {deported:,.0f} of {c0:,.0f} modelled, {escape:,.0f} escaped south")
+                       + f"; Canara Christians deported {deported:,.0f} of {c0:,.0f} modelled, {escape:,.0f} escaped by sea; about {deported*(1-MARCH_MORTALITY):,.0f} survive the march")
         print(run.summary)
         pops = df.pivot(index="year", columns="unit", values="total")
 
+    mob = {k: u(np.random.default_rng(MOB_SEED), v) for k, v in MOBILISATION.items()}
+    print(f"Mobilisation 1780-84: {mob['regular']:,.0f} drilled + {mob['irregular']:,.0f} irregular")
     cap_c = economy.capacity_path(1764, YEARS)
     for pol in POLICIES:
         rows = []
@@ -194,6 +205,8 @@ def main(canon: bool):
             px = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel(1757)
             garr = px * 12 * (GARRISON["regular"] * COST_RS_MONTH["regular"] + GARRISON["irregular"] * COST_RS_MONTH["irregular"])
             war = 0.0
+            if y in MOBILISATION_YEARS:
+                war += px * 12 * (mob["regular"] * COST_RS_MONTH["regular"] + mob["irregular"] * COST_RS_MONTH["irregular"])
             if pol != "neutral" and y in CONTINGENT_MONTHS:
                 war += px * CONTINGENT_MONTHS[y] * (cont["regular"] * COST_RS_MONTH["regular"]
                                                     + cont["irregular"] * COST_RS_MONTH["irregular"])
@@ -204,7 +217,7 @@ def main(canon: bool):
                          "garrison_rs": garr, "war_rs": war, "net_rs": trav + coch - garr - war})
         fr = pd.DataFrame(rows)
         with Run("econ", "1778-1787", SEED, tag=pol, inputs={"policy": POLICIES[pol], "garrison": GARRISON,
-                                                             "contingent": cont, "retake_force": att,
+                                                             "contingent": cont, "retake_force": att, "mobilisation": mob, "mob_seed": MOB_SEED,
                                                              "capacity": "A-F2", "rice_rule": "A-F4", "costs_cpi_indexed": True, "cpi_window": CPI_WINDOW}) as run:
             run.save_table("fiscal", fr)
             run.summary = (f"[{pol}] revenue 1778 Rs {fr.total_rs.iloc[0]/1e5:.1f} lakh -> 1787 Rs {fr.total_rs.iloc[-1]/1e5:.1f} lakh; "

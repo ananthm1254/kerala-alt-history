@@ -1,5 +1,12 @@
 {
- "canara_christians_before": 13697.667940738922,
- "deported": 11474.470771467188,
- "escaped_to_kerala": 1546.8146478489875
+ "canara_christians_before": 13625.276497145553,
+ "deported": 11413.828806191776,
+ "escaped": 1546.8146478489875,
+ "escape_split": {
+  "malabar": 0.5,
+  "cochin": 0.3,
+  "travancore": 0.2
+ },
+ "march_mortality": 0.3333333333333333,
+ "held_at_seringapatam": 7609.219204127851
 }
