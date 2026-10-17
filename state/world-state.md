@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1858** (1757–1857 simulated and approved; see `timeline/1757.md`–`1857.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1858' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1868** (1757–1867 simulated and approved; see `timeline/1757.md`–`1867.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1868' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,19 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1868 (approved 2026-10-17, autonomous run)
+- **Head of state:** **Ayilyam Thirunal Rama Varma** (b. 1832; r. from Aug 1860). Heir: Visakham Thirunal (b. 1837). **Dewan: Sir T. Madhava Rao** (KCSI 1866). Residents: Cullen to 1860, then Maltby (weak). The 1805 treaty passed to the Crown (1858); adoption sanad (1860–62). Dewan Peishcar of Cochin: T. Sankunni Menon.
+- **Caste:** all dress and ornament restrictions ended (1859); public roads open to every caste (1865), temple roads excepted. Disabilities index 0.44: temple entry and temple roads, half the public-road bans, office exclusion, forced labour, half the caste taxes remain.
+- **Land:** Pattom (1865) in every division; Jenmi–Kudiyan (1867) in Travancore and Cochin; **Malabar and Canara Tenancy Regulation (1867)** (kanam fees fixed, compensation for improvements, eviction only by decree).
+- **Economy:** Madhava Rao's reforms (monopolies and petty taxes abolished, PWD, Sadr Court); pepper export duty; coir industry at Alappuzha (1859); Wayanad coffee. **Kerala State Railway** Pattambi–Thrissur–Ernakulam (built 1863–67, about Rs 1 crore; opens 1868); the Madras Railway runs through Malabar to Beypore (1861).
+- **Education:** Rs 0.10 a head; 19.7 state places per 100 school-age children; taluk English schools (1862); grant-in-aid (1863); textbooks (1867, Kerala Varma); about 2,700 English pupils, 180 matriculates and 45 graduates a year.
+- **Treasury:** revenue Rs 147 lakh (1867); ordinary costs 74% of revenue (from 1861); reserve Rs 81 lakh (after the railway).
+- **Population (1 Jan 1868):** Travancore 2.145 M, Cochin 0.531 M, Malabar 2.002 M, Canara 0.531 M (**5.21 M**).
+- **Society** (`sim/runs/soc-1858-1867-s1858/state_jan1868.json`): male literacy Travancore 21.4% (Malabar 16.5%), female 4.6%; Ezhava men 10.9%, former slave castes 5.3%; Malabar Muslim men 14.8%. Salience 0.59. Identity among the literate 0.37 (Canara 0.028).
+- **Grievance:** jenmis 2.05 (after the 1867 tenancy law), savarna conservatives 1.55, Malabar nobles 1.17, Nair landholders 0.57. No rising 1858–67 (hazards of 19%, 18% and 27% in 1859, 1865 and 1867 were not drawn).
+- **Mappila south:** no outbreak 1858–67.
+- **Pressure points:** temple entry and temple roads; office for the Ezhavas; forced labour (oozhiyam); Madhava Rao and the king (our history: dismissed 1872); the Great Famine (1876–78); the cession of South-East Wynad (1877, canon); plantations in the hills.
 
 ## State at 1 January 1858 (approved 2026-10-17, autonomous run)
 - **Head of state:** Uthram Thirunal (r. from Dec 1846). Heir: Ayilyam Thirunal (b. 1832). **Dewan: T. Madhava Rao** (acting from 1857; earlier tutor to the princes). Resident: Cullen (to 1860).

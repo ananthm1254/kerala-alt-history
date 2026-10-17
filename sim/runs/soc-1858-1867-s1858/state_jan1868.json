@@ -99,31 +99,23 @@
  },
  "partial": {
   "travancore": {
-   "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.04800000000000004,
-   "slavery": 0.31000000000000005,
    "road_bans": 0.5
   },
   "cochin": {
-   "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.04800000000000004,
-   "slavery": 0.31000000000000005,
    "road_bans": 0.5
   },
   "malabar": {
-   "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.04800000000000004,
-   "slavery": 0.31000000000000005,
    "road_bans": 0.5
   },
   "canara": {
-   "dress_codes": 0.25,
    "caste_taxes": 0.5,
    "school_exclusion": 0.04800000000000004,
-   "slavery": 0.31000000000000005,
    "road_bans": 0.5
   }
  }

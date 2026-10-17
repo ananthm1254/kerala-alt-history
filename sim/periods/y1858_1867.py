@@ -63,11 +63,15 @@ LAND_CHOICE = "all-divisions"
 # abolished, salaries raised. Fiscal effect = the measured real 'Madhava Rao step' (bt_fiscal: rho x0.965 from 1865);
 # trade freed -> avarna mobility +0.02 from 1862
 REFORM_STEP = params.load("fiscal")["reform_step_1865"]
+# A-AA3b (review fix): the reforms' cost side: salaries raised by more than half, taken as ordinary costs rising from
+# 71.8% to 74% of revenue from 1861 (salaries assumed about a twentieth of ordinary costs before)
+ORD_SHARE_1861 = 0.74
 # A-AA4: the railway (user decides; recommended 'kerala-line').
 #  'madras-only': the Madras Railway runs to Beypore (1861) through Malabar; Kerala gives the land
 #  'kerala-line': also a Kerala State Railway from the Madras line at Pattambi to Thrissur and Ernakulam (about 65
-#      miles, broad gauge), built 1863-68 for about Rs 1 crore (Rs 20 lakh a year; A-AA4b: Rs 1.5 lakh a mile, the
-#      Indian guaranteed lines' cost); revenue +3% in Cochin and Travancore from 1869 (assumption)
+#      miles, broad gauge), built 1863-67 for about Rs 1 crore (Rs 20 lakh a year; A-AA4b: Rs 1.5 lakh a mile, an
+#      unsourced estimate); it opens in 1868; its revenue effect (+3% in Cochin and Travancore from 1869) and upkeep
+#      (Rs 2 lakh a year) are modelled from the 1868 period on; receipts are assumed to cover working expenses
 RAIL = {"madras-only": {"rs": 0, "years": ()}, "kerala-line": {"rs": 2000000, "years": tuple(range(1863, 1868))}}
 RAIL_CHOICE = "kerala-line"
 # A-AA5: schools: Rs 0.07 -> 0.10 a head; grant-in-aid to mission and private schools from 1863 (mission places
@@ -75,7 +79,7 @@ RAIL_CHOICE = "kerala-line"
 BUDGET = {1858: 0.070, 1867: 0.100}
 OPEN = {"avarna": (0.95, 1.0), "bonded": (0.50, 0.80)}
 GIRLS = (0.45, 0.55)
-SCHOOLS_HURT = 0.10
+SCHOOLS_HURT = 0.10      # the 1858-67 expansion (earlier programmes enter REFORMS)
 GRANT_IN_AID = 1863
 MISSIONS = {"travancore": {1857: 0.42, 1867: 0.46}, "cochin": {1857: 0.22, 1867: 0.26},
             "malabar": {1857: 0.10, 1867: 0.13}, "canara": {1857: 0.14, 1867: 0.18}}           # A-AA6
@@ -167,7 +171,7 @@ def main(canon: bool):
                 reforms.append(("savarna_conservatives", dr["acute"][0], dr["dress"] + 1))
             if dr["roads"]:
                 reforms += [("savarna_conservatives", dr["acute"][1], dr["roads"] + 1), ("temple_trustees", dr["trustees"], dr["roads"] + 1)]
-            reforms += [("jenmis", land["jenmi"], 1868), ("nair_chiefs", land["nair"], 1866)]
+            reforms += [("jenmis", land["jenmi"], 1868), ("nair_chiefs", land["nair"], 1868)]
             hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.05, "jenmis": 0.2}
             for g, h in pk.standing_hurt(reforms, y).items():
                 hurt[g] = hurt.get(g, 0.0) + h
@@ -182,13 +186,13 @@ def main(canon: bool):
                 blow("savarna_conservatives", dr["acute"][1])
                 if dr["trustees"]:
                     blow("temple_trustees", dr["trustees"])
-            if y == 1865:
-                blow("nair_chiefs", land["nair"])               # Pattom: the state's tenants become owners
-            if y == 1867:
-                blow("jenmis", land["jenmi"])
+            if y == 1867:                                   # Jenmi-Kudiyan / tenancy: Namboodiri and Nair jenmis
+                blow("jenmis", land["jenmi"]); blow("nair_chiefs", land["nair"])   # (Pattom, 1865, costs only the fisc)
             G = society.grievance_step(sp, G, hurt)
+            hz = {}
             for g, v in sorted(G.items()):
                 h = society.revolt_hazard(sp, v, LEGIT[y], acute.get(g, 0.0))
+                hz[g] = h
                 if run.rng.random() < h:
                     ev = {"year": y, "group": g, "hazard": h}
                     if h < DISTURBANCE_BELOW:
@@ -196,15 +200,14 @@ def main(canon: bool):
                     else:
                         ev.update(kind="rising", **fight(run.rng, RISING))
                     events.append(ev)
-            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}})
+            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}, **{f"h_{g}": v for g, v in hz.items()}})
         pol = pd.DataFrame(rows)
         run.save_table("grievance", pol); run.save_json("events", events)
         run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} {e['kind']} (h={e['hazard']:.3f})"
                                               + (f" {'rebels win' if e.get('rebels_win') else 'suppressed'}" if e['kind'] == 'rising' else "")
                                               for e in events) or "none")
         print(run.summary)
-        print("peak hazards:", {g: round(max(society.revolt_hazard(sp, r[f"G_{g}"], LEGIT[int(r['year'])]) for _, r in pol.iterrows()), 3)
-                                for g in G})
+        print("peak hazards (with acute blows):", {g: (round(pol[f"h_{g}"].max(), 3), int(pol.year[pol[f"h_{g}"].idxmax()])) for g in G})
 
     shocks = shk.load(["real"])
     start = json.load(open(START))
@@ -263,8 +266,11 @@ def main(canon: bool):
         if y >= GRANT_IN_AID:
             inst += 0.15 * schools                               # grants to mission and private schools (A-AA5)
         railway = rail["rs"] if y in rail["years"] else 0.0
+        if y >= TALUK_ENGLISH[0]:          # review fix: the taluk schools' cost is set in 1837 prices, like the pupil count
+            inst += TALUK_ENGLISH[1] * (economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW) - 1)
         works = 0.01 * total + 160000 + inst
-        available = total - ORD_SHARE * total - schools - works - railway
+        ords = ORD_SHARE_1861 if y >= 1861 else ORD_SHARE
+        available = total - ords * total - schools - works - railway
         paid = min(SUB_FIXED + arrears, max(available, 0.0) + reserve); arrears = SUB_FIXED + arrears - paid   # the reserve pays first
         surplus = available - paid
         revs.append(total)
@@ -311,7 +317,8 @@ def main(canon: bool):
                 ab.append("dress_codes")
             if dr["roads"] and y == dr["roads"] and dr["road_w"] == 0.0:
                 ab.append("road_bans")
-            mis = interp(MISSIONS[d], y) * (1.3 if y >= GRANT_IN_AID else 1.0)
+            mis = interp(MISSIONS[d], y)
+            gia = 1.3 if y >= GRANT_IN_AID else 1.0          # review fix: grant-in-aid adds school places, not presence
             pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
             econ = {s: interp(ECON_INDEX[s], y) for s in ECON_INDEX}
             if y >= 1862:
@@ -319,10 +326,12 @@ def main(canon: bool):
             if y >= 1865:
                 econ["avarna"] += land["econ"]                            # A-AA2: Pattom / tenancy
             w_mult = {"muslim": 1.8} if d == "malabar" else {}
-            policy[d] = {"abolish": ab, "econ": econ, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
+            policy[d] = {"abolish": ab, "econ": econ, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1 * gia,
                          "print_reach": interp(PRINT, y) * PRINT_DIV[d], "state_rs": interp(BUDGET, y) * pscale * sum(g[d].values()),
                          "open": {"avarna": op_av, "bonded": op_bd}, "girls": GIRLS[0] + t * (GIRLS[1] - GIRLS[0]), "w_mult": w_mult}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)
+        for d in st["partial"]:                       # drop partial weights of disabilities no longer in force
+            st["partial"][d] = {k: v for k, v in st["partial"][d].items() if k in st["in_force"][d]}
         srows += r; sev += e
     sdf = pd.DataFrame(srows)
     with Run("soc", "1858-1867", SEED, inputs={"rng_seed": 18677, "dress": DRESS_CHOICE, "land": LAND_CHOICE, "budget": BUDGET,
