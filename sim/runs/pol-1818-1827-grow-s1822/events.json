@@ -1,12 +1,27 @@
 [
  {
+  "year": 1822,
+  "group": "canara_chiefs",
+  "hazard": 0.013906585623092785,
+  "kind": "disturbance"
+ },
+ {
   "year": 1824,
   "group": "jenmis",
   "hazard": 0.2545742295378981,
   "kind": "rising",
   "rebels_win": false,
-  "p_rebels": 0.040372146506451816,
-  "rebel_cas": 827,
-  "company_cas": 40
+  "p_rebels": 0.08149274750747097,
+  "rebel_cas": 889,
+  "company_cas": 70,
+  "rebel_force": {
+   "regular": 98.16056537251708,
+   "irregular": 4759.1243300581855
+  },
+  "government_force": {
+   "regular_european": 614.7765118765814,
+   "regular": 1831.7006710713072,
+   "irregular": 0.0
+  }
  }
 ]

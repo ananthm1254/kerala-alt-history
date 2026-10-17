@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1818** (1757–1817 simulated and approved; see `timeline/1757.md`–`1817.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1818' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1828** (1757–1827 simulated and approved; see `timeline/1757.md`–`1827.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1828' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,15 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1828 (approved 2026-10-17, autonomous run)
+- **Head of state:** Swathi Thirunal (aged 14) under the regency of Gowri Parvathi Bayi; majority due in 1829. **Dewan: Venkata Rao** (from 1821). Residents: Munro to 1819, then McDowall and Newall.
+- **Reforms in force:** the rescript at Rs 0.020 a head, with 3.9 state places per 100 school-age children; Ezhava, Tiyya and Nadar children admitted (50% of places open); girls' classes (from 1820); an English class at the Huzur school (1825); state books printed at the CMS press (from 1824); the slaves' protection regulation (1824); the Malabar resurvey (1822–26); roads (1823–27); courts, vaccination, temple administration.
+- **Struggles:** the Channar upper-cloth clashes (1822, and from 1827); the 1824 jenmi resistance to the slave regulation, suppressed. Pazhassi Raja (74) is alive and loyal.
+- **Population (1 Jan 1828):** Travancore 1.519 M, Cochin 0.373 M, Malabar 1.483 M, Canara 0.391 M (**3.77 M**). Cholera killed about 55,000 in 1818–19.
+- **Revenue 1827:** Rs 88.9 lakh (prices up about 30% since 1817); subsidy Rs 10.7 lakh, fixed; **a reserve of about Rs 65 lakh** kept for the adult king.
+- **Society** (`sim/runs/soc-1818-1827-s1818/state_jan1828.json`): male literacy 12% in Travancore (9% Malabar), female 0.3%; Ezhava men 1.6%. Disabilities index 0.71; salience 0.81; identity 0.007.
+- **Pressure points:** jenmi grievance (1.76, about 5% a year); Malabar nobles; temple trustees; savarna conservatives; Channar dress; Canara cash assessments; the CMS and the Syrian church.
 
 ## State at 1 January 1818 (approved 2026-10-17, autonomous run)
 - **Head of state:** Swathi Thirunal (b. 16 Apr 1813), under the regency of **Rani Gowri Parvathi Bayi** (from 1815). **Dewan: Reddi Rao** (from Sept 1817). **Resident: Col. John Munro** (Dewan himself 1811–14).

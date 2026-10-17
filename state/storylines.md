@@ -32,6 +32,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Modernisation programme (user direction) | 1792 | Kesavadas's modest programme survived his fall; grievance among Nair chiefs, Cochin chiefs, Malabar nobles. Next: Munro era (1810s), rescript 1817 | open |
 | Velu Thampi and the Resident (E8) | 1802 | **Resolved 1809**: revolt crushed; Velu Thampi died at Mannadi | resolved 1809 |
 | Mappila grievance in south Malabar (E12) | 1790 | Tenants confirmed in occupancy (1792); jenmis restored to title. Next: unrest engine | open |
-| Malayalam print and identity | 1772 | No Malayalam press in Kerala yet. Next: CMS press 1821 | open |
+| Malayalam print and identity | 1772 | CMS press 1821; Malayalam printing from c.1824; state books printed there. Next: state press | open |
 | Education (user direction) | 1817 | Rescript funded and open to avarna children; a conservative rising crushed in 1817. Next: budget growth, girls' classes, an English class, a college | open |
-| Caste reform (user direction) | 1812 | Slave trade banned; ornaments and caste taxes eased; schools opened to avarna. Next: Channar dress agitations (1822, 1827–29), protection of agrestic slaves | open |
+| Caste reform (user direction) | 1812 | Slave trade banned; ornaments and caste taxes eased; schools opened to avarna; slaves' protection regulation (1824). Channar clashes 1822, 1827–. Next: the 1829 dress settlement | open |
+| Treasury reserve | 1818 | About Rs 65 lakh by 1827, kept for the adult king. Next: Swathi Thirunal's programme | open |
