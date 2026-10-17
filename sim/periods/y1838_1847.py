@@ -76,8 +76,13 @@ RESERVE_RULE = "cap-works"
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02}
+# A-Y8: the Resident (user decides; recommended 'treaty'). 'real': Cullen (Resident from Sept 1840) dominates the
+# administration, the Dewan is removed in 1842 and the king withdraws from business (legitimacy 1.0 from 1842, as for
+# a weak ruler); 'treaty': the king keeps his Dewan and confines the Resident to the treaty's business, which the
+# punctual subsidy and the reserve make possible (legitimacy stays 0.8)
+RESIDENT = "treaty"
 # A-S11: legitimacy. Swathi Thirunal, popular, to his death (Dec 1846; real date kept, R); Uthram Thirunal from 1847
-LEGIT = {**{y: 0.8 for y in range(1838, 1847)}, 1847: 1.0}
+LEGIT = {**{y: (1.0 if RESIDENT == "real" and y >= 1842 else 0.8) for y in range(1838, 1847)}, 1847: 1.0}
 STANDING = 0.3
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
@@ -136,7 +141,7 @@ def main(canon: bool):
     pol0 = pd.read_csv(PRIOR_POL).iloc[-1]
     G = {k[2:]: float(v) for k, v in pol0.items() if k.startswith("G_")}
     with Run("pol", "1838-1847", 1840, tag=f"{PROGRAMME}-{SLAVERY_CHOICE}-{VAIKUNDAR}", inputs={
-            "programme": prog, "slavery": sl, "vaikundar": VAIKUNDAR, "legit": LEGIT}) as run:
+            "programme": prog, "slavery": sl, "vaikundar": VAIKUNDAR, "resident": RESIDENT, "legit": LEGIT}) as run:
         rows, events = [], []
         for y in YEARS:
             hurt = {"malabar_nobles": 0.3, "jenmis": 0.2 + STANDING * (0.3 + 0.4), "canara_chiefs": 0.15,

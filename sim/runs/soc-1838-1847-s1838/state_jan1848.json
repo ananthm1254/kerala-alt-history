@@ -1,0 +1,134 @@
+{
+ "lit": {
+  "travancore": {
+   "savarna|m": 0.3697684606516831,
+   "avarna|m": 0.04868785799117545,
+   "bonded|m": 0.022279191955916815,
+   "christian|m": 0.22040282095743172,
+   "muslim|m": 0.0896257105949161,
+   "savarna|f": 0.018408601888830867,
+   "avarna|f": 0.012181406580857411,
+   "bonded|f": 0.005977461795452665,
+   "christian|f": 0.01863004031767614,
+   "muslim|f": 0.006704300944376563
+  },
+  "cochin": {
+   "savarna|m": 0.36849791864124204,
+   "avarna|m": 0.03852352190764674,
+   "bonded|m": 0.010844313861947012,
+   "christian|m": 0.20769740085302085,
+   "muslim|m": 0.08899043958969557,
+   "savarna|f": 0.018092538770434707,
+   "avarna|f": 0.009652901633688116,
+   "bonded|f": 0.003132893729887208,
+   "christian|f": 0.015469409133714515,
+   "muslim|f": 0.0065462693851784815
+  },
+  "malabar": {
+   "savarna|m": 0.36771027664064426,
+   "avarna|m": 0.03222238590286517,
+   "bonded|m": 0.0037555358565677472,
+   "christian|m": 0.1998209808470439,
+   "muslim|m": 0.08859661858939673,
+   "savarna|f": 0.017878103769301653,
+   "avarna|f": 0.007937421624623709,
+   "bonded|f": 0.001202978719689748,
+   "christian|f": 0.013325059122384008,
+   "muslim|f": 0.006439051884611956
+  },
+  "canara": {
+   "savarna|m": 0.3678855768001783,
+   "avarna|m": 0.0336247871791371,
+   "bonded|m": 0.005333237292373667,
+   "christian|m": 0.2015739824423838,
+   "muslim|m": 0.08868426866916371,
+   "savarna|f": 0.01793312159557408,
+   "avarna|f": 0.00837756423480311,
+   "bonded|f": 0.0016981391561415723,
+   "christian|f": 0.013875237385108256,
+   "muslim|f": 0.0064665607977481675
+  }
+ },
+ "in_force": {
+  "travancore": [
+   "caste_taxes",
+   "dress_codes",
+   "forced_labour",
+   "office_exclusion",
+   "road_bans",
+   "school_exclusion",
+   "slavery",
+   "temple_bans"
+  ],
+  "cochin": [
+   "caste_taxes",
+   "dress_codes",
+   "forced_labour",
+   "office_exclusion",
+   "road_bans",
+   "school_exclusion",
+   "slavery",
+   "temple_bans"
+  ],
+  "malabar": [
+   "caste_taxes",
+   "dress_codes",
+   "forced_labour",
+   "office_exclusion",
+   "road_bans",
+   "school_exclusion",
+   "slavery",
+   "temple_bans"
+  ],
+  "canara": [
+   "caste_taxes",
+   "dress_codes",
+   "forced_labour",
+   "office_exclusion",
+   "road_bans",
+   "school_exclusion",
+   "slavery",
+   "temple_bans"
+  ]
+ },
+ "identity": {
+  "travancore": 0.12236574736991389,
+  "cochin": 0.12146579923118432,
+  "malabar": 0.12095728226628043,
+  "canara": 0.012610485324292394
+ },
+ "G": {
+  "cochin_chiefs": 1.2235275999999997,
+  "nair_chiefs": 0.8823509999999999,
+  "temple_trustees": 0.14705849999999998,
+  "jenmis": 0.9705849999999999,
+  "malabar_nobles": 0.9705849999999999,
+  "mappila_tenants": 0.27730999999999995
+ },
+ "partial": {
+  "travancore": {
+   "dress_codes": 0.25,
+   "caste_taxes": 0.5,
+   "school_exclusion": 0.29400000000000004,
+   "slavery": 0.3
+  },
+  "cochin": {
+   "dress_codes": 0.25,
+   "caste_taxes": 0.5,
+   "school_exclusion": 0.29400000000000004,
+   "slavery": 0.3
+  },
+  "malabar": {
+   "dress_codes": 0.25,
+   "caste_taxes": 0.5,
+   "school_exclusion": 0.29400000000000004,
+   "slavery": 0.3
+  },
+  "canara": {
+   "dress_codes": 0.25,
+   "caste_taxes": 0.5,
+   "school_exclusion": 0.29400000000000004,
+   "slavery": 0.3
+  }
+ }
+}

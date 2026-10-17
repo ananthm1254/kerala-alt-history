@@ -1,0 +1,28 @@
+[
+ {
+  "year": 1838,
+  "group": "savarna_conservatives",
+  "hazard": 0.10055346187538113,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.0682482515566371,
+  "rebel_cas": 1092,
+  "company_cas": 45,
+  "rebels": 4146.764765720762,
+  "rebel_force": {
+   "regular": 268.1530395924371,
+   "irregular": 3878.611726128325
+  },
+  "government_force": {
+   "regular_european": 768.8262152496354,
+   "regular": 1611.0462125736183,
+   "irregular": 0.0
+  }
+ },
+ {
+  "year": 1839,
+  "group": "canara_chiefs",
+  "hazard": 0.008038912812932399,
+  "kind": "disturbance"
+ }
+]

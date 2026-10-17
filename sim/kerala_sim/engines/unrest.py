@@ -47,11 +47,20 @@ class UnrestParams:
     sizes: pd.DataFrame  # rows with participants / rebels_killed / victims_killed for the bootstrap
 
 
-def fit(df: pd.DataFrame | None = None) -> UnrestParams:
+# A-Y4b: the compiled list is incomplete (web-search sources only). Where a historian's count of a sub-period is
+# known it replaces the rows for that sub-period: Logan (1887) counts 22 outbreaks in 1836-53.
+REFERENCE_COUNTS = {(1836, 1853): 22}
+
+
+def fit(df: pd.DataFrame | None = None, reference: dict | None = None) -> UnrestParams:
     df = load() if df is None else df
+    reference = REFERENCE_COUNTS if reference is None else reference
     rates = {}
     for a, b in ERAS:
-        n = int(((df.year >= a) & (df.year <= b)).sum())
+        n = float(((df.year >= a) & (df.year <= b)).sum())
+        for (ra, rb), cnt in reference.items():
+            if a <= ra and rb <= b:
+                n += cnt - float(((df.year >= ra) & (df.year <= rb)).sum())
         rates[(a, b)] = n / (b - a + 1)
     cols = ["participants", "rebels_killed", "victims_killed"]
     sizes = df[cols].apply(pd.to_numeric, errors="coerce")
@@ -69,10 +78,18 @@ def year_outbreaks(p: UnrestParams, year: int, rng, tenure_mult: float, price_mu
     lam = era_rate(p, year) * tenure_mult * price_mult
     n = int(rng.poisson(lam))
     out = []
+    known = p.sizes[p.sizes.participants.notna()]
+    vic = p.sizes.victims_killed.dropna().to_numpy()
     for _ in range(n):
         ev = {"year": year, "lambda": lam}
-        for c in ("participants", "rebels_killed", "victims_killed"):
-            s = p.sizes[c].dropna().to_numpy()
-            ev[c] = int(rng.choice(s)) if len(s) else None
+        if len(known):                      # bootstrap a real outbreak's band; a blank rebels_killed = all (they sought death)
+            row = known.iloc[int(rng.integers(len(known)))]
+            ev["participants"] = int(row.participants)
+            # A-Y4c: a blank rebels_killed = all of a small band (they sought death); half of a large one (>20)
+            ev["rebels_killed"] = (int(row.rebels_killed) if pd.notna(row.rebels_killed)
+                                   else int(row.participants) if row.participants <= 20 else int(row.participants // 2))
+        else:
+            ev["participants"] = ev["rebels_killed"] = None
+        ev["victims_killed"] = int(rng.choice(vic)) if len(vic) else None
         out.append(ev)
     return out

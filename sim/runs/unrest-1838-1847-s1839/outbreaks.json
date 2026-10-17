@@ -1,0 +1,13 @@
+{
+ "tenure_mult": 0.4919211461763855,
+ "events": [
+  {
+   "year": 1847,
+   "lambda": 0.5387707791455651,
+   "participants": 9,
+   "rebels_killed": 9,
+   "victims_killed": 5,
+   "troops": 138
+  }
+ ]
+}

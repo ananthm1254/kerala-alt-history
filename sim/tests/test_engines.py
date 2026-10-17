@@ -105,7 +105,7 @@ def test_unrest_poisson_scales_with_tenure():
     import pandas as pd
     from kerala_sim.engines import unrest
     df = pd.DataFrame({"year": [1840] * 21, "participants": [10] * 21, "rebels_killed": [9] * 21, "victims_killed": [2] * 21})
-    p = unrest.fit(df)
+    p = unrest.fit(df, reference={})
     assert abs(unrest.era_rate(p, 1840) - 1.0) < 1e-9
     rng = np.random.default_rng(0)
     n_full = sum(len(unrest.year_outbreaks(p, 1840, rng, 1.0)) for _ in range(2000))
