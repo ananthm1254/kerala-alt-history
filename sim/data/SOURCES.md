@@ -25,3 +25,10 @@ Raw files are in `sim/data/raw/` (unchanged), hand-entered sourced tables in `si
 | Battle infoboxes (17 engagements 1746–1803) | en.wikipedia.org (raw wikitext) | Strengths, results | 2026-10-07 | `raw/wikipedia_battle_infoboxes_2026-10-07.json`, curated in `manual/battles.csv` (drilled shares and European-officered flags are judgements, noted per row) |
 | Travancore army c. 1750s | en.wikipedia.org/wiki/Nair_Brigade (Orme) | 50,000 men; 10,000 drilled Nairs | 2026-10-07 | calibrate.py |
 | 1805 subsidy | en.wikipedia.org/wiki/Travancore_rebellion | Additional subsidy Rs 401,655; arrears Rs 662,669 | 2026-10-07 | shocks/real.yaml |
+
+## Mappila outbreaks and Malabar eviction suits (added 2026-10-17)
+
+| Dataset | Source | Contents | Accessed | Notes |
+|---|---|---|---|---|
+| `manual/mappila_outbreaks.csv` | Logan, *Malabar Manual* (1887) and C. Gopalan Nair, *The Moplah Rebellion, 1921* (1923) outbreak lists as reproduced on dharmadispatch.in / vishwabharath.com; Wikipedia "Mappila riots" (via military-history.fandom.com mirror); Innes, *Malabar Gazetteer* (1908) as quoted by madhyamamonline.com and CPPR "A Hundred Years Ago"; Wikipedia "Jenmi", "Fazal Pookoya Thangal"; Kerala Police Pandikkad PS page; JAS 36(2) 1977 correspondence | 20 outbreaks 1836–1919 + the 1921 rebellion as one flagged row (excluded by `engines/unrest.py`) | 2026-10-17 | **Incomplete**: Dale counts ~33 outbreaks 1836–1919 and Logan ~22 in 1836–54. archive.org and wikipedia.org were unreachable; rows come from web-search snippets, several via partisan sites reproducing the official list. 1855 Conolly date from general knowledge. Missing: 1873, 1877, 1880, 1883, 1898 etc. and most 1851 entries. Blank = unknown; never filled by guess. Per-row source and quality columns. |
+| `manual/malabar_eviction_suits.csv` | — | header only | 2026-10-17 | No figures retrieved. Leads: *Report of the Malabar Special Commission 1881–82* (Logan), Innes 1908, Panikkar 1989. |
