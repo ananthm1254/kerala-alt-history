@@ -1,0 +1,17 @@
+run_id: mil-1798-1807-fourth-mysore-war-s1799
+engine: mil
+period: 1798-1807
+seed: 1799
+date_run: '2026-10-17'
+inputs:
+  force:
+    regular:
+    - 3000
+    - 5000
+    irregular:
+    - 2000
+    - 4000
+  loss:
+  - 0.02
+  - 0.05
+shocks: []

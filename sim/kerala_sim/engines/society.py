@@ -33,7 +33,8 @@ where ``girls`` is girls' access relative to boys (a policy input: girls' school
 Each reform hurts some elite groups (``hurt[group]`` per year in force). Grievance accumulates and decays::
 
     G_e(t+1) = G_e(t) * (1 - decay) + hurt_e(t)
-    hazard_e = h0 * exp(k * G_e) * legit_mult        (per year; an organised revolt or conspiracy by group e)
+    hazard_e = (h0 * exp(k * G_e) + a_acute * acute_e) * legit_mult   (per year; organised revolt by group e;
+                                                                      acute_e = a sudden new blow this year)
 
 ``legit_mult`` > 1 under a minor ruler, regency or a foreign-run administration, < 1 for an established,
 popular ruler. A revolt that occurs is fought out with the military engine.
@@ -82,9 +83,10 @@ class SocietyParams:
     cost_per_pupil_rs_1810: float = 4.0                 # A-S7: yearly cost of a vernacular school place (1810 Rs)
     school_age_share: float = 0.14                      # A-S8: children aged ~6-12
     # reform politics (A-S9..A-S11)
-    decay: float = 0.15
+    decay: float = 0.30   # grievance half-life ~2 years
     h0: float = 0.005     # calibrated loosely: ~0.4%/yr per group under a revered ruler with low grievance
     k: float = 1.2        # (Dharma Raja 1758-98: no revolt) and ~0.4/yr under Velu Thampi's levies (1799-1809: 4 risings)
+    a_acute: float = 0.4  # acute term: a sudden blow (levy, pay cut) this year; 1799 levies and the 1804 cut both provoked risings
     # caste (A-S12..A-S14)
     a_lit: float = 1.5
     a_conv: float = 2.0
@@ -132,8 +134,10 @@ def grievance_step(p: SocietyParams, G: dict, hurt: dict) -> dict:
     return {e: G.get(e, 0.0) * (1 - p.decay) + hurt.get(e, 0.0) for e in set(G) | set(hurt)}
 
 
-def revolt_hazard(p: SocietyParams, G_e: float, legit_mult: float = 1.0) -> float:
-    return float(min(0.95, p.h0 * np.exp(p.k * G_e) * legit_mult))
+def revolt_hazard(p: SocietyParams, G_e: float, legit_mult: float = 1.0, acute: float = 0.0) -> float:
+    """Chronic grievance G_e plus an acute term for this year's new blow (``acute`` = this year's hurt above
+    the group's ordinary level)."""
+    return float(min(0.95, (p.h0 * np.exp(p.k * G_e) + p.a_acute * acute) * legit_mult))
 
 
 # --------------------------------------------------------------------------------------------- caste

@@ -1,0 +1,21 @@
+[
+ {
+  "year": 1804,
+  "kind": "mutiny",
+  "rebels": {
+   "regular": 2810.586553280584,
+   "irregular": 6561.873506148573
+  },
+  "state": {
+   "regular": 1606.8007484605332,
+   "regular_european": 2719.949817785135,
+   "irregular": 0.0,
+   "fortified": false
+  },
+  "p_a": 0.11323290482051696,
+  "a_won": false,
+  "upset": false,
+  "casualties_a": 2163,
+  "casualties_b": 69
+ }
+]
