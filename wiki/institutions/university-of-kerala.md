@@ -5,13 +5,13 @@ status: altered-real
 date: 1857
 tags: []
 related: [maharaja-s-college, education-in-kerala, uthram-thirunal, vemuri-krishna-rao]
-sim_runs: [econ-1848-1857-s1848, soc-1848-1857-s1848]
+sim_runs: [econ-1878-1887-s1878, econ-1848-1857-s1848, soc-1848-1857-s1848]
 aliases: [University of Travancore, Kerala University]
 ---
 
 # University of Kerala
 
-This article covers the university's foundation and its history to 1877. For the college from which it grew, see [[Maharaja's College]].
+This article covers the university's foundation and its history to 1887. For the college from which it grew, see [[Maharaja's College]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -68,10 +68,21 @@ In 1866 the Raja's College at Thiruvananthapuram added degree classes in arts an
 ### Position in 1877
 By the end of 1877 about 3,000 pupils attended the English schools; about 200 candidates matriculated and 51 graduated each year, and about 484 degrees had been given in 1868–1877. These figures are bookkeeping rather than calibrated estimates.[^u77][^u68eng]
 
+## Growth, 1878–1887
+
+### New colleges
+At Calicut the Zamorin's school became the Kerala Vidyasala in 1878, open to Hindu boys of every caste.[^v78] In 1880 the Jesuits founded St Aloysius College at Mangalore, in this history a college of the university.[^v80] More taluk English schools opened in 1880, and the English-school pupils who were the university's matriculation candidates rose from about 3,000 to about 4,300.[^v78a][^v78eng]
+
+Three state institutions of higher education opened at Thiruvananthapuram in the decade: a [[Medical School, Thiruvananthapuram|medical school]] (1883), a [[Sanskrit College, Thiruvananthapuram|Sanskrit college]] (1885) and a [[Women's College, Thiruvananthapuram|women's college]] (1886). Their relation to the university is not settled in the timeline.[^v87a]
+
+### Position in 1887
+About 290 candidates matriculated each year from 1880, against about 200 before, and graduates rose from about 51 a year to about 72 from 1884; in all about 592 degrees were given in 1878–1887. These figures are bookkeeping rather than calibrated estimates.[^v78eng][^v87]
+
 ## See also
 - [[Maharaja's College]]
 - [[Education in Kerala]]
 - [[Uthram Thirunal]]
+- [[Medical School, Thiruvananthapuram]]
 
 ## Notes
 In our history Travancore had no university until the University of Travancore was founded in 1937; it was renamed the University of Kerala in 1957. Its colleges were affiliated to the University of Madras, incorporated on 5 September 1857.[^res] The university of 1857, the colleges at Calicut and Mangalore, and the reading of Wood's Despatch as a programme for the kingdom belong to this history. The matriculation figures are bookkeeping rather than a calibrated estimate.[^az8]
@@ -98,3 +109,9 @@ In our history Travancore had no university until the University of Travancore w
 [^u73]: Approved timeline, 1873.
 [^u75]: Approved timeline, 1875.
 [^u77]: Approved timeline, 1877.
+[^v78]: Approved timeline, 1878; real-history research notes for 1873–1887.
+[^v78a]: Approved timeline, 1878 (decision D5, assumption A-AC6).
+[^v80]: Approved timeline, 1880.
+[^v87]: Approved timeline, 1887.
+[^v87a]: Approved timeline, 1883, 1885 and 1886.
+[^v78eng]: Simulation run `econ-1878-1887-s1878` (English schools, matriculates and graduates; assumption A-Z8).

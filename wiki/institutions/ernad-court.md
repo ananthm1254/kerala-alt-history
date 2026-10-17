@@ -50,7 +50,6 @@ The jenmis took the court as a second blow after the [[Emancipation Proclamation
 - [[Mappila schools]]
 - [[Malabar Settlement of 1792]]
 - [[Landholders' rising of 1853]]
-- [[Malabar Tenancy Act (1887)]]
 
 ## Notes
 The court belongs to this history. In our history Malabar was a district of the Madras Presidency and had no tenancy law until 1887; the Special Commissioner T. L. Strange rejected the agrarian reading of the outbreaks in 1852, and the Company relied on Act XXIII of 1854, which imposed collective fines.[^res]

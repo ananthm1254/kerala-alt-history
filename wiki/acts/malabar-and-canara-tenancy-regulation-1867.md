@@ -58,7 +58,6 @@ The unrest model lowered the rate of Mappila outbreaks by a further quarter from
 - [[Jenmi–Kudiyan Proclamation]]
 - [[Pandarapattam Proclamation]]
 - [[Jenmi rising of 1870]]
-- [[Malabar Tenancy Act (1887)]]
 
 ## Notes
 The regulation belongs to this history. In our history Malabar and South Canara were British districts with no tenancy law until 1887, when the Malabar Compensation for Tenants' Improvements Act was passed.[^res2]

@@ -13,7 +13,7 @@ aliases: [Kerala Varma, Kerala Varma Valiakoi Thampuran, Kerala Kalidasa]
 
 # Kerala Varma Valiya Koil Thampuran
 
-This article covers his life to 1877 in detail.
+This article covers his life to 1887 in detail.
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -43,7 +43,11 @@ In 1867 a Text Book Committee was formed under Kerala Varma, in the kingdom's pr
 In 1875 Kerala Varma was arrested, with the sanction of the British Resident, over an alleged court intrigue; by one account he was suspected of intriguing with [[Visakham Thirunal]] and Madhava Rao.[^res2][^tl75] He was held at Alappuzha and then, about 1877, moved to house arrest at Haripad, at the Ananthapuram palace. His wife was refused leave to join him and her allowances were cut. The sequence of these events, and the length of the internment, conflict between sources.[^res2] In the kingdom's political model the affair cost the crown standing in 1875–1877.[^tl75]
 
 ## Later life
-He was released in 1880, when Visakham Thirunal succeeded [[Ayilyam Thirunal]], and returned to favour.[^tl80] His Malayalam *Abhijnana Sakuntalam* followed in 1882.[^tl82] His *Mayura Sandesam*, written during the internment, is dated 1894.[^res2] He died on 22 September 1914.[^ppl]
+### Release and return to favour, 1880–1887
+He was released in 1880, when Visakham Thirunal succeeded [[Ayilyam Thirunal]], and returned to favour.[^tl80] After his release he wrote *Visakhavijayam*, in praise of the new king.[^res2] His Malayalam rendering of Kalidasa's *Abhijnana Sakuntalam* followed in 1882.[^tl82] His years at court coincided with the founding of a [[Sanskrit College, Thiruvananthapuram|Sanskrit college]] at Thiruvananthapuram in 1885 and with the spread of Malayalam print: by 1887 the newspapers [[Kerala Mithram]], [[Kerala Pathrika]] and [[Deepika]], with the state gazette, reached about 62% of the literate in the kingdom's society model.[^k85][^k87]
+
+### Later works
+His *Mayura Sandesam*, written during the internment, is dated 1894.[^res2] He died on 22 September 1914.[^ppl]
 
 ## See also
 - [[Education in Kerala]]
@@ -65,3 +69,5 @@ His life, the Text Book Committee, the internment and his release follow our his
 [^tl77]: Approved timeline, 1877 (simulation run `soc-1868-1877-s1868`).
 [^tl80]: Approved timeline, 1880.
 [^tl82]: Approved timeline, 1882.
+[^k85]: Approved timeline, 1885.
+[^k87]: Approved timeline, 1887 (simulation run `soc-1878-1887-s1878`).
