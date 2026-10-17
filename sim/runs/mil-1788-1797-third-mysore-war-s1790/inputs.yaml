@@ -1,0 +1,21 @@
+run_id: mil-1788-1797-third-mysore-war-s1790
+engine: mil
+period: 1788-1797
+seed: 1790
+date_run: '2026-10-17'
+inputs:
+  force:
+    regular:
+    - 3000
+    - 5000
+    irregular:
+    - 3000
+    - 6000
+  months:
+    '1790': 6
+    '1791': 12
+    '1792': 3
+  loss:
+  - 0.03
+  - 0.08
+shocks: []

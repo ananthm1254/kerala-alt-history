@@ -34,3 +34,14 @@ def military():
     from .engines.military import MilParams
     v = load("military")
     return MilParams(q=v["q"], F=v["F"], Qe=v["Qe"], beta=v["beta"])
+
+
+def society():
+    """Literacy block fitted by backtests/bt_society.py; other society parameters are assumptions (defaults)."""
+    from .engines.society import SocietyParams, STRATA
+    v = load("society")
+    p = SocietyParams()
+    p.T = v["T"]
+    p.trad_m = {s: v[f"trad_m_{s}"] for s in STRATA}
+    p.trad_f = {s: v[f"trad_f_{s}"] for s in STRATA}
+    return p

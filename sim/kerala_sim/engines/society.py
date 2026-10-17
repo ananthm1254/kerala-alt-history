@@ -25,8 +25,8 @@ turnover of the adult population)::
 ``trad_s`` is traditional schooling (village *ezhuthupalli*, family tutors, Quran schools counted only where they
 teach Malayalam reading), ``state_places`` and ``mission_places`` are school places per school-age child,
 ``open_s`` is the share of state places open to the stratum (a policy input: caste exclusion), ``w_s`` and ``m_s``
-the stratum's relative take-up. Female literacy is ``female_ratio_s(t)`` times male literacy; the ratio rises
-with girls' schooling (a policy input).
+the stratum's relative take-up. Girls are tracked separately: their schooled share is ``trad_f + (places) * girls``,
+where ``girls`` is girls' access relative to boys (a policy input: girls' schools).
 
 2. Reform politics
 ------------------
@@ -70,21 +70,21 @@ STRATA = ("savarna", "avarna", "bonded", "christian", "muslim")
 
 @dataclass
 class SocietyParams:
-    T: float = 35.0                                     # A-S2: adult turnover (years)
-    trad: dict = field(default_factory=lambda: {"savarna": 0.32, "avarna": 0.04, "bonded": 0.0,
-                                                "christian": 0.18, "muslim": 0.03})          # A-S3 (calibrated)
-    w: dict = field(default_factory=lambda: {"savarna": 1.0, "avarna": 0.7, "bonded": 0.3,
+    T: float = 35.0                                     # A-S2: adult turnover (years), calibrated
+    trad_m: dict = field(default_factory=lambda: {"savarna": 0.35, "avarna": 0.03, "bonded": 0.0,
+                                                  "christian": 0.15, "muslim": 0.05})        # A-S3 (calibrated)
+    trad_f: dict = field(default_factory=lambda: {"savarna": 0.02, "avarna": 0.0, "bonded": 0.0,
+                                                  "christian": 0.005, "muslim": 0.0})       # A-S3 (calibrated)
+    w: dict = field(default_factory=lambda: {"savarna": 1.0, "avarna": 0.8, "bonded": 0.4,
                                              "christian": 1.0, "muslim": 0.5})              # A-S4
     m: dict = field(default_factory=lambda: {"savarna": 0.1, "avarna": 0.8, "bonded": 0.9,
                                              "christian": 1.0, "muslim": 0.05})             # A-S5
-    female_ratio0: dict = field(default_factory=lambda: {"savarna": 0.12, "avarna": 0.05, "bonded": 0.0,
-                                                         "christian": 0.06, "muslim": 0.03})  # A-S6
     cost_per_pupil_rs_1810: float = 4.0                 # A-S7: yearly cost of a vernacular school place (1810 Rs)
     school_age_share: float = 0.14                      # A-S8: children aged ~6-12
     # reform politics (A-S9..A-S11)
     decay: float = 0.15
-    h0: float = 0.02
-    k: float = 0.9
+    h0: float = 0.005     # calibrated loosely: ~0.4%/yr per group under a revered ruler with low grievance
+    k: float = 1.2        # (Dharma Raja 1758-98: no revolt) and ~0.4/yr under Velu Thampi's levies (1799-1809: 4 risings)
     # caste (A-S12..A-S14)
     a_lit: float = 1.5
     a_conv: float = 2.0
@@ -96,26 +96,34 @@ class SocietyParams:
 
 
 # --------------------------------------------------------------------------------------------- literacy
-def enrolment(p: SocietyParams, state_places: float, mission_places: float, open_: dict) -> dict:
-    """Share of each stratum's children schooled this year (male)."""
-    return {s: float(min(1.0, p.trad[s] + state_places * open_.get(s, 1.0) * p.w[s] + mission_places * p.m[s]))
-            for s in STRATA}
+def enrolment(p: SocietyParams, state_places: float, mission_places: float, open_: dict, girls: float) -> dict:
+    """Share of each stratum's boys and girls schooled this year. ``girls`` = girls' access relative to boys (policy)."""
+    out = {}
+    for s in STRATA:
+        base = state_places * open_.get(s, 1.0) * p.w[s] + mission_places * p.m[s]
+        out[(s, "m")] = float(min(1.0, p.trad_m[s] + base))
+        out[(s, "f")] = float(min(1.0, p.trad_f[s] + base * girls))
+    return out
 
 
 def literacy_step(p: SocietyParams, lit: dict, enrol: dict) -> dict:
-    return {s: lit[s] + (enrol[s] - lit[s]) / p.T for s in STRATA}
+    """``lit`` keyed (stratum, sex)."""
+    return {k: lit[k] + (enrol[k] - lit[k]) / p.T for k in lit}
 
 
-def places_per_child(spend_rs: float, pop: float, year: int, p: SocietyParams, cpi_rel_year: float) -> float:
-    """School places per school-age child bought by ``spend_rs`` nominal rupees."""
+def literacy_equilibrium(p: SocietyParams) -> dict:
+    return {**{(s, "m"): p.trad_m[s] for s in STRATA}, **{(s, "f"): p.trad_f[s] for s in STRATA}}
+
+
+def places_per_child(spend_rs: float, pop: float, p: SocietyParams, cpi_rel_year: float) -> float:
+    """School places per school-age child bought by ``spend_rs`` nominal rupees a year."""
     cost = p.cost_per_pupil_rs_1810 * cpi_rel_year
     return spend_rs / cost / max(pop * p.school_age_share, 1.0)
 
 
-def total_literacy(lit_male: dict, female_ratio: dict, shares: dict) -> dict:
-    """Population literacy (both sexes, adults) from stratum male literacy and female/male ratios."""
-    m = sum(shares[s] * lit_male[s] for s in STRATA)
-    f = sum(shares[s] * lit_male[s] * female_ratio[s] for s in STRATA)
+def literacy_rates(lit: dict, shares: dict) -> dict:
+    m = sum(shares[s] * lit[(s, "m")] for s in STRATA)
+    f = sum(shares[s] * lit[(s, "f")] for s in STRATA)
     return {"male": m, "female": f, "total": (m + f) / 2}
 
 
@@ -148,6 +156,7 @@ def agitation_hazard(p: SocietyParams, asp: float, D: float) -> float:
 
 
 def salience(D: float, lit: dict) -> float:
+    """``lit``: male literacy by stratum."""
     low = (lit["avarna"] + lit["bonded"]) / 2
     parity = min(1.0, low / lit["savarna"]) if lit["savarna"] > 0 else 0.0
     return 0.6 * D + 0.4 * (1 - parity)

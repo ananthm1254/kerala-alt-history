@@ -1,0 +1,12 @@
+run_id: soc-1788-1797-s1788
+engine: soc
+period: 1788-1797
+seed: 1788
+date_run: '2026-10-17'
+inputs:
+  huzur_school_rs: 3000
+  econ_index:
+    avarna: 0.1
+    bonded: 0.0
+  params: params/society.yaml + defaults
+shocks: []
