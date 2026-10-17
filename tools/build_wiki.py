@@ -308,7 +308,7 @@ def generated_pages(pages: list[Page], info: dict) -> list[str]:
 
     def tagged(tag):
         return sorted([p for p in pages if tag in (p.meta.get("tags") or [])],
-                      key=lambda p: (p.meta.get("born") or 0))
+                      key=lambda p: str(p.meta.get("born") or "0000"))  # born may be a year or a full date
 
     monarchs = [f"| [{p.title}](../{p.out}) | {p.meta.get('born', '')} | {p.meta.get('died', '')} | {p.meta.get('status')} |"
                 for p in tagged("monarch-travancore")]
