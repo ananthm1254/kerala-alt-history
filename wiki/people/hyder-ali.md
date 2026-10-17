@@ -28,4 +28,6 @@ In this history Hyder, ruler of Mysore from 1761, conquered Malabar in 1766 and 
 
 Travancore paid him tribute from 1766 to 1769 and withheld it from 1770, while he fought the Marathas (defeat at Moti Talav, 1771; peace in 1772). He reconquered Malabar in 1773–74. In 1776 he demanded Rs 14 lakh of arrears; when Dharma Raja refused, his general Sardar Khan failed before Thrissur ([[Siege of Thrissur (1776)]]) but took Chettuva and the Cranganore lands.
 
+In the Second Anglo-Mysore War (1780–84) his Malabar army besieged Tellicherry from late 1779 and was broken in 1782 (Calicut taken in February; Makhdum Ali killed at Tirurangadi in April). Travancore declared for the Company that year. Hyder died near Chittoor on 7 December 1782, and the Rs 16 lakh of Travancore arrears passed unpaid to [[Tipu Sultan]].
+
 *Stub: expand with `/article`.*

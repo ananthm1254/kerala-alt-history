@@ -1,6 +1,6 @@
 # World State
 
-*As of: **end of 1757** (1757–1777 simulated and approved; see `timeline/1757.md`–`1777.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1778' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1788** (1757–1787 simulated and approved; see `timeline/1757.md`–`1787.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1788' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,19 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1788 (approved 2026-10-17)
+- **Head of state:** Dharma Raja (r. from 1758). Dalawa: **Mullan Chempakaraman Pillai** (from 1780; end date unconfirmed: 1782, or until his death in 1789). Kesavan Pillai (the future Raja Kesavadas) is a senior palace official.
+- **Foreign:** Travancore was a **Company ally** in the Second Anglo-Mysore War (declared 1782). It was formally neutral 1779–81 and shipped rice to besieged Tellicherry. The **Treaty of Mangalore** (11 March 1784) names it a friend and ally of the Company (single source).
+- **Mysore:** **Tipu Sultan** has ruled since December 1782 and has been Padshah since 1786. He is freed by the Treaty of Gajendragad (1787). Mysore keeps Chettuva, Paponetty and the Cranganore Raja's lands. The **Rs 16 lakh arrears** stay on Mysore's books; no demand has been made since 1776.
+- **Army:** about 50,000. No European commander since De Lannoy, and A-P4 is still held as not European-led (user to review). The northern mobilisation of 1780–84 (about 1,800 drilled and 3,700 irregular above the peacetime garrison) has been stood down. A contingent of about 3,800 served with Fullarton in 1783 and lost 161.
+- **Malabar:** under Mysore. In 1782 the exiled Kottayam and Zamorin princes went north with Travancore arms to join the British, and came back south after 1784. Pazhassi Raja holds out in Wayanad. About 19,000 Malabar refugees remain in Travancore and Cochin.
+- **Canara:** Tipu deported its Christians in 1784. In the model, 11,400 of 13,600 modelled Christians were deported and about 7,600 are held at Seringapatam. About 1,500 escaped by sea, half to Tellicherry and the rest to Kerala's ports. The model's count of Canara Christians is too low (D4); recalibrate at the 1799 annexation.
+- **Population (1 Jan 1788):** Travancore 1.215 M, Cochin 0.295 M, Malabar 1.182 M, Canara (south of Mulki) 0.301 M. Groups are in `sim/runs/demog-1778-1787-s1778/jan1788_groups.json`.
+- **Revenue 1787:** Rs 32.6 lakh gross (5-year trailing CPI, A-F6). The low was Rs 24.7 lakh in the 1786 drought year, which brought about 1,500 excess deaths.
+- **Dutch:** Van Angelbeek has been governor at Cochin since 1783. The Fourth Anglo-Dutch War (1780–84) cut Dutch Cochin off from Batavia.
+- **Religion:** the Angamaly Padiyola (1 February 1787) followed Kariattil's death in Goa (1786). Paremmakkal governs the Cranganore archdiocese from Angamaly. Mar Dionysius I heads the Malankara Church.
+- **Pressure points:** Tipu turning west (1788–89); Tipu's objection to the part of Nedumkotta on Cochin land (real, 1788); the arrears; Company battalions (1788); Cranganore and Ayacotta, which the Dutch will sell in 1789.
 
 ## State at 1 January 1778 (approved 2026-10-12)
 - **Head of state:** Dharma Raja (r. from 1758). Dalawa: **Vadiswaran Subramanya Iyer** (1776–80); before him Krishna Gopalayyan (1768–76).

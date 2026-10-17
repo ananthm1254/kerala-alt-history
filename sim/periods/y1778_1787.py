@@ -1,4 +1,4 @@
-"""Period 1778-1787 (PROPOSED, awaiting user approval): the Second Anglo-Mysore War on the Malabar coast
+"""Period 1778-1787 (APPROVED 2026-10-17, canon policy: ally): the Second Anglo-Mysore War on the Malabar coast
 (1779-84) and Travancore's stance, Tipu's deportation of the Canara Christians (1784), Malabar war losses,
 revenue, climate, population.
 

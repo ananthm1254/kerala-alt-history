@@ -18,7 +18,7 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | Engine | Covers | Main data sources | Backtest result | Last changed |
 |---|---|---|---|---|
 | `engines/demography.py` v1 | Population by division × community (Hindu/Christian/Muslim), births, deaths, conversion, migration shocks; public-health index (PHI) sets mortality-transition timing | Travancore censuses 1816–1941, Cochin 1875–1941, Malabar & South Canara 1871–1941, Imperial Gazetteer 1901 taluks & religion, Maddison India pop (1921 divide) | Fit RMSE 3.1% (≤1921). Holdout 1931/41: Travancore −2.8/+3.3%, Cochin +3.2/+10.7%, Malabar +3.9/+11.4%, S. Canara 1941 +23.6% → **FAIL at ±5%** for 20–40-yr horizons in British districts. Religion shares within ~1 pt; Malabar Muslim 1951 out-of-sample 32.6% vs 33.5% | 2026-10-07 |
-| `engines/climate.py` v1.1 | SW monsoon anomaly Kerala & Canara; flood/drought flags; real 1901–2015, epoch block-bootstrap otherwise, famine years from drought pool | IMD subdivision rainfall 1901–2015, all-India area-weighted rainfall, famine timeline | Leave-one-epoch-out: 3/4 epochs inside 95% envelope; 1924 flood flagged → **PASS**. Finding: single-year bootstrap rejected (KS p=0.03, 0.007) — multidecadal epochs and post-1959 drying | 2026-10-07 |
+| `engines/climate.py` v1.2 (epochs carried across periods, 2026-10-17) | SW monsoon anomaly Kerala & Canara; flood/drought flags; real 1901–2015, epoch block-bootstrap otherwise, famine years from drought pool | IMD subdivision rainfall 1901–2015, all-India area-weighted rainfall, famine timeline | Leave-one-epoch-out: 3/4 epochs inside 95% envelope; 1924 flood flagged → **PASS**. Finding: single-year bootstrap rejected (KS p=0.03, 0.007) — multidecadal epochs and post-1959 drying | 2026-10-07 |
 | `engines/economy.py` v1 | Fiscal revenue (rho × capacity × pop × CPI); rice output/price and food-crisis mortality (assumption-based); pepper prices | Nagam Aiya, *Travancore State Manual* (1906) revenue 1807–1903; Allen–Studer S. India CPI & rice; VOC Amsterdam pepper 1650–1790 | Fiscal: real revenue/head stable at Rs 2.1 (1810 prices) 1807–1903; holdout 1903 −10.8% → **PASS (±15%)**. 1931 +50% → model invalid after ~1910 (needs v2). Agriculture/food: **untested** (no pre-1950 Kerala yield data yet) | 2026-10-07 |
 | `engines/military.py` v1.2 | Battle/siege outcome probability, casualties; modifiers for monsoon, supply, surprise | 17 real engagements 1746–1803 (Wikipedia infoboxes) | LOO Brier 0.229 vs 0.246 (headcount) / 0.25 (coin) → **PASS, weak**. Key fitted fact: European-officered regulars ≈ 4.8× other drilled regulars. Misses Nedumkotta 1789 (predicted Tipu 74%) | 2026-10-07 |
 | `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
@@ -66,6 +66,15 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-Q3 | Thrissur outpost 800–1,800 drilled + 2,000–4,000 irregular; line 4,500–7,000 + 10,000–20,000; Travancore not European-led (A-P4 carried) | y1768_1777 |
 | A-Q4 | Malabar refugees 1773–74: 10,000–30,000 (40/60 split by year), 70% to Travancore, 30% to Cochin; A-Q4b mix 95% Hindu, 3% Muslim, 2% Christian | y1768_1777 |
 | A-Q5 | Nedumkotta rebuild and Thrissur works Rs 30,000–60,000 a year 1768–75 (drawn once, seed 1775) | y1768_1777 |
+| A-R1 | 1778–87 war stance policies: ally / ally-retake / neutral (canon: ally) | y1778_1787 |
+| A-R2 | Contingent with Fullarton: 1,000–2,000 drilled and 1,000–2,000 irregular, 5 months 1783 and 1 month 1784, losses 2–6% | y1778_1787 |
+| A-R3 | 1782 retake option: Travancore 3,000–5,000 drilled and 6,000–12,000 irregular against Chettuva (300–1,000 and 1,000–3,000, fortified) and the Cranganore lands (500–1,500 and 2,000–5,000); P(Mysore garrison European-led) 0.2 | y1778_1787 |
+| A-R4 | Malabar war losses 1780–82: 0.3–1.0% of the population | y1778_1787 |
+| A-R5 | Canara 1783 war losses 0.2–0.5%; 1784 deportation removes 70–90% of modelled Canara Christians at the start of the year; a third die on the march | y1778_1787 |
+| A-R6 | Escapees 500–3,000 by sea: 50% Malabar (Tellicherry), 30% Cochin, 20% Travancore | y1778_1787 |
+| A-R7 | Northern mobilisation 1780–84: 1,000–2,000 drilled and 2,000–4,000 irregular above the garrison | y1778_1787 |
+| A-F6 | From 1778, revenue and costs follow a 5-year trailing mean CPI (`cpi_window=5`) | economy, y1778_1787 |
+| D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
 ## Data gaps

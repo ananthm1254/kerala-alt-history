@@ -253,9 +253,15 @@ def build_docs(pages: list[Page]) -> dict:
     rendered = {p.title: resolve(p) for p in pages}
     for p in pages:
         body = rendered[p.title]
-        if p.meta.get("status") and p.out.startswith("wiki/"):
-            body = f'<span class="status status-{p.meta["status"]}">{p.meta["status"]}</span>\n\n' + body
+        if p.out.startswith("wiki/"):
+            st = p.meta.get("status")
+            chip = f' <span class="status status-{st}">{st}</span>' if st else ""
+            tag = f'<p class="tagline">From the Encyclopaedia of Kerala, an alternate history{chip}</p>\n\n'
+            m = re.search(r"^# .+$", body, re.M)
+            body = body[:m.end()] + "\n\n" + tag + body[m.end():] if m else f"# {p.title}\n\n" + tag + body
         bl = sorted(backlinks.get(p.title, []))
+        if "{{references}}" not in body and "[^" in body:
+            body += "\n\n## References\n\n{{references}}\n"
         if bl and p.section != "project":
             body += "\n\n---\n\n**What links here:** " + ", ".join(
                 f"[{t}]({relpath(p.out, by_title[t.lower()].out)})" for t in bl) + "\n"
@@ -368,27 +374,22 @@ def mkdocs_yml(pages, nav_lists):
            {"Project": [{p.title: p.out} for p in pages if p.section == "project"]}]
     cfg = {"site_name": "Kingdom of Travancore and Kerala — an alternate history",
            "docs_dir": "docs", "site_dir": str(ROOT / "site"),
-           "theme": {"name": "material", "features": ["navigation.tabs", "navigation.sections", "search.suggest",
-                                                      "search.highlight", "navigation.top", "toc.follow"],
-                     "palette": [{"scheme": "default", "primary": "teal", "accent": "deep orange",
+           "theme": {"name": "material", "font": False,
+                     "features": ["navigation.sections", "search.suggest", "search.highlight", "navigation.top",
+                                  "toc.follow"],
+                     "palette": [{"scheme": "default", "primary": "white", "accent": "indigo",
                                   "toggle": {"icon": "material/weather-night", "name": "Dark mode"}},
-                                 {"scheme": "slate", "primary": "teal", "accent": "deep orange",
+                                 {"scheme": "slate", "primary": "black", "accent": "indigo",
                                   "toggle": {"icon": "material/weather-sunny", "name": "Light mode"}}]},
            "plugins": ["search"],
-           "markdown_extensions": ["tables", "attr_list", "md_in_html", "toc"],
+           "markdown_extensions": ["tables", "attr_list", "md_in_html", {"toc": {"title": "Contents"}},
+                                   {"footnotes": {"PLACE_MARKER": "{{references}}"}}],
            "extra_css": ["assets/wiki.css"],
            "nav": nav,
            "not_in_nav": "/wiki/**\n/timeline/**\n"}
     (BUILD / "mkdocs.yml").write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
     (DOCS / "assets").mkdir(exist_ok=True)
-    (DOCS / "assets" / "wiki.css").write_text(""".wanted{color:#c0392b;border-bottom:1px dashed #c0392b;cursor:help}
-.status{display:inline-block;font-size:.7rem;padding:.05rem .45rem;border-radius:.6rem;font-weight:600;letter-spacing:.02em}
-.status-real{background:#e3f1ea;color:#1e6b46}.status-altered-real{background:#fff1d6;color:#8a5a00}
-.status-alternate{background:#f6e3ea;color:#8c1d4a}
-[data-md-color-scheme=slate] .status-real{background:#1e3b2e;color:#9fd8b8}
-[data-md-color-scheme=slate] .status-altered-real{background:#3d3018;color:#f1c97a}
-[data-md-color-scheme=slate] .status-alternate{background:#3d1d2a;color:#f0a7c3}
-""", encoding="utf-8")
+    (DOCS / "assets" / "wiki.css").write_text((ROOT / "tools" / "wiki.css").read_text(encoding="utf-8"), encoding="utf-8")
     fig = ROOT / "sim" / "backtests" / "figures"
     if fig.exists():
         shutil.copytree(fig, DOCS / "project" / "figures", dirs_exist_ok=True)
@@ -406,6 +407,8 @@ def main(argv):
     mkdocs_yml(pages, nav_lists)
     print(f"pages: {len(pages)}, wanted: {len(info['wanted'])}")
     exe = Path(sys.executable).parent / ("mkdocs.exe" if sys.platform == "win32" else "mkdocs")
+    if not exe.exists():   # system Python with mkdocs installed elsewhere on PATH (cloud sessions)
+        exe = shutil.which("mkdocs") or exe
     cmd = [str(exe), "serve" if "--serve" in argv else "build", "-f", str(BUILD / "mkdocs.yml")]
     subprocess.run(cmd, check=True)
 
