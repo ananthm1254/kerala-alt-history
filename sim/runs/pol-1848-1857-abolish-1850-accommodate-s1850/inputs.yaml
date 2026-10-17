@@ -1,0 +1,27 @@
+run_id: pol-1848-1857-abolish-1850-accommodate-s1850
+engine: pol
+period: 1848-1857
+seed: 1850
+date_run: '2026-10-17'
+inputs:
+  slavery:
+    year: 1850
+    weight: 0.0
+    acute: 0.8
+    standing: 0.3
+    econ_gain: 0.05
+    rs: 60000
+  mappila: accommodate
+  university: kerala-1857
+  legit:
+    '1848': 1.0
+    '1849': 1.0
+    '1850': 1.0
+    '1851': 1.0
+    '1852': 1.0
+    '1853': 1.0
+    '1854': 1.0
+    '1855': 1.0
+    '1856': 1.0
+    '1857': 1.0
+shocks: []
