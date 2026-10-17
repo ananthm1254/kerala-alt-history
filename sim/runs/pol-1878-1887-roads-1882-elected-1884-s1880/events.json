@@ -1,0 +1,28 @@
+[
+ {
+  "year": 1879,
+  "group": "officials",
+  "hazard": 0.011262870739482364,
+  "kind": "obstruction"
+ },
+ {
+  "year": 1882,
+  "group": "temple_trustees",
+  "hazard": 0.21825261792185588,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.0409571138948037,
+  "rebel_cas": 1212,
+  "company_cas": 45,
+  "rebels": 4775.484967647402,
+  "rebel_force": {
+   "regular": 120.43489092450689,
+   "irregular": 4655.050076722895
+  },
+  "government_force": {
+   "regular_european": 1096.7057977180684,
+   "regular": 2192.1633068533993,
+   "irregular": 0.0
+  }
+ }
+]

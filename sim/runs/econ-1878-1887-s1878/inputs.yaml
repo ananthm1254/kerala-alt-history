@@ -1,0 +1,107 @@
+run_id: econ-1878-1887-s1878
+engine: econ
+period: 1878-1887
+seed: 1878
+date_run: '2026-10-17'
+inputs:
+  institutions:
+    english_school:
+    - 1834
+    - 3600
+    college:
+    - 1836
+    - 15000
+    press:
+    - 1834
+    - 15000
+    observatory:
+    - 1836
+    - 20000
+    hospital:
+    - 1836
+    - 15000
+    survey:
+    - 1832
+    - 25000
+    normal_school:
+    - 1841
+    - 8000
+    district_english:
+    - 1843
+    - 20000
+    museum:
+    - 1855
+    - 10000
+    university:
+    - 1857
+    - 25000
+    calicut_college:
+    - 1855
+    - 15000
+    mangalore_college:
+    - 1857
+    - 12000
+    ernad_court:
+    - 1850
+    - 20000
+    mappila_schools:
+    - 1852
+    - 25000
+    girls_school:
+    - 1864
+    - 6000
+    textbooks:
+    - 1867
+    - 10000
+    vaccination:
+    - 1865
+    - 15000
+    taluk_english:
+    - 1862
+    - 40000
+    railway_upkeep:
+    - 1869
+    - 200000
+    ernakulam_high:
+    - 1868
+    - 8000
+    council:
+    - 1875
+    - 20000
+    paid_labour:
+    - 1870
+    - 300000
+    law_class:
+    - 1875
+    - 6000
+    ernakulam_college:
+    - 1875
+    - 15000
+    revenue_survey:
+    - 1883
+    - 150000
+    medical_school:
+    - 1883
+    - 25000
+    sanskrit_college:
+    - 1885
+    - 10000
+    womens_college:
+    - 1886
+    - 15000
+  rail_detail: null
+  rail: hold
+  caste_tax: abolish-1880
+  municipal: elected-1884
+  periyar_rent: 40500
+  budget:
+    '1878': 0.13
+    '1887': 0.16
+  reserve_rule: A-Y9
+  english: A-Z8
+shocks:
+- madhava-rao-step
+- kerala-railway-cochin
+- kerala-railway-malabar
+- cession-revenue
+- caste-tax

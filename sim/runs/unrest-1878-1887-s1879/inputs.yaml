@@ -1,0 +1,14 @@
+run_id: unrest-1878-1887-s1879
+engine: unrest
+period: 1878-1887
+seed: 1879
+date_run: '2026-10-17'
+inputs:
+  tenure_mult: 0.4919211461763855
+  ernad_court: 0.7
+  tenancy_1867: 0.75
+  era_rates:
+    1836-1856: 1.0952380952380953
+    1857-1896: 0.325
+    1897-1920: 0.08333333333333333
+shocks: []

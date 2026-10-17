@@ -124,7 +124,10 @@ def capped_reserve(reserve: float, surplus: float, revenues: list) -> tuple[floa
     which made the cap pro-cyclical); returns (new reserve, excess spent on public works)."""
     cap = float(np.mean(revenues[-5:]))
     extra = max(0.0, reserve + surplus - cap)
-    return reserve + surplus - extra, extra
+    new = reserve + surplus - extra
+    if new < 0:                    # (from 1878) a deficit beyond the reserve is borrowed: report it, never a negative reserve
+        raise ValueError(f"deficit exceeds the reserve by Rs {-new:,.0f}: the period script must finance it explicitly")
+    return new, extra
 
 
 # A-AB4c (from 1868): during the Great Famine Kerala banned rice exports, which held its prices near the 1875 level.
