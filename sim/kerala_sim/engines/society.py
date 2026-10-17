@@ -46,7 +46,7 @@ dress codes, road and temple bans, exclusion from schools and offices, caste tax
 remove items. Aspiration of a lower stratum A_s = a_lit * L_s + a_conv * converts_s + a_econ * econ_s. Tension and
 the hazard of a caste agitation or riot::
 
-    tension_s = A_s * D ;   hazard_s = c0 * tension_s ** gamma
+    tension_s = A_s * D ;   hazard_s = c0 * max(0, tension_s - tau) ** gamma
 
 Caste salience S (0-1, an index of how much caste governs public life) = 0.6 * D + 0.4 * (1 - parity), where
 parity is lower-strata literacy relative to savarna literacy.
@@ -92,6 +92,7 @@ class SocietyParams:
     a_conv: float = 2.0
     a_econ: float = 1.0
     c0: float = 0.35
+    tau: float = 0.12     # A-S14b: tension threshold; real Travancore had no lower-caste agitation before the 1820s
     gamma: float = 1.5
     # identity (A-S15)
     r_identity: float = 0.08
@@ -131,7 +132,7 @@ def literacy_rates(lit: dict, shares: dict) -> dict:
 
 # --------------------------------------------------------------------------------------------- reform politics
 def grievance_step(p: SocietyParams, G: dict, hurt: dict) -> dict:
-    return {e: G.get(e, 0.0) * (1 - p.decay) + hurt.get(e, 0.0) for e in set(G) | set(hurt)}
+    return {e: G.get(e, 0.0) * (1 - p.decay) + hurt.get(e, 0.0) for e in sorted(set(G) | set(hurt))}   # sorted: reproducible
 
 
 def revolt_hazard(p: SocietyParams, G_e: float, legit_mult: float = 1.0, acute: float = 0.0) -> float:
@@ -156,7 +157,7 @@ def aspiration(p: SocietyParams, lit: float, converts: float, econ: float) -> fl
 
 
 def agitation_hazard(p: SocietyParams, asp: float, D: float) -> float:
-    return float(min(0.9, p.c0 * (asp * D) ** p.gamma))
+    return float(min(0.9, p.c0 * max(0.0, asp * D - p.tau) ** p.gamma))
 
 
 def salience(D: float, lit: dict) -> float:

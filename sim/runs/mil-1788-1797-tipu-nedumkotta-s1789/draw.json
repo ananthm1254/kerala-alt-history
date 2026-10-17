@@ -1,20 +1,20 @@
 {
  "dec_att": {
-  "regular": 7239.260269664523,
-  "irregular": 3740.6700363215073,
+  "regular": 7697.962185465431,
+  "irregular": 4762.927993418418,
   "european_led": false,
-  "mods": 1.2576061382360186
+  "mods": 1.1277112988279727
  },
  "apr_att": {
-  "regular": 20441.645821303966,
-  "irregular": 12881.2504832629,
+  "regular": 18841.177078721317,
+  "irregular": 11872.719225845547,
   "european_led": false,
   "mods": 1.9075893066217535
  },
- "dec_p": 0.2890939345716975,
+ "dec_p": 0.27954493763482213,
  "dec_falls": false,
- "dec_cas_m": 2281,
- "dec_cas_t": 252,
+ "dec_cas_m": 2609,
+ "dec_cas_t": 249,
  "dec_mys_eur": false,
  "dec_def": {
   "name": "Nedumkotta",
@@ -24,16 +24,16 @@
   "european_led": false,
   "regular_european": 0.0
  },
- "apr_p": 0.6702173119430962,
+ "apr_p": 0.6756617362384515,
  "apr_falls": false,
- "apr_cas_m": 7448,
- "apr_cas_t": 3121,
+ "apr_cas_m": 6113,
+ "apr_cas_t": 2205,
  "line_falls": false,
  "periyar_falls": false,
  "per_cas_m": 0,
  "per_cas_t": 0,
  "periyar_attempt": false,
  "outcome": "line holds",
- "trav_cas": 3373,
- "mys_cas": 9729
+ "trav_cas": 2454,
+ "mys_cas": 8722
 }

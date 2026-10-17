@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1788** (1757–1787 simulated and approved; see `timeline/1757.md`–`1787.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1788' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1808** (1757–1807 simulated and approved; see `timeline/1757.md`–`1807.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1808' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,18 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1808 (approved 2026-10-17, autonomous run)
+- **Head of state:** Balarama Varma (r. from Feb 1798, b. 1782), weak and ruled by palace factions. **Dalawa: Velu Thampi** (from 1802): harsh centraliser, enemy of corrupt officials, now also the face of the Company's subsidy. Resident: Colin Macaulay.
+- **Territory:** four divisions, Travancore, Cochin, **Malabar (1792)** and **Canara to the Mulki (1799)**, plus the Arakkal islands (vassal 1794), Amindivi (1799) and Wayanad (1803). Enclaves: Fort Cochin, Anjengo, Tangasseri (British); Mahé (British-held 1793–1817). Tellicherry is Kerala's (1792). The Company's cantonment is at Cannanore. Style: "of Travancore and Kerala" (1800).
+- **War record:** **the Lines held against Tipu in both December 1789 and April 1790** (a 25% draw; in our history they were breached). Travancore fought the Third and Fourth Mysore Wars as a Company ally.
+- **Malabar settlement:** the rajas are hereditary karyakkar collecting under a Kerala survey and keeping a fifth. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Cultivating tenants, Mappilas included, are confirmed in occupancy. Grievance runs among the nobles, jenmis and Cochin chiefs.
+- **Modernisation:** Kesavadas's programme survives his fall (d. 1799): Alappuzha port, Chalai bazaar, canals, the Udayagiri arsenal, a salaried revenue service and the Huzur school for writers (1795). Risings: the 1799 march on the capital (Nampoothiri dismissed) and the 1804 Nair brigade mutiny (crushed: 2,423 rebel casualties).
+- **Treaty:** 1805 subsidiary treaty; the Resident reports to Calcutta. The subsidy is Rs 11.9 lakh (23% of revenue), **paid in full, no arrears** (real Travancore owed Rs 6.6 lakh). The surplus is thin: Rs 1.3 lakh in 1807.
+- **Population (1 Jan 1808):** Travancore 1.350 M, Cochin 0.330 M, Malabar 1.325 M, Canara 0.349 M (**3.35 M**). Groups are in `sim/runs/demog-1798-1807-s1798/jan1808_groups.json`.
+- **Revenue 1807:** Rs 52.5 lakh (Travancore 23.7, Cochin 5.7, Malabar 18.8, Canara 4.3).
+- **Society** (`sim/runs/soc-1798-1807-s1798/state_jan1808.json`): male literacy about 11% (Malabar 9%), female 0.1%; all caste disabilities in force; LMS mission in south Travancore from 1806. No state vernacular schools yet.
+- **Pressure points:** Velu Thampi against the Resident (E8); the subsidy; the Nair chiefs; the young king's health; Mappila grievance in south Malabar.
 
 ## State at 1 January 1788 (approved 2026-10-17)
 - **Head of state:** Dharma Raja (r. from 1758). Dalawa: **Mullan Chempakaraman Pillai** (from 1780; end date unconfirmed: 1782, or until his death in 1789). Kesavan Pillai (the future Raja Kesavadas) is a senior palace official.

@@ -10,7 +10,7 @@ inputs:
     half_life: 10
     hurt:
       malabar_nobles: 0.35
-      jenmis: 0.2
+      jenmis: 0.35
       mappila_tenants: 0.1
   cochin_hit: 0.0
   programme:

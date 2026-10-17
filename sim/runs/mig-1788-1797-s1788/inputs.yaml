@@ -15,8 +15,8 @@ inputs:
     christian: 0.01
     muslim: 0.02
   malabar_war_loss:
-  - 0.01
-  - 0.03
+  - 0.005
+  - 0.015
   devastation:
     line:
     - 0.005

@@ -53,9 +53,11 @@ def hurt_schedule(line: str, y: int, nampoothiri_in: bool) -> dict:
         add("nair_brigade", 1.5 if line != "rescind" else 0.8)             # allowance cut (real)
     if y >= 1805:
         add("people", 0.3)                                                  # taxes for the subsidy
-    add("malabar_nobles", 0.35); add("jenmis", 0.2); add("mappila_tenants", 0.1)   # karyakkar settlement (A-T8)
+    add("malabar_nobles", 0.35); add("jenmis", 0.35); add("mappila_tenants", 0.1)  # karyakkar settlement (A-T8, D3)
     if y >= 1800:
         add("canara_chiefs", 0.2)                                           # direct settlement in Canara
+    if y <= 1805:
+        add("cochin_chiefs", 0.4)                                           # Sakthan Thampuran at Thrissur (d. Sep 1805), A-T13
     return h
 LEGIT = {y: 1.3 for y in YEARS}
 ACUTE_GROUPS = ("people", "nair_brigade")           # sudden blows: the levies, the allowance cut                     # A-U3: a 16-year-old king ruled by palace factions
@@ -259,7 +261,7 @@ def main(canon: bool):
         if LINE == "rescind":
             prog = 0.0
         else:
-            prog = 160000 * px
+            prog = 160000                     # contract rupees (review fix: not CPI-scaled)
         sub = PRIOR_SUBSIDY if y < 1805 else max(share * (prev_total or total), PRIOR_SUBSIDY + real_extra)
         war = px * (4 * (f4["regular"] * 3.0 + f4["irregular"] * 1.5) if y == 1799 else 0.0)
         war += px * 12 * pzf["regular"] * 3.0 if y in pz_years else 0.0
@@ -287,7 +289,7 @@ def main(canon: bool):
     srows, sev = [], []
     for y in YEARS:
         g = df[df.year == y].set_index("unit")[["hindu", "christian", "muslim"]].to_dict("index")
-        trav = {"state_rs": HUZUR_SCHOOL_RS * px if LINE != "rescind" else 0.0, "econ": ECON_INDEX,
+        trav = {"econ": ECON_INDEX,
                 "converts": {"avarna": MISSION_PATH.get(y, 0.0)}, "mission": MISSION_PATH.get(y, 0.0) * 0.1}
         policy = {"travancore": trav, "cochin": {"econ": ECON_INDEX}, "malabar": {"econ": ECON_INDEX}, "canara": {"econ": ECON_INDEX}}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)

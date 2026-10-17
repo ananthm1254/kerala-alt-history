@@ -56,7 +56,9 @@ CAPACITY_HIT = {"line": 0.15, "periyar": 0.35}
 REFUGEES = (20000, 60000)
 REFUGEE_RETURN = (0.7, 0.9)
 REFUGEE_MIX = {"hindu": 0.97, "christian": 0.01, "muslim": 0.02}
-MALABAR_WAR_LOSS = (0.01, 0.03)                       # 1788-90 campaign, conversions and flight not returning; 1790-92 war
+MALABAR_WAR_LOSS = (0.005, 0.015)                     # A-T5b: deaths in the 1788-92 campaigns (flight is in REFUGEES)
+FORCED_CONVERSION = (0.005, 0.015)                    # A-T5c: share of Malabar Hindus converted 1788-90 who stay Muslim
+OLD_REFUGEES = {"travancore": 0.7 * 19000, "cochin": 0.3 * 19000}   # the 1773-74 wave (mig-1768-1777-s1774); return with the same share
 # A-T6: Third Mysore War: Travancore field force with the Company, mid-1790 to Mar 1792
 WAR_FORCE = {"regular": (3000, 5000), "irregular": (3000, 6000)}
 WAR_MONTHS = {1790: 6, 1791: 12, 1792: 3}
@@ -71,7 +73,7 @@ COST_RS_MONTH = {"regular": 3.0, "irregular": 1.5}
 # --- A-T8: the Malabar settlement after 1792 (user decides; recommended: hereditary karyakkar)
 SETTLEMENTS = {
     "vassal-rajas": {"cap0": 0.35, "half_life": 14, "hurt": {"malabar_nobles": 0.1, "jenmis": 0.0, "mappila_tenants": 0.3}},
-    "karyakkar": {"cap0": 0.45, "half_life": 10, "hurt": {"malabar_nobles": 0.35, "jenmis": 0.2, "mappila_tenants": 0.1}},
+    "karyakkar": {"cap0": 0.45, "half_life": 10, "hurt": {"malabar_nobles": 0.35, "jenmis": 0.35, "mappila_tenants": 0.1}},
     "direct": {"cap0": 0.5, "half_life": 8, "hurt": {"malabar_nobles": 0.8, "jenmis": 0.4, "mappila_tenants": 0.2}},
 }
 SETTLEMENT = "karyakkar"
@@ -87,19 +89,26 @@ PROGRAMMES = {
              "hurt": {"nair_chiefs": 0.9, "temple_trustees": 0.2}, "rs": 300000},
 }
 PROGRAMME = "modest"
-HUZUR_SCHOOL_RS = 3000                                 # A-T11: Huzur school for writers, Trivandrum, from 1795 (~120 places)
+HUZUR_SCHOOL_RS = 3000                                 # A-T11: Huzur school for writers, Trivandrum, from 1795 (~120 places at
+                                                       # ~Rs 25 a place; a higher school, kept out of the literacy engine)
 ECON_INDEX = {"avarna": 0.1, "bonded": 0.0}           # A-S18: lower-caste economic mobility (toddy, coir, trade)
-LEGIT = {y: 0.7 for y in YEARS}                        # A-S11: Dharma Raja, long-reigning and revered
+LEGIT = {**{y: 0.7 for y in range(1788, 1798)}, **{y: 1.3 for y in range(1798, 1806)}}   # A-S11: Dharma Raja revered;
+                                                       # from 1798 a 16-year-old under palace factions (A-U3)
+# A-T13: Sakthan Thampuran's coercive sub-programme at Thrissur (real: broke the Yogiatiripads and chiefs, took temples
+# under the state): grievance to the Cochin chiefs and Yogiatiripads from 1791
+SAKTHAN_HURT = {"cochin_chiefs": 0.4}
 
 
 def u(rng, r):
     return rng.uniform(*r)
 
 
-def assault(rng, att_cfg, line_cfg, mods, company_engaged):
-    tot = u(rng, att_cfg["total"]); ds = u(rng, att_cfg["drilled"])
-    att = {"regular": tot * ds, "irregular": tot * (1 - ds), "european_led": bool(rng.random() < MYSORE_EUR_P), "mods": mods}
-    d = {"name": "Nedumkotta", "regular": u(rng, line_cfg["regular"]), "irregular": u(rng, line_cfg["irregular"]),
+def assault(rng, att_cfg, line_cfg, mods, company_engaged, mys_eur, att_loss=0.0, def_loss=0.0):
+    tot = max(u(rng, att_cfg["total"]) - att_loss, 1000.0); ds = u(rng, att_cfg["drilled"])
+    att = {"regular": tot * ds, "irregular": tot * (1 - ds), "european_led": mys_eur, "mods": mods}
+    dr, di = u(rng, line_cfg["regular"]), u(rng, line_cfg["irregular"])
+    f = max(0.0, 1 - def_loss / (dr + di))
+    d = {"name": "Nedumkotta", "regular": dr * f, "irregular": di * f,
          "fortified": True, "european_led": TRAV_EUR, "regular_european": COMPANY_BNS if company_engaged else 0.0}
     return att, d
 
@@ -108,7 +117,8 @@ def war(rng, company_engaged=COMPANY_ENGAGED):
     """Dec 1789 assault; if repulsed, the April 1790 siege assault; if a line falls, the Periyar stand in May."""
     p = params.military()
     out = {"dec_att": None, "apr_att": None}
-    att, d = assault(rng, DEC_ATT, DEC_LINE, u(rng, NIGHT_SURPRISE), company_engaged)
+    mys_eur = bool(rng.random() < MYSORE_EUR_P)          # one draw per war (review fix)
+    att, d = assault(rng, DEC_ATT, DEC_LINE, u(rng, NIGHT_SURPRISE), company_engaged, mys_eur)
     r = military.resolve(att, d, p, rng, LOSER_CAP)
     out.update(dec_p=r["p_a"], dec_falls=r["a_won"], dec_cas_m=r["casualties_a"], dec_cas_t=r["casualties_b"],
                dec_mys_eur=att["european_led"], dec_att=att, dec_def=d)
@@ -116,7 +126,8 @@ def war(rng, company_engaged=COMPANY_ENGAGED):
     when = "dec"
     if not breached:
         when = "apr"
-        att, d = assault(rng, APR_ATT, APR_LINE, u(rng, SIEGE_GUNS), company_engaged)
+        att, d = assault(rng, APR_ATT, APR_LINE, u(rng, SIEGE_GUNS), company_engaged, mys_eur,
+                         att_loss=out["dec_cas_m"], def_loss=out["dec_cas_t"])
         r = military.resolve(att, d, p, rng, LOSER_CAP)
         out.update(apr_p=r["p_a"], apr_falls=r["a_won"], apr_cas_m=r["casualties_a"], apr_cas_t=r["casualties_b"], apr_att=att)
         breached = r["a_won"]
@@ -167,14 +178,17 @@ def pazhassi_and_politics(rng, settlement, programme, years):
         if y >= 1793:
             for g, h in SETTLEMENTS[settlement]["hurt"].items():
                 hurt[g] = hurt.get(g, 0.0) + h
+        if y >= 1791:
+            for g, h in SAKTHAN_HURT.items():
+                hurt[g] = hurt.get(g, 0.0) + h
         G = society.grievance_step(sp, G, hurt)
         haz = {g: society.revolt_hazard(sp, v, LEGIT.get(y, 1.0)) for g, v in G.items()}
-        for g, h in haz.items():
+        for g, h in sorted(haz.items()):
             if rng.random() < h:
                 events.append({"year": y, "group": g, "hazard": h})
         if y >= 1793 and not pz_revolt:
             pz_G = pz_G * (1 - sp.decay) + PAZHASSI_HURT[settlement]
-            h = society.revolt_hazard(sp, pz_G, 1.0) * 2.0       # A-T10: Pazhassi's personal hazard x2 (a proven rebel)
+            h = society.revolt_hazard(sp, pz_G, LEGIT.get(y, 1.3)) * 2.0   # A-T10: Pazhassi's personal hazard x2 (a proven rebel)
             if rng.random() < h:
                 pz_revolt = True
                 events.append({"year": y, "group": "pazhassi", "hazard": h})
@@ -244,14 +258,17 @@ def main(canon: bool):
     with Run("mig", "1788-1797", 1788, inputs={"refugees": REFUGEES, "return": REFUGEE_RETURN, "mix": REFUGEE_MIX,
                                               "malabar_war_loss": MALABAR_WAR_LOSS, "devastation": DEVASTATION}) as run:
         ref = u(run.rng, REFUGEES); ret = u(run.rng, REFUGEE_RETURN); mwl = u(run.rng, MALABAR_WAR_LOSS)
+        conv = u(run.rng, FORCED_CONVERSION)
         dev = 0.0
         if w["line_falls"]:
             dev += u(run.rng, DEVASTATION["line"])
         if w["periyar_falls"]:
             dev += u(run.rng, DEVASTATION["periyar"])
-        draws = {"refugees": ref, "return_share": ret, "malabar_war_loss": mwl, "cochin_devastation": dev}
+        draws = {"refugees": ref, "return_share": ret, "malabar_war_loss": mwl, "forced_conversion": conv,
+                 "cochin_devastation": dev, "old_refugees_returning": ret * 19000}
         run.save_json("draws", draws)
-        run.summary = (f"Malabar refugees 1788-90 {ref:,.0f} (return {ret:.0%} in 1792-93); Malabar war loss {mwl:.1%}; "
+        run.summary = (f"Malabar refugees 1788-90 {ref:,.0f} (return {ret:.0%} in 1792-93, with {ret*19000:,.0f} of the 1773-74 wave); "
+                       f"Malabar war deaths {mwl:.1%}; forced conversions {conv:.1%} of Hindus; "
                        f"Cochin devastation {dev:.1%}")
         print(run.summary)
 
@@ -268,7 +285,7 @@ def main(canon: bool):
     # ---------------- demography
     shocks = shk.load(["real"])
     shocks += [{"id": f"malabar-war-{y}", "years": [y], "engine": "demography", "target": "excess_mortality", "op": "add",
-                "value": mwl / 5, "kind": "sim", "divisions": ["malabar"]} for y in range(1788, 1793)]
+                "value": mwl / 5, "kind": "sim", "divisions": ["malabar"]} for y in range(1788, 1793)]   # deaths only
     start = json.load(open(START))
     trav_dead = w["trav_cas"] + war_cas
     with Run("demog", "1788-1797", SEED, shocks=[s["id"] for s in shocks],
@@ -288,12 +305,19 @@ def main(canon: bool):
                     divs["malabar"].pop[g] -= n
                     divs["travancore"].pop[g] += n * 0.6
                     divs["cochin"].pop[g] += n * 0.4
-            if y in (1792, 1793):        # return after the cession, half each year
+            if y == 1790:                # forced conversions (1788-90) that are not reversed
+                n = conv * divs["malabar"].pop["hindu"]
+                divs["malabar"].pop["hindu"] -= n; divs["malabar"].pop["muslim"] += n
+            if y in (1792, 1793):        # return after the cession, half each year (both refugee waves)
                 for g, sh in REFUGEE_MIX.items():
                     n = ref * ret * 0.5 * sh
                     divs["travancore"].pop[g] -= n * 0.6
                     divs["cochin"].pop[g] -= n * 0.4
                     divs["malabar"].pop[g] += n
+                for k, n0 in OLD_REFUGEES.items():
+                    n = n0 * ret * 0.5
+                    for g, sh in {"hindu": 0.95, "christian": 0.02, "muslim": 0.03}.items():
+                        divs[k].pop[g] -= n * sh; divs["malabar"].pop[g] += n * sh
             if y == 1790:
                 for k, dead in (("travancore", trav_dead * 0.7), ("cochin", trav_dead * 0.3 + dev * divs["cochin"].total)):
                     d = divs[k]
@@ -323,12 +347,14 @@ def main(canon: bool):
         ccap = cap_c[y] * (1 - hit if y in (1790, 1791) else 1 - hit / 2 if y == 1792 else 1)
         coch = economy.revenue(pops.loc[y, "cochin"], y, params.fiscal(), cap=ccap, cpi_window=CPI_WINDOW) * ri
         mal = economy.revenue(pops.loc[y, "malabar"], y, params.fiscal(), cap=cap_m[y], cpi_window=CPI_WINDOW) * ri if y >= 1792 else 0.0
+        if y == 1792:
+            mal *= 0.6            # treaty in March, leases Aug-Oct: ~60% of the year (review fix). cap0 already nets the rajas' fifth
         garr = px * 12 * (GARRISON["regular"] * COST_RS_MONTH["regular"] + GARRISON["irregular"] * COST_RS_MONTH["irregular"])
-        company = 2 * COMPANY_BN_RS_MONTH * 12 * (px if y > 1788 else 0.5 * px)
+        company = 2 * COMPANY_BN_RS_MONTH * 12 * (1.0 if y > 1788 else 0.5)      # contract rupees, not CPI-scaled
         warc = px * WAR_MONTHS.get(y, 0) * (wf["regular"] * COST_RS_MONTH["regular"] + wf["irregular"] * COST_RS_MONTH["irregular"])
         if y == 1790:   # mobilisation for the two assaults: the April line force for 3 months
             warc += px * 3 * (np.mean(APR_LINE["regular"]) * COST_RS_MONTH["regular"] + np.mean(APR_LINE["irregular"]) * COST_RS_MONTH["irregular"])
-        other = (CRANGANORE_RS if y == 1789 else 0.0) + (prog["rs"] * px if y >= 1792 else 0.0) + (sub if y >= 1796 else 0.0)
+        other = (CRANGANORE_RS if y == 1789 else 0.0) + (prog["rs"] if y >= 1792 else 0.0) + (sub if y >= 1796 else 0.0)
         if y >= 1796:
             company = 0.0       # the 1795 subsidy replaces the battalion pay
         rows.append({"year": y, "travancore_rs": trav, "cochin_rs": coch, "malabar_rs": mal, "total_rs": trav + coch + mal,
@@ -351,8 +377,7 @@ def main(canon: bool):
     srows, sev = [], []
     for y in YEARS:
         g = df[df.year == y].set_index("unit")[["hindu", "christian", "muslim"]].to_dict("index")
-        policy = {"travancore": {"state_rs": HUZUR_SCHOOL_RS if (PROGRAMME != "real" and y >= 1795) else 0.0,
-                                 "econ": ECON_INDEX}, "cochin": {"econ": ECON_INDEX}, "malabar": {"econ": ECON_INDEX},
+        policy = {"travancore": {"econ": ECON_INDEX},       # the Huzur school trains adult writers: not in literacy "cochin": {"econ": ECON_INDEX}, "malabar": {"econ": ECON_INDEX},
                   "canara": {"econ": ECON_INDEX}}
         r, e = pk.society_year(sp, st, y, g, policy, run_rng)
         srows += r; sev += e

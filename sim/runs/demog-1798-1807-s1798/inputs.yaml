@@ -7,7 +7,7 @@ inputs:
   start: runs/demog-1788-1797-s1788/jan1798_groups.json
   captives_return_1799: 7609
   fight_dead:
-    '1804': 2232
+    '1804': 2571
   mw4: 289
   pazhassi_losses: {}
 shocks:

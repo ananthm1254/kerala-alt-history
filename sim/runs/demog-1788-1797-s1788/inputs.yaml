@@ -8,10 +8,12 @@ inputs:
   draws:
     refugees: 48205.35619062619
     return_share: 0.7126212523941009
-    malabar_war_loss: 0.016526325281994245
+    malabar_war_loss: 0.008263162640997123
+    forced_conversion: 0.012272930819887475
     cochin_devastation: 0.0
+    old_refugees_returning: 13539.803795487916
   war_dead:
-    trav_1789_90: 3373
+    trav_1789_90: 2454
     war_1790_92: 521
 shocks:
 - famine-1876-78
