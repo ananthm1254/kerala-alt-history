@@ -66,6 +66,9 @@ sim_runs: []
 - Extra frontmatter in use: `born`, `died` (people), `tags` (e.g. `monarch-travancore`, `dewan`; the
   list pages are generated from these), `guide: true` (baseline item not yet confirmed by
   simulation), `stub: true` (remove when the article is written).
+- Superseded pages are moved (never deleted) to `wiki/_archive/`, which the build skips. Put the old title in
+  the replacing page's `aliases:` (and remove or replace its `entities.yaml` entry) so old links still resolve and
+  no stub is regenerated. Example: the 1855 slavery stub, replaced by [[Emancipation Proclamation (1850)]].
 - Build/preview: see `.claude/commands/build-wiki.md`.
 - Neutral encyclopaedic tone. In-universe voice: write as a Wikipedia editor in 2026 of this world.
 - Real-history pages that are unchanged can be short, with a note "As in our history" and a link to
