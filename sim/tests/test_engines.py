@@ -98,3 +98,16 @@ def test_epidemic_shock_scales_with_phi():
     lo = dm.Division("b", {"hindu": 1e6, "christian": 0.0, "muslim": 0.0}, 0.0)
     assert dm.step(hi, 1918, p, s)["cdr"] - p.cdr(1918, 1.0) == pytest.approx(0.08 * 0.4)
     assert dm.step(lo, 1918, p, s)["cdr"] - p.cdr(1918, 0.0) == pytest.approx(0.08)
+
+
+def test_unrest_poisson_scales_with_tenure():
+    import numpy as np
+    import pandas as pd
+    from kerala_sim.engines import unrest
+    df = pd.DataFrame({"year": [1840] * 21, "participants": [10] * 21, "rebels_killed": [9] * 21, "victims_killed": [2] * 21})
+    p = unrest.fit(df)
+    assert abs(unrest.era_rate(p, 1840) - 1.0) < 1e-9
+    rng = np.random.default_rng(0)
+    n_full = sum(len(unrest.year_outbreaks(p, 1840, rng, 1.0)) for _ in range(2000))
+    n_low = sum(len(unrest.year_outbreaks(p, 1840, rng, 0.3)) for _ in range(2000))
+    assert 1800 < n_full < 2200 and 500 < n_low < 700
