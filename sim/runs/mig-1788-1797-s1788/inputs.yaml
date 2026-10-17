@@ -1,0 +1,27 @@
+run_id: mig-1788-1797-s1788
+engine: mig
+period: 1788-1797
+seed: 1788
+date_run: '2026-10-17'
+inputs:
+  refugees:
+  - 20000
+  - 60000
+  return:
+  - 0.7
+  - 0.9
+  mix:
+    hindu: 0.97
+    christian: 0.01
+    muslim: 0.02
+  malabar_war_loss:
+  - 0.01
+  - 0.03
+  devastation:
+    line:
+    - 0.005
+    - 0.02
+    periyar:
+    - 0.02
+    - 0.05
+shocks: []

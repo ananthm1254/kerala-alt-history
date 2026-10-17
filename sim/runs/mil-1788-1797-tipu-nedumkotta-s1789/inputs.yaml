@@ -1,0 +1,63 @@
+run_id: mil-1788-1797-tipu-nedumkotta-s1789
+engine: mil
+period: 1788-1797
+seed: 1789
+date_run: '2026-10-17'
+inputs:
+  dec:
+    total:
+    - 8000
+    - 15000
+    drilled:
+    - 0.5
+    - 0.75
+  dec_line:
+    regular:
+    - 3000
+    - 6000
+    irregular:
+    - 8000
+    - 20000
+  night_surprise:
+  - 1.0
+  - 1.3
+  apr:
+    total:
+    - 20000
+    - 35000
+    drilled:
+    - 0.5
+    - 0.7
+  siege_guns:
+  - 1.3
+  - 2.0
+  apr_line:
+    regular:
+    - 6000
+    - 10000
+    irregular:
+    - 15000
+    - 30000
+  periyar:
+    regular:
+    - 8000
+    - 14000
+    irregular:
+    - 20000
+    - 40000
+  periyar_bonus:
+    flood:
+    - 1.5
+    - 2.5
+    dry:
+    - 1.2
+    - 1.5
+  p_attempt:
+    dec: 0.8
+    apr: 0.3
+  mysore_eur_p: 0.3
+  company_engaged: false
+  trav_eur: false
+  loser_cap: 0.5
+  mc_seed: 17888
+shocks: []

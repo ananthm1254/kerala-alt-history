@@ -1,0 +1,31 @@
+run_id: econ-1788-1797-s1788
+engine: econ
+period: 1788-1797
+seed: 1788
+date_run: '2026-10-17'
+inputs:
+  settlement: karyakkar
+  malabar_capacity:
+    cap0: 0.45
+    half_life: 10
+    hurt:
+      malabar_nobles: 0.35
+      jenmis: 0.2
+      mappila_tenants: 0.1
+  cochin_hit: 0.0
+  programme:
+    items:
+    - alappuzha_port
+    - chalai_bazaar
+    - canals
+    - udayagiri_arsenal
+    - salaried_revenue_service
+    - huzur_school
+    hurt:
+      nair_chiefs: 0.3
+      temple_trustees: 0.05
+    rs: 160000
+  subsidy_1796: 240310.4193833977
+  company_bn_rs_month: 6100
+  cpi_window: 5
+shocks: []

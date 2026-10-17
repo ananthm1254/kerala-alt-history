@@ -1,0 +1,62 @@
+run_id: pol-1788-1797-karyakkar-modest-s1792
+engine: pol
+period: 1788-1797
+seed: 1792
+date_run: '2026-10-17'
+inputs:
+  settlement: karyakkar
+  programme:
+    items:
+    - alappuzha_port
+    - chalai_bazaar
+    - canals
+    - udayagiri_arsenal
+    - salaried_revenue_service
+    - huzur_school
+    hurt:
+      nair_chiefs: 0.3
+      temple_trustees: 0.05
+    rs: 160000
+  pazhassi_hurt:
+    vassal-rajas: 0.15
+    karyakkar: 0.2
+    direct: 0.9
+  legit: 0.7 (Dharma Raja)
+  society_params:
+    T: 18.43439375370521
+    trad_m:
+      savarna: 0.3033750271123468
+      avarna: 0.0010117110614796694
+      bonded: 0.0
+      christian: 0.10027145049478639
+      muslim: 0.022823594969142533
+    trad_f:
+      savarna: 1.2072258281177559e-29
+      avarna: 0.0
+      bonded: 0.0
+      christian: 7.019864072342606e-29
+      muslim: 0.0
+    w:
+      savarna: 1.0
+      avarna: 0.8
+      bonded: 0.4
+      christian: 1.0
+      muslim: 0.5
+    m:
+      savarna: 0.1
+      avarna: 0.8
+      bonded: 0.9
+      christian: 1.0
+      muslim: 0.05
+    cost_per_pupil_rs_1810: 4.0
+    school_age_share: 0.14
+    decay: 0.15
+    h0: 0.005
+    k: 1.2
+    a_lit: 1.5
+    a_conv: 2.0
+    a_econ: 1.0
+    c0: 0.35
+    gamma: 1.5
+    r_identity: 0.08
+shocks: []

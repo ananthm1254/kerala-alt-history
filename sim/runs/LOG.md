@@ -27,3 +27,11 @@
 | econ-1778-1787-ally-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [ally] revenue 1778 Rs 30.5 lakh -> 1787 Rs 32.6 lakh; war cost Rs 7.41 lakh; 10-yr net sum Rs 291 lakh |
 | econ-1778-1787-ally-retake-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [ally-retake] revenue 1778 Rs 30.5 lakh -> 1787 Rs 32.6 lakh; war cost Rs 8.29 lakh; 10-yr net sum Rs 290 lakh |
 | econ-1778-1787-neutral-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [neutral] revenue 1778 Rs 30.5 lakh -> 1787 Rs 32.6 lakh; war cost Rs 6.90 lakh; 10-yr net sum Rs 292 lakh |
+| clim-1788-1797-s1788 | 2026-10-17 | clim | 1788-1797 | 1788 | — | 1788: -9%; 1789: -27%; 1790: +7%; 1791: +0%; 1792: +0%; 1793: +7%; 1794: -10%; 1795: -10%; 1796: -27%; 1797: -4% |
+| mil-1788-1797-tipu-nedumkotta-s1789 | 2026-10-17 | mil | 1788-1797 | 1789 | — | Dec 1789: repulsed (P=0.29); Apr 1790: repulsed (P=0.67); outcome line holds; Trav cas 3373, Mysore 9729; MC {'line falls, Periyar holds': 0.524, 'Periyar falls': 0.271, 'line holds': 0.205} |
+| mil-1788-1797-third-mysore-war-s1790 | 2026-10-17 | mil | 1788-1797 | 1790 | — | Field force with the Company 1790-92: 3,621 drilled + 4,157 irregular; 521 dead or invalided |
+| mig-1788-1797-s1788 | 2026-10-17 | mig | 1788-1797 | 1788 | — | Malabar refugees 1788-90 48,205 (return 71% in 1792-93); Malabar war loss 1.7%; Cochin devastation 0.0% |
+| pol-1788-1797-karyakkar-modest-s1792 | 2026-10-17 | pol | 1788-1797 | 1792 | — | [karyakkar, modest] events 1788-97: none; 1792-1805 P(Pazhassi revolt) 0.305 |
+| demog-1788-1797-s1788 | 2026-10-17 | demog | 1788-1797 | 1788 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805; malabar-war-1788; malabar-war-1789; malabar-war-1790; malabar-war-1791; malabar-war-1792 | Jan 1798: travancore 1.288M, cochin 0.316M, malabar 1.220M, canara 0.320M |
+| econ-1788-1797-s1788 | 2026-10-17 | econ | 1788-1797 | 1788 | — | revenue 1788 Rs 32.6 lakh -> 1797 Rs 40.2 lakh (Malabar 12.8); 10-yr net Rs 354 lakh |
+| soc-1788-1797-s1788 | 2026-10-17 | soc | 1788-1797 | 1788 | — | 1797 literacy (M/F): travancore 9.3%/0.0%, cochin 8.9%/0.0%, malabar 7.1%/0.0%, canara 9.1%/0.0%; caste agitations: 0 |
