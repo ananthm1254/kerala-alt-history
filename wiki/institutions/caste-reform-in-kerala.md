@@ -4,18 +4,18 @@ type: institution
 status: alternate
 date: 1812
 tags: [survey]
-related: [slave-trade-proclamation-1812, royal-rescript-of-1817, slaves-protection-regulation-1824, dress-proclamation-of-1829, channar-revolt, jenmi-resistance-of-1824, conservative-risings-of-1816-1817, ayya-vaikundar, education-in-kerala, reddi-rao]
-sim_runs: [soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1818-1827-grow-s1822, pol-1828-1837-expanded-jacket-for-all-s1830]
+related: [slave-trade-proclamation-1812, royal-rescript-of-1817, slaves-protection-regulation-1824, dress-proclamation-of-1829, channar-revolt, jenmi-resistance-of-1824, conservative-risings-of-1816-1817, ayya-vaikundar, education-in-kerala, reddi-rao, free-birth-proclamation-1843, emancipation-proclamation-1850, conservative-rising-of-1838, landholders-rising-of-1853]
+sim_runs: [soc-1808-1817-s1808, soc-1818-1827-s1818, soc-1828-1837-s1828, pol-1808-1817-funded-open-s1811, pol-1818-1827-grow-s1822, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1838-1847-s1838, soc-1848-1857-s1848, pol-1838-1847-grow-free-womb-tolerate-s1840, pol-1848-1857-abolish-1850-accommodate-s1850]
 aliases: [Caste reform, Caste reforms in Travancore]
 ---
 
 # Caste reform in Kerala
 
-This article covers caste reform from 1812 to 1837. For schooling, see [[Education in Kerala]].
+This article covers caste reform from 1812 to 1857. For schooling, see [[Education in Kerala]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
-<div class="infobox-title">Caste reform in Kerala, 1812–1837</div>
+<div class="infobox-title">Caste reform in Kerala, 1812–1857</div>
 <div class="infobox-sub">Kingdom of Travancore and Kerala</div>
 
 | | |
@@ -23,22 +23,24 @@ This article covers caste reform from 1812 to 1837. For schooling, see [[Educati
 | Slave trade | Banned 1812 (agrestic slaves excepted)[^tl12] |
 | Ornaments and caste taxes | Ban lifted and poll taxes abolished, 1817[^tl17] |
 | Schools | Open to Ezhava, Tiyya and Nadar children, 1817; to children of state slaves, 1835[^tl35] |
-| Agrestic slaves | [[Slaves' Protection Regulation of 1824]] |
+| Agrestic slaves | [[Slaves' Protection Regulation of 1824]]; [[Free Birth Proclamation (1843)]]; [[Emancipation Proclamation (1850)]] |
 | Dress | [[Dress Proclamation of 1829]] |
-| Disabilities index | 1.00 (1797); 0.95 (1817); 0.71 (1827); 0.67 (1837)[^soc] |
+| Disabilities index | 1.00 (1797); 0.95 (1817); 0.71 (1827); 0.67 (1837); 0.63 (1847); 0.53 (1857)[^soc][^soc48] |
 
 <div class="infobox-sub">Agitations and backlash</div>
 
 | | |
 |---|---|
-| Lower-caste agitations | 1813, 1822, 1827–1829, 1833, 1835 |
-| Risings against reform | 1816, 1817, 1824 |
+| Lower-caste agitations | 1813, 1822, 1827–1829, 1833, 1835, 1842, 1846, 1855 |
+| Risings against reform | 1816, 1817, 1824, 1838, 1853 |
 
 </div>
 
 **Caste reform in Kerala** between 1812 and 1837 was a series of measures by the governments of the Kingdom of [[Travancore]] and Kerala that eased the legal disabilities of the lower castes. They banned the slave trade (1812), lifted the ban on lower-caste ornaments and abolished several caste taxes (1817), opened the state schools to Ezhava, Tiyya and Nadar children (1817) and to the children of the state's own slaves (1835), protected agrestic slaves (1824) and allowed all women the *kuppayam* jacket (1829).[^tl] The kingdom's index of caste disabilities, as measured in the society model, fell from 0.95 at the end of 1817 to 0.67 at the end of 1837.[^soc]
 
 The reforms came from above, through the Ranis, the Resident [[John Munro]], the Dewan [[Reddi Rao]], the regent [[Gowri Parvathi Bayi]] and [[Swathi Thirunal]]. They were pressed from below by the lower castes, above all the Nadars of the south, and resisted by savarna conservatives, temple trustees and jenmis, who rose in arms three times.[^tl]
+
+Between 1838 and 1857 the crown tolerated [[Ayya Vaikundar]], freed the children of slaves by the [[Free Birth Proclamation (1843)]] and abolished slavery in all four divisions, with compensation and house-plots, by the [[Emancipation Proclamation (1850)]]. Savarna conservatives rose in 1838 and the Malabar landholders in 1853, and both risings were crushed. The disabilities index fell to 0.53 by the end of 1857.[^tl38][^tl50][^soc48]
 
 ## Background
 In the 18th century the caste order of Kerala carried untouchability and distance pollution, and agrestic slavery was widespread.[^st] Lower castes paid poll taxes, were barred from ornaments and from certain styles of dress, and were excluded from schools. In the society model every disability was still in force in 1807, with an index of 1.00.[^tl07] Missionary work among the Nadars and Pulayas of south Travancore began in 1806.[^tl06]
@@ -73,6 +75,40 @@ The king's government raised the share of open school places for Ezhava and Nada
 
 In 1833 [[Ayya Vaikundar]] began to preach among the Nadars of south Travancore against caste and the king's taxes.[^tl33] In 1835 an organised Ezhava and Nadar agitation in Travancore pressed for wider rights of dress and the use of temple roads; the model put its yearly chance at 9.6%. It was the first organised agitation the model drew since the jacket protest of 1813.[^tl35]
 
+## Reforms under Swathi Thirunal and Uthram Thirunal, 1838–1857
+
+### Ayya Vaikundar and the rising of 1838
+In 1838 the government of Swathi Thirunal left [[Ayya Vaikundar]] free to preach, rather than arrest him as in our history, judging that an arrest would turn the Nadars' hope in the crown into grievance.[^tl38] Savarna conservatives in south Travancore rose against the toleration and the open schools; about 4,100 rebels were defeated with 1,092 casualties against 45 (see [[Conservative rising of 1838]]).[^pol38] Vaikundar preached freely until his death in 1851.[^tl51]
+
+### Free birth, 1843
+The [[Free Birth Proclamation (1843)|Free Birth Proclamation]] freed the state's own slaves and declared free every child born to a slave in any division after its date; private slaves remained bound but might buy their freedom.[^tl43] The free-born children of private slaves were admitted to the open school places, whose share for children of slaves rose from 10% to 25% by 1847.[^tl38] The jenmis' grievance rose to 1.48, but no rising followed.[^tl47] The disabilities index fell to 0.63 by the end of 1847, and literacy among men of the slave castes in Travancore reached 2.2%.[^soc38]
+
+### Emancipation, 1850
+The [[Emancipation Proclamation (1850)|Emancipation Proclamation]] abolished all slavery in the four divisions. Owners were compensated in bonds, about Rs 30 lakh at Rs 5 a slave still bound; freed families were offered house-plots on state waste land; and the penal law treated slave and free alike.[^tl50][^az1b] The jenmis' grievance rose from 1.31 to 2.47 and the Nair landholders' from 0.30 to 0.70.[^tl50] In 1853 the jenmis financed a rising in Malabar, which was crushed with 581 rebel and 105 government casualties (see [[Landholders' rising of 1853]]).[^tl53] By 1857 the share of open school places held by children of the former slave castes had risen to 50%, and literacy among their men in Travancore to 3.3%.[^tl48][^soc48]
+
+### Agitations
+Ezhava agitations in the Cochin division pressed for the use of temple roads and the right to dress in 1842 and 1846. The yearly chance of an Ezhava and Nadar agitation in Travancore stood at about 12% through the 1840s, but none was drawn until 1855, when one pressed for the use of temple roads.[^soc38][^tl55] It stayed at 11–14% a year to 1857, as rising literacy fed aspiration faster than the disabilities fell.[^tl57]
+
+### Position in 1857
+At the end of 1857 the disabilities index stood at 0.53 and caste salience at 0.67. Temple entry and the temple-road bans, exclusion from office, forced labour (*oozhiyam*) and the dress codes, at a quarter of their old weight, remained in force.[^tl57] Grievance was easing everywhere except among the landholders: savarna conservatives stood at 1.05, temple trustees at 0.19, jenmis at 1.92, Nair landholders at 0.44 and the Malabar nobles at 1.17.[^tl57]
+
+## Reforms under Ayilyam Thirunal, 1858–1877
+
+### Dress and the public roads
+In 1858 [[Arattupuzha Velayudha Panicker]] led the *Achippudava* protest at Kayamkulam against the last of the dress codes.[^c58] In 1859 the [[Dress Proclamation of 1859]] made void all restrictions of dress and ornament by caste; the yearly hazard of a savarna rising was put at 19% that year, but none occurred.[^c59] Ezhava agitations in Travancore in 1862 and 1863 pressed for the use of the public roads, fed by rising Ezhava literacy and money from the [[Coir industry in Kerala|coir trade]].[^c62] In 1865 the [[Public Roads Proclamation (1865)]] opened the public roads to every caste, except the roads round temples.[^c65]
+
+### Land
+The [[Pandarapattam Proclamation]] of 1865 made the state's tenants owners in every division, and in 1867 the [[Jenmi–Kudiyan Proclamation]] and the [[Malabar and Canara Tenancy Regulation (1867)]] protected private tenants. In the society model the land measures raised the social mobility of the avarna castes.[^c58b]
+
+### Forced labour and office
+In 1870 the [[Oozhiyam Abolition Proclamation]] ended the claims of the state and the temples on unpaid labour, and in 1871 the [[Public Service Proclamation (1871)]] opened appointments by examination to every caste and religion; Ezhava and Nadar clerks entered the Huzur offices for the first time.[^c70][^c71] An Ezhava agitation in 1868 demanded the use of the temple roads.[^c68]
+
+### Position in 1877
+The disabilities index fell from 0.53 at the start of 1858 to 0.44 at the end of 1867 and 0.23 at the end of 1877. What remained in force was temple entry (0.13 of the index), the temple roads and other road bans at half their former weight (0.06) and half the caste taxes (0.04).[^c58st][^c67][^c77] The yearly hazard of an Ezhava agitation fell from 13% to 4.4% over the decade to 1877, and the temple question became the centre of caste politics.[^c77] Literacy among Ezhava, Tiyya and Nadar men in Travancore rose from 7.4% in 1857 to 15.3% in 1877, and among men of the former slave castes from 3.3% to 8.2%.[^c58st][^c77]
+
+### Resistance
+The savarna conservatives' grievance peaked at 1.63 in 1865 and rose again to 1.78 in 1871, when the hazards of a conservative rising and of obstruction by officials were each put at 22%; none occurred.[^c65][^c71] The jenmis of Malabar rose in 1870 against the tenancy law and the end of unpaid labour, and were defeated (see [[Jenmi rising of 1870]]).[^c70]
+
 ## Backlash
 Each reform added to the grievance of the groups that lost by it. Temple trustees rose in 1816, savarna conservatives in 1817 and the Malabar jenmis in 1824; all three risings were put down.[^tl] At the start of 1828 the jenmis' grievance stood at 1.76, the Malabar nobles' at 1.46, the temple trustees' at 1.13 and the savarna conservatives' at 0.96.[^tl27]
 
@@ -88,6 +124,10 @@ In the 1830s the admission of slaves' children and the college department added 
 | 1827 | 0.71 | 0.81 |
 | 1829 | 0.69 | 0.80 |
 | 1837 | 0.67 | 0.78 |
+| 1847 | 0.63 | 0.74 |
+| 1857 | 0.53 | 0.67 |
+| 1867 | 0.44 | 0.59 |
+| 1877 | 0.23 | 0.44 |
 
 The disabilities index measures the combined weight of the legal and customary disabilities of the lower castes, from 1.00 (all in force) to 0; caste salience is a companion measure of the weight of caste in social life. Both come from the kingdom's society model.[^soc]
 
@@ -96,10 +136,13 @@ The disabilities index measures the combined weight of the legal and customary d
 - [[Slaves' Protection Regulation of 1824]]
 - [[Dress Proclamation of 1829]]
 - [[Channar revolt]]
+- [[Free Birth Proclamation (1843)]]
 - [[Emancipation Proclamation (1850)]]
+- [[Conservative rising of 1838]]
+- [[Landholders' rising of 1853]]
 
 ## Notes
-The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channar disturbances, a dress proclamation of 1829 and Ayya Vaikundar follow our history. In our history the slave-trade ban applied in Travancore only, the poll-tax relief only to Devaswom ryots, the state schools were closed to the lower castes, there was no slave regulation before abolition in 1853–1855, and the 1829 proclamation allowed only Nadar Christian women a jacket.[^res] The 1813 and 1835 agitations, the risings of 1816, 1817 and 1824 and the schools for slaves' children belong to this history. The society model is known to draw organised lower-caste agitations too rarely; this is recorded as a weakness, not corrected.[^tl22]
+The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channar disturbances, a dress proclamation of 1829 and Ayya Vaikundar follow our history. In our history the slave-trade ban applied in Travancore only, the poll-tax relief only to Devaswom ryots, the state schools were closed to the lower castes, there was no slave regulation before abolition in 1853–1855, and the 1829 proclamation allowed only Nadar Christian women a jacket.[^res] The 1813 and 1835 agitations, the risings of 1816, 1817 and 1824 and the schools for slaves' children belong to this history. The toleration of Vaikundar, the Free Birth and Emancipation proclamations, the Cochin and Travancore agitations of 1842, 1846 and 1855, and the risings of 1838 and 1853 also belong to this history; in our history Vaikundar was arrested in 1838, and Travancore abolished slavery only in 1853–1855, without compensation.[^res38] The society model is known to draw organised lower-caste agitations too rarely; this is recorded as a weakness, not corrected.[^tl22]
 
 ## References
 {{references}}
@@ -128,3 +171,28 @@ The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channa
 [^pol18]: Simulation run `pol-1818-1827-grow-s1822`.
 [^pol]: Simulation run `pol-1828-1837-expanded-jacket-for-all-s1830`.
 [^res]: Real-history research notes for 1800–1837, based on web sources; approved timeline, 1812 and 1817.
+[^c58]: Approved timeline, 1858.
+[^c58b]: Approved timeline, 1858 (decision D2, assumption A-AA2); 1865 and 1867.
+[^c58st]: World state, State at 1 January 1858 (simulation run `soc-1848-1857-s1848`).
+[^c59]: Approved timeline, 1859 (simulation run `pol-1858-1867-free-dress-roads-all-divisions-s1860`).
+[^c62]: Approved timeline, 1862 and 1863 (simulation run `soc-1858-1867-s1858`).
+[^c65]: Approved timeline, 1865.
+[^c67]: Approved timeline, 1867 (simulation run `soc-1858-1867-s1858`).
+[^c68]: Approved timeline, 1868 (simulation run `soc-1868-1877-s1868`).
+[^c70]: Approved timeline, 1870 (simulation run `pol-1868-1877-open-exam-abolish-1870-council-1875-s1870`).
+[^c71]: Approved timeline, 1871.
+[^c77]: Approved timeline, 1877 (simulation run `soc-1868-1877-s1868`).
+[^res38]: Real-history research notes for 1838–1857, based on web sources.
+[^tl38]: Approved timeline, 1838 (decisions D1 to D3).
+[^tl43]: Approved timeline, 1843.
+[^tl47]: Approved timeline, 1843 and 1847.
+[^tl48]: Approved timeline, 1848 (decision D4).
+[^tl50]: Approved timeline, 1850.
+[^az1b]: Approved timeline, 1857, assumption A-Z1b.
+[^tl51]: Approved timeline, 1851.
+[^tl53]: Approved timeline, 1853.
+[^tl55]: Approved timeline, 1855.
+[^tl57]: Approved timeline, 1857.
+[^soc38]: Simulation run `soc-1838-1847-s1838`.
+[^soc48]: Simulation run `soc-1848-1857-s1848`.
+[^pol38]: Simulation run `pol-1838-1847-grow-free-womb-tolerate-s1840`.

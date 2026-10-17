@@ -11,7 +11,7 @@ aliases: [University of Travancore, Kerala University]
 
 # University of Kerala
 
-This article covers the university's foundation and its history to 1857. For the college from which it grew, see [[Maharaja's College]].
+This article covers the university's foundation and its history to 1877. For the college from which it grew, see [[Maharaja's College]].
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -57,6 +57,17 @@ In 1855 a college opened at Calicut, affiliated at first to the Raja's College a
 
 The first matriculation was held in 1857. In the kingdom's bookkeeping model about one-sixth of English-school pupils sit the examination each year from the charter, and 40% of them pass: about 59 passed in 1857, out of about 890 English-school pupils.[^az8] A quarter of matriculates are expected to graduate four years later.[^az8]
 
+## Growth, 1858–1877
+
+### First graduates
+The university's first graduates, about 15, took their degrees in 1861.[^u61] The taluk English schools opened from 1862 nearly tripled the pool of candidates for the matriculation, and from 1863 grant-in-aid raised the mission schools' share of English teaching; about 180 candidates matriculated each year from 1863.[^u62][^u58eng] Graduates rose to about 40 a year in 1866 and 45 in 1867; in all about 159 degrees were given in 1858–1867.[^u66][^u58eng]
+
+### New colleges and classes
+In 1866 the Raja's College at Thiruvananthapuram added degree classes in arts and science, and in 1873 it opened new college classes (see [[Maharaja's College]]).[^u66][^u73] A law class opened there in 1875, preparing students for the university's examinations in law.[^u75] At Ernakulam the English school became a high school in 1868 and, in 1875, a college of the university.[^u68][^u75] The Zamorin's school opened at Calicut in 1877.[^u77]
+
+### Position in 1877
+By the end of 1877 about 3,000 pupils attended the English schools; about 200 candidates matriculated and 51 graduated each year, and about 484 degrees had been given in 1868–1877. These figures are bookkeeping rather than calibrated estimates.[^u77][^u68eng]
+
 ## See also
 - [[Maharaja's College]]
 - [[Education in Kerala]]
@@ -78,3 +89,12 @@ In our history Travancore had no university until the University of Travancore w
 [^az2]: Approved timeline, 1857, assumption A-Z2.
 [^az8]: Approved timeline, 1857, assumption A-Z8 (simulation run `econ-1848-1857-s1848`).
 [^st58]: World state, State at 1 January 1858.
+[^u58eng]: Simulation run `econ-1858-1867-s1858` (English schools, matriculates and graduates; assumption A-Z8).
+[^u68eng]: Simulation run `econ-1868-1877-s1868` (English schools, matriculates and graduates; assumption A-Z8).
+[^u61]: Approved timeline, 1861 (assumption A-Z8).
+[^u62]: Approved timeline, 1862 and 1863 (assumptions A-AA5 and A-AA5b).
+[^u66]: Approved timeline, 1866.
+[^u68]: Approved timeline, 1868.
+[^u73]: Approved timeline, 1873.
+[^u75]: Approved timeline, 1875.
+[^u77]: Approved timeline, 1877.
