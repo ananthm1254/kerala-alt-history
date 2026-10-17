@@ -24,7 +24,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
 
 ## State at 1 January 1888 (approved 2026-10-17, autonomous run)
-- **Head of state:** **Moolam Thirunal Rama Varma** (b. 1857; r. from Aug 1885). **Dewan: T. Rama Rao** (from 1887; Ramiengar 1880–87). Resident: Hannyngton. Dewan Peishcar of Cochin: T. Govinda Menon (1879).
+- **Head of state:** **Moolam Thirunal Rama Varma** (b. 1857; r. from Aug 1885). **Dewan: T. Rama Rao** (from 1887; Ramiengar 1880–87). Resident: Hannyngton. Dewan Peishcar of Cochin: T. Govinda Menon (1880; in our history Dewan of Cochin from 1879).
 - **Caste:** caste taxes ended (1880); temple roads opened (1882; a rising of private temple trustees crushed). **Disabilities index 0.13: only temple entry remains.** Salience 0.36; caste-agitation hazard about 1% a year.
 - **Institutions:** Legislative Council (1875, nominated); **elected municipal councils** in eleven towns (1884); public service by open examination (1871). University of Kerala with colleges at Thiruvananthapuram (Raja's), Kottayam (CMS), Calicut, Mangalore (and St Aloysius 1880), Ernakulam (1875); medical school (1883), Sanskrit college (1885), women's college (1886); law class (1875).
 - **Infrastructure:** Kerala State Railway Pattambi–Ernakulam (1868) and Ernakulam–Alappuzha–Kollam (1885, on a 4.5% loan of Rs 1.1 crore); Varkala tunnels (1880); Madras Railway to Calicut (Jan 1888). **Periyar lease** to Madras (29 Oct 1886, **99 years**, Rs 40,000 a year); Mullaperiyar dam begun 1887.
