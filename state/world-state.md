@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1868** (1757–1867 simulated and approved; see `timeline/1757.md`–`1867.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1868' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1878** (1757–1877 simulated and approved; see `timeline/1757.md`–`1877.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1878' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,18 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1878 (approved 2026-10-17, autonomous run)
+- **Head of state:** Ayilyam Thirunal (r. from 1860). Heir: Visakham Thirunal. **Dewan: Nanoo Pillai** (from 1877; Seshayya Sastri 1872–77; Madhava Rao left 1872). Kerala Varma interned (from 1875). Dewan Peishcar of Cochin: Sankunni Menon.
+- **Territory:** South-East Wynad (Gudalur) **ceded to the Crown in 1877** (user canon; about 17,000 people).
+- **Institutions:** **Legislative Council** (1875: Dewan, 6 officials, 4 nominated non-officials incl. an Ezhava and a Mappila); public service by open examination (1871); oozhiyam abolished (1870); Kerala State Railway Pattambi–Ernakulam (1868); Varkala tunnel (1877); Ernakulam college and a law class (1875); University of Kerala (1857).
+- **Caste:** disabilities index 0.23: temple entry, temple and other road bans (half), half the caste taxes remain. Salience 0.44.
+- **Famine 1876–77:** rice-export ban, relief works and tapioca in Canara and Malabar (Rs 30 lakh); Kerala prices held near the 1875 level.
+- **Treasury:** revenue Rs 130 lakh (1877; low because the export ban held prices); reserve Rs 100 lakh.
+- **Population (1 Jan 1878):** Travancore 2.381 M, Cochin 0.591 M, Malabar 2.140 M, Canara 0.567 M (**5.68 M**). The 1875 census check: Travancore 2.305 M (real 2.311 M).
+- **Society** (`sim/runs/soc-1868-1877-s1868/state_jan1878.json`): male literacy Travancore 25.7% (Malabar 20.4%), female 7.8%; Ezhava men 15.3%, former slave castes 8.2%; Malabar Muslim men 19.0%. About 3,000 English pupils, 200 matriculates and 51 graduates a year. **Identity among the literate 0.52** (Canara 0.042).
+- **Grievance:** savarna conservatives 1.44, jenmis 1.77, officials 0.73, temple trustees 0.41. A jenmi rising (1870) crushed. Two small Mappila outbreaks (1869, 1875).
+- **Pressure points:** temple roads and temple entry; the last caste taxes; Ayilyam Thirunal's death (1880 in our history); Kerala Varma; the railway south; the High Range tea leases; Periyar (1886, canon: 99-year lease); Malabar tenancy after Logan (our history).
 
 ## State at 1 January 1868 (approved 2026-10-17, autonomous run)
 - **Head of state:** **Ayilyam Thirunal Rama Varma** (b. 1832; r. from Aug 1860). Heir: Visakham Thirunal (b. 1837). **Dewan: Sir T. Madhava Rao** (KCSI 1866). Residents: Cullen to 1860, then Maltby (weak). The 1805 treaty passed to the Crown (1858); adoption sanad (1860–62). Dewan Peishcar of Cochin: T. Sankunni Menon.

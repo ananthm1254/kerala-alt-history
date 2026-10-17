@@ -11,7 +11,97 @@ inputs:
   budget:
     '1868': 0.1
     '1877': 0.13
-  rail_gain: 0.03
+  rail_gain:
+    cochin: 0.03
+    malabar: 0.01
+  reform_step: 0.965
+  cession:
+    year: 1877
+    share: 0.008
+    rev_extra: 0.007
+  institutions:
+    english_school:
+    - 1834
+    - 3600
+    college:
+    - 1836
+    - 15000
+    press:
+    - 1834
+    - 15000
+    observatory:
+    - 1836
+    - 20000
+    hospital:
+    - 1836
+    - 15000
+    survey:
+    - 1832
+    - 25000
+    normal_school:
+    - 1841
+    - 8000
+    district_english:
+    - 1843
+    - 20000
+    museum:
+    - 1855
+    - 10000
+    university:
+    - 1857
+    - 25000
+    calicut_college:
+    - 1855
+    - 15000
+    mangalore_college:
+    - 1857
+    - 12000
+    ernad_court:
+    - 1850
+    - 20000
+    mappila_schools:
+    - 1852
+    - 25000
+    girls_school:
+    - 1864
+    - 6000
+    textbooks:
+    - 1867
+    - 10000
+    vaccination:
+    - 1865
+    - 15000
+    taluk_english:
+    - 1862
+    - 40000
+    railway_upkeep:
+    - 1869
+    - 200000
+    council:
+    - 1875
+    - 20000
+    ernakulam_high:
+    - 1868
+    - 8000
+    ernakulam_college:
+    - 1875
+    - 15000
+    law_class:
+    - 1875
+    - 6000
+  extra_costs:
+    paid_labour: 300000
+    census_1875: 50000
+    famine_relief_1876_77: 1500000
+  held_prices:
+  - 1876
+  - 1877
+  - 1878
   reserve_rule: A-Y9
   english: A-Z8
-shocks: []
+shocks:
+- madhava-rao-step
+- kerala-railway-cochin
+- kerala-railway-malabar
+- cession-revenue
+- famine-remission

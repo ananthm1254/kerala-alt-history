@@ -61,10 +61,12 @@ FAMINE_SHARE = {"canara": 1.0, "malabar": 0.5, "travancore": 0.0, "cochin": 0.0}
 # A-AB5: the cession of South-East Wynad (Gudalur) to the Crown on 31 March 1877 (user canon, premise; the real
 # transfer from Malabar to the Nilgiris district). A-AB5b: it takes 0.8% of Malabar's people and revenue (unverified
 # assumption: a thinly peopled plantation and forest tract)
-CESSION = {"year": 1877, "share": 0.008}
+CESSION = {"year": 1877, "share": 0.008, "rev_extra": 0.007}   # A-AB5c: the tract's coffee estates paid more than
+# their headcount: Malabar revenue -0.7% more from 1877 (assumption)
 # A-AB6: the Kerala railway opened in 1868: revenue +3% in Cochin and Travancore from 1869 (A-AA4); maintenance
 # Rs 2 lakh a year
-RAIL_GAIN = 0.03
+RAIL_GAIN = {"cochin": 0.03, "malabar": 0.01}   # A-AB6 (revised before it took effect): the line runs through Cochin
+# and Malabar (Pattambi), not Travancore
 BUDGET = {1868: 0.100, 1877: 0.130}       # A-AB7: schools
 OPEN = {"avarna": (1.0, 1.0), "bonded": (0.80, 1.0)}
 GIRLS = (0.55, 0.65)
@@ -82,8 +84,9 @@ GRANT_IN_AID = 1863
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02, 1865: 0.02}
-# A-S11: Ayilyam Thirunal with Madhava Rao 0.9; after the Dewan's fall (1872) 1.0; council x0.95 from 1876
-LEGIT = {**{y: 0.9 for y in range(1868, 1872)}, **{y: 1.0 for y in range(1872, 1878)}}
+# A-S11: Ayilyam Thirunal with Madhava Rao 0.9; after the Dewan's fall (1872) 1.0; council x0.95 from 1876; the Kerala
+# Varma affair (1875-77) x1.05
+LEGIT = {**{y: 0.9 for y in range(1868, 1872)}, **{y: 1.0 for y in range(1872, 1875)}, **{y: 1.05 for y in range(1875, 1878)}}
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
           "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
@@ -98,7 +101,8 @@ INST = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834
         "museum": (1855, 10000), "university": (1857, 25000), "calicut_college": (1855, 15000),
         "mangalore_college": (1857, 12000), "ernad_court": (1850, 20000), "mappila_schools": (1852, 25000),
         "girls_school": (1864, 6000), "textbooks": (1867, 10000), "vaccination": (1865, 15000), "taluk_english": TALUK_ENGLISH,
-        "railway_upkeep": (1868, 200000), "council": (1875, 20000)}
+        "railway_upkeep": (1869, 200000), "council": (1875, 20000),
+        "ernakulam_high": (1868, 8000), "ernakulam_college": (1875, 15000), "law_class": (1875, 6000)}
 
 
 def interp(path, y):
@@ -116,6 +120,11 @@ def fight(rng, cfg):
     r = military.resolve({**reb, "mods": 1.0}, {**co, "fortified": False}, P_MIL, rng, 0.5)
     return {"rebels_win": r["a_won"], "p_rebels": r["p_a"], "rebel_cas": r["casualties_a"], "company_cas": r["casualties_b"],
             "rebels": sum(reb.values()), "rebel_force": reb, "government_force": co}
+
+
+def padj(y):
+    """A-AB4c: Kerala's held famine prices relative to the real smoothed CPI."""
+    return pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(y, CPI_WINDOW)
 
 
 def main(canon: bool):
@@ -163,7 +172,7 @@ def main(canon: bool):
                 reforms += [("temple_trustees", 0.4, 1871), ("jenmis", 0.2, 1871)]
             if COUNCIL == "council-1875":
                 reforms += [("officials", 0.2, 1876)]
-            hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.03, "jenmis": 0.2}   # tenants 0.05 -> 0.03 (1867 law)
+            hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.03, "jenmis": 0.2}   # A-AB10: tenants 0.05 -> 0.03 (1867 law)
             for g, h in pk.standing_hurt(reforms, y).items():
                 hurt[g] = hurt.get(g, 0.0) + h
             hurt["savarna_conservatives"] += SCHOOLS_HURT
@@ -184,7 +193,9 @@ def main(canon: bool):
                 hz[g] = h
                 if run.rng.random() < h:
                     ev = {"year": y, "group": g, "hazard": h}
-                    if h < DISTURBANCE_BELOW:
+                    if g == "officials":                   # review fix: officials obstruct, they do not take up arms
+                        ev["kind"] = "obstruction"
+                    elif h < DISTURBANCE_BELOW:
                         ev["kind"] = "disturbance"
                     else:
                         ev.update(kind="rising", **fight(run.rng, RISING))
@@ -208,7 +219,8 @@ def main(canon: bool):
     start = json.load(open(START))
     with Run("demog", "1868-1877", SEED, shocks=[s["id"] for s in shocks], inputs={"start": START, "phi_slope": PHI_SLOPE,
                                                                                   "phi_boost": PHI_BOOST, "famine": FAMINE,
-                                                                                  "cession": CESSION}) as run:
+                                                                                  "cession": CESSION, "famine_share": FAMINE_SHARE,
+                                                                                  "relief_mult": 0.5 if FAMINE == "relief" else 1.0}) as run:
         dp = params.demography()
         divs = {k: demography.Division(k, dict(v)) for k, v in start.items()}
         rows = []
@@ -251,8 +263,13 @@ def main(canon: bool):
         cap["malabar"][y] = 1 - (1 - m1825) * 0.5 ** ((y - 1825) / 5)
     fshocks = [{"id": "madhava-rao-step", "years": {"from": 1865, "to": 1877}, "engine": "fiscal", "target": "rho_mult",
                 "value": REFORM_STEP},
-               {"id": "kerala-railway", "years": {"from": 1869, "to": 1877}, "engine": "fiscal", "target": "rho_mult",
-                "value": 1 + RAIL_GAIN, "divisions": ["travancore", "cochin"]}]
+               *[{"id": f"kerala-railway-{d}", "years": {"from": 1869, "to": 1877}, "engine": "fiscal", "target": "rho_mult",
+                  "value": 1 + g, "divisions": [d]} for d, g in RAIL_GAIN.items()],
+               {"id": "cession-revenue", "years": {"from": CESSION["year"], "to": 1877}, "engine": "fiscal", "target": "rho_mult",
+                "value": 1 - CESSION["rev_extra"], "divisions": ["malabar"]}]
+    if FAMINE == "relief":
+        fshocks.append({"id": "famine-remission", "years": {"from": 1876, "to": 1877}, "engine": "fiscal", "target": "rho_mult",
+                        "value": 0.9, "divisions": ["canara", "malabar"]})       # A-AB4d: 10% remission in the famine districts
     rows = []
     revs = list(prev.total_rs)
     for y in YEARS:
@@ -261,8 +278,9 @@ def main(canon: bool):
         for k in ("cochin", "malabar"):
             rev[k] = economy.revenue(pops.loc[y, k], y, params.fiscal(), cap=cap[k][y], shocks=fshocks, division=k, cpi_window=CPI_WINDOW) * ri
         rev["canara"] = economy.revenue(pops.loc[y, "canara"], y, params.fiscal(), cap=cap["canara"][y], shocks=fshocks, division="canara", cpi_window=CPI_WINDOW) * rk
+        rev = {k: v * padj(y) for k, v in rev.items()}                    # A-AB4c
         total = sum(rev.values())
-        pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+        pscale = pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
         schools = interp(BUDGET, y) * pscale * sum(pops.loc[y, k] for k in rev)
         inst = sum(rs for (sy, rs) in INST.values() if y >= sy) + 0.15 * schools          # grant-in-aid (A-AA5)
         if OOZHIYAM == "abolish-1870" and y >= 1870:
@@ -271,7 +289,7 @@ def main(canon: bool):
             inst += 50000                                                                # the 1875 census
         if FAMINE == "relief" and y in (1876, 1877):
             inst += 1500000
-        inst += TALUK_ENGLISH[1] * (economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW) - 1)
+        inst += TALUK_ENGLISH[1] * (pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW) - 1)
         works = 0.01 * total + 160000 + inst
         available = total - ORD_SHARE_1861 * total - schools - works
         paid = min(SUB_FIXED + arrears, max(available, 0.0) + reserve); arrears = SUB_FIXED + arrears - paid
@@ -285,13 +303,16 @@ def main(canon: bool):
     eng = []
     pipeline = {int(r.year) + 4: r.matriculates * 0.25 for r in pd.read_csv(PRIOR_ENG).itertuples()}
     for y in YEARS:
-        state = (ENGLISH_SCHOOL_RS + TALUK_ENGLISH[1]) / PUPIL_COST_1837
+        state = (ENGLISH_SCHOOL_RS + TALUK_ENGLISH[1] + 8000) / PUPIL_COST_1837      # + the Ernakulam high school (1868)
         pupils = state * 1.7
         matric = pupils / 6 * 0.4
         pipeline[y + 4] = matric * 0.25
         eng.append({"year": y, "english_pupils": pupils, "matriculates": matric, "graduates": pipeline.get(y, 0.0)})
-    with Run("econ", "1868-1877", SEED, inputs={"famine": FAMINE, "service": SERVICE, "oozhiyam": OOZHIYAM, "council": COUNCIL,
-                                                "budget": BUDGET, "rail_gain": RAIL_GAIN, "reserve_rule": "A-Y9", "english": "A-Z8"}) as run:
+    with Run("econ", "1868-1877", SEED, shocks=[f["id"] for f in fshocks], inputs={
+            "famine": FAMINE, "service": SERVICE, "oozhiyam": OOZHIYAM, "council": COUNCIL, "budget": BUDGET, "rail_gain": RAIL_GAIN,
+            "reform_step": REFORM_STEP, "cession": CESSION, "institutions": INST, "extra_costs": {
+                "paid_labour": 300000, "census_1875": 50000, "famine_relief_1876_77": 1500000},
+            "held_prices": pk.HELD_PRICE_YEARS, "reserve_rule": "A-Y9", "english": "A-Z8"}) as run:
         run.save_table("fiscal", fr)
         run.save_table("english", pd.DataFrame(eng))
         run.summary = (f"revenue 1868 Rs {fr.total_rs.iloc[0]/1e5:.1f} lakh -> 1877 Rs {fr.total_rs.iloc[-1]/1e5:.1f} lakh; "
@@ -319,7 +340,7 @@ def main(canon: bool):
             if OOZHIYAM == "abolish-1870" and y == 1870:
                 ab.append("forced_labour")
             mis = interp(MISSIONS[d], y)
-            pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+            pscale = pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
             econ = {s: interp(ECON_INDEX[s], y) for s in ECON_INDEX}
             econ["avarna"] += ECON_GAINS
             w_mult = {"muslim": 1.8} if d == "malabar" else {}

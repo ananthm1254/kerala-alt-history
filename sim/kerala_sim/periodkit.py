@@ -65,7 +65,7 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
     ``w_mult`` (stratum -> take-up multiplier on state places), ``haz_mult`` (stratum -> agitation-hazard multiplier).
     Returns yearly rows and caste-agitation events."""
     rows, events = [], []
-    cpi = economy.cpi_rel_smooth(y, 5)
+    cpi = cpi_rel_smooth_kerala(y, 5)            # A-AB4c: held famine prices (no effect before 1876)
     for d, g in sorted(groups.items()):
         pol = policy.get(d, {})
         for item in pol.get("abolish", []):
@@ -125,3 +125,13 @@ def capped_reserve(reserve: float, surplus: float, revenues: list) -> tuple[floa
     cap = float(np.mean(revenues[-5:]))
     extra = max(0.0, reserve + surplus - cap)
     return reserve + surplus - extra, extra
+
+
+# A-AB4c (from 1868): during the Great Famine Kerala banned rice exports, which held its prices near the 1875 level.
+# The price term of revenue uses the real South India CPI with 1876-78 replaced by the 1875 value.
+HELD_PRICE_YEARS = (1876, 1877, 1878)
+
+
+def cpi_rel_smooth_kerala(year: int, window: int = 5, base: int = 1810) -> float:
+    vals = [economy.cpi(1875 if y in HELD_PRICE_YEARS else y) for y in range(year - window + 1, year + 1)]
+    return float(np.mean(vals)) / economy.cpi(base)

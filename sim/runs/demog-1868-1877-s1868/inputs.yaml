@@ -25,6 +25,13 @@ inputs:
   cession:
     year: 1877
     share: 0.008
+    rev_extra: 0.007
+  famine_share:
+    canara: 1.0
+    malabar: 0.5
+    travancore: 0.0
+    cochin: 0.0
+  relief_mult: 0.5
 shocks:
 - influenza-1918
 - india-mortality-divide-1921
