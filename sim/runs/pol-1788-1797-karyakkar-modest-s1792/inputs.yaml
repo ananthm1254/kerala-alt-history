@@ -50,9 +50,10 @@ inputs:
       muslim: 0.05
     cost_per_pupil_rs_1810: 4.0
     school_age_share: 0.14
-    decay: 0.15
+    decay: 0.3
     h0: 0.005
     k: 1.2
+    a_acute: 0.4
     a_lit: 1.5
     a_conv: 2.0
     a_econ: 1.0
