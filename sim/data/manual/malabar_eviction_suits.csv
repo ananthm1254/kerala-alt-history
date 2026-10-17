@@ -1,2 +1,4 @@
-# No sourced figures retrieved 2026-10-17 (archive.org blocked, search budget exhausted). Leads: Logan, Report of the Malabar Special Commission 1881-82, vol I (eviction suits and decrees 1862-1880); Innes Malabar Gazetteer 1908; Panikkar 1989 ch.1.
+# No absolute annual figures retrieved 2026-10-17 (archive.org blocked, search budget exhausted).
+# Only relative figure found: eviction suits rose 244% and eviction decrees 441% between 1862-66 and 1877-80 (Logan, Malabar Special Commission 1881-82, via an RAS article; see research/real-1873-1887.md).
+# Leads for absolute series: Logan, Report of the Malabar Special Commission 1881-82, vol I; Innes, Malabar Gazetteer 1908; Panikkar 1989 ch.1.
 year,eviction_suits,source
