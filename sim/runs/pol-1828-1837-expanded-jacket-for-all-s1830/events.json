@@ -1,0 +1,28 @@
+[
+ {
+  "year": 1835,
+  "group": "jenmis",
+  "hazard": 0.021182571734759324,
+  "kind": "disturbance"
+ },
+ {
+  "year": 1837,
+  "group": "amara_sullia",
+  "p_reach": 0.37602166249999996,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.09824029688405038,
+  "rebel_cas": 1213,
+  "company_cas": 93,
+  "rebels": 5697.749549304105,
+  "rebel_force": {
+   "regular": 165.74713780890542,
+   "irregular": 5532.002411495199
+  },
+  "government_force": {
+   "regular_european": 706.2362074186562,
+   "regular": 1719.1677089179561,
+   "irregular": 0.0
+  }
+ }
+]

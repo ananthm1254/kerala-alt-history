@@ -63,7 +63,9 @@ SULLIA = {"rebels": {"regular": (0, 300), "irregular": (2000, 6000)},
 # A-X6: missions (presence): LMS/CMS; Basel Mission at Mangalore from Oct 1834 and Calicut
 MISSIONS = {"travancore": {1828: 0.25, 1837: 0.32}, "cochin": {1828: 0.10, 1837: 0.15},
             "malabar": {1828: 0.01, 1834: 0.01, 1837: 0.04}, "canara": {1828: 0.01, 1834: 0.01, 1837: 0.06}}
-PRINT = {1827: 0.06, 1829: 0.08, 1834: 0.10, 1837: 0.20}      # A-X7: Malayalam NT 1829; state press 1834 (gazette, books)
+PRINT = {1827: 0.05, 1829: 0.07, 1834: 0.09, 1837: 0.18}      # A-X7: Malayalam NT 1829; state press 1834 (gazette, books)
+PZ_DEATH = 0.05                                                # A-W9 continued
+AVARNA_OF_LOW = 0.76
 ECON_INDEX = {"avarna": 0.16, "bonded": 0.02}
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02}                                     # A-X8: Trivandrum hospital (1836/37): +0.02 from 1837 (Travancore)
@@ -88,7 +90,7 @@ def fight(rng, cfg):
     co = {k: u(rng, v) for k, v in cfg["company"].items()}; co["irregular"] = 0.0
     r = military.resolve({**reb, "mods": 1.0}, {**co, "fortified": False}, P_MIL, rng, 0.5)
     return {"rebels_win": r["a_won"], "p_rebels": r["p_a"], "rebel_cas": r["casualties_a"], "company_cas": r["casualties_b"],
-            "rebels": sum(reb.values())}
+            "rebels": sum(reb.values()), "rebel_force": reb, "government_force": co}
 
 
 def main(canon: bool):
@@ -111,6 +113,7 @@ def main(canon: bool):
     with Run("pol", "1828-1837", 1830, tag=f"{PROGRAMME}-{DRESS_CHOICE}", inputs={
             "programme": prog, "dress": DRESS_CHOICE, "canara_relief": CANARA_RELIEF, "legit": LEGIT, "sullia": SULLIA}) as run:
         rows, events = [], []
+        pz_alive = bool(pol0.get("pazhassi_alive", True))
         for y in YEARS:
             hurt = {"malabar_nobles": 0.35, "jenmis": 0.2 + STANDING * (0.3 + 0.4), "canara_chiefs": 0.2,
                     "temple_trustees": STANDING * (0.8 + 0.3), "nair_chiefs": STANDING * 0.2, "officials": STANDING * 0.2,
@@ -123,6 +126,10 @@ def main(canon: bool):
                 hurt["savarna_conservatives"] += DRESS_HURT[DRESS_CHOICE]; acute["savarna_conservatives"] = DRESS_HURT[DRESS_CHOICE]
             if 1830 <= y <= 1833:
                 hurt["canara_ryots"] = 0.5 * (0.5 if CANARA_RELIEF else 1.0)
+            if PROGRAMME != "real" and y == 1835:          # bonded-caste children admitted to state schools (A-X9)
+                hurt["savarna_conservatives"] += 0.4; acute["savarna_conservatives"] = acute.get("savarna_conservatives", 0) + 0.4
+            if prog["college"] and y == prog["college"]:    # the college (Ezhava and Christian students alongside Brahmins)
+                hurt["savarna_conservatives"] += 0.1
             G = society.grievance_step(sp, G, hurt)
             for g, v in sorted(G.items()):
                 h = society.revolt_hazard(sp, v, LEGIT[y], acute.get(g, 0.0))
@@ -140,10 +147,14 @@ def main(canon: bool):
                 if reach:
                     ev.update(**fight(run.rng, SULLIA))
                 events.append(ev)
-            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}})
+            if pz_alive and run.rng.random() < PZ_DEATH:
+                pz_alive = False
+                events.append({"year": y, "group": "pazhassi", "kind": "death",
+                               "effect": "dies in old age; the Kottayam house's heir succeeds as karyakkar"})
+            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}, "pazhassi_alive": pz_alive})
         pol = pd.DataFrame(rows)
         run.save_table("grievance", pol); run.save_json("events", events)
-        run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} {e['kind']}" + (f" (h={e['hazard']:.3f})" if 'hazard' in e else f" (P reach={e['p_reach']:.2f})")
+        run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} {e['kind']}" + (f" (h={e['hazard']:.3f})" if 'hazard' in e else (f" (P reach={e['p_reach']:.2f})" if 'p_reach' in e else ""))
                                               + (f" {'rebels win' if e.get('rebels_win') else 'suppressed'}" if e['kind'] == 'rising' else "")
                                               for e in events) or "none")
         print(run.summary)
@@ -229,7 +240,7 @@ def main(canon: bool):
         op_bd = OPEN["bonded"][1] if y >= 1835 else 0.0
         for d in st["in_force"]:
             pa = st["partial"].setdefault(d, {})
-            pa["school_exclusion"] = 1 - (0.7 * op_av + 0.3 * op_bd)
+            pa["school_exclusion"] = 1 - (AVARNA_OF_LOW * op_av + (1 - AVARNA_OF_LOW) * op_bd)
             if y >= 1829:
                 pa["dress_codes"] = DRESS[DRESS_CHOICE]
         policy = {}
@@ -242,8 +253,11 @@ def main(canon: bool):
                          "print_reach": interp(PRINT, y)}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)
         srows += r; sev += e
+    # real anchors (R): the Channar disturbances continue to 1829 (anchor logged in 1827); Ayya Vaikundar's movement
+    # among the Nadars from 1833 (a religious, anti-caste movement, not an agitation in the engine's sense)
+    sev += [{"year": 1833, "division": "travancore", "stratum": "avarna", "kind": "anchor (R): Ayya Vaikundar's movement begins"}]
     sdf = pd.DataFrame(srows)
-    with Run("soc", "1828-1837", SEED, inputs={"programme": PROGRAMME, "open": OPEN, "girls": GIRLS, "missions": MISSIONS,
+    with Run("soc", "1828-1837", SEED, inputs={"rng_seed": 18377, "programme": PROGRAMME, "open": OPEN, "girls": GIRLS, "missions": MISSIONS,
                                                "print": PRINT, "dress": DRESS_CHOICE}) as run:
         run.save_table("society", sdf); run.save_json("events", sev)
         pk.save_state(run.dir / "state_jan1838.json", st)
