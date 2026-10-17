@@ -53,6 +53,13 @@ def cpi_rel(year: int, base: int = 1810) -> float:
     return cpi(year) / cpi(base)
 
 
+def cpi_rel_smooth(year: int, window: int = 5, base: int = 1810) -> float:
+    """A-F6 (2026-10-17): trailing ``window``-year mean of the CPI, relative to ``base``. Money assessments and
+    pay were revised slowly, so revenue and costs follow the price level with a lag rather than year to year.
+    Used from the 1778-87 period on; earlier periods used the annual series."""
+    return float(np.mean([cpi(y) for y in range(year - window + 1, year + 1)])) / cpi(base)
+
+
 def rice_output_index(anom: float) -> float:
     return (1 + E_DRY * min(anom, 0) + E_WET * min(max(anom, 0), 0.35)
             - FLOOD_LOSS * max(anom - 0.35, 0))
@@ -69,9 +76,9 @@ class FiscalParams:
 
 
 def revenue(pop: float, year: int, p: FiscalParams, cap: float = 1.0, shocks: list | None = None,
-            division: str | None = None) -> float:
+            division: str | None = None, cpi_window: int = 1) -> float:
     rho = shk.apply(p.rho, shocks or [], "fiscal", "rho_mult", year, division)
-    return rho * cap * pop * cpi_rel(year)
+    return rho * cap * pop * (cpi_rel(year) if cpi_window == 1 else cpi_rel_smooth(year, cpi_window))
 
 
 def capacity_path(annexed: int, years, start: float = 0.5, half_life: float = 8.0):

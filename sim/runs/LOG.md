@@ -19,3 +19,11 @@
 | demog-1768-1777-refuse-s1768 | 2026-10-12 | demog | 1768-1777 | 1768 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805 | [refuse] Jan 1778: travancore 1.151M, cochin 0.279M, malabar 1.118M, canara 0.297M |
 | econ-1768-1777-pay-arrears-s1768 | 2026-10-12 | econ | 1768-1777 | 1768 | — | [pay-arrears] revenue 1768 Rs 33.8 lakh -> 1777 Rs 32.2 lakh; 1776 net Rs 18.6 lakh; 10-yr net sum Rs 298 lakh |
 | econ-1768-1777-refuse-s1768 | 2026-10-12 | econ | 1768-1777 | 1768 | — | [refuse] revenue 1768 Rs 33.8 lakh -> 1777 Rs 32.2 lakh; 1776 net Rs 32.4 lakh; 10-yr net sum Rs 314 lakh |
+| clim-1778-1787-s1778 | 2026-10-17 | clim | 1778-1787 | 1778 | — | 1778: -4%; 1779: -18%; 1780: +9%; 1781: -18%; 1782: +33%; 1783: -4%; 1784: -4%; 1785: -18%; 1786: -24%; 1787: +23% |
+| mil-1778-1787-retake-cranganore-1782-s1782 | 2026-10-17 | mil | 1778-1787 | 1782 | — | 1782 retake (if chosen): Chettuva taken; lands retaken; Trav cas 1481, Mysore 1668; MC P(both)=0.604 |
+| mil-1778-1787-contingent-1783-s1783 | 2026-10-17 | mil | 1778-1787 | 1783 | — | Contingent with Fullarton 1783-84: 1,791 drilled + 1,962 irregular; dead and invalided 161 (4.3%) |
+| mig-1778-1787-s1784 | 2026-10-17 | mig | 1778-1787 | 1784 | — | Malabar war loss 1780-82 0.52%; Canara 1783 war 0.42%; Canara Christians deported 1784 84% of modelled; escapees to Kerala 1,547 |
+| demog-1778-1787-s1778 | 2026-10-17 | demog | 1778-1787 | 1778 | famine-1876-78; influenza-1918; india-mortality-divide-1921; subsidy-1805; malabar-war-1780; malabar-war-1781; malabar-war-1782; canara-war-1783 | Jan 1788: travancore 1.216M, cochin 0.296M, malabar 1.182M, canara 0.301M; Canara Christians deported 11,474 of 13,698 modelled, 1,547 escaped south |
+| econ-1778-1787-ally-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [ally] revenue 1778 Rs 32.7 lakh -> 1787 Rs 33.4 lakh; war cost Rs 0.75 lakh; 10-yr net sum Rs 296 lakh |
+| econ-1778-1787-ally-retake-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [ally-retake] revenue 1778 Rs 32.7 lakh -> 1787 Rs 33.4 lakh; war cost Rs 1.64 lakh; 10-yr net sum Rs 295 lakh |
+| econ-1778-1787-neutral-s1778 | 2026-10-17 | econ | 1778-1787 | 1778 | — | [neutral] revenue 1778 Rs 32.7 lakh -> 1787 Rs 33.4 lakh; war cost Rs 0.00 lakh; 10-yr net sum Rs 297 lakh |
