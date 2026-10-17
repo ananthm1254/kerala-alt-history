@@ -11,6 +11,9 @@ stub: true
 
 # Upper Cloth Proclamation (1859)
 
+For the earlier settlement that allowed all women the jacket, see [[Dress Proclamation of 1829]].
+{: .hatnote }
+
 **Upper Cloth Proclamation (1859)**: Allowed Channar women to cover the upper body.
 
 | | |
@@ -20,5 +23,9 @@ stub: true
 | Our-world article | [Wikipedia](https://en.wikipedia.org/w/index.php?search=Upper%20Cloth%20Proclamation%20%281859%29) |
 
 *As in our history.*
+
+## See also
+- [[Dress Proclamation of 1829]]
+- [[Channar revolt]]
 
 *This article is a stub. Expand it with `/article`.*

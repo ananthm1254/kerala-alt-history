@@ -10,7 +10,7 @@ people:
   - {title: Balarama Varma, born: 1782, died: 1810, status: real, tags: [monarch-travancore], enwiki: Balarama_Varma_I, summary: "Maharaja of Travancore (r. 1798–1810), whose reign saw the 1805 subsidiary treaty and Velu Thampi's revolt."}
   - {title: Gowri Lakshmi Bayi, born: 1791, died: 1815, status: real, tags: [monarch-travancore], enwiki: Gowri_Lakshmi_Bayi, summary: "Rani of Travancore (r. 1810–1815); with Col. John Munro as Dewan she reorganised the administration and prohibited the sale of slaves (1812)."}
   - {title: Gowri Parvathi Bayi, born: 1802, died: 1853, status: real, tags: [monarch-travancore, regent], enwiki: Gowri_Parvathi_Bayi, summary: "Regent of Travancore (1815–1829) for Swathi Thirunal; her 1817 rescript committed state funds to education."}
-  - {title: Swathi Thirunal, born: 1813, died: 1846, status: real, tags: [monarch-travancore], enwiki: Swathi_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (full powers 1829–1846), composer and patron of music and letters; founded the Trivandrum observatory (1837)."}
+  - {title: Swathi Thirunal, born: 1813, died: 1846, status: altered-real, tags: [monarch-travancore], enwiki: Swathi_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (full powers 1829–1846), composer and patron of music and letters; founded the Trivandrum observatory (1837)."}
   - {title: Uthram Thirunal, born: 1814, died: 1860, status: real, tags: [monarch-travancore], enwiki: Uthram_Thirunal_Marthanda_Varma, summary: "Maharaja of Travancore (r. 1846–1860); slavery was abolished in 1855."}
   - {title: Ayilyam Thirunal, born: 1832, died: 1880, status: real, tags: [monarch-travancore], enwiki: Ayilyam_Thirunal, summary: "Maharaja of Travancore (r. 1860–1880), whose Dewan T. Madhava Rao carried out the great reforms."}
   - {title: Visakham Thirunal, born: 1837, died: 1885, status: real, tags: [monarch-travancore], enwiki: Visakham_Thirunal_Rama_Varma, summary: "Maharaja of Travancore (r. 1880–1885); promoted tapioca as a food crop."}
@@ -54,6 +54,12 @@ people:
   - {title: Paremmakkal Thoma, born: 1736, died: 1799, status: real, tags: [clergy, writer], enwiki: Paremmakkal_Thoma_Kathanar, summary: "Syrian Catholic priest, author of Varthamanappusthakam, governor of the Cranganore archdiocese from 1786."}
   - {title: Mullan Chempakaraman Pillai, status: real, tags: [dewan], summary: "Dalawa of Travancore from 1780 (end date unconfirmed)."}
   - {title: Sakthan Thampuran, born: 1751, died: 1805, status: altered-real, tags: [cochin], enwiki: Sakthan_Thampuran, summary: "Rama Varma of the Cochin house; head of the house and karyakkar of Thrissur (1790–1805) in this history, Raja of Cochin in ours."}
+  - {title: Reddi Rao, status: altered-real, tags: [dewan], summary: "Dewan of Travancore (1817–1821) under the regent Gowri Parvathi Bayi; lifted the ornament ban and abolished caste poll taxes."}
+  - {title: R. Venkata Rao, status: altered-real, tags: [dewan], summary: "Dewan of Travancore (1821–1830); his term saw the 1824 slaves' protection regulation (in this history)."}
+  - {title: T. Subba Rao, status: altered-real, tags: [dewan], summary: "Thanjavur Subba Rao, Swathi Thirunal's tutor and Dewan (1830–1837)."}
+  - {title: Benjamin Bailey, born: 1791, status: altered-real, tags: [missionary], enwiki: Benjamin_Bailey_(missionary), summary: "CMS missionary at Kottayam (from 1817) who founded the CMS Press (1821), cut Malayalam type and printed the Malayalam New Testament (1829)."}
+  - {title: Ayya Vaikundar, born: 1809, status: real, tags: [reformer], enwiki: Ayya_Vaikundar, summary: "Nadar religious leader of south Travancore whose Ayyavazhi movement began in 1833."}
+  - {title: Irayimman Thampi, born: 1782, status: real, tags: [poet], enwiki: Irayimman_Thampi, summary: "Poet and composer at Swathi Thirunal's court; wrote the lullaby Omanathinkal Kidavo (1813)."}
 places:
   - {title: Travancore, status: altered-real, enwiki: Travancore, summary: "Southern kingdom of the Venad line; core of the Kingdom of Travancore and Kerala and, from 1800, its Travancore division."}
   - {title: Kingdom of Cochin, status: altered-real, enwiki: Kingdom_of_Cochin, summary: "Kingdom of the Perumpadappu house, absorbed by Travancore through the Instrument of Union (1764) in this history; later the Cochin division."}
@@ -107,6 +113,8 @@ acts:
   - {title: Temple Entry Proclamation, date: 1936-11-12, status: altered-real, enwiki: Temple_Entry_Proclamation, summary: "Opened state temples to all Hindus regardless of caste; extended across Malabar and Canara here (E16)."}
   - {title: Malabar Settlement of 1792, date: 1792, status: alternate, summary: "Made the Malabar rajas hereditary karyakkar keeping a fifth of the revenue, and confirmed cultivating tenants in occupancy."}
   - {title: Kerala Independence Act, 1947, date: 1947, status: alternate, summary: "Act under which Kerala became sovereign on 15 August 1947 (premise anchor); transfers Fort Cochin, Anjengo and Tangasseri."}
+  - {title: Slaves' Protection Regulation of 1824, date: 1824, status: alternate, summary: "Required registration of agrestic slaves, forbade parting their families and gave them a right of complaint to the courts."}
+  - {title: Dress Proclamation of 1829, date: 1829-02, status: altered-real, summary: "Allowed any woman of any caste or religion to wear the kuppayam jacket; ended the Channar disturbances."}
 
 treaties:
   - {title: Treaty of Mavelikkara, date: 1753, status: real, enwiki: Treaty_of_Mavelikkara, summary: "Treaty between Travancore and the Dutch East India Company."}
@@ -142,6 +150,10 @@ wars:
   - {title: Vaikom Satyagraha, date: 1924-03-30, status: real, enwiki: Vaikom_Satyagraha, summary: "Campaign for the right to use the roads around the Vaikom temple; ended 23 November 1925 with three of four roads opened."}
   - {title: Guruvayur Satyagraha, date: 1931, status: altered-real, enwiki: Guruvayur_Satyagraha, summary: "Temple-entry campaign led by K. Kelappan (1931–32)."}
   - {title: Kerala salt satyagraha, date: 1930, status: altered-real, summary: "Protest against the state salt monopoly in sympathy with Gandhi's Salt March (E18)."}
+  - {title: Channar revolt, date: 1813, status: altered-real, enwiki: Channar_revolt, summary: "Struggle of Nadar women in south Travancore for the upper cloth (1813–1829); settled here by the 1829 jacket-for-all proclamation."}
+  - {title: Jenmi resistance of 1824, date: 1824, status: alternate, summary: "Rising of Malabar jenmis against the slaves' protection regulation; suppressed."}
+  - {title: Amara Sullia rising, date: 1837-03, status: altered-real, enwiki: Amara_Sullia_rebellion, summary: "Coorg and Sullia rising of 1837; here it crosses into the Canara division and is beaten before Mangalore."}
+  - {title: Cholera epidemic of 1818–1819, date: 1818-09, status: altered-real, summary: "First cholera pandemic on the Malabar coast; about 55,000 deaths in the kingdom (simulated)."}
 
 institutions:
   - {title: Nair Brigade, status: real, enwiki: Nair_Brigade, summary: "The army of Travancore."}
@@ -151,8 +163,8 @@ institutions:
   - {title: Nair Service Society, status: real, enwiki: Nair_Service_Society, summary: "Founded 1914 by Mannathu Padmanabhan."}
   - {title: Sadhu Jana Paripalana Sangham, status: real, enwiki: Sadhu_Jana_Paripalana_Sangham, summary: "Founded 1907 by Ayyankali."}
   - {title: University of Kerala, status: altered-real, enwiki: University_of_Kerala, summary: "Real University of Travancore (1937), renamed in 1957; named University of Kerala from its foundation here (E22)."}
-  - {title: Maharaja's College, Trivandrum, status: real, enwiki: University_College_Thiruvananthapuram, summary: "First-grade college from 1866."}
-  - {title: CMS Press, status: real, enwiki: CMS_Press, summary: "Founded at Kottayam in 1821, where Benjamin Bailey cut Malayalam type."}
+  - {title: Maharaja's College, status: altered-real, enwiki: University_College_Thiruvananthapuram, summary: "English school at Thiruvananthapuram (1834), the Raja's Free School with a college department from 1836 in this history (1866 in ours)."}
+  - {title: CMS Press, status: altered-real, enwiki: CMS_Press, summary: "Founded at Kottayam in 1821, where Benjamin Bailey cut Malayalam type."}
   - {title: Basel Mission, status: real, enwiki: Basel_Mission, summary: "Arrived in Mangalore in 1834; press (1841) and tile factory (1865)."}
   - {title: Trivandrum Observatory, status: real, enwiki: Trivandrum_Observatory, summary: "Founded 1837."}
   - {title: Kerala State Congress, status: alternate, guide: true, summary: "Kingdom-wide nationalist movement (E17); baseline guide: demands responsible government in 1938."}
@@ -163,6 +175,11 @@ institutions:
   - {title: Kerala Kalamandalam, status: real, enwiki: Kerala_Kalamandalam, summary: "Arts school founded 1930 by Vallathol."}
   - {title: Madras Railway, status: altered-real, enwiki: Madras_Railway, summary: "Built the Palakkad Gap line (1861–62) — under a concession from Kerala here (E14)."}
   - {title: Pallivasal Hydro-Electric Project, status: real, enwiki: Pallivasal_Hydro_Electric_Project, summary: "Kerala's first hydro-electric scheme (1940)."}
+  - {title: Government Press (Thiruvananthapuram), status: alternate, summary: "State press opened in 1834 (1838 in our history); printed proclamations, school-books and a Malayalam gazette."}
+  - {title: Kottayam Seminary, status: real, enwiki: Orthodox_Theological_Seminary, summary: "Seminary of the Malankara church at Kottayam; foundation 1813, classes from 1815."}
+  - {title: Synod of Mavelikkara, date: 1836-01-16, status: real, summary: "Synod of the Malankara church (16 January 1836) that broke with the CMS missionaries."}
+  - {title: Education in Kerala, status: alternate, summary: "Survey of education in the kingdom, 1795–1837."}
+  - {title: Caste reform in Kerala, status: alternate, summary: "Survey of caste reform in the kingdom, 1812–1837."}
 
 # Alternative names that should link to a page (used by the wiki build's auto-linker and [[...]] resolver)
 aliases:
@@ -197,3 +214,10 @@ aliases:
   Malabar rising of 1921: [Malabar Rebellion]
   Punnapra-Vayalar uprising: [Punnapra-Vayalar]
   Eranad: [Eranad]
+  T. Subba Rao: [Subba Rao]
+  R. Venkata Rao: [Venkata Rao]
+  Government Press (Thiruvananthapuram): [Government Press]
+  Maharaja's College: [Raja's Free School, "Maharaja's College, Trivandrum"]
+  Channar revolt: [Channar disturbances]
+  Slaves' Protection Regulation of 1824: [slaves' protection regulation]
+  Trivandrum: [Thiruvananthapuram]

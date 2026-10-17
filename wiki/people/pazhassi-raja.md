@@ -7,7 +7,7 @@ died: 1834
 tags:
 - malabar
 related: [malabar-settlement-of-1792, wayanad, malabar, dharma-raja, velu-thampi-s-revolt, pazhassi-revolts]
-sim_runs: [pol-1788-1797-karyakkar-modest-s1792, mil-1798-1807-fourth-mysore-war-s1799, mil-1808-1817-velu-thampi-revolt-s1808]
+sim_runs: [pol-1788-1797-karyakkar-modest-s1792, mil-1798-1807-fourth-mysore-war-s1799, mil-1808-1817-velu-thampi-revolt-s1808, pol-1828-1837-expanded-jacket-for-all-s1830]
 aliases: [Kerala Varma Pazhassi Raja]
 ---
 
@@ -68,7 +68,7 @@ His birth, house and resistance to Mysore follow our history. Everything from 17
 [^tl03]: Approved timeline, 1803.
 [^tl05]: Approved timeline, 1805; world state at 1 January 1818.
 [^tl25]: Approved timeline, 1825. Real coffee planting in Wayanad is dated to 1825 (Bevan) or about 1835 (Pugh).
-[^tl34]: Approved timeline, 1834 (assumption A-W9b).
+[^tl34]: Approved timeline, 1834 (simulation run `pol-1828-1837-expanded-jacket-for-all-s1830`; assumption A-W9b).
 [^pol]: Simulation run `pol-1788-1797-karyakkar-modest-s1792` (assumptions A-T8, A-T10). The probabilities rest mainly on hand-set grievance weights.
 [^mil]: Simulation run `mil-1808-1817-velu-thampi-revolt-s1808` (assumption A-V2: he joins in 20% of draws).
 [^res]: Real-history research notes for 1788–1799 and 1800–1817, based on web sources.
