@@ -1,0 +1,32 @@
+run_id: pol-1858-1867-free-dress-roads-all-divisions-s1860
+engine: pol
+period: 1858-1867
+seed: 1860
+date_run: '2026-10-17'
+inputs:
+  dress:
+    dress: 1859
+    roads: 1865
+    road_w: 0.5
+    acute:
+    - 0.4
+    - 0.4
+    trustees: 0.0
+  land:
+    tenure: 0.75
+    jenmi: 0.6
+    nair: 0.3
+    econ: 0.04
+  rail: kerala-line
+  legit:
+    '1858': 1.0
+    '1859': 1.0
+    '1860': 1.0
+    '1861': 0.9
+    '1862': 0.9
+    '1863': 0.9
+    '1864': 0.9
+    '1865': 0.9
+    '1866': 0.9
+    '1867': 0.9
+shocks: []

@@ -82,7 +82,11 @@ MISSIONS = {"travancore": {1857: 0.42, 1867: 0.46}, "cochin": {1857: 0.22, 1867:
 PRINT = {1857: 0.30, 1862: 0.34, 1867: 0.40}   # A-AA7: Paschima Tharaka (1865), the textbooks (1867), Gundert's grammar (1859)
 PRINT_DIV = {"travancore": 1.0, "cochin": 1.0, "malabar": 1.0, "canara": 0.05}
 ECON_INDEX = {"avarna": {1857: 0.23, 1867: 0.28}, "bonded": {1857: 0.09, 1867: 0.11}}   # A-AA8: coir (1859), coffee
-ENGLISH_RS_1837 = 3600 + 15000
+# A-Z8: matriculation pool = state English schools (real terms, 1837 prices) + mission English schools at half that
+# number. A-AA5b: Madhava Rao's taluk English schools (real: a fee-paying system of English and vernacular schools)
+# here from 1862, Rs 40,000 a year; mission share rises to 0.7 with grant-in-aid (1863)
+ENGLISH_SCHOOL_RS = 3600 + 20000
+TALUK_ENGLISH = (1862, 40000)
 PUPIL_COST_1837 = 40.0
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
@@ -94,17 +98,16 @@ RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
           "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
 OUTBREAK_TROOPS = (60, 200)
 # A-Z9 standing hurt: reforms to 1837, 1838-47, 1848-57 (emancipation blow 0.8 to jenmis and 0.48 to Nair landholders,
-# the Ernad court 0.5)
+# which superseded the 1843 free-womb blow; the Ernad court 0.5; the 1848-57 schools expansion 0.10)
 REFORMS = pk.REFORMS_TO_1837 + [("savarna_conservatives", 0.15, 1839), ("savarna_conservatives", 0.15, 1838),
-                                ("jenmis", 0.5, 1844), ("nair_chiefs", 0.3, 1844),
                                 ("jenmis", 0.8, 1851), ("nair_chiefs", 0.48, 1851), ("jenmis", 0.5, 1851),
                                 ("savarna_conservatives", 0.10, 1848)]
 INST = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834, 15000), "observatory": (1836, 20000),
         "hospital": (1836, 15000), "survey": (1832, 25000), "normal_school": (1841, 8000), "district_english": (1843, 20000),
         "museum": (1855, 10000), "university": (1857, 25000), "calicut_college": (1855, 15000),
         "mangalore_college": (1857, 12000), "ernad_court": (1850, 20000), "mappila_schools": (1852, 25000),
-        "girls_school": (1864, 6000), "textbooks": (1867, 10000), "vaccination": (1865, 15000)}
-EMANCIPATION_BONDS = (1850, 1859, 60000)
+        "girls_school": (1864, 6000), "textbooks": (1867, 10000), "vaccination": (1865, 15000), "taluk_english": TALUK_ENGLISH}
+EMANCIPATION = {"year": 1850, "bonds": 3000000.0, "plots": 100000.0}      # A-Z1b, paid to 1859
 
 
 def interp(path, y):
@@ -254,8 +257,9 @@ def main(canon: bool):
         pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
         schools = interp(BUDGET, y) * pscale * sum(pops.loc[y, k] for k in rev)
         inst = sum(rs for (sy, rs) in INST.values() if y >= sy)
-        if EMANCIPATION_BONDS[0] <= y <= EMANCIPATION_BONDS[1]:
-            inst += EMANCIPATION_BONDS[2]
+        k = y - EMANCIPATION["year"]
+        if 0 <= k < 10:
+            inst += EMANCIPATION["bonds"] / 10 + 0.05 * EMANCIPATION["bonds"] * (10 - k) / 10 + EMANCIPATION["plots"]
         if y >= GRANT_IN_AID:
             inst += 0.15 * schools                               # grants to mission and private schools (A-AA5)
         railway = rail["rs"] if y in rail["years"] else 0.0
@@ -272,9 +276,8 @@ def main(canon: bool):
     eng = []
     pipeline = {int(r.year) + 4: r.matriculates * 0.25 for r in pd.read_csv(PRIOR_ENG).itertuples()}
     for y in YEARS:
-        pscale37 = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW)
-        eng_rs = (ENGLISH_RS_1837 + 20000 + 15000 + 12000) * pscale37      # English schools and colleges, held in real terms
-        pupils = eng_rs / (PUPIL_COST_1837 * pscale37)
+        state = (ENGLISH_SCHOOL_RS + (TALUK_ENGLISH[1] if y >= TALUK_ENGLISH[0] else 0)) / PUPIL_COST_1837
+        pupils = state * (1 + (0.7 if y >= GRANT_IN_AID else 0.5))
         matric = pupils / 6 * 0.4
         pipeline[y + 4] = matric * 0.25
         eng.append({"year": y, "english_pupils": pupils, "matriculates": matric, "graduates": pipeline.get(y, 0.0)})

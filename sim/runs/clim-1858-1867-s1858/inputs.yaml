@@ -1,0 +1,8 @@
+run_id: clim-1858-1867-s1858
+engine: clim
+period: 1858-1867
+seed: 1858
+date_run: '2026-10-17'
+inputs:
+  carried_epochs_from: runs/clim-1848-1857-s1848/monsoon.csv
+shocks: []

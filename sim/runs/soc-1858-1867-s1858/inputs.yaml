@@ -1,0 +1,47 @@
+run_id: soc-1858-1867-s1858
+engine: soc
+period: 1858-1867
+seed: 1858
+date_run: '2026-10-17'
+inputs:
+  rng_seed: 18677
+  dress: free-dress-roads
+  land: all-divisions
+  budget:
+    '1858': 0.07
+    '1867': 0.1
+  open:
+    avarna:
+    - 0.95
+    - 1.0
+    bonded:
+    - 0.5
+    - 0.8
+  girls:
+  - 0.45
+  - 0.55
+  missions:
+    travancore:
+      '1857': 0.42
+      '1867': 0.46
+    cochin:
+      '1857': 0.22
+      '1867': 0.26
+    malabar:
+      '1857': 0.1
+      '1867': 0.13
+    canara:
+      '1857': 0.14
+      '1867': 0.18
+  print:
+    '1857': 0.3
+    '1862': 0.34
+    '1867': 0.4
+  econ:
+    avarna:
+      '1857': 0.23
+      '1867': 0.28
+    bonded:
+      '1857': 0.09
+      '1867': 0.11
+shocks: []
