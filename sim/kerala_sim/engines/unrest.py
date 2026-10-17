@@ -31,7 +31,10 @@ import pandas as pd
 
 from ..paths import DATA
 
-ERAS = ((1836, 1856), (1857, 1872), (1873, 1896), (1897, 1920))
+# A-AA10 (2026-10-17, from the 1858 period on): 1857-96 pooled into one era. The compiled list has only four weak
+# rows for 1857-72 against seven for 1873-85, and splitting them made a cliff (1.10 -> 0.25 a year) that is more likely
+# a gap in the data than a real lull. The 1838-57 runs used the 1836-56 era, which is unchanged.
+ERAS = ((1836, 1856), (1857, 1896), (1897, 1920))
 
 
 def load() -> pd.DataFrame:
