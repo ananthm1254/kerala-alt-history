@@ -1,0 +1,48 @@
+run_id: pol-1838-1847-grow-free-womb-tolerate-s1840
+engine: pol
+period: 1838-1847
+seed: 1840
+date_run: '2026-10-17'
+inputs:
+  programme:
+    budget:
+      '1838': 0.035
+      '1847': 0.05
+    open:
+      avarna:
+      - 0.7
+      - 0.85
+      bonded:
+      - 0.1
+      - 0.25
+    girls:
+    - 0.28
+    - 0.36
+    rs:
+      normal_school:
+      - 1841
+      - 8000
+      district_english:
+      - 1843
+      - 20000
+    hurt:
+      savarna_conservatives: 0.15
+  slavery:
+    year: 1843
+    weight: 0.3
+    acute: 0.5
+    standing: 0.25
+  vaikundar: tolerate
+  resident: treaty
+  legit:
+    '1838': 0.8
+    '1839': 0.8
+    '1840': 0.8
+    '1841': 0.8
+    '1842': 0.8
+    '1843': 0.8
+    '1844': 0.8
+    '1845': 0.8
+    '1846': 0.8
+    '1847': 1.0
+shocks: []

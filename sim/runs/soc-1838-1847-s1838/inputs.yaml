@@ -1,0 +1,37 @@
+run_id: soc-1838-1847-s1838
+engine: soc
+period: 1838-1847
+seed: 1838
+date_run: '2026-10-17'
+inputs:
+  rng_seed: 18477
+  programme: grow
+  slavery: free-womb
+  vaikundar: tolerate
+  missions:
+    travancore:
+      '1837': 0.32
+      '1847': 0.38
+    cochin:
+      '1837': 0.15
+      '1847': 0.18
+    malabar:
+      '1838': 0.01
+      '1839': 0.02
+      '1847': 0.06
+    canara:
+      '1837': 0.06
+      '1847': 0.1
+  print:
+    '1837': 0.13
+    '1841': 0.15
+    '1845': 0.17
+    '1847': 0.2
+  econ:
+    avarna:
+      '1837': 0.16
+      '1847': 0.19
+    bonded:
+      '1837': 0.02
+      '1847': 0.03
+shocks: []
