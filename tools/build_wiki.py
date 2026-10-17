@@ -109,6 +109,8 @@ def make_stubs() -> int:
     # A page whose file name differs from slugify(title) still counts as existing (match on its title).
     have = set()
     for f in WIKI.glob("*/*.md"):
+        if f.parent.name == "_archive":
+            continue
         meta, _ = front(f.read_text(encoding="utf-8"))
         if meta.get("title"):
             have.add(str(meta["title"]).lower())
@@ -157,7 +159,7 @@ class Page:
 def collect() -> list[Page]:
     pages: list[Page] = []
     for f in sorted(WIKI.rglob("*.md")):
-        if "_meta" in f.parts:
+        if "_meta" in f.parts or "_archive" in f.parts:  # archived pages are kept, not published
             continue
         meta, body = front(f.read_text(encoding="utf-8"))
         rel = f.relative_to(WIKI).as_posix()

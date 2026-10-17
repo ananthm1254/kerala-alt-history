@@ -4,6 +4,67 @@ period: 1878-1887
 seed: 1878
 date_run: '2026-10-17'
 inputs:
+  fshocks:
+  - id: madhava-rao-step
+    years:
+      from: 1865
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 0.965
+  - id: kerala-railway-cochin
+    years:
+      from: 1869
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 1.03
+    divisions:
+    - cochin
+  - id: kerala-railway-malabar
+    years:
+      from: 1869
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 1.01
+    divisions:
+    - malabar
+  - id: cession-revenue
+    years:
+      from: 1877
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 0.993
+    divisions:
+    - malabar
+  - id: kollam-railway
+    years:
+      from: 1886
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 1.03
+    divisions:
+    - travancore
+  - id: caste-tax
+    years:
+      from: 1880
+      to: 1887
+    engine: fiscal
+    target: rho_mult
+    value: 0.995
+  extra_costs:
+    census_1881: 60000
+    municipal_councils: 30000
+    more_english_1837rs:
+    - 1880
+    - 30000
+  held_prices:
+  - 1876
+  - 1877
+  - 1878
   institutions:
     english_school:
     - 1834
@@ -78,8 +139,11 @@ inputs:
     - 1875
     - 15000
     revenue_survey:
-    - 1883
+    - 1882
     - 150000
+    compulsory_vaccination:
+    - 1879
+    - 20000
     medical_school:
     - 1883
     - 25000
@@ -89,11 +153,21 @@ inputs:
     womens_college:
     - 1886
     - 15000
-  rail_detail: null
-  rail: hold
+  rail_detail:
+    years:
+    - 1880
+    - 1881
+    - 1882
+    - 1883
+    - 1884
+    rs: 0.0
+    gain: 0.03
+    upkeep: 250000
+    loan: 495000.0
+  rail: kollam-loan
   caste_tax: abolish-1880
   municipal: elected-1884
-  periyar_rent: 40500
+  periyar_rent: 40000
   budget:
     '1878': 0.13
     '1887': 0.16
@@ -104,4 +178,5 @@ shocks:
 - kerala-railway-cochin
 - kerala-railway-malabar
 - cession-revenue
+- kollam-railway
 - caste-tax
