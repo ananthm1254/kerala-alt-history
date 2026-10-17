@@ -62,7 +62,7 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
     ``mission`` (mission school places per child), ``open`` (stratum -> share of state places open), ``girls``,
     ``econ`` (stratum -> economic-mobility index 0-1), ``converts`` (stratum -> mission/conversion presence 0-1),
     ``print_reach`` (share of the literate reached by Malayalam print), ``abolish`` (disabilities removed this year),
-    ``w_mult`` (stratum -> take-up multiplier on state places).
+    ``w_mult`` (stratum -> take-up multiplier on state places), ``haz_mult`` (stratum -> agitation-hazard multiplier).
     Returns yearly rows and caste-agitation events."""
     rows, events = [], []
     cpi = economy.cpi_rel_smooth(y, 5)
@@ -86,7 +86,7 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
         haz = {}
         for s in ("avarna", "bonded"):
             asp = so.aspiration(p, male[s], pol.get("converts", {}).get(s, 0.0), pol.get("econ", {}).get(s, 0.0))
-            haz[s] = so.agitation_hazard(p, asp, D)
+            haz[s] = so.agitation_hazard(p, asp, D) * pol.get("haz_mult", {}).get(s, 1.0)
             if rng.random() < haz[s]:
                 events.append({"year": y, "division": d, "stratum": s, "hazard": haz[s]})
         S = so.salience(D, male)
@@ -98,11 +98,30 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
     return rows, events
 
 
+STANDING_SHARE = 0.3       # A-V4b: a reform in force keeps hurting its losers at 0.3 of its first blow
+# A-Z9 (from 1838): reforms enacted before 1838 and the blow they dealt (yearly hurt while new, or the acute blow),
+# dated. Their standing hurt is STANDING_SHARE x blow, fading with a 15-year half-life
+REFORMS_TO_1837 = [
+    ("savarna_conservatives", 0.6, 1817), ("savarna_conservatives", 0.2, 1824), ("savarna_conservatives", 0.1, 1825),
+    ("savarna_conservatives", 0.35, 1829), ("savarna_conservatives", 0.25, 1830), ("savarna_conservatives", 0.4, 1835),
+    ("savarna_conservatives", 0.1, 1836), ("temple_trustees", 0.8, 1811), ("temple_trustees", 0.3, 1817),
+    ("temple_trustees", 0.1, 1830), ("jenmis", 0.3, 1812), ("jenmis", 0.4, 1824), ("nair_chiefs", 0.2, 1809),
+    ("officials", 0.2, 1811)]
+
+
 def standing_hurt(reforms: list, y: int, half_life: float = 15.0) -> dict:
-    """A-Z9 (from 1848): the standing grievance a reform in force causes its losers fades as it becomes the custom.
-    ``reforms`` = [(group, yearly hurt while new, year enacted)]; returns group -> hurt this year."""
+    """A-Z9 (from 1838): the standing grievance a reform in force causes its losers fades as it becomes the custom.
+    ``reforms`` = [(group, first blow, year enacted)]; returns group -> standing hurt this year."""
     out = {}
     for g, h, y0 in reforms:
         if y >= y0:
-            out[g] = out.get(g, 0.0) + h * 0.5 ** ((y - y0) / half_life)
+            out[g] = out.get(g, 0.0) + STANDING_SHARE * h * 0.5 ** ((y - y0) / half_life)
     return out
+
+
+def capped_reserve(reserve: float, surplus: float, revenues: list) -> tuple[float, float]:
+    """A-Y9 (from 1838): the reserve is capped at the mean of the last five years' revenue (not the current year's,
+    which made the cap pro-cyclical); returns (new reserve, excess spent on public works)."""
+    cap = float(np.mean(revenues[-5:]))
+    extra = max(0.0, reserve + surplus - cap)
+    return reserve + surplus - extra, extra

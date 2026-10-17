@@ -37,14 +37,18 @@ P_MIL = params.military()
 
 # A-Y1: Ayya Vaikundar (user decides; recommended 'tolerate'). In our history Swathi Thirunal had him arrested
 # (Nov 1838) and held to March 1839. 'arrest': the Nadar (avarna) agitation hazard in Travancore is multiplied by 1.5
-# in 1838-40 (a grievance against the crown); 'tolerate': no arrest; savarna conservatives' grievance +0.15 (acute)
+# in 1838-40 (a grievance against the crown; same random stream as 'tolerate'); 'tolerate': no arrest; savarna
+# conservatives' grievance +0.15 (acute)
 VAIKUNDAR = "tolerate"
 # A-Y2: agrestic slavery (user decides; recommended 'free-womb'). 'slavery' weight remaining (0.5 since the 1824
 # protection regulation) and jenmi grievance (acute in the year, standing afterwards)
+# Review fix: the blow falls on the Malabar jenmis and on the slave-owning Nair landholders of Travancore and Cochin
+# ('nair_chiefs' at 0.6 of the jenmis' blow); under a free-womb law the weight falls gradually (sircar slaves 0.05 at
+# once, then 0.15 over 15 years as the free-born grow up); standing hurt follows the A-Z9 rule
 SLAVERY = {
-    "real": {"year": None, "weight": 0.5, "acute": 0.0, "standing": 0.0},          # nothing until 1853-55
-    "free-womb": {"year": 1843, "weight": 0.3, "acute": 0.5, "standing": 0.25},    # state slaves freed; children born after free
-    "abolish": {"year": 1843, "weight": 0.0, "acute": 1.2, "standing": 0.5},       # all slaves freed, compensation bonds
+    "real": {"year": None, "weight_now": 0.5, "weight_15y": 0.5, "acute": 0.0},     # nothing until 1853-55
+    "free-womb": {"year": 1843, "weight_now": 0.45, "weight_15y": 0.3, "acute": 0.5},  # sircar slaves freed; children born after free
+    "abolish": {"year": 1843, "weight_now": 0.0, "weight_15y": 0.0, "acute": 1.2},  # all slaves freed, compensation bonds
 }
 SLAVERY_CHOICE = "free-womb"
 # A-Y3: the schools programme (user decides; recommended 'grow'): Rs a head (1817 prices), share of state places open
@@ -82,13 +86,23 @@ PHI_BOOST = {1837: 0.02}
 # punctual subsidy and the reserve make possible (legitimacy stays 0.8)
 RESIDENT = "treaty"
 # A-S11: legitimacy. Swathi Thirunal, popular, to his death (Dec 1846; real date kept, R); Uthram Thirunal from 1847
-LEGIT = {**{y: (1.0 if RESIDENT == "real" and y >= 1842 else 0.8) for y in range(1838, 1847)}, 1847: 1.0}
-STANDING = 0.3
+# Review fix: the treaty line has a cost: Madras recognises Uthram Thirunal slowly and grudgingly, and the new king
+# takes Cullen's man, Krishna Rao, as Dewan as its price (legitimacy 1.1 in 1847 instead of 1.0)
+LEGIT = {**{y: (1.0 if RESIDENT == "real" and y >= 1842 else 0.8) for y in range(1838, 1847)},
+         1847: 1.1 if RESIDENT == "treaty" else 1.0}
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
           "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
 # the Kerala troops who meet a Mappila outbreak (a company or two of sepoys; real outbreaks were met by detachments)
 OUTBREAK_TROOPS = (60, 200)
+# A-Y4d: the political model's 'mappila_tenants' group stands for an organised, many-thousand rising (like 1921); the
+# unrest engine's outbreaks are the small martyr bands. They are different events and both are kept.
+
+
+def slavery_weight(sl, y):
+    if not sl["year"] or y < sl["year"]:
+        return 0.5
+    return sl["weight_now"] + (sl["weight_15y"] - sl["weight_now"]) * min(1.0, (y - sl["year"]) / 15)
 
 
 def interp(path, y):
@@ -144,9 +158,14 @@ def main(canon: bool):
             "programme": prog, "slavery": sl, "vaikundar": VAIKUNDAR, "resident": RESIDENT, "legit": LEGIT}) as run:
         rows, events = [], []
         for y in YEARS:
-            hurt = {"malabar_nobles": 0.3, "jenmis": 0.2 + STANDING * (0.3 + 0.4), "canara_chiefs": 0.15,
-                    "temple_trustees": STANDING * (0.8 + 0.3 + 0.1), "nair_chiefs": STANDING * 0.2, "officials": STANDING * 0.2,
-                    "savarna_conservatives": STANDING * (0.6 + 0.2 + 0.1 + 0.25 + 0.4), "mappila_tenants": 0.1}
+            reforms = list(pk.REFORMS_TO_1837)
+            if VAIKUNDAR == "tolerate":
+                reforms.append(("savarna_conservatives", 0.15, 1839))
+            if sl["year"]:
+                reforms += [("jenmis", sl["acute"], sl["year"] + 1), ("nair_chiefs", 0.6 * sl["acute"], sl["year"] + 1)]
+            hurt = {"malabar_nobles": 0.35, "jenmis": 0.2, "canara_chiefs": 0.2, "mappila_tenants": 0.1}
+            for g, h in pk.standing_hurt(reforms, y).items():          # A-Z9: fading standing hurt
+                hurt[g] = hurt.get(g, 0.0) + h
             acute = {}
             for g, h in prog["hurt"].items():
                 hurt[g] = hurt.get(g, 0.0) + h
@@ -154,8 +173,7 @@ def main(canon: bool):
                 hurt["savarna_conservatives"] += 0.15; acute["savarna_conservatives"] = 0.15
             if sl["year"] and y == sl["year"]:
                 hurt["jenmis"] += sl["acute"]; acute["jenmis"] = sl["acute"]
-            if sl["year"] and y > sl["year"]:
-                hurt["jenmis"] += sl["standing"]
+                hurt["nair_chiefs"] += 0.6 * sl["acute"]; acute["nair_chiefs"] = 0.6 * sl["acute"]
             G = society.grievance_step(sp, G, hurt)
             for g, v in sorted(G.items()):
                 h = society.revolt_hazard(sp, v, LEGIT[y], acute.get(g, 0.0))
@@ -216,6 +234,7 @@ def main(canon: bool):
     INST_1837 = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834, 15000), "observatory": (1836, 20000),
                  "hospital": (1836, 15000), "survey": (1832, 25000)}
     rows = []
+    revs = list(prev.total_rs)
     for y in YEARS:
         ri = min(1.0, economy.rice_output_index(anom[y])); rk = min(1.0, economy.rice_output_index(can[y]))
         rev = {"travancore": economy.revenue(pops.loc[y, "travancore"], y, params.fiscal(), cpi_window=CPI_WINDOW) * ri}
@@ -230,10 +249,8 @@ def main(canon: bool):
         available = total - ORD_SHARE * total - schools - works
         paid = min(SUB_FIXED + arrears, max(available, 0.0)); arrears = SUB_FIXED + arrears - paid
         surplus = available - paid
-        works_extra = 0.0
-        if RESERVE_RULE == "cap-works" and reserve + surplus > total:
-            works_extra = reserve + surplus - total
-        reserve += surplus - works_extra
+        revs.append(total)
+        reserve, works_extra = pk.capped_reserve(reserve, surplus, revs)   # A-Y9: cap on the 5-year mean revenue
         rows.append({"year": y, **{f"{k}_rs": v for k, v in rev.items()}, "total_rs": total, "subsidy_rs": SUB_FIXED,
                      "schools_rs": schools, "institutions_rs": inst, "arrears_rs": arrears, "surplus_rs": surplus,
                      "public_works_rs": works_extra, "reserve_rs": reserve})
@@ -257,8 +274,7 @@ def main(canon: bool):
         for d in st["in_force"]:
             pa = st["partial"].setdefault(d, {})
             pa["school_exclusion"] = 1 - (AVARNA_OF_LOW * op_av + (1 - AVARNA_OF_LOW) * op_bd)
-            if sl["year"] and y >= sl["year"]:
-                pa["slavery"] = sl["weight"]
+            pa["slavery"] = slavery_weight(sl, y)
         policy = {}
         for d in g:
             mis = interp(MISSIONS[d], y)
@@ -267,12 +283,9 @@ def main(canon: bool):
             policy[d] = {"econ": econ, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
                          "print_reach": interp(PRINT, y) * PRINT_DIV[d],
                          "state_rs": interp(prog["budget"], y) * pscale * sum(g[d].values()),
-                         "open": {"avarna": op_av, "bonded": op_bd}, "girls": prog["girls"][0] + t * (prog["girls"][1] - prog["girls"][0])}
+                         "open": {"avarna": op_av, "bonded": op_bd}, "girls": prog["girls"][0] + t * (prog["girls"][1] - prog["girls"][0]),
+                         "haz_mult": {"avarna": 1.5} if (VAIKUNDAR == "arrest" and d == "travancore" and y <= 1840) else {}}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)
-        if VAIKUNDAR == "arrest" and y <= 1840:            # A-Y1: second chance draw at the extra hazard
-            for row in r:
-                if row["division"] == "travancore" and rng_soc.random() < 0.5 * row["haz_avarna"]:
-                    e.append({"year": y, "division": "travancore", "stratum": "avarna", "hazard": 0.5 * row["haz_avarna"], "kind": "after the arrest"})
         srows += r; sev += e
     sdf = pd.DataFrame(srows)
     with Run("soc", "1838-1847", SEED, inputs={"rng_seed": 18477, "programme": PROGRAMME, "slavery": SLAVERY_CHOICE,

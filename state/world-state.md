@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1838** (1757–1837 simulated and approved; see `timeline/1757.md`–`1837.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1838' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1848** (1757–1847 simulated and approved; see `timeline/1757.md`–`1847.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1848' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,18 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1848 (approved 2026-10-17, autonomous run)
+- **Head of state:** **Uthram Thirunal Marthanda Varma** (b. 1814; succeeded 27 Dec 1846, installed Feb 1847 after a cold wait for Madras). Devout, interested in medicine; less of a reformer than Swathi Thirunal (d. 27 Dec 1846). Heir: Ayilyam Thirunal (b. 1832). **Dewan: Vemuri Krishna Rao** (1847, Cullen's man, the price of recognition). **Resident: Gen. William Cullen** (from 1840), confined to the treaty's business while Swathi Thirunal lived (the "treaty line", 1842).
+- **Caste and slavery:** the **Free Birth Proclamation (1843)**: the state's slaves freed, every child born to a slave after 1843 free; private slaves still bound under the 1824 regulation (may buy freedom). Ayya Vaikundar tolerated (never arrested); the Ayyavazhi grows. Disabilities index 0.63, salience 0.74.
+- **Schools:** Rs 0.050 a head (1847 prices scaled from 1817); 9.8 state places per 100 school-age children; avarna 85% and slave-caste children 25% of the open share; a normal school (1841); English schools at Kollam, Kottayam, Calicut and Mangalore (1843); the college department (1836).
+- **Print:** Government Press (1834) and gazette; Bailey's dictionary (1846); Chavara's Mannanam press (1846); the first newspapers, *Rajyasamacharam* and *Paschimodayam* (1847, Tellicherry). Print reaches 20% of the literate.
+- **Opposition:** a conservative rising crushed (1838). Grievance easing (A-Z9): savarna conservatives 1.53, jenmis 1.37, Malabar nobles 1.17, temple trustees 0.33.
+- **Malabar:** one Mappila outbreak (1847) under a rate of 0.54 a year (tenure multiplier 0.49 of the British-era rate); Mampuram Thangal d. 1844/45, Sayyid Fazl succeeds. Nilambur teak (Kerala forest office, Chathu Menon).
+- **Treasury:** revenue Rs 92.9 lakh (1847); subsidy Rs 10.7 lakh; reserve Rs 91 lakh (capped at the 5-year mean revenue); Rs 85 lakh spent on works 1838–47.
+- **Population (1 Jan 1848):** Travancore 1.784 M, Cochin 0.440 M, Malabar 1.711 M, Canara 0.452 M (**4.39 M**).
+- **Society** (`sim/runs/soc-1838-1847-s1838/state_jan1848.json`): male literacy Travancore 15.5% (Malabar 11.2%), female 1.4%; Ezhava men 4.9%; slave-caste men 2.2%. Identity among the literate 0.12 (Canara 0.013).
+- **Pressure points:** private slavery (abolition); the Mappila south (Sayyid Fazl); Cullen and Madras; the university question (Wood's Despatch 1854); the price slump of 1848–55; the Ezhava and Nadar demand for roads, temples and dress.
 
 ## State at 1 January 1838 (approved 2026-10-17, autonomous run)
 - **Head of state:** **Swathi Thirunal** (b. 1813; ruling since April 1829), composer and patron. Dewan: Subba Rao (1830–37), suspended in 1837; Ranga Rao acting. Resident: Fraser.

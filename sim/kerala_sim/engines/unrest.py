@@ -88,6 +88,10 @@ def year_outbreaks(p: UnrestParams, year: int, rng, tenure_mult: float, price_mu
             # A-Y4c: a blank rebels_killed = all of a small band (they sought death); half of a large one (>20)
             ev["rebels_killed"] = (int(row.rebels_killed) if pd.notna(row.rebels_killed)
                                    else int(row.participants) if row.participants <= 20 else int(row.participants // 2))
+            if pd.notna(row.victims_killed):                 # the same outbreak's victims when known
+                ev["victims_killed"] = int(row.victims_killed)
+                out.append(ev)
+                continue
         else:
             ev["participants"] = ev["rebels_killed"] = None
         ev["victims_killed"] = int(rng.choice(vic)) if len(vic) else None
