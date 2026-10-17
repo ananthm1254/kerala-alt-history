@@ -61,7 +61,8 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
     ``policy`` (all per division, defaults zero/closed): ``state_rs`` (nominal rupees on state schools),
     ``mission`` (mission school places per child), ``open`` (stratum -> share of state places open), ``girls``,
     ``econ`` (stratum -> economic-mobility index 0-1), ``converts`` (stratum -> mission/conversion presence 0-1),
-    ``print_reach`` (share of the literate reached by Malayalam print), ``abolish`` (disabilities removed this year).
+    ``print_reach`` (share of the literate reached by Malayalam print), ``abolish`` (disabilities removed this year),
+    ``w_mult`` (stratum -> take-up multiplier on state places).
     Returns yearly rows and caste-agitation events."""
     rows, events = [], []
     cpi = economy.cpi_rel_smooth(y, 5)
@@ -74,7 +75,8 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
         pop = sum(g.values())
         sp = so.places_per_child(pol.get("state_rs", 0.0), pop, p, cpi)
         lit = {tuple(k.split("|")): v for k, v in st["lit"][d].items()}
-        e = so.enrolment(p, sp, pol.get("mission", 0.0), pol.get("open", {"avarna": 0.0, "bonded": 0.0}), pol.get("girls", 0.0))
+        e = so.enrolment(p, sp, pol.get("mission", 0.0), pol.get("open", {"avarna": 0.0, "bonded": 0.0}), pol.get("girls", 0.0),
+                         pol.get("w_mult"))
         lit = so.literacy_step(p, lit, e)
         st["lit"][d] = {f"{s}|{x}": v for (s, x), v in lit.items()}
         rates = so.literacy_rates(lit, sh)
@@ -94,3 +96,13 @@ def society_year(p: so.SocietyParams, st: dict, y: int, groups: dict, policy: di
                      "state_places": sp, "disabilities": D, "salience": S, "identity": st["identity"][d],
                      "haz_avarna": haz["avarna"], "haz_bonded": haz["bonded"]})
     return rows, events
+
+
+def standing_hurt(reforms: list, y: int, half_life: float = 15.0) -> dict:
+    """A-Z9 (from 1848): the standing grievance a reform in force causes its losers fades as it becomes the custom.
+    ``reforms`` = [(group, yearly hurt while new, year enacted)]; returns group -> hurt this year."""
+    out = {}
+    for g, h, y0 in reforms:
+        if y >= y0:
+            out[g] = out.get(g, 0.0) + h * 0.5 ** ((y - y0) / half_life)
+    return out

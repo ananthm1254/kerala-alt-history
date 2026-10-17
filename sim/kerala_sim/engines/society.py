@@ -99,11 +99,14 @@ class SocietyParams:
 
 
 # --------------------------------------------------------------------------------------------- literacy
-def enrolment(p: SocietyParams, state_places: float, mission_places: float, open_: dict, girls: float) -> dict:
-    """Share of each stratum's boys and girls schooled this year. ``girls`` = girls' access relative to boys (policy)."""
+def enrolment(p: SocietyParams, state_places: float, mission_places: float, open_: dict, girls: float,
+              w_mult: dict | None = None) -> dict:
+    """Share of each stratum's boys and girls schooled this year. ``girls`` = girls' access relative to boys (policy).
+    ``w_mult`` (policy, default 1) scales a stratum's take-up of state places, e.g. schools teaching in its own idiom."""
     out = {}
+    w_mult = w_mult or {}
     for s in STRATA:
-        base = state_places * open_.get(s, 1.0) * p.w[s] + mission_places * p.m[s]
+        base = state_places * open_.get(s, 1.0) * p.w[s] * w_mult.get(s, 1.0) + mission_places * p.m[s]
         out[(s, "m")] = float(min(1.0, p.trad_m[s] + base))
         out[(s, "f")] = float(min(1.0, p.trad_f[s] + base * girls))
     return out
