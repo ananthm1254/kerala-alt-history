@@ -1,0 +1,10 @@
+run_id: epi-1818-1827-s1818
+engine: epi
+period: 1818-1827
+seed: 1818
+date_run: '2026-10-17'
+inputs:
+  cholera:
+  - 0.004
+  - 0.012
+shocks: []

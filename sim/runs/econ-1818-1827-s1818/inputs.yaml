@@ -1,0 +1,14 @@
+run_id: econ-1818-1827-s1818
+engine: econ
+period: 1818-1827
+seed: 1818
+date_run: '2026-10-17'
+inputs:
+  budget:
+    '1818': 0.012
+    '1827': 0.02
+  ord_share: 0.7175675670437947
+  sub_share: 0.23438955619688007
+  resurvey: A-W7
+  roads: A-W8
+shocks: []

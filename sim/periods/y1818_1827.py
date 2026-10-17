@@ -16,7 +16,7 @@ import yaml
 
 from kerala_sim import params, shocks as shk
 from kerala_sim import periodkit as pk
-from kerala_sim.engines import climate, demography, economy, society
+from kerala_sim.engines import climate, demography, economy, military, society
 from kerala_sim.runlog import Run
 
 SEED = 1818
@@ -29,6 +29,7 @@ PRIOR_ECON = f"runs/econ-{PRIOR}-s1808/fiscal.csv"
 PRIOR_POL = f"runs/pol-{PRIOR}-funded-open-s1811/grievance.csv"
 _e = yaml.safe_load(open("runs/econ-1798-1807-s1798/inputs.yaml"))["inputs"]
 ORD_SHARE, SUB_SHARE = float(_e["ordinary_costs_share"]), float(_e["sub_share"])
+SUB_FIXED = float(pd.read_csv("runs/econ-1798-1807-s1798/fiscal.csv").set_index("year").loc[1805, "subsidy_due_rs"])
 CPI_WINDOW = 5
 u = pk.u
 
@@ -52,7 +53,20 @@ SLAVE_REG_YEAR = 1824
 # A-W8: roads 1823-27 (Trivandrum-Quilon-Alappuzha-Kottayam and Calicut-Cannanore): Rs 0.8 lakh a year
 ECON_INDEX = {"avarna": 0.14, "bonded": 0.01}             # coir, toddy, trade, coffee estates (A-S18)
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
-LEGIT = {y: 1.0 for y in YEARS}                           # the regency, backed by the Resident
+LEGIT = {y: 1.25 for y in YEARS}                          # A-S11: regency for a minor, backed by the Resident (as 1815-17)
+STANDING = 0.3                                            # A-V4b
+DISTURBANCE_BELOW = 0.03                                  # A-V13
+RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
+          "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
+SUB_FLOOR = 240310 + 401655
+P_MIL = params.military()
+
+
+def fight_rising(rng):
+    reb = {k: u(rng, v) for k, v in RISING["rebels"].items()}
+    co = {k: u(rng, v) for k, v in RISING["company"].items()}; co["irregular"] = 0.0
+    r = military.resolve({**reb, "mods": 1.0}, {**co, "fortified": False}, P_MIL, rng, 0.5)
+    return {"rebels_win": r["a_won"], "p_rebels": r["p_a"], "rebel_cas": r["casualties_a"], "company_cas": r["casualties_b"]}
 
 
 def interp(path, y):
@@ -115,7 +129,7 @@ def main(canon: bool):
             rev[k] = economy.revenue(pops.loc[y, k], y, params.fiscal(), cap=cap[k][y], cpi_window=CPI_WINDOW) * ri
         rev["canara"] = economy.revenue(pops.loc[y, "canara"], y, params.fiscal(), cap=cap["canara"][y], cpi_window=CPI_WINDOW) * rk
         total = sum(rev.values())
-        sub = SUB_SHARE * prev_total
+        sub = SUB_FIXED                    # A-U9b: the 1805 treaty sum (review-cycle fix: was re-indexed to revenue yearly)
         pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel(1817)
         schools = interp(BUDGETS[BUDGET], y) * pscale * sum(pops.loc[y, k] for k in rev)
         works = (100000 if 1822 <= y <= 1826 else 0) + (80000 if 1823 <= y <= 1827 else 0) + 0.01 * total + 160000
@@ -140,21 +154,33 @@ def main(canon: bool):
     with Run("pol", "1818-1827", 1822, tag=BUDGET, inputs={"budget": BUDGET, "slave_reg": SLAVE_REG_YEAR}) as run:
         rows, events = [], []
         for y in YEARS:
-            hurt = {"malabar_nobles": 0.35, "jenmis": 0.35, "canara_chiefs": 0.2,
-                    "savarna_conservatives": 0.3 if BUDGET != "hold" else 0.15, "temple_trustees": 0.2}
+            # standing grievances (A-V4b): devaswom takeover 0.8, open rescript 0.3+0.6, courts 0.2, slave-trade ban 0.3,
+            # ornaments 0.2, caste taxes 0.1, all at 30%; plus the settlements in Malabar and Canara
+            hurt = {"malabar_nobles": 0.35, "jenmis": 0.2 + STANDING * 0.3, "canara_chiefs": 0.2,
+                    "temple_trustees": STANDING * (0.8 + 0.3), "nair_chiefs": STANDING * 0.2, "officials": STANDING * 0.2,
+                    "savarna_conservatives": STANDING * (0.6 + 0.2 + 0.1) * (1.5 if BUDGET == "push" else 1.0)}
+            if y == 1818:                                 # the 1818 extension of school openness is a new blow
+                hurt["savarna_conservatives"] += 0.15
             if SLAVE_REG_YEAR <= y < SLAVE_REG_YEAR + 3:
-                hurt["jenmis"] += 0.4
+                hurt["jenmis"] += 0.4 if y == SLAVE_REG_YEAR else STANDING * 0.4
             if 1822 <= y <= 1826:
-                hurt["jenmis"] += 0.2
-            acute = {"jenmis": 0.4 if y == SLAVE_REG_YEAR else 0.0}
+                hurt["jenmis"] += 0.2                     # the Malabar resurvey
+            acute = {"jenmis": 0.4 if y == SLAVE_REG_YEAR else 0.0, "savarna_conservatives": 0.15 if y == 1818 else 0.0}
             G = society.grievance_step(sp, G, hurt)
             for g, v in sorted(G.items()):
                 h = society.revolt_hazard(sp, v, LEGIT[y], acute.get(g, 0.0))
                 if run.rng.random() < h:
-                    events.append({"year": y, "group": g, "hazard": h})
+                    ev = {"year": y, "group": g, "hazard": h}
+                    if h < DISTURBANCE_BELOW:
+                        ev["kind"] = "disturbance"
+                    else:
+                        ev.update(kind="rising", **fight_rising(run.rng))
+                    events.append(ev)
             rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}})
         run.save_table("grievance", pd.DataFrame(rows)); run.save_json("events", events)
-        run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} (h={e['hazard']:.2f})" for e in events) or "none")
+        run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} {e['kind']} (h={e['hazard']:.3f})"
+                                              + (f" {'rebels win' if e.get('rebels_win') else 'suppressed'}" if e['kind'] == 'rising' else "")
+                                              for e in events) or "none")
         print(run.summary)
 
     # society
@@ -163,15 +189,17 @@ def main(canon: bool):
     srows, sev = [], []
     for y in YEARS:
         g = df[df.year == y].set_index("unit")[["hindu", "christian", "muslim"]].to_dict("index")
-        if y == SLAVE_REG_YEAR:
-            for d in st["in_force"]:
-                st["partial"].setdefault(d, {})["slavery"] = 0.5
+        for d in st["in_force"]:
+            pa = st["partial"].setdefault(d, {})
+            pa["school_exclusion"] = 1 - (OPEN["avarna"][0] + (y - 1818) / 9 * (OPEN["avarna"][1] - OPEN["avarna"][0]))
+            if y == SLAVE_REG_YEAR:
+                pa["slavery"] = 0.5
         t = (y - 1818) / 9
         policy = {}
         for d in g:
             mis = interp(MISSIONS[d], y)
             pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel(1817)
-            policy[d] = {"econ": ECON_INDEX, "converts": {"avarna": mis, "bonded": mis * 0.8}, "mission": mis * 0.1,
+            policy[d] = {"econ": ECON_INDEX, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
                          "state_rs": interp(BUDGETS[BUDGET], y) * pscale * sum(g[d].values()),
                          "open": {"avarna": OPEN["avarna"][0] + t * (OPEN["avarna"][1] - OPEN["avarna"][0]), "bonded": 0.0},
                          "girls": GIRLS[0] + t * (GIRLS[1] - GIRLS[0]) if y >= 1820 else 0.10,
