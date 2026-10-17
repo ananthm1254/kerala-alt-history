@@ -1,0 +1,21 @@
+{
+ "tenure_mult": 0.4919211461763855,
+ "events": [
+  {
+   "year": 1869,
+   "lambda": 0.08393404556634576,
+   "participants": 9,
+   "rebels_killed": 9,
+   "victims_killed": 2,
+   "troops": 150
+  },
+  {
+   "year": 1875,
+   "lambda": 0.08393404556634576,
+   "participants": 1,
+   "rebels_killed": 1,
+   "victims_killed": 0,
+   "troops": 117
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+run_id: soc-1868-1877-s1868
+engine: soc
+period: 1868-1877
+seed: 1868
+date_run: '2026-10-17'
+inputs:
+  rng_seed: 18777
+  service: open-exam
+  oozhiyam: abolish-1870
+  budget:
+    '1868': 0.1
+    '1877': 0.13
+  open:
+    avarna:
+    - 1.0
+    - 1.0
+    bonded:
+    - 0.8
+    - 1.0
+  girls:
+  - 0.55
+  - 0.65
+  missions:
+    travancore:
+      '1867': 0.46
+      '1877': 0.5
+    cochin:
+      '1867': 0.26
+      '1877': 0.3
+    malabar:
+      '1867': 0.13
+      '1877': 0.16
+    canara:
+      '1867': 0.18
+      '1877': 0.22
+  print:
+    '1867': 0.4
+    '1872': 0.45
+    '1877': 0.5
+  econ:
+    avarna:
+      '1867': 0.28
+      '1877': 0.33
+    bonded:
+      '1867': 0.11
+      '1877': 0.14
+shocks: []

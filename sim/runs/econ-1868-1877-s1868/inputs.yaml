@@ -1,0 +1,17 @@
+run_id: econ-1868-1877-s1868
+engine: econ
+period: 1868-1877
+seed: 1868
+date_run: '2026-10-17'
+inputs:
+  famine: relief
+  service: open-exam
+  oozhiyam: abolish-1870
+  council: council-1875
+  budget:
+    '1868': 0.1
+    '1877': 0.13
+  rail_gain: 0.03
+  reserve_rule: A-Y9
+  english: A-Z8
+shocks: []

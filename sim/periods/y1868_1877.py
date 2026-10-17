@@ -37,6 +37,7 @@ CPI_WINDOW = 5
 u = pk.u
 P_MIL = params.military()
 REFORM_STEP = params.load("fiscal")["reform_step_1865"]
+ORD_SHARE_1861 = 0.74                      # A-AA3b
 
 # A-AB1: the public service (user decides; recommended 'open-exam').
 #  'real': posts stay closed to avarna (as in our history until the 1890s); 'open-exam': appointments by a public
@@ -67,7 +68,7 @@ RAIL_GAIN = 0.03
 BUDGET = {1868: 0.100, 1877: 0.130}       # A-AB7: schools
 OPEN = {"avarna": (1.0, 1.0), "bonded": (0.80, 1.0)}
 GIRLS = (0.55, 0.65)
-SCHOOLS_HURT = 0.05
+SCHOOLS_HURT = 0.05      # the 1868-77 expansion (earlier programmes enter REFORMS)
 MISSIONS = {"travancore": {1867: 0.46, 1877: 0.50}, "cochin": {1867: 0.26, 1877: 0.30},
             "malabar": {1867: 0.13, 1877: 0.16}, "canara": {1867: 0.18, 1877: 0.22}}           # A-AB8
 PRINT = {1867: 0.40, 1872: 0.45, 1877: 0.50}   # A-AB9: textbooks, Gundert's dictionary (1871-72), papers
@@ -91,7 +92,7 @@ REFORMS = pk.REFORMS_TO_1837 + [("savarna_conservatives", 0.15, 1839), ("savarna
                                 ("jenmis", 0.8, 1851), ("nair_chiefs", 0.48, 1851), ("jenmis", 0.5, 1851),
                                 ("savarna_conservatives", 0.10, 1848),
                                 ("savarna_conservatives", 0.4, 1860), ("savarna_conservatives", 0.4, 1866),
-                                ("jenmis", 0.6, 1868), ("nair_chiefs", 0.3, 1866), ("savarna_conservatives", 0.10, 1858)]
+                                ("jenmis", 0.6, 1868), ("nair_chiefs", 0.3, 1868), ("savarna_conservatives", 0.10, 1858)]
 INST = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834, 15000), "observatory": (1836, 20000),
         "hospital": (1836, 15000), "survey": (1832, 25000), "normal_school": (1841, 8000), "district_english": (1843, 20000),
         "museum": (1855, 10000), "university": (1857, 25000), "calicut_college": (1855, 15000),
@@ -144,7 +145,7 @@ def main(canon: bool):
                 ev["troops"] = int(u(run.rng, OUTBREAK_TROOPS))
                 outbreaks.append(ev)
         run.save_json("outbreaks", {"tenure_mult": tm0, "events": outbreaks})
-        run.summary = (f"rates {unrest.era_rate(up, 1870) * tm0 * 0.525:.2f}/yr to 1872, {unrest.era_rate(up, 1875) * tm0 * 0.525:.2f}/yr from 1873; "
+        run.summary = (f"rate {unrest.era_rate(up, 1870) * tm0 * 0.525:.2f}/yr (British-era {unrest.era_rate(up, 1870):.2f}); "
                        f"outbreaks: " + (", ".join(f"{e['year']} ({e['participants']} men, {e['victims_killed']} killed)" for e in outbreaks) or "none"))
         print(run.summary)
 
@@ -162,7 +163,7 @@ def main(canon: bool):
                 reforms += [("temple_trustees", 0.4, 1871), ("jenmis", 0.2, 1871)]
             if COUNCIL == "council-1875":
                 reforms += [("officials", 0.2, 1876)]
-            hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.05, "jenmis": 0.2}
+            hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.03, "jenmis": 0.2}   # tenants 0.05 -> 0.03 (1867 law)
             for g, h in pk.standing_hurt(reforms, y).items():
                 hurt[g] = hurt.get(g, 0.0) + h
             hurt["savarna_conservatives"] += SCHOOLS_HURT
@@ -177,8 +178,10 @@ def main(canon: bool):
             if COUNCIL == "council-1875" and y == 1875:
                 blow("officials", 0.2)
             G = society.grievance_step(sp, G, hurt)
+            hz = {}
             for g, v in sorted(G.items()):
                 h = society.revolt_hazard(sp, v, legit[y], acute.get(g, 0.0))
+                hz[g] = h
                 if run.rng.random() < h:
                     ev = {"year": y, "group": g, "hazard": h}
                     if h < DISTURBANCE_BELOW:
@@ -186,15 +189,14 @@ def main(canon: bool):
                     else:
                         ev.update(kind="rising", **fight(run.rng, RISING))
                     events.append(ev)
-            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}})
+            rows.append({"year": y, **{f"G_{g}": v for g, v in G.items()}, **{f"h_{g}": v for g, v in hz.items()}})
         pol = pd.DataFrame(rows)
         run.save_table("grievance", pol); run.save_json("events", events)
         run.summary = "events: " + (", ".join(f"{e['year']} {e['group']} {e['kind']} (h={e['hazard']:.3f})"
                                               + (f" {'rebels win' if e.get('rebels_win') else 'suppressed'}" if e['kind'] == 'rising' else "")
                                               for e in events) or "none")
         print(run.summary)
-        print("peak hazards:", {g: round(max(society.revolt_hazard(sp, r[f"G_{g}"], legit[int(r['year'])]) for _, r in pol.iterrows()), 3)
-                                for g in G})
+        print("peak hazards (with acute blows):", {g: (round(pol[f"h_{g}"].max(), 3), int(pol.year[pol[f"h_{g}"].idxmax()])) for g in G})
 
     # A-AB4b: the real famine shock restricted by division; relief halves it
     shocks = [s for s in shk.load(["real"]) if s["id"] != "famine-1876-78"]
@@ -269,8 +271,9 @@ def main(canon: bool):
             inst += 50000                                                                # the 1875 census
         if FAMINE == "relief" and y in (1876, 1877):
             inst += 1500000
+        inst += TALUK_ENGLISH[1] * (economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW) - 1)
         works = 0.01 * total + 160000 + inst
-        available = total - ORD_SHARE * total - schools - works
+        available = total - ORD_SHARE_1861 * total - schools - works
         paid = min(SUB_FIXED + arrears, max(available, 0.0) + reserve); arrears = SUB_FIXED + arrears - paid
         surplus = available - paid
         revs.append(total)
@@ -315,15 +318,17 @@ def main(canon: bool):
                 ab.append("office_exclusion")
             if OOZHIYAM == "abolish-1870" and y == 1870:
                 ab.append("forced_labour")
-            mis = interp(MISSIONS[d], y) * 1.3                               # grant-in-aid since 1863
+            mis = interp(MISSIONS[d], y)
             pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
             econ = {s: interp(ECON_INDEX[s], y) for s in ECON_INDEX}
             econ["avarna"] += ECON_GAINS
             w_mult = {"muslim": 1.8} if d == "malabar" else {}
-            policy[d] = {"abolish": ab, "econ": econ, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1,
+            policy[d] = {"abolish": ab, "econ": econ, "converts": {"avarna": mis, "bonded": mis * 0.15}, "mission": mis * 0.1 * 1.3,          # grant-in-aid places
                          "print_reach": interp(PRINT, y) * PRINT_DIV[d], "state_rs": interp(BUDGET, y) * pscale * sum(g[d].values()),
                          "open": {"avarna": op_av, "bonded": op_bd}, "girls": GIRLS[0] + t * (GIRLS[1] - GIRLS[0]), "w_mult": w_mult}
         r, e = pk.society_year(sp, st, y, g, policy, rng_soc)
+        for d in st["partial"]:
+            st["partial"][d] = {k: v for k, v in st["partial"][d].items() if k in st["in_force"][d]}
         srows += r; sev += e
     sdf = pd.DataFrame(srows)
     with Run("soc", "1868-1877", SEED, inputs={"rng_seed": 18777, "service": SERVICE, "oozhiyam": OOZHIYAM, "budget": BUDGET,

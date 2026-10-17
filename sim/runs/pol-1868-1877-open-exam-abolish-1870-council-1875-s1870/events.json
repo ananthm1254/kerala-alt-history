@@ -1,0 +1,28 @@
+[
+ {
+  "year": 1870,
+  "group": "jenmis",
+  "hazard": 0.1299269367978618,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.014254241613175386,
+  "rebel_cas": 928,
+  "company_cas": 41,
+  "rebels": 2100.763951846223,
+  "rebel_force": {
+   "regular": 48.864783937805775,
+   "irregular": 2051.899167908417
+  },
+  "government_force": {
+   "regular_european": 1054.8925399820507,
+   "regular": 1220.9003152546602,
+   "irregular": 0.0
+  }
+ },
+ {
+  "year": 1875,
+  "group": "canara_chiefs",
+  "hazard": 0.011127704642447308,
+  "kind": "disturbance"
+ }
+]
