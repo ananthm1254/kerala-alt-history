@@ -1,0 +1,30 @@
+run_id: econ-1848-1857-s1848
+engine: econ
+period: 1848-1857
+seed: 1848
+date_run: '2026-10-17'
+inputs:
+  slavery:
+    year: 1850
+    weight: 0.0
+    acute: 0.8
+    standing: 0.3
+    econ_gain: 0.05
+    rs: 60000
+  university:
+    year: 1857
+    rs: 25000
+    colleges:
+      calicut:
+      - 1855
+      - 15000
+      mangalore:
+      - 1857
+      - 12000
+  mappila: accommodate
+  budget:
+    '1848': 0.05
+    '1857': 0.07
+  reserve_rule: cap-works
+  english: A-Z8
+shocks: []

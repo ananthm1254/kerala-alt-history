@@ -56,7 +56,7 @@ UNIVERSITY_CHOICE = "kerala-1857"
 #      tenure multiplier unchanged; Mappila tenants' grievance acute 0.5 in 1852, +0.1 a year after
 #  'accommodate': a rent and eviction court for Ernad and Valluvanad (1850) -> tenure multiplier x0.7 from 1851;
 #      Mappila schools teaching Malayalam in Arabic script (1852) -> Muslim take-up of state places x1.8 in Malabar;
-#      the Thangal kept as an adviser on the qazis; jenmis' grievance +0.15 a year from 1850
+#      the Thangal kept as an adviser on the qazis; jenmis' grievance acute 0.5 in 1850, standing after (A-Z9)
 MAPPILA = "accommodate"
 # A-Z4: schools programme (continuing 'grow'): Rs a head (1817 prices), open shares, girls' access
 BUDGET = {1848: 0.050, 1857: 0.070}
@@ -77,20 +77,15 @@ RESERVE_RULE = "cap-works"
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02}
-LEGIT = {y: 1.0 for y in YEARS}             # A-S11: Uthram Thirunal, an adult king, devout, less popular than his brother
-STANDING = 0.3
+LEGIT = {y: 1.0 for y in YEARS}             # (1847 was 1.1: Madras's cold recognition; settled by 1848)             # A-S11: Uthram Thirunal, an adult king, devout, less popular than his brother
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
           "company": {"regular_european": (500, 1500), "regular": (1000, 3000)}}
 OUTBREAK_TROOPS = (60, 200)
-# A-Z9: standing hurt of reforms already in force, now fading with a 15-year half-life (until 1847 it was a constant
-# STANDING x hurt). (group, hurt, year): the A-S/A-U..A-Y reform hurts at the STANDING share, dated
-REFORMS = [("savarna_conservatives", STANDING * 0.6, 1817), ("savarna_conservatives", STANDING * 0.2, 1824),
-           ("savarna_conservatives", STANDING * 0.1, 1829), ("savarna_conservatives", STANDING * 0.25, 1830),
-           ("savarna_conservatives", STANDING * 0.4, 1835), ("savarna_conservatives", STANDING * 0.15, 1838),
-           ("temple_trustees", STANDING * 0.8, 1811), ("temple_trustees", STANDING * 0.3, 1817),
-           ("temple_trustees", STANDING * 0.1, 1830), ("jenmis", STANDING * 0.3, 1812), ("jenmis", STANDING * 0.4, 1824),
-           ("jenmis", 0.25, 1843), ("nair_chiefs", STANDING * 0.2, 1809), ("officials", STANDING * 0.2, 1811)]
+# A-Z9: standing hurt of reforms in force (0.3 x first blow, 15-year half-life): to 1837, plus 1838-47 (Vaikundar
+# tolerated, the 'grow' schools programme, the Free Birth Proclamation's blow to jenmis and Nair landholders)
+REFORMS = pk.REFORMS_TO_1837 + [("savarna_conservatives", 0.15, 1839), ("savarna_conservatives", 0.15, 1838),
+                                ("jenmis", 0.5, 1844), ("nair_chiefs", 0.3, 1844)]
 INST = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834, 15000), "observatory": (1836, 20000),
         "hospital": (1836, 15000), "survey": (1832, 25000), "normal_school": (1841, 8000), "district_english": (1843, 20000),
         "museum": (1855, 10000)}                                   # (R) museum committee 1855, zoo 1857
@@ -149,16 +144,21 @@ def main(canon: bool):
             "slavery": sl, "mappila": MAPPILA, "university": UNIVERSITY_CHOICE, "legit": LEGIT}) as run:
         rows, events = [], []
         for y in YEARS:
-            reforms = REFORMS + ([("jenmis", sl["standing"], sl["year"] + 1)] if sl["year"] else [])
-            hurt = {"malabar_nobles": 0.25, "canara_chiefs": 0.15, "mappila_tenants": 0.1, "jenmis": 0.2,
-                    **{k: v for k, v in pk.standing_hurt(reforms, y).items() if k != "jenmis"}}
-            hurt["jenmis"] += pk.standing_hurt(reforms, y).get("jenmis", 0.0)
+            reforms = REFORMS + ([("jenmis", sl["acute"], sl["year"] + 1), ("nair_chiefs", 0.6 * sl["acute"], sl["year"] + 1)]
+                                 if sl["year"] else [])
+            if MAPPILA == "accommodate":
+                reforms.append(("jenmis", 0.5, 1851))               # the Ernad rent and eviction court (1850)
+            hurt = {"malabar_nobles": 0.35, "canara_chiefs": 0.2, "mappila_tenants": 0.1, "jenmis": 0.2}
+            for g, h in pk.standing_hurt(reforms, y).items():
+                hurt[g] = hurt.get(g, 0.0) + h
             hurt["savarna_conservatives"] += SCHOOLS_HURT
             acute = {}
             if sl["year"] and y == sl["year"]:
                 hurt["jenmis"] += sl["acute"]; acute["jenmis"] = sl["acute"]
+                hurt["nair_chiefs"] += 0.6 * sl["acute"]; acute["nair_chiefs"] = 0.6 * sl["acute"]
+            if MAPPILA == "accommodate" and y == 1850:
+                hurt["jenmis"] += 0.5; acute["jenmis"] = acute.get("jenmis", 0.0) + 0.5
             if MAPPILA == "accommodate" and y >= 1850:
-                hurt["jenmis"] += 0.15
                 hurt["mappila_tenants"] = 0.05
             if MAPPILA == "repress":
                 if y == 1852:
@@ -223,6 +223,7 @@ def main(canon: bool):
     for y in YEARS:
         cap["malabar"][y] = 1 - (1 - m1825) * 0.5 ** ((y - 1825) / 5)
     rows = []
+    revs = list(prev.total_rs)
     for y in YEARS:
         ri = min(1.0, economy.rice_output_index(anom[y])); rk = min(1.0, economy.rice_output_index(can[y]))
         rev = {"travancore": economy.revenue(pops.loc[y, "travancore"], y, params.fiscal(), cpi_window=CPI_WINDOW) * ri}
@@ -244,10 +245,8 @@ def main(canon: bool):
         available = total - ORD_SHARE * total - schools - works
         paid = min(SUB_FIXED + arrears, max(available, 0.0)); arrears = SUB_FIXED + arrears - paid
         surplus = available - paid
-        works_extra = 0.0
-        if RESERVE_RULE == "cap-works" and reserve + surplus > total:
-            works_extra = reserve + surplus - total
-        reserve += surplus - works_extra
+        revs.append(total)
+        reserve, works_extra = pk.capped_reserve(reserve, surplus, revs)   # A-Y9
         rows.append({"year": y, **{f"{k}_rs": v for k, v in rev.items()}, "total_rs": total, "subsidy_rs": SUB_FIXED,
                      "schools_rs": schools, "institutions_rs": inst, "arrears_rs": arrears, "surplus_rs": surplus,
                      "public_works_rs": works_extra, "reserve_rs": reserve})
@@ -283,6 +282,7 @@ def main(canon: bool):
         for d in st["in_force"]:
             pa = st["partial"].setdefault(d, {})
             pa["school_exclusion"] = 1 - (AVARNA_OF_LOW * op_av + (1 - AVARNA_OF_LOW) * op_bd)
+            pa["slavery"] = 0.45 - 0.15 * min(1.0, (y - 1843) / 15)      # the 1843 free-womb law still working (A-Y2)
         policy = {}
         for d in g:
             if sl["year"] and y == sl["year"] and "slavery" in st["in_force"][d]:

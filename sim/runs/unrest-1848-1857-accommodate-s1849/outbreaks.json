@@ -1,0 +1,37 @@
+{
+ "tenure_mult": 0.4919211461763855,
+ "events": [
+  {
+   "year": 1848,
+   "lambda": 0.5387707791455651,
+   "participants": 64,
+   "rebels_killed": 64,
+   "victims_killed": 18,
+   "troops": 171
+  },
+  {
+   "year": 1848,
+   "lambda": 0.5387707791455651,
+   "participants": 1,
+   "rebels_killed": 1,
+   "victims_killed": 1,
+   "troops": 81
+  },
+  {
+   "year": 1848,
+   "lambda": 0.5387707791455651,
+   "participants": 8,
+   "rebels_killed": 8,
+   "victims_killed": 2,
+   "troops": 126
+  },
+  {
+   "year": 1856,
+   "lambda": 0.37713954540189554,
+   "participants": 9,
+   "rebels_killed": 9,
+   "victims_killed": 2,
+   "troops": 128
+  }
+ ]
+}
