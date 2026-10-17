@@ -1,0 +1,26 @@
+run_id: econ-1828-1837-s1828
+engine: econ
+period: 1828-1837
+seed: 1828
+date_run: '2026-10-17'
+inputs:
+  programme:
+    budget:
+      '1828': 0.02
+      '1830': 0.022
+      '1837': 0.035
+    college: 1836
+    press: 1834
+    english_school: 1834
+    hurt:
+      savarna_conservatives: 0.25
+      temple_trustees: 0.1
+    rs:
+      college: 30000
+      press: 15000
+      observatory: 20000
+      hospital: 15000
+      survey: 25000
+  canara_relief: true
+  reserve_start: sum of 1818-27 surpluses
+shocks: []

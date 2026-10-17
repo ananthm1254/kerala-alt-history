@@ -1,0 +1,40 @@
+run_id: soc-1828-1837-s1828
+engine: soc
+period: 1828-1837
+seed: 1828
+date_run: '2026-10-17'
+inputs:
+  rng_seed: 18377
+  programme: expanded
+  open:
+    avarna:
+    - 0.5
+    - 0.7
+    bonded:
+    - 0.0
+    - 0.1
+  girls:
+  - 0.18
+  - 0.28
+  missions:
+    travancore:
+      '1828': 0.25
+      '1837': 0.32
+    cochin:
+      '1828': 0.1
+      '1837': 0.15
+    malabar:
+      '1828': 0.01
+      '1834': 0.01
+      '1837': 0.04
+    canara:
+      '1828': 0.01
+      '1834': 0.01
+      '1837': 0.06
+  print:
+    '1827': 0.05
+    '1829': 0.07
+    '1834': 0.09
+    '1837': 0.18
+  dress: jacket-for-all
+shocks: []
