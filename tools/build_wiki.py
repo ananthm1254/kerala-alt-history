@@ -106,11 +106,17 @@ def make_stubs() -> int:
     ents.pop("aliases", None)
     cache = check_enwiki([e.get("enwiki") for cat in ents.values() for e in cat if e.get("enwiki")])
     made = 0
+    # A page whose file name differs from slugify(title) still counts as existing (match on its title).
+    have = set()
+    for f in WIKI.glob("*/*.md"):
+        meta, _ = front(f.read_text(encoding="utf-8"))
+        if meta.get("title"):
+            have.add(str(meta["title"]).lower())
     for cat, items in ents.items():
         (WIKI / cat).mkdir(parents=True, exist_ok=True)
         for e in items:
             path = WIKI / cat / f"{slugify(e['title'])}.md"
-            if path.exists():
+            if path.exists() or e["title"].lower() in have:
                 continue
             fm = {"title": e["title"], "type": TYPE_OF.get(cat, cat), "status": e["status"]}
             for k in ("born", "died", "date"):

@@ -1,0 +1,57 @@
+---
+title: T. Subba Rao
+type: person
+status: altered-real
+date: 1830
+tags:
+- dewan
+related: [swathi-thirunal, venkata-rao-dewan, maharaja-s-college, government-press, trivandrum-observatory, amara-sullia-rising]
+sim_runs: [econ-1828-1837-s1828, pol-1828-1837-expanded-jacket-for-all-s1830, soc-1828-1837-s1828]
+aliases: [Subba Rao, Thanjavur Subba Rao]
+---
+
+# T. Subba Rao
+
+<div class="infobox" markdown="1">
+<div class="infobox-title">T. Subba Rao</div>
+<div class="infobox-sub">Dewan of Travancore and Kerala</div>
+
+| | |
+|---|---|
+| In office | 1830 – 1837 (suspended)[^res] |
+| Monarch | [[Swathi Thirunal]] |
+| Preceded by | [[R. Venkata Rao]] |
+| Succeeded by | Ranga Rao (acting) |
+| Known for | Tutor of Swathi Thirunal |
+
+</div>
+
+**T. Subba Rao**, also known as Thanjavur Subba Rao, was Dewan of [[Travancore]] and Kerala from 1830 to 1837. He had been the tutor of [[Swathi Thirunal]], who appointed him early in 1830 after a six-month dispute ended with the resignation of [[R. Venkata Rao]].[^res] His term saw the king's expanded programme of schools and institutions, paid for from the treasury reserve. He was suspended in 1837, and Ranga Rao became acting Dewan.[^res]
+
+## Career
+
+### Tutor and appointment
+Subba Rao taught the young king during the regency of [[Gowri Parvathi Bayi]]. When Swathi Thirunal took power in 1829, a dispute over the Dewanship lasted six months and ended with Venkata Rao's resignation. The Resident, Lieutenant-Colonel Morison, reported against Subba Rao's appointment and was later removed.[^res]
+
+### Dewan
+Under Subba Rao the reserve built up by the regency was capped at one year's revenue, and the excess, Rs 78 lakh over 1830–1837, was spent on canals, roads and tank irrigation.[^econ] A survey office opened in 1832, and munsiff courts were set up in the districts at about the same time.[^tl] In the [[Canara division]] the government granted a 10% remission on cash assessments for 1831–1833 during a price slump.[^tl]
+
+The school budget was raised towards Rs 0.035 a head, and spending on schools rose from Rs 1.0 lakh in 1830 to Rs 1.7 lakh in 1837.[^econ] An English school opened at [[Trivandrum|Thiruvananthapuram]] in 1834, the [[Government Press (Thiruvananthapuram)|Government Press]] in 1834, separate classes for the children of the state's own slaves in 1835 and a college department in 1836 (see [[Maharaja's College]]). The first census was taken in 1836 and the [[Trivandrum Observatory]] opened in 1837.[^tl] In 1835 Cunden Menon became Dewan Peishcar, and a code of regulations was issued.[^res]
+
+### Suspension
+In 1837, the year of the [[Amara Sullia rising]] in Canara, Subba Rao was suspended, and Ranga Rao was made acting Dewan.[^res]
+
+## See also
+- [[Swathi Thirunal]]
+- [[R. Venkata Rao]]
+- [[Education in Kerala]]
+
+## Notes
+His appointment, Morison's opposition and his suspension follow our history. The reserve and its spending, the Canara remission, the Government Press of 1834, the schools for slaves' children and the college department belong to this history. The reasons for his suspension are not recorded here, and his dates of birth and death are not given.
+
+## References
+{{references}}
+
+[^res]: Real-history research notes for 1818–1837, based on web sources (FIBIS; swathithirunal.in).
+[^tl]: Approved timeline, 1830–1837.
+[^econ]: Simulation run `econ-1828-1837-s1828` (assumption A-X10).
