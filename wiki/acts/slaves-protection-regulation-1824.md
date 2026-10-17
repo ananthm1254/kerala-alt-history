@@ -4,7 +4,7 @@ type: act
 status: alternate
 date: 1824
 tags: []
-related: [jenmi-resistance-of-1824, gowri-parvathi-bayi, venkata-rao-dewan, slave-trade-proclamation-1812, slavery-abolition-proclamation-1855, caste-reform-in-kerala]
+related: [jenmi-resistance-of-1824, gowri-parvathi-bayi, venkata-rao-dewan, slave-trade-proclamation-1812, emancipation-proclamation-1850, caste-reform-in-kerala]
 sim_runs: [pol-1818-1827-grow-s1822, soc-1818-1827-s1818, pol-1828-1837-expanded-jacket-for-all-s1830]
 aliases: [Slaves' Protection Regulation, Slave Protection Regulation, slave regulation of 1824]
 ---
@@ -51,7 +51,7 @@ In 1835 the state opened separate classes for the children of its own slaves; pr
 ## See also
 - [[Jenmi resistance of 1824]]
 - [[Slave Trade Proclamation (1812)]]
-- [[Slavery Abolition Proclamation (1855)]]
+- [[Emancipation Proclamation (1850)]]
 - [[Caste reform in Kerala]]
 
 ## Notes

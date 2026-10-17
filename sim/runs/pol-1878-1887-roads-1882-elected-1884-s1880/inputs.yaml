@@ -22,4 +22,99 @@ inputs:
     '1885': 0.8293499999999999
     '1886': 0.9215
     '1887': 0.9215
+  reforms:
+  - - savarna_conservatives
+    - 0.6
+    - 1817
+  - - savarna_conservatives
+    - 0.2
+    - 1824
+  - - savarna_conservatives
+    - 0.1
+    - 1825
+  - - savarna_conservatives
+    - 0.35
+    - 1829
+  - - savarna_conservatives
+    - 0.25
+    - 1830
+  - - savarna_conservatives
+    - 0.4
+    - 1835
+  - - savarna_conservatives
+    - 0.1
+    - 1836
+  - - temple_trustees
+    - 0.8
+    - 1811
+  - - temple_trustees
+    - 0.3
+    - 1817
+  - - temple_trustees
+    - 0.1
+    - 1830
+  - - jenmis
+    - 0.3
+    - 1812
+  - - jenmis
+    - 0.4
+    - 1824
+  - - nair_chiefs
+    - 0.2
+    - 1809
+  - - officials
+    - 0.2
+    - 1811
+  - - savarna_conservatives
+    - 0.15
+    - 1839
+  - - savarna_conservatives
+    - 0.15
+    - 1838
+  - - jenmis
+    - 0.8
+    - 1851
+  - - nair_chiefs
+    - 0.48
+    - 1851
+  - - jenmis
+    - 0.5
+    - 1851
+  - - savarna_conservatives
+    - 0.1
+    - 1848
+  - - savarna_conservatives
+    - 0.4
+    - 1860
+  - - savarna_conservatives
+    - 0.4
+    - 1866
+  - - jenmis
+    - 0.6
+    - 1868
+  - - nair_chiefs
+    - 0.3
+    - 1868
+  - - savarna_conservatives
+    - 0.1
+    - 1858
+  - - savarna_conservatives
+    - 0.5
+    - 1872
+  - - officials
+    - 0.6
+    - 1872
+  - - temple_trustees
+    - 0.4
+    - 1871
+  - - jenmis
+    - 0.2
+    - 1871
+  - - officials
+    - 0.2
+    - 1876
+  - - savarna_conservatives
+    - 0.05
+    - 1868
+  schools_hurt: 0.05
 shocks: []

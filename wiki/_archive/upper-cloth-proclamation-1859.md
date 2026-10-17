@@ -1,5 +1,5 @@
 ---
-title: Upper Cloth Proclamation (1859)
+title: Upper Cloth Proclamation (1859) (archived baseline stub)
 type: act
 status: real
 date: 1859-07-26
@@ -7,6 +7,7 @@ tags: []
 related: []
 sim_runs: []
 stub: true
+archived: 2026-10-17  # superseded by canon; kept per the no-delete rule
 ---
 
 # Upper Cloth Proclamation (1859)

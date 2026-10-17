@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1878** (1757–1877 simulated and approved; see `timeline/1757.md`–`1877.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1878' overrides everything below it.** Population and revenue figures are calibration
+*As of: **1 January 1888** (1757–1887 simulated and approved; see `timeline/1757.md`–`1887.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1888' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Head of state and government
@@ -22,6 +22,18 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1888 (approved 2026-10-17, autonomous run)
+- **Head of state:** **Moolam Thirunal Rama Varma** (b. 1857; r. from Aug 1885). **Dewan: T. Rama Rao** (from 1887; Ramiengar 1880–87). Resident: Hannyngton. Dewan Peishcar of Cochin: T. Govinda Menon (1879).
+- **Caste:** caste taxes ended (1880); temple roads opened (1882; a rising of private temple trustees crushed). **Disabilities index 0.13: only temple entry remains.** Salience 0.36; caste-agitation hazard about 1% a year.
+- **Institutions:** Legislative Council (1875, nominated); **elected municipal councils** in eleven towns (1884); public service by open examination (1871). University of Kerala with colleges at Thiruvananthapuram (Raja's), Kottayam (CMS), Calicut, Mangalore (and St Aloysius 1880), Ernakulam (1875); medical school (1883), Sanskrit college (1885), women's college (1886); law class (1875).
+- **Infrastructure:** Kerala State Railway Pattambi–Ernakulam (1868) and Ernakulam–Alappuzha–Kollam (1885, on a 4.5% loan of Rs 1.1 crore); Varkala tunnels (1880); Madras Railway to Calicut (Jan 1888). **Periyar lease** to Madras (29 Oct 1886, **99 years**, Rs 40,000 a year); Mullaperiyar dam begun 1887.
+- **Treasury:** revenue Rs 152 lakh (1887); ordinary costs 74%; railway interest about Rs 5 lakh; **deficit Rs 6–10 lakh a year since 1884; reserve Rs 63 lakh**. The revenue settlement (from 1882) is the expected remedy.
+- **Population (1 Jan 1888):** Travancore 2.668 M, Cochin 0.663 M, Malabar 2.344 M, Canara 0.623 M (**6.30 M**). The model runs above the real Travancore census path (1881 +2.4%; growth 1.15% a year against a real 0.64%).
+- **Society** (`sim/runs/soc-1878-1887-s1878/state_jan1888.json`): male literacy Travancore 30.5% (Malabar 24.7%), female 11.9%; Ezhava men 19.8%, former slave castes 11.3%; Malabar Muslim men 23.5%. About 4,300 English pupils, 290 matriculates and 72 graduates a year. **Identity among the literate 0.67** (Canara 0.059).
+- **Grievance:** savarna conservatives 1.53, jenmis 1.37, temple trustees 0.81, officials 0.58. No Mappila outbreak 1878–87.
+- **Press:** Kerala Mithram (1881), Kerala Pathrika (1884), Deepika (1887), the state gazette.
+- **Pressure points:** temple entry (the last disability); the treasury deficit and the settlement; the Seminary case (decided 1889 in our history); Sree Narayana Guru (Aruvippuram 1888 in our history); a Legislative Council regulation (1888 in our history) and the road to the 1904 assembly; the Malayali Memorial (1891 in our history: here office is already open by examination).
 
 ## State at 1 January 1878 (approved 2026-10-17, autonomous run)
 - **Head of state:** Ayilyam Thirunal (r. from 1860). Heir: Visakham Thirunal. **Dewan: Nanoo Pillai** (from 1877; Seshayya Sastri 1872–77; Madhava Rao left 1872). Kerala Varma interned (from 1875). Dewan Peishcar of Cochin: Sankunni Menon.

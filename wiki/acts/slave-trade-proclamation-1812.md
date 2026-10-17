@@ -4,7 +4,7 @@ type: act
 status: altered-real
 date: 1812-12-05
 tags: []
-related: [gowri-lakshmi-bayi, john-munro, slavery-abolition-proclamation-1855, malabar, canara-division]
+related: [gowri-lakshmi-bayi, john-munro, emancipation-proclamation-1850, malabar, canara-division]
 sim_runs: [pol-1808-1817-funded-open-s1811, soc-1808-1817-s1808]
 ---
 
@@ -21,7 +21,7 @@ sim_runs: [pol-1808-1817-funded-open-s1811, soc-1808-1817-s1808]
 | Dewan | [[John Munro]] |
 | Territorial extent | All four divisions: Travancore, Cochin, [[Malabar]] and [[Canara division|Canara]] |
 | Exception | Agrestic slaves attached to the soil |
-| Superseded by | [[Slavery Abolition Proclamation (1855)]] |
+| Superseded by | [[Emancipation Proclamation (1850)]] |
 
 </div>
 
@@ -36,10 +36,10 @@ Agrestic slavery was widespread in Kerala. Bonded castes worked the lands of the
 - The ban applied in Travancore, the Cochin division, Malabar and Canara.[^tl]
 
 ## Aftermath
-The ban hurt the jenmis of every division, and added to the grievance of the landed groups that fed the [[Conservative Risings of 1816–1817]].[^pol] By the society model's measure, the end of the slave trade lowered the index of caste disabilities from 1.0 to 0.95.[^soc] Slavery itself was abolished by the [[Slavery Abolition Proclamation (1855)]].
+The ban hurt the jenmis of every division, and added to the grievance of the landed groups that fed the [[Conservative Risings of 1816–1817]].[^pol] By the society model's measure, the end of the slave trade lowered the index of caste disabilities from 1.0 to 0.95.[^soc] Slavery itself was abolished by the [[Emancipation Proclamation (1850)]].
 
 ## See also
-- [[Slavery Abolition Proclamation (1855)]]
+- [[Emancipation Proclamation (1850)]]
 - [[Gowri Lakshmi Bayi]]
 - [[John Munro]]
 - [[Royal Rescript of 1817]]

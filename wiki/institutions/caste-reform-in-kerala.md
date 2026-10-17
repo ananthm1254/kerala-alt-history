@@ -96,7 +96,7 @@ The disabilities index measures the combined weight of the legal and customary d
 - [[Slaves' Protection Regulation of 1824]]
 - [[Dress Proclamation of 1829]]
 - [[Channar revolt]]
-- [[Slavery Abolition Proclamation (1855)]]
+- [[Emancipation Proclamation (1850)]]
 
 ## Notes
 The slave-trade ban, Munro's permission of 1813, the reforms of 1817, the Channar disturbances, a dress proclamation of 1829 and Ayya Vaikundar follow our history. In our history the slave-trade ban applied in Travancore only, the poll-tax relief only to Devaswom ryots, the state schools were closed to the lower castes, there was no slave regulation before abolition in 1853–1855, and the 1829 proclamation allowed only Nadar Christian women a jacket.[^res] The 1813 and 1835 agitations, the risings of 1816, 1817 and 1824 and the schools for slaves' children belong to this history. The society model is known to draw organised lower-caste agitations too rarely; this is recorded as a weakness, not corrected.[^tl22]
