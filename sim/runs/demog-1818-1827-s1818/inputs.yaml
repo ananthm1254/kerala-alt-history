@@ -23,5 +23,11 @@ shocks:
 - influenza-1918
 - india-mortality-divide-1921
 - subsidy-1805
-- cholera-1818
-- cholera-1819
+- cholera-1818-malabar
+- cholera-1818-canara
+- cholera-1818-cochin
+- cholera-1818-travancore
+- cholera-1819-malabar
+- cholera-1819-canara
+- cholera-1819-cochin
+- cholera-1819-travancore
