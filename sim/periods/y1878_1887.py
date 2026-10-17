@@ -53,13 +53,20 @@ CASTE_TAX = "abolish-1880"
 # A-AC3: the railway south (user decides; recommended 'kollam'): Ernakulam-Alappuzha-Kollam, about 85 miles, built
 # 1880-85 for Rs 1.1 crore (Rs 1.3 lakh a mile, unsourced estimate; Rs 22 lakh a year); Travancore revenue +3% and
 # upkeep Rs 2.5 lakh a year from 1886
-RAIL = {"hold": None, "kollam": {"years": tuple(range(1880, 1885)), "rs": 2200000, "gain": 0.03, "upkeep": 250000}}
-RAIL_CHOICE = "kollam"
+# Review of the first draft run: the treasury's yearly surplus after 1878 is close to nil (ordinary costs 74%, schools,
+# institutions, the subsidy), and building from revenue emptied the reserve by 1884 and ran up subsidy arrears.
+# 'kollam-loan' borrows the whole cost at 4.5% (interest only in this decade); recommended 'hold': the Varkala tunnels
+# (1877-80) already give the Kollam-Thiruvananthapuram water route, and the line waits for the revenue settlement
+RAIL = {"hold": None,
+        "kollam": {"years": tuple(range(1880, 1885)), "rs": 2200000, "gain": 0.03, "upkeep": 250000, "loan": 0.0},
+        "kollam-loan": {"years": tuple(range(1880, 1885)), "rs": 0.0, "gain": 0.03, "upkeep": 250000, "loan": 0.045 * 11000000}}
+RAIL_CHOICE = "hold"
 # A-AC4: elected municipal councils (recommended 'elected-1884'): ratepayers elect half of each town council
 # (Thiruvananthapuram, Kollam, Alappuzha, Kottayam, Ernakulam, Thrissur, Calicut, Tellicherry, Cannanore, Palakkad,
 # Mangalore); legitimacy x0.97 from 1885; officials 0.1; Rs 30,000 a year
 MUNICIPAL = "elected-1884"
-RAIL_GAIN = 0.03                           # the 1868 Pattambi-Ernakulam line (A-AB6)
+RAIL_GAIN = {"cochin": 0.03, "malabar": 0.01}   # the 1868 Pattambi-Ernakulam line (A-AB6)
+CESSION_REV = 0.007                              # A-AB5c: Malabar revenue for the ceded coffee tract
 # A-AC5: the Periyar lease (user canon, 29 Oct 1886): 99 years; about 8,100 acres; rent Rs 5 an acre (Rs 40,500 a year,
 # from 1887)
 PERIYAR_RENT = 40500
@@ -82,9 +89,9 @@ PUPIL_COST_1837 = 40.0
 AVARNA_OF_LOW = 0.76
 PHI_SLOPE = {"travancore": (1813, 0.012), "cochin": (1813, 0.012), "malabar": (1815, 0.008), "canara": (1815, 0.008)}
 PHI_BOOST = {1837: 0.02, 1865: 0.02, 1879: 0.02, 1883: 0.02}   # A-AC10: compulsory vaccination (1879, real); medical school
-# A-S11: Ayilyam Thirunal to May 1880 (1.0 x0.95 council); Visakham Thirunal 1880-85, a scholar-king (0.9 x0.95);
+# A-S11: Ayilyam Thirunal to May 1880 (1.0 x0.95 council; x1.05 for Kerala Varma's internment to 1879); Visakham Thirunal 1880-85, a scholar-king (0.9 x0.95);
 # Moolam Thirunal from Aug 1885 (aged 28; 1.0 x0.95); municipal councils x0.97 from 1885
-LEGIT = {**{y: 0.95 for y in range(1878, 1881)}, **{y: 0.9 * 0.95 for y in range(1881, 1886)},
+LEGIT = {**{y: 0.95 * 1.05 for y in range(1878, 1880)}, 1880: 0.95, **{y: 0.9 * 0.95 for y in range(1881, 1886)},
          **{y: 0.95 for y in range(1886, 1888)}}
 DISTURBANCE_BELOW = 0.03
 RISING = {"rebels": {"regular": (0, 300), "irregular": (1000, 5000)},
@@ -102,7 +109,7 @@ INST = {"english_school": (1834, 3600), "college": (1836, 15000), "press": (1834
         "museum": (1855, 10000), "university": (1857, 25000), "calicut_college": (1855, 15000),
         "mangalore_college": (1857, 12000), "ernad_court": (1850, 20000), "mappila_schools": (1852, 25000),
         "girls_school": (1864, 6000), "textbooks": (1867, 10000), "vaccination": (1865, 15000), "taluk_english": TALUK_ENGLISH,
-        "railway_upkeep": (1868, 200000), "council": (1875, 20000), "paid_labour": (1870, 300000),
+        "railway_upkeep": (1869, 200000), "ernakulam_high": (1868, 8000), "council": (1875, 20000), "paid_labour": (1870, 300000),
         "law_class": (1875, 6000), "ernakulam_college": (1875, 15000), "revenue_survey": (1883, 150000),
         "medical_school": (1883, 25000), "sanskrit_college": (1885, 10000), "womens_college": (1886, 15000)}
 
@@ -122,6 +129,11 @@ def fight(rng, cfg):
     r = military.resolve({**reb, "mods": 1.0}, {**co, "fortified": False}, P_MIL, rng, 0.5)
     return {"rebels_win": r["a_won"], "p_rebels": r["p_a"], "rebel_cas": r["casualties_a"], "company_cas": r["casualties_b"],
             "rebels": sum(reb.values()), "rebel_force": reb, "government_force": co}
+
+
+def padj(y):
+    """A-AB4c: Kerala's held famine prices (1876-78) relative to the real smoothed CPI."""
+    return pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(y, CPI_WINDOW)
 
 
 def main(canon: bool):
@@ -191,7 +203,9 @@ def main(canon: bool):
                 hz[g] = h
                 if run.rng.random() < h:
                     ev = {"year": y, "group": g, "hazard": h}
-                    if h < DISTURBANCE_BELOW:
+                    if g == "officials":                   # A-AB11: officials obstruct, they do not take up arms
+                        ev["kind"] = "obstruction"
+                    elif h < DISTURBANCE_BELOW:
                         ev["kind"] = "disturbance"
                     else:
                         ev.update(kind="rising", **fight(run.rng, RISING))
@@ -244,8 +258,10 @@ def main(canon: bool):
         cap["malabar"][y] = 1 - (1 - m1825) * 0.5 ** ((y - 1825) / 5)
     fshocks = [{"id": "madhava-rao-step", "years": {"from": 1865, "to": 1887}, "engine": "fiscal", "target": "rho_mult",
                 "value": REFORM_STEP},
-               {"id": "kerala-railway", "years": {"from": 1869, "to": 1887}, "engine": "fiscal", "target": "rho_mult",
-                "value": 1 + RAIL_GAIN, "divisions": ["travancore", "cochin"]}]
+               *[{"id": f"kerala-railway-{d}", "years": {"from": 1869, "to": 1887}, "engine": "fiscal", "target": "rho_mult",
+                  "value": 1 + g, "divisions": [d]} for d, g in RAIL_GAIN.items()],
+               {"id": "cession-revenue", "years": {"from": 1877, "to": 1887}, "engine": "fiscal", "target": "rho_mult",
+                "value": 1 - CESSION_REV, "divisions": ["malabar"]}]
     if rail:
         fshocks.append({"id": "kollam-railway", "years": {"from": 1886, "to": 1887}, "engine": "fiscal", "target": "rho_mult",
                         "value": 1 + rail["gain"], "divisions": ["travancore"]})
@@ -259,11 +275,12 @@ def main(canon: bool):
         for k in ("cochin", "malabar"):
             rev[k] = economy.revenue(pops.loc[y, k], y, params.fiscal(), cap=cap[k][y], shocks=fshocks, division=k, cpi_window=CPI_WINDOW) * ri
         rev["canara"] = economy.revenue(pops.loc[y, "canara"], y, params.fiscal(), cap=cap["canara"][y], shocks=fshocks, division="canara", cpi_window=CPI_WINDOW) * rk
+        rev = {k: v * padj(y) for k, v in rev.items()}                    # A-AB4c (1878 only; then the window rolls on)
         total = sum(rev.values()) + (PERIYAR_RENT if y >= 1887 else 0.0)
-        pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+        pscale = pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
         schools = interp(BUDGET, y) * pscale * sum(pops.loc[y, k] for k in rev)
         inst = sum(rs for (sy, rs) in INST.values() if y >= sy) + 0.15 * schools          # grant-in-aid (A-AA5)
-        p37 = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW)
+        p37 = pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1837, CPI_WINDOW)
         inst += TALUK_ENGLISH[1] * (p37 - 1) + (MORE_ENGLISH[1] * p37 if y >= MORE_ENGLISH[0] else 0.0)
         if y == 1881:
             inst += 60000                                                                # the 1881 census
@@ -271,6 +288,8 @@ def main(canon: bool):
             inst += 30000
         if rail and y in rail["years"]:
             inst += rail["rs"]
+        if rail and rail["loan"] and y >= rail["years"][0]:
+            inst += rail["loan"] * min(1.0, (y - rail["years"][0] + 1) / len(rail["years"]))   # interest as the loan is drawn
         if rail and y >= 1886:
             inst += rail["upkeep"]
         works = 0.01 * total + 160000 + inst
@@ -286,12 +305,12 @@ def main(canon: bool):
     eng = []
     pipeline = {int(r.year) + 4: r.matriculates * 0.25 for r in pd.read_csv(PRIOR_ENG).itertuples()}
     for y in YEARS:
-        state = (ENGLISH_SCHOOL_RS + TALUK_ENGLISH[1] + (MORE_ENGLISH[1] if y >= MORE_ENGLISH[0] else 0)) / PUPIL_COST_1837
+        state = (ENGLISH_SCHOOL_RS + TALUK_ENGLISH[1] + 8000 + (MORE_ENGLISH[1] if y >= MORE_ENGLISH[0] else 0)) / PUPIL_COST_1837
         pupils = state * 1.7
         matric = pupils / 6 * 0.4
         pipeline[y + 4] = matric * 0.25
         eng.append({"year": y, "english_pupils": pupils, "matriculates": matric, "graduates": pipeline.get(y, 0.0)})
-    with Run("econ", "1878-1887", SEED, inputs={"rail": RAIL_CHOICE, "caste_tax": CASTE_TAX, "municipal": MUNICIPAL, "periyar_rent": PERIYAR_RENT,
+    with Run("econ", "1878-1887", SEED, shocks=[f["id"] for f in fshocks], inputs={"institutions": INST, "rail_detail": rail, "rail": RAIL_CHOICE, "caste_tax": CASTE_TAX, "municipal": MUNICIPAL, "periyar_rent": PERIYAR_RENT,
                                                 "budget": BUDGET, "reserve_rule": "A-Y9", "english": "A-Z8"}) as run:
         run.save_table("fiscal", fr)
         run.save_table("english", pd.DataFrame(eng))
@@ -322,7 +341,7 @@ def main(canon: bool):
             if tp["year"] and y == tp["year"]:
                 ab.append("road_bans")
             mis = interp(MISSIONS[d], y)
-            pscale = economy.cpi_rel_smooth(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
+            pscale = pk.cpi_rel_smooth_kerala(y, CPI_WINDOW) / economy.cpi_rel_smooth(1817, CPI_WINDOW)
             econ = {s: interp(ECON_INDEX[s], y) for s in ECON_INDEX}
             econ["avarna"] += ECON_GAINS
             w_mult = {"muslim": 1.8} if d == "malabar" else {}

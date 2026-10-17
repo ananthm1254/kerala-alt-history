@@ -1,0 +1,29 @@
+run_id: demog-1878-1887-s1878
+engine: demog
+period: 1878-1887
+seed: 1878
+date_run: '2026-10-17'
+inputs:
+  start: runs/demog-1868-1877-s1868/jan1878_groups.json
+  phi_slope:
+    travancore:
+    - 1813
+    - 0.012
+    cochin:
+    - 1813
+    - 0.012
+    malabar:
+    - 1815
+    - 0.008
+    canara:
+    - 1815
+    - 0.008
+  phi_boost:
+    '1837': 0.02
+    '1865': 0.02
+    '1879': 0.02
+    '1883': 0.02
+shocks:
+- influenza-1918
+- india-mortality-divide-1921
+- subsidy-1805

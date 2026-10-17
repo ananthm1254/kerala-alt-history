@@ -1,0 +1,48 @@
+run_id: soc-1878-1887-s1878
+engine: soc
+period: 1878-1887
+seed: 1878
+date_run: '2026-10-17'
+inputs:
+  rng_seed: 18877
+  temple: roads-1882
+  caste_tax: abolish-1880
+  budget:
+    '1878': 0.13
+    '1887': 0.16
+  open:
+    avarna:
+    - 1.0
+    - 1.0
+    bonded:
+    - 1.0
+    - 1.0
+  girls:
+  - 0.65
+  - 0.75
+  missions:
+    travancore:
+      '1877': 0.5
+      '1887': 0.52
+    cochin:
+      '1877': 0.3
+      '1887': 0.32
+    malabar:
+      '1877': 0.16
+      '1887': 0.18
+    canara:
+      '1877': 0.22
+      '1887': 0.24
+  print:
+    '1877': 0.5
+    '1881': 0.54
+    '1884': 0.58
+    '1887': 0.62
+  econ:
+    avarna:
+      '1877': 0.33
+      '1887': 0.37
+    bonded:
+      '1877': 0.14
+      '1887': 0.17
+shocks: []
