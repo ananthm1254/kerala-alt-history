@@ -3,6 +3,10 @@
 *As of: **1 January 1888** (1757–1887 simulated and approved; see `timeline/1757.md`–`1887.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1888' overrides everything below it.** Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
+## Project tooling (not canon)
+- **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
+  checked; no real video made yet. Heavy files are in `C:\Users\anant\kerala-video`.
+
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing
   health). Heir: Karthika Thirunal Rama Varma ("Dharma Raja", b. 1724). Dalawa: Ayyappan Marthanda

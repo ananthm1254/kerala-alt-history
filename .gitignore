@@ -4,3 +4,18 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Video pipeline: heavy files live in KV_HOME (outside the repo). Guard against strays:
+video/.venv/
+video/tools/
+video/assets/geodata/
+video/assets/generated/
+video/renders/
+video/output/
+media/
+*.safetensors
+*.ckpt
+*.pth
+video/**/*.mp4
+video/**/*.mov
+video/**/*.wav

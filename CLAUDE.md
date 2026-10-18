@@ -46,6 +46,15 @@ works, update the relevant file so future sessions know, and mention it to the u
   `state/world-state.md`) and a log of decisions, and commit work to git regularly.
 - **Don't delete work**; archive it.
 
+## Video pipeline (YouTube, Kings-and-Generals style)
+- Code and docs in `video/` (start with `video/README.md`, house style in `video/style/STYLE.md`). Heavy files
+  (venv, ComfyUI, model weights, geodata, renders, outputs) live **outside OneDrive** in `C:\Users\anant\kerala-video`
+  (`KV_HOME`) and are never committed.
+- Python: `C:\Users\anant\kerala-video\.venv\Scripts\python.exe` (3.11, torch cu128). Health check:
+  `video/check_setup.py --deep`. Worked example: `video/pipeline/make_smoke_test.py`.
+- 4 GB VRAM: run one GPU model at a time (ComfyUI, Kokoro, Whisper in sequence). Videos narrate approved canon only
+  and always carry the ALTERNATE HISTORY tag.
+
 ## Conventions in use (change them if you find better ones)
 - Event markers: (R) real · (◇) real but altered · (◆) alternate · (S) simulation output with run id.
 - Wikilinks: `[[Page Title]]`.

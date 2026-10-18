@@ -1,0 +1,45 @@
+# Machine-readable half of video/style/STYLE.md. Code reads these values; change them here, not in code.
+
+map:
+  land_low: "#E6D8B5"      # parchment lowland
+  land_high: "#A8946B"     # Ghats highland tint (reached at highland_m)
+  highland_m: 2200
+  shade_strength: 0.55     # hillshade multiply (0 = flat, 1 = full)
+  sea_shallow: "#A4BFC9"
+  sea_deep: "#86A3B1"
+  shelf_blur_km: 12        # softening of the 200 m / 1000 m depth steps
+  river: "#7FA0B0"
+  river_px: 2.0            # at 1080p
+  coast: "#5A5040"
+  coast_px: 2.2
+  grain: 0.012             # paper-grain noise amplitude
+  label_land: "#3B3228"     # region names on land
+  label_sea: "#3E5966"      # sea names, italic
+  label_halo: "#F2EBDD"
+
+# Factions. One colour each, used for territory fill (at 35% opacity), unit blocks and arrows.
+# Keep this list in step with the wiki's polities; add new ones here first.
+factions:
+  travancore: {name: "Travancore", color: "#A3182F", text: "#FFFFFF"}   # crimson (red flag with conch)
+  cochin:     {name: "Cochin",     color: "#6B4C9A", text: "#FFFFFF"}
+  zamorin:    {name: "Calicut (Zamorin)", color: "#C9A227", text: "#1E1A12"}
+  mysore:     {name: "Mysore",     color: "#3C7A3F", text: "#FFFFFF"}
+  eic:        {name: "East India Company", color: "#D96C8A", text: "#FFFFFF"}  # map pink
+  dutch:      {name: "Dutch (VOC)", color: "#E38B2C", text: "#1E1A12"}
+  french:     {name: "France",     color: "#2E5AAC", text: "#FFFFFF"}
+  portuguese: {name: "Portugal",   color: "#2A7F86", text: "#FFFFFF"}
+  maratha:    {name: "Marathas",   color: "#B5651D", text: "#FFFFFF"}
+  kerala:     {name: "Kerala (post-1947)", color: "#A3182F", text: "#FFFFFF"}
+  india:      {name: "India",      color: "#D98A3D", text: "#1E1A12"}
+  neutral:    {name: "Neutral",    color: "#8C8577", text: "#FFFFFF"}
+
+ui:
+  title_font: "Cinzel"
+  serif_font: "EB Garamond"
+  sans_font: "Noto Sans"
+  malayalam_font: "Noto Sans Malayalam"
+  card_bg: "#1E1A14"         # title/date cards, 85% opacity
+  card_fg: "#F2EBDD"
+  accent: "#C9A227"          # rules, underlines
+  alt_tag: "#C9A227"         # "ALTERNATE HISTORY" tag
+  shadow: "#000000"

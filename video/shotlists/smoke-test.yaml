@@ -1,0 +1,25 @@
+# Shot list for the pipeline smoke test (video/scenes/smoke_test.py). Times in seconds.
+slug: smoke-test
+fps: 30
+resolution: [1920, 1080]
+length: 25
+narration: {block: 1, starts_at: 7.0}
+shots:
+  - id: 1-title
+    t: [0, 6.5]
+    kind: illustration
+    image: {model: sd15, seed: 1767, prompt_file: video/scenes/smoke_test.py}
+    camera: slow push-in 1.00 -> 1.08
+    overlay: [title_card "Travancore–Zamorin War / The Northern Expedition · 1757", alt_tag]
+  - id: 2-map
+    t: [6.0, 25]
+    kind: map
+    basemap: {centre: [76.25, 10.6], height_km: 600}
+    beats:
+      - "6.0-7.0 crossfade from the painting to the full Kerala map"
+      - "7.0-9.5 zoom to central Kerala (x2.4 about 76.30 E, 9.95 N); region labels; date card 'October 1757'"
+      - "8.5 units appear: Travancore drilled 4,000 + irregulars 19,000 near Alappuzha; Zamorin 11,900 at Thrissur"
+      - "9.5-15 arrow draws Alappuzha -> North Paravur -> Thrissur; Travancore block follows the head"
+      - "~14.5 Battle of Paravur marker"
+      - "narration word 'December' -> date card 'December 1757'; Zamorin block withdraws north and fades"
+      - "Relief of Thrissur marker; hold; fade to black 24-25"

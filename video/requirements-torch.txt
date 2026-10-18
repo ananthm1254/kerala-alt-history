@@ -1,0 +1,6 @@
+# Install first:  uv pip install --python <venv python> -r video/requirements-torch.txt
+# cu128 (CUDA 12.8) chosen so faster-whisper/CTranslate2 can reuse torch's cuBLAS 12 and cuDNN 9 DLLs.
+--index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+torchaudio

@@ -1,0 +1,114 @@
+# Video pipeline
+
+Kings-and-Generals-style videos about Independent Kerala: animated war maps, unit movements, charts, illustrated
+scenes, narration and subtitles, made end to end on this machine (Windows 11, RTX 3050 Ti Laptop 4 GB, i7-12700H,
+16 GB RAM).
+
+## Where things live
+| What | Where | In git? |
+|---|---|---|
+| Code, scripts, shot lists, style guide, docs | `video/` in this repo | yes |
+| Python 3.11 venv, ComfyUI + its venv, ffmpeg, uv, model weights, geodata, fonts, renders, final videos | `KV_HOME` = `C:\Users\anant\kerala-video` (override with the `KV_HOME` env var) | **no** |
+
+The repo is inside OneDrive, so the ~25 GB of heavy files stay outside it. Syncing them would be slow and lock venv
+files. `video/pipeline/env.py` holds all the paths.
+
+```
+KV_HOME/
+  .venv/              main env: Python 3.11.17, torch 2.11 cu128, manim, kokoro, faster-whisper, geopandas…
+  .venv-comfy/        ComfyUI's own env (keeps its pins away from the main env)
+  python/  uv-cache/  uv-managed CPython and package cache
+  tools/ffmpeg/       ffmpeg 8.1 GPL build with NVENC + libass
+  tools/uv/           uv
+  tools/ComfyUI/      ComfyUI (models/checkpoints/v1-5-pruned-emaonly.safetensors)
+  models/hf/          Hugging Face cache (Kokoro-82M, faster-whisper-medium)
+  assets/geodata/     Natural Earth 10m + Copernicus GLO-90 DEM   (see video/assets/SOURCES.md)
+  assets/fonts/       Cinzel, EB Garamond, Noto Sans, Noto Sans Malayalam (OFL)
+  assets/generated/   SD images (+ .json prompt sidecars), narration wavs
+  renders/<slug>/     basemaps, manim overlays, map tracks
+  output/<slug>/      final mp4, .srt/.ass, report.json, frames/
+```
+
+Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scenes/` (manim scenes), `video/scripts/`
+(narration scripts, `.md`), `video/shotlists/` (`.yaml`), `video/style/` (STYLE.md, palette.yaml, lexicon.yaml),
+`video/assets/SOURCES.md` (licences).
+
+## The pipeline
+1. **Script**: `video/scripts/<slug>.md`. Front matter lists the canon files and sim run ids it uses; the body has
+   one paragraph per narration block. Only approved canon may be narrated (STYLE.md, "Honesty and canon").
+2. **Shot list**: `video/shotlists/<slug>.yaml`. Shots with times, kind (map / illustration / chart / card), basemap
+   frame, beats, and which narration word triggers each beat.
+3. **Assets**:
+   - basemaps: `pipeline/basemap.py` renders physical terrain for any frame (6K PNG + MapFrame JSON, about 13 s).
+   - illustrations: `pipeline/imagegen.py` (ComfyUI API, SD 1.5 with hires fix, about 35 s an image).
+   - borders, charts: to be built (see "Next steps").
+4. **Voice**: `pipeline/tts.py` (Kokoro `bm_george`, with the pronunciation lexicon applied).
+5. **Subtitles + timing**: `pipeline/subtitles.py` (faster-whisper medium). Word times drive the animation beats, the
+   script's spelling replaces Whisper's, and it writes `.srt` (YouTube captions) and `.ass` (burn-in).
+6. **Render**: a manim scene (`video/scenes/<slug>.py`, a `kg.MapScene`) renders the **vector overlay** with
+   transparency and logs the **map track** (the map camera's position per frame). Then `pipeline/mapcam.py` draws
+   the terrain from the track. This split is 3–5× faster than letting manim resample a 6K bitmap every frame.
+7. **Final mix**: `pipeline/finalize.py` composites terrain + overlay, adds narration (and an optional music bed),
+   burns in subtitles, and encodes H.264 with NVENC at 1080p30.
+
+`pipeline/make_smoke_test.py` runs all of this for the test clip. Copy it as the build script for a real video.
+The building blocks are in `pipeline/kg.py`: `World` (zoom/pan by lon/lat), `unit_block`, `GrowingArrow`,
+`region_label`, `place`, `event_marker`, `date_card`, `title_card`, `alt_tag`.
+
+## How to run things (Git Bash; PowerShell works the same with `\` paths)
+```bash
+PY=/c/Users/anant/kerala-video/.venv/Scripts/python.exe
+$PY video/check_setup.py --deep                         # health check: PASS/FAIL for every tool and the GPU
+$PY video/pipeline/make_smoke_test.py                   # full smoke test (add --force to regenerate the image)
+$PY video/pipeline/make_smoke_test.py --skip-ai         # re-render picture only, reusing voice + subtitles
+$PY video/pipeline/basemap.py --lon 76.3 --lat 10 --height-km 250 --out /c/Users/anant/kerala-video/renders/x/central
+$PY video/pipeline/imagegen.py --prompt "..." --out /c/Users/anant/kerala-video/assets/generated/x.png --stop
+$PY video/pipeline/tts.py --text "..." --out n.wav
+$PY video/pipeline/subtitles.py --audio n.wav --script video/scripts/x.md --out subs --offset 7
+$PY video/pipeline/fetch_assets.py                      # (re)download geodata + fonts
+powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
+```
+Manim by hand: `KV_PARAMS=params.json KV_TRACK=track.json $PY -m manim render video/scenes/x.py X --transparent`.
+Rebuilding the whole setup on a new machine: `video/setup.sh` (no admin rights needed).
+
+## Measured on this machine (smoke test, 25 s at 1080p30, 2026-10-18)
+| Step | Time | Peak VRAM (whole GPU) |
+|---|---|---|
+| Basemap 5760×3240 (CPU) | 13 s | – |
+| SD 1.5 image 1368×768 with hires fix (incl. ComfyUI start 45–85 s) | 34–42 s an image | 3.0 GB |
+| Kokoro narration, 13.5 s of audio (incl. model load) | 16 s warm / 45 s first run | 1.2 GB |
+| Whisper medium, float16 (incl. model load) | 3–10 s | 2.4–3.0 GB |
+| Manim overlay (transparent) | 62–89 s | – (CPU) |
+| Terrain from track + composite + subs + NVENC | 23 s | 0.5 GB |
+| **Total, cold start, everything regenerated** | **about 4.5 minutes** | **3.1 GB peak** |
+
+Rough scaling: about 3.5 minutes of CPU rendering per minute of map animation, so a 15-minute video is about an hour
+of rendering, plus AI steps that are done once and cached.
+
+## VRAM limits (4 GB)
+- **One GPU model at a time.** The build scripts run steps in sequence and unload each model (`tts._pipe = None`,
+  `subtitles._model = None`, `imagegen.stop_server()` / `free()`). Don't run ComfyUI while Kokoro or Whisper is loaded.
+- SD 1.5 at 912×512 → 1368×768 (hires fix) peaks at about 3.0 GB in `--lowvram` mode. Larger base sizes, or batches
+  over 1, risk OOM.
+- **SDXL** (not downloaded) would run in `--lowvram` at about 1344×768 but slowly (expect 2–4 min an image, near the
+  4 GB ceiling). Use the `sdxl-vae-fp16-fix` VAE and tiled VAE decode (already in the workflow).
+- Whisper: `medium` float16 peaks around 3 GB. If something else holds VRAM, use `small` or `compute_type="int8_float16"`.
+- NVENC uses a separate engine and barely touches VRAM. It encodes H.264 and HEVC. It has **no AV1 encoder**
+  (Ampere), even though ffmpeg lists `av1_nvenc`.
+- CPU fallbacks: `finalize.py --cpu` (libx264), Whisper `device="cpu", compute_type="int8"`, Kokoro `device="cpu"`
+  (all slower but fine).
+
+## Tool choices
+- **manim + ffmpeg**, not Remotion: Remotion would add a Chromium/React render stack and its company-licence
+  terms, and gains little over manim for vector maps. Revisit only for web-style chart graphics.
+- **Blender**: not installed (user's choice). Possible later use: 3D terrain fly-overs.
+- **Kokoro** for voice: local, Apache-2.0, 82 M parameters, fast on 4 GB. A human or cloned narrator would be an upgrade.
+- **SD 1.5** for illustrations: small enough for 4 GB. SDXL is the obvious upgrade (licence already checked).
+
+## Next steps (not built yet)
+- Period border overlays (`video/assets/borders/<year>.geojson`) drawn from the wiki and sources, plus `kg.territory()`
+  for fills and animated border changes.
+- A river layer for Kerala (HydroRIVERS) and labels for the passes and forts the wars turn on.
+- A chart module (population, revenue, elections) styled from palette.yaml and fed from `sim/runs/`.
+- A generic `build.py <slug>` that reads the shot list, instead of a build script per video.
+- Background music (a licensed or CC0 library) and sound effects (marching, cannon).

@@ -1,0 +1,7 @@
+# Pronunciation lexicon for Kokoro narration (misaki IPA). Add a name only after checking how Kokoro says it
+# unaided (the Whisper round trip in subtitles.py flags mishearings). Keys are matched as whole words.
+# Spellings follow the wiki (canon/style-guide.md); subtitles always use the script's spelling.
+# Checked unaided with the Whisper round trip (2026-10-18, bm_george): Travancore, Zamorin, Cochin OK.
+pronounce:
+  Lannoy: "lænwˈɑː"        # Eustachius De Lannoy; French place-name Lannoy is [lanwa]
+  Thrissur: "tɹˈɪʃuːɹ"      # unaided Kokoro says θɹˈɪʃə ("Thrisha"); Malayalam starts with a dental t. Needs an ear check
