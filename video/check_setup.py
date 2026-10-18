@@ -158,7 +158,7 @@ def deep() -> None:
     with tempfile.TemporaryDirectory() as td:
         wav = Path(td) / "t.wav"
         with GpuMonitor("kokoro") as m:
-            d = tts.synth("The armies of Travancore marched north.", wav)
+            d = tts.synth("The armies of Travancore marched north.", wav, backend="kokoro")
         rec("PASS" if d > 1 else "FAIL", "Kokoro synth on GPU", f"{d:.1f}s audio in {m.seconds:.1f}s, peak {m.peak_mib:.0f} MiB")
         tts._pipe = None
         with GpuMonitor("whisper") as m:

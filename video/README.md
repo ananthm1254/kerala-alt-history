@@ -44,8 +44,8 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
      Gemini app in the built-in browser (thinking level High, about 60 s an image) and filed with
      `prompts.py --ingest`; offline fallback `pipeline/imagegen.py` (ComfyUI, SD 1.5 with hires fix, about 35 s).
    - borders, charts: to be built (see "Next steps").
-4. **Voice**: `pipeline/tts.py`: Kokoro `bm_george` (local, default) or `--backend gemini` (Gemini TTS via
-   `GEMINI_API_KEY`, read from the Windows user environment if the shell doesn't have it). See STYLE.md, "Voice".
+4. **Voice**: `pipeline/tts.py`: Gemini TTS, Charon (default, the channel voice) and a Kokoro `bm_george` take (`--backend kokoro`) for comparison; Gemini via
+   `GEMINI_API_KEY`, read from the Windows user environment if the shell doesn't have it. See STYLE.md, "Voice".
 5. **Subtitles + timing**: `pipeline/subtitles.py` (faster-whisper medium). Word times drive the animation beats, the
    script's spelling replaces Whisper's, and it writes `.srt` (YouTube captions) and `.ass` (burn-in).
 6. **Render**: a manim scene (`video/scenes/<slug>.py`, a `kg.MapScene`) renders the **vector overlay** with

@@ -1,7 +1,7 @@
-"""Narration: Kokoro-82M (local, GPU, Apache-2.0) or Gemini TTS (API, needs GEMINI_API_KEY).
+"""Narration: Gemini TTS (the channel voice; API, needs GEMINI_API_KEY) or Kokoro-82M (local, GPU, Apache-2.0).
 
-    python video/pipeline/tts.py --text "..." --out narration.wav [--voice bm_george] [--speed 1.0]
-    python video/pipeline/tts.py --backend gemini --voice Charon --text "..." --out narration.wav
+    python video/pipeline/tts.py --text "..." --out narration.wav                 # Gemini, Charon (default)
+    python video/pipeline/tts.py --backend kokoro --text "..." --out narration.wav [--voice bm_george] [--speed 1.0]
 
 Kokoro: names are respelled from video/style/lexicon.yaml (misaki syntax [Thrissur](/tɹˈɪʃuːɹ/)).
 Gemini: delivery is steered by a short "Say ...:" prefix (GEMINI_STYLE) and names are respelled in the spoken text
@@ -86,40 +86,108 @@ def gemini_key() -> str:
     return key
 
 
+def _respell_table() -> dict[str, dict]:
+    """lexicon `respell:` entries, as {name: {"say": str | None, "heard_ok": [lowercase words]}}."""
+    out = {}
+    for name, v in (_lex().get("respell") or {}).items():
+        v = v if isinstance(v, dict) else {"say": v}
+        out[name] = {"say": v.get("say"), "heard_ok": [w.lower() for w in v.get("heard_ok", [])]}
+    return out
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\w]", "", w.lower())
+
+
+def name_check(script: str, heard: str) -> list[str]:
+    """Names from the lexicon in `script` that Whisper did not hear acceptably in `heard`. A name passes if its last
+    word is heard exactly, as a listed heard_ok spelling, or as a close match (difflib ratio >= 0.85)."""
+    import difflib
+    words = [_norm(w) for w in heard.split()]
+    bad = []
+    for name, v in _respell_table().items():
+        if not re.search(rf"(?<!\w){re.escape(name)}(?!\w)", script):
+            continue
+        key = _norm(name.split()[-1])
+        ok = set(v["heard_ok"]) | {key}
+        if not any(w in ok or difflib.SequenceMatcher(None, w, key).ratio() >= 0.85 for w in words):
+            bad.append(name)
+    return bad
+
+
+def _gemini_call(para: str, voice: str, style: str, model: str) -> np.ndarray:
+    body = {"contents": [{"parts": [{"text": f"{style}: {para}" if style else para}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": gemini_key()})
+    for attempt in range(3):
+        try:
+            resp = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:  # free-tier rate limit: back off
+                time.sleep(30)
+                continue
+            raise RuntimeError(f"Gemini TTS HTTP {e.code}: {e.read()[:300]!r}") from None
+    inline = next(p["inlineData"] for p in resp["candidates"][0]["content"]["parts"] if "inlineData" in p)
+    return np.frombuffer(base64.b64decode(inline["data"]), dtype="<i2").astype(np.float32) / 32768
+
+
 def synth_gemini(text: str, out: Path, voice: str = GEMINI_VOICE, style: str = GEMINI_STYLE,
-                 model: str = GEMINI_MODEL, pause_s: float = 0.25) -> float:
-    """One API call per paragraph (keeps requests short); 24 kHz 16-bit PCM back, joined with pauses.
+                 model: str = GEMINI_MODEL, pause_s: float = 0.25, max_takes: int = 3) -> float:
+    """One API call per paragraph; 24 kHz 16-bit PCM back, joined with pauses.
+
     The TTS models take no system instruction, so delivery is a short "Say ...:" prefix (only 2.5 obeys it; 3.8 reads
-    it aloud), and names are respelled inside the spoken text from the lexicon's `respell:` table."""
+    it aloud), and names are respelled inside the spoken text from the lexicon's `respell:` table. Gemini varies a lot
+    between calls (the same text gave "Travancore" and "Travencourt"), so each paragraph is checked with Whisper and
+    retaken, up to max_takes, until every lexicon name in it is heard correctly; the take with the fewest misses wins.
+    A paragraph still failing is reported (printed, and in `<out>.names.json`) for a listen by ear.
+    """
+    import tempfile
+
+    import soundfile as sf
+    from pipeline import subtitles
     gap = np.zeros(int(pause_s * SR), dtype=np.float32)
-    parts = []
+    parts, report = [], []
+    table = _respell_table()
     for para in [p.strip() for p in text.split("\n") if p.strip()]:
-        for word, sp in sorted(_lex().get("respell", {}).items(), key=lambda kv: -len(kv[0])):
-            para = re.sub(rf"(?<!\w){re.escape(word)}(?!\w)", sp, para)
-        body = {"contents": [{"parts": [{"text": f"{style}: {para}" if style else para}]}],
-                "generationConfig": {"responseModalities": ["AUDIO"],
-                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-        req = urllib.request.Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": gemini_key()})
-        for attempt in range(3):
-            try:
-                resp = json.loads(urllib.request.urlopen(req, timeout=120).read())
+        spoken = para
+        for name, v in sorted(table.items(), key=lambda kv: -len(kv[0])):
+            if v["say"]:
+                spoken = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", v["say"], spoken)
+        needs_check = any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", para) for n in table)
+        best, take = None, 0
+        for take in range(1, max_takes + 1):
+            pcm = _gemini_call(spoken, voice, style, model)
+            if not needs_check:
+                best = (0, pcm, [], "")
                 break
-            except urllib.error.HTTPError as e:
-                if e.code == 429 and attempt < 2:  # free-tier rate limit: back off
-                    time.sleep(30)
-                    continue
-                raise RuntimeError(f"Gemini TTS HTTP {e.code}: {e.read()[:300]!r}") from None
-        inline = next(p["inlineData"] for p in resp["candidates"][0]["content"]["parts"] if "inlineData" in p)
-        pcm = np.frombuffer(base64.b64decode(inline["data"]), dtype="<i2").astype(np.float32) / 32768
-        parts += [pcm, gap]
+            with tempfile.TemporaryDirectory() as td:
+                f = Path(td) / "take.wav"
+                sf.write(f, pcm, SR)
+                heard = " ".join(w[2] for w in subtitles.transcribe(f))
+            bad = name_check(para, heard)
+            if best is None or len(bad) < best[0]:
+                best = (len(bad), pcm, bad, heard)
+            if not bad:
+                break
+        report.append({"paragraph": para[:80], "takes": take, "missed": best[2], "heard": best[3]})
+        if best[2]:
+            print(f"  [tts] still misheard after {take} takes: {best[2]} in {para[:60]!r}")
+        parts += [best[1], gap]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".names.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return _write(np.concatenate(parts[:-1]), out)
 
 
-def synth(text: str, out: Path, voice: str | None = None, speed: float = 1.0, backend: str = "kokoro") -> float:
+DEFAULT_BACKEND = "gemini"  # channel voice: Gemini 2.5 Flash TTS, Charon, narrator style (user's choice 2026-10-18)
+
+
+def synth(text: str, out: Path, voice: str | None = None, speed: float = 1.0, backend: str | None = None) -> float:
     """Write a 24 kHz mono wav; returns its duration in seconds."""
-    if backend == "gemini":
+    if (backend or DEFAULT_BACKEND) == "gemini":
         return synth_gemini(text, out, voice or GEMINI_VOICE)
     return synth_kokoro(text, out, voice or VOICE, speed)
 
@@ -128,7 +196,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--backend", default="kokoro", choices=["kokoro", "gemini"])
+    ap.add_argument("--backend", default=None, choices=["kokoro", "gemini"], help="default: gemini")
     ap.add_argument("--voice")
     ap.add_argument("--speed", type=float, default=1.0)
     a = ap.parse_args()

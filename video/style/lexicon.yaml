@@ -6,8 +6,12 @@ pronounce:
   Lannoy: "lænwˈɑː"        # Eustachius De Lannoy; French place-name Lannoy is [lanwa]
   Thrissur: "tɹˈɪʃuːɹ"      # unaided Kokoro says θɹˈɪʃə ("Thrisha"); Malayalam starts with a dental t. Needs an ear check
 
-# Plain-English respellings for Gemini TTS (it can't take IPA); substituted into the spoken text only
-# (subtitles keep the script's spelling).
+# Gemini TTS (the channel voice): plain-English respellings substituted into the spoken text only (subtitles keep
+# the script's spelling), and heard_ok = Whisper spellings of the name's last word that mean it was said right.
+# Every name listed here is checked after each take and retaken up to 3 times (tts.synth_gemini).
+# Tested 2026-10-18 with gemini-2.5-flash-preview-tts, Charon; results vary between calls.
 respell:
-  De Lannoy: "De Lanwah"
-  Thrissur: "Thrissoor"
+  De Lannoy: {say: "De Lan-wah", heard_ok: [lanois, lanwah, lanwa, lannoy, delanois, delanwah, delannoy]}
+  Travancore: {say: "Trav-uhn-kor", heard_ok: [travancore, travancores]}
+  Thrissur: {say: "Thriss-oor", heard_ok: [thrissur, thrisur, trissur]}
+  Zamorin: {say: null, heard_ok: [zamorin, zamarin]}   # respelling didn't help; Whisper writes "Zamarin" even when right

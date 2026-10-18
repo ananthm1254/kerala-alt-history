@@ -74,17 +74,20 @@ passed off as real history.
   are fine; no pine forests on the Kerala coast). No identifiable faces of real people, no unverifiable flags.
 
 ## Voice
-- Default: Kokoro `bm_george` (British male), speed 1.0, 0.25 s pause between paragraphs. One script paragraph is
-  one narration block. It is local and repeatable, and says Travancore and Zamorin correctly.
-- Option: Gemini TTS (`tts.py --backend gemini`, model `gemini-2.5-flash-preview-tts`, voice Charon, with a
-  "Say as a calm, measured British documentary narrator" direction). More natural delivery, but it misreads names
-  (Travancore as "Travencourt", Zamorin as "Zamarine" in the 2026-10-18 test) and varies between calls.
-  `gemini-3.8-flash-tts` reads any style direction aloud, so use it only without one. Which voice is the
-  channel's voice is the user's choice (A/B clips in `KV_HOME/assets/generated/smoke-test/tts_ab/`).
-- Every Malayalam or historical name gets checked: let Whisper transcribe the narration (`subtitles.py` prints
-  mismatches). Fix Kokoro with an IPA entry under `pronounce:` in `lexicon.yaml`, Gemini with a plain respelling
-  under `respell:`. Whisper's own prior can mask mispronunciations (it wrote "Thrissur" for "Thrisha"), so the
-  user's ear is the final check for new names.
+- **Channel voice (user's choice, 2026-10-18): Gemini TTS**, `gemini-2.5-flash-preview-tts`, voice Charon, with the
+  direction "Say as a calm, measured British documentary narrator, unhurried" (`tts.py` default). One script
+  paragraph is one API call; 0.25 s pause between paragraphs.
+- **Always make a Kokoro take as well** (`--backend kokoro`, `bm_george`) and let the user listen to both before the
+  picture is rendered: Gemini sounds more natural but misreads names unpredictably. In the 2026-10-18 smoke test it
+  said "Travencourt" and "de la Noire" in all three takes, while Kokoro said Travancore and De Lannoy correctly.
+  The picture's timing follows the chosen narration's word times, so render only after the choice.
+- Gemini names: `tts.synth_gemini` respells names from `lexicon.yaml → respell:` and checks every take with Whisper,
+  retaking a paragraph up to 3 times; misses are printed and saved in `<narration>.names.json`. Rewording a sentence
+  (e.g. "the army of Travancore" instead of "Travancore's army") sometimes helps where respelling doesn't.
+- Why not `gemini-3.8-flash-tts`? It reads any style direction aloud and rejects system instructions, so it can't be
+  steered into the documentary delivery; its plain delivery (clip C) was no better on names.
+- Kokoro names: IPA under `pronounce:` in `lexicon.yaml`. Whisper's own prior can mask mispronunciations (it wrote
+  "Thrissur" for Kokoro's "Thrisha"), so the user's ear is the final check for new names.
 
 ## Output
 - 1920×1080, 30 fps, H.264 NVENC (`-preset p6 -cq 19`, VBR 12 Mbit/s), AAC 192 kbit/s 48 kHz, `+faststart`.
