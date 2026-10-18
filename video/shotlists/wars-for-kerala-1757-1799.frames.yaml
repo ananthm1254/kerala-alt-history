@@ -1,0 +1,14 @@
+# Map frames (basemaps) for "The Wars for Kerala, 1757-1799". Rendered by pipeline/basemap.py into
+# KV_HOME/renders/wars-for-kerala-1757-1799/basemaps/<name>.png + .json. Centre lon/lat, height in km.
+# crs defaults to UTM 43N; the South India frame uses a Lambert conformal conic (STYLE.md, Projection).
+frames:
+  full:        {lon: 75.60, lat: 10.65, height_km: 640}   # whole coast, Kanyakumari to beyond the Mulki, the islands
+  south:       {lon: 77.05, lat: 8.55,  height_km: 190}   # Padmanabhapuram, Colachel, Thiruvananthapuram, Anjengo
+  central:     {lon: 76.30, lat: 10.10, height_km: 220}   # Alappuzha to Thrissur and Palakkad: 1757, 1762-64, 1776, 1795
+  lines:       {lon: 76.45, lat: 10.30, height_km: 80}    # the Lines close-up (1766, 1775, 1789-90), Thrissur to the Anamalai end
+  bharathapuzha: {lon: 76.15, lat: 10.65, height_km: 120} # 1763
+  north:       {lon: 75.85, lat: 11.45, height_km: 330}   # Malabar: Calicut, Tellicherry, Mahe, Cannanore, Wayanad, Palakkad
+  canara:      {lon: 75.20, lat: 12.75, height_km: 200}   # Kasaragod, Mangalore, the Mulki
+  islands:     {lon: 73.60, lat: 10.30, height_km: 470}   # Laccadives, Minicoy, Amindivi and the coast
+  southindia:  {lon: 77.60, lat: 11.10, height_km: 820,   # top stays below 15 N, the DEM edge
+                crs: "+proj=lcc +lat_0=11.5 +lon_0=77.5 +lat_1=9 +lat_2=14 +datum=WGS84 +units=m +no_defs"}

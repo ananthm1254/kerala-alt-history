@@ -44,18 +44,29 @@ def align(words, script: str):
     sw = script.split()
     a, b = [norm(w[2]) for w in words], [norm(x) for x in sw]
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
-    out = [list(w) for w in words]
+    out = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            for k in range(i2 - i1):
-                out[i1 + k][2] = sw[j1 + k]
-        elif tag == "replace" and (i2 - i1) == (j2 - j1):
-            for k in range(i2 - i1):
-                out[i1 + k][2] = sw[j1 + k]
+        if tag == "equal" or (tag == "replace" and (i2 - i1) == (j2 - j1)):
+            out += [(words[i1 + k][0], words[i1 + k][1], sw[j1 + k]) for k in range(i2 - i1)]
+        elif j2 > j1:
+            # every script word is kept: spread the unmatched script words over the span Whisper heard there
+            # (or a short slot at the boundary when Whisper heard nothing), weighted by length
+            if i2 > i1:
+                t0, t1 = words[i1][0], words[i2 - 1][1]
+            else:
+                t0 = out[-1][1] if out else (words[0][0] if words else 0.0)
+                t1 = words[i1][0] if i1 < len(words) else t0 + 0.3 * (j2 - j1)
+                t1 = max(t1, t0 + 0.05)
+            lens = [len(x) + 1 for x in sw[j1:j2]]
+            c = t0
+            for x, n in zip(sw[j1:j2], lens):
+                d = (t1 - t0) * n / sum(lens)
+                out.append((round(c, 3), round(c + d, 3), x))
+                c += d
         if tag != "equal":
             print(f"  whisper/script differ: {' '.join(w[2] for w in words[i1:i2])!r} vs {' '.join(sw[j1:j2])!r}")
     print(f"  match ratio {sm.ratio():.3f}")
-    return [tuple(w) for w in out]
+    return out
 
 
 def cues(words):

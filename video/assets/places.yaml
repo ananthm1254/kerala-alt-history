@@ -1,0 +1,89 @@
+# Map gazetteer for the videos: lon/lat of places, posts, islands and region-label anchors.
+# Sources: OSM Nominatim (o, with the OSM id when useful) and Wikipedia geosearch (w), queried 2026-10-18.
+# Names are spelled as the wiki spells them for the 18th century; `now` is the modern name searched.
+# Region labels (kind: region) are label anchors only, not boundaries.
+
+places:
+  Padmanabhapuram:   {lon: 77.3265, lat: 8.2523,  src: o, now: Padmanabhapuram}
+  Udayagiri:         {lon: 77.3382, lat: 8.2414,  src: "o way/551890529", now: Udayagiri Fort}
+  Colachel:          {lon: 77.2519, lat: 8.1753,  src: o}
+  Thiruvananthapuram: {lon: 76.9476, lat: 8.4882, src: o}
+  Anjengo:           {lon: 76.7634, lat: 8.6629,  src: o, now: Anchuthengu}
+  Tangasseri:        {lon: 76.5685, lat: 8.8817,  src: o, now: Thangassery fort}
+  Kayamkulam:        {lon: 76.5001, lat: 9.1724,  src: o}
+  Alappuzha:         {lon: 76.3300, lat: 9.4950,  src: "o relation/3743889, moved to the coast (town centre)"}
+  Thripunithura:     {lon: 76.3490, lat: 9.9440,  src: o, now: Thrippunithura}
+  Fort Cochin:       {lon: 76.2422, lat: 9.9676,  src: o, now: Fort Kochi}
+  Paravur:           {lon: 76.2249, lat: 10.1484, src: o, now: North Paravur}
+  Alangad:           {lon: 76.3000, lat: 10.1220, src: o}
+  Alwaye:            {lon: 76.3569, lat: 10.1078, src: o, now: Aluva}
+  Cranganore:        {lon: 76.2120, lat: 10.1970, src: "w Fortaleza da São Tomé (Kottappuram fort)", now: Kottappuram}
+  Ayacotta:          {lon: 76.1800, lat: 10.1700, src: "w Pallipuram Fort", now: Pallippuram}
+  Krishnankotta:     {lon: 76.2203, lat: 10.2101, src: o}
+  Kodungallur:       {lon: 76.1972, lat: 10.2277, src: o}
+  Paponetty:         {lon: 76.1672, lat: 10.2891, src: o, now: Pappinivattom}
+  Chettuva:          {lon: 76.0424, lat: 10.5252, src: o}
+  Thrissur:          {lon: 76.2145, lat: 10.5244, src: "o Vadakkunnathan Temple"}
+  Ponnani:           {lon: 75.9189, lat: 10.7801, src: o}
+  Tirurangadi:       {lon: 75.9279, lat: 11.0422, src: o}
+  Calicut:           {lon: 75.7697, lat: 11.2555, src: o, now: Kozhikode beach}
+  Mahé:              {lon: 75.5365, lat: 11.7022, src: o, now: Mahe}
+  Tellicherry:       {lon: 75.4866, lat: 11.7481, src: "o Tellicherry Fort", now: Thalassery}
+  Cannanore:         {lon: 75.3738, lat: 11.8764, src: o, now: Kannur}
+  Chirakkal:         {lon: 75.3533, lat: 11.9108, src: o}
+  Palakkad:          {lon: 76.4742, lat: 10.7874, src: o}
+  Kasaragod:         {lon: 75.0033, lat: 12.4699, src: "o Chandragiri fort, near Kasaragod"}
+  Mangalore:         {lon: 74.8430, lat: 12.8698, src: o, now: Mangaluru}
+  Mulki:             {lon: 74.8053, lat: 13.0690, src: o}
+  Bednore:           {lon: 75.0329, lat: 13.8237, src: o, now: Nagara}
+  Coimbatore:        {lon: 76.9628, lat: 11.0018, src: o}
+  Dindigul:          {lon: 77.8155, lat: 10.4257, src: o}
+  Seringapatam:      {lon: 76.6849, lat: 12.4226, src: o, now: Srirangapatna}
+  Bangalore:         {lon: 77.5901, lat: 12.9768, src: o, now: Bengaluru}
+  Madras:            {lon: 80.2808, lat: 13.0801, src: o, now: Chennai}
+  Chittoor:          {lon: 79.0973, lat: 13.2161, src: o}
+
+islands:
+  # Arakkal group (vassal of Travancore 1794) and Minicoy; Amindivi group (Tipu's from 1787, Kerala's 1799)
+  Agatti:   {lon: 72.1888, lat: 10.8476, group: arakkal, src: o}
+  Kavaratti: {lon: 72.6395, lat: 10.5672, group: arakkal, src: o}
+  Androth:  {lon: 73.6805, lat: 10.8132, group: arakkal, src: o}
+  Kalpeni:  {lon: 73.6436, lat: 10.0726, group: arakkal, src: o}
+  Minicoy:  {lon: 73.0648, lat: 8.2952,  group: arakkal, src: o}
+  Amini:    {lon: 72.7233, lat: 11.1239, group: amindivi, src: o}
+  Kadmat:   {lon: 72.7751, lat: 11.2193, group: amindivi, src: o}
+  Kiltan:   {lon: 73.0063, lat: 11.4827, group: amindivi, src: o}
+  Chetlat:  {lon: 72.7134, lat: 11.6938, group: amindivi, src: o}
+  Bitra:    {lon: 72.1837, lat: 11.5975, group: amindivi, src: o}
+
+rivers:
+  # A point on each river (OSM); the label is placed on the nearest HydroRIVERS reach.
+  Periyar:       {lon: 76.4200, lat: 10.1500, src: "on the HydroRIVERS main stem below Alwaye (o relation/11778217 is upstream)"}
+  Chalakudy:     {lon: 76.3347, lat: 10.2358, src: "o way/164803726"}
+  Bharathapuzha: {lon: 76.1282, lat: 10.8061, src: "o way/971276687"}
+  Chaliyar:      {lon: 76.1886, lat: 11.3225, src: "o relation/11322121"}
+  Pamba:         {lon: 76.8389, lat: 9.3816,  src: "o relation/15461371"}
+  Netravati:     {lon: 75.1607, lat: 12.8526, src: "o relation/3415326"}
+  Mulki:         {lon: 74.9068, lat: 13.1354, src: "o relation/6025543 (Shambhavi)"}
+  Kaveri:        {lon: 76.6849, lat: 12.4226, src: "at Srirangapatna (o)"}
+
+regions:
+  # label anchors only
+  Travancore:  {lon: 76.95, lat: 8.95}
+  Cochin:      {lon: 76.35, lat: 10.30}
+  Calicut:     {lon: 75.95, lat: 11.15}
+  Kolathiri:   {lon: 75.55, lat: 12.05}
+  Kottayam (Malabar): {lon: 75.80, lat: 11.85}
+  Kadathanad:  {lon: 75.70, lat: 11.62}
+  Valluvanad:  {lon: 76.25, lat: 10.95}
+  Palakkad:    {lon: 76.60, lat: 10.80}
+  Malabar:     {lon: 75.95, lat: 11.35}
+  Wayanad:     {lon: 76.13, lat: 11.70}
+  Canara:      {lon: 75.10, lat: 12.85}
+  Coorg:       {lon: 75.80, lat: 12.40}
+  Mysore:      {lon: 76.65, lat: 12.20}
+  Carnatic:    {lon: 79.10, lat: 11.70}
+  Madurai:     {lon: 77.90, lat: 9.70}
+  Laccadives:  {lon: 72.90, lat: 10.45}
+  Amindivi:    {lon: 72.80, lat: 11.45}
+  Anamalai hills: {lon: 76.85, lat: 10.38}

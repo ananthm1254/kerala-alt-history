@@ -1,0 +1,173 @@
+# Shot list for "The Wars for Kerala, 1757-1799" (video/scenes/wars_for_kerala.py; build: pipeline/make_wars_for_kerala.py).
+# Times come from the Kokoro narration (speed 0.93; narration_kokoro.json / .words.json), which starts 1.0 s into the
+# video. Beats are keyed to narration words ("@word ¶n"); the scene looks the times up, so re-voicing re-times the
+# picture. Basemaps: wars-for-kerala-1757-1799.frames.yaml. Images: wars-for-kerala-1757-1799.images.yaml (16:9 crops).
+# Borders: video/assets/borders/<year>.geojson (method and dashed edges: periods.yaml; approved at stop 1).
+# Numbers on unit blocks, loss labels and charts are the sim runs' values rounded to whole men (sources below).
+slug: wars-for-kerala-1757-1799
+fps: 30
+resolution: [1920, 1080]
+narration: {backend: kokoro, voice: bm_george, speed: 0.93, starts_at: 1.0}
+always: [ALTERNATE HISTORY tag top right, date card top left when a date is current, subtitles in the bottom 18%]
+transitions: each segment fades in from black and out to black (0.5 s); within a segment, cross-fades of 0.7-1.0 s
+
+segments:
+  - id: "0"
+    name: cold open and title
+    shots:
+      - {image: 15-night-assault, beats: ["push-in; date card December 1789"]}
+      - {at: "@For ¶1", image: 01-lines-dusk, beats: ["cross-fade 1.5 s; date card off"]}
+      - {at: title slot, beats: ["title card 'The Wars for Kerala / 1757 – 1799' over the painting darkened 35%"]}
+
+  - id: P
+    name: "Prologue: The Kingdom of Padmanabha"
+    card: {image: 02-colachel, text: "Prologue · The Kingdom of Padmanabha · to 1757"}
+    shots:
+      - {at: "¶2", map: full, view: [76.85, 9.15, 300km], borders: 1757,
+         beats: [date 1757, "TRAVANCORE label, Padmanabhapuram", "@Padmanabha: Thiruvananthapuram"]}
+      - {at: "@Colachel ¶3", image: 02-colachel, beats: [date 1741]}
+      - {at: "@drilled ¶3", image: 03-udayagiri-drill,
+         beats: ["@ten: date 1757; panel 'The army of Travancore, 1757: 50,000 men, 10,000 drilled regulars'
+                  (state/initial-1757.yaml, timeline/1757.md)"]}
+      - {at: "@1753 ¶3", map: full, borders: 1757,
+         beats: [date 1753, "Fort Cochin (Dutch)", "caption 'Peace with the Dutch at Mavelikkara, 1753 / neutrality, and pepper'"]}
+      - {at: "¶4", beats: ["zoom out to the coast (560 km), date 1757", "@Zamorin: ZAMORIN label",
+         "@overrun: COCHIN, 'occupied by the Zamorin'", "@Dutch: 1757 posts (Dutch, English, French) and labels",
+         "@Mysore: MYSORE; @Hyder: 'Hyder Ali'"]}
+
+  - id: "1"
+    name: The Northern Expedition
+    card: {image: 04-paravur, text: "Chapter 1 · The Northern Expedition · 1757 – 1764"}
+    shots:
+      - {at: "¶5", map: central, view: [76.33, 9.98, 175km], borders: 1757,
+         beats: ["COCHIN, TRAVANCORE, Thripunithura, Thrissur, Alappuzha", "@October: date; caption 'The Cochin–Travancore Alliance'",
+                 "@marched: De Lannoy 3,985 drilled + 18,999 irregulars at Alappuzha",
+                 "@Zamorin: the Zamorin 11,936 (irregular) at Thrissur"]}
+      - {at: "¶6", beats: ["arrow Alappuzha > Thripunithura > Paravur > Cranganore > Thrissur, units follow",
+         "Paravur marker", "@November: date; 'Cranganore stockade' marker", "@December: date; Zamorin withdraws; Thrissur marker",
+         "@cost: losses −2,055 (Travancore), −3,326 (Zamorin)"]}
+      - {at: "¶7", image: 05-thrissur-1757}
+      - {at: "@1758 ¶7", map: central, borders: 1757,
+         beats: ["captions: pledge of half Cochin's revenue (1758); Dharma Raja succeeds, July 1758; defence and foreign affairs (1759)",
+                 "@1762: borders 1757 > 1762 (Paravur, Alangad)", "@Dutch: Fort Cochin (Dutch) pulses"]}
+      - {at: "¶8", image: 06-bharathapuzha, beats: [date 1763]}
+      - {at: "@De ¶8", map: bharathapuzha,
+         beats: ["Zamorin 13,561 crosses from the north; De Lannoy 5,250 + 9,789 irregulars hold the river",
+                 "marker 'The Bharathapuzha' (on the river; canon names no crossing place)",
+                 "@Five: −5,070; @seven: −689", "@paid: caption 'Peace with the Zamorin / Rs 1.5 lakh, and his claim to Cochin given up'"]}
+      - {at: "¶9", image: 07-union-1764, beats: ["@1764: date; caption 'The Instrument of Union'"]}
+      - {at: "@Thripunithura ¶9", map: central, beats: ["borders 1762 > 1764", "@Malabar: MALABAR; the northern edge pulses"]}
+
+  - id: "2"
+    name: Hyder Ali and the Lines
+    card: {image: 08-calicut-1766, text: "Chapter 2 · Hyder Ali and the Lines · 1766 – 1777"}
+    shots:
+      - {at: "¶10", map: north, borders: 1764,
+         beats: [date 1761, "Hyder Ali block on the plateau", "@1766: arrow plateau > Chirakkal > Kottayam > Kadathanad > Calicut > Valluvanad
+                 (the order of conquest in timeline/1766.md)", "@spring: borders 1764 > 1766"]}
+      - {at: "@Zamorin ¶10", image: 08-calicut-1766}
+      - {at: "@Then ¶10", map: north, beats: ["caption 'Hyder demands tribute for Cochin'; @refused: 'Refused'"]}
+      - {at: "¶11", map: lines, borders: 1764,
+         beats: [date 1762, "@fortified: the Lines drawn 60% (unfinished)", "@April: Hyder 5,051 + 12,710; De Lannoy 5,722 + 16,824"]}
+      - {at: "@broke ¶11", image: 09-breach-1766}
+      - {at: "@beaten ¶11", map: lines, beats: ["Mysore arrow through the line, stopping north of the Periyar; both sides fall back",
+         "@Mysore: −1,331; @Cochin: −8,436"]}
+      - {at: "¶12", map: full, view: [76.45, 10.55, 200km], borders: 1766,
+         beats: ["date June 1766; Hyder withdraws to Coimbatore by Palakkad",
+                 "@paid: TRIBUTE CHART, @two: 1766 bar (Rs 2 lakh)", "@bought: map; the Lines pulse; 'Thrissur: an outpost beyond the Lines'",
+                 "@Madras: date 1769; chart: 1767-69 bars"]}
+      - {at: "¶13", map: southindia, beats: [date 1770, "Maratha arrow into Mysore", "@stopped: chart; @arrears: arrears 1770-73"]}
+      - {at: "¶14", map: north, borders: 1766,
+         beats: [date 1773, "Hyder into Malabar", "@fled: three refugee arrows south; 'about 19,000 refugees' (mig-1768-1777-s1774)"]}
+      - {at: "@refugees ¶14", image: 10-refugees}
+      - {at: "@Wayanad ¶14", map: north, beats: ["WAYANAD; 'Pazhassi Raja fights on'"]}
+      - {at: "@1775 ¶14", map: lines, beats: [date 1775, "Krishnankotta, Kodungallur, Chalakudy, Anamalai hills; the Lines drawn in full"]}
+      - {at: "¶15", chart: tribute, beats: [date 1776, "arrears 1774-76; note '1776: Hyder demands Rs 14 lakh'"]}
+      - {at: "@Dutch ¶15", map: central, view: [76.2, 10.42, 120km], borders: 1766,
+         beats: ["@Sardar: Sardar Khan 9,123 from the north through the Dutch country; Thrissur outpost 3,199", "marker 'Thrissur, 1776'"]}
+      - {at: "@threw ¶15", image: 11-thrissur-1776}
+      - {at: "@Sardar(2) ¶15", map: central, beats: ["losses −1,600 / −114", "@Chettuva: borders 1766 > 1776 (Chettuva, Cranganore lands)"]}
+      - {at: "¶16", image: 03-udayagiri-drill, beats: [date 1777, "caption 'Eustachius De Lannoy / dies at Udayagiri, 1777'",
+         "@Hyder: chart; @sixteen: 1777 arrears; note 'Rs 16 lakh still owing'"]}
+
+  - id: "3"
+    name: Choosing a Side
+    card: {image: 12-tellicherry, text: "Chapter 3 · Choosing a Side · 1778 – 1784"}
+    shots:
+      - {at: "¶17", map: north, borders: 1776,
+         beats: [date 1779, "@Mahé: borders 1776 > 1779 (Mahé to the Company)", "@siege: 'Siege of Tellicherry' + Mysore block"]}
+      - {at: "@1780 ¶17", map: southindia,
+         beats: ["MYSORE, CARNATIC, TRAVANCORE, Madras, Seringapatam", "Hyder: Seringapatam > Bangalore > into the Carnatic",
+                 "caption 'The Second Anglo-Mysore War, 1780–1784'"]}
+      - {at: "@rice ¶17", image: 12-tellicherry}
+      - {at: "¶18", map: north, borders: 1779,
+         beats: ["date January 1782; Tellicherry pulses", "@February: 'Calicut taken'", "@declared: caption 'Travancore declares for the Company'",
+                 "@armed: Malabar princes' arrows north", "@December: date; Tipu back up to the plateau"]}
+      - {at: "¶19", image: 13-fullarton, beats: [date 1783]}
+      - {at: "@Palakkad ¶19", map: southindia,
+         beats: ["Fullarton + Travancore 3,753 (mil-1778-1787-contingent-1783-s1783): Dindigul > Palakkad > Coimbatore
+                  (timeline/1783.md)", "date November 1783; Palakkad marker", "@halted: arrow completes; stop"]}
+      - {at: "@Canara ¶19", map: southindia, borders: 1779,
+         beats: ["@January: date; 'Mangalore surrenders'", "@deporting: arrow Mangalore > Seringapatam",
+                 "@escaped: sea arrow south; 'about 1,500 escape by sea' (mig-1778-1787-s1784)"]}
+      - {at: "¶20", map: full, borders: 1785,
+         beats: ["date March 1784; caption 'Treaty of Mangalore'", "@Mysore: MALABAR (green), Chettuva",
+                 "@named: caption 'The Raja of Travancore / a friend and ally of the Company'"]}
+
+  - id: "4"
+    name: Tipu and the Lines
+    card: {image: 14-cranganore-fort, text: "Chapter 4 · Tipu and the Lines · 1787 – 1792"}
+    shots:
+      - {at: "¶21", map: north, borders: 1785,
+         beats: [date 1788, "Tipu into Malabar", "@drove: refugee arrows; 'about 48,000 refugees' (mig-1788-1797-s1788)"]}
+      - {at: "@demanded ¶21", map: lines, borders: 1785,
+         beats: ["the Lines pulse; caption 'Tipu: pull down the Lines'", "@hired: two Company battalions on the line"]}
+      - {at: "¶22", image: 14-cranganore-fort, beats: ["date July 1789; caption 'Cranganore and Ayacotta bought from the Dutch / Rs 3 lakh'"]}
+      - {at: "@covered ¶22", map: lines, beats: ["borders 1785 > 1789 (the two forts crimson)", "@objected: caption"]}
+      - {at: "¶23", map: lines (darkened for night),
+         beats: ["date 28 December 1789; Tipu 12,461 > the ditch; defenders 14,734 (mil-1788-1797-tipu-nedumkotta-s1789)",
+                 "assault point mid-line, unnamed (canon gives no place)"]}
+      - {at: "@ambushed ¶23", image: 15-night-assault}
+      - {at: "@Mysore ¶23", map: lines, beats: ["marker; −2,609 / −249", "@Cornwallis: caption 'a breach of the treaty / the Third Anglo-Mysore War'"]}
+      - {at: "@April ¶24", image: 16-siege-guns-1790, beats: [date April 1790]}
+      - {at: "@Company(2) ¶24", map: lines, borders: 1789,
+         beats: ["Tipu 30,714 + siege train; defenders; Company battalions fade (stood aside)", "@held: assault arrow stops at the line; the line pulses",
+                 "FORCES AND LOSSES CHART, rows 1757-Dec 1789; @lost: Apr 1790 row (defenders' strength not recorded)"]}
+      - {at: "@Medows ¶24", map: full, view: [76.9, 10.75, 280km], beats: ["Medows from the east to Coimbatore; Tipu withdraws"]}
+      - {at: "@Behind ¶24", map: lines, beats: ["Cranganore, Alwaye, Paravur pulse"]}
+      - {at: "¶25", map: southindia,
+         beats: ["date 1790; Travancore 7,778 (mil-1788-1797-third-mysore-war-s1790) with the Company",
+                 "markers Coimbatore, Cannanore, Bangalore (date 1791)"]}
+      - {at: "@March ¶25", image: 17-seringapatam, beats: ["date March 1792; caption 'Treaty of Seringapatam'"]}
+      - {at: "@Cornwallis ¶25", map: north, beats: ["@Malabar: borders 1789 > 1792; MALABAR crimson; Tellicherry", "@Wayanad: WAYANAD (green)"]}
+
+  - id: "5"
+    name: The Coast Made Whole
+    card: {image: 18-laccadives, text: "Chapter 5 · The Coast Made Whole · 1792 – 1799"}
+    shots:
+      - {at: "¶26", map: north, borders: 1793, beats: ["rajas' countries labelled; caption 'Malabar's rajas restored'", "@Pazhassi: label"]}
+      - {at: "@1794 ¶26", map: islands, borders: 1793, beats: ["Cannanore (Arakkal), LACCADIVES, AMINDIVI (green), Minicoy", "@islands: borders 1793 > 1794"]}
+      - {at: "@1795 ¶26", image: 19-fort-cochin-1795}
+      - {at: "@Fort ¶26", map: central, beats: ["borders 1794 > 1795: Fort Cochin (British)", "@November: caption 'Treaty with Jonathan Duncan'; Company force"]}
+      - {at: "¶27", image: 07-union-1764, beats: ["date February 1798; caption 'Dharma Raja dies / after forty years on the throne'"]}
+      - {at: "@May ¶27", image: 17-seringapatam, beats: ["date May 1799; @seven: Travancore 7,057 (mil-1798-1807-fourth-mysore-war-s1799)"]}
+      - {at: "@Canara ¶27", map: canara, beats: ["borders 1795 > 1799: Canara to the Mulki crimson"]}
+      - {at: "@Amindivi ¶27", map: islands, borders: 1799, beats: ["AMINDIVI crimson", "@captives: caption"]}
+
+  - id: E
+    name: Epilogue
+    card: {image: 20-mulki, text: "Epilogue · From Cochin to the Mulki · 1757 – 1799"}
+    shots:
+      - {at: "¶28", map: full, borders: 1757,
+         beats: ["@1799: borders 1757 > 1799", "@beaten / @lost / @held: markers Paravur 1757, Nedumkotta 1766, the Lines 1789–90",
+                 "@price: Company force"]}
+      - {at: "@How ¶28", image: 07-union-1764, beats: ["card 'Companion film · Building the Kingdom · 1757 – 1799'",
+         "last 3 s: 'An alternate history: the description lists which events are real, altered and invented'"]}
+
+sources:
+  forces: {1757: mil-1757-northern-expedition-A-s1757, 1763: mil-1758-1767-bharathapuzha-1763-s1763,
+           1766: mil-1758-1767-hyder-thrissur-1766-s1766, 1776: mil-1768-1777-sardar-khan-1776-s1776,
+           1783: mil-1778-1787-contingent-1783-s1783, 1789-90: mil-1788-1797-tipu-nedumkotta-s1789,
+           1790-92: mil-1788-1797-third-mysore-war-s1790, 1799: mil-1798-1807-fourth-mysore-war-s1799}
+  tribute: [econ-1758-1767-s1758, econ-1768-1777-refuse-s1768]
+  refugees: [mig-1768-1777-s1774, mig-1778-1787-s1784, mig-1788-1797-s1788]

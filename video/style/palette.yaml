@@ -9,7 +9,7 @@ map:
   sea_deep: "#86A3B1"
   shelf_blur_km: 12        # softening of the 200 m / 1000 m depth steps
   river: "#7FA0B0"
-  river_px: 2.0            # at 1080p
+  river_px: 2.4            # at 1080p, for the largest rivers (HydroRIVERS width scales with drained area)
   coast: "#5A5040"
   coast_px: 2.2
   grain: 0.012             # paper-grain noise amplitude

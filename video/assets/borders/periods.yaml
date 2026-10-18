@@ -1,0 +1,106 @@
+# Period borders for the videos, built by video/pipeline/borders.py into <year>.geojson.
+#
+# Method (approved 2026-10-18, video plan "wars-for-kerala-1757-1799.plan.md" §3): pre-1956 units are merged from
+# modern taluks (geoBoundaries gbOpen IND ADM3, ODbL 1.0) whose pre-1956 owner is documented. Edges that follow a
+# pre-1956 state or district line are solid; edges resting on a modern proxy or an unsourced extent are dashed;
+# "none" leaves an edge undrawn (where one power holds both sides, or nothing supports a line).
+# Coasts are never drawn here (the basemap has them).
+
+units:
+  # Travancore state as of c. 1900, split where its 18th-century extent is uncertain
+  trav_core:   {Thiruvananthapuram: "*", Kollam: "*", Pathanamthitta: "*", Alappuzha: "*", Kottayam: "*",
+                Kanniyakumari: "*", Tenkasi: [Shenkottai], Idukki: [Thodupuzha],
+                Ernakulam: [Kunnathunad, Muvattupuzha, Kothamangalam]}
+  trav_high:   {Idukki: [Devikulam, Udumbanchola, Peerumade, Idukki]}         # the High Range
+  paravur:     {Ernakulam: [Paravur]}                                          # ceded 1762
+  alangad:     {Ernakulam: [Aluva]}                                            # ceded 1762 (Aluva taluk as proxy)
+  cochin:      {Ernakulam: [Kochi, Kanayannur],
+                Thrissur: [Thrissur, Talappilly, Mukundapuram, Chalakkudy, Kunnamkulam]}
+  cranganore:  {Thrissur: [Kodungallur]}                                       # proxy for the Cranganore Raja's lands
+  chittur:     {Palakkad: [Chittur]}                                           # Cochin exclave later; 18th-c. status unchecked
+  malabar:     {Kannur: "*", Kozhikode: "*", Malappuram: "*", Thrissur: [Chavakkad],
+                Palakkad: [Palakkad, Alathur, Mannarkad, Ottappalam, Pattambi]}
+  wayanad:     {Wayanad: "*", The Nilgiris: [Gudalur, Panthalur]}             # modern Wayanad + South-East Wynad
+  mahe:        {Mahe: "*"}
+  canara:      {Kasaragod: "*", Dakshina Kannada: "*"}                       # South Canara from Kasaragod to the Mulki
+  # every other taluk in the box is "outside"
+
+# Edge style for a pair of units (or a unit and "outside") when drawn. Pairs not listed: solid if the two sides
+# have different owners and at least one side is drawn; never drawn if both sides have the same owner.
+default_dashed:
+  - [trav_high, outside]          # the High Range's hold is uncertain throughout
+  - [trav_high, chittur]
+  - [trav_high, cochin]
+  - [chittur, cochin]
+  - [chittur, malabar]
+  - [chittur, outside]
+  - [cranganore, cochin]          # the Raja's lands: extent unknown
+  - [cranganore, paravur]
+  - [cranganore, malabar]
+  - [wayanad, malabar]            # Tipu's Wayanad, 1792
+  - [wayanad, outside]
+  - [canara, outside]             # inland Canara edge; the Mulki stretch is set solid in code (near the river)
+  - [paravur, cochin]
+  - [alangad, cochin]
+  - [trav_core, cochin]           # before 1762/1764 this is the uncertain pre-1762 line
+  - [trav_core, paravur]
+  - [trav_core, alangad]
+fade:                             # edges never drawn: the owner's realm runs on beyond the map's subject
+  - {owner: mysore, other: outside}
+
+years:
+  1757:
+    owners: {trav_core: travancore, trav_high: travancore}
+    posts: {Fort Cochin: dutch, Cranganore: dutch, Ayacotta: dutch, Chettuva: dutch, Anjengo: eic, Tangasseri: eic,
+            Calicut: eic, Tellicherry: eic, Mahé: french}
+    islands: {arakkal: neutral, amindivi: neutral}
+  1762:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore}
+    inherit_posts: 1757
+  1764:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore}
+    inherit_posts: 1757
+    solid: [[trav_core, cochin]]  # now internal; not drawn (same owner)
+  1766:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore, malabar: mysore, wayanad: mysore, canara: mysore}
+    posts: {Fort Cochin: dutch, Cranganore: dutch, Ayacotta: dutch, Chettuva: dutch, Anjengo: eic, Tangasseri: eic,
+            Tellicherry: eic, Mahé: french}
+    islands: {arakkal: neutral, amindivi: neutral}
+  1776:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: mysore, malabar: mysore, wayanad: mysore, canara: mysore}
+    posts: {Fort Cochin: dutch, Cranganore: dutch, Ayacotta: dutch, Chettuva: mysore, Paponetty: mysore,
+            Anjengo: eic, Tangasseri: eic, Tellicherry: eic, Mahé: french}
+    islands: {arakkal: neutral, amindivi: neutral}
+  1779:
+    inherit: 1776
+    posts_set: {Mahé: eic}
+  1785:
+    inherit: 1776
+    posts_set: {Mahé: french}
+    islands: {arakkal: neutral, amindivi: mysore}     # Amindivi Tipu's from 1787; shown from the 1788 frames
+  1789:
+    inherit: 1785
+    posts_set: {Cranganore: travancore, Ayacotta: travancore}
+  1792:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, canara: mysore}
+    posts: {Fort Cochin: dutch, Cranganore: travancore, Ayacotta: travancore, Chettuva: travancore,
+            Paponetty: travancore, Anjengo: eic, Tangasseri: eic, Tellicherry: travancore, Mahé: french}
+    islands: {arakkal: neutral, amindivi: mysore}
+  1793:
+    inherit: 1792
+    posts_set: {Mahé: eic}
+  1794:
+    inherit: 1793
+    islands: {arakkal: travancore, amindivi: mysore}
+  1795:
+    inherit: 1794
+    posts_set: {Fort Cochin: eic}
+  1799:
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, canara: travancore}
+    inherit_posts: 1795
+    islands: {arakkal: travancore, amindivi: travancore}

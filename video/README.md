@@ -43,8 +43,13 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
    - illustrations: prompts from `pipeline/prompts.py` (house styles in `style/image_prompts.yaml`), generated in the
      Gemini app in the built-in browser (thinking level High, about 60 s an image) and filed with
      `prompts.py --ingest`; offline fallback `pipeline/imagegen.py` (ComfyUI, SD 1.5 with hires fix, about 35 s).
-   - borders, charts: to be built (see "Next steps").
-4. **Voice**: `pipeline/tts.py`: Gemini TTS, Charon (default, the channel voice) and a Kokoro `bm_george` take (`--backend kokoro`) for comparison; Gemini via
+   - borders: `pipeline/borders.py` builds `assets/borders/<year>.geojson` from modern taluks (geoBoundaries) merged
+     into pre-1956 units, with the year's owners, posts and islands from `assets/borders/periods.yaml`; uncertain
+     edges dashed. Rivers come from HydroRIVERS (in `basemap.py`). Place coordinates: `assets/places.yaml`.
+   - charts: `pipeline/charts.py` (manim, house palette, run ids in the corner).
+4. **Voice**: `pipeline/narrate.py <slug> --backend kokoro|gemini` voices a script paragraph by paragraph (cached by
+   text hash), leaves gaps for the title and chapter cards, and with `--words` writes Whisper word times in the
+   script's spelling (they drive the beats and the subtitles). Underneath, `pipeline/tts.py`: Gemini TTS, Charon (default, the channel voice) and a Kokoro `bm_george` take (`--backend kokoro`) for comparison; Gemini via
    `GEMINI_API_KEY`, read from the Windows user environment if the shell doesn't have it. See STYLE.md, "Voice".
 5. **Subtitles + timing**: `pipeline/subtitles.py` (faster-whisper medium). Word times drive the animation beats, the
    script's spelling replaces Whisper's, and it writes `.srt` (YouTube captions) and `.ass` (burn-in).
@@ -54,9 +59,18 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
 7. **Final mix**: `pipeline/finalize.py` composites terrain + overlay, adds narration (and an optional music bed),
    burns in subtitles, and encodes H.264 with NVENC at 1080p30.
 
-`pipeline/make_smoke_test.py` runs all of this for the test clip. Copy it as the build script for a real video.
-The building blocks are in `pipeline/kg.py`: `World` (zoom/pan by lon/lat), `unit_block`, `GrowingArrow`,
-`region_label`, `place`, `event_marker`, `date_card`, `title_card`, `alt_tag`.
+`pipeline/make_smoke_test.py` runs all of this for the test clip. A real video's build script (first:
+`pipeline/make_wars_for_kerala.py`) renders **one manim scene per chapter**, three at a time, each with its own map
+track; paintings are layers in the track too (`kg.Still`, drawn by mapcam with a slow push-in), so
+`--reterrain` swaps placeholders for real paintings without re-rendering the animation. The segments are joined
+without re-encoding; the narration is laid under them; the .srt is written and a burned-in review copy made.
+`pipeline/thumbnail.py` makes the 1280×720 thumbnail.
+The building blocks are in `pipeline/kg.py`: `World` (zoom/pan by lon/lat, `view(lon, lat, km)`), `Still`
+(painting layer), `pin` (labels and units that keep their screen size while the map zooms), `follow` (borders and
+lines that zoom with the map), `borders(world, year)`, `lines_nedumkotta`, `unit_block`, `GrowingArrow`,
+`region_label`, `place`, `event_marker`, `caption`, `loss_label`, `date_card`, `title_card`, `chapter_card`,
+`alt_tag`. Gotcha: animating a part of a group (Create, Indicate, GrowFromEdge) adds that part to the scene on its own,
+so fading the group leaves it behind; the scenes fade every on-screen part (`Seg._outs`, `drop_chart`).
 
 ## How to run things (Git Bash; PowerShell works the same with `\` paths)
 ```bash
@@ -71,6 +85,11 @@ $PY video/pipeline/tts.py --backend gemini --voice Charon --text "..." --out n.w
 $PY video/pipeline/prompts.py --style period_oil --subject "Subject: ..."   # image prompt to paste into Gemini
 $PY video/pipeline/subtitles.py --audio n.wav --script video/scripts/x.md --out subs --offset 7
 $PY video/pipeline/fetch_assets.py                      # (re)download geodata + fonts
+$PY video/pipeline/borders.py                           # period borders + the Lines (+ previews in KV_HOME/renders)
+$PY video/pipeline/narrate.py wars-for-kerala-1757-1799 --backend kokoro   # then --words, and --check for names
+$PY video/pipeline/make_wars_for_kerala.py --preview    # 960x540 15 fps; then without --preview; --segs 2,4 to redo
+$PY video/pipeline/make_wars_for_kerala.py --reterrain  # after new paintings: terrain/paintings only, no manim
+$PY video/pipeline/thumbnail.py --image <png> --title "The Wars for|Kerala" --years "1757–1799" --out thumb.jpg
 powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
 ```
 Manim by hand: `KV_PARAMS=params.json KV_TRACK=track.json $PY -m manim render video/scenes/x.py X --transparent`.
@@ -89,6 +108,17 @@ Rebuilding the whole setup on a new machine: `video/setup.sh` (no admin rights n
 
 Rough scaling: about 3.5 minutes of CPU rendering per minute of map animation, so a 15-minute video is about an hour
 of rendering, plus AI steps that are done once and cached.
+
+## Measured: The Wars for Kerala, 1757–1799 (12:15.6 at 1080p30, 2026-10-18)
+| Step | Time | Peak VRAM (whole GPU) |
+|---|---|---|
+| Kokoro narration, 28 paragraphs, 12.1 min of audio (speed 0.93) | 31 s | – (not monitored) |
+| Whisper word times, 28 paragraphs | not timed | – (not monitored) |
+| Basemaps, 9 frames (once) | 12–43 s each | – |
+| 8 chapter scenes, manim + terrain + NVENC, 3 at a time | 8.2 min | 0.8 GB |
+| Paintings/terrain only (`--reterrain`, sequential) | 11.4 min | 0.35 GB |
+| Assemble: join, narration, .srt, burned-in copy | 1.9 min | 0.35 GB |
+Simplifying the borders to half a screen pixel at each view (`kg.borders`) cut manim time by about half.
 
 ## VRAM limits (4 GB)
 - **One GPU model at a time.** The build scripts run steps in sequence and unload each model (`tts._pipe = None`,
@@ -113,9 +143,8 @@ of rendering, plus AI steps that are done once and cached.
   SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
 ## Next steps (not built yet)
-- Period border overlays (`video/assets/borders/<year>.geojson`) drawn from the wiki and sources, plus `kg.territory()`
-  for fills and animated border changes.
-- A river layer for Kerala (HydroRIVERS) and labels for the passes and forts the wars turn on.
-- A chart module (population, revenue, elections) styled from palette.yaml and fed from `sim/runs/`.
-- A generic `build.py <slug>` that reads the shot list, instead of a build script per video.
+- Border years beyond 1799 (`periods.yaml`), and more chart types (population, revenue, elections) in `charts.py`.
+- A generic `build.py <slug>` that reads the shot list, instead of a build script per video. The scene code is
+  still per video (`scenes/wars_for_kerala.py`), with shared helpers in its `Seg` class that belong in `kg`.
+- Music bed (finalize.py supports one; none chosen yet).
 - Background music (a licensed or CC0 library) and sound effects (marching, cannon).

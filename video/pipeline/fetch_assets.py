@@ -26,12 +26,19 @@ NATURAL_EARTH = [
     ("cultural", "ne_10m_admin_1_states_provinces"),
     ("cultural", "ne_10m_populated_places"),
 ]
-# Copernicus GLO-90 DEM, 1x1 degree COG tiles (AWS open data). Box: 7-15 N, 73-80 E
+# Copernicus GLO-90 DEM, 1x1 degree COG tiles (AWS open data). Box: 7-15 N, 73-81 E
 # (Kerala, Canara to beyond the Mulki, the Nilgiris, Coorg, western Tamil Nadu, Sri Lanka's north tip).
 COP90 = ("https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM/"
          "Copernicus_DSM_COG_30_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM.tif")
 DEM_LATS = range(7, 15)
-DEM_LONS = range(73, 80)
+DEM_LONS = range(73, 81)  # to 81 E so a South India frame reaches Madras
+# HydroRIVERS v1.0, Asia (HydroSHEDS; free incl. commercial use, cite Lehner & Grill 2013). Clipped on download to
+# RIVER_BOX into rivers_kerala.gpkg, which is what the maps read.
+HYDRORIVERS = "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip"
+RIVER_BOX = (73.0, 7.5, 80.5, 15.5)  # lon/lat: Kerala, Canara, Mysore to Seringapatam/Bangalore, the Carnatic edge
+# geoBoundaries gbOpen India ADM2 (districts) and ADM3 (sub-districts/taluks), ODbL 1.0. Clipped to TALUK_BOX.
+GB = "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/IND/{l}/geoBoundaries-IND-{l}.geojson"
+TALUK_BOX = (74.0, 7.9, 78.5, 13.5)
 # Fonts (SIL Open Font License), from the google/fonts repository.
 GF = "https://github.com/google/fonts/raw/main/ofl/{d}/{f}"
 FONTS = [
@@ -80,6 +87,30 @@ def main() -> None:
             if get(url, dem_dir / Path(url).name):
                 n += 1
     print("DEM tiles:", n)
+
+    import geopandas as gpd
+    from shapely.geometry import box
+
+    hy = env.GEODATA / "hydrorivers"
+    hy.mkdir(parents=True, exist_ok=True)
+    clip = hy / "rivers_kerala.gpkg"
+    if not clip.exists():
+        z = hy / "HydroRIVERS_v10_as_shp.zip"
+        get(HYDRORIVERS, z)
+        shp = f"zip://{z.as_posix()}!HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp"
+        gpd.read_file(shp, bbox=RIVER_BOX).to_file(clip, driver="GPKG")
+    print("HydroRIVERS ok")
+
+    gb = env.GEODATA / "geoboundaries"
+    gb.mkdir(parents=True, exist_ok=True)
+    for level in ("ADM2", "ADM3"):
+        out = gb / f"IND_{level}_south.gpkg"
+        if not out.exists():
+            raw = gb / f"geoBoundaries-IND-{level}.geojson"
+            get(GB.format(l=level), raw)
+            g = gpd.read_file(raw)
+            g[g.intersects(box(*TALUK_BOX))].to_file(out, driver="GPKG")
+        print("geoBoundaries", level, "ok")
 
     fonts = env.KV_HOME / "assets" / "fonts"
     fonts.mkdir(parents=True, exist_ok=True)

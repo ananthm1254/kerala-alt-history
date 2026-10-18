@@ -10,9 +10,12 @@ Record every new asset here before it appears in a published video.
 | Natural Earth 10m: coastline, land, ocean, rivers + lake centrelines, lakes, bathymetry 200 m and 1000 m, admin 0/1, populated places (v5.x) | https://www.naturalearthdata.com (downloaded from naciscdn.org, 2026-10-18) | Public domain | Free; credit "Made with Natural Earth" in the description is customary but not required |
 | Copernicus DEM GLO-90 (2021 release), 41 1°×1° tiles for 7–15 N, 73–80 E | AWS open data `copernicus-dem-90m` (https://registry.opendata.aws/copernicus-dem/) | Free for the general public under the Copernicus DEM licence (see the readme at https://copernicus-dem-30m.s3.amazonaws.com/readme.html) | Credit needed. The commonly used line is "Contains modified Copernicus DEM data © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA". **Not yet checked word for word against the licence PDF: check it before the first upload.** |
 
-Known gaps: Natural Earth 10m has **no Kerala rivers** (Periyar, Bharathapuzha, Pamba). Candidate: HydroRIVERS
-(HydroSHEDS v1, free incl. commercial use with attribution; check the licence when adding). Historical borders are not
-in any dataset: they need to be drawn per period (see STYLE.md, "Borders").
+| HydroRIVERS v1.0 (HydroSHEDS), clipped to 73–80.5 E, 7.5–15.5 N → `hydrorivers/rivers_kerala.gpkg` | https://www.hydrosheds.org/products/hydrorivers (2026-10-18) | Free for non-commercial and commercial use, with attribution (HydroSHEDS licence) | Credit: "Lehner, B., Grill G. (2013): Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. Hydrological Processes, 27(15): 2171–2186. Data at www.hydrosheds.org". Rivers on every basemap, and the trace of the Nedumkotta along the Chalakudy |
+| geoBoundaries gbOpen India ADM2 and ADM3 (districts, taluks), clipped to 74–78.5 E, 7.9–13.5 N → `geoboundaries/IND_ADM{2,3}_south.gpkg` | https://www.geoboundaries.org (gbOpen, 2026-10-18) | ODbL 1.0 (attribution, share-alike for the derived database) | Credit: "Boundaries derived from geoBoundaries (Runfola et al. 2020), ODbL". Pre-1956 units are merged from these taluks (`pipeline/borders.py`); the derived GeoJSON in `video/assets/borders/` is shared under ODbL with the same credit |
+| Place coordinates (`video/assets/places.yaml`) | OpenStreetMap via Nominatim; Wikipedia geosearch | OSM: ODbL ("© OpenStreetMap contributors"); Wikipedia coordinates: facts, CC BY-SA text not reused | Dots and labels |
+
+Historical borders are not in any dataset: they are built per period from documented taluk ownership
+(`video/assets/borders/periods.yaml`, method approved 2026-10-18), with uncertain edges dashed.
 
 ## Fonts (`KV_HOME/assets/fonts/`)
 All from the google/fonts repository, SIL Open Font License 1.1 (free for commercial video, embedding allowed):
@@ -30,7 +33,7 @@ Cinzel (variable), EB Garamond + Italic (variable), Noto Sans (variable), Noto S
 ## Online services
 | Service | Use | Terms |
 |---|---|---|
-| Gemini app (gemini.google.com), user's Google account | Illustrations (Flash, thinking High) | Consumer Gemini terms. **Commercial use and cropping the visible watermark not yet checked.** Images also carry an invisible SynthID mark |
+| Gemini app (gemini.google.com), user's Google account | Illustrations (Flash, thinking High) | Checked 2026-10-18 (findings reported to the user, decision on cropping is theirs): Google claims no ownership of generated content; the generative-AI use policy forbids passing AI content off as human-made to deceive; neither page addresses visible watermarks or monetised use; the "turn off visible watermark" setting is absent on this account (India's IT Rules, Feb 2026, require labelling of synthetic content). Plan: label the paintings as AI-generated on screen and in the description and use YouTube's altered/synthetic-content disclosure. Images also carry an invisible SynthID mark |
 | Gemini API, `gemini-2.5-flash-preview-tts` / `gemini-3.8-flash-tts` (user's free-tier key in `GEMINI_API_KEY`) | Optional narration | Gemini API terms; on the free tier, prompts and outputs may be used by Google to improve its products |
 
 ## Tools

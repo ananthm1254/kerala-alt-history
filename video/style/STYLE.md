@@ -21,10 +21,13 @@ passed off as real history.
   brown line at 1080p. No modern borders, roads or cities on the basemap.
 - **Projection:** UTM 43N (EPSG:32643) for Kerala and its neighbours. For maps reaching beyond India use an
   equal-area or Lambert projection centred on the area, never Web Mercator.
-- **Borders:** period polities are drawn as overlays from `video/assets/borders/<year>.geojson` (to be built). Fill
+- **Borders:** period polities are drawn as overlays from `video/assets/borders/<year>.geojson` (built by
+  `pipeline/borders.py` from modern taluks whose pre-1956 owner is documented; method in `periods.yaml`). Fill
   at 35% of the faction colour, edge 2 px at 80%. Where a border is uncertain, use a dashed edge. **Never invent a
   border line to look precise**: if the wiki or sources don't support it, show a region label only (as in the smoke test).
-- **Labels:** polities in spaced Cinzel capitals (30–36 px) with a parchment halo. Places are a dot plus EB Garamond
+- **Labels:** polities in spaced Cinzel capitals (30–36 px) with a parchment halo (round joins: mitred halos spike on
+  V and A). On a filled territory the name is in dark ink, not the faction colour; elsewhere the faction colour is
+  darkened 30% for contrast (`kg.ink`). A battle marker replaces the place label it would print over. Places are a dot plus EB Garamond
   22 px with the label 0.2 units from the dot, leaving room for an event ring. Seas use EB Garamond italic, spaced,
   in sea-blue. Spell names as in the wiki at the date shown (Calicut vs Kozhikode: use the name the wiki uses for that year).
 - **Safe areas:** nothing important in the bottom 18% (subtitles) or under the date card (top left) and tag (top right).
@@ -65,15 +68,24 @@ passed off as real history.
   image, 2752×1536). Its images follow the subject far better than SD 1.5. SD 1.5 (`imagegen.py`) is the offline
   fallback; with it, use wide shots with distant figures only.
 - **Gemini artefacts:** a visible sparkle watermark (bottom right) and sometimes a fake painter's signature (bottom
-  left). A centred 16:9 crop of about 2428×1366 removes both. **Whether removing the watermark is allowed, and
-  whether app images may be used in monetised videos, is not yet checked against Google's terms: check before
-  the first upload.**
+  left). A centred 16:9 crop of 2428×1366 removes both. Google's terms were read on 2026-10-18 (summary in
+  `assets/SOURCES.md`): they claim no ownership and forbid passing AI content off as human-made, and say nothing
+  on visible watermarks. So every painting carries an on-screen **"AI illustration"** label (under the tag) and the
+  description says the paintings are AI-generated; whether to crop the sparkle is the user's call.
+- **Getting the files:** open chats slowly (Google shows an "unusual traffic" check after several quick page loads,
+  and it blocks full-size downloads). The built-in browser asks before every download; the user's Chrome (Claude in
+  Chrome) saves straight to Downloads. Repeat downloads of the same image are told apart by checksum.
+- **Common misses to check for:** Kerala or Mysore troops in red coats (they read as British: ask for white, or
+  "long dark tunics"); Tamil gopurams in Kerala towns (Kerala temples have low, steep tiled roofs).
 - Every image is saved with a `.json` record (prompt, model, size, original file name); `prompts.py --ingest`
   moves a download into the assets and writes it. Gemini has no seed, so keep the file you approve.
 - Darken 35% under titles. Review every image for anachronisms: dress, weapons, architecture, flora (coconut palms
   are fine; no pine forests on the Kerala coast). No identifiable faces of real people, no unverifiable flags.
 
 ## Voice
+- **First video (2026-10-18): Kokoro `bm_george` at speed 0.93**, the user's choice once the Gemini TTS free tier
+  ran out (10 requests a day per model: one paragraph is one request, so a 28-paragraph script takes three days or
+  a paid key). `pipeline/narrate.py` voices a whole script paragraph by paragraph and writes word times.
 - **Channel voice (user's choice, 2026-10-18): Gemini TTS**, `gemini-2.5-flash-preview-tts`, voice Charon, with the
   direction "Say as a calm, measured British documentary narrator, unhurried" (`tts.py` default). One script
   paragraph is one API call; 0.25 s pause between paragraphs.

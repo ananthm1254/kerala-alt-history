@@ -1,4 +1,4 @@
-"""Render a physical basemap (terrain, sea, rivers, coast) for a MapFrame. No political borders:
+"""Render a physical basemap (terrain, sea, rivers from HydroRIVERS, coast) for a MapFrame. No political borders:
 those are period-specific overlays drawn in the animation.
 
     python video/pipeline/basemap.py --lon 76.25 --lat 10.6 --height-km 600 --out <dir>/kerala_full
@@ -78,6 +78,28 @@ def vector(name: str, frame: MapFrame) -> gpd.GeoDataFrame:
     return g.to_crs(frame.crs)
 
 
+HYDRORIVERS = env.GEODATA / "hydrorivers" / "rivers_kerala.gpkg"
+
+
+def rivers(frame: MapFrame):
+    """(geometry, width at 1080p) for the rivers worth drawing at this frame's scale.
+
+    HydroRIVERS (clipped to the Kerala box by fetch_assets.py) where it covers the frame; Natural Earth otherwise.
+    Smaller rivers drop out as the frame widens: a 250 km frame shows rivers draining >= 200 km2, a 1,200 km frame
+    >= 4,600 km2. Width grows with the log of the drained area, from 0.9 px to palette river_px.
+    """
+    P = PALETTE["map"]
+    if not HYDRORIVERS.exists():
+        return [(g, P["river_px"]) for g in vector("ne_10m_rivers_lake_centerlines", frame).geometry]
+    height_km = (frame.y1 - frame.y0) / 1000
+    min_up = 200 * (height_km / 250) ** 2
+    bb = lonlat_bounds(frame)
+    g = gpd.read_file(HYDRORIVERS, bbox=bb)
+    g = g[g.UPLAND_SKM >= min_up].to_crs(frame.crs)
+    t = np.clip((np.log10(g.UPLAND_SKM) - np.log10(min_up)) / (np.log10(20000) - np.log10(min_up)), 0, 1)
+    return list(zip(g.geometry, 0.9 + (P["river_px"] - 0.9) * t))
+
+
 def render(frame: MapFrame, out_stem: Path) -> Path:
     t0 = time.time()
     P = PALETTE["map"]
@@ -141,10 +163,9 @@ def render(frame: MapFrame, out_stem: Path) -> Path:
     for g in lakes.geometry:
         for ln in lines(g):
             draw.polygon([to_px(*c) for c in ln.coords], fill=P["river"])
-    for g in vector("ne_10m_rivers_lake_centerlines", frame).geometry:
+    for g, w in rivers(frame):
         for ln in lines(g):
-            draw.line([to_px(*c) for c in ln.coords], fill=P["river"], width=max(1, round(P["river_px"] * k)),
-                      joint="curve")
+            draw.line([to_px(*c) for c in ln.coords], fill=P["river"], width=max(1, round(w * k)), joint="curve")
     coast = Image.new("L", img.size, 0)
     cd = ImageDraw.Draw(coast)
     for g in vector("ne_10m_coastline", frame).geometry:

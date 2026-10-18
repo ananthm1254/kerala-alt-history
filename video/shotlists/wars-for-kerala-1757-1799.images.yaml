@@ -1,0 +1,144 @@
+style: period_oil
+note: Subjects from wars-for-kerala-1757-1799.plan.md §1 (approved 2026-10-18). Prompts built with pipeline/prompts.py.
+images:
+- id: 01-lines-dusk
+  used_for: cold open, title, epilogue
+  year: 1790
+  subject: 'The Travancore Lines at dusk: a long earthen rampart with a deep dry ditch running away across flat paddy fields
+    and coconut groves toward distant blue hills; a few Nair sentries with muskets and headcloths on the rampart; a thatched
+    guard hut.'
+  avoid:
+  - horses
+- id: 02-colachel
+  used_for: prologue
+  year: 1790
+  subject: A sandy beach with coconut palms after a battle in 1741; two small Dutch sailing ships at anchor offshore; drifting
+    smoke; Kerala soldiers in white waist-cloths lead a file of European prisoners in dark coats along the shore.
+  avoid:
+  - horses
+- id: 03-udayagiri-drill
+  used_for: prologue
+  year: 1790
+  subject: 'Inside a laterite-walled fort at the foot of a rocky hill in south Travancore: ranks of Nair infantry in white
+    waist-cloths and headcloths drilling with muskets; a European officer in a dark coat on foot before them; palms beyond
+    the wall.'
+  avoid:
+  - horses
+- id: 04-paravur
+  used_for: ch. 1, 1757
+  year: 1790
+  subject: 'October 1757, open paddy fields beside a backwater: a line of drilled Travancore infantry in white fires a volley,
+    smoke drifting; across the field a loose crowd of Nair levies with swords, round shields and matchlocks breaks and runs
+    for the coconut groves.'
+  avoid:
+  - horses
+- id: 05-thrissur-1757
+  used_for: ch. 1, 1757
+  year: 1790
+  subject: 'December 1757: a Kerala temple town on a low hill, the tiered sloping tiled roofs of a great temple behind a laterite
+    wall and gateway, banyan trees; a column of soldiers in white passing through the gate; thin smoke.'
+  avoid:
+  - horses
+- id: 06-bharathapuzha
+  used_for: ch. 1, 1763
+  year: 1790
+  subject: 'Spring 1763: a wide shallow river in the dry season, sand banks and braided channels; on the far bank a mass of
+    levies wading across; on the near bank ranks of drilled infantry and two small field guns in smoke; palms and low hills.'
+  avoid: []
+- id: 07-union-1764
+  used_for: ch. 1, 1764
+  year: 1800
+  subject: The inner courtyard of a Kerala palace with sloping tiled roofs and carved wooden pillars; courtiers in white seated
+    on mats; one reads aloud from a palm-leaf manuscript; brass oil lamps; a calm, formal scene.
+  avoid:
+  - horses
+  - weapons
+- id: 08-calicut-1766
+  used_for: ch. 2, 1766
+  year: 1790
+  subject: '1766: Mysore horsemen and infantry in turbans and long jackets with lances and matchlocks on a coastal road; in
+    the distance dark smoke rising from a palace among palms by the sea; country boats drawn up on the beach.'
+  avoid: []
+- id: 09-breach-1766
+  used_for: ch. 2, 1766
+  year: 1790
+  subject: 'April 1766: an unfinished earthen rampart and ditch across palm country, breached; infantry in turbans pour through
+    the gap with muskets in dust and smoke; defenders in white fall back across the paddy fields.'
+  avoid: []
+- id: 10-refugees
+  used_for: ch. 2, 1773–74
+  year: 1790
+  subject: 'Families fleeing south: men carrying bundles, women in white cloth, children, crowding into long country boats
+    to cross a broad river under heavy monsoon clouds; a small temple and palms on the far bank.'
+  avoid:
+  - horses
+  - weapons
+- id: 11-thrissur-1776
+  used_for: ch. 2, 1776
+  year: 1790
+  subject: '1776: a small earthwork fort with low bastions on open ground before a temple town, under assault in monsoon rain;
+    attackers with ladders in the flooded ditch, defenders firing from the parapet, smoke and rain.'
+  avoid: []
+- id: 12-tellicherry
+  used_for: ch. 3, 1779–82
+  year: 1790
+  subject: The English factory fort at Tellicherry on a rocky headland above the sea, a bare flagstaff on the walls; tents
+    of a besieging camp on the wooded hills behind; in the foreground small Kerala sailing boats unloading sacks of rice through
+    the surf.
+  avoid: []
+- id: 13-fullarton
+  used_for: ch. 3, 1783
+  year: 1790
+  subject: A long column of East India Company troops, red-coated sepoys and Kerala soldiers in white, with bullock carts
+    and field guns, marching through a wide pass between forested mountain ranges in dusty evening light.
+  avoid: []
+- id: 14-cranganore-fort
+  used_for: ch. 4, 1789
+  year: 1790
+  subject: A low whitewashed Dutch fort with bastions at the mouth of a broad river among coconut palms; a few Dutch-style
+    buildings; a Kerala boat with an awning carrying officials toward the water gate.
+  avoid:
+  - horses
+- id: 15-night-assault
+  used_for: ch. 4, Dec 1789
+  year: 1790
+  subject: 'Night: inside a deep ditch below an earthen rampart, a column of soldiers in turbans thrown into confusion, lit
+    by torches and musket flashes as they are ambushed; palms against a moonlit sky. A nocturne.'
+  avoid: []
+- id: 16-siege-guns-1790
+  used_for: ch. 4, Apr 1790
+  year: 1790
+  subject: Heavy siege guns on wooden carriages, drawn by teams of white bullocks, firing at a long rampart across a flat
+    plain; banks of grey smoke; small figures of gunners.
+  avoid: []
+- id: 17-seringapatam
+  used_for: ch. 4, 1792 (and 1799)
+  year: 1795
+  subject: 'The island fortress of Seringapatam on the Kaveri river: long stone walls, a mosque with two white minarets, seen
+    across the river; an allied army''s tents and elephants in the foreground.'
+  avoid: []
+- id: 18-laccadives
+  used_for: ch. 5, 1794
+  year: 1800
+  subject: A low coral island ringed with coconut palms and a pale lagoon; a two-masted sailing boat at anchor; a few fishermen
+    hauling a net on the beach.
+  avoid:
+  - horses
+  - weapons
+  - soldiers
+- id: 19-fort-cochin-1795
+  used_for: ch. 5, 1795
+  year: 1800
+  subject: 'Fort Cochin''s waterfront: Dutch gabled houses and a church tower, cantilevered fishing nets on the shore, British
+    warships at anchor in the harbour mouth.'
+  avoid:
+  - horses
+- id: 20-mulki
+  used_for: ch. 5, 1799
+  year: 1800
+  subject: 'The mouth of a river on the Canara coast: a sandy spit, coconut palms, small fishing boats, and the blue line
+    of the Western Ghats in the distance.'
+  avoid:
+  - horses
+  - weapons
+  - soldiers

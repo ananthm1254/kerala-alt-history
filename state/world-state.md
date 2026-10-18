@@ -5,7 +5,13 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 
 ## Project tooling (not canon)
 - **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
-  checked; no real video made yet. Heavy files are in `C:\Users\anant\kerala-video`.
+  checked. Heavy files are in `C:\Users\anant\kerala-video`.
+- **First video made (2026-10-18), approved by the user:** *The Wars for Kerala, 1757–1799* (12:15.6, 1080p30;
+  Kokoro voice). Script `video/scripts/wars-for-kerala-1757-1799.md`, shot list and build
+  `video/pipeline/make_wars_for_kerala.py`, YouTube package `video/youtube/wars-for-kerala-1757-1799.md` (title,
+  description with chapters and R/◇/◆ statuses, tags, .srt). Master, review copies and thumbnail in
+  `kerala-video/output/wars-for-kerala-1757-1799/`. Not uploaded. Next: the companion film *Building the Kingdom,
+  1757–1799*.
 
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing

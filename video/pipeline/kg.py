@@ -20,7 +20,7 @@ import yaml
 import json
 import os
 
-from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, UL, UR, Circle, Group, Line, Polygon, Rectangle, RoundedRectangle,
+from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, UL, UR, Circle, Group, Line, Polygon, Rectangle, RoundedRectangle, Square,
                    Scene, Text, VGroup, VMobject, ValueTracker, always_redraw, config, rate_functions)
 
 from . import env
@@ -34,6 +34,9 @@ SCENE_W = 16.0  # basemap width in scene units (frame is 14.22 wide, so the map 
 def setup(width: int = 1920, height: int = 1080, fps: int = 30) -> None:
     """Render settings and fonts. Call at import time of a scene module. Render with --transparent:
     the overlay is a .mov (qtrle, lossless RGBA) composited over the map track by finalize.py."""
+    if os.environ.get("KV_RES"):  # quick previews: KV_RES=960x540 KV_FPS=15
+        width, height = (int(x) for x in os.environ["KV_RES"].split("x"))
+        fps = int(os.environ.get("KV_FPS", fps))
     config.pixel_width, config.pixel_height, config.frame_rate = width, height, fps
     for f in (env.KV_HOME / "assets" / "fonts").glob("*.ttf"):
         manimpango.register_font(str(f))
@@ -44,15 +47,18 @@ def faction(key: str) -> dict:
 
 
 # ----------------------------------------------------------------------------------------------- world
-class World(Group):
-    def __init__(self, basemap_png: Path, **kw):
+class Layer(Group):
+    """A picture layer drawn by mapcam.py from the track: an invisible proxy rectangle the size of the picture.
+    Move/scale the Layer (or a World) and the picture follows; opacity 0-1 cross-fades it over the layers below."""
+    z_next = 0
+
+    def __init__(self, png: Path, width: float, height: float, **kw):
         super().__init__(**kw)
-        self.basemap = str(basemap_png)
-        self.frame = MapFrame.load(Path(basemap_png).with_suffix(".json"))
-        # invisible stand-in for the basemap image; the terrain itself is drawn by mapcam.py
-        self.image = Rectangle(width=SCENE_W, height=SCENE_W * self.frame.height / self.frame.width,
-                               stroke_width=0, fill_opacity=0)
-        self.opacity = ValueTracker(0.0)  # terrain brightness 0-1 (0 = black); animate with show()/hide()
+        self.basemap = str(png)
+        self.image = Rectangle(width=width, height=height, stroke_width=0, fill_opacity=0)
+        self.opacity = ValueTracker(0.0)  # 0 = invisible (black if nothing is below); animate with show()
+        Layer.z_next += 1
+        self.z = Layer.z_next  # later layers draw on top
         self.add(self.image)
 
     def show(self, value: float = 1.0):
@@ -61,7 +67,34 @@ class World(Group):
     def state(self) -> dict:
         c = self.image.get_center()
         return {"cx": float(c[0]), "cy": float(c[1]), "w": float(self.image.width), "opacity":
-                float(self.opacity.get_value()), "basemap": self.basemap}
+                float(self.opacity.get_value()), "basemap": self.basemap, "z": self.z}
+
+
+class Still(Layer):
+    """A painting shown full-frame (cover), drawn by mapcam.py. drift() adds a slow push-in (Ken Burns)."""
+
+    def __init__(self, png: Path, cover: float = 1.0, **kw):
+        from PIL import Image
+        with Image.open(png) as im:
+            w, h = im.size
+        fw, fh = config.frame_width, config.frame_height
+        k = max(fw / w, fh / h) * cover
+        super().__init__(png, w * k, h * k, **kw)
+
+    def drift(self, rate: float = 0.012, pan=(0.0, 0.0)):
+        """Updater: scale up by `rate` per second about the frame centre and pan by `pan` units per second."""
+        def upd(m, dt):
+            m.scale(1 + rate * dt, about_point=ORIGIN)
+            m.shift(np.array([pan[0] * dt, pan[1] * dt, 0.0]))
+        self.add_updater(upd)
+        return self
+
+
+class World(Layer):
+    def __init__(self, basemap_png: Path, **kw):
+        frame = MapFrame.load(Path(basemap_png).with_suffix(".json"))
+        super().__init__(basemap_png, SCENE_W, SCENE_W * frame.height / frame.width, **kw)
+        self.frame = frame  # the terrain itself is drawn by mapcam.py
 
     def pt(self, lon: float, lat: float) -> np.ndarray:
         """Current scene position of lon/lat (follows zooms and pans of the World)."""
@@ -79,6 +112,21 @@ class World(Group):
         target = self.pt(lon, lat)
         return self.animate.scale(k, about_point=target).shift(ORIGIN - target)
 
+    def zoom_for(self, km: float) -> float:
+        """Zoom at which the frame shows `km` kilometres from top to bottom."""
+        frame_km = (self.frame.y1 - self.frame.y0) / 1000
+        return frame_km * config.frame_height / (SCENE_W * self.frame.height / self.frame.width) / km
+
+    def view(self, lon: float, lat: float, km: float):
+        """Animation: centre lon/lat with `km` kilometres of map from the top of the frame to the bottom."""
+        return self.focus(lon, lat, self.zoom_for(km))
+
+    def set_view(self, lon: float, lat: float, km: float) -> "World":
+        k = self.zoom_for(km) / self.scale_now()
+        target = self.pt(lon, lat)
+        self.scale(k, about_point=target).shift(ORIGIN - target)
+        return self
+
 
 class MapScene(Scene):
     """Scene that logs each World's state per frame to $KV_TRACK (JSON) for mapcam.py."""
@@ -87,22 +135,33 @@ class MapScene(Scene):
         self.worlds: list[World] = []
         self._track: dict[int, list[dict]] = {}
 
-    def add_world(self, world: World) -> World:
+    def add_world(self, world: Layer) -> Layer:
         self.worlds.append(world)
         self.add(world)
         return world
 
+    add_layer = add_world
+
+    def remove_layer(self, layer: Layer) -> None:
+        """Stop drawing a layer (call once it has faded out) and drop it from the scene."""
+        layer.clear_updaters()
+        if layer in self.worlds:
+            self.worlds.remove(layer)
+        self.remove(layer)
+        self._log()
+
+    def _log(self) -> None:
+        f = round(self.renderer.time * config.frame_rate)
+        self._track[f] = [w.state() for w in self.worlds if w.opacity.get_value() > 0.001]
+
     def update_mobjects(self, dt: float) -> None:
         super().update_mobjects(dt)
-        if self.worlds:
-            f = round(self.renderer.time * config.frame_rate)
-            self._track[f] = [w.state() for w in self.worlds]
+        self._log()
 
     def tear_down(self):
         super().tear_down()
         n = round(self.renderer.time * config.frame_rate)
-        if self.worlds:
-            self._track[n] = [w.state() for w in self.worlds]
+        self._track[n] = [w.state() for w in self.worlds if w.opacity.get_value() > 0.001]
         out = os.environ.get("KV_TRACK")
         if out:
             Path(out).write_text(json.dumps({"fps": config.frame_rate, "frames": n, "scene_w": SCENE_W,
@@ -117,13 +176,24 @@ def halo_text(text: str, font: str, size: float, color: str, halo: str | None = 
              **({"line_spacing": spacing} if spacing else {}))
     if halo:
         t.set_stroke(color=halo, width=halo_w, background=True)
+        from manim.constants import LineJointType
+        for m in t.family_members_with_points():
+            m.joint_type = LineJointType.ROUND  # mitred joins spike on the points of V, A, N in Cinzel
     return t
+
+
+def ink(color: str, k: float = 0.45) -> str:
+    """A faction colour darkened toward black, for text on parchment (label contrast)."""
+    c = color.lstrip("#")
+    r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    return "#{:02X}{:02X}{:02X}".format(*(round(x * (1 - k)) for x in (r, g, b)))
 
 
 def region_label(text: str, size: float = 30, color: str | None = None) -> VGroup:
     """Polity / region name: spaced Cinzel capitals with a parchment halo."""
     spaced = " ".join(text.upper())
-    return halo_text(spaced, UI["title_font"], size, color or PAL["map"]["label_land"], PAL["map"]["label_halo"], 4)
+    return halo_text(spaced, UI["title_font"], size, ink(color, 0.3) if color else PAL["map"]["label_land"],
+                     PAL["map"]["label_halo"], 5)
 
 
 def sea_label(text: str, size: float = 26) -> VGroup:
@@ -299,3 +369,165 @@ def event_marker(text: str, color: str = "#1E1A14") -> VGroup:
     g = VGroup(ring, a, b, cap)
     g.anchor = ring
     return g
+
+
+# ----------------------------------------------------------------------------------------------- pinning
+def pin(m, world: World, lon: float, lat: float):
+    """Keep a mobject (by its anchor) on lon/lat while the World zooms and pans, at constant screen size.
+    Use for labels, unit blocks and markers; territories and lines use follow() instead."""
+    put(m, world, lon, lat)
+    m.add_updater(lambda mob: mob.shift(world.pt(lon, lat) - getattr(mob, "anchor", mob).get_center()))
+    m.kv_world = world
+    return m
+
+
+def follow(m, world: World):
+    """Make a mobject drawn in the World's current position (borders, the Lines) zoom and pan with it: each frame
+    applies the World's change since the last frame (p' = (p - c0) * w1/w0 + c1). Stroke widths stay constant.
+    Not a child of the World, so it can be faded and removed on its own."""
+    ref = {"c": world.image.get_center().copy(), "w": world.image.width}
+
+    def upd(mob):
+        c, w = world.image.get_center(), world.image.width
+        k = w / ref["w"]
+        if abs(k - 1) > 1e-9 or np.linalg.norm(c - ref["c"]) > 1e-9:
+            mob.shift(-ref["c"]).scale(k, about_point=ORIGIN).shift(c)
+            ref["c"], ref["w"] = c.copy(), w
+    m.add_updater(upd)
+    m.kv_world = world
+    return m
+
+
+# ----------------------------------------------------------------------------------------------- borders
+BDIR = env.VIDEO / "assets" / "borders"
+
+
+def _ring_pts(world: World, coords) -> np.ndarray:
+    return np.array([world.pt(lo, la) for lo, la in coords])
+
+
+def _poly_vm(world: World, poly, color: str, alpha: float) -> VMobject:
+    """A filled polygon with holes (exterior counter-clockwise, holes clockwise: nonzero winding cuts them out)."""
+    from shapely.geometry.polygon import orient
+    poly = orient(poly, 1.0)
+    vm = VMobject(fill_color=color, fill_opacity=alpha, stroke_width=0)
+    ext = _ring_pts(world, poly.exterior.coords)
+    vm.set_points_as_corners(ext)
+    for ring in poly.interiors:
+        pts = _ring_pts(world, ring.coords)
+        vm.start_new_path(pts[0])
+        vm.add_points_as_corners(pts[1:])
+    return vm
+
+
+def _line_vm(world: World, coords, color: str, width: float, opacity: float, dashed: bool) -> VMobject:
+    pts = _ring_pts(world, coords)
+    vm = VMobject(stroke_color=color, stroke_width=width, stroke_opacity=opacity)
+    vm.set_points_as_corners(pts)
+    if dashed:
+        from manim import DashedVMobject
+        length = float(np.sum(np.linalg.norm(np.diff(pts, axis=0), axis=1)))
+        return DashedVMobject(vm, num_dashes=max(2, int(length / 0.09)), dashed_ratio=0.55)
+    return vm
+
+
+def borders(world: World, year: int, alpha: float = 0.35, edge_w: float = 2.6, posts: bool = True,
+            islands: bool = True, only: set[str] | None = None) -> VGroup:
+    """Period borders from video/assets/borders/<year>.geojson, drawn in the World's current position and made to
+    follow it (follow()). Territories at `alpha` of the owner's colour, edges solid or
+    dashed as built by borders.py (80% opacity), posts as small diamonds and islands as dots in the owner's colour.
+    `only`: restrict territories and edges to these owners (e.g. {"travancore"})."""
+    from shapely.geometry import shape
+    fc = json.loads((BDIR / f"{year}.geojson").read_text(encoding="utf-8"))
+    terr, edges, marks = VGroup(), VGroup(), VGroup()
+    # drop detail finer than half a screen pixel at the current view (Cairo redraws every point every frame)
+    km_visible = (world.frame.y1 - world.frame.y0) / 1000 * config.frame_height / world.image.height
+    tol = 0.5 * km_visible / config.pixel_height / 111.0
+    for f in fc["features"]:
+        p, g = f["properties"], shape(f["geometry"])
+        if p["kind"] in ("territory", "edge"):
+            g = g.simplify(tol, preserve_topology=True)
+        if p["kind"] == "territory":
+            if only and p["owner"] not in only:
+                continue
+            for poly in getattr(g, "geoms", [g]):
+                terr.add(_poly_vm(world, poly, p["color"], alpha))
+        elif p["kind"] == "edge":
+            if only and not any(PAL["factions"].get(o, {}).get("color") == p["color"] for o in only):
+                continue
+            for ln in getattr(g, "geoms", [g]):
+                edges.add(_line_vm(world, ln.coords, p["color"], edge_w, 0.8, p["style"] == "dashed"))
+        elif (p["kind"] == "post" and posts) or (p["kind"] == "island" and islands):
+            col = PAL["factions"][p["owner"]]["color"]
+            if p["kind"] == "post":
+                m = Square(side_length=0.13, fill_color=col, fill_opacity=1, stroke_color="#FFFFFF",
+                           stroke_width=1.6).rotate(np.pi / 4)
+            else:
+                m = Circle(radius=0.045, fill_color=col, fill_opacity=1, stroke_color="#FFFFFF", stroke_width=1.2)
+            m.move_to(world.pt(*g.coords[0]))
+            m.name_ = p["name"]
+            marks.add(m)
+    g = VGroup(terr, edges, marks)
+    g.terr, g.edges, g.marks = terr, edges, marks
+    return follow(g, world)
+
+
+def lines_nedumkotta(world: World, color: str = "#3B2A1E", width: float = 5.0, tick: float = 0.07,
+                     every: float = 0.13) -> VGroup:
+    """The Travancore Lines: a dark rampart line with ticks on the north (attacked) side, in the World's current
+    position, following it. Returns VGroup(line, ticks); animate with Create(g[0]) then FadeIn(g[1])."""
+    fc = json.loads((BDIR / "lines_nedumkotta.geojson").read_text(encoding="utf-8"))
+    coords = fc["features"][0]["geometry"]["coordinates"]
+    pts = _ring_pts(world, coords)
+    line = VMobject(stroke_color=color, stroke_width=width)
+    line.set_points_smoothly(pts) if len(pts) < 40 else line.set_points_as_corners(pts)
+    seg = np.diff(pts, axis=0)
+    d = np.r_[0, np.cumsum(np.linalg.norm(seg, axis=1))]
+    ticks = VGroup()
+    for s in np.arange(every / 2, d[-1], every):
+        i = min(np.searchsorted(d, s) - 1, len(seg) - 1)
+        p = pts[i] + seg[i] * (s - d[i]) / max(np.linalg.norm(seg[i]), 1e-9)
+        t = seg[i] / max(np.linalg.norm(seg[i]), 1e-9)
+        n = np.array([-t[1], t[0], 0.0])
+        if n[1] < 0:
+            n = -n
+        ticks.add(Line(p, p + n * tick, stroke_color=color, stroke_width=width * 0.6))
+    return follow(VGroup(line, ticks), world)
+
+
+# ----------------------------------------------------------------------------------------------- captions
+def caption(text: str, sub: str | None = None, size: float = 30) -> VGroup:
+    """A plate at the top centre (between the date card and the tag): a treaty, a ruler, a demand."""
+    t = Text(text, font=UI["serif_font"], font_size=size, color=UI["card_fg"], weight="BOLD")
+    parts = [t]
+    if sub:
+        parts.append(Text(sub, font=UI["serif_font"], font_size=size * 0.72, color=UI["card_fg"], slant="ITALIC"))
+    body = VGroup(*parts).arrange(DOWN, buff=0.1)
+    bg = RoundedRectangle(corner_radius=0.06, width=body.width + 0.7, height=body.height + 0.4,
+                          fill_color=UI["card_bg"], fill_opacity=0.85, stroke_color=UI["accent"], stroke_width=1.5)
+    body.move_to(bg)
+    return VGroup(bg, body).to_edge(UP, buff=0.32)
+
+
+def loss_label(text: str, size: float = 20) -> VGroup:
+    """Casualties under a unit block, e.g. '−2,055'."""
+    return halo_text(text, UI["sans_font"], size, "#8E1020", PAL["map"]["label_halo"], 4, weight="BOLD")
+
+
+def river_label(text: str, size: float = 18) -> VGroup:
+    return halo_text(text, UI["serif_font"], size, PAL["map"]["label_sea"], PAL["map"]["label_halo"], 3,
+                     slant="ITALIC")
+
+
+def chapter_card(kicker: str, title: str, years: str) -> VGroup:
+    """Chapter card: a small kicker ('Chapter 2'), the title in Cinzel 48 px capitals, a gold rule, the years."""
+    k = Text(kicker.upper(), font=UI["sans_font"], font_size=20, color=UI["accent"], weight="BOLD")
+    t = Text(title.upper(), font=UI["title_font"], font_size=48, color=UI["card_fg"], weight="BOLD")
+    if t.width > 12.5:
+        t.scale_to_fit_width(12.5)
+    rule = Line(LEFT, RIGHT, color=UI["accent"], stroke_width=2).set_width(min(t.width * 0.6, 6))
+    y = Text(years, font=UI["serif_font"], font_size=30, color=UI["card_fg"], slant="ITALIC")
+    g = VGroup(k, t, rule, y).arrange(DOWN, buff=0.2)
+    for m in g:
+        m.set_stroke(color="#000000", width=6, background=True, opacity=0.5)
+    return g.shift(0.5 * UP)
