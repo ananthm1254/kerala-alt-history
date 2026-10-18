@@ -1,6 +1,6 @@
 """File one NEW Gemini download from ~/Downloads into a video's images, with its .json record (prompts.py --ingest).
 
-    python video/pipeline/ingest_downloads.py <slug> <image-id> <gemini-chat-id> [--wait 180]
+    python video/pipeline/ingest_downloads.py <slug> <image-id> <gemini-chat-id> [--wait 180]         [--note "reference: fort-cochin-daniell, https://commons.wikimedia.org/..."]
 
 Run it right after clicking "Download full-sized image". It waits for a candidate: a Gemini_Generated_*.png, or a
 finished *.tmp (the desktop app's built-in browser sometimes leaves completed downloads unrenamed while its save
@@ -30,7 +30,7 @@ def md5(p: Path) -> str:
     return hashlib.md5(p.read_bytes()).hexdigest()
 
 
-def main(slug: str, iid: str, chat: str, wait_s: float) -> int:
+def main(slug: str, iid: str, chat: str, wait_s: float, note: str = "") -> int:
     G = env.GEN_ASSETS / slug
     imgs = G / "images"
     ledger = imgs / "_ingested_md5.txt"
@@ -60,7 +60,7 @@ def main(slug: str, iid: str, chat: str, wait_s: float) -> int:
             src = p if p.suffix == ".png" else p.rename(p.with_name(f"Gemini_Generated_{iid}_from_tmp.png"))
             out = imgs / f"{iid}_gemini.png"
             prompts.ingest(src, out, (G / "prompts" / f"{iid}.txt").read_text(encoding="utf-8"),
-                           f"Gemini app, Flash, thinking High (chat {chat})")
+                           f"Gemini app, Flash, thinking High (chat {chat})", note)
             with open(ledger, "a") as f:
                 f.write(h + "\n")
             print(f"filed {iid} from {p.name} -> {out}")
@@ -76,5 +76,6 @@ if __name__ == "__main__":
     ap.add_argument("image_id")
     ap.add_argument("chat_id")
     ap.add_argument("--wait", type=float, default=180)
+    ap.add_argument("--note", default="", help="e.g. the reference picture the painting was modelled on")
     a = ap.parse_args()
-    sys.exit(main(a.slug, a.image_id, a.chat_id, a.wait))
+    sys.exit(main(a.slug, a.image_id, a.chat_id, a.wait, a.note))

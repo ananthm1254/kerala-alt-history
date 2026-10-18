@@ -75,6 +75,10 @@ passed off as real history.
 - **Getting the files:** open chats slowly (Google shows an "unusual traffic" check after several quick page loads,
   and it blocks full-size downloads). The built-in browser asks before every download; the user's Chrome (Claude in
   Chrome) saves straight to Downloads. Repeat downloads of the same image are told apart by checksum.
+- **Real pictures as references:** for real places, buildings, dress, weapons and boats, attach a real picture
+  (period art first, then photos of what survives; public domain or openly licensed, source recorded) to the Gemini
+  prompt as the example to recreate from. References guide the painting and are not shown in the video. Details in
+  the `make-video` skill.
 - **Common misses to check for:** Kerala or Mysore troops in red coats (they read as British: ask for white, or
   "long dark tunics"); Tamil gopurams in Kerala towns (Kerala temples have low, steep tiled roofs).
 - Every image is saved with a `.json` record (prompt, model, size, original file name); `prompts.py --ingest`

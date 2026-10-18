@@ -117,6 +117,24 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   image, `find` "Download full-sized image", click. The desktop app's built-in browser asks the user to save each
   one. After each click run `python video/pipeline/ingest_downloads.py <slug> <id> <chat-id>`; it waits for the
   file (30–60 s), skips repeat copies by checksum, and files it with its `.json` record.
+- **Real pictures as references (use them whenever accuracy matters).** When a painting shows a real place,
+  building, landscape, costume, weapon or boat (Fort Cochin's waterfront, the Vadakkunnathan temple, Udayagiri fort,
+  Tellicherry fort, Seringapatam, a Nair soldier's dress, a Kerala *kettuvallam*), give Gemini a real picture of it
+  as an example to recreate from, instead of trusting its memory:
+  - **Find:** prefer period art (the Daniells, Hodges, Company paintings, 18th–19th-century engravings and maps) and
+    then modern photos of what survives (Wikimedia Commons first: it states the licence). Use public-domain or
+    openly licensed pictures; note the source page, author and licence.
+  - **Ask before downloading:** list the references (file name, source page, size) and get the user's approval once
+    for the batch, as for the paintings. Save them in `KV_HOME/assets/generated/<slug>/references/` with a
+    `references.yaml` (id, file, source URL, author, licence, which image uses it). They are never committed.
+  - **Use:** in the Gemini chat, attach the reference ("Upload and tools" → upload; in Chrome the `file_upload`
+    tool) and add one line before the prompt, e.g. "Use the attached picture as the reference for the fort's
+    shape and setting; keep the painting style below." The prompt from `prompts.py` is unchanged.
+  - **Record:** file the result with `ingest_downloads.py ... --note "reference: <ref id>, <source URL>"`, so the
+    `.json` says what it was modelled on.
+  - **Limits:** a reference guides the AI painting; it is not shown in the video (unless it is public domain and
+    the user agrees). No references of identifiable real people. Where no reliable picture exists (a 1766 earthwork,
+    a battle), say so and rely on the canon description; don't use a picture of a different place as if it were this one.
 - **Review every image** at large size (crops are made by the build script: 2428×1366, which removes the sparkle and
   any fake signature). Known misses: Kerala or Mysore troops in **red coats** (read as British: ask for white, or
   "long dark tunics", and add `--avoid "red coats"`); **Tamil gopurams** in Kerala towns (Kerala temples have low,
