@@ -4,6 +4,10 @@ Kings-and-Generals-style videos about Independent Kerala: animated war maps, uni
 scenes, narration and subtitles, made end to end on this machine (Windows 11, RTX 3050 Ti Laptop 4 GB, i7-12700H,
 16 GB RAM).
 
+**Making a new video:** follow the project skill `.claude/skills/make-video/` (`SKILL.md`: stages, rules and
+commands; `scene-patterns.md`: how to write the manim scene). It distils the first video, *The Wars for Kerala,
+1757–1799*.
+
 ## Where things live
 | What | Where | In git? |
 |---|---|---|
@@ -89,6 +93,9 @@ $PY video/pipeline/borders.py                           # period borders + the L
 $PY video/pipeline/narrate.py wars-for-kerala-1757-1799 --backend kokoro   # then --words, and --check for names
 $PY video/pipeline/make_wars_for_kerala.py --preview    # 960x540 15 fps; then without --preview; --segs 2,4 to redo
 $PY video/pipeline/make_wars_for_kerala.py --reterrain  # after new paintings: terrain/paintings only, no manim
+$PY video/pipeline/check_video.py cues <slug> video/scenes/<file>.py   # every narration cue exists (run before rendering)
+$PY video/pipeline/check_video.py sheet <slug> <seg>    # frame sheet of one rendered chapter; `frame <slug> <s>` for one frame
+$PY video/pipeline/ingest_downloads.py <slug> <id> <chat-id>   # file a Gemini download (after clicking Download)
 $PY video/pipeline/thumbnail.py --image <png> --title "The Wars for|Kerala" --years "1757–1799" --out thumb.jpg
 powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
 ```
