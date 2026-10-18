@@ -104,3 +104,12 @@ years:
              cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, canara: travancore}
     inherit_posts: 1795
     islands: {arakkal: travancore, amindivi: travancore}
+  # "Revolt and Reform, 1800-1850" (plan §3, approved 2026-10-18)
+  1803:                           # Wayanad to the kingdom's Malabar division (supplementary treaty)
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: travancore, canara: travancore}
+    inherit_posts: 1799
+    islands: {arakkal: travancore, amindivi: travancore}
+  1817:                           # the British return Mahé to France
+    inherit: 1803
+    posts_set: {Mahé: french}

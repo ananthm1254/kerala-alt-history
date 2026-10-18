@@ -150,7 +150,8 @@ Simplifying the borders to half a screen pixel at each view (`kg.borders`) cut m
   SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
 ## Next steps (not built yet)
-- Border years beyond 1799 (`periods.yaml`), and more chart types (population, revenue, elections) in `charts.py`.
+- More chart types (population, elections) in `charts.py` (revenue bars `RevenueChart` and grouped bars
+  `GroupedBars` exist since the second film; border years run to 1817).
 - A generic `build.py <slug>` that reads the shot list, instead of a build script per video. The scene code is
   still per video (`scenes/wars_for_kerala.py`), with shared helpers in its `Seg` class that belong in `kg`.
 - Music bed (finalize.py supports one; none chosen yet).

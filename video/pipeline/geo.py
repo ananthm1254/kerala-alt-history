@@ -9,9 +9,18 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from functools import lru_cache
+
 from pyproj import Transformer
 
 DEFAULT_CRS = "EPSG:32643"  # UTM 43N: true shapes for Kerala, Canara and the Nilgiris
+
+
+@lru_cache(maxsize=None)
+def _transformer(crs: str) -> Transformer:
+    """One Transformer per CRS. Building one is slow and leaks memory (pyproj 3.7 / PROJ 9.5), and the scenes call
+    to_scene for every pinned label on every frame: a new Transformer per call grew a manim process to 6 GB."""
+    return Transformer.from_crs("EPSG:4326", crs, always_xy=True)
 
 
 @dataclass
@@ -28,7 +37,7 @@ class MapFrame:
     def around(cls, lon: float, lat: float, height_km: float, width: int = 5760, height: int = 3240,
                crs: str = DEFAULT_CRS) -> "MapFrame":
         """A frame centred on lon/lat, height_km tall, with the pixel aspect ratio (16:9 by default)."""
-        cx, cy = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(lon, lat)
+        cx, cy = _transformer(crs).transform(lon, lat)
         h = height_km * 1000
         w = h * width / height
         return cls(crs, cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2, width, height)
@@ -42,7 +51,7 @@ class MapFrame:
 
     @property
     def _fwd(self) -> Transformer:
-        return Transformer.from_crs("EPSG:4326", self.crs, always_xy=True)
+        return _transformer(self.crs)
 
     def to_xy(self, lon, lat):
         return self._fwd.transform(lon, lat)

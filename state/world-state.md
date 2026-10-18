@@ -12,6 +12,9 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   description with chapters and R/◇/◆ statuses, tags, .srt). Master, review copies and thumbnail in
   `kerala-video/output/wars-for-kerala-1757-1799/`. Not uploaded. Next: the companion film *Building the Kingdom,
   1757–1799*.
+- **Second video (2026-10-18):** *Revolt and Reform, 1800–1850* (ends at the 1850 Emancipation Proclamation).
+  Script `video/scripts/revolt-and-reform-1800-1850.md`, build `video/pipeline/make_revolt_and_reform.py`, scene
+  `video/scenes/revolt_and_reform.py`. Videos are for the user's own viewing (no YouTube package).
 
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing

@@ -42,6 +42,21 @@ places:
   Bangalore:         {lon: 77.5901, lat: 12.9768, src: o, now: Bengaluru}
   Madras:            {lon: 80.2808, lat: 13.0801, src: o, now: Chennai}
   Chittoor:          {lon: 79.0973, lat: 13.2161, src: o}
+  # added for "Revolt and Reform, 1800-1850" (queried 2026-10-18)
+  Quilon:            {lon: 76.5906, lat: 8.8871,  src: "o node/245582090", now: Kollam}
+  Kundara:           {lon: 76.6782, lat: 8.9602,  src: o}
+  Bolghatty:         {lon: 76.2665, lat: 9.9850,  src: "o way/598442632 (Bolgatty island, palace grounds)", now: Bolgatty}
+  Aramboly:          {lon: 77.5218, lat: 8.2506,  src: "o node/3421197609; the pass the lines closed", now: Aralvaimozhi}
+  Mannadi:           {lon: 76.7336, lat: 9.0881,  src: "o way/799272729 (Mannady, near Adoor)", now: Mannady}
+  Kannammoola:       {lon: 76.9271, lat: 8.5023,  src: o}
+  Kottayam:          {lon: 76.5221, lat: 9.5916,  src: "o node/297681854"}
+  Nagercoil:         {lon: 77.4315, lat: 8.1840,  src: o}
+  Mylaudy:           {lon: 77.5032, lat: 8.1574,  src: "o way/547240163 (CSI church)", now: Mayiladi}
+  Swamithope:        {lon: 77.4916, lat: 8.1163,  src: "o node/2593130014"}
+  Sullia:            {lon: 75.3907, lat: 12.5576, src: "o node/245607359", now: Sulya}
+  Mercara:           {lon: 75.7387, lat: 12.4214, src: o, now: Madikeri}
+  Illikkunnu:        {lon: 75.4839, lat: 11.7684, src: "o relation/12597251"}
+  Manjeri:           {lon: 76.1198, lat: 11.1202, src: o}
 
 islands:
   # Arakkal group (vassal of Travancore 1794) and Minicoy; Amindivi group (Tipu's from 1787, Kerala's 1799)
@@ -87,3 +102,5 @@ regions:
   Laccadives:  {lon: 72.90, lat: 10.45}
   Amindivi:    {lon: 72.80, lat: 11.45}
   Anamalai hills: {lon: 76.85, lat: 10.38}
+  Ernad:       {lon: 76.10, lat: 11.18}
+  Valluvanad (1850): {lon: 76.28, lat: 10.93}

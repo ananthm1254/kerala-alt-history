@@ -127,16 +127,24 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   - **Ask before downloading:** list the references (file name, source page, size) and get the user's approval once
     for the batch, as for the paintings. Save them in `KV_HOME/assets/generated/<slug>/references/` with a
     `references.yaml` (id, file, source URL, author, licence, which image uses it). They are never committed.
-  - **Use:** in the Gemini chat, attach the reference ("Upload and tools" → upload; in Chrome the `file_upload`
-    tool) and add one line before the prompt, e.g. "Use the attached picture as the reference for the fort's
-    shape and setting; keep the painting style below." The prompt from `prompts.py` is unchanged.
+  - **Use:** in the Gemini chat, attach the reference and add one line before the prompt, e.g. "Use the attached
+    picture only as the reference for the fort's shape and setting; leave out everything modern (railings, cars,
+    wind turbines, people); keep the painting style below." The prompt from `prompts.py` is otherwise unchanged;
+    save the text actually sent in `prompts/<id>.txt` (it goes into the image's `.json`). In Chrome: copy the
+    reference into the scratchpad first (`file_upload` can't read KV_HOME), click "Upload and tools", then `find`
+    "hidden file input buttons (type file) in upload menu" (they exist only while that menu is open) and
+    `file_upload` to the first one; Escape, then type the prompt. Two pictures can go in one upload.
+  - **Pick references by looking at them:** a Commons search hit can be useless (the first "St Angelo Fort" photo
+    was an inner corridor). Make a contact sheet of the downloads and replace the poor ones. Period engravings beat
+    photos (the Trivandrum Observatory's own 1837 engravings gave the best result of the second film).
   - **Record:** file the result with `ingest_downloads.py ... --note "reference: <ref id>, <source URL>"`, so the
     `.json` says what it was modelled on.
   - **Limits:** a reference guides the AI painting; it is not shown in the video (unless it is public domain and
     the user agrees). No references of identifiable real people. Where no reliable picture exists (a 1766 earthwork,
     a battle), say so and rely on the canon description; don't use a picture of a different place as if it were this one.
 - **Review every image** at large size (crops are made by the build script: 2428×1366, which removes the sparkle and
-  any fake signature). Known misses: Kerala or Mysore troops in **red coats** (read as British: ask for white, or
+  any fake signature). Known misses: a **European official** (dark coat, tricorn) when a Kerala official is meant (say "every person is
+  Indian and wears white cloth" and avoid "Europeans, tricorn hats, dark coats"); Kerala or Mysore troops in **red coats** (read as British: ask for white, or
   "long dark tunics", and add `--avoid "red coats"`); **Tamil gopurams** in Kerala towns (Kerala temples have low,
   steep tiled roofs: avoid "gopurams, tall stone temple towers"); ruins where a working fort is meant; English
   Gothic towers on Dutch churches. Retake in a new chat, keep the old prompt as `<id>.v1.txt` and archive the old

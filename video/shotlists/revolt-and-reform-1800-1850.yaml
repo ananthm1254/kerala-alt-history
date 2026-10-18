@@ -1,0 +1,87 @@
+# Shot list for "Revolt and Reform, 1800-1850". The design; video/scenes/revolt_and_reform.py implements it.
+# Cues are narration words ("@word ¶n"). Frames in revolt-and-reform-1800-1850.frames.yaml; numbers from the sim
+# runs named (strengths and losses as drawn, rounded to whole men).
+slug: revolt-and-reform-1800-1850
+segments:
+  "0":
+    - {still: 01-kundara, date: "11 January 1809"}
+    - {at: "@Within ¶1", still: 11-mannadi}
+    - {at: title, card: "Revolt and Reform · 1800 – 1850"}
+  P:
+    - {card: 02-coast-1800, title: "Prologue · The Kingdom of 1800"}
+    - {map: coast, view: [75.8, 10.36, 820], borders: 1799, date: "1800"}
+    - {at: "@Kanyakumari ¶2", label: Kanyakumari}
+    - {at: "@Mulki ¶2", place: Mulki}
+    - {at: "@islands ¶2", regions: [Laccadives, Amindivi]}
+    - {at: "@Travancore/@Cochin/@Malabar/@Canara ¶2", regions: "division names, offshore"}
+    - {at: "@styled ¶2", caption: "Raja of Travancore and Kerala"}
+    - {at: "@Pazhassi ¶2", note: "Pazhassi Raja (Wayanad)"}
+    - {at: "@Cannanore ¶2", still: 03-cannanore, caption: "The Company's force at Cannanore"}
+  "1":
+    - {card: 04-revenue-office, title: "Chapter 1 · The Dalawa · 1802 – 1805"}
+    - {at: "@1802 ¶3", caption: "Velu Thampi, Dalawa"}
+    - {at: "@1803 ¶3", map: north, borders: "1799 -> 1803 (Wayanad)"}
+    - {at: "@1804 ¶4", still: 05-mutiny-1804}
+    - {at: "@About ¶4", map: south, run: pol-1798-1807-centralise-s1799,
+       units: ["Nair brigade 6,363 (rebels)", "Company 3,407", "Loyal troops 1,699"], losses: ["−2,423", "−148"]}
+    - {at: "¶5", still: 03-cannanore, caption: "Subsidiary treaty, 12 January 1805"}
+    - {at: "@subsidy ¶5", chart: "Revenue, subsidy and surplus, 1800-1807 (econ-1798-1807-s1798)"}
+    - {at: "¶6", map: central, place: Thrissur, note: "Sakthan Thampuran d. September 1805"}
+    - {at: "@lived ¶6", still: 06-wayanad, caption: "Pazhassi Raja"}
+  "2":
+    - {card: 08-quilon-1809, title: "Chapter 2 · Velu Thampi's Revolt · 1808 – 1809"}
+    - {map: central, place: "the Residency, Bolghatty", unit: "Paliath Achan"}
+    - {at: "@December ¶8", still: 07-bolghatty-night}
+    - {at: "@Then ¶8", still: 01-kundara, caption: "The Kundara Proclamation"}
+    - {at: "¶9", map: south, run: mil-1808-1817-velu-thampi-revolt-s1808,
+       units: ["Nair levies 28,387", "Chalmers 2,763"], arrow: "levies -> Quilon", losses: ["−1,382", "−181"]}
+    - {at: "@nineteenth ¶9", still: x-fort-cochin, caption: "Fort Cochin: 3,379 rebels repulsed by 892"}
+    - {at: "¶10", still: 09-aramboly}
+    - {at: "@held ¶10", map: south, units: ["Rebel lines 12,173", "Saint Leger 5,801"], marker: Aramboly,
+       losses: ["−2,901", "−346"]}
+    - {at: "@Udayagiri ¶10", still: 10-padmanabhapuram}
+    - {at: "¶11", map: full, note: "Malabar quiet; Pazhassi loyal"}
+    - {at: "@March ¶11", still: 11-mannadi, caption: "Velu Thampi dies at Mannadi"}
+    - {at: "¶12", map: south, markers: [Quilon, Aramboly, Mannadi], captions: ["~2,300 rebels, ~9,000 civilians",
+       "Indemnity 15.1 lakh"]}
+  "3":
+    - {card: 12-rani-court, title: "Chapter 3 · The Ranis and the Resident · 1810 – 1829"}
+    - {captions: ["Rani Gowri Lakshmi Bayi", "Colonel John Munro"]}
+    - {at: "@courts ¶13", map: full, borders: 1803, regions: "four divisions", caption: "1,471 temples"}
+    - {at: "¶14", captions: ["slave sales banned 1812", "vaccination 1813", "Swathi Thirunal born",
+       "Gowri Parvathi Bayi, regent"]}
+    - {at: "@1816 ¶15", marker: "Temple trustees' rising"}
+    - {at: "@June ¶15", still: 13-village-school, caption: "Royal Rescript"}
+    - {at: "¶16", still: 14-school-burning, caption: "1,142 v 113"}
+    - {at: "¶17", still: 16-cholera-port, then: "map, ports, caption ~55,500 dead (epi-1818-1827-s1818)"}
+    - {at: "@1824 ¶18", still: 15-paddy-slaves}
+    - {at: "@landlords ¶18", map: north, run: pol-1818-1827-grow-s1822,
+       units: ["retainers 4,857", "Company 615", "Kerala 1,832"], losses: ["−889", "−70"]}
+    - {at: "¶19", map: south, marker: "Channar clashes"}
+    - {at: "@1829 ¶19", still: 13-village-school, caption: "a jacket for any woman"}
+    - {at: "@April ¶19", still: 12-rani-court, caption: "Swathi Thirunal takes power"}
+  "4":
+    - {card: 19-canal-works, title: "Chapter 4 · Swathi Thirunal · 1829 – 1846", captions: ["reserve 65 lakh",
+       "Subba Rao", "78 lakh on works"]}
+    - {at: "¶21", map: south, notes: "six institutions at Thiruvananthapuram", stills: [17-press, 18-observatory]}
+    - {at: "¶22", map: canara, run: pol-1828-1837-expanded-jacket-for-all-s1830, region: "Coorg (Company)",
+       units: ["Coorg and Sullia 2,996", "Company 887", "Kerala 2,325"], arrow: "Sullia -> Mangalore"}
+    - {at: "¶23", map: south, place: Swamithope, run: pol-1838-1847-grow-free-womb-tolerate-s1840,
+       units: ["Conservatives 4,147", "Kerala 1,611", "Company 769"]}
+    - {at: "@last ¶23", chart: "Risings against the crown, 1804-1838"}
+    - {at: "¶24", still: 21-palace-temple, captions: ["Cullen", "the king keeps his Dewan"]}
+    - {at: "¶25", still: 15-paddy-slaves, caption: "Free Birth Proclamation", then: "map, four English-school towns"}
+    - {at: "@December ¶25", still: 21-palace-temple, caption: "Swathi Thirunal dies, aged 33"}
+  "5":
+    - {card: 22-tellicherry-press, title: "Chapter 5 · Emancipation · 1847 – 1850"}
+    - {still: 21-palace-temple, captions: ["Uthram Thirunal installed", "Krishna Rao, Dewan"]}
+    - {at: "@newspapers ¶27", still: 22-tellicherry-press}
+    - {at: "@Malabar ¶27", map: north, markers: "one outbreak 1847, three 1848 (unrest runs)"}
+    - {at: "@Ernad ¶28", regions: [Ernad, Valluvanad], caption: "Ernad court"}
+    - {at: "@Emancipation ¶28", still: 15-paddy-slaves, captions: ["Emancipation Proclamation", "bonds 30 lakh"]}
+    - {at: "¶29", still: 23-freed-families, caption: "about 600,000 freed"}
+  E:
+    - {card: 02-coast-1800, title: "Epilogue · Fifty Years", caption: "population 3.35 M -> 4.39 M"}
+    - {at: "@courts ¶30", chart: "Schools and literacy, 1817-1847 (soc runs)"}
+    - {at: "@enemies ¶30", map: full, region: Malabar}
+    - {at: "@answer ¶30", still: 18-observatory, card: "Next film · The University and the Railway"}

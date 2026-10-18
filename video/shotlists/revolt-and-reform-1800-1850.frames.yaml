@@ -1,0 +1,11 @@
+# Map frames (basemaps) for "Revolt and Reform, 1800-1850". Rendered by pipeline/basemap.py into
+# KV_HOME/renders/revolt-and-reform-1800-1850/basemaps/<name>.png + .json. Centre lon/lat, height in km (UTM 43N).
+# full, central, north and canara are the first film's frames (copied, not re-rendered).
+frames:
+  full:        {lon: 75.60, lat: 10.65, height_km: 640}   # whole coast and the islands: divisions, cholera, schools
+  south:       {lon: 76.95, lat: 8.80,  height_km: 240}   # 1804 and 1809: Quilon, Kundara, Mannadi, Aramboly, the capital
+  central:     {lon: 76.30, lat: 10.10, height_km: 220}   # Bolghatty, Fort Cochin, Thrissur, Kottayam
+  north:       {lon: 75.85, lat: 11.45, height_km: 330}   # Malabar, Wayanad, Ernad, Tellicherry
+  canara:      {lon: 75.20, lat: 12.75, height_km: 200}   # Mangalore, Sullia, Coorg
+  coast:       {lon: 75.80, lat: 10.36, height_km: 820}   # prologue: Kanyakumari above the subtitle band, the Mulki below the date card
+  ghats:       {lon: 75.55, lat: 12.15, height_km: 300}   # 1834-37: Wayanad, Coorg, Sullia and Mangalore in one view

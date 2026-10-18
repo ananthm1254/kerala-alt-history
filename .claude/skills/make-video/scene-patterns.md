@@ -91,3 +91,15 @@ new kind of chart; keep the dark panel, the title band and the run ids in small 
    on borders made at a wide view (make them again on the closer map).
 8. **Segment longer than its slot:** animations after an `until` that has already passed push everything later;
    the build prints a WARNING. Shorten run times or start the beat earlier.
+9. **Charts must leave with `drop_chart`:** a chart's `intro()` should be `FadeIn(self)` (so the chart itself is in
+   the scene), and parts animated in on their own (bars) need a z-index above the chart's panel
+   (`set_z_index(self.z_index + 1)`), or they draw behind it. Drop the date card while a full-width chart is up.
+10. **Don't zoom a world that a still is covering** (a 0.1 s `w.view` under a painting left a ghost strip on the
+    coast after `back_to`). Zoom before the cut, or make a new world.
+11. **Slow, swelling renders mean a per-frame leak.** The second film's chapters took 15 min each at preview size
+    and grew to 6 GB: `geo.MapFrame` built a new pyproj Transformer for every lon/lat conversion (every pinned label,
+    every frame). It is cached now (`geo._transformer`). If it happens again, log memory after each `play`
+    (see the second film's plan §8) before blaming the machine.
+12. **A render killed mid-way can leave an empty text SVG** in `segs/<id>/manim/texts/`; the next render fails with
+    `ParseError: no element found`. Delete zero-byte `.svg` files there.
+

@@ -44,6 +44,34 @@ pronounce:
   Kanyakumari: "kˌʌnjəkˈʊməɹi"         # kˈanɪˌakjuːməɹi
   Alappuzha: "ˈɑːləpˌʊʒə"              # əlˈapʌʒə
   Sri: "ʃɹˈiː"                         # sɹˌiː
+  # Added 2026-10-18 for "Revolt and Reform, 1800-1850" from Kokoro's unaided G2P (in the comments). Needs an ear check.
+  Velu: "vˈAluː"                       # vˈɛluː
+  Thampi: "tˈʌmpi"                     # θˈampi
+  Thampuran: "tˈʌmpʊɹən"               # θˈampjʊəɹən
+  Sakthan: "ʃˈʌktən"                   # sˈakθən
+  Balarama: "bˌʌləɹˈɑːmə"              # bˌaləɹˈɑːmə
+  Kurichiya: "kˈʊɹɪʧɪjə"               # kjˈʊəɹɪʧˌɪjə
+  Kurumba: "kˈʊɹʊmbə"                  # kjʊəɹˈʌmbə
+  Quilon: "kwˈiːlɒn"                   # kwˈɪlɒn
+  Padmanabhapuram: "pˌʌdmənˌɑːbəpˈʊɹəm"  # pˈadmənˌabhəpˌʊəɹəm
+  Mannadi: "mˈʌnɑːdi"                  # manˈadi
+  Kannammoola: "kˈʌnəmˌuːlə"           # kˈanəmˌuːlə
+  Ummini: "ˈʊmmɪni"                    # ʌmˈiːnɪ
+  Parvathi: "pˈɑːvəti"                 # pɑːvˈaθɪ
+  Swathi: "swˈɑːti"                    # swˈɒthI
+  Thirunal: "tˈɪɹʊnɑːl"                # θɜːjˈuːnᵊl
+  Irayimman: "ˈɪɹəjɪmmən"              # ɪɹˈAɪmən
+  Ezhava: "ˈiːʒəvə"                    # ɛʒˈɑːvə
+  Tiyya: "tˈiːjə"                      # tˈɪjjə
+  Nadar: "nˈɑːdɑː"                     # nˈadɑː
+  Vaikundar: "vˈIkʊndɑː"               # vˈAkəndˌɑː
+  Sullia: "sˈʊljə"                     # sˈʌlɪə
+  Uthram: "ˈʊtɹəm"                     # ˈʌθɹam
+  Mappila: "mˈʌpɪlə"                   # mapˈɪlə
+  Ernad: "ˈɛɹnɑːd"                     # ˈɜːnad
+  Valluvanad: "vˈʌlʊvənˌɑːd"           # vˈaluːvˌanad
+  Kollam: "kˈQləm"                     # kˈɒlam
+  Dewan: "dɪwˈɑːn"                     # djˈuːən
 
 # Gemini TTS (the channel voice): plain-English respellings substituted into the spoken text only (subtitles keep
 # the script's spelling), and heard_ok = Whisper spellings of the name's last word that mean it was said right.

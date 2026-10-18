@@ -1,0 +1,193 @@
+style: period_oil
+note: Subjects from revolt-and-reform-1800-1850.plan.md §1 (approved 2026-10-18). Prompts built with pipeline/prompts.py;
+  `reference` = real pictures attached in the Gemini chat (references.yaml).
+images:
+- id: 01-kundara
+  used_for: cold open, title
+  year: 1810
+  subject: 'Dawn in low hill country: a crowd of Nair men in white waist-cloths with swords, round shields and matchlocks
+    gathered in an open space before a small tiled-roof temple; a man on the steps reads aloud from a long palm-leaf sheet;
+    smoke of cooking fires.'
+  avoid:
+  - red coats
+  - gopurams, tall stone temple towers
+  reference: []
+- id: 02-coast-1800
+  used_for: prologue
+  year: 1800
+  subject: 'A broad Kerala backwater at a port town: tiled-roof warehouses, canals with country boats and long rice barges,
+    a few ocean sailing ships beyond the bar, coconut palms.'
+  avoid: &id001
+  - gopurams, tall stone temple towers
+  reference: []
+- id: 03-cannanore
+  used_for: prologue
+  year: 1800
+  subject: A triangular laterite sea fort on a low headland, with a Company barracks of whitewashed buildings behind it; sepoys
+    on parade, the sea and fishing boats below.
+  avoid: []
+  reference:
+  - st-angelo-fort
+- id: 04-revenue-office
+  used_for: ch. 1
+  year: 1805
+  subject: 'Inside a revenue office with a tiled roof and wooden pillars: clerks seated on mats writing on palm leaves, sacks
+    of coin and pepper, scales, a stern official standing (seen from behind).'
+  avoid:
+  - red coats
+  reference: []
+- id: 05-mutiny-1804
+  used_for: ch. 1
+  year: 1805
+  subject: 'A parade ground before a fort: a mass of Nair soldiers in white with muskets in disorder, facing two ranks of
+    Company sepoys in red coats with levelled bayonets and a field gun; smoke.'
+  avoid: []
+  reference: []
+- id: 06-wayanad
+  used_for: ch. 1, ch. 4
+  year: 1805
+  subject: Misty forested hills of Wayanad at dawn; a small band of hill men with bows and spears on a path among tall trees;
+    a thatched hamlet in a clearing.
+  avoid:
+  - red coats
+  reference: []
+- id: 07-bolghatty-night
+  used_for: ch. 2
+  year: 1810
+  subject: 'Night: a two-storey Dutch-built mansion with a hipped tiled roof on a small palm-covered island in a harbour;
+    torches of a crowd of armed men among the trees; a small boat rowing out to a ship at anchor.'
+  avoid:
+  - red coats
+  reference:
+  - bolghatty-palace
+- id: 08-quilon-1809
+  used_for: ch. 2
+  year: 1810
+  subject: 'Open ground near a coastal town: a great crowd of Nair levies in white with swords and matchlocks charging a thin
+    line of Company sepoys in red and blue with two field guns firing; dense smoke, palms.'
+  avoid: []
+  reference: []
+- id: 09-aramboly
+  used_for: ch. 2
+  year: 1810
+  subject: 'A mountain pass between bare rocky hills: a line of stone-and-earth fortifications across the gap, Company troops
+    climbing to storm it through smoke; dry scrub and palmyra palms.'
+  avoid: []
+  reference:
+  - aralvaimozhi-pass
+- id: 10-padmanabhapuram
+  used_for: ch. 2
+  year: 1810
+  subject: The courtyard of a Kerala wooden palace with steep tiled roofs and carved gables, Company sepoys standing guard,
+    a quiet occupation.
+  avoid: []
+  reference:
+  - padmanabhapuram-palace
+- id: 11-mannadi
+  used_for: ch. 2
+  year: 1810
+  subject: 'Dusk in a forest clearing: a small, simple tiled-roof temple with a single oil lamp burning, empty; long shadows.'
+  avoid:
+  - gopurams, tall stone temple towers
+  - people
+  reference: []
+- id: 12-rani-court
+  used_for: ch. 3
+  year: 1815
+  subject: 'A palace audience hall with a tiled roof and carved pillars: a young queen seated on a low throne, seen from behind
+    and far off; courtiers in white; a British officer in a dark coat bowing.'
+  avoid:
+  - red coats
+  reference: []
+- id: 13-village-school
+  used_for: ch. 3, ch. 4
+  year: 1820
+  subject: 'A village school under a thatched shed in palm country: rows of boys and a few girls writing in sand with their
+    fingers, in separate groups; a teacher with palm-leaf books.'
+  avoid: *id001
+  reference: []
+- id: 14-school-burning
+  used_for: ch. 3
+  year: 1820
+  subject: 'Night: a thatched village school shed burning in a palm grove; dark figures with torches running; smoke against
+    the stars.'
+  avoid: *id001
+  reference: []
+- id: 15-paddy-slaves
+  used_for: ch. 3, ch. 5
+  year: 1820
+  subject: Agrestic labourers, men and women in brief dark cloth, working a flooded paddy field under monsoon cloud; a landlord's
+    servant with an umbrella watching from the bund.
+  avoid:
+  - red coats
+  reference: []
+- id: 16-cholera-port
+  used_for: ch. 3
+  year: 1820
+  subject: 'A coastal port town emptied by plague: closed shutters, a lone bullock cart, smoke rising from pyres on the beach,
+    ships idle in the roads.'
+  avoid:
+  - corpses
+  reference: []
+- id: 17-press
+  used_for: ch. 4
+  year: 1835
+  subject: 'A printing room: a wooden hand press, a printer pulling the bar, sheets of printed paper hanging to dry on lines,
+    type cases on tables.'
+  avoid: []
+  reference: []
+- id: 18-observatory
+  used_for: ch. 4
+  year: 1840
+  subject: A small classical observatory building with a domed roof on a low wooded hill above Thiruvananthapuram, a telescope
+    visible through an opening, evening sky.
+  avoid: []
+  reference:
+  - trivandrum-observatory-1837
+  - trivandrum-observatory-1837b
+- id: 19-canal-works
+  used_for: ch. 4
+  year: 1835
+  subject: Labourers digging and lining a long canal through flat paddy country, baskets of earth on their heads, boats waiting,
+    an overseer with plans.
+  avoid:
+  - red coats
+  reference: []
+- id: 20-sullia-march
+  used_for: ch. 4
+  year: 1840
+  subject: A column of hill rebels with matchlocks and long knives coming down a forest road from the Ghats toward a coastal
+    plain and a river town far below.
+  avoid:
+  - red coats
+  reference: []
+- id: 21-palace-temple
+  used_for: ch. 4 (1846)
+  year: 1845
+  subject: A long two-storey wooden palace with carved horse-shaped brackets under the eaves, beside a great temple tank,
+    at dusk; a few lamps lit.
+  avoid: *id001
+  reference:
+  - kuthira-malika
+- id: 22-tellicherry-press
+  used_for: ch. 5
+  year: 1850
+  subject: A missionary's bungalow on a low hill near the sea at Tellicherry, verandah with a lithographic press; printed
+    sheets; coconut palms.
+  avoid: []
+  reference:
+  - gundert-bungalow
+- id: 23-freed-families
+  used_for: ch. 5, epilogue
+  year: 1850
+  subject: 'Morning: freed labouring families walking with bundles and tools to new plots of open land at the edge of the
+    paddy fields, building small thatched huts; children; bright light.'
+  avoid:
+  - red coats
+  reference: []
+- id: x-fort-cochin
+  used_for: ch. 2 (Fort Cochin, 1809)
+  reused: wars-for-kerala-1757-1799/19-fort-cochin-1795 (crop copied)
+- id: x-laccadives
+  used_for: prologue (the islands)
+  reused: wars-for-kerala-1757-1799/18-laccadives (crop copied)

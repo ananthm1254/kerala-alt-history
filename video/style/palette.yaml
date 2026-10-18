@@ -32,6 +32,7 @@ factions:
   kerala:     {name: "Kerala (post-1947)", color: "#A3182F", text: "#FFFFFF"}
   india:      {name: "India",      color: "#D98A3D", text: "#1E1A12"}
   neutral:    {name: "Neutral",    color: "#8C8577", text: "#FFFFFF"}
+  rebels:     {name: "Rebels",     color: "#7A5A2E", text: "#FFFFFF"}   # risings against the crown (1804-1838)
 
 ui:
   title_font: "Cinzel"
