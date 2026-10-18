@@ -142,6 +142,12 @@ def check_comfy() -> None:
 
 
 def check_optional() -> None:
+    try:
+        from pipeline.tts import gemini_key
+        gemini_key()  # never printed
+        rec("PASS", "GEMINI_API_KEY (Gemini TTS)", "set")
+    except Exception:  # noqa: BLE001
+        rec("WARN", "GEMINI_API_KEY (Gemini TTS)", "not set: Kokoro only")
     rec("SKIP", "Blender", "not installed (user choice, 2026-10-18)")
     rec("SKIP", "Remotion", "not installed: manim + ffmpeg cover the needs (see video/README.md)")
 

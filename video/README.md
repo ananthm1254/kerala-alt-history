@@ -40,9 +40,12 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
    frame, beats, and which narration word triggers each beat.
 3. **Assets**:
    - basemaps: `pipeline/basemap.py` renders physical terrain for any frame (6K PNG + MapFrame JSON, about 13 s).
-   - illustrations: `pipeline/imagegen.py` (ComfyUI API, SD 1.5 with hires fix, about 35 s an image).
+   - illustrations: prompts from `pipeline/prompts.py` (house styles in `style/image_prompts.yaml`), generated in the
+     Gemini app in the built-in browser (thinking level High, about 60 s an image) and filed with
+     `prompts.py --ingest`; offline fallback `pipeline/imagegen.py` (ComfyUI, SD 1.5 with hires fix, about 35 s).
    - borders, charts: to be built (see "Next steps").
-4. **Voice**: `pipeline/tts.py` (Kokoro `bm_george`, with the pronunciation lexicon applied).
+4. **Voice**: `pipeline/tts.py`: Kokoro `bm_george` (local, default) or `--backend gemini` (Gemini TTS via
+   `GEMINI_API_KEY`, read from the Windows user environment if the shell doesn't have it). See STYLE.md, "Voice".
 5. **Subtitles + timing**: `pipeline/subtitles.py` (faster-whisper medium). Word times drive the animation beats, the
    script's spelling replaces Whisper's, and it writes `.srt` (YouTube captions) and `.ass` (burn-in).
 6. **Render**: a manim scene (`video/scenes/<slug>.py`, a `kg.MapScene`) renders the **vector overlay** with
@@ -63,7 +66,9 @@ $PY video/pipeline/make_smoke_test.py                   # full smoke test (add -
 $PY video/pipeline/make_smoke_test.py --skip-ai         # re-render picture only, reusing voice + subtitles
 $PY video/pipeline/basemap.py --lon 76.3 --lat 10 --height-km 250 --out /c/Users/anant/kerala-video/renders/x/central
 $PY video/pipeline/imagegen.py --prompt "..." --out /c/Users/anant/kerala-video/assets/generated/x.png --stop
-$PY video/pipeline/tts.py --text "..." --out n.wav
+$PY video/pipeline/tts.py --text "..." --out n.wav                     # Kokoro
+$PY video/pipeline/tts.py --backend gemini --voice Charon --text "..." --out n.wav
+$PY video/pipeline/prompts.py --style period_oil --subject "Subject: ..."   # image prompt to paste into Gemini
 $PY video/pipeline/subtitles.py --audio n.wav --script video/scripts/x.md --out subs --offset 7
 $PY video/pipeline/fetch_assets.py                      # (re)download geodata + fonts
 powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
@@ -103,7 +108,9 @@ of rendering, plus AI steps that are done once and cached.
   terms, and gains little over manim for vector maps. Revisit only for web-style chart graphics.
 - **Blender**: not installed (user's choice). Possible later use: 3D terrain fly-overs.
 - **Kokoro** for voice: local, Apache-2.0, 82 M parameters, fast on 4 GB. A human or cloned narrator would be an upgrade.
-- **SD 1.5** for illustrations: small enough for 4 GB. SDXL is the obvious upgrade (licence already checked).
+- **Illustrations:** Gemini app images (prompted as aged period paintings) beat SD 1.5 clearly in the 2026-10-18
+  test; Gemini *API* image generation is not on the user's tier, so the app is driven in the built-in browser.
+  SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
 ## Next steps (not built yet)
 - Period border overlays (`video/assets/borders/<year>.geojson`) drawn from the wiki and sources, plus `kg.territory()`

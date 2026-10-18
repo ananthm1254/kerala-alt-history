@@ -5,6 +5,7 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-18 | Video illustrations: Gemini app images prompted as aged period paintings (`video/style/image_prompts.yaml`, thinking level High) replace SD 1.5 as the main source (user judged plain Gemini output "too AI-like"; the period prompt fixed it); SD 1.5 kept as fallback. Gemini TTS added as an optional voice; Kokoro stays default until the user picks by ear. Google's terms on watermark cropping and commercial use still to check | user / Claude | video/style/STYLE.md |
 | 2026-10-18 | **Video pipeline** set up for YouTube videos: heavy files outside OneDrive in `C:\Users\anant\kerala-video` (user); SD 1.5 only, SDXL not downloaded (user); Blender skipped (user); Remotion not installed (Claude: manim + ffmpeg suffice) | user / Claude | video/README.md |
 | 2026-10-18 | Method: manim renders only the vector overlay (transparent) and logs a map track; the terrain is drawn from the track by `mapcam.py` and composited in ffmpeg (3-5x faster than manim resampling a 6K map); Whisper timings drive animation beats; videos narrate approved canon only, with an ALTERNATE HISTORY tag | Claude | video/pipeline/kg.py, video/style/STYLE.md |
 | 2026-10-17 | Fixes to approved 1878–87 text after the final re-run (found by the wiki writer): Periyar 8,000 acres and Rs 40,000 (1886); 1879 deficit Rs 2.3 lakh; Seminary case wording (Mathews Mar Athanasius d. 1877); Govinda Menon 1880 in the state summary | Claude | timeline/1879.md, 1886.md |

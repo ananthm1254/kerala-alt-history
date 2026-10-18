@@ -5,3 +5,9 @@
 pronounce:
   Lannoy: "lænwˈɑː"        # Eustachius De Lannoy; French place-name Lannoy is [lanwa]
   Thrissur: "tɹˈɪʃuːɹ"      # unaided Kokoro says θɹˈɪʃə ("Thrisha"); Malayalam starts with a dental t. Needs an ear check
+
+# Plain-English respellings for Gemini TTS (it can't take IPA); substituted into the spoken text only
+# (subtitles keep the script's spelling).
+respell:
+  De Lannoy: "De Lanwah"
+  Thrissur: "Thrissoor"

@@ -1,0 +1,64 @@
+# Image prompt templates. pipeline/prompts.py builds a full prompt from a style + a scene description.
+# The style blocks hold everything that should be the same across a video (painter, technique, palette,
+# ageing, what to avoid); a shot only supplies its subject. Tested 2026-10-18 on the smoke-test title scene:
+# the "period_oil" style gave convincing aged-canvas results in the Gemini app (thinking level High is best);
+# a plain "historical oil painting" prompt looked like digital art. See video/style/STYLE.md, "Illustrations".
+
+styles:
+  period_oil:
+    # Pre-1830 scenes: British topographical painters who worked in India in this period.
+    frame: >-
+      Generate an image, wide 16:9. It must look like a photograph of a real, aged oil painting on canvas made
+      around {painted_year} by a British topographical painter travelling in South India, in the manner of
+      William Hodges and Thomas and William Daniell (their Indian landscapes of the 1780s and 1790s).
+    figures: >-
+      People are painted as small loosely-brushed figures without facial detail, small within a big landscape.
+    technique: >-
+      Painting technique: thin translucent glazes over a warm ochre ground showing through, loose visible
+      brushwork, soft lost edges, slight impasto only on the brightest highlights; foliage dabbed and suggested
+      rather than drawn leaf by leaf; atmospheric perspective with distant forms dissolving into pale blue-grey haze.
+    palette: >-
+      Palette limited to earth pigments: raw and burnt umber, yellow ochre, terre verte, Prussian blue,
+      lead white, a little vermilion.
+    ageing: >-
+      The surface has aged: yellowed varnish warming everything, fine craquelure, visible canvas weave,
+      slightly darkened edges. Low contrast, muted, gentle tonal transitions.
+    avoid: >-
+      Avoid entirely: digital painting, concept art, game art, CGI, HDR, smooth airbrushed gradients, crisp
+      outlines, sharp detail everywhere, saturated colours, glossy finish, cinematic lighting, close-up figures,
+      faces, text, signatures, frames{extra_avoid}.
+    defaults: {painted_year: 1790, extra_avoid: ""}
+
+  company_painting:
+    # Alternative for court, administration and people scenes (untested): Indian artists working for Europeans.
+    frame: >-
+      Generate an image, wide 16:9. It must look like a photograph of a real Company-school painting from
+      South India, about {painted_year}: opaque watercolour and gouache on European paper by an Indian artist.
+    figures: >-
+      Figures are formal and slightly stylised, in profile or three-quarter view, with flat costume patterns
+      and no portrait likenesses.
+    technique: >-
+      Even, careful brushwork, flat areas of colour with fine outlines, a plain or simply indicated background,
+      little perspective depth.
+    palette: >-
+      Soft mineral colours: indigo, red ochre, yellow, malachite green, lamp black, with paper tone showing.
+    ageing: >-
+      The paper has aged: foxing spots, slight yellowing, a faint crease, soft wear at the edges.
+    avoid: >-
+      Avoid entirely: digital painting, CGI, photorealism, oil-paint texture, dramatic lighting, saturated neon
+      colours, text, inscriptions, signatures, frames{extra_avoid}.
+    defaults: {painted_year: 1800, extra_avoid: ""}
+
+# The smoke-test title scene, as a worked example of a shot's subject.
+examples:
+  smoke_test_title:
+    style: period_oil
+    painted_year: 1790
+    extra_avoid: ", horses"
+    subject: >-
+      Subject: October 1757, Kerala. Seen from a slight rise, a long column of Travancore foot soldiers winds
+      along a sandy track beside a wide backwater lagoon edged with coconut palms; the column recedes into hazy
+      distance. The soldiers are Kerala men in white waist-cloths and headcloths with muskets, swords and round
+      shields; two or three small faded red pennants. A thatched hut and a couple of long country boats on the
+      water. A large luminous sky takes up the upper half: heavy grey post-monsoon clouds breaking to warm
+      late-afternoon light.

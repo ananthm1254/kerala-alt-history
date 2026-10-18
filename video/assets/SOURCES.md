@@ -27,6 +27,12 @@ Cinzel (variable), EB Garamond + Italic (variable), Noto Sans (variable), Noto S
 | Whisper medium (CTranslate2) | Systran/faster-whisper-medium (HF cache) | MIT | Subtitle timing |
 | spaCy en_core_web_sm 3.8.0 | explosion/spacy-models | MIT | Needed by Kokoro's G2P |
 
+## Online services
+| Service | Use | Terms |
+|---|---|---|
+| Gemini app (gemini.google.com), user's Google account | Illustrations (Flash, thinking High) | Consumer Gemini terms. **Commercial use and cropping the visible watermark not yet checked.** Images also carry an invisible SynthID mark |
+| Gemini API, `gemini-2.5-flash-preview-tts` / `gemini-3.8-flash-tts` (user's free-tier key in `GEMINI_API_KEY`) | Optional narration | Gemini API terms; on the free tier, prompts and outputs may be used by Google to improve its products |
+
 ## Tools
 ffmpeg 8.1 (BtbN GPL build, with NVENC), ComfyUI (GPL-3.0; its licence does not cover generated images), manim CE
 0.22 (MIT), moviepy (MIT), uv (MIT/Apache), Python 3.11.17 (uv-managed).

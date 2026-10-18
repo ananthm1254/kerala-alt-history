@@ -55,21 +55,36 @@ passed off as real history.
 - **Charts** (population, revenue, elections): matplotlib or manim in the same palette, EB Garamond titles,
   Noto Sans numbers, the sim run id in small type in the corner.
 
-## Illustrations (ComfyUI)
-- Painterly "historical oil painting" style, warm light, darkened 35% under titles. Always keep the prompt and seed
-  (sidecar `.json`).
-- **With SD 1.5, use wide shots with distant masses of figures.** Close-ups give broken anatomy and anachronistic
-  dress (the smoke test's first seed drew European-style cavalry). Avoid modern objects, flags you can't verify, and
-  identifiable faces of real people.
-- Review every image by eye for anachronisms: dress, weapons, architecture, flora (coconut palms are fine; no pine
-  forests on the Kerala coast).
+## Illustrations
+- **Look:** a photograph of a real, aged period painting, never "digital art". For pre-1830 scenes use the
+  `period_oil` style in `image_prompts.yaml` (British topographical painters in India: Hodges, the Daniells; glazes,
+  earth palette, yellowed varnish, craquelure, small loosely painted figures). `company_painting` (Indian artists'
+  gouache) is an untested alternative for court and people scenes. Build every prompt with
+  `pipeline/prompts.py` so the style stays the same across a video; a shot supplies only its subject.
+- **Source:** the Gemini app (gemini.google.com) in the built-in browser, thinking level **High** (about 60 s an
+  image, 2752×1536). Its images follow the subject far better than SD 1.5. SD 1.5 (`imagegen.py`) is the offline
+  fallback; with it, use wide shots with distant figures only.
+- **Gemini artefacts:** a visible sparkle watermark (bottom right) and sometimes a fake painter's signature (bottom
+  left). A centred 16:9 crop of about 2428×1366 removes both. **Whether removing the watermark is allowed, and
+  whether app images may be used in monetised videos, is not yet checked against Google's terms: check before
+  the first upload.**
+- Every image is saved with a `.json` record (prompt, model, size, original file name); `prompts.py --ingest`
+  moves a download into the assets and writes it. Gemini has no seed, so keep the file you approve.
+- Darken 35% under titles. Review every image for anachronisms: dress, weapons, architecture, flora (coconut palms
+  are fine; no pine forests on the Kerala coast). No identifiable faces of real people, no unverifiable flags.
 
 ## Voice
-- Kokoro `bm_george` (British male), speed 1.0, 0.25 s pause between paragraphs. One script paragraph is one
-  narration block.
+- Default: Kokoro `bm_george` (British male), speed 1.0, 0.25 s pause between paragraphs. One script paragraph is
+  one narration block. It is local and repeatable, and says Travancore and Zamorin correctly.
+- Option: Gemini TTS (`tts.py --backend gemini`, model `gemini-2.5-flash-preview-tts`, voice Charon, with a
+  "Say as a calm, measured British documentary narrator" direction). More natural delivery, but it misreads names
+  (Travancore as "Travencourt", Zamorin as "Zamarine" in the 2026-10-18 test) and varies between calls.
+  `gemini-3.8-flash-tts` reads any style direction aloud, so use it only without one. Which voice is the
+  channel's voice is the user's choice (A/B clips in `KV_HOME/assets/generated/smoke-test/tts_ab/`).
 - Every Malayalam or historical name gets checked: let Whisper transcribe the narration (`subtitles.py` prints
-  mismatches), and add an IPA entry to `lexicon.yaml` when Kokoro gets it wrong. Whisper's own prior can mask
-  mispronunciations (it wrote "Thrissur" for "Thrisha"), so the user's ear is the final check for new names.
+  mismatches). Fix Kokoro with an IPA entry under `pronounce:` in `lexicon.yaml`, Gemini with a plain respelling
+  under `respell:`. Whisper's own prior can mask mispronunciations (it wrote "Thrissur" for "Thrisha"), so the
+  user's ear is the final check for new names.
 
 ## Output
 - 1920×1080, 30 fps, H.264 NVENC (`-preset p6 -cq 19`, VBR 12 Mbit/s), AAC 192 kbit/s 48 kHz, `+faststart`.
