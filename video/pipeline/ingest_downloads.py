@@ -1,6 +1,7 @@
 """File one NEW Gemini download from ~/Downloads into a video's images, with its .json record (prompts.py --ingest).
 
-    python video/pipeline/ingest_downloads.py <slug> <image-id> <gemini-chat-id> [--wait 180]         [--note "reference: fort-cochin-daniell, https://commons.wikimedia.org/..."]
+    python video/pipeline/ingest_downloads.py <slug> <image-id> <gemini-chat-id> [--wait 180]
+        [--note "reference: fort-cochin-daniell, https://commons.wikimedia.org/..."]
 
 Run it right after clicking "Download full-sized image". It waits for a candidate: a Gemini_Generated_*.png, or a
 finished *.tmp (the desktop app's built-in browser sometimes leaves completed downloads unrenamed while its save
