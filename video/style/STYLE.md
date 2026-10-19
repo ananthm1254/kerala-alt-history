@@ -21,6 +21,12 @@ updated.
   Pillai). No invented quotes from real people.
 - Generated pictures are illustrations, not evidence: no fake documents, signatures, portraits presented as genuine
   likenesses, or photographs of real people.
+- **Portrait medallions (user, 2026-10-19):** a real person may appear on the map in a medallion only from a
+  **public-domain period portrait** (painting, engraving or early photograph), with its source page, author, date
+  and licence recorded in `KV_HOME/assets/portraits/portraits.yaml`. Anyone without one gets an **emblem
+  medallion** (crest, symbol of office, sword, quill) instead. Never an AI-generated face for a real person, and
+  alternate-history people (◆) get emblems only. Portraits are shown as they are (crop and tint to sepia allowed;
+  no repainting).
 
 ## Map
 - **Terrain:** parchment lowland `#E6D8B5` to Ghats tan `#A8946B` (full tint at 2,200 m) with soft hillshade from
@@ -91,7 +97,8 @@ updated.
 - Every image is saved with a `.json` record (prompt, model, size, original file name); `prompts.py --ingest`
   moves a download into the assets and writes it. Gemini has no seed, so keep the file you approve.
 - Darken 35% under titles. Review every image for anachronisms: dress, weapons, architecture, flora (coconut palms
-  are fine; no pine forests on the Kerala coast). No identifiable faces of real people, no unverifiable flags.
+  are fine; no pine forests on the Kerala coast). No identifiable faces of real people in AI paintings (real faces
+  appear only in portrait medallions, above), no unverifiable flags.
 
 ## Voice
 - **First video (2026-10-18): Kokoro `bm_george` at speed 0.93**, the user's choice once the Gemini TTS free tier
