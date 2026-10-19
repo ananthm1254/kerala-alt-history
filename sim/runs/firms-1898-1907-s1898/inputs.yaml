@@ -1,0 +1,8 @@
+run_id: firms-1898-1907-s1898
+engine: firms
+period: 1898-1907
+seed: 1898
+date_run: '2026-10-19'
+inputs:
+  params: params/firms.yaml
+shocks: []

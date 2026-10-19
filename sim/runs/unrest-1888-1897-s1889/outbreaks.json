@@ -1,0 +1,20 @@
+{
+ "events": [
+  {
+   "year": 1894,
+   "lambda": 0.08393404556634576,
+   "participants": 9,
+   "rebels_killed": 9,
+   "victims_killed": 2,
+   "troops": 141
+  },
+  {
+   "year": 1895,
+   "lambda": 0.08393404556634576,
+   "participants": 1,
+   "rebels_killed": 1,
+   "victims_killed": 0,
+   "troops": 94
+  }
+ ]
+}

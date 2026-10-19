@@ -1,0 +1,98 @@
+[
+ {
+  "year": 1941,
+  "mode": "party",
+  "electorate": 4267119.40105646,
+  "electorate_share_adults": 0.6018729392180144,
+  "electorate_by_stratum": {
+   "savarna": 1051643.6245073031,
+   "avarna": 1305239.066047372,
+   "bonded": 216179.68850738875,
+   "christian": 1152388.710930664,
+   "muslim": 541668.3110637318
+  },
+  "seats_by_division": {
+   "travancore": 68,
+   "cochin": 17,
+   "malabar": 51,
+   "canara": 14
+  },
+  "rule": {
+   "land_rs": 1,
+   "income_rs": 200,
+   "literacy": 1.0,
+   "women": true
+  },
+  "seats": {
+   "communist_party": 24,
+   "community_lists": 7,
+   "independents": 0,
+   "kerala_state_congress": 89,
+   "loyalist": 25,
+   "muslim_league": 5
+  },
+  "votes": {
+   "communist_party": 484033.86349708977,
+   "community_lists": 457928.8026979919,
+   "independents": 195263.39650853662,
+   "kerala_state_congress": 738964.9690989511,
+   "loyalist": 540147.8396058748,
+   "muslim_league": 143932.76922543193
+  },
+  "vote_share": {
+   "communist_party": 0.18905566730304127,
+   "community_lists": 0.17885945984411916,
+   "independents": 0.07626667163340253,
+   "kerala_state_congress": 0.2886275648922928,
+   "loyalist": 0.21097286359510825,
+   "muslim_league": 0.05621777273203589
+  }
+ },
+ {
+  "year": 1946,
+  "mode": "party",
+  "electorate": 7958701.90716888,
+  "electorate_share_adults": 1.0,
+  "electorate_by_stratum": {
+   "savarna": 1444739.7339456906,
+   "avarna": 2575792.3601964805,
+   "bonded": 790675.138581392,
+   "christian": 1801040.3006128417,
+   "muslim": 1346454.3738324752
+  },
+  "seats_by_division": {
+   "travancore": 73,
+   "cochin": 19,
+   "malabar": 54,
+   "canara": 14
+  },
+  "rule": {
+   "universal": true,
+   "women": true
+  },
+  "seats": {
+   "communist_party": 3,
+   "community_lists": 6,
+   "independents": 0,
+   "kerala_state_congress": 147,
+   "loyalist": 0,
+   "muslim_league": 4
+  },
+  "votes": {
+   "communist_party": 1030850.6586046088,
+   "community_lists": 1099123.7090627053,
+   "independents": 398665.71955331607,
+   "kerala_state_congress": 2120511.7617419455,
+   "loyalist": 617839.1279705715,
+   "muslim_league": 463274.3962284456
+  },
+  "vote_share": {
+   "communist_party": 0.17989579739757353,
+   "community_lists": 0.19181026313555866,
+   "independents": 0.06957194712491263,
+   "kerala_state_congress": 0.3700547223648009,
+   "loyalist": 0.10782033426659393,
+   "muslim_league": 0.08084693571056038
+  }
+ }
+]

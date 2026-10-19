@@ -1,0 +1,31 @@
+run_id: elec-1928-1937-s1933
+engine: elec
+period: 1928-1937
+seed: 1933
+date_run: '2026-10-19'
+inputs:
+  elections:
+    '1929':
+      seats: 120
+      rule:
+        land_rs: 5
+        income_rs: 500
+        literacy: 0.1
+        women: true
+    '1933':
+      seats: 150
+      rule:
+        land_rs: 1
+        income_rs: 200
+        literacy: 1.0
+        women: true
+      reserved: true
+    '1937':
+      seats: 150
+      rule:
+        land_rs: 1
+        income_rs: 200
+        literacy: 1.0
+        women: true
+      reserved: true
+shocks: []

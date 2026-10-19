@@ -1,0 +1,36 @@
+[
+ {
+  "year": 1905,
+  "mode": "bloc",
+  "electorate": 43317.60340413373,
+  "electorate_share_adults": 0.010873743209723724,
+  "electorate_by_stratum": {
+   "savarna": 18241.748909514186,
+   "avarna": 8866.58793415874,
+   "bonded": 719.2926532692703,
+   "christian": 11345.170873835194,
+   "muslim": 4144.803033356344
+  },
+  "seats_by_division": {
+   "travancore": 39,
+   "cochin": 10,
+   "malabar": 32,
+   "canara": 9
+  },
+  "rule": {
+   "land_rs": 50,
+   "income_rs": 2000,
+   "literacy": 0.01,
+   "women": false
+  },
+  "by_community": {
+   "savarna": 58,
+   "avarna": 8,
+   "bonded": 0,
+   "christian": 23,
+   "muslim": 1
+  },
+  "reformers": 39,
+  "seats": 90
+ }
+]

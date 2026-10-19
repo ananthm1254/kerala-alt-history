@@ -1,0 +1,122 @@
+{
+ "plantations": {
+  "eur": 211.98,
+  "kerala": 93.83,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "rubber": {
+  "eur": 15.31,
+  "kerala": 26.46,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "coir": {
+  "eur": 34.31,
+  "kerala": 43.11,
+  "state": 7.42,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.37
+ },
+ "cashew": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "tiles": {
+  "eur": 0.0,
+  "kerala": 26.94,
+  "state": 4.42,
+  "mission": 16.64,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "textiles": {
+  "eur": 6.13,
+  "kerala": 27.45,
+  "state": 9.2,
+  "mission": 0.0,
+  "outside": 4.46,
+  "coop": 1.28
+ },
+ "food_oil": {
+  "eur": 10.28,
+  "kerala": 34.29,
+  "state": 4.14,
+  "mission": 0.0,
+  "outside": 3.33,
+  "coop": 1.47
+ },
+ "minerals": {
+  "eur": 0.92,
+  "kerala": 0.88,
+  "state": 2.68,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "paper_wood": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "engineering": {
+  "eur": 5.81,
+  "kerala": 10.59,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 1.43,
+  "coop": 0.0
+ },
+ "chemicals_metals": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "railways": {
+  "eur": 78.19,
+  "kerala": 0.0,
+  "state": 324.13,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "harbour": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 0.0,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "power": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 5.29,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ },
+ "finance": {
+  "eur": 0.0,
+  "kerala": 0.0,
+  "state": 11.07,
+  "mission": 0.0,
+  "outside": 0.0,
+  "coop": 0.0
+ }
+}

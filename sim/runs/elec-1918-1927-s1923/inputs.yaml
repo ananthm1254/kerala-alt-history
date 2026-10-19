@@ -1,0 +1,29 @@
+run_id: elec-1918-1927-s1923
+engine: elec
+period: 1918-1927
+seed: 1923
+date_run: '2026-10-19'
+inputs:
+  elections:
+    '1920':
+      seats: 120
+      rule:
+        land_rs: 5
+        income_rs: 500
+        literacy: 0.1
+        women: true
+    '1923':
+      seats: 120
+      rule:
+        land_rs: 5
+        income_rs: 500
+        literacy: 0.1
+        women: true
+    '1926':
+      seats: 120
+      rule:
+        land_rs: 5
+        income_rs: 500
+        literacy: 0.1
+        women: true
+shocks: []

@@ -1,0 +1,22 @@
+run_id: elec-1938-1947-s1943
+engine: elec
+period: 1938-1947
+seed: 1943
+date_run: '2026-10-19'
+inputs:
+  elections:
+    '1941':
+      seats: 150
+      rule:
+        land_rs: 1
+        income_rs: 200
+        literacy: 1.0
+        women: true
+      reserved: true
+    '1946':
+      seats: 160
+      rule:
+        universal: true
+        women: true
+      reserved: true
+shocks: []

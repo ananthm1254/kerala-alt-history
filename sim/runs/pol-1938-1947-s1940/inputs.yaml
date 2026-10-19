@@ -1,0 +1,74 @@
+run_id: pol-1938-1947-s1940
+engine: pol
+period: 1938-1947
+seed: 1940
+date_run: '2026-10-19'
+inputs:
+  legit:
+    '1938': 1.045
+    '1939': 1.045
+    '1940': 1.045
+    '1941': 1.045
+    '1942': 1.045
+    '1943': 1.045
+    '1944': 1.045
+    '1945': 1.045
+    '1946': 0.855
+    '1947': 0.855
+  new_blows:
+  - - savarna_conservatives
+    - 0.3
+    - 1893
+  - - british_commerce
+    - 0.4
+    - 1893
+  - - officials
+    - 0.2
+    - 1892
+  - - jenmis
+    - 0.2
+    - 1898
+  - - british_commerce
+    - 0.5
+    - 1906
+  - - savarna_conservatives
+    - 0.2
+    - 1905
+  - - british_commerce
+    - 0.6
+    - 1915
+  - - savarna_conservatives
+    - 0.2
+    - 1920
+  - - jenmis
+    - 0.2
+    - 1920
+  - - british_commerce
+    - 0.3
+    - 1920
+  - - temple_trustees
+    - 1.0
+    - 1925
+  - - savarna_conservatives
+    - 0.8
+    - 1925
+  - - british_commerce
+    - 0.3
+    - 1933
+  - - temple_trustees
+    - 0.6
+    - 1936
+  - - savarna_conservatives
+    - 0.4
+    - 1936
+  - - jenmis
+    - 0.4
+    - 1933
+  - - british_commerce
+    - 0.5
+    - 1946
+  - - jenmis
+    - 0.5
+    - 1946
+  era_rule: A-AD9
+shocks: []

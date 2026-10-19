@@ -1,0 +1,74 @@
+run_id: pol-1918-1927-s1920
+engine: pol
+period: 1918-1927
+seed: 1920
+date_run: '2026-10-19'
+inputs:
+  legit:
+    '1918': 0.8075
+    '1919': 0.8075
+    '1920': 0.8075
+    '1921': 0.8075
+    '1922': 0.8075
+    '1923': 0.8075
+    '1924': 0.8075
+    '1925': 0.95
+    '1926': 0.95
+    '1927': 0.95
+  new_blows:
+  - - savarna_conservatives
+    - 0.3
+    - 1893
+  - - british_commerce
+    - 0.4
+    - 1893
+  - - officials
+    - 0.2
+    - 1892
+  - - jenmis
+    - 0.2
+    - 1898
+  - - british_commerce
+    - 0.5
+    - 1906
+  - - savarna_conservatives
+    - 0.2
+    - 1905
+  - - british_commerce
+    - 0.6
+    - 1915
+  - - savarna_conservatives
+    - 0.2
+    - 1920
+  - - jenmis
+    - 0.2
+    - 1920
+  - - british_commerce
+    - 0.3
+    - 1920
+  - - temple_trustees
+    - 1.0
+    - 1925
+  - - savarna_conservatives
+    - 0.8
+    - 1925
+  - - british_commerce
+    - 0.3
+    - 1933
+  - - temple_trustees
+    - 0.6
+    - 1936
+  - - savarna_conservatives
+    - 0.4
+    - 1936
+  - - jenmis
+    - 0.4
+    - 1933
+  - - british_commerce
+    - 0.5
+    - 1946
+  - - jenmis
+    - 0.5
+    - 1946
+  era_rule: A-AD9
+shocks: []

@@ -1,0 +1,225 @@
+[
+ {
+  "id": 9,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "food_oil",
+  "K": 40.13,
+  "sectors": {
+   "plantations": 12.34,
+   "food_oil": 6.56,
+   "rubber": 6.5,
+   "coir": 5.55,
+   "textiles": 3.98,
+   "engineering": 2.7,
+   "tiles": 2.25,
+   "minerals": 0.26
+  },
+  "bank": true
+ },
+ {
+  "id": 4,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 38.19,
+  "sectors": {
+   "plantations": 16.07,
+   "coir": 7.87,
+   "food_oil": 5.39,
+   "rubber": 3.43,
+   "textiles": 2.36,
+   "tiles": 2.34,
+   "engineering": 0.73
+  },
+  "bank": true
+ },
+ {
+  "id": 5,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 24.26,
+  "sectors": {
+   "plantations": 9.47,
+   "textiles": 4.22,
+   "food_oil": 3.38,
+   "coir": 2.11,
+   "engineering": 2.04,
+   "tiles": 1.79,
+   "rubber": 1.24
+  },
+  "bank": true
+ },
+ {
+  "id": 3,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 22.72,
+  "sectors": {
+   "plantations": 8.44,
+   "tiles": 4.11,
+   "rubber": 3.83,
+   "coir": 2.64,
+   "food_oil": 2.31,
+   "engineering": 0.67,
+   "textiles": 0.65
+  },
+  "bank": false
+ },
+ {
+  "id": 7,
+  "founded": 1888,
+  "community": "konkani",
+  "home": "tiles",
+  "K": 15.38,
+  "sectors": {
+   "coir": 5.15,
+   "plantations": 3.48,
+   "textiles": 3.1,
+   "tiles": 2.18,
+   "food_oil": 1.26
+  },
+  "bank": false
+ },
+ {
+  "id": 2,
+  "founded": 1888,
+  "community": "nair",
+  "home": "plantations",
+  "K": 14.87,
+  "sectors": {
+   "plantations": 7.34,
+   "coir": 3.11,
+   "rubber": 1.35,
+   "tiles": 1.29,
+   "textiles": 1.14,
+   "food_oil": 0.64
+  },
+  "bank": false
+ },
+ {
+  "id": 1,
+  "founded": 1888,
+  "community": "nair",
+  "home": "plantations",
+  "K": 12.13,
+  "sectors": {
+   "plantations": 5.38,
+   "tiles": 2.29,
+   "coir": 1.91,
+   "food_oil": 1.69,
+   "engineering": 0.85
+  },
+  "bank": false
+ },
+ {
+  "id": 8,
+  "founded": 1888,
+  "community": "other",
+  "home": "textiles",
+  "K": 5.16,
+  "sectors": {
+   "tiles": 1.14,
+   "plantations": 1.11,
+   "textiles": 1.06,
+   "engineering": 0.7,
+   "food_oil": 0.64,
+   "coir": 0.38
+  },
+  "bank": false
+ },
+ {
+  "id": 6,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "coir",
+  "K": 4.53,
+  "sectors": {
+   "coir": 3.27,
+   "plantations": 1.26
+  },
+  "bank": false
+ },
+ {
+  "id": 20,
+  "founded": 1891,
+  "community": "nair",
+  "home": "plantations",
+  "K": 3.79,
+  "sectors": {
+   "plantations": 1.67,
+   "food_oil": 1.42,
+   "tiles": 0.63
+  },
+  "bank": false
+ },
+ {
+  "id": 26,
+  "founded": 1894,
+  "community": "syrian_christian",
+  "home": "coir",
+  "K": 2.99,
+  "sectors": {
+   "rubber": 0.86,
+   "plantations": 0.8,
+   "coir": 0.55,
+   "tiles": 0.43,
+   "food_oil": 0.36
+  },
+  "bank": false
+ },
+ {
+  "id": 55,
+  "founded": 1903,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 2.57,
+  "sectors": {
+   "plantations": 1.17,
+   "rubber": 0.86,
+   "tiles": 0.53
+  },
+  "bank": false
+ },
+ {
+  "id": 62,
+  "founded": 1904,
+  "community": "syrian_christian",
+  "home": "food_oil",
+  "K": 1.92,
+  "sectors": {
+   "coir": 0.63,
+   "food_oil": 0.47,
+   "tiles": 0.43,
+   "rubber": 0.39
+  },
+  "bank": false
+ },
+ {
+  "id": 28,
+  "founded": 1895,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 1.86,
+  "sectors": {
+   "rubber": 0.94,
+   "plantations": 0.6,
+   "tiles": 0.32
+  },
+  "bank": false
+ },
+ {
+  "id": 122,
+  "founded": 1911,
+  "community": "syrian_christian",
+  "home": "food_oil",
+  "K": 1.81,
+  "sectors": {
+   "food_oil": 0.92,
+   "plantations": 0.89
+  },
+  "bank": false
+ }
+]

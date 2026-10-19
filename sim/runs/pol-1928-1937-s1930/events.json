@@ -1,0 +1,20 @@
+[
+ {
+  "year": 1930,
+  "group": "malabar_nobles",
+  "hazard": 0.008145758062918626,
+  "kind": "agitation"
+ },
+ {
+  "year": 1933,
+  "group": "british_commerce",
+  "hazard": 0.14101212972898897,
+  "kind": "obstruction"
+ },
+ {
+  "year": 1934,
+  "group": "jenmis",
+  "hazard": 0.024137858759585133,
+  "kind": "agitation"
+ }
+]

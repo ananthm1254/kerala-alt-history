@@ -1,0 +1,131 @@
+[
+ {
+  "year": 1929,
+  "mode": "party",
+  "electorate": 766575.731633066,
+  "electorate_share_adults": 0.141033111582968,
+  "electorate_by_stratum": {
+   "savarna": 283906.30297129124,
+   "avarna": 177019.4763843348,
+   "bonded": 21573.844700069225,
+   "christian": 207599.40377567033,
+   "muslim": 76476.70380170042
+  },
+  "seats_by_division": {
+   "travancore": 54,
+   "cochin": 14,
+   "malabar": 41,
+   "canara": 11
+  },
+  "rule": {
+   "land_rs": 5,
+   "income_rs": 500,
+   "literacy": 0.1,
+   "women": true
+  },
+  "seats": {
+   "community_lists": 6,
+   "independents": 0,
+   "kerala_state_congress": 95,
+   "loyalist": 19
+  },
+  "votes": {
+   "community_lists": 100291.31606901555,
+   "independents": 69525.94083361076,
+   "kerala_state_congress": 167594.84991233586,
+   "loyalist": 122533.33216487734
+  },
+  "vote_share": {
+   "community_lists": 0.2180504633146532,
+   "independents": 0.15116127901565787,
+   "kerala_state_congress": 0.3643798496709997,
+   "loyalist": 0.2664084079986893
+  }
+ },
+ {
+  "year": 1933,
+  "mode": "party",
+  "electorate": 3143553.6506956015,
+  "electorate_share_adults": 0.5302009371578571,
+  "electorate_by_stratum": {
+   "savarna": 845665.8030020838,
+   "avarna": 949169.4678098124,
+   "bonded": 151867.08260362849,
+   "christian": 815441.3078501286,
+   "muslim": 381409.9894299486
+  },
+  "seats_by_division": {
+   "travancore": 68,
+   "cochin": 17,
+   "malabar": 51,
+   "canara": 14
+  },
+  "rule": {
+   "land_rs": 1,
+   "income_rs": 200,
+   "literacy": 1.0,
+   "women": true
+  },
+  "seats": {
+   "community_lists": 9,
+   "independents": 0,
+   "kerala_state_congress": 134,
+   "loyalist": 7
+  },
+  "votes": {
+   "community_lists": 467055.03497978323,
+   "independents": 244381.4807494624,
+   "kerala_state_congress": 800758.0012195756,
+   "loyalist": 373937.6734685394
+  },
+  "vote_share": {
+   "community_lists": 0.24762582249149462,
+   "independents": 0.129567525537744,
+   "kerala_state_congress": 0.4245503073898469,
+   "loyalist": 0.19825634458091457
+  }
+ },
+ {
+  "year": 1937,
+  "mode": "party",
+  "electorate": 3641439.331788203,
+  "electorate_share_adults": 0.5620136793798396,
+  "electorate_by_stratum": {
+   "savarna": 941462.4502060947,
+   "avarna": 1104308.5994170615,
+   "bonded": 178813.8892757862,
+   "christian": 966825.6905139589,
+   "muslim": 450028.70237530227
+  },
+  "seats_by_division": {
+   "travancore": 68,
+   "cochin": 17,
+   "malabar": 51,
+   "canara": 14
+  },
+  "rule": {
+   "land_rs": 1,
+   "income_rs": 200,
+   "literacy": 1.0,
+   "women": true
+  },
+  "seats": {
+   "community_lists": 5,
+   "independents": 0,
+   "kerala_state_congress": 139,
+   "loyalist": 6
+  },
+  "votes": {
+   "community_lists": 486114.65329186147,
+   "independents": 217373.65966850054,
+   "kerala_state_congress": 966553.9640537363,
+   "loyalist": 514821.3220588233
+  },
+  "vote_share": {
+   "community_lists": 0.2224919914900541,
+   "independents": 0.09949072324731678,
+   "kerala_state_congress": 0.442386410055009,
+   "loyalist": 0.2356308752076201
+  }
+ }
+]

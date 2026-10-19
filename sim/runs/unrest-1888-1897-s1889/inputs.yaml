@@ -1,0 +1,8 @@
+run_id: unrest-1888-1897-s1889
+engine: unrest
+period: 1888-1897
+seed: 1889
+date_run: '2026-10-19'
+inputs:
+  khilafat_lambda_british: 3.0
+shocks: []

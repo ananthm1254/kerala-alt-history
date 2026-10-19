@@ -1,0 +1,247 @@
+[
+ {
+  "id": 4,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 61.16,
+  "sectors": {
+   "plantations": 23.07,
+   "coir": 12.43,
+   "rubber": 6.21,
+   "textiles": 5.93,
+   "food_oil": 5.84,
+   "tiles": 4.25,
+   "engineering": 2.18,
+   "cashew": 0.56,
+   "minerals": 0.5
+  },
+  "bank": true
+ },
+ {
+  "id": 3,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 40.35,
+  "sectors": {
+   "plantations": 14.31,
+   "coir": 8.13,
+   "rubber": 6.48,
+   "tiles": 4.11,
+   "food_oil": 2.99,
+   "textiles": 2.58,
+   "engineering": 1.04,
+   "cashew": 0.53
+  },
+  "bank": true
+ },
+ {
+  "id": 9,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "food_oil",
+  "K": 31.46,
+  "sectors": {
+   "plantations": 10.59,
+   "coir": 4.87,
+   "food_oil": 4.56,
+   "rubber": 3.09,
+   "tiles": 2.6,
+   "engineering": 2.55,
+   "textiles": 2.25,
+   "cashew": 0.64,
+   "minerals": 0.31
+  },
+  "bank": false
+ },
+ {
+  "id": 7,
+  "founded": 1888,
+  "community": "konkani",
+  "home": "tiles",
+  "K": 23.72,
+  "sectors": {
+   "coir": 5.42,
+   "plantations": 5.05,
+   "tiles": 5.04,
+   "textiles": 2.57,
+   "food_oil": 2.57,
+   "rubber": 1.73,
+   "engineering": 0.63,
+   "cashew": 0.5,
+   "minerals": 0.22
+  },
+  "bank": false
+ },
+ {
+  "id": 2,
+  "founded": 1888,
+  "community": "nair",
+  "home": "plantations",
+  "K": 19.53,
+  "sectors": {
+   "plantations": 7.95,
+   "coir": 3.17,
+   "rubber": 2.87,
+   "textiles": 2.77,
+   "tiles": 1.39,
+   "food_oil": 0.88,
+   "cashew": 0.5
+  },
+  "bank": false
+ },
+ {
+  "id": 1,
+  "founded": 1888,
+  "community": "nair",
+  "home": "plantations",
+  "K": 17.33,
+  "sectors": {
+   "plantations": 8.53,
+   "tiles": 2.87,
+   "coir": 2.29,
+   "food_oil": 2.06,
+   "engineering": 0.57,
+   "textiles": 0.56,
+   "cashew": 0.45
+  },
+  "bank": false
+ },
+ {
+  "id": 5,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 15.87,
+  "sectors": {
+   "plantations": 3.99,
+   "coir": 2.78,
+   "textiles": 2.45,
+   "tiles": 2.05,
+   "engineering": 1.97,
+   "food_oil": 1.06,
+   "rubber": 0.56,
+   "cashew": 0.56,
+   "paper_wood": 0.44
+  },
+  "bank": false
+ },
+ {
+  "id": 8,
+  "founded": 1888,
+  "community": "other",
+  "home": "textiles",
+  "K": 9.47,
+  "sectors": {
+   "plantations": 3.36,
+   "coir": 1.73,
+   "food_oil": 1.38,
+   "textiles": 1.2,
+   "tiles": 0.76,
+   "cashew": 0.48,
+   "engineering": 0.47
+  },
+  "bank": false
+ },
+ {
+  "id": 28,
+  "founded": 1895,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 5.51,
+  "sectors": {
+   "coir": 1.49,
+   "plantations": 1.24,
+   "tiles": 1.15,
+   "rubber": 0.63,
+   "minerals": 0.47,
+   "cashew": 0.45
+  },
+  "bank": false
+ },
+ {
+  "id": 6,
+  "founded": 1888,
+  "community": "syrian_christian",
+  "home": "coir",
+  "K": 5.14,
+  "sectors": {
+   "coir": 2.17,
+   "plantations": 2.07,
+   "food_oil": 0.9
+  },
+  "bank": false
+ },
+ {
+  "id": 203,
+  "founded": 1921,
+  "community": "nair",
+  "home": "plantations",
+  "K": 4.57,
+  "sectors": {
+   "coir": 2.0,
+   "plantations": 1.71,
+   "textiles": 0.47,
+   "engineering": 0.4
+  },
+  "bank": false
+ },
+ {
+  "id": 62,
+  "founded": 1904,
+  "community": "syrian_christian",
+  "home": "food_oil",
+  "K": 4.07,
+  "sectors": {
+   "food_oil": 1.26,
+   "plantations": 0.96,
+   "coir": 0.79,
+   "rubber": 0.77,
+   "tiles": 0.29
+  },
+  "bank": false
+ },
+ {
+  "id": 55,
+  "founded": 1903,
+  "community": "syrian_christian",
+  "home": "plantations",
+  "K": 3.95,
+  "sectors": {
+   "tiles": 1.66,
+   "plantations": 1.28,
+   "rubber": 0.58,
+   "coir": 0.44
+  },
+  "bank": false
+ },
+ {
+  "id": 26,
+  "founded": 1894,
+  "community": "syrian_christian",
+  "home": "coir",
+  "K": 3.72,
+  "sectors": {
+   "plantations": 1.35,
+   "rubber": 1.03,
+   "coir": 0.82,
+   "tiles": 0.28,
+   "food_oil": 0.24
+  },
+  "bank": false
+ },
+ {
+  "id": 20,
+  "founded": 1891,
+  "community": "nair",
+  "home": "plantations",
+  "K": 3.5,
+  "sectors": {
+   "plantations": 2.09,
+   "food_oil": 0.95,
+   "tiles": 0.42
+  },
+  "bank": false
+ }
+]

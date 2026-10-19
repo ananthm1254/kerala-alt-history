@@ -1,0 +1,125 @@
+# Firms engine (v1, 2026-10-19) sector table. Assumption-based (A-FI1..FI6); no pre-1947 Kerala company census was
+# found. Capital in lakh rupees at 1913 prices. own: shares of the 1888 stock (eur = European agency houses and
+# planters; kerala = Kerala-owned firms and families; mission = Basel Mission; outside = other Indian firms).
+# new: base shares of new private investment before policy. labour: factory/estate workers per lakh of capital.
+# growth: demand-led growth of the private stock by year range (real world trends, A-FI2). seed: first year and size.
+# comm: community weights for a newly founded Kerala group in the sector (A-FI4).
+sectors:
+  plantations:
+    K: 180
+    own: {eur: 0.85, kerala: 0.15}
+    new: {eur: 0.75, kerala: 0.25}
+    labour: 150
+    growth: [[1888, 1900, 0.02], [1901, 1914, 0.015], [1915, 1918, 0.0], [1919, 1929, 0.015], [1930, 1935, -0.01], [1936, 1947, 0.005]]
+    comm: {syrian_christian: 0.5, nair: 0.3, other: 0.2}
+  rubber:
+    K: 0
+    seed: [1903, 5]
+    own: {eur: 0.55, kerala: 0.45}
+    new: {eur: 0.5, kerala: 0.5}
+    labour: 120
+    growth: [[1903, 1912, 0.18], [1913, 1919, 0.05], [1920, 1922, -0.02], [1923, 1929, 0.04], [1930, 1933, -0.02], [1934, 1939, 0.02], [1940, 1945, 0.04], [1946, 1947, 0.01]]
+    comm: {syrian_christian: 0.7, nair: 0.2, other: 0.1}
+  coir:
+    K: 20
+    own: {eur: 0.8, kerala: 0.2}
+    new: {eur: 0.6, kerala: 0.4}
+    labour: 900
+    growth: [[1888, 1913, 0.035], [1914, 1918, -0.02], [1919, 1929, 0.04], [1930, 1934, -0.03], [1935, 1939, 0.02], [1940, 1945, -0.01], [1946, 1947, 0.03]]
+    comm: {ezhava: 0.3, syrian_christian: 0.3, nair: 0.1, konkani: 0.1, muslim: 0.1, other: 0.1}
+  cashew:
+    K: 0
+    seed: [1924, 2]
+    own: {kerala: 0.8, outside: 0.2}
+    new: {kerala: 0.8, outside: 0.2}
+    labour: 1500
+    growth: [[1924, 1929, 0.25], [1930, 1933, 0.05], [1934, 1941, 0.15], [1942, 1945, 0.02], [1946, 1947, 0.08]]
+    comm: {muslim: 0.3, syrian_christian: 0.2, nair: 0.2, ezhava: 0.15, other: 0.15}
+  tiles:
+    K: 8
+    own: {mission: 0.75, kerala: 0.25}
+    new: {mission: 0.5, kerala: 0.5}
+    labour: 350
+    growth: [[1888, 1913, 0.04], [1914, 1918, 0.0], [1919, 1929, 0.04], [1930, 1934, -0.01], [1935, 1947, 0.03]]
+    comm: {konkani: 0.3, latin_christian: 0.3, muslim: 0.2, other: 0.2}
+  textiles:
+    K: 4
+    own: {eur: 0.5, kerala: 0.5}
+    new: {eur: 0.3, kerala: 0.5, outside: 0.2}
+    labour: 250
+    growth: [[1888, 1913, 0.03], [1914, 1918, 0.05], [1919, 1929, 0.03], [1930, 1934, 0.0], [1935, 1947, 0.04]]
+    comm: {nair: 0.25, syrian_christian: 0.25, tamil_brahmin: 0.2, other: 0.3}
+  food_oil:
+    K: 12
+    own: {eur: 0.5, kerala: 0.5}
+    new: {eur: 0.3, kerala: 0.6, outside: 0.1}
+    labour: 150
+    growth: [[1888, 1929, 0.03], [1930, 1934, 0.0], [1935, 1947, 0.03]]
+    comm: {syrian_christian: 0.3, muslim: 0.2, konkani: 0.15, nair: 0.15, other: 0.2}
+  minerals:
+    K: 0
+    seed: [1910, 1.5]
+    own: {eur: 1.0}
+    new: {eur: 0.7, kerala: 0.3}
+    labour: 250
+    growth: [[1910, 1914, 0.15], [1915, 1918, 0.05], [1919, 1929, 0.08], [1930, 1934, 0.0], [1935, 1939, 0.06], [1940, 1945, 0.05], [1946, 1947, 0.0]]
+    comm: {syrian_christian: 0.4, nair: 0.3, other: 0.3}
+  paper_wood:
+    K: 0
+    seed: [1925, 1]
+    own: {kerala: 0.5, outside: 0.5}
+    new: {kerala: 0.5, outside: 0.5}
+    labour: 150
+    growth: [[1925, 1947, 0.06]]
+    comm: {syrian_christian: 0.3, nair: 0.3, other: 0.4}
+  engineering:
+    K: 5
+    own: {eur: 0.6, kerala: 0.4}
+    new: {eur: 0.4, kerala: 0.5, outside: 0.1}
+    labour: 200
+    growth: [[1888, 1913, 0.03], [1914, 1918, 0.06], [1919, 1929, 0.03], [1930, 1934, -0.01], [1935, 1947, 0.05]]
+    comm: {syrian_christian: 0.3, nair: 0.2, ezhava: 0.2, other: 0.3}
+  chemicals_metals:
+    K: 0
+    own: {}
+    new: {outside: 0.6, kerala: 0.4}
+    labour: 40
+    growth: [[1888, 1947, 0.0]]
+    comm: {syrian_christian: 0.4, nair: 0.2, other: 0.4}
+  railways:                 # the Kerala State Railway (state) and the Madras Railway's Malabar lines (British company)
+    K: 300
+    own: {state: 0.6, eur: 0.4}
+    new: {}
+    labour: 25
+    growth: [[1888, 1947, 0.0]]
+    comm: {other: 1.0}
+  harbour:
+    K: 0
+    own: {}
+    new: {}
+    labour: 15
+    growth: [[1888, 1947, 0.0]]
+    comm: {other: 1.0}
+  power:
+    K: 0
+    own: {}
+    new: {}
+    labour: 8
+    growth: [[1888, 1947, 0.0]]
+    comm: {other: 1.0}
+  finance:                  # state banking and the reconstruction institute's own capital
+    K: 0
+    own: {}
+    new: {}
+    labour: 5
+    growth: [[1888, 1947, 0.0]]
+    comm: {other: 1.0}
+params:
+  delta: 0.04            # depreciation
+  sigma: 0.25            # lognormal noise on a sector's yearly private investment
+  chunk: 0.5             # lakh (1913 Rs): unit of new Kerala investment allocated to a group
+  beta: 1.0              # A-FI3: preferential attachment exponent (groups grow in proportion to size; revised from 0.8)
+  affinity: 3.0          # A-FI3: weight multiplier for a group already in the sector
+  p_new: 0.25            # A-FI3 (revised from 0.35): chance a chunk founds a new group (falls as the market matures, x0.6 after 1920)
+  credit_elast: 0.2      # A-FI5: the demand-led part of investment rises with (deposits/GDP relative to 1888)^0.2 (revised from 0.4)
+  d0: 0.04               # bank deposits / GDP in 1888 (A-FI5)

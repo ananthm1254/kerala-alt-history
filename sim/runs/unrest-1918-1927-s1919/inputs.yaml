@@ -1,0 +1,8 @@
+run_id: unrest-1918-1927-s1919
+engine: unrest
+period: 1918-1927
+seed: 1919
+date_run: '2026-10-19'
+inputs:
+  khilafat_lambda_british: 3.0
+shocks: []

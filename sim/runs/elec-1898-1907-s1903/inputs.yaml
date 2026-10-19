@@ -1,0 +1,15 @@
+run_id: elec-1898-1907-s1903
+engine: elec
+period: 1898-1907
+seed: 1903
+date_run: '2026-10-19'
+inputs:
+  elections:
+    '1905':
+      seats: 90
+      rule:
+        land_rs: 50
+        income_rs: 2000
+        literacy: 0.01
+        women: false
+shocks: []

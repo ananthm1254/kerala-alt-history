@@ -1,0 +1,8 @@
+run_id: unrest-1928-1937-s1929
+engine: unrest
+period: 1928-1937
+seed: 1929
+date_run: '2026-10-19'
+inputs:
+  khilafat_lambda_british: 3.0
+shocks: []

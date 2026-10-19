@@ -1,0 +1,8 @@
+run_id: elec-1888-1897-s1893
+engine: elec
+period: 1888-1897
+seed: 1893
+date_run: '2026-10-19'
+inputs:
+  elections: {}
+shocks: []

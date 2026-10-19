@@ -1,0 +1,8 @@
+run_id: unrest-1938-1947-s1939
+engine: unrest
+period: 1938-1947
+seed: 1939
+date_run: '2026-10-19'
+inputs:
+  khilafat_lambda_british: 3.0
+shocks: []

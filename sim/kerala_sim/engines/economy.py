@@ -43,9 +43,27 @@ KAPPA = 1.5                                 # A-E2
 MU = 0.10                                   # A-E3
 
 
+_WPI = None
+
+
+def _wpi() -> pd.Series:
+    """All-India wholesale index (1914 = 100), 1914-1947: a few searched anchors, the rest prior knowledge (A-FV1,
+    data/manual/india_wpi_1914_1947.csv)."""
+    global _WPI
+    if _WPI is None:
+        _WPI = pd.read_csv(data.MANUAL / "india_wpi_1914_1947.csv").set_index("year")["wpi_1914"]
+    return _WPI
+
+
 def cpi(year: int) -> float:
+    """Allen-Studer Southern India CPI to 1920; after 1920 (v2, 2026-10-19) spliced with the all-India wholesale index
+    (A-FV1: CPI(y) = CPI(1920) x WPI(y) / WPI(1920)). Earlier periods are unchanged."""
     s = data.processed("south_india_prices").set_index("year")["cpi_south_india"].dropna()
-    y = min(max(year, int(s.index.min())), int(s.index.max()))
+    if year > int(s.index.max()):
+        w = _wpi()
+        y = min(year, int(w.index.max()))
+        return float(s.iloc[-1] * w.loc[y] / w.loc[int(s.index.max())])
+    y = max(year, int(s.index.min()))
     return float(np.interp(y, s.index, s.values))
 
 

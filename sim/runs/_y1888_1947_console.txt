@@ -1,0 +1,51 @@
+events: 1890 canara_chiefs disturbance (h=0.011), 1893 savarna_conservatives rising (h=0.143)
+outbreaks: 1894 outbreak, 1895 outbreak
+Jan 1898: travancore 3.026M, cochin 0.753M, malabar 2.590M, canara 0.690M
+1897 literacy (M/F): canara 29.4%/13.2%, cochin 33.6%/15.6%, malabar 29.4%/14.6%, travancore 35.4%/16.6%; disabilities {'canara': 0.13, 'cochin': 0.13, 'malabar': 0.13, 'travancore': 0.13}; identity {'canara': 0.087, 'cochin': 0.787, 'malabar': 0.785, 'travancore': 0.79}; caste agitations 0
+1897: R 0.983 (Kerala/India GDP per head), Kerala 987 vs India 1004 (2011 $); income per head Rs 41 (India Rs 41); M 0.40; power 0.0 MW
+1897: modern capital 598 lakh (1913 Rs), state share 38.4%, Kerala-owned 12.3%, European 47.6%; employment 100,032; groups 38; panics so far 0
+1897: revenue Rs 230 lakh (8.1% of GDP), schools Rs 22 lakh, state-enterprise profit Rs 5.6 lakh, debt Rs 134 lakh, reserve Rs 60 lakh
+no election
+events: 1902 mappila_tenants agitation (h=0.005), 1905 savarna_conservatives agitation (h=0.081)
+outbreaks: none
+Jan 1908: travancore 3.464M, cochin 0.865M, malabar 2.851M, canara 0.756M
+1907 literacy (M/F): canara 33.8%/17.5%, cochin 39.0%/20.6%, malabar 34.4%/19.4%, travancore 40.9%/21.8%; disabilities {'canara': 0.13, 'cochin': 0.13, 'malabar': 0.13, 'travancore': 0.13}; identity {'canara': 0.137, 'cochin': 0.871, 'malabar': 0.87, 'travancore': 0.874}; caste agitations 1
+1907: R 0.995 (Kerala/India GDP per head), Kerala 974 vs India 979 (2011 $); income per head Rs 53 (India Rs 53); M 0.60; power 0.0 MW
+1907: modern capital 923 lakh (1913 Rs), state share 39.3%, Kerala-owned 19.4%, European 39.6%; employment 145,125; groups 91; panics so far 0
+1907: revenue Rs 339 lakh (8.2% of GDP), schools Rs 36 lakh, state-enterprise profit Rs 12.0 lakh, debt Rs 167 lakh, reserve Rs 268 lakh
+1905 (bloc, electorate 1.1% of adults): savarna 58, avarna 8, bonded 0, christian 23, muslim 1
+events: 1915 british_commerce obstruction (h=0.214)
+outbreaks: none
+Jan 1918: travancore 3.987M, cochin 0.999M, malabar 3.163M, canara 0.835M
+1917 literacy (M/F): canara 39.0%/22.6%, cochin 45.3%/26.8%, malabar 40.4%/25.3%, travancore 47.2%/28.1%; disabilities {'canara': 0.13, 'cochin': 0.13, 'malabar': 0.13, 'travancore': 0.13}; identity {'canara': 0.21, 'cochin': 0.926, 'malabar': 0.925, 'travancore': 0.928}; caste agitations 0
+1917: R 0.974 (Kerala/India GDP per head), Kerala 1082 vs India 1111 (2011 $); income per head Rs 62 (India Rs 64); M 0.53; power 2.0 MW
+1917: modern capital 1024 lakh (1913 Rs), state share 36.0%, Kerala-owned 25.7%, European 35.4%; employment 179,368; groups 168; panics so far 0
+1917: revenue Rs 435 lakh (7.9% of GDP), schools Rs 61 lakh, state-enterprise profit Rs 14.0 lakh, debt Rs 167 lakh, reserve Rs 427 lakh
+1908 (bloc, electorate 1.2% of adults): savarna 44, avarna 11, bonded 0, christian 30, muslim 5; 1911 (party, electorate 2.6% of adults): community_lists 1, independents 87, kerala_state_congress 0, loyalist 2; 1914 (party, electorate 2.9% of adults): community_lists 8, independents 69, kerala_state_congress 0, loyalist 13; 1917 (party, electorate 2.8% of adults): community_lists 9, independents 49, kerala_state_congress 6, loyalist 26
+events: 1920 jenmis agitation (h=0.080)
+outbreaks: 1921 khilafat_rising (p=0.54, did not happen)
+Jan 1928: travancore 4.608M, cochin 1.159M, malabar 3.529M, canara 0.937M
+1927 literacy (M/F): canara 45.1%/28.9%, cochin 52.7%/34.3%, malabar 47.4%/32.5%, travancore 54.7%/35.7%; disabilities {'canara': 0.05, 'cochin': 0.05, 'malabar': 0.05, 'travancore': 0.05}; identity {'canara': 0.303, 'cochin': 0.96, 'malabar': 0.959, 'travancore': 0.961}; caste agitations 0
+1927: R 1.047 (Kerala/India GDP per head), Kerala 1178 vs India 1125 (2011 $); income per head Rs 80 (India Rs 77); M 0.60; power 3.0 MW
+1927: modern capital 1285 lakh (1913 Rs), state share 35.0%, Kerala-owned 29.5%, European 30.3%; employment 268,060; groups 267; panics so far 2
+1927: revenue Rs 663 lakh (8.3% of GDP), schools Rs 108 lakh, state-enterprise profit Rs 16.6 lakh, debt Rs 167 lakh, reserve Rs 666 lakh
+1920 (party, electorate 14.6% of adults): community_lists 19, independents 26, kerala_state_congress 57, loyalist 18; 1923 (party, electorate 14.2% of adults): community_lists 11, independents 12, kerala_state_congress 70, loyalist 27; 1926 (party, electorate 14.0% of adults): community_lists 9, independents 0, kerala_state_congress 71, loyalist 40
+events: 1930 malabar_nobles agitation (h=0.008), 1933 british_commerce obstruction (h=0.141), 1934 jenmis agitation (h=0.024)
+outbreaks: none
+Jan 1938: travancore 5.788M, cochin 1.461M, malabar 4.352M, canara 1.142M
+1937 literacy (M/F): canara 51.5%/36.5%, cochin 60.9%/43.5%, malabar 55.1%/41.3%, travancore 62.7%/45.0%; disabilities {'canara': 0.0, 'cochin': 0.0, 'malabar': 0.0, 'travancore': 0.0}; identity {'canara': 0.405, 'cochin': 0.979, 'malabar': 0.979, 'travancore': 0.98}; caste agitations 0
+1937: R 1.034 (Kerala/India GDP per head), Kerala 1115 vs India 1078 (2011 $); income per head Rs 52 (India Rs 51); M 0.70; power 16.5 MW
+1937: modern capital 1793 lakh (1913 Rs), state share 54.4%, Kerala-owned 21.7%, European 19.6%; employment 346,835; groups 332; panics so far 3
+1937: revenue Rs 547 lakh (8.4% of GDP), schools Rs 91 lakh, state-enterprise profit Rs 29.0 lakh, debt Rs 372 lakh, reserve Rs 486 lakh
+1929 (party, electorate 14.1% of adults): community_lists 6, independents 0, kerala_state_congress 95, loyalist 19; 1933 (party, electorate 53.0% of adults): community_lists 9, independents 0, kerala_state_congress 134, loyalist 7; 1937 (party, electorate 56.2% of adults): community_lists 5, independents 0, kerala_state_congress 139, loyalist 6
+labour: 1931 strike, 1936 strike
+events: 1943 temple_trustees agitation (h=0.019), 1946 british_commerce obstruction (h=0.191), 1946 jenmis riot (h=0.199)
+outbreaks: none
+Jan 1948: travancore 7.359M, cochin 1.864M, malabar 5.415M, canara 1.420M
+1947 literacy (M/F): canara 57.7%/45.3%, cochin 68.6%/54.1%, malabar 62.8%/51.4%, travancore 70.1%/55.8%; disabilities {'canara': 0.0, 'cochin': 0.0, 'malabar': 0.0, 'travancore': 0.0}; identity {'canara': 0.509, 'cochin': 0.99, 'malabar': 0.989, 'travancore': 0.99}; caste agitations 0
+1947: R 1.125 (Kerala/India GDP per head), Kerala 1108 vs India 985 (2011 $); income per head Rs 150 (India Rs 134); M 0.70; power 38.5 MW
+1947: modern capital 2770 lakh (1913 Rs), state share 56.6%, Kerala-owned 24.7%, European 11.7%; employment 543,815; groups 469; panics so far 3
+1947: revenue Rs 2160 lakh (9.2% of GDP), schools Rs 366 lakh, state-enterprise profit Rs 60.8 lakh, debt Rs 372 lakh, reserve Rs 1828 lakh
+1941 (party, electorate 60.2% of adults): communist_party 24, community_lists 7, independents 0, kerala_state_congress 89, loyalist 25, muslim_league 5; 1946 (party, electorate 100.0% of adults): communist_party 3, community_lists 6, independents 0, kerala_state_congress 147, loyalist 0, muslim_league 4
+labour: 1944 general_strike, 1945 strike
+parties: {'kerala_state_congress': 1910, 'socialist_wing': 1934, 'muslim_league': 1937, 'communist_party': 1939, 'first_prime_minister': {'party': 'kerala_state_congress', 'leader': 'Pattom A. Thanu Pillai', 'seats': 147}}

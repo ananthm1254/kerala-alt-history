@@ -1,0 +1,11 @@
+{
+ "kerala_state_congress": 1910,
+ "socialist_wing": 1934,
+ "muslim_league": 1937,
+ "communist_party": 1939,
+ "first_prime_minister": {
+  "party": "kerala_state_congress",
+  "leader": "Pattom A. Thanu Pillai",
+  "seats": 147
+ }
+}

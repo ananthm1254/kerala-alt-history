@@ -1,0 +1,94 @@
+{
+ "lit": {
+  "travancore": {
+   "savarna|m": 0.9049545461535816,
+   "avarna|m": 0.5834855257689275,
+   "bonded|m": 0.323029804604384,
+   "christian|m": 0.8479406094304337,
+   "muslim|m": 0.39600832864726865,
+   "savarna|f": 0.613426341062431,
+   "avarna|f": 0.5314411884843719,
+   "bonded|f": 0.29646868996818493,
+   "christian|f": 0.6644193689883422,
+   "muslim|f": 0.30421317053117664
+  },
+  "cochin": {
+   "savarna|m": 0.903836318669118,
+   "avarna|m": 0.5629333565179102,
+   "bonded|m": 0.2999086141969896,
+   "christian|m": 0.8312801473221829,
+   "muslim|m": 0.3947238180690801,
+   "savarna|f": 0.611144315242514,
+   "avarna|f": 0.513184981925036,
+   "bonded|f": 0.27593045758893203,
+   "christian|f": 0.6415991107891721,
+   "muslim|f": 0.3030721576212181
+  },
+  "malabar": {
+   "savarna|m": 0.9030997084839201,
+   "avarna|m": 0.549918866456954,
+   "bonded|m": 0.285267312878414,
+   "christian|m": 0.8196998542082211,
+   "muslim|m": 0.654842193574406,
+   "savarna|f": 0.6097041014439232,
+   "avarna|f": 0.5016632715363103,
+   "bonded|f": 0.26296853340161563,
+   "christian|f": 0.6271969728032651,
+   "muslim|f": 0.5431000573913829
+  },
+  "canara": {
+   "savarna|m": 0.9033872710527068,
+   "avarna|m": 0.5546984358364988,
+   "bonded|m": 0.2906443284304019,
+   "christian|m": 0.8241841429138445,
+   "muslim|m": 0.39420913552649195,
+   "savarna|f": 0.6102309483301939,
+   "avarna|f": 0.5058780466264757,
+   "bonded|f": 0.26771015537805176,
+   "christian|f": 0.632465441665972,
+   "muslim|f": 0.3026154741650581
+  }
+ },
+ "in_force": {
+  "travancore": [
+   "school_exclusion"
+  ],
+  "cochin": [
+   "school_exclusion"
+  ],
+  "malabar": [
+   "school_exclusion"
+  ],
+  "canara": [
+   "school_exclusion"
+  ]
+ },
+ "identity": {
+  "travancore": 0.9900468613669684,
+  "cochin": 0.9897003663569311,
+  "malabar": 0.9894666162527076,
+  "canara": 0.5085309715142847
+ },
+ "G": {
+  "cochin_chiefs": 1.2235275999999997,
+  "nair_chiefs": 0.8823509999999999,
+  "temple_trustees": 0.14705849999999998,
+  "jenmis": 0.9705849999999999,
+  "malabar_nobles": 0.9705849999999999,
+  "mappila_tenants": 0.27730999999999995
+ },
+ "partial": {
+  "travancore": {
+   "school_exclusion": 0.0
+  },
+  "cochin": {
+   "school_exclusion": 0.0
+  },
+  "malabar": {
+   "school_exclusion": 0.0
+  },
+  "canara": {
+   "school_exclusion": 0.0
+  }
+ }
+}

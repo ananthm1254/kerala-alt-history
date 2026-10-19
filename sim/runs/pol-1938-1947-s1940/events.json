@@ -1,0 +1,21 @@
+[
+ {
+  "year": 1943,
+  "group": "temple_trustees",
+  "hazard": 0.01901310116248247,
+  "kind": "agitation"
+ },
+ {
+  "year": 1946,
+  "group": "british_commerce",
+  "hazard": 0.19057785680066977,
+  "kind": "obstruction",
+  "note": "coir nationalisation: compensation at full book value"
+ },
+ {
+  "year": 1946,
+  "group": "jenmis",
+  "hazard": 0.19900826516262166,
+  "kind": "riot"
+ }
+]

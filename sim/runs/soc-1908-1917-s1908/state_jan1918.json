@@ -1,0 +1,98 @@
+{
+ "lit": {
+  "travancore": {
+   "savarna|m": 0.7019061190349515,
+   "avarna|m": 0.35442593730376587,
+   "bonded|m": 0.2038893412335861,
+   "christian|m": 0.5903810347539415,
+   "muslim|m": 0.2556945397865503,
+   "savarna|f": 0.3043499256411028,
+   "avarna|f": 0.2743595699036707,
+   "bonded|f": 0.1604024521903459,
+   "christian|f": 0.34335062051031795,
+   "muslim|f": 0.14967496282051254
+  },
+  "cochin": {
+   "savarna|m": 0.6994115402970369,
+   "avarna|m": 0.3344693074004495,
+   "bonded|m": 0.18143813259235508,
+   "christian|m": 0.565435247374796,
+   "muslim|m": 0.25444725041759303,
+   "savarna|f": 0.3024777140337822,
+   "avarna|f": 0.2593818770451061,
+   "bonded|f": 0.14355254772446074,
+   "christian|f": 0.32462850443711205,
+   "muslim|f": 0.14873885701685222
+  },
+  "malabar": {
+   "savarna|m": 0.6977440938961592,
+   "avarna|m": 0.3211297361934288,
+   "bonded|m": 0.166431114984457,
+   "christian|m": 0.5487607833660205,
+   "muslim|m": 0.4014694514519212,
+   "savarna|f": 0.30122240114829824,
+   "avarna|f": 0.2493393739612348,
+   "bonded|f": 0.13225473175510552,
+   "christian|f": 0.312075375582273,
+   "muslim|f": 0.26543974892313016
+  },
+  "canara": {
+   "savarna|m": 0.6984077310004901,
+   "avarna|m": 0.3264388330280744,
+   "bonded|m": 0.17240384892343313,
+   "christian|m": 0.5553971544093274,
+   "muslim|m": 0.2539453457693196,
+   "savarna|f": 0.30172693532967815,
+   "avarna|f": 0.25337564741227464,
+   "bonded|f": 0.13679553938752534,
+   "christian|f": 0.31712071739607284,
+   "muslim|f": 0.1483634676648002
+  }
+ },
+ "in_force": {
+  "travancore": [
+   "school_exclusion",
+   "temple_bans"
+  ],
+  "cochin": [
+   "school_exclusion",
+   "temple_bans"
+  ],
+  "malabar": [
+   "school_exclusion",
+   "temple_bans"
+  ],
+  "canara": [
+   "school_exclusion",
+   "temple_bans"
+  ]
+ },
+ "identity": {
+  "travancore": 0.9281097016460522,
+  "cochin": 0.926485810405183,
+  "malabar": 0.9253995745232411,
+  "canara": 0.21028849808838102
+ },
+ "G": {
+  "cochin_chiefs": 1.2235275999999997,
+  "nair_chiefs": 0.8823509999999999,
+  "temple_trustees": 0.14705849999999998,
+  "jenmis": 0.9705849999999999,
+  "malabar_nobles": 0.9705849999999999,
+  "mappila_tenants": 0.27730999999999995
+ },
+ "partial": {
+  "travancore": {
+   "school_exclusion": 0.0
+  },
+  "cochin": {
+   "school_exclusion": 0.0
+  },
+  "malabar": {
+   "school_exclusion": 0.0
+  },
+  "canara": {
+   "school_exclusion": 0.0
+  }
+ }
+}

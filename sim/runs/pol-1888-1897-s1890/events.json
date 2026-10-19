@@ -1,0 +1,28 @@
+[
+ {
+  "year": 1890,
+  "group": "canara_chiefs",
+  "hazard": 0.01057131941033915,
+  "kind": "disturbance"
+ },
+ {
+  "year": 1893,
+  "group": "savarna_conservatives",
+  "hazard": 0.14319619645957818,
+  "kind": "rising",
+  "rebels_win": false,
+  "p_rebels": 0.02739751670716669,
+  "rebel_cas": 704,
+  "company_cas": 80,
+  "rebels": 3861.261618432689,
+  "rebel_force": {
+   "regular": 143.39839027917836,
+   "irregular": 3717.8632281535106
+  },
+  "government_force": {
+   "regular_european": 1475.3582929341942,
+   "regular": 1002.838363224651,
+   "irregular": 0.0
+  }
+ }
+]

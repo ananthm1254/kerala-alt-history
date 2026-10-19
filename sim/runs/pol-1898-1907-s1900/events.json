@@ -1,0 +1,14 @@
+[
+ {
+  "year": 1902,
+  "group": "mappila_tenants",
+  "hazard": 0.004791863077321788,
+  "kind": "agitation"
+ },
+ {
+  "year": 1905,
+  "group": "savarna_conservatives",
+  "hazard": 0.08105889451251179,
+  "kind": "agitation"
+ }
+]
