@@ -10,7 +10,7 @@ This is the method that produced *The Wars for Kerala, 1757–1799* (2026-10-18)
 CLAUDE.md, "How to work"): improve it, and update this file when you do. Worked example for everything below:
 `video/scripts/wars-for-kerala-1757-1799.md` (+ `.plan.md`), `video/shotlists/wars-for-kerala-1757-1799*.yaml`,
 `video/scenes/wars_for_kerala.py`, `video/pipeline/make_wars_for_kerala.py`. Read `video/README.md` and
-`video/style/STYLE.md` before starting; `scene-patterns.md` (next to this file) before writing the scene.
+`video/style/STYLE.md` and `video/style/KG-STUDY.md` (the Kings and Generals model) before starting; `scene-patterns.md` (next to this file) before writing the scene.
 
 ## Ground rules (from the user; keep them)
 - **Approved canon only.** Every date, strength, casualty and sum comes from `timeline/` and `state/`, or from the
@@ -37,9 +37,15 @@ session can resume.
 ### Stage 1 — outline and script → STOP
 1. Read the period's `timeline/<year>.md` files, `state/world-state.md`, the relevant `wiki/` pages and the sim runs
    they cite (`summary.md`, `draw.json`, `stages.csv`, `fiscal.csv`, `force.json`...). Collect exact numbers.
-2. Choose 5–7 chapters plus a cold open (a vivid moment from later in the story) and an epilogue that points to the
-   next film. Target length: 12–15 min = about 1,600–1,900 words (Kokoro at speed 0.93 speaks ~135 words a min).
-   A first draft always runs long; cut to the target.
+2. Choose 5–7 chapters plus a cold open and an epilogue. Follow the Kings and Generals shape in
+   `video/style/KG-STUDY.md` §1: a cold open on a small human anecdote (sourced in canon, or framed as tradition:
+   "it is said that…") ending in a turn line; a roadmap paragraph (what the last film covered, what this one
+   traces); chapters that place each polity (land, origin, ruler, rivals) before its conflict; one wide-angle
+   digression that ties Kerala to a bigger story; battles told in clock time and cause and effect; a thematic
+   close that names the story's irony, then a teaser for the next film. Names get a short tag the first time.
+   Target length (from film 3): 18–22 min = about 2,600–3,200 words at ~150 words a min (Kokoro speed 1.0; test
+   one paragraph against 0.93 first and let the user choose). Films 1–2 were 12–13 min at 0.93. Mix sentence
+   lengths (median about 22 words). A first draft always runs long; cut to the target.
 3. Write `video/scripts/<slug>.md` in the example's format:
    - front matter: `slug`, `title`, `status: draft`, `canon: [...]` (every file used), `sim_runs: [...]`, `voice`,
      `target_length`;
@@ -80,6 +86,9 @@ Do these in an order that keeps the GPU single-tenant.
 1. **Shot list** `video/shotlists/<slug>.yaml`: per chapter, the card image and the shots, each keyed to a
    narration word (`"@word ¶n"`), with map frame and view, borders year, units (with run-id numbers), arrows
    (waypoints from canon), markers, captions, charts. This is the design; the scene implements it.
+   **Density:** a visual beat (new pin, banner, arrow, border change, zoom or cut) every 3–6 s of narration; a map
+   view held more than 8 s with nothing new is a fault (film 2's contact sheet had about a third bare-coastline
+   frames). Fill the neighbours too, not only the Kerala polities, wherever their borders are supported.
 2. **Build script:** copy `video/pipeline/make_wars_for_kerala.py` to `make_<slug_with_underscores>.py`; change
    `SLUG`, `SEGS` (one per chapter: `0`, `P`, `1`…, `E`), the scene path and class names. It handles timing
    (segments start at chapter cards), basemaps, image crops and placeholders, parallel manim, terrain, assembly,

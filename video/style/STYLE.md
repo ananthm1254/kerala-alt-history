@@ -5,6 +5,13 @@ code reads are in `palette.yaml`; pronunciations in `lexicon.yaml`. This guide f
 same names and spellings as the wiki, every number traceable to a source or sim run, and alternate events never
 passed off as real history.
 
+## The model: Kings and Generals
+`KG-STUDY.md` breaks down what their films do (narration shape, map style, on-map pins, tactical maps, animated
+paintings, rhythm) and how our first two films fall short. From film 3: their script shape, 18–22 min, and a
+visual beat every 3–6 s (rules 1–3 there). Its tooling list (items 4–9) is the plan for closing the rest of the gap;
+where a rule below conflicts with an item the user has approved there, the approved item wins and this file is
+updated.
+
 ## Honesty and canon
 - Every video carries the **ALTERNATE HISTORY** tag (top right, gold) for its whole length, and the description says
   which parts are real (R), altered (◇) and alternate (◆), with links to the wiki pages.
