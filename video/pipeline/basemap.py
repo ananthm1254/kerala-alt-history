@@ -3,7 +3,9 @@ those are period-specific overlays drawn in the animation.
 
     python video/pipeline/basemap.py --lon 76.25 --lat 10.6 --height-km 600 --out <dir>/kerala_full
 
-writes kerala_full.png and kerala_full.json (the MapFrame). Palette from video/style/palette.yaml.
+writes kerala_full.png and kerala_full.json (the MapFrame). Palette from video/style/palette.yaml; --style kg uses
+the full-coverage style (palette `map_kg`: dark slate-teal sea, muted khaki land, paper mottling), for maps whose
+political layer is drawn by pipeline/kgmap.py.
 """
 from __future__ import annotations
 
@@ -81,14 +83,24 @@ def vector(name: str, frame: MapFrame) -> gpd.GeoDataFrame:
 HYDRORIVERS = env.GEODATA / "hydrorivers" / "rivers_kerala.gpkg"
 
 
-def rivers(frame: MapFrame):
+def style(name: str = "parchment") -> dict:
+    """Map palette for a basemap style: `parchment` (films 1-2) or `kg` (palette map_kg over map)."""
+    P = dict(PALETTE["map"])
+    if name == "kg":
+        P.update(PALETTE["map_kg"])
+    elif name != "parchment":
+        raise ValueError(f"unknown basemap style {name!r}")
+    return P
+
+
+def rivers(frame: MapFrame, P: dict | None = None):
     """(geometry, width at 1080p) for the rivers worth drawing at this frame's scale.
 
     HydroRIVERS (clipped to the Kerala box by fetch_assets.py) where it covers the frame; Natural Earth otherwise.
     Smaller rivers drop out as the frame widens: a 250 km frame shows rivers draining >= 200 km2, a 1,200 km frame
     >= 4,600 km2. Width grows with the log of the drained area, from 0.9 px to palette river_px.
     """
-    P = PALETTE["map"]
+    P = P or PALETTE["map"]
     if not HYDRORIVERS.exists():
         return [(g, P["river_px"]) for g in vector("ne_10m_rivers_lake_centerlines", frame).geometry]
     height_km = (frame.y1 - frame.y0) / 1000
@@ -100,9 +112,9 @@ def rivers(frame: MapFrame):
     return list(zip(g.geometry, 0.9 + (P["river_px"] - 0.9) * t))
 
 
-def render(frame: MapFrame, out_stem: Path) -> Path:
+def render(frame: MapFrame, out_stem: Path, style_name: str = "parchment") -> Path:
     t0 = time.time()
-    P = PALETTE["map"]
+    P = style(style_name)
     W, H = frame.width, frame.height
     tf = from_bounds(frame.x0, frame.y0, frame.x1, frame.y1, W, H)
     px_m = (frame.x1 - frame.x0) / W
@@ -139,6 +151,13 @@ def render(frame: MapFrame, out_stem: Path) -> Path:
     rng = np.random.default_rng(1757)
     grain = ndimage.gaussian_filter(rng.normal(0, 1, (H, W)), 1.2)
     arr = np.asarray(img).astype(np.float32) + grain[..., None] * P["grain"] * 255
+    if P.get("mottle"):  # low-frequency paper mottling (kg style)
+        k1 = H / 1080
+        small = rng.normal(0, 1, (max(2, H // 16), max(2, W // 16)))
+        m = ndimage.gaussian_filter(small, P["mottle_px"] * k1 / 16)
+        m = np.array(Image.fromarray(m.astype(np.float32)).resize((W, H), Image.BICUBIC))
+        m /= max(1e-6, m.std())
+        arr *= (1 + P["mottle"] * m)[..., None]
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
     # Vectors: lakes, rivers, coastline (scaled with output size: widths are given for 1080p).
@@ -162,8 +181,8 @@ def render(frame: MapFrame, out_stem: Path) -> Path:
 
     for g in lakes.geometry:
         for ln in lines(g):
-            draw.polygon([to_px(*c) for c in ln.coords], fill=P["river"])
-    for g, w in rivers(frame):
+            draw.polygon([to_px(*c) for c in ln.coords], fill=P.get("lake", P["river"]))
+    for g, w in rivers(frame, P):
         for ln in lines(g):
             draw.line([to_px(*c) for c in ln.coords], fill=P["river"], width=max(1, round(w * k)), joint="curve")
     coast = Image.new("L", img.size, 0)
@@ -190,5 +209,6 @@ if __name__ == "__main__":
     ap.add_argument("--width", type=int, default=5760)
     ap.add_argument("--height", type=int, default=3240)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--style", default="parchment", choices=["parchment", "kg"])
     a = ap.parse_args()
-    render(MapFrame.around(a.lon, a.lat, a.height_km, a.width, a.height), a.out)
+    render(MapFrame.around(a.lon, a.lat, a.height_km, a.width, a.height), a.out, a.style)

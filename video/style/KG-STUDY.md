@@ -123,11 +123,12 @@ Rules for the script and the shot list (no new code; apply from film 3 on):
    banner, arrow or move for more than 8 s is a fault.
 
 New tooling (each a piece of engineering; build before or during film 3):
-4. **Full-coverage map style**: fill every polity in frame (neighbours too: Mysore, Madurai/Carnatic, the Nizam,
+4. **Full-coverage map style** *(built 2026-10-19: `basemap.py --style kg`, `pipeline/kgmap.py`; neighbour borders
+   still to be sourced and approved, labels only until then)*: fill every polity in frame (neighbours too: Mysore, Madurai/Carnatic, the Nizam,
    Marathas, the Company), muted fills with inner border bands, dark slate-teal sea, curved polity names, ports in
    their company's colour. Needs the neighbours' borders for each period year (sources first; label-only where
    unsupported, as now).
-5. **Pins**: ribbon banners with dates, icon roundels (battle, treaty, war, alliance, revenue, school…),
+5. **Pins** *(built 2026-10-19: `pipeline/pins.py`; usage in scene-patterns.md; demo `make_kg_demo.py`)*: ribbon banners with dates, icon roundels (battle, treaty, war, alliance, revenue, school…),
    keyword callouts, a smoke-burst animation at battle sites, hatching for occupation and vassalage.
 6. **Portrait medallions**: one fixed face per person from a portrait registry. Real people get AI portraits
    modelled on a public-domain period portrait where one exists (e.g. Marthanda Varma, Swathi Thirunal, Tipu

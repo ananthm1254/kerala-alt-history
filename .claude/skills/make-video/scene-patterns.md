@@ -68,6 +68,37 @@ Charts (`pipeline/charts.py`): `TributeChart`-style bars and `ForcesChart` paire
 beats with the chart's methods (`pay`, `owe`, `note`, `row`), remove with `drop_chart`. Write a new class there for a
 new kind of chart; keep the dark panel, the title band and the run ids in small type.
 
+## Full-coverage maps and pins (from film 3; KG-STUDY.md §4 items 4–5)
+Put the mixin in front of the film's Seg: `class Seg(pins.SegPins, kg.MapScene)` (it uses Seg's `keep`, `fade`,
+`_outs`, `_purge`). Render the map's basemap with the kg style: `basemap.render(frame, stem, "kg")` (or
+`basemap.py --style kg`): dark slate-teal sea, muted khaki land, paper mottling. Worked example:
+`scenes/kg_demo.py`, built by `pipeline/make_kg_demo.py` (30 s, 1789–1792, preview in about a minute).
+
+| Helper (SegPins) | Use |
+|---|---|
+| `kg_fills(w, year)` / `swap_fills(w, old, year)` | every sourced territory in its muted fill (palette `fills`), a darker inner band along land borders (half-strength on dashed ones; none on the coast or where the realm runs off the map), thin border lines, islands. Replaces `borders()` on kg maps |
+| `polity(w, text, geom)` | big spaced capitals curved along a territory: `geom = kgmap.realm_geom(year, owner)` or `kgmap.unit_geom("malabar")`; sized to fit (`max_size`, `size` to fix it). Scales with the map |
+| `polity(w, text, waypoints=[...])` | **label only**, for a neighbour with no sourced border (Mysore's plateau, the Carnatic, the Nizam): a curve you choose, nothing filled |
+| `ports(w, year, names, sides)` | posts as dot + small capitals in the holder's colour (Dutch orange, Company pink, French blue); labels default to the left (on the sea) |
+| `town(w, name, lonlat, side)` / `sea(w, text, lonlat, size, angle)` | tiny white capitals with a dot; wide-spaced italic sea names |
+| `smoke(w, place, size, rt)` | smoke burst at a battle site (flash, blooming puffs, specks), 2–2.5 s, then gone; `size` 1.5 for a strategic view |
+| `banner(w, title, date, place, icon, at)` | red ribbon plate + cream date ribbon (+ icon roundel on top), unfurls in 0.8 s; `at="below"` near the top of the frame. Play it right after `smoke` for a battle |
+| `callout(w, text, icon, place)` | keyword callout: roundel + short red ribbon running right from it; keep the text to 2–4 words |
+| `roundel(w, icon, place)` | an icon alone (e.g. an alliance between two banners) |
+| `hatch(w, geom, fac, rt)` | diagonal stripes in a faction's colour over a territory: occupation, a sphere, a vassal, or a cession before the refill (hatch, then `swap_fills`) |
+
+Icons (`pins.ICONS`): `battle` (crossed swords), `war` (crossed cannons), `treaty` (quill), `alliance` (linked
+rings), `revenue` (coins), `school` (book), `fort` (tower). Add new ones as small vector drawings in a [-1, 1] box.
+Fade pins with `fade()` like any overlay.
+
+**Borders on a kg map come only from `assets/borders/<year>.geojson`.** A neighbour gets a fill only once its
+units (taluk lists) and owners are in `periods.yaml` with a source in its header, and **new border years or units
+need the user's approval** before they are used. Until then it is label-only; the base land tint means "not
+attributed", never a claim. Pin and banner text is canon too: dates and names from the timeline.
+
+Rhythm: on a kg map something should change every 3–6 s (a pin, a callout, a hatch, a zoom). Typical beats:
+callout 3 s, smoke + banner 4–5 s, hatch then refill 4 s.
+
 ## Layout rules
 - Nothing important in the **bottom 18%** (subtitles), under the date card (top left) or the tag (top right);
   captions go top centre.
@@ -102,4 +133,6 @@ new kind of chart; keep the dark panel, the title band and the run ids in small 
     (see the second film's plan §8) before blaming the machine.
 12. **A render killed mid-way can leave an empty text SVG** in `segs/<id>/manim/texts/`; the next render fails with
     `ParseError: no element found`. Delete zero-byte `.svg` files there.
-
+13. **Curved labels and the frame edge:** a polity label follows the map, so it grows when you zoom in (a 560 km
+    view zoomed to 300 km nearly doubles it). Fade labels that will run off the frame before a close zoom, and keep
+    label-only waypoints away from town dots (they don't avoid them).

@@ -50,7 +50,17 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
    - borders: `pipeline/borders.py` builds `assets/borders/<year>.geojson` from modern taluks (geoBoundaries) merged
      into pre-1956 units, with the year's owners, posts and islands from `assets/borders/periods.yaml`; uncertain
      edges dashed. Rivers come from HydroRIVERS (in `basemap.py`). Place coordinates: `assets/places.yaml`.
-   - charts: `pipeline/charts.py` (manim, house palette, run ids in the corner).
+   - charts: `pipeline/charts.py` (manim, house palette, run ids in the corner). Every chart is a VGroup on a dark
+     panel above the subtitle band, with `intro()` and one method per beat, so the scene times each beat to a word:
+     - `LineChart(series, source, title, sub, x0yr, x1yr, ymax, step, stacked=False, notes={key: (year, value,
+       text[, "down"])})`: yearly lines, or stacked bands whose top edge is the total; beats `draw(k)`, `note(key)`.
+     - `TimelineStrip(items, source, title, sub, x0yr, x1yr, xstep)`: dated pins (`start`) or spans (`start`, `end`)
+       with labels alternating above and below; per item `up`, `level` (1–3) and `align: right` fix collisions;
+       beat `item(i)`.
+     - `GroupedBars` (a few years, several series side by side; beat `series(k)`), `RevenueChart` (revenue with the
+       subsidy inside each bar), `ForcesChart` (strengths and losses), `TributeChart` (first film).
+     A caption shown over a chart goes in the chart's empty corner (`recap(..., at=(x, y))` in
+     `scenes/building_the_kingdom.py`), not at the top, where it would cover the chart title.
 4. **Voice**: `pipeline/narrate.py <slug> --backend kokoro|gemini` voices a script paragraph by paragraph (cached by
    text hash), leaves gaps for the title and chapter cards, and with `--words` writes Whisper word times in the
    script's spelling (they drive the beats and the subtitles). Underneath, `pipeline/tts.py`: Gemini TTS, Charon (default, the channel voice) and a Kokoro `bm_george` take (`--backend kokoro`) for comparison; Gemini via
@@ -75,6 +85,11 @@ lines that zoom with the map), `borders(world, year)`, `lines_nedumkotta`, `unit
 `region_label`, `place`, `event_marker`, `caption`, `loss_label`, `date_card`, `title_card`, `chapter_card`,
 `alt_tag`. Gotcha: animating a part of a group (Create, Indicate, GrowFromEdge) adds that part to the scene on its own,
 so fading the group leaves it behind; the scenes fade every on-screen part (`Seg._outs`, `drop_chart`).
+Full-coverage maps (from film 3): `basemap.py --style kg` (dark slate-teal sea, muted land), `pipeline/kgmap.py`
+(muted fills with inner border bands, curved polity names, ports in their holder's colour, towns, sea names,
+hatching) and `pipeline/pins.py` (ribbon banners with dates, icon roundels, keyword callouts, smoke bursts, and the
+`SegPins` mixin). Demo: `pipeline/make_kg_demo.py` (scene `scenes/kg_demo.py`); usage in the make-video skill's
+scene-patterns.md.
 
 ## How to run things (Git Bash; PowerShell works the same with `\` paths)
 ```bash
@@ -150,8 +165,8 @@ Simplifying the borders to half a screen pixel at each view (`kg.borders`) cut m
   SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
 ## Next steps (not built yet)
-- More chart types (population, elections) in `charts.py` (revenue bars `RevenueChart` and grouped bars
-  `GroupedBars` exist since the second film; border years run to 1817).
+- More chart types (elections, maps of values by division) in `charts.py`; `LineChart` and `TimelineStrip` came
+  with the third film. Border years run to 1817.
 - A generic `build.py <slug>` that reads the shot list, instead of a build script per video. The scene code is
   still per video (`scenes/wars_for_kerala.py`), with shared helpers in its `Seg` class that belong in `kg`.
 - Music bed (finalize.py supports one; none chosen yet).

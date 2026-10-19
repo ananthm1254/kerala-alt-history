@@ -17,6 +17,69 @@ map:
   label_sea: "#3E5966"      # sea names, italic
   label_halo: "#F2EBDD"
 
+# Full-coverage ("kg") map style, KG-STUDY.md §4 item 4. basemap.py --style kg overrides the `map` keys above with
+# these; pipeline/kgmap.py draws the political layer (muted fills, inner border bands, curved names, ports).
+# Land outside any sourced territory keeps the base land tint: it is never claimed for a polity without a source.
+map_kg:
+  land_low: "#B3A98A"      # muted khaki: land not attributed to any polity in frame
+  land_high: "#857C62"
+  shade_strength: 0.62
+  sea_shallow: "#3E5859"   # dark slate-teal
+  sea_deep: "#2F4446"
+  river: "#6C6650"         # rivers: a darker line of the land colour
+  lake: "#3E5859"          # lakes and backwaters: sea colour
+  river_px: 2.0
+  coast: "#22302F"
+  coast_px: 1.6
+  grain: 0.016
+  mottle: 0.035            # low-frequency paper mottling (sea and land), amplitude
+  mottle_px: 60            # its scale at 1080p
+  label_land: "#F4EEDF"    # polity names: white-cream with a soft dark shadow
+  label_shadow: "#1A1712"
+  label_sea: "#9FB5B0"     # sea names: pale teal, wide-spaced italic
+  town: "#F4EEDF"
+  town_halo: "#1A1712"
+  fill_alpha: 0.82         # territory fill over the terrain (relief still shows through)
+  band_px: 7               # inner border band, at 1080p
+  band_dark: 0.38          # band = fill darkened by this much
+  edge_px: 1.6             # the border line itself (fill darkened by edge_dark)
+  edge_dark: 0.55
+  hatch_px: 15             # hatching: stripe spacing and width at 1080p
+  hatch_w: 4.0
+
+# Muted fills for the kg style, one per faction (desaturated earth and pastel tints). Keep in step with `factions`.
+fills:
+  travancore: "#A64B52"
+  cochin:     "#8B7AA0"
+  zamorin:    "#BFA25C"
+  mysore:     "#7F9268"
+  eic:        "#C68892"
+  dutch:      "#C99A62"
+  french:     "#6E86AE"
+  portuguese: "#5F9496"
+  maratha:    "#C09A5E"
+  kerala:     "#A64B52"
+  india:      "#C69466"
+  neutral:    "#9C9682"
+  rebels:     "#8E7552"
+  carnatic:   "#A9A06A"
+  nizam:      "#8E7F6A"
+
+# Pins (KG-STUDY.md §4 item 5): ribbon banners, roundels, callouts, smoke. pipeline/pins.py reads these.
+pins:
+  ribbon: "#8E1C22"        # red ribbon plate
+  ribbon_dark: "#5C1015"   # folded ends
+  ribbon_text: "#F3E7CC"   # cream serif capitals
+  date_bg: "#EFE3C6"       # small date ribbon
+  date_text: "#3A1E14"
+  ring: "#C9A227"          # roundel gold ring
+  ring_dark: "#8A6B14"
+  disc: "#3B2A1F"          # roundel disc
+  icon: "#F3E7CC"
+  smoke: "#24201C"
+  smoke_light: "#4A433C"
+  flash: "#F2B04A"
+
 # Factions. One colour each, used for territory fill (at 35% opacity), unit blocks and arrows.
 # Keep this list in step with the wiki's polities; add new ones here first.
 factions:
