@@ -53,7 +53,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Kerala State Congress | 1910 | Founded after the Swadeshabhimani trial (1910); largest party 1920, majorities 1923–41; 140 of 160 in 1946; Pattom A. Thanu Pillai PM. Next: a dominant-party system | open |
 | Communist Party of Kerala (E19) | 1939 | From the socialist wing (1934); 35 seats in 1941, 13 in 1946 (18% of the vote), the coir belt. Next: opposition, or the coir unions' militancy | open |
 | Monazite and Kerala State Minerals | 1909 | Concession 1910 (30% state); forfeited 1915, 60% state with a British partner. Next: thorium and the atomic powers after 1945 | open |
-| Cochin harbour | 1920 | Kerala's share Rs 1.5 crore (1920–39); first ship 1926 | resolved 1939 |
+| Cochin harbour | 1920 | Kerala's share Rs 1.5 crore (1920–39); dredger 1926, first ship 1928 | resolved 1939 |
 | Electricity | 1912 | Survey 1912, town power 1914–20, Pallivasal I 1935 and II 1941–44 (38.5 MW). Next: Sengulam and Panniyar | open |
 | Coir and cashew labour | 1922 | Labour Association 1922, Factories Regulation 1923, strikes 1931, 1936, general strike 1944; no Punnapra–Vayalar (1946). Next: wages under the Coir Export Board | open |
-| The deferred independence questions | 2026-10-07 | Language, currency, defence, citizenship, party system: recommended answers in timeline/1947.md; **the user's to confirm** | open |
+| The deferred independence questions | 2026-10-07 | **Decided 2026-10-19** (timeline/1947.md). Follow-ons: the cost of armed neutrality; when the peg might float; when and how MMP arrives; Tamil and Kannada taluk administration | resolved 1947 |

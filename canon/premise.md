@@ -66,11 +66,11 @@ our history; his later life is open).
 - The user decides contested canon.
 
 ## Open decisions — deferred until the simulation reaches c. 1940–47
-*2026-10-19: the simulation has reached 1947. Recommended answers, with the evidence, are in `timeline/1947.md`; they wait for the user's confirmation.*
+*2026-10-19: all five decided by the user (details in `timeline/1947.md`).*
 Deferred by user decision on 2026-10-07. Claude raises each one with evidence from the simulation
 when the time comes.
-- [ ] Official language(s): Malayalam only, or Malayalam plus Tulu/Kannada/Konkani recognition in Canara?
-- [ ] Currency at independence (Kerala rupee? peg to the Indian rupee?)
-- [ ] Defence posture and relationship with the Indian Army
-- [ ] Citizenship rules for Malayalis living in India, Ceylon, Malaya
-- [ ] Party system in 1947 (will largely come from the simulated 1932–46 politics)
+- [x] Official language(s): **Malayalam national; Kannada, Tulu, Konkani (Canara) and Tamil (Kanyakumari, Idukki high ranges) as local administrative languages of minority taluks** (2026-10-19)
+- [x] Currency: **Kerala rupee pegged 1:1 to the Indian rupee**; a later float left to the simulation (2026-10-19)
+- [x] Defence: **armed neutrality**, no alliance, no foreign bases (2026-10-19)
+- [x] Citizenship: **birth or descent; 5-year registration for Malayalis abroad; 7-year residence registration** (2026-10-19)
+- [x] Party system: the 1946 result (dominant Congress, Communist opposition); **FPTP, set to change to German-style MMP** (2026-10-19)
