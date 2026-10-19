@@ -21,12 +21,21 @@ updated.
   Pillai). No invented quotes from real people.
 - Generated pictures are illustrations, not evidence: no fake documents, signatures, portraits presented as genuine
   likenesses, or photographs of real people.
-- **Portrait medallions (user, 2026-10-19):** a real person may appear on the map in a medallion only from a
-  **public-domain period portrait** (painting, engraving or early photograph), with its source page, author, date
-  and licence recorded in `KV_HOME/assets/portraits/portraits.yaml`. Anyone without one gets an **emblem
-  medallion** (crest, symbol of office, sword, quill) instead. Never an AI-generated face for a real person, and
-  alternate-history people (◆) get emblems only. Portraits are shown as they are (crop and tint to sepia allowed;
-  no repainting).
+- **Portraits (user, 2026-10-19, revised the same day):** every person who matters gets **one fixed face**, used in
+  every medallion and every painting they appear in, across all films.
+  - **Real people:** AI portraits are allowed (the films are personal). Where a period portrait exists (public
+    domain: painting, engraving, early photograph), attach it to the Gemini prompt as the likeness reference, so
+    the face follows the real one; otherwise paint from canon's description (age, dress, office) and record that
+    there was no likeness. Dignified, neutral portraits only.
+  - **Fictional (◆) people:** generate a portrait once, show it to the user, and after approval it is their face for
+    good. Older or younger versions are made from the approved one as the reference ("the same man, twenty years
+    older").
+  - **Registry:** `KV_HOME/assets/portraits/portraits.yaml`: id, name as in the wiki, real or ◆, wiki page,
+    reference (source page, author, licence) or "none", the approved file(s) by age, the prompt and chat. Any
+    painting showing that person attaches the registry portrait as the face reference.
+  - Medallions show the face in the house portrait style (sepia engraving look in a gold ring, name ribbon below);
+    the on-screen "AI illustration" label applies to AI portraits too. Emblem medallions (crest, symbol of office)
+    remain for minor figures not worth a face.
 
 ## Map
 - **Terrain:** parchment lowland `#E6D8B5` to Ghats tan `#A8946B` (full tint at 2,200 m) with soft hillshade from
@@ -97,8 +106,8 @@ updated.
 - Every image is saved with a `.json` record (prompt, model, size, original file name); `prompts.py --ingest`
   moves a download into the assets and writes it. Gemini has no seed, so keep the file you approve.
 - Darken 35% under titles. Review every image for anachronisms: dress, weapons, architecture, flora (coconut palms
-  are fine; no pine forests on the Kerala coast). No identifiable faces of real people in AI paintings (real faces
-  appear only in portrait medallions, above), no unverifiable flags.
+  are fine; no pine forests on the Kerala coast). A person's face in a painting comes from their registry portrait
+  (above), never a new invention; no unverifiable flags.
 
 ## Voice
 - **First video (2026-10-18): Kokoro `bm_george` at speed 0.93**, the user's choice once the Gemini TTS free tier

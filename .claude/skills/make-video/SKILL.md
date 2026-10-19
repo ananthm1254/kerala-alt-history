@@ -22,9 +22,11 @@ CLAUDE.md, "How to work"): improve it, and update this file when you do. Worked 
 - **Borders:** only from canon and sources; uncertain edges dashed; where a line can't be supported, region labels
   only. New border years go into `video/assets/borders/periods.yaml` and need the user's approval.
 - **Paintings are labelled** "AI illustration" on screen (automatic in the scene helpers).
-- **Portrait medallions:** real people only from public-domain period portraits (source recorded in
-  `KV_HOME/assets/portraits/portraits.yaml`; download batch approved once, as for references); emblem medallions
-  for everyone else and for all alternate (◆) people. Never an AI face for a real person.
+- **Portraits:** one fixed face per person across all films, from the registry
+  `KV_HOME/assets/portraits/portraits.yaml` (rule in STYLE.md, "Honesty and canon"). Real people: AI portraits
+  modelled on a public-domain period portrait where one exists (reference downloads approved once per batch).
+  Fictional people: generate once, the user approves, then the face is fixed; ages derived from it. Before
+  generating a new portrait, check the registry; any painting showing a person attaches their portrait.
 - **The videos are for the user's personal viewing, not publishing.** Stop at the rendered video. No YouTube
   package, thumbnail or upload checks unless asked.
 - **4 GB VRAM:** one GPU model at a time (Kokoro, Whisper, ComfyUI never together). NVENC is fine alongside.

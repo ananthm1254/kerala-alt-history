@@ -129,10 +129,10 @@ New tooling (each a piece of engineering; build before or during film 3):
    unsupported, as now).
 5. **Pins**: ribbon banners with dates, icon roundels (battle, treaty, war, alliance, revenue, school…),
    keyword callouts, a smoke-burst animation at battle sites, hatching for occupation and vassalage.
-6. **Portrait medallions**: for real people, only **public-domain period portraits** (e.g. paintings of Marthanda
-   Varma, Swathi Thirunal, Tipu Sultan, Company officers' engravings), with the source recorded, and a plain
-   emblem medallion (crest, sword, quill) for anyone without one. AI-generated faces are never presented as real
-   people. **Approved by the user (2026-10-19)**; the rule is in STYLE.md, "Honesty and canon".
+6. **Portrait medallions**: one fixed face per person from a portrait registry. Real people get AI portraits
+   modelled on a public-domain period portrait where one exists (e.g. Marthanda Varma, Swathi Thirunal, Tipu
+   Sultan, Company officers' engravings); fictional people get a face generated once and fixed after the user
+   approves it. **Approved by the user (2026-10-19)**; the rule is in STYLE.md, "Honesty and canon".
 7. **Parallax paintings**: split each Gemini painting into depth layers (a depth model such as Depth Anything V2
    Small fits in 4 GB) and move the camera with parallax; add particle overlays (smoke, dust, rain, embers).
 8. **Tactical battle maps** for the big set-piece battles: a dark textured terrain basemap at 5–15 km scale,
