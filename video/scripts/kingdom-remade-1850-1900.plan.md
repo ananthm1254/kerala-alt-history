@@ -112,3 +112,11 @@ families, village school, press, Wayanad, revenue office, Tellicherry press, pal
 - Disk (user request): deleted regenerable scraps in KV_HOME (films 1–3 `renders/*/segs` and `picture.mp4`, the
   smoke-test manim folder, the `.review.mp4` copies and film 1's preview): about 14 GB. Masters, subbed and phone
   copies kept. Re-editing films 1–3 now needs a full re-render instead of `--reterrain`.
+- Full render (1080p30): **20:15.4** (1215.4 s), every chapter within a frame of its slot; 717 s for the nine
+  chapters (three at a time), about 200 s to assemble; peak VRAM 793 MiB. Overruns found with a LATE log in the
+  scene's `until` (rising arrows played one after the other; last beats too close to a chapter's end), fixed. The
+  rising maps were re-laid out (government units stay at their start, the arrows show the advance; banner to the
+  side). Outputs in `KV_HOME/output/kingdom-remade-1850-1900/`: `.mp4` (916 MB), `.subbed.mp4` (937 MB),
+  `.phone.mp4` (50 MB), `.srt`, `contact_sheet.jpg`.
+- Not done: an ear check of the 56 new names; approval of the 1877 border year and of showing the period pictures in
+  the medallions; no YouTube package (personal videos).

@@ -54,14 +54,13 @@ class Seg(pins.SegPins, _Seg):
         us, arrows = [], []
         for (fac, men, name, wps) in (gov, aux):
             u = self.unit(w, fac, "infantry", men, name, wps[0])
-            a = self.arrow(w, wps, fac, width=0.12)
-            self.follow(u, a, offset=0.45 * RIGHT)
+            a = self.arrow(w, wps, fac, width=0.12)   # the unit stays at its start; the arrow shows the advance
             us += [u, a.mob]
             arrows.append(a)
         self.play(*[FadeIn(u) for u in us[::2]], run_time=0.3)
         self.play(*[a.grow(1.0) for a in arrows], run_time=1.8, rate_func=SMOOTH)
         self.until(self.W(*words[1]) - 0.3)
-        b = self.banner(w, title, year, (where[0], where[1] + 0.32), icon="battle", size=22, show=False)
+        b = self.banner(w, title, year, (where[0] + 0.95, where[1]), icon="battle", size=22, show=False)
         self.smoke(w, where, size=1.3, rt=1.6, extra=[pins.unfurl(b, 0.8)])
         self.until(self.W(*words[2]) - 0.3)
         lr = self.loss(reb, rloss)
