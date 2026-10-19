@@ -1,3 +1,3 @@
 # demog-1918-1927-s1918
 
-Jan 1928: travancore 4.608M, cochin 1.159M, malabar 3.529M, canara 0.937M
+Jan 1928: travancore 4.681M, cochin 1.177M, malabar 3.585M, canara 0.947M

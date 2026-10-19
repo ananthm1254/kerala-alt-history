@@ -66,6 +66,7 @@ our history; his later life is open).
 - The user decides contested canon.
 
 ## Open decisions — deferred until the simulation reaches c. 1940–47
+*2026-10-19: the simulation has reached 1947. Recommended answers, with the evidence, are in `timeline/1947.md`; they wait for the user's confirmation.*
 Deferred by user decision on 2026-10-07. Claude raises each one with evidence from the simulation
 when the time comes.
 - [ ] Official language(s): Malayalam only, or Malayalam plus Tulu/Kannada/Konkani recognition in Canara?

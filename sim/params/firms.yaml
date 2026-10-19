@@ -89,7 +89,7 @@ sectors:
   railways:                 # the Kerala State Railway (state) and the Madras Railway's Malabar lines (British company)
     K: 300
     own: {state: 0.6, eur: 0.4}
-    new: {}
+    new: {eur: 1.0}           # the Madras Railway maintains its lines (state lines reinvest pro rata, A-FI7)
     labour: 25
     growth: [[1888, 1947, 0.0]]
     comm: {other: 1.0}

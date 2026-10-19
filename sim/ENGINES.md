@@ -23,17 +23,21 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | `engines/military.py` v1.3 (regular_european, 2026-10-17) | Battle/siege outcome probability, casualties; modifiers for monsoon, supply, surprise | 17 real engagements 1746–1803 (Wikipedia infoboxes) | LOO Brier 0.229 vs 0.246 (headcount) / 0.25 (coin) → **PASS, weak**. Key fitted fact: European-officered regulars ≈ 4.8× other drilled regulars. Misses Nedumkotta 1789 (predicted Tipu 74%) | 2026-10-07 |
 | `engines/society.py` v1 (2026-10-17) | Literacy by division × stratum (savarna/avarna/bonded/Christian/Muslim) × sex; reform grievance and revolt hazard; caste disabilities, aspiration and agitation hazard; caste salience; Malayalam civic identity | Census literacy (Travancore 1875–1921, Ezhava 1875/91, Namboothiri 1901); caste shares 1875/81; revolt frequency in Travancore 1758–1809 and reforming states (Egypt, Ottoman, Meiji, Madagascar) | Literacy: **weak fit** (8 targets, T at its 25-yr bound); 1901 M 22.4/21.0, F 3.2/3.1; 1921 M 33.4/38.0, F 11.7/17.3 (low); Ezhava 1891 6.1/12.1 (low). Reform and caste blocks: **loose calibration only** (no event series) | 2026-10-17 |
 | `engines/unrest.py` v1 (2026-10-17) | Mappila outbreaks in Malabar: Poisson at the real British-era rate × a tenure multiplier; sizes bootstrapped from real outbreaks | `data/manual/mappila_outbreaks.csv` (29 rows 1836–1919, from search summaries; incomplete); Logan's count of 22 for 1836–53 | No backtest (rates are measurements, not fits). Era rates/yr: 1.10 (1836–56, Logan's count), 0.33 (1857–96 pooled, from 1858), 0.083 (1897–1920) — later eras probably too low | 2026-10-17 |
+| `engines/macro.py` v1 (2026-10-19) | Kerala GDP per head relative to India 1888–1947: schooling (θ 0.08, 5 years per literate), capital (India invests 6%), land (−0.24 × relative population growth), export terms of trade (real 1927–39 India export prices), programme TFP (0.35 pt/yr at full intensity), power | Maddison 2023 India/Ceylon/UK; India literacy (census, prior knowledge); Rao 1931–32 national income; Glasgow thesis export/import price table | `backtests/bt_macro.py`: real literacy and population paths give R 0.85–0.96 by 1931–47 (real Kerala ≈ 0.84 of India in 1960–61, prior knowledge) → **PASS, weak** | 2026-10-19 |
+| `engines/firms.py` v1 (2026-10-19) | Modern capital by sector × owner (European, Kerala, state, mission, other Indian, co-operative); Kerala groups (Yule process, community weights); deposits; bank panics; state stakes reinvest pro rata | `params/firms.yaml` (assumptions); real trends: rubber from 1902, cashew from 1924, the Depression | **No backtest** (no pre-1947 Kerala company census found). Outputs are assumption-driven | 2026-10-19 |
+| `engines/elections.py` v1 (2026-10-19) | Franchise → electorate by community and sex; constituencies as Dirichlet taluk mixes; bloc voting (cohesion 0.75) and party voting (period-script share matrix), lognormal seat noise (0.25; Communists 0.5) | 1905 Travancore franchise (S); 1932 Assembly structure (S) | **No backtest** (no Travancore seat-by-community series found) | 2026-10-19 |
+| fiscal v2 (in `periods/y1888_1947.py`, 2026-10-19) | Land revenue fixed in money after the settlement; customs/excise/stamps ∝ nominal output^1.15 (5-yr price base); income tax 1921, sales tax 1939; state-enterprise returns; debt and reserve rules | Travancore revenue 1903 Rs 102 lakh, 1931 ~Rs 250 lakh, 1949 ~Rs 950 lakh (per head Rs 3.5, 4.9, ~13) | Kerala per head Rs 3.8 (1903), Rs 5.8 (1931), Rs 12 (1947): within the real band, weak | 2026-10-19 |
 | `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
 
 ## Planned (build when the story reaches them)
 | Engine | Needed by | Notes |
 |---|---|---|
 | Agrarian unrest (butterfly P-3) | ~1800 (Malabar settlement) | rent burden × price × harvest → outbreak hazard; calibrate on real Mappila outbreaks 1836–1921 under British tenure, then run under Kerala tenure |
-| Elections (restricted franchise) | **1904–05** (user canon: elections from early 1900s) | constituency model with property/education franchise widening over time; communal electorates after 1932 |
 | PHI from spending | ~1800 | map health/education spend per head to PHI; calibrate on real Travancore vs Madras spending |
 | Migration | ~1830 (plantations), 1900+ (Ceylon/Malaya/Bombay) | fixes the British-district holdout failure |
 | Trade & pepper 1790–1947 | 1790 | data gap D-2: 19th-century pepper/coffee/coir price series |
-| Fiscal v2 | ~1910 | income, customs, excise; 20th-century price index |
+| Fiscal v3 | 1947 | sovereign currency, central bank, customs autonomy |
+| Migration engine | 1947 | emigration is a logged rate (A-AE10), not a model; the Gulf era needs one |
 
 ## Assumption register
 | Id | Assumption | Where |
@@ -90,6 +94,13 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | A-U1–U11 | 1798–1807: political lines, grievance schedule, young-king legitimacy, event forces, Pazhassi war model, Fourth Mysore War contingent, Canara capacity, captives' return, subsidy 20–30% of revenue, ordinary costs 70–78%, LMS presence | y1798_1807 |
 | A-V1–V14 | 1808–17: Velu Thampi revolt probability, joiners, forces and who defends, reform grievances with standing hurt, rescript options, missions, PHI slope from vaccination, Company always prevails, reform costs, fates, war revenue loss, killed share, disturbance rule, Nair battalion saving (details in timeline/1808.md and the script) | y1808_1817 |
 | A-W1–W10 | 1818–27: cholera (weighted to the ports), rescript budget, girls' access, missions, print reach, slaves' protection regulation, Malabar resurvey and roads, extra opposition grievances, Pazhassi mortality, Channar anchors (details in timeline/1818.md and the script) | y1818_1827 |
+| A-AD1–AD9 | 1888–97: the Udyoga programme, settlement and excise, blows, plague service, legitimacy, elites agitate rather than rise from 1900 (details in timeline/1888.md) | y1888_1947 |
+| A-AE1–AE11 | 1898–1907: railways, Japan mission, factory sale, blows, plague, Kannada gazette, emigration (weak), harvest deaths ×0.3 from 1902 (details in timeline/1898.md) | y1888_1947 |
+| A-AF1–AF9 | 1908–17: press regulation, Congress founding hazard, monazite and its 1915 obstruction draw, co-operatives, dispensaries, labour grievance and strike hazard, war markets, power houses (details in timeline/1908.md) | y1888_1947 |
+| A-AG1–AG8 | 1918–27: 1920 franchise, Khilafat rising probability, Cochin harbour, temple entry blows, income tax, party foundings, Pallivasal I, Regency legitimacy (details in timeline/1918.md) | y1888_1947 |
+| A-AH1–AH8 | 1928–37: salt, KIRI and its ventures, blows, intensity, 1932 franchise, Pallivasal II, coir board and state transport, legitimacy (details in timeline/1928.md) | y1888_1947 |
+| A-AI1–AI9 | 1938–47: dyarchy (narrative), war contribution, blows, food-crisis mortality, sales tax, coir nationalisation and price, war markets, the PM draw (details in timeline/1938.md) | y1888_1947 |
+| A-MA1–MA8, A-FI1–FI7, A-FV1–FV8, A-EL1–EL10 | New engines' assumptions (see each engine's docstring and timeline/1888.md) | macro, firms, y1888_1947, elections |
 | A-AC1–AC10, A-AC3b, A-Y9b | 1878–87: temple roads, caste taxes, railway south (loan; pessimistic gain), municipal elections, Periyar rent, education, missions, print, mobility, vaccination (PHI capped at 1.0); deficits beyond the reserve must be financed (details in timeline/1878.md) | y1878_1887, periodkit |
 | A-AB1–AB11, A-AB4b–d, A-AB5b–c | 1868–77: public service, oozhiyam, council, famine relief (shares, held prices, remission), cession, railway gain revised, schools, missions, print, mobility, officials' obstruction (details in timeline/1868.md) | y1868_1877, periodkit |
 | A-AA1–AA10, A-AA3b, A-AA5b | 1858–67: dress and roads, land (Pattom, tenancy), Madhava Rao step and salary cost, Kerala railway, schools and taluk English schools, missions, print, mobility, vaccination; unrest era pooling 1857–96 (details in timeline/1858.md) | y1858_1867, engines/unrest |
@@ -105,5 +116,8 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | D-1 | Cochin 1911/1921 order to verify against census report | small |
 | D-2 | Pepper and other export prices 1790–1947 | trade/fiscal after 1790 |
 | D-3 | Literacy series by division 1875–1951 | needed for literacy engine and 1947 target |
-| D-4 | Travancore revenue 1910–1947 by head (Administration Reports on archive.org, see SOURCES) | fiscal v2 |
+| D-4 | Travancore revenue 1910–1947 by head (Administration Reports on archive.org, see SOURCES) | fiscal v2 calibrated only on three totals |
+| D-6 | Indian prices 1921–47: most yearly values are prior knowledge (`data/manual/india_wpi_1914_1947.csv`) | every rupee figure after 1920 |
+| D-7 | Kerala company and factory statistics before 1947 | firms engine untested |
+| D-8 | Malayali emigration by year | demography 1900–47 |
 | D-5 | 1918 influenza mortality by district (to check the fitted 8.4%/3.1%) | demography |

@@ -2,14 +2,14 @@
  {
   "year": 1905,
   "mode": "bloc",
-  "electorate": 43317.60340413373,
-  "electorate_share_adults": 0.010873743209723724,
+  "electorate": 43358.11347919097,
+  "electorate_share_adults": 0.010883912196901279,
   "electorate_by_stratum": {
-   "savarna": 18241.748909514186,
-   "avarna": 8866.58793415874,
-   "bonded": 719.2926532692703,
-   "christian": 11345.170873835194,
-   "muslim": 4144.803033356344
+   "savarna": 18255.94218348502,
+   "avarna": 8877.813717799054,
+   "bonded": 721.1699841524625,
+   "christian": 11353.878084130492,
+   "muslim": 4149.309509623934
   },
   "seats_by_division": {
    "travancore": 39,

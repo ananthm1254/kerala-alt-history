@@ -269,6 +269,10 @@ def migration_rate(d, y):
     return r
 
 
+# A-AE11: from 1902 (railways to Cochin and Kollam, rice from Burma, relief rules) harvest-failure deaths are 0.3 of the
+# pre-railway rate of A-E3 (Indian famine mortality fell sharply after 1900 with rail-borne grain and the famine codes)
+FOOD_RELIEF = 0.3
+
 # plague (A-AE6, weak): excess mortality in Canara and Malabar, halved by the quarantine and inoculation of 1897-98
 PLAGUE = {"canara": (1902, 1912, 0.001), "malabar": (1904, 1912, 0.0005)}
 
@@ -459,7 +463,7 @@ def main(canon: bool):
                 labour_ev.append(lev)
             # ---------------------------------------------------------------- demography
             pop_y = {k: d.total for k, d in divs.items()}
-            shocks_y = real_shocks + pk.food_shocks(y, anom, can)
+            shocks_y = real_shocks + [dict(f, value=f["value"] * (FOOD_RELIEF if y >= 1902 else 1.0)) for f in pk.food_shocks(y, anom, can)]
             for d in DIVS:
                 r = migration_rate(d, y)
                 if r:
@@ -530,6 +534,7 @@ def main(canon: bool):
             mr = macro.step(mst, mp, tot_pop, lit_K, M, E, mi, tot_y)
             ni_india = macro.nominal_ni_per_head_india(y, mp)
             gdp_nom = mr["R"] * ni_india * tot_pop
+            gdp_fisc = gdp_nom * cpi_s(y) / economy.cpi_rel(y)        # A-F6: taxes follow the 5-year price level
             gdp_real_lakh = gdp_nom * real_factor(y) / 1e5
             mr.update({"M": M, "E": E, "mw": mw_online(y), "lit": lit_K, "gdp_nom_rs": gdp_nom, "ni_head_rs": gdp_nom / tot_pop,
                        "ni_head_india_rs": ni_india, "tot": tot_y, "pop": tot_pop})
@@ -550,7 +555,7 @@ def main(canon: bool):
                 capex["kiri"] = capex.get("kiri", 0.0) + rescue_cost
             # ---------------------------------------------------------------- fiscal v2
             if tau_e is None:
-                tau_e = (1 - LAND_SHARE_1887) * REV_1887 / gdp_nom * (1.0)
+                tau_e = (1 - LAND_SHARE_1887) * REV_1887 / gdp_fisc
             if y < SETTLEMENT[0]:
                 land_rev = LAND_SHARE_1887 * REV_1887 * (tot_pop / pop0) * (cpi_s(y) / cpi_s(1887))
             elif y == SETTLEMENT[0]:
@@ -559,9 +564,9 @@ def main(canon: bool):
                 land_rev *= (1 + LAND_AREA_GROWTH)
             rice = min(1.0, economy.rice_output_index(anom[y]))
             if gdp0 is None:
-                gdp0 = gdp_nom
-            elastic = tau_e * gdp0 * (gdp_nom / gdp0) ** BUOYANCY * (1 + (EXCISE_REFORM[1] if y >= EXCISE_REFORM[0] else 0.0))
-            extra_tax = (INCOME_TAX[1] * gdp_nom if y >= INCOME_TAX[0] else 0.0) + (SALES_TAX[1] * gdp_nom if y >= SALES_TAX[0] else 0.0)
+                gdp0 = gdp_fisc
+            elastic = tau_e * gdp0 * (gdp_fisc / gdp0) ** BUOYANCY * (1 + (EXCISE_REFORM[1] if y >= EXCISE_REFORM[0] else 0.0))
+            extra_tax = (INCOME_TAX[1] * gdp_fisc if y >= INCOME_TAX[0] else 0.0) + (SALES_TAX[1] * gdp_fisc if y >= SALES_TAX[0] else 0.0)
             for k, v in capex.items():
                 soe_K[k] = soe_K.get(k, 0.0) + v
             sale = 0.0

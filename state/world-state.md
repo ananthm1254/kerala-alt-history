@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1888** (1757–1887 simulated and approved; see `timeline/1757.md`–`1887.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at 1 Jan 1888' overrides everything below it.** Population and revenue figures are calibration
+*As of: **15 August 1947 / 1 January 1948** (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -18,6 +18,8 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Third video (2026-10-19):** *Building the Kingdom, 1757–1850* (ministers, money, people and land, faiths,
   music, print and schools; no battles). Script `video/scripts/building-the-kingdom-1757-1850.md` (+ `.plan.md` with
   the canon gaps), build `video/pipeline/make_building_the_kingdom.py`, scene `video/scenes/building_the_kingdom.py`.
+
+- **Engines added 2026-10-19:** macro, firms, elections and fiscal v2 (`sim/periods/y1888_1947.py`; register in `sim/ENGINES.md`).
 
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing
@@ -38,6 +40,20 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at independence, 15 August 1947 (approved 2026-10-19, autonomous run; figures for 1 Jan 1948 unless stated)
+- **Sovereign since 15 August 1947** (Kerala Independence Act; anchor). Head of state: **Maharaja Chithira Thirunal**. **Prime Minister: Pattom A. Thanu Pillai** (Kerala State Congress; first PM from 1946). The Dewan's office was abolished in 1946; C. P. Ramaswami Iyer (Dewan 1936–46) has left. **Treaty of Friendship with India.** Fort Cochin, Anjengo and Tangasseri transferred; Mahé still French.
+- **Legislature:** Assembly of 160 elected by universal adult suffrage (1946) plus the State Council (Kerala Constitution Act 1932). **1946 result:** Congress 140 (37.0% of the vote), Communist Party of Kerala 13 (18.0%), community lists 4, Muslim League 3, Loyalists 0. Earlier Assemblies: elected since 1905 (property franchise), women vote since 1920, literacy franchise since 1932.
+- **Parties:** Kerala State Congress (1910; socialist wing 1934); Communist Party of Kerala (Pinarayi, 1939); Muslim League (Malabar, 1937); Loyalists (the old Dewan's party); NSS-, SNDP- and Christian-backed community lists.
+- **Economy** (`sim/runs/macro-1938-1947-s1938`, `firms-1938-1947-s1938`): income per head **1.113 of India's** ($1,096 vs $985, Maddison 2011 $; Ceylon $1,710); Rs 149 a head. Modern sector Rs 29.4 crore (1913 prices), **548,000 workers**. **State share 53.5%** (all power, harbour and state finance; 64% of railways; ~35% of industrial and plantation capital: paper 91%, engineering 73%, minerals 61%, chemicals 52%, textiles 50%, coir 42%, cashew 32%). Kerala firms 23%, Europeans 16.5% (mostly estates). 469 Kerala groups; top five (Kandathil, Meenachil, Thrissur, Vanchinad, Venad) hold 12% of modern capital.
+- **State enterprises and institutions:** Kerala State Railway; Cochin harbour (state); Kerala Electricity Department (Pallivasal I 1935, II 1941–44; 38.5 MW); Kerala State Minerals (60% state, 1915); Kerala Industrial Bank (1906; wholly state from 1946); KIRI (Kerala Industrial Reconstruction Institute, 1933) and its ventures; state transport (1937); Coir Marketing Board (1931) and Coir Export Board (1946, export monopoly); Fertilisers and Chemicals Kerala (1943, state 51%, Seshasayee 49%); Kerala Titanium (1946); half the former European coir works (1947).
+- **Treasury 1947:** revenue Rs 1,908 lakh (~8% of output; land Rs 122 lakh, customs/excise/stamps Rs 1,581 lakh, income tax 1921 and sales tax 1939 Rs 205 lakh, state enterprises Rs 61 lakh); schools Rs 372 lakh; **debt Rs 183 lakh; reserve Rs 14.9 crore**.
+- **Population 1 Jan 1948:** Travancore 7.48 M, Cochin 1.89 M, Malabar 5.50 M, Canara 1.43 M (**16.31 M**). Death rate 19 per 1,000. Census 1941 (sim): 13.84 M (Malabar +20% over the real British district).
+- **Society:** adult literacy **59.8%** (men/women Travancore 70.1/55.8%; Malabar 62.8/51.4%; Canara 57.7/45.3%); former slave castes' men 32.3% (widest gap). No legal caste disabilities since temple entry everywhere (1936); salience 0.20. Identity 0.99 (Canara 0.51).
+- **Grievance (end 1947):** jenmis 1.55 (tenancy bill; 1946 riots), British commerce 1.24, savarna conservatives 1.01, organised labour 1.01 (general strike 1944), temple trustees 0.90.
+- **What did not happen here:** no Malabar rebellion (1921: 54% chance, not drawn), no Wagon Tragedy, no abstention movement (1933), no TNQ bank crash (1938), no Punnapra–Vayalar (1946), no banishment of Ramakrishna Pillai (1910). Bank failures that did happen: Alleppey Commercial (1921), Cochin Union (1927), Kodial Bank (1933, rescued by KIRI). Risings: the conservative rising of 1893 (crushed).
+- **Open at independence (user to confirm; recommended answers in `timeline/1947.md`):** official language (Malayalam + Kannada co-official in Canara), currency (Kerala rupee at par), defence (small army + consultation clause), citizenship (birth/descent, 5-year registration for Malayalis abroad), party system (dominant Congress, Communist opposition).
+- **Pressure points for 1947–:** tenancy reform in Malabar (jenmi riots 1946); the plantations (half European-owned); the coir and cashew workers; the Canara language question and a Kerala–Mysore border (E23); monazite and the atomic powers; relations with India (enclaves done; Mahé open); the slave-caste literacy gap; income still well below Ceylon's.
 
 ## State at 1 January 1888 (approved 2026-10-17, autonomous run)
 - **Head of state:** **Moolam Thirunal Rama Varma** (b. 1857; r. from Aug 1885). **Dewan: T. Rama Rao** (from 1887; Ramiengar 1880–87). Resident: Hannyngton. Dewan Peishcar of Cochin: T. Govinda Menon (1880; in our history Dewan of Cochin from 1879).

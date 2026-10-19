@@ -1,3 +1,3 @@
 # econ-1928-1937-s1928
 
-1937: revenue Rs 547 lakh (8.4% of GDP), schools Rs 91 lakh, state-enterprise profit Rs 29.0 lakh, debt Rs 372 lakh, reserve Rs 486 lakh
+1937: revenue Rs 522 lakh (7.8% of GDP), schools Rs 92 lakh, state-enterprise profit Rs 29.0 lakh, debt Rs 183 lakh, reserve Rs 521 lakh

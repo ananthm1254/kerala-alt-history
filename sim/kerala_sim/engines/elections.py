@@ -48,6 +48,7 @@ AFFINITY = {   # A-EL5: where a community's non-cohesive votes go (row -> column
 COHESION = 0.75
 KAPPA = 12.0
 NOISE = 0.25       # A-EL7 (revised 2026-10-19): local candidates and taluk issues
+PARTY_NOISE = {"communist_party": 0.5}   # A-EL7b: the left's vote is concentrated in the coir, cashew and plantation belts
 ADULT_SHARE = 0.52      # A-EL8: adults (21+) as a share of population
 
 
@@ -133,7 +134,7 @@ def party_election(rng, elect: dict, seats: dict, V: dict, reserved: dict | None
             for j, s in enumerate(STRATA):
                 for p, v in Vd[s].items():
                     votes[p] += mix[j] * tot / n * turnout.get(s, 0.65) * v
-            noisy = {p: v * float(rng.lognormal(0, NOISE)) for p, v in votes.items()}
+            noisy = {p: v * float(rng.lognormal(0, PARTY_NOISE.get(p, NOISE))) for p, v in votes.items()}
             w = max(noisy, key=noisy.get)
             res["seats"][w] += 1
             for p, v in votes.items():

@@ -2,14 +2,14 @@
  {
   "year": 1920,
   "mode": "party",
-  "electorate": 667675.9090698599,
-  "electorate_share_adults": 0.1457159671718784,
+  "electorate": 672796.5626212095,
+  "electorate_share_adults": 0.14552678360305116,
   "electorate_by_stratum": {
-   "savarna": 255412.73643811542,
-   "avarna": 157810.36201461992,
-   "bonded": 19617.951568731645,
-   "christian": 168193.75969017285,
-   "muslim": 66641.09935822006
+   "savarna": 257479.68950521667,
+   "avarna": 158956.9456781352,
+   "bonded": 19746.925031044168,
+   "christian": 169477.6410358971,
+   "muslim": 67135.36137091651
   },
   "seats_by_division": {
    "travancore": 54,
@@ -30,29 +30,29 @@
    "loyalist": 18
   },
   "votes": {
-   "community_lists": 83966.16189326721,
-   "independents": 100779.34866386438,
-   "kerala_state_congress": 117289.28564517848,
-   "loyalist": 98570.74923960591
+   "community_lists": 84598.06215735144,
+   "independents": 101548.75310366019,
+   "kerala_state_congress": 118180.8599107254,
+   "loyalist": 99350.26240098874
   },
   "vote_share": {
-   "community_lists": 0.20959810179522717,
-   "independents": 0.25156753272771765,
-   "kerala_state_congress": 0.2927799851492178,
-   "loyalist": 0.24605438032783733
+   "community_lists": 0.20956820842385132,
+   "independents": 0.25155883849947924,
+   "kerala_state_congress": 0.2927602648322444,
+   "loyalist": 0.24611268824442506
   }
  },
  {
   "year": 1923,
   "mode": "party",
-  "electorate": 688302.7482981045,
-  "electorate_share_adults": 0.14231838498894253,
+  "electorate": 691924.3454337345,
+  "electorate_share_adults": 0.14179418858086726,
   "electorate_by_stratum": {
-   "savarna": 261378.4770814984,
-   "avarna": 160846.9904960007,
-   "bonded": 19726.67786917719,
-   "christian": 177906.25859358552,
-   "muslim": 68444.34425784266
+   "savarna": 263049.7214079156,
+   "avarna": 161491.48275946308,
+   "bonded": 19762.691224006063,
+   "christian": 178879.5455336309,
+   "muslim": 68740.9045087188
   },
   "seats_by_division": {
    "travancore": 54,
@@ -73,29 +73,29 @@
    "loyalist": 27
   },
   "votes": {
-   "community_lists": 91453.53583308018,
-   "independents": 87659.97625050896,
-   "kerala_state_congress": 129314.09933354659,
-   "loyalist": 104554.03756172693
+   "community_lists": 91895.04354394076,
+   "independents": 88108.68023174103,
+   "kerala_state_congress": 129977.2757808888,
+   "loyalist": 105173.60770367015
   },
   "vote_share": {
-   "community_lists": 0.2214469724240967,
-   "independents": 0.21226118997601173,
-   "kerala_state_congress": 0.3131231124997643,
-   "loyalist": 0.2531687251001272
+   "community_lists": 0.22135137593772652,
+   "independents": 0.21223100669218847,
+   "kerala_state_congress": 0.3130816170839511,
+   "loyalist": 0.25333600028613384
   }
  },
  {
   "year": 1926,
   "mode": "party",
-  "electorate": 714415.3449814481,
-  "electorate_share_adults": 0.14003556140129098,
+  "electorate": 722866.8066935709,
+  "electorate_share_adults": 0.13955492643360468,
   "electorate_by_stratum": {
-   "savarna": 268887.78607250913,
-   "avarna": 165308.98077627353,
-   "bonded": 20073.730367436252,
-   "christian": 189197.41276935683,
-   "muslim": 70947.43499587236
+   "savarna": 272329.08002367185,
+   "avarna": 167073.54159564557,
+   "bonded": 20239.920034651106,
+   "christian": 191532.65014943262,
+   "muslim": 71691.61489016976
   },
   "seats_by_division": {
    "travancore": 54,
@@ -116,16 +116,16 @@
    "loyalist": 40
   },
   "votes": {
-   "community_lists": 90494.34654735315,
-   "independents": 77304.58491086774,
-   "kerala_state_congress": 146550.3446608276,
-   "loyalist": 114299.93086982047
+   "community_lists": 91528.40758097838,
+   "independents": 78207.01234293712,
+   "kerala_state_congress": 148262.37565620695,
+   "loyalist": 115722.2884360201
   },
   "vote_share": {
-   "community_lists": 0.2111151614697915,
-   "independents": 0.18034463531125852,
-   "kerala_state_congress": 0.34188875722015083,
-   "loyalist": 0.26665144599879914
+   "community_lists": 0.21103105655944632,
+   "independents": 0.18031678777417728,
+   "kerala_state_congress": 0.34183885210786963,
+   "loyalist": 0.2668133035585068
   }
  }
 ]

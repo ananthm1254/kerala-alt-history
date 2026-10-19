@@ -2,20 +2,20 @@
  {
   "year": 1941,
   "mode": "party",
-  "electorate": 4267119.40105646,
-  "electorate_share_adults": 0.6018729392180144,
+  "electorate": 4337955.966680874,
+  "electorate_share_adults": 0.602628315671916,
   "electorate_by_stratum": {
-   "savarna": 1051643.6245073031,
-   "avarna": 1305239.066047372,
-   "bonded": 216179.68850738875,
-   "christian": 1152388.710930664,
-   "muslim": 541668.3110637318
+   "savarna": 1068090.4912667891,
+   "avarna": 1327771.8552856897,
+   "bonded": 220114.4252650529,
+   "christian": 1171018.9405125184,
+   "muslim": 550960.2543508239
   },
   "seats_by_division": {
-   "travancore": 68,
+   "travancore": 69,
    "cochin": 17,
    "malabar": 51,
-   "canara": 14
+   "canara": 13
   },
   "rule": {
    "land_rs": 1,
@@ -24,41 +24,41 @@
    "women": true
   },
   "seats": {
-   "communist_party": 24,
+   "communist_party": 35,
    "community_lists": 7,
    "independents": 0,
-   "kerala_state_congress": 89,
-   "loyalist": 25,
+   "kerala_state_congress": 81,
+   "loyalist": 22,
    "muslim_league": 5
   },
   "votes": {
-   "communist_party": 484033.86349708977,
-   "community_lists": 457928.8026979919,
-   "independents": 195263.39650853662,
-   "kerala_state_congress": 738964.9690989511,
-   "loyalist": 540147.8396058748,
-   "muslim_league": 143932.76922543193
+   "communist_party": 492753.94984427874,
+   "community_lists": 465319.6461041825,
+   "independents": 198535.01245025234,
+   "kerala_state_congress": 751169.6271822527,
+   "loyalist": 548468.2963261661,
+   "muslim_league": 146527.0481013918
   },
   "vote_share": {
-   "communist_party": 0.18905566730304127,
-   "community_lists": 0.17885945984411916,
-   "independents": 0.07626667163340253,
-   "kerala_state_congress": 0.2886275648922928,
-   "loyalist": 0.21097286359510825,
-   "muslim_league": 0.05621777273203589
+   "communist_party": 0.18931879193374362,
+   "community_lists": 0.1787783807543715,
+   "independents": 0.07627824947016795,
+   "kerala_state_congress": 0.2886035239299581,
+   "loyalist": 0.21072455189297332,
+   "muslim_league": 0.05629650201878564
   }
  },
  {
   "year": 1946,
   "mode": "party",
-  "electorate": 7958701.90716888,
+  "electorate": 8083440.768193431,
   "electorate_share_adults": 1.0,
   "electorate_by_stratum": {
-   "savarna": 1444739.7339456906,
-   "avarna": 2575792.3601964805,
-   "bonded": 790675.138581392,
-   "christian": 1801040.3006128417,
-   "muslim": 1346454.3738324752
+   "savarna": 1467291.1273624846,
+   "avarna": 2616472.3823014414,
+   "bonded": 802994.7147192335,
+   "christian": 1829593.163146638,
+   "muslim": 1367089.3806636336
   },
   "seats_by_division": {
    "travancore": 73,
@@ -71,28 +71,28 @@
    "women": true
   },
   "seats": {
-   "communist_party": 3,
-   "community_lists": 6,
+   "communist_party": 13,
+   "community_lists": 4,
    "independents": 0,
-   "kerala_state_congress": 147,
+   "kerala_state_congress": 140,
    "loyalist": 0,
-   "muslim_league": 4
+   "muslim_league": 3
   },
   "votes": {
-   "communist_party": 1030850.6586046088,
-   "community_lists": 1099123.7090627053,
-   "independents": 398665.71955331607,
-   "kerala_state_congress": 2120511.7617419455,
-   "loyalist": 617839.1279705715,
-   "muslim_league": 463274.3962284456
+   "communist_party": 1047029.0147184866,
+   "community_lists": 1116442.8054461607,
+   "independents": 404911.44865073933,
+   "kerala_state_congress": 2153811.0390293775,
+   "loyalist": 627516.4632870796,
+   "muslim_league": 470366.5819674253
   },
   "vote_share": {
-   "communist_party": 0.17989579739757353,
-   "community_lists": 0.19181026313555866,
-   "independents": 0.06957194712491263,
-   "kerala_state_congress": 0.3700547223648009,
-   "loyalist": 0.10782033426659393,
-   "muslim_league": 0.08084693571056038
+   "communist_party": 0.17989950153513504,
+   "community_lists": 0.19182611118590032,
+   "independents": 0.06957148918907728,
+   "kerala_state_congress": 0.370065706752582,
+   "loyalist": 0.10781926514308589,
+   "muslim_league": 0.08081792619421954
   }
  }
 ]
