@@ -1,7 +1,8 @@
 """Demo of the full-coverage map style and the pins (KG-STUDY.md §4 items 4-5): 1789 to 1792 on one map, no
 narration. Everything shown is approved canon from the first film (timeline/1789.md, 1790.md, 1792.md); borders
 from video/assets/borders/1789 and 1792; neighbours without a sourced border (Mysore's plateau, the Carnatic) are
-labels only.
+labels only. Medallions use the portrait registry (KV_HOME/assets/portraits/portraits.yaml) and show emblems until a
+face is approved there.
 
 Rendered by video/pipeline/make_kg_demo.py (params in KV_PARAMS). Seg comes from the second film's scene file with
 the pins mixin in front of it, as a film would do it (scene-patterns.md, "Full-coverage maps and pins").
@@ -59,11 +60,13 @@ class Demo(Seg):
 
         # 1790-92: the Third Mysore War, Travancore with the Company
         self.set_date("1790", rt=0.4)
-        war = self.banner(w, "Third Anglo-Mysore War", "1790 – 1792", (77.6, 11.25), icon="war", size=24)
+        war = self.banner(w, "Third Anglo-Mysore War", "1790 – 1792", (77.3, 11.15), icon="war", size=24)
+        dr = self.medallion(w, "dharma-raja", (78.05, 9.85), "Dharma Raja", emblem="crown", r=0.45)
+        tp = self.medallion(w, "tipu-sultan", (79.0, 12.55), "Tipu Sultan", emblem="battle", r=0.45, target=True)
         self.until(16.4)
         al = self.callout(w, "With the Company", "alliance", (77.75, 8.75))
         self.until(19.0)
-        self.fade(war, al, rt=0.5)
+        self.fade(war, al, dr, tp, rt=0.5)
 
         # 18 March 1792: Treaty of Seringapatam; Malabar to Travancore
         self.set_date("18 March 1792", rt=0.4)

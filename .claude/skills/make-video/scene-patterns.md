@@ -85,11 +85,18 @@ Put the mixin in front of the film's Seg: `class Seg(pins.SegPins, kg.MapScene)`
 | `banner(w, title, date, place, icon, at)` | red ribbon plate + cream date ribbon (+ icon roundel on top), unfurls in 0.8 s; `at="below"` near the top of the frame. Play it right after `smoke` for a battle |
 | `callout(w, text, icon, place)` | keyword callout: roundel + short red ribbon running right from it; keep the text to 2–4 words |
 | `roundel(w, icon, place)` | an icon alone (e.g. an alliance between two banners) |
+| `medallion(w, pid, place, name, emblem, age, r, target)` | portrait medallion on a ruler's territory: the face for registry id `pid` (sepia, gold ring, name ribbon), or the `emblem` icon until a face is approved (and for minor figures, `pid=None`); `target=True` adds a red crosshair. An AI face brings up the "AI illustration" label until it is faded |
 | `hatch(w, geom, fac, rt)` | diagonal stripes in a faction's colour over a territory: occupation, a sphere, a vassal, or a cession before the refill (hatch, then `swap_fills`) |
 
-Icons (`pins.ICONS`): `battle` (crossed swords), `war` (crossed cannons), `treaty` (quill), `alliance` (linked
+Icons (`pins.ICONS`): `crown`, `battle` (crossed swords), `war` (crossed cannons), `treaty` (quill), `alliance` (linked
 rings), `revenue` (coins), `school` (book), `fort` (tower). Add new ones as small vector drawings in a [-1, 1] box.
 Fade pins with `fade()` like any overlay.
+
+**Faces** (STYLE.md, "Portraits"): one fixed face per person, from the registry
+`KV_HOME/assets/portraits/portraits.yaml`. `pins.registry()` reads a mapping of id → entry (or a list with `id`;
+optionally under `people:`); an entry's `files` maps an age key ("1790", "young", "default") to an image path
+relative to that folder, and `ai: false` marks a period original. Only approved faces go in; `medallion` crops and
+tones them (cached in `KV_HOME/renders/_medallions/`) and prints a note when it falls back to an emblem.
 
 **Borders on a kg map come only from `assets/borders/<year>.geojson`.** A neighbour gets a fill only once its
 units (taluk lists) and owners are in `periods.yaml` with a source in its header, and **new border years or units

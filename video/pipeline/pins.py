@@ -9,11 +9,15 @@ screen size), tag them with their layer and play their entrance. Colours: palett
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
-from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, Animation, Circle, Create, Dot, Ellipse, FadeIn, Line, Polygon,
+import yaml
+from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, Animation, Circle, Create, Dot, Ellipse, FadeIn, Group, Line,
+                   Polygon,
                    Rectangle, Restore, RoundedRectangle, Text, VGroup, VMobject, rate_functions)
 
-from . import kg, kgmap
+from . import env, kg, kgmap
 from .kg import PAL, UI
 
 PIN = PAL["pins"]
@@ -123,7 +127,19 @@ def icon_fort() -> VGroup:
     return VGroup(body, merlons, door)
 
 
-ICONS = {"battle": icon_battle, "war": icon_war, "treaty": icon_treaty, "alliance": icon_alliance,
+def icon_crown() -> VGroup:
+    """A crown (a ruler's emblem)."""
+    body = _poly([(-0.75, -0.45), (-0.85, 0.35), (-0.45, 0.0), (0.0, 0.55), (0.45, 0.0), (0.85, 0.35),
+                  (0.75, -0.45)])
+    base = Rectangle(width=1.5, height=0.22, fill_color=PIN["icon"], fill_opacity=1, stroke_width=0).move_to(
+        (0, -0.6, 0))
+    gems = VGroup(*[Circle(radius=0.09, fill_color=PIN["icon"], fill_opacity=1, stroke_width=0).move_to(q)
+                    for q in ((-0.85, 0.45, 0), (0.0, 0.67, 0), (0.85, 0.45, 0))])
+    band = VGroup(*[Dot((x, -0.6, 0), radius=0.05, color=PIN["disc"]) for x in (-0.45, 0, 0.45)])
+    return VGroup(body, base, gems, band).shift(0.05 * UP)
+
+
+ICONS = {"crown": icon_crown, "battle": icon_battle, "war": icon_war, "treaty": icon_treaty, "alliance": icon_alliance,
          "revenue": icon_revenue, "school": icon_school, "fort": icon_fort}
 
 
@@ -224,6 +240,99 @@ def unfurl(b: VGroup, rt: float = 0.8):
     if getattr(b, "date", None) is not None:
         b.date.set_opacity(0)
     return Restore(b, run_time=rt, rate_func=rate_functions.ease_out_back)
+
+
+# ----------------------------------------------------------------------------------------------- medallions
+PORTRAITS = env.KV_HOME / "assets" / "portraits"
+
+
+def registry() -> dict:
+    """The portrait registry (STYLE.md, "Portraits"): KV_HOME/assets/portraits/portraits.yaml, a mapping of id ->
+    entry (optionally under `people:`) or a list of entries with `id`. An entry's `files` maps an age key ("1790",
+    "young", "default"...) to an image path (relative to the portraits folder; `file` for just one); `ai: false`
+    marks a period original. Only approved faces belong there. Empty if the registry isn't made yet."""
+    f = PORTRAITS / "portraits.yaml"
+    if not f.exists():
+        return {}
+    d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    d = d.get("people", d) if isinstance(d, dict) else d
+    return {e["id"]: e for e in d} if isinstance(d, list) else d
+
+
+def portrait_file(pid: str, age: str | None = None):
+    """(image path, entry) for a registry id at an age (default: the entry's first file), or None."""
+    e = registry().get(pid)
+    if not e:
+        return None
+    files = e.get("files") or ({"default": e["file"]} if e.get("file") else {})
+    if not files:
+        return None
+    rel = (files.get(str(age)) if age is not None else None) or next(iter(files.values()))
+    path = Path(rel) if Path(rel).is_absolute() else PORTRAITS / rel
+    return (path, e) if path.exists() else None
+
+
+def _disc_image(src: Path, px: int = 320, sepia: bool = True) -> Path:
+    """A round crop of a portrait (square, weighted to the top where the face is), toned sepia for the house
+    engraving look; cached in KV_HOME/renders/_medallions."""
+    from PIL import Image, ImageDraw, ImageOps
+    out = env.RENDERS / "_medallions" / f"{src.stem}-{px}{'-s' if sepia else ''}.png"
+    if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+        return out
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    side = min(w, h)
+    top = int((h - side) * 0.15)
+    im = im.crop(((w - side) // 2, top, (w - side) // 2 + side, top + side)).resize((px, px), Image.LANCZOS)
+    if sepia:
+        im = ImageOps.colorize(ImageOps.grayscale(im), black="#2A1C10", white="#F1E2C2", mid="#9A7A55")
+    mask = Image.new("L", (px, px), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, px - 1, px - 1), fill=255)
+    im = im.convert("RGBA")
+    im.putalpha(mask)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+    return out
+
+
+def medallion(pid: str | None = None, name: str | None = None, emblem: str = "crown", age: str | None = None,
+              r: float = 0.55, target: bool = False, sepia: bool = True) -> Group:
+    """Portrait medallion: the registry face (by id, at an age) in a gold ring, with a name ribbon below. Falls back
+    to an emblem medallion (ICONS key) when the id has no approved portrait yet, and is the emblem medallion for
+    minor figures (pid None). `target`: a red crosshair over it. Attributes: .ai (an AI face: show the
+    "AI illustration" label), .emblem (True when no face was used)."""
+    found = portrait_file(pid, age) if pid else None
+    shadow = Circle(radius=r * 1.04, fill_color="#000000", fill_opacity=0.45, stroke_width=0).shift([0.04, -0.05, 0])
+    ring = Circle(radius=r, fill_color=PIN["ring"], fill_opacity=1, stroke_color=PIN["ring_dark"], stroke_width=2)
+    inner = Circle(radius=r * 0.86, fill_color=PIN["disc"], fill_opacity=1, stroke_color=PIN["ring_dark"],
+                   stroke_width=1.5)
+    parts = [shadow, ring, inner]
+    ai = False
+    if found:
+        from manim import ImageMobject
+        path, entry = found
+        ai = entry.get("ai", True) is not False
+        img = ImageMobject(str(_disc_image(path, sepia=sepia)))
+        img.height = 2 * r * 0.84
+        parts.append(img.move_to(inner.get_center()))
+    else:
+        parts.append(ICONS[emblem]().scale(r * 0.5).move_to(inner.get_center()))
+        if pid:
+            print(f"medallion: no approved portrait for {pid!r} in {PORTRAITS / 'portraits.yaml'}; emblem {emblem!r}")
+    g = Group(*parts)
+    if target:
+        red = "#C8202A"
+        c = ring.get_center()
+        g.add(VGroup(Circle(radius=r * 1.18, stroke_color=red, stroke_width=4).move_to(c),
+                     *[Line(c + d * r * 0.9, c + d * r * 1.45, stroke_color=red, stroke_width=4)
+                       for d in (UP, DOWN, LEFT, RIGHT)]))
+    if name:
+        rb = ribbon(name, 18, pad=0.18)
+        rb.next_to(ring, DOWN, buff=-r * 0.22)
+        g.add(rb)
+    g.anchor = ring
+    g.ai, g.emblem = ai, not found
+    return g
 
 
 # ----------------------------------------------------------------------------------------------- smoke
@@ -344,6 +453,35 @@ class SegPins:
             from manim import GrowFromCenter
             self.play(GrowFromCenter(m), run_time=rt)
         return m
+
+    def medallion(self, w, pid, lonlat, name=None, emblem="crown", age=None, r=0.55, target=False, show=True,
+                  rt=0.6):
+        """Portrait medallion pinned on a ruler's territory: the registry face for `pid`, an emblem until one is
+        approved (pid None for a minor figure). An AI face brings up the "AI illustration" label while it is on
+        screen."""
+        from manim import GrowFromCenter
+        m = self._pin(medallion(pid, name, emblem, age, r, target), w, lonlat, 9)
+        if show:
+            self.play(GrowFromCenter(m), *self._ai_sync(extra=[m]), run_time=rt)
+        return m
+
+    def _ai_sync(self, extra=(), gone=()) -> list:
+        """Animations for the "AI illustration" label: on while a painting is on top or an AI portrait is up."""
+        if not hasattr(self, "ai"):
+            return []
+        live = [m for m in list(self.mobjects) + list(extra) if getattr(m, "ai", False) is True and m not in gone]
+        top = next((l for l in reversed(self.worlds) if l.opacity.get_value() > 0.5), None)
+        return self._ai(bool(live) or isinstance(top, kg.Still))
+
+    def fade(self, *ms, rt=0.6):
+        """Seg.fade, also taking the "AI illustration" label away with the last AI portrait."""
+        fades, ids = self._outs(ms)
+        self.play(*fades, *self._ai_sync(gone=ms), run_time=rt)
+        self._purge(ids)
+        for m in ms:
+            m.clear_updaters()
+            if m in self.ov:
+                self.ov.remove(m)
 
     def smoke(self, w, lonlat, size=1.0, rt=2.4, seed=0, extra=()):
         """Smoke burst at a battle site (plays now; gone at the end). `extra` animations play alongside."""

@@ -62,7 +62,7 @@ what they show). Never committed, never used in a video.
 - **Small animated figurines** on the map (two soldiers, a flag on a pole) stand for an army or a power's arrival.
 
 ### On-map graphics ("pins")
-- **Portrait medallions**: a round sepia or engraved portrait in a gold ring with a name ribbon below, pinned on
+- **Portrait medallions** *(helper built 2026-10-19: `pins.medallion`, registry faces or emblems)*: a round sepia or engraved portrait in a gold ring with a name ribbon below, pinned on
   the ruler's territory. Several at once show who faced whom; a red crosshair on one marks a target.
 - **Event banners**: a red ribbon plate (cream serif capitals) with a small dated ribbon under it, anchored at the
   place: "Battle of …", "Treaty of …" (with a quill medallion), "Third … War" (crossed cannons). A smoke burst
