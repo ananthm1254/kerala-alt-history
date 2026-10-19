@@ -30,9 +30,12 @@ updated.
   - **Fictional (◆) people:** generate a portrait once, show it to the user, and after approval it is their face for
     good. Older or younger versions are made from the approved one as the reference ("the same man, twenty years
     older").
-  - **Registry:** `KV_HOME/assets/portraits/portraits.yaml`: id, name as in the wiki, real or ◆, wiki page,
-    reference (source page, author, licence) or "none", the approved file(s) by age, the prompt and chat. Any
-    painting showing that person attaches the registry portrait as the face reference.
+  - **Registry:** `KV_HOME/assets/portraits/portraits.yaml`, a mapping id → entry with `name` (as in the wiki),
+    `status` (R or ◆), `wiki`, `reference` (source page, author, licence, or `none`), `files` (age key such as
+    `"1790"`, `young` or `default` → path relative to the portraits folder; `file` for a single image), `ai`
+    (false for a period original shown as is), `prompt` and `chat`. `pipeline/pins.py` reads it (`medallion`);
+    an id with no file yet shows an emblem. Any painting showing that person attaches the registry portrait as
+    the face reference.
   - Medallions show the face in the house portrait style (sepia engraving look in a gold ring, name ribbon below);
     the on-screen "AI illustration" label applies to AI portraits too. Emblem medallions (crest, symbol of office)
     remain for minor figures not worth a face.
