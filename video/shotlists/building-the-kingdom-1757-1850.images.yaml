@@ -1,0 +1,119 @@
+style: period_oil
+note: Subjects from building-the-kingdom-1757-1850.plan.md §1 (autonomous run, 2026-10-19). Prompts built with
+  pipeline/prompts.py; `reference` = real pictures attached in the Gemini chat (references.yaml). `x-` images are
+  copied from the earlier films (source given).
+images:
+- id: 01-capital-move
+  used_for: cold open, title
+  year: 1795
+  subject: 'Morning: a royal procession leaving a Kerala wooden palace with steep tiled roofs and carved gables; palanquins,
+    elephants with tall umbrellas, Nair guards in white, bearers carrying chests of palm-leaf records along a palm-lined
+    road.'
+  avoid: [red coats, 'gopurams, tall stone temple towers']
+  reference: [padmanabhapuram-palace]
+- id: 02-pepper-warehouse
+  used_for: chapter 2 card, ¶9
+  year: 1761
+  subject: 'A Dutch trading warehouse on a Kerala waterfront: whitewashed godowns with tiled roofs; porters carrying sacks
+    of black pepper to a great beam scale where Dutch clerks in dark coats and Kerala merchants in white watch the weighing;
+    country boats at the quay.'
+  avoid: [red coats]
+  reference: []
+- id: 03-alappuzha-port
+  used_for: ¶7, ¶11
+  year: 1797
+  subject: 'A new canal port on a flat sandy coast: two straight canals lined with tiled-roof warehouses and timber yards,
+    country boats and rice barges unloading, teak logs floating, ocean sailing ships at anchor off the beach, coconut palms.'
+  avoid: ['gopurams, tall stone temple towers']
+  reference: []
+- id: 04-flood-1762
+  used_for: ¶10, ¶14
+  year: 1765
+  subject: 'The monsoon flood: a broad brown river spread across paddy fields and a village, thatched houses half under
+    water, families on roofs and in small boats, coconut palms standing in the water, dark rain clouds.'
+  avoid: []
+  reference: []
+- id: 05-vadakkunnathan
+  used_for: ¶17
+  year: 1790
+  subject: 'A great Kerala temple in a wide open ground with old spreading trees: low laterite walls and a gatehouse with
+    several tiers of steep tiled roofs; worshippers in white; elephants resting in the shade.'
+  avoid: ['gopurams, tall stone temple towers']
+  reference: [vadakkunnathan]
+- id: 06-karyakkar-court
+  used_for: chapter 3 card, ¶16
+  year: 1795
+  subject: 'A revenue hearing on the verandah of a Malabar country house with a tiled roof: a local chief seated on a low
+    stool with clerks holding palm-leaf registers; cultivators in white, some with Mappila caps, standing before him; sacks
+    of grain; palms outside.'
+  avoid: [red coats]
+  reference: []
+- id: 07-captives-return
+  used_for: ¶17
+  year: 1800
+  subject: 'Thin, travel-worn Christian villagers in simple white cloth walking home along a coastal road toward a small
+    whitewashed church with a tiled roof among coconut palms; bullock carts with bundles; a priest waiting at the gate.'
+  avoid: []
+  reference: []
+- id: 08-syrian-church
+  used_for: chapter 4 card, ¶18
+  year: 1770
+  subject: 'A Kerala Syrian Christian church with a whitewashed baroque front and a long tiled-roof nave, a stone open-air
+    cross before it, a tiled gatehouse; Christian men and women in white arriving for service under palms.'
+  avoid: []
+  reference: [cheriapally]
+- id: 09-synagogue
+  used_for: ¶18
+  year: 1765
+  subject: 'A narrow street of a Kerala merchant quarter: a whitewashed clock tower with a small tiled roof and a lantern
+    on top beside a synagogue gate; two-storey tiled houses; merchants in long robes and caps; sacks of spices.'
+  avoid: []
+  reference: [synagogue-clock]
+- id: 10-kathakali
+  used_for: chapter 5 card, ¶22
+  year: 1775
+  subject: 'Night in a temple courtyard: a Kathakali performance lit by one tall bronze oil lamp; two dancers in wide white
+    skirts and tall gilded crowns seen from a distance; drummers and singers behind them; villagers sitting on the ground
+    watching.'
+  avoid: ['gopurams, tall stone temple towers']
+  reference: []
+- id: 11-court-music
+  used_for: ¶22
+  year: 1835
+  style: company_painting
+  subject: 'A palace music room with carved wooden pillars: musicians seated on a carpet playing the veena, a barrel drum
+    and a drone lute, a singer beside them; courtiers in white listening; brass lamps.'
+  avoid: []
+  reference: []
+- id: 12-kottayam-seminary
+  used_for: ¶20
+  year: 1820
+  subject: 'A two-storey whitewashed college building with steep tiled Kerala roofs around a courtyard, near a river among
+    palms; students in white carrying books; a clergyman in black walking.'
+  avoid: ['gopurams, tall stone temple towers']
+  reference: []
+- id: 13-malabar-mosque
+  used_for: ¶21
+  year: 1845
+  subject: 'A large Kerala mosque with several tiers of steep tiled roofs and wooden lattice upper floors, beside a tank in
+    a Malabar town; men in white with caps gathering for prayer; palm trees.'
+  avoid: ['domes, minarets']
+  reference: [mishkal-mosque]
+# Reused from the earlier films (copied into images/ as x-<id>.png by hand; same crops)
+reused:
+  x-udayagiri-drill: {from: wars-for-kerala-1757-1799/03-udayagiri-drill, for: prologue}
+  x-union-1764: {from: wars-for-kerala-1757-1799/07-union-1764, for: chapter 1 card, ¶6}
+  x-thrissur-1757: {from: wars-for-kerala-1757-1799/05-thrissur-1757, for: ¶5}
+  x-refugees: {from: wars-for-kerala-1757-1799/10-refugees, for: ¶15}
+  x-fort-cochin-1795: {from: wars-for-kerala-1757-1799/19-fort-cochin-1795, for: ¶9}
+  x-coast-1800: {from: revolt-and-reform-1800-1850/02-coast-1800, for: ¶3}
+  x-revenue-office: {from: revolt-and-reform-1800-1850/04-revenue-office, for: cold open, ¶8}
+  x-paddy-slaves: {from: revolt-and-reform-1800-1850/15-paddy-slaves, for: ¶13, ¶25}
+  x-cholera-port: {from: revolt-and-reform-1800-1850/16-cholera-port, for: ¶14}
+  x-village-school: {from: revolt-and-reform-1800-1850/13-village-school, for: ¶24}
+  x-press: {from: revolt-and-reform-1800-1850/17-press, for: ¶23}
+  x-tellicherry-press: {from: revolt-and-reform-1800-1850/22-tellicherry-press, for: ¶20, ¶23}
+  x-canal-works: {from: revolt-and-reform-1800-1850/19-canal-works, for: ¶12}
+  x-observatory: {from: revolt-and-reform-1800-1850/18-observatory, for: epilogue}
+  x-freed-families: {from: revolt-and-reform-1800-1850/23-freed-families, for: ¶25, epilogue}
+  x-rani-court: {from: revolt-and-reform-1800-1850/12-rani-court, for: ¶12}

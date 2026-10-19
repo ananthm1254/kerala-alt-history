@@ -57,6 +57,14 @@ places:
   Mercara:           {lon: 75.7387, lat: 12.4214, src: o, now: Madikeri}
   Illikkunnu:        {lon: 75.4839, lat: 11.7684, src: "o relation/12597251"}
   Manjeri:           {lon: 76.1198, lat: 11.1202, src: o}
+  # Added 2026-10-19 for "Building the Kingdom" (Nominatim).
+  Mattancherry:      {lon: 76.2588, lat: 9.9589,  src: "o node/671445585"}
+  Kallara:           {lon: 76.4779, lat: 9.6980,  src: "o node/3752723926 (Kallara, Vaikom taluk)"}
+  Vaikom:            {lon: 76.3926, lat: 9.7498,  src: "o node/5813956864"}
+  Angamaly:          {lon: 76.3874, lat: 10.1910, src: "o node/245586161"}
+  Mannanam:          {lon: 76.5209, lat: 9.6483,  src: "o node/2854340028"}
+  Mampuram:          {lon: 75.9159, lat: 11.0501, src: "o relation/12750292"}
+  Mavelikkara:       {lon: 76.5402, lat: 9.2505,  src: "o node/2497048978"}
 
 islands:
   # Arakkal group (vassal of Travancore 1794) and Minicoy; Amindivi group (Tipu's from 1787, Kerala's 1799)

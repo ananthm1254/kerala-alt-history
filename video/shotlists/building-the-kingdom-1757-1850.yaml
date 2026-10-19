@@ -1,0 +1,63 @@
+# Shot list for "Building the Kingdom, 1757-1850". The design; video/scenes/building_the_kingdom.py implements it.
+# Cues are narration words ("@word ¶n"). Frames in building-the-kingdom-1757-1850.frames.yaml; numbers from the canon
+# and the sim runs named. Charts are pipeline/charts.py classes.
+slug: building-the-kingdom-1757-1850
+segments:
+  "0":
+    - {still: 01-capital-move, date: "1795"}
+    - {at: "@moved ¶1", map: south, borders: 1795, arrow: "Padmanabhapuram -> Thiruvananthapuram"}
+    - {at: "@school ¶1", still: x-revenue-office, caption: "A school for the clerks of the revenue service"}
+    - {at: title, card: "Building the Kingdom · 1757 – 1850"}
+  P:
+    - {card: x-udayagiri-drill, title: "Prologue · A State Built for War"}
+    - {map: full, view: [76.9, 9.4, 340], borders: 1757, date: "1757"}
+    - {at: "@million/@revenue/@Fifty ¶2", captions: ["1.04 million people", "21.4 lakh rupees", "50,000 men"]}
+    - {at: "@Schools ¶2", still: x-village-school}
+    - {at: "@everything ¶3", borders: "1757 -> 1799", view: [75.6, 10.65, 640], regions: "division names, offshore"}
+  "1":
+    - {card: x-union-1764, title: "Chapter 1 · The King's Men · 1758 – 1799", caption: "the Dharma Raja"}
+    - {at: "@Dalawa ¶4", chart: "TimelineStrip: chief ministers 1758-1798", beats: [Ayyappan, Subbayyan, Gopalayyan, Vadiswaran, Mullan]}
+    - {at: "¶5", map: central, borders: 1757, captions: ["1758 pledge", "1759 defence"], place: Thripunithura}
+    - {at: "@1762 ¶5", borders: "1757 -> 1762", places: [Paravur, Alangad]}
+    - {at: "@Union ¶6", borders: "1762 -> 1764", still: x-thrissur-1757, place: Mattancherry,
+       caption: "Cochin revenue 3.1 -> 4.0 lakh (econ-1758-1767-s1758)"}
+    - {at: "@Kesavan ¶7", still: 03-alappuzha-port, then: "map south: Alappuzha, Udayagiri arsenal, capital arrow",
+       still2: x-revenue-office, caption: "writers' school, about 120 places"}
+    - {at: "¶8", captions: ["Balarama Varma", "Kesavadas ousted", "Nampoothiri", "march led by Velu Thampi"],
+       still: 03-alappuzha-port}
+  "2":
+    - {card: 02-pepper-warehouse, title: "Chapter 2 · Pepper, Prices and Ports · 1757 – 1850"}
+    - {at: "@1761 ¶9", still: x-fort-cochin-1795, caption: "0.43 guilders a pond"}
+    - {at: "¶10", chart: "LineChart: revenue 1757-1850 (econ runs)", notes: [flood, "grain prices peak", drought],
+       caption: "tribute 2 lakh a year"}
+    - {at: "@Malabar ¶11", note: "Malabar joins", caption: "1797: 40.2 lakh, 13.0 from Malabar"}
+    - {at: "@Alappuzha ¶11", still: 03-alappuzha-port}
+    - {at: "@subsidy ¶11", chart: "revenue again, subsidy line 10.7 from 1805"}
+    - {at: "@canals ¶12", still: x-canal-works, caption: "78 lakh 1830-37, 85 lakh 1838-47"}
+  "3":
+    - {card: 06-karyakkar-court, title: "Chapter 3 · People and Land · 1758 – 1850"}
+    - {at: "¶13", chart: "LineChart stacked: population by division 1758-1848 (demog runs)", notes: ["2.58 M", "4.39 M"]}
+    - {at: "¶14", stills: [04-flood-1762, x-cholera-port], captions: ["flood ~24,100 dead", "droughts ~8,000", "cholera ~55,500"]}
+    - {at: "¶15", map: full, borders: "1766 -> 1785", place: Kallara, arrows: ["Malabar -> Kallara (19,000)", "Malabar -> south (48,000)"],
+       still: x-refugees}
+    - {at: "¶16", map: full, borders: 1792, still: 06-karyakkar-court, captions: [karyakkar, Pazhassi, tenants]}
+    - {at: "@Thrissur ¶17", still: 05-vadakkunnathan}
+    - {at: "@Canara ¶17", map: southindia, borders: "1785 -> 1799", arrows: ["Mangalore -> Seringapatam", "escape by sea -> Tellicherry",
+       "Seringapatam -> Mangalore"], still: 07-captives-return}
+  "4":
+    - {card: 08-syrian-church, title: "Chapter 4 · Churches and Faiths · 1760 – 1850"}
+    - {still: 09-synagogue, then: 08-syrian-church, captions: ["clock tower", "Mar Dionysius I 1770", "Mar Kurilose 1772"]}
+    - {at: "¶19", chart: "TimelineStrip: the journey 1778-1787", then: "map central, Angamaly"}
+    - {at: "¶20", map: coast, pins: [Mylaudy, Kottayam, Mangalore, Illikkunnu], still: 12-kottayam-seminary}
+    - {at: "¶21", map: south, place: Swamithope, still: 13-malabar-mosque}
+  "5":
+    - {card: 10-kathakali, title: "Chapter 5 · Music, Print and Schools · 1758 – 1850"}
+    - {at: "@Swathi ¶22", still: 11-court-music}
+    - {at: "¶23", still: x-press, chart: "TimelineStrip: Malayalam in print 1772-1847"}
+    - {at: "¶24", still: x-village-school, chart: "GroupedBars: schools and literacy 1797-1847 (soc runs)"}
+    - {at: "¶25", still: x-paddy-slaves, captions: [1797, 1812, 1829, 1843], chart: "LineChart: caste disabilities index"}
+  E:
+    - {card: x-observatory, title: "Epilogue · The Kingdom in 1850"}
+    - {map: full, borders: 1817, captions: ["4.39 million", "84.6 lakh"]}
+    - {at: "@capital ¶26", still: x-observatory}
+    - {at: "@slavery ¶26", still: x-freed-families, then: "companion card, end note"}

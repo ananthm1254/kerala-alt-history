@@ -15,6 +15,9 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Second video (2026-10-18):** *Revolt and Reform, 1800–1850* (ends at the 1850 Emancipation Proclamation).
   Script `video/scripts/revolt-and-reform-1800-1850.md`, build `video/pipeline/make_revolt_and_reform.py`, scene
   `video/scenes/revolt_and_reform.py`. Videos are for the user's own viewing (no YouTube package).
+- **Third video (2026-10-19):** *Building the Kingdom, 1757–1850* (ministers, money, people and land, faiths,
+  music, print and schools; no battles). Script `video/scripts/building-the-kingdom-1757-1850.md` (+ `.plan.md` with
+  the canon gaps), build `video/pipeline/make_building_the_kingdom.py`, scene `video/scenes/building_the_kingdom.py`.
 
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing

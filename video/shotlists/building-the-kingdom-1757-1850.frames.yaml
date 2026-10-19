@@ -1,0 +1,11 @@
+# Map frames (basemaps) for "Building the Kingdom, 1757-1850". Rendered by pipeline/basemap.py into
+# KV_HOME/renders/building-the-kingdom-1757-1850/basemaps/<name>.png + .json. Centre lon/lat, height in km (UTM 43N).
+# All are earlier films' frames (basemaps copied, not re-rendered).
+frames:
+  full:        {lon: 75.60, lat: 10.65, height_km: 640}   # whole coast: 1757 border, divisions, Malabar settlement
+  south:       {lon: 76.95, lat: 8.80,  height_km: 240}   # Padmanabhapuram, the capital, Udayagiri, Mylaudy, Swamithope
+  central:     {lon: 76.30, lat: 10.10, height_km: 220}   # Cochin absorbed; Alappuzha, Kallara, Angamaly, Kottayam, Mannanam
+  north:       {lon: 75.85, lat: 11.45, height_km: 330}   # Malabar: Tellicherry, Mampuram, Calicut
+  coast:       {lon: 75.80, lat: 10.36, height_km: 820}   # whole kingdom with Canara
+  southindia:  {lon: 77.60, lat: 11.10, height_km: 820,   # captives' road from Seringapatam (first film's frame)
+                crs: "+proj=lcc +lat_0=11.5 +lon_0=77.5 +lat_1=9 +lat_2=14 +datum=WGS84 +units=m +no_defs"}

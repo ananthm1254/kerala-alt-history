@@ -143,3 +143,12 @@ callout 3 s, smoke + banner 4–5 s, hatch then refill 4 s.
 13. **Curved labels and the frame edge:** a polity label follows the map, so it grows when you zoom in (a 560 km
     view zoomed to 300 km nearly doubles it). Fade labels that will run off the frame before a close zoom, and keep
     label-only waypoints away from town dots (they don't avoid them).
+14. **Every NEW Text is slow and heavy** (film 3): with the house fonts registered, Pango takes 3–6 s and about
+    230 MB per Text not yet cached (a chart with 30 labels: 3 minutes and 5 GB). Cached Texts are SVGs keyed by text,
+    font and size, so `kg.setup` seeds each render's text folder from the shared `KV_HOME/cache/texts` and copies new
+    ones back at exit (one folder can't be shared live: manim writes a temp copy beside each SVG, and parallel
+    renders collide). Expect the first preview of a new film to be slow; later renders reuse its Texts. Part of
+    pitfall 11's "leak" was probably this.
+15. **Captions over a chart** cover its title (captions sit top centre): place them in the chart's empty corner
+    (`recap(..., at=(x, y))` in `scenes/building_the_kingdom.py`).
+16. **`fade()` takes mobjects:** pass an arrow's `.mob`, not the `GrowingArrow`.

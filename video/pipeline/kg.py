@@ -38,8 +38,38 @@ def setup(width: int = 1920, height: int = 1080, fps: int = 30) -> None:
         width, height = (int(x) for x in os.environ["KV_RES"].split("x"))
         fps = int(os.environ.get("KV_FPS", fps))
     config.pixel_width, config.pixel_height, config.frame_rate = width, height, fps
+    _share_text_cache()
     for f in (env.KV_HOME / "assets" / "fonts").glob("*.ttf"):
         manimpango.register_font(str(f))
+
+
+TEXT_CACHE = env.KV_HOME / "cache" / "texts"
+
+
+def _share_text_cache() -> None:
+    """One text cache for every scene and film. With the house fonts registered, Pango takes 3-6 s and about 230 MB
+    for each NEW Text on this machine (measured 2026-10-19); a cached Text (an SVG keyed by text, font and size, not
+    by resolution) loads in milliseconds. Manim writes and deletes a temporary copy next to each cached SVG, so
+    parallel renders can't share one folder: each render's own text folder is seeded from KV_HOME/cache/texts, and
+    the Texts it made are copied back when it exits."""
+    import atexit
+    import shutil
+    local = Path(config.get_dir("text_dir"))
+    local.mkdir(parents=True, exist_ok=True)
+    TEXT_CACHE.mkdir(parents=True, exist_ok=True)
+    have = {p.name for p in local.glob("*.svg")}
+    for p in TEXT_CACHE.glob("*.svg"):
+        if p.name not in have:
+            shutil.copy2(p, local / p.name)
+
+    def save():
+        known = {p.name for p in TEXT_CACHE.glob("*.svg")}
+        for p in local.glob("*.svg"):
+            if p.name not in known and not p.stem.endswith("_") and p.stat().st_size > 0:
+                tmp = TEXT_CACHE / (p.name + f".{os.getpid()}.tmp")
+                shutil.copy2(p, tmp)
+                os.replace(tmp, TEXT_CACHE / p.name)
+    atexit.register(save)
 
 
 def faction(key: str) -> dict:

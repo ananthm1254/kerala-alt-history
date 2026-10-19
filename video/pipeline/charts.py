@@ -294,4 +294,166 @@ class GroupedBars(VGroup):
         return anims
 
 
-__all__ = ["TributeChart", "ForcesChart", "RevenueChart", "GroupedBars", "panel", "header", "Create"]
+class LineChart(VGroup):
+    """Yearly series over a long span: lines, or (stacked=True) bands stacked on each other so the top edge is the
+    total. series = [{name, color, points: {year: value}}], bottom band first when stacked. notes = {key: (year,
+    value, text[, "down"])}: a dot on the curve with an italic note above it (value None: on the top band, or the first line). Beats:
+    intro() (panel, axes, legend), draw(k) (one series), note(key)."""
+
+    def __init__(self, series: list[dict], source: str, title: str, sub: str, x0yr: int, x1yr: int,
+                 ymax: float, step: float, xstep: int = 10, stacked: bool = False, fmt: str = "{:g}",
+                 notes: dict | None = None):
+        super().__init__()
+        from manim import Polygon, VMobject
+        self.animated, self.stacked = [], stacked
+        self.add(panel(), header(title, sub, source))
+        x0, x1, y0, y1 = -5.6, 5.6, BOTTOM + 0.45, TOP - 1.15
+        self.X = lambda yr: x0 + (yr - x0yr) / (x1yr - x0yr) * (x1 - x0)
+        self.Y = lambda v: y0 + v / ymax * (y1 - y0)
+        axis = VGroup(Line([x0, y0, 0], [x1, y0, 0], stroke_color=MUTED, stroke_width=1.5))
+        v = step
+        while v <= ymax + 1e-9:
+            axis.add(DashedLine([x0, self.Y(v), 0], [x1, self.Y(v), 0], stroke_color=MUTED, stroke_width=0.8,
+                                stroke_opacity=0.5, dash_length=0.06),
+                     _t(fmt.format(v), 16, MUTED).next_to([x0, self.Y(v), 0], LEFT, buff=0.12))
+            v += step
+        first = x0yr + (-x0yr) % xstep
+        for yr in range(first, x1yr + 1, xstep):
+            axis.add(Line([self.X(yr), y0, 0], [self.X(yr), y0 - 0.08, 0], stroke_color=MUTED, stroke_width=1.2),
+                     _t(str(yr), 15, MUTED).move_to([self.X(yr), y0 - 0.27, 0]))
+        self.add(axis)
+        base = None
+        self.curves, self.top = [], None
+        for se in series:
+            yrs = sorted(se["points"])
+            vals = [se["points"][y] for y in yrs]
+            if stacked:
+                below = [base[y] if base else 0.0 for y in yrs]
+                tops = [b + v for b, v in zip(below, vals)]
+                pts = [[self.X(y), self.Y(t), 0] for y, t in zip(yrs, tops)]
+                low = [[self.X(y), self.Y(b), 0] for y, b in zip(yrs, below)][::-1]
+                band = Polygon(*pts, *low, fill_color=se["color"], fill_opacity=0.85, stroke_color="#F2EBDD",
+                               stroke_width=1.0)
+                lab = _t(se["name"], 15, "#1A0F0A" if se.get("dark_text") else INK, weight="BOLD")
+                lab.move_to([self.X(yrs[-1]) - lab.width / 2 - 0.15, self.Y((below[-1] + tops[-1]) / 2), 0])
+                if self.Y(tops[-1]) - self.Y(below[-1]) < lab.height + 0.2:
+                    lab.set_opacity(0)              # too thin to name inside: the legend and the value name it
+                val = _t(fmt.format(vals[-1]) if "lab_fmt" not in se else se["lab_fmt"].format(vals[-1]), 14, INK)
+                val.next_to([self.X(yrs[-1]), self.Y((below[-1] + tops[-1]) / 2), 0], RIGHT, buff=0.1)
+                self.curves.append(VGroup(band, lab, val))
+                base = dict(zip(yrs, tops))
+            else:
+                line = VMobject(stroke_color=se["color"], stroke_width=4.5)
+                line.set_points_as_corners([[self.X(y), self.Y(v), 0] for y, v in zip(yrs, vals)])
+                end = _t(se.get("end_label", fmt.format(vals[-1])), 15, se["color"], weight="BOLD")
+                end.next_to(line.get_end(), RIGHT, buff=0.08)
+                self.curves.append(VGroup(line, end))
+                base = base or dict(zip(yrs, vals))   # notes sit on the first line
+        self.top = base
+        legend = VGroup(*[VGroup(Rectangle(width=0.3, height=0.2, fill_color=se["color"], fill_opacity=0.95,
+                                           stroke_width=0), _t(se["name"], 16, INK)).arrange(RIGHT, buff=0.1)
+                          for se in series]).arrange(RIGHT, buff=0.4)
+        legend.move_to([0, TOP - 0.62, 0])
+        self.add(legend)
+        self.notes = {}
+        from manim import Dot
+        for key, (yr, val, text, *where) in (notes or {}).items():
+            v = self.top[yr] if val is None else val
+            d = Dot([self.X(yr), self.Y(v), 0], radius=0.06, color=UI["accent"])
+            n = _t(text, 16, UI["accent"], font=UI["serif_font"], slant="ITALIC")
+            n.next_to(d, DOWN if where == ["down"] else UP, buff=0.14)
+            lim = config.frame_width / 2 - 0.4
+            if n.get_right()[0] > lim:
+                n.shift(LEFT * (n.get_right()[0] - lim))
+            if n.get_left()[0] < x0 + 0.1:          # keep clear of the value axis
+                n.shift(RIGHT * (x0 + 0.1 - n.get_left()[0]))
+            if n.get_top()[1] > TOP - 0.9:
+                n.next_to(d, DOWN, buff=0.12)
+            self.notes[key] = VGroup(d, n)
+
+    def intro(self):
+        return FadeIn(self, run_time=0.7)
+
+    def draw(self, k, run_time=2.5):
+        g = self.curves[k]
+        g.set_z_index(self.z_index + 1)
+        if self.stacked:
+            anims = [GrowFromEdge(g[0], DOWN, run_time=run_time * 0.6), FadeIn(g[1]), FadeIn(g[2])]
+        else:
+            anims = [Create(g[0], run_time=run_time), FadeIn(g[1])]
+        self.animated += [a.mobject for a in anims]
+        return anims
+
+    def note(self, key):
+        g = self.notes[key]
+        g.set_z_index(self.z_index + 2)
+        self.animated.append(g)
+        return FadeIn(g, shift=0.1 * DOWN)
+
+
+class TimelineStrip(VGroup):
+    """A dated strip across the panel: spans (a term of office, an era) as coloured bars on the axis, events as
+    pins; labels alternate above and below. items = [{start, end (optional), label, sub (optional), color
+    (optional), up (bool), level (1, 2 or 3), align ("left" of the stem by default, or "right")}]: the last three
+    override the automatic layout when labels collide. Beats: intro() (panel and axis), item(i)."""
+
+    def __init__(self, items: list[dict], source: str, title: str, sub: str, x0yr: int, x1yr: int,
+                 xstep: int = 10):
+        super().__init__()
+        self.animated = []
+        self.add(panel(), header(title, sub, source))
+        x0, x1, ya = -6.0, 6.0, (TOP + BOTTOM) / 2 - 0.25
+        X = lambda yr: x0 + (yr - x0yr) / (x1yr - x0yr) * (x1 - x0)
+        axis = VGroup(Line([x0, ya, 0], [x1, ya, 0], stroke_color=MUTED, stroke_width=2))
+        first = x0yr + (-x0yr) % xstep
+        for yr in range(first, x1yr + 1, xstep):
+            axis.add(Line([X(yr), ya - 0.07, 0], [X(yr), ya + 0.07, 0], stroke_color=MUTED, stroke_width=1.2),
+                     _t(str(yr), 13, MUTED).move_to([X(yr), ya - 0.22, 0]))
+        self.add(axis)
+        self.items, cols = [], ["#C9B99A", "#9DB7C4", "#C79A7A", "#A8B88A", "#B9A3C9", "#D8C48A"]
+        for i, it in enumerate(items):
+            col = it.get("color", cols[i % len(cols)])
+            up = it.get("up", i % 2 == 0)
+            lvl = 0.62 * it.get("level", 1 + (i // 2) % 2)   # two heights on each side, so neighbours don't collide
+            yl = ya + lvl if up else ya - lvl - 0.18
+            if it.get("end"):
+                mark = Rectangle(width=max(X(it["end"]) - X(it["start"]), 0.05), height=0.22, fill_color=col,
+                                 fill_opacity=0.95, stroke_color="#1A0F0A", stroke_width=1)
+                mark.move_to([(X(it["start"]) + X(it["end"])) / 2, ya, 0])
+                xa = X(it["start"]) + min(0.25, mark.width / 2)
+            else:
+                from manim import Dot
+                mark = Dot([X(it["start"]), ya, 0], radius=0.08, color=col)
+                xa = X(it["start"])
+            stem = Line([xa, ya + (0.12 if up else -0.36), 0], [xa, yl + (-0.18 if up else 0.18), 0],
+                        stroke_color=col, stroke_width=1.2)
+            lab = VGroup(_t(it["label"], 17, INK, font=UI["serif_font"], weight="BOLD"))
+            if it.get("sub"):
+                lab.add(_t(it["sub"], 13, MUTED, slant="ITALIC"))
+            lab.arrange(DOWN, buff=0.05, aligned_edge=LEFT)
+            right = it.get("align") == "right"
+            lab.arrange(DOWN, buff=0.05, aligned_edge=RIGHT if right else LEFT)
+            lab.move_to([xa + (0.05 if right else -0.05), yl + (lab.height / 2 - 0.1 if up else -lab.height / 2 + 0.1),
+                         0], aligned_edge=RIGHT if right else LEFT)
+            lim = config.frame_width / 2 - 0.4
+            if lab.get_right()[0] > lim:
+                lab.shift(LEFT * (lab.get_right()[0] - lim))
+            if lab.get_left()[0] < -lim:
+                lab.shift(RIGHT * (-lim - lab.get_left()[0]))
+            self.items.append(VGroup(mark, stem, lab))
+
+    def intro(self):
+        return FadeIn(self, run_time=0.7)
+
+    def item(self, i):
+        g = self.items[i]
+        g.set_z_index(self.z_index + (1 if isinstance(g[0], Rectangle) else 2))  # pins above spans
+        mark, stem, lab = g
+        anims = [GrowFromEdge(mark, LEFT) if isinstance(mark, Rectangle) else FadeIn(mark, scale=1.6),
+                 Create(stem), FadeIn(lab, shift=0.08 * (UP if stem.get_end()[1] > stem.get_start()[1] else DOWN))]
+        self.animated += [a.mobject for a in anims]
+        return anims
+
+
+__all__ = ["TributeChart", "ForcesChart", "RevenueChart", "GroupedBars", "LineChart", "TimelineStrip", "panel",
+           "header", "Create"]
