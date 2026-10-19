@@ -18,6 +18,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Third video (2026-10-19):** *Building the Kingdom, 1757–1850* (ministers, money, people and land, faiths,
   music, print and schools; no battles). Script `video/scripts/building-the-kingdom-1757-1850.md` (+ `.plan.md` with
   the canon gaps), build `video/pipeline/make_building_the_kingdom.py`, scene `video/scenes/building_the_kingdom.py`.
+- **Fourth video (2026-10-19):** *The Kingdom Remade, 1850–1900* (about 20 min; no foreign wars, so the reform era
+  with its four risings). First film on the full-coverage kg maps, pins and portrait medallions (public-domain
+  period pictures). Script `video/scripts/kingdom-remade-1850-1900.md` (+ `.plan.md`: gaps, and the 1877 border
+  year awaiting approval), build `video/pipeline/make_kingdom_remade.py`, scene `video/scenes/kingdom_remade.py`.
 
 - **Engines added 2026-10-19:** macro, firms, elections and fiscal v2 (`sim/periods/y1888_1947.py`; register in `sim/ENGINES.md`).
 

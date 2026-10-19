@@ -139,8 +139,46 @@ def icon_crown() -> VGroup:
     return VGroup(body, base, gems, band).shift(0.05 * UP)
 
 
+def icon_rail() -> VGroup:
+    """A railway track in perspective: two rails and sleepers (film 4)."""
+    rails = VGroup(Line((-0.55, -0.8, 0), (-0.12, 0.8, 0)), Line((0.55, -0.8, 0), (0.12, 0.8, 0)))
+    rails.set_stroke(PIN["icon"], 5)
+    ties = VGroup(*[Line((-0.62 + 0.11 * k, -0.62 + 0.3 * k, 0), (0.62 - 0.11 * k, -0.62 + 0.3 * k, 0))
+                    for k in range(5)]).set_stroke(PIN["icon"], 3)
+    return VGroup(ties, rails)
+
+
+def icon_factory() -> VGroup:
+    """A mill: a saw-tooth roof and a chimney (film 4)."""
+    body = _poly([(-0.85, -0.7), (-0.85, 0.0), (-0.45, 0.3), (-0.45, 0.0), (-0.05, 0.3), (-0.05, 0.0), (0.35, 0.3),
+                  (0.35, -0.7)])
+    stack = Rectangle(width=0.26, height=1.35, fill_color=PIN["icon"], fill_opacity=1, stroke_width=0).move_to(
+        (0.62, -0.03, 0))
+    smoke = VGroup(*[Circle(radius=r, fill_color=PIN["icon"], fill_opacity=0.8, stroke_width=0).move_to(q)
+                     for r, q in ((0.1, (0.72, 0.78, 0)), (0.13, (0.88, 0.9, 0)))])
+    wins = VGroup(*[Rectangle(width=0.18, height=0.18, fill_color=PIN["disc"], fill_opacity=1,
+                              stroke_width=0).move_to((x, -0.3, 0)) for x in (-0.6, -0.25, 0.1)])
+    return VGroup(body, stack, smoke, wins)
+
+
+def icon_law() -> VGroup:
+    """Scales of justice (a law, a proclamation's effect; film 4)."""
+    post = Rectangle(width=0.1, height=1.3, fill_color=PIN["icon"], fill_opacity=1, stroke_width=0).move_to(
+        (0, -0.05, 0))
+    beam = Rectangle(width=1.5, height=0.09, fill_color=PIN["icon"], fill_opacity=1, stroke_width=0).move_to(
+        (0, 0.55, 0))
+    base = _poly([(-0.4, -0.8), (0.4, -0.8), (0.15, -0.62), (-0.15, -0.62)])
+    pans = VGroup()
+    for x in (-0.68, 0.68):
+        pans.add(Line((x, 0.55, 0), (x - 0.22, 0.0, 0)).set_stroke(PIN["icon"], 2),
+                 Line((x, 0.55, 0), (x + 0.22, 0.0, 0)).set_stroke(PIN["icon"], 2),
+                 _poly([(x - 0.3, 0.0), (x + 0.3, 0.0), (x + 0.18, -0.14), (x - 0.18, -0.14)]))
+    return VGroup(post, beam, base, pans)
+
+
 ICONS = {"crown": icon_crown, "battle": icon_battle, "war": icon_war, "treaty": icon_treaty, "alliance": icon_alliance,
-         "revenue": icon_revenue, "school": icon_school, "fort": icon_fort}
+         "revenue": icon_revenue, "school": icon_school, "fort": icon_fort, "rail": icon_rail,
+         "factory": icon_factory, "law": icon_law}
 
 
 def roundel(icon: str, r: float = 0.3) -> VGroup:

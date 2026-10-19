@@ -65,6 +65,22 @@ places:
   Mannanam:          {lon: 76.5209, lat: 9.6483,  src: "o node/2854340028"}
   Mampuram:          {lon: 75.9159, lat: 11.0501, src: "o relation/12750292"}
   Mavelikkara:       {lon: 76.5402, lat: 9.2505,  src: "o node/2497048978"}
+  # "The Kingdom Remade, 1850-1900" (Nominatim, 2026-10-19)
+  Venganoor:         {lon: 77.0040, lat: 8.3965,  src: "o node/2156116392"}
+  Aruvippuram:       {lon: 77.0838, lat: 8.4293,  src: "o way/548355125 (Aruvippuram Road; the shrine is near it, approximate)"}
+  Pattambi:          {lon: 76.1780, lat: 10.8048, src: "o node/616276723"}
+  Tirur:             {lon: 75.9240, lat: 10.9166, src: "o node/344437127"}
+  Beypore:           {lon: 75.8102, lat: 11.1790, src: "o node/1683149581"}
+  Shoranur:          {lon: 76.2724, lat: 10.7637, src: "o node/616276741"}
+  Ernakulam:         {lon: 76.2740, lat: 9.9837,  src: "o node/2278426212"}
+  Varkala:           {lon: 76.7253, lat: 8.7340,  src: "o node/1185039574"}
+  Gudalur:           {lon: 76.4924, lat: 11.4992, src: "o node/290885849"}
+  Munnar:            {lon: 77.0601, lat: 10.0869, src: "o node/3870703092 (anchor for the High Range)"}
+  Mullaperiyar:      {lon: 77.1441, lat: 9.5286,  src: "o way/804274902 (the dam)"}
+  Poonjar:           {lon: 76.8130, lat: 9.6738,  src: "o node/2280977115"}
+  Ponnani:           {lon: 75.9189, lat: 10.7800, src: "o node/1804884838"}
+  Kollam:            {lon: 76.5906, lat: 8.8871,  src: "= Quilon (the name the timeline uses from 1850)"}
+  Kozhikode:         {lon: 75.7804, lat: 11.2588, src: "= Calicut"}
 
 islands:
   # Arakkal group (vassal of Travancore 1794) and Minicoy; Amindivi group (Tipu's from 1787, Kerala's 1799)

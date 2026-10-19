@@ -1,0 +1,11 @@
+# Map frames (basemaps) for "The Kingdom Remade, 1850-1900", rendered by make_kingdom_remade.py into
+# KV_HOME/renders/kingdom-remade-1850-1900/basemaps/<name>.png + .json, in the full-coverage "kg" style (dark sea,
+# muted land). Centre lon/lat, height in km (UTM 43N unless crs). Each frame supports views down to half its height.
+frames:
+  coast:       {lon: 75.80, lat: 10.36, height_km: 820}   # the whole kingdom with Canara; divisions; town elections
+  full:        {lon: 76.10, lat: 10.20, height_km: 560}   # Travancore to north Malabar: railways, risings, Periyar
+  south:       {lon: 76.95, lat: 8.75,  height_km: 240}   # Venganoor, Aruvippuram, the capital, Varkala, Kollam
+  central:     {lon: 76.55, lat: 9.75,  height_km: 300}   # Kayamkulam, Alappuzha, Kottayam, Ernakulam, High Range, Periyar
+  north:       {lon: 76.05, lat: 11.15, height_km: 330}   # Malabar: Ernad, Valluvanad, Tirur-Beypore, Pattambi, Gudalur
+  southindia:  {lon: 77.60, lat: 11.10, height_km: 820,   # 1857: the contingent to the Madras posts
+                crs: "+proj=lcc +lat_0=11.5 +lon_0=77.5 +lat_1=9 +lat_2=14 +datum=WGS84 +units=m +no_defs"}

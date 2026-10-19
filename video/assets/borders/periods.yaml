@@ -20,7 +20,8 @@ units:
   chittur:     {Palakkad: [Chittur]}                                           # Cochin exclave later; 18th-c. status unchecked
   malabar:     {Kannur: "*", Kozhikode: "*", Malappuram: "*", Thrissur: [Chavakkad],
                 Palakkad: [Palakkad, Alathur, Mannarkad, Ottappalam, Pattambi]}
-  wayanad:     {Wayanad: "*", The Nilgiris: [Gudalur, Panthalur]}             # modern Wayanad + South-East Wynad
+  wayanad:     {Wayanad: "*"}                                                  # modern Wayanad
+  se_wynad:    {The Nilgiris: [Gudalur, Panthalur]}                            # South-East Wynad (Gudalur), split out 2026-10-19 for its 1877 cession
   mahe:        {Mahe: "*"}
   canara:      {Kasaragod: "*", Dakshina Kannada: "*"}                       # South Canara from Kasaragod to the Mulki
   # every other taluk in the box is "outside"
@@ -39,6 +40,9 @@ default_dashed:
   - [cranganore, malabar]
   - [wayanad, malabar]            # Tipu's Wayanad, 1792
   - [wayanad, outside]
+  - [se_wynad, outside]         # the tract's eastern edge rests on modern taluks
+  - [se_wynad, wayanad]
+  - [se_wynad, malabar]
   - [canara, outside]             # inland Canara edge; the Mulki stretch is set solid in code (near the river)
   - [paravur, cochin]
   - [alangad, cochin]
@@ -64,13 +68,13 @@ years:
     solid: [[trav_core, cochin]]  # now internal; not drawn (same owner)
   1766:
     owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
-             cochin: travancore, cranganore: travancore, malabar: mysore, wayanad: mysore, canara: mysore}
+             cochin: travancore, cranganore: travancore, malabar: mysore, wayanad: mysore, se_wynad: mysore, canara: mysore}
     posts: {Fort Cochin: dutch, Cranganore: dutch, Ayacotta: dutch, Chettuva: dutch, Anjengo: eic, Tangasseri: eic,
             Tellicherry: eic, Mahé: french}
     islands: {arakkal: neutral, amindivi: neutral}
   1776:
     owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
-             cochin: travancore, cranganore: mysore, malabar: mysore, wayanad: mysore, canara: mysore}
+             cochin: travancore, cranganore: mysore, malabar: mysore, wayanad: mysore, se_wynad: mysore, canara: mysore}
     posts: {Fort Cochin: dutch, Cranganore: dutch, Ayacotta: dutch, Chettuva: mysore, Paponetty: mysore,
             Anjengo: eic, Tangasseri: eic, Tellicherry: eic, Mahé: french}
     islands: {arakkal: neutral, amindivi: neutral}
@@ -86,7 +90,7 @@ years:
     posts_set: {Cranganore: travancore, Ayacotta: travancore}
   1792:
     owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
-             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, canara: mysore}
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, se_wynad: mysore, canara: mysore}
     posts: {Fort Cochin: dutch, Cranganore: travancore, Ayacotta: travancore, Chettuva: travancore,
             Paponetty: travancore, Anjengo: eic, Tangasseri: eic, Tellicherry: travancore, Mahé: french}
     islands: {arakkal: neutral, amindivi: mysore}
@@ -101,15 +105,21 @@ years:
     posts_set: {Fort Cochin: eic}
   1799:
     owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
-             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, canara: travancore}
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: mysore, se_wynad: mysore, canara: travancore}
     inherit_posts: 1795
     islands: {arakkal: travancore, amindivi: travancore}
   # "Revolt and Reform, 1800-1850" (plan §3, approved 2026-10-18)
   1803:                           # Wayanad to the kingdom's Malabar division (supplementary treaty)
     owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
-             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: travancore, canara: travancore}
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: travancore, se_wynad: travancore, canara: travancore}
     inherit_posts: 1799
     islands: {arakkal: travancore, amindivi: travancore}
   1817:                           # the British return Mahé to France
     inherit: 1803
     posts_set: {Mahé: french}
+  # "The Kingdom Remade, 1850-1900" (plan §2; recommended in the autonomous run, for the user's review)
+  1877:                           # South-East Wynad (Gudalur) ceded to the Crown, 31 March (user canon, timeline/1877.md)
+    inherit: 1817
+    owners: {trav_core: travancore, trav_high: travancore, paravur: travancore, alangad: travancore,
+             cochin: travancore, cranganore: travancore, malabar: travancore, wayanad: travancore, se_wynad: eic,
+             canara: travancore}

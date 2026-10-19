@@ -1,0 +1,81 @@
+# Shot list for "The Kingdom Remade, 1850-1900" (design; implemented in video/scenes/kingdom_remade.py).
+# Cues are "@word ¶n" (Whisper word times). Maps are kg style (frames in kingdom-remade-1850-1900.frames.yaml);
+# borders 1817 (as 1850) and 1877 (South-East Wynad to the Crown). Numbers are the sim runs' (see the script).
+slug: kingdom-remade-1850-1900
+segments:
+  "0":
+    - {still: 01-cart-1893, date: "c. 1893", caption: "Ayyankali @Ayyankali ¶1"}
+    - {map: south, view: [77.02, 8.47, 90], at: "@Venganoor ¶1", towns: [Venganoor, Thiruvananthapuram],
+       medallion: ayyankali, callouts: ["Slaves within living memory @slaves", "Not his road by custom @custom",
+       "His by law since 1865 @law"]}
+    - {still: 01-cart-1893, at: "@law ¶2", title: "The Kingdom Remade · 1850 – 1900"}
+  P:
+    - {card: x-alappuzha-port, title: "A Kingdom Among Empires"}
+    - {map: southindia, view: [77.6, 11.1, 800], labels: [Madras Presidency, Mysore, Arabian Sea, Bay of Bengal],
+       callouts: [railways @Railways, "the British @British", "princes by treaty @Hundreds", "Residents @Residents"]}
+    - {zoom: [76.6, 10.6, 640], at: "@different ¶4", towns: [Cape Comorin, Mulki], divisions: "one per name ¶4",
+       caption: "4.5 million @million", callouts: ["subsidy Rs 10.7 lakh @subsidy", "own affairs @affairs"]}
+    - {date: "1757 – 1850 → 1850 – 1900 ¶5", captions: ["No foreign wars", "Battles over laws"],
+       banners: "four Risings 1853, 1870, 1882, 1893 @four"}
+    - {medallion: uthram-thirunal, callout: "revenue 84.6 · reserve 87.9 @eighty-five", still: "x-paddy-slaves @slavery"}
+  "1":
+    - {card: 02-proclamation-1850, captions: [proclamation, "600,000 @six", "bonds @bonds"],
+       still: "x-freed-families @house-plots"}
+    - {map: north, view: [76.15, 11.15, 220], labels: [Ernad, Valluvanad], banner: "The Ernad Court 1850",
+       callouts: [rents, eviction, "second blow"]}
+    - {rising: 1853, units: ["rebels 2,396", "Kerala regulars 1,654 (arrow from the south)",
+       "subsidiary force 1,070 (arrow from Cannanore)"], smoke: "@close", losses: "−581 / 105 @lost"}
+    - {still: "04-mappila-school @schools", back: "Mampuram, Sayyid Fazl @Fazl", caption: "four outbreaks @rarer"}
+    - {chart: "Revenue 1848–1900 ¶11", notes: ["1851 @1851", "1856 @1856"]}
+    - {still: "05-college-1857 @University", map: "coast: the four college towns, one per name ¶12",
+       callout: "59 pass @Fifty-nine", captions: "three births ¶13", medallion: narayana-guru}
+  "2":
+    - {card: 06-garrison-1857, map: southindia, banner: "The Great Rising, May 1857",
+       unit: "Kerala contingent about 2,000, arrow to Madras @garrison", arrow: "Company troops north @north"}
+    - {banner: "The Queen's Proclamation 1 Nov 1858 @November", callouts: [treaties, lapse, "1805", sanad],
+       arrow: "contingent home @contingent"}
+    - {still: "x-palace-temple @princes", captions: [settlement, "no annexation", "free to reform"]}
+  "3":
+    - {card: 08-railway-1868, map: full, medallions: [madhava-rao, "ayilyam-thirunal @Ayilyam"],
+       callouts: "five reforms, one per cue ¶17"}
+    - {map: central, banners: ["Achippudava 1858 @Kayamkulam", "Dress Proclamation 1859 @Dress"],
+       callouts: ["risk 19% @furious", "None came @None"]}
+    - {still: "07-coir-1860 ¶19"}
+    - {map: full, arrows: ["Madras Railway Palakkad–Pattambi–Tirur–Beypore @1861",
+       "Kerala State Railway Pattambi–Thrissur–Ernakulam @own"], banner: "Opened 1868 @1868"}
+    - {banners: ["Public roads 1865", "Tenancy laws 1867"], callouts: [Pattom, eviction, improvements, "27% @four"]}
+    - {chart: "Literacy 1847–1897, a line per cue ¶22"}
+  "4":
+    - {card: 10-famine-relief-1877, map: full, banner: "Oozhiyam Abolition 1870", callout: "paid labour"}
+    - {rising: 1870, units: ["rebels 2,101", "regulars 1,221", "subsidiary 1,055"], losses: "−928 / 41"}
+    - {still: "09-huzur-office-1871 ¶25"}
+    - {map: south, medallion: madhava-rao, banner: "Legislative Council 1875", captions: [members, census, "Kerala Varma"]}
+    - {map: southindia, banner: "The Great Famine 1876–1878", hatch: "Malabar and Canara (relief)",
+       callouts: [exports, relief, tapioca]}
+    - {map: north, hatch_then_refill: "se_wynad → Crown (border 1877) @ceded", map2: "central: Poonjar, High Range",
+       still: "11-high-range-1879 @tea"}
+  "5":
+    - {card: 12-temple-road-1882, map: south, medallions: [ayilyam-thirunal, "visakham-thirunal @Visakham"],
+       arrow: "the Varkala waterway @Varkala", captions: "Ravi Varma"}
+    - {banner: "Temple Roads Proclamation 1882", still: "13-trustees-rising-1882 @ooralars"}
+    - {rising: 1882, map: central, units: ["rebels 4,775", "regulars 2,192", "subsidiary 1,097"], losses: "−1,212 / 45",
+       callouts: [tried, Devaswom, "orthodox stay home"]}
+    - {map: coast, banner: "Municipal Elections 1884", towns: eleven, arrow: "Ernakulam–Alappuzha–Kollam @Kollam",
+       callouts: [three papers, Congress]}
+    - {stills: ["x-kottayam-seminary ¶33", "x-syrian-church ¶34"]}
+    - {map: central, medallion: moolam-thirunal, banner: "The Periyar Lease 29 Oct 1886",
+       still: "17-periyar-dam-1895 @1895"}
+    - {still: "x-revenue-office ¶36", captions: "the treasury"}
+  "6":
+    - {card: 14-aruvippuram-1888, map: south, medallion: narayana-guru, banner: "Malayali Memorial 1891"}
+    - {map: coast, banner: "Udyoga 1892–1897", callouts: [Japan, Board, Institute, bursaries],
+       roundels: "four factories, one per cue ¶39"}
+    - {still: "16-rising-1893 @orthodox"}
+    - {rising: 1893, map: central, units: ["rebels 3,861", "subsidiary 1,475", "regulars 1,003"], losses: "−704 / 80",
+       chart: "Four Risings Against Reform @tried"}
+    - {still: "01-cart-1893 @Ayyankali", map: coast, banner: "Ezhava Memorial 1896", callouts: [plague, Haffkine],
+       arrow: "Shoranur–Ernakulam @Shoranur"}
+  E:
+    - {card: x-freed-families, captions: [population, revenue, literacy, Ezhava men],
+       chart: "Rules of Caste 1847–1897 @disabilities", strip: "Every Law, and Its Rising @laws",
+       end: "Next: 1900 – 1947"}

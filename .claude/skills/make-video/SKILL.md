@@ -131,6 +131,10 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   image, `find` "Download full-sized image", click. The desktop app's built-in browser asks the user to save each
   one. After each click run `python video/pipeline/ingest_downloads.py <slug> <id> <chat-id>`; it waits for the
   file (30–60 s), skips repeat copies by checksum, and files it with its `.json` record.
+  Film 4: Chrome blocks every download after the first from gemini.google.com ("multiple automatic downloads")
+  until the user allows it; ask once at the start of the batch, and reload the page after they do. Clicks must be
+  real (`find` ref, fresh per page: refs vary) — a JS `.click()` on the button downloads nothing. Generating all
+  paintings first (one chat each, URLs in `_chats.txt`) and downloading them in one pass works well.
 - **Real pictures as references (use them whenever accuracy matters).** When a painting shows a real place,
   building, landscape, costume, weapon or boat (Fort Cochin's waterfront, the Vadakkunnathan temple, Udayagiri fort,
   Tellicherry fort, Seringapatam, a Nair soldier's dress, a Kerala *kettuvallam*), give Gemini a real picture of it

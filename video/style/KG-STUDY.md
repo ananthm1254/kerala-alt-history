@@ -141,3 +141,23 @@ New tooling (each a piece of engineering; build before or during film 3):
 9. **Sound**: a music bed and effects. Sources to decide with the user: openly licensed libraries (with the
    licence recorded), or local generation (MusicGen small fits in 4 GB) for a regional sound (chenda, nadaswaram,
    strings).
+
+## 5. A film without battles: *Meiji Restoration Explained* (2026-10-19, for film 4)
+Watched in the built-in browser (youtube.com/watch?v=dM-vlhIqBaQ, 23:16; chapter list and captions sampled at about
+20 points; nothing kept but these notes). Chosen because film 4 (1850–1900) has no foreign wars, only reforms and the
+risings against them, the closest K&G parallel being Japan's own reform era.
+- **Hook is world framing, not an anecdote:** about 40 s placing the country in its age (an era of technology and of
+  empires carving up Asia; one country took another road), then the roadmap sentence, then a sponsor break.
+- **Pressures before reforms:** two short chapters on strain and unrest, then foreign shocks, then the political
+  break; only then the long reform chapter (about 10 of the 23 minutes).
+- **The reform chapter is thematic, not annual:** schools (with counts of districts), the economy (with shares of
+  the workforce), the old warrior class and what became of it, the army and its foreign models, the navy, the first
+  adventures abroad. Hard numbers carry it; each theme ends on a consequence.
+- **The conservative revolt is the climax** of the reform chapter (the end of the samurai), told as the price of
+  reform rather than as a battle film.
+- **The close is short** (about 30 s): the verdict names the paradox (modernised without becoming Western), then the
+  channel plug.
+Applied in film 4: an anecdote cold open (kept from §1, it suits us) followed by a world-framing prologue and
+roadmap; each chapter built on one reform and the reaction it drew, its rising as the climax; numbers on screen from
+the sim runs; a short verdict naming the irony (freedoms won by proclamation, guarded by the paramount power's
+bayonets) and a teaser.

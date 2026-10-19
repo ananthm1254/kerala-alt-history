@@ -1,0 +1,138 @@
+style: period_oil
+note: Subjects from kingdom-remade-1850-1900.plan.md §1 (autonomous run, 2026-10-19). Prompts built with
+  pipeline/prompts.py; `reference` = real pictures attached in the Gemini chat (references.yaml). `x-` images are
+  copied from the earlier films (source given). Every person Indian and in white cloth unless the subject says
+  otherwise; the British subsidiary force may wear red coats.
+images:
+- id: 01-cart-1893
+  used_for: cold open, title, ¶42
+  year: 1893
+  subject: 'Morning on a red laterite road between coconut palms and paddy fields near a Kerala village: a small two-wheeled
+    bullock cart with a curved thatched hood, drawn by two white bullocks, driven by a man dressed in white with a white
+    headcloth; villagers standing at a distance by the roadside watching; a tiled-roof house behind a low laterite wall.
+    Every person is Indian.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats', 'gopurams, tall stone temple towers']
+- id: 02-proclamation-1850
+  used_for: chapter 1 card, ¶7
+  year: 1850
+  subject: 'A Kerala village square under a great banyan tree: a court messenger in white standing on a low platform
+    reading aloud from a long paper scroll; a crowd of field labourers, men and women in brief dark cloth, listening, and
+    a few landlords in white with umbrellas apart from them; paddy fields and palms beyond. Every person is Indian.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats', 'gopurams, tall stone temple towers']
+- id: 03-rising-malabar
+  used_for: ¶9, ¶24
+  year: 1855
+  subject: 'Low wooded hills and paddy fields in Malabar: a loose mass of armed retainers in white waist-cloths with
+    swords, round shields and old matchlocks breaking and running, while a disciplined line of regular infantry in white
+    tunics with muskets advances in smoke, and further back a column of sepoys in red coats with a field gun.'
+  avoid: ['gopurams, tall stone temple towers']
+- id: 04-mappila-school
+  used_for: ¶10
+  year: 1855
+  subject: 'The open verandah of a Kerala mosque with a steep tiled roof and carved wooden gables: rows of Mappila boys in
+    white with small caps seated on mats, writing on wooden slates; a teacher with a book; a mosque tank and palms
+    outside.'
+  avoid: [red coats, 'domes, minarets, Mughal architecture']
+- id: 05-college-1857
+  used_for: ¶12
+  year: 1860
+  subject: 'A long two-storey classical college building with a pillared portico and a tiled roof on a low hill in a
+    Kerala town; students in white with books walking up a path under palms and old trees; evening light.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats']
+- id: 06-garrison-1857
+  used_for: chapter 2 card, ¶14
+  year: 1858
+  subject: 'The gate of an old stone fort in the dry plains of the Madras country: a guard of South Indian soldiers in
+    white tunics and turbans with muskets at the gate, a column of the same soldiers marching in, palmyra palms and dust,
+    a hot hazy sky.'
+  avoid: [red coats]
+- id: 07-coir-1860
+  used_for: ¶19
+  year: 1865
+  subject: 'A backwater shore at Alappuzha: coconut husks soaking in the shallows, women beating fibre on the bank, a long
+    open shed with a tiled roof where workers weave thick coir mats on wooden frames; rolled mats stacked for loading onto
+    country boats.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats']
+- id: 08-railway-1868
+  used_for: chapter 3 card, ¶20
+  year: 1868
+  subject: 'A small early steam train with a tall chimney and a few carriages crossing a long iron girder bridge on stone
+    piers over a broad river in Kerala; coconut palms and paddy on the banks; a country boat under the bridge; white
+    smoke trailing.'
+  avoid: [red coats, 'modern trains, electric wires']
+- id: 09-huzur-office-1871
+  used_for: ¶25
+  year: 1872
+  subject: 'Inside a large whitewashed government office with tall wooden pillars and a tiled roof: rows of clerks in white
+    at low desks writing in ledgers, piles of bound registers, a senior official seen from behind, light from tall windows.
+    Every person is Indian and wears white cloth.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats']
+- id: 10-famine-relief-1877
+  used_for: chapter 4 card, ¶27
+  year: 1877
+  subject: 'A famine relief work in a dry upland of Canara: long lines of gaunt men and women carrying baskets of earth to
+    build a road embankment, a shed where rice is measured out, and nearby a hillside freshly planted with rows of tapioca
+    plants; a pale hot sky.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats']
+- id: 11-high-range-1879
+  used_for: ¶28
+  year: 1880
+  subject: 'Misty green mountains of the High Range in Kerala: steep slopes partly cleared of forest with young tea bushes
+    in rows, a small planter''s bungalow with a verandah, workers carrying loads on a hill path, clouds in the valleys.'
+  avoid: [red coats, 'pine trees']
+- id: 12-temple-road-1882
+  used_for: chapter 5 card, ¶30
+  year: 1882
+  subject: 'A public road running beside the long laterite wall of a Kerala temple with a tiled two-tiered gateway and a
+    tall brass lamp post; travellers of every kind walk along the road, labourers with loads, a cart, women with pots;
+    old trees; afternoon light.'
+  avoid: [red coats, 'gopurams, tall stone temple towers', 'Europeans, tricorn hats, dark coats']
+- id: 13-trustees-rising-1882
+  used_for: ¶31
+  year: 1882
+  subject: 'Night in central Travancore: a crowd of armed tenants with spears, swords and a few matchlocks gathered with
+    torches before the gateway of a family temple with steep tiled roofs; elders in white addressing them; palms against a
+    dark sky.'
+  avoid: [red coats, 'gopurams, tall stone temple towers']
+- id: 14-aruvippuram-1888
+  used_for: chapter 6 card, ¶37
+  year: 1888
+  subject: 'Dusk at a rocky river bend in a wooded valley: a small simple shrine of stone on a rock beside the river, a
+    single oil lamp burning, a crowd of ordinary villagers in white gathered on the rocks and the bank; reflections in the
+    water.'
+  avoid: [red coats, 'gopurams, tall stone temple towers']
+- id: 15-mill-1895
+  used_for: ¶39
+  year: 1895
+  subject: 'A new brick cotton mill with a tall chimney and a tiled-roof weaving shed beside a backwater near a Kerala
+    town; workers in white of every kind going in at the gate; country boats bringing bales; smoke from the chimney;
+    palms.'
+  avoid: [red coats, 'Europeans, tricorn hats, dark coats']
+- id: 16-rising-1893
+  used_for: ¶40, ¶41
+  year: 1893
+  subject: 'Morning in central Travancore: a band of Nair irregulars in white with swords and old muskets, with a few
+    Brahmin elders, gathered before a large traditional Kerala manor house with steep tiled roofs; across a paddy field a
+    line of sepoys in red coats with rifles advances.'
+  avoid: ['gopurams, tall stone temple towers']
+- id: 17-periyar-dam-1895
+  used_for: ¶35
+  year: 1895
+  subject: 'A great masonry dam under construction across a deep forested gorge in the Western Ghats: scaffolding, cranes
+    and crowds of labourers on the rising wall, a river pooling behind it, thick jungle on the hills, morning mist.'
+  avoid: [red coats]
+  reference: [periyar-dam-1899]
+reused:   # copied into images/ as x-<id>.png
+  x-paddy-slaves: revolt-and-reform-1800-1850/15-paddy-slaves
+  x-freed-families: revolt-and-reform-1800-1850/23-freed-families
+  x-village-school: revolt-and-reform-1800-1850/13-village-school
+  x-press: revolt-and-reform-1800-1850/17-press
+  x-wayanad: revolt-and-reform-1800-1850/06-wayanad
+  x-revenue-office: revolt-and-reform-1800-1850/04-revenue-office
+  x-tellicherry-press: revolt-and-reform-1800-1850/22-tellicherry-press
+  x-palace-temple: revolt-and-reform-1800-1850/21-palace-temple
+  x-syrian-church: building-the-kingdom-1757-1850/08-syrian-church
+  x-kottayam-seminary: building-the-kingdom-1757-1850/12-kottayam-seminary
+  x-alappuzha-port: building-the-kingdom-1757-1850/03-alappuzha-port
+  x-vadakkunnathan: building-the-kingdom-1757-1850/05-vadakkunnathan
+  x-malabar-mosque: building-the-kingdom-1757-1850/13-malabar-mosque
