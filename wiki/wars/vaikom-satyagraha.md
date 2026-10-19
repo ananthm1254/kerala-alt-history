@@ -1,24 +1,33 @@
 ---
 title: Vaikom Satyagraha
 type: war
-status: real
+status: altered-real
 date: 1924-03-30
-tags: []
-related: []
-sim_runs: []
-stub: true
+tags: [caste-reform]
+related: [temple-entry-proclamation, sethu-lakshmi-bayi, temple-roads-proclamation, vaikom]
+sim_runs: [pol-1918-1927-s1920]
 ---
 
 # Vaikom Satyagraha
 
-**Vaikom Satyagraha**: Campaign for the right to use the roads around the Vaikom temple; ended 23 November 1925 with three of four roads opened.
+<div class="infobox" markdown="1">
+<div class="infobox-title">Vaikom Satyagraha</div>
 
 | | |
 |---|---|
-| Status | real |
-| Date | 1924-03-30 |
-| Our-world article | [Wikipedia](https://en.wikipedia.org/wiki/Vaikom_Satyagraha) |
+| Date | 30 March 1924 – 1925 |
+| Place | [[Vaikom]] |
+| Aim | Entry to the Vaikom temple (here); the roads round it (in our history) |
+| Result | The Regency's [[Temple Entry Proclamation]] (1925) for the state's temples |
 
-*As in our history.*
+</div>
 
-*This article is a stub. Expand it with `/article`.*
+The **Vaikom Satyagraha** of 1924–1925 was a non-violent campaign at the Vaikom temple. In this history the roads round the temple had been open to every caste since the [[Temple Roads Proclamation]] of 1882, so the satyagraha asked for entry to the temple itself. It ended in 1925, when the Regent [[Sethu Lakshmi Bayi]] opened the state's temples to all Hindus.[^tl]
+
+## Notes
+The satyagraha is real (30 March 1924 – 23 November 1925 in our history, when three of the four roads were opened). Its aim and outcome here are altered.
+
+## References
+{{references}}
+
+[^tl]: Timeline, [[1924]] and [[1925]].

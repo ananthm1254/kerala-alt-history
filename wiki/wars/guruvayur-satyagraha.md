@@ -2,23 +2,32 @@
 title: Guruvayur Satyagraha
 type: war
 status: altered-real
-date: 1931
-tags: []
-related: []
-sim_runs: []
-stub: true
+date: 1931-11-01
+tags: [caste-reform]
+related: [temple-entry-proclamation, k-kelappan, guruvayur]
+sim_runs: [pol-1928-1937-s1930]
 ---
 
 # Guruvayur Satyagraha
 
-**Guruvayur Satyagraha**: Temple-entry campaign led by K. Kelappan (1931–32).
+<div class="infobox" markdown="1">
+<div class="infobox-title">Guruvayur Satyagraha</div>
 
 | | |
 |---|---|
-| Status | altered-real |
-| Date | 1931 |
-| Our-world article | [Wikipedia](https://en.wikipedia.org/wiki/Guruvayur_Satyagraha) |
+| Date | 1 November 1931 – 1932 |
+| Place | [[Guruvayur]] (the Zamorin's temple, Malabar division) |
+| Leader | [[K. Kelappan]] |
+| Result | Entry granted by the [[Temple Entry Proclamation]] of 12 November 1936 |
 
-*Real, but its course differs in this history (see [[Butterfly rules]]).*
+</div>
 
-*This article is a stub. Expand it with `/article`.*
+The **Guruvayur Satyagraha** of 1931–1932 was a campaign led by K. Kelappan for entry to the Zamorin's temple at Guruvayur. The Regency's proclamation of 1925 had opened only the state's temples, so private ones such as Guruvayur stayed closed. Kelappan's fast of September 1932 ended at Gandhi's request. The Zamorin's referendum in Ponnani taluk showed a majority for entry, and the temple was opened by the kingdom-wide Temple Entry Proclamation of 1936.[^tl]
+
+## Notes
+The satyagraha, Kelappan's fast and the Ponnani referendum are real (prior knowledge). In our history Guruvayur, in British Malabar, was not opened until 1947.
+
+## References
+{{references}}
+
+[^tl]: Timeline, [[1931]], [[1932]] and [[1936]].

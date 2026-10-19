@@ -2,22 +2,49 @@
 title: Communist Party of Kerala
 type: institution
 status: alternate
-guide: true
-tags: []
-related: []
-sim_runs: []
-stub: true
+date: 1939
+tags: [party]
+related: [kerala-state-congress, p-krishna-pillai, e-m-s-namboodiripad, a-k-gopalan, 1946-kerala-general-election]
+sim_runs: [elec-1938-1947-s1943]
+aliases: [CPK, Kerala Communist Party]
 ---
 
 # Communist Party of Kerala
 
-**Communist Party of Kerala**: Founded at Pinarayi (December 1939) here as a separate party (E19).
+<div class="infobox" markdown="1">
+<div class="infobox-title">Communist Party of Kerala</div>
 
 | | |
 |---|---|
-| Status | alternate |
-| Our-world article | [Wikipedia](https://en.wikipedia.org/w/index.php?search=Communist%20Party%20of%20Kerala) |
+| Founded | December 1939, Pinarayi |
+| Origin | The socialist wing of the [[Kerala State Congress]] (1934) |
+| Leaders | [[P. Krishna Pillai]], [[E. M. S. Namboodiripad]], [[A. K. Gopalan]] |
+| Affiliation | Fraternal ties to the CPI and the Comintern |
+| Seats | 35 / 150 (1941); 13 / 160 (1946) |
 
-*Exists only in this history.* *Baseline guide — not yet confirmed by simulation.*
+</div>
 
-*This article is a stub. Expand it with `/article`.*
+The **Communist Party of Kerala** was founded at Pinarayi in December 1939 by the socialist wing of the [[Kerala State Congress]]. It was a separate party with ties to the Communist Party of India and the Comintern (butterfly rule E19). It won 35 of 150 seats in 1941 and 13 of 160 in 1946, on 18–19% of the vote, and was strongest among the coir, cashew and plantation workers.[^tl][^e]
+
+## History
+The socialist wing formed in 1934 inside the Congress. Its leaders, P. Krishna Pillai, E. M. S. Namboodiripad and A. K. Gopalan, were the real founders of Kerala's Congress Socialist Party.[^tl34] Union organisation had grown since the coir workers' Labour Association of 1922, and the strikes of 1931 and 1936 gave the wing its base.[^lab] It left the Congress at the Pinarayi conference in December 1939 (in our history the Kerala unit of the CPI was formed there).[^tl]
+
+The party backed the war after June 1941 and stayed legal. In the 1941 election it won 35 seats on 18.9% of the vote.[^e41] It led the general strike of coir and cashew workers in 1944, when prices had risen by half in two years.[^lab] In 1946 it won 18.0% but only 13 seats against the Congress's 140, and formed the main opposition at independence.[^e46] No workers' rising of the Punnapra–Vayalar kind occurred in 1946.[^tl46]
+
+## See also
+- [[Kerala State Congress]]
+- [[1946 Kerala general election]]
+
+## Notes
+The party exists only in this history. Its founders are real; their offices here are simulated.
+
+## References
+{{references}}
+
+[^tl]: Timeline, [[1939]].
+[^tl34]: Timeline, [[1934]].
+[^tl46]: Timeline, [[1946]].
+[^lab]: Simulation runs `elec-1928-1937-s1933` and `elec-1938-1947-s1943` (file `labour.json`).
+[^e]: Simulation run `elec-1938-1947-s1943`.
+[^e41]: Simulation run `elec-1938-1947-s1943` (1941).
+[^e46]: Simulation run `elec-1938-1947-s1943` (1946).

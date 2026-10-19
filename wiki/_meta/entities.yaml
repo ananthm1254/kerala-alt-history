@@ -167,8 +167,6 @@ wars:
   - {title: Nair Brigade Mutiny of 1804, date: 1804, status: altered-real, summary: "Mutiny of the Nair troops against Velu Thampi's cut in their allowances, crushed by the Company's subsidiary force."}
   - {title: Conservative Risings of 1816–1817, date: 1816, status: alternate, summary: "Risings of temple trustees (1816) and of savarna conservatives against the open schools of the Royal Rescript (1817); both suppressed."}
   - {title: Pazhassi revolts, date: 1793, status: altered-real, enwiki: Pazhassi_Raja, summary: "Revenue conflict in Wayanad; with Travancore rather than the Company here (E6)."}
-  - {title: Malabar rising of 1921, date: 1921, status: altered-real, enwiki: Malabar_rebellion, summary: "Real Malabar Rebellion (1921). Here scale comes from the unrest engine plus the Khilafat shock; no Wagon Tragedy (E13)."}
-  - {title: Punnapra-Vayalar uprising, date: 1946-10, status: altered-real, enwiki: Punnapra-Vayalar_uprising, summary: "Alappuzha labour uprising of October 1946; its trigger is simulated here (E20)."}
   - {title: Vaikom Satyagraha, date: 1924-03-30, status: real, enwiki: Vaikom_Satyagraha, summary: "Campaign for the right to use the roads around the Vaikom temple; ended 23 November 1925 with three of four roads opened."}
   - {title: Guruvayur Satyagraha, date: 1931, status: altered-real, enwiki: Guruvayur_Satyagraha, summary: "Temple-entry campaign led by K. Kelappan (1931–32)."}
   - {title: Kerala salt satyagraha, date: 1930, status: altered-real, summary: "Protest against the state salt monopoly in sympathy with Gandhi's Salt March (E18)."}
@@ -265,8 +263,6 @@ aliases:
   SNDP Yogam: [SNDP]
   Nair Service Society: [NSS]
   Laccadive Islands: [Laccadives]
-  Malabar rising of 1921: [Malabar Rebellion]
-  Punnapra-Vayalar uprising: [Punnapra-Vayalar]
   Eranad: [Eranad]
   T. Subba Rao: [Subba Rao]
   R. Venkata Rao: [Venkata Rao]

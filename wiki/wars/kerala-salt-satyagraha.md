@@ -2,23 +2,32 @@
 title: Kerala salt satyagraha
 type: war
 status: altered-real
-date: 1930
+date: 1930-04
 tags: []
-related: []
+related: [kerala-state-congress]
 sim_runs: []
-stub: true
 ---
 
 # Kerala salt satyagraha
 
-**Kerala salt satyagraha**: Protest against the state salt monopoly in sympathy with Gandhi's Salt March (E18).
+<div class="infobox" markdown="1">
+<div class="infobox-title">Kerala salt satyagraha</div>
 
 | | |
 |---|---|
-| Status | altered-real |
-| Date | 1930 |
-| Our-world article | [Wikipedia](https://en.wikipedia.org/w/index.php?search=Kerala%20salt%20satyagraha) |
+| Date | April 1930 |
+| Places | Payyanur; the Alappuzha coast |
+| Against | The Kerala salt monopoly (1823) |
+| Result | Salt-making for home use allowed in the coastal villages (1931) |
 
-*Real, but its course differs in this history (see [[Butterfly rules]]).*
+</div>
 
-*This article is a stub. Expand it with `/article`.*
+The **Kerala salt satyagraha** of April 1930 defied the Kingdom of Kerala's own salt monopoly at Payyanur and on the Alappuzha coast, in sympathy with Gandhi's Salt March in British India (butterfly rule E18). After the first marches the government allowed salt-making for home use in the coastal villages in 1931, as the Gandhi–Irwin pact did in British India.[^tl]
+
+## Notes
+In our history the Payyanur march of 1930 was in British Malabar, against the British salt law. The revenue lost to the 1931 concession is not modelled (A-AH1).
+
+## References
+{{references}}
+
+[^tl]: Timeline, [[1930]] and [[1931]].
