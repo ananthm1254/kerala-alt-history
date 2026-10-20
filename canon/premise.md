@@ -96,3 +96,7 @@ still made as the events come.
    (joint electorates, a demand for separate representation, or Malabar autonomy: a draw) and a small emigration of
    Malabar Muslims to Pakistan (drawn). There was no partition here, so the hazard is a neighbour's shock, not a
    civil war.
+7. **A written constitution** (user, 2026-10-20, mid-turn). The 1932 Kerala Constitution Act is a statute; within
+   1947–48 a **call for a Constituent Assembly** to write a written constitution begins. Who moves it, whether it
+   passes, the body's form (the sitting Assembly, a separately elected assembly, or a mixed body) and its timetable are
+   simulated by the legislature engine's constitution module and come to the user as proposals.

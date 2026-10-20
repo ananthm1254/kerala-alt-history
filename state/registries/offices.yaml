@@ -27,3 +27,15 @@ fiscal_year:
   start_month: 8            # the Malayalam-era year from 1 Chingam (mid-August); budget in July (user 2026-10-20, D7)
   status: approved
   note: "The start month of Travancore's real budget year is not confirmed by a source"
+
+cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
+  - {office: "Prime Minister; Foreign Affairs; Defence", name: Pattom A. Thanu Pillai, from: "1947-08-15"}
+  - {office: Finance, name: T. M. Varghese, from: "1947-08-15"}
+  - {office: Home, name: C. Kesavan, from: "1947-08-15"}
+  - {office: Revenue and Land, name: K. Kelappan, from: "1947-08-15"}
+  - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); draft, pending batch approval"}
+  - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", note: "draft, pending batch approval"}
+  - {office: Education, name: A. J. John, from: "1947-08-15"}
+  - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15"}
+  - {office: Health, name: M. Mammu Haji, from: "1947-08-15"}
+  - {office: Public Works, name: N. P. Raman, from: "1947-08-15"}

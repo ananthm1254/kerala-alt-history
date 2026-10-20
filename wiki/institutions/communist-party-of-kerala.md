@@ -5,7 +5,7 @@ status: alternate
 date: 1939
 tags: [party]
 related: [kerala-state-congress, p-krishna-pillai, e-m-s-namboodiripad, a-k-gopalan, 1946-kerala-general-election]
-sim_runs: [elec-1938-1947-s1943]
+sim_runs: [elec-1938-1947-s1943, month-1947-1948-s1948]
 aliases: [CPK, Kerala Communist Party]
 ---
 
@@ -31,6 +31,9 @@ The socialist wing formed in 1934 inside the Congress. Its leaders, P. Krishna P
 
 The party backed the war after June 1941 and stayed legal. In the 1941 election it won 35 seats on 18.9% of the vote.[^e41] It led the general strike of coir and cashew workers in 1944, when prices had risen by half in two years.[^lab] In 1946 it won 18.0% but only 13 seats against the Congress's 140, and formed the main opposition at independence.[^e46] No workers' rising of the Punnapra–Vayalar kind occurred in 1946.[^tl46]
 
+### The Cold War line, 1947–48
+After independence the party stayed in the Assembly with its 13 members, led there by [[A. K. Gopalan]], with [[P. Krishna Pillai]] as secretary.[^d11] The founding of the Cominform in September 1947 and the Communist Party of India's Calcutta Thesis of March 1948, which called for armed struggle, divided its committee. Unlike the CPI, the Burmese and Malayan parties, it did not take up arms. It chose a line of **mass agitation**: the Karshaka Sangham land campaign in Malabar and Canara, and a campaign of the coir and cashew workers in the south.[^cw] The government answered with police restraint, no ban, the [[Malabar and Canara Tenancy Act 1948|Tenancy Act]] and minimum wages. The campaigns stayed small, at about 1% support, and the party's vote intention dipped to about 17% when they began, recovering to 18% by December, while rising prices hurt the government more.[^run] A forty-day coir strike at Alappuzha in August 1948 ended in a compromise through the labour office.[^aug] P. Krishna Pillai, who in our history died of snakebite while in hiding in August 1948, was not in hiding here and lived on.[^d9]
+
 ## See also
 - [[Kerala State Congress]]
 - [[1946 Kerala general election]]
@@ -48,3 +51,8 @@ The party exists only in this history. Its founders are real; their offices here
 [^e]: Simulation run `elec-1938-1947-s1943`.
 [^e41]: Simulation run `elec-1938-1947-s1943` (1941).
 [^e46]: Simulation run `elec-1938-1947-s1943` (1946).
+[^d11]: [[1948]] year proposal, D11 (user, 2026-10-20).
+[^cw]: Draw A-K10 (parliamentary 0.35, agitation 0.40, insurrection 0.25), approved 2026-10-20; [[March 1948]].
+[^run]: Simulation run `month-1947-1948-s1948`.
+[^aug]: [[August 1948]].
+[^d9]: Natural-death rule D9; [[August 1948]].

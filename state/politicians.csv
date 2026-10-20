@@ -16,7 +16,7 @@ P00014,G. Sreedharan Vaidyar,avarna,m,1890,kerala_state_congress,,False,◆,acti
 P00015,C. K. Velayudhan,avarna,m,1910,communist_party,,False,◆,active,,0,,
 P00016,E. K. Padmanabhan Kartha,savarna,m,1910,kerala_state_congress,,False,◆,active,1946,1,1946:Taliparamba,
 P00017,S. Mathew Joseph,christian,m,1892,communist_party,,False,◆,active,,0,,
-P00018,N. V. Prabhakaran,avarna,m,1916,communist_party,,False,◆,active,1946,1,1946:Payyanur,
+P00018,A. K. Gopalan,savarna,m,1904,communist_party,,True,R,active,1946,1,1946:Payyanur,"Real (P-2): replaces the invented back-fill member for Payyanur (D11, user 2026-10-20); CPK leader in the Assembly"
 P00019,T. K. Chadayan,bonded,m,1890,kerala_state_congress,,False,◆,active,,0,,
 P00020,M. Velayudhan Asan,avarna,m,1913,kerala_state_congress,,False,◆,active,1946,1,1946:Irikkur,
 P00021,C. Govindan Panicker,savarna,m,1910,communist_party,,False,◆,active,,0,,
@@ -77,7 +77,7 @@ P00075,K. N. Kunhi Muhammad Sahib,muslim,m,1898,kerala_state_congress,,False,◆
 P00076,T. Koya Sahib,muslim,m,1910,communist_party,,False,◆,active,,0,,
 P00077,S. Seethi Moulavi,muslim,m,1892,muslim_league,,False,◆,active,1946,1,1946:Perinthalmanna,
 P00078,N. R. Mammu,muslim,m,1913,communist_party,,False,◆,active,,0,,
-P00079,A. Seethi Haji,muslim,m,1916,communist_party,,False,◆,active,1946,1,1946:Mankada,
+P00079,E. M. S. Namboodiripad,savarna,m,1909,communist_party,,True,R,active,1946,1,1946:Mankada,"Real (P-2): replaces the invented back-fill member for Mankada (D11, user 2026-10-20)"
 P00080,T. N. Moideen,muslim,m,1893,kerala_state_congress,,False,◆,active,,0,,
 P00081,T. Narayana Bhat,avarna,m,1889,community_lists,canara,False,◆,active,1946,1,1946:Mangalore City North,
 P00082,N. Usman Byari,muslim,m,1891,muslim_league,canara,False,◆,active,,0,,
@@ -319,3 +319,4 @@ P00317,O. P. Muthu Chettiar,avarna,m,1915,kerala_state_congress,tamil,False,◆,
 P00318,E. M. Muthu Nadar,avarna,m,1891,community_lists,tamil,False,◆,active,,0,,
 P00319,M. O. Sivan Nadar,bonded,m,1911,kerala_state_congress,tamil,False,◆,active,1946,1,1946:Shencottah,
 P00320,N. Natesan,avarna,m,1914,community_lists,tamil,False,◆,active,,0,,
+P00321,P. Krishna Pillai,savarna,m,1906,communist_party,,True,R,active,,0,,Real (P-2): CPK secretary (D11); not in the Assembly; real death 19 Aug 1948 redrawn under D9 (survives 1948)

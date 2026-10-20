@@ -1,6 +1,6 @@
 # World State
 
-*As of: **15 August 1947 / 1 January 1948** (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1949 (draft)**; last approved: **15 August 1947 / 1 January 1948** (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -58,6 +58,17 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1949 (DRAFT, simulated 2026-10-20; awaiting the user's batch approval of Aug 1947 – Dec 1948)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 140 of 160). Cabinet as `state/registries/offices.yaml` (D10); Panampilly Govinda Menon resigned Sep 1948 (draw), M. P. John Varkey at Industries and Labour. Approval **39.8%** (from 47.6% in Aug 1947; prices). Vote intention KSC 35%, CPK 18%. No by-election, split or fall drawn. A government resolution (Nov 1948) opened the question of a **Constituent Assembly** (direction 7; details in the legislature run).
+- **Laws 1947–48:** Kerala Citizenship Act, Reserve Bank of Kerala Act (1947); Malabar and Canara Tenancy Act (Mar 1948: fixity of tenure, fair rent); Atomic Minerals Act; Kerala Defence Force Act; Minimum Wages Act (Aug 1948); the ME 1124 Finance Act (see the legislature run for dates and votes). RSS banned Feb 1948 (draw, pending approval).
+- **Foreign:** Treaty of Friendship working terms (Dec 1947): **own tariff, free trade with India** (re-export revenue clause), no passports, Periyar lease unchanged, Indian rupee legal tender to Aug 1950, Madras Railway's Malabar–Canara lines bought at book value over 10 years. **UN member since 22 Nov 1948.** Applied (not yet in): WHO, IMF/World Bank, GATT, FIFA, IOC. Outside the Commonwealth. Five missions (Delhi, London, Colombo, Washington, Paris). Mahé: France agreed in principle to a referendum (Jun 1948); no rising. Monazite: Atomic Minerals Act; Alwaye plant with a British partner (Oct 1948).
+- **Defence:** Kerala Defence Force about 3,800 regulars (to 6,200 + 6,200 reservists by Dec 1949; Rs 293 lakh a year at full strength).
+- **Economy and money:** Reserve Bank of Kerala from 1 Jan 1948; Rs 19.6 crore of Kerala notes (of about Rs 49 crore currency). Consumer index (Aug 1939 = 100) 342 (Dec 1948; peak 367 in Jul). Rice: Mundakan 1947 −7%, Virippu 1948 ±0, Mundakan 1948 −10%; imports about 0.47 Mt in 1948; rationing kept. Income per head about **Rs 285** (rescaled, D14; India Rs 255), 1.116 × India in real terms ($1,097; Ceylon $1,847).
+- **Treasury:** budget ME 1124 revenue Rs 2,290 lakh, revenue spending Rs 2,133 lakh, overall +Rs 57 lakh; reserve about Rs 14.9 crore; debt Rs 1.8 crore plus the railway instalments.
+- **Society:** population **16.71 M** (1 Jan 1949; birth rate 43, death rate 19); adult literacy 60.6%. Communal: a clash at Tellicherry (Aug 1947), the **Kozhikode riot** (6 Sep 1947, 3 dead); the Kerala Muslim League chose joint electorates (Mar 1948). About 2,700 Malabar Muslims emigrated to Pakistan; returns from Malaya (~950), Burma (~620), Ceylon (~450). Smallpox in Cochin (Nov 1947, ~150 dead), cholera in Travancore (Dec 1948, ~100).
+- **Labour and the left:** CPK on the mass-agitation line (Karshaka Sangham land campaign; coir and cashew campaign; support about 1%). Coir strikes Aug (40 days, compromise +19.6%) and Sep 1948. Jenmi hartal at Ponnani (Apr 1948). P. Krishna Pillai alive.
+- **Culture and sport:** *Nirmala* (Feb 1948); no Udaya-type studio yet (draw); first Sahitya Puraskaram to Thakazhi's *Randidangazhi*. Malabar won the first inter-division football championship (May 1948); the first Kerala Football League is under way (Titanium SC lead after five rounds).
 
 ## State at independence, 15 August 1947 (approved 2026-10-19, autonomous run; figures for 1 Jan 1948 unless stated)
 - **Sovereign since 15 August 1947** (Kerala Independence Act; anchor). Head of state: **Maharaja Chithira Thirunal**. **Prime Minister: Pattom A. Thanu Pillai** (Kerala State Congress; first PM from 1946). The Dewan's office was abolished in 1946; C. P. Ramaswami Iyer (Dewan 1936–46) has left. **Treaty of Friendship with India.** Fort Cochin, Anjengo and Tangasseri transferred; Mahé still French.

@@ -156,3 +156,5 @@
    rule: {storyline: annual}, from: 1950, engine: community, importance: high, status: approved}
 - {id: sl-communal, title: "Storyline: partition and Hindu-Muslim relations in Kerala (user 2026-10-20)", section: society, layer: L,
    rule: {storyline: quarterly}, engine: community, importance: high, status: approved}
+- {id: sl-constitution, title: "Storyline: a written constitution and the Constituent Assembly (user 2026-10-20)", section: law, layer: L,
+   rule: {storyline: quarterly}, engine: legislation, importance: high, status: approved}

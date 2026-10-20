@@ -6,21 +6,21 @@
 # exists_from: the year the body exists in our history (the planner never asks before it does)
 # Change a status only with an approved decision; record it in state/decisions.md and note it here.
 
-un:            {name: United Nations, exists_from: 1945, status: undecided, note: "Admission needs the Security Council; Cold War vetoes delayed Ceylon until the 1955 package deal"}
-commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: undecided, note: "Kerala was a Protected Kingdom under the Crown; membership is a canon choice"}
+un:            {name: United Nations, exists_from: 1945, status: member, since: "1948-11-22", note: "Applied Dec 1947 with India's sponsorship; Security Council Aug 1948; admitted by the General Assembly in Paris (D2 draw; month-1947-1948-s1948)"}
+commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: none, note: "Outside: before April 1949 members owed common allegiance to the Crown (D3, 2026-10-20). Reopen after the London Declaration"}
 nam:           {name: Non-Aligned Movement, exists_from: 1961, status: undecided, note: "Fits armed neutrality"}
 saarc:         {name: South Asian Association for Regional Cooperation, exists_from: 1985, status: undecided}
 iaea:          {name: International Atomic Energy Agency, exists_from: 1957, status: undecided, note: "Monazite and thorium"}
-who:           {name: World Health Organization, exists_from: 1948, status: undecided}
-imf:           {name: International Monetary Fund and World Bank, exists_from: 1945, status: undecided, note: "Bears on the peg and the float"}
-gatt:          {name: GATT / WTO, exists_from: 1948, status: undecided}
+who:           {name: World Health Organization, exists_from: 1948, status: applied, since: "1948-01", note: "D5 draw: not admitted in 1948; expected 1949"}
+imf:           {name: International Monetary Fund and World Bank, exists_from: 1945, status: applied, since: "1948-01", note: "D5 draw: not in 1948; expected 1949-50"}
+gatt:          {name: GATT / WTO, exists_from: 1948, status: applied, since: "1948-01", note: "D5 draw: not in 1948; Annecy round 1949"}
 colombo_plan:  {name: Colombo Plan, exists_from: 1951, status: undecided}
 
 # Sport
-ioc:           {name: International Olympic Committee (a Kerala National Olympic Committee), exists_from: 1894, status: undecided, note: "London 1948 is the first decision point"}
+ioc:           {name: International Olympic Committee (a Kerala National Olympic Committee), exists_from: 1894, status: applied, since: "1948-01", note: "Kerala Olympic Association formed Jan 1948; not recognised before London (D4 draw); first Games Helsinki 1952"}
 asian_games:   {name: Asian Games Federation (Olympic Council of Asia from 1982), exists_from: 1949, status: undecided}
 cgf:           {name: Commonwealth Games Federation, exists_from: 1930, status: undecided, note: "Requires Commonwealth membership"}
-fifa:          {name: FIFA, exists_from: 1904, status: undecided}
+fifa:          {name: FIFA, exists_from: 1904, status: applied, since: "1948-01", note: "Kerala Football Association formed Jan 1948; not admitted at the 1948 congress (D5 draw); expected 1950"}
 afc:           {name: Asian Football Confederation, exists_from: 1954, status: undecided}
 icc:           {name: International Cricket Council (Imperial Cricket Conference to 1965; associates from 1965), exists_from: 1965, status: undecided, note: "Associate first; Test status like Ceylon (1981) is a later draw"}
 saf:           {name: South Asian Sports Federation (South Asian Games), exists_from: 1983, status: undecided}

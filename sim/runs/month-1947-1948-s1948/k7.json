@@ -1,0 +1,225 @@
+{
+ "treaty_month": {
+  "negotiation": "Treaty of Friendship working terms: month signed",
+  "probs": {
+   "1947-11": 0.3,
+   "1947-12": 0.3,
+   "1948-01": 0.25,
+   "1948-03": 0.15
+  },
+  "draw": 0.49555639299939536,
+  "outcome": "1947-12",
+  "mods": {},
+  "id": "treaty_month",
+  "month": "1947-12"
+ },
+ "treaty_india": {
+  "negotiation": "India's answer to Kerala's own tariff",
+  "probs": {
+   "free trade with rules of origin": 0.6,
+   "free trade with a re-export revenue clause": 0.3,
+   "interim free trade, final terms in 1949": 0.1
+  },
+  "draw": 0.7595242890533304,
+  "outcome": "free trade with a re-export revenue clause",
+  "mods": {},
+  "id": "treaty_india",
+  "month": "1947-12"
+ },
+ "railway_price": {
+  "negotiation": "Madras Railway lines in Malabar and Canara: price as a share of book value",
+  "probs": {
+   "0.8": 0.25,
+   "1.0": 0.5,
+   "1.2": 0.25
+  },
+  "draw": 0.6973670481474668,
+  "outcome": "1.0",
+  "mods": {},
+  "id": "railway_price",
+  "month": "1947-12"
+ },
+ "un_sc": {
+  "negotiation": "UN: month of the Security Council's recommendation (draw D2 succeeded)",
+  "probs": {
+   "1948-04": 0.2,
+   "1948-08": 0.3,
+   "1948-10": 0.3,
+   "1948-11": 0.2
+  },
+  "draw": 0.31024950399296025,
+  "outcome": "1948-08",
+  "mods": {},
+  "id": "un_sc",
+  "month": "1948-08"
+ },
+ "monazite": {
+  "negotiation": "Atomic Minerals Act: the processing partner",
+  "probs": {
+   "France": 0.444,
+   "Britain": 0.267,
+   "United States": 0.067,
+   "none yet": 0.222
+  },
+  "draw": 0.6249508785871609,
+  "outcome": "Britain",
+  "mods": {
+   "armed neutrality": {
+    "Britain": 0.8,
+    "United States": 0.6
+   }
+  },
+  "id": "monazite",
+  "month": "1948-10"
+ },
+ "monazite_month": {
+  "negotiation": "Monazite partner agreement: month",
+  "probs": {
+   "1948-09": 0.3,
+   "1948-10": 0.3,
+   "1948-11": 0.2,
+   "1948-12": 0.2
+  },
+  "draw": 0.4609318367031173,
+  "outcome": "1948-10",
+  "mods": {},
+  "id": "monazite_month",
+  "month": "1948-10"
+ },
+ "mahe_france": {
+  "negotiation": "Mah\u00e9: France's answer to Kerala's request for talks",
+  "probs": {
+   "agrees in principle to a referendum": 0.45,
+   "talks on customs and the border only": 0.4,
+   "refuses": 0.15
+  },
+  "draw": 0.09311375814625256,
+  "outcome": "agrees in principle to a referendum",
+  "mods": {},
+  "id": "mahe_france",
+  "month": "1948-06"
+ },
+ "league": {
+  "negotiation": "The Kerala Muslim League's line after partition (direction 6)",
+  "probs": {
+   "loyal opposition, joint electorates": 0.5,
+   "demands reserved seats or separate electorates": 0.4,
+   "demands Malabar autonomy": 0.1
+  },
+  "draw": 0.45221369875048056,
+  "outcome": "loyal opposition, joint electorates",
+  "mods": {},
+  "id": "league",
+  "month": "1948-03"
+ },
+ "rss": {
+  "negotiation": "Kerala's answer to India's ban on the RSS after Gandhi's murder",
+  "probs": {
+   "no ban; watch and prosecute offences": 0.789,
+   "ban": 0.211
+  },
+  "draw": 0.9839376908078936,
+  "outcome": "ban",
+  "mods": {
+   "civil liberties since 1910; little RSS presence": {
+    "ban": 0.8
+   }
+  },
+  "id": "rss",
+  "month": "1948-02"
+ },
+ "cabinet_tension": {
+  "negotiation": "Cabinet dispute over police and labour (the Cochin 1947 transplant)",
+  "probs": {
+   "no open dispute": 0.682,
+   "a minister resigns": 0.239,
+   "the PM is forced out": 0.08
+  },
+  "draw": 0.8142096969383003,
+  "outcome": "a minister resigns",
+  "mods": {
+   "police restraint (P3)": {
+    "a minister resigns": 0.7,
+    "the PM is forced out": 0.7
+   }
+  },
+  "id": "cabinet_tension",
+  "month": "1948-09"
+ },
+ "const_call": {
+  "negotiation": "Who first calls for a Constituent Assembly (direction 7): the mover",
+  "probs": {
+   "the government (a KSC resolution)": 0.45,
+   "the Communist Party (a republic and a new constitution)": 0.25,
+   "a cross-party convention of jurists and the community organisations": 0.3
+  },
+  "draw": 0.1870625575296131,
+  "outcome": "the government (a KSC resolution)",
+  "mods": {},
+  "id": "const_call",
+  "month": "1948-11"
+ },
+ "const_month": {
+  "negotiation": "Month of the call",
+  "probs": {
+   "1948-08": 0.4,
+   "1948-11": 0.35,
+   "1948-12": 0.25
+  },
+  "draw": 0.6719742404395269,
+  "outcome": "1948-11",
+  "mods": {},
+  "id": "const_month",
+  "month": "1948-11"
+ },
+ "un_ga": {
+  "negotiation": "UN: month the General Assembly admits Kerala (Paris session)",
+  "probs": {
+   "1948-10": 0.5,
+   "1948-11": 0.5
+  },
+  "draw": 0.7083653087050528,
+  "outcome": "1948-11",
+  "mods": {},
+  "id": "un_ga",
+  "month": "1948-11"
+ },
+ "un_ga_day": {
+  "outcome": "22",
+  "probs": {
+   "uniform 4-28": 1.0
+  },
+  "draw": null,
+  "id": "un_ga_day",
+  "month": "1948-11",
+  "negotiation": "un_ga_day"
+ },
+ "mahe_rising": {
+  "negotiation": "Mah\u00e9: a pro-merger rising on 21 October 1948 (transplant)",
+  "probs": {
+   "rising": 0.333,
+   "no rising": 0.667
+  },
+  "draw": 0.9990156697638043,
+  "outcome": "no rising",
+  "mods": {
+   "France agreed in principle to a referendum": {
+    "rising": 0.5
+   }
+  },
+  "id": "mahe_rising",
+  "month": "1948-10"
+ },
+ "mahe_outcome": {
+  "negotiation": "Mah\u00e9: if a rising, how it ends",
+  "probs": {
+   "French rule restored by a warship; volunteers withdraw to Kerala": 0.7,
+   "France brings the referendum forward": 0.3
+  },
+  "draw": 0.08653356079736163,
+  "outcome": "French rule restored by a warship; volunteers withdraw to Kerala",
+  "mods": {},
+  "id": "mahe_outcome",
+  "month": "1948-10"
+ }
+}
