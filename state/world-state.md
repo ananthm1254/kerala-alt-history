@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1949 (draft)**; last approved: **15 August 1947 / 1 January 1948** (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1949** (approved 2026-10-20) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -33,7 +33,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - indicators in `state/indicators.csv`.
 
   **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
-- **1947–48 proposal written 2026-10-20** (not canon): `timeline/1948/_year.md` (with `timeline/1947/_year.md`), kickoff run `kickoff-1948-preview-s1948`. **Waiting for the user's approval** before the 17 month files are simulated.
+- **1947–48 batch approved 2026-10-20**: proposal and overview `timeline/1948/_year.md`; months `timeline/1947/08`–`1948/12`; runs `kickoff-1948-preview-s1948`, `month-1947-1948-s1948`, `leg-1947-1948-s1948`. Canon politics state: `runs/politics_current.txt`. Next: the 1949 year proposal.
 - **Politics engine built 2026-10-20** (not canon): `sim/kerala_sim/politics/` (guide README.md, `/politics` command).
   Initial political state (Jan 1947) = `sim/runs/pol-1946-backfill-s1946/` (seat-level detail under the canon 1946
   totals; 320 politicians in `state/politicians.csv`, 7 of them the real KSC leaders). Next general election falls due
@@ -59,9 +59,9 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
 
-## State at 1 January 1949 (DRAFT, simulated 2026-10-20; awaiting the user's batch approval of Aug 1947 – Dec 1948)
-- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 140 of 160). Cabinet as `state/registries/offices.yaml` (D10); Panampilly Govinda Menon resigned Sep 1948 (draw), M. P. John Varkey at Industries and Labour. Approval **39.8%** (from 47.6% in Aug 1947; prices). Vote intention KSC 35%, CPK 18%. No by-election, split or fall drawn. A government resolution (Nov 1948) opened the question of a **Constituent Assembly** (direction 7; details in the legislature run).
-- **Laws 1947–48:** Kerala Citizenship Act, Reserve Bank of Kerala Act (1947); Malabar and Canara Tenancy Act (Mar 1948: fixity of tenure, fair rent); Atomic Minerals Act; Kerala Defence Force Act; Minimum Wages Act (Aug 1948); the ME 1124 Finance Act (see the legislature run for dates and votes). RSS banned Feb 1948 (draw, pending approval).
+## State at 1 January 1949 (approved 2026-10-20; monthly batch Aug 1947 – Dec 1948)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 140 of 160). Cabinet as `state/registries/offices.yaml` (D10); Panampilly Govinda Menon resigned Sep 1948, M. P. John Varkey at Industries and Labour. Approval **39.8%** (from 47.6% in Aug 1947; prices). Vote intention KSC 35%, CPK 18%. No by-election, split or fall drawn. The Assembly resolved on 12 Nov 1948 (137–11) to call a **Constituent Assembly**: the sitting Assembly will sit as the constituent body from Feb 1949 (approved). Open: the Speaker, the State Council's composition, the Crown's reserve powers.
+- **Laws 1947–48:** Kerala Citizenship Act, Reserve Bank of Kerala Act (1947); Malabar and Canara Tenancy Act (Mar 1948: fixity of tenure, fair rent); Atomic Minerals Act; Kerala Defence Force Act; Minimum Wages Act (Aug 1948); the ME 1124 Finance Act (dates and votes in `leg-1947-1948-s1948`; state in its `legislature_state.json`). RSS banned Feb 1948 (review due Feb 1949).
 - **Foreign:** Treaty of Friendship working terms (Dec 1947): **own tariff, free trade with India** (re-export revenue clause), no passports, Periyar lease unchanged, Indian rupee legal tender to Aug 1950, Madras Railway's Malabar–Canara lines bought at book value over 10 years. **UN member since 22 Nov 1948.** Applied (not yet in): WHO, IMF/World Bank, GATT, FIFA, IOC. Outside the Commonwealth. Five missions (Delhi, London, Colombo, Washington, Paris). Mahé: France agreed in principle to a referendum (Jun 1948); no rising. Monazite: Atomic Minerals Act; Alwaye plant with a British partner (Oct 1948).
 - **Defence:** Kerala Defence Force about 3,800 regulars (to 6,200 + 6,200 reservists by Dec 1949; Rs 293 lakh a year at full strength).
 - **Economy and money:** Reserve Bank of Kerala from 1 Jan 1948; Rs 19.6 crore of Kerala notes (of about Rs 49 crore currency). Consumer index (Aug 1939 = 100) 342 (Dec 1948; peak 367 in Jul). Rice: Mundakan 1947 −7%, Virippu 1948 ±0, Mundakan 1948 −10%; imports about 0.47 Mt in 1948; rationing kept. Income per head about **Rs 285** (rescaled, D14; India Rs 255), 1.116 × India in real terms ($1,097; Ceylon $1,847).

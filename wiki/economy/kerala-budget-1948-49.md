@@ -6,8 +6,7 @@ date: 1948-07
 tags: [budget]
 related: [t-m-varghese, reserve-bank-of-kerala, kerala-defence-force]
 sim_runs: [kickoff-1948-preview-s1948, month-1947-1948-s1948]
-draft: true
-aliases: [1948 Kerala budget, Kerala budget 1948–49, Budget for ME 1124]
+aliases: ["1948 Kerala budget", "Kerala budget 1948–49", "Budget for ME 1124"]
 ---
 
 # Kerala budget for the Malayalam year 1124

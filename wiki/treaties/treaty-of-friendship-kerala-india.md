@@ -6,7 +6,6 @@ date: 1947-08-15
 tags: []
 related: [kerala-independence-act, pattom-thanu-pillai, chithira-thirunal, reserve-bank-of-kerala, madras-railway]
 sim_runs: [month-1947-1948-s1948]
-draft: true
 ---
 
 # Treaty of Friendship (Kerala–India)

@@ -6,13 +6,11 @@ date: 1948-11-12
 tags: [constitution]
 related: [kerala-constitution-act, pattom-thanu-pillai, popular-assembly-of-kerala]
 sim_runs: [leg-1947-1948-s1948]
-draft: true
-pending: true
 ---
 
 # Constituent Assembly of Kerala
 
-*This article describes a proposal awaiting the user's approval: the call is canon (direction 7, 2026-10-20); its mover, form and timetable are simulated proposals.*
+*The call (direction 7) and the form below were approved by the user on 2026-10-20; the contested questions remain previews until the body reaches them.*
 {: .hatnote }
 
 <div class="infobox" markdown="1">
@@ -22,7 +20,7 @@ pending: true
 |---|---|
 | Called by | Resolution of the Assembly, 12 November 1948 (137–11) |
 | Moved by | Prime Minister [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] |
-| Proposed form | The sitting Assembly of 160, sitting as a constituent assembly |
+| Form | The sitting Assembly of 160, sitting as a constituent assembly (first sitting due February 1949) |
 | Expected duration | About 28 months (median; 13–62) |
 | Replaces | The [[Kerala Constitution Act]] of 1932 |
 
@@ -36,10 +34,10 @@ Kerala's government rested on the Constitution Act of 1932, as amended for respo
 ## The call
 When the constitutional question opened in November 1947, the legislature engine weighed four movers. A government resolution was the most likely to succeed (56%), ahead of a royal proclamation (28%), an opposition resolution by [[A. K. Gopalan]] (16%; it would pass only 23% of the time) and a backbench resolution (1%).[^leg] The government's resolution was promised in the Maharaja's address of February 1948 and moved in the winter session, on 11 November 1948. It was adopted the next day, 137 to 11. Ten Congress members abstained or voted against, among them [[Panampilly Govinda Menon]], who abstained two months after leaving the cabinet.[^leg]
 
-## Proposed form
+## Form
 | Form | Chance | Members | Median duration | Amendments moved | Stall risk |
 |---|---|---|---|---|---|
-| The sitting Assembly as a constituent assembly (recommended) | 79% | 160 | 28 months | about 930 | 25% |
+| **The sitting Assembly as a constituent assembly (chosen)** | 79% | 160 | 28 months | about 930 | 25% |
 | A separately elected assembly | 11% | 160 | 15 months | about 950 | 14% |
 | A mixed body (Assembly, State Council, 20 nominees) | 6% | 217 | 30 months | about 1,360 | 26% |
 | A commission and an Act | 5% | 160 | 10 months | about 700 | 6% |
@@ -56,7 +54,7 @@ Under the recommended form the engine previews the likely outcomes:[^leg]
 - **The State Council:** an elected senate, 61%.
 
 ## Notes
-The Assembly exists only in this history. Every figure above is a proposal from the legislature engine (assumptions A-LG-X1 to X11) and is pending the user's approval.
+The Assembly exists only in this history. The call and the form were approved on 2026-10-20; the durations and the question previews are the legislature engine's estimates (A-LG-X1 to X11).
 
 ## References
 {{references}}

@@ -6,7 +6,6 @@ date: 1948-05
 tags: [football]
 related: [kerala-football-league]
 sim_runs: [month-1947-1948-s1948]
-draft: true
 ---
 
 # 1948 Kerala inter-division football championship

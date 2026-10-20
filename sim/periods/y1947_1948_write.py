@@ -26,6 +26,14 @@ LEG = "leg-1947-1948-s1948"
 MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
       "November", "December"]
 MONTHS = [(1947, m) for m in range(8, 13)] + [(1948, m) for m in range(1, 13)]
+STATUS = "approved"          # the user approved the batch as recommended, 2026-10-20
+APPROVED = "approved 2026-10-20"
+APPROVE_TEXT = [             # wording that was "pending approval" while the batch was a draft
+    (" (pending approval of who calls the [[Constituent Assembly of Kerala]], its form and timetable)",
+     " (who called the [[Constituent Assembly of Kerala]], and its form, were settled by the user's approval of the batch)"),
+    ("; *pending approval*", f"; {APPROVED}"), ("(*pending approval*)", f"({APPROVED})"), ("*pending approval*", APPROVED),
+    (" (pending approval)", ""), ("(pending approval)", f"({APPROVED})"),
+]
 SECTIONS = [("headlines", "Headlines"), ("world", "The world this month"), ("politics", "Government and politics"),
             ("crown", "Crown and state"), ("foreign", "Foreign relations and defence"), ("economy", "Economy"),
             ("finance", "Public finance"), ("society", "Society"), ("culture", "Culture and media"), ("sport", "Sport"),
@@ -181,10 +189,10 @@ def write_month(y, m, M, K7, F, B, L, NARR):
     # ---------------------------------------------------------------- assemble
     nb_prev = f"[[{MN[m - 1]} {y}]]" if m > 1 else ("[[December 1947]]" if y == 1948 else "[[1947]] (to 14 August)")
     nb_next = f"[[{MN[m + 1]} {y}]]" if m < 12 else ("[[January 1948]]" if y == 1947 else "[[January 1949]]")
-    fm = ["---", f"period: {key}", "status: draft", f"summary: \"{n.get('summary', '')}\"",
+    fm = ["---", f"period: {key}", f"status: {STATUS}", f"summary: \"{n.get('summary', '')}\"",
           f"sim_runs: [{RID}, kickoff-1948-preview-s1948" + (f", {LEG}" if L.get(key) else "") + "]",
-          f"real_sources: [research/real/{y}.md]", f"decisions: [{', '.join(n.get('decisions', []))}]",
-          f"storylines: [{', '.join(n.get('storylines', []))}]", "---", ""]
+          f"real_sources: [research/real/{y}.md]", "decisions: [" + ", ".join(json.dumps("approved 2026-10-20: " + d, ensure_ascii=False) for d in n.get("decisions", [])) + "]",
+          f"storylines: [{', '.join(n.get('storylines', []))}]", 'approved: "2026-10-20 (user: go ahead as recommended)"' , "---", ""]
     title = f"# {MN[m]} {y}" + (" (from 15 August)" if (y, m) == (1947, 8) else "")
     body = [title, "", f"*Previous: {nb_prev} · Next: {nb_next} · Year: [[{y}]]*", ""]
     if (y, m) == (1947, 8):
@@ -199,7 +207,13 @@ def write_month(y, m, M, K7, F, B, L, NARR):
         body += [f"## {h}"] + lines + [""]
     p = ROOT / "timeline" / str(y) / f"{m:02d}.md"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text("\n".join(fm + body), encoding="utf-8")
+    text = "\n".join(fm + body)
+    if STATUS == "approved":
+        for a, b in APPROVE_TEXT:
+            text = text.replace(a, b)
+        text = text.replace("| Legislature: PROPOSAL (constitution_call)", "| Legislature: PROPOSAL, **approved 2026-10-20** (constitution_call)")
+        text = text.replace("| Legislature: PROPOSAL (constitution_form)", "| Legislature: PROPOSAL, **approved 2026-10-20** (constitution_form)")
+    p.write_text(text, encoding="utf-8")
     return p
 
 

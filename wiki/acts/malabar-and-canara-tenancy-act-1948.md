@@ -6,8 +6,7 @@ date: 1948-03-06
 tags: [land]
 related: [k-kelappan, jenmi-kudiyan-proclamation, malabar-and-canara-tenancy-regulation-1867, communist-party-of-kerala]
 sim_runs: [leg-1947-1948-s1948, month-1947-1948-s1948]
-draft: true
-aliases: [Tenancy Act 1948, Malabar and Canara Tenancy Bill, 1948]
+aliases: ["Tenancy Act 1948", "Malabar and Canara Tenancy Bill, 1948"]
 ---
 
 # Malabar and Canara Tenancy Act 1948

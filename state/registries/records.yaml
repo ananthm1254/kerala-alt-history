@@ -4,7 +4,7 @@
 
 football:              # league and cup winners, national-team results summary
   inter_division_championship:
-    - {season: "1948", winner: Malabar, final: "see timeline/1948/05.md", run_id: month-1947-1948-s1948, status: draft}
+    - {season: "1948", winner: Malabar, final: "see timeline/1948/05.md", run_id: month-1947-1948-s1948, status: approved 2026-10-20}
   kerala_football_league: []   # first season 1948-49 (Oct 1948 - Apr 1949)
 cricket: {}
 athletics_records: {} # event -> {holder, mark, date, venue, run_id}

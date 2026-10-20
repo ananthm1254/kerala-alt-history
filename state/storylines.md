@@ -13,10 +13,10 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Path to the 1947 target (reformed liberal democracy) | 1757 | **Reached 1947** on government, literacy (59.8%) and health (CDR 19); income only 1.11 of India's (Ceylon 1.74). Next: income growth, land reform | resolved 1947 |
 | Periyar lease (99 years from 1886) expires | 1886 | **Signed 29 Oct 1886** (Rs 40,000 a year; rent level open to the user, rule E15). Expires 1985 | open |
 | Fort Cochin, Anjengo, Tangasseri: British enclaves until 1947 | 1795 | **Transferred 1947** under the Kerala Independence Act | resolved 1947 |
-| Mahé (French) | 1817 | Transfer after 1947 (E10) | open |
+| Mahé (French) | 1817 | Talks opened 1948; France agreed in principle to a referendum (Jun 1948); no rising (Oct 1948). Next: the referendum's date (E10) | open |
 | Gudalur/Nilgiri-Wynad cession | 1877 | **Ceded 1877** (about 17,000 people). Treaty's other terms not yet set in canon | resolved 1877 |
 | Canara: Tulu/Konkani identity and language status | 1799 | Kannada gazette 1900; identity 0.51 (1947). Recommended: Kannada co-official in Canara (user to confirm). Next: the Kerala–Mysore border after 1956 (E23) | open |
-| Mappila tenancy grievances | 1792 | Outbreaks 1894, 1895, then none; **no 1921 rebellion** (54% chance, not drawn); Mappila education fund 1922; Muslim League 1937; **jenmi riots 1946** against the tenancy bill. Next: the first ministry's tenancy reform | open |
+| Mappila tenancy grievances | 1792 | Outbreaks 1894, 1895, then none; **no 1921 rebellion**; Muslim League 1937; jenmi riots 1946; **Malabar and Canara Tenancy Act 1948** (fixity of tenure, fair rent); jenmi hartal at Ponnani (Apr 1948). Next: a ceiling and ownership (the CPK's demand) | open |
 | Malayalis abroad (Ceylon, Malaya, Burma) | 1900 | Emigration about 0.1–0.2% a year from 1900 (weak); returns in the Depression and from Burma (1942, about 28,000). Next: citizenship law (recommended: registration within 5 years, user to confirm) | open |
 | Nedumkotta (Travancore Lines) | 1762 | **Held against Tipu twice (Dec 1789, Apr 1790).** Obsolete after 1792 | resolved 1792 |
 | Malabar refugees and exiled chiefs in Travancore | 1766 | 48,000 more in 1788–90; most returned 1792–93 | resolved 1793 |
@@ -35,7 +35,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Malayalam print and identity (user direction) | 1772 | Identity 0.99 in the Malayalam divisions, 0.51 in Canara (Kannada gazette 1900). Next: language policy at independence (user) | open |
 | Education and university (user direction) | 1817 | Teaching University 1937; adult literacy 59.8% (1947); school places 0.91 per child. Next: the slave-caste gap (men 32% vs 58% avarna) | open |
 | Caste reform (user direction) | 1812 | **Resolved 1936**: temple entry for state temples 1925, every temple 1936; disabilities index 0. Remaining: literacy and land gaps of the former slave castes | resolved 1936 |
-| Treasury reserve | 1818 | Rs 14.9 crore at independence; debt Rs 1.8 crore. Next: the new currency's backing | open |
+| Treasury reserve | 1818 | Rs 14.9 crore at independence; Reserve Bank of Kerala from 1 Jan 1948 (notes fully backed, Rs 19.6 crore by Dec 1948); ME 1124 budget +Rs 57 lakh. Next: the float question (sl-peg) | open |
 | Ayya Vaikundar and Ayyavazhi | 1833 | Tolerated, never arrested (1838); died a free teacher 1851. Next: the Ayyavazhi after him | open |
 | Agrestic slavery | 1812 | **Resolved 1850**: Emancipation Proclamation (bonds, house-plots); landholders' rising crushed 1853. Next: freedmen's land and labour | resolved 1850 |
 | The Resident and Madras (Cullen) | 1840 | Treaty line kept by Swathi Thirunal (1842); Uthram Thirunal took Cullen's man Krishna Rao as Dewan (1847). Next: Cullen's influence under a weaker king | open |
@@ -52,7 +52,7 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Kerala business groups (user direction 2) | 1888 | 469 groups in 1947; top five (Kandathil, Meenachil, Thrissur, Vanchinad, Venad) 12% of modern capital; bank failures 1921, 1927, 1933. Next: their relations with the Congress state | open |
 | Kerala State Congress | 1910 | Founded after the Swadeshabhimani trial (1910); largest party 1920, majorities 1923–41; 140 of 160 in 1946; Pattom A. Thanu Pillai PM. Next: a dominant-party system | open |
 | Communist Party of Kerala (E19) | 1939 | From the socialist wing (1934); 35 seats in 1941, 13 in 1946 (18% of the vote), the coir belt. Next: opposition, or the coir unions' militancy | open |
-| Monazite and Kerala State Minerals | 1909 | Concession 1910 (30% state); forfeited 1915, 60% state with a British partner. Next: thorium and the atomic powers after 1945 | open |
+| Monazite and Kerala State Minerals | 1909 | Concession 1910 (30% state); forfeited 1915, 60% state with a British partner; **Atomic Minerals Act 1948** (state monopoly, no ore exports); Alwaye plant with a British partner (Oct 1948). Next: the plant's building; the IAEA (1957) | open |
 | Cochin harbour | 1920 | Kerala's share Rs 1.5 crore (1920–39); dredger 1926, first ship 1928 | resolved 1939 |
 | Electricity | 1912 | Survey 1912, town power 1914–20, Pallivasal I 1935 and II 1941–44 (38.5 MW). Next: Sengulam and Panniyar | open |
 | Coir and cashew labour | 1922 | Labour Association 1922, Factories Regulation 1923, strikes 1931, 1936, general strike 1944; no Punnapra–Vayalar (1946). Next: wages under the Coir Export Board | open |
@@ -64,3 +64,4 @@ Threads to pick up later. Add when created, mark resolved with the period it end
 | Reservation and affirmative action (direction 5) | 1950 | India's constitution (Jan 1950) brings reservations next door; Kerala's decision comes in the 1950 proposal | open |
 | Partition and Hindu–Muslim relations (direction 6) | 1947 | Partition violence (Aug–Oct 1947), Gandhi's murder (Jan 1948), the Indian Union Muslim League (Mar 1948), Hyderabad (Sep 1948): grievance events, a communal-incident hazard, the League's line (draw), emigration to Pakistan. Next: elections under joint electorates (1951) | open |
 | A written constitution (direction 7) | 1948 | The call for a Constituent Assembly (1947–48, form and timetable simulated). Next: the body's election or constitution, committees, the Crown's powers, language, minorities, property and land, MMP | open |
+| RSS ban (direction 6) | 1948 | Banned 6 Feb 1948 after Gandhi's murder (draw, approved); review due Feb 1949 | open |

@@ -6,7 +6,6 @@ date: 1947-09-06
 tags: [communal]
 related: [kerala-muslim-league]
 sim_runs: [month-1947-1948-s1948]
-draft: true
 ---
 
 # Kozhikode riot of 1947

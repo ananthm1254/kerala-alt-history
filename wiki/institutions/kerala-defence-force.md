@@ -6,7 +6,6 @@ date: 1948
 tags: [military]
 related: [nair-brigade, treaty-of-friendship-kerala-india]
 sim_runs: [kickoff-1948-preview-s1948, month-1947-1948-s1948]
-draft: true
 ---
 
 # Kerala Defence Force

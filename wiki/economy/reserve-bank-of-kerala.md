@@ -6,7 +6,6 @@ date: 1948-01-01
 tags: [bank]
 related: [kerala-industrial-bank, treaty-of-friendship-kerala-india]
 sim_runs: [month-1947-1948-s1948]
-draft: true
 aliases: [RBK]
 ---
 

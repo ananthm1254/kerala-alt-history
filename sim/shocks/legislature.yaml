@@ -1,0 +1,21 @@
+# Approved legislature shocks (engine: legislature; see sim/kerala_sim/legislature/README.md). The canon legislature
+# state at the end of 1948 is sim/runs/leg-1947-1948-s1948/legislature_state.json.
+- id: leg-ca-call-1948
+  engine: legislature
+  type: constitution
+  decision: call
+  value: {mover: government_resolution, by: Pattom A. Thanu Pillai, session: 1948-winter, adopted: "1948-11-12", vote: "137-11"}
+  years: [1948]
+  kind: alternate
+  approved: true
+  reason: "Direction 7 (user 2026-10-20); the call as simulated in leg-1947-1948-s1948, approved with the batch 2026-10-20"
+- id: leg-ca-form-1949
+  engine: legislature
+  type: constitution
+  decision: form
+  value: assembly_as_ca
+  years: [1949]
+  months: [1]
+  kind: alternate
+  approved: true
+  reason: "The sitting Assembly as the constituent body (79% in the engine's form options); approved 2026-10-20. First sitting February 1949"

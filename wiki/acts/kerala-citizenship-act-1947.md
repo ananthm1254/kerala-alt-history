@@ -6,7 +6,6 @@ date: 1947-09-02
 tags: [citizenship]
 related: [c-kesavan, kerala-independence-act]
 sim_runs: [leg-1947-1948-s1948]
-draft: true
 ---
 
 # Kerala Citizenship Act 1947

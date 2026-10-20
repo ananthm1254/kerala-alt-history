@@ -97,12 +97,12 @@ NARR = {
         "storylines": ["sl-memberships", "sl-peg", "sl-communal"],
     },
     "1948-02": {
-        "summary": "The Tenancy, Defence Force and Atomic Minerals Bills pass; the treaty terms approved; Kerala bans the RSS (pending approval); Nirmala.",
+        "summary": "The Tenancy, Defence Force and Atomic Minerals Bills pass; the treaty terms approved; Kerala bans the RSS; Nirmala.",
         "headlines": ["**The Assembly passes the Malabar and Canara Tenancy Bill** (19 February, 137–8) under the guillotine, with the Defence Force and Atomic Minerals Bills.",
                       "**Kerala bans the RSS** after Gandhi's murder, following India (a K7 draw, 21%; *pending approval*).",
                       "Ceylon becomes independent; the film *Nirmala* is released."],
         "society": [f"- (◆ direction 6; *pending approval*) 6 February: Home Minister C. Kesavan **bans the Rashtriya Swayamsevak Sangh** "
-                    "in Kerala, citing Gandhi's murder and the Kozhikode riot; about forty organisers are detained under the public-safety rules. The "
+                    "in Kerala, citing Gandhi's murder and the Kozhikode riot; about forty organisers are detained under the public-safety rules. The order is to be reviewed after a year (February 1949). The "
                     "Communist Party and the League support the ban; the community lists and the Loyalists call it an overreach."],
         "culture": ["- (◇ transplant) 25 February: ***[[Nirmala (1948 film)|Nirmala]]***, P. J. Cherian's Kerala Talkies production, is released: the first "
                     "Malayalam film with playback songs (a K3 founding draw, 0.8; real)."],
@@ -196,7 +196,7 @@ NARR = {
         "storylines": ["sl-monazite", "sl-mahe"],
     },
     "1948-11": {
-        "summary": "Kerala joins the United Nations; the Assembly resolves to call a Constituent Assembly (pending approval); birthday honours; the Ceylon Act in force.",
+        "summary": "Kerala joins the United Nations; the Assembly resolves to call a Constituent Assembly; birthday honours; the Ceylon Act in force.",
         "headlines": ["**Kerala is admitted to the United Nations** on 22 November.",
                       "**The Assembly resolves to call a Constituent Assembly** (12 November, 137–11): a government resolution moved by Pattom (*pending approval*).",
                       "Malayalis from Ceylon begin to come home under the new citizenship law."],

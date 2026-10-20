@@ -6,7 +6,6 @@ date: 1948-03-05
 tags: [minerals]
 related: [kerala-state-minerals, panampilly-govinda-menon]
 sim_runs: [leg-1947-1948-s1948, month-1947-1948-s1948]
-draft: true
 ---
 
 # Atomic Minerals Act 1948

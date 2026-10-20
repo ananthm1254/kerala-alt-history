@@ -6,7 +6,6 @@ date: 1946
 tags: [ministry]
 related: [pattom-thanu-pillai, kerala-state-congress, 1946-kerala-general-election]
 sim_runs: [month-1947-1948-s1948]
-draft: true
 ---
 
 # First Pattom ministry
@@ -44,7 +43,7 @@ The **first Pattom ministry** was the government of the Kingdom of Kerala formed
 The ministry kept rationing and state procurement when India lifted its controls in late 1947. It met the Communist Party's mass-agitation campaigns of 1948 with police restraint, no ban, the Tenancy Act and minimum wages.[^run] In September 1948 Panampilly Govinda Menon resigned after armed police were sent into the Alappuzha coir yards during a strike. This echoed his resignation from the Cochin ministry in October 1947 in our history.[^sep] In November 1948 a government resolution in the Assembly opened the question of a written constitution.[^nov]
 
 ## Notes
-The ministry's composition is canon detail approved by the user on 2026-10-20 (D10). Panampilly's resignation is a draw that awaits the user's batch approval. The real Pattom was Prime Minister of Travancore from March to October 1948.
+The ministry's composition is canon detail approved by the user on 2026-10-20 (D10). Panampilly's resignation is a draw approved by the user on 2026-10-20. The real Pattom was Prime Minister of Travancore from March to October 1948.
 
 ## References
 {{references}}

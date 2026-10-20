@@ -6,7 +6,6 @@ date: 1948-08-14
 tags: [labour]
 related: [panampilly-govinda-menon, coir-industry-in-kerala]
 sim_runs: [leg-1947-1948-s1948, month-1947-1948-s1948]
-draft: true
 ---
 
 # Minimum Wages Act 1948

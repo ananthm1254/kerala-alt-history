@@ -6,7 +6,6 @@ date: 1948-11-22
 tags: [foreign-relations]
 related: [treaty-of-friendship-kerala-india, pattom-thanu-pillai]
 sim_runs: [kickoff-1948-preview-s1948, month-1947-1948-s1948]
-draft: true
 ---
 
 # Kerala and the United Nations
