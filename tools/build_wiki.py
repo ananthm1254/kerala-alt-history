@@ -199,15 +199,21 @@ def relpath(frm: str, to: str) -> str:
     return "/".join([".."] * (len(a) - i) + b[i:])
 
 
+_PATS: dict = {}
+
+
 def autolink_line(line: str, titles: list[str], self_title: str) -> str:
     """Link the first occurrence of each known title in a line (skip existing links/headers)."""
     if line.lstrip().startswith("#") or "[[" in line:
         return line
     used = set()
     for t in titles:
-        if t == self_title or t in used or len(t) < 4:
+        if t == self_title or t in used or len(t) < 4 or t not in line:   # cheap test first (2026-10-20: speed)
             continue
-        m = re.search(r"(?<![\w\[])" + re.escape(t) + r"(?![\w\]])", line)
+        pat = _PATS.get(t)
+        if pat is None:      # compiled once per title: re's own cache (512) thrashed with 500+ titles
+            pat = _PATS[t] = re.compile(r"(?<![\w\[])" + re.escape(t) + r"(?![\w\]])")
+        m = pat.search(line)
         if m and not _inside_link(line, m.start()):
             line = line[:m.start()] + f"[[{t}]]" + line[m.end():]
             used.add(t)

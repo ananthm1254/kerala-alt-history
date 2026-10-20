@@ -189,7 +189,7 @@ def write_month(y, m, M, K7, F, B, L, NARR):
     # ---------------------------------------------------------------- assemble
     nb_prev = f"[[{MN[m - 1]} {y}]]" if m > 1 else ("[[December 1947]]" if y == 1948 else "[[1947]] (to 14 August)")
     nb_next = f"[[{MN[m + 1]} {y}]]" if m < 12 else ("[[January 1948]]" if y == 1947 else "[[January 1949]]")
-    fm = ["---", f"period: {key}", f"status: {STATUS}", f"summary: \"{n.get('summary', '')}\"",
+    fm = ["---", f"title: {MN[m]} {y}", f"period: {key}", f"status: {STATUS}", f"summary: \"{n.get('summary', '')}\"",
           f"sim_runs: [{RID}, kickoff-1948-preview-s1948" + (f", {LEG}" if L.get(key) else "") + "]",
           f"real_sources: [research/real/{y}.md]", "decisions: [" + ", ".join(json.dumps("approved 2026-10-20: " + d, ensure_ascii=False) for d in n.get("decisions", [])) + "]",
           f"storylines: [{', '.join(n.get('storylines', []))}]", 'approved: "2026-10-20 (user: go ahead as recommended)"' , "---", ""]
