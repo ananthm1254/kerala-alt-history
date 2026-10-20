@@ -1,0 +1,754 @@
+{{short description|Constituencies of the Kerala Legislative Assembly}}
+{{Featured list}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox legislature
+| name               = Kerala Legislative Assembly
+| native_name        = ''Kerala Niyamasabha''
+| native_name_lang   = ml
+| legislature        = [[15th Kerala Assembly]]
+| house_type         = Unicameral
+| term_limits        = 5 years
+| seats              = 140
+| voting_system1     = [[First-past-the-post voting|First past the post]]
+| last_election1     = [[2026 Kerala Legislative Assembly election|2026]]
+| session_room       = Inside View of Kerala Legislative Assembly.jpg
+| session_alt        = Interior of a large room with seats arranged in a horseshoe pattern
+| meeting_place      = [[Niyamasabha Mandiram]] in [[Thiruvananthapuram]]
+| website            = {{URL|http://www.niyamasabha.org/}}
+| footnotes          = 
+}}
+[[File:IN-KL.svg|thumb|Location of Kerala (highlighted in red) within India|alt=Kerala is located on the west coast of India's southern tip]]
+
+The [[Kerala Legislative Assembly]] is the [[unicameral]] legislature of the state of [[Kerala]] in [[South India]]. Its seat is at [[Thiruvananthapuram]],<ref name="cpa-kl">{{cite web | title=Parliament-Kerala Legislative Assembly | publisher=[[Commonwealth Parliamentary Association]] | url=https://www.cpahq.org/directory/kerala/ | access-date=29 December 2025| archive-url=https://web.archive.org/web/20260126092310/https://www.cpahq.org/directory/kerala/ | archive-date=26 January 2026 | url-status=live}}</ref> the capital of the state,<ref name="l556">{{cite web | title=District Thiruvananthapuram: History | publisher=Government of Kerala | date=20 February 2023 | url=https://trivandrum.nic.in/en/history/ | access-date=29 December 2025 | quote=Thiruvananthapuram city is the district headquarters as well as the State capital of Kerala | archive-date=18 October 2025 | archive-url=https://web.archive.org/web/20251018195326/https://trivandrum.nic.in/en/history/ | url-status=live }}</ref> and the assembly sits for a term of five years unless dissolved early.{{efn|A Legislative Assembly can be dissolved early, under Article 174 of the Indian Constitution, in a few situations including a [[Hung Assembly]] and the inability of any alliance to form a [[Majority#Majority vote|majority]].<ref name="u856">{{cite journal| title=Power of Governor to dissolve State Assembly under Article 174 of the Indian constitution |author=Yashvardhan Tailor |journal=Indian Journal of Integrated Research in Law |volume=5 |issue=3 |issn=2583-0538 |url=https://ijirl.com/wp-content/uploads/2025/05/POWER-OF-GOVERNOR-TO-DISSOLVE-STATE-ASSEMBLY-UNDER-ARTICLE-174-OF-THE-INDIAN-CONSTITUTION.pdf |access-date=26 January 2026 |pp=2 |archive-url=https://web.archive.org/web/20260126093208/https://ijirl.com/wp-content/uploads/2025/05/POWER-OF-GOVERNOR-TO-DISSOLVE-STATE-ASSEMBLY-UNDER-ARTICLE-174-OF-THE-INDIAN-CONSTITUTION.pdf | archive-date=26 January 2026 | url-status=live}}</ref>}}<ref name=constitution>{{Cite web|url=https://legislative.gov.in/sites/default/files/COI_1.pdf|title=The Constitution of India [As on 9th December, 2020]|website=[[Ministry of Law and Justice (India)#Legislative Department|Legislative Department]]|access-date=30 December 2023 |archive-date=26 November 2021|archive-url=https://web.archive.org/web/20211126153125/https://legislative.gov.in/sites/default/files/COI_1.pdf|url-status=dead}}</ref>{{Rp|page=72}} Kerala is India's [[list of states and union territories of India by population|thirteenth largest state by population]]<ref>{{cite web |title=Population and decadal change by residence : 2011 (Persons) |url=http://www.censusindia.gov.in/2011census/PCA/PCA_Highlights/pca_highlights_file/India/Chapter-1.pdf |publisher=Office of the Registrar General & Census Commissioner, India |access-date=2019-01-15 |archive-date=2016-06-24 |archive-url=https://web.archive.org/web/20160624015117/http://www.censusindia.gov.in/2011census/PCA/PCA_Highlights/pca_highlights_file/India/Chapter-1.pdf |url-status=dead }}</ref>{{rp|p=2}} and the [[List of states and union territories of India by area|eighth smallest by area]].<ref name="g484">{{cite web | title=Table 2.1 - Area and population by States (Census-2011) | publisher=[[Ministry of Statistics and Programme Implementation]] | url=http://mospi.nic.in/mospi_new/upload/SYB2013/CH-2POPULATION/Table%202.1.xls | archive-url=https://web.archive.org/web/20131116020015/http://mospi.nic.in/mospi_new/upload/SYB2013/CH-2-POPULATION/Table%202.1.xls | archive-date=16 November 2013 | url-status=dead | access-date=29 December 2025}}</ref> The governance of the state over the last few decades has alternated between the [[Communist Party of India (Marxist)|communist]]-led [[Left Democratic Front]] and the [[Indian National Congress|Congress]]-led [[United Democratic Front (Kerala)|United Democratic Front]].<ref name="etvBharat">{{cite web |title=A look back at Kerala assembly elections | website=ETV Bharat News | date=17 February 2021 | url=https://www.etvbharat.com/english/state/kerala/a-look-back-on-kerala-assembly-elections/na20210217152430343 | access-date=28 January 2026 |quote=However, since 1982, the United Democratic Front (UDF) led by the Congress and the Left Democratic Front (LDF) led by the Communist Party Marxist (CPM) have been governing Kerala one after the other in an alternating pattern for full terms.| archive-url=https://web.archive.org/web/20260128061737/https://www.etvbharat.com/english/state/kerala/a-look-back-on-kerala-assembly-elections/na20210217152430343 | archive-date=28 January 2026 | url-status=live}}</ref>
+
+Constituency boundaries are periodically redrawn by the [[Delimitation Commission of India|delimitation commission]] which tries to keep them as geographically compact areas, and with due consideration to existing boundaries of administrative units. The latest census is used to draw the boundaries and every assembly constituency has to be completely within a [[List of constituencies of the Lok Sabha|parliamentary constituency]].<ref name="delimitationAct">{{cite web | title=The Delimitation Act, 2002 | url=https://www.indiacode.nic.in/bitstream/123456789/2004/1/A2002-33.pdf | access-date=26 January 2026 |website=www.indiacode.nic.in |archive-url=https://web.archive.org/web/20260126093211/https://www.indiacode.nic.in/bitstream/123456789/2004/1/A2002-33.pdf | archive-date=26 January 2026 | url-status=live}}</ref>{{rp|at=Sect. 8–9|p=4}} Since the [[1977 Kerala Legislative Assembly election|1977 election]], Kerala has had 140 [[Single-member district|single-seat]] constituencies,<ref name="cpa-kl"/> each of which [[Direct election|directly elects]] a representative<ref name=constitution/>{{rp|at=Ch. III, Art. 170, Sect. 1|p=71}} based on a [[First-past-the-post voting|first past the post]] election.<ref name="fpp">{{cite web | last=Khaitan | first=Tarunabh | title=Ranked-choice voting system could deepen democracy, prevent polarisation | newspaper=[[The Indian Express]] | date=8 May 2019 | url=https://indianexpress.com/article/opinion/columns/general-elections-lok-sabha-polls-first-past-the-post-fpp-system-bjp-5715812/ | access-date=24 August 2025 |quote=Elections to the Lok Sabha and Vidhan Sabhas take place under the first-past-the-post (FPP) system. |url-status=live |archive-url=https://web.archive.org/web/20221129155431/https://indianexpress.com/article/opinion/columns/general-elections-lok-sabha-polls-first-past-the-post-fpp-system-bjp-5715812/ |archive-date=29 November 2022 |url-access=limited}}</ref>
+
+Since the [[Indian independence movement|independence of India]] from the United Kingdom in 1947, the [[Scheduled Castes and Scheduled Tribes|Scheduled Castes (SC) and Scheduled Tribes (ST)]] have been given [[reservation in India|reservation status]], guaranteeing political representation, and the Constitution lays down the general principles of [[positive discrimination]] for SCs and STs.<ref>{{Cite web|url=https://www.newindianexpress.com/states/karnataka/2020/feb/17/reserved-uncertainty-or-deserved-certainty-reservation-debate-back-in-mysuru-2104413.html|title=Reserved uncertainty or deserved certainty? Reservation debate back in Mysuru |publisher=[[The New Indian Express]] |date=17 February 2020|first=K Shiva|last=Kumar|access-date=29 November 2021|archive-date=21 November 2021|archive-url=https://web.archive.org/web/20211121184123/https://www.newindianexpress.com/states/karnataka/2020/feb/17/reserved-uncertainty-or-deserved-certainty-reservation-debate-back-in-mysuru-2104413.html|url-status=live}}</ref><ref name=constitution/>{{Rp|page=137}} According to the [[2011 census of India]], the Scheduled Castes constitute 9.1%, while the Scheduled Tribes constitute 1.5% of the population of the state.<ref>{{cite web |url=https://uatdco.census.gov.in/kerala/Images/PCA_2011.jpg |title=Census of India 2011 - Primary Census Abstract - Figures at a Glance - Kerala |publisher = [[Registrar General and Census Commissioner of India]] |access-date=3 November 2025}}</ref><ref>{{cite web |url=http://www.censusindia.gov.in/2011census/hlo/pca/pca_pdf/PCA-CRC-0000.pdf |title=2011 Census Primary Census Abstract |publisher=[[Registrar General and Census Commissioner of India]] |access-date=1 October 2017 |archive-date=5 August 2020 |archive-url=https://web.archive.org/web/20200805215732/https://www.censusindia.gov.in/2011census/hlo/pca/pca_pdf/PCA-CRC-0000.pdf |url-status=dead}}</ref>{{rp|p=6}} The Scheduled Castes have been granted a reservation of 14 seats in the assembly, while 2 constituencies are reserved for candidates of the Scheduled Tribes.<ref name=delimitation2008>{{cite web |url=https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_20_00030_200233_1517807324510&type=order&filename=Delimitation%20Order,2008.pdf |title=Delimitation of Parliamentary and Assembly Constituencies Order, 2008 |date=26 November 2008 |publisher=[[Election Commission of India]] |access-date= 24 June 2021 |archive-url=https://web.archive.org/web/20230718103411/https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_20_00030_200233_1517807324510&type=order&filename=Delimitation%20Order,2008.pdf |archive-date=18 July 2023 |url-status=live}}</ref>{{rp|p=6}}
+
+==History==
+{| class="wikitable sortable"
+|+Changes in the constituencies of the Kerala Legislative Assembly
+! rowspan=2 scope="col" | Year
+! rowspan=2 scope="col" | Act/Order
+! rowspan=2 scope="col" class="unsortable" |Explanation
+! rowspan=2 scope="col" | Total<br/>seats
+! scope=colgroup colspan=2 | Reserved seats
+! rowspan=2 scope="col" | Elections
+|-
+! scope="col" | [[Scheduled Castes|SC]]
+! scope="col" | [[Scheduled Tribes|ST]]
+|-
+| 1956
+! scope="row" style="text-align:left" | [[States Reorganisation Act, 1956]]<ref name=sra1956>{{cite web |url=http://www.liiofindia.org/in/legis/cen/num_act/sra1956250/ |title=States Reorganisation Act, 1956 |date=31 August 1956 |publisher=Legal Information Institute of India |access-date=1 July 2024 |archive-date=17 November 2022 |archive-url=https://web.archive.org/web/20221117030500/http://www.liiofindia.org/in/legis/cen/num_act/sra1956250/ |url-status=live }}</ref>
+| The new state of Kerala was formed by the merger of [[Travancore-Cochin]] with a few regions of [[Madras Presidency]]. The southern part of [[Travancore-Cochin]] ([[Kanyakumari district]], along with [[Sengottai]] taluk) was transferred to [[Madras State]].
+| align=right | 114
+| align=right | 12
+| align=right | 0
+| [[1957 Kerala Legislative Assembly election|1957]],<ref name=election1957>{{cite web |url=https://old.eci.gov.in/files/file/3746-kerala-1957/ |title= State Election, 1957 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref><br/>[[1960 Kerala Legislative Assembly election|1960]]<ref name=election1960>{{cite web |url=https://old.eci.gov.in/files/file/3748-kerala-1960/ |title=Statistical Report on General Election, 1960 to the Legislative Assembly of Kerala |publisher=[[Election Commission of India]] |accessdate=7 September 2021 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317214529/https://old.eci.gov.in/files/file/3748-kerala-1960/ |url-status=live }}</ref>
+|-
+| 1961
+! scope="row" style="text-align:left" | Delimitation of Parliamentary and Assembly Constituencies Order, 1961<ref name=delimitation1961>{{cite web |url=https://archive.org/details/dpaco-1961 |title=The Delimitation of Parliamentary and Assembly Constituencies Order, 1961 |publisher=[[Election Commission of India]] |date=7 December 1961 |access-date=10 February 2025}}</ref>
+|There were changes in the number and reservation status of constituencies. [[Electoral district#District magnitude|Two-member constituencies]] were abolished.
+| align=right | 133
+| align=right | 11
+| align=right | 2
+|[[1965 Kerala Legislative Assembly election|1965]],<ref name=election1965>{{cite web |url=https://old.eci.gov.in/files/file/3749-kerala-1965/ |title=State Election, 1965 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317175651/https://old.eci.gov.in/files/file/3749-kerala-1965/ |url-status=live }}</ref><br/>[[1967 Kerala Legislative Assembly election|1967]],<ref name=election1967>{{cite web |url=https://old.eci.gov.in/files/file/3751-kerala-1967/ |title=Statistical Report on General Election, 1967 to the Legislative Assembly of Kerala |publisher=[[Election Commission of India]] |accessdate=16 June 2022 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317191105/https://old.eci.gov.in/files/file/3751-kerala-1967/ |url-status=live }}</ref><br/>[[1970 Kerala Legislative Assembly election|1970]]<ref name=election1970>{{cite web |url=https://old.eci.gov.in/files/file/3752-kerala-1970/ |title= State Election, 1970 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref>
+|-
+| 1976
+! scope="row" style="text-align:left" | Delimitation of Parliamentary and Assembly Constituencies Order, 1976<ref name=delimitation1976>{{cite web |url=https://archive.org/details/1976-dpaco/mode/2up |title=The Delimitation of Parliamentary and Assembly Constituencies Order, 1976 |publisher=[[Election Commission of India]] |date=1 December 1976 |access-date=10 February 2025}}</ref>
+|There were changes in the number and reservation status of constituencies.
+| align=right | 140
+| align=right | 13
+| align=right | 1
+|[[1977 Kerala Legislative Assembly election|1977]],<ref name=election1977>{{cite web |url=https://old.eci.gov.in/files/file/3753-kerala-1977/ |title=State Election, 1977 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317191051/https://old.eci.gov.in/files/file/3753-kerala-1977/ |url-status=live }}</ref><br/>[[1980 Kerala Legislative Assembly election|1980]],<ref name=election1980>{{cite web |url=https://old.eci.gov.in/files/file/3754-kerala-1980/ |title=State Election, 1980 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317132351/https://old.eci.gov.in/files/file/3754-kerala-1980/ |url-status=live }}</ref><br/>[[1982 Kerala Legislative Assembly election|1982]],<ref name=election1982>{{cite web |url=https://old.eci.gov.in/files/file/3755-kerala-1982/ |title= State Election, 1982 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref><br/>[[1987 Kerala Legislative Assembly election|1987]],<ref name=election1987>{{cite web |url=https://old.eci.gov.in/files/file/3756-kerala-1987/ |title= State Election, 1987 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref><br/>[[1991 Kerala Legislative Assembly election|1991]],<ref name=election1991>{{cite web |url=https://old.eci.gov.in/files/file/3758-kerala-1991/ |title=State Election, 1991 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317180528/https://old.eci.gov.in/files/file/3758-kerala-1991/ |url-status=live }}</ref><br/>[[1996 Kerala Legislative Assembly election|1996]],<ref name=election1996>{{cite web |url=https://old.eci.gov.in/files/file/3759-kerala-1996/ |title=State Election, 1996 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=17 March 2024 |archive-url=https://web.archive.org/web/20240317175335/https://old.eci.gov.in/files/file/3759-kerala-1996/ |url-status=live }}</ref><br/>[[2001 Kerala Legislative Assembly election|2001]],<ref name=election2001>{{cite web |url=https://old.eci.gov.in/files/file/3760-kerala-2001/ |title= State Election, 2001 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref><br/>[[2006 Kerala Legislative Assembly election|2006]]<ref name=election2006>{{cite web |url=https://old.eci.gov.in/files/file/3762-kerala-2006/ |title= State Election, 2006 to the legislative assembly of Kerala |publisher=[[Election Commission of India]]  |access-date=2 November 2025}}</ref>
+|-
+| 2007
+! scope="row" style="text-align:left" | Delimitation Commission Order, 2007<ref name=delimitation2008/>
+| There were changes in the reservation status and area covered by constituencies.
+| align=right | 140
+| align=right | 14
+| align=right | 2
+|[[2011 Kerala Legislative Assembly election|2011]],<ref name=election2011>{{cite web |url=https://old.eci.gov.in/files/file/3763-kerala-2011/ |title= State Election, 2011 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025}}</ref><br/>[[2016 Kerala Legislative Assembly election|2016]],<ref name=election2016>{{cite web |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016/ |title=State Election, 2016 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=6 May 2021 |archive-url=https://web.archive.org/web/20210506000521/https://eci.gov.in/files/file/3767-kerala-general-legislative-election-2016/ |url-status=live }}</ref><br/>[[2021 Kerala Legislative Assembly election|2021]],<ref name=election2021/><br/>[[2026 Kerala Legislative Assembly election|2026]]<ref name="t158">{{cite web | title=Elections 2026: Which State, Local Bodies Will Go To Polls | publisher=[[NDTV]] | date=17 November 2025 | url=https://www.ndtv.com/india-news/elections-2026-which-state-local-bodies-will-go-to-polls-9649011 | access-date=20 December 2025 | archive-date=9 December 2025 | archive-url=https://web.archive.org/web/20251209135849/https://www.ndtv.com/india-news/elections-2026-which-state-local-bodies-will-go-to-polls-9649011 | url-status=live }}</ref>
+|}
+
+== Constituencies ==
+[[File:Wahlkreise zur Vidhan Sabha von Kerala.svg|thumb|left|The constituencies of Kerala with their reservation status indicated by colour|alt=The SC-reserved constituencies are scattered in the central and southern parts of the state, while the 2 ST-reserved constituencies are adjacent to each other in the northern part.]]
+{{clear}}
+{{legend table|width=auto|title=Reservation
+|#fef06d|[[Scheduled Castes and Scheduled Tribes#SC definition|Scheduled Castes]] (SC)
+|#fdcdb0|[[Scheduled Castes and Scheduled Tribes#ST definition|Scheduled Tribes]] (ST)
+}}
+
+{{table alignment}}
+{|class="wikitable sortable col-1right" style=text-align:center;
+|+Constituencies of the Kerala Legislative Assembly<ref name=delimitation>{{cite web |title=Kerala – District – LACs (Legislative Assembly Constituencies) |url=http://ceo.kerala.gov.in/pdf/03-DELIMITATION/03-DELIMITED-LAC.pdf |url-status=live |archive-url=https://web.archive.org/web/20191222040423/http://ceo.kerala.gov.in/pdf/03-DELIMITATION/03-DELIMITED-LAC.pdf |archive-date=22 December 2019 |access-date=8 March 2021 |publisher=Chief Electoral Officer, Kerala}}</ref><ref name=delimitation2008/>{{Rp|209–225}}
+! scope="col" | {{Abbr|No.|Constituency Number}}
+! scope="col" | Name
+! scope="col" | Reservation
+! scope="col" | [[List of districts of Kerala|District]]
+! scope="col" | [[Lok Sabha]]<br/>constituency
+! scope="col" | Electorate<br/>([[2021 Kerala Legislative Assembly election|2021]])<ref name=election2021>{{cite web |url=https://old.eci.gov.in/files/file/13827-kerala-general-legislative-election-2021/ |title=State Election, 2021 to the legislative assembly of Kerala |publisher=[[Election Commission of India]] |access-date=2 November 2025 |archive-date=8 March 2023 |archive-url=https://web.archive.org/web/20230308162216/https://eci.gov.in/files/file/13827-kerala-general-legislative-election-2021/ |url-status=live }}</ref>
+|-
+| 1
+! scope=row | [[Manjeshwar Assembly constituency|Manjeshwaram]]
+| rowspan=16 | None
+| rowspan=5 | [[Kasaragod district|Kasargod]]
+| rowspan=7 | [[Kasaragod Lok Sabha constituency|Kasaragod]]
+| {{formatnum:221711}}
+|-
+| 2
+! scope=row | [[Kasaragod Assembly constituency|Kasaragod]]
+| {{formatnum:201863}}
+|-
+| 3
+! scope=row | [[Udma Assembly constituency|Udma]]
+| {{formatnum:214368}}
+|-
+| 4
+! scope=row | [[Kanhangad Assembly constituency|Kanhangad]]
+| {{formatnum:218836}}
+|-
+| 5
+! scope=row | [[Thrikaripur Assembly constituency|Thrikaripur]]
+| {{formatnum:203189}}
+|-
+| 6
+! scope=row | [[Payyanur Assembly constituency|Payyanur]]
+| rowspan=11 | [[Kannur district|Kannur]]
+| {{formatnum:184264}}
+|-
+| 7
+! scope=row | [[Kalliasseri Assembly constituency|Kalliasseri]]
+| {{formatnum:185592}}
+|-
+| 8
+! scope=row | [[Taliparamba Assembly constituency|Taliparamba]]
+| rowspan=5 | [[Kannur Lok Sabha constituency|Kannur]]
+| {{formatnum:214068}}
+|-
+| 9
+! scope=row | [[Irikkur Assembly constituency|Irikkur]]
+| {{formatnum:195695}}
+|-
+| 10
+! scope=row | [[Azhikode Assembly constituency|Azhikode]]
+| {{formatnum:181838}}
+|-
+| 11
+! scope=row | [[Kannur Assembly constituency|Kannur]]
+| {{formatnum:174370}}
+|-
+| 12
+! scope=row | [[Dharmadam Assembly constituency|Dharmadom]]
+| {{formatnum:193486}}
+|-
+| 13
+! scope=row | [[Thalassery Assembly constituency|Thalassery]]
+| rowspan=2 | [[Vatakara Lok Sabha constituency|Vadakara]]
+| {{formatnum:175439}}
+|-
+| 14
+! scope=row | [[Kuthuparamba Assembly constituency|Kuthuparamba]]
+| {{formatnum:194344}}
+|-
+| 15
+! scope=row | [[Mattanur Assembly constituency|Mattanur]]
+| rowspan=2 | [[Kannur Lok Sabha constituency|Kannur]]
+| {{formatnum:190139}}
+|-
+| 16
+! scope=row | [[Peravoor Assembly constituency|Peravoor]]
+| {{formatnum:178302}}
+|-
+| 17
+! scope=row | [[Mananthavady Assembly constituency|Mananthavady]]
+| style="background:#fdcdb0;" rowspan=2 |ST
+| rowspan=3 | [[Wayanad district|Wayanad]]
+| rowspan=3 | [[Wayanad Lok Sabha constituency|Wayanad]]
+| {{formatnum:195326}}
+|-
+| 18
+! scope=row | [[Sulthan Bathery Assembly constituency|Sulthan Bathery]]
+| {{formatnum:220642}}
+|-
+| 19
+! scope=row | [[Kalpetta Assembly constituency|Kalpetta]]
+| rowspan=6 | None
+| {{formatnum:201192}}
+|-
+| 20
+! scope=row | [[Vadakara Assembly constituency|Vatakara]]
+| rowspan=13 | [[Kozhikode district|Kozhikode]]
+| rowspan=5 | [[Vatakara Lok Sabha constituency|Vadakara]]
+| {{formatnum:167694}}
+|-
+| 21
+! scope=row | [[Kuttiady Assembly constituency|Kuttiady]]
+| {{formatnum:202518}}
+|-
+| 22
+! scope=row | [[Nadapuram Assembly constituency|Nadapuram]]
+| {{formatnum:216491}}
+|-
+| 23
+! scope=row | [[Quilandy Assembly constituency|Koyilandy]]
+| {{formatnum:206652}}
+|-
+| 24
+! scope=row | [[Perambra Assembly constituency|Perambra]]
+| {{formatnum:198218}}
+|-
+| 25
+! scope=row | [[Balussery Assembly constituency|Balussery]]
+| style="background:#fef06d;" | SC
+| rowspan=7 | [[Kozhikode Lok Sabha constituency|Kozhikode]]
+| {{formatnum:225249}}
+|-
+| 26
+! scope=row | [[Elathur Assembly constituency|Elathur]]
+| rowspan=10 | None
+| {{formatnum:204036}}
+|-
+| 27
+! scope=row | [[Kozhikode North Assembly constituency|Kozhikode North]]
+| {{formatnum:181191}}
+|-
+| 28
+! scope=row | [[Kozhikode South Assembly constituency|Kozhikode South]]
+| {{formatnum:157765}}
+|-
+| 29
+! scope=row | [[Beypore Assembly constituency|Beypore]]
+| {{formatnum:208219}}
+|-
+| 30
+! scope=row | [[Kunnamangalam Assembly constituency|Kunnamangalam]]
+| {{formatnum:232409}}
+|-
+| 31
+! scope=row | [[Koduvally Assembly constituency|Koduvally]]
+| {{formatnum:183551}}
+|-
+| 32
+! scope=row | [[Thiruvambady Assembly constituency|Thiruvambady]]
+| [[Wayanad Lok Sabha constituency|Wayanad]]
+| {{formatnum:180570}}
+|-
+| 33
+! scope=row | [[Kondotty Assembly constituency|Kondotty]]
+| rowspan=16 | [[Malappuram district|Malappuram]]
+| [[Malappuram Lok Sabha constituency|Malappuram]]
+| {{formatnum:205411}}
+|-
+| 34
+! scope=row | [[Eranad Assembly constituency|Eranad]]
+| rowspan=3 | [[Wayanad Lok Sabha constituency|Wayanad]]
+| {{formatnum:179951}}
+|-
+| 35
+! scope=row | [[Nilambur Assembly constituency|Nilambur]]
+| {{formatnum:226115}}
+|-
+| 36
+! scope=row | [[Wandoor Assembly constituency|Wandoor]]
+| style="background:#fef06d;" | SC
+| {{formatnum:226658}}
+|-
+| 37
+! scope=row | [[Manjeri Assembly constituency|Manjeri]]
+| rowspan=16 | None
+| rowspan=6 | [[Malappuram Lok Sabha constituency|Malappuram]]
+| {{formatnum:207051}}
+|-
+| 38
+! scope=row | [[Perinthalmanna Assembly constituency|Perinthalmanna]]
+| {{formatnum:218090}}
+|-
+| 39
+! scope=row | [[Mankada Assembly constituency|Mankada]]
+| {{formatnum:217930}}
+|-
+| 40
+! scope=row | [[Malappuram Assembly constituency|Malappuram]]
+| {{formatnum:212076}}
+|-
+| 41
+! scope=row | [[Vengara Assembly constituency|Vengara]]
+| {{formatnum:185377}}
+|-
+| 42
+! scope=row | [[Vallikunnu Assembly constituency|Vallikkunnu]]
+| {{formatnum:198962}}
+|-
+| 43
+! scope=row | [[Tirurangadi Assembly constituency|Tirurangadi]]
+| rowspan=7 | [[Ponnani Lok Sabha constituency|Ponnani]]
+| {{formatnum:197158}}
+|-
+| 44
+! scope=row | [[Tanur Assembly constituency|Tanur]]
+| {{formatnum:196123}}
+|-
+| 45
+! scope=row | [[Tirur Assembly constituency|Tirur]]
+| {{formatnum:229493}}
+|-
+| 46
+! scope=row | [[Kottakkal Assembly constituency|Kottakkal]]
+| {{formatnum:216518}}
+|-
+| 47
+! scope=row | [[Thavanur Assembly constituency|Thavanur]]
+| {{formatnum:201183}}
+|-
+| 48
+! scope=row | [[Ponnani Assembly constituency|Ponnani]]
+| {{formatnum:205353}}
+|-
+| 49
+! scope=row | [[Thrithala Assembly constituency|Thrithala]]
+| rowspan=12 | [[Palakkad district|Palakkad]]
+| {{formatnum:194236}}
+|-
+| 50
+! scope=row | [[Pattambi Assembly constituency|Pattambi]]
+| rowspan=7 | [[Palakkad Lok Sabha constituency|Palakkad]]
+| {{formatnum:194989}}
+|-
+| 51
+! scope=row | [[Shornur Assembly constituency|Shornur]]
+| {{formatnum:194287}}
+|-
+| 52
+! scope=row | [[Ottapalam Assembly constituency|Ottapalam]]
+| {{formatnum:208304}}
+|-
+| 53
+! scope=row | [[Kongad Assembly constituency|Kongad]]
+| style="background:#fef06d;" | SC
+| {{formatnum:181747}}
+|-
+| 54
+! scope=row | [[Mannarkkad Assembly constituency|Mannarkkad]]
+| rowspan=3 | None
+| {{formatnum:198421}}
+|-
+| 55
+! scope=row | [[Malampuzha Assembly constituency|Malampuzha]]
+| {{formatnum:213746}}
+|-
+| 56
+! scope=row | [[Palakkad Assembly constituency|Palakkad]]
+| {{formatnum:188789}}
+|-
+| 57
+! scope=row | [[Tarur Assembly constituency|Tarur]]
+| style="background:#fef06d;" | SC
+| rowspan=6 | [[Alathur Lok Sabha constituency|Alathur]]
+| {{formatnum:170733}}
+|-
+| 58
+! scope=row | [[Chittur Assembly constituency|Chittur]]
+| rowspan=3 | None
+| {{formatnum:189510}}
+|-
+| 59
+! scope=row | [[Nenmara Assembly constituency|Nenmara]]
+| {{formatnum:193075}}
+|-
+| 60
+! scope=row | [[Alathur Assembly constituency|Alathur]]
+| {{formatnum:171419}}
+|-
+| 61
+! scope=row | [[Chelakkara Assembly constituency|Chelakkara]]
+| style="background:#fef06d;" | SC
+| rowspan=13 | [[Thrissur district|Thrissur]]
+| {{formatnum:198392}}
+|-
+| 62
+! scope=row | [[Kunnamkulam Assembly constituency|Kunnamkulam]]
+| rowspan=6 | None
+| {{formatnum:198378}}
+|-
+| 63
+! scope=row | [[Guruvayur Assembly constituency|Guruvayur]]
+| rowspan=2 | [[Thrissur Lok Sabha constituency|Thrissur]]
+| {{formatnum:211447}}
+|-
+| 64
+! scope=row | [[Manalur Assembly constituency|Manalur]]
+| {{formatnum:222706}}
+|-
+| 65
+! scope=row | [[Wadakkanchery Assembly constituency|Wadakkanchery]]
+| [[Alathur Lok Sabha constituency|Alathur]]
+| {{formatnum:218083}}
+|-
+| 66
+! scope=row | [[Ollur Assembly constituency|Ollur]]
+| rowspan=3 | [[Thrissur Lok Sabha constituency|Thrissur]]
+| {{formatnum:208075}}
+|-
+| 67
+! scope=row | [[Thrissur Assembly constituency|Thrissur]]
+| {{formatnum:182823}}
+|-
+| 68
+! scope=row | [[Nattika Assembly constituency|Nattika]]
+| style="background:#fef06d;" | SC
+| {{formatnum:210708}}
+|-
+| 69
+! scope=row | [[Kaipamangalam Assembly constituency|Kaipamangalam]]
+| rowspan=15 | None
+| [[Chalakudy Lok Sabha constituency|Chalakudy]]
+| {{formatnum:174025}}
+|-
+| 70
+! scope=row | [[Irinjalakuda Assembly constituency|Irinjalakuda]]
+| rowspan=2 | [[Thrissur Lok Sabha constituency|Thrissur]]
+| {{formatnum:201978}}
+|-
+| 71
+! scope=row | [[Puthukkad Assembly constituency|Puthukkad]]
+| {{formatnum:201192}}
+|-
+| 72
+! scope=row | [[Chalakudy Assembly constituency|Chalakudy]]
+| rowspan=5 | [[Chalakudy Lok Sabha constituency|Chalakudy]]
+| {{formatnum:192929}}
+|-
+| 73
+! scope=row | [[Kodungallur Assembly constituency|Kodungallur]]
+| {{formatnum:193042}}
+|-
+| 74
+! scope=row | [[Perumbavoor Assembly constituency|Perumbavoor]]
+| rowspan=14 | [[Ernakulam district|Ernakulam]]
+| {{formatnum:184654}}
+|-
+| 75
+! scope=row | [[Angamaly Assembly constituency|Angamaly]]
+| {{formatnum:178015}}
+|-
+| 76
+! scope=row | [[Aluva Assembly constituency|Aluva]]
+| {{formatnum:196577}}
+|-
+| 77
+! scope=row | [[Kalamassery Assembly constituency|Kalamassery]]
+| rowspan=7 | [[Ernakulam Lok Sabha constituency|Ernakulam]]
+| {{formatnum:201781}}
+|-
+| 78
+! scope=row | [[Paravur Assembly constituency|Paravur]]
+| {{formatnum:201478}}
+|-
+| 79
+! scope=row | [[Vypen Assembly constituency|Vypin]]
+| {{formatnum:172205}}
+|-
+| 80
+! scope=row | [[Kochi Assembly constituency|Kochi]]
+| {{formatnum:181923}}
+|-
+| 81
+! scope=row | [[Thrippunithura Assembly constituency|Thrippunithura]]
+| {{formatnum:211714}}
+|-
+| 82
+! scope=row | [[Ernakulam Assembly constituency|Ernakulam]]
+| {{formatnum:164641}}
+|-
+| 83
+! scope=row | [[Thrikkakara Assembly constituency|Thrikkakara]]
+| {{formatnum:194113}}
+|-
+| 84
+! scope=row | [[Kunnathunad Assembly constituency|Kunnathunad]]
+| style="background:#fef06d;" | SC
+| [[Chalakudy Lok Sabha constituency|Chalakudy]]
+| {{formatnum:187820}}
+|-
+| 85
+! scope=row | [[Piravom Assembly constituency|Piravom]]
+| rowspan=3 | None
+| [[Kottayam Lok Sabha constituency|Kottayam]]
+| {{formatnum:212068}}
+|-
+| 86
+! scope=row | [[Muvattupuzha Assembly constituency|Muvattupuzha]]
+| rowspan=7 | [[Idukki Lok Sabha constituency|Idukki]]
+| {{formatnum:191222}}
+|-
+| 87
+! scope=row | [[Kothamangalam Assembly constituency|Kothamangalam]]
+| {{formatnum:172763}}
+|-
+| 88
+! scope=row | [[Devikulam Assembly constituency|Devikulam]]
+| style="background:#fef06d;" | SC
+| rowspan=5 | [[Idukki district|Idukki]]
+| {{formatnum:169400}}
+|-
+| 89
+! scope=row | [[Udumbanchola Assembly constituency|Udumbanchola]]
+| rowspan=6 | None
+| {{formatnum:167644}}
+|-
+| 90
+! scope=row | [[Thodupuzha Assembly constituency|Thodupuzha]]
+| {{formatnum:191364}}
+|-
+| 91
+! scope=row | [[Idukki Assembly constituency|Idukki]]
+| {{formatnum:186503}}
+|-
+| 92
+! scope=row | [[Peerumade Assembly constituency|Peerumade]]
+| {{formatnum:174514}}
+|-
+| 93
+! scope=row | [[Pala Assembly constituency|Pala]]
+| rowspan=9 | [[Kottayam district|Kottayam]]
+| rowspan=6 | [[Kottayam Lok Sabha constituency|Kottayam]]
+| {{formatnum:185008}}
+|-
+| 94
+! scope=row | [[Kaduthuruthy Assembly constituency|Kaduthuruthy]]
+| {{formatnum:187910}}
+|-
+| 95
+! scope=row | [[Vaikom Assembly constituency|Vaikom]]
+| style="background:#fef06d;" | SC
+| {{formatnum:164791}}
+|-
+| 96
+! scope=row | [[Ettumanoor Assembly constituency|Ettumanoor]]
+| rowspan=13 | None
+| {{formatnum:168266}}
+|-
+| 97
+! scope=row | [[Kottayam Assembly constituency|Kottayam]]
+| {{formatnum:165404}}
+|-
+| 98
+! scope=row | [[Puthuppally Assembly constituency|Puthuppally]]
+| {{formatnum:176103}}
+|-
+| 99
+! scope=row | [[Changanassery Assembly constituency|Changanassery]]
+| [[Mavelikara Lok Sabha constituency|Mavelikkara]]
+| {{formatnum:171743}}
+|-
+| 100
+! scope=row | [[Kanjirappally Assembly constituency|Kanjirappally]]
+| rowspan=2 | [[Pathanamthitta Lok Sabha constituency|Pathanamthitta]]
+| {{formatnum:186904}}
+|-
+| 101
+! scope=row | [[Poonjar Assembly constituency|Poonjar]]
+| {{formatnum:189258}}
+|-
+| 102
+! scope=row | [[Aroor Assembly constituency|Aroor]]
+| rowspan=9 | [[Alappuzha district|Alappuzha]]
+| rowspan=4 | [[Alappuzha Lok Sabha constituency|Alappuzha]]
+| {{formatnum:200211}}
+|-
+| 103
+! scope=row | [[Cherthala Assembly constituency|Cherthala]]
+| {{formatnum:213687}}
+|-
+| 104
+! scope=row | [[Alappuzha Assembly constituency|Alappuzha]]
+| {{formatnum:202381}}
+|-
+| 105
+! scope=row | [[Ambalappuzha Assembly constituency|Ambalappuzha]]
+| {{formatnum:179148}}
+|-
+| 106
+! scope=row | [[Kuttanad Assembly constituency|Kuttanad]]
+| [[Mavelikara Lok Sabha constituency|Mavelikkara]]
+| {{formatnum:168723}}
+|-
+| 107
+! scope=row | [[Haripad Assembly constituency|Haripad]]
+| rowspan=2 | [[Alappuzha Lok Sabha constituency|Alappuzha]]
+| {{formatnum:197598}}
+|-
+| 108
+! scope=row | [[Kayamkulam Assembly constituency|Kayamkulam]]
+| {{formatnum:214839}}
+|-
+| 109
+! scope=row | [[Mavelikara Assembly constituency|Mavelikara]]
+| style="background:#fef06d;" | SC
+| rowspan=2 | [[Mavelikara Lok Sabha constituency|Mavelikkara]]
+| {{formatnum:206012}}
+|-
+| 110
+! scope=row | [[Chengannur Assembly constituency|Chengannur]]
+| rowspan=5 | None
+| {{formatnum:208498}}
+|-
+| 111
+! scope=row | [[Thiruvalla Assembly constituency|Thiruvalla]]
+| rowspan=5 | [[Pathanamthitta district|Pathanamthitta]]
+| rowspan=5 | [[Pathanamthitta Lok Sabha constituency|Pathanamthitta]]
+| {{formatnum:212288}}
+|-
+| 112
+! scope=row | [[Ranni Assembly constituency|Ranni]]
+| {{formatnum:194086}}
+|-
+| 113
+! scope=row | [[Aranmula Assembly constituency|Aranmula]]
+| {{formatnum:238077}}
+|-
+| 114
+! scope=row | [[Konni Assembly constituency|Konni]]
+| {{formatnum:203737}}
+|-
+| 115
+! scope=row | [[Adoor Assembly constituency|Adoor]]
+| style="background:#fef06d;" | SC
+| {{formatnum:209397}}
+|-
+| 116
+! scope=row | [[Karunagappally Assembly constituency|Karunagapally]]
+| rowspan=2 | None
+| rowspan=11 | [[Kollam district|Kollam]]
+| [[Alappuzha Lok Sabha constituency|Alappuzha]]
+| {{formatnum:215293}}
+|-
+| 117
+! scope=row | [[Chavara Assembly constituency|Chavara]]
+| [[Kollam Lok Sabha constituency|Kollam]]
+| {{formatnum:182312}}
+|-
+| 118
+! scope=row | [[Kunnathur, Kerala Assembly constituency|Kunnathur]]
+| style="background:#fef06d;" | SC
+| rowspan=3 | [[Mavelikara Lok Sabha constituency|Mavelikkara]]
+| {{formatnum:207835}}
+|-
+| 119
+! scope=row | [[Kottarakkara Assembly constituency|Kottarakkara]]
+| rowspan=9 | None
+| {{formatnum:201909}}
+|-
+| 120
+! scope=row | [[Pathanapuram Assembly constituency|Pathanapuram]]
+| {{formatnum:185116}}
+|-
+| 121
+! scope=row | [[Punalur Assembly constituency|Punalur]]
+| rowspan=6 | [[Kollam Lok Sabha constituency|Kollam]]
+| {{formatnum:206496}}
+|-
+| 122
+! scope=row | [[Chadayamangalam Assembly constituency|Chadayamangalam]]
+| {{formatnum:201643}}
+|-
+| 123
+! scope=row | [[Kundara Assembly constituency|Kundara]]
+| {{formatnum:206767}}
+|-
+| 124
+! scope=row | [[Kollam Assembly constituency|Kollam]]
+| {{formatnum:176553}}
+|-
+| 125
+! scope=row | [[Eravipuram Assembly constituency|Eravipuram]]
+| {{formatnum:176076}}
+|-
+| 126
+! scope=row | [[Chathannoor Assembly constituency|Chathannoor]]
+| {{formatnum:185271}}
+|-
+| 127
+! scope=row | [[Varkala Assembly constituency|Varkala]]
+| rowspan=14 | [[Thiruvananthapuram district|Thiruvananthapuram]]
+| rowspan=5 | [[Attingal Lok Sabha constituency|Attingal]]
+| {{formatnum:187948 }}
+|-
+| 128
+! scope=row | [[Attingal Assembly constituency|Attingal]]
+| rowspan=2 style="background:#fef06d;" | SC
+| {{formatnum:202550}}
+|-
+| 129
+! scope=row | [[Chirayinkeezhu Assembly constituency|Chirayinkeezhu]]
+| {{formatnum:199492}}
+|-
+| 130
+! scope=row | [[Nedumangad Assembly constituency|Nedumangad]]
+| rowspan=11 | None
+| {{formatnum:208123}}
+|-
+| 131
+! scope=row | [[Vamanapuram Assembly constituency|Vamanapuram]]
+| {{formatnum:200798}}
+|-
+| 132
+! scope=row | [[Kazhakootam Assembly constituency|Kazhakkoottam]]
+| rowspan=4 | [[Thiruvananthapuram Lok Sabha constituency|Thiruvananthapuram]]
+| {{formatnum:194752}}
+|-
+| 133
+! scope=row | [[Vattiyoorkavu Assembly constituency|Vattiyoorkavu]]
+| {{formatnum:208543}}
+|-
+| 134
+! scope=row | [[Thiruvananthapuram Assembly constituency|Thiruvananthapuram]]
+| {{formatnum:203584}}
+|-
+| 135
+! scope=row | [[Nemom Assembly constituency|Nemom]]
+| {{formatnum:204718}}
+|-
+| 136
+! scope=row | [[Aruvikkara Assembly constituency|Aruvikkara]]
+| [[Attingal Lok Sabha constituency|Attingal]]
+| {{formatnum:193873}}
+|-
+| 137
+! scope=row | [[Parassala Assembly constituency|Parassala]]
+| [[Thiruvananthapuram Lok Sabha constituency|Thiruvananthapuram]]
+| {{formatnum:220246}}
+|-
+| 138
+! scope=row | [[Kattakada Assembly constituency|Kattakkada]]
+| [[Attingal Lok Sabha constituency|Attingal]]
+| {{formatnum:196792}}
+|-
+| 139
+! scope=row | [[Kovalam Assembly constituency|Kovalam]]
+| rowspan=2 | [[Thiruvananthapuram Lok Sabha constituency|Thiruvananthapuram]]
+| {{formatnum:219341}}
+|-
+| 140
+! scope=row | [[Neyyattinkara Assembly constituency|Neyyattinkara]]
+| {{formatnum:187559}}
+|}
+
+== See also ==
+
+* [[List of former constituencies of the Kerala Legislative Assembly]]
+
+==Notes==
+{{noteslist}}
+
+== References ==
+{{Reflist}}
+
+{{Kerala Niyamasabha Constituencies}}
+
+[[Category:Assembly constituencies of Kerala| ]]
+[[Category:Kerala Legislative Assembly|*]]
+[[Category:Kerala politics-related lists|Assembly constituencies]]
+[[Category:Lists of constituencies of legislative assemblies of Indian states|Kerala]]

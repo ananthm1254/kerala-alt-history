@@ -1,0 +1,408 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name            = Kunnathur
+| type    = SLA
+| state    =  Kerala
+| constituency_no    =  118
+| map_image = Sasthamcotta Lake By ArunElectra.jpg
+| map_caption         = [[Sasthamcotta Lake]] in Kunnathur Assembly constituency
+| established     = 1957
+| reservation     = SC
+| electors        = 2,02,165 (2021)
+| mla             = [[Ullas Kovur]]
+| party           = {{Party index link|Revolutionary Socialist Party (India)}}
+| alliance        = {{Party index link|United Democratic Front (Kerala)}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kollam district|Kollam]]
+}}
+'''Kunnathur''' is the only [[Kerala Legislative Assembly|legislative assembly]] constituency reserved for the [[Scheduled Castes]] in [[Kollam district]] of [[Kerala]], [[India]]. It is one of the 11 assembly constituencies in the district.<ref>{{cite web |url=http://keralaassembly.org/constitutencies.html |title=CONSTITUENCIES IN KERALA |publisher=Kerala Assembly |access-date=2020-02-12}}</ref>. This constituency included in [[Mavelikara Lok Sabha constituency]]. As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is Ulllas Kovoor of [[Revolutionary Socialist Party (India)|RSP]].
+
+==Local self-governed segments==
+Kunnathur Assembly constituency is composed of the following local self-governed segments:
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="20px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="50px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Sooranad North]]
+|Grama Panchayath
+|Kunnathur
+|-
+|2
+|[[Sooranad South]]
+|Grama panchayat
+|Kunnathur
+|-
+|3
+|[[Poruvazhy]]
+|Grama panchayat
+|Kunnathur
+|-
+|4
+|[[Sasthamcotta]]
+|Grama panchayat
+|Kunnathur
+|-
+|5
+|[[Mynagappally]]
+|Grama panchayat
+|Kunnathur
+|-
+|6
+|[[Kunnathur, Kerala|Kunnathur]]
+|Grama panchayat
+|Kunnathur
+|-
+|7
+|[[West Kallada]]
+|Grama panchayat
+|Kunnathur
+|-
+|8
+|[[East Kallada]]
+|Grama panchayat
+|Kollam
+|-
+|9
+|[[Munroethuruth]]
+|Grama panchayat
+|Kollam
+|-
+|10
+|[[Pavithreswaram]]
+|Grama panchayat
+|Kottarakkara
+|}
+
+
+==Electoral history==
+Kunnathur Assembly constituency was a two-member constituency until 1965. It officially became an constituency reserved for the Scheduled Castes in the 1967 Kerala State Assembly election.<ref>{{Cite news|last=Sudhish|first=Navamy|date=2021-03-07|title=Kunnathur has mostly leaned towards the Left|language=en-IN|work=The Hindu|url=https://www.thehindu.com/news/national/kerala/kunnathur-has-mostly-leaned-towards-the-left/article34014615.ece|access-date=2021-03-09|issn=0971-751X}}</ref>
+
+===[[Travancore-Cochin]] Legislative Assembly Elections===
+{| class="wikitable sortable"
+!Election
+!Name
+!colspan=2|Party
+!|Vote Margin
+|---- 
+|1951
+|Aadichan
+|{{Full party name with color|Indian National Congress|rowspan=2}}
+|5,316
+|----
+|1951
+|Madhavan Unnithan
+|6,247<ref>{{cite web|url=https://kerala.gov.in/documents/10180/8f8553b5-bcb5-4792-9271-9b6de83ba20b|title=Election to the Travancore-Cochin Legislative Assembly-1951 and to the Madras Assembly Constituencies in the Malabar Area|publisher=Government of Kerala|page=37|access-date=2020-02-12|archive-date=21 October 2020|archive-url=https://web.archive.org/web/20201021080302/https://kerala.gov.in/documents/10180/8f8553b5-bcb5-4792-9271-9b6de83ba20b|url-status=dead}}</ref>
+|---- 
+|1954
+|[[P. R. Madhavan Pillai]]
+|{{Full party name with color|Communist Party of India}}
+|5,778
+|----
+|1954
+|K. S. Krishna Sastri
+|{{Full party name with color|Revolutionary Socialist Party (India)}}
+|5,566<ref>{{cite web|url=https://eci.gov.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf|archive-url=https://web.archive.org/web/20130127210305/https://eci.gov.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf|url-status=dead|archive-date=2013-01-27|title=Statistical Report on General Election, 1954 to the Legislative Assembly of Travancore-Cochin|publisher=Election Commission of India|page=118|access-date=2020-02-12}}</ref>
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan="2"|Party
+|-
+| rowspan="2" |[[1957 Kerala Legislative Assembly election|1957]]
+|[[P. R. Madhavan Pillai]]
+| {{Full party name with color|rowspan=2 |Communist Party of India}}
+|-
+|[[R. Govindan]]
+|-
+| rowspan="2" |[[1960 Kerala Legislative Assembly election|1960]]
+|G. Chandrasekhara Pillai
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[P. C. Adichan]]
+|{{Full party name with color|Communist Party of India}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|K. C. S. Sastri
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|Sathyapalan
+| {{Full party name with color|rowspan=3|Revolutionary Socialist Party (India)}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+| rowspan="2" |Kallada Narayanan
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|M. Kottarakuzhi Sukumaran
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+| rowspan="3" |T. Nanoo Master
+| {{Full party name with color|rowspan=6|Revolutionary Socialist Party (India)}}
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="5" |[[Kovoor Kunjumon]]
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+| {{Full party name with color|Revolutionary Socialist Party (Leninist)|dab=y|rowspan=2}}
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|[[Ullas Kovur]]
+|{{Full party name with color|Revolutionary Socialist Party (India)}}
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link
+ |party      = Revolutionary Socialist Party (India)
+  |candidate  = [[Ullas Kovur]]
+  |votes      = 81,488
+  |percentage = 49.66
+  |change     = 8.26{{gain}}
+}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (Leninist)|candidate=[[Kovoor Kunjumon]]|votes=56,174|percentage=34.23|change=8.9 {{loss}}}}
+{{Election box candidate with party link|party=BJP|candidate=Raji Prasad|votes=24,841|percentage=15.14|change=1.62{{gain}}}}
+
+{{Election box candidate with party link|party=None of the above (India)|candidate=None of the above|votes=828|percentage=0.5|change=}}
+{{Election box candidate with party link|party=Independent (politician)|candidate=Manthara Velayudhan|votes=404|percentage=0.25|change={{decrease}}0.15}}
+{{Election box margin of victory|
+   |votes      = 25,314
+   |percentage = 15.43
+   |change     = {{increase}}13.69
+}}
+{{Election box turnout||votes=1,64,101|percentage=|change=}}
+{{Election box gain with party link|
+   |winner     = Revolutionary Socialist Party (India)
+   |loser      = Revolutionary Socialist Party (Leninist)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,02,165 registered voters in the constituency for the 2021 Kerala Assembly election.
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (Leninist)|candidate=[[Kovoor Kunjumon]]|votes=69,436|percentage=43.13|change={{decrease}}4.26|}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=[[Ullas Kovur]]|votes=66,646|percentage=41.40|change={{increase}}6.86|}}
+{{Election box candidate with party link|party=BJP|candidate=Raji Prasad|votes=21,760|percentage=13.52|change=|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=R.S. Anju|votes=946|percentage=0.6|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Manthara Velayudhan|votes=623|percentage=0.4|change=}}
+{{Election box candidate with party link|party=ADHRMPI|candidate=R. Sukumaran|votes=326|percentage=0.2|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Arunkumar S Uliyacovil|votes=325|percentage=0.2|change=}}
+{{Election box margin of victory||votes=2,790|percentage=1.74|change={{decrease}}11.14|}}
+{{Election box turnout||votes=1,60,062|percentage=78.1|change={{increase}}1.44}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (Leninist)|swing=}}{{Election box end}}
+
+=== 2016 ===
+There were 2,08,502 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (Leninist)|candidate=[[Kovoor Kunjumon]]|votes=75,725|percentage=47.39|change={{decrease}}2.61|}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=[[Ullas Kovur]]|votes=55,196|percentage=34.54|change={{decrease}}7.06|}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=Thazhava Sahadevan|votes=21,742|percentage=13.61|change=|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Thulaseedharan Pallickal|votes=1,698|percentage=1.06|change={{decrease}}0.54|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Kunjumon|votes=1,516|percentage=0.95|change=-|}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=C. K. Gopi|votes=1,422|percentage=0.89|change=|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,051|percentage=0.66|change=|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=V. Remadevi|votes=740|percentage=0.46|change={{decrease}}0.34}}
+{{Election box candidate with party link|party=Independent politician|candidate=Manilal M. R.|votes=718|percentage=0.45|change=}}
+
+{{Election box margin of victory||votes=20,529|percentage=12.84|change={{increase}}4.44}}
+{{Election box turnout||votes=1,59,830|percentage=76.66|change={{increase}}2.66}}
+{{Election box gain with party link|winner=Revolutionary Socialist Party (Leninist)|loser=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+=== 2011 ===
+There were 1,94,417 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=[[Kovoor Kunjumon]]|votes=71,923|percentage=50.0|change={{decrease}}6.6|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=P. K. Ravi|votes=59,835|percentage=41.6|change={{increase}}4.6|}}
+{{Election box candidate with party link|party=BJP|candidate=Raji Prasad|votes=5,949|percentage=4.1|change=-|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Thulaseedharan Pallickal|votes=2,310|percentage=1.6|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Vallikunnam Prasad|votes=1,354|percentage=0.9|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Pulikuzhy Balachandran|votes=1,145|percentage=0.8|change={{decrease}}1.6|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Shylaja P.|votes=611|percentage=0.4|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Ravi|votes=525|percentage=0.4|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=V. Remadevi|votes=266|percentage=0.2|change=}}
+{{Election box margin of victory||votes=12,088|percentage=8.4|change={{decrease}}11.3}}
+{{Election box turnout||votes=1,43,918|percentage=74.0|change={{increase}}3.1}}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+=== 2006 ===
+There were 1,62,149 registered voters in the constituency for the 2006 election.
+
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=[[Kovoor Kunjumon]]|votes=65,011|percentage=56.6|change={{increase}}7.0|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=P Ramabhadran|votes=42,438	|percentage=37|change={{decrease}}9.8|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Adv. M. Saraswathy|votes=4,652	|percentage=4.1|change={{increase}}0.4|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=P T Prasannakumar|votes=2,728	|percentage=2.4|change=|}}
+{{Election box margin of victory||votes=22,573|percentage=19.7|change={{increase}}16.9}}
+{{Election box turnout||votes=1,14,875|percentage=70.9%|change={{decrease}}3.4}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,65,183 registered voters in the constituency for the 2001 election.
+
+{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=[[Kovoor Kunjumon]]|votes=60,827|percentage=49.6|change={{increase}}3.0|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Pandalam Sudhakaran|votes=57,341|percentage=46.8|change={{increase}}4.5|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P T Bhaskaran|votes=4,489	|percentage=3.7|change=-|}}
+{{Election box margin of victory||votes=3,486|percentage=2.8|change={{decrease}}1.4}}
+{{Election box turnout||votes=1,22,662|percentage=74.3%|change={{increase}}1.4}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+=== 1996 ===
+There were 1,55,586 registered voters in the constituency for the 1996 election.
+
+{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=T Nanoo Master|votes=51,697|percentage=46.6|change={{decrease}}2.5|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Visalakshy|votes=46,934|percentage=42.3|change={{decrease}}4.5|}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India) |candidate=T A Velayudhan|votes=7,231|percentage=6.5|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=K Sadhanandan|votes=4,098	|percentage=3.7|change={{increase}}0.2|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Sasikumar|votes=525|percentage=0.5|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Janardhanan|votes=228|percentage=0.2|change=|}}
+{{Election box candidate with party link|party=Samajwadi Jan Parishad |candidate=G Balakrishnan|votes=167|percentage=0.2|change=|}}
+{{Election box margin of victory||votes=4,763|percentage=4.2|change={{increase}}1.9}}
+{{Election box turnout||votes=1,13,483|percentage=72.9%|change={{decrease}}4.3}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+=== 1991 ===
+There were 1,49,077 registered voters in the constituency for the 1991 election.
+
+{{Election box begin|title=[[1991 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=T Nanoo Master|votes=56,064|percentage=49.1|change={{decrease}}3.2|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=V Sasidharan|votes=53,462|percentage=46.8|change={{increase}}5.7|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=S Raghunath|votes=4,006	|percentage=3.5|change={{decrease}}1.0|}}
+{{Election box candidate with party link|party=Independent politician|candidate=V Janardhanan|votes=694|percentage=0.6|change=|}}
+{{Election box margin of victory||votes=2,602|percentage=2.3|change={{decrease}}8.3}}
+{{Election box turnout||votes=1,15,018|percentage=77.2%|change={{decrease}}6.4}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+===1987===
+There were 1,20,608 registered voters in the constituency for the 1987 election.
+
+{{Election box begin|title=[[1987 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (India)|candidate=T. Nanu Master|votes=52,447|percentage=52.3|change={{gain}}5.11|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=K K Blakrishnan|votes=41,794|percentage=41.67|change=-|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Raghunath s kallada|votes=4,475	|percentage=3.5|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Kodiyayyutharavil T Palpu|votes=1,092|percentage=1.09|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=K Balakrishnan|votes=402|percentage=0.4|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=A K Damodaran|votes=76|percentage=0.08|change=|}}
+{{Election box margin of victory||votes=10,653|percentage=10.62|change={{gain}}6.25}}
+{{Election box turnout||votes=1,00,811|percentage=83.59%|change={{gain}}3.95}}
+
+{{Election box gain with party link|
+   |winner     = Revolutionary Socialist Party (India)
+   |loser      = Independent
+   |swing      = }}
+{{Election box end}}
+
+===1982===
+===1980===
+There were 99,368 registered voters in the constituency for the 1980 election.
+
+{{Election box begin|title=[[1980 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (India)|candidate=Kallada Narayanan|votes=40,582|percentage=55.75|change={{loss}}7.55|}}
+{{Election box candidate with party link|party=JNP|candidate=Kottakuzhi Sukumaran|votes=29,686|percentage=40.78|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=Sasthamcotta ramechandran|votes=1,919|percentage=2.64|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=K S Chellappan|votes=384|percentage=0.53|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=R Kochukunju Bhavathar|votes=221|percentage=0.3|change=|}}
+
+{{Election box margin of victory||votes=10,896|percentage=14.97|change={{loss}}10.93}}
+{{Election box turnout||votes=73,170|percentage=73.64%|change={{loss}}6.96}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}
+{{Election box end}}
+
+===1977===
+There were 87,416 registered voters in the constituency for the 1977 election.
+
+{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (India)|candidate=Kallada Narayanan|votes=43,347|percentage=63.3|change=|}}
+{{Election box candidate with party link|party=CPI(M)|candidate=C K Thankappan|votes=25,103|percentage=36.7|change=|}}
+
+{{Election box margin of victory||votes=18,244|percentage=25.9|change=}}
+{{Election box turnout||votes=70,435|percentage=80.6%|change=}}
+
+{{Election box hold with party link|winner=Revolutionary Socialist Party (India)|swing=}}{{Election box end}}
+
+===1970===
+There were 75,961 registered voters in the constituency for the 1970 election.
+
+{{Election box begin|title=[[1970 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Revolutionary Socialist Party (India)|candidate=Sathyapalan|votes=29,008|percentage=52.27|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=Onamplam Prabhakaran|votes=17,528|percentage=31.58|change=|}}
+{{Election box candidate with party link|party=Kerala Congress|candidate=T Krishnan|votes=6,203|percentage=11.18|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=C K Kunju Kunju|votes=1,833|percentage=3.3|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=Chandran|votes=495|percentage=0.89|change=|}}
+{{Election box candidate with party link|party=Independent|candidate=T K Kunju Kunju|votes=428|percentage=0.77|change=|}}
+{{Election box margin of victory||votes=11,480|percentage=20.69|change=}}
+{{Election box turnout||votes=55,989|percentage=73.71%|change=}}
+
+{{Election box gain with party link|
+   |winner     = Revolutionary Socialist Party (India)
+   |loser      = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+===1967===
+===1965===
+===1960===
+===1957===
+There were 1,08,583 registered voters in the constituency for the 1957 election.
+
+{{Election box begin|title=[[1957 Kerala Legislative Assembly election]]: Kunnathur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=Madhavan Pillai|votes=41,569|percentage=24.49|change=|}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=Govindan R|votes=37,321|percentage=21.99|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Velayudhan Nair K|votes=29,389|percentage=17.32|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=C Achuthan|votes=25,982|percentage=15.31|change=|}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=Krishna Sasthri K S|votes=11,698|percentage=6.89|change=|}}
+{{Election box candidate with party link|party=Praja Socialist Party|candidate=Gopalan Nair|votes=10,542|percentage=6.21|change=|}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=Philipose Muthalali N P|votes=8,092|percentage=4.77|change=|}}
+{{Election box candidate with party link|party=Praja Socialist Party|candidate=Kochukunju|votes=5,136|percentage=3.03|change=|}}
+
+{{Election box margin of victory||votes=|percentage=|change=}}
+{{Election box turnout||votes=1,69,729|percentage=156.31%|change=}}
+
+{{Election box new seat win|winner=Communist Party of India}}
+{{Election box end}}
+
+==References==
+{{reflist}}
+{{Kerala Assembly Constituencies |state=expanded}}
+[[Category:Assembly constituencies of Kerala]]
+[[Category:Government of Kollam]]
+[[Category:Politics of Kollam district]]
+[[Category:Assembly constituencies of Kollam district]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]

@@ -142,3 +142,4 @@
 | firms-1938-1947-s1938 | 2026-10-19 | firms | 1938-1947 | 1938 | — | 1947: modern capital 2937 lakh (1913 Rs), state share 53.5%, Kerala-owned 23.3%, European 16.5%; employment 547,994; groups 469; panics so far 3 |
 | econ-1938-1947-s1938 | 2026-10-19 | econ | 1938-1947 | 1938 | — | 1947: revenue Rs 1908 lakh (8.1% of GDP), schools Rs 372 lakh, state-enterprise profit Rs 60.8 lakh, debt Rs 183 lakh, reserve Rs 1491 lakh |
 | elec-1938-1947-s1943 | 2026-10-19 | elec | 1938-1947 | 1943 | — | 1941 (party, electorate 60.3% of adults): communist_party 35, community_lists 7, independents 0, kerala_state_congress 81, loyalist 22, muslim_league 5; 1946 (party, electorate 100.0% of adults): communist_party 13, community_lists 4, independents 0, kerala_state_congress 140, loyalist 0, muslim_league 3 |
+| pol-1946-backfill-s1946 | 2026-10-20 | pol | 1946-backfill | 1946 | — | Seat-level back-fill of the canon 1946 general election (totals unchanged). |

@@ -27,3 +27,5 @@ month may need daily detail and several simulations.
 - a year proposal goes to the user;
 - `tools/month_plan.py YYYY-MM` writes each month's skeleton from the calendar (`sim/calendar/`);
 - the engines to build are listed in `sim/ENGINES-ROADMAP.md`.
+- **Politics:** step the politics engine every year (or month) and hold elections when due. Its proposals go into
+  the year proposal. See `/politics` and `sim/kerala_sim/politics/README.md`.

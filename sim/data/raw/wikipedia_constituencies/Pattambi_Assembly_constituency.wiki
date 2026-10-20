@@ -1,0 +1,308 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name            = Pattambi
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  50
+| map_image = File:Pattambi Town near bus stand.jpg
+| map_caption = View of [[Pattambi]] town
+| established     = 1957
+| reservation     = None
+| electors        = 1,94,858 (2021)
+| mla             = [[Muhammed Muhsin]]
+| party           = [[Communist Party of India|CPI]]
+| alliance        = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Palakkad district|Palakkad]]
+}}  
+'''Pattambi State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]].  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Palakkad Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/palakkad.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = State Assembly constituencies in Palakkad district, Kerala.
+ |access-date         = 9 September 2019
+ |archive-url         = https://web.archive.org/web/20190903213246/http://www.ceo.kerala.gov.in/palakkad.html
+ |archive-date         = 3 September 2019
+ |url-status         = dead
+ }}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[Muhammed Muhsin]] of [[Communist Party of India|CPI]].
+
+==Local self-governed segments==
+Pattambi Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/palakkad.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Palakkad District
+ |access-date         = 9 September 2019
+ |archive-date         = 3 September 2019
+ |archive-url         = https://web.archive.org/web/20190903213246/http://www.ceo.kerala.gov.in/palakkad.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Pattambi]]
+|Municipality
+|[[Pattambi]]
+|-
+|2
+|[[Koppam]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|3
+|[[Kulukkallur]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|4
+|[[Muthuthala]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|5
+|[[Ongallur (gram panchayat)|Ongallur]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|6
+|[[Thiruvegappura]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|7
+|[[Vallapuzha]]
+|Grama panchayat
+|[[Pattambi]]
+|-
+|8
+|[[Vilayur]]
+|Grama panchayat
+|[[Pattambi]]
+|}
+
+== Members of the Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan="2" |Party
+|-
+| [[1957 Kerala Legislative Assembly election|1957]]
+| [[E. P. Gopalan]]
+| {{Full party name with color|rowspan=2|Communist Party of India}}
+|-
+| [[1960 Kerala Legislative Assembly election|1960]]
+| rowspan="3" |[[E. M. S. Namboodiripad]]
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| [[E. P. Gopalan]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| M. P. Gangadharan
+| {{Full party name with color|Indian National Congress}}
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| [[K. E. Ismail]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| [[Leela Damodara Menon]]
+| {{Full party name with color|Indian National Congress}}
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+| rowspan="2" |[[K. E. Ismail]]
+| {{Full party name with color|rowspan=2|Communist Party of India}}
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="3" |[[C. P. Mohammed]]
+| {{Full party name with color|rowspan=3|Indian National Congress}}
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="3" | [[Muhammed Muhsin]]
+| {{Full party name with color|rowspan=3|Communist Party of India}}
+|-
+|2021
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Pattambi}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[Muhammed Muhsin]]|votes=80,062|percentage=47.25|change={{down}}2.33}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=T. P. Shaji|votes=70,620|percentage=41.68|change={{up}}3.94}}
+{{Election box candidate with party link|party=BJP|candidate=P. Manoj|votes=15,282|percentage=9.02|change={{down}}0.58}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=S. P. Ameer Ali|votes=2,582|percentage=1.52|change={{down}}0.44}}
+{{Election box candidate with party link|party=Independent|candidate=Muhammed Muhsin M. K.|votes=152|percentage=0.09|change=}}
+{{Election box candidate with party link|party=Independent|candidate=Haris Babu Pailippuram|votes=104|percentage=0.06|change=}}
+{{Election box candidate with party link|party=Independent|candidate=Shajimon|votes=86|percentage=0.05|change=}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=548|percentage=0.32|change={{up}}0.06}}
+{{Election box margin of victory|
+   |votes      = 9,442
+   |percentage = 5.57
+   |change     = {{down}}6.27
+}}
+{{Election box turnout||votes=1,69,436|percentage=|change=}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India 
+   |swing      = {{down}}2.33
+}}
+{{Election box end}}
+
+===2021===
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Pattambi}}
+{{Election box winning candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = [[Muhammed Muhsin]]
+  |votes      = 75,311
+  |percentage = 49.58
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = Riyas Mukkoli
+  |votes      = 57,337
+  |percentage = 37.74
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = K. M. Haridas
+  |votes      = 14,578
+  |percentage = 9.60
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = S. P. Ameer Ali
+  |votes      = 2,975
+  |percentage = 1.96
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Welfare Party of India 
+  |candidate  = S. Mujeeb Rahman
+  |votes      = 801
+  |percentage = 0.53
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = T. P. Narayanan
+  |votes      = 517
+  |percentage = 0.34
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 390
+  |percentage = 0.26
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 17,974
+   |percentage = 11.84
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,51,909
+   |percentage = 77.96
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Communist Party of India 
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,55,638 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Pattambi}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[Muhammed Muhsin]]|votes=64,025|percentage=45.69%|change={{increase}}7.28|}}{{Election box candidate with party link|party=Indian National Congress|candidate=[[C. P. Mohammed]]|votes=56,621|percentage=40.41%|change={{decrease}}8.59|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. Manoj|votes=14,824|percentage=10.58%|change={{increase}}3.05|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Abdul Raoof C.|votes=1,848|percentage=1.32%|change={{decrease}}1.86|}}
+{{Election box candidate with party link|party=Welfare Party of India|candidate=M. A. Moideenkutty|votes=815|percentage=0.58%|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Muhasin|votes=525|percentage=0.37%|change=-|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=435|percentage=0.31%|change=-|}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Aboobacker P.|votes=422|percentage=0.30%|change={{decrease}}0.31|}}
+{{Election box candidate with party link|party=Independent (politician)|candidate=Muhammed Cheruvassseri Pallayalil|votes=126|percentage=0.09%|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Noby Augustine|votes=62|percentage=0.04%|change=-}}{{Election box margin of victory||votes=7,404|percentage=5.28%|change=}}
+{{Election box turnout||votes=1,40,119|percentage=77.90%|change={{increase}}1.25}}
+
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2011 ===
+There were 1,53,713 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Pattambi}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[C. P. Mohammed]]|votes=57,728|percentage=49.00%|change=|}}{{Election box candidate with party link|party=Communist Party of India|candidate=K. P. Suresh Raj|votes=45,253|percentage=38.41%|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Pookkattiri Babu|votes=8,874|percentage=7.53%|change=|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=K. M. Ashraf|votes=3,742|percentage=3.18%|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Suresh|votes=754|percentage=0.64%|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Ashraf Ali Vallapuzha|votes=749|percentage=0.64%|change=-|}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Maseef Haji|votes=718|percentage=0.61%|change=|}}
+
+{{Election box margin of victory||votes=12,475|percentage=10.59%|change=}}
+{{Election box turnout||votes=1,17,818|percentage=76.65%|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}{{notelist}}
+
+===1952===					
+{{Election box begin|title=	[[1952 Madras Legislative Assembly election]]: [[Pattambi]]<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf | title=Statistical Report on General Election, 1951 : To the Legislative Assembly of Madras | publisher=Election Commission of India | access-date=2014-10-14 |archive-date=27 January 2013 |archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}				
+{{Election box winning candidate with party link|	|candidate=V. Sankara Narayana Menon	|party=Kisan Mazdoor Praja Party	|votes=14,683	|percentage=42.02%	|change=  }}
+{{Election box candidate with party link|	|candidate=A. Ramachandra Nedungadi	|party=Indian National Congress	|votes=10,361	|percentage=29.65%	|change=29.65% }}
+{{Election box candidate with party link|	|candidate=K. Kungu Menon	|party=Independent politician	|votes=9,896	|percentage=28.32%	|change=  }}
+					
+					
+					
+					
+					
+					
+					
+					
+{{Election box margin of victory	|votes=4,322	|percentage=12.37%	|change= }}		
+{{Election box turnout	|votes=34,940	|percentage=53.95%	|change=		}}
+{{Election box registered electors	|reg. electors = 64,760	|change = }}			
+{{Election box new seat win	|winner=Kisan Mazdoor Praja Party	|loser=	|swing=		}}
+{{Election box end}}
+
+== See also ==
+* [[Pattambi]]
+* [[Palakkad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Palakkad district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

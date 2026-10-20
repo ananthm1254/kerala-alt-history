@@ -1,0 +1,1845 @@
+{{Wahldiagramm
+| LAND         = DE
+| GUV          = ja
+| PROZENT      = nein
+| WAHLDAVORLINK  = Bundestagswahl 2013
+| WAHLDAVORTEXT  = 2013
+| WAHLDANACHLINK = Bundestagswahl 2021
+| WAHLDANACHTEXT = 2021
+| TITEL        = Wahl zum 19. Bundestag 2017
+| TITEL2       = <small><span class="explain" title=''Darstellung der sieben Parteien mit den meisten Zweitstimmen, CDU/CSU in Union zusammengefasst, alle anderen unter „Sonstige“''>(Zweitstimmen)</span><ref name="wahlleiter">[https://bundeswahlleiter.de/bundestagswahlen/2017/ergebnisse.html ''Endgültiges Ergebnis der Bundestagswahl 2017.''] In: ''bundeswahlleiter.de''</ref></small>
+| JAHRALT      = [[Bundestagswahl 2013|2013]]
+| SPERRKLAUSEL = 5
+| PARTEI1      = Union
+| ERGEBNIS1    = 32.9<!--bitte beachten, dass die Summe der genauen Ergebnisse von CDU und CSU ca. 32,93 % ergibt, gerundet 32,9 %-->
+| ERGEBNISALT1 = 41.5
+| PARTEI2      = SPD
+| ERGEBNIS2    = 20.5
+| ERGEBNISALT2 = 25.7
+| PARTEI3      = AfD
+| ERGEBNIS3    = 12.6
+| ERGEBNISALT3 = 4.7
+| PARTEI4      = FDP
+| ERGEBNIS4    = 10.7
+| ERGEBNISALT4 = 4.8
+| PARTEI5      = LINKE
+| ERGEBNIS5    = 9.2
+| ERGEBNISALT5 = 8.6
+| PARTEI6      = Grüne
+| ERGEBNIS6    = 8.9
+| ERGEBNISALT6 = 8.4
+| PARTEI7      = Sonst.<!--Bitte nur Parteien mit über 1% der Stimmen ins Diagramm aufnehmen-->
+| ERGEBNIS7    = 5.2
+| ERGEBNISALT7 = 6.3
+}}
+{{Sitzverteilung
+| Überschrift = Sitzverteilung im 19. Deutschen Bundestag
+| Land = DE
+| float = right
+| LINKE|SPD|GRÜNE|UNION|FDP|AfD|
+| LINKE = 69
+| LINKE Link = [[Linksfraktion|Linke]]
+| SPD = 153
+| SPD Link = [[SPD-Bundestagsfraktion|SPD]]
+| GRÜNE = 67|Beschriftung = Sitze 
+| GRÜNE Link = [[Bundestagsfraktion Bündnis 90/Die Grünen|Grüne]]
+| UNION = 246
+| UNION Link = [[CDU/CSU-Bundestagsfraktion|Union]]
+| FDP = 80
+| FDP Link = [[FDP-Fraktion|FDP]]
+| AfD = 94
+| AfD Link = [[AfD-Bundestagsfraktion|AfD]]
+}}
+{{Sitzverteilung
+| Überschrift  = Verhältnis Regierung-Opposition im<br />19. Deutschen Bundestag
+| Beschriftung = Sitze 
+| float        = right
+| Land  = DE
+| CDU | AfD 
+| AfD = 310
+| CDU  = 399
+| AfD Link = [[Opposition (Politik)|Opposition]]
+| CDU Link  = [[Kabinett Merkel IV|Regierung]]
+}}
+Die '''[[Bundestagswahl|Wahl]] zum [[19. Deutscher Bundestag|19. Deutschen Bundestag]]''' fand am [[24. September]] [[2017]] statt.<ref>{{Internetquelle |url=https://www.bundespraesident.de/SharedDocs/Pressemitteilungen/DE/2017/01/170124-Bundestagswahl-Anordnung.html |titel=Der Bundespräsident / Presse / Bundespräsident Gauck fertigt Anordnung über Bundestagswahl aus |werk=bundespraesident.de |datum=2017-01-24 |abruf=2017-11-23}}</ref> Die [[Wahlbeteiligung#Bundestagswahlen|Wahlbeteiligung]] betrug 76,2 %, etwa 5 [[Prozentpunkt]]e mehr als [[Bundestagswahl 2009|2009]] (70,8 %) und [[Bundestagswahl 2013|2013]] (71,5 %).<ref>[https://www.bundeswahlleiter.de/service/glossar/w/wahlbeteiligung.html Offizielle Daten des Bundeswahlleiters, Stand: 23. Oktober 2017]</ref>
+[[Datei:Bundestagswahlen seit 1949 Nichtwähleranteile Ausschöpfungsquoten.svg|mini|Nichtwähleranteile 1949–2025]]
+
+In den [[Liste der Mitglieder des Deutschen Bundestages (19. Wahlperiode)|19. Bundestag]] wurden wegen [[Überhangmandat|Überhang-]]en und [[Ausgleichsmandat]]en 709 Kandidaten gewählt, die erstmals (ausgenommen [[Bundestagswahl 1949|1949]]) sechs verschiedene [[Fraktion (Bundestag)|Bundestagsfraktionen]] bildeten. Da CDU und [[CSU]] sich üblicherweise in einer [[CDU/CSU-Fraktion im Deutschen Bundestag|gemeinsamen Fraktion]] zusammenschließen, aber nach Bundesländern getrennt antreten, kamen erstmals sieben Parteien über die [[Sperrklausel|5-%-Hürde]].
+
+Stärkste Kraft im neuen Bundestag wurden mit einem Anteil von 32,9 % der gültigen [[Zweitstimme]]n bei einem Verlust von 8,6 [[Prozentpunkt|Prozentpunkten]] erneut die [[Unionsparteien]], die damit ihr schlechtestes Ergebnis seit 1949 erzielten. Die [[Sozialdemokratische Partei Deutschlands|SPD]] mit Spitzenkandidat [[Martin Schulz]] erhielt nur 20,5 % der Stimmen (minus 5,2 Punkte) – weniger als bei jeder Bundestagswahl zuvor. Die [[Alternative für Deutschland|AfD]] zog erstmals in das Parlament ein und wurde mit 12,6 % drittstärkste Kraft. Die [[Freie Demokratische Partei|FDP]] – 2013 an der [[Fünf-Prozent-Hürde in Deutschland|5-Prozent-Hürde]] gescheitert – kehrte mit 10,7 % in den Bundestag zurück. [[Die Linke|Linke]] (9,2 %) und [[Bündnis 90/Die Grünen|Grüne]] (8,9 %) gewannen leicht an Stimmen.
+
+Die regierende [[Große Koalition]] aus CDU/CSU und SPD erhielt 53,4 % der Stimmen, deutlich weniger als die 67,2 % [[Bundestagswahl 2013|2013]] oder 69,4 % [[Bundestagswahl 2005|2005]]. Mehrwöchige Sondierungsgespräche über eine Koalition aus Union, FDP und Grünen ([[Jamaika-Koalition]]) scheiterten, Union und SPD vereinbarten daraufhin (wie bereits nach den Bundestagswahlen 2005 und 2013) eine große Koalition und wählten zum vierten Mal [[Angela Merkel]] zur Bundeskanzlerin.
+
+== Wahlrecht und Organisation ==
+{{Hauptartikel|Bundestagswahlrecht}}
+[[Datei:Bundestagswahl - Stimmzettel – Wahlkreis 220.jpg|mini|Stimmzettel zur Bundestagswahl im [[Bundestagswahlkreis München-West/Mitte|Wahlkreis 220]] ([[München]]-West/Mitte)]]
+
+=== Termin und organisatorische Veränderungen ===
+Gemäß Artikel 39 des [[Grundgesetz für die Bundesrepublik Deutschland|Grundgesetzes]] fand die Wahl frühestens 46 und spätestens 48 Monate nach dem Zusammentritt des 18. Deutschen Bundestages statt. Der 18. Deutsche Bundestag trat am 22. Oktober 2013 zusammen. Demzufolge hätte die Wahl, die gemäß §&nbsp;16 [[Bundeswahlgesetz]] an einem [[Sonntag]] oder [[Feiertag]] durchgeführt werden muss, am 27. August, 3., 10., 17., 24. September, 1., 3. ([[Tag der Deutschen Einheit]]), 8., 15. oder spätestens am 22. Oktober 2017 stattfinden können.<ref>[https://www.bundeswahlleiter.de/bundestagswahlen/2017.html ''Wahl zum 19. Deutschen Bundestag.''] Der Bundeswahlleiter, abgerufen am 6. Dezember 2016.</ref> Auf Vorschlag des Bundeskabinetts vom 18. Januar 2017 fertigte Bundespräsident [[Joachim Gauck]] am 23. Januar 2017 die Anordnung über den 24. September 2017 als Tag der Bundestagswahl aus, am 26. Januar 2017 wurde sie im [[Bundesgesetzblatt (Deutschland)|Bundesgesetzblatt]] verkündet ({{BGBl|2017n I S. 74}}).
+
+Im März 2017 wurde die Bundeswahlordnung geändert; seitdem ist das Fotografieren und Filmen in der Wahlkabine ausdrücklich verboten ({{§|56|BWO|dejure}} Abs.&nbsp;2 Satz&nbsp;1 BWO).<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/mitteilungen/bundestagswahl-2017/20170331-aenderung-bwo.html |titel=Änderung der Bundeswahlordnung |hrsg=Der Bundeswahlleiter |abruf=2017-04-23}}</ref><ref>{{Internetquelle |url=https://www.heise.de/newsticker/meldung/Wahl-Selfies-sind-jetzt-verboten-Das-Kreuzchen-ist-Privatsache-3673014.html |titel=Wahl-Selfies sind jetzt verboten: Das Kreuzchen ist Privatsache |werk=heise online |abruf=2017-04-23}}</ref>
+
+Die [[Briefwahl]] vor dem eigentlichen [[Wahltag|Wahltermin]] war möglich durch persönliche oder schriftliche (teils auch online) Beantragung des Wahlscheins bei der jeweiligen Gemeinde bzw. Bezirk bis zum 22. September 2017.<ref>{{Internetquelle |titel=Bundestagswahl 2017: So funktioniert die Briefwahl |werk=merkur.de |datum=2017-04-21 |url=https://www.merkur.de/politik/bundestagswahl-2017-briefwahl-muessen-sie-wissen-zr-8198649.html |abruf=2017-04-29}}</ref>
+
+=== Wahlkreiseinteilung ===
+{{Hauptartikel|Liste der Bundestagswahlkreise 2017}}
+Das Bundesgebiet war 2017 in 299 [[Wahlkreis]]e eingeteilt ([[Bundeswahlgesetz]] (BWG)&nbsp;vom 3. Mai 2016). Für die Bundestagswahl 2017 grenzte der Gesetzgeber basierend auf dem Gebietsstand vom 29. Februar 2016 gegenüber der bisherigen Wahlkreiseinteilung insgesamt 34 Wahlkreise neu ab.<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/bundestagswahlen/2017/wahlkreiseinteilung.html#c60a23e3-e1f7-441a-8034-d86b6ca6145a |titel=Wahlkreiseinteilung |hrsg=Der Bundeswahlleiter |abruf=2017-07-28}}</ref>
+
+=== Wahlberechtigte ===
+{{Hauptartikel|Wahlrecht#Deutschland|titel1=„Deutschland“ im Artikel Wahlrecht}}
+Laut dem [[Bundeswahlleiter]] waren am Wahltag im Bundesgebiet 61.688.485 Deutsche wahlberechtigt, davon 31,7 Millionen Frauen und 29,8 Millionen Männer. Etwa 3 Millionen von ihnen waren Erstwähler.<ref>{{Internetquelle |autor=Bundeswahlleiter Georg Thiel |url=https://www.bundeswahlleiter.de/bundestagswahlen/2017/ergebnisse/bund-99.html |titel=Bundestagswahl 2017 |hrsg=Bundeswahlleiter |datum=2017-09-27 |abruf=2019-03-03 |sprache=de}}</ref>
+
+== Parteien und Kandidaten ==
+An der Bundestagswahl konnten Parteien mit [[Landesliste]]n und [[Direktmandat|Direktkandidaten]] sowie einzelne Personen als Direktkandidaten teilnehmen. Parteien, die nicht im Bundestag (CDU, SPD, Linke, Grüne und CSU) oder in einem [[Landesparlament]] seit deren letzter Wahl aufgrund eigener Wahlvorschläge ununterbrochen mit mindestens fünf Abgeordneten (FDP, AfD, Freie Wähler) vertreten waren, mussten bis zum 19.&nbsp;Juni 2017 (97.&nbsp;Tag vor der Wahl) ihre Beteiligung beim Bundeswahlleiter anzeigen. Dies taten [[Liste der Vereinigungen mit Beteiligungsabsicht an der Bundestagswahl 2017|63 Parteien und politische Vereinigungen]]. Neben den obigen acht Parteien wurden 40 weitere Vereinigungen als Parteien anerkannt.<ref>[https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2017/05_17_parteien_teilnahme.html ''48 Parteien können an der Bundestagswahl 2017 teilnehmen.''] Pressemitteilung des Bundeswahlleiters vom 7. Juli 2017.</ref> Landeslisten und Direktkandidaten mussten bis zum 17.&nbsp;Juli 2017 eingereicht werden, wobei Parteien, die nicht im Bundestag oder in einem Landtag mit mindestens fünf Abgeordneten vertreten waren, für ihre Landeslisten und Direktkandidaten [[Unterstützungsunterschrift]]en vorlegen mussten. Die Landeswahlausschüsse entschieden am 28.&nbsp;Juli 2017 über die Zulassung dieser Wahlvorschläge. Insgesamt wurden Landeslisten von 34 Parteien zur Wahl zugelassen.
+
+Mitglieder folgender acht Parteien traten nur als Wahlkreiskandidaten an:
+* [[Bündnis C – Christen für Deutschland]] (4 Wahlkreisvorschläge)
+* DIE EINHEIT – [[Die Einheit]]
+* DIE VIOLETTEN – [[Die Violetten]] (5 Wahlkreisvorschläge)
+* FAMILIE – [[Familien-Partei Deutschlands]] (1 Wahlkreisvorschlag)
+* DIE FRAUEN – [[Feministische Partei Die Frauen]]
+* MIETERPARTEI – [[Mieterpartei]]
+* [[Neue Liberale|Neue Liberale – Die Sozialliberalen]] (3 Wahlkreisvorschläge)
+* UNABHÄNGIGE – [[Unabhängige für bürgernahe Demokratie]]
+
+
+Folgende sechs zur Wahl zugelassene Parteien traten nicht an:
+* [[Deutsche Konservative]]
+* [[Deutsche Zentrumspartei|Zentrumspartei]]
+* DGP – Die gerade Partei
+* [[Die Republikaner|REP – Die Republikaner]]
+* JED – [[Jugend- und Entwicklungspartei Deutschlands]]
+* TPD – Transhumane Partei Deutschlands
+{{Absatz}}
+
+[[Datei:ListeParteienBTW2017Wiki.png|links|mini|hochkant=4|'''<div style="text-align:center;font-size:120%;">Übersicht über die Parteien, die zur Bundestagswahl 2017 angetreten sind bzw. nicht zugelassen wurden</div>''']]
+{{Absatz}}
+
+Die zugelassenen Landeslisten in den einzelnen Ländern in der Reihenfolge auf den Stimmzetteln:<ref name="BV" >{{Internetquelle |url= https://www.bundeswahlleiter.de/dam/jcr/f44145b0-99b6-4e87-bec9-b8c7dd4aa79a/btw17_sonderheft_online.pdf |titel= Sonderheft Wahlbewerber / Die Wahlbewerberinnen und Wahlbewerber für die Wahl zum 19. Deutschen Bundestag |hrsg=Der Bundeswahlleiter |abruf=2019-03-09|format=PDF}}</ref>
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Baden-Württemberg
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# DIE LINKE (DIE LINKE)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei / Familie und Umwelt (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Allianz für Menschenrechte, Tier- und Naturschutz (Tierschutzallianz)
+# Bündnis Grundeinkommen. Die Grundeinkommenspartei (BGE)
+# DEMOKRATIE IN BEWEGUNG (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte (DM)
+# Die Rechte (DIE RECHTE)
+# Menschliche Welt – für das Wohl und das Glücklich-Sein aller (MENSCHLICHE WELT)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Allianz Deutscher Demokraten,'' Die Einheit (DIE EINHEIT) und ''Die Violetten – für spirituelle Politik (DIE VIOLETTEN)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Baden-Württemberg -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Bayern
+|-
+|
+# Christlich-Soziale Union in Bayern e.&nbsp;V. (CSU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# DIE LINKE (DIE LINKE)
+# FREIE WÄHLER Bayern (FREIE WÄHLER)
+# Piratenpartei Deutschland (PIRATEN)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Bayernpartei (BP)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bürgerbewegung pro Deutschland (BüSo)
+# Bündnis Grundeinkommen – Die Grundeinkommenspartei (BGE)
+# Demokratie in Bewegung (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte – Politik geht anders… (DM)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Die Violetten – für spirituelle Politik (DIE VIOLETTEN)'' und ''UNABHÄNGIGE für bürgernahe Demokratie (UNABHÄNGIGE)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.welt.de/regionales/bayern/article167157067/21-Parteien-zur-Bundestagswahl-in-Bayern-zugelassen.html |titel=21 Parteien zur Bundestagswahl in Bayern zugelassen |datum=2017-07-28 |werk=welt.de |abruf=2017-11-23}}</ref>
+|- style="text-align:center"
+|} <!-- Ende Landesliste Bayern -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Berlin
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# DIE LINKE (DIE LINKE)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Alternative für Deutschland (AfD)
+# Piratenpartei Deutschland (PIRATEN)
+# Freie Demokratische Partei (FDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Bürgerrechtsbewegung Solidarität (BüSo)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Sozialistische Gleichheitspartei, Vierte Internationale (SGP)
+# bergpartei, die überpartei (B*)
+# Bündnis Grundeinkommen. Die Grundeinkommenspartei (BGE)
+# DEMOKRATIE IN BEWEGUNG (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte – Politik geht anders… (DM)
+# Die Grauen – Für alle Generationen (Die Grauen)
+# Die Urbane. Eine HipHop Partei (du.)
+# Menschliche Welt – für das Wohl und Glücklich-Sein aller (MENSCHLICHE WELT)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Nationaldemokratische Partei Deutschlands (NPD)'' und ''Die Violetten – für spirituelle Politik (DIE VIOLETTEN)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Berlin -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Brandenburg
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# DIE LINKE (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE/B 90)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Freie Demokratische Partei (FDP)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen (BGE)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte (DM)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+|} <!-- Ende Landesliste Brandenburg -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Bremen
+|-
+|
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Christlich Demokratische Union Deutschlands (CDU)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# DIE LINKE (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen (BGE)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte (DM)
+# Menschliche Welt; für das Wohl und Glücklich-Sein aller (MENSCHLICHE WELT)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die Partei „DEMOKRATIE IN BEWEGUNG (DiB)“ reichte ebenfalls eine Landesliste ein, konnte allerdings nicht genügend Unterstützungsunterschriften aufweisen.
+|} <!-- Ende Landesliste Bremen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Hamburg
+|-
+|
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Christlich Demokratische Union Deutschlands (CDU)
+# Bündnis 90/Die Grünen, Landesverband Hamburg (GRÜNE)
+# Die Linke (DIE LINKE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen (BGE)
+# Demokratie in Bewegung (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+|} <!-- Ende Landesliste Hamburg -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Hessen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# DIE LINKE (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Bürgerrechtsbewegung Solidarität (BüSo)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen (BGE)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte (DM)
+# Ökologisch-Demokratische Partei (ÖDP)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die Parteien „Die Violetten – für spirituelle Politik (DIE VIOLETTEN)“ und „Allianz Deutscher Demokraten“ reichten ebenfalls Landeslisten ein. Erstere konnte allerdings nicht die nötigen Unterstützungsunterschriften vorweisen, zweitere nahm ihre Landesliste zurück.
+|} <!-- Ende Landesliste Hessen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Mecklenburg-Vorpommern
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# DIE LINKE (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Freie Demokratische Partei (FDP)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen; Die Grundeinkommenspartei (BGE)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+
+Die Partei „Deutsche Mitte (DM)“ reichte ebenfalls eine Landesliste ein, konnte allerdings nicht genügend Unterstützungsunterschriften aufweisen.
+|} <!-- Ende Landesliste Mecklenburg-Vorpommern -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Niedersachsen
+|-
+|
+# Christlich Demokratische Union Deutschlands in Niedersachsen (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# DIE LINKE. Niedersachsen (DIE LINKE.)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# FREIE WÄHLER Niedersachsen (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen – Die Grundeinkommenspartei (BGE)
+# DEMOKRATIE IN BEWEGUNG (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte – Politik geht anders… (DM)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eine Landesliste einreichenden Parteien ''Bündnis C – Christen für Deutschland'' (''Bündnis C''), ''Die Urbane. Eine HipHop Partei'' – Landesverband Niedersachsen (''du.'' – LV Niedersachsen) und ''Menschliche Welt – für das Wohl und Glücklich-Sein aller'' (''MENSCHLICHE WELT'') waren nicht wahlvorschlagsberechtigt.
+|} <!-- Ende Landesliste Niedersachsen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Nordrhein-Westfalen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# DIE LINKE (DIE LINKE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Ab jetzt…Demokratie durch Volksabstimmung (Volksabstimmung)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Sozialistische Gleichheitspartei, Vierte Internationale (SGP)
+# Allianz Deutscher Demokraten
+# Bündnis Grundeinkommen; Die Grundeinkommenspartei (BGE)
+# DEMOKRATIE IN BEWEGUNG (DiB)
+# Deutsche Kommunistische Partei (DKP)
+# Deutsche Mitte (DM)
+# Partei der Humanisten (Die Humanisten)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eine Landesliste einreichenden Parteien ''Hier und jetzt – Die Zukunft (HJZ),'' ''DIE EINHEIT (DIE EINHEIT),'' ''Bündnis C – Christen für Deutschland (Bündnis C)'' und ''Plattdüütsch Sassenland (PS)'' sind nicht wahlvorschlagsberechtigt.
+|} <!-- Ende Landesliste Nordrhein-Westfalen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Rheinland-Pfalz
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# DIE LINKE (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# Piratenpartei Deutschland (PIRATEN)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen – Die Grundeinkommenspartei (BGE)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Bündnis C – Christen für Deutschland (Bündnis C),'' ''DEMOKRATIE IN BEWEGUNG (DiB),'' ''DIE EINHEIT (DIE EINHEIT)'' und ''PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Rheinland-Pfalz -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Saarland
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# DIE LINKE (DIE LINKE)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen – Die Grundeinkommenspartei (BGE)
+# Deutsche Mitte – Politik geht anders… (DM)
+# Partei der Vernunft (PDV)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+|} <!-- Ende Landesliste Saarland -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Sachsen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# DIE LINKE (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Freie Demokratische Partei (FDP)
+# Piratenpartei Deutschland (PIRATEN)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Bürgerrechtsbewegung Solidarität (BüSo)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen – Die Grundeinkommenspartei (BGE)
+# Demokratie in Bewegung (DiB)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Deutsche Kommunistischen Partei (DKP)'' und ''Partei Deutsche Mitte (DM)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Sachsen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Sachsen-Anhalt
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# DIE LINKE (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Allianz für Menschenrechte, Tier- und Naturschutz (Tierschutzallianz)
+# Bündnis Grundeinkommen (BGE)
+# DEMOKRATIE IN BEWEGUNG (DiB)
+# Magdeburger Gartenpartei (MG)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Liberal-Konservative Reformer (LKR),'' ''PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)'' und ''Partei Deutsche Mitte (DM)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Sachsen-Anhalt -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Schleswig-Holstein
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# DIE LINKE (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# FREIE WÄHLER (FREIE WÄHLER)
+# Bündnis Grundeinkommen (BGE)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Piratenpartei Deutschland (PIRATEN),'' ''Demokratie in Bewegung (DiB)'' und ''V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)'' wurden vom Landeswahlausschuss zurückgewiesen.
+|} <!-- Ende Landesliste Schleswig-Holstein -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"| Thüringen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# DIE LINKE (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# BÜNDNIS 90/DIE GRÜNEN (GRÜNE)
+# Nationaldemokratische Partei Deutschland (NPD)
+# Freie Demokratische Partei (FDP)
+# Piratenpartei Deutschland (PIRATEN)
+# FREIE WÄHLER in Thüringen (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei / Familie, Gerechtigkeit, Umwelt (ÖDP / Familie. .)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bündnis Grundeinkommen Die Grundeinkommenspartei (BGE)
+# Deutsche Mitte Politik geht anders… (DM)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# V-Partei³ – Partei der Veränderung, Vegetarier und Veganer (V-Partei³)
+
+Die „PARTEI MENSCH UMWELT TIERSCHUTZ (Tierschutzpartei)“ und die „Deutsche Kommunistische Partei (DKP)“ reichten ebenfalls Landeslisten ein, welche aber nicht genug Unterstützungsunterschriften vorweisen konnten. Die „Kommunistische Partei Deutschlands (KPD)“, welche ebenfalls seine Landesliste einreichte, war schon zuvor vom Bundeswahlausschuss nicht als Partei für die Bundestagswahl 2017 anerkannt worden.
+|}<!-- Ende Landesliste Thüringen -->
+
+=== Spitzenkandidaten und Listenführer ===
+Die Parteien benennen traditionell ihre „[[Kandidat#Spitzenkandidat|Spitzenkandidaten]]“, die sie im Bundestagswahlkampf politisch anführen. Die beiden größten Parteien (auf Bundesebene CDU/CSU und SPD) nennen den Spitzenkandidaten fast immer „[[Kanzlerkandidat]]en“, die jeweils mit dem Ziel antreten, Kanzler der Bundesrepublik Deutschland zu werden. Die Begriffe „Kanzlerkandidat“ oder „Spitzenkandidat“ sind im Wahlrecht nicht verankert. Der Bundeskanzler wird nicht direkt, sondern durch die Mitglieder des Deutschen Bundestags gewählt. Auf Bundesebene hat die Nominierung von Spitzen- oder Kanzlerkandidaten hohe politische Bedeutung. In den einzelnen Bundesländern werden die Listenführer der Landesliste einer Partei ebenfalls häufig als Spitzenkandidaten bezeichnet.
+
+==== In Umfragen regelmäßig genannte Parteien ====
+{| class="wikitable"
+|-
+! CDU/CSU !! SPD !! Die Linke !! Bündnis 90 /<br />Die Grünen !! FDP !! AfD
+|- style="text-align:center;"
+|<div style="position:relative; width:120px; height:150px; overflow:hidden;"><div style="position:relative; left:0px;">[[Datei:Angela Merkel (2016-09-16 BRATISLAVA SUMMIT).jpg|120px]]</div></div>
+|<div style="position:relative; width:120px; height:150px; overflow:hidden;"><div style="position:relative; left:-15px;">[[Datei:Maischberger - 2017-05-24-3685.jpg|150px]]</div></div>
+|<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px;">[[Datei:DIE LINKE Bundesparteitag Mai 2014 Bartsch, Dietmar.jpg|75px]]</div></div>
+<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px;">[[Datei:2014-09-11 - Sahra Wagenknecht MdB - 8301.jpg|75px]]</div></div>
+|<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px; top:-8px;">[[Datei:Katrin Göring-Eckardt (cropped).jpg|75px]]</div></div>
+<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px; top:-8px;">[[Datei:16-09-02-Cem Özdemir-RalfR-RR2 4940.jpg|75px]]</div></div>
+|<div style="position:relative; width:120px; height:150px; overflow:hidden;"><div style="position:relative; left:-1px;">[[Datei:ChristianLindner-FDP-1 (cropped 1).jpg|125px]]</div></div>
+|<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px;">[[Datei:Gauland2014 (cropped).jpg|75px]]</div></div>
+<div style="position:relative; width:120px; height:75px; overflow:hidden;"><div style="position:relative; left:0px;">[[Datei:2017-11-29-Alice Weidel-Maischberger-5664.jpg|112x112px]]</div></div>
+|-
+| style="width:16%"| [[Angela Merkel]]
+| style="width:16%"| [[Martin Schulz]]
+| style="width:17%"| [[Dietmar Bartsch]] und<br>[[Sahra Wagenknecht]]
+| style="width:18%"| [[Katrin Göring-Eckardt]]<br>und [[Cem Özdemir]]
+| style="width:15%"| [[Christian Lindner]]
+| style="width:17%"| [[Alexander Gauland]]<br>und [[Alice Weidel]]
+|}
+
+===== CDU/CSU =====
+Die seit 2005 amtierende Bundeskanzlerin [[Angela Merkel]] gab am 20. November 2016 bekannt, dass sie 2017 für eine vierte Amtszeit kandidieren wolle.<ref>{{Internetquelle |url=https://www.cdu.de/artikel/merkel-will-kandidieren |titel=Merkel will kandidieren |hrsg=[[Christlich Demokratische Union Deutschlands|CDU]] |datum=2016-11-20 |abruf=2016-11-28 |archiv-url=https://web.archive.org/web/20200604111131/https://www.cdu.de/artikel/merkel-will-kandidieren |archiv-datum=2020-06-04}}</ref> Ende Januar 2017 stellte der CSU-Parteivorsitzende [[Horst Seehofer]] klar, dass Merkel gemeinsame Kanzlerkandidatin der CDU und der CSU werde.<ref>{{Internetquelle| url=https://www.sueddeutsche.de/politik/parteien-seehofer-merkel-wird-gemeinsame-kanzlerkandidatin-der-union-dpa.urn-newsml-dpa-com-20090101-170129-99-70913| titel=Seehofer: Merkel wird gemeinsame Kanzlerkandidatin der Union | datum=2017-01-29 | werk=[[Süddeutsche Zeitung]] | abruf=2020-08-26}}</ref>
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Union|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Union|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Union|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Union|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|[[Wolfgang Schäuble]]
+|Bayern (CSU)
+|[[Joachim Herrmann (Politiker, 1956)|Joachim Herrmann]]
+|-
+|Berlin
+|[[Monika Grütters]]
+|Brandenburg
+|[[Michael Stübgen]]
+|-
+|Bremen
+|[[Elisabeth Motschmann]]
+|Hamburg
+|[[Marcus Weinberg (Politiker)|Marcus Weinberg]]
+|-
+|Hessen
+|[[Helge Braun]]
+|Mecklenburg-Vorpommern
+|'''[[Angela Merkel]]'''
+|-
+|Niedersachsen
+|[[Ursula von der Leyen]]
+|Nordrhein-Westfalen
+|[[Hermann Gröhe]]
+|-
+|Rheinland-Pfalz
+|[[Patrick Schnieder]]
+|Saarland
+|[[Peter Altmaier]]
+|-
+|Sachsen
+|[[Thomas de Maizière]]
+|Sachsen-Anhalt
+|[[Heike Brehmer]]
+|-
+|Schleswig-Holstein
+|[[Johann Wadephul]]
+|Thüringen
+|[[Manfred Grund (Politiker, 1955)|Manfred Grund]]
+|}
+
+===== SPD =====
+Der damalige SPD-Parteivorsitzende [[Sigmar Gabriel]] gab am 24. Januar 2017 bekannt, dass er zugunsten von [[Martin Schulz]] auf die Kanzlerkandidatur und den Parteivorsitz verzichten werde. Schulz wurde am 29. Januar vom Parteivorstand als Kanzlerkandidat nominiert und am 19. März 2017 auf einem außerordentlichen Bundesparteitag mit 100 % der gültigen Stimmen zum Parteivorsitzenden und einstimmig zum Kanzlerkandidaten der SPD gewählt.<ref>{{Internetquelle |autor=cte/Reuters/AFP |url=https://www.spiegel.de/politik/deutschland/martin-schulz-mit-100-prozent-zum-parteichef-der-spd-gewaehlt-a-1139478.html |titel=Schulz mit 100 Prozent zum SPD-Parteichef gewählt |datum=2017-03-19 |werk=[[Spiegel Online]] |abruf=2017-03-19}}</ref>
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|SPD|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|SPD|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|SPD|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|SPD|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|[[Leni Breymaier]]
+|Bayern
+|[[Florian Pronold]]
+|-
+|Berlin
+|[[Eva Högl]]
+|Brandenburg
+|[[Dagmar Ziegler]]
+|-
+|Bremen
+|[[Sarah Ryglewski]]
+|Hamburg
+|[[Aydan Özoğuz]]
+|-
+|Hessen
+|[[Michael Roth (Politiker)|Michael Roth]]
+|Mecklenburg-Vorpommern
+|[[Sonja Steffen]]
+|-
+|Niedersachsen
+|[[Thomas Oppermann (Politiker)|Thomas Oppermann]]
+|Nordrhein-Westfalen
+|'''[[Martin Schulz]]'''
+|-
+|Rheinland-Pfalz
+|[[Andrea Nahles]]
+|Saarland
+|[[Heiko Maas]]
+|-
+|Sachsen
+|[[Daniela Kolbe]]
+|Sachsen-Anhalt
+|[[Burkhard Lischka]]
+|-
+|Schleswig-Holstein
+|[[Bettina Hagedorn]]
+|Thüringen
+|[[Carsten Schneider]]
+|}
+
+===== Die Linke =====
+Im Dezember 2016 wählte der Parteivorstand der Linken die Fraktionsvorsitzenden [[Sahra Wagenknecht]] und [[Dietmar Bartsch]] zu ihren Spitzenkandidaten für die Bundestagswahl. Darüber hinaus gab der Parteivorstand bekannt, dass im Falle möglicher Koalitionsverhandlungen die Parteiführung, d.&nbsp;h. [[Katja Kipping]] und [[Bernd Riexinger]], über deren Durchführung entscheidet.
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Linke|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Linke|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Linke|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Linke|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|[[Bernd Riexinger]]
+|Bayern
+|[[Klaus Ernst]]
+|-
+|Berlin
+|[[Petra Pau]]
+|Brandenburg
+|[[Kirsten Tackmann]]
+|-
+|Bremen
+|[[Doris Achelwilm]]
+|Hamburg
+|[[Fabio De Masi]]
+|-
+|Hessen
+|[[Sabine Leidig]]
+|Mecklenburg-Vorpommern
+|'''[[Dietmar Bartsch]]'''
+|-
+|Niedersachsen
+|[[Pia Zimmermann]]
+|Nordrhein-Westfalen
+|'''[[Sahra Wagenknecht]]'''
+|-
+|Rheinland-Pfalz
+|[[Alexander Ulrich]]
+|Saarland
+|[[Thomas Lutze]]
+|-
+|Sachsen
+|[[Katja Kipping]]
+|Sachsen-Anhalt
+|[[Petra Sitte]]
+|-
+|Schleswig-Holstein
+|[[Cornelia Möhring]]
+|Thüringen
+|[[Martina Renner]]
+|}
+
+===== Bündnis 90/Die Grünen =====
+Bei einer [[Urwahl|Ur-]] und [[Briefwahl]] des Spitzenduos standen vier Kandidaten zur Wahl. 58,96 % der ca. 60.000 Parteimitglieder beteiligten sich. Das Ergebnis wurde am 18. Januar 2017 bekannt gegeben: Auf den für Frauen reservierten Platz gab es mit [[Katrin Göring-Eckardt]] nur eine Anwärterin, sie erhielt 70,63 % der Stimmen. Auf [[Cem Özdemir]] entfielen 35,96 % der Stimmen und damit 75 Stimmen mehr als auf [[Robert Habeck]] mit 35,74 %. [[Anton Hofreiter]] konnte 26,19 % für sich gewinnen.<ref>{{Internetquelle |url=http://www.abendblatt.de/politik/article209315315/Gruenen-Mitglieder-stimmen-fuer-Oezdemir-als-Spitzenkandidaten.html |titel=Katrin Göring-Eckardt und Cem Özdemir bilden Spitzenduo der Grünen |werk=Hamburger Abendblatt |datum=2017-01-18 |abruf=2017-04-23}}</ref><ref>{{Webarchiv|url=http://www.gruene.de/ueber-uns/2017/katrin-goering-eckardt-und-cem-oezdemir-gewinnen-die-urwahl.html |wayback=20170216123559 |text=Katrin Göring-Eckardt und Cem Özdemir gewinnen die Urwahl}}</ref> Özdemir kam auf Listenplatz zwei in Baden-Württemberg, für den ersten Platz war eine Frau vorgesehen.
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Grüne|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Grüne|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Grüne|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|Grüne|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|[[Kerstin Andreae]]
+|Bayern
+|[[Claudia Roth]]
+|-
+|Berlin
+|[[Lisa Paus]]
+|Brandenburg
+|[[Annalena Baerbock]]
+|-
+|Bremen
+|[[Kirsten Kappert-Gonther]]
+|Hamburg
+|[[Anja Hajduk]]
+|-
+|Hessen
+|[[Daniela Wagner]]
+|Mecklenburg-Vorpommern
+|[[Claudia Müller (Politikerin)|Claudia Müller]]
+|-
+|Niedersachsen
+|[[Julia Verlinden]]
+|Nordrhein-Westfalen
+|[[Britta Haßelmann]]
+|-
+|Rheinland-Pfalz
+|[[Tabea Rößner]]
+|Saarland
+|[[Markus Tressel]]
+|-
+|Sachsen
+|[[Monika Lazar]]
+|Sachsen-Anhalt
+|[[Steffi Lemke]]
+|-
+|Schleswig-Holstein
+|[[Luise Amtsberg]]
+|Thüringen
+|'''[[Katrin Göring-Eckardt]]'''
+|}
+
+===== FDP =====
+Im November 2016 wurde der Parteivorsitzende [[Christian Lindner]] zum Spitzenkandidaten für die [[Landtagswahl in Nordrhein-Westfalen 2017]] sowie für die Bundestagswahl gewählt.<ref>{{Webarchiv|url=https://www.swp.de/bietigheim/nachrichten/politik/fdp-setzt-fuer-wahljahr-2017-auf-christian-lindner-14022968.html |wayback=20161201145326 |text=FDP setzt für Wahljahr 2017 auf Christian Lindner}}</ref>
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|FDP|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|FDP|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|FDP|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|FDP|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|[[Michael Theurer]]
+|Bayern
+|[[Daniel Föst]]
+|-
+|Berlin
+|[[Christoph Meyer (Politiker)|Christoph Meyer]]
+|Brandenburg
+|[[Linda Teuteberg]]
+|-
+|Bremen
+|[[Lencke Wischhusen|Lencke Steiner]]
+|Hamburg
+|[[Katja Suding]]
+|-
+|Hessen
+|[[Nicola Beer]]
+|Mecklenburg-Vorpommern
+|[[Hagen Reinhold]]
+|-
+|Niedersachsen
+|[[Christian Dürr]]
+|Nordrhein-Westfalen
+|'''[[Christian Lindner]]'''
+|-
+|Rheinland-Pfalz
+|[[Manuel Höferlin]]
+|Saarland
+|[[Oliver Luksic]]
+|-
+|Sachsen
+|[[Torsten Herbst]]
+|Sachsen-Anhalt
+|[[Frank Sitta]]
+|-
+|Schleswig-Holstein
+|[[Wolfgang Kubicki]]
+|Thüringen
+|[[Thomas Kemmerich]]
+|}
+
+===== AfD =====
+Der Bundesvorstand der AfD beschloss im November 2016, mit einer „Spitzenmannschaft“ statt eines Spitzenkandidaten in die Wahl zu gehen.<ref>{{Internetquelle |url=https://www.tagesspiegel.de/politik/afd-chefin-petry-wird-nicht-alleinige-spitzenkandidatin-5236072.html |titel=AfD-Chefin Petry wird nicht alleinige Spitzenkandidatin |autor= |hrsg= |werk=[[Der Tagesspiegel]] |datum=2016-11-19 |abruf=2016-11-19}}</ref> Darüber wurde am 23. April 2017 auf dem [[Köln]]er Bundesparteitag entschieden. 67,7 % der Delegierten stimmten für den Vorschlag, [[Alexander Gauland]] und [[Alice Weidel]] als Spitzenkandidaten zu nominieren.<ref>{{Internetquelle |url=https://www.faz.net/aktuell/politik/bundestagswahl/alexander-gauland-und-alice-weidel-sind-afd-spitzenkandidaten-14983992.html |titel=AfD wählt Alexander Gauland und Alice Weidel als Spitzenkandidaten |autor= |werk=[[Frankfurter Allgemeine Zeitung#FAZ.NET|FAZ.net]] |datum=2017-04-23 |abruf=2017-04-23}}</ref><ref>{{Webarchiv | url=http://www.zeit.de/news/2017-04/23/parteien-afd-kuert-spitzenteam-fuer-die-bundestagswahl-23061603 | wayback=20170424000935 | text=''AfD wählt ungleiches Spitzenduo: Gauland und Weidel Parteitag in Köln.''}} In: ''zeit.de,'' 23. April 2017, abgerufen am 23. April 2017</ref>
+{| class="wikitable" style="border-width:0;"
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|AfD|dunkel|DE}};" style="width:160px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|AfD|dunkel|DE}};" style="width:160px;" | Listenführer<ref name="BV" />
+! rowspan="9" class="hintergrundfarbe-basis" style="border-width:0;" |
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|AfD|dunkel|DE}};" style="width:180px;" | Land 
+! style="border-bottom:3px solid #{{Wahldiagramm/Partei|AfD|dunkel|DE}};" style="width:160px;" | Listenführer
+|-
+|Baden-Württemberg
+|'''[[Alice Weidel]]'''
+|Bayern
+|[[Martin Hebner]]
+|-
+|Berlin
+|[[Beatrix von Storch]]
+|Brandenburg
+|'''[[Alexander Gauland]]'''
+|-
+|Bremen
+|[[Frank Magnitz]]
+|Hamburg
+|[[Bernd Baumann]]
+|-
+|Hessen
+|[[Mariana Harder-Kühnel]]
+|Mecklenburg-Vorpommern
+|[[Leif-Erik Holm]]
+|-
+|Niedersachsen
+|[[Armin-Paul Hampel]]
+|Nordrhein-Westfalen
+|[[Martin Renner]]
+|-
+|Rheinland-Pfalz
+|[[Sebastian Münzenmaier]]
+|Saarland
+|[[Christian Wirth (Politiker)|Christian Wirth]]
+|-
+|Sachsen
+|[[Frauke Petry]]
+|Sachsen-Anhalt
+|[[Martin Reichardt (Politiker)|Martin Reichardt]]
+|-
+|Schleswig-Holstein
+|[[Bruno Hollnagel]]
+|Thüringen
+|[[Stephan Brandner]]
+|}
+
+==== Andere Parteien ====
+* Die [[Partei Mensch Umwelt Tierschutz]] stellte keine bundesweiten Spitzenkandidaten auf, da sie sich vor allem für ihre politischen Grundsatzforderungen wählbar machen wollte.<ref>[https://www.tierschutzpartei.de/partei/wahl/bundestagswahl-2017/ tierschutzpartei.de]</ref>
+* [[Bündnis Grundeinkommen|Bündnis Grundeinkommen (BGE) – Die Grundeinkommenspartei]] trat ohne Direktkandidaten mit Landeslisten für die [[Zweitstimme]] an.<ref>Öffentliche Sitzung des Bundeswahlausschusses am 7. Juli 2017: [https://www.youtube.com/watch?v=AJDxRvC3Wnk ''#BGE ist wählbar''] Ausschnitt Zulassungsbesprechung ''Bündnis Grundeinkommen,'' in ''youtube.com,'' 7. Juli 2017. Abgerufen am 9. Juli 2017.</ref>
+* Die [[Ökologisch-Demokratische Partei|ÖDP]] stellte keinen bundesweiten Spitzenkandidaten auf, aber Listenführer für die Landeslisten.
+* Kanzlerkandidat für [[Die PARTEI]] war [[Serdar Somuncu]].<ref>{{Internetquelle |url=https://www.merkur.de/politik/partei-kabarettist-serdar-somuncu-will-bundeskanzler-werden-zr-7038115.html |titel=Kabarettist Somuncu will Bundeskanzler werden |werk= |datum=2016-12-02 |abruf=2016-12-02}}</ref>
+* Spitzenkandidaten der [[Piratenpartei Deutschland|Piratenpartei]] waren Anja Hirschel, [[Sebastian Alscher]] und René Pickhardt.<ref>{{Internetquelle |url=https://www.piratenpartei.de/2017/03/25/bundesparteitag-spitzentrio-traegt-piraten-in-den-deutschen-bundestag/ |titel=Bundesparteitag: Spitzentrio trägt PIRATEN in den Deutschen Bundestag › Piratenpartei Deutschland |autor=Piratenpartei Deutschland |datum=2017-03-25 |abruf=2017-04-23}}</ref>
+* Für die [[Partei der Humanisten]] trat Philipp Schaub als Spitzenkandidat an.<ref>{{Internetquelle |url=https://parteiderhumanisten.de/wp2/landesverband-nrw/ |titel=Bundesparteitag: Die Humanisten Nordrhein-Westfalen › Partei der Humanisten |autor=Partei der Humanisten |datum=2017-09-11 |abruf=2017-09-11}}</ref>
+* Spitzenkandidat für die [[Bayernpartei]] war Richard Progl aus [[München]].
+
+=== Wahlprogramme ===
+==== In Umfragen regelmäßig genannte Parteien ====
+===== CDU/CSU =====
+Das gemeinsame Wahlprogramm von CDU und CSU wurde am [[3. Juli]] 2017 beschlossen.<ref>{{Internetquelle |url=https://www.cdu.de/artikel/10000-ideen-fuer-deutschland/ |titel=10.000 Ideen für Deutschland |werk=cdu.de |abruf=2017-05-23 |archiv-datum=2017-08-10 |archiv-url=https://web.archive.org/web/20170810090421/https://www.cdu.de/artikel/10000-ideen-fuer-deutschland |offline=ja |archiv-bot=2026-08-10 15:11:26 InternetArchiveBot }}</ref> Ein Programmentwurf wurde an demselben Tage veröffentlicht.<ref>{{Webarchiv|url=https://www.cdu.de/regierungsprogramm |wayback=20200730013515 |text=Für ein Land, in dem wir gut und gerne leben. Regierungsprogramm 2017–2021. |archiv-bot=2026-08-10 15:11:26 InternetArchiveBot }} In: ''cdu.de.'' 3. Juli 2017, abgerufen am 3. Juli 2017</ref>
+
+===== SPD =====
+Die Delegierten des Parteitags in [[Dortmund]] beschlossen am [[25. Juni]] 2017 das Wahlprogramm mit dem Titel „Es ist Zeit für mehr Gerechtigkeit“.<ref>{{Webarchiv|url=http://www.bundestagswahl-bw.de/wahlprogramm_spd_btwahl2017.html |wayback=20170925181632 |text=Wahlprogramm der SPD}}</ref>
+
+===== Die Linke =====
+Das Wahlprogramm wurde vom [[9. Juni|9.]] bis [[11. Juni]] 2017 auf dem Parteitag in [[Hannover]] verabschiedet.<ref>{{Webarchiv|url=https://www.die-linke.de/wahlen/wahlprogramm/ |wayback=20170710094229 |text=Bundestagswahlprogramm 2017}}</ref>
+
+===== Bündnis 90/Die Grünen =====
+Über das Wahlprogramm wurde vom [[16. Juni|16.]] bis [[18. Juni]] 2017 auf einem Programmparteitag in [[Berlin]] entschieden. Die Veröffentlichung des finalen Programmtextes fand am 26. Juni 2017 statt.<ref>{{Internetquelle |url=https://www.gruene.de/ueber-uns/2017/gruenes-wahlprogramm-zur-bundestagswahl-2017-zukunft-wird-aus-mut-gemacht.html |titel=Grünes Wahlprogramm zur Bundestagswahl 2017: Zukunft wird aus Mut gemacht |werk=gruene.de |datum=2017-06-19 |abruf=2017-06-20 |archiv-datum=2017-06-20 |archiv-url=https://web.archive.org/web/20170620140932/https://www.gruene.de/ueber-uns/2017/gruenes-wahlprogramm-zur-bundestagswahl-2017-zukunft-wird-aus-mut-gemacht.html |offline=ja |archiv-bot=2026-08-10 15:11:26 InternetArchiveBot }}</ref>
+
+===== FDP =====
+Das Wahlprogramm wurde am [[30. April]] 2017 auf dem Bundesparteitag in Berlin beschlossen.<ref>{{Webarchiv|url=https://www.fdp.de/position/68-ord-bundesparteitag |wayback=20180612145756 |text=68. Ord. Bundesparteitag}}</ref>
+
+===== AfD =====
+Das Wahlprogramm wurde am [[23. April]] 2017 auf dem Bundesparteitag in [[Köln]] beschlossen.<ref>{{Internetquelle |url=https://www.afd.de/wp-content/uploads/sites/111/2017/06/2017-06-01_AfD-Bundestagswahlprogramm_Onlinefassung.pdf |titel=Programm für Deutschland — Wahlprogramm der Alternative für Deutschland für die Wahl zum Deutschen Bundestag am 24. September 2017 |werk=afd.de |format=PDF |abruf=2017-06-25 |archiv-url=https://web.archive.org/web/20170926062925/https://www.afd.de/wp-content/uploads/sites/111/2017/06/2017-06-01_AfD-Bundestagswahlprogramm_Onlinefassung.pdf |archiv-datum=2017-09-26}}</ref><ref>{{Internetquelle |url=https://www.afd.de/wp-content/uploads/sites/111/2017/08/AfD_kurzprogramm_a4-quer_210717.pdf |titel=Programm für Deutschland — Kurzfassung des Wahlprogramms der Alternative für Deutschland für die Wahl zum Deutschen Bundestag am 24. September 2017 |werk=afd.de |format=PDF |abruf=2017-09-15}}</ref>
+
+==== Andere Parteien ====
+Die [[Freie Wähler (Bundesvereinigung)|Bundesvereinigung der Freien Wähler]] entstand aus dem [[Bundesverband Freie Wähler Deutschland]] heraus, in dem kommunale [[Wählergemeinschaft]]en zusammengeschlossen sind, und ist mit diesem eng personell verzahnt.
+
+Die Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative ([[Apronym]]: [[Die PARTEI|PARTEI]]) ist eine [[2004]] von Redakteuren des [[Satire]]magazins ''[[Titanic (Magazin)|Titanic]]'' gegründete deutsche [[politische Partei]] mit [[Parodie|satirischem]] Charakter.
+
+Die [[Partei Mensch Umwelt Tierschutz]] trat unter dem Titel „Ehrliche Politik für alle – Alternativen zur Alternativlosigkeit“ zur Bundestagswahl an.<ref>{{cite web | title = Wahlprogramm zur Bundestagswahl 2017 der Partei Mensch Umwelt Tierschutz | url = https://www.tierschutzpartei.de/partei/wahl/bundestagswahl-2017/wahlprogramm/ | archiveurl = https://web.archive.org/web/20170928011343/https://www.tierschutzpartei.de/partei/wahl/bundestagswahl-2017/wahlprogramm/ | archivedate = 2017-09-28}}</ref>
+
+Die [[Piratenpartei Deutschland]] hat Ende Juni ihr Wahlprogramm veröffentlicht.<ref>{{Internetquelle |url=http://wiki.piratenpartei.de/Bundestagswahl_2017/Wahlprogramm |titel=Bundestagswahl 2017/Wahlprogramm – Piratenwiki |sprache=de |abruf=2017-07-19}}</ref>
+
+Das bundespolitische Programm der [[Ökologisch-Demokratische Partei|ÖDP]] wurde am [[12. März]] 2017 auf dem Bundesparteitag in [[Frankfurt am Main|Frankfurt]] beschlossen und stand unter dem Leitmotto „Mensch vor Profit“.<ref>{{Internetquelle |url=https://www.oedp.de/programm/bundesprogramm/ |titel=Bundespolitisches Programm der ÖDP |abruf=2017-05-29}}</ref>
+
+Das [[Bündnis Grundeinkommen]] setzt sich für die Einführung des [[Bedingungsloses Grundeinkommen|Bedingungslosen Grundeinkommens]] ein.<ref>Bündnis Grundeinkommen: [https://www.buendnis-grundeinkommen.de/programm/ ''Programm.''] In: ''buendnis-grundeinkommen.de.'' Abgerufen am 9. Juli 2017.</ref>
+
+Wahlkampf-Forderungen der [[Demokratie in Bewegung|DiB]] zur Bundestagswahl wurden auf dem 2. Bundesparteitag am [[27. August]] 2017 in Köln verabschiedet.<ref>{{Literatur |Titel=Dein Programm |Datum= |Online=[https://bewegung.jetzt/dein-programm/ online] |Abruf=2017-09-04 }}</ref>
+
+Die [[Partei für Gesundheitsforschung]] trat erstmals zur Bundestagswahl an. Sie fordert zielgerichtete Investitionen in die Forschung und Entwicklung von [[Kausaltherapie]]n gegen altersbedingte Krankheiten.<ref>{{Internetquelle |url=https://parteifuergesundheitsforschung.de/wahlprogramm-der-partei-fuer-gesundheitsforschung-fuer-die-bundestagswahl-2017 |titel=Wahlprogramm der PARTEI für Gesundheitsforschung für die Bundestagswahl 2017 |autor= |hrsg= |werk= |datum= |abruf=2017-07-19}}</ref>
+
+Die erst 2017 gegründete Partei [[Die Grauen – Für alle Generationen]] unterstrich in ihrem Wahlprogramm 2017 die Gefahr der Altersarmut und forderte politische Aufmerksamkeit für Familien.<ref>{{cite web|url=http://diegrauen.de/wp-content/uploads/2017/05/Parteiprogramm-2017.pdf|title=Parteiprogramm 2017 der Grauen|publisher=|archiveurl=https://web.archive.org/web/20170730232109/http://diegrauen.de/wp-content/uploads/2017/05/Parteiprogramm-2017.pdf|archivedate=2017-07-30}}</ref>
+
+Die ''Partei der Humanisten'' trat bei der Bundestagswahl 2017 zum ersten Mal zur Wahl an und fordert in ihrem Grundsatzprogramm eine [[Humanismus|humanistische]] Politik mit den Schwerpunkten Bildung, Forschung, [[Säkularisierung]] und Selbstbestimmung. Darüber hinaus will die Partei ein stärkeres [[Europäisches Parlament|Europaparlament]].<ref>{{Internetquelle |url=https://parteiderhumanisten.de/wp2/politik/grundsatzprogramm/ |titel=Grundsatzprogramm – Partei der Humanisten |abruf=2017-09-29}}</ref>
+
+=== Koalitionsaussagen ===
+Sowohl Vertreter der CDU als auch der SPD sprachen sich zu Beginn des Wahljahres gegen eine Fortführung der Großen Koalition nach der Bundestagswahl aus. Der CDU-Politiker und parlamentarische Staatssekretär im Bundesfinanzministerium, [[Jens Spahn]], sagte, eine Große Koalition werde nicht angestrebt.<ref name="spiegel_2017-01-25">{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/martin-schulz-reaktionen-von-spd-cdu-gruenen-und-linken-a-1131630.html |titel=CDU kritisiert Sturzgeburt, SPD gibt sich euphorisch |werk=[[Spiegel Online]] |abruf=2017-01-30}}</ref> Auch der SPD-Fraktionsvorsitzende [[Thomas Oppermann (Politiker)|Thomas Oppermann]] lehnte dies Ende Januar 2017 ab.<ref>{{Internetquelle |url=http://www.zeit.de/politik/deutschland/2017-01/spd-fraktionschef-thomas-oppermann-bundestagswahl-grosse-koalition |titel=SPD lehnt weitere große Koalition ab |autor= |hrsg= |werk=[[Die Zeit]] |datum=2017-01-28 |abruf=2017-04-23}}</ref> Die damalige SPD-Generalsekretärin [[Katarina Barley]] sagte, niemand in der SPD wolle die Fortführung der Großen Koalition.<ref>{{Internetquelle |url=https://rp-online.de/politik/deutschland/katarina-barley-martin-schulz-soll-in-nrw-einheizen_aid-17949585 |titel=Interview mit SPD-Generalsekretärin Katarina Barley: Martin Schulz soll in NRW 'einheizen' |autor=Jan Drebes, Eva Quadbeck |werk=rp-online.de |abruf=2017-04-23}}</ref> Eine Koalition mit der AfD lehnten alle in [[18. Deutscher Bundestag|der 18. Legislaturperiode]] im Bundestag vertretenen Parteien und die FDP ab.
+
+== Ausgangslage ==
+{{Wahldiagramm
+| LAND = DE
+| GUV = ja
+| PROZENT = nein
+| AUSRICHTUNG = rechts
+| TITEL = [[Bundestagswahl 2013]]
+| TITEL2 = <small>(Zweitstimmen)</small><ref name="Wahl 2013">{{cite web|url=https://www.bundeswahlleiter.de/bundestagswahlen/2013/ergebnisse.html|title=Ergebnisse|publisher=Der Bundeswahlleiter|website=www.bundeswahlleiter.de}}</ref>
+| SPERRKLAUSEL = 5
+| PARTEI1 = Union
+| ERGEBNIS1 = 41.5
+| PARTEI2 = SPD
+| ERGEBNIS2 = 25.7
+| PARTEI3 = LINKE
+| ERGEBNIS3 = 8.6
+| PARTEI4 = GRÜNE
+| ERGEBNIS4 = 8.4
+| PARTEI5 = FDP
+| ERGEBNIS5 = 4.8
+| PARTEI6 = AFD
+| ERGEBNIS6 = 4.7
+| PARTEI7 = PIRATEN
+| ERGEBNIS7 = 2.2
+| PARTEI8 = Sonst.
+| ERGEBNIS8 = 4.1
+}}
+
+Bei der Bundestagswahl 2013 blieb die FDP unter der Sperrklausel von 5 % und war damit im [[18. Deutscher Bundestag|18. Deutschen Bundestag]] nicht vertreten. Damit verlor die bisherige Regierungskoalition aus CDU, CSU und FDP ihre Bundestagsmehrheit. Die absolute Mehrheit der Bundestagssitze verpassten die [[Unionsparteien]] trotz starker Zugewinne um fünf Sitze. Die SPD legte leicht zu, verfehlte jedoch das Ziel einer [[Rot-grüne Koalition|rot-grünen]] Mehrheit deutlich. [[Bündnis 90/Die Grünen]] verlor Stimmen ebenso wie [[Die Linke]], die allerdings erstmals die drittstärkste [[Fraktion (Bundestag)|Fraktion]] im Bundestag bildete.
+
+Die im Februar 2013 gegründete [[Alternative für Deutschland]] verfehlte mit 4,7 % den Einzug in den 18. Bundestag. Die [[Piratenpartei Deutschland]] verpasste ihn mit 2,2 %. Insgesamt fanden damit 2013 durch die [[Fünf-Prozent-Hürde in Deutschland]] 15,8 % der abgegebenen Wählerstimmen keine parlamentarische Berücksichtigung.
+
+CDU, CSU und SPD einigten sich in der Folge auf eine [[große Koalition]] unter Kanzlerin Merkel. Das [[Kabinett Merkel&nbsp;III]] wurde am 17. Dezember 2013 vereidigt.
+
+== Umfragen und Prognosen ==
+{{Hauptartikel|Bundestagswahl 2017/Umfragen und Prognosen}}
+Bei dieser Bundestagswahl gab es erstmals im größeren Ausmaß journalistische und wissenschaftliche Angebote, die aus den aggregierten Umfragedaten und verschiedenen Rahmendaten [[Prognose]]n über den Wahlausgang auf statistischer Grundlage erstellten – nach dem Vorbild des Datenjournalismus in den [[Vereinigte Staaten|Vereinigten Staaten]], der insbesondere durch [[Nate Silver]] seit der [[Präsidentschaftswahl in den Vereinigten Staaten 2008|Präsidentschaftswahl 2008]] populär geworden ist.<ref>Marvin Strathmann: [https://www.sueddeutsche.de/1.3584122 ''Wahlprognosen: Der nächste Bundeskanzler wird …''] In: ''[[Süddeutsche Zeitung]],'' 20. Juli 2017.</ref>[[Datei:German Opinion Polls 2017 Election.png|mini|hochkant=2.4|Ergebnisse aus Umfragen der Institute ('''A''')llensbach, ('''E''')MNID, ('''F''')ORSA, Forschungsgruppe ('''W''')ahlen, ('''G''')MS, Infratest ('''D''')imap, ('''I''')NSA und IPSO('''S''') zwischen dem 27. September 2013 und dem 21. September 2017.<br />'''Farben: CDU/CSU, <span style="color:#{{Wahldiagramm/Partei|SPD|dunkel|DE}}">SPD</span>, <span style="color:#{{Wahldiagramm/Partei|LINKE|dunkel|DE}}">Linke</span>, <span style="color:#{{Wahldiagramm/Partei|GRÜNE|dunkel|DE}}">Grüne</span>, <span style="color:#{{Wahldiagramm/Partei|FDP|dunkel|DE}}">FDP</span>, <span style="color:#{{Wahldiagramm/Partei|AfD|dunkel|DE}}">AfD</span>, <span style="color:#{{Wahldiagramm/Partei|Piraten|dunkel|DE}}">Piraten</span>, <span style="color:#{{Wahldiagramm/Partei|FW(BV)|dunkel|DE}}">FW</span>. Startpunkte:''' Wahlergebnis bei der Bundestagswahl 2013. '''Endpunkte:''' Wahlergebnis bei der Bundestagswahl 2017.]]
+
+=== Nach der Bundestagswahl 2013–2014 ===
+Nach der Bildung einer Regierungskoalition aus CDU, CSU und SPD nach der [[Bundestagswahl 2013]] wiesen die Umfragen bis zum Ende des Jahres 2014 kaum Veränderungen in der politischen Stimmung auf. So lagen Union, SPD, Linke und Grüne weitestgehend dicht an ihren Bundestagswahlergebnissen. Mit Werten um 5 % galt dies auch für die nicht im Bundestag vertretenen Parteien FDP und AfD, wobei die AfD im Gegensatz zur FDP regelmäßig über der Fünf-Prozent-Marke lag.
+
+Im August bzw. September 2014 fanden in Ostdeutschland drei Landtagswahlen innerhalb von zwei Wochen statt, wonach die FDP die Landesparlamente in Sachsen, Brandenburg und Thüringen verlassen musste, während die AfD in alle drei Parlamente einzog. Bei einer kurz nach den Landtagswahlen veröffentlichten Umfrage von Forsa wurde die AfD erstmals mit einem zweistelligen Wert (10 %) ausgewiesen, während die FDP bei 2 % stand. Alle anderen Parteien bewegten sich weiterhin in etwa auf dem Niveau der Bundestagswahl 2013. Am 14. November 2014 gab die [[Forschungsgruppe Wahlen]] zum ersten Mal in der Geschichte der Meinungsforschung zur politischen Stimmung keinen Wert für die FDP an, sondern führte sie unter den sonstigen Parteien; auch von [[Infratest dimap]] wurde die FDP am 19. Dezember 2014 erstmals unter „Sonstige“ erfasst. Ab Januar 2015 gaben beide Institute wieder die Umfragezahlen der FDP an.
+
+=== 2015 ===
+In der ersten Jahreshälfte [[2015]] ergaben sich weiterhin nur marginale Änderungen der Parteienwerte. Die Unionsparteien wurden selten unter 40 % ausgewiesen, SPD und Linke bewegten sich weiterhin stabil auf, die Grünen leicht über dem Niveau der Bundestagswahl von 2013. Im Gegensatz zum Jahr 2014 hatten die Bürgerschaftswahlen in Bremen und Hamburg keinen Einfluss auf den Bundestrend. Wegen innerparteilicher Konflikte sanken die Umfragewerte der AfD wieder, während die FDP leicht aufholte; beide bewegten sich zwischen 4 % und 5 %.
+
+Durch die [[Flüchtlingskrise in Europa ab 2015|Flüchtlingskrise]] veränderte sich im Herbst 2015 das politische Klima in Deutschland und die Umfragewerte stark. Die Union verlor an Zustimmung in den Umfragen, während die AfD zulegen und die Fünf-Prozent-Hürde deutlich überschreiten konnte.
+
+=== 2016 ===
+Trotz deutlicher Verluste blieb die [[Unionsparteien|Union]] im Gesamtjahr mit 32 bis 35 Prozent klar stärkste Kraft im Bundestrend. Im Jahresverlauf wurden erste stärkere Verluste bei der SPD verzeichnet, die nur noch zwischen 20 und 23 Prozent gesehen wurde. Die Grünen konnten deutlich zulegen und wurden konstant zweistellig ausgewiesen, womit die Partei an dritter oder vierter Stelle stand, in etwa gleichauf mit der AfD, die bei 12 bis 15 Prozent lag und erneut erstmals in Landesparlamente einziehen konnte, mit teils rekordverdächtigen Ergebnissen. Die Linke zeigte sich in den Umfragen schwankungsresistent und lag in einem Korridor von 8 bis 10 Prozent. Die FDP lag seit Februar 2016 ausnahmslos über der Fünf-Prozent-Hürde.
+
+=== 2017 ===
+Nachdem CDU-Chefin [[Angela Merkel]] Ende [[2016]] erklärte, erneut für das Amt der Bundeskanzlerin zu kandidieren, erholte sich die Union in der Folge leicht von ihrem Umfragetief. Nach der Nominierung von [[Martin Schulz]] zum Kanzlerkandidaten Ende Januar 2017 legte die SPD in bundesweiten Umfragen um viele Prozentpunkte zu, während die Union ihre Gewinne wieder abgab.<ref name="ARD_2017-01-30">{{Internetquelle |autor=Friederike Hofmann |url=https://www.tagesschau.de/inland/deutschlandtrend/ |titel=Schulz und Merkel gleichauf |datum=2017-01-25 |werk=tagesschau.de |abruf=2017-01-30}}</ref> Im Februar und März gelang es der SPD, mit der Union in mehreren Umfragen gleichzuziehen und zum Teil sogar zu überflügeln. Dies war zuletzt im Sommer 2010 der Fall gewesen. Beide Parteien lagen zu dieser Zeit bei 30 bis 33 Prozent. Die Frage, ob Merkel oder Schulz die Wahl gewinnt, galt als völlig offen.<ref>{{Internetquelle |url=https://www.welt.de/politik/deutschland/article161843155/SPD-ueberholt-Union-in-neuer-Umfrage.html |titel=SPD überholt Union in Insa-Umfrage |datum=2017-02-06 |werk=[[Die Welt]] |abruf=2017-02-06}}</ref> Neben CDU/CSU verloren nach der Schulz-Nominierung auch Linke, Grüne und AfD mehrere Prozentpunkte, einzig die FDP hielt sich in den Umfragen stabil. Seit diesem Zeitpunkt war bis zur Wahl kein klarer Drittplatzierter mehr auszumachen, so dass in den folgenden Monaten alle vier Parteien häufig in den Umfragen gleichauf lagen. Alle lagen in einem Korridor von ca. 7 bis 11 Prozent.
+
+Trotz des positiven Bundestrends verlor die SPD bei den Landtagswahlen 2017 im März im [[Landtagswahl im Saarland 2017|Saarland]] und im Mai in [[Landtagswahl in Schleswig-Holstein 2017|Schleswig-Holstein]] teils deutlich gegen die CDU, womit auch der erste Verlust eines Ministerpräsidentenamtes durch die SPD während der 12-jährigen Amtszeit Angela Merkels verbunden war. In der Folge erholten sich die Unionsparteien in deutschlandweiten Umfragen, während die SPD wieder deutlich an Wählergunst einbüßte.<ref>{{Internetquelle |url=https://www.merkur.de/politik/bundestagswahl-2017-umfragen-prognosen-datum-schulz-effekt-ist-endgueltig-vorbei-zr-7400305.html |titel=Umfrage zur Bundestagswahl: Der „Schulz-Effekt“ ist endgültig vorbei |datum=2017-05-11 |werk=Merkur |abruf=2017-05-13}}</ref> Nach der Wahlniederlage der SPD um Ministerpräsidentin [[Hannelore Kraft]] bei der [[Landtagswahl in Nordrhein-Westfalen 2017|Landtagswahl in Nordrhein-Westfalen]] im Mai 2017 setzte sich die Union im Bund noch deutlicher von den Sozialdemokraten ab und konnte im Sommer 2017 bis zu 40 % erreichen, während die SPD unter das Bundestagswahlergebnis 2013 rutschte und nur noch bei etwa 20–25 Prozent lag.<ref>{{Internetquelle |url=https://www.n-tv.de/politik/Schwarz-Gelb-waere-im-Bund-moeglich-article19854854.html |titel=Schwarz-Gelb wäre im Bund möglich |datum=2017-05-23 |werk=Merkur |abruf=2017-05-23}}</ref> Nach ihren deutlichen Zugewinnen bei den Landtagswahlen in Schleswig-Holstein und Nordrhein-Westfalen war die FDP im Mai 2017 erstmals seit Frühjahr 2010 in einer Umfrage zweistellig; die Frage, ob sie wieder in den Bundestag einziehen würde, galt seitdem als geklärt.<ref>{{Internetquelle |autor=Philipp Guttmann |url=https://dawum.de/Bundestag/INSA/2017-05-29/ |titel=Bundestagswahl: Wahlumfrage von INSA |werk=[[Dawum]] |datum=2017-05-29 |sprache=de |abruf=2025-12-14}}</ref>
+
+Wenige Tage vor der Wahl wurde die Union institutsübergreifend mit 34–37 Prozent als klar stärkste Kraft gesehen. Ebenfalls einig waren sich die Demoskopen darin, dass die SPD mit 20–23 Prozent die zweitstärkste Partei werden würde. Auch im Rennen um den dritten Platz gingen die Wahlforscher übereinstimmend von einem relativ engen Ausgang zwischen AfD (10–13 %), FDP (9–10,5 %) und Linken (8,5–11 %) aus. Den Grünen (7–8 %) wurde Platz sechs prognostiziert.
+
+Was mögliche Koalitionsoptionen betraf, waren eine Fortsetzung der [[Große Koalition|Großen Koalition]] und eine [[Jamaika-Koalition]] die einzigen Optionen mit einer sicheren Mehrheit. Dass Schwarz-Gelb und/oder Schwarz-Grün eine Mehrheit erreichen würden, galt als unwahrscheinlich, eine Regierung unter SPD-Führung nahezu ausgeschlossen.
+
+== Kampagnen ==
+Impressionen von Wahlkampftouren verschiedener Parteien:<gallery widths="230" heights="166">
+Angela Merkel, Thomas Strobl - 2017248174640 2017-09-05 CDU Wahlkampf Heidelberg - Sven - 1D X MK II - 277 - AK8I4530.jpg|Bundeskanzlerin [[Angela Merkel]] und stellvertretender BW-Ministerpräsident [[Thomas Strobl]] bei einer CDU-Wahlkampfveranstaltung in [[Heidelberg]]<br />(5. September 2017).
+Wahlkampfveranstaltung von Katja Kipping in Kassel.JPG|[[Katja Kipping]], Die Bundesvorsitzende der Partei [[DIE LINKE]] bei ihrer Rede auf einer Wahlkampfveranstaltung auf der [[Treppenstraße]] in [[Kassel]] (9. September 2017).
+Cem Özdemir - 2017255191632 2017-09-12 Cem Session - Cem Özdemir in Mannheim - Sven - 1D X MK II - 021 - B70I7093.jpg|[[Cem Özdemir]], der Bundesvorsitzende [[Bündnis 90/Die Grünen]], in [[Mannheim]] bei Gespräch zum Publikum<br />(12. September 2017).
+Wahlkampfveranstaltung der FDP.JPG|Wahlkampfveranstaltung der [[Freie Demokratische Partei|FDP]] auf dem [[Friedrichsplatz (Kassel)|Opernplatz]] in Kassel unter anderem mit FDP-Generalsekretärin [[Nicola Beer]] und Bundesparteivorsitzendem [[Christian Lindner]] (12. September 2017).
+Jutta Steinruck, Malu Dreyer, Martin Schulz - 2017256193922 2017-09-13 SPD Wahlkampf Ludwigshafen - Sven - 1D X MK II - 0432 - AK8I7241.jpg|SPD-Bundesvorsitzender und Kanzlerkandidat [[Martin Schulz]] bei einer Rede in [[Ludwigshafen am Rhein]]<br />(13. September 2017).
+2017-04-23 AfD Bundesparteitag in Köln -40.jpg|Die [[AfD]] gibt sich im April auf dem [[Bundesparteitag]] in Köln ihr [[Wahlprogramm]]. Außerdem werden die Spitzenkandidaten [[Alice Weidel]] (im Bild zu erkennen) und [[Alexander Gauland]] gewählt.
+</gallery>
+
+== Fernsehformate ==
+Am 30. August 2017 strahlte Sat.1 eine Sendung mit Spitzenvertretern der Grünen, der Linken, der FDP und der AfD aus.<ref name="Einigung" />
+
+Am 3. September 2017 fand das [[Fernsehduell]] zwischen der amtierenden Bundeskanzlerin Angela Merkel und ihrem Herausforderer Martin Schulz statt. Es wurde von [[Das Erste]], [[ZDF]], [[RTL Television|RTL]] und [[Sat.1]] gemeinsam ausgerichtet und übertragen. Moderatoren waren [[Sandra Maischberger]], [[Maybrit Illner]], [[Peter Kloeppel]] und [[Claus Strunz]]. Zunächst war im Unterschied zu 2013 geplant, dass die Moderatorenpaare Illner/Kloeppel und Maischberger/Strunz nacheinander jeweils 45 Minuten lang ihre Fragen stellen.<ref>[https://www.faz.net/aktuell/feuilleton/medien/es-gibt-nur-ein-tv-duell-merkel-gegen-schulz-zur-bundestagswahl-14986999.html faz.net], faz.net vom 25. April 2017</ref> Merkels Team lehnte diese Regelung ab; daraufhin wurden die Kandidaten erneut von allen Moderatoren gemeinsam befragt.<ref name="Einigung">{{Internetquelle |url=https://www.faz.net/aktuell/politik/bundestagswahl/parteien-und-kandidaten/tv-duell-zur-bundestagswahl-merkel-und-schulz-einigen-sich-mit-sendern-15090810.html |titel=Merkel und Schulz einigen sich mit Sendern |werk=faz.net |datum=2017-07-04 |abruf=2017-07-16}}</ref>
+
+Das [[ZDF]] übertrug am 4. September 2017 eine Debatte zwischen Kandidaten der im Bundestag vertretenen kleineren Parteien ([[Christlich-Soziale Union in Bayern|CSU]], [[Die Linke]] und [[Bündnis 90/Die Grünen]]).<ref>{{Literatur |Titel=Schlagabtausch – Der TV-Dreikampf von Linken, Grünen und CSU |Datum= |Online=https://www.zdf.de/politik/wahlen/schlagabtausch-der-tv-dreikampf-100.html |Abruf=2017-09-04}}</ref> Am 4. September 2017 richtete [[Das Erste]] eine Diskussionsrunde mit Spitzenkandidaten der nicht im [[Fernsehduell]] vertretenen, in Umfragen aussichtsreich platzierten Parteien ([[Christlich-Soziale Union in Bayern|CSU]], Die Linke, Bündnis 90/Die Grünen, [[Freie Demokratische Partei|FDP]], [[Alternative für Deutschland|AfD]]) aus.<ref>{{Internetquelle |url=http://www.daserste.de/information/politik-weltgeschehen/bundestagswahl-2017/sendung/der-fuenfkampf-nach-dem-tv-duell-100.html |titel=Der Fünfkampf nach dem TV-Duell |werk=daserste.de |abruf=2017-09-04}}</ref>
+
+Das Erste und ZDF richteten am 21. September 2017 eine Diskussionsrunde mit den Spitzenkandidaten aller im Bundestag vertretenen Parteien sowie der FDP und der AfD aus.<ref>{{cite web |url=https://www.dwdl.de/nachrichten/61865/ard_und_zdf_planen_diskussion_mit_allen_parteien/ |title=ARD und ZDF planen Diskussion mit allen großen Parteien |work=Dwdl.de |date=2017-06-09 |accessdate=2017-06-11 |author=Timo Niemeier}}</ref>
+
+== OSZE-Missionen ==
+Auf Empfehlung der [[Organisation für Sicherheit und Zusammenarbeit in Europa|OSZE]]-Institution ''[[ODIHR]]'' wurde ein dreiköpfiges Expertenteam (Caetana de Zulueta, Marianna Skopa und Dragan Zelic)<ref name="aa_2017-09-22">{{Internetquelle |url=https://www.auswaertiges-amt.de/de/aussenpolitik/internationale-organisationen/-/216602 |autor=Artikel |titel=Mission Bundestagswahl: OSZE-Wahlbeobachter in Deutschland |werk=[[Auswärtiges Amt|AuswärtigesAmt.de]] |datum=2017-09-22 |abruf=2019-12-15}}</ref> zur [[Wahlbeobachter|Beobachtung der Bundestagswahl]] nach Deutschland geschickt.<ref name="zeit_2017-08-01">{{Internetquelle |autor=Meldung |url=https://www.zeit.de/politik/deutschland/2017-08/bundestagswahl-osze-wahlbeobachtung |titel=Bundestagswahl: OSZE schickt Wahlbeobachter nach Deutschland |werk=[[Die Zeit#Zeit Online|Zeit Online]] |datum=2017-08-01 |abruf=2019-12-15}}</ref> Die Empfehlung beruhte auf Sorgen hinsichtlich der Chancengleichheit im Wahlkampf und auf einer vereinzelt als stigmatisierend empfundenen Berichterstattung der Medien gegenüber nicht im Bundestag vertretenen Parteien.<ref name="zeit_2017-08-01" />
+
+Zudem gab es eine 56-köpfige Mission der ''Parlamentarischen Versammlung.''<ref name="aa_2017-09-22" /> Sie bemängelte, dass es keine Vorschrift zur Zählung der angelieferten und übrig gebliebenen Stimmzettel gibt. Kartons mit unausgefüllten Stimmzetteln hätten häufig unbeobachtet herumgestanden.<ref name="ff_2017-10-12">Silvia Stöber: {{Webarchiv |url=http://faktenfinder.tagesschau.de/inland/wahlbeobachtung-wahlmanipulation-bundestagswahl-101.html |wayback=20171013173033 |text=''Wahlsystem in Deutschland: Strengere Regeln, bevor es zu spät ist.''}} In: ''[[tagesschau.de|Tagesschau]].'' 12. Oktober 2017, abgerufen am 15. Dezember 2019.</ref>
+
+Insgesamt lief die Wahl laut OSZE transparent und ohne Manipulation ab. Die Beobachter machten aber auch Verbesserungsvorschläge: Da nur knapp 30 % der Kandidaten Frauen seien, schlugen sie für eine fairere [[Geschlechterverteilung]] vor, eine gesetzliche Regelung in Betracht zu ziehen.<ref>Meldung (dpa): [https://www.handelsblatt.com/politik/deutschland/osze-beobachter-bundestagswahl-lief-transparent-und-ohne-manipulation/20375142.html ''OSZE-Beobachter: Bundestagswahl lief transparent und ohne Manipulation.''] In: ''[[Handelsblatt]] Online.'' 25. September 2017, abgerufen am 15. Dezember 2019.</ref> Insbesondere unter den gewählten AfD-Bundestagsabgeordneten lag der Frauenanteil mit 10,6 % deutlich niedriger als bei allen anderen im 19. Bundestag vertretenen Parteien, was insgesamt zum niedrigsten Frauenanteil unter den Abgeordneten seit der [[Bundestagswahl 1998]] führte (siehe [[Frauen in der Politik#Frauen im Bundestag|Frauenanteile der Bundestagsfraktionen]]).<ref>Carla Baum: [https://www.welt.de/politik/deutschland/article169078778/Diese-Fraktionen-haben-den-geringsten-Frauenanteil.html ''Bundestagsabgeordnete: Diese Fraktionen haben den geringsten Frauenanteil.''] In: ''[[Die Welt|Welt.de]].'' 27. September 2017, abgerufen am 15. Dezember 2019.</ref>
+
+In ihrem Abschlussbericht wiesen die Wahlbeobachter auf die Besonderheit hin, dass durch den [[Verein zur Erhaltung der Rechtsstaatlichkeit und bürgerlichen Freiheiten]] mit etwa 600.000 Exemplaren der Wochenzeitung [[Deutschland-Kurier]] sowie speziell für die Bundestagswahl konzipierten Plakaten und Online-Anzeigen für die AfD geworben wurde. Die OSZE empfahl daher in ihrem Abschlussbericht, zukünftig eine Regulierung von [[Kampagne#Parteien, Politik und Verbände|Wahlkampagnen]] durch Dritte zu erwägen, um Transparenz und Rechenschaftspflicht im Wahlprozess zu gewährleisten.<ref>[[ODIHR|Büro für demokratische Institutionen und Menschenrechte]] (ODIHR): ''Elections to the federal parliament (Bundestag) – Final Report.'' [[Organisation für Sicherheit und Zusammenarbeit in Europa|OSZE]], Warschau, 27. November 2017, S.&nbsp;6 (englisch; [https://www.osce.org/odihr/elections/germany/358936?download=true PDF: 223&nbsp;kB, 13&nbsp;Seiten auf osce.org]).</ref>
+
+== Ergebnis ==
+=== Gesamtergebnis ===
+{{Wahl Listen Zwei
+| [[Christlich Demokratische Union Deutschlands|CDU]]
+| 14030751
+| 185
+| 12447656
+| 15
+| 200
+| DS1=−7,0
+| DSZ1=–7,4
+| DMG1=–55
+| [[Sozialdemokratische Partei Deutschlands|SPD]]
+| 11429231
+| 59
+| 9539381
+| 94
+| 153
+| DS2=−4,8
+| DSZ2=–5,2
+| DMG2=–40
+| [[Alternative für Deutschland|AfD]]
+| 5317499
+| 3
+| 5878115
+| 91
+| 94
+| DS3=+9,6
+| DSZ3=+7,9
+| DMG3=+94
+| [[Freie Demokratische Partei|FDP]]
+| 3249238
+| –
+| 4999449
+| 80
+| 80
+| DS4=+4,6
+| DSZ4=+6,0
+| DMG4=+80
+| [[Die Linke]]
+| 3966637
+| 5
+| 4297270
+| 64
+| 69
+| DS5=+0,3
+| DSZ5=+0,6
+| DMG5=+5
+| [[Bündnis 90/Die Grünen|Grüne]]
+| 3717922
+| 1
+| 4158400
+| 66
+| 67
+| DS6=+0,7
+| DSZ6=+0,5
+| DMG6=+4
+| [[Christlich-Soziale Union in Bayern|CSU]]
+| 3255487
+| 46
+| 2869688
+| – 
+| 46
+| DS7=−1,1
+| DSZ7=–1,3
+| DMG7=–10
+| [[Freie Wähler (Partei)|Freie Wähler]]
+| 589056
+| –
+| 463292
+| –
+| –
+| DS8=+0,3
+| DSZ8=±0,0
+| DMG8=–
+| [[Die PARTEI]]
+| 245659
+| –
+| 454349
+| –
+| –
+| DS9=+0,4
+| DSZ9=+0,8
+| DMG9=–
+| [[Partei Mensch Umwelt Tierschutz|Tierschutzpartei]]
+| 22917
+| –
+| 374179
+| –
+| –
+| DS10=±0,0
+| DSZ10=+0,5
+| DMG10=–
+| [[Nationaldemokratische Partei Deutschlands|NPD]]
+| 45169
+| –
+| 176020
+| –
+| –
+| DS11=−1,4
+| DSZ11=–0,9
+| DMG11=–
+| [[Piratenpartei Deutschland|Piraten]]
+| 93196
+| –
+| 173476
+| –
+| –
+| DS12=−2,0
+| DSZ12=−1,8
+| DMG12=–
+| [[Ökologisch-Demokratische Partei|ÖDP]]
+| 166228
+| –
+| 144809
+| –
+| –
+| DS13=+0,1
+| DSZ13=±0,0
+| DMG13=–
+| [[Bündnis Grundeinkommen|BGE]]
+| –
+| –
+| 97539
+| –
+| –
+| DS14=N/A
+| DSZ14=N/A
+| DMG14=–
+| [[V-Partei³]]
+| 1204
+| –
+| 64073
+| –
+| –
+| DS15=N/A
+| DSZ15=N/A
+| DMG15=–
+| [[Deutsche Mitte|DM]]
+| –
+| –
+| 63203
+| –
+| –
+| DS16=N/A
+| DSZ16=N/A
+| DMG16=–
+| [[Demokratie in Bewegung|DiB]]
+| –
+| –
+| 60914
+| –
+| –
+| DS17=N/A
+| DSZ17=N/A
+| DMG17=–
+| [[Bayernpartei|BP]]
+| 62622
+| –
+| 58037
+| –
+| –
+| DS18=+0,1
+| DSZ18=±0,0
+| DMG18=–
+| [[Allianz Deutscher Demokraten|AD–Demokraten]]
+| –
+| –
+| 41251
+| –
+| –
+| DS19=N/A
+| DSZ19=N/A
+| DMG19=–
+| [[Allianz für Menschenrechte, Tier- und Naturschutz|Tierschutzallianz]]
+| 6114
+| –
+| 32221
+| –
+| –
+| DS20=N/A
+| DSZ20=N/A
+| DMG20=–
+| [[Marxistisch-Leninistische Partei Deutschlands|MLPD]]
+| 35760
+| –
+| 29785
+| –
+| –
+| DS21=+0,1
+| DSZ21=±0,0
+| DMG21=–
+| [[Partei für Gesundheitsforschung|Gesundheitsforschung]]
+| 1537
+| –
+| 23404
+| –
+| –
+| DS22=±0,0
+| DSZ22=±0,0
+| DMG22=–
+| [[Deutsche Kommunistische Partei|DKP]]
+| 7517
+| –
+| 11558
+| –
+| –
+| DS23=±0,0
+| DSZ23=±0,0
+| DMG23=–
+| [[Menschliche Welt]]
+| 2205
+| –
+| 11661
+| –
+| –
+| DS24=N/A
+| DSZ24=N/A
+| DMG24=–
+| [[Die Grauen – Für alle Generationen|Die Grauen]]
+| 4300
+| –
+| 10009
+| –
+| –
+| DS25=N/A
+| DSZ25=N/A
+| DMG25=–
+| [[Ab jetzt…Demokratie durch Volksabstimmung|Volksabstimmung]]
+| 6316
+| –
+| 9631
+| –
+| –
+| DS26=±0,0
+| DSZ26=–0,1
+| DMG26=–
+| [[Bürgerrechtsbewegung Solidarität|BüSo]]
+| 15960
+| –
+| 6693
+| –
+| –
+| DS27=±0,0
+| DSZ27=±0,0
+| DMG27=–
+| [[Partei der Humanisten|Die Humanisten]]
+| –
+| –
+| 5991
+| –
+| –
+| DS28=N/A
+| DSZ28=N/A
+| DMG28=–
+| [[Magdeburger Gartenpartei|MG]]
+| 2570
+| –
+| 5617
+| –
+| –
+| DS29=N/A
+| DSZ29=N/A
+| DMG29=–
+| [[Die Urbane. Eine HipHop Partei|du.]]
+| 772
+| –
+| 3032
+| –
+| –
+| DS30=N/A
+| DSZ30=N/A
+| DMG30=–
+| [[Die Rechte – Partei für Volksabstimmung, Souveränität und Heimatschutz|Die Rechte]]
+| 1142
+| –
+| 2054
+| –
+| –
+| DS31=±0,0
+| DSZ31=±0,0
+| DMG31=–
+| [[Sozialistische Gleichheitspartei|SGP]]
+| 903
+| –
+| 1291
+| –
+| –
+| DS32=±0,0
+| DSZ32=±0,0
+| DMG32=–
+| [[Bergpartei, die Überpartei|Bergpartei]]
+| 672
+| –
+| 911
+| –
+| –
+| DS33=±0,0
+| DSZ33=±0,0
+| DMG33=–
+| [[Partei der Vernunft|PDV]]
+| 242
+| –
+| 533
+| –
+| –
+| DS34=±0,0
+| DSZ34=–0,1
+| DMG34=–
+| [[Unabhängige für bürgernahe Demokratie|Unabhängige]]
+| 2458
+| –
+| –
+| –
+| –
+| DS35=±0,0
+| DSZ35=±0,0
+| DMG35=–
+| [[Die Violetten]]
+| 2176
+| –
+| –
+| –
+| –
+| DS36=±0,0
+| DSZ36=±0,0
+| DMG36=–
+| [[Bündnis C – Christen für Deutschland|Bündnis C]]
+| 1717
+| –
+| –
+| –
+| –
+| DS37=N/A
+| DSZ37=N/A
+| DMG37=–
+| [[Mieterpartei]]
+| 1352
+| –
+| –
+| –
+| –
+| DS38=N/A
+| DSZ38=N/A
+| DMG38=–
+| [[Neue Liberale]]
+| 884
+| –
+| –
+| –
+| –
+| DS39=N/A
+| DSZ39=N/A
+| DMG39=–
+| [[Familien-Partei Deutschlands|Familie]]
+| 506
+| –
+| –
+| –
+| –
+| DS40=±0,0
+| DSZ40=±0,0
+| DMG40=–
+| [[Feministische Partei Die Frauen|Die Frauen]]
+| 439
+| –
+| –
+| –
+| –
+| DS41=±0,0
+| DSZ41=±0,0
+| DMG41=–
+| [[Die Einheit]]
+| 371
+| –
+| –
+| –
+| –
+| DS42=N/A
+| DSZ42=N/A
+| DMG42=–
+| [[Einzelbewerber|Übrige]]
+| 100889
+| –
+| –
+| –
+| –
+| DS43=±0,0
+| DSZ43=–
+| DMG43=–
+| gesamts=46389615
+| gesamtsz=46515492
+| gesamtm=299
+| gesamtmz=410
+| gesamtmg=709
+| wähler=46976341
+| wählerz=46976341
+| wahlberechtigte=61688485
+| wahlberechtigtez=61688485
+| DMG=+78
+| DU=–0,3
+| DUZ=–0,3
+| DW=+4,6
+| DWZ=+4,6
+| url=https://www.bundeswahlleiter.de/dam/jcr/3f3d42ab-faef-4553-bdf8-ac089b7de86a/btw17_heft3.pdf
+| quelle=Der Bundeswahlleiter
+| p=s
+}}
+
+=== Ergebnis nach Bundesländern ===
+{{Siehe auch|Bundestagswahl 2017/Wahlergebnisse nach Bundesländern}}
+Eingefärbt ist jeweils, auf welche Partei der höchste Erst- bzw. Zweitstimmenanteil des Bundeslandes entfiel.
+{| class="wikitable sortable zebra" style="text-align:center;"
+! rowspan="2"|Bundesland
+! rowspan="2"|Wahl-<br>berechtigte
+! rowspan="2"|Wähler
+! rowspan="2"|Wahl-<br>beteiligung
+! {{Parteifarbezeile|CDU/CSU|colspan=2}}
+! {{Parteifarbezeile|SPD|DE|colspan=2}}
+! {{Parteifarbezeile|AfD|DE|colspan=2}}
+! {{Parteifarbezeile|FDP|DE|colspan=2}}
+! {{Parteifarbezeile|Linke|DE|colspan=2}}
+! {{Parteifarbezeile|Grüne|DE|colspan=2}}
+! {{Parteifarbezeile|Übrige|k=Sonstige|colspan=2}}
+|-
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+|-
+|style="text-align:left"| [[Baden-Württemberg]]
+| {{0}}7.732.597
+| {{0}}6.053.943
+| 78,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 39,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 34,4
+|19,5 ||16,4 ||11,5 ||12,2 ||8,7 ||12,7 ||5,4 ||6,4 ||13,4 ||13,5 ||2,2 ||4,5
+|-
+|style="text-align:left"| [[Bayern]]
+| {{0}}9.522.371
+| {{0}}7.441.006
+| 78,1
+| {{Parteifarbezelle|CDU|DE|V=H}}| 44,2
+| {{Parteifarbezelle|CDU|DE|V=H}}| 38,8
+|18,1 ||15,3 ||10,5 ||12,4 ||6,5 ||10,2 ||5,2 ||6,1 ||9,0 ||9,8 ||6,5 ||7,5
+|-
+|style="text-align:left"| [[Berlin]]
+| {{0}}2.503.070
+| {{0}}1.892.134
+| 75,6
+| {{Parteifarbezelle|CDU|DE|V=H}}| 24,7
+| {{Parteifarbezelle|CDU|DE|V=H}}| 22,7
+|21,0
+|17,9
+|11,4
+|12,0
+|5,6
+|8,9
+|20,2
+|18,8
+|12,4
+|12,6
+|4,7
+|7,1
+|-
+|style="text-align:left"| [[Brandenburg]]
+| {{0}}2.051.559
+| {{0}}1.512.145
+| 73,7
+| {{Parteifarbezelle|CDU|DE|V=H}}| 29,0
+| {{Parteifarbezelle|CDU|DE|V=H}}| 26,7
+|20,5
+|17,6
+|19,4
+|20,2
+|5,1
+|7,1
+|17,2
+|17,2
+|4,5
+|5,0
+|4,2
+|6,3
+|-
+|style="text-align:left"| [[Freie Hansestadt Bremen|Bremen]]
+| {{0|00.}}474.151
+| {{0|00.}}335.919
+| 70,8
+|24,5
+|25,1
+| {{Parteifarbezelle|SPD|DE|V=H}}| 31,7
+| {{Parteifarbezelle|SPD|DE|V=H}}| 26,8
+|9,4
+|10,0
+|9,2
+|9,3
+|12,0
+|13,4
+|10,1
+|11,1
+|3,1
+|4,3
+|-
+|style="text-align:left"| [[Hamburg]]
+| {{0}}1.296.656
+| {{0|00.}}984.926
+| 76,0
+|28,5
+| {{Parteifarbezelle|CDU|DE|V=H}}| 27,2
+| {{Parteifarbezelle|SPD|DE|V=H}}| 32,0
+|23,5
+|7,3
+|7,8
+|7,1
+|10,8
+|10,8
+|12,2
+|11,7
+|13,9
+|2,6
+|4,5
+|-
+|style="text-align:left"| [[Hessen]]
+| {{0}}4.408.986
+| {{0}}3.395.441
+| 77,0
+| {{Parteifarbezelle|CDU|DE|V=H}}| 35,4
+| {{Parteifarbezelle|CDU|DE|V=H}}| 30,9
+|29,2
+|23,5
+|11,2
+|11,9
+|7,1
+|11,5
+|6,6
+|8,1
+|8,1
+|9,7
+|2,4
+|4,4
+|-
+|style="text-align:left"| [[Mecklenburg-Vorpommern]]
+| {{0}}1.324.614
+| {{0|00.}}938.587
+| 70,9
+| {{Parteifarbezelle|CDU|DE|V=H}}| 34,2
+| {{Parteifarbezelle|CDU|DE|V=H}}| 33,1
+|17,4
+|15,1
+|18,2
+|18,6
+|4,7
+|6,2
+|18,5
+|17,8
+|3,6
+|4,3
+|3,4
+|4,9
+|-
+|style="text-align:left"| [[Niedersachsen]]
+| {{0}}6.124.582
+| {{0}}4.681.871
+| 76,4
+| {{Parteifarbezelle|CDU|DE|V=H}}| 38,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 34,9
+|33,6
+|27,4
+|8,0
+|9,1
+|5,7
+|9,3
+|5,9
+|7,0
+|7,2
+|8,7
+|1,3
+|3,6
+|-
+|style="text-align:left"| [[Nordrhein-Westfalen]]
+| 13.174.577
+| {{0}}9.938.461
+| 75,4
+| {{Parteifarbezelle|CDU|DE|V=H}}| 38,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 32,6
+|31,3
+|26,0
+|8,1
+|9,4
+|8,0
+|13,1
+|6,4
+|7,5
+|6,5
+|7,6
+|1,3
+|3,8
+|-
+|style="text-align:left"| [[Rheinland-Pfalz]]
+| {{0}}3.080.591
+| {{0}}2.392.093
+| 77,7
+| {{Parteifarbezelle|CDU|DE|V=H}}| 39,6
+| {{Parteifarbezelle|CDU|DE|V=H}}| 35,9
+|28,8
+|24,1
+|9,5
+|11,2
+|6,9
+|10,4
+|5,7
+|6,8
+|6,0
+|7,6
+|3,6
+|3,9
+|-
+|style="text-align:left"| [[Saarland]]
+| {{0|00.}}777.264
+| {{0|00.}}595.411
+| 76,6
+| {{Parteifarbezelle|CDU|DE|V=H}}| 36,2
+| {{Parteifarbezelle|CDU|DE|V=H}}| 32,4
+|31,5
+|27,1
+|9,3
+|10,1
+|4,7
+|7,6
+|11,2
+|12,9
+|4,5
+|6,0
+|2,6
+|3,9
+|-
+|style="text-align:left"| [[Sachsen]]
+| {{0}}3.329.550
+| {{0}}2.509.684
+| 75,4
+| {{Parteifarbezelle|CDU|DE|V=H}}| 30,6
+|26,9
+|11,7
+|10,5
+|25,4
+| {{Parteifarbezelle|AfD|DE|V=H}}| 27,0
+|6,7
+|8,2
+|17,5
+|16,1
+|4,5
+|4,6
+|3,5
+|6,7
+|-
+|style="text-align:left"| [[Sachsen-Anhalt]]
+| {{0}}1.854.891
+| {{0}}1.263.474
+| 68,1
+| {{Parteifarbezelle|CDU|DE|V=H}}| 32,4
+| {{Parteifarbezelle|CDU|DE|V=H}}| 30,3
+|17,2
+|15,2
+|16,9
+|19,6
+|6,5
+|7,8
+|19,2
+|17,7
+|3,1
+|3,7
+|4,6
+|5,7
+|-
+|style="text-align:left"| [[Schleswig-Holstein]]
+| {{0}}2.266.012
+| {{0}}1.729.194
+| 76,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 39,8
+| {{Parteifarbezelle|CDU|DE|V=H}}| 34,0
+|28,8
+|23,3
+|7,5
+|8,2
+|7,7
+|12,6
+|5,3
+|7,3
+|9,6
+|12,0
+|1,3
+|2,7
+|-
+|style="text-align:left"| [[Thüringen]]
+| {{0}}1.767.014
+| {{0}}1.312.052
+| 74,3
+| {{Parteifarbezelle|CDU|DE|V=H}}| 31,6
+| {{Parteifarbezelle|CDU|DE|V=H}}| 28,8
+|14,6
+|13,2
+|22,5
+|22,7
+|5,5
+|7,8
+|17,6
+|16,9
+|3,6
+|4,1
+|4,5
+|6,5
+|}
+
+=== Zweitstimmenergebnis in den neuen und alten Bundesländern ===
+<div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2017 – [[Westdeutsche Länder|alte Länder]] und West-Berlin<br /><small>76,8 %&nbsp;Wahlbeteiligung</small>
+| AUSRICHTUNG  = links
+| JAHRALT      = 2013
+| PARTEI1      = Union
+| ERGEBNIS1    = 34.1
+| ERGEBNISALT1 = 42.2
+| PARTEI2      = SPD
+| ERGEBNIS2    = 21.9
+| ERGEBNISALT2 = 27.4
+| PARTEI5      = GRÜNE
+| ERGEBNIS5    = 9.8
+| ERGEBNISALT5 = 9.2
+| PARTEI6      = LINKE
+| ERGEBNIS6    = 7.4
+| ERGEBNISALT6 = 5.6
+| PARTEI3      = FDP
+| ERGEBNIS3    = 11.4
+| ERGEBNISALT3 = 5.2
+| PARTEI4      = AfD
+| ERGEBNIS4    = 10.7
+| ERGEBNISALT4 = 4.4
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 4.7
+| ERGEBNISALT7 = 6.0
+}}</div><div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2017 – [[neue Länder]] und Ost-Berlin<br /><small>73,2 %&nbsp;Wahlbeteiligung</small>
+| JAHRALT      = 2013
+| PARTEI1      = CDU
+| ERGEBNIS1    = 27.6
+| ERGEBNISALT1 = 38.5
+| PARTEI3      = LINKE
+| ERGEBNIS3    = 17.8
+| ERGEBNISALT3 = 22.7
+| PARTEI4      = SPD
+| ERGEBNIS4    = 13.9
+| ERGEBNISALT4 = 17.9
+| PARTEI2      = AfD
+| ERGEBNIS2    = 21.9
+| ERGEBNISALT2 = 5.8
+| PARTEI6      = GRÜNE
+| ERGEBNIS6    = 5.0
+| ERGEBNISALT6 = 5.1
+| PARTEI5      = FDP
+| ERGEBNIS5    = 7.5
+| ERGEBNISALT5 = 2.7
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 6.3
+| ERGEBNISALT7 = 7.3
+}}</div>{{Absatz}}
+
+=== Ergebnisse nach Wahlkreisen ===
+{{Hauptartikel|Bundestagswahl 2017/Wahlergebnisse nach Wahlkreisen}}
+<gallery perrow="3" widths="330" heights="434">
+ Bundestagswahl 2017 Erststimme.svg|Erststimmenmehrheiten in den Wahlkreisen<br /><ul style="column-count:2; margin-left:0;">{{Farblegende|#000000|CDU: 185}}{{Farblegende|#d2281f|SPD: 59}}{{Farblegende|#101070|CSU: 46}}{{Farblegende|#A84ECE|Linke: 5}}{{Farblegende|#419edb|AfD: 3}}{{Farblegende|#5b9439|Grüne: 1}}</ul>
+ Bundestagswahl 2017 Zweitstimme.svg|Zweitstimmenmehrheiten in den Wahlkreisen<br /><ul style="column-count:2; margin-left:0;">{{Farblegende|#000000|CDU: 210}}{{Farblegende|#101070|CSU: 46}}{{Farblegende|#d2281f|SPD: 29}}{{Farblegende|#419edb|AfD: 7}}{{Farblegende|#A84ECE|Linke: 7}}</ul>
+Bundestagswahl 2017 Wahlbeteiligung.svg|[[Wahlbeteiligung#Deutschland|Wahlbeteiligung]] in den Wahlkreisen
+</gallery>
+* Den höchsten Erststimmenanteil erreichte mit 57,7 % die CDU-Bewerberin im [[Bundestagswahlkreis Cloppenburg – Vechta|Wahlkreis Cloppenburg – Vechta]], [[Silvia Breher]].<ref>{{Internetquelle |autor=Jasmin Beisiegel und Viktoria Bräuner |url=http://www.bild.de/politik/inland/bundestagswahl2017/ergebnisse-der-laender-kreise-und-bezirke-im-detail-53323038.bild.html |titel=So sieht Deutschland nach dem Rechts-RUMMS aus |hrsg=bild.de |datum=2017-09-25 |abruf=2017-09-26}}</ref>
+* Mit dem niedrigsten Stimmenanteil wurde [[Eva Högl]] von der SPD in [[Bundestagswahlkreis Berlin-Mitte|Berlin-Mitte]] gewählt, sie erhielt 23,5 % der Erststimmen.
+* Mit dem knappsten Vorsprung hat sich [[Jens Torbjörn Kartes]] im [[Bundestagswahlkreis Ludwigshafen/Frankenthal|Wahlkreis Ludwigshafen/Frankenthal]] durchgesetzt. Der CDU-Bewerber gewann mit 0,3 Prozentpunkten bzw. 444 Stimmen Differenz auf die SPD-Bewerberin, im Gegensatz zu [[Stephan Mayer (Politiker, 1973)|Stephan Mayer]] von der CSU, der in [[Bundestagswahlkreis Altötting|Altötting]] mit 41,4 Prozentpunkten bzw. 51.988 Stimmen Vorsprung auf den AfD-Kandidaten gewann, was den größten Vorsprung darstellt.<ref name=":0">{{Internetquelle |autor=George Arnett, Philip Kuhn |url=https://www.welt.de/politik/deutschland/article169010027/Das-sind-die-Extreme-der-Bundestagswahl.html |titel=Das sind die Extreme der Bundestagswahl |hrsg=welt.de |datum=2017-09-26 |abruf=2017-09-26}}</ref>
+* Der größte Abstand zwischen Erst- und Zweitstimme lag mit 14,7 Prozentpunkten im [[Bundestagswahlkreis Berlin-Treptow – Köpenick|Wahlkreis Berlin-Treptow – Köpenick]]. [[Gregor Gysi]] erhielt hier 39,9 % der Erststimmen, während seine Partei [[Die Linke]] hier nur 25,2 % der Zweitstimmen erhielt.<ref name=":0" />
+* Die größte Wahlbeteiligung war mit 84,3 % im [[Bundestagswahlkreis München-Land|Wahlkreis München-Land]] zu verzeichnen, die niedrigste mit 64,8 % in [[Bundestagswahlkreis Duisburg II|Duisburg II]].<ref name=":0" />
+
+=== Zweitstimmenanteil der Parteien nach Wahlkreisen ===
+Die folgenden Karten zeigen, mit welchem Zweitstimmenergebnis die in den Bundestag eingezogenen Parteien in den Wahlkreisen abgeschnitten haben.
+
+<gallery perrow="3" widths="250" heights="335">
+ Karte btw cdu17z endg.svg|CDU/CSU<br />{{Farbindex|D4E9FF|13,9 – 25 %}}<br />{{Farbindex|AECFFF|> 25 – 30 %}}<br />{{Farbindex|6A9DFB|> 30 – 35 %}}<br />{{Farbindex|3C62E6|> 35 – 40 %}}<br />{{Farbindex|0030B4|> 40 – 53,1 %}}
+ Karte btw spd17z endg.svg|SPD<br />{{Farbindex|FEE0A1|7,8 – 15 %}}<br />{{Farbindex|FFB471|> 15 – 20 %}}<br />{{Farbindex|F36041|> 20 – 25 %}}<br />{{Farbindex|BF252F|> 25 – 30 %}}<br />{{Farbindex|810900|> 30 – 37,8 %}}
+ Karte btw afd17z endg.svg|AfD<br />{{Farbindex|C0ECFF|4,9 – 10 %}}<br />{{Farbindex|87D9FD|> 10 – 15 %}}<br />{{Farbindex|4BBEF2|> 15 – 20 %}}<br />{{Farbindex|1A9FDD|> 20 – 25 %}}<br />{{Farbindex|0075AB|> 25 – 35,5 %}}
+ Karte btw fdp17z endg.svg|FDP<br />{{Farbindex|F9FEAE|5,3 – 9 %}}<br />{{Farbindex|FFF95E|> 9 – 11 %}}<br />{{Farbindex|FEE80C|> 11 – 13 %}}<br />{{Farbindex|FECC12|> 13 – 15 %}}<br />{{Farbindex|FFA900|> 15 – 19,7 %}}
+ Karte btw linke17z endg.svg|Die Linke<br />{{Farbindex|FED0F5|4,2 – 7,5 %}}<br />{{Farbindex|F3A3FF|> 7,5 – 10 %}}<br />{{Farbindex|CB6CFF|> 10 – 15 %}}<br />{{Farbindex|952AEA|> 15 – 20 %}}<br />{{Farbindex|640390|> 20 – 29,3 %}}
+ Karte btw gruene17z endg.svg|Grüne<br />{{Farbindex|FFF07D|2,2 – 5 %}}<br />{{Farbindex|C5D052|> 5 – 8 %}}<br />{{Farbindex|87AB53|> 8 – 11 %}}<br />{{Farbindex|13752E|> 11 – 14 %}}<br />{{Farbindex|124D06|> 14 – 21,2 %}}
+</gallery>
+
+=== Gewählte Personen ===
+Für eine Liste der gewählten Personen siehe die [[Liste der Mitglieder des Deutschen Bundestages (19. Wahlperiode)]].
+
+== Nach der Wahl {{Anker|Regierungsbildung in Deutschland 2017}} ==
+=== Rechtsvorschriften ===
+Das Parlament muss innerhalb von 30 Tagen nach der Wahl zu einer konstituierenden Sitzung zusammentreffen. Der letztmögliche und schlussendlich gewählte Termin war der 24. Oktober 2017.<ref>{{Literatur |Autor=Lisa Caspari |Titel=Erste Bundestagssitzung: Langweilig wird es nicht |Sammelwerk=Die Zeit |Ort=Hamburg |Datum=2017-10-24 |ISSN=0044-2070 |Online=http://www.zeit.de/politik/deutschland/2017-10/erste-bundestagssitzung-wolfgang-schaeuble-afd |Abruf=2017-11-25}}</ref> Mit dem Zusammentritt des neuen Bundestags endete die alte Wahlperiode ({{Art.|39|gg|juris|text=Art.&nbsp;39 Abs.&nbsp;1 GG}}) und die Amtszeit der [[Bundesregierung (Deutschland)|Bundesregierung]] ({{Art.|69|gg|juris|text=Art.&nbsp;69 Abs.&nbsp;2 GG}}). Solange keine neue Regierung vereidigt ist, bleibt die bisherige geschäftsführend im Amt ({{Art.|69|gg|juris|text=Art.&nbsp;69 Abs.&nbsp;3 GG}}).
+
+=== Regierungsbildung ===
+{| class="wikitable float-right"
+! In Betracht gezogene Koalitionen
+! Sitze
+|-
+|'''Sitze gesamt''' || '''709'''
+|-
+|colspan="2"| '''''Absolute Mehrheit (ab 355 Sitzen)'''''
+|-
+| class="hintergrundfarbe9"| <span style="color:#000000; background:#{{Wahldiagramm/Partei|Union|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;'''[[Große Koalition|Union, SPD]]'''|| class="hintergrundfarbe9"| '''399'''
+|-
+| <span style="color:#000000; background:#{{Wahldiagramm/Partei|Union|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|FDP|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|Grüne|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Jamaika-Koalition|Union, FDP, Grüne]]|| 393
+|}
+Die SPD kündigte noch am Wahlabend an, nicht für eine Große Koalition mit der Union zur Verfügung zu stehen, sondern in die Opposition zu gehen. Die einzige Koalitionsoption, die zuvor nicht ausgeschlossen worden war, war somit eine [[Jamaika-Koalition]] aus den vier Parteien CDU, CSU, FDP und Bündnis 90/Die Grünen.
+
+Nach vierwöchigen [[Koalition (Politik)#Sondierung|Sondierungsgesprächen]] zur Bildung einer Jamaika-Koalition erklärte der Parteivorsitzende der FDP, [[Christian Lindner]], am 19. November 2017 die Verhandlungen für gescheitert.<ref>''[https://www.spiegel.de/politik/deutschland/jamaika-sondierungen-fdp-brechen-eigenen-angaben-zufolge-gespraeche-ab-a-1179250.html Liberale brechen Jamaika-Verhandlungen ab.]'' Spiegel Online, 19, November 2017, abgerufen am selben Tage.</ref>
+{{Hauptartikel|Jamaika-Sondierungsgespräche 2017}}
+
+Bundespräsident [[Frank-Walter Steinmeier]] führte daraufhin intensive Gespräche mit den Parteispitzen und erinnerte die gewählten Bundestagsabgeordneten nachdrücklich an die Verpflichtung zum [[Gemeinwohl]] und zur Regierungsbildung.<ref>{{cite web|url=https://www.bundespraesident.de/SharedDocs/Reden/DE/Frank-Walter-Steinmeier/Reden/2017/11/171120-Statement-Regierungsbildung.html|title=Erklärung zur Regierungsbildung|date=2017-11-20| publisher = im [[Schloss Bellevue]], [[Bundespräsident (Deutschland)|Der Bundespräsident]]|website=www.bundespraesident.de| accessdate = 2017-11-22}}</ref>
+Das [[Bundeskanzler (Deutschland)#Wahlverfahren|Verfahren zur Wahl des Bundeskanzlers]] kann nach {{Art.|63|gg|juris|text=Art.&nbsp;63 Abs.&nbsp;1&nbsp;GG}} nur mit einem Vorschlag des Bundespräsidenten begonnen werden.
+
+Es kam in der Folge zu Sondierungsgesprächen zwischen CDU, CSU und SPD, die am 12. Januar 2018 mit Vorlage eines 28-seitigen Papiers abgeschlossen wurden.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/ergebnis-sondierungen-101.pdf |titel=Ergebnisse der Sondierungsgespräche von CDU, CSU und SPD |datum=2018-01-12 |abruf=2018-01-12 |format=PDF}}</ref><ref>{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/cdu-csu-spd-darauf-haben-sich-die-groko-sondierer-verstaendigt-a-1187445.html |titel=Darauf haben sich die GroKo-Sondierer verständigt |werk=spiegel.de |hrsg=Spiegel Online |datum=2018-01-12 |abruf=2018-01-12}}</ref> Am 21. Januar stimmten auf einem Sonder[[Liste der SPD-Parteitage|parteitag der SPD]] in Bonn 56,4 Prozent der Delegierten für die Aufnahme von Koalitionsverhandlungen mit den Unionsparteien. Nach Abschluss der Verhandlungen Anfang Februar wurde über das Verhandlungsergebnis mit einem [[Mitgliedervotum der SPD zum Koalitionsvertrag 2018|Mitgliedervotum der SPD zum Koalitionsvertrag]] entschieden.<ref>''[https://www.spiegel.de/politik/deutschland/spd-parteitag-delegierte-stimmen-fuer-koalitionsverhandlungen-a-1189028.html SPD stimmt für Koalitionsverhandlungen mit der Union.]'' Spiegel Online, 21. Januar 2017, abgerufen am selben Tage</ref> Am 7. Februar 2018 einigten sich Union und SPD auf einen Koalitionsvertrag.<ref>{{Literatur |Titel=Groko-Verhandlungen: Das steht im Koalitionsvertrag |Sammelwerk=Der Spiegel |Datum=2018-02-07 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/groko-verhandlungen-das-steht-im-koalitionsvertrag-a-1191414.html |Abruf=2025-12-14}}</ref>
+
+Am 26. Februar 2018 stimmte die CDU auf einem Parteitag für eine Neuauflage der Großen Koalition,<ref>[https://www.zeit.de/politik/deutschland/2018-02/cdu-parteitag-stimmt-fuer-koalitionsvertrag-mit-spd CDU-Parteitag stimmt für Koalitionsvertrag mit SPD] in: ''Zeit Online,'' abgerufen am 26. Februar 2018.</ref> am 4. März 2018 wurde bekanntgegeben, dass 66 % der teilnehmenden SPD-Mitglieder dem [[Koalitionsvertrag der 19. Wahlperiode des Bundestages]] zugestimmt hatten.<ref>[https://www.spiegel.de/politik/deutschland/spd-mitglieder-stimmen-fuer-grosse-koalition-a-1196372.html SPD-Mitglieder stimmen für Große Koalition] in: ''Spiegel online,'' abgerufen am 4. März 2018</ref>
+
+Am 14. März 2018 wurde Angela Merkel erneut zur Bundeskanzlerin gewählt und das [[Kabinett Merkel IV|neue Kabinett]] vereidigt.
+
+== Siehe auch ==
+* [[Liste der Mitglieder des Deutschen Bundestages (19. Wahlperiode)]]
+
+== Literatur ==
+* [[Bundeswahlleiter]]: ''Wahl zum 19. Deutschen Bundestag am 24. September 2017. Sonderheft Wahlbewerber'' ([[:Datei:Bundeswahlleiter 2017 Bewerber Bundestagswahl.pdf|→&nbsp;Herunterladen&nbsp;als&nbsp;PDF]]), Wiesbaden 2017.
+* [[Markus Feldenkirchen]]: ''Die Kampagne. Martin Schulz und die Sehnsucht nach einer ehrlichen Politik.,'' [[Deutsche Verlags-Anstalt]], München 2018, ISBN 978-3-421-04821-9.
+* {{Literatur |Autor= |Titel=Die Bundestagswahl 2017. Analysen der Wahl-, Parteien-, Kommunikations- und Regierungsforschung |Hrsg=[[Karl-Rudolf Korte]], Jan Schoofs |Sammelwerk= |Band= |Nummer= |Auflage= |Verlag=Springer VS |Ort=Wiesbaden |Datum=2019 |ISBN=978-3-658-25049-2 |Seiten=}}
+* [[Jürgen P. Lang]]: ''Abschied vom Osten? Die Linke nach der Bundestagswahl 2017,'' Konrad Adenauer Stiftung, Sankt Augustin/Berlin 2018 ([https://www.kas.de/c/document_library/get_file?uuid=a711e9f9-759b-3b72-d479-ff22405e34eb&groupId=252038 Online]), ISBN 978-3-95721-450-8.
+
+== Weblinks ==
+{{Commonscat|2017 Germany Bundestagswahl|Bundestagswahl 2017}}
+* [https://www.bundeswahlleiter.de/bundestagswahlen/2017.html Wahl zum 19.&nbsp;Deutschen Bundestag am 24.&nbsp;September 2017] – Informationen des Bundeswahlleiters
+* {{Internetquelle |url=http://www.politische-bildung.de/bundestagswahl_2017.html |titel=Bundestagswahl 2017 – Wahl zum 19. Deutschen Bundestag |werk=Bundesarbeitsgemeinschaft Politische Bildung |sprache=de |archiv-url=https://web.archive.org/web/20161006193904/http://www.politische-bildung.de/bundestagswahl_2017.html |archiv-datum=2016-10-06 |abruf=2025-12-14 |abruf-verborgen=1}}
+* [https://wahlatlas.net/ Atlas zur Bundestagswahl am 24.&nbsp;September 2017 in Deutschland] – Veranschaulichung des Ergebnisses als interaktive Karten sowie aktuelle Strukturdaten unter anderem zu Demographie und Wirtschaft
+* [https://www.wahl-o-mat.de/bundestagswahl2017/ Wahl-O-Mat] – Plattform der Bundeszentrale für politische Bildung mit 38&nbsp;Fragen zu den Wahlprogrammen von 32&nbsp;Parteien
+* [https://parteivergleich.eu/index.php?Wahl=Bundestagswahl_2017_Parteien parteivergleich.eu] – Antworten von 31 Parteien auf 87 Fragen zur Bundestagswahl (20 Themenbereiche)
+
+; Wahlprogramme der Parteien
+* Wahlprogramm SPD: [https://www.spd.de/fileadmin/Dokumente/Bundesparteitag_2017/Es_ist_Zeit_fuer_mehr_Gerechtigkeit-Unser_Regierungsprogramm.pdf ''Zeit für mehr Gerechtigkeit''] (PDF; 452&nbsp;kB)
+* Wahlprogramm CDU/CSU: [https://www.cdu.de/system/tdf/media/dokumente/170703regierungsprogramm2017.pdf?file=1 ''Für ein Deutschland, in dem wir gut und gerne leben''] (PDF; 630&nbsp;kB)
+* Wahlprogramm CSU: [https://www.csu.de/common/download/Beschluss_Bayernplan.pdf ''Der Bayernplan – Klar für unser Land''] (PDF; 572&nbsp;kB)
+* Wahlprogramm Die Linke: [https://www.die-linke.de/fileadmin/download/wahlen2017/wahlprogramm2017/die_linke_wahlprogramm_2017.pdf ''Sozial. Gerecht. Frieden. Für alle. Die Zukunft, für die wir kämpfen!''] (PDF; 1,1&nbsp;MB)
+* Wahlprogramm Bündnis 90/Die Grünen: [https://www.gruene.de/fileadmin/user_upload/Dokumente/BUENDNIS_90_DIE_GRUENEN_Bundestagswahlprogramm_2017.pdf ''Zukunft wird aus Mut gemacht''] (PDF; 1,9&nbsp;MB)
+* Wahlprogramm FDP: [https://www.fdp.de/sites/default/files/uploads/2017/08/07/20170807-wahlprogramm-wp-2017-v16.pdf ''Denken wir neu. Das Programm der Freien Demokraten zur Bundestagswahl 2017: „Schauen wir nicht länger zu.“''] (PDF)
+* Wahlprogramm AfD: [https://www.afd.de/wp-content/uploads/sites/111/2017/08/AfD_Wahlprogramm_2017_A5-hoch.pdf ''Programm für Deutschland''] (PDF; 1,8&nbsp;MB)
+* Wahlprogramm Die PARTEI: [https://www.die-partei.de/regierungsprogramm/ PARTEI-Programm zur Bundestagswahl 2017]
+* Wahlprogramm FREIE WÄHLER: [http://www.freiewaehler.eu/fileadmin/user_upload/Bundesvereinigung/BTW_2017/2017-04-07_Wahlprogramm_Die_anstaendige_Alternative_final.pdf ''Freie Wähler – die anständige Alternative''] (PDF)
+* Wahlprogramm Partei Mensch Umwelt Tierschutz: [https://www.tierschutzpartei.de/wp-content/uploads/2017/08/Wahlprogramm-Bundestagswahl-Tierschutzpartei-2017.pdf ''Ehrliche Politik für alle – Alternativen zur Alternativlosigkeit''] (PDF; 742&nbsp;kB)
+* Wahlprogramm Bündnis Grundeinkommen: [https://www.buendnis-grundeinkommen.de/programm/ ''Programm'']
+* Wahlprogramm ÖDP: [https://www.oedp.de/fileadmin/user_upload/bundesverband/programm/programme/BundespolitischesProgramm.pdf ''Mensch vor Profit''] (PDF; 5,4&nbsp;MB)
+* Wahlprogramm Piratenpartei: [https://www.piratenpartei.de/files/2017/08/Wahlprogramm-BTW2017.pdf ''Freu dich aufs Neuland''] (PDF)
+* Wahlprogramm Partei der Humanisten: [https://parteiderhumanisten.de/wp2/politik/grundsatzprogramm/ ''Grundsatzprogramm'']
+* Wahlprogramm MLPD: [https://web.archive.org/web/20170923002428/https://www.mlpd.de/internationalistische-liste/wahlprogramm-zur-bundestagswahl-2017-internationalistische-liste-mlpd-pdf-1 ''Wahlprogramm Bundestagswahl 2017''] (PDF)
+* Wahlprogramm Partei der Vernunft: [https://parteidervernunft.de/wp-content/uploads/2017/08/Wahlprogramm-PDV.pdf ''Bundestagswahlprogramm 2017''] (PDF; 143&nbsp;kB)
+* Wahlprogramm Die Grauen – Für alle Generationen: [https://diegrauen-partei.de/wp-content/uploads/2017/10/Parteiprogramm-2017.pdf ''Parteiprogramm 2017''] (PDF; 247&nbsp;kB)
+* Wahlprogramm Partei für Gesundheitsforschung: [https://parteifuergesundheitsforschung.de/wahlprogramm-der-partei-fuer-gesundheitsforschung-fuer-die-bundestagswahl-2017 ''Wahlprogramm 2017'']
+
+== Einzelnachweise ==
+<references responsive />
+
+{{NaviBlock
+|Navigationsleiste Bundestagswahlen
+|Navigationsleiste Nationale Wahlen in der Europäischen Union 2017
+}}
+
+[[Kategorie:Parlamentswahl 2017|Deutscher Bundestag]]
+[[Kategorie:Bundestagswahl|#2017]]
+[[Kategorie:Angela Merkel]]

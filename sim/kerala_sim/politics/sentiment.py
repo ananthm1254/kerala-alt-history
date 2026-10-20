@@ -1,0 +1,176 @@
+"""Public sentiment: grievances, approval, issue salience, ideology and party loyalty, cell by cell.
+
+One step of length dt (years; a session may run monthly or weekly steps):
+
+1. **Grievances** (one stock per issue, the society engine's accumulate-and-decay form, A-PO-S4)::
+
+       G_i <- G_i exp(-decay dt) + hurt_i(inputs, policies, events) (1 - exp(-decay dt))
+
+   so a steady hurt h settles at G = h. Hurts come from the economy (growth, inflation, food prices, educated
+   unemployment), tenancy burden, the literacy gap of the former slave castes, the minority-language status,
+   years of one government (corruption), and from enacted policies and events (``politics_policies.yaml``, shocks).
+2. **Approval of the government** (0-1) relaxes toward
+   ``base + economic voting (class-weighted growth, inflation, food, jobs) + policy and event effects
+   + loyalty of the government's partisans - cost of ruling x years in office`` (A-PO-S1..S3).
+3. **Salience** of each axis = baseline + the grievances that load on it (normalised).
+4. **Ideology** moves by (a) grievance pushes along each issue's direction, (b) movements pulling their members,
+   (c) cue-taking from the parties people identify with, (d) bounded-confidence averaging with the seat and with
+   the community across the kingdom (Hegselmann-Krause, eps A-PO-S7), (e) the national media mean, weighted by media
+   reach (press, radio, TV, internet; A-PO-S11), (f) generational replacement toward the cohort's structural prior
+   (community, class, literacy), (g) noise.
+5. **Party identification** decays with education (dealignment); elections update it (running tally, world.py).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from .params import AXES, CLASSES, COMMUNITIES, ISSUES, interp
+
+# issue -> direction on AXES (NaN = not loaded)
+ISSUE_DIR = {
+    "land": [1.0, np.nan, np.nan, np.nan, np.nan, np.nan],
+    "wages": [1.0, np.nan, np.nan, -0.3, np.nan, -0.3],
+    "prices": [0.5, np.nan, np.nan, np.nan, np.nan, np.nan],
+    "jobs": [0.3, np.nan, np.nan, np.nan, np.nan, np.nan],
+    "caste": [np.nan, 1.0, -0.3, np.nan, np.nan, np.nan],
+    "language": [np.nan, np.nan, -1.0, np.nan, np.nan, np.nan],
+    "religion": [np.nan, -1.0, -0.5, np.nan, np.nan, np.nan],
+    "corruption": [np.nan, np.nan, np.nan, np.nan, np.nan, np.nan],
+    "crown": [np.nan, np.nan, np.nan, -1.0, np.nan, np.nan],
+    "india": [np.nan, np.nan, np.nan, np.nan, 1.0, np.nan],
+}
+POOR = np.array([0.4, 0.8, 1.0, 0.9, 0.6, 0.3])          # exposure to prices by class
+ECON_W = np.array([0.8, 0.9, 1.0, 1.1, 1.0, 1.2])        # sensitivity of approval to growth by class
+
+
+def filt(st, target: dict | None) -> np.ndarray:
+    """Mask (S, C, K, L) for a target {community: [...], class: [...], division: [...], language: [...]}."""
+    S, C, K, L, _ = st.X.shape
+    m = np.ones((S, C, K, L))
+    if not target:
+        return m
+    from .params import DIVS
+    if target.get("community"):
+        m *= np.isin(np.array(COMMUNITIES), target["community"])[None, :, None, None]
+    if target.get("class"):
+        m *= np.isin(np.array(CLASSES), target["class"])[None, None, :, None]
+    if target.get("division"):
+        m *= np.isin(st.E.div, [DIVS.index(d) for d in target["division"]])[:, None, None, None]
+    if target.get("language"):
+        m *= np.isin(np.array(["malayalam", "other"]), target["language"])[None, None, None, :]
+    if target.get("seats"):
+        m *= np.isin(st.E.seats.name.to_numpy(), target["seats"])[:, None, None, None]
+    return m
+
+
+def hurts(st, inp: dict, P: dict) -> dict:
+    S, C, K, L, _ = st.X.shape
+    z = lambda: np.zeros((S, C, K, L))
+    h = {i: z() for i in ISSUES}
+    ci = {c: i for i, c in enumerate(COMMUNITIES)}
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    growth, infl = inp.get("growth", 0.02), inp.get("inflation", 0.04)
+    food, unemp = inp.get("food", 0.0), inp.get("unemployment", 0.10)
+    union = inp.get("union", 0.3)
+    burden = inp.get("tenancy_burden", {"travancore": 0.30, "cochin": 0.35, "malabar": 0.60, "canara": 0.45})
+    from .params import DIVS
+    b = np.array([burden.get(DIVS[d], 0.3) for d in st.E.div])[:, None, None]
+    h["land"][:, :, ki["tenant"], :] = b
+    h["land"][:, :, ki["labourer"], :] = 0.6 * b
+    w = np.clip(0.25 + 4 * (0.02 - growth) + 3 * max(0.0, infl - 0.05), 0, 1) * (0.5 + union)
+    h["wages"][:, :, ki["worker"], :] = w
+    h["wages"][:, :, ki["labourer"], :] = 0.8 * w
+    pr = np.clip(6 * max(0.0, infl - 0.03) + 2 * max(food, 0.0), 0, 1)
+    h["prices"] += pr * POOR[None, None, :, None]
+    h["jobs"] += unemp * st.E.lit * np.array([0.6, 0.6, 0.6, 0.8, 1.2, 0.6])[None, None, :, None]
+    gap = inp.get("lit_gap", 0.2)
+    caste = inp.get("caste_discrimination", 0.25)
+    h["caste"][:, ci["bonded"]] += 0.6 * gap + caste
+    h["caste"][:, ci["avarna"]] += 0.3 * gap + 0.4 * caste
+    h["language"][..., 1] += 0.6 * (1 - inp.get("lang_status", 0.5))
+    h["corruption"] += min(0.4, 0.02 * st.years_in_power)
+    h["crown"][:, :, ki["worker"], :] += inp.get("republican_base", 0.06)
+    h["crown"][:, :, ki["labourer"], :] += inp.get("republican_base", 0.06) * 0.7
+    h["religion"] += 0.02
+    for ev in inp.get("events", []):
+        m = filt(st, ev.get("target"))
+        for iss, size in ev.get("grievance", {}).items():
+            h[iss] += size * m
+    for pol in inp.get("policy_effects", []):
+        m = filt(st, pol.get("target"))
+        for iss, size in pol.get("grievance", {}).items():
+            h[iss] += size * m
+    return {i: np.clip(v, 0, 2) for i, v in h.items()}
+
+
+def salience(st, P: dict, events: list | None = None) -> np.ndarray:
+    """Axis salience: baseline + the grievances that load on each axis (+ event salience), normalised per cell."""
+    sal = np.broadcast_to(np.array(P["salience0"], float), st.X.shape).copy()
+    for i, d in ISSUE_DIR.items():
+        dd = np.nan_to_num(np.abs(np.array(d, float)))
+        if dd.any():
+            sal = sal + 0.5 * st.griev[i][..., None] * dd
+    for src in events or []:
+        for ax, size in src.get("salience", {}).items():
+            sal[..., AXES.index(ax)] += size * filt(st, src.get("target"))
+    return sal / sal.sum(-1, keepdims=True)
+
+
+def step(st, dt: float, inp: dict, P: dict, rng):
+    year = st.year
+    # 1. grievances
+    hu = hurts(st, inp, P)
+    a = 1 - np.exp(-P["griev_decay"] * dt)
+    for i in ISSUES:
+        st.griev[i] = st.griev[i] + (hu[i] - st.griev[i]) * a
+    # 2. approval
+    growth, infl = inp.get("growth", 0.02), inp.get("inflation", 0.04)
+    tgt = (P["approval_base"] + P["econ_growth_w"] * (growth - 0.02) * ECON_W[None, None, :, None]
+           - P["inflation_w"] * (infl - 0.04) * POOR[None, None, :, None] - P["food_w"] * max(inp.get("food", 0.0), 0)
+           - P["jobs_w"] * (inp.get("unemployment", 0.1) - 0.1) * st.E.lit
+           - P["cost_of_ruling"] * st.years_in_power - 0.15 * st.griev["corruption"])
+    gov = [p.key for p in st.parties if p.in_gov]
+    if gov:
+        pid_gov = sum(st.PID.get(k, 0.0) for k in gov)
+        tgt = tgt + 0.35 * (pid_gov - 0.3)
+    for src in list(inp.get("events", [])) + list(inp.get("policy_effects", [])):
+        if "approval" in src:
+            tgt = tgt + src["approval"] * filt(st, src.get("target"))
+    for m in st.movements:
+        if m.active and m.repression > 0:
+            tgt = tgt - 0.3 * m.repression * m.support
+    tgt = np.clip(tgt, 0.02, 0.98)
+    st.G = st.G + (tgt - st.G) * (1 - P["approval_rho"] ** dt)
+    # 3. salience
+    st.sal = salience(st, P, inp.get("events", []))
+    # 4. ideology
+    X = st.X
+    dX = np.zeros_like(X)
+    for i, d in ISSUE_DIR.items():
+        d = np.array(d, float)
+        ok = ~np.isnan(d)
+        if ok.any():
+            dX[..., ok] += P["griev_push"] * st.griev[i][..., None] * (np.sign(d[ok]) - X[..., ok]) * np.abs(d[ok])
+    for m in st.movements:
+        if m.active:
+            ok = ~np.isnan(m.pos)
+            dX[..., ok] += P["mov_pull"] * m.support[..., None] * (m.pos[ok] - X[..., ok])
+    for p in st.parties:
+        if p.pos is not None and p.active:
+            dX += P["cue_rate"] * st.PID.get(p.key, 0.0)[..., None] * (p.pos - X)
+    W = st.E.W[..., None]
+    eps = P["hk_eps"] * (1 - interp(P["polarisation_social_media"], year))
+    xs = (X * W).sum((1, 2, 3), keepdims=True) / np.maximum(W.sum((1, 2, 3), keepdims=True), 1e-9)
+    xc = (X * W).sum((0, 2, 3), keepdims=True) / np.maximum(W.sum((0, 2, 3), keepdims=True), 1e-9)
+    xn = (X * W).sum((0, 1, 2, 3)) / W.sum()
+    for ref in (xs, xc):
+        dX += P["hk_rate"] * (np.abs(ref - X) < eps) * (ref - X)
+    reach = interp(P["media_reach"], year)
+    dX += P["media_rate"] * reach * (np.abs(xn - X) < eps) * (xn - X)
+    prior = st.prior()
+    dX += P["replacement"] * (0.4 * (prior - X))
+    X = X + dX * dt + rng.normal(0, P["noise"] * np.sqrt(dt), X.shape)
+    st.X = np.clip(X, -1, 1)
+    # 5. dealignment
+    for k in st.PID:
+        st.PID[k] = st.PID[k] * (1 - P["pid_decay"] * st.E.lit * dt)

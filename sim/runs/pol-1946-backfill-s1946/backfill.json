@@ -1,0 +1,418 @@
+{
+ "canon_seats": {
+  "communist_party": 13,
+  "community_lists": 4,
+  "independents": 0,
+  "kerala_state_congress": 140,
+  "loyalist": 0,
+  "muslim_league": 3
+ },
+ "seats": {
+  "kerala_state_congress": 140,
+  "communist_party": 13,
+  "community_lists": 4,
+  "loyalist": 0,
+  "muslim_league": 3,
+  "independents": 0
+ },
+ "canon_shares": {
+  "communist_party": 0.17989950153513504,
+  "community_lists": 0.19182611118590032,
+  "independents": 0.06957148918907728,
+  "kerala_state_congress": 0.370065706752582,
+  "loyalist": 0.10781926514308589,
+  "muslim_league": 0.08081792619421954
+ },
+ "shares": {
+  "kerala_state_congress": 0.37006570675258205,
+  "communist_party": 0.17989950153513504,
+  "community_lists": 0.19182611118590034,
+  "loyalist": 0.1078192651430859,
+  "muslim_league": 0.08081792619421953,
+  "independents": 0.06957148918907731
+ },
+ "turnout_model": 0.7440969311036598,
+ "exact_draw": false,
+ "draws_tried": 20000,
+ "flips": [
+  {
+   "seat": "Kasaragod",
+   "from": "muslim_league",
+   "to": "kerala_state_congress",
+   "margin": 0.019325183174249472
+  },
+  {
+   "seat": "Manjeshwaram",
+   "from": "muslim_league",
+   "to": "community_lists",
+   "margin": 0.018640873097285127
+  },
+  {
+   "seat": "Kunnathur",
+   "from": "community_lists",
+   "to": "kerala_state_congress",
+   "margin": 0.016780970309800358
+  },
+  {
+   "seat": "Thavanur",
+   "from": "muslim_league",
+   "to": "communist_party",
+   "margin": 0.06898195672541452
+  }
+ ],
+ "intention_jan1947": {
+  "kerala_state_congress": 0.37006570675256845,
+  "communist_party": 0.17989950153512985,
+  "community_lists": 0.19182611118589066,
+  "loyalist": 0.10781926514308539,
+  "muslim_league": 0.08081792619424835,
+  "independents": 0.06957148918907718
+ },
+ "seat_fit": [
+  {
+   "kerala_state_congress": 137.2,
+   "communist_party": 4.6,
+   "community_lists": 5.1,
+   "loyalist": 0.1,
+   "muslim_league": 13.1,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 135.6,
+   "communist_party": 6.0,
+   "community_lists": 5.2,
+   "loyalist": 0.0,
+   "muslim_league": 13.1,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 134.3,
+   "communist_party": 7.4,
+   "community_lists": 4.8,
+   "loyalist": 0.0,
+   "muslim_league": 13.4,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 133.0,
+   "communist_party": 8.9,
+   "community_lists": 4.9,
+   "loyalist": 0.0,
+   "muslim_league": 13.2,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 131.6,
+   "communist_party": 10.8,
+   "community_lists": 4.9,
+   "loyalist": 0.0,
+   "muslim_league": 12.7,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.3,
+   "communist_party": 12.7,
+   "community_lists": 4.6,
+   "loyalist": 0.0,
+   "muslim_league": 12.4,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.6,
+   "communist_party": 12.0,
+   "community_lists": 4.9,
+   "loyalist": 0.1,
+   "muslim_league": 12.4,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.4,
+   "communist_party": 13.4,
+   "community_lists": 4.6,
+   "loyalist": 0.0,
+   "muslim_league": 12.6,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.3,
+   "communist_party": 13.6,
+   "community_lists": 4.5,
+   "loyalist": 0.1,
+   "muslim_league": 12.6,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.5,
+   "communist_party": 14.0,
+   "community_lists": 4.5,
+   "loyalist": 0.0,
+   "muslim_league": 12.0,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.4,
+   "communist_party": 12.6,
+   "community_lists": 4.8,
+   "loyalist": 0.0,
+   "muslim_league": 12.2,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.4,
+   "communist_party": 13.1,
+   "community_lists": 4.6,
+   "loyalist": 0.1,
+   "muslim_league": 11.9,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.8,
+   "communist_party": 13.4,
+   "community_lists": 4.7,
+   "loyalist": 0.0,
+   "muslim_league": 12.1,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.8,
+   "communist_party": 13.6,
+   "community_lists": 4.4,
+   "loyalist": 0.1,
+   "muslim_league": 12.2,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.3,
+   "communist_party": 13.1,
+   "community_lists": 4.7,
+   "loyalist": 0.0,
+   "muslim_league": 11.8,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.2,
+   "communist_party": 13.0,
+   "community_lists": 5.0,
+   "loyalist": 0.0,
+   "muslim_league": 11.7,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.5,
+   "communist_party": 13.8,
+   "community_lists": 4.9,
+   "loyalist": 0.0,
+   "muslim_league": 11.8,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.3,
+   "communist_party": 13.6,
+   "community_lists": 4.6,
+   "loyalist": 0.1,
+   "muslim_league": 11.5,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.1,
+   "communist_party": 13.8,
+   "community_lists": 4.4,
+   "loyalist": 0.0,
+   "muslim_league": 11.6,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.4,
+   "communist_party": 13.5,
+   "community_lists": 4.4,
+   "loyalist": 0.0,
+   "muslim_league": 11.6,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.3,
+   "communist_party": 13.1,
+   "community_lists": 4.8,
+   "loyalist": 0.0,
+   "muslim_league": 11.8,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 129.4,
+   "communist_party": 14.0,
+   "community_lists": 4.8,
+   "loyalist": 0.0,
+   "muslim_league": 11.6,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.4,
+   "communist_party": 13.0,
+   "community_lists": 4.7,
+   "loyalist": 0.0,
+   "muslim_league": 11.8,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.6,
+   "communist_party": 12.9,
+   "community_lists": 4.9,
+   "loyalist": 0.0,
+   "muslim_league": 11.5,
+   "independents": 0.0
+  },
+  {
+   "kerala_state_congress": 130.0,
+   "communist_party": 13.4,
+   "community_lists": 4.8,
+   "loyalist": 0.0,
+   "muslim_league": 11.8,
+   "independents": 0.0
+  }
+ ],
+ "alpha_div": {
+  "kerala_state_congress": {},
+  "communist_party": {
+   "malabar": 0.37215791473814447,
+   "travancore": -0.12405263824604816,
+   "cochin": -0.12405263824604816,
+   "canara": -0.12405263824604816
+  },
+  "community_lists": {
+   "travancore": -0.06462602062271498,
+   "cochin": 0.02154200687423833,
+   "malabar": 0.02154200687423833,
+   "canara": 0.02154200687423833
+  },
+  "loyalist": {},
+  "muslim_league": {
+   "malabar": -0.5,
+   "travancore": 0.5,
+   "cochin": 0.5,
+   "canara": 0.5
+  },
+  "independents": {}
+ },
+ "matrix_inputs": {
+  "lab": 0.30000000000000004,
+  "sal": 0.22
+ },
+ "matrix": {
+  "savarna": {
+   "kerala_state_congress": 0.4823146737384621,
+   "loyalist": 0.23035924715866848,
+   "community_lists": 0.11949885946355927,
+   "independents": 0.08144250195480932,
+   "muslim_league": 0.0,
+   "communist_party": 0.08638471768450069
+  },
+  "avarna": {
+   "kerala_state_congress": 0.37185011102903137,
+   "loyalist": 0.05328001590863733,
+   "community_lists": 0.24568007335649444,
+   "independents": 0.06278972016265016,
+   "muslim_league": 0.0,
+   "communist_party": 0.26640007954318673
+  },
+  "bonded": {
+   "kerala_state_congress": 0.33213507265111636,
+   "loyalist": 0.02974343934189102,
+   "community_lists": 0.1714378795400663,
+   "independents": 0.07010441724171253,
+   "muslim_league": 0.0,
+   "communist_party": 0.3965791912252137
+  },
+  "christian": {
+   "kerala_state_congress": 0.4162004435344233,
+   "loyalist": 0.13914761097270276,
+   "community_lists": 0.27498218358891263,
+   "independents": 0.07027861120917357,
+   "muslim_league": 0.0,
+   "communist_party": 0.0993911506947877
+  },
+  "muslim": {
+   "kerala_state_congress": 0.20146725125311032,
+   "loyalist": 0.08660084829984445,
+   "community_lists": 0.06655435563784344,
+   "independents": 0.06803855614357206,
+   "muslim_league": 0.4811158238880247,
+   "communist_party": 0.09622316477760497
+  }
+ },
+ "fit_comm": {
+  "savarna": {
+   "kerala_state_congress": 0.483527580831492,
+   "communist_party": 0.09010578257771934,
+   "community_lists": 0.11993467194960249,
+   "loyalist": 0.22414001958728583,
+   "muslim_league": 0.00010345627588244656,
+   "independents": 0.08218848877801788
+  },
+  "avarna": {
+   "kerala_state_congress": 0.36815530053136825,
+   "communist_party": 0.27456324339095867,
+   "community_lists": 0.24349716959481146,
+   "loyalist": 0.05126873850296133,
+   "muslim_league": 0.00010216715740175402,
+   "independents": 0.06241338082249861
+  },
+  "bonded": {
+   "kerala_state_congress": 0.32672196974813306,
+   "communist_party": 0.4067525361134448,
+   "community_lists": 0.16876077071281403,
+   "loyalist": 0.028406388625654654,
+   "muslim_league": 0.00010149286627425035,
+   "independents": 0.0692568419336793
+  },
+  "christian": {
+   "kerala_state_congress": 0.41571276652169753,
+   "communist_party": 0.10331063138882164,
+   "community_lists": 0.2750033498174565,
+   "loyalist": 0.13517934995868333,
+   "muslim_league": 0.00010309309757564648,
+   "independents": 0.07069080921576539
+  },
+  "muslim": {
+   "kerala_state_congress": 0.198285226771192,
+   "communist_party": 0.09872025315169912,
+   "community_lists": 0.06550697933710127,
+   "loyalist": 0.08254016855392053,
+   "muslim_league": 0.48767373977738465,
+   "independents": 0.06727363240870245
+  }
+ },
+ "by_division": {
+  "travancore": {
+   "kerala_state_congress": 72,
+   "communist_party": 0,
+   "community_lists": 1,
+   "loyalist": 0,
+   "muslim_league": 0,
+   "independents": 0
+  },
+  "cochin": {
+   "kerala_state_congress": 18,
+   "communist_party": 0,
+   "community_lists": 1,
+   "loyalist": 0,
+   "muslim_league": 0,
+   "independents": 0
+  },
+  "malabar": {
+   "kerala_state_congress": 38,
+   "communist_party": 13,
+   "community_lists": 0,
+   "loyalist": 0,
+   "muslim_league": 3,
+   "independents": 0
+  },
+  "canara": {
+   "kerala_state_congress": 12,
+   "communist_party": 0,
+   "community_lists": 2,
+   "loyalist": 0,
+   "muslim_league": 0,
+   "independents": 0
+  }
+ }
+}

@@ -138,3 +138,32 @@ HELD_PRICE_YEARS = (1876, 1877, 1878)
 def cpi_rel_smooth_kerala(year: int, window: int = 5, base: int = 1810) -> float:
     vals = [economy.cpi(1875 if y in HELD_PRICE_YEARS else y) for y in range(year - window + 1, year + 1)]
     return float(np.mean(vals)) / economy.cpi(base)
+
+
+# --------------------------------------------------------------------------------------------- politics engine hook
+def politics_inputs(y: int, growth: float, inflation: float, food: float = 0.0, unemployment: float | None = None,
+                    union: float | None = None, soc_state: dict | None = None, tenancy: dict | None = None,
+                    lang_status: float | None = None, caste_discrimination: float | None = None,
+                    republican_base: float | None = None, events: list | None = None) -> dict:
+    """Yearly inputs for ``PoliticalWorld.step_year`` from the other engines' outputs.
+
+    growth / inflation: real GDP growth and CPI inflation (macro, economy); food: rice-price shock above trend (0 =
+    normal); unemployment: educated unemployment rate; union: organised share of modern workers (labour block of the
+    period script); soc_state: the society engine's state (literacy gap of the former slave castes is derived from
+    it); tenancy: {division: tenancy burden 0-1} (land-reform policy lowers it); lang_status: 0-1 standing of
+    Kannada/Tulu and Tamil in their taluks; events: politics event dicts (see sentiment.hurts). Missing values fall
+    back to the politics engine's defaults (sentiment.hurts)."""
+    out = {"growth": growth, "inflation": inflation, "food": food}
+    for k, v in (("unemployment", unemployment), ("union", union), ("tenancy_burden", tenancy),
+                 ("lang_status", lang_status), ("caste_discrimination", caste_discrimination),
+                 ("republican_base", republican_base)):
+        if v is not None:
+            out[k] = v
+    if soc_state:
+        lit = soc_state["lit"]
+        top = np.mean([0.5 * (lit[d]["savarna|m"] + lit[d]["savarna|f"]) for d in DIVS])
+        low = np.mean([0.5 * (lit[d]["bonded|m"] + lit[d]["bonded|f"]) for d in DIVS])
+        out["lit_gap"] = float(max(0.0, top - low))
+    if events:
+        out["events"] = list(events)
+    return out

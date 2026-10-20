@@ -1,0 +1,288 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}} 
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name = Nemom
+| type = SLA
+| constituency_no = 135
+| map_image = File:Thiruvananthapuram district wise kerala assambly election 2016 constituency map.svg
+| map_caption = Nemom In Trivandrum District
+| state = [[Kerala]]
+| district = [[Thiruvananthapuram district|Thiruvananthapuram]]
+| loksabha_cons = [[Thiruvananthapuram Lok Sabha constituency|Thiruvananthapuram]]
+| established = 1957
+| electors = 1,71,178 (2026)
+| reservation = None
+| incumbent_image = Rajeev Chandrasekhar with PM Modi (cropped).jpg
+| mla = [[Rajeev Chandrasekhar]]
+| party = [[File:Logo of the Bharatiya Janata Party.svg|20px]] [[Bharatiya Janata Party|BJP]]
+| alliance = {{Party index link|National Democratic Alliance}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Nemom Assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]], India. It is one of the seven assembly segments that constitute the [[Thiruvananthapuram Lok Sabha constituency]].<ref>{{cite web |url=https://trivandrum.nic.in/constituencies|website=trivandrum.nic.in|title=State Assembly Constituencies in Thiruvananthapuram district, Kerala}}</ref> Since 2026, the constituency has been represented by [[Rajeev Chandrasekhar]] of the [[Bharatiya Janata Party]]
+
+This constituency serves as a vital stronghold for the [[Rashtriya Swayamsevak Sangh|RSS]], dominated by [[Nair]] population.<ref>{{Cite web |last=Soman |first=Sreelakshmi |date=2026-03-21 |title=From Congress bastion to BJP breakthrough: What's next for Nemom as Kerala polls near? |url=https://thesouthfirst.com/kerala/from-congress-bastion-to-bjp-breakthrough-whats-next-for-nemom-as-kerala-polls-near/ |access-date=2026-06-13 |website=The South First {{!}} News, Politics, Sports, Entertainment & Live Updates |language=en-IN}}</ref>
+
+==Local self-governed segments==
+Nemom is composed of 22 wards of the [[Thiruvananthapuram Municipal Corporation]].
+
+The wards are:<ref>{{Cite web |last=State Election Commission |first=Kerala |date=14 December 2025 |title=LSG Election Results 2025 |url=trend.kerala.nic.in |url-status=live}}</ref>
+
+# Thirumala
+# Thirikkannapuram
+# Punnakkamugal
+# Poojappura
+# Mudavanmugal
+# Estate
+# Nemom
+# Ponnumangalam
+# Melamcode
+# Pappanamcode
+# Karamana
+# Nedumcaud
+# Kaladi
+# Karumom
+# Punchakkari
+# Poonkulam
+# Vellar
+# Thiruvallam
+# Ambalathara
+# [[Attukal]]
+# Kalippankulam
+# Kamaleswaram  
+After the 2008 delimitation, major parts of previous Trivandrum East Assembly were added to Nemom.
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Nemom Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/nemom-assembly-constituency-map.html
+ |website     = www.mapsofindia.com
+ |title       = Members of Kerala Legislative Assembly: Nemom
+}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan="2" | Political party
+|-
+| [[1957 Kerala Legislative Assembly election|1957]]
+| M. Sadasivan 
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1960 Kerala Legislative Assembly election|1960]]
+| [[P. Viswambharan]] 
+| {{Full party name with color|Praja Socialist Party}}
+|-
+| [[1965 Kerala Legislative Assembly election|1965]]
+| M. Sadasivan 
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| M. Sadasivan 
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+| G. Kuttapan 
+| {{Full party name with color|Praja Socialist Party}}
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| S. Varadarajan Nair 
+| {{Full party name with color|rowspan=3|Indian National Congress}}
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| E. Ramesan Nair 
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| [[K. Karunakaran]] 
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| rowspan="2" |V. J. Thankappan  
+| {{Full party name with color|rowspan=3|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| Venganoor P. Bhaskaran<ref>{{Cite web|url=http://www.niyamasabha.org/codes/members/m091.htm|title=Members - Kerala Legislature|website=www.niyamasabha.org|access-date=2026-10-09}}</ref> 
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="2" |[[N. Sakthan]] 
+| {{Full party name with color|rowspan=2|Indian National Congress}}
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+|-
+| colspan=4 align=center|<small>''Delimitation and Major boundary changes''</small>
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| [[V. Sivankutty]] 
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| [[O. Rajagopal]]
+| {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| [[V. Sivankutty]]
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+| [[Rajeev Chandrasekhar]]
+| {{Full party name with color|Bharatiya Janata Party}}
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+There were 1,71,178 registered voters in Nemom Assembly constituency for the 2026 Kerala Assembly election as per SIR 2026.
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Nemom}}
+
+{{Election box winning candidate with party link|party=BJP|candidate=[[Rajeev Chandrasekhar]]|votes={{formatnum:57192}}|percentage=40.75|change={{increase}}5.21}}
+{{Election box candidate with party link|party=CPI(M)|candidate=[[V. Sivankutty]]|votes={{formatnum:52214}}|percentage=37.20|change={{decrease}}1.04}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[K. S. Sabarinadhan]]|votes={{formatnum:29730}}|percentage=21.18|change={{decrease}}3.83}}
+{{Election box candidate with party link|party=None of the above|candidate=[[None of the above]]|votes={{formatnum:604}}|percentage=0.43|change={{decrease}}0.09}}
+{{Election box margin of victory|
+   |votes      = {{formatnum:4978}}
+   |percentage = 3.55
+   |change     = {{increase}}0.84
+}}
+{{Election box turnout||votes=1,40,355{{formatnum:}}|percentage=80.62|change={{increase}}9.13}}
+{{Election box gain with party link|
+   |winner     = BJP 
+   |loser      = CPI(M)
+   |swing      = 3.13
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,04,718 registered voters in Nemom Assembly constituency for the 2021 Kerala Assembly election.<ref>{{Cite web |url=https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |title=Legislative Assembly 2021 |archive-url=https://web.archive.org/web/20260121075941/https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |website=ceo.kerala.gov.in |archive-date=21 January 2026|url-status=live}}</ref>
+
+{{Election box begin|title=[[2021 Kerala Legislative  Assembly election]]: Nemom}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[V. Sivankutty]]|votes=55,837|percentage=38.24|change={{loss}}3.15}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=[[Kummanam Rajasekharan]]|votes=51,888|percentage=35.54|change={{loss}}11.92}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[K. Muraleedharan]]|votes=36,524|percentage=25.01|change={{increase}}15.31}}
+{{Election box candidate with party link||party=None of the above|candidate=[[None of the above]]|votes=756|percentage=0.52|change={{loss}}0.09}}{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=D. Vijayan|votes=356|percentage=0.24|change=–}}
+{{Election box candidate with party link||party=Independent politician|candidate=Jain Wilson|votes=165|percentage=0.11|change=–}}
+{{Election box majority||votes=3,949|percentage=2.71|change={{loss}}3.36}}
+{{Election box turnout||votes=1,46,354|percentage=71.49|change={{loss}}2.75}}
+{{Election box gain with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Bharatiya Janata Party
+   |swing      = 7.54
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,92,459 registered voters in Nemom Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |website     = eci.gov.in
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: Nemom}}
+{{Election box winning candidate with party link||party=Bharatiya Janata Party|candidate=[[O. Rajagopal]]|votes=67,813|percentage=47.46|change={{gain}}9.97}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=[[V. Sivankutty]]|votes=59,142|percentage=41.39|change={{loss}}1.60}}
+{{Election box candidate with party link||party=Janata Dal (United)|candidate=[[V. Surendran Pillai]]|votes=13,860|percentage=9.70|change=–}}
+{{Election box candidate with party link||party=None of the above|candidate=[[None of the above|None of the Above]]|votes=884|percentage=0.62|change=–}}{{Election box majority||votes=8,671|percentage=6.07|change={{gain}}0.57}}
+{{Election box turnout||votes=1,42,882|percentage=74.24|change={{gain}}6.72}}
+{{Election box gain with party link|
+   |winner     = Bharatiya Janata Party
+   |loser        = Communist Party of India (Marxist)
+   |swing      = 5.79
+}}
+{{Election box end}}
+
+=== 2011 ===
+This was the first election held after the [[Delimitation Commission of India|2008 delimitation]]. The boundaries of the constituency's boundaries were redrawn, and it now includes most parts of the former Thiruvananthapuram East consistuency. Major Parts Of Previous Nemam Constituency Was Added To Newly Formed [[Kattakada Assembly constituency|Kattakada]].There were 1,72,493 registered voters in the constituency for the 2011 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>{{Election box begin|
+title=[[2011 Kerala Legislative Assembly election]]: Nemom}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[V. Sivankutty]]|votes=50,076|percentage=42.99|change={{loss}}1.20}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=[[O. Rajagopal]]|votes=43,661|percentage=37.49|change={{gain}}31.90}}
+{{Election box candidate with party link||party=Socialist Janata (Democratic)|candidate=Charupara Ravi|votes=20,248|percentage=17.38|change=–}}
+{{Election box majority||votes=6,415|percentage=5.50|change={{loss}}3.46}}
+{{Election box turnout||votes=1,16,474|percentage=67.52|change={{gain}}0.65}}
+{{Election box new seat win
+|winner=Communist Party of India (Marxist)}}
+{{Election box end}}
+
+=== 2006 ===
+There were 1,79,417 registered voters in the constituency for the 2006 election.<ref name=":0">{{cite web|title=Kerala Niyamasabha Election Results 2006, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>{{Election box begin|
+title=[[2006 Kerala Legislative Assembly election]]: [[Nemom]]}}
+{{Election box winning candidate with party link||party=Indian National Congress|candidate=[[N. Sakthan]]|votes=60,884|percentage=50.74|change=}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=Venganoor P Bhaskaran|votes=50,135|percentage=41.79|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Malayinkeezhu Radhakrishnan|votes=6,705|percentage=5.59|change=}}
+{{Election box majority||votes=10,749|percentage=8.96|change=}}
+{{Election box turnout||votes=1,19,982|percentage=66.87|change=}}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      =
+}}
+{{Election box end}}
+
+=== 2001 ===
+There were 1,80,006 registered voters in the constituency for the 2001 election.
+
+{{Election box begin|
+title=[[2001 Kerala Legislative Assembly election]]: [[Nemom]]}}
+{{Election box winning candidate with party link||party=Indian National Congress|candidate=[[N. Sakthan]]|votes=56,648|percentage=46.35|change=}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=Venganoor P Bhaskaran|votes=47,291|percentage=38.69|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=M S Kumar|votes=16,872|percentage=13.81|change=}}
+{{Election box majority||votes=9,357|percentage=7.66|change=}}
+{{Election box turnout||votes=1,22,215|percentage=67.91|change=}}
+{{Election box gain with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India (Marxist)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 1996 ===
+There were 1,68,220 registered voters in the constituency for the 1996 election.
+
+{{Election box begin|
+title=[[1996 Kerala Legislative Assembly election]]: [[Nemom]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=Venganoor P Bhaskaran|votes=51,139|percentage=46.43|change=}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=K Mohankumar|votes=47,543|percentage=43.16|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Madavoor Suresh|votes=9,011|percentage=8.18|change=}}
+{{Election box majority||votes=3,596|percentage=3.27|change=}}
+{{Election box turnout||votes=1,10,143|percentage=67.02|change=}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 1991 ===
+There were 1,51,817 registered voters in the constituency for the 1991 election.
+
+{{Election box begin|
+title=[[1991 Kerala Legislative Assembly election]]: [[Nemom]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=V J Thankappan|votes=47,063|percentage=44.12|change=}}
+{{Election box candidate with party link||party=Communist Marxist Party|candidate=Stanly Sathyanesan|votes=40,201|percentage=37.69|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=P Asok Kumar|votes=17,072|percentage=16.00|change=}}
+{{Election box majority||votes=6,862|percentage=6.43|change=}}
+{{Election box turnout||votes=1,06,674|percentage=72.52|change=}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+== See also ==
+* [[Nemom]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+==References==
+{{Reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

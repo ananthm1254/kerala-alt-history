@@ -181,8 +181,9 @@ def step(state: dict, when: tuple[int, int], rng, shocks: list[dict]) -> dict:
 - **The politics package** (`sim/kerala_sim/politics/`) already steps in fractional years. A monthly driver calls
   `step(dt=1/12)`.
 
-  > **Note:** it must also check its hazards monthly. Today, `step_year` checks hazards only on the last
-  > sub-step, and death-driven by-elections need `dt >= 1`. Fix both when the package is wired in.
+  Hazards (splits, foundings, movements, government falls, deaths and retirements) scale with `dt` and are
+  checked at every sub-step; repeat draws of the same thing in one year merge into one proposal (2026-10-20).
+  Guide: `sim/kerala_sim/politics/README.md` and the `/politics` command.
 
 **The monthly driver** (`sim/periods/monthly.py`, to be built with the first engines) loads the calendar's due
 items for each month, calls each due engine's `step`, writes one `Run` per engine per year, and appends the

@@ -1,0 +1,636 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| state = Kerala
+| name = Malappuram
+| type = SLA
+| constituency_no = 40
+| map_image = Kottakkunnu, Malappuram municipality.jpg
+| map_caption = [[Kottakkunnu]] is located at the centre of [[Malappuram]] city.
+| established = 1957
+| reservation = None
+| electors = 2,11,990 (2021)<ref name="turnout_2021"/>
+| mla = [[P. K. Kunhalikutty]]
+| party = {{Party index link|Indian Union Muslim League}}
+| alliance = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Malappuram district|Malappuram]]
+| loksabha_cons = [[Malappuram Lok Sabha constituency|Malappuram]]
+}}
+'''Malappuram State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Malappuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://malappuram.nic.in/constituencies
+ |title       = State Assembly Constituencies in Malappuram district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[P. K. Kunhalikutty]] of [[Indian Union Muslim League|IUML]].
+
+==Local self-governed segments==
+Malappuram Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/malappuram.html
+ |title         = Local Self Governments in Assembly Constituencies of Malappuram District
+ |access-date         = 20 August 2019
+ |archive-date         = 20 August 2019
+ |archive-url         = https://web.archive.org/web/20190820130501/http://www.ceo.kerala.gov.in/malappuram.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Malappuram]]
+|Municipality
+|Eranad
+|-
+|2
+|[[Pulpatta]]
+|Grama panchayat
+|Eranad
+|-
+|3
+|[[Pookkottur]]
+|Grama panchayat
+|Eranad
+|-
+|4
+|[[Anakkayam]]
+|Grama panchayat
+|Eranad
+|-
+|5
+|[[Morayur]]
+|Grama panchayat
+|[[Kondotty Taluk|Kondotty]]
+|-
+|6
+|[[Kodur, Malappuram|Kodur]]
+|Grama panchayat
+|[[Perinthalmanna taluk|Perinthalmanna]]
+|}
+<mapframe text="Malappuram Assembly constituency" width=300 height=300 align=center >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q16135157,Q16135563,Q13113400,Q4750982,Q16137932,Q13111698"}</mapframe>
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Malappuram Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/malappuram-assembly-constituency-map.html
+ |title       = Members of Kerala Legislative Assembly: Malappuram
+}}</ref>
+
+{| class="wikitable sortable"
+!Election
+!Niyama
+Sabha
+!Name
+! colspan=2 |Party
+! Tenure
+|-
+| [[1957 Kerala Legislative Assembly election|1957]]
+| 1st 
+| rowspan="2" |K. Hassan Gani
+| {{Full party name with color|rowspan=16|Indian Union Muslim League}}
+| 1957 – 1960
+|-
+| [[1960 Kerala Legislative Assembly election|1960]]
+| 2nd
+| 1960 – 1965
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| 3rd
+| M. P. M. Ahamed Kurikkal
+| 1967 – 1970
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+| 4th
+| [[U. A. Beeran]]
+| 1970 – 1977
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| 5th
+| [[C. H. Mohammed Koya]]
+| 1977 – 1980
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| 6th
+| U. A. Beeran
+| 1980 – 1982
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| 7th
+| rowspan="2" |[[P. K. Kunhalikutty]]
+| 1982 – 1987
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| 8th
+| 1987 – 1991
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+| 9th
+| Younus Kunhu
+| 1991 – 1996
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| 10th
+| rowspan="2" |[[M. K. Muneer]]
+| 1996 – 2001
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| 11th 
+| 2001 – 2006
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+| 12th
+| [[M. Ummer]]
+| 2006 – 2011
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| rowspan="3" |[[P. Ubaidulla]]
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| 2016 - 2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| 2021 - 2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+| [[P. K. Kunhalikutty]]
+|Incumbent
+|}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+<ref>{{Cite web
+ |title=General Election to Assembly Constituencies: Trends & Results May-2026 – Assembly Constituency 40 - MALAPPURAM (Kerala)
+|url=https://results.eci.gov.in/ResultAcGenMay2026/ConstituencywiseS1140.htm
+ |website=results.eci.gov.in
+ |access-date=18 May 2026
+}}</ref>
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Malappuram}}
+
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League
+  |candidate  = [[P. K. Kunhalikutty]]
+  |votes      = 131632
+  |percentage = 66.86
+  |change     = {{up}}9.29
+}}
+{{Election box candidate with party link
+  |party      = Nationalist Congress Party – Sharadchandra Pawar
+  |candidate  = K.T. Mujeeb Rahman
+  |votes      = 46,305
+  |percentage = 23.52
+  |change     = {{down}}12.30
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = Aswathi Gupthakumar
+  |votes      = 9,127
+  |percentage = 4.64
+  |change     = {{up}}0.96
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India
+  |candidate  = Adv. Sadik Naduthodi
+  |votes      = 5,124
+  |percentage = 2.60
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party
+  |candidate  = Aboobacker Backer Kundupuzhakkal
+  |votes      = 2,060
+  |percentage = 1.05
+  |change     = New
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,379
+  |percentage = 0.70
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Abdul Gafoor Master O.P.K
+  |votes      = 712
+  |percentage = 0.36
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Abdulsalam K.P
+  |votes      = 315
+  |percentage = 0.16
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Sreedharan
+  |votes      = 231
+  |percentage = 0.12
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 85,327
+   |percentage = 43.34
+   |change     = {{up}}21.59
+}}
+{{Election box turnout|
+   |votes      = 1,96,885
+   |percentage = 80.35
+   |change     = {{up}}4.01
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |swing      = {{up}}10.80
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,11,990 registered voters in the constituency for the 2021 Kerala Assembly election.<ref name="turnout_2021">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2021, CEO Kerala
+  |url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: [[Malappuram]]<ref name="result_2021">{{Cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1140.htm?ac=40|title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2021 (40-MALAPPURAM)|access-date=|website=results.eci.gov.in|publisher=Election Commission of India}}</ref>}}
+{{Election box winning candidate with party link|
+  |party      = Indian Union Muslim League
+  |candidate  = [[P. Ubaidulla]]
+  |votes      = 93,166
+  |percentage = 57.57%
+  |change     ={{gain}}0.41
+}}
+{{Election box candidate with party link|
+  |party      = Communist Party of India (Marxist)
+  |candidate  = Paloli Abdurahman
+  |votes      = 57,958
+  |percentage = 35.82%
+  |change     ={{gain}}3.81
+}}
+{{Election box candidate with party link|
+  |party      = Bharatiya Janata Party
+  |candidate  = Areekkad Sethumadhavan
+  |votes      = 5,883
+  |percentage = 3.64%
+  |change     ={{loss}}1.44
+}}
+{{Election box candidate with party link|
+  |party      = Welfare Party of India
+  |candidate  = E. C. Ayisha
+  |votes      = 3,194
+  |percentage = 1.97%
+  |change     ={{loss}}0.38
+}}
+{{Election box candidate with party link|
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 994
+  |percentage = 0.61%
+  |change     ={{gain}}0.03
+}}
+{{Election box candidate with party link|
+  |party      = Bahujan Samaj Party
+  |candidate  = Prashobh. T
+  |votes      = 321
+  |percentage = 0.20%
+  |change     ={{gain}}0.20
+}}
+{{Election box candidate with party link|
+  |party      = Socialist Unity Centre of India (Communist)
+  |candidate  = T. K. Bose
+  |votes      = 309
+  |percentage = 0.19%
+  |change     = {{gain}}0.19
+}}
+{{Election box margin of victory|
+   |votes      = 35,208
+   |percentage = 21.75%
+   |change     ={{loss}}3.40
+}}
+{{Election box turnout|
+   |votes      = 1,61,825<ref name="result_2021"/><ref name="turnout_2021"/>
+   |percentage = 76.34%<ref name="turnout_2021"/>
+   |change     ={{gain}}3.14
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Communist Party of India (Marxist)
+   |swing      = {{gain}}0.41
+}}
+{{Election box end}}
+
+===2016===
+There were 1,93,761 registered voters in Malappuram Constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Malappuram]]}}
+{{Election box candidate with party link||party=Indian Union Muslim League|candidate=[[P. Ubaidulla]]|votes=81,072|percentage=57.16%|change={{decrease}}6.59}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=Adv. K. P. Sumathi|votes=45,400|percentage=32.01%|change=-}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. N. Badusha Thangal|votes=7,211|percentage=5.08%|change={{increase}}1.94}}
+{{Election box candidate with party link||party=Welfare Party of India|candidate=E. C. Ayisha|votes=3,330|percentage=2.35%|change=-}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Jaleel Neelambra|votes=2,444|percentage=1.72%|change={{decrease}}1.53}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Ashraf Pulpatta|votes=1,550|percentage=1.09%|change=-}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=826|percentage=0.58%|change=-}}
+{{Election box margin of victory|
+   |votes      = 35,672
+   |percentage = 25.15%
+   |change     ={{decrease}}11.26
+}}
+{{Election box turnout||votes=1,41,833|percentage=73.20%|change={{increase}}0.32}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = 
+   |swing      ={{decrease}}6.59
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,67,739 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Malappuram]]}}
+{{Election box candidate with party link||party=Indian Union Muslim League|candidate=[[P. Ubaidulla]]|votes=77,928|percentage=63.75%|change=}}
+{{Election box candidate with party link||party=Janata Dal (Secular)|candidate=Madathil Sadiqali|votes=33,420|percentage=27.34%|change=}}
+
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Sadiq Naduthodi|votes=3,968|percentage=3.25%|change=}}{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. Velayudhan|votes=3,841|percentage=3.14%|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=Abu Thwair|votes=2,179|percentage=1.78%|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=Pookkattil Ali Haji|votes=909|percentage=0.74%|change=}}
+
+{{Election box margin of victory|
+   |votes      = 44,508
+   |percentage = 36.41%
+   |change     =
+}}
+{{Election box turnout||votes=1,22,245|percentage=72.88%|change=}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = 
+   |swing      =
+}}
+{{Election box end}}
+===2006===
+{{Election box begin | title=[[2006 Kerala Legislative Assembly election]]: Malappuram}}
+
+{{Election box winning candidate with party link
+ |party      = Indian Union Muslim League
+ |candidate  = Adv. M. Ummer
+ |votes      = 70,056
+ |percentage = 58.41
+ |change     = {{down}}8.57
+}}
+
+{{Election box candidate with party link
+ |party      = Janata Dal (Secular)
+ |candidate  = Adv. P. M. Safarulla
+ |votes      = 39,399
+ |percentage = 32.85
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Bharatiya Janata Party
+ |candidate  = Adv. C. Dinesh
+ |votes      = 4,938
+ |percentage = 4.12
+ |change     = {{down}}0.88
+}}
+
+{{Election box candidate with party link
+ |party      = Independent
+ |candidate  = Abdul Majeed T.
+ |votes      = 3,451
+ |percentage = 2.88
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Bahujan Samaj Party
+ |candidate  = Ashraf Thazhekkode
+ |votes      = 2,094
+ |percentage = 1.75
+ |change     = {{new}}
+}}
+
+{{Election box margin of victory
+ |votes      = 30,657
+ |percentage = 25.56
+ |change     = {{down}}13.40
+}}
+
+{{Election box turnout
+ |votes      = 1,19,938
+ |percentage =
+ |change     =
+}}
+
+{{Election box hold with party link
+ |winner     = Indian Union Muslim League
+ |swing      = {{down}}4.29
+}}
+
+{{Election box end}}
+===2001===
+{{Election box begin | title=[[2001 Kerala Legislative Assembly election]]: Malappuram}}
+
+{{Election box winning candidate with party link
+ |party      = Indian Union Muslim League
+ |candidate  = M. K. Muneer
+ |votes      = 61,924
+ |percentage = 66.98
+ |change     = {{up}}9.68
+}}
+
+{{Election box candidate with party link
+ |party      = Nationalist Congress Party
+ |candidate  = K. S. Vijayam
+ |votes      = 25,907
+ |percentage = 28.02
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Bharatiya Janata Party
+ |candidate  = Villodi Sundaran
+ |votes      = 4,623
+ |percentage = 5.00
+ |change     = {{up}}0.53
+}}
+
+{{Election box margin of victory
+ |votes      = 36,017
+ |percentage = 38.96
+ |change     = {{up}}16.60
+}}
+
+{{Election box turnout
+ |votes      = 92,454
+ |percentage = 59.64
+ |change     = {{down}}0.35
+}}
+
+{{Election box hold with party link
+ |winner     = Indian Union Muslim League
+ |swing      = {{up}}4.84
+}}
+
+{{Election box end}}
+===1996===
+{{Election box begin | title=[[1996 Kerala Legislative Assembly election]]: Malappuram}}
+
+{{Election box winning candidate with party link
+ |party      = Indian Union Muslim League
+ |candidate  = M. K. Muneer
+ |votes      = 52,593
+ |percentage = 57.30
+ |change     = {{down}}6.08
+}}
+
+{{Election box candidate with party link
+ |party      = Indian National League
+ |candidate  = P. M. A. Salam
+ |votes      = 32,072
+ |percentage = 34.94
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Bharatiya Janata Party
+ |candidate  = Narukara Gopi
+ |votes      = 4,105
+ |percentage = 4.47
+ |change     = {{down}}0.94
+}}
+
+{{Election box candidate with party link
+ |party      = People's Democratic Party
+ |candidate  = Babu Mani, K.
+ |votes      = 2,046
+ |percentage = 2.23
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Indian Congress (Socialist)
+ |candidate  = Kadambottu Musthaffa
+ |votes      = 508
+ |percentage = 0.55
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Independent
+ |candidate  = Mulanthipulakkal Muhammed Haji
+ |votes      = 311
+ |percentage = 0.34
+ |change     = {{new}}
+}}
+
+{{Election box candidate with party link
+ |party      = Independent
+ |candidate  = P. Faisal Hassan Bava
+ |votes      = 155
+ |percentage = 0.17
+ |change     = {{new}}
+}}
+
+{{Election box margin of victory
+ |votes      = 20,521
+ |percentage = 22.36
+ |change     = {{down}}12.20
+}}
+
+{{Election box turnout
+ |votes      = 91,790
+ |percentage = 59.99
+ |change     = {{up}}4.70
+}}
+
+{{Election box hold with party link
+ |winner     = Indian Union Muslim League
+ |swing      = {{down}}3.04
+}}
+
+{{Election box end}}
+===1991===
+{{Election box begin | title=[[1991 Kerala Legislative Assembly election]]: Malappuram}}
+
+{{Election box winning candidate with party link
+ |party      = Indian Union Muslim League
+ |candidate  = Yoonus Kunju
+ |votes      = 49713
+ |percentage = 63.38
+ |change     =
+}}
+
+{{Election box candidate with party link
+ |party      = Indian Congress (Socialist) – Sharad Chandra Sinha
+ |candidate  = Sebastian J. Kaloor
+ |votes      = 22,604
+ |percentage = 28.82
+ |change     =
+}}
+
+{{Election box candidate with party link
+ |party      = Bharatiya Janata Party
+ |candidate  = K. Narendran
+ |votes      = 4,244
+ |percentage = 5.41
+ |change     =
+}}
+
+{{Election box candidate with party link
+ |party      = Independent
+ |candidate  = Peechi Abdul Azeez
+ |votes      = 1,881
+ |percentage = 2.40
+ |change     =
+}}
+
+{{Election box margin of victory
+ |votes      = 27,109
+ |percentage = 34.56
+ |change     =
+}}
+
+{{Election box turnout
+ |votes      = 78,442
+ |percentage = 55.29
+ |change     =
+}}
+
+{{Election box hold with party link
+ |winner     = Indian Union Muslim League
+ |swing      =
+}}
+
+{{Election box end}}
+
+==See also==
+* [[Malappuram]]
+* [[Malappuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+<!-- Inline citations added to your article will automatically display here. See en.wikipedia.org/wiki/WP:REFB for instructions on how to add citations. -->
+{{reflist}}
+
+== External links ==
+* [https://web.archive.org/web/20191013043120/https://keralapanchayatelection2020.keralas.info/ Remaining Date for Malappuram Municipality Election 2020]
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Malappuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Malappuram]]

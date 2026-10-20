@@ -1,0 +1,593 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name            = Kasargod
+| state = Kerala
+| type= SLA
+| constituency_no    =  2
+| map_image = File:Seaview park Kasaragod RS.jpg
+| map_caption = Seaview Park near Kasaragod Railway Station
+| established     = 1957
+| reservation     = None
+| electors        = 2,01,812 (2021)
+| mla             = [[Kallatra Mahin]]
+| party           = [[File:Flag of the Indian Union Muslim League.svg|25px]] {{Party index link|Indian Union Muslim League}}
+| alliance        = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kasaragod district|Kasaragod]]
+}}  
+'''Kasaragod State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]].  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Kasaragod Lok Sabha constituency]].<ref>{{cite web
+|url         = https://kasargod.gov.in/constituencies
+|website     = kasargod.gov.in
+|title       = State Assembly Constituencies in Kasaragod district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[Kallatra Mahin]] of [[Indian Union Muslim League|IUML]].
+
+==Local self-governed segments==
+Kasaragod Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kasaragod.html
+ |title         = Local Self Governments in Assembly Constituencies of Kasaragod District
+ |access-date         = 7 March 2021
+ |archive-date         = 23 April 2021
+ |archive-url         = https://web.archive.org/web/20210423160033/http://www.ceo.kerala.gov.in/kasaragod.html
+ |url-status         = dead
+ }}</ref>
+
+<mapframe text="Kasaragod (State Assembly constituency)" width=300 height=300 align=center>{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q13111219,Q16137320,Q16137823,Q13111989,Q13111177,Q20576555,Q16134778,Q16137886"}</mapframe>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Kasaragod]]
+|Municipality
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|2
+|[[Badiyadka]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|3
+|[[Bellur (Kasaragod)|Bellur]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|4
+|[[Chengala]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|5
+|[[Karadka]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|6
+|[[Kumbadaje]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|7
+|[[Madhur]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|-
+|8
+|[[Mogral Puthur]]
+|Grama panchayat
+|[[Kasaragod taluk|Kasaragod]]
+|}
+
+==Members of the Legislative Assembly==
+{|class="wikitable sortable"
+!Election
+! Name
+! colspan=2|Party
+|-
+! [[1952 Madras Legislative Assembly election|1952]]
+| M. S. Mogral
+| {{Full party name with color|Indian National Congress|rowspan=3}}<ref>{{cite web |url=https://old.eci.gov.in/files/file/4100-madras-1951/ |website=eci.gov.in |title= Madras State election 1952 |access-date=14 March 2020}}</ref>
+|-
+! [[1957 Kerala Legislative Assembly election|1957]]
+| Kunhikrishnan Nair Cheripady<ref>{{cite web |url=https://old.eci.gov.in/files/file/3746-kerala-1957/ |website=eci.gov.in |title= Kerala Niyamasabha election 1957 |access-date=14 March 2020}}</ref>
+|-
+! [[1960 Kerala Legislative Assembly election|1960]]
+| M. Kunhikkannan Nambiar<ref>{{cite web |url=https://old.eci.gov.in/files/file/3748-kerala-1960/ |website=eci.gov.in |title= Kerala Niyamasabha election 1960 |access-date=14 March 2020}}</ref>
+|-
+! [[1965 Kerala Legislative Assembly election|1965]]
+| E. Abdul Khader
+| {{Full party name with color|Independent (politician)|rowspan=3}}<ref>{{cite web |url=https://old.eci.gov.in/files/file/3749-kerala-1965/ |website=eci.gov.in |title= Kerala Niyamasabha election 1965 |access-date=14 March 2020}}</ref>
+|-
+! [[1967 Kerala Legislative Assembly election|1967]]
+| U. P. Kunikullaya<ref>{{cite web |url=https://old.eci.gov.in/files/file/3751-kerala-1967/ |website=eci.gov.in |title= Kerala Niyamasabha election 1967 |access-date=14 March 2020}}</ref>
+|-
+! [[1970 Kerala Legislative Assembly election|1970]]
+| B. M. Abdurahman<ref>{{cite web |url=https://old.eci.gov.in/files/file/3752-kerala-1970/ |website=eci.gov.in |title= Kerala Niyamasabha election 1970 |access-date=14 March 2020}}</ref>
+|-
+! [[1977 Kerala Legislative Assembly election|1977]]
+| T. A. Ibrahim
+| {{Full party name with color|Indian Union Muslim League|rowspan=12}}<ref>{{cite web |url=https://old.eci.gov.in/files/file/3753-kerala-1977/ |website=eci.gov.in |title= Kerala Niyamasabha election 1977 |access-date=14 March 2020}}</ref>
+|-
+! [[1980 Kerala Legislative Assembly election|1980]]
+|rowspan =7|[[C. T. Ahammed Ali]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3754-kerala-1980/ |website=eci.gov.in |title= Kerala Niyamasabha election 1980 |access-date=14 March 2020}}</ref>
+|-
+! [[1982 Kerala Legislative Assembly election|1982]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3755-kerala-1982/ |website=eci.gov.in |title= Kerala Niyamasabha election 1982 |access-date=14 March 2020}}</ref>
+|-
+! [[1987 Kerala Legislative Assembly election|1987]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3756-kerala-1987/ |website=eci.gov.in |title= Kerala Niyamasabha election 1987 |access-date=14 March 2020}}</ref>
+|-
+! [[1991 Kerala Legislative Assembly election|1991]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3758-kerala-1991/ |website=eci.gov.in |title= Kerala Niyamasabha election 1991 |access-date=14 March 2020}}</ref>
+|-
+! [[1996 Kerala Legislative Assembly election|1996]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3759-kerala-1996/ |website=eci.gov.in |title= Kerala Niyamasabha election 1996 |access-date=14 March 2020}}</ref>
+|-
+! [[2001 Kerala Legislative Assembly election|2001]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3760-kerala-2001/ |website=eci.gov.in |title= Kerala Niyamasabha election 2001 |access-date=14 March 2020}}</ref>
+|-
+! [[2006 Kerala Legislative Assembly election|2006]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3762-kerala-2006/ |website=eci.gov.in |title= Kerala Niyamasabha election 2006 |access-date=14 March 2020}}</ref>
+|-
+! [[2011 Kerala Legislative Assembly election|2011]]
+| rowspan=3|[[N. A. Nellikkunnu]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3763-kerala-2011/ |website=eci.gov.in |title= Kerala Niyamasabha election 2011 |access-date=14 March 2020}}</ref>
+|-
+! [[2016 Kerala Legislative Assembly election|2016]]<ref>{{cite web |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016/ |website=eci.gov.in |title= Kerala Niyamasabha election 2016 |access-date=14 March 2020}}</ref>
+|-
+! [[2021 Kerala Legislative Assembly election|2021]]
+|-
+![[2026 Kerala Legislative Assembly election|2026]]
+|[[Kallatra Mahin]]
+|-
+|}
+
+==Election results==
+=== 2026 ===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kasaragod}}
+{{Election box winning candidate with party link|party=Indian Union Muslim League|candidate=[[Kallatra Mahin]]|votes=76,396|percentage=45.39|change={{increase}}1.59}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=M. L. Ashwini|votes=53,698|percentage=31.90|change={{decrease}}2.98}}
+{{Election box  candidate with party link|party=Left Democratic Front (Kerala)|candidate=Shanavas Padhoor|votes=36,678|percentage=21.79|change={{increase}}2.19}}
+{{Election box  candidate with party link|party=independent|candidate= Shahnavas A. A.|votes=893|percentage=0.53|change=}}
+{{Election box  candidate with party link|party=independent|candidate=Fathah Bangara|votes=824|percentage=0.49|change=}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=714|percentage=0.42|change={{down}}0.02}}
+{{Election box margin of victory|
+   |votes      = 22,698
+   |percentage = 13.49
+   |change     = {{up}}4.57
+}}
+{{Election box turnout||votes= 1,69,203|percentage=79.90|change={{up}}9.03}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |swing      = {{up}}1.59
+}}
+{{Election box end}}By local self-governed segment:
+{| class="wikitable"
+|+
+! rowspan="3" |Status ([[Gram panchayat]])
+! colspan="3" |Votes
+! rowspan="3" | Lead
+|-
+| style="background:{{party color|United Democratic Front (Kerala)}}" |
+| style="background:{{party color|National Democratic Alliance}}" |
+| style="background:{{party color|Left Democratic Front (Kerala)}}" |
+|-
+!Kallatra Mahin
+!M. L. Ashwini 
+!Shanavas Padhoor
+|-
+|[[Mogral Puthur]]
+|8,235
+|4,624
+|3,426
+|style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;"|'''3,611'''
+|-
+|[[Madhur]]
+|11,350
+|12,345
+|5,713
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''995'''
+|-
+|[[Badiyadka]]
+|7,607
+|9,223
+|3,256
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''1,616'''
+|-
+|[[Kumbadaje]]
+|3,296
+|4,123
+|2,120
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''827'''
+|-
+|[[Bellur (Kasaragod)|Bellur]]
+|1,391
+|3,215
+|1,540
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''1,675'''
+|-
+|[[Chengala]]
+|23,290
+|4,544
+|10,905
+|style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;"|'''12,385'''
+|-
+|[[Kasaragod]]
+|16,100
+|9,407
+|5,951
+|style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;"|'''6,693'''
+|-
+|[[Karadka]]
+|4,711
+|5,655
+|3,508
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''944'''
+|-
+|[[Postal voting|Postal Ballots]]
+|416
+|562
+|259
+|style="background:{{party color|National Democratic Alliance}} ; color:white;"|'''146'''
+|-
+|}
+
+=== 2021 ===
+There were 2,01,812 eligible voters in Kasaragod Assembly constituency for the 2021 Kerala Assembly election.<ref>{{Cite web|title=ceo.kerala.gov.in|url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf}}</ref>
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Kasaragod}}
+
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[N. A. Nellikkunnu]]|votes=63,296|percentage=43.80|change={{decrease}} 0.92}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. Shreekanth|votes=50,395|percentage=34.88|change={{decrease}} 3.89}}
+{{Election box candidate with party link||party=Indian National League|candidate=M. A. Latheef|votes=28,323|percentage=19.60|change={{increase}} 4.67}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Vijaya K. P.|votes=679|percentage=0.47|change={{increase}} 0.07}}{{Election box candidate with party link||party=None of the above|candidate=None Of the Above|votes=639|percentage=0.44|change={{decrease}}0.02}}
+
+{{Election box candidate with party link||party=Anna Democratic Human Rights Movement Party of India|candidate=Ranjit Raj M.|votes=555|percentage=0.38|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Nishanth Kumar I. B.|votes=417|percentage=0.29|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Sudhakaran K.|votes=196|percentage=0.14|change=-}}
+{{Election box margin of victory|
+   |votes      = 12,901
+   |percentage = 8.92
+   |change     ={{increase}} 2.97 
+}}
+{{Election box turnout||votes=1,43,032|percentage=70.87|change={{increase}} 3.15}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Bharatiya Janata Party
+   |swing      ={{decrease}} 0.92 
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,88,906 eligible voters in Kasaragod Assembly constituency for the 2016 Kerala Assembly election.
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: Kasaragod}}
+
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[N. A. Nellikkunnu]]|votes=64,727|percentage=44.72|change={{decrease}} 0.63}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Ravisha Thantri Kuntar|votes=56,120|percentage=38.77|change={{increase}} 1.75}}
+{{Election box candidate with party link||party=Indian National League|candidate=A. A. Ameen|votes=21,615|percentage=14.93|change={{increase}} 0.86}}
+{{Election box candidate with party link||party=None of the above|candidate=None Of the Above|votes=661|percentage=0.46|change=-}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Vijaykumar B.|votes=585|percentage=0.4|change={{decrease}} 0.29}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Roshan Kumar|votes=508|percentage=0.35|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=A. Damodaran|votes=283|percentage=0.20|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Muneer Munnambam|votes=250|percentage=0.17|change=-}}
+{{Election box margin of victory|
+   |votes      = 8,607
+   |percentage = 5.95
+   |change     ={{decrease}} 2.38 
+}}
+{{Election box turnout||votes=1,44,749|percentage=76.62|change={{increase}} 3.15}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Bharatiya Janata Party
+   |swing      ={{decrease}} 0.63 
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,59,289 eligible voters in Kasaragod Assembly constituency for the 2011 Kerala Assembly election.
+
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: Kasaragod}}
+
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[N. A. Nellikkunnu]]|votes=53,068|percentage=45.35|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Jayalakshmi N. Bhatt|votes=43,330|percentage=37.02|change=}}
+{{Election box candidate with party link||party=Indian National League|candidate=Azeez Kadappuram|votes=16,467|percentage=14.07|change=}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=A. H. Muneer|votes=1260|percentage=1.08|change=}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Govinda Raja Kuntikkanamata|votes=938|percentage=0.80|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Saifudeen K. Makkodu|votes=807|percentage=0.69|change=}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Ajith Kumar Azad|votes=739|percentage=0.63|change=}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Abdulla|votes=422|percentage=0.36|change=}}
+{{Election box margin of victory|
+   |votes      = 9,738
+   |percentage = 8.32
+   |change     = 
+}}
+{{Election box turnout||votes=1,17,031|percentage=73.47|change=}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Bharatiya Janata Party
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 1952 ===
+
+{{Election box begin|title=	[[1952 Madras Legislative Assembly election]]: [[Kasargod]]<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf | title=Statistical Report on General Election, 1951 : To the Legislative Assembly of Madras | publisher=Election Commission of India | access-date=2014-10-14 |archive-date=27 January 2013|archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}				
+{{Election box winning candidate with party link|	|candidate=M. S. Mogral	|party=Indian National Congress	|votes=19,258	|percentage=47.26%	|change=}}
+{{Election box candidate with party link|	|candidate=B. K. Sridharan	|party=Kisan Mazdoor Praja Party	|votes=11,450	|percentage=28.10%	|change=  }}
+{{Election box candidate with party link|	|candidate=Mahin Sehammad	|party=Indian Union Muslim League	|votes=8,855	|percentage=21.73%	|change=  }}
+{{Election box candidate with party link|	|candidate=K. Shankara	|party=Socialist Party (India, 1948)	|votes=1,184	|percentage=2.91%	|change=  }}
+{{Election box margin of victory	|votes=7,808	|percentage=19.16%	|change= }}		
+{{Election box turnout	|votes=40,747	|percentage=58.78%	|change=		}}
+{{Election box registered electors	|reg. electors = 69,324	|change = }}			
+{{Election box new seat win	|winner=Indian National Congress	|loser=	|swing=		}}
+{{Election box end}}
+
+===1957-2006===
+{|class="wikitable sortable"
+!Election
+!Votes polled
+!colspan=4|Winner
+!colspan=4|Runner-up 1
+!colspan=4|Runner-up 2
+!colspan=2|Margin of victory
+|-
+! Year
+! 
+! Name
+! Party
+! colspan="2"|Votes 
+! Name
+! Party
+! colspan="2"|Votes 
+! Name
+! Party
+! colspan="2"|Votes 
+! Votes
+! Percent
+|-
+! [[2006 Kerala Legislative Assembly election|2006]]
+| 100179 (65.19%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 38774
+| 38.70%
+| V. Ravindran
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 28432
+| 28.38%
+| [[N. A. Nellikkunnu]]
+| {{legend2|{{party color|Indian National League}}|[[Indian National League|INL]]|border=solid 1px #AAAAAA}}
+| 27790
+| 27.74%
+| 10342
+| 10.32%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3762-kerala-2006/ |website=eci.gov.in |title= Kerala Niyamasabha election 2006 |access-date=14 March 2020}}</ref>
+|-
+! [[2001 Kerala Legislative Assembly election|2001]]
+| 109438 (68.90%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 51890
+| 47.41%
+| P. K. Krishnadas
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 33895
+| 30.97%
+| A. G. Nair
+| {{legend2|{{party color|Communist Party of India (Marxist)}}|[[Communist Party of India (Marxist)|CPI(M)]]|border=solid 1px #AAAAAA}}
+| 21948
+| 20.06%
+| 17995
+| 16.44%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3760-kerala-2001/ |website=eci.gov.in |title= Kerala Niyamasabha election 2001 |access-date=14 March 2020}}</ref>
+|-
+! [[1996 Kerala Legislative Assembly election|1996]]
+| 91629 (67.38%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 33932
+| 37.03%
+| K. Madhava Herala
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 30149
+| 32.90%
+| [[N. A. Nellikkunnu]]
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 24254
+| 26.47%
+| 3783
+| 4.13%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3759-kerala-1996/ |website=eci.gov.in |title= Kerala Niyamasabha election 1996 |access-date=14 March 2020}}</ref>
+|-
+! [[1991 Kerala Legislative Assembly election|1991]]
+| 85436 (66.61%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 39143
+| 45.82%
+| Sri Krishna Bhat
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 24269
+| 28.41%
+| T. V. Gangadharan
+| {{legend2|{{party color|Communist Party of India (Marxist)}}|[[Communist Party of India (Marxist)|CPI(M)]]|border=solid 1px #AAAAAA}}
+| 21190
+| 24.80%
+| 14874
+| 17.41%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3758-kerala-1991/ |website=eci.gov.in |title= Kerala Niyamasabha election 1991 |access-date=14 March 2020}}</ref>
+|-
+! [[1987 Kerala Legislative Assembly election|1987]]
+| 86600 (81.19%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 41407
+| 47.81%
+| Sri Krishna Bhat
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 27350
+| 31.58%
+| [[Ramanna Rai|M. Ramanna Rai]]
+| {{legend2|{{party color|Communist Party of India (Marxist)}}|[[Communist Party of India (Marxist)|CPI(M)]]|border=solid 1px #AAAAAA}}
+| 17049
+| 19.69%
+| 14057
+| 16.23%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3756-kerala-1987/ |website=eci.gov.in |title= Kerala Niyamasabha election 1987 |access-date=14 March 2020}}</ref>
+|-
+! [[1982 Kerala Legislative Assembly election|1982]]
+| 59692 (74.40%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 25676
+| 43.01%
+| N. Narayana Bhat
+| {{legend2|{{party color|Bharatiya Janata Party}}|[[Bharatiya Janata Party|BJP]]|border=solid 1px #AAAAAA}}
+| 17657
+| 29.58%
+| B. M. Abdurahman
+| {{legend2|{{party color|All-India Muslim League}}|[[Muslim League (Opposition)|ML(O)]]|border=solid 1px #AAAAAA}}
+| 15643
+| 26.21%
+| 8019
+| 13.43%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3755-kerala-1982/ |website=eci.gov.in |title= Kerala Niyamasabha election 1982 |access-date=14 March 2020}}</ref>
+|-
+! [[1980 Kerala Legislative Assembly election|1980]]
+| 51401 (64.11%)
+| [[C. T. Ahammed Ali]]
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 30793
+| 59.91%
+| Gorvacis Areeckal
+| {{legend2|{{party color|Kerala Congress}}|[[Kerala Congress|KEC]]|border=solid 1px #AAAAAA}}
+| 14113
+| 27.46%
+| Kayyar Kinhanna Rai
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 5742
+| 11.17%
+| 16680
+| 32.45%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3754-kerala-1980/ |website=eci.gov.in |title= Kerala Niyamasabha election 1980 |access-date=14 March 2020}}</ref>
+|-
+! [[1977 Kerala Legislative Assembly election|1977]]
+| 53964 (79.04%)
+| T. A. Ibrahim
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 29402
+| 54.48%
+| B. M. Abdurahman
+| {{legend2|{{party color|All-India Muslim League}}|[[Muslim League (Opposition)|ML(O)]]|border=solid 1px #AAAAAA}}
+| 22619
+| 41.91%
+| M. A. Abdulla Mallath
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 1201
+| 2.23%
+| 6783
+| 12.57%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3753-kerala-1977/ |website=eci.gov.in |title= Kerala Niyamasabha election 1977 |access-date=14 March 2020}}</ref>
+|-
+| colspan =17|[[Delimitation Commission of India|'''''Major delimitation of constituency''''']]
+|-
+! [[1970 Kerala Legislative Assembly election|1970]]
+| 59911 (80.02%)
+| B. M. Abdurahman
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 27113
+| 45.26%
+| K. P. Ballakuraya
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 18736
+| 31.27%
+| N. Ramanna Rai
+| {{legend2|{{party color|Communist Party of India (Marxist)}}|[[Communist Party of India (Marxist)|CPI(M)]]|border=solid 1px #AAAAAA}}
+| 14062
+| 23.47%
+| 8377
+| 13.99%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3752-kerala-1970/ |website=eci.gov.in |title= Kerala Niyamasabha election 1970 |access-date=14 March 2020}}</ref>
+|-
+! [[1967 Kerala Legislative Assembly election|1967]]
+| 45904 (78.21%)
+| U. P. Kunikullaya
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 20635
+| 44.95%
+| H. A. Schemnad
+| {{legend2|{{party color|Indian Union Muslim League}}|[[Indian Union Muslim League|IUML]]|border=solid 1px #AAAAAA}}
+| 20540
+| 44.75%
+| V. K. S. Nair
+| {{legend2|{{party color|Indian National Congress}}|[[Indian National Congress|INC]]|border=solid 1px #AAAAAA}}
+| 4729
+| 10.30%
+| 95
+| 0.20%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3751-kerala-1967/ |website=eci.gov.in |title= Kerala Niyamasabha election 1967 |access-date=14 March 2020}}</ref>
+|-
+! [[1965 Kerala Legislative Assembly election|1965]]
+| 46262 (75.89%)
+| E. Abdul Khader
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 21923
+| 47.39%
+| K. A. Shetty
+| {{legend2|{{party color|Indian National Congress}}|[[Indian National Congress|INC]]|border=solid 1px #AAAAAA}}
+| 19784
+| 42.77%
+| B. V. Kunhambu
+| {{legend2|{{party color|Communist Party of India}}|[[Communist Party of India|CPI]]|border=solid 1px #AAAAAA}}
+| 2335
+| 5.05%
+| 2139
+| 4.62%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3749-kerala-1965/ |website=eci.gov.in |title= Kerala Niyamasabha election 1965 |access-date=14 March 2020}}</ref>
+|-
+| colspan =17|[[Delimitation Commission of India|'''''Major delimitation of constituency''''']]
+|-
+! [[1960 Kerala Legislative Assembly election|1960]]
+| 48809 (79.24%)
+| M. Kunhikkannan Nambiar
+| {{legend2|{{party color|Indian National Congress}}|[[Indian National Congress|INC]]|border=solid 1px #AAAAAA}}
+| 19399
+| 39.74%
+| Anantharama Chetty
+| {{legend2|{{party color|Independent (politician)}}|[[Independent (politician)|Ind.]]|border=solid 1px #AAAAAA}}
+| 15747
+| 32.26%
+| Ambu Nair
+| {{legend2|{{party color|Communist Party of India}}|[[Communist Party of India|CPI]]|border=solid 1px #AAAAAA}}
+| 13663
+| 27.99%
+| 3652
+| 7.48%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3748-kerala-1960/ |website=eci.gov.in |title= Kerala Niyamasabha election 1960 |access-date=14 March 2020}}</ref>
+|-
+! [[1957 Kerala Legislative Assembly election|1957]]
+| 26,865 (41.56%)
+| Kunhikrishnan Nair Cheripady
+| {{legend2|{{party color|Indian National Congress}}|[[Indian National Congress|INC]]|border=solid 1px #AAAAAA}}
+| 10,290
+| 38.30%
+| Narayanan Nambiar
+| {{legend2|{{party color|Praja Socialist Party}}|[[Praja Socialist Party|PSP]]|border=solid 1px #AAAAAA}}
+| 10,096
+| 37.58%
+| Ganspathy Kamath N.
+| {{legend2|{{party color|Communist Party of India}}|[[Communist Party of India|CPI]]|border=solid 1px #AAAAAA}}
+| 6479
+| 24.12%
+| 194
+| 0.72%<ref>{{cite web |url=https://old.eci.gov.in/files/file/3746-kerala-1957/ |website=eci.gov.in |title= Kerala Niyamasabha election 1957 |access-date=14 March 2020}}</ref>
+|-
+| colspan=17 align="center" style="background-color: darkgrey;"|[[Madras State|<span style="color:white;">'''''Madras State'''''</span>]]
+|-
+|}
+
+==See also==
+* [[Kasaragod]]
+* [[Kasaragod district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Kasaragod district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Kasaragod]]

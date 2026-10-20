@@ -1,0 +1,410 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=June 2018}}
+{{Use Indian English|date=June 2018}}
+{{Infobox Indian constituency
+| name = Chathannoor
+| type = SLA
+| constituency_no = 126
+| state = Kerala
+| map_image = Kollam district wise kerala assambly election 2016 constituency map.svg
+| map_caption = Chathannoor In Kollam District
+| established = 1965
+| reservation = None
+| district = [[Kollam district|Kollam]]
+| incumbent_image = B-B-Gopakumar-BJP.jpg
+| mla = [[B. B. Gopakumar]]
+| party = [[File: BJP flag.svg|20px]] [[BJP]]
+| alliance = {{Party index link|National Democratic Alliance}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| electors = 1,46666 (2021)<ref>{{cite web |url=http://ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf |title=Voter Turn Out - 74.06% (2021) |publisher=Election Commission of India |access-date=2021-05-31}}</ref>
+}}
+'''Chathannoor''' or '''Chathannur''' is the 126th [[Kerala Legislative Assembly|legislative assembly]] constituency in the southwest of [[Kollam district]] in [[Kerala]], [[India]]. [[Chathannoor Assembly constituency]] is a part of '''Kollam Lok Sabha Constituency, Kollam Taluk, Kottarakkara Taluk, Ithikkara Block Panchayat  and the Kollam Revenue Division'''. It is one among the eleven assembly constituencies in the [[Kollam district|district]].<ref>{{cite web|url=http://keralaassembly.org/constituencies.html|title=CONSTITUENCIES IN KERALA|publisher=Kerala Assembly|access-date=2019-07-30}}</ref> As of the [[2026 Kerala Legislative Assembly election]], the current MLA is [[B. B. Gopakumar]] of [[Bharatiya Janata Party|BJP]]. 
+
+This constituency serves as a vital stronghold for the [[Rashtriya Swayamsevak Sangh|RSS]], dominated by [[Nair|Ezhava]] population
+
+==History==
+The constituency was previously known as ''Paravur Assembly constituency''. It was temporarily merged with [[Varkala]] Assembly constituency in 1957. Because of the merger, Varkala Assembly constituency became a two-member constituency during the legislative assembly election of 1957 and interim election of 1960.<ref>{{cite web |url=http://eci.nic.in/eci_main/SR_KeyHighLights/SE_1957/StatRep_Kerala_1957.pdf |title=Assembly Election of Kerala - 1957 |publisher=Elections.in |access-date=2018-04-09}}</ref><ref>{{cite web |url=https://kerala.gov.in/documents/10180/dfd976a8-6f0a-49ec-be30-ae37bf45032f |title=Interim Elections to the Kerala Assembly – 1960 |publisher=Government of Kerala |access-date=2018-04-09 |archive-date=13 August 2021 |archive-url=https://web.archive.org/web/20210813170730/https://kerala.gov.in/documents/10180/dfd976a8-6f0a-49ec-be30-ae37bf45032f |url-status=dead }}</ref> Later in 1967, the new constituency was carved out of Varkala and was named as ''Chathannoor Assembly constituency''. The MLA office was shifted from [[Paravur, Kollam|Paravur]] to [[Chathannoor]]. In 1967, [[P. Ravindran]] of [[Communist Party of India|CPI]] became the first elected member from Chathannoor Assembly constituency.<ref name=":0">{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1967-election-results.html |title=Kerala Assembly Election - 1967 |publisher=Elections.in |access-date=2018-04-09}}</ref><ref>{{cite web |url=http://keralaassembly.org/constitutencies.html |title=CONSTITUENCIES IN KERALA |publisher=Kerala Assembly |access-date=2018-01-05}}</ref>
+
+==Local self-governed segments==
+Chathannoor Assembly constituency is composed of the following local self-governed segments.
+
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status
+!width="100px" |[[Tehsil|Taluk]]
+!width="60px" |[[2025 Kerala local elections|Ruling alliance]]
+
+|-
+|1
+|[[Adichanalloor]]
+|Grama panchayat
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|United  Democratic Front (Kerala)}};"|[[United  Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]] 
+
+|-
+|2
+|[[Chathannoor]]
+|Grama panchayat
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+
+|-
+|3
+|[[Chirakkara]]
+|Grama panchayat
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|National Democratic Front}};"|[[National Democratic Front (India)|<span style="color:white;">'''NDA'''</span>]] 
+
+|-
+|4
+|[[Kalluvathukkal]]
+|Grama panchayat
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+
+|-
+|5
+|[[Paravur, Kollam|Paravoor]]
+|Municipality
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+
+|-
+|6
+|[[Poothakkulam]]
+|Grama panchayat
+|[[Kollam]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+
+|-
+|7
+|[[Pooyappally]]
+|Grama Panchayat
+|[[Kottarakkara]]
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]] 
+|}
+<ref>{{cite web |url=http://keralaassembly.org/election/Delimitation.pdf |title=ASSEMBLY CONSTITUENCIES AND THEIR EXTENT - Kerala |publisher=Kerala Assembly |access-date=2018-04-09}}</ref><ref>{{cite web |url=http://www.ceo.kerala.gov.in/kollam.html |title=Constituencies - Kollam District |publisher=Chief Electoral Officer - Kerala |access-date=2018-04-09 |archive-url=https://web.archive.org/web/20190801123818/http://ceo.kerala.gov.in/kollam.html |archive-date=1 August 2019 |url-status=dead }}</ref>
+
+==Major institutions==
+* Municipalities: [[Paravur, Kollam|Paravur]]
+* Panchayaths: [[Chirakkara]], [[Chathannoor]], [[Adichanalloor]], [[Poothakkulam]], [[Kalluvathukkal]], [[Pooyappally]]
+* Railway stations: [[Paravur railway station]]
+* Bus stations: Chathannoor KSRTC Bus Station, [[Paravur Municipal Bus Stand|Paravur Municipal Bus Station]]
+*Public Sector Undertaking : [[Kollam Co-operative Spinning Mills Ltd| Chathanoor]]
+* Medical college hospital: [[Government Medical College, Kollam|Kollam Government Medical College, Parippally]]
+* Government hospitals: [[Government Medical College, Kollam|Government MCH]], Govt. Taluk Hospital, Paravur
+* Private hospitals: Azeezia Medical College Meeyannoor, Kollam KIMS Sithara Jn, Holy Cross Hospital Kottiyam
+
+==Members of Legislative Assembly==
+===Paravur Assembly Constituency: [[Travancore-Cochin]] Legislative Assembly Elections===
+{| width="60%" cellpadding="1" cellspacing="0" border="1" style="border-collapse: collapse; border: 1px #000000 solid; font-size: 0.9em; font-family: verdana" style="font-size: 94%;"
+! style="background-color:#666666; color:white"|Year
+! style="background-color:#666666; color:white"|Winner
+! style="background-color:#666666; color:white"|Party
+! style="background-color:#666666; color:white"|Vote Margin
+! style="background-color:#666666; color:white"|Coalition
+|---- 
+|1951
+|[[P. Ravindran]]
+|Independent
+|7,790
+|Left<ref>{{cite web |url=https://kerala.gov.in/documents/10180/8f8553b5-bcb5-4792-9271-9b6de83ba20b |title=Election to the Travancore-Cochin Legislative Assembly-1951 and to the Madras Assembly Constituencies in the Malabar Area |page=37 |publisher=Government of Kerala |access-date=2018-04-09 |archive-date=21 October 2020 |archive-url=https://web.archive.org/web/20201021080302/https://kerala.gov.in/documents/10180/8f8553b5-bcb5-4792-9271-9b6de83ba20b |url-status=dead }}</ref>
+|----
+|1954
+|[[P. Ravindran]]
+|[[Communist Party of India|CPI]]
+|3,878
+|Left<ref>{{cite web |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf |title=Statistical Report on General Election, 1954 to the Legislative Assembly of Travancore-Cochin |page=37 |publisher=Election Commission of India |access-date=2018-04-09}}</ref>
+|}
+
+=== Kerala ===
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+{| class="wikitable sortable" 
+! Election
+! Member
+! colspan="2" |Party
+! Margin
+|-
+|[[1965 Kerala Legislative Assembly election|1965]]
+|Thankappan Pillai
+| {{Full party name with color|Independent (politician)}}
+| 768<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1965-election-results.html |title=Kerala Assembly Election - 1965 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+| rowspan="2" |[[P. Ravindran]]
+| {{Full party name with color|Communist Party of India|rowspan=4}}
+|11,209<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1965-election-results.html |title=Kerala Assembly Election - 1965 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|13,948<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1970-election-results.html |title=Kerala Assembly Election - 1970 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+| rowspan="2" |[[J. Chitharanjan]]
+|18,771<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1977-election-results.html |title=Kerala Assembly Election - 1977 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|5,367<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1980-election-results.html |title=Kerala Assembly Election - 1980 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|[[C. V. Padmarajan]]
+| {{Full party name with color|Indian National Congress}}
+|5,802
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|[[P. Ravindran]]
+| {{Full party name with color|Communist Party of India}}
+|2,456<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1987-election-results.html |title=Kerala Assembly Election - 1987 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|[[C. V. Padmarajan]]
+| {{Full party name with color|Indian National Congress}}
+|4,511<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1991-election-results.html |title=Kerala Assembly Election - 1991 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|[[P. Ravindran]]
+| {{Full party name with color|Communist Party of India|rowspan=2}}
+|2,115<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1996-election-results.html |title=Kerala Assembly Election - 1996 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|1998*
+|[[N. Anirudhan]]
+|3,938<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/1996-election-results.html |title=Kerala Assembly Election - 1996 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|[[G. Prathapa Varma Thampan]]
+| {{Full party name with color|Indian National Congress}}
+|547<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/2001-election-results.html |title=Kerala Assembly Election - 2001 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|[[N. Anirudhan]]
+| {{Full party name with color|Communist Party of India|rowspan=4}}
+|23,180<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/2006-election-results.html |title=Kerala Assembly Election - 2006 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+| rowspan="3" |[[G. S. Jayalal]]
+|12,589<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/2011-election-results.html |title=Kerala Assembly Election - 2011 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|34,407<ref>{{cite web |url=http://www.elections.in/kerala/assembly-constituencies/2016-election-results.html |title=Kerala Assembly Election - 2016 |publisher=Elections.in |accessdate=2021-05-04}}</ref>
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|17,206<ref>{{cite web |url=https://results.eci.gov.in/Result2021/ConstituencywiseS11126.htm?ac=126|title=Kerala Assembly Election - 2021 |publisher=Elections.in |accessdate=2021-06-16}}</ref>
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|B B Gopakumar
+| {{Full party name with color|Bharatiya Janata Party}}
+|4,398
+|}
+<nowiki>*</nowiki> by-elections
+
+==Election Results==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Chathannoor}}
+
+{{Election box winning candidate with party link|party=Bharatiya Janata Party|candidate=[[B. B. Gopakumar]]|votes=51,923|percentage=38.54|change={{increase}}7.93}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=R. Rajendran|votes=47,525|percentage=35.28|change={{decrease}}7.84}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Sooraj Ravi|votes=35,276|percentage=26.18|change={{increase}}1.25}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=728|percentage=0.53|change=}}
+
+{{Election box candidate with party link|party=Aam Aadmi Party|candidate=Arun Chathannoor|votes=627|percentage=0.46|change=}}
+
+{{Election box candidate with party link|party=Anna Democratic Human Rights Movement Party of India|candidate=Sindhu Puthenkulam|votes=428|percentage=0.31|change=}}
+
+{{Election box margin of victory|
+   |votes      = 4,398
+   |percentage = 3.22
+   |change     = {{decrease}}10.11
+}}
+
+{{Election box turnout||votes=1,36,507|percentage=75.89|change={{increase}}1.43}}
+
+{{Election box gain with party link|
+   |winner     = Bharatiya Janata Party
+   |loser      = Communist Party of India
+   |swing      = 7.86
+}}
+
+{{Election box end}}
+
+=== 2021 ===
+There were 1,84,661 registered voters in the constituency for the 2021 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2021, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2021|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Chathannur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[G. S. Jayalal]]|votes=59,296|percentage=43.12|change={{decrease}}7.64}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[B. B. Gopakumar]]|votes=42,090|percentage=30.61|change={{increase}}5.69}}{{Election box candidate with party link|party=Indian National Congress|candidate=N. Peethambara Kurup|votes=34,280|percentage=24.93|change={{increase}}2.30}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=642|percentage=0.47|change=}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Sunu Bhaskaran|votes=364|percentage=0.26|change={{decrease}}0.11}}
+{{Election box candidate with party link|party=Independent politician|candidate=Sethu|votes=172|percentage=0.13|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Varinjam Rajeev|votes=135|percentage=0.10|change=}}
+{{Election box margin of victory||votes=17,206|percentage=12.51|change={{decrease}}13.33}}
+{{Election box turnout||votes=1,37,503|percentage=74.46|change={{increase}}0.43}}
+{{Election box hold with party link|winner=Communist Party of India|swing=6.67}}{{Election box end}}
+
+=== 2016 ===
+There were 1,79,928 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Chathannur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[G. S. Jayalal]]|votes=67,606|percentage=50.76|change={{decrease}}1.9}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[B. B. Gopakumar]]|votes=33,199|percentage=24.92|change={{increase}}21.56}}{{Election box candidate with party link|party=Indian National Congress|candidate=Soorand Rajasekharan|votes=30,139|percentage=22.63|change={{decrease}}19.01}}
+{{Election box candidate with party link|party=Independent politician|candidate=Raju|votes=658|percentage=0.49|change=}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=604|percentage=0.45|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Salimraj A.|votes=491|percentage=0.37|change={{decrease}}0.06}}
+{{Election box candidate with party link|party=Shiv Sena|candidate=Velayudhan Pillai|votes=290|percentage=0.22|change={{decrease}}0.03}}{{Election box candidate with party link|party=Ambedkarite Party of India|candidate=Jayakala L.|votes=212|percentage=0.16|change=}}{{Election box margin of victory||votes=34,407|percentage=25.84|change={{increase}}14.82}}
+{{Election box turnout||votes=1,33,199|percentage=74.03|change={{increase}}2.90}}
+{{Election box
+with party link|winner=Communist Party of India|swing={{decrease}}1.90}}{{Election box end}}
+
+=== 2011 ===
+There were 1,60,688 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Chathannur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[G. S. Jayalal]]|votes=60,187|percentage=52.66|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[Bindu Krishna]]|votes=47,598|percentage=41.64|change=}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Kizhakkanela Sudhakaran|votes=3,839|percentage=3.36|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=A. Sasi|votes=1,134|percentage=0.99|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Jayalal|votes=763|percentage=0.67|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Maliode Sudhan|votes=490|percentage=0.43|change=}}
+{{Election box candidate with party link|party=Shiv Sena|candidate=Sasikumar|votes=287|percentage=0.25|change=}}{{Election box margin of victory||votes=12,589|percentage=11.02|change=}}
+{{Election box turnout||votes=1,14,298|percentage=71.13|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2006 ===
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[N. Anirudhan]]|votes=59,379|percentage=56.80|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[G. Prathapa Varma Thampan]]|votes=36,199|percentage=34.62|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Muraleedharan Pillai|votes=4,940|percentage=4.72|change=}}
+
+{{Election box margin of victory||votes=23,180|percentage=22.18|change=}}
+{{Election box turnout||votes=1,04,531|percentage=|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,60,402 registered voters in the constituency for the 2001 Kerala Assembly election.{{Election box begin|title=
+[[2001 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[G. Prathapa Varma Thampan]]|votes=53,304|percentage=47.52|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India|candidate=[[N. Anirudhan]]|votes=52,757|percentage=47.03|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=B Sajanlal|votes=6,110|percentage=5.45|change=}}
+
+{{Election box margin of victory||votes=547|percentage=0.49|change=}}
+{{Election box turnout||votes=1,12,171|percentage=69.96|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India|swing=}}{{Election box end}}
+
+=== 1998 by-election ===
+There were 1,58,953 registered voters in the constituency for the 1998 by-election.{{Election box begin|title=
+1998 by-election: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[N. Anirudhan]]|votes=53,471|percentage=48.13|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[C. V. Padmarajan]]|votes=49,533|percentage=44.59|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=B. I. Sreenagesh|votes=7,252|percentage=6.53|change=}}
+
+{{Election box margin of victory||votes=3,938|percentage=3.54|change=}}
+{{Election box turnout||votes=1,13,031|percentage=71.10|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1996 ===
+
+There were 1,55,086 registered voters in the constituency for the 1996 Kerala Assembly election.{{Election box begin|title=
+[[1996 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[P. Ravindran]]|votes=49,083|percentage=46.84|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[C. V. Padmarajan]]|votes=46,968|percentage=44.83|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Rajendran|votes=3,633|percentage=3.47|change=}}
+
+{{Election box margin of victory||votes=2,115|percentage=2.01|change=}}
+{{Election box turnout||votes=1,04,778|percentage=70.30|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+=== 1991 ===
+There were 1,47,686 registered voters in the constituency for the 1991 Kerala Assembly election.{{Election box begin|title=
+[[1991 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[C. V. Padmarajan]]|votes=53,755|percentage=50.56|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India|candidate=[[P. Ravindran]]|votes=49,244|percentage=46.32|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Kizhakkanela Sudhakaran|votes=2,892|percentage=2.72|change=}}
+
+{{Election box margin of victory||votes=4,511|percentage=4.22|change=}}
+{{Election box turnout||votes=1,06,323|percentage=73.14|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India|swing=}}{{Election box end}}
+
+=== 1987 ===
+There were 1,22,914 registered voters in the constituency for the 1987 Kerala Assembly election.{{Election box begin|title=
+[[1987 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[P. Ravindran]]|votes=46,501|percentage=48.52|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[C. V. Padmarajan]]|votes=44,045|percentage=45.96|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P Gopalakrishna Pillai|votes=4,484|percentage=4.68|change=}}
+
+{{Election box margin of victory||votes=2,456|percentage=2.56|change=}}
+{{Election box turnout||votes=95,839|percentage=78.45|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1982 ===
+There were 95,013 registered voters in the constituency for the 1982 Kerala Assembly election.{{Election box begin|title=
+[[1982 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[C. V. Padmarajan]]|votes=37,811|percentage=53.51|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India|candidate=[[J. Chitharanjan]]|votes=32,009|percentage=45.30|change=}}
+
+{{Election box margin of victory||votes=5,802|percentage=8.21|change=}}
+{{Election box turnout||votes=70,666|percentage=74.90|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India|swing=}}{{Election box end}}
+
+=== 1980 ===
+There were 95,044 registered voters in the constituency for the 1980 Kerala Assembly election.{{Election box begin|title=
+[[1980 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[J. Chitharanjan]]|votes=34,037|percentage=50.15|change=}}
+
+{{Election box candidate with party link|party=Janata Party|candidate=Varinjam Vasu Pillai|votes=28,670|percentage=42.24|change=}}
+
+{{Election box margin of victory||votes=5,367|percentage=7.91|change=}}
+{{Election box turnout||votes=67,870|percentage=71.70|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India|swing=}}{{Election box end}}
+
+=== 1977 ===
+There were 86,137 registered voters in the constituency for the 1977 Kerala Assembly election.{{Election box begin|title=
+[[1977 Kerala Legislative Assembly election]]: Chathannur}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[J. Chitharanjan]]|votes=38,787|percentage=62.81|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Lok Dal|candidate=Varinjam Vasu Pillai|votes=20,016|percentage=32.41|change=}}
+
+{{Election box margin of victory||votes=18,771|percentage=30.40|change=}}
+{{Election box turnout||votes=61,756|percentage=76.34|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India|swing=}}{{Election box end}}
+
+==References==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+{{Paravur}}
+[[Category:Assembly constituencies of Kerala]]
+[[Category:Government of Kollam]]
+[[Category:Politics of Kollam district]]
+[[Category:Assembly constituencies of Kollam district]]
+[[Category:1965 establishments in Kerala]]
+[[Category:1951 establishments in Travancore–Cochin]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1965]]

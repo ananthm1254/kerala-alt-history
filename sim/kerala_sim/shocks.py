@@ -17,6 +17,10 @@ A shock is a YAML record in ``sim/shocks/*.yaml``::
 Engines call ``apply(value, shocks, engine, target, year, division)``; monthly engines also pass ``month=``.
 A shock with ``months`` applies only in those months when an engine passes ``month``; an annual engine (no
 ``month``) sees it for the whole year, so give it a pro-rated value or keep it out of annual targets.
+
+Politics shocks (``engine: politics``) carry a ``type`` instead of a target and value (event, scandal, policy,
+movement_spawn, concede, repress, party_found, party_split, front_form, election, system, ...). They are applied by
+``politics.world.PoliticalWorld.apply_shock``; the list and fields are in ``kerala_sim/politics/README.md``.
 """
 from __future__ import annotations
 

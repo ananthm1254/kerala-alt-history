@@ -1,0 +1,267 @@
+{{short description|Legislative Assembly constituency in Karnataka State, India}}
+{{Use Indian English|date=February 2023}}
+{{Use dmy dates|date=February 2021}}
+{{Infobox Indian constituency
+| name         = Sullia
+| type=  SLA
+| constituency_no    =  207
+| map_image = 207-Sullia constituency.svg
+| state        = [[Karnataka]]
+| district     = [[Dakshina Kannada district|Dakshina Kannada]]
+| loksabha_cons = [[Dakshina Kannada (Lok Sabha constituency)|Dakshina Kannada]]
+| established = 1956
+| reservation  = SC
+| electors     = {{formatnum:206210}} (2023)<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| mla          = [[Bhageerathi Murulya|Bhagirathi Murulya]]
+| party        = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by  = [[S. Angara]]
+}}
+'''Sullia Assembly constituency''' is one of the 224 [[Karnataka Legislative Assembly|Legislative Assembly]] constituencies of [[Karnataka]] in [[India]].<ref name=electors2019>{{cite web |url=https://www.ceokarnataka.kar.nic.in/PCELE2019/GE2019_VOTERS_COUNT.pdf |title=Karnataka Loksabha Elections - 2019 - Voters Count |website=ceokarnataka.kar.nic.in |accessdate= 10 February 2021}}</ref>
+
+It is part of [[Dakshina Kannada district]] and is reserved for candidates belonging to the [[Scheduled Castes]].
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#FFF58A" | [[1962 Mysore State Legislative Assembly election|1962]] || K. Subbayya Naika || {{Full party name with color|Indian National Congress}}
+|-
+| bgcolor="#FFF58A" | [[1967 Mysore State Legislative Assembly election|1967]] || A. Ramachandra || {{Full party name with color|Swatantra Party}}
+|-
+| bgcolor="#FFF58A" | [[1972 Mysore State Legislative Assembly election|1972]] || P. D. Bangera || {{Full party name with color|Indian National Congress}}
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || A. Ramachandra || {{Full party name with color|Janata Party}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] || [[Bakila Hukrappa]] || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]] || rowspan="2" | K. Kushala || {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]]
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]] || rowspan="6" | [[S. Angara]] || {{Full party name with color|Bharatiya Janata Party|rowspan=7}}
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]]
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]]
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]]
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]]
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]] || [[Bhageerathi Murulya]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Sullia }}
+{{Election box winning candidate with party link |candidate = [[Bhageerathi Murulya]] |party = Bharatiya Janata Party |votes = 93,911 |percentage = 57.01% |change = {{increase}}0.48 }}
+{{Election box candidate with party link |candidate = G. Krishnappa Ramakunja |party = Indian National Congress |votes = 63,037 |percentage = 38.27% |change = {{decrease}}2.78 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 2,562 |percentage = 1.56% |change = {{increase}}0.78 }}
+{{Election box candidate with party link |candidate = H. L. Venkatesh |party = Janata Dal (Secular) |votes = 1,850 |percentage = 1.12% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sumana Bellarkar |party = Aam Aadmi Party |votes = 1,587 |percentage = 0.96% |change = ''New'' }}
+{{Election box margin of victory |votes = 30,874 |percentage = 18.74% |change = {{increase}}3.26 }}
+{{Election box turnout |votes = 166,077 |percentage = 80.54% |change = {{decrease}}4.34 }}
+{{Election box total valid |votes= 164,732}}
+{{Election box registered electors |reg. electors = 206,210 |ref = |change = {{increase}}3.72 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}0.48 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Sullia <ref name=election2018>{{cite web |url=https://old.eci.gov.in/files/file/6933-karnataka-2018/ |title=Karnataka Legislative Assembly Election - 2018 |website=Election Commission of India |accessdate= 4 February 2021}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 95,205 |percentage = 56.53% |change = {{increase}}13.69 }}
+{{Election box candidate with party link |candidate = Dr. B. Raghu |party = Indian National Congress |votes = 69,137 |percentage = 41.05% |change = {{decrease}}0.90 }}
+{{Election box candidate with party link |candidate = Raghu |party = Bahujan Samaj Party |votes = 1,472 |percentage = 0.87% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,310 |percentage = 0.78% |change = ''New'' }}
+{{Election box margin of victory |votes = 26,068 |percentage = 15.48% |change = {{increase}}14.59 }}
+{{Election box turnout |votes = 168,768 |percentage = 84.88% |change = {{increase}}3.81 }}
+{{Election box total valid |votes= 168,412}}
+{{Election box registered electors |reg. electors = 198,823 |ref = |change = {{increase}}10.35 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}13.69 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 65,913 |percentage = 42.84% |change = {{decrease}}6.57 }}
+{{Election box candidate with party link |candidate = Dr. B. Raghu |party = Indian National Congress |votes = 64,540 |percentage = 41.95% |change = {{decrease}}3.96 }}
+{{Election box candidate with party link |candidate = Nandaraj Sankesh |party = Janata Dal (Secular) |votes = 8,551 |percentage = 5.56% |change = {{increase}}2.70 }}
+{{Election box candidate with party link |candidate = M. Koosappa |party = Social Democratic Party of India |votes = 2,569 |percentage = 1.67% |change = ''New'' }}
+{{Election box candidate with party link |candidate = G. Kunhiraman |party = Independent politician |votes = 1,380 |percentage = 0.90% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Chandravathi |party = Karnataka Janata Paksha |votes = 1,001 |percentage = 0.65% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,373 |percentage = 0.89% |change = {{decrease}}2.60 }}
+{{Election box turnout |votes = 146,078 |percentage = 81.07% |change = {{increase}}5.37 }}
+{{Election box total valid |votes= 153,856}}
+{{Election box registered electors |reg. electors = 180,177 |ref = |change = {{increase}}10.08 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}6.57 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 61,144 |percentage = 49.41% |change = {{decrease}}3.54 }}
+{{Election box candidate with party link |candidate = Dr. B. Raghu |party = Indian National Congress |votes = 56,822 |percentage = 45.91% |change = {{increase}}7.67 }}
+{{Election box candidate with party link |candidate = Sharaschandra |party = Janata Dal (Secular) |votes = 3,538 |percentage = 2.86% |change = {{decrease}}2.70 }}
+{{Election box candidate with party link |candidate = Ramesh Mundodi |party = Bahujan Samaj Party |votes = 2,256 |percentage = 1.82% |change = {{increase}}0.40 }}
+{{Election box margin of victory |votes = 4,322 |percentage = 3.49% |change = {{decrease}}11.22 }}
+{{Election box turnout |votes = 123,905 |percentage = 75.70% |change = {{decrease}}3.71 }}
+{{Election box total valid |votes= 123,760}}
+{{Election box registered electors |reg. electors = 163,680 |ref = |change = {{increase}}11.94 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}3.54 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 61,480 |percentage = 52.95% |change = {{increase}}0.44 }}
+{{Election box candidate with party link |candidate = Dr. B. Raghu |party = Indian National Congress |votes = 44,395 |percentage = 38.24% |change = {{decrease}}7.56 }}
+{{Election box candidate with party link |candidate = K. Kushala |party = Janata Dal (Secular) |votes = 6,460 |percentage = 5.56% |change = {{increase}}3.87 }}
+{{Election box candidate with party link |candidate = Raja Pallamajalu |party = Kannada Nadu Party |votes = 2,127 |percentage = 1.83% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Soorappa Hathyadka. T |party = Bahujan Samaj Party |votes = 1,645 |percentage = 1.42% |change = ''New'' }}
+{{Election box margin of victory |votes = 17,085 |percentage = 14.71% |change = {{increase}}8.01 }}
+{{Election box turnout |votes = 116,110 |percentage = 79.41% |change = {{increase}}0.17 }}
+{{Election box total valid |votes= 116,107}}
+{{Election box registered electors |reg. electors = 146,221 |ref = |change = {{increase}}8.78 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}0.44 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 54,814 |percentage = 52.51% |change = {{increase}}1.30 }}
+{{Election box candidate with party link |candidate = K. Kushala |party = Indian National Congress |votes = 47,817 |percentage = 45.80% |change = {{increase}}9.37 }}
+{{Election box candidate with party link |candidate = Lolakasha |party = Janata Dal (Secular) |votes = 1,762 |percentage = 1.69% |change = ''New'' }}
+{{Election box margin of victory |votes = 6,997 |percentage = 6.70% |change = {{decrease}}8.08 }}
+{{Election box turnout |votes = 106,512 |percentage = 79.24% |change = {{increase}}1.61 }}
+{{Election box total valid |votes= 104,393}}
+{{Election box rejected |votes = 2,119 |percentage = 1.99% |change = {{increase}}0.79 }}
+{{Election box registered electors |reg. electors = 134,415 |ref = |change = {{increase}}1.31 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}1.30 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 52,113 |percentage = 51.21% |change = {{increase}}19.32 }}
+{{Election box candidate with party link |candidate = K. Kushala |party = Indian National Congress |votes = 37,069 |percentage = 36.43% |change = {{decrease}}2.18 }}
+{{Election box candidate with party link |candidate = M. Hukra |party = Janata Dal |votes = 10,072 |percentage = 9.90% |change = {{decrease}}16.37 }}
+{{Election box candidate with party link |candidate = [[Bakila Hukrappa]] |party = Karnataka Pradesh Congress Committee |votes = 2,510 |percentage = 2.47% |change = ''New'' }}
+{{Election box margin of victory |votes = 15,044 |percentage = 14.78% |change = {{increase}}8.06 }}
+{{Election box turnout |votes = 103,003 |percentage = 77.63% |change = {{increase}}2.18 }}
+{{Election box total valid |votes= 101,764}}
+{{Election box rejected |votes = 1,239 |percentage = 1.20% |change = {{decrease}}3.20 }}
+{{Election box registered electors |reg. electors = 132,679 |ref = |change = {{increase}}10.10 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}12.60 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Kushala |party = Indian National Congress |votes = 33,560 |percentage = 38.61% |change = {{decrease}}2.05 }}
+{{Election box candidate with party link |candidate = [[S. Angara]] |party = Bharatiya Janata Party |votes = 27,720 |percentage = 31.89% |change = {{increase}}13.75 }}
+{{Election box candidate with party link |candidate = [[Bakila Hukrappa]] |party = Janata Dal |votes = 22,836 |percentage = 26.27% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sanjaya |party = Janata Party |votes = 2,809 |percentage = 3.23% |change = ''New'' }}
+{{Election box margin of victory |votes = 5,840 |percentage = 6.72% |change = {{increase}}5.46 }}
+{{Election box turnout |votes = 90,929 |percentage = 75.45% |change = {{increase}}6.05 }}
+{{Election box total valid |votes= 86,925}}
+{{Election box rejected |votes = 4,004 |percentage = 4.40% |change = {{increase}}3.56 }}
+{{Election box registered electors |reg. electors = 120,510 |ref = |change = {{increase}}32.02 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}2.05 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Kushala |party = Indian National Congress |votes = 25,542 |percentage = 40.66% |change = {{increase}}10.73 }}
+{{Election box candidate with party link |candidate = [[Bakila Hukrappa]] |party = Janata Party |votes = 24,749 |percentage = 39.40% |change = {{increase}}26.63 }}
+{{Election box candidate with party link |candidate = Agrahara Duggappa |party = Bharatiya Janata Party |votes = 11,391 |percentage = 18.14% |change = {{decrease}}24.50 }}
+{{Election box candidate with party link |candidate = Chandra Lingam |party = Independent politician |votes = 1,130 |percentage = 1.80% |change = ''New'' }}
+{{Election box margin of victory |votes = 793 |percentage = 1.26% |change = {{decrease}}11.45 }}
+{{Election box turnout |votes = 63,346 |percentage = 69.40% |change = {{increase}}2.90 }}
+{{Election box total valid |votes= 62,812}}
+{{Election box rejected |votes = 534 |percentage = 0.84% |change = {{decrease}}0.75 }}
+{{Election box registered electors |reg. electors = 91,279 |ref = |change = {{increase}}15.93 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{decrease}}1.98 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Bakila Hukrappa]] |party = Bharatiya Janata Party |votes = 21,975 |percentage = 42.64% |change = ''New'' }}
+{{Election box candidate with party link |candidate = N. Sheena |party = Indian National Congress |votes = 15,426 |percentage = 29.93% |change = {{increase}}25.29 }}
+{{Election box candidate with party link |candidate = K. Raja |party = Independent politician |votes = 7,550 |percentage = 14.65% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Venkatesh |party = Janata Party |votes = 6,582 |percentage = 12.77% |change = {{decrease}}31.77 }}
+{{Election box margin of victory |votes = 6,549 |percentage = 12.71% |change = {{increase}}6.67 }}
+{{Election box turnout |votes = 52,363 |percentage = 66.50% |change = {{decrease}}8.45 }}
+{{Election box total valid |votes= 51,533}}
+{{Election box rejected |votes = 830 |percentage = 1.59% |change = {{decrease}}0.38 }}
+{{Election box registered electors |reg. electors = 78,738 |ref = |change = {{increase}}6.70 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Janata Party |swing = {{decrease}}1.90 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = A. Ramachandra |party = Janata Party |votes = 24,148 |percentage = 44.54% |change = ''New'' }}
+{{Election box candidate with party link |candidate = P. D. Bangera |party = Indian National Congress (I) |votes = 20,874 |percentage = 38.50% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. Ramakrishna |party = Communist Party of India (Marxist) |votes = 6,482 |percentage = 11.96% |change = ''New'' }}
+{{Election box candidate with party link |candidate = M. Bhaskar Naik |party = Indian National Congress |votes = 2,515 |percentage = 4.64% |change = {{decrease}}58.38 }}
+{{Election box margin of victory |votes = 3,274 |percentage = 6.04% |change = {{decrease}}24.77 }}
+{{Election box turnout |votes = 55,305 |percentage = 74.95% |change = {{increase}}17.24 }}
+{{Election box total valid |votes= 54,217}}
+{{Election box rejected |votes = 1,088 |percentage = 1.97% |change = {{increase}}1.97 }}
+{{Election box registered electors |reg. electors = 73,792 |ref = |change = {{increase}}12.92 }}
+{{Election box gain |winner = Janata Party |loser = Indian National Congress |swing = {{decrease}}18.48 }}
+{{Election box end}}
+
+=== Assembly Election 1972 ===
+{{Election box begin |title = [[1972 Mysore State Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1972 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-url=https://web.archive.org/web/20101006074555/http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = P. D. Bangera |party = Indian National Congress |votes = 23,089 |percentage = 63.02% |change = {{increase}}17.31 }}
+{{Election box candidate with party link |candidate = Mundara |party = Bharatiya Jana Sangh |votes = 11,802 |percentage = 32.21% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Subbayya Naika |party = Independent politician |votes = 1,246 |percentage = 3.40% |change = ''New'' }}
+{{Election box candidate with party link |candidate = U. Narasayya |party = Independent politician |votes = 499 |percentage = 1.36% |change = ''New'' }}
+{{Election box margin of victory |votes = 11,287 |percentage = 30.81% |change = {{increase}}30.09 }}
+{{Election box turnout |votes = 37,714 |percentage = 57.71% |change = {{decrease}}5.81 }}
+{{Election box total valid |votes= 36,636}}
+{{Election box registered electors |reg. electors = 65,348 |ref = |change = {{increase}}16.79 }}
+{{Election box gain |winner = Indian National Congress |loser = Swatantra Party |swing = {{increase}}16.59 }}
+{{Election box end}}
+
+=== Assembly Election 1967 ===
+{{Election box begin |title = [[1967 Mysore State Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1967 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-url=https://web.archive.org/web/20101006083645/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = A. Ramachandra |party = Swatantra Party |votes = 15,487 |percentage = 46.43% |change = {{increase}}7.85 }}
+{{Election box candidate with party link |candidate = K. B. Naika |party = Indian National Congress |votes = 15,247 |percentage = 45.71% |change = {{decrease}}3.67 }}
+{{Election box candidate with party link |candidate = K. B. Mohandas |party = Independent politician |votes = 2,622 |percentage = 7.86% |change = ''New'' }}
+{{Election box margin of victory |votes = 240 |percentage = 0.72% |change = {{decrease}}10.08 }}
+{{Election box turnout |votes = 35,538 |percentage = 63.52% |change = {{increase}}10.28 }}
+{{Election box total valid |votes= 33,356}}
+{{Election box registered electors |reg. electors = 55,952 |ref = |change = {{increase}}9.22 }}
+{{Election box gain |winner = Swatantra Party |loser = Indian National Congress |swing = {{decrease}}2.95 }}
+{{Election box end}}
+
+=== Assembly Election 1962 ===
+{{Election box begin |title = [[1962 Mysore State Legislative Assembly election]] : Sullia <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1962 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-url=https://web.archive.org/web/20101006093153/http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Subbayya Naika |party = Indian National Congress |votes = 12,787 |percentage = 49.38% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Venkappa Naika |party = Swatantra Party |votes = 9,991 |percentage = 38.58% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Venkappa |party = Communist Party of India |votes = 1,871 |percentage = 7.22% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Krishna |party = Bharatiya Jana Sangh |votes = 1,248 |percentage = 4.82% |change = ''New'' }}
+{{Election box margin of victory |votes = 2,796 |percentage = 10.80% |change = }}
+{{Election box turnout |votes = 27,276 |percentage = 53.24% |change = }}
+{{Election box total valid |votes= 25,897}}
+{{Election box registered electors |reg. electors = 51,231 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |swing = }}
+{{Election box end}}
+
+==See also==
+* [[List of constituencies of the Karnataka Legislative Assembly]]
+* [[Dakshina Kannada district]]
+* [[Bhageerathi Murulya]]
+
+==References==
+{{reflist}}
+
+{{Assembly constituencies of Karnataka}}
+
+{{coord|12.56|75.39|display=title}}
+
+[[Category:Dakshina Kannada district]]
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1956]]
+[[Category:1956 establishments in Mysore State]]

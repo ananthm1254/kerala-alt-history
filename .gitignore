@@ -19,3 +19,8 @@ media/
 video/**/*.mp4
 video/**/*.mov
 video/**/*.wav
+
+# Politics engine branch runs (scratch)
+sim/runs/scratch/
+# Unused OCR (31 MB), kept locally only (see sim/data/SOURCES.md, D-PO-1)
+sim/data/raw/imperial_gazetteer_1908/

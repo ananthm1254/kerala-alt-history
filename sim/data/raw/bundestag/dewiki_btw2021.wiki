@@ -1,0 +1,4321 @@
+{{Wahldiagramm
+| LAND         = DE
+| GUV          = ja
+| PROZENT      = nein
+| TITEL        = Wahl zum 20. Bundestag 2021
+| TITEL2       = <small><span class="explain" title="Darstellung der 9 Parteien mit den meisten Zweitstimmen, CDU/CSU in Union zusammengefasst, alle anderen unter „Sonstige“">(Zweitstimmen, einschließlich Teil-Wiederholung in Berlin)</span><ref>[https://bundeswahlleiter.de/bundestagswahlen/2021/ergebnisse.html ''Endgültiges Ergebnis der Bundestagswahl 2021.''] In: ''bundeswahlleiter.de''</ref></small>
+| JAHRALT      = [[Bundestagswahl 2017|2017]]
+| SPERRKLAUSEL = 5
+| PARTEI1      = SPD
+| ERGEBNIS1    = 25.7
+| ERGEBNISALT1 = 20.5
+| PARTEI2      = Union
+| ERGEBNIS2    = 24.1
+| ERGEBNISALT2 = 32.9
+| PARTEI3      = Grüne
+| ERGEBNIS3    = 14.7
+| ERGEBNISALT3 = 8.9
+| PARTEI4      = FDP
+| ERGEBNIS4    = 11.4
+| ERGEBNISALT4 = 10.7
+| PARTEI5      = AfD
+| ERGEBNIS5    = 10.4
+| ERGEBNISALT5 = 12.6
+| PARTEI6      = Linke
+| ERGEBNIS6    = 4.9
+| ERGEBNISALT6 = 9.2
+| PARTEI7      = FW(BV)
+| ERGEBNIS7    = 2.4
+| ERGEBNISALT7 = 1.0
+| PARTEI8      = Tier
+| ERGEBNIS8    = 1.5
+| ERGEBNISALT8 = 0.9
+| PARTEI9      = dieBasis
+| ERGEBNIS9    = 1.4
+| ERGEBNISALT9 = 0.0
+| PARTEI10     = Sonst. <!--Bitte nur Parteien mit über 1% der Stimmen ins Diagramm aufnehmen-->
+| ERGEBNIS10   = 3.5
+| ERGEBNISALT10= 3.3
+| ANMERKUNG6 = wegen der [[Grundmandatsklausel]] mit Zweitstimmenanteil im Bundestag vertreten
+| ANMERKUNG10  = darunter [[Südschleswigscher Wählerverband|SSW]] 0,1 %
+| WAHLDAVORTEXT = 2017
+| WAHLDAVORLINK = Bundestagswahl 2017
+| WAHLDANACHTEXT= 2025
+| WAHLDANACHLINK= Bundestagswahl 2025
+}}
+{{Sitzverteilung
+| Überschrift = Sitzverteilung im 20. Deutschen Bundestag
+| Land = DE
+| float = right
+|LINKE|SPD|GRÜNE|SSW|FDP|UNION|AfD
+| LINKE Link = [[Linksfraktion|Linke]]
+| LINKE = 39
+| SSW = 1
+| SSW Link = [[Südschleswigscher Wählerverband|SSW]]
+| SPD = 206
+| SPD Link = [[SPD-Bundestagsfraktion|SPD]]
+| GRÜNE = 118|Beschriftung = Sitze
+| GRÜNE Link = [[Bundestagsfraktion Bündnis 90/Die Grünen|Grüne]]
+| FDP = 92
+| FDP Link = [[FDP-Fraktion|FDP]]
+| UNION = 197
+| UNION Link = [[CDU/CSU-Bundestagsfraktion|Union]]
+| AfD = 83
+| AfD Link = [[AfD-Bundestagsfraktion|AfD]]
+}}
+{| class="wikitable float-right" style="width:19em;"
+|-
+! Verhältnis Regierung-Opposition im 20. Deutschen Bundestag<br /><small style="font-weight:bold;text-align:center;">bis 7. November 2024</small>
+|-
+|
+{{Sitzverteilung
+| Land  = DE
+| Beschriftung = Sitze
+| SPD | CDU
+| SPD = 416
+| CDU  = 320
+| Breite = 0.9
+}}<div style="font-size:90%;">
+Insgesamt 736 Sitze
+<ul style="column-count:2;margin-left:0;">{{Farblegende|#{{Wahldiagramm/Partei|SPD|dunkel|DE}}|[[Kabinett Scholz|Regierung]]: 416<br />(SPD, Grüne, FDP)}}{{Farblegende|#{{Wahldiagramm/Partei|CDU|dunkel|DE}}|[[Opposition (Politik)|Opposition]]: 320}}
+</ul></div>
+|-
+! <small class="center" style="font-weight: bold;">ab 7. November 2024</small>
+|-
+|
+{{Sitzverteilung
+| Land  = DE
+| SPD | CDU
+| Beschriftung = Sitze
+| SPD = 325
+| CDU  = 408
+| Breite = 0.9
+}}<div style="font-size:90%;">
+Insgesamt 733 Sitze
+<ul style="column-count:2;margin-left:0;">{{Farblegende|#{{Wahldiagramm/Partei|SPD|dunkel|DE}}|[[Kabinett Scholz|Regierung]]: 325<br />(SPD, Grüne)}}{{Farblegende|#{{Wahldiagramm/Partei|CDU|dunkel|DE}}|[[Opposition (Politik)|Opposition]]: 408}}
+</ul>
+</div>
+|}
+Die '''[[Bundestagswahl]] am 26. September 2021''' – mit teilweiser Wiederholung am 11. Februar 2024 in [[Berlin]] – war die Wahl zum [[20. Deutscher Bundestag|20. Deutschen Bundestag]]. Die [[Wahlbeteiligung]] betrug 76,6 % (nach Wiederholungswahl in Berlin 76,4 %; [[Bundestagswahl 2017|2017]]: 76,2 %), die [[Briefwahl]]quote 47,3 % (2017: 28,6 %).<ref>{{Internetquelle |url=https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html#stimmentabelle14 |titel=Bundestagswahl 2021 – Ergebnis der Wiederholungswahl in Teilen Berlins am 11.02.2024. |werk=Die Bundeswahlleiterin |datum=2024-02-11 |abruf=2025-02-14}}</ref>
+[[Datei:German parliamentary elections diagram.svg|mini|hochkant=1.3|[[Ergebnisse der Bundestagswahlen]] 1949–2021 und anschließend gebildete Regierungen]]
+[[Datei:Bundestagswahlen in Deutschland von 1949 bis 2021 Nichtwähleranteile Ausschöpfungsquoten.svg|mini|hochkant=1.3|Ausschöpfungsquoten der Parteien und [[Nichtwähler]]anteile 1949–2021]]
+
+Der [[Bundestagswahl 2017]] waren längere Verhandlungen gefolgt und ab März 2018 das [[Kabinett Merkel IV]] als dritte [[Große Koalition]] aus [[CDU/CSU]] und [[Sozialdemokratische Partei Deutschlands|SPD]] unter [[Bundeskanzler (Deutschland)|Bundeskanzlerin]] [[Angela Merkel]]. Sie hatte bereits Ende Oktober 2018 ankündigt, sich mit der Wahl 2021 aus der Politik zurückzuziehen.<ref>{{Internetquelle |url=https://taz.de/Merkel-zieht-sich-aus-der-Politik-zurueck/!5546277/ |titel=Merkel zieht sich aus der Politik zurück: Das Ende einer Ära |werk=taz |datum=2018-10-29 |abruf=2021-10-16}}</ref>
+
+Bei der Wahl 2021 erreichten SPD und Union gemeinsam das erste Mal bei einer Bundestagswahl mit 49,8 % weniger als die Hälfte der gültigen Zweitstimmen. Stärkste Kraft mit 25,7 % wurde die SPD mit einem Stimmenrückgewinn von über fünf [[Prozentpunkt]]en gegenüber der [[Bundestagswahl 2017]], der nach [[Bundestagswahl 2021/Umfragen und Prognosen|Meinungsumfragen]] erst in den letzten beiden Monaten vor der Wahl zustande gekommen war. Die Union verlor mehr als ein Viertel ihrer [[Zweitstimme]]n und musste mit 24,1 % das schlechteste Bundestagswahlergebnis ihrer Geschichte hinnehmen, zudem wurden nur noch 143 [[Direktmandat]]e gewonnen (SPD 121).
+
+Die [[Bündnis 90/Die Grünen|Grünen]] erreichten mit einer Steigerung um fast sechs Prozentpunkte ihr bestes Ergebnis bei einer Bundestagswahl und errangen die bislang höchste Anzahl von 16 Direktmandaten. Leicht hinzugewinnen konnte die [[Freie Demokratische Partei|FDP]]. Verluste gegenüber dem Ersteinzug verzeichnete die [[Alternative für Deutschland|AfD]], die sich insgesamt als zweistellig etablierte und in den [[Neue Bundesländer|neuen Bundesländern]] 16 Direktmandate gewann. [[Die Linke]] verlor fast die Hälfte der Wähler und fiel knapp unter die [[Fünf-Prozent-Hürde in Deutschland|Fünf-Prozent-Hürde]], konnte aber mit drei Direktmandaten über die [[Grundmandatsklausel]] mit 39 Mandaten ins Parlament einziehen.<ref>{{Internetquelle |autor=Bundeszentrale für politische Bildung |url=https://www.bpb.de/nachschlagen/zahlen-und-fakten/bundestagswahlen/341095/gewaehlte-abgeordnete |titel=Gewählte Abgeordnete {{!}} Bundestagswahlen |werk=bpb.de |datum=2022-06-07 |abruf=2024-02-13}}</ref> Der von der [[Sperrklausel]] [[Minderheitenwahlrecht#Bundesebene|ausgenommene]] [[Südschleswigscher Wählerverband|Südschleswigsche Wählerverband (SSW)]] erhielt erstmals nach 1949 einen Sitz.
+
+Der 20.&nbsp;Deutsche Bundestag [[Konstituierende Sitzung|konstituierte]] sich am 26.&nbsp;Oktober 2021 mit 736 Sitzen<!-- vor Teilwahlwiederholung -->, so viel wie nie zuvor.
+
+Nach verschiedenen Sondierungen einigten sich SPD, Grüne und FDP auf ein gemeinsames Regierungsprogramm, auf den Zuschnitt der Ministerien und darauf, welche Partei welche Ministerposten besetzen sollte, so dass die Koalitionsverhandlungen am 24. November 2021 endeten und der [[Koalitionsvertrag]] am 7. Dezember 2021 unterschrieben wurde. Am 8.&nbsp;Dezember 2021 wählte der 20. Deutsche Bundestag [[Olaf Scholz]] zum neuen Bundeskanzler. Er und die von ihm dem Bundespräsidenten [[Politisches System der Bundesrepublik Deutschland#Bundeskanzler|vorgeschlagenen Minister]] erhielten noch am gleichen Tag von Bundespräsident [[Frank-Walter Steinmeier]] ihre Ernennungsurkunden und wurden vor dem Bundestag vereidigt. Das [[Kabinett Scholz]] war die erste „[[Ampelkoalition]]“ auf [[Bundesebene (Deutschland)|Bundesebene]]. Aufgrund interner Querelen [[Bruch der Ampelkoalition in Deutschland 2024|zerbrach die Koalition]] am 6. November 2024. Danach regierte eine rot-grüne Minderheitsregierung bis zur Ernennung von [[Friedrich Merz]] zum neuen Bundeskanzler.
+
+Am 19.&nbsp;November 2021 hatte der [[Bundeswahlleiter]] wegen [[#Unregelmäßigkeiten in Berlin und teilweise Wahlwiederholung|Unregelmäßigkeiten in Berlin]] Einspruch gegen die Gültigkeit der Wahl in sechs Berliner Wahlkreisen eingelegt.<ref name=":6">{{Internetquelle |url=https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/54_21_einspruch_berlin.html |titel=Bundestagswahl 2021: Bundeswahlleiter legt Einspruch in sechs Berliner Wahlkreisen ein – Der Bundeswahlleiter |abruf=2021-11-19}}</ref> Nach einem Urteil des [[Bundesverfassungsgericht]]s wurde in 455 Berliner Wahlbezirken am 11. Februar 2024 erneut abgestimmt. Daraufhin wurden einige Mandate umverteilt.
+
+== Wahlrecht und Organisation ==
+{{Hauptartikel|Bundestagswahlrecht}}
+[[Datei:Stimmzettel für die Wahl zum Deutschen Bundestag am 26. September 2021 im Wahlkreis 168 – Kassel.jpg|mini|Stimmzettel zur Bundestagswahl im [[Bundestagswahlkreis Kassel|Wahlkreis 168]] ([[Kassel]])]]
+
+=== Termin ===
+Gemäß {{Art.|39|gg|juris|text=Artikel 39}} des Grundgesetzes musste die Wahl frühestens 46, spätestens 48 Monate nach der [[Konstituierende Sitzung|konstituierenden Sitzung]] des 19. Deutschen Bundestages (am 24. Oktober 2017) stattfinden.<ref>{{Internetquelle |autor=[[Wolfgang Schäuble]] |url=https://www.bundestag.de/dokumente/protokolle/amtlicheprotokolle/ap19001-530282 |titel=1. Sitzung des Deutschen Bundestages am Dienstag, dem 24. Oktober 2017 |titelerg=Amtliches Protokoll |hrsg=Deutscher Bundestag |abruf=2018-09-21}}</ref> Der Wahltag muss ein [[Sonntag]] oder ein bundesweiter [[Gesetzliche Feiertage in Deutschland|gesetzlicher Feiertag]] sein ({{§|16|BWahlG|juris}} [[Bundeswahlgesetz]]); mögliche Wahltermine waren die Sonntage 29. August, 5., 12., 19., 26. September, 3., 10., 17. oder 24. Oktober 2021.
+
+Im Dezember 2020 bestimmte [[Bundespräsident (Deutschland)|Bundespräsident]] [[Frank-Walter Steinmeier]] per Anordnung den 26. September 2021 zum Wahltag.<ref>{{Internetquelle |url=https://www.bundestag.de/dokumente/textarchiv/2020/kw50-bundestagswahl-2021-812548 |titel=Wahl zum 20. Deutschen Bundestag findet am 26. September 2021 statt |hrsg=Deutscher Bundestag |datum=2020-12 |abruf=2023-06-20}}</ref> [[Bundesministerium des Innern, für Bau und Heimat|Bundesinnenminister]] [[Horst Seehofer]] hatte dieses Datum vorgeschlagen, nachdem die Bundesländer und die im Bundestag vertretenen Parteien sich mehrheitlich für diesen Tag ausgesprochen hatten und der [[Bundeswahlleiter]] keine Einwände erhoben hatte.<ref>{{Internetquelle |url=https://www.sueddeutsche.de/politik/bundestagswahl-2021-wahltag-1.5120850 |titel=Seehofer schlägt 26. September als Wahltermin vor |hrsg=SÜddeutsche Zeitung |datum=2020-11-19 |abruf=2023-06-10}}</ref>
+
+Die [[Wahl zum Abgeordnetenhaus von Berlin 2021|Wahl zum Abgeordnetenhaus]] und den [[Bezirk von Berlin|Bezirksverordnetenversammlungen in Berlin]] und die [[Landtagswahl in Mecklenburg-Vorpommern 2021|Landtagswahl in Mecklenburg-Vorpommern]] wurden am selben Tag abgehalten.<ref>{{Internetquelle |url=https://www.berlin.de/aktuelles/berlin/6361696-958092-termin-fuer-abgeordnetenhauswahl-in-2021.html |titel=Termin für Abgeordnetenhauswahl in 2021 rückt näher |abruf=2020-11-27}}</ref><ref>{{Internetquelle |url=https://www.n-tv.de/regionales/mecklenburg-vorpommern/Bundestagswahl-wohl-am-21-September-article22180501.html |titel=Bundestagswahl wohl am 21. September |werk=n-tv |abruf=2020-11-27}}</ref> Die [[Kommunalwahlen in Niedersachsen 2021|Kommunalwahlen in Niedersachsen]] fanden zwei Wochen zuvor statt, sodass Stichwahlen parallel zur Bundestagswahl durchgeführt werden konnten.
+
+Eine vorgezogene Landtagswahl in Thüringen war zeitweilig ebenfalls auf den 26. September 2021 terminiert,<ref>{{Internetquelle |url=https://www.sueddeutsche.de/politik/landtagswahl-thueringen-termin-corona-1.5175129 |titel=Landtagswahl in Thüringen wegen Corona-Pandemie verschoben |datum=2021-01-14 |abruf=2021-01-23}}</ref> am 16. Juli 2021 wurde dieser Termin jedoch gestrichen.
+
+=== Wahlrechtsreform ===
+Aufgrund des [[Wahlsystem]]s und von Meinungsumfragen, die eine gleichmäßigere Stimmenverteilung als bei allen vorherigen Wahlen erwarten ließen, zeichnete sich im Vorfeld ab, dass bei dieser Wahl so viele [[Abgeordneter|Abgeordnete]] wie nie zuvor ins Parlament einziehen könnten.<ref>{{Internetquelle |autor=Albert Funk |url=https://www.tagesspiegel.de/politik/tendenz-deutlich-steigend-4238308.html |titel=Wie groß wird der nächste Bundestag?: Tendenz deutlich steigend |werk=Tagesspiegel Online |hrsg=Verlag Der Tagesspiegel |datum=2021-03-17 |abruf=2023-06-20}}</ref><ref>{{Literatur |Titel=Experten rechnen mit XXL-Bundestag nach der Wahl |Sammelwerk=Focus |Nummer=30 |Datum=2021 |Online={{Webarchiv |url=https://www.focus.de/magazin/kurzfassungen/focus-30-2021-experten-rechnen-mit-xxl-bundestag-nach-der-wahl_id_13526021.html |text=online |wayback=20210724052304 |()=[]}} |Abruf=2023-06-20}}</ref> Darum forderten alle im Bundestag vertretenen Parteien grundsätzlich eine Änderung des [[Wahlrecht]]s. Eine grundlegende Einigung in der noch laufenden 19. [[Legislaturperiode]] unterblieb jedoch. Beschlossen wurde, die Zahl der [[Ausgleichsmandat|ausgeglichenen]] [[Überhangmandat]]e zu reduzieren, indem bis zu drei Überhangmandate nicht mehr berücksichtigt werden.<ref name="ard13082021">{{Internetquelle |url=https://www.tagesschau.de/inland/bundestagswahl/eilantrag-wahlrechtsreform-101.html |titel=Eilantrag gegen Wahlrechtsreform abgelehnt |werk=tagesschau.de |hrsg=[[tagesschau.de]] |datum=2021-08-13 |abruf=2021-09-05}}</ref> Die Zahl der Wahlkreise soll erst 2024 von 299 auf 280 sinken.<ref>{{Internetquelle |url=https://www.bundestag.de/dokumente/textarchiv/2020/kw41-de-bundeswahlgesetz-796006 |titel=Bundestag stimmt Koalitionsvorschlag zur Wahlrechtsänderung zu |hrsg=Deutscher Bundestag |datum=2020-10-08 |abruf=2021-02-05}}</ref><ref>{{Internetquelle |url=https://www.deutschlandfunk.de/wahlrechtsreform-wie-der-bundestag-verkleinert-werden-soll.2897.de.html?dram:article_id=474551 |titel=Wie der Bundestag verkleinert werden soll |werk=[[Deutschlandfunk]] |hrsg=Deutschlandradio |datum=2020-10-08 |abruf=2021-02-05}}</ref> Gegen diese von der [[Kabinett Merkel IV|Großen Koalition]] im Oktober 2020 forcierte Wahlrechtsreform reichten die [[Fraktion (Politik)|Fraktionen]] von [[Fraktion der Freien Demokraten|FDP]], [[Fraktion Die Linke im Bundestag|Die Linke]] und [[Bundestagsfraktion Bündnis 90/Die Grünen|Bündnis 90/Die Grünen]] Anfang Februar 2021 [[Normenkontrolle|Normenkontrollklage]] beim [[Bundesverfassungsgericht]] ein,<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/klage-wahlrechtsreform-101.html |titel=Opposition klagt gegen Wahlrechtsreform |werk=tagesschau.de |hrsg=[[tagesschau.de]] |datum=2020-02-01 |abruf=2021-02-06}}</ref> da sie die Änderung als Verstoß gegen die [[Chancengleichheit#Chancengleichheit der Parteien|Chancengleichheit der Parteien]] und den Grundsatz der Gleichheit einer Wahl sahen.<ref name="ard13082021" />
+
+Ein Eilantrag im August 2021 wurde abgelehnt<ref name="ard13082021" />, und auch im Hauptsacheverfahren entschied das Bundesverfassungsgericht im November 2023, dass die Wahlrechtsreform mit dem Grundgesetz vereinbar ist.<ref>{{Internetquelle |autor=2 Senat Bundesverfassungsgericht |url=https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2023/11/fs20231129_2bvf000121.html |titel=Bundesverfassungsgericht – Entscheidungen – Das Bundeswahlrecht 2020 ist verfassungsgemäß |datum=2023-11-29 |sprache=de |abruf=2023-12-27}}</ref><ref>{{Internetquelle |autor=tagesschau.de |url=https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-wahlrechtsreform-100.html |titel=Bundesverfassungsgericht: Wahlrechtsreform von 2020 verfassungskonform |sprache=de |abruf=2023-12-27}}</ref>
+
+=== Wahlkreiseinteilung ===
+{{Hauptartikel|Liste der Bundestagswahlkreise 2021}}
+
+Das Bundesgebiet war 2021 wie seit der [[Bundestagswahl 2002]] üblich in 299 [[Wahlkreis]]e eingeteilt ([[Bundeswahlgesetz]] (BWG) vom 25. Juni 2020).<ref>[https://www.bgbl.de/xaver/bgbl/text.xav?SID=&tf=xaver.component.Text_0&tocf=&qmf=&hlf=xaver.component.Hitlist_0&bk=bgbl&start=%2F%2F*%5B%40node_id%3D%27632241%27%5D&skin=pdf&tlevel=-2&nohist=1 Vierundzwanzigstes Gesetz zur Änderung des Bundeswahlgesetzes (mit Anlage), BGBl 2020 Nr. 30 vom 29. Juni 2020, S.&nbsp;1409]</ref> Im Vergleich zur Bundestagswahl 2017 wurden dabei 17 Wahlkreise neu abgegrenzt.<ref>[https://www.bundeswahlleiter.de/bundestagswahlen/2021/wahlkreiseinteilung.html Wahlkreiseinteilung], auf bundeswahlleiter.de</ref><ref>[https://www.bundeswahlleiter.de/dam/jcr/b12222b4-c1aa-4d6c-a763-9d6b8e38a8f8/btw21_karte_wahlkreise_a1.pdf Karte der Wahlkreise für die Wahl zum 20. Deutschen Bundestag], auf bundeswahlleiter.de</ref>
+
+=== Wahlbeobachter ===
+Die [[Organisation für Sicherheit und Zusammenarbeit in Europa|OSZE]] entsandte vier Wahlbeobachter.<ref>''[https://www.osce.org/odihr/elections/germany/493561 Observation of Parliamentary Elections, 26 September 2021],'' www.osce.org (englisch)</ref>
+
+=== Wahlberechtigte ===
+{{Hauptartikel|Wahlrecht#Aktuelle Bestimmungen|titel1=„Deutschland“ im Artikel Wahlrecht}}
+
+Wahlberechtigt waren [[Deutsche#Der politische Begriff in Deutschland|deutsche Staatsbürger]], die am Wahltag mindestens 18 Jahre alt waren, seit mindestens drei Monaten eine Wohnung in Deutschland hatten oder sich dort sonst gewöhnlich aufhielten und nicht vom Wahlrecht ausgeschlossen waren.<ref>§ 12 Absatz 1 Bundeswahlgesetz</ref> Seit einer Entscheidung des [[Bundesverfassungsgericht]]s aus dem Jahr 2019 dürfen auch behinderte und gleichzeitig unter rechtlicher [[Betreuung (Recht)|Betreuung]] stehende, schuldunfähige sowie psychisch kranke Menschen an der [[Bundestagswahl]] teilnehmen. Die Begründung dafür ist, dass kein Bürger vom Wahlrecht ausgeschlossen werden darf. Die kurz darauf vom Bundestag verabschiedete Reform des Wahlrechts betraf circa 85.000 Deutsche, die bei der Bundestagswahl 2021 zum ersten Mal ihre Stimme abgeben durften.<ref>{{Internetquelle |url=https://www.mdr.de/religion/bundestagswahl-premiere-rechtlich-betreute-menschen-mit-behinderung-lebenshilfe100.html |titel=Tausende Menschen mit Behinderung dürfen am 26. September zum ersten Mal wählen {{!}} MDR.DE |werk=mdr.de |hrsg=Mitteldeutscher Rundfunk |datum=2021-09-08 |sprache=de |abruf=2021-09-11}}</ref>
+
+Bei Vorliegen der sonstigen Voraussetzungen waren auch [[Auslandsdeutsche|im Ausland lebende Deutsche]] wahlberechtigt, die nach Vollendung ihres 14. Lebensjahres mindestens drei Monate ununterbrochen in Deutschland eine Wohnung innegehabt oder sich sonst gewöhnlich aufgehalten haben und dieser Aufenthalt nicht länger als 25 Jahre zurückliegt oder die „aus anderen Gründen persönlich und unmittelbar Vertrautheit mit den politischen Verhältnissen in der Bundesrepublik Deutschland erworben haben und von ihnen betroffen sind.“ Wahlberechtigte ohne Wohnung in Deutschland wurden nur auf Antrag ins [[Wählerverzeichnis]] aufgenommen.<ref>§ 12 Absatz 2 Bundeswahlgesetz, § 16 Absatz 2 Bundeswahlordnung</ref>
+
+=== Briefwahl ===
+Der Anteil der [[Briefwahl|Briefwähler]] stieg um 18,7 Prozentpunkte auf 47,3 %. Am höchsten war er in Bayern (62,4 %), Rheinland-Pfalz (60,9 %) und Hamburg (51,3 %), am niedrigsten in Thüringen (32,4 %), Schleswig-Holstein (33,1 %) und Niedersachsen (33,6 %).<ref>Bundeswahlleiter: [https://www.bundeswahlleiter.de/dam/jcr/46dbdeee-744b-4142-874c-f57501caf2ed/btw_1994bis2021_briefwahl.pdf Anteil der Briefwählenden bei den Bundestagswahlen 1994 bis 2021 nach Ländern] (PDF; 66 KB)</ref><ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/53_21_briefwahlbeteiligung.html |titel=Bundestagswahl 2021: Anteil der Briefwähler bei 47,3 % – Der Bundeswahlleiter |abruf=2021-10-15}}</ref>
+
+== Ausgangslage ==
+=== Vorherige Bundestagswahl ===
+{{Wahldiagramm
+| LAND         = DE
+| GUV          = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2017
+| TITEL2       = <abbr title="Darstellung der sechs Parteien mit den meisten Stimmen, alle anderen zusammengefasst unter „Sonstige“">Endergebnis: Zweitstimmen</abbr><ref>[[Bundeswahlleiter]]: [https://www.bundeswahlleiter.de/bundestagswahlen/2017/ergebnisse/bund-99.html Bundesergebnis – Vorläufiges Ergebnis der Bundestagswahl 2017]</ref>
+| SPERRKLAUSEL = 5
+| PARTEI1      = Union
+| ERGEBNIS1    = 32.9
+| PARTEI2      = SPD
+| ERGEBNIS2    = 20.5
+| PARTEI3      = AfD
+| ERGEBNIS3    = 12.6
+| PARTEI4      = FDP
+| ERGEBNIS4    = 10.7
+| PARTEI5      = Linke
+| ERGEBNIS5    = 9.2
+| PARTEI6      = Grüne
+| ERGEBNIS6    = 8.9
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 5.0
+}}
+
+{{Hauptartikel|Bundestagswahl 2017}}
+
+An der Bundestagswahl 2017 beteiligten sich 76,2 % der wahlberechtigten Deutschen.
+
+Dabei wurden die [[Unionsparteien]] mit 32,9 % der Zweitstimmen stärkste Kraft. Auf die [[Christlich Demokratische Union Deutschlands]] (CDU) entfielen dabei 26,8 % und auf die [[Christlich-Soziale Union in Bayern]] (CSU) 6,1 %. Für die Union war es das zweitschlechteste Ergebnis bei einer Bundestagswahl, das schlechteste Wahlergebnis hatte sie im Jahr [[Bundestagswahl 1949|1949]] mit 31,0 %.
+
+Die [[Sozialdemokratische Partei Deutschlands]] (SPD) wurde zweitstärkste Kraft, musste jedoch mit 20,5 % ihr historisch schlechtestes Ergebnis hinnehmen. Die Regierungsparteien der 18. Legislaturperiode (CDU/CSU und SPD) verbuchten damit zusammen einen Verlust von 13,8 Prozentpunkten bei den Zweitstimmen.
+
+Erstmals zog die [[Alternative für Deutschland]] (AfD) in den Bundestag ein. Die Partei erreichte 12,6 %, womit sie ihr Ergebnis der vorherigen Wahl mehr als verdoppelte. Ähnliches gelang auch der [[Freie Demokratische Partei|Freien Demokratischen Partei]] (FDP), die nach vier Jahren Abwesenheit mit 10,7 % in den Bundestag zurückkehrte.
+
+[[Die Linke]] sowie [[Bündnis 90/Die Grünen]] konnten einen Wählerzuwachs von etwa einem halben Prozentpunkt verzeichnen und erreichten 9,2 % bzw. 8,9 % der Zweitstimmen.
+
+Alle sonstigen angetretenen Parteien scheiterten deutlich an der [[Fünf-Prozent-Hürde in Deutschland|Fünf-Prozent-Hürde]].
+
+=== Sitzverteilung im 19. Bundestag (2017–2021) ===
+{{Sitzverteilung
+| Überschrift = Sitzverteilung im 19. Bundestag (Stand Juli 2021)
+| Beschriftung = Sitze
+| Land = DE
+| float = right
+| LINKE|SPD|GRÜNE|Union|FDP|AfD|Sonst.
+| LINKE = 69
+| LINKE Link = [[Fraktion Die Linke im Bundestag|Linke]]
+| SPD = 152
+| SPD Link = [[SPD-Bundestagsfraktion|SPD]]
+| GRÜNE = 67
+| GRÜNE Link = [[Bundestagsfraktion Bündnis 90/Die Grünen|Grüne]]
+| FDP = 80
+| FDP Link = [[Fraktion der Freien Demokraten|FDP]]
+| Union = 245
+| Union Link = [[CDU/CSU-Fraktion im Deutschen Bundestag|CDU/CSU]]
+| AfD = 86
+| AfD Link = [[AfD-Fraktion im Deutschen Bundestag|AfD]]
+| Sonst. = 10
+| Sonst. Link = [[Fraktionsloser Abgeordneter|fraktionslos]]
+}}
+
+{{Hauptartikel|19. Deutscher Bundestag|Liste der Mitglieder des Deutschen Bundestages (19. Wahlperiode)}}
+
+Der 19. Deutsche Bundestag (2017–2021) wurde mit 709 Sitzen der bis dato mitgliederstärkste Bundestag. Mit sechs Fraktionen und acht Parteien war er zudem in dieser Hinsicht der vielfältigste Bundestag seit der zweiten Legislaturperiode von 1953 bis 1957.
+
+Die stärkste Fraktion war mit 245 Sitzen die CDU/CSU-Fraktion, der 200 CDU- und 45 CSU-Abgeordnete angehörten. Zweitstärkste Kraft war die SPD mit 152 Sitzen, gefolgt von der AfD mit 86 Sitzen als stärkste Oppositionsfraktion. Die FDP besetzte 80, Die Linke 69 und B90/Grüne 67 Sitze.
+
+Am Ende der Periode gab es zehn fraktionslose Abgeordnete, die während der Legislatur ihre Partei und Fraktion verließen oder ausgeschlossen wurden. Davon kamen acht aus der AfD sowie je einer aus der CDU/CSU und der SPD.
+
+=== Regierungsbildung 2017/18 ===
+{{Hauptartikel|Jamaika-Sondierungsgespräche 2017|Mitgliedervotum der SPD zum Koalitionsvertrag 2018}}
+
+Die SPD schloss unmittelbar nach Bekanntwerden des Wahlergebnisses eine erneute [[Große Koalition]] aus. Nachdem vierwöchige Sondierungen zwischen CDU, CSU, FDP und Grünen über die Bildung einer [[Jamaika-Koalition]] im November 2017 gescheitert waren, kam es doch zu Verhandlungen zwischen CDU, CSU und SPD. In der Folge einigten sie sich auf einen Koalitionsvertrag für eine neue Große Koalition.<ref>{{Internetquelle |url=https://www.stuttgarter-zeitung.de/inhalt.einigung-zur-grossen-koalition-darauf-haben-sich-union-und-spd-geeinigt.4d4cdf09-a1b5-44e6-a931-79cea7ab0f34.html |titel=Darauf haben sich Union und SPD geeinigt |werk=Stuttgarter-Zeitung.de |datum=2018-02-07 |abruf=2018-03-11}}</ref> Dieser wurde von der CDU und der CSU durch Beschlüsse von Parteigremien bestätigt,<ref>[https://www.fr.de/politik/billigt-erste-partei-koalitionsvertrag-10994750.html CSU billigt als erste Partei Koalitionsvertrag], [[Frankfurter Rundschau]], abgerufen am 11. März 2018.</ref><ref>[https://www.focus.de/politik/deutschland/cdu-parteitag-grosse-koalition-abgesegnet-kramp-karrenbauer-gewaehlt_id_8524580.html CDU-Parteitag stimmt für Große Koalition und Kramp-Karrenbauer], focus.de, abgerufen am 11. März 2018.</ref> von der SPD durch ein [[Mitgliedervotum der SPD zum Koalitionsvertrag 2018|Mitgliedervotum]].
+
+Das [[Kabinett Merkel IV]] wurde am 14. März 2018 vereidigt.
+
+== Parteien und Kandidaten ==
+An der Bundestagswahl konnten Parteien mit [[Landesliste]]n und [[Direktmandat|Direktkandidaten]] sowie einzelne Personen als Direktkandidaten teilnehmen. Parteien, die nicht im Bundestag (CDU, SPD, AfD, FDP, Linke, Grüne und CSU) oder in einem [[Landesparlament]] seit deren letzter Wahl aufgrund eigener Wahlvorschläge ununterbrochen mit mindestens fünf Abgeordneten ([[Freie Wähler (Bundesvereinigung)|Freie Wähler]] und [[Brandenburger Vereinigte Bürgerbewegungen/Freie Wähler|BVB/Freie Wähler]]) vertreten waren, mussten bis zum 97. Tag vor der Wahl, also dem 21. Juni 2021, ihre Beteiligung beim Bundeswahlleiter anzeigen.<ref name="bmiwahl">[https://www.bmi.bund.de/DE/themen/verfassung/parteienrecht/teilnahme-parteien-wahlen/teilnahme-parteien-wahlen-node.html Teilnahme von Parteien an Bundestags- und Europawahlen], auf bmi.bund.de</ref> Insgesamt traten 6211 Kandidaten zur Bundestagswahl 2021 an.<ref>{{Internetquelle |autor=Maren Hoffmann |url=https://www.spiegel.de/karriere/thomas-michael-christian-das-sind-die-haeufigsten-vornamen-deutscher-politiker-a-f21c63c0-5ce4-47ce-8bfa-c3e2d0dce0e6 |titel=Thomas, Michael, Christian: Das sind die häufigsten Vornamen deutscher Politiker |werk=Spiegel Online |sprache=de |abruf=2021-09-18}}</ref>
+
+Landeslisten und Direktkandidaten mussten bis zum 69. Tag vor der Wahl eingereicht werden, also dem 19. Juli 2021. Dabei mussten Parteien, die nicht im Bundestag oder in einem Landtag mit mindestens fünf Abgeordneten vertreten waren oder nationale Minderheiten vertraten, für ihre Landeslisten und Direktkandidaten [[Unterstützungsunterschrift]]en vorlegen.<ref name="bmiwahl" />
+
+=== Antretende Parteien ===
+==== Parteien mit Bundestagsfraktionen ====
+{| class="wikitable" style="width:100%;"
+|-
+! colspan="2"| Partei
+! Kurzbezeichnung
+! Parteivorsitzende/r
+! Politische Ausrichtung
+! [[Europäische politische Partei|Europäische Partei]]
+! Besonderheit
+|-
+| {{Parteinamefarbe|[[Christlich Demokratische Union Deutschlands]]}}
+| CDU
+| [[Armin Laschet]]
+| [[Christdemokratie]],<br />[[Konservatismus]]
+| [[Europäische Volkspartei|EVP]]
+| nicht in Bayern
+|-
+| {{Parteinamefarbe|[[Sozialdemokratische Partei Deutschlands]]}}
+| SPD
+| [[Saskia Esken]]<br />[[Norbert Walter-Borjans]]
+| [[Sozialdemokratie]]
+| [[Sozialdemokratische Partei Europas|SPE]]
+|
+|-
+| {{Parteinamefarbe|[[Alternative für Deutschland]]}}
+| AfD
+| [[Tino Chrupalla]]<br />[[Jörg Meuthen]]
+| [[Rechtspopulismus]],<br />[[Nationalkonservatismus]]
+|–
+|
+|-
+| {{Parteinamefarbe|[[Freie Demokratische Partei]]}}
+| FDP
+| [[Christian Lindner]]
+| [[Liberalismus]],<br />[[Wirtschaftsliberalismus]]
+| [[Allianz der Liberalen und Demokraten für Europa (Partei)|ALDE]]
+|
+|-
+| {{Parteinamefarbe|[[Die Linke]]}}
+| LINKE
+| [[Susanne Hennig-Wellsow]]<br />[[Janine Wissler]]
+| [[Demokratischer Sozialismus]]
+| [[Europäische Linke|EL]]
+|
+|-
+| {{Parteinamefarbe|[[Bündnis 90/Die Grünen]]}}
+| GRÜNE
+| [[Annalena Baerbock]]<br />[[Robert Habeck]]
+| [[Grüne Politik]],<br />[[Linksliberalismus]]
+| [[Europäische Grüne Partei|EGP]]
+| im Saarland nur mit Direktkandidaten
+|-
+| {{Parteinamefarbe|[[Christlich-Soziale Union in Bayern]]|V=A}}
+| CSU
+| [[Markus Söder]]
+| Christdemokratie,<br />Konservatismus
+| EVP
+| nur in Bayern
+|}
+
+==== Weitere Parteien ====
+Neben den im Bundestag seit der letzten Wahl vertretenen Parteien können auch Parteien, die in [[Landesparlament]]en aufgrund eigener Wahlvorschläge mit mindestens fünf Abgeordneten vertreten sind, ohne Beteiligungsanzeige und [[Unterstützungsunterschrift]]en an der Wahl teilnehmen. Dies sind die Freien Wähler und die [[Brandenburger Vereinigte Bürgerbewegungen/Freie Wähler|BVB/Freie Wähler]]. Dabei trat BVB/Freie Wähler nicht an, sondern unterstützte die Kandidatur der Freien Wähler.<ref>{{Internetquelle |url=https://bvb-fw.de/news/umfragen-zur-bundestagswahl-freie-waehler-stehen-bei-3/ |titel=Umfragen zur Bundestagswahl: Freie Wähler stehen bei 3%! • BVB / Freie Wähler |abruf=2021-07-11}}</ref><ref>{{Internetquelle |url=https://www.moz.de/lokales/bernau/bundestagswahl-2021-bvb_freie-waehler-unterstuetzen-cdu-direktkandidatin-sabine-buder-aus-biesenthal-57640919.html |titel=Bundestagswahl 2021: BVB/Freie Wähler unterstützen CDU-Direktkandidatin Sabine Buder aus Biesenthal |hrsg=Märkisches Medienhaus |datum=2021-06-23 |abruf=2021-07-11}}</ref>
+{| class="wikitable" style="width:100%;"
+|-
+! colspan="2"| Partei
+! Kurzbezeichnung
+! Parteivorsitzender
+! Politische Ausrichtung
+! [[Europäische politische Partei|Europäische Partei]]
+|-
+| {{Parteinamefarbe|[[Freie Wähler (Partei)|Freie Wähler]]}}
+| FREIE WÄHLER
+| [[Hubert Aiwanger]]
+| [[Wertkonservatismus]]
+| [[Europäische Demokratische Partei|EDP]]
+|}
+
+Alle anderen Gruppierungen mussten bis zum 21. Juni 2021 ihre Beteiligung beim Bundeswahlleiter anzeigen, was 87 Vereinigungen fristgerecht taten.<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/10_21_beteiligungsanzeigen.html |titel=Bundestagswahl 2021: 87 Parteien und politische Vereinigungen haben Beteiligung angezeigt – Der Bundeswahlleiter |abruf=2021-07-09}}</ref> In seiner Sitzung am 8. und 9. Juli 2021 erkannte der Bundeswahlausschuss 44 von 88 beantragenden Vereinigungen als Parteien an, eine zog zurück.<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/14_21_1bwa-entscheidung.html |titel=53 Parteien können an der Bundestagswahl 2021 teilnehmen – Der Bundeswahlleiter |abruf=2021-07-09}}</ref><ref>Sophie Garbe, Gabriel Rinaldi: ''Aufstand der Zwerge'' in: Der Spiegel, Ausgabe 30 | 24.07.2021, S.&nbsp;35</ref> Das [[Bundesverfassungsgericht]] erkannte die [[Deutsche Kommunistische Partei]] (DKP) am 22. Juli 2021 noch als Partei an, nachdem die DKP Beschwerde gegen ihre Ablehnung durch den Bundeswahlausschuss erhoben hatte.<ref>{{Internetquelle |url=https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2021/07/cs20210722_2bvc000821.html |titel=Bundesverfassungsgericht: Beschluss vom 22. Juli 2021 – 2 BvC 8/21 |hrsg=Bundesverfassungsgericht |datum=2021-07-27 |abruf=2021-07-27}}</ref>
+
+Der Südschleswigsche Wählerverband (SSW) wurde vom Bundeswahlausschuss zudem als Partei einer nationalen Minderheit anerkannt und ist damit von der Pflicht der Vorlage von Unterstützungsunterschriften befreit.
+
+{| class="wikitable" style="width:100%;"
+|-
+! colspan="2"| Partei
+! Kurzbezeichnung
+! Parteivorsitzender
+! Politische Ausrichtung
+! [[Europäische politische Partei|Europäische Partei]]
+! Besonderheit
+|-
+| {{Parteinamefarbe|[[Südschleswigscher Wählerverband]]<ref>{{Internetquelle |url=https://www.ndr.de/nachrichten/schleswig-holstein/SSW-stimmt-fuer-Teilnahme-an-der-Bundestagswahl-2021-,ssw226.html |titel=SSW stimmt für Teilnahme an der Bundestagswahl 2021 |hrsg=Norddeutscher Rundfunk |datum=2020-09-19 |sprache=de |archiv-url=https://web.archive.org/web/20200919115846/https://www.ndr.de/nachrichten/schleswig-holstein/SSW-stimmt-fuer-Teilnahme-an-der-Bundestagswahl-2021-,ssw226.html |archiv-datum=2020-09-19 |abruf=2026-08-10}}</ref>}}
+| SSW
+| [[Flemming Meyer]]
+| [[Dänische Minderheit in Deutschland|Interessen der dänischen Minderheit]],<br />[[Nationale Friesen|Interessen der nationalen Friesen in Nordfriesland]]<ref>{{Internetquelle |url=https://www.ssw.de/die-partei/ueber-den-ssw |titel=Über den SSW {{!}} SSW Landesverband |abruf=2021-06-07}}</ref>
+| [[Europäische Freie Allianz|EFA]]
+| keine [[Fünf-Prozent-Hürde in Deutschland|Sperrklausel]],<br />nur in Schleswig-Holstein
+|}
+
+Alle anderen Vereinigungen mussten bei der Einreichung von Landeslisten bis zum 19. Juli 2021 ausreichend Unterstützungsunterschriften vorweisen. Aufgrund der Einschränkungen wegen der [[COVID-19-Pandemie in Deutschland|Covid-19-Pandemie]] wurde die Anzahl von nötigen Unterstützungsunterschriften auf ein Viertel der sonst geltenden Zahl verringert (also ein Viertausendstel der Wahlberechtigten eines Bundeslandes, maximale 500, für Kreiswahlvorschläge 50 Unterschriften).<ref>[https://dserver.bundestag.de/btd/19/292/1929281.pdf dserver.bundestag.de]</ref>
+
+Zwei dieser Parteien waren seinerzeit mit [[Fraktionsloser Abgeordneter|fraktionslosen Abgeordneten]] im Bundestag vertreten:
+
+{| class="wikitable" style="width:100%;"
+|-
+! colspan="2"| Partei
+! Kurzbezeichnung
+! Parteivorsitzender
+! Politische Ausrichtung
+! [[Europäische politische Partei|Europäische Partei]]
+! Besonderheit
+|-
+| {{Parteinamefarbe|[[Die PARTEI]]<ref>[https://www.tagesspiegel.de/politik/mehr-expertise-und-sachverstand-die-partei-will-klimaforscher-zur-bundestagswahl-aufstellen/25378572.html „Die Partei“ will Klimaforscher zur Bundestagswahl aufstellen], auf tagesspiegel.de</ref>}}
+| PARTEI
+| [[Martin Sonneborn]]
+| [[Satire]]
+| —
+| ein Abgeordneter durch Beitritt (ehemals SPD)<ref>[https://www.tagesspiegel.de/politik/satirepartei-erreicht-bundestagsmandat-ex-spd-mann-marco-buelow-wechselt-zu-die-partei/26629358.html Satirepartei erreicht Bundestagsmandat: Ex-SPD-Mann Marco Bülow wechselt zu „Die Partei“], auf tagesspiegel.de</ref>
+|-
+| {{Parteinamefarbe|[[Liberal-Konservative Reformer]]<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/lkr-bundestag-101.html |titel=Plötzlich Kleinpartei im Bundestag vertreten – Politiker springt in neues Lager |datum=2020-09-04 |abruf=2020-10-19}}</ref>}}
+| LKR
+| [[Jürgen Joost]]
+| [[Konservatismus|Liberaler Konservatismus]]
+| [[Partei Europäische Konservative und Reformer|EKR]]
+| ein Abgeordneter durch Beitritt (ehemals AfD)<ref>[https://www.zeit.de/politik/deutschland/2020-11/liberal-konservative-reformer-bundestag-partei-afd-frauke-petry LKR hat jetzt zwei Abgeordnete im Bundestag], auf zeit.de</ref>
+|}
+
+Fünf weitere dieser Parteien konnten in allen Bundesländern die benötigten Unterstützungsunterschriften sammeln und traten flächendeckend zur Wahl an:
+
+{| class="wikitable" style="width:100%;"
+|-
+! colspan="2"| Partei
+! Kurzbezeichnung
+! Parteivorsitzende/r
+! Politische Ausrichtung
+! [[Europäische politische Partei|Europäische Partei]]
+|-
+| {{Parteinamefarbe|[[Volt Deutschland]]}}
+| Volt
+| [[Paul Loeper]], [[Friederike Schier]]
+| [[Europäischer Föderalismus]]
+| [[Volt Europa]]
+|-
+| {{Parteinamefarbe|[[Ökologisch-Demokratische Partei]]}}
+| ÖDP
+| [[Christian Rechholz]]
+| [[Grüne Politik]]
+| –
+|-
+| {{Parteinamefarbe|[[Partei Mensch Umwelt Tierschutz]]}}
+| Tierschutzpartei
+| [[Aida Spiegeler Castañeda]], [[Matthias Ebner]], [[Robert Gabel]]
+| [[Tierschutz]]politik, [[Grüne Politik]], [[Linksliberalismus]]
+| [[Animal Politics EU|APEU]]
+|-
+| {{Parteinamefarbe|[[Marxistisch-Leninistische Partei Deutschlands]]}}
+| MLPD
+| [[Gabi Fechtner]]
+| [[Marxismus-Leninismus]]<br />[[Stalinismus]]<br />[[Maoismus]]
+| –
+|-
+| {{Parteinamefarbe|[[Nationaldemokratische Partei Deutschlands]]}}
+| NPD
+| [[Frank Franz]]
+| [[Rechtsextremismus]]
+| [[Allianz für Frieden und Freiheit|APF]]
+|}
+{{Siehe auch|Liste der Vereinigungen mit Beteiligungsabsicht an der Bundestagswahl 2021}}
+
+=== Kandidaturen ===
+Insgesamt nahmen 47 Parteien an der Bundestagswahl teil, davon 40 mit Landeslisten.<ref name=":2">{{Internetquelle |url=https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/23_21_parteien-wahlteilnahme.html |titel=Bundestagswahl 2021: 47 Parteien nehmen an der Wahl teil |hrsg=bundeswahlleiter.de |datum=2021-08-12 |abruf=2021-08-12}}</ref> Elf Parteien traten bundesweit mit Landeslisten an (SPD, AfD, FDP, Linke, Freie Wähler, Die Partei, Tierschutzpartei, NPD, ÖDP, MLPD und Volt), fünf weitere in 15 der 16 Bundesländer (darunter die CDU – nicht in Bayern – und die Grünen – nicht im Saarland). Elf Parteien traten nur in einem Bundesland mit einer Landesliste an (darunter die CSU nur in Bayern). Je nach Bundesland waren zwischen 15 (im Saarland) und 27 (in Nordrhein-Westfalen) Landeslisten wählbar. Drei Parteien stellten in jedem der 299 bundesdeutschen Wahlkreise einen Direktkandidaten (SPD, FDP, GRÜNE).
+
+Sieben zur Bundestagswahl eigentlich zugelassene Parteien traten weder mit Landeslisten noch mit Direktkandidaten an ([[Brandenburger Vereinigte Bürgerbewegungen/Freie Wähler]], [[Deutsche Konservative]], [[Deutsche Mitte]], [[Liberale Demokraten|Liberale Demokraten – Die Sozialliberalen]], SGV – Solidarität, Gerechtigkeit, Veränderung, [[WiR2020]] und [[WiR2020#Parallelpartei|Wir2020]]).<ref name=":2" />
+
+;Übersicht
+
+In der folgenden Tabelle sind die Landeslisten einer Partei (Kurzbezeichnung in Klammern) mit {{Farbindex|9|h|5=g}} Grün markiert, Direktkandidaten sind als Zahl dargestellt.<ref name="BV">Bundeswahlleiter: [https://www.bundeswahlleiter.de/info/presse/mitteilungen/bundestagswahl-2021/33_21_wahlbewerber.html Bundestagswahl 2021, Sonderheft: Die Wahlbewerber] (PDF; 3,6 MB)</ref> Diese Zahl ist '''fett''' hervorgehoben, wenn es für alle Wahlkreise eines Bundeslandes einen Direktkandidaten gibt. Unter den Bundesländerkürzeln im Tabellenkopf sind in Klammern die maximal möglichen Direktkandidaturen (=&nbsp;Anzahl der Wahlkreise) vermerkt. In der Spalte <span class="hintergrundfarbe9" style="padding:0 3px 0 3px">Anz.</span> ist aufgeführt, wie viele Landeslisten eine Partei hat.
+
+{| class="wikitable sortable" style="text-align:center"
+|- style="border-bottom:hidden"
+!Partei
+!BW (38)
+!BY (46)
+!BE (12)
+!BB (10)
+!HB (2)
+!HH (6)
+!HE (22)
+!MV (6)
+!NI (30)
+!NW (64)
+!RP (15)
+!SL (4)
+!SN (16)
+!ST (9)
+!SH (11)
+!TH (8)
+!Σ (299)
+!<span class="hintergrundfarbe9" style="padding:0 3px 0 3px">Anz.</span>
+|-
+|style="text-align:left"|[[Christlich Demokratische Union Deutschlands]]&nbsp;(CDU)
+|{{Ja-Feld|'''38'''}}
+|–
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''30'''}}
+|{{Ja-Feld|'''64'''}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|253
+|15
+|-
+|style="text-align:left"|[[Christlich-Soziale Union in Bayern]] e.&nbsp;V. (CSU)
+|–
+|{{Ja-Feld|'''46'''}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|46
+|1
+|-
+|style="text-align:left"|[[Sozialdemokratische Partei Deutschlands]] (SPD)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|'''46'''}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''30'''}}
+|{{Ja-Feld|'''64'''}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|'''299'''
+|'''16'''
+|-
+|style="text-align:left"|[[Alternative für Deutschland]] (AfD)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|44}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|27}}
+|{{Ja-Feld|63}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|293
+|'''16'''
+|-
+|style="text-align:left"|[[Freie Demokratische Partei]] (FDP)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|'''46'''}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''30'''}}
+|{{Ja-Feld|'''64'''}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|'''299'''
+|'''16'''
+|-
+|style="text-align:left"|[[Die Linke]] (DIE LINKE)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|45}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''30'''}}
+|{{Ja-Feld|63}}
+|{{Ja-Feld|14}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|296
+|'''16'''
+|-
+|style="text-align:left"|[[Bündnis 90/Die Grünen]] (GRÜNE)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|'''46'''}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|'''30'''}}
+|{{Ja-Feld|'''64'''}}
+|{{Ja-Feld|'''15'''}}
+|'''4'''
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|'''8'''}}
+|'''299'''
+|15
+|-
+|style="text-align:left"|[[Freie Wähler (Partei)|Freie Wähler]] (FREIE WÄHLER)
+|{{Ja-Feld|'''38'''}}
+|{{Ja-Feld|'''46'''}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|5}}
+|{{Ja-Feld|'''22'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|22}}
+|{{Ja-Feld|57}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|12}}
+|{{Ja-Feld|8}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|6}}
+|270
+|'''16'''
+|-
+|style="text-align:left"|[[Die PARTEI]] (PARTEI)
+|{{Ja-Feld|33}}
+|{{Ja-Feld|30}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|8}}
+|{{Ja-Feld|52}}
+|{{Ja-Feld|10}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|11}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|7}}
+|200
+|'''16'''
+|-
+|style="text-align:left"|[[Partei Mensch Umwelt Tierschutz]] (Tierschutzpartei)
+|{{Ja-Feld|8}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|'''12'''}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|48
+|'''16'''
+|-
+|style="text-align:left"|[[Nationaldemokratische Partei Deutschlands]] (NPD)
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|5
+|'''16'''
+|-
+|style="text-align:left"|[[Piratenpartei Deutschland]] (PIRATEN)
+|{{Ja-Feld|3}}
+|{{Ja-Feld|6}}
+|{{Ja-Feld|6}}
+|{{Ja-Feld|5}}
+|1
+|{{Ja-Feld|2}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|8}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|1}}
+|47
+|14
+|-
+|style="text-align:left"|[[Ökologisch-Demokratische Partei]] (ÖDP)
+|{{Ja-Feld|16}}
+|{{Ja-Feld|'''46'''}}
+|{{Ja-Feld|10}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|5}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|5}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|13}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|4}}
+|124
+|'''16'''
+|-
+|style="text-align:left"|[[V-Partei³]] (V-Partei³)
+|1
+|{{Ja-Feld|10}}
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|2}}
+|–
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|17
+|11
+|-
+|style="text-align:left"|[[Demokratie in Bewegung]] (DiB)
+|{{Ja-Feld|6}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|6
+|2
+|-
+|style="text-align:left"|[[Bayernpartei]] (BP)
+|–
+|{{Ja-Feld|24}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|24
+|1
+|-
+|style="text-align:left"|[[Allianz für Menschenrechte, Tier- und Naturschutz]] (Tierschutzallianz)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|2}}
+|–
+|–
+|2
+|1
+|-
+|style="text-align:left"|[[Marxistisch-Leninistische Partei Deutschlands]] (MLPD)
+|{{Ja-Feld|22}}
+|{{Ja-Feld|9}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|5}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|6}}
+|{{Ja-Feld|31}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|'''8'''}}
+|111
+|'''16'''
+|-
+|style="text-align:left"|[[Partei für Gesundheitsforschung]] (Gesundheitsforschung)
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|2}}
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|{{Ja-Feld|1}}
+|–
+|–
+|–
+|3
+|6
+|-
+|style="text-align:left"|[[Deutsche Kommunistische Partei]] (DKP)
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|4}}
+|–
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|12}}
+|1
+|–
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|3}}
+|–
+|23
+|11
+|-
+|style="text-align:left"|[[Menschliche Welt]] (MENSCHLICHE WELT)
+|1
+|–
+|1
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|2
+|2
+|-
+|style="text-align:left"|[[Die Grauen – Für alle Generationen]] (Die Grauen)
+|–
+|–
+|{{Ja-Feld|1}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|1
+|-
+|style="text-align:left"|[[Bürgerrechtsbewegung Solidarität]] (BüSo)
+|2
+|5
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|1
+|–
+|–
+|–
+|–
+|–
+|1
+|–
+|–
+|–
+|8
+|1
+|-
+|style="text-align:left"|[[Partei der Humanisten]] (Die Humanisten)
+|{{Ja-Feld|10}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|–
+|{{Ja-Feld|3}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|26
+|15
+|-
+|style="text-align:left"|[[Gartenpartei]] (Gartenpartei)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|1}}
+|–
+|–
+|1
+|1
+|-
+|style="text-align:left"|[[Die Urbane. Eine HipHop Partei]] (du.)
+|–
+|{{Ja-Feld|2}}
+|{{Ja-Feld|1}}
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|{{Ja-Feld|3}}
+|–
+|6
+|7
+|-
+|style="text-align:left"|[[Sozialistische Gleichheitspartei]] (SGP)
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|2
+|-
+|style="text-align:left"|[[Basisdemokratische Partei Deutschland]] (dieBasis)
+|{{Ja-Feld|36}}
+|{{Ja-Feld|'''46'''}}
+|11
+|{{Ja-Feld|'''10'''}}
+|{{Ja-Feld|'''2'''}}
+|{{Ja-Feld|'''6'''}}
+|{{Ja-Feld|21}}
+|{{Ja-Feld|5}}
+|{{Ja-Feld|27}}
+|{{Ja-Feld|60}}
+|{{Ja-Feld|'''15'''}}
+|{{Ja-Feld|'''4'''}}
+|{{Ja-Feld|'''16'''}}
+|{{Ja-Feld|'''9'''}}
+|{{Ja-Feld|'''11'''}}
+|{{Ja-Feld|7}}
+|286
+|15
+|-
+|style="text-align:left"|[[Bündnis C – Christen für Deutschland]] (Bündnis C)
+|{{Ja-Feld|1}}
+|{{Ja-Feld|2}}
+|–
+|–
+|–
+|–
+|{{Ja-Feld|4}}
+|–
+|–
+|{{Ja-Feld|2}}
+|–
+|–
+|{{Ja-Feld|2}}
+|–
+|–
+|–
+|11
+|5
+|-
+|style="text-align:left"|[[Der III. Weg]] (III. Weg)
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|1}}
+|–
+|–
+|–
+|1
+|2
+|-
+|style="text-align:left"|[[Bürgerbewegung für Fortschritt und Wandel]] (BÜRGERBEWEGUNG)
+|{{Ja-Feld|3}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|3
+|1
+|-
+|style="text-align:left"|[[Die Pinken/Bündnis21]] (BÜNDNIS21)
+|{{Ja-Feld|–}}
+|–
+|1
+|–
+|–
+|{{Ja-Feld|–}}
+|{{Ja-Feld|1}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|3
+|-
+|style="text-align:left"|[[Europäische Partei Liebe]] (LIEBE)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|1}}
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|1
+|-
+|style="text-align:left"|[[Liberal-Konservative Reformer]] (LKR)
+|{{Ja-Feld|3}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|10}}
+|–
+|–
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|–
+|{{Ja-Feld|8}}
+|{{Ja-Feld|7}}
+|{{Ja-Feld|3}}
+|–
+|4
+|–
+|{{Ja-Feld|6}}
+|2
+|52
+|9
+|-
+|style="text-align:left"|[[Partei des Fortschritts]] (PdF)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|-
+|style="text-align:left"|[[Südschleswigscher Wählerverband]] (SSW)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|5}}
+|–
+|5
+|1
+|-
+|style="text-align:left"|[[Team Todenhöfer]] – Die Gerechtigkeitspartei (Team Todenhöfer)
+|{{Ja-Feld|–}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|–
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|3
+|15
+|-
+|style="text-align:left"|[[Unabhängige für bürgernahe Demokratie]] (UNABHÄNGIGE)
+|–
+|{{Ja-Feld|2}}
+|–
+|{{Ja-Feld|3}}
+|–
+|–
+|1
+|1
+|–
+|2
+|2
+|–
+|–
+|–
+|–
+|–
+|11
+|2
+|-
+|style="text-align:left"|[[Volt Deutschland]] (Volt)
+|{{Ja-Feld|13}}
+|{{Ja-Feld|13}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|1}}
+|{{Ja-Feld|3}}
+|{{Ja-Feld|4}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|15}}
+|{{Ja-Feld|10}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|–}}
+|{{Ja-Feld|2}}
+|{{Ja-Feld|–}}
+|64
+|'''16'''
+|-
+|style="text-align:left"|[[Lobbyisten für Kinder]] (LfK)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|{{Ja-Feld|–}}
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|-
+|style="text-align:left"|[[Graue Panther (Partei)|Graue Panther]] (Graue)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|1
+|0
+|-
+|style="text-align:left"|[[Klimaliste#Baden-Württemberg|Klimaliste Baden-Württemberg]] (Klimaliste)
+|7
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|7
+|0
+|-
+|style="text-align:left"|[[Ab jetzt … Demokratie durch Volksabstimmung]] (Volksabstimmung)
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|2
+|–
+|–
+|–
+|–
+|–
+|–
+|2
+|0
+|-
+|style="text-align:left"|[[Familien-Partei Deutschlands]] (Familie)
+|–
+|–
+|–
+|1
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|0
+|-
+|style="text-align:left"|Thüringer Heimatpartei
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|1
+|0
+|-
+|style="text-align:left"|[[Bergpartei, die Überpartei]]
+|–
+|–
+|1
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|0
+|-
+|style="text-align:left"|Die Sonstigen
+|–
+|–
+|1
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|1
+|0
+|-
+|style="text-align:left"|''[[Einzelbewerber]]''
+|15
+|28<!--davon einer für MLPD-nahe „Internationalistische Liste“-->
+|9
+|18<!--davon zwei des MLPD-nahen „Internationalistisches Bündnis“-->
+|–
+|2
+|15<!--davon vier des MLPD-nahen „Internationalistisches Bündnis“-->
+|2
+|21
+|31<!--davon fünf des MLPD-nahen „Internationalistisches Bündnis“-->
+|22
+|1
+|21
+|7<!--davon einer für MLPD-nahe „Internationalistische Liste“-->
+|2
+|3
+|197
+|–
+|-
+!Partei
+!BW
+!BY
+!BE
+!BB
+!HB
+!HH
+!HE
+!MV
+!NI
+!NW
+!RP
+!SL
+!SN
+!ST
+!SH
+!TH
+!Σ
+!<span class="hintergrundfarbe9" style="padding:0 3px 0 3px">Anz.</span>
+|}
+
+=== Landeslisten ===
+
+Folgende Parteien traten in den einzelnen Ländern mit einer Landesliste an (in der Reihenfolge auf den Stimmzetteln):<ref name="BV" />
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"|Baden-Württemberg
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Die Linke (DIE LINKE)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler (FREIE WÄHLER)
+# Piratenpartei Deutschland (PIRATEN)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Demokratie in Bewegung (DiB)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Deutsche Kommunistische Partei (DKP)
+# Basisdemokratische Partei Deutschland (DieBasis)
+# Bündnis C – Christen für Deutschland (Bündnis C)
+# Bürgerbewegung für Fortschritt und Wandel (BÜRGERBEWEGUNG)
+# Die Pinken/Bündnis21 (BÜNDNIS21)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''V-Partei³ – Partei für Veränderung, Vegetarier und Veganer'' (V-Partei³) und ''WiR2020'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Webarchiv |url=https://www.swr.de/swraktuell/baden-wuerttemberg/landeslisten-fuer-bundestagswahl-2021-100.html |text=Landeslisten von 24 Parteien zur Bundestagswahl zugelassen |wayback=20211205075644}}</ref>
+|}
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! class="hintergrundfarbe5"|Bayern
+|-
+|
+# Christlich-Soziale Union in Bayern e.&nbsp;V. (CSU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Die Linke (DIE LINKE)
+# Freie Wähler (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Bayernpartei (BP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Deutsche Kommunistische Partei (DKP)
+# Basisdemokratische Partei Deutschland (DieBasis)
+# Bündnis C – Christen für Deutschland (Bündnis C)
+# Der dritte Weg (III. Weg)
+# Die Urbane. Eine HipHop Partei (du.)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Unabhängige für bürgernahe Demokratie (UNABHÄNGIGE)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''[[Anarchistische Pogo-Partei Deutschlands]],'' ''Partei für Kinder, Jugendliche und Familien&nbsp;– Lobbyisten für Kinder –'' und ''[[Sozialistische Gleichheitspartei|Sozialistische Gleichheitspartei, Vierte Internationale]]'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.statistik.bayern.de/presse/mitteilungen/2021/pm03/index.html |titel=Pressemitteilung |abruf=2021-07-31}}</ref>
+|}
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Berlin
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Die Linke (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Piratenpartei Deutschland (PIRATEN)
+# Die Grauen – Für alle Generationen (Die Grauen)
+# Freie Wähler (FREIE WÄHLER)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Die Urbane. Eine HipHop Partei (du.)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Deutsche Kommunistische Partei (DKP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Bürgerrechtsbewegung Solidarität (BüSo)
+# Sozialistische Gleichheitspartei, Vierte Internationale (SGP)
+# Liberal-Konservative Reformer (LKR)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Partei der Humanisten (Die Humanisten)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Basisdemokratische Partei Deutschland (DieBasis)'' und ''Die Pinken/Bündnis21 (BÜNDNIS21)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.berlin.de/wahlen/pressemitteilungen/2021/pressemitteilung.1111570.php |titel=24 Landeslisten für die Bundestagswahl in Berlin zugelassen |datum=2021-07-30 |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Berlin -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Brandenburg
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Alternative für Deutschland (AfD)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Die Linke (DIE LINKE)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler (FREIE WÄHLER)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Deutsche Kommunistische Partei (DKP)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Partei der Humanisten (Die Humanisten)
+# Piratenpartei Deutschland (PIRATEN)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Unabhängige für bürgernahe Demokratie (UNABHÄNGIGE)
+# Volt Deutschland (Volt)
+|}
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Bremen
+|-
+|
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Christlich Demokratische Union Deutschlands (CDU)
+# Die Linke (DIE LINKE)
+# Bündnis 90/Die Grünen (GRÜNE)
+#Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+#Freie Wähler (FREIE WÄHLER)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Menschliche Welt für das Wohl und Glücklichsein aller (MENSCHLICHE WELT)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei der Humanisten (Die Humanisten)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+Die eingereichten Landeslisten der Parteien ''Alternative für Deutschland (AfD),'' ''Piratenpartei Deutschland (PIRATEN)'' und ''Freie Wähler (FREIE WÄHLER)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.weser-kurier.de/bremen/bundestagswahl-bremer-afd-landesliste-nicht-zugelassen-doc7gvowotp6ck3xl5p4rn |titel=AfD-Liste scheitert an Formfehlern |datum=2021-07-30 |abruf=2021-07-31}}</ref> Vor dem Bundeswahlausschuss am 5. August 2021 wurde den Beschwerde der AfD und der Freien Wähler gegen die Nichtzulassung ihrer Landeslisten stattgegeben.
+|} <!-- Ende Landesliste Bremen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Hamburg
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Die Linke (DIE LINKE)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Freie Wähler (FREIE WÄHLER)
+# Ökologisch-Demokratische Partei (ÖDP)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Deutsche Kommunistische Partei (DKP)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Die Pinken/Bündnis21 (BÜNDNIS21)
+# Die Urbane. Eine HipHop Partei (du.)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Piratenpartei Deutschland (PIRATEN)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+Die ebenfalls eingereichten Landeslisten der Vereinigung ''Die Los Fraktion (LOS)'' wurde vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.hamburg.de/pressearchiv-fhh/15296936/landeswahlausschuss-zugelassene-landeslisten-2021/ |titel=22 Landeslisten kommen auf die Hamburger Stimmzettel |datum=2021-07-23 |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Hamburg -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Hessen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+#Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Die Linke (DIE LINKE)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler (FREIE WÄHLER)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Deutsche Kommunistische Partei (DKP)
+# Basisdemokratische Partei Deutschland (Die Basis)
+#Bündnis C – Christen für Deutschland (Bündnis C)
+#Die Pinken/Bündnis21 (BÜNDNIS21)
+#Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Anarchistischen Pogo Partei (APPD)'' und ''Sozialistische Gleichheitspartei, Vierte Internationale (SGP)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref name="landeslistenhe" />
+|} <!-- Ende Landesliste Hessen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Mecklenburg-Vorpommern
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Alternative für Deutschland (AfD)
+# Die Linke (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler Mecklenburg-Vorpommern (FREIE WÄHLER)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Deutsche Kommunistische Partei (DKP)
+# Partei der Humanisten (Die Humanisten)
+# Piratenpartei Deutschland (PIRATEN)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichte Landesliste der Partei ''UNABHÄNGIGE für bürgernahe Demokratie'' wurde nicht zugelassen, weil nur 123 der erforderlichen 331 gültigen Unterstützungsunterschriften vorlagen. Zurückgewiesen wurden auch die Wahlvorschläge der ''Losfraktion,'' die vom Bundeswahlausschuss zur Bundestagswahl nicht als Partei anerkannt worden war, und von ''Humanitäre Demostie Kommunal,'' die keine Beteiligungsanzeige beim Bundeswahlleiter gestellt hatte.''<ref>{{Internetquelle |url=https://www.laiv-mv.de/Wahlen/Pressemitteilungen/?id=172408&processor=processor.sa.pressemitteilung |titel=18 Landeslisten in Mecklenburg-Vorpommern zur Bundestagswahl zugelassen |datum=2021-07-30 |abruf=2021-07-31}}</ref> ''
+|} <!-- Ende Landesliste Mecklenburg-Vorpommern -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Niedersachsen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Bündnis 90/Die GRÜNEN (GRÜNE)
+# Die Linke (DIE LINKE)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Freie Wähler (FREIE WÄHLER)
+# Piratenpartei Deutschland (PIRATEN)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Deutsche Kommunistische Partei (DKP)
+# Basisdemokratische Partei Deutschland (Die Basis)
+# Die Urbane. Eine HipHop Partei (du.)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''diePinken/BÜNDNIS21 (BÜNDNIS21)'' und ''DEMOKRATIE IN BEWEGUNG (DiB)''wurden vom Landeswahlausschuss nicht zugelassen, da sie nicht die erforderliche Zahl von Unterstützungsunterschriften vorgelegt hatten.<ref>{{Internetquelle |url=https://landeswahlleiterin.niedersachsen.de/presse_service/presseinformationen/niedersachsischer-landeswahlausschuss-lasst-21-landeslisten-zu-203034.html |titel=Niedersächsischer Landeswahlausschuss lässt 21 Landeslisten zu |datum=2021-07-30 |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Niedersachsen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Nordrhein-Westfalen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Alternative für Deutschland (AfD)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Die Linke (DIE LINKE)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Piratenpartei Deutschland (PIRATEN)
+# Freie Wähler (FREIE WÄHLER)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Partei der Humanisten (Die Humanisten)
+# Deutsche Kommunistische Partei (DKP)
+# Sozialistische Gleichheitspartei, Vierte Internationale (SGP)
+# Basisdemokratische Partei Deutschland (Die Basis)
+# Bündnis C – Christen für Deutschland (Bündnis C)
+# Die Urbane. Eine HipHop Partei (du.)
+# Europäische Partei Liebe (LIEBE)
+# Liberal-Konservative Reformer (LKR)
+# Partei des Fortschritts (PdF)
+# Partei für Kinder, Jugendliche und Familien – Lobbyisten für Kinder – (LfK)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Deutsche Mitte (DM),'' ''Ab jetzt…Demokratie durch Volksabstimmung,'' ''Allianz für Vielfalt & Mitbestimmung,'' ''Anarchistische Pogo Partei Deutschlands'' und ''UNABHÄNGIGE für bürgernahe Demokratie (UNABHÄNGIGE)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://www.im.nrw/bundestagswahl-am-26-september-2021 |titel=Landeswahlausschuss lässt 27 Parteien zu |datum=2021-07-23 |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Nordrhein-Westfalen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Rheinland-Pfalz
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Die Linke (DIE LINKE)
+# Freie Wähler (FREIE WÄHLER)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Piratenpartei Deutschland (PIRATEN)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# V-Partei3 – Partei für Veränderung, Vegetarier und Veganer (V-Partei3)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Demokratie in Bewegung (DiB)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+<ref>{{Internetquelle |url=https://www.wahlen.rlp.de/de/btw/presse/ergebnisse/news/detail/News/143/ |titel=20 Parteien treten in Rheinland-Pfalz zur Wahl des 20. Deutschen Bundestages an |datum=2021-07-23 |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Rheinland-Pfalz -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Saarland
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Die Linke (DIE LINKE)
+# Alternative für Deutschland (AfD)
+# Freie Demokratische Partei (FDP)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler (FREIE WÄHLER)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Piratenpartei Deutschland (PIRATEN)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichte Landesliste von ''BÜNDNIS 90/DIE GRÜNEN'' wurde nicht zugelassen, weil die Partei nach Feststellung des Landeswahlausschusses bei der Listenaufstellung gegen das Demokratieprinzip verstoßen hatte.<ref name="zeit_afd_liste" /><ref>{{Internetquelle |url=https://www.saarland.de/SharedDocs/Downloads/DE/Landeswahlleiterin/BtW/medien_info_zugelassene_landeslisten.pdf?__blob=publicationFile&v=2 |titel=Zugelassene Landeslisten zur Bundestagswahl am 26. September 2021 |datum=2021-07-30 |format=PDF |abruf=2021-07-31}}</ref><ref name="grüne-saar-spiegel">{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/saarland-gruenen-landesliste-nicht-zur-bundestagswahl-zugelassen-a-f928f518-679f-47b2-a86e-8b152d15fb66 |titel=Grüne im Saarland vorerst von Bundestagswahl ausgeschlossen |datum=2021-07-30 |abruf=2021-07-31}}</ref><ref name="grüne-saar-ts" /><ref name="grüne-saar-sr" />
+|} <!-- Ende Landesliste Saarland -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Sachsen
+|-
+|
+# Alternative für Deutschland (AfD)
+# Christlich Demokratische Union Deutschlands (CDU)
+# Die Linke (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Freie Wähler (FREIE WÄHLER)
+# Piratenpartei Deutschland (PIRATEN)
+# Ökologisch-Demokratische Partei (ÖDP)
+# V-Partei3 – Partei für Veränderung, Vegetarier und Veganer (V-Partei3)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Bündnis C – Christen für Deutschland (Bündnis C)
+# Der dritte Weg (III. Weg)
+# Deutsche Kommunistische Partei (DKP)
+# Partei der Humanisten (Die Humanisten)
+# Partei für Gesundheitsforschung (Gesundheitsforschung)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+
+Die ebenfalls eingereichten Landeslisten der Parteien ''Sozialistische Gleichheitspartei, Vierte Internationale (SGP),'' ''Deutsche Friedensunion (DFU),'' ''Liberal-Konservative Reformer (LKR)'' und ''Die Losfraktion (LOS) ''wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://wahlen.sachsen.de/download/Presse%20Bundestagswahl%202021/LWL-MI-4-2021.pdf |titel=Bundestagswahl 2021: 22 Landeslisten zugelassen |datum=2021-07-23 |format=PDF |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Sachsen -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Sachsen-Anhalt
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Alternative für Deutschland (AfD)
+# Die Linke (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Allianz für Menschenrechte, Tier- und Naturschutz (Tierschutzallianz)
+# Freie Wähler (FREIE WÄHLER)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Gartenpartei (Gartenpartei)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Die Urbane. Eine HipHop Partei (du.)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Partei der Humanisten (Die Humanisten)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Piratenpartei Deutschland (PIRATEN)
+# Volt Deutschland (Volt)
+Die ebenfalls eingereichten Landeslisten der Parteien ''diePinken/BÜNDNIS21 (BÜNDNIS21)'' und ''Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)'' wurden vom Landeswahlausschuss zurückgewiesen.<ref>{{Internetquelle |url=https://wahlen.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MI/wahlen/Pressemitteilungen/2021_07_30_Landeslisten_zugelassen.pdf |titel=19 Parteien treten in Sachsen-Anhalt zur Wahl des 20. Deutschen Bundestages am 26. September 2021 an |datum=2021-07-23 |format=PDF |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Sachsen-Anhalt -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Schleswig-Holstein
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Alternative für Deutschland (AfD)
+# Die Linke (DIE LINKE)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Freie Wähler (FREIE WÄHLER)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Deutsche Kommunistische Partei (DKP)
+# Die Urbane. Eine HipHop Partei (du.)
+# Liberal-Konservative Reformer (LKR)
+# Partei der Humanisten (Die Humanisten)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Südschleswigscher Wählerverband (SSW)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+|} <!-- Ende Landesliste Schleswig-Holstein -->
+{| class="mw-collapsible mw-collapsed" style="width:80%; border:0;"
+! style="width:700px" class="hintergrundfarbe5"| Thüringen
+|-
+|
+# Christlich Demokratische Union Deutschlands (CDU)
+# Alternative für Deutschland (AfD)
+# Die Linke (DIE LINKE)
+# Sozialdemokratische Partei Deutschlands (SPD)
+# Freie Demokratische Partei (FDP)
+# Bündnis 90/Die Grünen (GRÜNE)
+# Freie Wähler (FREIE WÄHLER)
+# Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative (Die PARTEI)
+# Nationaldemokratische Partei Deutschlands (NPD)
+# Ökologisch-Demokratische Partei (ÖDP)
+# Piratenpartei Deutschland (PIRATEN)
+# V-Partei³ – Partei für Veränderung, Vegetarier und Veganer (V-Partei³)
+# Marxistisch-Leninistische Partei Deutschlands (MLPD)
+# Basisdemokratische Partei Deutschland (dieBasis)
+# Menschliche Welt – für das Wohl und Glücklichsein aller (MENSCHLICHE WELT)
+# Partei der Humanisten (Die Humanisten)
+# Partei Mensch Umwelt Tierschutz (Tierschutzpartei)
+# Team Todenhöfer – Die Gerechtigkeitspartei (Team Todenhöfer)
+# Volt Deutschland (Volt)
+Die ''[[Familien-Partei Deutschlands]] (FAMILIE)'' hatte die Landesliste zurückgenommen.<ref>{{Internetquelle |url=https://statistik.thueringen.de/presse/2021/pr_196_21.pdf |titel=19 Parteien durch den Landeswahlausschuss für die Bundestagswahl 2021 in Thüringen zugelassen an |datum=2021-07-30 |format=PDF |sprache=de |abruf=2021-07-31}}</ref>
+|} <!-- Ende Landesliste Thüringen -->
+
+== Kanzler- bzw. Spitzenkandidaten und Listenführer ==
+''[[Kanzlerkandidat]]'' oder bundesweiter ''[[Kandidat#Spitzenkandidat|Spitzenkandidat]]'' sind Begriffe, die im Wahlrecht nicht verankert sind, da der [[Bundeskanzler (Deutschland)|Bundeskanzler]] nicht direkt, sondern durch die Mitglieder des Deutschen Bundestags gewählt wird. Auf Bundesebene hat die Nominierung von Spitzen- oder Kanzlerkandidaten dennoch hohe politische Bedeutung. In den einzelnen Bundesländern werden die Listenführer der [[Landesliste]] einer Partei ebenfalls häufig als Spitzenkandidaten bezeichnet.
+
+=== Parteien mit Bundestagsfraktionen ===
+
+==== CDU/CSU ====
+[[Datei:Armin Laschet 2021 (cropped).jpg|mini|hochkant|Armin Laschet, Kanzlerkandidat der CDU/CSU]]
+Die seit 2005 amtierende Bundeskanzlerin [[Angela Merkel]] gab am 29.&nbsp;Oktober 2018 bekannt, dass sie nach Ablauf ihrer vierten Amtszeit nicht erneut kandidieren werde.<ref>[https://www.nzz.ch/international/merkel-will-nicht-mehr-fuer-den-cdu-parteivorsitz-kandidieren-ld.1431952 ''Merkel will nur noch bis 2021 Kanzlerin bleiben.''] In: ''NZZ.ch'' (Neue Zürcher Zeitung), 29.&nbsp;Oktober 2018. Abgerufen am 29.&nbsp;Oktober 2018.</ref><ref>{{Internetquelle |url=https://www.tagesschau.de/newsticker/liveticker-beben-cdu-101.html#Merkel-bestaetigt-Plan-fuer-schrittweisen-Rueckzug |titel=Liveblog: Merkel geht – wer kommt? |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2018-10-29 |abruf=2018-10-29}}</ref> Am 10.&nbsp;Februar 2020 verzichtete auch die damalige CDU-Bundesvorsitzende [[Annegret Kramp-Karrenbauer]] während der [[Regierungskrise in Thüringen 2020]] auf die Kanzlerkandidatur und kündigte ihren Rücktritt an.<ref>[https://www.tagesschau.de/inland/kramp-karrenbauer-kanzlerkandidatur-103.html Kramp-Karrenbauer will Parteivorsitz abgeben], auf tagesschau.de</ref> Im Januar 2021 wurde der nordrhein-westfälische Ministerpräsident [[Armin Laschet]] zum neuen Parteivorsitzenden gewählt (siehe [[Parteitag der CDU Deutschlands 2021]]).<ref>[https://www.tagesschau.de/inland/laschet-cdu-vositz-briefwahl-101.html Laschet als CDU-Parteichef bestätigt], auf tagesschau.de</ref>
+
+Am 11. April 2021 gaben sowohl Armin Laschet als auch der [[Bayerischer Ministerpräsident|bayerische Ministerpräsident]] und CSU-Chef [[Markus Söder]] bekannt, dass sie beide für eine Kanzlerkandidatur zur Verfügung stehen.<ref>[https://www.zeit.de/politik/deutschland/2020-06/cdu-kanzlerkandidaten-schwarz-gruen-bundestagswahl-markus-soeder Wer wäre der beste Kanzler für Schwarz-Grün?], auf zeit.de</ref><ref>[https://www.augsburger-allgemeine.de/politik/Merz-Laschet-Roettgen-oder-doch-Soeder-Wer-kann-Kanzler-id57712431.html Merz, Laschet, Röttgen – oder doch Söder: Wer kann Kanzler?], auf augsburger-allgemeine.de</ref> Am Tag darauf sprach sich das [[CDU-Präsidium]] für Laschet, das [[CSU-Präsidium]] für Söder aus. Letzterer hatte zuvor angekündigt, ein Votum der CDU zu akzeptieren, drängte aber darauf, in die „Breite der Parteien hineinzuhorchen“, statt allein in den Führungsgremien zu entscheiden.<ref>{{Internetquelle |url=https://www.tagesspiegel.de/politik/umfrage-zu-unions-kanzlerkandidaten-12-prozent-fuer-laschet-46-prozent-fuer-soeder/27085964.html |titel=12 Prozent für Laschet – 46 Prozent für Söder |werk=tagesspiegel |sprache=de |abruf=2021-04-19}}</ref> Unter der Bevölkerung und auch unter CDU/CSU-Parteimitgliedern sprach sich laut Umfragen eine deutliche Mehrheit für Söder aus. Als Grund dafür wird insbesondere seine als strenger wahrgenommene [[COVID-19-Pandemie in Bayern|Corona-Politik]] angeführt.<ref>{{Internetquelle |url=https://www.merkur.de/politik/friedrich-merz-soeder-laschet-interview-kanzlerkandidat-wahl-merkel-corona-deutschland-kritik-lockdown-90404094.html |titel=Schlecht für die CSU? Merz gibt Söder provokanten Kanzler-Rat – und zerreißt Merkels Corona-Kurs |werk=merkur |datum=2021-04-10 |sprache=de |abruf=2021-04-19}}</ref>
+
+Am 13. April 2021 nahmen beide Kandidaten spontan an einer Sitzung der [[CDU/CSU-Fraktion im Deutschen Bundestag|Bundestagsfraktion]] teil, um sich den Fragen der Unions-Abgeordneten zu stellen. Zuvor hatte sich insbesondere die [[CSU-Landesgruppe]] für eine stärkere Beteiligung der Fraktion ausgesprochen, die wohl ebenfalls mehrheitlich hinter Söder stand. Falls sich Laschet und Söder nicht innerhalb einer Woche einvernehmlich einigen könnten, wurde auch eine formelle Abstimmung in der Bundestagsfraktion ins Gespräch gebracht.<ref>{{Internetquelle |url=https://www.rnd.de/politik/kanzlerkandidat-der-union-laschet-oder-soder-die-frist-lauft-langsam-ab-4LPBORERPS6XMSWRDKHW7CZW6E.html |titel=Die Frist läuft ab – noch immer keine Entscheidung zwischen Laschet und Söder |werk=RND.de |sprache=de |abruf=2021-04-19}}</ref> In den darauffolgenden Tagen sprachen sich mehrere Spitzenpolitiker und Vereinigungen der beiden Parteien für einen bestimmten Kandidaten aus. Armin Laschet wurde beispielsweise von [[Wolfgang Schäuble]], [[Friedrich Merz]], [[Jens Spahn]], [[Volker Bouffier]], [[Daniel Günther]] und der [[Frauen-Union]] unterstützt, Markus Söder von [[Alexander Dobrindt]], [[Christian Hirte]] und der [[Junge Union|Jungen Union]] sowie indirekt von [[Michael Kretschmer]], [[Reiner Haseloff]] und [[Tobias Hans]].
+
+Am 19. April 2021 sprach sich der Bundesvorstand der CDU in einer digitalen Sondersitzung in geheimer Abstimmung mit 31 von 46 Stimmen für Armin Laschet als Kanzlerkandidaten aus. 9 Vorstandsmitglieder stimmten für Markus Söder und 6 enthielten sich.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/laschet-cdu-bundesvorstand-kanzlerkandidat-101.html |titel=CDU-Bundesvorstand stimmt für Laschet |hrsg=Tagesschau |datum=2021-04-20 |abruf=2021-04-21}}</ref>
+In einer am nächsten Tag gehaltenen Pressekonferenz akzeptierte Markus Söder das Ergebnis des CDU-Bundesvorstands, somit wurde Armin Laschet der Kanzlerkandidat der [[Unionsparteien|Union]].<ref>{{Internetquelle |url=https://www.nordbayern.de/politik/entscheidung-gefallen-armin-laschet-wird-neuer-kanzlerkandidat-1.11005463 |titel=Entscheidung gefallen: Armin Laschet wird neuer Kanzlerkandidat |hrsg=[[nordbayern.de]] |abruf=2021-04-20}}</ref>
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|CDU|DE|k=Land}} !! {{Parteifarbezeile|w=180|CDU|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|CDU|DE|k=Land}} !! {{Parteifarbezeile|w=180|CDU|DE|k=Listenführer}}
+|-
+| [[Baden-Württemberg]]
+| [[Wolfgang Schäuble]]
+| [[Bayern]] (CSU)
+| [[Alexander Dobrindt]]
+|-
+| [[Berlin]]
+| [[Monika Grütters]]
+| [[Brandenburg]]
+| [[Jens Koeppen]]
+|-
+| [[Bremen]]
+| [[Thomas Röwekamp]]
+| [[Hamburg]]
+| [[Christoph Ploß]]
+|-
+| [[Hessen]]
+| [[Helge Braun]]
+| [[Mecklenburg-Vorpommern]]
+| [[Philipp Amthor]]
+|-
+| [[Niedersachsen]]
+| [[Hendrik Hoppenstedt]]
+| [[Nordrhein-Westfalen]]
+| '''[[Armin Laschet]]'''
+|-
+| [[Rheinland-Pfalz]]
+| [[Julia Klöckner]]
+| [[Saarland]]
+| [[Annegret Kramp-Karrenbauer]]
+|-
+| [[Sachsen]]
+| [[Marco Wanderwitz]]
+| [[Sachsen-Anhalt]]
+| [[Heike Brehmer]]
+|-
+| [[Schleswig-Holstein]]
+| [[Johann Wadephul]]
+| [[Thüringen]]
+| [[Christian Hirte]]
+|}
+
+==== SPD ====
+[[Datei:Olaf Scholz 2021 cropped.jpg|mini|hochkant|Olaf Scholz, Kanzlerkandidat der SPD]]
+
+Am 10. August 2020 wurde der damalige [[Vizekanzler (Deutschland)|Vizekanzler]] und [[Bundesministerium der Finanzen|Finanzminister]] [[Olaf Scholz]] auf Vorschlag der Parteispitze zum Kanzlerkandidaten erklärt. Die Entscheidung wurde über ein Jahr vor der Bundestagswahl getroffen, womit die SPD als erste Bundestagspartei den Kanzler-/Spitzenkandidaten festlegte.
+
+Scholz war damals und auch später laut Umfragen der mit Abstand beliebteste SPD-Politiker; er war aber beim linken Parteiflügel umstritten. Ende 2019 verlor das Duo Scholz / [[Klara Geywitz]] die [[Wahl zum SPD-Vorsitz 2019|Wahl zum SPD-Vorsitz]] gegen das Duo des linken Parteiflügels, [[Saskia Esken]] und [[Norbert Walter-Borjans]]. Die beiden schlugen später Scholz als Kanzlerkandidaten vor.<ref>[https://www.tagesschau.de/inland/scholz-spd-spitzenkandidat-101.html Scholz wird SPD-Kanzlerkandidat], auf tagesschau.de</ref>
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|SPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|SPD|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|SPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|SPD|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Saskia Esken]]
+| Bayern
+| [[Uli Grötsch]]
+|-
+| Berlin
+| [[Michael Müller (Politiker, 1964)|Michael Müller]]
+| Brandenburg
+| '''[[Olaf Scholz]]'''
+|-
+| Bremen
+| [[Sarah Ryglewski]]
+| Hamburg
+| [[Aydan Özoğuz]]
+|-
+| Hessen
+| [[Michael Roth (Politiker)|Michael Roth]]
+| Mecklenburg-Vorpommern
+| [[Frank Junge]]
+|-
+| Niedersachsen
+| [[Hubertus Heil]]
+| Nordrhein-Westfalen
+| [[Rolf Mützenich]]
+|-
+| Rheinland-Pfalz
+| [[Thomas Hitschler]]
+| Saarland
+| [[Heiko Maas]]
+|-
+| Sachsen
+| [[Holger Mann]]
+| Sachsen-Anhalt
+| [[Karamba Diaby]]
+|-
+| Schleswig-Holstein
+| [[Sönke Rix]]
+| Thüringen
+| [[Carsten Schneider]]
+|}
+
+==== AfD ====
+{{Mehrere Bilder
+| Fußzeile = Tino Chrupalla und Alice Weidel, Spitzenkandidaten der AfD
+| Breite = 113
+| Bild1 = Tino Chrupalla, 2020 (square).jpg
+| Bild2 = 2019-09-01 Wahlabend Sachsen by Sandro Halank–037.jpg
+}}
+
+Das Spitzenduo wurde per Mitgliederentscheid der Parteimitglieder zwischen dem 17. und 24. Mai 2021 entschieden.<ref>{{Webarchiv |url=https://www.afd.de/zeitplan-spitzenduo21/ |text=Zeitplan Spitzenduo BTW 2021 |wayback=20210506171800}}</ref> Dabei traten der Co-Parteichef [[Tino Chrupalla]] gemeinsam mit der [[AfD-Fraktion im Deutschen Bundestag|Co-Fraktionsvorsitzenden im Bundestag]] [[Alice Weidel]] gegen [[Joachim Wundrak]] und die Bundestagsabgeordnete [[Joana Cotar]] an.<ref>{{Internetquelle |autor=Severin Weiland |url=https://www.spiegel.de/politik/deutschland/afd-spitzenkandidaten-tino-chrupalla-und-alice-weidel-gegen-joana-cotar-und-joachim-wundrak-a-3043ec40-21b4-4336-9d10-7041fd283611 |titel=Kampf um AfD-Spitzenkandidatur: Das Meuthen-Lager testet seine Kräfte |werk=Spiegel Online |datum=2021-05-05 |sprache=de |abruf=2021-05-06}}</ref> Chrupalla und Weidel setzten sich mit rund 71 Prozent der Stimmen durch und waren somit das Spitzenduo der AfD für die Bundestagswahl.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/innenpolitik/afd-weidel-chrupalla-101.html |titel=Weidel und Chrupalla sind Spitzenkandidaten |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-05-25 |abruf=2021-05-25}}</ref>
+
+Am 30. Juli 2021 wurde die Landesliste des [[AfD Bremen|AfD-Landesverbandes]] in der [[Freie Hansestadt Bremen|Freien Hansestadt Bremen]] nicht zugelassen.<ref name="zeit_afd_liste">{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2021-07/afd-bremen-bundestagswahl-landesliste-wahlauschuss |titel=Landeswahlausschuss: Bremer AfD-Liste nicht zur Bundestagswahl zugelassen |hrsg=Zeit Online |datum=2021-07-30 |abruf=2021-07-31}}</ref> Nach einer Beschwerde vor dem Bundeswahlausschuss wurde die Landesliste zugelassen.
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|AfD|DE|k=Land}} !! {{Parteifarbezeile|w=180|AfD|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|AfD|DE|k=Land}} !! {{Parteifarbezeile|w=180|AfD|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| '''[[Alice Weidel]]'''
+| Bayern
+| [[Peter Boehringer]]
+|-
+| Berlin
+| [[Beatrix von Storch]]
+| Brandenburg
+| [[Alexander Gauland]]
+|-
+| Bremen
+|[[Olaf Kappelt]]
+| Hamburg
+| [[Bernd Baumann]]
+|-
+| Hessen
+| [[Mariana Harder-Kühnel]]
+| Mecklenburg-Vorpommern
+| [[Leif-Erik Holm]]
+|-
+| Niedersachsen
+| [[Joachim Wundrak]]
+| Nordrhein-Westfalen
+| [[Rüdiger Lucassen]]
+|-
+| Rheinland-Pfalz
+| [[Sebastian Münzenmaier]]
+| Saarland
+| [[Christian Wirth (Politiker)|Christian Wirth]]
+|-
+| Sachsen
+| '''[[Tino Chrupalla]]'''
+| Sachsen-Anhalt
+| [[Martin Reichardt (Politiker)|Martin Reichardt]]
+|-
+| Schleswig-Holstein
+| [[Uwe Witt (Politiker)|Uwe Witt]]
+| Thüringen
+| [[Stephan Brandner]]
+|}
+
+==== FDP ====
+[[Datei:2020-02-14 Christian Lindner (Bundestagsprojekt 2020) by Sandro Halank–2.jpg|mini|hochkant|Christian Lindner, Spitzenkandidat der FDP]]
+
+Am 14. Mai 2021 wurde [[Christian Lindner]] auf dem FDP-Parteitag mit 93 % erneut zum Parteivorsitzenden und gleichzeitig zum Spitzenkandidaten seiner Partei für die Bundestagswahl gewählt. Die Wahl musste formal durch Briefwahl bestätigt werden.<ref>{{Internetquelle |url=https://www.tagesspiegel.de/politik/digitaler-parteitag-der-liberalen-lindner-mit-93-prozent-als-fdp-chef-wiedergewaehlt/27192506.html |titel=Lindner mit 93 Prozent als FDP-Chef wiedergewählt |werk=Tagesspiegel Online |hrsg=Verlag Der Tagesspiegel |datum=2021-05-14 |sprache=de |abruf=2021-05-15}}</ref>
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|FDP|DE|k=Land}} !! {{Parteifarbezeile|w=180|FDP|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|FDP|DE|k=Land}} !! {{Parteifarbezeile|w=180|FDP|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Michael Theurer]]
+| Bayern
+| [[Daniel Föst]]
+|-
+| Berlin
+| [[Christoph Meyer (Politiker)|Christoph Meyer]]
+| Brandenburg
+| [[Linda Teuteberg]]
+|-
+| Bremen
+| [[Volker Redder]]
+| Hamburg
+| [[Michael Kruse]]
+|-
+| Hessen
+| [[Bettina Stark-Watzinger]]
+| Mecklenburg-Vorpommern
+| [[Hagen Reinhold]]
+|-
+| Niedersachsen
+| [[Christian Dürr]]
+| Nordrhein-Westfalen
+| '''[[Christian Lindner]]'''
+|-
+| Rheinland-Pfalz
+| [[Volker Wissing]]
+| Saarland
+| [[Oliver Luksic]]
+|-
+| Sachsen
+| [[Torsten Herbst]]
+| Sachsen-Anhalt
+| [[Marcus Faber]]
+|-
+| Schleswig-Holstein
+| [[Wolfgang Kubicki]]
+| Thüringen
+| [[Gerald Ullrich]]
+|}
+
+==== Die Linke ====
+{{Mehrere Bilder
+| Fußzeile = Dietmar Bartsch und Janine Wissler, Spitzenkandidaten der Linken
+| Breite = 113
+| Bild1 = Dietmar Bartsch Die Linke Wahlparty 2013 (DerHexer) 01.jpg
+| Bild2 = Janine Wissler 2 - 2021-02-27 Digitalparteitag Die Linke 2021 by Martin Heinlein - Cropped.png
+}}
+Am 2. Mai 2021 wurde bekannt, dass die neu gewählte Parteivorsitzende [[Janine Wissler]] und der [[Fraktion Die Linke im Bundestag|Co-Fraktionsvorsitzende im Bundestag]] [[Dietmar Bartsch]] als Spitzenduo antreten.<ref>[https://www.rnd.de/politik/linke-wissler-und-bartsch-werden-spitzenkandidaten-fur-bundestagswahl-WOHNUMYZTZGKBATX37YX5FXH7M.html Wissler und Bartsch werden Spitzenkandidaten der Linken] auf rnd.de</ref> Am 10. Mai 2021 wurde dies durch den [[Parteivorstand von Die Linke|Parteivorstand der Linken]] bestätigt.<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2021-05/die-linke-janine-wissler-dietmar-bartsch-bundestagswahl |titel=Parteivorstand wählt Wissler und Bartsch zum Spitzenteam |werk=Die Zeit |abruf=2021-05-10}}</ref>
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|Linke|DE|k=Land}} !! {{Parteifarbezeile|w=180|Linke|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Linke|DE|k=Land}} !! {{Parteifarbezeile|w=180|Linke|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Bernd Riexinger]]
+| Bayern
+| [[Nicole Gohlke]]
+|-
+| Berlin
+| [[Petra Pau]]
+| Brandenburg
+| [[Christian Görke]]
+|-
+| Bremen
+| [[Doris Achelwilm]]
+| Hamburg
+| [[Żaklin Nastić]]
+|-
+| Hessen
+| '''[[Janine Wissler]]'''
+| Mecklenburg-Vorpommern
+| '''[[Dietmar Bartsch]]'''
+|-
+| Niedersachsen
+| [[Amira Mohamed Ali]]
+| Nordrhein-Westfalen
+| [[Sahra Wagenknecht]]
+|-
+| Rheinland-Pfalz
+| [[Alexander Ulrich]]
+| Saarland
+| [[Thomas Lutze]]
+|-
+| Sachsen
+| [[Katja Kipping]]
+| Sachsen-Anhalt
+| [[Jan Korte]]
+|-
+| Schleswig-Holstein
+| [[Cornelia Möhring]]
+| Thüringen
+| [[Susanne Hennig-Wellsow]]
+|}
+
+==== Grüne ====
+{{Mehrere Bilder
+| Fußzeile = Annalena Baerbock und Robert Habeck, Kanzlerkandidatin und Spitzenkandidat der Grünen
+| Breite = 113
+| Bild1 = Annalena Baerbock MdB (square).jpg
+| Bild2 = Robert Habeck Juni 2018.jpg
+}}
+
+Nach einigen Wahlerfolgen wie beispielsweise bei der [[Europawahl in Deutschland 2019|Europawahl im Mai 2019]], bei der die Grünen ebenso wie bei den Landtagswahlen in [[Landtagswahl in Bayern 2018|Bayern]] und [[Landtagswahl in Hessen 2018|Hessen]] 2018 zweitstärkste Partei wurden, sowie anhaltend hohen Umfragewerten auf Bundesebene entschloss sich die Partei dazu, erstmals einen Kanzlerkandidaten aufzustellen. Die Parteivorsitzenden [[Annalena Baerbock]] und [[Robert Habeck]] hatten Anfang 2021 angekündigt, sich zwischen Ostern und Pfingsten zu einigen, wer von den beiden als Kanzlerkandidat ins Rennen geht.<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2021-01/bundestagswahl-gruene-k-frage-baerbock-habeck |titel=Grünen-Chefs wollen K-Frage zwischen Ostern und Pfingsten entscheiden |hrsg=Zeit Online |datum=2021-01-21 |sprache=de |abruf=2021-01-25}}</ref>
+
+Am 19. April 2021 wurde bekanntgegeben, dass Baerbock als Kanzlerkandidatin antritt.<ref>{{Internetquelle |url=https://www.stern.de/politik/deutschland/annalena-baerbock-soll-als-kanzlerkandidatin-der-gruenen-antreten-30486698.html |titel="Ich trete an für Erneuerung": Annalena Baerbock soll Kanzlerkandidatur der Grünen übernehmen |sprache=de |abruf=2021-04-19}}</ref> Baerbock und Habeck traten aber im Wahlkampf als [[Spitzenduo]] auf.<ref>{{Webarchiv |url=https://www.gruene.de/artikel/unsere-kanzlerkandidatin-annalena-baerbock |text=Unsere Kanzlerkandidatin: Annalena Baerbock |wayback=20211017122057}}</ref> Ihre Kampagne stand unter dem Motto „Bereit, weil ihr es seid“.<ref>{{Internetquelle |url=https://www.gruene.de/artikel/unsere-kampagne-bereit-weil-ihr-es-seid |titel=Unsere Kampagne zur Bundestagswahl: Bereit, weil Ihr es seid. |hrsg=Bündnis 90/Die Grünen |datum=2021-06-12 |abruf=2021-06-12}}</ref>
+
+Die Grünen stellten damit erstmals in ihrer Geschichte einen Kanzlerkandidaten auf; zuvor hatte die Partei nur Spitzenkandidaten nominiert. Nach den Unionsparteien und der SPD, die seit 1949 immer einen Kanzlerkandidaten aufstellten, sowie der FDP, die dies 2002 einmalig mit [[Guido Westerwelle]] tat, waren die Grünen die insgesamt vierte Partei in Deutschland, die einen Kanzlerkandidaten aufstellte. Zudem war Baerbock nach Angela Merkel die zweite Frau in der Geschichte der Bundesrepublik, die sich um die Kanzlerschaft bewarb.
+
+Am 30. Juli 2021 wurde die Landesliste des [[Bündnis 90/Die Grünen Saarland|saarländischen Landesverbandes]] vom Landeswahlausschuss wegen Unregelmäßigkeiten bei der Aufstellung nicht zugelassen, sodass die Partei im Saarland nicht mit der Zweitstimme wählbar war.<ref name="zeit_afd_liste" /> Diese Entscheidung wurde am 5. August 2021 vom Bundeswahlausschuss endgültig bestätigt.<ref name="grüne-saar-spiegel" /><ref name="grüne-saar-ts">[https://www.tagesschau.de/inland/btw21/saarland-gruene-bundestagswahl-101.html tagesschau.de]</ref><ref name="grüne-saar-sr">{{Webarchiv |url=https://www.sr.de/sr/home/nachrichten/politik_wirtschaft/landeswahlausschuss_gruene_liste_abgelehnt_100.html |text=Grünen-Landeswahlliste abgelehnt |wayback=20210730133206}}</ref>
+
+{| class="wikitable"
+! {{Parteifarbezeile|w=180|Grüne|DE|k=Land}} !! {{Parteifarbezeile|w=180|Grüne|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Grüne|DE|k=Land}} !! {{Parteifarbezeile|w=180|Grüne|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Franziska Brantner]]
+| Bayern
+| [[Claudia Roth]]
+|-
+| Berlin
+| [[Lisa Paus]]
+| Brandenburg
+| '''[[Annalena Baerbock]]'''
+|-
+| Bremen
+| [[Kirsten Kappert-Gonther]]
+| Hamburg
+| [[Katharina Beck]]
+|-
+| Hessen
+| [[Bettina Hoffmann (Politikerin)|Bettina Hoffmann]]
+| Mecklenburg-Vorpommern
+| [[Claudia Müller (Politikerin)|Claudia Müller]]
+|-
+| Niedersachsen
+| [[Filiz Polat]]
+| Nordrhein-Westfalen
+| [[Britta Haßelmann]]
+|-
+| Rheinland-Pfalz
+| [[Tabea Rößner]]
+| Saarland
+| ''keine Landesliste''
+|-
+| Sachsen
+| [[Paula Piechotta]]
+| Sachsen-Anhalt
+| [[Steffi Lemke]]
+|-
+| Schleswig-Holstein
+| [[Luise Amtsberg]]
+| Thüringen
+| [[Katrin Göring-Eckardt]]
+|}
+
+=== Weitere Parteien ===
+;Freie Wähler
+Die [[Freie Wähler (Partei)|Freien Wähler]] traten mit Landeslisten in allen 16 Bundesländern an. Spitzenkandidat der Partei war der stellvertretende bayerische Ministerpräsident und Wirtschaftsminister [[Hubert Aiwanger]].<ref>{{Internetquelle |url=https://www.sueddeutsche.de/politik/bundestagswahl-aiwanger-ist-spitzenkandidat-der-freien-waehler-1.5364078 |titel=Aiwanger ist Spitzenkandidat der Freien Wähler |hrsg=[[Süddeutsche Zeitung]] |datum=2021-07-26 |abruf=2021-08-06}}</ref>
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|FW (BV)|DE|k=Land}} !! {{Parteifarbezeile|w=180|FW (BV)|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|FW (BV)|DE|k=Land}} !! {{Parteifarbezeile|w=180|FW (BV)|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Klaus Wirthwein<ref name="landeslistenbw">{{Webarchiv |url=https://im.baden-wuerttemberg.de/fileadmin/redaktion/m-im/intern/dateien/pdf/20210809_BTW_2021_Landeslisten.pdf |text=Zugelassene Landeslisten für die Bundestagswahl am 26. September 2021 – Baden-Württemberg |wayback=20210819130243}}</ref>
+| Bayern
+| '''[[Hubert Aiwanger]]'''<ref name="landeslistenby">{{Webarchiv |url=https://www.statistik.bayern.de/mam/wahlen/bundestagswahlen/passiv/20210818_bek-landeslisten_nur_wohnort.pdf |text=Landeslisten im Freistaat Bayern zur Wahl des 20. Deutschen Bundestags am 26. September 2021 |wayback=20210823094853}}</ref>
+|-
+| Berlin
+| Tobias Bauer<ref name="landeslistenbe">{{Internetquelle |url=https://www.berlin.de/wahlen/wahlen/wahlen-2021/parteien/wahlbewerber-btw_voe-internet_final.pdf |titel=Wahlvorschläge der Bundestagswahl in Berlin am 26. September 2021 |hrsg=Landeswahlleiterin für Berlin |format=PDF |abruf=2021-08-23}}</ref>
+| Brandenburg
+| Jörg Arnold<ref name="landeslistenbb">{{Internetquelle |url=https://www.politische-bildung-brandenburg.de/themen/die-landeslisten-der-parteien-zur-bundestagswahl-2021 |titel=Landesliste Brandenburg |hrsg=Brandenburgische Landeszentrale für politische Bildung |abruf=2021-08-05}}</ref>
+|-
+| Bremen
+| Werner-Detlef Galka<ref name="bremenI">{{Internetquelle |url=https://www.wahlen.bremen.de/sixcms/media.php/13/MUSTER-Stimmzettel_BTW_2021_Wahlkreis_54.pdf |titel=Musterstimmzettel Wahlkreis 54 Bremen I |werk=wahlen.bremen.de |format=PDF |abruf=2021-08-17}}</ref>
+| Hamburg
+| Christian Walbe<ref name="landeslistenhh">{{Internetquelle |url=https://www.hamburg.de/contentblob/15296944/3fd5e2f71e0f50e420b48664569f81d6/data/2021-07-30-bis-anlage.pdf |titel=Zugelassene Landeslisten und Bewerber für die Bundestagswahl am 26. September 2021 im Land Hamburg |hrsg=hamburg.de |format=PDF |abruf=2021-08-23}}</ref>
+|-
+| Hessen
+| Laura Schulz<ref name="landeslistenhe">{{Webarchiv |url=https://wahlen.hessen.de/bund/zugelassene-landeslisten |text=Zugelassene Landeslisten |wayback=20210731094016}}</ref>
+| Mecklenburg-Vorpommern
+| Klaus-Dieter Gabbert<ref name="landeslistenmv">{{Internetquelle |url=https://www.laiv-mv.de/static/LAIV/Wahlen/L-Bekanntmachungen/BTW%202021/BTW%202021%20-%20LL%20-%20Bekanntmachung%20AmtsBl.%20M-V%202021%20S.%20654.pdf |titel=Zugelassene Landeslisten für die Bundestagswahl am 26. September 2021 |werk=laiv-mv.de |datum=2021-08-09 |format=PDF |abruf=2021-08-23}}</ref>
+|-
+| Niedersachsen
+| Claudia Theis<ref name="hannoverlandI">{{Internetquelle |url=https://www.hannover.de/content/download/867217/file/Muster_Stimmzettel_Bundestagswahl2021_WK%2043%20-%20Hannover-Land%20-%20I.pdf |titel=Musterstimmzettel Bundestagswahl 2021 Hannover Land I |werk=hannover.de |datum=2021-08-10 |format=PDF |abruf=2021-08-14}}</ref>
+| Nordrhein-Westfalen
+| Markus Krafczyk<ref name="rheinisch-bergischer">{{Internetquelle |url=https://www.rbk-direkt.de/module/Behoerdenlotse/Formularhandler.aspx?id=4804 |titel=Musterstimmzettel Wahlkreis 100 Rheinisch-Bergischer Kreis |hrsg=Rheinisch-Bergischer Kreis |abruf=2021-08-14}}</ref>
+|-
+| Rheinland-Pfalz
+| Marianne Altgeld<ref name="landeslistenrp">{{Internetquelle |url=https://www.wahlen.rlp.de/fileadmin/dokumente/btw/BW2021_Bekanntmachung_Landeslisten.pdf |titel=Landeslisten Rheinland-Pfalz |werk=wahlen.rlp.de |format=PDF |abruf=2021-08-14}}</ref>
+| Saarland
+| Uwe Andreas Kammer<ref name="landeslistensl">{{Internetquelle |url=https://www.saarland.de/SharedDocs/Downloads/DE/Landeswahlleiterin/BtW/bekanntmachung_zugelassene_landeslisten.pdf?__blob=publicationFile&v=2 |titel=Bekanntmachung der zugelassenen Landeslisten für die Wahl zum 20. Deutschen Bundestag am 26. September 2021 – Saarland |werk=saarland.de |datum=2021-08-05 |format=PDF |abruf=2021-08-23}}</ref>
+|-
+| Sachsen
+| Thomas Weidinger<ref name="landeslistensn">{{Internetquelle |url=https://www.wahlen.sachsen.de/bundestagswahl-2021-bewerberstatistik.html?_cp=%7B%7D |titel=Wahlvorschläge und Bewerberstatistik – Sachsen |werk=wahlen.sachsen.de |abruf=2021-08-23}}</ref>
+| Sachsen-Anhalt
+| Andrea Menke<ref name="landeslistenst">{{Webarchiv |url=https://wahlergebnisse.sachsen-anhalt.de/wahlen/bt21/and/BT2021_Wahlvorschlaege.pdf |text=Wahl des 20. Bundestages in Sachsen-Anhalt am 26. September 2021 |wayback=20210823094852}}</ref>
+|-
+| Schleswig-Holstein
+| Gregor Voht<ref name="landeslistensh">{{Webarchiv |url=https://www.schleswig-holstein.de/DE/Landesregierung/Themen/Demokratie/Wahlen/Wahlen/Bundestagswahl/downloads/2021_BW_zugelasseneLandeslisten.pdf?__blob=publicationFile&v=3 |text=Zugelassene Landeslistenfür die Wahl zum 20. Deutschen Bundestag am 26. September 2021 |wayback=20210814122708}}</ref>
+| Thüringen
+| Andreas Böhme<ref name="landeslistenth">{{Internetquelle |url=https://wahlen.thueringen.de/bundestagswahlen/veroeffent/B21_Wahlvorschlaege.pdf |titel=Bundestagswahl in Thüringen am 26. September 2021 – Wahlvorschläge |werk=wahlen.thueringen.de |format=PDF |abruf=2021-08-20}}</ref>
+|}
+
+;Die PARTEI
+Die [[Die PARTEI|Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative]] trat mit Landeslisten in allen 16 Bundesländern an.
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|PARTEI|DE|k=Land}} !! {{Parteifarbezeile|w=180|PARTEI|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|PARTEI|DE|k=Land}} !! {{Parteifarbezeile|w=180|PARTEI|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Antje Waibel<ref name="landeslistenbw" />
+| Bayern
+| Cornelia Thielmann<ref name="landeslistenby" />
+|-
+| Berlin
+| Nora Röhner<ref name="landeslistenbe" />
+| Brandenburg
+| Bettina Franke<ref name="landeslistenbb" />
+|-
+| Bremen
+| Alexander Lerchl<ref name="bremenI" />
+| Hamburg
+| Arne Ihlenfeld<ref name="landeslistenhh" />
+|-
+| Hessen
+| Julia Krohmer<ref name="landeslistenhe" />
+| Mecklenburg-Vorpommern
+| Alrik Stoffers<ref name="landeslistenmv" />
+|-
+| Niedersachsen
+| Kathrin Wagner<ref name="hannoverlandI" />
+| Nordrhein-Westfalen
+| [[Mark Benecke]]<ref name="rheinisch-bergischer" />
+|-
+| Rheinland-Pfalz
+| Kai Riess<ref name="landeslistenrp" />
+| Saarland
+| Michael Kiefer<ref name="landeslistensl" />
+|-
+| Sachsen
+| Anke Woschech<ref name="landeslistensn" />
+| Sachsen-Anhalt
+| Sebastian Lovens-Cronemeyer<ref name="landeslistenst" />
+|-
+| Schleswig-Holstein
+| Karolin Wunderlich<ref name="landeslistensh" />
+| Thüringen
+| Jan Stein<ref name="landeslistenth" />
+|}
+
+;Tierschutzpartei
+Die [[Partei Mensch Umwelt Tierschutz]] trat mit Landeslisten in allen 16 Bundesländern an.<ref name="BV" />
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|Tier|DE|k=Land}} !! {{Parteifarbezeile|w=180|Tier|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Tier|DE|k=Land}} !! {{Parteifarbezeile|w=180|Tier|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Matthias Ebner]]
+| Bayern
+| Susanne Wittmann
+|-
+| Berlin
+| Dietrich Rink
+| Brandenburg
+| Kerstin Hamann
+|-
+| Bremen
+| Cornelia Balog-Broschinski
+| Hamburg
+| Franzisca Heiss
+|-
+| Hessen
+| Fabian Schelsky
+| Mecklenburg-Vorpommern
+| [[Robert Gabel]]
+|-
+| Niedersachsen
+| Susanne Berghoff
+| Nordrhein-Westfalen
+| Michael Siethoff
+|-
+| Rheinland-Pfalz
+| [[Bernd Kriebel]]
+| Saarland
+| Thomas Weber
+|-
+| Sachsen
+| Peter Zimmer
+| Sachsen-Anhalt
+| Burkhard Moll
+|-
+| Schleswig-Holstein
+| Olaf Zeuch
+| Thüringen
+| Ines Mittelbach
+|}
+
+;NPD
+Die [[Nationaldemokratische Partei Deutschlands]] trat mit Landeslisten in allen 16 Bundesländern an.<ref name="BV" />
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|NPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|NPD|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|NPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|NPD|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| [[Edda Schmidt]]
+| Bayern
+| [[Sascha Roßmüller]]
+|-
+| Berlin
+| Andreas Käfer
+| Brandenburg
+| [[Klaus Beier]]
+|-
+| Bremen
+| Heinz Seeger
+| Hamburg
+| Lennart Schwarzbach
+|-
+| Hessen
+| [[Stefan Jagsch]]
+| Mecklenburg-Vorpommern
+| [[Michael Andrejewski]]
+|-
+| Niedersachsen
+| Manfred Dammann
+| Nordrhein-Westfalen
+| Ariane Meise
+|-
+| Rheinland-Pfalz
+| [[Udo Voigt]]
+| Saarland
+| Otfried Best
+|-
+| Sachsen
+| Maik Müller
+| Sachsen-Anhalt
+| Henry Lippold
+|-
+| Schleswig-Holstein
+| Mark Proch
+| Thüringen
+| [[Thorsten Heise]]
+|}
+
+;PIRATEN
+Die [[Piratenpartei Deutschland]] trat mit Landeslisten in 14 Bundesländern an.
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|PIRATEN|DE|k=Land}} !! {{Parteifarbezeile|w=180|PIRATEN|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|PIRATEN|DE|k=Land}} !! {{Parteifarbezeile|w=180|PIRATEN|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Anja Hirschel<ref name="landeslistenbw" />
+| Bayern
+| Martin Kollien-Glaser<ref name="landeslistenby" />
+|-
+| Berlin
+| Franz Josef Schmitt<ref name="landeslistenbe" />
+| Brandenburg
+| Stefan Günther<ref name="landeslistenbb" />
+|-
+| Bremen
+| ''keine Landesliste''<ref name="bremenI" />
+| Hamburg
+| Christoph Mewes<ref name="landeslistenhh" />
+|-
+| Hessen
+| [[Sebastian Alscher]]<ref name="landeslistenhe" />
+| Mecklenburg-Vorpommern
+| Dennis Klüver<ref name="landeslistenmv" />
+|-
+| Niedersachsen
+| Thomas Ganskow<ref name="hannoverlandI" />
+| Nordrhein-Westfalen
+| Sandra Leurs<ref name="rheinisch-bergischer" />
+|-
+| Rheinland-Pfalz
+| Bodo Noeske<ref name="landeslistenrp" />
+| Saarland
+| Klaus Schummer<ref name="landeslistensl" />
+|-
+| Sachsen
+| [[Anne Herpertz]]<ref name="landeslistensn" />
+| Sachsen-Anhalt
+| Ernst Romoser<ref name="landeslistenst" />
+|-
+| Schleswig-Holstein
+| ''keine Landesliste''<ref name="landeslistensh" />
+| Thüringen
+| Peter Städter<ref name="landeslistenth" />
+|}
+
+;ÖDP
+Die [[Ökologisch-Demokratische Partei]] trat mit Landeslisten in allen 16 Bundesländern an.<ref name="BV" />
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|ÖDP|DE|k=Land}} !! {{Parteifarbezeile|w=180|ÖDP|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|ÖDP|DE|k=Land}} !! {{Parteifarbezeile|w=180|ÖDP|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Guido Klamt
+| Bayern
+| [[Christian Rechholz]]
+|-
+| Berlin
+| Lars C. Arnold
+| Brandenburg
+| Thomas Löb
+|-
+| Bremen
+| Kara Tober
+| Hamburg
+| Hannes Lincke
+|-
+| Hessen
+| Merve Hamel
+| Mecklenburg-Vorpommern
+| Eric Klausch
+|-
+| Niedersachsen
+| Carsten Krehl
+| Nordrhein-Westfalen
+| Jens Geibel
+|-
+| Rheinland-Pfalz
+| Erik Hofmann
+| Saarland
+| Claus Jacob
+|-
+| Sachsen
+| Sebastian Högen
+| Sachsen-Anhalt
+| Michael Freisleben
+|-
+| Schleswig-Holstein
+| Thomas Weber
+| Thüringen
+| Peter Schneider
+|}
+
+;MLPD
+Die [[Marxistisch-Leninistische Partei Deutschlands]] trat mit Landeslisten in allen 16 Bundesländern an.<ref name="BV" /> Bundesweite Spitzenkandidatin war [[Gabi Fechtner]].
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|MLPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|MLPD|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|MLPD|DE|k=Land}} !! {{Parteifarbezeile|w=180|MLPD|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Monika Gärtner-Engel
+| Bayern
+| Patrick Ziegler
+|-
+| Berlin
+| Claudius Reich
+| Brandenburg
+| Antje Grütte
+|-
+| Bremen
+| Lena Barbara Salomon
+| Hamburg
+| Uwe Wagner
+|-
+| Hessen
+| Peter Weispfennig
+| Mecklenburg-Vorpommern
+| Barbara Schilke
+|-
+| Niedersachsen
+| Lisa Gärtner
+| Nordrhein-Westfalen
+| '''[[Gabi Fechtner]]'''
+|-
+| Rheinland-Pfalz
+| Lieselotte Seiberth
+| Saarland
+| Rolf Tickert
+|-
+| Sachsen
+| Günter Slave
+| Sachsen-Anhalt
+| Adrian Manuel Mauson
+|-
+| Schleswig-Holstein
+| Maria Meyer
+| Thüringen
+| Tassilo Timm
+|}
+
+;Die Humanisten
+Die [[Partei der Humanisten]] trat mit Landeslisten in allen Bundesländern außer dem Saarland an.<ref name="BV" />
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"|Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|Humanisten|DE|k=Land}} !! {{Parteifarbezeile|w=180|Humanisten|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Humanisten|DE|k=Land}} !! {{Parteifarbezeile|w=180|Humanisten|DE|k=Listenführer}}
+|-
+|Baden-Württemberg
+|Andreas Schäfer
+|Bayern
+|Michael Ziegelmeir
+|-
+|Berlin
+|Maria Krause
+|Brandenburg
+|Tim Ewert
+|-
+|Bremen
+|Julia Kreitz
+|Hamburg
+|Michael Brandt<ref name="landeslistenhh" />
+|-
+|Hessen
+|Felix Möller
+|Mecklenburg-Vorpommern
+|Tom Kühnel
+|-
+|Niedersachsen
+|Leonard Frank
+|Nordrhein-Westfalen
+|Leonard Niesik
+|-
+|Rheinland-Pfalz
+|Holger Schlenger
+|Saarland
+|''keine Landesliste''
+|-
+|Sachsen
+|Dominic Eberle
+|Sachsen-Anhalt
+|Martin Wilhelm
+|-
+|Schleswig-Holstein
+|Marvin Weidemeier
+|Thüringen
+|Narek Avetisyan
+|}
+
+;dieBasis
+Die [[Basisdemokratische Partei Deutschland]] trat mit Landeslisten in 15 Bundesländern an.
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|dieBasis|DE|k=Land}} !! {{Parteifarbezeile|w=180|dieBasis|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|dieBasis|DE|k=Land}} !! {{Parteifarbezeile|w=180|dieBasis|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Marianne Müller<ref name="landeslistenbw" />
+| Bayern
+| [[Andreas Sönnichsen]]<ref name="landeslistenby" />
+|-
+| Berlin
+| ''keine Landesliste''
+| Brandenburg
+| Wilfried von Aswegen<ref name="landeslistenbb" />
+|-
+| Bremen
+| Ronald-Oliver Marahrens<ref name="bremenI" />
+| Hamburg
+| Kai Lüdders<ref name="landeslistenhh" />
+|-
+| Hessen
+| Rüdiger Schapner<ref name="landeslistenhe" />
+| Mecklenburg-Vorpommern
+| [[Wolfgang Wodarg]]<ref name="landeslistenmv" />
+|-
+| Niedersachsen
+| Michael Fritsch<ref name="hannoverlandI" />
+| Nordrhein-Westfalen
+| Dirk Sattelmaier
+|-
+| Rheinland-Pfalz
+| Jens Steuler<ref name="landeslistenrp" />
+| Saarland
+| Steffi Richter<ref name="landeslistensl" />
+|-
+| Sachsen
+| Christoph Heinritz-Bechtel<ref name="landeslistensn" />
+| Sachsen-Anhalt
+| Reiner Fuellmich<ref name="landeslistenst" />
+|-
+| Schleswig-Holstein
+| David Claudio Siber<ref name="landeslistensh" />
+| Thüringen
+| Ulrich Josef Masuth<ref name="landeslistenth" />
+|}
+
+;Team Todenhöfer
+Das [[Team Todenhöfer]] trat mit Landeslisten in 15 Bundesländern an.
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|Toden.|DE|k=Land}} !! {{Parteifarbezeile|w=180|Toden.|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Toden.|DE|k=Land}} !! {{Parteifarbezeile|w=180|Toden.|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Philipp Ruckaberle<ref name="landeslistenbw" />
+| Bayern
+| [[Jürgen Todenhöfer]]<ref name="landeslistenby" />
+|-
+| Berlin
+| Havva Öruc<ref name="landeslistenbe" />
+| Brandenburg
+| Dilara Ejder<ref name="landeslistenbb" />
+|-
+| Bremen
+| Çiğdem Ekiz<ref name="bremenI" />
+| Hamburg
+| Sarah El Jobeili<ref name="landeslistenhh" />
+|-
+| Hessen
+| Khurrem Akhtar<ref name="landeslistenhe" />
+| Mecklenburg-Vorpommern
+| Belange Biteke<ref name="landeslistenmv" />
+|-
+| Niedersachsen
+| Bedia Kurt<ref name="hannoverlandI" />
+| Nordrhein-Westfalen
+| Sophia Jäger<ref name="rheinisch-bergischer" />
+|-
+| Rheinland-Pfalz
+| Özenç Aslan<ref name="landeslistenrp" />
+| Saarland
+| Tobias Metz<ref name="landeslistensl" />
+|-
+| Sachsen
+| Fanny Francke<ref name="landeslistensn" />
+| Sachsen-Anhalt
+| ''keine Landesliste''<ref name="landeslistenst" />
+|-
+| Schleswig-Holstein
+| Amina Zink<ref name="landeslistensh" />
+| Thüringen
+| Nadine Elsharkawi<ref name="landeslistenth" />
+|}
+
+;Volt
+[[Volt Deutschland]], eine Sektion von [[Volt Europa]], trat mit Landeslisten in allen 16 Bundesländern an.<ref name="BV" /> Auf dem Bundesparteitag am 30. Mai 2021 wurden [[Rebekka Müller]] (aus Nordrhein-Westfalen) und Hans-Günter Brünker (aus Bayern) als Bundesspitzenkandidaten gewählt.<ref>{{Internetquelle |autor=Karoline Meta Beisel |url=https://www.sueddeutsche.de/politik/bundestagswahl-volt-europa-1.5308360 |titel=Volt: Mit diesem Programm will die junge Partei in den Bundestag |sprache=de |abruf=2021-08-02}}</ref>
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="5"| Listenführer in den einzelnen Bundesländern
+|-
+! {{Parteifarbezeile|w=180|Volt|DE|k=Land}} !! {{Parteifarbezeile|w=180|Volt|DE|k=Listenführer}}
+! rowspan="9"|
+! {{Parteifarbezeile|w=180|Volt|DE|k=Land}} !! {{Parteifarbezeile|w=180|Volt|DE|k=Listenführer}}
+|-
+| Baden-Württemberg
+| Jördis Hollnagel
+| Bayern
+| Sophie Griesbacher
+|-
+| Berlin
+| [[Valerie Sternberg-Irvani]]
+| Brandenburg
+| Evelyn Steffens
+|-
+| Bremen
+| Anna Laura Tiessen
+| Hamburg
+| Luca Alexandra Beitz
+|-
+| Hessen
+| Dagmar Maria Heil
+| Mecklenburg-Vorpommern
+| Steve Hildebrandt
+|-
+| Niedersachsen
+| Caroline Flohr
+| Nordrhein-Westfalen
+| '''[[Rebekka Müller]]'''
+|-
+| Rheinland-Pfalz
+| [[Alexandra Barsuhn]]
+| Saarland
+| Nicolas Künzel
+|-
+| Sachsen
+| Jessica Roitzsch
+| Sachsen-Anhalt
+| Dirk Schermer
+|-
+| Schleswig-Holstein
+| Katharina Wäger
+| Thüringen
+| Leonard Sophie Trautmann
+|}
+
+== Koalitionsaussagen vor der Wahl ==
+Der SPD-Kanzlerkandidat [[Olaf Scholz]] bevorzugte bei einer Politiker-Befragung des WDR eine Neuauflage der [[Große Koalition|Großen Koalition]] mit der CDU/CSU gegenüber einer [[Rot-rot-grüne Koalition|Rot-rot-grünen Koalition]],<ref>{{Internetquelle |url=https://www.rnd.de/politik/olaf-scholz-zieht-grosse-koalition-auf-instagram-linksbuendnis-vor-A4RQFSBM45E3RJ3MYO7SJVRBC4.html |titel=Instagramvideo: Scholz zieht große Koalition offenbar Linksbündnis vor |werk=rnd.de |datum=2021-09-03 |abruf=2021-09-03}}</ref> denn die Linke stehe ihm in einigen Punkten gegenüber, wie einem „klare[n] Bekenntnis zur Nato, zu soliden Haushalten und zur [[Atlantiker|transatlantischen Partnerschaft]].“ „Diese Anforderungen sind unverhandelbar“, so Scholz.<ref name="sz05092021">{{Internetquelle |url=https://www.sueddeutsche.de/politik/bundestagswahl-2021-wagenknecht-1.5395829 |titel=Scholz will mit den Grünen regieren |hrsg=Süddeutsche Zeitung |datum=2021-09-05 |abruf=2021-09-05}}</ref> Er schloss eine solche Koalition aber nicht kategorisch aus.<ref>{{Internetquelle |autor=Dietmar Neuerer |url=https://www.handelsblatt.com/politik/deutschland/linksbuendnis-wirtschaftlicher-albtraum-worauf-sich-olaf-scholz-mit-der-linkspartei-einlassen-wuerde/27568246.html |titel=„Wirtschaftlicher Albtraum“: Worauf sich Olaf Scholz mit der Linkspartei einlassen würde |werk=Handelsblatt |datum=2021-09-01 |abruf=2021-09-05}}</ref> Er hoffe auf eine Mehrheit für eine Koalition SPD/Grüne (''rot-grüne Koalition''): „Ich möchte gerne mit den Grünen zusammen regieren“.<ref name="sz05092021" /> Scholz erwog zudem, sich mit FDP und Grünen (''Ampel-Koalition'') ins Kanzleramt wählen zu lassen.<ref name="dlf20210903" />
+
+Die Kanzlerkandidatin [[Annalena Baerbock]] erklärte, dass sie mit den Grünen eine Koalition mit der SPD anstrebe. Bezüglich einer Koalition mit SPD und Linken sehe sie zwar unüberwindbare Diskrepanzen in der Außenpolitik, schließe sie dennoch nicht aus.<ref>{{Internetquelle |url=https://www.rnd.de/politik/am-liebsten-mit-der-spd-annalena-baerbock-aeussert-wunsch-zum-koalitionspartner-WMUBS23NIREHXNRBOP66QWLGHM.html |titel=„Am liebsten mit der SPD“: Annalena Baerbock äußert Wunsch zum Koalitionspartner |hrsg=rnd.de |datum=2021-09-02 |abruf=2021-09-02}}</ref>
+
+Der FDP-Vorsitzende [[Christian Lindner]] zeigte sich offen für die Bildung einer [[Schwarz-rot-gelbe Koalition|Schwarz-rot-gelben Koalition]] oder einer [[Jamaika-Koalition]] und bezeichnete diese beiden Koalitionsvarianten als „gleichwertige Optionen“, eine Koalition aus SPD, Grüne und FDP (''[[Ampel-Koalition]]'') halte er für „inhaltlich und rechnerisch“ schwer vorstellbar.<ref>{{Internetquelle |url=https://www.badische-zeitung.de/fdp-offen-fuer-beteiligung-an-der-regierung--203401461.html |titel=FDP offen für Beteiligung an der Regierung |hrsg=badische-zeitung.de |datum=2021-07-15 |abruf=2021-09-08}}</ref> Er machte deutlich, mit wem er am liebsten regieren würde: „Die Union hat Armin Laschet nominiert, den wir kennen und schätzen aus der erfolgreichen Regierungszusammenarbeit in Nordrhein-Westfalen.“<ref name="dlf20210903">{{Internetquelle |url=https://www.deutschlandfunk.de/bundestagswahl-2021-welche-koalitionen-sind-denkbar.2897.de.html?dram:article_id=502404 |titel=Welche Koalitionen sind denkbar? |hrsg=deutschlandfunk.de |datum=2021-09-03 |abruf=2021-09-05}}</ref>
+
+Die Vorsitzende der Linken, [[Susanne Hennig-Wellsow]], sah gute Chancen für ein Bündnis mit SPD und Grünen nach der Bundestagswahl. Es sei das erste Mal in der Geschichte der Partei, dass man sich so ernsthaft auf Sondierungen vorbereite: „Das Fenster ist so weit geöffnet wie noch nie. Wann, wenn nicht jetzt?“<ref name="sz05092021" />
+
+Eine Zusammenarbeit mit der AfD wurde von allen anderen Parteien ausgeschlossen; CDU und FDP schlossen ferner eine Koalition mit den Linken aus.<ref>[https://www.bundestagswahl-2021.de/koalitionen/ Schwarz-Grün, GroKo oder Rot-Rot-Grün? Koalitionen mit der AfD: de facto ausgeschlossen], auf bundestagswahl-2021.de</ref>
+
+== Fernsehformate ==
+=== Trielle und Debatten ===
+[[Datei:2021-09-12 Politik, TV-Triell Bundestagswahl 2021 1DX 3820 by Stepro.jpg|mini|Übertragung des Triells von ARD und ZDF für die Presse]]
+
+Erstmals in der Geschichte der Bundesrepublik wurden die traditionellen [[Fernsehduell]]e nicht mehr als Zweikampf, sondern als Dreikampf veranstaltet und deshalb als Trielle bezeichnet. Grund dafür war die Stärke der Grünen bei der [[Europawahl in Deutschland 2019|Europawahl 2019]] und vergangenen Landtagswahlen sowie laut Meinungsumfragen auf Bundesebene. Zusätzlich wurden Diskussionsrunden mit den Spitzenkandidaten aller oder den restlichen im Bundestag vertretenen Parteien übertragen.
+
+{| class="wikitable" style="text-align:left;"
+! Datum !! Format !! Sender !! Moderation
+! {{Parteifarbezeile|CDU|DE|k=[[Armin Laschet|Laschet]]}}
+! {{Parteifarbezeile|SPD|DE|k=[[Olaf Scholz|Scholz]]}}
+! {{Parteifarbezeile|Grüne|DE|k=[[Annalena Baerbock|Baerbock]]}}
+! {{Parteifarbezeile|AfD|DE|k=[[Alice Weidel|Weidel]]}}
+! {{Parteifarbezeile|FDP|DE|k=[[Christian Lindner|Lindner]]}}
+! {{Parteifarbezeile|Linke|DE|k=[[Janine Wissler|Wissler]]}}
+! {{Parteifarbezeile|CSU|DE|V=A|k=[[Alexander Dobrindt|Dobrindt]]/[[Markus Söder|Söder]]}}
+|-
+| 17. Mai 2021
+| „Wer schafft’s ins Kanzleramt?“<ref>{{Internetquelle |url=https://www.rbb-online.de/fernsehen/beitrag/wer-schaffts-ins-kanzleramt-polittalk-mit-annalena-baerbock-und-olaf-scholz.html |titel=„Wer schafft’s ins Kanzleramt?“ |hrsg=[[rbb]] |abruf=2021-05-18}}</ref>
+| [[rbb Fernsehen|rbb]]
+| Angela Ulrich<br />Stefan Braun
+| class="hintergrundfarbe7" style="text-align:center;" | NE
+| class="hintergrundfarbe9" style="text-align:center;" colspan="2" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| 20. Mai 2021
+| „WDR Europaforum 2021“<ref>{{Webarchiv |url=https://www.deutschlandfunk.de/wdr-europaforum-erster-schlagabtausch-von-laschet-baerbock.1939.de.html?drn:news_id=1261148 |text=Erster Schlagabtausch von Laschet, Baerbock und Scholz |wayback=20210521122758}}</ref>
+| [[WDR Fernsehen|WDR]]<br />[[tagesschau24]]
+| [[Ellen Ehni]]
+| class="hintergrundfarbe9" style="text-align:center;" colspan="3" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| 26. Juni 2021
+| Deutschlands Rolle in der Welt – das Triell &#124; Baerbock. Laschet. Scholz.<ref>{{Internetquelle |url=https://www.youtube.com/watch?v=bc3mUdKDxi0 |titel=Deutschlands Rolle in der Welt – das Triell {{!}} Baerbock. Laschet. Scholz. |werk=Tagesschau |abruf=2023-02-22 |kommentar=YouTube-Video}}</ref>
+| tagesschau24
+| {{nowrap|[[Tina Hassel]]<br />[[Wolfgang Ischinger]]}}
+| class="hintergrundfarbe9" style="text-align:center;" colspan="3" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| 29. August 2021
+| „Das Triell: Baerbock, Laschet, Scholz – Neustart für Deutschland“<ref>[https://www.sueddeutsche.de/medien/baerbock-laschet-scholz-fernsehen-tv-duell-triell-1.5298424 Wahl im Fernsehen: Eins, zwei, drei], auf sueddeutsche.de</ref><ref>[https://www.rtl.de/cms/erstes-wahl-triell-mit-annalena-baerbock-armin-laschet-und-olaf-scholz-4762755.html Erstes Wahl-Triell mit Annalena Baerbock, Armin Laschet und Olaf Scholz], auf rtl.de</ref><ref>[https://www.presseportal.de/pm/154530/4935551 Pinar Atalay & Peter Kloeppel moderieren erstes Wahl-Triell], auf presseportal.de</ref>
+| [[RTL Television|RTL]]<br />[[n-tv]]
+| [[Pinar Atalay]]<br />[[Peter Kloeppel]]
+| class="hintergrundfarbe9" style="text-align:center;" colspan="3" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| 12. September 2021
+| „Das Triell – Dreikampf ums Kanzleramt“<ref name="ard1">[https://www.presseportal.de/pm/6694/4926639 Bundestagswahl 2021 in der ARD: 1500 Minuten Sondersendungen mit Talk, Triell, Townhall, Elefanten-Runde und Dokumentationen im Ersten], auf presseportal.de</ref><ref name="ardzdf">[https://www.dwdl.de/nachrichten/82748/nach_rtl_planen_auch_ard_und_zdf_ein_triell_zur_wahl/ Nach RTL planen auch ARD und ZDF ein Triell zur Wahl], auf dwdl.de</ref><ref>{{Internetquelle |url=https://www.daserste.de/information/politik-weltgeschehen/bundestagswahl-2021/sendung/das-triell-dreikampf-ums-kanzleramt-100.html |titel=Das Triell – Dreikampf ums Kanzleramt |werk=Das Erste |sprache=de |abruf=2021-08-26}}</ref>
+| [[Das Erste]]<br />[[ZDF]]
+| [[Maybrit Illner]]<br />[[Oliver Köhr]]
+| class="hintergrundfarbe9" style="text-align:center;" colspan="3" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| {{nowrap|13. September 2021}}
+| „Der Vierkampf nach dem Triell“<ref name="ard1" /><ref>{{Internetquelle |url=https://www.daserste.de/information/politik-weltgeschehen/bundestagswahl-2021/sendung/der-vierkampf-nach-dem-triell-100.html |titel=Der Vierkampf nach dem Triell |werk=Das Erste |sprache=de |abruf=2021-08-26}}</ref>
+| Das Erste
+| Ellen Ehni<br />[[Christian Nitsche]]
+| class="hintergrundfarbe7" style="text-align:center;" colspan="3" | NE
+| class="hintergrundfarbe9" style="text-align:center;" colspan="4" | '''T'''
+|-
+| {{nowrap|19. September 2021}}
+| „Das TV-Triell“<ref>{{Internetquelle |url=https://www.dwdl.de/nachrichten/84126/letztes_tvtriell_vor_der_wahl_laeuft_bei_prosiebensat1/ |titel=Letztes TV-Triell vor der Wahl läuft bei ProSiebenSat.1 |hrsg=DWDL de |abruf=2021-08-22}}</ref>
+| [[ProSieben]]<br />[[Sat.1]]<br />[[Kabel eins]]
+| [[Linda Zervakis]]<br />{{nowrap|[[Claudia von Brauchitsch]]}}
+| class="hintergrundfarbe9" style="text-align:center;" colspan="3" | '''T'''
+| class="hintergrundfarbe7" style="text-align:center;" colspan="4" | NE
+|-
+| {{nowrap|23. September 2021}}
+| „Schlussrunde der Spitzenkandidaten“<ref name="ard1" /><ref name="ardzdf" /><ref>{{Internetquelle |url=https://tv.de/sendung/bundestagswahl-2021/bundestagswahl-2021-schlussrunde-der-spitzenkandi,1412215054/ |titel=Bundestagswahl 2021: Schlussrunde der Spitzenkandidaten |werk=TV.de |hrsg=Couchfunk GmbH |abruf=2021-09-22}}</ref>
+| Das Erste<br />ZDF
+| Tina Hassel<br />[[Theo Koll]]
+| class="hintergrundfarbe9" style="text-align:center;" colspan="7" | '''T'''
+|-
+|}
+Legende: T: teilgenommen, NE: nicht eingeladen
+
+{| class="wikitable sortable zebra" style="text-align:center"
+|+Einschaltquoten der „Trielle“ und Debatten
+! style="width:200px"| Datum
+! style="width:200px"| Format
+! style="width:200px"| Sender
+! style="border-right:hidden; width:200px;"| Zuschauer<br />Gesamt
+! style="width:200px"|<br />14 bis 49 Jahre
+! style="border-right:hidden; width:200px;"| Marktanteil<br />Gesamt
+! style="width:200px"|<br />14 bis 49 Jahre
+|-
+| 29. August 2021
+| {{nowrap|„Das Triell: Baerbock, Laschet, Scholz – Neustart für Deutschland“}}<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129111/das-triell-verfolgten-mehr-als-5-millionen ''«Das Triell» verfolgten mehr als 5 Millionen.''] 30. August 2021.</ref> || RTL || 5,05 Mio. || 2,18 Mio. || 16,4 % || 25,9 %
+|-
+| rowspan="2" style="text-align:left"|12. September 2021
+| rowspan="2" style="text-align:left"|„Das Triell – Dreikampf ums Kanzleramt“<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129419/das-triell-sehen-fast-11-millionen-ard-und-zdf-zuschauer ''«Das Triell» sehen fast 11 Millionen ARD- und ZDF-Zuschauer.''] 13. September 2021.</ref>
+|Das Erste
+|7,36 Mio.
+|2,64 Mio.
+|24,2 %
+|29,3 %
+|-
+|ZDF
+|3,51 Mio.
+|0,95 Mio.
+|11,5 %
+|10,5 %
+|-
+| style="text-align:left" | 13. September 2021
+| style="text-align:left" | {{nowrap|„Der Vierkampf nach dem Triell“}}<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129435/der-vierkampf-nach-dem-triell-ueberzeugt-noch-3-66-millionen-zuschauer ''«Der Vierkampf nach dem Triell» überzeugt noch 3,66 Millionen Zuschauer.''] 14. September 2021.</ref> || Das Erste || 3,66 Mio. || 1,13 Mio. || 13,1 % || 15,6 %
+|-
+| rowspan="3" style="text-align:left" | 19. September 2021
+| rowspan="3" style="text-align:left" | „Das TV-Triell“<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129570/das-tv-triell-sehen-insgesamt-mehr-als-4-millionen-zuschauer ''«Das TV-Triell» sehen insgesamt mehr als 4 Millionen Zuschauer.''] 20. September 2021.</ref>
+|ProSieben
+|1,20 Mio.
+|0,77 Mio.
+|3,8 %
+|8,6 %
+|-
+|Sat.1
+|2,22 Mio.
+|1,15 Mio.
+|7,0 %
+|12,9 %
+|-
+|Kabel eins
+|0,65 Mio.
+|0,32 Mio.
+|2,1 %
+|3,6 %
+|-
+| rowspan="2" style="text-align:left" | 23. September 2021
+| rowspan="2" style="text-align:left" | „Schlussrunde der Spitzenkandidaten“<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129670/6-70-millionen-grosses-interesse-an-der-schlussrunde-128499 ''6,70 Millionen: Großes Interesse an der Schlussrunde.''] 24. September 2021.</ref>
+|Das Erste
+|3,92 Mio.
+|1,15 Mio.
+|15,1 %
+|17,2 %
+|-
+|ZDF
+|2,78 Mio.
+|0,51 Mio.
+|10,7 %
+|7,6 %
+|-
+|}
+
+=== Einzelgespräche ===
+Des Weiteren strahlten Das Erste, ZDF, RTL sowie ProSieben Sendungen mit ausführlicheren Einzelgesprächen mit den Kanzlerkandidaten aus.
+
+{| class="wikitable" style="text-align:center; width:100%;"
+|+Einzelsendungen der Kanzlerkandidaten
+! rowspan="3"| Datum
+! rowspan="3" colspan="2"| Format
+! rowspan="3"| Sender
+! rowspan="3"| Ausgabe
+! rowspan="3" colspan="2"| Gast
+! rowspan="3"| Moderation
+! colspan="4"| Quoten
+|-
+! colspan="2"| Zuschauer
+! colspan="2"| Marktanteil
+|-
+! style="width:10%"| Gesamt
+! style="width:10%"| 14 bis 49 Jahre
+! style="width:10%"| Gesamt
+! style="width:10%"| 14 bis 49 Jahre
+|-
+| {{nowrap|19. April 2021}}
+| rowspan="3" colspan="2" | „ProSieben Spezial Live: Das Kanzlerkandidat/in-Interview“
+| rowspan="3" | ProSieben
+| 1<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/126281/baerbock-interview-drueckt-chernobyl-deutlich |titel=Baerbock-Interview drückt «Chernobyl» deutlich |hrsg=[[Quotenmeter.de]] |abruf=2021-04-20}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|[[Annalena Baerbock]]}}
+| {{nowrap|[[Katrin Bauerfeind]]}}<br />[[Thilo Mischke]]
+| 1,07 Mio.
+| 0,72 Mio.
+| 3,3 %
+| 8,5 %
+|-
+| {{nowrap|12. Mai 2021}}
+| 2<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/126825/scholz-kann-nicht-mit-baerbock-mithalten |titel=Scholz kann nicht mit Baerbock mithalten |hrsg=[[Quotenmeter.de]] |abruf=2021-05-13}}</ref>
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|[[Olaf Scholz]]}}
+| rowspan="2" |{{nowrap|Linda Zervakis}}<br />[[Louis Klamroth]]
+| 0,74 Mio.
+| 0,45 Mio.
+| 2,5 %
+| 6,4 %
+|-
+| {{nowrap|17. Mai 2021}}
+| 3<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/126884/laschet-kommt-nicht-an-baerbock-vorbei |titel=Laschet kommt nicht an Baerbock vorbei |hrsg=[[Quotenmeter.de]] |abruf=2021-05-18}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|[[Armin Laschet]]}}
+| 0,94 Mio.
+| 0,63 Mio.
+| 3,0 %
+| 7,7 %
+|-
+| {{nowrap|20. April 2021}}
+| rowspan="3" colspan="2" | „[[Was nun, …?]]“
+| rowspan="3" | ZDF
+|1<ref name=":a">{{Internetquelle |url=https://www.quotenmeter.de/n/126584/scholz-interview-beschert-dem-zdf-keine-guten-werte |titel=Scholz-Interview beschert dem ZDF keine guten Werte |hrsg=[[Quotenmeter.de]] |abruf=2021-05-04}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|Armin Laschet}}
+| rowspan="3" |[[Bettina Schausten]]<br />[[Peter Frey (Journalist, 1957)|Peter Frey]]
+|3,48 Mio.
+|0,38 Mio.
+|14,0 %
+|6,1 %
+|-
+| {{nowrap|3. Mai 2021}}
+|2<ref name=":a" />
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+|2,62 Mio.
+|0,27 Mio.
+|10,1 %
+|4,7 %
+|-
+| {{nowrap|10. Mai 2021}}
+|3<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/126752/baerbock-interview-im-zdf-ist-dreimal-staerker-als-prosieben |titel=Baerbock-Interview im ZDF ist dreimal stärker als ProSieben |hrsg=[[Quotenmeter.de]] |abruf=2021-05-11}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+|3,26 Mio.
+|0,31 Mio.
+|13,5 %
+|6,0 %
+|-
+| {{nowrap|20. April 2021}}
+| rowspan="3" colspan="2" |„[[Farbe bekennen (ARD-Sendung)|Farbe bekennen]]“
+| rowspan="3" |Das Erste
+|1<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/126310/primetime-check-dienstag-20-april-2021 |titel=Primetime-Check Dienstag, 20. April 2021 |hrsg=[[Quotenmeter.de]] |abruf=2021-04-21}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|Armin Laschet}}
+| rowspan="2" |Oliver Köhr<br />Tina Hassel
+|4,00 Mio.
+|0,76 Mio.
+|12,9 %
+|9,3 %
+|-
+| {{nowrap|10. Juni 2021}}
+|2<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/127374/primetime-check-donnerstag-10-juni-2021 |titel=Primetime-Check Donnerstag, 10. Juni 2021 |hrsg=[[Quotenmeter.de]] |abruf=2021-06-11}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+|3,67 Mio.
+|0,61 Mio.
+|14,9 %
+|10,6 %
+|-
+| {{nowrap|14. Juni 2021}}
+|3<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/127446/primetime-check-montag-14-juni-2021 |titel=Primetime-Check Donnerstag, 14. Juni 2021 |hrsg=[[Quotenmeter.de]] |abruf=2021-06-15}}</ref>
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+|{{nowrap|Ellen Ehni}}<br />Oliver Köhr
+|4,22 Mio.
+|1,02 Mio.
+|18,1 %
+|17,4 %
+|-
+| {{nowrap|24. August 2021}}
+| rowspan="3" colspan="2" |„Am Tisch mit …“<ref>{{Internetquelle |url=https://www.dwdl.de/nachrichten/83836/auch_rtl_befragt_baerbock_laschet_und_scholz_vor_der_wahl/ |titel=Auch RTL befragt Baerbock, Laschet und Scholz vor der Wahl |hrsg=DWDL de |abruf=2021-08-01}}</ref>
+| rowspan="3" |RTL
+| 1<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129002/baerbock-zieht-am-spaeten-abend-nicht |titel=Baerbock zieht am späten Abend nicht |hrsg=[[Quotenmeter.de]] |abruf=2021-08-25}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+| rowspan="3" |Peter Kloeppel
+| 0,55 Mio.
+| 0,19 Mio.
+| 3,9 %
+| 5,3 %
+|-
+| {{nowrap|19. September 2021}}
+| 2<ref name="amtisch">{{Internetquelle |url=https://www.quotenmeter.de/n/129590/am-tisch-mit-scholz-ueberragt-baerbock-in-rtl-townhall-deutlich |titel=«Am Tisch mit…»: Scholz überragt Baerbock in RTL-Townhall deutlich |hrsg=Quotenmeter.de |abruf=2021-09-21}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|Armin Laschet}}
+| 1,22 Mio.
+| 0,41 Mio.
+| 4,8 %
+| 6,7 %
+|-
+| {{nowrap|20. September 2021}}
+| 3<ref name="amtisch" />
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+| 1,00 Mio.
+| 0,32 Mio.
+| 7,0 %
+| 8,6 %
+|-
+| {{nowrap|1. September 2021}}
+| rowspan="2" colspan="2" |„Die ProSieben-Bundestagswahl-Show“{{FN|a}}<ref>{{Internetquelle |url=https://www.turi2.de/aktuell/dwdl-louis-klamroth-verraet-details-zur-bundestagswahl-show/ |titel=DWDL: Louis Klamroth verrät Details zur “Bundestagswahl-Show” |hrsg=DWDL de |abruf=2021-08-30}}</ref>
+| rowspan="2" |ProSieben
+| 1<ref>{{Internetquelle |autor=Felix Maier |url=https://www.quotenmeter.de/n/129196/die-prosieben-bundestagswahl-show-ein-flop-im-gegenteil |titel=«Die ProSieben-Bundestagswahl-Show»: Ein Flop? Im Gegenteil! |sprache=en |abruf=2021-09-02}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+| rowspan="2" | Louis Klamroth
+| 0,95 Mio.
+| 0,56 Mio.
+| 3,7 %
+| 9,3 %
+|-
+| {{nowrap|15. September 2021}}
+| 2<ref>{{Internetquelle |autor=Felix Maier |url=https://www.quotenmeter.de/n/129495/zweite-prosieben-bundestagswahl-show-deutlich-schlechter |titel=Zweite «ProSieben-Bundestagswahl-Show» deutlich schlechter |sprache=en |abruf=2021-09-16}}</ref>
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+| 0,71 Mio.
+| 0,39 Mio.
+| 2,7 %
+| 5,8 %
+|-
+| {{nowrap|6. September 2021}}
+| rowspan="3" colspan="2" | „ARD-Wahlarena“<ref>{{Internetquelle |url=https://www.ndr.de/der_ndr/programmangebote/ARD-Wahlarena-Waehlerinnen-befragen-Baerbock-Scholz-und-Laschet-,wahlarena402.html |titel=ARD-Wahlarena: Wähler befragen Baerbock, Scholz und Laschet |hrsg=[[NDR]] |abruf=2021-07-27}}</ref>
+| rowspan="3" |Das Erste
+| 1<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129282/14-bis-49-jaehrige-wahlarena-punktet-deutlich-staerker-als-prosieben-sendung |titel=14- bis 49-Jährige: «Wahlarena» punktet deutlich stärker als ProSieben-Sendung |datum=2021-09-07 |sprache=de |abruf=2021-09-07}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+| rowspan="3" |{{nowrap|[[Andreas Cichowicz]]}}<br />Ellen Ehni
+| 2,99 Mio.
+| 0,81 Mio.
+| 11,0 %
+| 11,7 %
+|-
+| {{nowrap|7. September 2021}}
+| 2<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129306/mit-olaf-scholz-wahlarena-legt-ordentlich-zu |titel=Mit Olaf Scholz: «Wahlarena» legt ordentlich zu |datum=2021-09-08 |sprache=de |abruf=2021-09-08}}</ref>
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+| 3,86 Mio.
+| 0,91 Mio.
+| 14,7 %
+| 14,4 %
+|-
+| {{nowrap|15. September 2021}}
+| 3<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129494/auch-die-dritte-wahlarena-scheitert-am-zdf |titel=Auch die dritte «Wahlarena» scheitert am ZDF |datum=2021-09-16 |sprache=de |abruf=2021-09-16}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|Armin Laschet}}
+| 2,72 Mio.
+| 0,75 Mio.
+| 10,2 %
+| 11,1 %
+|-
+| {{nowrap|9. September 2021}}
+| rowspan="3" colspan="2" | „Klartext“<ref>{{Internetquelle |url=https://m.quotenmeter.de/mn/128028/klartext-auch-zdf-setzt-auf-townhall-sendung |titel=Klartext: Auch ZDF setzt auf Townhall-Sendung |hrsg=[[quotenmeter]] |abruf=2021-08-17}}</ref>
+| rowspan="3" |ZDF
+| 1<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129376/zdf-raeumt-mit-politik-ab |titel=ZDF räumt mit Politik ab |hrsg=[[quotenmeter]] |abruf=2021-09-10}}</ref>
+| {{Parteifarbezelle|CDU|DE}} | || {{nowrap|Armin Laschet}}
+| rowspan="3" |Bettina Schausten<br />Peter Frey
+| 3,44 Mio.
+| 0,67 Mio.
+| 13,5 %
+| 10,3 %
+|-
+| {{nowrap|14. September 2021}}
+| 2<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129466/klartext-herr-scholz-unterliegt-laschet |titel=«Klartext, Herr Scholz» unterliegt Laschet |hrsg=[[quotenmeter]] |abruf=2021-09-15}}</ref>
+| {{Parteifarbezelle|SPD|DE}} | || {{nowrap|Olaf Scholz}}
+| 3,02 Mio.
+| 0,56 Mio.
+| 11,3 %
+| 8,0 %
+|-
+| {{nowrap|16. September 2021}}
+| 3<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129537/baerbock-klartext-unterliegt-laschet-und-scholz |titel=Baerbock-«Klartext» unterliegt Laschet und Scholz |hrsg=[[quotenmeter]] |abruf=2021-09-17}}</ref>
+| {{Parteifarbezelle|Grüne|DE}} | || {{nowrap|Annalena Baerbock}}
+| 2,78 Mio.
+| 0,72 Mio.
+| 10,7 %
+| 11,2 %
+|-
+! colspan="8" rowspan="3"|Kanzlerkandidat
+! colspan="4"|Durchschnittliche Quoten zu Einzelsendungen der Kanzlerkandidaten
+|-
+! colspan="2"|Zuschauer
+! colspan="2"|Marktanteil
+|-
+!Gesamt
+!14 bis 49 Jahre
+!Gesamt
+!14 bis 49 Jahre
+|-
+|1
+| {{Parteinamefarbe|SPD|DE|k=Olaf Scholz|colspan=3}}
+|2,31 Mio.
+|0,56 Mio.
+|9,5 %
+|9,3 %
+|-
+|2
+| {{Parteinamefarbe|CDU/CSU|k=Armin Laschet{{FN|a}}|colspan=3}}
+|2,26 Mio.
+|0,51 Mio.
+|8,3 %
+|7,3 %
+|-
+|3
+| {{Parteinamefarbe|Grüne|DE|k=Annalena Baerbock|colspan=3}}
+|2,18 Mio.
+|0,56 Mio.
+|8,7 %
+|8,9 %
+|}
+{{FNZ|a|Armin Laschet wurde die fehlende Teilnahme an der Sendung ''Die ProSieben-Bundestagswahl-Show'' vorgeworfen.<ref>{{Internetquelle |url=https://www.dwdl.de/nachrichten/83840/cdukanzlerkandidat_armin_laschet_sagt_prosieben_ab/ |titel=CDU-Kanzlerkandidat Armin Laschet sagt ProSieben ab |hrsg=DWDL de |abruf=2021-07-31}}</ref>}}
+
+=== Dokumentarfilme ===
+{| class="wikitable sortable zebra" style="text-align:center"
+|-
+! rowspan="2"| Datum
+! rowspan="2"| Format
+! rowspan="2"| Sender
+! colspan="2"| Zuschauer
+! colspan="2"| Marktanteil
+|-
+! gesamt || 14 bis 49 Jahre
+
+! gesamt || 14 bis 49 Jahre
+
+|-
+
+| 28. August 2021
+| {{nowrap|„Die wollen da rein – Der Kampf ums Kanzleramt“}}<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/128970/primetime-check-sonntag-22-august-2021 ''Primetime-Check Sonntag, 22. August 2021.''] 23. August 2021.</ref> || Das Erste || 2,11 Mio. || 0,72 Mio. || 12,0 % || 11,5 %
+|-
+| 9. September 2021
+| {{nowrap|„Kannste Kanzleramt? – Baerbock, Laschet und Scholz zurück in der Schule“}}<ref>Quotenmeter.de: [https://www.quotenmeter.de/n/129375/note-gut-klassenzimmer-wahlkampf-ist-ein-erfolg-128499 ''Note gut: Klassenzimmer-Wahlkampf ist ein Erfolg 🗳.''] 30. August 2021.</ref> || Sat.1 || 1,08 Mio. || 0,56 Mio. || {{0}}4,4 % || {{0}}9,0 %
+|-
+| 20. September 2021
+| Wege zur Macht. Deutschlands Entscheidungsjahr. Langzeitbeobachtung der Kanzlerkandidaten im Wahlkampf.<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129595/primetime-check-montag-20-september-2021 |titel=Primetime-Check: Montag, 20. September 2021 |datum=2021-09-21 |sprache=de-DE |abruf=2024-07-16}}</ref>|| Das Erste || 2,25 Mio. || 0,64 Mio. || {{0}}8,1 % || {{0}}9,1 %
+|-
+| 21. September 2021
+| ZDFzeit Macht. Wechsel. Der Kampf ums Kanzleramt<ref>{{Internetquelle |url=https://www.quotenmeter.de/n/129610/primetime-check-dienstag-21-september-2021 |titel=Primetime-Check: Dienstag, 21. September 2021 |datum=2021-09-22 |sprache=de-DE |abruf=2024-07-16}}</ref>|| ZDF || 2,38 Mio. || n.&nbsp;a. || {{0}}8,7 % || {{0}}8,6 %
+|}
+
+== Umfragen und Prognosen ==
+[[Datei:Opinion polls Germany 2021.svg|mini|hochkant=2|Umfrageverlauf seit der Bundestagswahl 2017]]
+{{Hauptartikel|Bundestagswahl 2021/Umfragen und Prognosen}}
+
+Die projizierten Werte in den Umfragen der Institute waren in den vier Jahren zwischen beiden Wahlen großen Veränderungen unterworfen. Das erste Jahr nach der Bundestagswahl 2017 war insbesondere von dem Aufschwung der Grünen gekennzeichnet, welche mit 8,9 % bei der vergangenen Wahl noch die kleinste der sechs Fraktionen stellte, im Oktober und November 2018 jedoch mit über 20 % nur noch wenige Prozentpunkte hinter der Union lag. Zu diesem Zeitpunkt lagen SPD und AfD nah beieinander mit jeweils 14 bis 17 Prozent, was sich mit einer Unterbrechung bis Anfang 2020 fortsetzte. Im Juni 2019 sprangen die Grünen ruckartig auf bis zu 27 Prozent an, womit sie in einzelnen Umfragen sogar vor der Union lagen, wenngleich sich der Abstand zwischen beiden Parteien in den folgenden Monaten wieder einstellte. Parallel zum Ausbruch der [[COVID-19-Pandemie in Deutschland]] gewann die Union im März und April 2020 massiv an Zustimmung hinzu. Von ursprünglich um die 26 Prozent, stiegen ihre projizierten Werte auf bis zu 40 Prozent, während vor allem Grüne und AfD in den Umfragen sanken. Diese Hochphase hielt bis etwa Februar 2021 an. Dann verlor die Union ebenso drastisch wieder an Zuspruch, während Grüne und auch die FDP profitierten. Die Union lag Anfang Mai mit 23 % hinter den Grünen, denen in der Spitze erneut Werte von bis zu 28 % bescheinigt wurden. Die Grünen verloren in den Monaten vor der Wahl jedoch wieder scharf. Von den Zerwürfnissen infolge des [[Hochwasser in West- und Mitteleuropa 2021|Hochwassers der Ahr]] im Juli 2021 profitierte hingegen die SPD stark.
+
+Die folgende Tabelle zeigt die jeweils letzte Sonntagsfrage der Umfrageinstitute vor der Wahl:<ref>{{Internetquelle |url=https://www.wahlrecht.de/umfragen/archiv/2021.htm |titel=Die letzten Umfragen zur Bundestagswahl 2021 (Sonntagsfrage) |werk=wahlrecht.de |abruf=2025-03-24}}</ref>
+{| class="wikitable sortable" style="text-align:center"
+! {{Parteifarbezeile|w=160|Übrige|k=Institut}}
+! {{Parteifarbezeile|w=60|Übrige|k=Datum}}
+! {{Parteifarbezeile|w=50|Union|DE}}
+! {{Parteifarbezeile|w=50|SPD|DE}}
+! {{Parteifarbezeile|w=50|AfD|DE}}
+! {{Parteifarbezeile|w=50|FDP|DE}}
+! {{Parteifarbezeile|w=50|Linke|DE}}
+! {{Parteifarbezeile|w=50|Grüne|DE}}
+! {{Parteifarbezeile|w=50|FW (BV)|DE}}
+! {{Parteifarbezeile|w=50|Übrige|k=Sonst.}}
+|- class="hintergrundfarbe5" style="font-weight:bold;"
+| style="text-align:left;" | Wahl zum 20. Bundestag
+| 26.09.2021
+| 24,1 %
+| 25,7 %
+| 10,4 %
+| 11,4 %
+| 4,9 %
+| 14,7 %
+| 2,4 %
+| 6,3 %
+|-
+| style="text-align:left;" | [[Institut für Demoskopie Allensbach|Allensbach]]
+|&#160;24.09.2021
+| 25 %
+| 26 %
+| 10 %
+| 10,5 %
+| 5 %
+| 16 %
+| —
+| 7,5 %
+|-
+| style="text-align:left;" | [[Kantar Group|Kantar]]
+| 23.09.2021
+| 21 %
+| 25 %
+| 11 %
+| 11 %
+| 7 %
+| 16 %
+| —
+| 9 %
+|-
+| style="text-align:left;" | [[Forsa]]
+| 24.09.2021
+| 22 %
+| 25 %
+| 10 %
+| 12 %
+| 6 %
+| 17 %
+| 3 %
+| 5 %
+|-
+| style="text-align:left;" | [[Forschungsgruppe Wahlen]]
+| 23.09.2021
+| 23 %
+|&#160;25 %
+| 10 %
+| 11 %
+| 6 %
+| 16,5 %
+| 3 %
+| 5,5 %
+|-
+| style="text-align:left;" | [[GMS Dr. Jung|GMS]]
+| 14.09.2021
+| 23 %
+| 25 %
+| 11 %
+| 13 %
+| 6 %
+| 16 %
+| —
+| 6 %
+|-
+| style="text-align:left;" | [[Infratest dimap]]
+|&#160;16.09.2021
+| 22 %
+| 26 %
+| 11 %
+| 11 %
+| 6 %
+| 15 %
+| 3 %
+| 6 %
+|-
+| style="text-align:left;" | [[INSA-Consulere|INSA]]
+| 20.09.2021
+| 22 %
+| 25 %
+| 11 %
+| 12 %
+| 6,5 %
+| 15 %
+| —
+| 8,5 %
+|-
+| style="text-align:left;" | [[YouGov]]
+| 23.09.2021
+| 21 %
+| 25 %
+| 12 %
+| 11 %
+| 7 %
+| 14 %
+| 2 %
+| 7 %
+|- class="hintergrundfarbe5" style="font-weight:bold;"
+| style="text-align:left;" | [[Bundestagswahl 2017|Wahl zum 19. Bundestag]]
+| 24.09.2017
+| 32,9 %
+| 20,5 %
+| 12,6 %
+| 10,7 %
+| 9,2 %
+| 8,9 %
+| 1,0 %
+| 4,0 %
+|}
+
+== Ergebnis ==
+=== Gesamtergebnis ===
+Die Wahlbeteiligung betrug 76,4 %. 0,9 % der abgegebenen Zweitstimmen waren ungültig. Durch die Fünf-Prozent-Hürde der [[Sperrklausel]] sind 8,6 % der Zweitstimmen nicht im Bundestag berücksichtigt.<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/dam/jcr/cbceef6c-19ec-437b-a894-3611be8ae886/btw21_heft3.pdf |titel=Ergebnisse Deutschland – Der Bundeswahlleiter |format=PDF |abruf=2021-10-16}}</ref><ref>[https://www.bundeswahlleiter.de/dam/jcr/e9eb08cc-e19e-4caa-b9f7-c69247872344/btw21_erl_sitzzuteilung.pdf Verfahren zur Sitzverteilung im neuen Bundestag]</ref>
+
+''Ergebnis der Wiederholungswahl in Teilen Berlins am 11.02.2024.''
+{{Wahl Listen Zwei
+| [[Sozialdemokratische Partei Deutschlands|SPD]]
+| 12184096
+| DS1=+1,8
+| 121
+| 11901558
+| DSZ1=+5,2
+| 85
+| 206
+| DMG1=+53
+| [[Christlich Demokratische Union Deutschlands|CDU]]
+| 10445920
+| DS2=−7,6
+| 98
+| 8774920
+| DSZ2=−7,8
+| 54
+| 152
+| DMG2=−48
+| [[Bündnis 90/Die Grünen|Grüne]]
+| 6435380
+| DS3=+5,8
+| 16
+| 6814408
+| DSZ3=+5,9
+| 102
+| 118
+| DMG3=+51
+| [[Freie Demokratische Partei|FDP]]
+| 4019565
+| DS4=+1,7
+| –
+| 5291013
+| DSZ4=+0,7
+| 91
+| 91
+| DMG4=+11
+| [[Alternative für Deutschland|AfD]]
+| 4699926
+| DS5=−1,3
+| 16
+| 4809233
+| DSZ5=−2,2
+| 67
+| 83
+| DMG5=−11
+| [[Christlich-Soziale Union in Bayern|CSU]]
+| 2788048
+| DS6=−1,0
+| 45
+| 2402827
+| DSZ6=−1,0
+| –
+| 45
+| DMG6=−1
+| [[Die Linke]]
+| 2286070
+| DS7=−3,6
+| 3
+| 2255864
+| DSZ7=−4,3
+| 36
+| 39
+| DMG7=−30
+| [[Freie Wähler (Partei)|Freie Wähler]]
+| 1332710
+| DS8=+1,6
+| –
+| 1125667
+| DSZ8=+1,4
+| –
+| –
+| DMG8=–
+| [[Partei Mensch Umwelt Tierschutz|Tierschutzpartei]]
+| 160865
+| DS9=+0,3
+| –
+| 673669
+| DSZ9=+0,7
+| –
+| –
+| DMG9=–
+| [[Basisdemokratische Partei Deutschland|dieBasis]]
+| 732620
+| DS10=+1,6
+| –
+| 630153
+| DSZ10=+1,4
+| –
+| –
+| DMG10=–
+| [[Die PARTEI]]
+| 540170
+| DS11=+0,6
+| –
+| 460431
+| DSZ11=±0,0
+| –
+| –
+| DMG11=–
+| [[Team Todenhöfer]]
+| 5422
+| DS12=±0,0
+| –
+| 211854
+| DSZ12=+0,5
+| –
+| –
+| DMG12=–
+| [[Piratenpartei Deutschland|Piraten]]
+| 60548
+| DS13=−0,1
+| –
+| 169587
+| DSZ13=±0,0
+| –
+| –
+| DMG13=–
+| [[Volt Deutschland|Volt]]
+| 77594
+| DS14=+0,2
+| –
+| 164300
+| DSZ14=+0,4
+| –
+| –
+| DMG14=–
+| [[Ökologisch-Demokratische Partei|ÖDP]]
+| 152542
+| DS15=±0,0
+| –
+| 112129
+| DSZ15=−0,1
+| –
+| –
+| DMG15=–
+| [[Nationaldemokratische Partei Deutschlands|NPD]]
+| 1090
+| DS16=−0,1
+| –
+| 64360
+| DSZ16=−0,2
+| –
+| –
+| DMG16=–
+| [[Südschleswigscher Wählerverband|SSW]]
+| 35027
+| DS17=+0,1
+| –
+| 55578
+| DSZ17=+0,1
+| 1
+| 1
+| DMG17=+1
+| [[Partei für Gesundheitsforschung|Gesundheitsforschung]]
+| 2171
+| DS18=±0,0
+| –
+| 48496
+| DSZ18=+0,1
+| –
+| –
+| DMG18=–
+| [[Partei der Humanisten|Die Humanisten]]
+| 12672
+| DS19=±0,0
+| –
+| 47524
+| DSZ19=+0,1
+| –
+| –
+| DMG19=–
+| [[Bündnis C – Christen für Deutschland|Bündnis C]]
+| 6222
+| DS20=±0,0
+| –
+| 39868
+| DSZ20=+0,1
+| –
+| –
+| DMG20=–
+| [[Bayernpartei|BP]]
+| 36748
+| DS21=−0,1
+| –
+| 32790
+| DSZ21=−0,1
+| –
+| –
+| DMG21=–
+| [[V-Partei³]]
+| 10644
+| DS22=±0,0
+| –
+| 31763
+| DSZ22=−0,1
+| –
+| –
+| DMG22=–
+| [[Unabhängige für bürgernahe Demokratie|Unabhängige]]
+| 13421
+| DS23=±0,0
+| –
+| 22736
+| DSZ23=±0,0
+| –
+| –
+| DMG23=–
+| [[Marxistisch-Leninistische Partei Deutschlands|MLPD]]
+| 22535
+| DS24=±0,0
+| –
+| 17820
+| DSZ24=±0,0
+| –
+| –
+| DMG24=–
+| [[Die Urbane. Eine HipHop Partei|du.]]
+| 1890
+| DS25=±0,0
+| –
+| 17738
+| DSZ25=±0,0
+| –
+| –
+| DMG25=–
+| [[Die Grauen – Für alle Generationen|Die Grauen]]
+| 1962
+| DS26=±0,0
+| –
+| 17304
+| DSZ26=±0,0
+| –
+| –
+| DMG26=–
+| [[Deutsche Kommunistische Partei|DKP]]
+| 5446
+| DS27=±0,0
+| –
+| 14957
+| DSZ27=±0,0
+| –
+| –
+| DMG27=–
+| [[Allianz für Menschenrechte, Tier- und Naturschutz|Tierschutzallianz]]
+| 7371
+| DS28=±0,0
+| –
+| 13672
+| DSZ28=±0,0
+| –
+| –
+| DMG28=–
+| [[Europäische Partei Liebe|LIEBE]]
+| 873
+| DS29=±0,0
+| –
+| 12967
+| DSZ29=±0,0
+| –
+| –
+| DMG29=–
+| [[Liberal-Konservative Reformer|LKR]]
+| 11005
+| DS30=±0,0
+| –
+| 11328
+| DSZ30=±0,0
+| –
+| –
+| DMG30=–
+| [[Lobbyisten für Kinder|LfK]]
+| –
+| DS31=–
+| –
+| 9189
+| DSZ31=±0,0
+| –
+| –
+| DMG31=–
+| [[Der III. Weg|III. Weg]]
+| 515
+| DS32=±0,0
+| –
+| 7832
+| DSZ32=±0,0
+| –
+| –
+| DMG32=–
+| [[Gartenpartei]]
+| 2095
+| DS33=±0,0
+| –
+| 7611
+| DSZ33=±0,0
+| –
+| –
+| DMG33=–
+| [[Bürgerbewegung für Fortschritt und Wandel|BÜRGERBEWEGUNG]]
+| 1556
+| DS34=±0,0
+| –
+| 7491
+| DSZ34=±0,0
+| –
+| –
+| DMG34=–
+| [[Demokratie in Bewegung|DiB]]
+| 2609
+| DS35=±0,0
+| –
+| 7184
+| DSZ35=−0,1
+| –
+| –
+| DMG35=–
+| [[Menschliche Welt]]
+| 652
+| DS36=±0,0
+| –
+| 3786
+| DSZ36=±0,0
+| –
+| –
+| DMG36=–
+| [[Die Pinken/Bündnis21|BÜNDNIS21]]
+| 372
+| DS37=±0,0
+| –
+| 3488
+| DSZ37=±0,0
+| –
+| –
+| DMG37=–
+| [[Partei des Fortschritts|PdF]]
+| –
+| DS38=–
+| –
+| 3228
+| DSZ38=±0,0
+| –
+| –
+| DMG38=–
+| [[Sozialistische Gleichheitspartei|SGP]]
+| –
+| DS39=–
+| –
+| 1399
+| DSZ39=±0,0
+| –
+| –
+| DMG39=–
+| [[Bürgerrechtsbewegung Solidarität|BüSo]]
+| 811
+| DS40=±0,0
+| –
+| 665
+| DSZ40=±0,0
+| –
+| –
+| DMG40=–
+| [[KlimalisteBW]]
+| 3967
+| DS41=±0,0
+| –
+| –
+| DSZ41=–
+| –
+| –
+| DMG41=–
+| [[Familien-Partei Deutschlands|Familie]]
+| 1817
+| DS42=±0,0
+| –
+| –
+| DSZ42=–
+| –
+| –
+| DMG42=–
+| [[Ab jetzt…Demokratie durch Volksabstimmung|Volksabstimmung]]
+| 1086
+| DS43=±0,0
+| –
+| –
+| DSZ43=–
+| –
+| –
+| DMG43=–
+| [[Graue Panther (Partei)|Graue Panther]]
+| 961
+| DS44=±0,0
+| –
+| –
+| DSZ44=–
+| –
+| –
+| DMG44=–
+| THP
+| 549
+| DS45=±0,0
+| –
+| –
+| DSZ45=–
+| –
+| –
+| DMG45=–
+| sonstige
+| 251
+| DS46=±0,0
+| –
+| –
+| DSZ46=–
+| –
+| –
+| DMG46=–
+| [[Bergpartei, die Überpartei|B*]]
+| 192
+| DS47=±0,0
+| –
+| –
+| DSZ47=–
+| –
+| –
+| DMG47=–
+| ''Übrige''
+| 110874
+| DS48=±0,0
+| –
+| –
+| DSZ48=−0,4
+| –
+| –
+| DMG48=–
+| gesamts=46218860
+| gesamtm=299
+| gesamtsz=46298387
+| gesamtmz=436
+| gesamtmg=735
+| DMG=+26
+| DU=−0,2
+| DUZ=−0,1
+| wähler=46707343
+| wählerz=46707343
+| DW=+0,2
+| DWZ=+0,2
+| wahlberechtigte=61172771
+| wahlberechtigtez=61172771
+| quellen=Die Bundeswahlleiterin, [https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html Ergebnis (am 11.02.2024)] – [https://www.bundeswahlleiterin.de/bundestagswahlen/2021/archiv/ergebnisse.html Ergebnis (2021)]
+| p=s
+}}
+
+=== Ergebnisse nach Bundesländern ===
+{{Hauptartikel|Bundestagswahl 2021/Wahlergebnisse nach Bundesländern}}
+Eingefärbt ist jeweils, auf welche Partei der höchste Erst- bzw. Zweitstimmenanteil des Bundeslandes entfiel.
+{| class="wikitable sortable zebra" style="text-align:center;"
+|-
+! rowspan="2"|Bundesland
+! rowspan="2"|Wahl-<br />berechtigte
+! rowspan="2"|Wähler
+! rowspan="2"|Wahl-<br />beteiligung
+! {{Parteifarbezeile|SPD|DE|colspan=2}}
+! {{Parteifarbezeile|CDU/CSU|colspan=2}}
+! {{Parteifarbezeile|Grüne|DE|colspan=2}}
+! {{Parteifarbezeile|FDP|DE|colspan=2}}
+! {{Parteifarbezeile|AfD|DE|colspan=2}}
+! {{Parteifarbezeile|Linke|DE|colspan=2}}
+|-
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+! Erst !! Zweit
+|-
+| style="text-align:left" | [[Baden-Württemberg]]
+| {{0}}7.711.531
+| {{0}}5.997.317
+| 77,8
+| 21,0
+|21,6
+| {{Parteifarbezelle|CDU|DE|V=H}} | 29,7
+| {{Parteifarbezelle|CDU|DE|V=H}} | 24,8
+|17,8
+|17,2
+|12,0
+|15,3
+|9,4
+|9,6
+|3,0
+|3,3
+|-
+| style="text-align:left" | [[Bayern]]
+| {{0}}9.517.664
+| {{0}}7.608.980
+| 79,9
+| 17,4
+|18,0
+| {{Parteifarbezelle|CDU|DE|V=H}} | 36,9
+| {{Parteifarbezelle|CDU|DE|V=H}} | 31,7
+|13,6
+|14,1
+|7,7
+|10,5
+|8,4
+|9,0
+|2,5
+|2,8
+|-
+| style="text-align:left" | [[Berlin]]
+| {{0}}2.468.919
+| {{0}}1.709.738
+| 69,5
+| {{Parteifarbezelle|SPD|DE|V=H}} | 22,9
+| {{Parteifarbezelle|SPD|DE|V=H}} | 23,4
+|18,9
+|15,9
+|20,9
+|22,4
+|7,1
+|9,1
+|8,1
+|8,4
+|14,3
+|11,4
+|-
+| style="text-align:left" | [[Brandenburg]]
+| {{0}}2.048.844
+| {{0}}1.549.464
+| 75,6
+| {{Parteifarbezelle|SPD|DE|V=H}} | 28,7
+| {{Parteifarbezelle|SPD|DE|V=H}} | 29,5
+|18,6
+|15,3
+|7,9
+|9,0
+|7,9
+|9,0
+|18,3
+|18,1
+|9,3
+|8,5
+|-
+| style="text-align:left" | [[Freie Hansestadt Bremen|Bremen]]
+| {{0|00.}}459.749
+| {{0|00.}}330.431
+| 71,9
+| {{Parteifarbezelle|SPD|DE|V=H}} | 33,2
+| {{Parteifarbezelle|SPD|DE|V=H}} | 31,5
+|20,8
+|17,2
+|18,5
+|20,9
+|6,8
+|9,3
+|6,6
+|6,9
+|7,9
+|7,7
+|-
+| style="text-align:left" | [[Hamburg]]
+| {{0}}1.298.792
+| {{0}}1.011.044
+| 77,8
+| {{Parteifarbezelle|SPD|DE|V=H}} | 33,4
+| {{Parteifarbezelle|SPD|DE|V=H}} | 29,7
+|17,9
+|15,4
+|23,7
+|24,9
+|8,4
+|11,4
+|5,0
+|5,0
+|7,2
+|6,7
+|-
+| style="text-align:left" | [[Hessen]]
+| {{0}}4.383.047
+| {{0}}3.340.639
+| 76,2
+| {{Parteifarbezelle|SPD|DE|V=H}} | 30,3
+| {{Parteifarbezelle|SPD|DE|V=H}} | 27,6
+|27,6
+|22,8
+|14,6
+|15,8
+|9,6
+|12,8
+|8,7
+|8,8
+|4,0
+|4,3
+|-
+| style="text-align:left" | [[Mecklenburg-Vorpommern]]
+| {{0}}1.314.435
+| {{0|00.}}935.040
+| 71,1
+| {{Parteifarbezelle|SPD|DE|V=H}} | 28,5
+| {{Parteifarbezelle|SPD|DE|V=H}} | 29,1
+|19,7
+|17,4
+|6,8
+|7,8
+|7,2
+|8,2
+|18,5
+|18,0
+|12,6
+|11,1
+|-
+| style="text-align:left" | [[Niedersachsen]]
+| {{0}}6.105.381
+| {{0}}4.563.142
+| 74,7
+| {{Parteifarbezelle|SPD|DE|V=H}} | 35,5
+| {{Parteifarbezelle|SPD|DE|V=H}} | 33,1
+|29,3
+|24,2
+|14,3
+|16,1
+|7,7
+|10,5
+|6,5
+|7,4
+|3,2
+|3,3
+|-
+| style="text-align:left" | [[Nordrhein-Westfalen]]
+| 13.040.267
+| {{0}}9.960.984
+| 76,4
+| {{Parteifarbezelle|SPD|DE|V=H}} | 31,1
+| {{Parteifarbezelle|SPD|DE|V=H}} | 29,1
+|30,1
+|26,0
+|15,2
+|16,1
+|8,6
+|11,4
+|7,1
+|7,3
+|3,2
+|3,7
+|-
+| style="text-align:left" | [[Rheinland-Pfalz]]
+| {{0}}3.053.335
+| {{0}}2.357.021
+| 77,2
+| {{Parteifarbezelle|SPD|DE|V=H}} | 30,0
+| {{Parteifarbezelle|SPD|DE|V=H}} | 29,4
+|29,5
+|24,7
+|10,6
+|12,6
+|8,3
+|11,7
+|8,8
+|9,2
+|3,6
+|3,3
+|-
+| style="text-align:left" | [[Saarland]]
+| {{0|00.}}755.223
+| {{0|00.}}583.963
+| 77,3
+| {{Parteifarbezelle|SPD|DE|V=H}} | 36,4
+| {{Parteifarbezelle|SPD|DE|V=H}} | 37,3
+|27,8
+|23,6
+|5,4
+|–
+|8,2
+|11,5
+|9,8
+|10,0
+|5,3
+|7,2
+|-
+| style="text-align:left" | [[Sachsen]]
+| {{0}}3.253.667
+| {{0}}2.488.954
+| 76,5
+|16,7
+|19,3
+|22,2
+|17,2
+|7,0
+|8,6
+|8,9
+|11,0
+| {{Parteifarbezelle|AfD|DE|V=H}} | 25,7
+| {{Parteifarbezelle|AfD|DE|V=H}} | 24,6
+|11,5
+|9,3
+|-
+| style="text-align:left" | [[Sachsen-Anhalt]]
+| {{0}}1.789.775
+| {{0}}1.214.761
+| 67,9
+|24,4
+| {{Parteifarbezelle|SPD|DE|V=H}} | 25,4
+| {{Parteifarbezelle|CDU|DE|V=H}} | 24,9
+|21,0
+|5,4
+|6,5
+|8,0
+|9,5
+|20,2
+|19,6
+|10,6
+|9,6
+|-
+| style="text-align:left" | [[Schleswig-Holstein]]
+| {{0}}2.272.717
+| {{0}}1.776.145
+| 78,2
+| {{Parteifarbezelle|SPD|DE|V=H}} | 30,1
+| {{Parteifarbezelle|SPD|DE|V=H}} | 28,0
+|26,5
+|22,0
+|17,9
+|18,3
+|9,5
+|12,5
+|6,5
+|6,8
+|3,2
+|3,6
+|-
+| style="text-align:left" | [[Thüringen]]
+| {{0}}1.707.726
+| {{0}}1.279.720
+| 74,9
+| {{Parteifarbezelle|SPD|DE|V=H}} | 23,7
+|23,4
+|20,9
+|16,9
+|5,4
+|6,6
+|7,0
+|9,0
+|23,7
+| {{Parteifarbezelle|AfD|DE|V=H}} | 24,0
+|12,3
+|11,4
+|}
+
+Der [[Südschleswigscher Wählerverband|Südschleswigsche Wählerverband (SSW)]] erhielt in Schleswig-Holstein 2,0 % der Erst- und 3,2 % der Zweitstimmen. Die Freien Wähler erreichten ihr bestes Ergebnis in Bayern mit 7,8 % der Erst- sowie 7,5 % der Zweitstimmen.
+
+=== Zweitstimmenergebnis in den neuen und alten Bundesländern ===
+<div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2021 – [[Westdeutsche Länder|alte Länder]] und West-Berlin<br /><small>Wahlbeteiligung: 77,2 %</small>
+| AUSRICHTUNG  = links
+| JAHRALT      = 2017<br /><small>Wahlbeteiligung: +0,4 %</small>
+| PARTEI1      = SPD
+| ERGEBNIS1    = 26.1
+| ERGEBNISALT1 = 21.9
+| PARTEI2      = Union
+| ERGEBNIS2    = 25.6
+| ERGEBNISALT2 = 34.1
+| PARTEI3      = GRÜNE
+| ERGEBNIS3    = 15.9
+| ERGEBNISALT3 = 9.8
+| PARTEI4      = FDP
+| ERGEBNIS4    = 11.9
+| ERGEBNISALT4 = 11.4
+| PARTEI5      = AfD
+| ERGEBNIS5    = 8.2
+| ERGEBNISALT5 = 10.7
+| PARTEI6      = LINKE
+| ERGEBNIS6    = 3.7
+| ERGEBNISALT6 = 7.4
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 8.6
+| ERGEBNISALT7 = 4.7
+}}</div><div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| AUSRICHTUNG  = links
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2021 – [[neue Länder]] und Ost-Berlin<br /><small>Wahlbeteiligung: 74,0 %</small>
+| JAHRALT      = 2017<br /><small>Wahlbeteiligung: +0,8 %</small>
+| PARTEI1      = SPD
+| ERGEBNIS1    = 24.1
+| ERGEBNISALT1 = 13.9
+| PARTEI2      = AfD
+| ERGEBNIS2    = 20.5
+| ERGEBNISALT2 = 21.9
+| PARTEI3      = CDU
+| ERGEBNIS3    = 16.8
+| ERGEBNISALT3 = 27.6
+| PARTEI4      = LINKE
+| ERGEBNIS4    = 10.4
+| ERGEBNISALT4 = 17.8
+| PARTEI5      = FDP
+| ERGEBNIS5    = 9.5
+| ERGEBNISALT5 = 7.5
+| PARTEI6      = GRÜNE
+| ERGEBNIS6    = 9.2
+| ERGEBNISALT6 = 5.0
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 9.5
+| ERGEBNISALT7 = 6.3
+}}</div>{{Absatz}}
+
+=== Ergebnisse nach Wahlkreisen ===
+{{Hauptartikel|Bundestagswahl 2021/Wahlergebnisse nach Wahlkreisen}}
+<gallery perrow="3" widths="330" heights="434">
+ Bundestagswahl 2021 Erststimme.svg|Erststimmenmehrheiten in den Wahlkreisen<br />
+ <ul style="column-count:2; margin-left:0;">{{Farblegende|#d2281f|SPD: 121}}{{Farblegende|#000000|CDU: 98}}{{Farblegende|#101070|CSU: 45}}{{Farblegende|#419edb|AfD: 16}}{{Farblegende|#5b9439|Grüne: 16}}{{Farblegende|#A84ECE|Linke: 3}}
+ </ul>
+ Bundestagswahl 2021 Zweitstimme.svg|Zweitstimmenmehrheiten in den Wahlkreisen<br />
+ <ul style="column-count:2; margin-left:0;">{{Farblegende|#d2281f|SPD: 150 (151)}}{{Farblegende|#000000|CDU: 64 (63)}}{{Farblegende|#101070|CSU: 43}}{{Farblegende|#5b9439|Grüne: 25}}{{Farblegende|#419edb|AfD: 17}}
+</ul><span style="display:inline-block;margin-top:0.5em;">In Klammern: Ergebnis der Hauptwahl 2021</span>
+Bundestagswahl 2021 Wahlbeteiligung.svg|[[Wahlbeteiligung#Deutschland|Wahlbeteiligung]] in den Wahlkreisen
+</gallery>
+
+=== Zweitstimmenanteil der Parteien nach Wahlkreisen ===
+[[Datei:Changes in party list votes from 2017 to 2021 german general election.svg|mini|hochkant=2|Gewinne und Verluste der Zweitstimmen zur letzten Bundestagswahl 2017, auf Ebene der Wahlkreise.]]
+Die folgenden Karten zeigen, mit welchem Ergebnis die Parteien mit mindestens einem Prozent Stimmenanteil in den einzelnen Wahlkreisen abgeschnitten haben.
+
+<gallery perrow="5" widths="250" heights="328">
+Bundestagswahl 2021 Zweitstimmen SPD.svg|Sozialdemokratische Partei Deutschlands
+Bundestagswahl 2021 Zweitstimmen CDUCSU.svg|Christlich Demokratische Union Deutschlands<br />Christlich-Soziale Union in Bayern
+Bundestagswahl 2021 Zweitstimmen Grüne.svg|Bündnis 90/Die Grünen
+Bundestagswahl 2021 Zweitstimmen FDP.svg|Freie Demokratische Partei
+Bundestagswahl 2021 Zweitstimmen AfD.svg|Alternative für Deutschland
+Bundestagswahl 2021 Zweitstimmen Linke.svg|Die Linke
+Bundestagswahl 2021 Zweitstimmen FW.svg|Freie Wähler
+Bundestagswahl 2021 Zweitstimmen Tierschutz.svg|Partei Mensch Umwelt Tierschutz
+Bundestagswahl 2021 Zweitstimmen dieBasis.svg|Basisdemokratische Partei Deutschlands
+</gallery>
+
+== Unregelmäßigkeiten in Berlin und teilweise Wahlwiederholung ==
+=== Hintergründe ===
+[[Datei:Auszählung Bundestagswahl 2021 in der Messe Berlin 19 34 42 378000.jpeg|mini|[[Stimmenauszählung|Auszählung der Stimmzettel]] der Briefwahl des [[Bundestagswahlkreis Berlin-Charlottenburg – Wilmersdorf|Wahlkreises Berlin-Charlottenburg – Wilmersdorf]] (2021)]]
+In [[Berlin]], wo zugleich mit der Bundestagswahl auch die [[Wahl zum Abgeordnetenhaus von Berlin 2021|Wahl zum Abgeordnetenhaus]] und zu den [[Bezirk von Berlin|Bezirksverordnetenversammlungen]] sowie der [[Volksentscheid „Deutsche Wohnen & Co enteignen“ in Berlin 2021|Volksentscheid „Deutsche Wohnen & Co enteignen“]] durchgeführt wurden, kam es zu zahlreichen Unregelmäßigkeiten. [[Bundeswahlleiter]] [[Georg Thiel]] sah sich zur Berichtanforderung bei [[Landeswahlleiter]]in Petra Michaelis veranlasst.<ref>[https://www.stern.de/gesellschaft/regional/bundeswahlleiter-fordert-bericht-zu-berliner-wahlpannen-an--30777040.html ''Bundeswahlleiter fordert Bericht zu Berliner Wahlpannen an.''] stern.de, 26. September 2021</ref>
+
+In einigen [[Wahllokal]]en fehlten Stimmzettel bzw. gingen aus und konnten wegen Sperrungen und Staus aufgrund des am selben Tag stattfindenden [[Berlin-Marathon]]s nicht rechtzeitig nachgeliefert werden. Auch wurden Stimmzettel (von denen es 115 Varianten gab) und Briefwahlunterlagen vertauscht. Viele Stimmen wurden erst lange nach offiziellem Ende der Wahl um 18&nbsp;Uhr abgegeben; die letzten nach 20&nbsp;Uhr, als das Ergebnis bereits prognostiziert wurde.<ref>{{Internetquelle |url=https://www.rbb24.de/politik/wahl/abgeordnetenhaus/agh-2021/beitraege/berlin-wahlen-probleme-stimmzettel-warteschlangen.html |titel=Berliner wählten auch noch nach 20 Uhr |hrsg=[[Rundfunk Berlin-Brandenburg]] |datum=2021-09-26 |abruf=2021-09-28}}</ref><ref>[https://www.rnd.de/politik/wahl-chaos-in-berlin-pannen-corona-marathon-frust-bei-den-waehlerinnen-und-waehlern-EDEI3WB7NNDSHK5WACOEV6RYSY.html ''Wahlchaos in Berlin: Schaden an der Demokratie.''] Steven Geyer, [[Redaktionsnetzwerk Deutschland]], 26. September 2021</ref><ref>[https://www.rnd.de/politik/berliner-wahllokale-pannen-bei-bundestagswahl-2021-wahlzettel-vertauscht-lange-schlangen-und-NL2MBPVN33RLVFHNWZFGO5SJT4.html ''Berliner Wahlleiterin zu Pannen: „Dann werde ich auch Konsequenzen tragen“.''] rnd.de, 27. September 2021</ref><ref name=":4">{{Internetquelle |autor=Dietmar Hipp, Sven Röbel, Gerald Traufetter, Wolf Wiedmann-Schmidt |url=https://www.spiegel.de/politik/deutschland/chaos-bei-wahlen-in-berlin-staatspolitisch-war-das-ein-desaster-a-49c129ba-6ac1-4806-b0b5-3e0f32fd7e9b |titel=Chaos bei Wahlen in Berlin: »Staatspolitisch war das ein Desaster« |werk=Spiegel Online |datum=2021-09-29 |abruf=2021-09-30}}</ref> Mindestens eines der 2256 Wahllokale in Berlin schloss vorzeitig wegen fehlender Unterlagen.<ref>{{Internetquelle |autor=Thomas Schubert |url=https://www.morgenpost.de/bezirke/pankow/article233441475/Wahl-Chaos-Wir-wollten-waehlen-und-konnten-nicht.html |titel=Wahl-Chaos in Berlin: „Wir wollten wählen und konnten nicht“ |datum=2021-09-27 |sprache=de |abruf=2021-09-30}}</ref><ref name=":5" />
+
+In einigen Lokalen konnten auch Minderjährige und [[Unionsbürgerschaft|EU-Ausländer]] bei der Briefwahl unberechtigt abstimmen.<ref name=":5">{{Internetquelle |url=https://www.rbb24.de/politik/wahl/abgeordnetenhaus/agh-2021/beitraege/bundestag-bundestagswahl-berlin-minderjaehrige-wahl.html |titel=Offenbar haben in Berlin auch Minderjährige gewählt |sprache=de |abruf=2021-10-05}}</ref> In einer zweistelligen Zahl von Wahllokalen gab es Probleme bei der Wahlorganisation. Michaelis erklärte, dass genug Stimmzettel gedruckt worden und die Bezirke für die Verteilung der Wahlunterlagen zuständig seien.<ref name=":4" /> In mindestens 16 Berliner Wahlbezirken stimmten grundlegende Wahldaten nicht überein (darunter unmögliche Wahlbeteiligungen von über 100 %).<ref>{{Internetquelle |url=https://checkpoint.tagesspiegel.de/langmeldung/2T4WHZc6fcPWxoPiM6RuHf |titel=Bis zu 150 % Wahlbeteiligung in Berlin |werk=Tagesspiegel Online |hrsg=Verlag Der Tagesspiegel |abruf=2021-09-30}}</ref><ref>{{Internetquelle |autor=Marc Röhlig, Sven Scharf |url=https://www.spiegel.de/politik/deutschland/bundestagswahl-2021-norbert-walter-borjans-raet-armin-laschet-total-abfuhr-anzuerkennen-a-224f8959-4674-47bb-a4e2-8eabbe4cddad |titel=Bundestagswahl-News: Laut Bericht bis zu 150 Prozent Wahlbeteiligung in einigen Bezirken Berlins |werk=Spiegel Online |datum=2021-09-30 |abruf=2021-09-30}}</ref>
+
+Am 29. September 2021 trat Michaelis von ihrem Amt zurück.<ref>{{Internetquelle |autor=Christian Latz |url=https://www.tagesspiegel.de/berlin/berlins-landeswahlleiterin-tritt-nach-pannen-bei-der-wahl-zuruck-4280020.html |titel=Berlins Landeswahlleiterin tritt nach Pannen bei der Wahl zurück |werk=Tagesspiegel Online |hrsg=Verlag Der Tagesspiegel |datum=2021-09-29 |abruf=2023-06-20}}</ref><ref name=":4" />
+
+Am 19. November 2021 legte der Bundeswahlleiter beim Bundestag wegen Unregelmäßigkeiten bei der Wahl in Berlin Einspruch gegen die Gültigkeit der Wahl zum 20.&nbsp;Deutschen Bundestag in sechs Berliner Wahlkreisen ein. Der Bundeswahlleiter äußerte, die Vorkommnisse in jenen Wahlkreisen hätten wahlrechtliche Vorschriften verletzt und stellten deshalb Wahlfehler dar, die unter anderem den Grundsatz der [[Allgemeinheit der Wahl]] nach [[Artikel 38 des Grundgesetzes für die Bundesrepublik Deutschland|Artikel&nbsp;38 Absatz&nbsp;1 Satz&nbsp;1 des Grundgesetzes]] beeinträchtigt hätten.<ref>{{Internetquelle |url=https://fragdenstaat.de/blog/2022/02/04/einspruch-in-bundestagswahl-wahlleiter/ |titel=Einspruch des Wahlleiters: Muss die Bundestagswahl wiederholt werden? |werk=FragDenStaat |sprache=de |abruf=2022-05-04}}</ref><ref>{{Internetquelle |autor=Max Steinbeis |url=https://verfassungsblog.de/aus-dem-takt/ |titel=Aus dem Takt |werk=Verfassungsblog |sprache=de |abruf=2022-05-04}}</ref> Die aufgetretenen Wahlfehler könnten mandatsrelevant gewesen sein. Es könne nicht ausgeschlossen werden, dass sich ohne diese Vorkommnisse eine andere Sitzverteilung des Deutschen Bundestages ergeben hätte. Der Bundeswahlleiter hat zur Prüfung der Vorfälle einen Bericht der Berliner Landeswahlleiterin angefordert und „darum gebeten, möglichst frühzeitig umfassende Maßnahmen zu ergreifen, um in Zukunft Wahlfehler zu vermeiden.“<ref name=":6" />
+
+Im Mai 2022 forderte Thiel vor dem [[Wahlprüfungsausschuss]] des Deutschen Bundestages eine teilweise Wahlwiederholung in Berlin.<ref>{{Internetquelle |url=https://www.faz.net/aktuell/politik/inland/bundeswahlleiter-fuer-teilweise-wahlwiederholung-in-berlin-18055426.html |titel=Bundeswahlleiter fordert teilweise Wahlwiederholung in Berlin |werk=[[FAZ.net]] |datum=2022-05-24 |abruf=2022-05-24}}</ref> Am 10. November 2022 beschloss der Bundestag aufgrund von 1713 Wahleinsprüchen, die Abstimmung in 431 von 2256 Wahlbezirken wiederholen zu lassen.<ref>{{Internetquelle |url=https://www.bundestag.de/dokumente/textarchiv/2022/kw45-de-wahlwiederholung-919784 |titel=Wahlprüfung. Bundestagswahl wird in 431 Berliner Wahllokalen wiederholt |hrsg=Deutscher Bundestag |datum=2022-11-10 |abruf=2024-01-12}}</ref> Aufgrund einer Wahlprüfungsbeschwerde der CDU/CSU-Bundestagsfraktion, die beim [[Bundesverfassungsgericht]] eine umfangreichere Wiederholung forderte, wurde jedoch zunächst kein Termin festgelegt.<ref>{{Internetquelle |autor=Jan Heidtmann, Robert Roßmann |url=https://www.sueddeutsche.de/politik/berlin-bundestagswahl-wiederholung-bundesverfassungsgericht-wahlbezirke-1.6322026 |titel=Entscheidung des Bundesverfassungsgerichts: Das Debakel von Berlin |werk=sueddeutsche.de |datum=2023-12-18 |abruf=2023-12-20 |zitat=Im November 2022 beschloss das Parlament mit den Stimmen der Ampelfraktionen, dass die Wahl in 431 der 2256 Wahlbezirke wiederholt werden muss.}}</ref> Das Bundesverfassungsgericht urteilte am 19. Dezember 2023, dass die Wahl in 455 der Berliner Wahlbezirke zu wiederholen sei.<ref>{{Internetquelle |url=https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2023/bvg23-119.html |titel=Die Bundestagswahl muss in 455 von 2.256 Wahlbezirken des Landes Berlin wiederholt werden |titelerg=Pressemitteilung |hrsg=Bundesverfassungsgericht |datum=2023-12-19 |abruf=2024-01-12}}</ref><ref>{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/berlin-bundestagswahl-2021-muss-teilweise-wiederholt-werden-a-073c325c-7dad-4bb5-94ae-c4ae9a2b4564 |titel=Bundestagswahl 2021 muss in Berlin teilweise wiederholt werden |werk=[[Der Spiegel (online)|spiegel.de]] |datum=2023-12-19 |sprache=de |abruf=2023-12-19}}</ref>
+
+=== Teilwiederholungswahl am 11. Februar 2024 ===
+[[Datei:Bundestagswahl 2021 Teilwiederholung Berlin.svg|mini|Von der Teilwiederholung betroffene Wahlbezirke in Berlin]]
+Am 11. Februar 2024<ref>{{Internetquelle |url=https://www.recht.bund.de/bgbl/1/2023/385/VO.html |titel=Bundesgesetzblatt Teil&nbsp;I – Bekanntmachung über die Anordnung der teilweisen Wiederholung der Bundestagswahl 2021 in Berlin – Bundesgesetzblatt |abruf=2023-12-23}}</ref> wurde in 455 der 2256 Berliner Wahlbezirken die Wahl wiederholt. Dort erreichten bei der Wiederholungswahl die Grünen 27,6 % (+0,5 %), die CDU 20,6 % (+6,9 %), die SPD 14,6 % (−6,8 %), Linke (+0,7 %) und AfD (+5,6 %) je 12,6 % sowie die FDP 3,3 % (−5,8 %). Nach dem vorläufigen Endergebnis beträgt die Wahlbeteiligung in Berlin nunmehr 69,5 % (2021 75,2 %). Die drei [[Ampelkoalition|Ampelparteien]] verloren im Gesamtergebnis (alte plus neue Teilergebnisse aufsummiert) im Vergleich zu 2021 (bei den Zweitstimmen SPD −1,2 %, Grüne −0,3 % und FDP −0,9 %); CDU (+1,3 %) und AfD (+1,0 %) gewannen hinzu, ebenso die Linke (+0,1 %).<ref>{{Internetquelle |url=https://www.wahlen-berlin.de/wahlen/BU2024/AFSPRAES/btw/index.html |titel=Teilwiederholung der Wahl zum 20. Deutschen Bundestag am Sonntag, dem 11. Februar 2024 in Berlin (Hauptwahl vom 26.09.2021) |hrsg=Der Landeswahlleiter für Berlin |abruf=2024-02-11}}</ref> Wegen der Stimmenverluste und der geringeren Wahlbeteiligung verlor die FDP ein [[Ausgleichsmandat]] im Bundestag, der sich somit auf 735 Abgeordnete verkleinerte, drei weitere Ausgleichsmandate gingen anstatt nach Berlin an andere Landesverbände von SPD, Grünen und Linken.<ref>{{Internetquelle |autor= |url=https://www.tagesschau.de/inland/berlin-wiederholung-bundestagswahl-102.html |titel=SPD bleibt knapp vor Grünen |werk=tagesschau.de |datum=2024-02-12 |abruf=2024-02-12}}</ref> Im Ergebnis auf Bundesebene, das nun eine um 0,2 % auf 76,4 % verringerte Wahlbeteiligung aufweist, bedeutet die Wiederholungswahl für CDU/CSU und AfD einen Zugewinn von 0,1 %, für Grüne und FDP einen Abschlag von 0,1 %.<ref>{{Internetquelle |url=https://bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2021/05_24_vorlaeufiges-ergebnis.html |titel=Wiederholung der Bundestagswahl 2021: Vorläufiges Ergebnis |hrsg=Die Bundeswahlleiterin |datum=2024-02-12 |abruf=2024-02-14}}</ref>
+
+== Politische Konsequenzen ==
+Da die SPD-Fraktion aufgrund des Wahlausgangs die Union-Fraktion als stärkste Gruppierung im Bundestag ablöste, verlor [[Wolfgang Schäuble]] (1942–2023) sein Amt des Bundestagspräsidenten<ref>{{Internetquelle |url=https://www.schwaebische.de/ueberregional/politik_artikel,-isch-over-wolfgang-schaeuble-verliert-sein-amt-als-bundestagspraesident-_arid,11416383.html |titel=„Isch over“: Wolfgang Schäuble verliert sein Amt als Bundestagspräsident |hrsg=[[schwaebische.de]] |abruf=2021-09-27}}</ref><ref>{{Internetquelle |url=https://www.tagesschau.de/inland/btw21/schaeuble-547.html |titel=Dem Strippenzieher bleibt die Hinterbank |hrsg=[[tagesschau.de]] |abruf=2021-09-30}}</ref>, er eröffnete jedoch als dienstältester Abgeordneter und damit [[Alterspräsident#Kontroverse um Änderung vom lebens- zum dienstältesten Abgeordneten|gemäß Änderung von 2017 als Alterspräsident]] die konstituierende Sitzung des 20. Deutschen Bundestages, die am 26. Oktober 2021 stattfand. In dieser wurde [[Bärbel Bas]] (SPD) zu seiner Nachfolgerin gewählt.<ref>{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/baerbel-bas-spd-zur-bundestagspraesidentin-gewaehlt-a-19df6650-1992-4e6f-a313-4d3c8ba31984 |titel=SPD-Politikerin Bärbel Bas zur Bundestagspräsidentin gewählt |werk=Spiegel Online |datum=2021-10-26 |abruf=2021-10-26}}</ref> Damit war Bas nach [[Annemarie Renger]] (SPD) und [[Rita Süssmuth]] (CDU) die dritte Frau, die das zweithöchste politische Amt in Deutschland ausübte. Wie bereits in der gesamten vorherigen Legislaturperiode wurde kein AfD-Vertreter in das Präsidium gewählt.
+
+Der unterlegene Kanzlerkandidat der Union [[Armin Laschet]] kündigte seinen Rückzug als CDU-Chef an und machte den Weg für eine neue CDU-Führung frei.
+
+Am 9. Oktober 2021 teilten Bundesverteidigungsministerin [[Annegret Kramp-Karrenbauer]] und Bundeswirtschaftsminister [[Peter Altmaier]] mit, auf ihr jeweiliges Bundestagsmandat zu verzichten, damit die jüngeren Bundestagsabgeordneten [[Nadine Schön]] und [[Markus Uhl (Politiker)|Markus Uhl]], die den Wiedereinzug in den neuen Bundestag ursprünglich verpasst hatten, als Listenplatz-Nachrücker im Bundestag bleiben können.<ref>{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/peter-altmaier-und-annegret-kramp-karrenbauer-verzichten-auf-bundestagsmandat-a-dcc0cfcf-9889-4c0c-af88-d4a8c0e4a55c |titel=Kramp-Karrenbauer und Altmaier verzichten auf Bundestagsmandate |werk=Spiegel Online |datum=2021-10-09 |abruf=2021-10-09}}</ref>
+
+== Regierungsbildung ==
+{| class="wikitable float-right"
+! In Betracht gezogene Koalitionen
+! Sitze
+|-
+|'''Sitze gesamt''' || '''736'''
+|-
+|colspan="2"| '''''Absolute Mehrheit (ab 369 Sitzen)'''''
+|-
+| class="hintergrundfarbe9"| <span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|Grüne|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|FDP|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;'''[[Ampel-Koalition|SPD, Grüne, FDP]]'''|| class="hintergrundfarbe9"| '''416'''
+|-
+| <span style="color:#000000; background:#{{Wahldiagramm/Partei|Union|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|Grüne|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|FDP|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Jamaika-Koalition|Union, Grüne, FDP]]|| 407
+|-
+| <span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|Union|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Große Koalition|SPD, Union]]|| 403
+|-
+| colspan="2" |'''''Keine Mehrheit (unter 369 Sitzen)'''''
+|-
+|<span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|hell|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|GRÜNE|hell|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|LINKE|hell|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;&nbsp;[[Rot-rot-grüne Koalition|SPD, Grüne, Linke]]
+|363
+|}
+[[Datei:Ampel Sondierungen and FridaysForFuture protest 2021-10-15 129.jpg|mini|Olaf Scholz am letzten Tag der Sondierungsgespräche für eine Ampel. Im Hintergrund eine Kundgebung von [[Fridays for Future]], des [[Bund für Umwelt und Naturschutz Deutschland#Aktivitäten und Projekte|BUND]] und der [[Deutsche Umwelthilfe#Verkehr und Luftreinhaltung|Deutschen Umwelthilfe]].]]
+[[Datei:2021-12-07 Unterzeichnung des Koalitionsvertrages der 20. Wahlperiode des Bundestages by Sandro Halank–016.jpg|mini|Die Generalsekretäre [[Volker Wissing|Wissing]] (FDP), [[Michael Kellner (Politiker)|Kellner]] (Bündnis 90/Die Grünen) und [[Lars Klingbeil|Klingbeil]] (SPD) mit dem unterzeichneten Koalitionsvertrag im Dezember 2021]]
+
+Außer einer Fortführung der seit [[Bundestagswahl 2013|2013]] amtierenden Großen Koalition aus CDU/CSU und SPD ließ sich aus dem Wahlergebnis keine Möglichkeit für eine von zwei Fraktionen gestützte Regierung ableiten. Von den drei programmatisch realistischen Dreierkoalitionen fehlte einem [[Rot-rot-grüne Koalition|Linksbündnis]] aus SPD, Grünen und der Linken die parlamentarische Mehrheit. Zunächst wurden sowohl eine SPD-geführte [[Ampelkoalition|Ampel-]] als auch eine [[Jamaika-Koalition]] unter CDU-Kanzlerschaft mit jeweils Grünen und FDP als Partnern in bilateralen Gesprächen [[Sondierungsgespräch|sondiert]]. Am 6. Oktober 2021 vereinbarten SPD, Grüne und FDP einen weiteren Austausch zu dritt. Sondierungen mit der Union fanden danach nicht mehr statt.
+
+Vor dem Hintergrund der massiven Stimmenverluste der Union und des Erstarkens der SPD reklamierte Kanzlerkandidat Olaf Scholz noch am Wahlabend einen Regierungsanspruch für sich, später auch mit Verweis auf seine weit über denen der Konkurrenz liegenden Beliebtheitswerte.<ref>{{Internetquelle |url=https://www.spd.de/aktuelles/detail/news/spd-hat-regierungsauftrag/26/09/2021/ |titel=SPD hat Regierungsauftrag |hrsg=SPD |datum=2021-09-26 |sprache=de |abruf=2021-09-29}}</ref> Zwar gestand die Union ihre historische Niederlage ein, schloss aber nicht aus, selbst eine Regierung mit Grünen und FDP zu bilden. Da die Jamaika-Parteien zusammen auf eine ähnlich große Mehrheit wie die Ampel kämen, hätten laut CDU-Chef Armin Laschet weder SPD noch Union einen eindeutigen Regierungsauftrag erhalten.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/btw21/laschet-union-streit-103.html |titel=Laschet wirbt weiter für Jamaika |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-09-27 |sprache=de |abruf=2021-09-29}}</ref><ref>{{Internetquelle |url=https://www.tagesspiegel.de/politik/die-besten-chancen-kanzler-zu-werden-hat-derzeit-olaf-scholz-8011555.html |titel=„Die besten Chancen, Kanzler zu werden, hat derzeit Olaf Scholz“ |werk=Tagesspiegel Online |hrsg=Verlag Der Tagesspiegel |datum=2021-09-28 |abruf=2023-06-20}}</ref>
+
+Grüne und FDP verständigten sich darauf, zunächst zu zweit miteinander zu sondieren, dabei bereits Gemeinsamkeiten und Brücken für Trennendes zu suchen und erst im Anschluss auf die Gesprächsangebote der beiden großen potenziellen Partner einzugehen. Von politischen Beobachtern wurde dieser einmalige Vorgang als strategisch klug bewertet, da die einzeln betrachtet kleineren Partner sich so gewissermaßen zusammenschließen und gemeinsam als „Königsmacher“ dem größten Koalitionspartner auf Augenhöhe begegnen konnten.<ref>{{Internetquelle |autor=Julia Haak |url=https://www.berliner-zeitung.de/politik-gesellschaft/bundestagswahl/die-koenigsmacher-muskelspiele-bei-gruenen-und-fdp-li.185412 |titel=Die Königsmacher: Muskelspiele bei Grünen und FDP |werk=Berliner Zeitung |datum=2021-09-27 |sprache=de |abruf=2021-09-29}}</ref>
+
+Nach dem Abschluss der Sondierungen am 15.&nbsp;Oktober 2021 empfahlen die an der Sondierung Beteiligten ihren Parteien, Verhandlungen für eine Ampel-Koalition aufzunehmen.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/innenpolitik/sondierungen-ampel-empfehlung-101.html |titel=Ampel-Sondierer für Koalitionsverhandlungen |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-10-15 |abruf=2021-10-16}}</ref> Sie veröffentlichten ein 12-seitiges Dokument mit den Ergebnissen der vorangegangenen Sondierungsgespräche.<ref>{{Webarchiv |url=https://www.tagesspiegel.de/downloads/27709590/1/sondierungspapier-15-10-21.pdf |text=Ergebnis der Sondierungen zwischen SPD, BÜNDNIS 90/DIE GRÜNEN und FDP |wayback=20220710212955}}</ref> Gremien der drei Parteien stimmten daraufhin jeweils einer Aufnahme von Koalitionsverhandlungen zu.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/innenpolitik/fdp-koalitionsverhandlungen-101.html |titel=Jetzt fehlt nur noch die FDP |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-10-18 |abruf=2021-10-18}}</ref><ref>{{Internetquelle |url=https://www.tagesschau.de/eilmeldung/eilmeldung-5915.html |titel=Auch FDP stimmt laut übereinstimmenden Medienberichten Koalitionsverhandlungen mit SPD und Grünen zu |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-10-18 |abruf=2021-10-18}}</ref>
+
+Am 24. November 2021 gaben SPD, Grüne und FDP bekannt, sich auf einen [[Koalitionsvertrag der 20. Wahlperiode des Bundestages|Koalitionsvertrag für eine gemeinsame Bundesregierung]] geeinigt zu haben, und veröffentlichten diesen.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/innenpolitik/koalitionsvertrag-151.html |titel=Koalitionsvertrag – Was die Ampel will |werk=tagesschau.de |datum=2021-11-24 |abruf=2021-11-24}}</ref><ref>{{Literatur |Hrsg=SPD, FDP, Bündnis 90/Die Grünen |Titel=Koalitionsvertrag: Mehr Fortschritt wagen – Bündnis für Freiheit, Gerechtigkeit und Nachhaltigkeit |Datum= |Online=https://www.spd.de/fileadmin/Dokumente/Koalitionsvertrag/Koalitionsvertrag_2021-2025.pdf}}</ref>
+{{Siehe auch|Liste der Teilnehmer an den Koalitionsverhandlungen zwischen SPD, Bündnis 90/Die Grünen und FDP 2021}}
+
+Über den Koalitionsvertrag und damit über die Möglichkeit der Regierungsbildung entschieden Delegierte der SPD (am 4. Dezember) und FDP (am 5. Dezember) auf gesonderten Parteitagen, während Bündnis 90/Die Grünen eine Mitgliederbefragung bis zum 6. Dezember diesbezüglich durchführten. Bei der SPD stimmten 98,8 % der Delegierten für den Vertrag,<ref>{{Internetquelle |autor=Peter Carstens, Berlin |url=https://www.faz.net/aktuell/politik/inland/spd-stimmt-koalitionsvertrag-mit-gruenen-und-fdp-zu-17667426.html |titel=SPD nimmt Koalitionsvertrag an: „Wir haben alle Bock auf diese Koalition“ |werk=FAZ.NET |hrsg=Frankfurter Allgemeine Zeitung |datum=2021-12-04 |abruf=2021-12-06}}</ref> bei der FDP 92 %. Die [[Urabstimmung]] der Grünen endete mit 86 % Zustimmung für den Vertrag.<ref>{{Internetquelle |url=https://www.spiegel.de/politik/deutschland/koalitionsvertrag-mit-spd-und-fdp-gruene-stimmen-zu-ampelregierung-steht-a-a372120d-a9ca-46d4-b43c-21520155ea71 |titel=Die Ampelregierung steht: Grüne stimmen für Koalition mit SPD und FDP |werk=Spiegel Online |datum=2021-12-06 |abruf=2021-12-06}}</ref> Am Folgetag unterschrieben die Parteien den Koalitionsvertrag.<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2021-12/ampel-koalition-spd-fdp-und-gruene-unterzeichnen-koalitionsvertrag |titel=SPD, FDP und Grüne unterzeichnen Koalitionsvertrag |hrsg=Zeit Online |datum=2021-12-07 |abruf=2021-12-07}}</ref>
+
+Der Bundestag wählte Olaf Scholz am 8. Dezember 2021 mit 395 Stimmen, einer Mehrheit seiner 736 Mitglieder, bei 303 Gegenstimmen zum Bundeskanzler. Am selben Tag wurden er und die [[Kabinett Scholz|von ihm vorgeschlagenen Minister]] vom [[Bundespräsident (Deutschland)|Bundespräsidenten]] [[Frank-Walter Steinmeier]] ernannt und vor dem Bundestag vereidigt.<ref>[https://dserver.bundestag.de/btp/20/20005.pdf Plenarprotokoll 20/5 vom 8. Dezember 2021 bundestag.de]</ref>
+
+== Rücktritte und Fraktionsaustritte ==
+Die AfD-Bundestagsfraktion nahm [[Matthias Helferich]] nicht auf. Am 30.&nbsp;Dezember 2021 wurde bekannt, dass [[Uwe Witt (Politiker)|Uwe Witt]] und [[Johannes Huber (Politiker, 1987)|Johannes Huber]] die AfD-Bundestagsfraktion und die Partei AfD verlassen haben.<ref>{{Internetquelle |url=https://www.tagesschau.de/inland/afd-witt-103.html |titel=Zwei Abgeordnete verlassen die AfD |werk=Tagesschau |hrsg=Norddeutscher Rundfunk |datum=2021-12-30 |abruf=2021-12-30}}</ref> (Witt schloss sich im Januar 2022 der [[Deutsche Zentrumspartei|Zentrumspartei]] an, aus der er im August desselben Jahres allerdings wieder austrat.) 2022 gab es zwei weitere Austritte, [[Robert Farle]] und [[Joana Cotar]] (siehe [[AfD-Fraktion im Deutschen Bundestag#20. Deutscher Bundestag (2021–2025)|AfD-Fraktion im Deutschen Bundestag]]). [[Corinna Miazga]] verstarb 2023. 2024 traten zunächst im März [[Thomas Seitz (Politiker)|Thomas Seitz]] und im Oktober [[Dirk Spaniel]] aus Fraktion und Partei aus.
+
+Am 10. Oktober 2023 wechselte [[Thomas Lutze]] von der Linksfraktion zur SPD. Die Fraktion der Partei Die Linke wurde am 6. Dezember 2023 aufgelöst, nachdem 10 Fraktionsmitglieder aus der Partei ausgetreten waren.<ref>{{Internetquelle |autor=Andrea Maurer |url=https://www.zdf.de/nachrichten/politik/deutschland/linke-bundestagsfraktion-aufloesung-100.html |titel=Auflösung der Linksfraktion: 6.12.2023, 0 Uhr: Linken-Aus an Nikolaus |werk=zdf.de |datum=2023-12-06 |abruf=2023-12-11}}</ref> Es entstanden zwei [[Gruppe (Parlament)|Gruppen]], die am 2. Februar 2024 durch den Bundestag anerkannt wurden: Die Linke mit 28 Mitgliedern<ref>[https://www.tagesschau.de/inland/innenpolitik/linke-gruppe-bundestag-100.html ''Auflösung der Fraktion: Linke beantragen Gruppenstatus im Bundestag.''] tagesschau.de, 1. Dezember 2023</ref> und [[Bündnis Sahra Wagenknecht]] mit 10 Mitgliedern.<ref>[https://rp-online.de/politik/deutschland/bundestag-buendnis-sahra-wagenknecht-will-gruppe-bilden_aid-103167115 ''Bündnis Sahra Wagenknecht will Gruppe bilden.''] rp-online.de, 11. Dezember 2023</ref>
+
+Am 1. Juli 2024 wechselte [[Melis Sekmen]] von der Fraktion Bündnis 90/Die Grünen zur Fraktion der CDU/CSU.
+
+Im Zuge des [[Bruch der Ampelkoalition in Deutschland 2024|Bruchs der Ampelkoalition in Deutschland 2024]] verließ Verkehrsminister [[Volker Wissing]] die Fraktion der FDP.<ref>{{Internetquelle |url=https://www.bundestag.de/abgeordnete/biografien/W/wissing_volker-861446 |titel=Deutscher Bundestag – Volker Wissing |sprache=de |abruf=2024-12-18}}</ref>
+
+== Siehe auch ==
+* [[Liste der Mitglieder des Deutschen Bundestages (20. Wahlperiode)]]
+
+== Dokumentarfilm ==
+* [[Stephan Lamby]]: ''Wege zur Macht. Deutschlands Entscheidungsjahr.'' Langzeitbeobachtung der Kanzlerkandidaten im Wahlkampf. In der [[ARD Mediathek|ARD-Mediathek]] seit 19.&nbsp;September 2021, in [[Das Erste]] am 20.&nbsp;September 2021.
+
+== Literatur ==
+* {{Literatur
+   |Titel=Wahl zum 20. Deutschen Bundestag am 26. September 2021. Sonderheft Wahlbewerber
+   |Verlag=[[Bundeswahlleiter]]
+   |Ort=Wiesbaden
+   |Datum=2021
+   |Online=https://www.bundeswahlleiterin.de/dam/jcr/a15985ef-8772-48ca-8a72-f518bf6bca81/btw21_sonderheft_online.pdf
+   |Format=PDF
+   |KBytes=}}
+* {{Literatur
+   |Hrsg=Uwe Jun, [[Oskar Niedermayer]]
+   |Titel=Die Parteien nach der Bundestagswahl 2021. Neueste Entwicklungen des Parteienwettbewerbs in Deutschland
+   |Verlag=Springer Fachmedien Wiesbaden
+   |Ort=Wiesbaden
+   |Datum=2023
+   |ISBN=978-3-658-40859-6
+   |DOI=10.1007/978-3-658-40860-2}}
+* {{Literatur
+   |Hrsg=[[Karl-Rudolf Korte]], Maximilian Schiffers, Arno von Schuckmann, Sandra Plümer
+   |Titel=Die Bundestagswahl 2021: Analysen der Wahl-, Parteien-, Kommunikations- und Regierungsforschung
+   |Verlag=Springer Fachmedien Wiesbaden
+   |Ort=Wiesbaden
+   |Datum=2023
+   |ISBN=978-3-658-35753-5
+   |DOI=10.1007/978-3-658-35754-2}}
+* {{Literatur
+   |Titel=Wer mit wem? Deutschland nach der Wahl
+   |Sammelwerk=Spiegel Spezial
+   |Band=2021
+   |Nummer=1
+   |Verlag=[[Spiegel Verlag]]
+   |Ort=Hamburg
+   |Datum=2021-09-28
+   |Sprache=de}}
+
+== Weblinks ==
+{{Commonscat|2021 Germany Bundestagswahl|Bundestagswahl 2021|audio=0|video=1}}
+{{Wikinews|Bundestagswahl 2021: Wahlwiederholung in Berlin weitgehend pannenfrei}}
+* [[Bundeswahlleiter]]: [https://www.bundeswahlleiter.de/bundestagswahlen/2021.html Wahl zum 20.&nbsp;Deutschen Bundestag am 26.&nbsp;September 2021]
+* [https://www.bpb.de/politik/grundfragen/politik-einfach-fuer-alle/246949/bundestagswahlen-2021 Bundestagswahlen 2021] – ''einfach POLITIK,'' Informationen der [[Bundeszentrale für politische Bildung]] in [[Einfache Sprache|einfacher Sprache]]
+* [https://www.bundestag.de/wahl bundestag.de: ''Bundestagswahl 2021''] (Informationen des [[Deutscher Bundestag|Deutschen Bundestags]])
+* [[Brandenburgische Landeszentrale für politische Bildung]], [https://www.politische-bildung-brandenburg.de/wahlprogramme-im-vergleich politische-bildung-brandenburg.de: ''Wahlprogramme zur Bundestagswahl 2021 im Vergleich'']
+* [https://www.verbandsbuero.de/bundestagswahl-2021/ verbandsbuero.de: ''Übersicht aller Forderungen von verschiedenen Vereinen und Verbänden zur Bundestagswahl 2021'']
+* [https://wahlatlas.net/btw/21/ wahlatlas.net]: Interaktive Karten der Wahlkreise zu Altersaufbau, Wirtschaft, Bildung u.&nbsp;a., umgerechnetes Ergebnis der Vorperiode
+* [https://www.wahl-o-mat.de/bundestagswahl2021/app/main_app.html Wahl-O-Mat] – Plattform der Bundeszentrale für politische Bildung mit 38 Fragen und 39 Parteien
+* [https://parteivergleich.eu/index.php?Wahl=Bundestagswahl_2021 Parteivergleich.eu] – Wahlhilfe mit 36 Parteien und 87 Fragen zur Bundestagswahl
+* [https://btw21.deinwal.de/ DeinWal zur Bundestagswahl 2021] – Die Bundestagsparteien und ihr Abstimmungsverhalten im Vergleich
+* [https://www.kandidierendencheck.de/bundestag KandidierendenCheck.de] – KandidierendenCheck der Bundestagswahl-Direktkandidaten (von abgeordnetenwatch.de)
+* [https://www.dw.com/de/die-bundestagswahl-in-zahlen-ein-geteiltes-land/a-59338459 ''Die Bundestagswahl in Zahlen – Ein geteiltes Land''] (auf [[Deutsche Welle|dw.com]])
+* [https://www.zeit.de/politik/deutschland/2021-09/bundestag-interaktive-sitzverteilung-bundestagswahl-abgeordnete ''Bundestag – So groß und jung wie noch nie''] (Sitzverteilung, interaktive Karte auf zeit.de)
+* [https://www.tagesschau.de/wahl/archiv/2021-09-26-BT-DE/umfrage-alter.shtml Grafiken] (auf [[tagesschau.de]])
+
+; Wahlprogramme der Parteien
+* [https://www.mdr.de/nachrichten/deutschland/wahlen/bundestagswahl/wahlprogramm-parteien-vergleich-100.html Wahlprogramme der aktuell im Bundestag vertretenen Parteien im Vergleich], [[Mitteldeutscher Rundfunk|MDR.de]]
+* Wahlprogramm CDU/CSU: [https://www.csu.de/common/download/Regierungsprogramm.pdf ''Das Programm für Stabilität und Erneuerung. Gemeinsam für ein modernes Deutschland''] (PDF; 988&nbsp;kB)
+* Wahlprogramm SPD: [https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD-Zukunftsprogramm.pdf ''Das Zukunftsprogramm. Wofür wir stehen. Was uns antreibt. Wonach wir streben.''] (PDF; 2,4&nbsp;MB)
+* Wahlprogramm AfD: [https://www.afd.de/wp-content/uploads/sites/111/2021/06/20210611_AfD_Programm_2021.pdf ''Deutschland. Aber normal. Programm der Alternative für Deutschland für die Wahl zum 20. Deutschen Bundestag''] (PDF; 2,2&nbsp;MB)
+* Wahlprogramm FDP: [https://www.fdp.de/sites/default/files/2021-06/FDP_Programm_Bundestagswahl2021_1.pdf ''Nie gab es mehr zu tun. Wahlprogramm der Freien Demokraten''] (PDF; 1,4&nbsp;MB)
+* Wahlprogramm LINKE: [https://www.die-linke.de/fileadmin/download/wahlen2021/Wahlprogramm/DIE_LINKE_Wahlprogramm_zur_Bundestagswahl_2021.pdf ''Zeit zu handeln: Für soziale Sicherheit, Frieden und Klimagerechtigkeit''] (PDF; 3,2&nbsp;MB)
+* Wahlprogramm GRÜNE: [https://cms.gruene.de/uploads/documents/Wahlprogramm-DIE-GRUENEN-Bundestagswahl-2021_barrierefrei.pdf ''Deutschland. Alles ist drin. Bundestagswahlprogramm 2021''] (PDF; 1,1&nbsp;MB)
+* Wahlprogramm CSU: [https://www.csu.de/common/download/CSU-Programm_Gut_fuer_Bayern_Gut_fuer_Deutschland_final.pdf ''Das CSU-Programm. Gut für Bayern. Gut für Deutschland.''] (PDF; 624&nbsp;kB)
+* Wahlprogramm FREIE WÄHLER: [https://www.freiewaehler.eu/template/elemente/203/FREIE%20W%C3%84HLER_Wahlprogramm-BTW21.pdf ''Stabilität, Sicherheit, Freiheit – die Kraft der Mitte!''] (PDF; 625&nbsp;kB)
+* Wahlprogramm Die PARTEI: [https://www.die-partei.de/btw21/ PARTEI-Programm zur Bundestagswahl 2021]
+* Wahlprogramm Tierschutzpartei: [https://www.tierschutzpartei.de/wahlprogramm-bundestagswahl-2021/ ''Unser Umsetzungsprogramm 2021–2025 für Mensch · Umwelt · Tier – Was zu tun ist, um Ungerechtigkeit, Ausbeutung und Tierqual zu beenden. #Mitgefühlwählen!'']
+* Wahlprogramm NPD: [https://npd.de/wahlprogramm-2021/ ''Unsere Freiheit ist unverhandelbar!'']
+* Wahlprogramm PIRATEN: [https://wiki.piratenpartei.de/wiki/images/9/9e/Wahlprogramm_zur_Bundestagswahl_2021_der_Piratenpartei_Deutschland.pdf ''Wahlprogramm zur Bundestagswahl 2021 der Piratenpartei Deutschland''] (PDF; 1,5&nbsp;MB)
+* Wahlprogramm ÖDP: [https://www.oedp.de/fileadmin/user_upload/bundesverband/programm/programme/OEDPWahlprogrammBundestagswahl2021.pdf ''Wahlprogramm zur Bundestagswahl 2021. Das gute gewinnt!''] (PDF; 404&nbsp;kB)
+* Wahlprogramm V-Partei³: [https://v-partei.de/wp-content/uploads/V-Partei%C2%B3-Wahlprogramm-BTW-2021.pdf ''Plan V statt Planet B''] (PDF; 1,7&nbsp;MB)
+* Wahlprogramm BP: [https://bayernpartei.de/wp-content/uploads/2021/08/Bundestagswahlprogramms-2021-der-Bayernpartei.pdf ''Innovationen statt Verbote: Der bayerische Zukunftsplan''] (PDF; 119&nbsp;kB)
+* Wahlprogramm MLPD: [https://www.mlpd.de/broschueren/wahlprogramm/ ''Nur noch Krisen, eine Lösung: Sozialismus!'']
+* Wahlprogramm DKP: [https://dkp.de/wp-content/uploads/programmatik/Wahlprogramm_2021.pdf ''Die Krise heißt Kapitalismus. Antworten der DKP auf die Probleme unserer Zeit. DKP wählen und aktiv werden!''] (PDF; 3,4&nbsp;MB)
+* Wahlprogramm Die Humanisten: [https://www.diehumanisten.de/wp-content/uploads/DieHumanisten_Wahlprogramm_BTW-2021.pdf ''Unser Herz brennt für Fakten!''] (PDF; 28&nbsp;MB)
+* Wahlprogramm dieBasis: [https://diebasis-partei.de/wp-content/uploads/2021/07/2020-11-dieBasis-Rahmenprogramm.pdf ''Rahmenprogramm''] (PDF; 390&nbsp;kB)
+* Wahlprogramm SSW: [https://www.ssw.de/fileadmin/user_upload/Bundestagswahlprogramm_2021-08.05.21.pdf ''SSW – Deine Stimme für Schleswig-Holstein''] (PDF; 968&nbsp;kB)
+* Wahlprogramm Team Todenhöfer: [https://8ee9f2aa-fdd0-4771-8e4d-4e76bf0921f0.filesusr.com/ugd/5d11c2_c8f45df263304e948dcde8f388c79237.pdf ''Unsere Vision für Deutschland. Das Parteiprogramm.''] (PDF; 1,2&nbsp;MB)
+* Wahlprogramm Volt: [https://assets.volteuropa.org/2021-05/Volt_BTW21_Wahlprogramm_Lang_1.pdf ''Unsere Zukunft. Made in Europe.''] (PDF; 1,8&nbsp;MB)
+* Wahlprogramm Gesundheitsforschung: [https://parteifuergesundheitsforschung.de/wahlprogramm-der-partei-fuer-gesundheitsforschung-fuer-die-bundestagswahl-2017 ''Partei für Gesundheitsforschung – für die schnellere Entwicklung wirksamer Medizin gegen Alterskrankheiten'']
+* Wahlprogramm BüSo: [https://www.bueso.de/kurzprogramm ''Kurzprogramm – Dafür steht die BüSo'']
+* Wahlprogramm DiB: [https://bewegung.jetzt/wp-content/uploads/2021/08/BTW-Programm-2021-Web.pdf ''Politik. Anders. Machen''] (PDF)
+* Wahlprogramm Europäische Partei LIEBE: [https://liebe-ep.eu/de/programm/ ''Programm der Europäischen Partei LIEBE'']
+* Wahlprogramm Tierschutzallianz: [https://www.tierschutzallianz.de/images/materialien/wahlen/Wahlen2021/Wahlprogramm_BTW2021.pdf ''Menschlich handeln – Tiere schützen''] (PDF; 9,5&nbsp;MB)
+* Wahlprogramm Die Urbane: [https://www.die-urbane.de/programm.html ''2021er Parteiprogramm von Die Urbane. Eine HipHop Partei.'']
+* Wahlprogramm Bündnis C: [https://buendnis-c.de/wp-content/uploads/2021/01/Kurzprogramm-01-2021_ONLINE.pdf ''Die Krise als Chance – für eine christlich-innovative Politik – Kurzprogramm von Bündnis&nbsp;C.''] (PDF; 2,6&nbsp;MB)
+
+== Einzelnachweise ==
+<references responsive />
+
+{{NaviBlock
+|Navigationsleiste Bundestagswahlen
+|Navigationsleiste Nationale Wahlen in der Europäischen Union 2021
+}}
+
+[[Kategorie:Bundestagswahl|#2021]]
+[[Kategorie:Parlamentswahl 2021|Deutscher Bundestag]]
+[[Kategorie:Armin Laschet]]
+[[Kategorie:Olaf Scholz]]

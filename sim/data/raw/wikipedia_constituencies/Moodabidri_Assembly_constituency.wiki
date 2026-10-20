@@ -1,0 +1,280 @@
+{{short description|Legislative Assembly constituency in Karnataka State, India}}
+{{Use Indian English|date=February 2023}}
+{{Use dmy dates|date=February 2021}}
+{{Infobox Indian constituency
+| name = Moodabidri
+| type = SLA
+| constituency_no = 201
+| map_image = 201-Moodabidri constituency.svg
+| state = [[Karnataka]]
+| district = [[Dakshina Kannada district|Dakshina Kannada]]
+| loksabha_cons = [[Dakshina Kannada Lok Sabha constituency|Dakshina Kannada]]
+| established = 1951
+| reservation = None
+| electors = {{formatnum:205099}} (2023)<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023 |url-access=limited}}</ref>{{update after|2028|7}}
+| mla = [[Umanatha Kotian|Umanatha A. Kotian]]
+| party = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by = [[Abhayachandra Jain]]
+}}
+
+'''Moodabidri Assembly constituency''' is one of the 224 [[Karnataka Legislative Assembly|Legislative Assembly]] constituencies of [[Karnataka]] in [[India]].<ref name=electors2019>{{cite web |url=https://www.ceokarnataka.kar.nic.in/PCELE2019/GE2019_VOTERS_COUNT.pdf |title=Karnataka Loksabha Elections - 2019 - Voters Count |website=ceokarnataka.kar.nic.in |accessdate= 10 February 2021}}</ref>
+
+It is part of [[Dakshina Kannada district]].
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#ABDADC" | [[1952 Madras State Legislative Assembly election|1952]] || N. N. Suvarna || {{Full party name with color|Indian National Congress}}
+|-
+| bgcolor="#FFF58A" | [[1962 Mysore State Legislative Assembly election|1962]] || Gopal Salenna || {{Full party name with color|Swatantra Party|rowspan=2}}
+|-
+| bgcolor="#FFF58A" | [[1967 Mysore State Legislative Assembly election|1967]] || K. R. Shetty
+|-
+| bgcolor="#FFF58A" | [[1972 Mysore State Legislative Assembly election|1972]] ||rowspan =2|Damodar Mulky || {{Full party name with color|Indian National Congress}}
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || {{Full party name with color|Indian National Congress (I)}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] ||rowspan =2|[[K. Amarnath Shetty]] || {{Full party name with color|Janata Party|rowspan=2}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]] || 
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]] || K. Somappa Suvarna || {{Full party name with color|Indian National Congress}}
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]] || [[K. Amarnath Shetty]] || {{Full party name with color|Janata Dal}}
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]] || rowspan="4" | [[Abhayachandra Jain]] || {{Full party name with color|Indian National Congress|rowspan=4}}
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]]
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]]
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || rowspan="2" | [[Umanatha Kotian]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Moodabidri <ref name="Karnataka Assembly Elections 2023: Moodabidri">{{cite news |title=Karnataka Assembly Elections 2023: Moodabidri |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10201.htm?ac=201 |access-date=9 April 2025 |work= |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250409143848/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10201.htm?ac=201 |archive-date=9 April 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Umanatha Kotian]] |party = Bharatiya Janata Party |votes = 86,925 |percentage = 54.77% |change = {{decrease}}2.67 }}
+{{Election box candidate with party link |candidate = Mithun M. Rai |party = Indian National Congress |votes = 64,457 |percentage = 40.61% |change = {{increase}}2.75 }}
+{{Election box candidate with party link |candidate = Alphonse Franko |party = Social Democratic Party of India |votes = 3,617 |percentage = 2.28% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Dr. Amarashree Amarnath Shetty |party = Janata Dal (Secular) |votes = 1,533 |percentage = 0.97% |change = {{decrease}}0.24 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 837 |percentage = 0.53% |change = {{decrease}}0.15 }}
+{{Election box margin of victory |votes = 22,468 |percentage = 14.16% |change = {{decrease}}5.41 }}
+{{Election box turnout |votes = 159,142 |percentage = 77.59% |change = {{increase}}1.40 }}
+{{Election box total valid |votes= 158,721}}
+{{Election box registered electors |reg. electors = 205,099 |ref = |change = {{increase}}2.52 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}2.67 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Moodabidri <ref name=election2018>{{cite web |url=https://old.eci.gov.in/files/file/6933-karnataka-2018/ |title=Karnataka Legislative Assembly Election - 2018 |website=Election Commission of India |accessdate= 4 February 2021}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Umanatha Kotian]] |party = Bharatiya Janata Party |votes = 87,444 |percentage = 57.44% |change = {{increase}}24.10 }}
+{{Election box candidate with party link |candidate = K. Abhayachandra |party = Indian National Congress |votes = 57,645 |percentage = 37.86% |change = {{increase}}1.40 }}
+{{Election box candidate with party link |candidate = Ashwin Jossy Pereira |party = Independent politician |votes = 2,111 |percentage = 1.39% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Jeevan Krishna Shetty |party = Janata Dal (Secular) |votes = 1,845 |percentage = 1.21% |change = {{decrease}}12.83 }}
+{{Election box candidate with party link |candidate = K. Yadava Shetty |party = Communist Party of India (Marxist) |votes = 1,114 |percentage = 0.73% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,037 |percentage = 0.68% |change = ''New'' }}
+{{Election box margin of victory |votes = 29,799 |percentage = 19.57% |change = {{increase}}16.45 }}
+{{Election box turnout |votes = 152,431 |percentage = 76.19% |change = {{increase}}1.95 }}
+{{Election box total valid |votes= 152,247}}
+{{Election box registered electors |reg. electors = 200,066 |ref = |change = {{increase}}15.28 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}20.98 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Abhayachandra Jain]] |party = Indian National Congress |votes = 53,180 |percentage = 36.46% |change = {{decrease}}3.85 }}
+{{Election box candidate with party link |candidate = [[Umanatha Kotian]] |party = Bharatiya Janata Party |votes = 48,630 |percentage = 33.34% |change = {{increase}}1.95 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal (Secular) |votes = 20,471 |percentage = 14.04% |change = {{decrease}}9.46 }}
+{{Election box candidate with party link |candidate = Ismail. B |party = Social Democratic Party of India |votes = 3,523 |percentage = 2.42% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Abhaya Kumar Jain |party = Independent politician |votes = 1,650 |percentage = 1.13% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Michel Lobo |party = Karnataka Janata Paksha |votes = 1,354 |percentage = 0.93% |change = ''New'' }}
+{{Election box margin of victory |votes = 4,550 |percentage = 3.12% |change = {{decrease}}5.80 }}
+{{Election box turnout |votes = 128,853 |percentage = 74.24% |change = {{increase}}1.70 }}
+{{Election box total valid |votes= 145,853}}
+{{Election box registered electors |reg. electors = 173,553 |ref = |change = {{increase}}13.42 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}3.85 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Abhayachandra Jain]] |party = Indian National Congress |votes = 44,744 |percentage = 40.31% |change = {{increase}}3.99 }}
+{{Election box candidate with party link |candidate = K. P. Jagadish Adhikari |party = Bharatiya Janata Party |votes = 34,841 |percentage = 31.39% |change = {{increase}}2.52 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal (Secular) |votes = 26,083 |percentage = 23.50% |change = {{decrease}}9.24 }}
+{{Election box candidate with party link |candidate = Mohammed Farooq |party = Bahujan Samaj Party |votes = 2,297 |percentage = 2.07% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Steven Vincent D'souza |party = Independent politician |votes = 1,984 |percentage = 1.79% |change = ''New'' }}
+{{Election box candidate with party link |candidate = D. R. Raju Poojary |party = Samajwadi Party |votes = 1,054 |percentage = 0.95% |change = ''New'' }}
+{{Election box margin of victory |votes = 9,903 |percentage = 8.92% |change = {{increase}}5.34 }}
+{{Election box turnout |votes = 111,004 |percentage = 72.54% |change = {{increase}}3.02 }}
+{{Election box total valid |votes= 111,003}}
+{{Election box registered electors |reg. electors = 153,024 |ref = |change = {{increase}}29.09 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}3.99 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Abhayachandra Jain]] |party = Indian National Congress |votes = 29,926 |percentage = 36.32% |change = {{decrease}}14.52 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal (Secular) |votes = 26,977 |percentage = 32.74% |change = {{increase}}31.78 }}
+{{Election box candidate with party link |candidate = Kotian Ms |party = Bharatiya Janata Party |votes = 23,788 |percentage = 28.87% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Robert Rosario |party = Kannada Nadu Party |votes = 1,712 |percentage = 2.08% |change = ''New'' }}
+{{Election box margin of victory |votes = 2,949 |percentage = 3.58% |change = {{decrease}}2.41 }}
+{{Election box turnout |votes = 82,403 |percentage = 69.52% |change = {{decrease}}0.27 }}
+{{Election box total valid |votes= 82,403}}
+{{Election box registered electors |reg. electors = 118,538 |ref = |change = {{increase}}12.49 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}14.52 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Abhayachandra Jain]] |party = Indian National Congress |votes = 35,588 |percentage = 50.84% |change = {{increase}}22.88 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal (United) |votes = 31,398 |percentage = 44.86% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. G. Pereira |party = Bahujan Samaj Party |votes = 1,421 |percentage = 2.03% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Daniel D. Souza |party = Janata Dal (Secular) |votes = 674 |percentage = 0.96% |change = ''New'' }}
+{{Election box candidate with party link |candidate = S. Sathish Salian |party = Kannada Chalavali Vatal Paksha |votes = 521 |percentage = 0.74% |change = ''New'' }}
+{{Election box margin of victory |votes = 4,190 |percentage = 5.99% |change = {{decrease}}13.53 }}
+{{Election box turnout |votes = 73,538 |percentage = 69.79% |change = {{decrease}}0.77 }}
+{{Election box total valid |votes= 69,998}}
+{{Election box rejected |votes = 3,540 |percentage = 4.81% |change = {{increase}}3.60 }}
+{{Election box registered electors |reg. electors = 105,372 |ref = |change = {{increase}}4.68 }}
+{{Election box gain |winner = Indian National Congress |loser = Janata Dal |swing = {{increase}}3.35 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal |votes = 33,319 |percentage = 47.49% |change = {{increase}}3.75 }}
+{{Election box candidate with party link |candidate = K. Somappa Suvarna |party = Indian National Congress |votes = 19,620 |percentage = 27.96% |change = {{decrease}}23.94 }}
+{{Election box candidate with party link |candidate = M. S. Kotian |party = Bharatiya Janata Party |votes = 9,331 |percentage = 13.30% |change = {{increase}}10.81 }}
+{{Election box candidate with party link |candidate = Dr. Damodhar Mulky |party = Karnataka Pradesh Congress Committee |votes = 7,360 |percentage = 10.49% |change = ''New'' }}
+{{Election box margin of victory |votes = 13,699 |percentage = 19.52% |change = {{increase}}11.36 }}
+{{Election box turnout |votes = 71,028 |percentage = 70.56% |change = {{decrease}}1.32 }}
+{{Election box total valid |votes= 70,163}}
+{{Election box rejected |votes = 857 |percentage = 1.21% |change = {{decrease}}2.84 }}
+{{Election box registered electors |reg. electors = 100,664 |ref = |change = {{increase}}3.93 }}
+{{Election box gain |winner = Janata Dal |loser = Indian National Congress |swing = {{decrease}}4.41 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Somappa Suvarna |party = Indian National Congress |votes = 34,667 |percentage = 51.90% |change = {{increase}}4.03 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Dal |votes = 29,219 |percentage = 43.74% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Keshava Rai |party = Bharatiya Janata Party |votes = 1,664 |percentage = 2.49% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Robert D. Souza |party = Janata Party |votes = 1,125 |percentage = 1.68% |change = ''New'' }}
+{{Election box margin of victory |votes = 5,448 |percentage = 8.16% |change = {{increase}}5.32 }}
+{{Election box turnout |votes = 69,621 |percentage = 71.88% |change = {{decrease}}3.28 }}
+{{Election box total valid |votes= 66,799}}
+{{Election box rejected |votes = 2,822 |percentage = 4.05% |change = {{increase}}3.21 }}
+{{Election box registered electors |reg. electors = 96,857 |ref = |change = {{increase}}27.62 }}
+{{Election box gain |winner = Indian National Congress |loser = Janata Party |swing = {{increase}}1.19 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Party |votes = 28,683 |percentage = 50.71% |change = {{decrease}}4.68 }}
+{{Election box candidate with party link |candidate = K. Somappa Suvarna |party = Indian National Congress |votes = 27,075 |percentage = 47.87% |change = {{increase}}3.26 }}
+{{Election box candidate with party link |candidate = K. Shivaraya Shenoy |party = Independent politician |votes = 525 |percentage = 0.93% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,608 |percentage = 2.84% |change = {{decrease}}7.94 }}
+{{Election box turnout |votes = 57,041 |percentage = 75.16% |change = {{increase}}6.26 }}
+{{Election box total valid |votes= 56,562}}
+{{Election box rejected |votes = 479 |percentage = 0.84% |change = {{decrease}}0.99 }}
+{{Election box registered electors |reg. electors = 75,897 |ref = |change = {{increase}}16.38 }}
+{{Election box hold with party link |winner = Janata Party |swing = {{decrease}}4.68 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Amarnatha Sheety. K |party = Janata Party |votes = 24,433 |percentage = 55.39% |change = {{increase}}12.37 }}
+{{Election box candidate with party link |candidate = Devdas Kattemar |party = Indian National Congress |votes = 19,676 |percentage = 44.61% |change = {{increase}}40.18 }}
+{{Election box margin of victory |votes = 4,757 |percentage = 10.78% |change = {{increase}}1.25 }}
+{{Election box turnout |votes = 44,932 |percentage = 68.90% |change = {{decrease}}7.98 }}
+{{Election box total valid |votes= 44,109}}
+{{Election box rejected |votes = 823 |percentage = 1.83% |change = {{increase}}0.30 }}
+{{Election box registered electors |reg. electors = 65,213 |ref = |change = {{increase}}0.55 }}
+{{Election box gain |winner = Janata Party |loser = Indian National Congress (I) |swing = {{increase}}2.84 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Damodar Mulky |party = Indian National Congress (I) |votes = 25,800 |percentage = 52.55% |change = ''New'' }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Janata Party |votes = 21,121 |percentage = 43.02% |change = ''New'' }}
+{{Election box candidate with party link |candidate = S. D. Samrajya |party = Indian National Congress |votes = 2,175 |percentage = 4.43% |change = {{decrease}}60.51 }}
+{{Election box margin of victory |votes = 4,679 |percentage = 9.53% |change = {{decrease}}22.51 }}
+{{Election box turnout |votes = 49,860 |percentage = 76.88% |change = {{increase}}5.69 }}
+{{Election box total valid |votes= 49,096}}
+{{Election box rejected |votes = 764 |percentage = 1.53% |change = {{increase}}1.53 }}
+{{Election box registered electors |reg. electors = 64,856 |ref = |change = {{increase}}17.08 }}
+{{Election box gain |winner = Indian National Congress (I) |loser = Indian National Congress |swing = {{decrease}}12.39 }}
+{{Election box end}}
+
+=== Assembly Election 1972 ===
+{{Election box begin |title = [[1972 Mysore State Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1972 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-url=https://web.archive.org/web/20101006074555/http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Damodar Moolki |party = Indian National Congress |votes = 25,121 |percentage = 64.94% |change = {{increase}}27.17 }}
+{{Election box candidate with party link |candidate = [[K. Amarnath Shetty]] |party = Indian National Congress (Organisation) |votes = 12,727 |percentage = 32.90% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Perody Vittal Shetty |party = Independent politician |votes = 836 |percentage = 2.16% |change = ''New'' }}
+{{Election box margin of victory |votes = 12,394 |percentage = 32.04% |change = {{increase}}26.39 }}
+{{Election box turnout |votes = 39,433 |percentage = 71.19% |change = {{increase}}2.14 }}
+{{Election box total valid |votes= 38,684}}
+{{Election box registered electors |reg. electors = 55,393 |ref = |change = {{increase}}13.02 }}
+{{Election box gain |winner = Indian National Congress |loser = Swatantra Party |swing = {{increase}}21.52 }}
+{{Election box end}}
+
+=== Assembly Election 1967 ===
+{{Election box begin |title = [[1967 Mysore State Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1967 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-url=https://web.archive.org/web/20101006083645/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. R. Shetty |party = Swatantra Party |votes = 13,940 |percentage = 43.42% |change = {{decrease}}7.21 }}
+{{Election box candidate with party link |candidate = B. G. Das |party = Indian National Congress |votes = 12,126 |percentage = 37.77% |change = {{decrease}}11.60 }}
+{{Election box candidate with party link |candidate = S. Aikal |party = Praja Socialist Party |votes = 6,037 |percentage = 18.81% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,814 |percentage = 5.65% |change = {{increase}}4.40 }}
+{{Election box turnout |votes = 33,845 |percentage = 69.05% |change = {{increase}}24.51 }}
+{{Election box total valid |votes= 32,103}}
+{{Election box registered electors |reg. electors = 49,012 |ref = |change = {{increase}}0.50 }}
+{{Election box hold with party link |winner = Swatantra Party |swing = {{decrease}}7.21 }}
+{{Election box end}}
+
+=== Assembly Election 1962 ===
+{{Election box begin |title = [[1962 Mysore State Legislative Assembly election]] : Moodabidri <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1962 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-url=https://web.archive.org/web/20101006093153/http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Gopal Salenna |party = Swatantra Party |votes = 10,431 |percentage = 50.63% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Manjappa Ullal |party = Indian National Congress |votes = 10,173 |percentage = 49.37% |change = {{decrease}}13.10 }}
+{{Election box margin of victory |votes = 258 |percentage = 1.25% |change = {{decrease}}40.95 }}
+{{Election box turnout |votes = 21,720 |percentage = 44.54% |change = {{decrease}}17.00 }}
+{{Election box total valid |votes= 20,604}}
+{{Election box registered electors |reg. electors = 48,770 |ref = |change = {{decrease}}28.93 }}
+{{Election box gain |winner = Swatantra Party |loser = Indian National Congress |swing = {{decrease}}11.84 }}
+{{Election box end}}
+
+=== Assembly Election 1952 ===
+{{Election box begin |title = [[1952 Madras State Legislative Assembly election]] : Mulky <ref>{{cite web| last = Election Commission of India| title=Statistical Report on General Election 1951 : To the Legislative Assembly of Madras| url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf| access-date=2014-10-14|archive-date=27 January 2013|archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = N. N. Suvarna |party = Indian National Congress |votes = 26,381 |percentage = 62.47% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sanjeevanath |party = Socialist Party (India, 1948) |votes = 8,562 |percentage = 20.28% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Karkal Sadasiva Rao |party = Bharatiya Jana Sangh |votes = 5,267 |percentage = 12.47% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. D. Souza |party = Independent politician |votes = 2,019 |percentage = 4.78% |change = ''New'' }}
+{{Election box margin of victory |votes = 17,819 |percentage = 42.20% |change = }}
+{{Election box turnout |votes = 42,229 |percentage = 61.54% |change = }}
+{{Election box total valid |votes= 42,229}}
+{{Election box registered electors |reg. electors = 68,621 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |swing = }}
+{{Election box end}}
+
+==See also==
+* [[List of constituencies of the Karnataka Legislative Assembly]]
+* [[Dakshina Kannada district]]
+
+==References==
+{{reflist}}
+
+{{Assembly constituencies of Karnataka}}
+
+{{coord|13.07|75|display=title}}
+
+[[Category:Dakshina Kannada district]]
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:1951 establishments in Mysore State]]

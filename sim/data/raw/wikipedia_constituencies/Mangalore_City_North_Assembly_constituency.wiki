@@ -1,0 +1,109 @@
+{{Short description|Constituency of the Karnataka legislative assembly in India}}
+{{Use dmy dates|date=January 2022}}
+{{Use Indian English|date=April 2018}}
+{{Infobox Indian constituency
+| name         = Mangalore City North
+| state        = [[Karnataka]]
+| district     = [[Dakshina Kannada]]
+| constituency_no = 202
+| type  = SLA
+| reservation    =  None
+| map_image = 202-Mangalore City North constituency.svg
+| established  = 2008
+| electors     = {{formatnum:249464}} (2023)<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| mla          = [[Bharath Shetty Y|Y. Bharath Shetty]]
+| party        = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by  = [[Mohiuddin Bava]]
+}}
+'''Mangalore City North Assembly constituency''' is one of the [[Karnataka Legislative Assembly|Karnataka Legislative Assemblies]] or [[Vidhan Sabha]] constituencies in [[Karnataka]].<nowiki/><ref>{{Cite news|url=https://www.thehindu.com/news/cities/Mangalore/shock-for-bjp-congress-in-awe/article4698571.ece|title=Shock for BJP, Congress in awe|date=2013-05-09|newspaper=The Hindu|language=en-IN|issn=0971-751X|access-date=2016-11-25}}</ref> Mangalore City North is part of [[Dakshina Kannada Lok Sabha constituency]] along with seven other [[Vidhan Sabha]] segments, namely: 201. Moodabidri, 203. [[Mangalore City South]], 204. [[Mangalore Assembly constituency|Mangalore]], 205. Bantwal, 206. Puttur and 207. Sullia.
+
+== History ==
+During the 2007 delimitation exercise conducted by Election Commission of India, several villages from [[Moodabidri Assembly constituency|Moodabidri]], [[Bantval Assembly constituency|Bantval]] constituency and many villages from [[Surathkal Assembly constituency|Surathkal]] were included to form Mangalore City North constituency.<ref>{{Cite news|url=https://www.thehindu.com/todays-paper/tp-national/tp-karnataka/Mangalore-to-have-three-Assembly-segments/article14802322.ece|title=Mangalore to have three Assembly segments|date=2007-07-24|newspaper=The Hindu|language=en-IN|issn=0971-751X|access-date=2016-11-25}}</ref><ref>{{Cite news|url=https://www.dnaindia.com/bangalore/report-rebels-threaten-to-mar-congress-prospects-1823528|title=Rebels threaten to mar Congress prospects|date=17 April 2013|newspaper=DNA|language=en-IN|access-date=3 October 2019}}</ref> It is a part of [[Dakshina Kannada (Lok Sabha constituency)]] since [[Lok Sabha Elections 2009]].
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]] || [[J. Krishna Palemar]] || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]] || [[Mohiuddin Bava]] || {{Full party name with color|Indian National Congress}}
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || rowspan="2" | [[Y. Bharath Shetty|Dr. Y. Bharath Shetty]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Mangalore City North <ref name="Karnataka Assembly Elections 2023: Mangalore City North">{{cite news |title=Karnataka Assembly Elections 2023: Mangalore City North |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10202.htm?ac=202 |access-date=9 April 2025 |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250409133555/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10202.htm?ac=202 |archive-date=9 April 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Y. Bharath Shetty|Dr. Y. Bharath Shetty]] |party = Bharatiya Janata Party |votes = 103,531 |percentage = 56.77% |change = {{increase}}0.75 }}
+{{Election box candidate with party link |candidate = Inayath Ali |party = Indian National Congress |votes = 70,609 |percentage = 38.72% |change = {{decrease}}2.16 }}
+{{Election box candidate with party link |candidate = Moidin Bava |party = Janata Dal (Secular) |votes = 5,256 |percentage = 2.88% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,194 |percentage = 0.65% |change = {{decrease}}0.01 }}
+{{Election box margin of victory |votes = 32,922 |percentage = 18.05% |change = {{increase}}2.92 }}
+{{Election box turnout |votes = 183,007 |percentage = 73.36% |change = {{decrease}}1.73 }}
+{{Election box total valid |votes= 182,363}}
+{{Election box registered electors |reg. electors = 249,464 |ref = |change = {{increase}}6.22 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}0.75 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Mangalore City North <ref>{{cite web|url=https://www.news18.com/assembly-elections-2018/karnataka/mangalore-city-north-election-result|title=Mangalore City North Assembly Election 2018, Karnataka}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Y. Bharath Shetty|Dr. Y. Bharath Shetty]] |party = Bharatiya Janata Party |votes = 98,648 |percentage = 56.02% |change = {{increase}}7.25 }}
+{{Election box candidate with party link |candidate = [[Mohiuddin Bava]] |party = Indian National Congress |votes = 72,000 |percentage = 40.88% |change = {{decrease}}11.95 }}
+{{Election box candidate with party link |candidate = Muneer Katipalla |party = Communist Party of India (Marxist) |votes = 2,472 |percentage = 1.40% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,166 |percentage = 0.66% |change = ''New'' }}
+{{Election box margin of victory |votes = 26,648 |percentage = 15.13% |change = {{increase}}11.07 }}
+{{Election box turnout |votes = 176,362 |percentage = 75.09% |change = {{increase}}3.59 }}
+{{Election box total valid |votes= 176,104}}
+{{Election box registered electors |reg. electors = 234,856 |ref = |change = {{increase}}14.89 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}3.19 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Mangalore City North <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Mohiuddin Bava]] |party = Indian National Congress |votes = 69,897 |percentage = 52.83% |change = {{increase}}10.67 }}
+{{Election box candidate with party link |candidate = [[J. Krishna Palemar]] |party = Bharatiya Janata Party |votes = 64,524 |percentage = 48.77% |change = {{decrease}}4.33 }}
+{{Election box candidate with party link |candidate = Aboobakkar |party = Social Democratic Party of India |votes = 3,323 |percentage = 2.51% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Ramachandra Baikampady |party = Karnataka Janata Paksha |votes = 2,104 |percentage = 1.59% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Gulam Mohammed |party = Janata Dal (Secular) |votes = 1,808 |percentage = 1.37% |change = {{decrease}}0.56 }}
+{{Election box candidate with party link |candidate = H. Vinaya Acharya |party = Independent politician |votes = 1,536 |percentage = 1.16% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Supreeth Kumar Poojary |party = Nationalist Congress Party |votes = 1,136 |percentage = 0.86% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Maxim Pinto |party = Independent politician |votes = 878 |percentage = 0.66% |change = ''New'' }}
+{{Election box margin of victory |votes = 5,373 |percentage = 4.06% |change = {{decrease}}6.87 }}
+{{Election box turnout |votes = 146,165 |percentage = 71.50% |change = {{decrease}}0.68 }}
+{{Election box total valid |votes= 132,315}}
+{{Election box registered electors |reg. electors = 204,413 |ref = |change = {{increase}}11.80 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{decrease}}0.27 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Mangalore City North <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[J. Krishna Palemar]] |party = Bharatiya Janata Party |votes = 70,057 |percentage = 53.10% |change = ''New'' }}
+{{Election box candidate with party link |candidate = [[Mohiuddin Bava]] |party = Indian National Congress |votes = 55,631 |percentage = 42.16% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Amin. S. V |party = Janata Dal (Secular) |votes = 2,542 |percentage = 1.93% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Ananda Gatty |party = Independent politician |votes = 1,642 |percentage = 1.24% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Shashikala. M |party = Bahujan Samaj Party |votes = 1,322 |percentage = 1.00% |change = ''New'' }}
+{{Election box margin of victory |votes = 14,426 |percentage = 10.93% |change = }}
+{{Election box turnout |votes = 131,978 |percentage = 72.18% |change = }}
+{{Election box total valid |votes= 131,939}}
+{{Election box registered electors |reg. electors = 182,840 |ref = |change =  }}
+{{Election box new seat win |winner = Bharatiya Janata Party |swing = }}
+{{Election box end}}
+
+== References ==
+{{Reflist}}
+
+{{Vidhan Sabha constituencies of Karnataka}} 
+{{coord|12.97|74.83|display=title}}
+
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Dakshina Kannada district]]
+[[Category:2008 establishments in Karnataka]]
+[[Category:Government of Mangalore]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

@@ -1,0 +1,289 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=December 2021}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name            = Kottayam
+| type    = SLA
+| state    =  Kerala
+| constituency_no    =  97
+| map_image = CMS college physics block.jpg
+| map_caption = [[CMS College Kottayam]], the oldest existing college in India, established in 1815.
+| established     = 1957
+| reservation     = None
+| electors        = {{formatnum:128625}} (2016)
+| mla = [[Thiruvanchoor Radhakrishnan]]<br>{{small|[[Speaker of the Kerala Legislative Assembly]]}}
+| party           = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance        = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kottayam district|Kottayam]]
+}}
+'''Kottayam State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern India. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Kottayam Lok Sabha constituency]].<ref>{{cite web
+ | url = https://kottayam.nic.in/constituencies
+ | website = kottayam.nic.in
+ | title = State Assembly Constituencies in Kottayam district
+ |access-date  =16 March 2020
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[Thiruvanchoor Radhakrishnan]] of [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Kottayam Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kottayam.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Kottayam District
+ |access-date         = 13 March 2021
+ |archive-date         = 13 March 2011
+ |archive-url         = https://web.archive.org/web/20110313031449/http://www.ceo.kerala.gov.in/kottayam.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/Municipality)
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Kottayam]]
+|Municipality
+|[[Kottayam]]
+|-
+|2
+|[[Panachikkad]]
+|Grama panchayat
+|[[Kottayam]]
+|-
+|3
+|Vijayapuram
+|Grama panchayat
+|[[Kottayam]]
+|}
+
+== Members of the Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Niyama<br/>Sabha
+!Member
+! colspan="2"|Party
+!Tenure
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+|1st
+|P. Bhaskaran Nair
+|{{Full party name with color|Communist Party of India}}
+|1957–1960
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|2nd
+|M. P. Govindan Nair
+|{{Full party name with color|Indian National Congress}}
+|1960–1965
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|3rd
+|M. K. George
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)}}
+|1967–1970
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|4th
+|M. Thomas
+|1970–1977
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|5th
+|[[P. P. George (CPI politician)|P. P. George]]
+|{{Full party name with color|Communist Party of India}}
+|1977–1980
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|6th
+|[[K. M. Abraham (politician)|K. M. Abraham]]
+|{{Full party name with color|Communist Party of India (Marxist)}}
+|1980–1982
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|7th
+|N. Srinivasan
+|{{Full party name with color|Socialist Republican Party (Kerala)}}
+|1982–1987
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|8th
+| rowspan="3" |[[T. K. Ramakrishnan]]
+| {{Full party name with color|rowspan=3|Communist Party of India (Marxist)}}
+|1987–1991
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|9th
+|1991–1996
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|10th
+|1996–2001
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|11th
+|[[Mercy Ravi]]
+|{{Full party name with color|Indian National Congress}}
+|2001–2006
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|12th
+|[[V. N. Vasavan]]
+|{{Full party name with color|Communist Party of India (Marxist)}}
+|2006–2011
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+| rowspan="4" |[[Thiruvanchoor Radhakrishnan]]
+| {{Full party name with color|rowspan=4|Indian National Congress}}
+|2011–2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+| 2016–2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| 2021 – 2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|2026 – present 
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kottayam}}
+
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[Thiruvanchoor Radhakrishnan]]
+  |votes      = 68893
+  |percentage = 60.57
+  |change     = {{Increase}}6.85
+}}
+
+{{Election box  candidate with party link
+  |party      = CPI(M) 
+  |candidate  = Adv K. Anilkumar
+  |votes      = 32,907
+  |percentage = 28.93
+  |change     = {{Decrease}}9.4
+}}
+
+{{Election box candidate with party link
+  |party      = Bharath Dharma Jana Sena 
+  |candidate  = P. Anilkumar
+  |votes      = 9,726
+  |percentage = 8.55
+  |change     = {{Increase}}1.48
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party 
+  |candidate  = Dr. Celine Philip
+  |votes      = 1,202
+  |percentage = 1.06
+  |change     = New
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = [[None of the above]]
+  |votes      = 711
+  |percentage = 0.63
+  |change     = {{Increase}}0.24
+}}
+{{Election box candidate with party link
+  |party      = Socialist Unity Centre of India (Communist)
+  |candidate  = Ralesh Chandran
+  |votes      = 167
+  |percentage = 0.15
+  |change     = {{Increase}}0.03
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Shaiju Kurian
+  |votes      = 137
+  |percentage = 0.12
+  |change     = -
+}}
+{{Election box margin of victory|
+   |votes      = 35,986
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 113,747
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kottayam}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=Thiruvanchoor Radhakrishnan|votes=65,401|percentage=53.72|change={{decrease}}|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Adv K. Anilkumar|votes=46658|percentage=38.33|change={{increase}}|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Minerva Mohan|votes=8611|percentage=7.07|change={{decrease}}|}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=473|percentage=0.39|change=|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Sreekumar Chakkala|votes=374|percentage=0.31|change={{decrease}}|}}{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=M. K Shahazad|votes=144|percentage=0.12|change={{decrease}}|}}{{Election box candidate|party=ABHM|candidate=Arun Mangattu|votes=77|percentage=0.06|change=-}}{{Election box margin of victory||votes=18743|percentage=15.27|change={{decrease}}}}
+{{Election box turnout||votes=|percentage=|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}
+
+{{Election box end}}
+
+=== 2016 ===
+There were {{formatnum:164097}} registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kottayam}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=Thiruvanchoor Radhakrishnan|votes=73,894|percentage=57.46|change={{increase}}10.62|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Reji Sakaria|votes=40,262|percentage=31.31|change={{decrease}}14.92|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=M. S. Karunakaran|votes=12,582|percentage=9.78|change={{increase}}5.04|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=P. K. Geetha Krishnan|votes=651|percentage=0.51|change={{decrease}}1.00|}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=483|percentage=0.38|change=-|}}
+{{Election box candidate with party link|party=Samajwadi Party|candidate=Roy Chemmanam|votes=403|percentage=0.31|change=-|}}
+
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=Rejitha Jayaram|votes=182|percentage=0.14|change={{decrease}}0.10|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=John Joy|votes=88|percentage=0.07|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Payas C. P.|votes=58|percentage=0.05|change=-}}{{Election box margin of victory||votes=33,632|percentage=26.15|change={{increase}}25.54}}
+{{Election box turnout||votes=1,28,603|percentage=78.37|change={{increase}}0.85}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing={{increase}}10.62}}{{Election box end}}
+
+=== 2011 ===
+There were {{formatnum:148225}} registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kottayam}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thiruvanchoor Radhakrishnan|votes=53,825|percentage=46.84|change=|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=V. N. Vasavan|votes=53,114|percentage=46.23|change=-|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Narayanan Namboothiri|votes=5,449|percentage=4.74|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=V. S. Shajan|votes=1,737|percentage=1.51|change=-|}}{{Election box candidate with party link|party=Independent politician|candidate=Rajeev Abraham|votes=387|percentage=0.34|change=-|}}
+
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=N. K. Biju|votes=276|percentage=0.24|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=George P. Elias|votes=113|percentage=0.10|change=}}{{Election box margin of victory||votes=711|percentage=0.61|change=}}
+{{Election box turnout||votes=1,14,901|percentage=77.52|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+==See also==
+* [[Kottayam]]
+* [[Kottayam district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+* [[2021 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Kottayam district]]
+[[Category:Kottayam]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

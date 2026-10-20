@@ -1,0 +1,10 @@
+fitted: '2026-10-20'
+by: backtests/bt_politics.py
+note: error structure and cost of ruling from real Kerala results 1977-2026; other
+  values are defaults in kerala_sim/politics/params.py (A-PO register in ENGINES.md)
+values:
+  sigma_seat: 0.238
+  sigma_div: 0.075
+  rho_seat: 0.222
+  sigma_nat: 0.122
+  cost_of_ruling: 0.0189

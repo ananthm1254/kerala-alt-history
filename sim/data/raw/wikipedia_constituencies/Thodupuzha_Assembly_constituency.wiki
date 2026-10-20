@@ -1,0 +1,372 @@
+{{short description|Kerala Legislative Assembly Constituency in Kerala, India}}
+{{Use dmy dates|date=June 2019}}
+{{Use Indian English|date=June 2019}}
+{{Infobox Indian constituency
+| name = Thodupuzha
+| state = Kerala
+| type = SLA
+| constituency_no = 90
+| map_image = Thodupuzha Civil Station.jpg
+| map_caption = [[Thodupuzha]] Civil Station
+| established = 1957
+| reservation = None
+| electors = 1,95,987 (2016)
+| mla = [[Apu John Joseph]]
+| party = {{Party index link|Kerala Congress}}
+| latest_election_year = 2026
+| district = [[Idukki district|Idukki]]
+}}  
+'''Thodupuzha State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Idukki Lok Sabha constituency]].The current [[Kerala Legislative Assembly|MLA]] of [[Thodupuzha]] is [[Apu John Joseph]] of [[Kerala Congress]],who is currently serving as the [[Chief Whip]] in the [[Government of Kerala|government of Kerala.]]
+
+==Local self-governed segments==
+Thodupuzha Assembly constituency is composed of the following local self-governed segments:<ref name="idk">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/idukki.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Idukki district, Kerala.
+}}</ref>
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Thodupuzha]]
+|Municipality
+|[[Thodupuzha]]
+|-
+|2
+|Edavetty
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|3
+|[[Karimannoor]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|4
+|[[Karimkunnam, Idukki|Karimkunnam]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|5
+|[[Kodikulam]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|6
+|[[Kumaramangalam]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|7
+|[[Manakkad]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|8
+|[[Muttom, Thodupuzha|Muttom]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|9
+|[[Purapuzha]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|10
+|[[Udumbannoor]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|11
+|[[Vannappuram]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|12
+|[[Velliyamattom]]
+|Grama panchayat
+|[[Thodupuzha]]
+|-
+|13
+|[[Alacode, Idukki district|Alacode]]
+|Grama panchayat
+|[[Thodupuzha]] and Idukki
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+
+'''Key'''
+
+{{Party index link|Indian National Congress}} {{Party index link|Independent (politician)}} {{Party index link|Kerala Congress (Mani)}} {{Party index link|Kerala  Congress (Joseph)}}
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan="2" |Party
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+| rowspan="2" |C. A. Mathew
+| {{Full party name with color|rowspan=2|Indian National Congress}}
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|K. C. Zacharia
+| {{Full party name with color|Independent (politician)|shortname=Independent}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+| rowspan="5" |[[P. J. Joseph]]
+| {{Full party name with color|rowspan=2|Kerala Congress}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+| {{Full party name with color|rowspan=3|Kerala Congress (Joseph)|dab=y}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|[[P. T. Thomas]]
+| {{Full party name with color|Indian National Congress}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|P. J. Joseph
+| {{Full party name with color|Kerala Congress (Joseph)|dab=y}}
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|P. T. Thomas
+| {{Full party name with color|Indian National Congress}}
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+| rowspan="4" |P. J. Joseph
+| {{Full party name with color|Kerala Congress (Joseph)|dab=y}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+| {{Full party name with color|rowspan=2|Kerala Congress (M)|dab=y}}
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+| {{Full party name with color|Kerala Congress|rowspan=2}}
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|[[Apu John Joseph]]
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediately previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Thodupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress 
+  |candidate  = [[Apu John Joseph]]
+  |votes      = 84796
+  |percentage = 58.01
+  |change     = {{gain}}9.38
+}}
+{{Election box  candidate with party link
+  |party      = Kerala Congress (M)
+  |candidate  = Cyriac Chazhikadan
+  |votes      = 40,505
+  |percentage = 27.71
+  |change     = {{loss}}6.32
+}}
+{{Election box candidate with party link
+  |party      = Twenty20 Party 
+  |candidate  = Roy A. Varikkad
+  |votes      = 12,679
+  |percentage = 8.67
+  |change     = -
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party 
+  |candidate  = Adv. Basil John
+  |votes      = 2,603
+  |percentage = 1.78
+  |change     = New
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Ajay V Marar (Ajay Unni)
+  |votes      = 2,580
+  |percentage = 1.77
+  |change     = -
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India
+  |candidate  = Afsal M B
+  |votes      = 1,626
+  |percentage = 1.11
+  |change     = -
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 876
+  |percentage = 0.6
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Jomon John
+  |votes      = 267
+  |percentage = 0.18
+  |change     = -
+}}
+{{Election box candidate with party link
+  |party      = Socialist Unity Centre of India (Communist)
+  |candidate  = P T Varghese
+  |votes      = 234
+  |percentage = 0.16
+  |change     = {{loss}}0.04
+}}
+{{Election box margin of victory|
+   |votes      = 44,291
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,46,166
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Kerala Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+===2021===
+There were 201,210 registered voters in Thodupuzha Constituency for the 2021 Kerala Assembly election.<ref>{{Cite web|title=ceo.kerala.gov.in|url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf|url-status=live|archive-url=https://web.archive.org/web/20210416184312/http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf |archive-date=16 April 2021 }}</ref><ref>{{cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1190.htm?ac=90 |title=Election Commission of India |archive-url=https://web.archive.org/web/20210506205823/https://results.eci.gov.in/Result2021/ConstituencywiseS1190.htm?ac=90 |archive-date=6 May 2021 |url-status=dead |website=results.eci.gov.in}}</ref>
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Thodupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress 
+  |candidate  = [[P. J. Joseph]]
+  |votes      = 67,495
+  |percentage = 48.63
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Kerala Congress (M)
+  |candidate  =  Prof. K. I. Antony
+  |votes      = 47,236
+  |percentage = 34.03
+  |change     = {{loss}}20.05
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = Shyamraj P.
+  |votes      = 21,263
+  |percentage = 15.32
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party
+  |candidate  = Leethesh P. T.
+  |votes      = 934
+  |percentage = 0.67
+  |change     = {{gain}}0.36
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 674
+  |percentage = 0.49
+  |change     = {{loss}}0.37
+}}
+{{Election box candidate with party link
+  |party      = Independent (politician)
+  |candidate  = M. T. Thomas
+  |votes      = 562
+  |percentage = 0.40
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent (politician)
+  |candidate  = Parthasaradhi K.
+  |votes      = 370
+  |percentage = 0.27
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Socialist Unity Centre of India (Communist)
+  |candidate  = T. R. Sreedharan
+  |votes      = 273
+  |percentage = 0.20
+  |change     = {{loss}}0.37
+}}
+{{Election box margin of victory|
+   |votes      = 20,259
+   |percentage = 14.60
+   |change     = {{loss}}17.60
+}}
+{{Election box turnout|
+   |votes      = 138,807
+   |percentage = 72.59
+   |change     = {{gain}}0.35
+ }}
+{{Election box gain with party link|
+   |winner     = Kerala Congress 
+   |loser      = Kerala Congress (M)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,95,987 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Thodupuzha}}
+
+{{Election box winning candidate with party link|party=Kerala Congress (M)|candidate=P. J. Joseph|votes=76,177|percentage=54.08|change={{increase}}2.16|}}{{Election box candidate with party link|party=Left Democratic Front (Kerala)|candidate=Roy Varicattu|votes=30,977|percentage=21.08|change=|}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=S. Praveen|votes=28,845|percentage=20.37|change=|}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Roy Arackal|votes=1,294|percentage=0.91|change={{decrease}}3.31|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,219|percentage=0.86|change=-|}}{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=Nisha Jimmy|votes=811|percentage=0.57|change={{increase}}0.38|}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Najeeb Kalarickal|votes=710|percentage=0.50|change=-|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=P. J. Ambily|votes=440|percentage=0.31|change={{increase}}0.15}}{{Election box candidate with party link|party=Independent politician|candidate=Santhosh P. K.|votes=292|percentage=0.21|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=K. M. Veenas|votes=228|percentage=0.16|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Pareeth|votes=194|percentage=0.14|change=-}}{{Election box margin of victory||votes=45,587|percentage=32.20|change={{increase}}1.12}}
+{{Election box turnout||votes=1,41,574|percentage=72.24|change={{increase}}0.29}}
+
+{{Election box hold with party link|winner=Kerala Congress (M)|swing={{increase}}2.16}}{{Election box end}}
+
+=== 2011 ===
+There were 1,77,529 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Thodupuzha}}
+
+{{Election box candidate with party link|party=Kerala Congress (M)|candidate=P. J. Joseph|votes=66,325|percentage=51.92|change=|}}{{Election box candidate with party link|party=Independent politician|candidate=Joseph Augustine|votes=43,457|percentage=34.02|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. M. Velayudhan|votes=10,049|percentage=7.87|change=|}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=M. A. Najeeb|votes=5,386|percentage=4.22|change=|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Binu Sebastian|votes=677|percentage=0.53|change=-|}}{{Election box candidate with party link|party=Independent politician|candidate=C. R. Dileep Kumar|votes=655|percentage=0.51|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=T. S. Sreenivasan|votes=482|percentage=0.38|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Joman John|votes=282|percentage=0.22|change=-}}{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=Siby C. Mathew|votes=246|percentage=0.19|change=}}{{Election box candidate with party link|party=Kerala Janapaksham|candidate=Shibu Mon|votes=179|percentage=0.14|change=-}}{{Election box margin of victory||votes=22,868|percentage=17.90|change=}}
+{{Election box turnout||votes=1,27,738|percentage=71.95|change=}}
+
+{{Election box hold with party link|winner=Kerala Congress (M)|swing=}}{{Election box end}}
+
+==See also==
+* [[Thodupuzha]]
+* [[Idukki district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+==Notes==
+{{reflist|group=note}}
+
+==References==
+{{Reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:State assembly constituencies in Idukki district]]
+[[Category:Assembly constituencies of Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

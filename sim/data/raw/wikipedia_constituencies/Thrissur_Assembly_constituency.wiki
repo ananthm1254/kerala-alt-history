@@ -1,0 +1,284 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| state       = [[Kerala]]
+| name            = Thrissur
+| type  = SLA
+| constituency_no    =  67
+| map_image           = Gec thrissur.jpg
+| map_caption         = [[Government Engineering College, Thrissur]], the second-oldest Government Engineering College in the state.
+| established     = 1957
+| reservation     = None
+| electors        = 1,72,358 (2016)
+| mla             = [[Rajan Pallan]]
+| party           = [[Indian National Congress|INC]]
+| alliance        = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[Left Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year            = 2026
+| district        = [[Thrissur district|Thrissur]]
+}}  
+'''Thrissur''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Thrissur Lok Sabha constituency]].<ref>{{cite web 
+|url=http://keralaassembly.org/constitutencies.html
+|title=CONSTITUENCIES IN KERALA 
+|publisher=Kerala Assembly
+|access-date=2011-09-25}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[Rajan Pallan]] of [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Thrissur Assembly constituency is composed of the following 41 wards of the [[Thrissur Municipal Corporation]]:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thrissur.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = Local Self Governments in Assembly Constituencies of Thrissur District
+}}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;" 
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+|-
+|1
+|[[Punkunnam]]
+|2
+|[[Kuttankulangara]]
+|3
+|[[Patturaikkal]]
+|-
+|4
+|[[Viyyoor]]
+|5
+|[[Peringavu]]
+|6
+|[[Ramavarmapuram]]
+|-
+|7
+|[[Kuttumukku]]
+|8
+|[[Villadam]]
+|9
+|[[Cherur]]
+|-
+|10
+|[[Mukkattukara]]
+|11
+|[[Gandhinagar, Thrissur|Gandhinagar]]
+|12
+|[[Chembukkavu]]
+|-
+|13
+|[[Kizhakkumpattukara]]
+|14
+|[[Paravattani]]
+|15
+|[[Ollukkara]]
+|-
+|16
+|[[Nettissery]]
+|19
+|[[Krishnapuram, Thrissur|Krishnapuram]]
+|20
+|[[Kalathodu]]
+|-
+|21
+|[[Nadathara]]
+|22
+|[[Chelakkottukara]]
+|23
+|[[Mission Quarters]]
+|-
+|27
+|[[Kuttanellur]]
+|33
+|[[Chiyyaram]] North
+|34
+|[[Kannamkulangara]]
+|-
+|35
+|Pallikulam
+|36
+|[[Thekkinkadu Maidan|Thekkinkadu]]
+|37
+|[[Kottappuram, Thrissur|Kottappuram]]
+|-
+|38
+|[[Poothole]]
+|39
+|[[Kokkalai|Kokkala]]
+|40
+|[[Vadookkara]]
+|-
+|45
+|[[Karyattukara]]
+|46
+|[[Chettupuzha]]
+|47
+|[[Pullazhi]]
+|-
+|48
+|[[Olarikara]]
+|49
+|[[Elthuruth]]
+|50
+|[[Laloor]]
+|-
+|51
+|[[Aranattukara]]
+|52
+|[[Kanattukara]]
+|53
+|[[Ayyanthole]]
+|-
+|54
+|[[Civil Station]]
+|55
+|Puthurkkara
+|
+|
+|}
+
+==Election Results==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Thrissur}}
+{{Election box winning candidate with party link
+   |party=Indian National Congress
+   |candidate=[[Rajan Pallan]]
+   |votes=60,290
+   |percentage=48.55
+   |change={{increase}}15.03
+}}
+
+{{Election box candidate with party link
+   |party=Communist Party of India
+   |candidate=Alancode Leelakrishnan
+   |votes=33,487
+   |percentage=26.97
+   |change={{decrease}}7.28
+}}
+
+{{Election box candidate with party link
+   |party=Bharatiya Janata Party
+   |candidate=Padmaja Venugopal
+   |votes=28,662
+   |percentage=23.08
+   |change={{decrease}}8.22
+}}
+
+{{Election box candidate with party link
+   |party=Aam Aadmi Party
+   |candidate=Rani Anto
+   |votes=299
+   |percentage=0.24
+   |change=
+}}
+
+{{Election box candidate with party link
+   |party=Independent 
+   |candidate=Rajan M.
+   |votes=153
+   |percentage=0.12
+   |change=
+}}
+
+{{Election box candidate with party link
+   |party= Bahujan Samaj Party 
+   |candidate= Roslin Chacko 
+   |votes=138
+   |percentage=0.11
+   |change=
+}}
+
+{{Election box candidate with party link
+   |party=Communist Party of India (Marxist-Leninist) Liberation 
+   |candidate= Arshed Aziz
+   |votes=110
+   |percentage=0.09
+   |change=
+}}
+{{Election box candidate with party link
+   |party=None of the above
+   |candidate=None of the above
+   |votes=1,043
+   |percentage=0.84
+   |change={{increase}}0.28
+}}
+{{Election box margin of victory|
+   |votes      = 26,803
+   |percentage = 21.58
+   |change     = {{increase}}21.25
+}}
+{{Election box turnout|
+   |votes=1,24,182
+   |percentage=68.41
+   |change={{decrease}}2.32
+}}
+{{Election box gain with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India
+   |swing      = {{increase}}15.03
+}}
+{{Election box end}}
+
+===2021===
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Thrissur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[P. Balachandran (politician)|P. Balachandran]]|votes=44,263|percentage=34.25|change={{decrease}}7.94}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Padmaja Venugopal|votes=43,317|percentage=33.52|change={{decrease}}3.18}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[Suresh Gopi]]|votes=40,457|percentage=31.30|change={{increase}}11.84}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=712|percentage=0.56|change={{decrease}}0.33}}
+{{Election box candidate with party link|party=Independent politician|candidate=Ajith Menon Ponnemkattil|votes=252|percentage=0.19|change={{increase}}0.01}}
+{{Election box candidate with party link|party=Indian Gandhiyan Party|candidate=Thrissur Mukundan|votes=225|percentage=0.17|change={{increase}}0.11}}
+
+{{Election box margin of victory||votes=946|percentage=0.73|change={{decrease}}4.76}}
+{{Election box turnout||votes=1,29,237|percentage=70.73|change={{decrease}}3.06}}
+{{Election box hold with party link|winner=Communist Party of India|loser=Indian National Congress|swing={{decrease}}7.94}}
+{{Election box end}}
+
+===2016===
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Thrissur}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[V. S. Sunil Kumar]]|votes=53,664|percentage=42.19|change={{increase}}3.34}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Padmaja Venugopal|votes=46,677|percentage=36.70|change={{decrease}}16.49}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=B. Gopalakrishnan|votes=24,748|percentage=19.46|change={{increase}}13.52}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,128|percentage=0.89|change={{increase}}0.11}}
+{{Election box candidate with party link|party=Independent politician|candidate=Anthony J. Maliakal|votes=256|percentage=0.20|change={{increase}}0.20}}
+{{Election box candidate with party link|party=Samajwadi Party|candidate=P. S. Unnikrishnan|votes=226|percentage=0.18|change={{increase}}0.18}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Raji Mani|votes=154|percentage=0.12|change={{increase}}0.12}}
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=M. Pradeepan|votes=111|percentage=0.09|change={{increase}}0.09}}
+{{Election box candidate with party link|party=Indian Gandhiyan Party|candidate=Santhakumari K. V.|votes=74|percentage=0.06|change={{increase}}0.06}}
+
+{{Election box margin of victory||votes=6,987|percentage=5.49|change={{increase}}2.15}}
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing={{increase}}3.34}}
+{{Election box turnout||votes=1,27,191|percentage=73.79|change={{increase}}4.12}}
+{{Election box end}}
+
+===2011===
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Thrissur}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[Therambil Ramakrishnan]]|votes=59,991|percentage=53.19|change={{increase}}}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=[[P. Balachandran (politician)|P. Balachandran]]|votes=43,822|percentage=38.85|change={{increase}}}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Ravikumar Uppath|votes=6,697|percentage=5.94|change={{increase}}}}
+{{Election box candidate with party link|party=Independent politician|candidate=Therambil Radhakrishnan|votes=1,405|percentage=1.25|change={{increase}}}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=A. Jayaram|votes=879|percentage=0.78|change={{increase}}}}
+
+{{Election box margin of victory||votes=16,169|percentage=14.34|change={{increase}}}}
+{{Election box hold with party link|winner=Indian National Congress|swing=}}
+{{Election box turnout||votes=1,27,191|percentage=73.79|change={{increase}}}}
+{{Election box end}}
+
+==See also==
+* [[Thrissur]]
+* [[Thrissur district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+==References==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+{{Thrissur topics}}
+
+[[Category:State assembly constituencies in Thrissur district]]
+[[Category:Assembly constituencies of Kerala]]
+[[Category:Thrissur]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

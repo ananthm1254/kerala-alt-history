@@ -1,0 +1,334 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name            = Attingal
+| type  = SLA
+| loksabha_cons    = [[Attingal Lok Sabha constituency|Attingal]]
+| constituency_no    =  128
+| state = Kerala
+| map_image = Kilimanoor - panoramio.jpg
+| map_caption         = [[Kilimanoor]] town in the constituency.
+| established     = 1957
+| reservation     = SC
+| electors        = 2,02,123 (2021)
+| mla             = [[O. S. Ambika|O S Ambika]]
+| party           = [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance        = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year            = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Thiruvananthapuram district|Thiruvananthapuram]]
+}}  
+'''Attingal State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Attingal Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://trivandrum.nic.in/constituencies
+ |website     = trivandrum.nic.in
+ |title       = State Assembly Constituencies in Thiruvananthapuram district
+ |access-date  = 16 March 2020
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[O. S. Ambika]] of [[Communist Party of India (Marxist)|CPI(M)]].
+
+==Local self-governed segments==
+Attingal Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = Local Self Governments in Assembly Constituencies of Thiruvananthapuram District
+}}</ref>
+
+{{srn}}
+{|class="wikitable sortable static-row-numbers static-row-header-hash"
+! width="100px" | Name
+! width="130px" | Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+! width="100px" | [[Tehsil|Taluk]]
+|-
+| [[Attingal]]
+| Municipality
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Karavaram]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Kilimanoor]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Nagaroor]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Pazhayakunnummel]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Pulimath]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Vakkom]]
+| Grama panchayat
+| [[Chirayinkeezhu taluk|Chirayinkeezhu]]
+|-
+| [[Cherunniyoor]]
+| Grama panchayat
+| [[Varkala Taluk|Varkala]]
+|-
+| [[Manamboor]]
+| Grama panchayat
+| [[Varkala Taluk|Varkala]]
+|-
+| [[Ottoor]]
+| Grama panchayat
+| [[Varkala Taluk|Varkala]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<ref>{{Cite web|title=Attingal (SC) Assembly Election Results 2016, Winning MLA List, Constituency Map|url=https://www.mapsofindia.com/assemblypolls/kerala/attingal-sc-assembly-constituency-map.html|access-date=2020-06-03|website=www.mapsofindia.com}}</ref>
+
+
+{| class="wikitable sortable" 
+! Election
+! Member
+! colspan="2" |Party
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+|[[R. Prakasam]]
+| {{Full party name with color|Communist Party of India}}
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|[[N. Kunjuraman]]
+| {{Full party name with color|Indian National Congress}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|K. P. K. Das
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+| rowspan="4" |[[Vakkom Purushothaman]]
+| {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+| {{Full party name with color|Indian National Congress (U)|dab=y}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+| {{Full party name with color|Independent (politician)}}
+|-
+|1985*
+|P. Vijayadas
+| {{Full party name with color|Indian Congress (Socialist)|dab=y}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|[[Anathalavattom Anandan]]
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|T. Sarath Chandra Prasad
+| {{Full party name with color|Indian National Congress}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|Anathalavattom Anandan
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|Vakkom Purushothaman
+| {{Full party name with color|Indian National Congress}}
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|Anathalavattom Anandan
+| {{Full party name with color|Communist Party of India (Marxist)|dab=y|rowspan=5}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+| rowspan="2" |[[B. Satyan]]
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+| rowspan="2" |[[O. S. Ambika]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box  candidate with party link|party=CPI(M)|candidate=[[O. S. Ambika]]|votes=59,163|percentage=39.46|change={{decrease}}7.89}}
+{{Election box candidate with party link|party=National Democratic Alliance|candidate=Adv. P. Sudheer|votes=45,788|percentage=30,54|change={{increase}}4.62}}
+{{Election box candidate with party link|party=United Democratic Front (Kerala)|candidate=Santhosh Bhadran|votes=41,372|percentage=27.60|change={{increase}}0.58}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Jayarajan M|votes=1019|percentage=0.68|change=-}}
+{{Election box candidate with party link|party=Anna Democratic Human Rights Movement Party of India|candidate=Sunitha Kilimanoor|votes=397|percentage=0.26|change=-}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1272|percentage=0.85|change=-}}
+{{Election box margin of victory|
+   |votes      = 13,375
+   |percentage =8.92 
+   |change     ={{decrease}}12.51 
+}}
+{{Election box turnout||votes=1,49,916|percentage=73.82|change={{increase}}0.78}}
+{{Election box hold with party link|
+   |winner     = CPI(M)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,02,123 registered voters in the constituency for the 2021 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2021, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2021|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[O. S. Ambika]]|votes=69,898|percentage=47.35|change={{decrease}}5.36}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. Sudheer|votes=38,262|percentage=25.92|change={{increase}}5.94}}{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=A. Sreedharan|votes=36,938|percentage=25.02|change={{increase}}1.55}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,071|percentage=0.72|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Vipinlal Vidhyadharan|votes=927|percentage=0.63|change={{increase}}0.06}}
+{{Election box candidate with party link|party=Independent politician|candidate=Ambili|votes=191|percentage=0.13|change=-}}
+
+{{Election box margin of victory||votes=31,636|percentage=21.43|change={{decrease}}7.81}}
+{{Election box turnout||votes=1,47,626|percentage=73.04|change={{increase}}3.51}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{decrease}}5.36}}{{Election box end}}
+
+=== 2016 ===
+There were 1,98,678 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=B. Satyan|votes=72,808|percentage=52.71|change={{decrease}}2.73}}
+{{Election box candidate with party link|party=Revolutionary Socialist Party (India)|candidate=K. Chandrababu|votes=32,425|percentage=23.47|change=}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Raji Prasad|votes=27,602|percentage=19.98|change={{increase}}15.75}}
+
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=M. K. Manoj Kumar|votes=1,437|percentage=1.04|change={{decrease}}0.32}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,267|percentage=0.92|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=K. Sivanandan|votes=789|percentage=0.57|change={{decrease}}0.51}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Rajesh R.|votes=639|percentage=0.46|change=}}{{Election box candidate with party link|party=Shiv Sena|candidate=B. Jayanthakumar|votes=597|percentage=0.43|change=}}{{Election box candidate with party link|party=Independent politician|candidate=C. R. Thulasi|votes=411|percentage=0.30|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Pratheeshkumar P.|votes=162|percentage=0.12|change=}}{{Election box margin of victory||votes=40,383|percentage=29.24|change={{increase}}3.02}}
+{{Election box turnout||votes=1,38,137|percentage=69.53|change={{increase}}2.76}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{decrease}}2.73}}{{Election box end}}
+
+=== 2011 ===
+There were 1,71,684 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=B. Satyan|votes=63,558|percentage=55.44|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thankamony Divakaran|votes=33,493|percentage=29.22|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Attingal Suresh|votes=7,857|percentage=6.85|change=}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. P. Vava|votes=4,844|percentage=4.23|change=}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=V. V. Selvaraj|votes=1,713|percentage=1.49|change=}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=K. G. Soman|votes=1,561|percentage=1.36|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=M. Chinamma|votes=1,235|percentage=1.08|change=}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=G. Anirudhan|votes=377|percentage=0.33|change=}}{{Election box margin of victory||votes=30,065|percentage=26.22|change=}}
+{{Election box turnout||votes=1,14,638|percentage=66.77|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 2006 ===
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Anathalavattom Anandan|votes=42,912|percentage=53.75|change=}}{{Election box candidate with party link|party=Indian National Congress|candidate=C Mohanachandran|votes=31,704|percentage=39.71|change=}}
+{{Election box margin of victory||votes=11,208|percentage=14.04|change=}}
+{{Election box turnout||votes=79,836|percentage=|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,36,588 registered voters in the constituency for the 2001 election.{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[Vakkom Purushothaman]]
+|votes=51,139|percentage=53.68|change=}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Kadakampally Surendran]]|votes=40,323|percentage=42.33|change=}}
+{{Election box margin of victory||votes=10,816|percentage=11.35|change=}}
+{{Election box turnout||votes=95,259|percentage=69.75|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1996 ===
+There were 1,26,378 registered voters in the constituency for the 1996 election.{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Anathalavattom Anandan]]|votes=42,161|percentage=48.69|change=}}{{Election box candidate with party link|party=Indian National Congress|candidate=[[Vakkom Purushothaman]]|votes=41,145|percentage=47.52|change=}}
+{{Election box candidate with party link|party=Independent|candidate=S Kuttappan Chettiar|votes=1,311|percentage=1.51|change=}}
+{{Election box margin of victory||votes=1,016|percentage=1.17|change=}}
+{{Election box turnout||votes=86,592|percentage=69.98|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1991 ===
+There were 1,30,610 registered voters in the constituency for the 1991 election.{{Election box begin|title=[[1991 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=T Saratchandra Prasad|votes=41,964|percentage=48.60|change=}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Anathalavattom Anandan]]|votes=41,527|percentage=48.10|change=}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=G Krishnan Kutty|votes=1,386|percentage=1.61|change=}}
+{{Election box margin of victory||votes=437|percentage=0.50|change=}}
+{{Election box turnout||votes=86,343|percentage=67.33|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1987 ===
+There were 1,11,784 registered voters in the constituency for the 1987 election.{{Election box begin|title=[[1987 Kerala Legislative Assembly election]]: Attingal}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Anathalavattom Anandan]]|votes=42,413|percentage=52.72|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Kaviyad Divakara Panicker|votes=33,528|percentage=41.68|change=}}
+
+{{Election box margin of victory||votes=8,885|percentage=11.11|change=}}
+{{Election box turnout||votes=80,447|percentage=72.44|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)||loser=Indian Congress (Socialist)|swing=}}{{Election box end}}
+
+=== 1985 by-election ===
+{{Election box begin|title=1985 by-election: Attingal}}
+
+{{Election box candidate with party link|party=Indian Congress (Socialist)|candidate=P. Vijayadas|votes=36,430|percentage=51.38|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=S. Kunjukrishnan|votes=30,997|percentage=43.71|change=}}
+
+{{Election box margin of victory||votes=5,433|percentage=7.67|change=}}
+{{Election box turnout||votes=70,900|percentage=|change=}}
+
+{{Election box gain with party link|winner= Indian Congress (Socialist)||loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1982 ===
+There were 89,839 registered voters in the constituency for the 1982 election.{{Election box begin|title=[[1982 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Independent politician|candidate=[[Vakkom Purushothaman]]|votes=31,791|percentage=53.41|change=}}
+{{Election box candidate with party link|party=Indian Congress (Socialist)|candidate=P. Vijayadas|votes=24,432|percentage=41.04|change=}}
+{{Election box margin of victory||votes=7,359|percentage=8.37|change=}}
+{{Election box turnout||votes=59,527|percentage=66.86|change=}}
+
+{{Election box gain with party link|winner=Independent|loser=Indian National Congress (Urs)|swing=}}{{Election box end}}
+
+=== 1980 ===
+There were 92,008 registered voters in the constituency for the 1980 election.{{Election box begin|title=[[1980 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Indian National Congress (U)|candidate=[[Vakkom Purushothaman]]|votes=35,634|percentage=59.14|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Vakkom Devarajan|votes=22,561|percentage=37.45|change=}}
+{{Election box margin of victory||votes=13,073|percentage=21.69|change=}}
+{{Election box turnout||votes=60,250|percentage=65.81|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress (Urs)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1977 ===
+There were 79,079 registered voters in the constituency for the 1977 election.{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[Vakkom Purushothaman]]|votes=32,452|percentage=56.08|change=}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Varkala Radhakrishnan]]|votes=23,892|percentage=41.29|change=}}
+{{Election box margin of victory||votes=8,560|percentage=14.79|change=}}
+{{Election box turnout||votes=57,863|percentage=75.01|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|loser=|swing=}}{{Election box end}}
+
+=== 1970 ===
+There were 75,679 registered voters in the constituency for the 1970 election.{{Election box begin|title=[[1970 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[Vakkom Purushothaman]]|votes=33,637|percentage=58.34|change=}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=V. Sreedharan|votes=22,106|percentage=38.34|change=}}
+{{Election box margin of victory||votes=11,531|percentage=20.0|change=}}
+{{Election box turnout||votes=57,660|percentage=76.66|change=}}
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1965 ===
+{{Election box begin|title=[[1965 Kerala Legislative Assembly election]]: Attingal}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=K. Anirudhan|votes=25,598|percentage=47.75%|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[R. Sankar]]|votes=23,515|percentage=43.87%|change=}}
+{{Election box margin of victory||votes=2,083|percentage=3.88|change=}}
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+==See also==
+* [[Attingal]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+{{coord|8.69|76.81|display=title}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

@@ -1,0 +1,310 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name = Eranad
+| type = SLA
+| state = Kerala
+| constituency_no = 34
+| map_image = Chaliyar Edavanna (251932360).jpg
+| map_caption = [[Chaliyar|Chaliyar River]] flowing through [[Edavanna]]
+| established = 2008
+| reservation = None
+| incumbent_image = P. K. Basheer.jpg
+| electors = 1,79,786 (2021)<ref name="turnout_2021"/>
+| mla = [[P. K. Basheer]]
+| party = {{Party index link|Indian Union Muslim League}}
+| alliance = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Malappuram district|Malappuram]]
+}}
+
+'''Eranad State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Wayanad Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://malappuram.nic.in/constituencies
+ |title       = State Assembly Constituencies in Malappuram district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[P. K. Basheer]] of [[Indian Union Muslim League|IUML]].
+
+==Local self-governed segments==
+Eranad Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/malappuram.html
+ |title         = Local Self Governments in Assembly Constituencies of Malappuram District
+ |access-date         = 20 August 2019
+ |archive-date         = 20 August 2019
+ |archive-url         = https://web.archive.org/web/20190820130501/http://www.ceo.kerala.gov.in/malappuram.html
+ |url-status         = dead
+ }}</ref>
+
+{{srn}}
+{|class="wikitable sortable static-row-numbers static-row-header-hash"
+! width="100px" | Name
+! width="130px" | Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+! width="100px" | [[Tehsil|Taluk]]
+|-
+| [[Areekode]]
+| Grama panchayat
+| [[Eranad Taluk|Eranad]]
+|-
+| [[Kizhuparamba|Keezhuparamba]]
+| Grama panchayat
+| [[Eranad Taluk|Eranad]]
+|-
+| [[Urangattiri]]
+| Grama panchayat
+| [[Eranad Taluk|Eranad]]
+|-
+| [[Edavanna]]
+| Grama panchayat
+| [[Eranad Taluk|Eranad]]
+|-
+| [[Kavanoor]]
+| Grama panchayat
+| [[Eranad Taluk|Eranad]]
+|-
+| [[Kuzhimanna]]
+| Grama panchayat
+| [[Kondotty Taluk|Kondotty]]
+|-
+| Chaliyar
+| Grama panchayat
+| [[Nilambur (Taluk)|Nilambur]]
+|}
+<mapframe text="Eranad (State Assembly constituency)" width=300 height=300 align=center >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q16135692,Q13110581,Q16135168,Q13111203,Q16135180,Q6449213,Q13111919"}</mapframe>
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Eranad Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/ernad-assembly-constituency-map.html
+ |title       = Members of Kerala Legislative Assembly: Eranad
+}}</ref>
+
+'''Key'''
+
+{{Party index link|Indian Union Muslim League}}
+
+{| class="sortable" width="50%" cellpadding="2" cellspacing="0" border="1" style="border-collapse: collapse; border: 2px #000000 solid; font-size: x-big"
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Niyama Sabha
+! style="background-color:#666666; color:white" |Member
+! style="background-color:#666666; color:white" colspan="2"|Party
+! style="background-color:#666666; color:white" |Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| rowspan="4" |[[P. K. Basheer]]
+| {{Party name with color|Indian Union Muslim League|rowspan=4}}
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| 2016 - 2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| 2021-2026
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+| 2026-
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Eranad}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League 
+  |candidate  = [[P. K. Basheer]]
+  |votes      = 96,974
+  |percentage = 	58.42
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = Shafeer Kizhissery
+  |votes      = 56,557
+  |percentage = 33.94
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = Adv. N. Sreeprakash
+  |votes      = 8,577
+  |percentage = 5.17
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = Chemmala Yousuf Ali
+  |votes      = 2,530
+  |percentage = 1.5
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 985
+  |percentage = 0.58
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = Krishnan Thachannan
+  |votes      = 467
+  |percentage = 0.28
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Mujeeb Rahman 
+  |votes      = 166
+  |percentage = 0.1
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 41,289
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,66,256
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League 
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,79,786 registered voters in the constituency for the 2021 Kerala Assembly election.<ref name="turnout_2021">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2021, CEO Kerala
+  |url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: [[Eranad]]<ref name="result_2021">{{Cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1134.htm?ac=34|title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2021 (34-ERANAD)|access-date=|website=results.eci.gov.in|publisher=Election Commission of India}}</ref>}}
+{{Election box winning candidate with party link|
+  |party      = Indian Union Muslim League
+  |candidate  = [[P. K. Basheer]]
+  |votes      = 78,076
+  |percentage = 54.49%
+  |change     ={{gain}}3.66
+}}
+{{Election box candidate with party link|
+  |party      = Left Democratic Front (Kerala)
+  |candidate  = K. T. Abdurahman
+  |votes      = 55,530
+  |percentage = 38.76%
+  |change     ={{loss}}2.58
+}}
+{{Election box candidate with party link|
+  |party      = Bharatiya Janata Party
+  |candidate  = Adv. C. Dinesh
+  |votes      = 6,683
+  |percentage = 4.66%
+  |change     ={{gain}}0.20
+}}
+{{Election box candidate with party link|
+  |party      = Bahujan Samaj Party
+  |candidate  = Velayudhan
+  |votes      = 1,247
+  |percentage = 0.87%
+  |change     ={{gain}}0.22
+}}
+{{Election box candidate with party link|
+  |party      = Independent (politician)
+  |candidate  = Adv. Sebastian
+  |votes      = 1,100
+  |percentage = 0.77%
+  |change     =''N/A''
+}}
+{{Election box candidate with party link|
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 636
+  |percentage = 0.44%
+  |change     ={{gain}}0.10
+}}
+{{Election box margin of victory|
+   |votes      = 22,546
+   |percentage = 15.73%
+   |change     ={{gain}}6.24
+}}
+{{Election box turnout|
+   |votes      = 1,43,272<ref name="turnout_2021"/><ref name="result_2021"/>
+   |percentage = 79.69%<ref name="turnout_2021"/>
+   |change     ={{loss}}2.13
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Independent (politician)
+   |swing      ={{gain}}3.66
+}}
+{{Election box end}}
+
+===2016===
+There were 1,66,044 registered voters in Eranad Constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Eranad]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[P. K. Basheer]]|votes=69,048|percentage=50.83%|change={{decrease}}0.46}}
+{{Election box candidate with party link||party=Left Democratic Front (Kerala)|candidate=K. T. Abdurahiman|votes=56,155|percentage=41.34%|change={{decrease}}0.13}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. P. Baburaj|votes=6,055|percentage=4.46%|change={{increase}}1.45}}
+{{Election box candidate with party link||party=Samajwadi Party|candidate=Adv. Ummer Chelakkode|votes=1,298|percentage=0.96%|change=-}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Velayudhan|votes=885|percentage=0.65%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=K. T. Abdul Rahiman|votes=825|percentage=0.61%|change=-}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Farooq Chengara|votes=536|percentage=0.39%|change=-}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=461|percentage=0.34%|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=V. K. Basheer Vallakkaatt Thodi|votes=245|percentage=0.18|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Shahanas|votes=193|percentage=0.14|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=P. K. Basheer Palattukuyyan|votes=149|percentage=0.11|change=-}}{{Election box margin of victory|
+   |votes      = 12,893
+   |percentage = 9.49%
+   |change     ={{decrease}}0.33
+}}
+{{Election box turnout||votes=1,35,850|percentage=81.82%|change={{increase}}1.14}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Left Democratic Front (Kerala)
+   |swing      ={{decrease}}0.46
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,74,945 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Eranad]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[P. K. Basheer]]|votes=58,698|percentage=51.29%|change=-}}
+{{Election box candidate with party link||party=Independent politician |candidate= [[P. V. Anvar]]
+|votes=47,452|percentage=41.47%|change=-}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. P. Baburaj|votes=3,448|percentage=3.01%|change=-}}
+{{Election box candidate with party link||party=Communist Party of India|candidate=Ashrafali Kaliyath|votes=2,700|percentage=2.36%|change=-}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=P. P. Showkathali|votes=2,137|percentage=1.87%|change=-}}
+
+{{Election box margin of victory|
+   |votes      = 11,246
+   |percentage = 9.82%
+   |change     =
+}}
+{{Election box turnout||votes=1,14,435|percentage=80.68%|change=}}{{Election box new seat win|winner=Indian Union Muslim League}}
+
+{{Election box end}}
+
+==See also==
+* [[Eranad]]
+* [[Malappuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+<!-- Inline citations added to your article will automatically display here. See en.wikipedia.org/wiki/WP:REFB for instructions on how to add citations. -->
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Malappuram district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

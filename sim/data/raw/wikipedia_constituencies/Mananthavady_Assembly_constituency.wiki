@@ -1,0 +1,249 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name = Mananthavady
+| state = Kerala
+| type = SLA
+| constituency_no = 17
+| map_image = 
+| map_caption = Government Medical College Wayanad Situated In Mananthavady Assembly Constituency
+| established = 2008
+| reservation = ST
+| incumbent_image = 
+| loksabha_cons = [[Wayanad Lok Sabha constituency|Wayanad]]
+| district = [[Wayanad district]]
+| mla = [[Usha Vijayan]]
+| party = [[Indian National Congress]]
+| alliance = {{legend2|#022398|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| electors = 1,95,048 (2021)
+}}  
+'''Mananthavady''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern India.  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Wayanad Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/wayanad.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = State Assembly constituencies in Wayanad district, Kerala.
+ |access-date         = 6 September 2019
+ |archive-date         = 23 September 2019
+ |archive-url         = https://web.archive.org/web/20190923040516/http://www.ceo.kerala.gov.in/wayanad.html
+ |url-status         = dead
+ }}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[Usha Vijayan]] of [[Indian National Congress]].
+
+Mananthavady Assembly constituency was established by the 2008 delimitation. From 1965 to 2008, it was known as North Wynad.
+
+==Local self-governed segments==
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+!width="60px" |[[2025 Kerala local elections|Ruling alliance]]
+
+|-
+|1
+|[[Mananthavady]]
+|Municipality
+|[[Mananthavady]]
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+
+|-
+|2
+|[[Vellamunda (gram panchayat)|Vellamunda]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+
+|-
+|3
+|[[Edavaka, Mananthavady|Edavaka]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+
+|-
+|4
+|[[Panamaram]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+
+|-
+|5
+|[[Thalappuzha, Wayanad|Thavinhal]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+
+|-
+|6
+|[[Thirunelly]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]]
+
+|-
+|7
+|[[Thondernad]]
+|Grama panchayat
+|Mananthavady
+| style="text-align: center; background-color:{{party color|United Democratic Front (Kerala)}};"|[[United Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Mananthavady Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/mananthavady-st-assembly-constituency-map.html
+ |website     = www.mapsofindia.com
+ |title       = Members of Kerala Legislative Assembly: Mananthavady
+}}</ref>
+
+===As North Wynad(ST)===
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan=2|Party
+|-
+|[[1965 Kerala Legislative Assembly election|1965]] 
+|K. K. Annan
+| {{Full party name with color|Communist Party of India (Marxist)}}
+
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| K. K. Annan
+| {{Full party name with color|Communist Party of India (Marxist)}}
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+| rowspan="4" | M. V. Rajan
+| {{Full party name with color|rowspan=8|Indian National Congress}}
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| rowspan="2" | K. Raghavan Master
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| rowspan="2" | [[Radha Raghavan]]
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+| K. C. Kunhiraman
+| {{Full party name with color|Communist Party of India (Marxist)}}
+|}
+
+=== Mananthavady(ST) ===
+{| class="wikitable sortable"
+!Election
+!Niyama<br/>Sabha
+!Member
+! colspan="2"|Party
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| [[P. K. Jayalakshmi]]
+| {{Full party name with color|Indian National Congress}}
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| [[O. R. Kelu]]
+| {{Full party name with color|Communist Party of India (Marxist)}}
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| [[O. R. Kelu]]
+| {{Full party name with color|Communist Party of India (Marxist)}}
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+| [[Usha Vijayan]]
+| {{Full party name with color|Indian National Congress}}
+|}
+
+== Election results ==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Manathavady}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[Usha Vijayan]]|votes=77,425|percentage=46.92|change={{gain}}5.46}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[O. R. Kelu]]|votes=66,882|percentage=40.53|change={{loss}}7.01}}
+{{Election box candidate with party link|party=BJP|candidate=P. Shyamraj|votes=19,681|percentage=11.93|change={{gain}}3.31}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,018|percentage=0.62|change=}}
+{{Election box margin of victory|
+   |votes      =10,543 
+   |percentage =6.39
+   |change     ={{gain}}1.19 
+}}
+{{Election box turnout||votes=1,65,006|percentage=75.89|change=}}
+
+{{Election box gain with party link|loser=Communist Party of India (Marxist)|winner=Indian National Congress|swing={{gain}}6.39}}{{Election box end}}
+
+=== 2021 ===
+
+{{Election box begin
+|title=[[2021 Kerala Legislative Assembly election]]: Mananthavady}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[O. R. Kelu]]|votes=72,536|percentage=47.54|change={{increase}}4.3}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=[[P. K. Jayalakshmi]]|votes=63,254|percentage=41.46|change={{decrease}}0.8}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Palliyara Mukundan|votes=13,142|percentage=8.62|change={{decrease}}2.6}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Babitha Sreenu|votes=1992|percentage=1.31|change=}}
+{{Election box majority||votes=9282|percentage=6.1|change={{increase}}5.20}}
+{{Election box turnout||votes=1,51,784|percentage=|change=}}
+{{Election box Registered electors|
+ |reg. electors =1,86,656
+}}
+{{Election box hold with party link|
+   |winner= Communist Party of India (Marxist)
+   |loser=[[PK Jayalaxmi]] 
+   |swing=}}
+{{Election box end}}
+
+===2016===
+There were 1,87,760 registered voters in Mananthavady Assembly constituency for the 2016 Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |website     = eci.gov.in
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: [[Mananthavady]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[O. R. Kelu]]|votes=62,436|percentage=43.10|change={{increase}}2.58}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=[[P. K. Jayalakshmi]]|votes=61,129|percentage=42.20|change={{decrease}}8.58}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. Mohandas|votes=16,230|percentage=11.20|change={{increase}}6.58}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Soman P. N.|votes=1,377|percentage=0.95|change={{decrease}}0.94}}
+{{Election box candidate with party link|party=Independent politician|candidate=Lakshmi|votes=1,300|percentage=0.89|change=-}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,050|percentage=0.72|change=-}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Annan Madakkimala|votes=679|percentage=0.47|change={{decrease}}0.31}}{{Election box candidate with party link|party=Independent politician|candidate=Kelu Chayimmal|votes=583|percentage=0.40|change=-}}{{Election box candidate with party link|party=Communist Party of India (Marxist–Leninist) Liberation|candidate=Vijayan|votes=224|percentage=0.15|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Usha K.|votes=205|percentage=0.14|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Kelu Kolliyil|votes=196|percentage=0.13|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Nittamani K. Kunhiraman|votes=183|percentage=0.13|change=-}}{{Election box margin of victory||votes=1,307|percentage=0.90|change=}}
+{{Election box turnout||votes=1,87,377|percentage=77.30|change={{increase}}3.06}}
+{{Election box gain with party link|
+   |winner= Communist Party of India (Marxist)
+   |loser= Indian National Congress
+   |swing= }}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,67,097 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: [[Mananthavady]]}}
+{{Election box winning candidate with party link||party=Indian National Congress|candidate=[[P. K. Jayalakshmi]]|votes=62,996|percentage=50.78|change=}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=K. C. Kunhiraman|votes=50,262|percentage=40.52|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Irumuttoor Kunhiraman|votes=5,732|percentage=4.62|change=}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=A. Gopakumar|votes=2,342|percentage=1.89|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=P. U. Babu|votes=1,712|percentage=1.38|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Annan Madakkimala|votes=1,008|percentage=0.81|change=}}{{Election box margin of victory||votes=12,734|percentage=10.26|change=}}
+{{Election box turnout||votes=1,24,052|percentage=74.24|change=}}{{Election box new seat win|winner=Indian National Congress}}
+{{Election box end}}
+
+==See also==
+
+* [[Mananthavady]]
+* [[Wayanad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Wayanad district]]
+[[Category:Mananthavady Area]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

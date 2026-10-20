@@ -1,0 +1,420 @@
+{{Short description|Constituency of Tamil Nadu}}
+{{Use dmy dates|date=July 2020}}
+{{Use Indian English|date=July 2020}}
+{{Infobox Indian constituency
+| name = Killiyoor
+| type = SLA
+| constituency_no = 234
+| map_image = Constitution-Killiyoor.svg
+| mla = [[S. Rajeshkumar]]
+| party = {{Party index link|Indian National Congress}}
+| alliance = {{Color box|{{party color|Tamilaga Vettri Kazhagam}}}} [[TVK-led Alliance|TVK+]]
+| latest_election_year = [[2026 Tamil Nadu Legislative Assembly election|2026]]
+| state = [[Tamil Nadu]]
+| district = [[Kanniyakumari district|Kanniyakumari]]
+| loksabha_cons = [[Kanniyakumari Lok Sabha constituency|Kanniyakumari]]
+| established = 1951
+| electors =  247,289
+| reservation = None
+}}
+'''Killiyur''' is an assembly constituency located in [[Kanniyakumari Lok Sabha constituency]] in [[Kanyakumari district]] in [[Tamil Nadu]]. It is one of the 234 State Legislative Assembly Constituencies in Tamil Nadu.
+
+== Members of Legislative Assembly ==
+
+=== Travancore-Cochin ===
+{| class="wikitable" width="50%"
+! style="background-color:#666666; color:white"|Year
+! style="background-color:#666666; color:white"|Winner
+! style="background-color:#666666; color:white" colspan="2" | Party
+|-
+| [[1952 Travancore-Cochin Legislative Assembly election|1952]]
+| [[R. Ponnappan Nadar]]
+| {{Full party name with color|Travancore Tamil Nadu Congress}}
+|-
+| [[1954 Travancore-Cochin Legislative Assembly election|1954]]
+| 
+|-
+|}
+
+=== Madras State ===
+{| class="wikitable" width="50%"
+! style="background-color:#666666; color:white"|Year
+! style="background-color:#666666; color:white"|Winner
+! style="background-color:#666666; color:white" colspan="2" | Party
+|-
+| [[1957 Madras Legislative Assembly election|1957]]
+| [[Marshal Nesamony|A. Nesamony]]
+| {{Full party name with color|Indian National Congress|rowspan=3}}
+|-
+| [[1962 Madras Legislative Assembly election|1962]]
+| [[R. Ponnappan Nadar]]
+|-
+| [[1967 Madras Legislative Assembly election|1967]]
+| [[William (Vilavancode MLA)|William]]
+|-
+|}
+
+=== Tamil Nadu ===
+{| class="wikitable" width="50%"
+! style="background-color:#666666; color:white"|Year
+! style="background-color:#666666; color:white"|Winner
+! style="background-color:#666666; color:white" colspan="2" | Party
+|-
+| [[1971 Tamil Nadu Legislative Assembly election|1971]]
+| [[N. Dennis]]
+| {{Full party name with color|Indian National Congress (Organisation)}}
+|-
+| [[1977 Tamil Nadu Legislative Assembly election|1977]]
+| rowspan=2|[[Pon. Vijayaraghavan|P. Vijayaraghavan]]
+| {{Full party name with color|Janata Party|rowspan=3}}
+|-
+| [[1980 Tamil Nadu Legislative Assembly election|1980]]
+|-
+| [[1984 Tamil Nadu Legislative Assembly election|1984]]
+| [[D. Kumaradas]]
+|-
+| [[1989 Tamil Nadu Legislative Assembly election|1989]]
+| [[Pon. Vijayaraghavan|P. Vijayaraghavan]]
+| {{Full party name with color|Independent (politician)}}
+|-
+| [[1991 Tamil Nadu Legislative Assembly election|1991]]
+| rowspan=3|[[D. Kumaradas]]
+| {{Full party name with color|Janata Dal}}
+|-
+| [[1996 Tamil Nadu Legislative Assembly election|1996]]
+| {{Full party name with color|Tamil Maanila Congress|rowspan=2}}
+|-
+| [[2001 Tamil Nadu Legislative Assembly election|2001]]
+|-
+| [[2006 Tamil Nadu Legislative Assembly election|2006]]
+| rowspan=2|[[S. John Jacob]]
+| {{Full party name with color|Indian National Congress|rowspan=5}}
+|-
+| [[2011 Tamil Nadu Legislative Assembly election|2011]]
+|-
+| [[2016 Tamil Nadu Legislative Assembly election|2016]]
+| rowspan=3|[[S. Rajeshkumar]]
+|-
+| [[2021 Tamil Nadu Legislative Assembly election|2021]]
+|-
+| [[2026 Tamil Nadu Legislative Assembly election|2026]]
+|-
+|}
+
+== Election results ==
+{{bar box
+|float=right
+|title= Vote share of winning candidates
+|titlebar=#ddd
+|width=300px
+|barwidth=275px
+|bars=
+{{bar percent|[[#2026|2026]]|{{party color|Indian National Congress}}|37.42}}
+{{bar percent|[[#2021|2021]]|{{party color|Indian National Congress}}|59.76}}
+{{bar percent|[[#2016|2016]]|{{party color|Indian National Congress}}|50.47}}
+{{bar percent|[[#2011|2011]]|{{party color|Indian National Congress}}|41.69}}
+{{bar percent|[[#2006|2006]]|{{party color|Indian National Congress}}|55.18}}
+{{bar percent|[[#2001|2001]]|{{party color|Tamil Maanila Congress}}|49.16}}
+{{bar percent|[[#1996|1996]]|{{party color|Tamil Maanila Congress}}|41.24}}
+{{bar percent|[[#1991|1991]]|{{party color|Janata Dal}}|34.25}}
+{{bar percent|[[#1989|1989]]|{{party color|Independent politician}}|39.53}}
+{{bar percent|[[#1984|1984]]|{{party color|Janata Party}}|58.24}}
+{{bar percent|[[#1980|1980]]|{{party color|Janata Party}}|54.28}}
+{{bar percent|[[#1977|1977]]|{{party color|Janata Party}}|79.20}}
+{{bar percent|[[#1971|1971]]|{{party color|Indian National Congress}}|62.25}}
+{{bar percent|[[#1967|1967]]|{{party color|Indian National Congress}}|42.40}}
+{{bar percent|[[#1962|1962]]|{{party color|Indian National Congress}}|60.05}}
+
+}}
+
+=== 2026 ===
+
+{{Election box begin|title= [[2026 Tamil Nadu Legislative Assembly election]]: Killiyoor<ref name="Tamil Nadu Legislative Assembly election Result 2026 - Killiyoor">{{cite news |title=Tamil Nadu Legislative Assembly election Result 2026 - Killiyoor |url=https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22234.htm |access-date=6 June 2026 |publisher=Election Commission of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606121727/https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22234.htm |archive-date=6 June 2026}}</ref><ref name="Killiyoor election results 2026: Congress’ Rajesh Kumar S wins by 1,311 votes">{{cite news |title=Killiyoor election results 2026: Congress’ Rajesh Kumar S wins by 1,311 votes |url=https://timesofindia.indiatimes.com/india/killiyoor-election-results-2026-congress-rajesh-kumar-s-wins-by-1311-votes/articleshow/130708950.cms |access-date=6 June 2026 |publisher=The Times of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606121803/https://timesofindia.indiatimes.com/india/killiyoor-election-results-2026-congress-rajesh-kumar-s-wins-by-1311-votes/articleshow/130708950.cms |archive-date=6 June 2026}}</ref>}}
+{{Election box winning candidate with party link
+|candidate=[[S. Rajeshkumar]]
+|party=Indian National Congress
+|votes=66,434
+|percentage=37.42
+|change={{decrease}}22.34}}
+
+{{Election box candidate with party link|candidate=S.Sabin|party=Tamilaga Vettri Kazhagam|votes=65,123|percentage=36.68|change=New}}
+
+{{Election box candidate for alliance
+|candidate=Nivin Simon. J
+|party=Tamil Maanila Congress (Moopanar)
+|side=Bharatiya Janata Party
+|votes=31,070
+|percentage=17.5
+|change=}}
+
+{{Election box candidate with party link|candidate=None of the above|party=None of the above|votes=502|percentage=0.28|change={{decrease}}0.16}}
+{{Election box margin of victory
+|votes=1,311
+|percentage=0.74
+|change={{decrease}}31.86}}
+
+{{Election box turnout|votes=1,77,534|percentage=71.79|change={{increase}}5.25}}
+
+{{Election box registered electors
+|reg. electors=2,47,289
+|change=}}
+
+{{Election box hold with party link
+|winner=Indian National Congress
+|loser=Indian National Congress
+|swing={{decrease}}22.34}}
+{{Election box end}}
+
+=== 2021 ===
+
+{{Election box begin|title= [[2021 Tamil Nadu Legislative Assembly election]]: Killiyoor<ref name=election2021>{{cite web |url=https://old.eci.gov.in/files/file/13680-tamil-nadu-general-legislative-election-2021/ |title=Tamil Nadu General Legislative Election 2021 |publisher=[[Election Commission of India]] |website=eci.gov.in|access-date= 19 January 2021}}</ref>}}
+{{Election box winning candidate with party link |candidate=[[S. Rajeshkumar]] |party=Indian National Congress |votes=1,01,541 |percentage=59.76 |change= }}
+{{Election box candidate with party link |candidate=Jude Dev K. V. |party=All India Anna Dravida Munnetra Kazhagam |votes=46,141 |percentage=27.15 |change= }}
+{{Election box candidate with party link |candidate=[[None of the above]] |party=None of the above |votes=754 |percentage=0.44 |change= }}
+{{Election box margin of victory |votes=55,400 |percentage=32.60 |change=+2.40 }}
+{{Election box turnout |votes=1,69,918 |percentage=66.54 |change= +5.88 }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 9.29 }}
+{{Election box end}}
+
+=== 2016 ===
+
+{{Election box begin|title= [[2016 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[S. Rajeshkumar]] |party=Indian National Congress |votes=77,356 |percentage=50.47 |change= }}
+{{Election box candidate with party link|candidate=[[Pon. Vijayaraghavan]] |party=Bharatiya Janata Party |votes=31,061 |percentage=20.27 |change= }}
+{{Election box candidate with party link|candidate=Mary Kamalabai A. |party=All India Anna Dravida Munnetra Kazhagam |votes=25,862 |percentage=16.87 |change= }}
+{{Election box candidate with party link|candidate=[[D. Kumaradas]] |party=Tamil Maanila Congress |votes=13,704 |percentage=8.94 |change= }}
+{{Election box candidate with party link|candidate=None Of The Above |party=None of the above |votes=1,142 |percentage=0.75 |change= }}
+{{Election box margin of victory |votes=46,295 |percentage=30.20 |change=+12.27 }}
+{{Election box turnout |votes=1,53,273 |percentage=60.66 |change= -3.24 }}
+{{Election box registered electors |reg. electors = 2,52,676 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 8.77 }}
+{{Election box end}}
+
+=== 2011 ===
+
+{{Election box begin|title= [[2011 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[S. John Jacob]] |party=Indian National Congress |votes=56,932 |percentage=41.69 |change= }}
+{{Election box candidate with party link|candidate=Chandra Kumar. T|party=Bharatiya Janata Party|votes=32,446|percentage=23.76|change=}}
+{{Election box candidate with party link|candidate=George. R|party=All India Anna Dravida Munnetra Kazhagam|votes=29,920|percentage=21.91|change=}}
+{{Election box candidate with party link|candidate=[[D. Kumaradas]]|party=Independent politician|votes=10,238|percentage=7.50|change=}}
+{{Election box candidate with party link|candidate=Jose Bilbin. J|party=Independent politician|votes=3,457|percentage=2.53|change=}}
+{{Election box candidate with party link|candidate=Soosai Marian. M|party=Independent politician|votes=1,123|percentage=0.82|change=}}
+{{Election box candidate with party link|candidate=Thankamony. C|party=Independent politician|votes=569|percentage=0.42|change=}}
+{{Election box candidate with party link|candidate=Babu. P|party=Loktantrik Samajwadi Party (India)|votes=533|percentage=0.39|change=}}
+{{Election box candidate with party link|candidate=Paul Raj. C. M|party=Independent politician|votes=476|percentage=0.35|change=}}
+{{Election box candidate with party link|candidate=Dhayalan. G. S|party=Bahujan Samaj Party|votes=468|percentage=0.34|change=}}
+{{Election box candidate with party link|candidate=Satheesh. C|party=Independent politician|votes=382|percentage=0.28|change=}}
+{{Election box margin of victory |votes=24,486 |percentage=17.93 |change=-10.84 }}
+{{Election box turnout|votes=136,544|percentage=63.90|change=4.15}}
+{{Election box registered electors |reg. electors = 213,668 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= -13.48 }}
+{{Election box end}}
+
+===2006===
+{{Election box begin|title= [[2006 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[S. John Jacob]] |party=Indian National Congress |votes=51,016 |percentage=55.18 |change= }}
+{{Election box candidate with party link|candidate=Chandra Kumar. T |party=Bharatiya Janata Party |votes=24,411 |percentage=26.40 |change= }}
+{{Election box candidate with party link|candidate=[[D. Kumaradas]] |party=All India Anna Dravida Munnetra Kazhagam |votes=14,056 |percentage=15.20 |change= }}
+{{Election box candidate with party link|candidate=Richmohanraj. A |party=Desiya Murpokku Dravida Kazhagam |votes=1,743 |percentage=1.89 |change= }}
+{{Election box candidate with party link|candidate=Stanley Gipiraj. T |party=Independent politician |votes=492 |percentage=0.53 |change= }}
+{{Election box candidate with party link|candidate=Rehu Anandharaj. A |party=Independent politician |votes=316 |percentage=0.34 |change= }}
+{{Election box candidate with party link|candidate=Justin Felix. A |party=Independent politician |votes=236 |percentage=0.26 |change= }}
+{{Election box candidate with party link|candidate=Suresh. C |party=Independent politician |votes=185 |percentage=0.20 |change= }}
+{{Election box margin of victory |votes=26,605 |percentage=28.78 |change=11.90 }}
+{{Election box turnout |votes=92,455 |percentage=59.75 |change= 8.68 }}
+{{Election box registered electors |reg. electors = 154,732 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Tamil Maanila Congress |swing= 6.02 }}
+{{Election box end}}
+
+===2001===
+{{Election box begin|title= [[2001 Tamil Nadu Legislative Assembly election]]: Killiyoor<ref name=election2001>{{cite web |url=https://old.eci.gov.in/files/file/3338-tamil-nadu-2001/ |title=Tamil Nadu General Legislative Election 2001 |publisher=[[Election Commission of India]] |website=eci.gov.in|access-date=11 May 2023}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[D. Kumaradas]] |party=Tamil Maanila Congress |votes=40,075 |percentage=49.16 |change= }}
+{{Election box candidate with party link|candidate=Santhakumar C |party=Bharatiya Janata Party |votes=26,315 |percentage=32.28 |change= }}
+{{Election box candidate with party link|candidate=Mano Thangaraj |party=Janata Dal (Secular) |votes=13,259 |percentage=16.26 |change= }}
+{{Election box candidate with party link|candidate=S. Johnson |party=Independent politician |votes=1,095 |percentage=1.34 |change= }}
+{{Election box candidate with party link|candidate=C. Kumaraswamy |party=Independent politician |votes=419 |percentage=0.51 |change= }}
+{{Election box candidate with party link|candidate=G. Dennis Raj |party=Independent politician |votes=362 |percentage=0.44 |change= }}
+{{Election box margin of victory |votes=13,760 |percentage=16.88 |change=3.95 }}
+{{Election box turnout |votes=81,525 |percentage=51.07 |change= -7.84 }}
+{{Election box registered electors |reg. electors = 159,720 |change = }}
+{{Election box hold with party link |winner=Tamil Maanila Congress |loser=Tamil Maanila Congress |swing= 7.92 }}
+{{Election box end}}
+
+===1996===
+{{Election box begin|title= [[1996 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[D. Kumaradas]] |party=Tamil Maanila Congress |votes=33,227 |percentage=41.24 |change= }}
+{{Election box candidate with party link|candidate=C. Santhakumar |party=Bharatiya Janata Party |votes=22,810 |percentage=28.31 |change= }}
+{{Election box candidate with party link|candidate=Mano Thangaraj |party=Janata Dal |votes=17,844 |percentage=22.15 |change= }}
+{{Election box candidate with party link|candidate=A. Selvaraj |party=Indian National Congress |votes=6,267 |percentage=7.78 |change= }}
+{{Election box candidate with party link|candidate=A. Chellam |party=Independent politician |votes=115 |percentage=0.14 |change= }}
+{{Election box candidate with party link|candidate=M. Sesaiyan |party=Independent politician |votes=72 |percentage=0.09 |change= }}
+{{Election box candidate with party link|candidate=R. Thomson |party=Independent politician |votes=72 |percentage=0.09 |change= }}
+{{Election box candidate with party link|candidate=S. Johnson |party=Independent politician |votes=65 |percentage=0.08 |change= }}
+{{Election box candidate with party link|candidate=J. Mariaarputham |party=Independent politician |votes=51 |percentage=0.06 |change= }}
+{{Election box candidate with party link|candidate=M. Balachandran Thambi |party=Independent politician |votes=19 |percentage=0.02 |change= }}
+{{Election box candidate with party link|candidate=S. Ponnuswamy |party=Independent politician |votes=18 |percentage=0.02 |change= }}
+{{Election box margin of victory |votes=10,417 |percentage=12.93 |change=11.44 }}
+{{Election box turnout |votes=80,576 |percentage=58.91 |change= 1.35 }}
+{{Election box registered electors |reg. electors = 140,862 |change = }}
+{{Election box gain with party link |winner=Tamil Maanila Congress |loser=Janata Dal |swing= 6.98 }}
+{{Election box end}}
+
+===1991===
+{{Election box begin|title= [[1991 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[D. Kumaradas]] |party=Janata Dal |votes=26,818 |percentage=34.25 |change= }}
+{{Election box candidate with party link|candidate=Robert Singh Pon. |party=Indian National Congress |votes=25,650 |percentage=32.76 |change= }}
+{{Election box candidate with party link|candidate=Mohanakumar C. |party=Bharatiya Janata Party |votes=13,735 |percentage=17.54 |change= }}
+{{Election box candidate with party link|candidate=Vijayaraghavan Pon. |party=Janata Party |votes=11,421 |percentage=14.59 |change= }}
+{{Election box candidate with party link|candidate=Chirstoper John T. |party=Tharasu Makkal Mandram |votes=129 |percentage=0.16 |change= }}
+{{Election box candidate with party link|candidate=Johnson S. |party=Independent politician |votes=124 |percentage=0.16 |change= }}
+{{Election box candidate with party link|candidate=Thankiah A. |party=Independent politician |votes=100 |percentage=0.13 |change= }}
+{{Election box candidate with party link|candidate=Sundararaj R. |party=Independent politician |votes=88 |percentage=0.11 |change= }}
+{{Election box candidate with party link|candidate=Samarthan G. |party=Independent politician |votes=78 |percentage=0.10 |change= }}
+{{Election box candidate with party link|candidate=Jayapaul V. |party=Independent politician |votes=64 |percentage=0.08 |change= }}
+{{Election box candidate with party link|candidate=Chellathurai C. |party=Independent politician |votes=63 |percentage=0.08 |change= }}
+{{Election box margin of victory |votes=1,168 |percentage=1.49 |change=-11.41 }}
+{{Election box turnout |votes=78,295 |percentage=57.56 |change= -5.61 }}
+{{Election box registered electors |reg. electors = 140,026 |change = }}
+{{Election box gain with party link |winner=Janata Dal |loser=Independent politician |swing= -5.27 }}
+{{Election box end}}
+
+===1989===
+{{Election box begin|title= [[1989 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[Pon. Vijayaraghavan|P. Vijayaraghavan]] |party=Independent politician |votes=30,127 |percentage=39.53 |change= }}
+{{Election box candidate with party link|candidate=Jeyaraj. A. M |party=Dravida Munnetra Kazhagam |votes=20,296 |percentage=26.63 |change= }}
+{{Election box candidate with party link|candidate=Stanislaus. P. S. M |party=Indian National Congress |votes=16,982 |percentage=22.28 |change= }}
+{{Election box candidate with party link|candidate=Somaraj. T. M |party=Bharatiya Janata Party |votes=7,307 |percentage=9.59 |change= }}
+{{Election box candidate with party link|candidate=Selvaraj. P. M |party=All India Anna Dravida Munnetra Kazhagam |votes=486 |percentage=0.64 |change= }}
+{{Election box candidate with party link|candidate=Karnan. M. M |party=Independent politician |votes=293 |percentage=0.38 |change= }}
+{{Election box candidate with party link|candidate=Kumar. M. P. M |party=Independent politician |votes=201 |percentage=0.26 |change= }}
+{{Election box candidate with party link|candidate=Ponnian. C. M |party=Independent politician |votes=169 |percentage=0.22 |change= }}
+{{Election box candidate with party link|candidate=Rajendran. T. M |party=Independent politician |votes=93 |percentage=0.12 |change= }}
+{{Election box candidate with party link|candidate=Selvaraj. S. M |party=Independent politician |votes=81 |percentage=0.11 |change= }}
+{{Election box candidate with party link|candidate=Mohamed Basheer |party=Independent politician |votes=76 |percentage=0.10 |change= }}
+{{Election box margin of victory |votes=9,831 |percentage=12.90 |change=-5.21 }}
+{{Election box turnout |votes=76,222 |percentage=63.17 |change= 1.15 }}
+{{Election box registered electors |reg. electors = 121,736 |change = }}
+{{Election box gain with party link |winner=Independent politician |loser=Janata Party |swing= -18.72 }}
+{{Election box end}}
+
+===1984===
+{{Election box begin|title= [[1984 Tamil Nadu Legislative Assembly election]]: Killiyoor<ref name=election1984>{{cite web |url=https://old.eci.gov.in/files/file/3331-tamil-nadu-1984/ |title=Tamil Nadu General Legislative Election 1984 |publisher=[[Election Commission of India]] |website=eci.gov.in|access-date=18 May 2023}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[D. Kumaradas]] |party=Janata Party |votes=36,944 |percentage=58.24 |change= }}
+{{Election box candidate with party link|candidate=Pauliah. A. |party=Indian National Congress |votes=25,458 |percentage=40.14 |change= }}
+{{Election box candidate with party link|candidate=Raajretnam. T. |party=Independent politician |votes=448 |percentage=0.71 |change= }}
+{{Election box candidate with party link|candidate=Thankian. A. |party=Independent politician |votes=419 |percentage=0.66 |change= }}
+{{Election box candidate with party link|candidate=Stanislaus. P. S. |party=Independent politician |votes=161 |percentage=0.25 |change= }}
+{{Election box margin of victory |votes=11,486 |percentage=18.11 |change=-7.43 }}
+{{Election box turnout |votes=63,430 |percentage=62.03 |change= 1.84 }}
+{{Election box registered electors |reg. electors = 105,740 |change = }}
+{{Election box hold with party link |winner=Janata Party |loser=Janata Party |swing= 3.97 }}
+{{Election box end}}
+
+===1980===
+{{Election box begin|title= [[1980 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[Pon. Vijayaraghavan|P. Vijayaraghavan]] |party=Janata Party |votes=31,521 |percentage=54.28 |change= }}
+{{Election box candidate with party link|candidate=Russel Raj C. |party=Dravida Munnetra Kazhagam |votes=16,691 |percentage=28.74 |change= }}
+{{Election box candidate with party link|candidate=Radhakrishnan R. S. |party=All India Anna Dravida Munnetra Kazhagam |votes=9,861 |percentage=16.98 |change= }}
+{{Election box margin of victory |votes=14,830 |percentage=25.54 |change=-34.44 }}
+{{Election box turnout |votes=58,073 |percentage=60.18 |change= 14.76 }}
+{{Election box registered electors |reg. electors = 97,360 |change = }}
+{{Election box hold with party link |winner=Janata Party |loser=Janata Party |swing= -24.92 }}
+{{Election box end}}
+
+===1977===
+{{Election box begin|title= [[1977 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[Pon. Vijayaraghavan|P. Vijayaraghavan]] |party=Janata Party |votes=34,237 |percentage=79.20 |change= }}
+{{Election box candidate with party link|candidate=K. Thankaraj |party=Indian National Congress |votes=8,309 |percentage=19.22 |change= }}
+{{Election box candidate with party link|candidate=T. John Isac |party=Independent politician |votes=683 |percentage=1.58 |change= }}
+{{Election box margin of victory |votes=25,928 |percentage=59.98 |change=34.71 }}
+{{Election box turnout |votes=43,229 |percentage=45.43 |change= -21.14 }}
+{{Election box registered electors |reg. electors = 95,659 |change = }}
+{{Election box gain with party link |winner=Janata Party |loser=Indian National Congress |swing= 16.95 }}
+{{Election box end}}
+
+===1971===
+{{Election box begin|title= [[1971 Tamil Nadu Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[N. Dennis]] |party=Indian National Congress |votes=34,573 |percentage=62.25 |change= }}
+{{Election box candidate with party link|candidate=Russel Raj. C |party=Dravida Munnetra Kazhagam |votes=20,541 |percentage=36.99 |change= }}
+{{Election box candidate with party link|candidate=Jacinth Mendez S. |party=Independent politician |votes=422 |percentage=0.76 |change= }}
+{{Election box margin of victory |votes=14,032 |percentage=25.27 |change=14.07 }}
+{{Election box turnout |votes=55,536 |percentage=66.56 |change= -4.59 }}
+{{Election box registered electors |reg. electors = 85,361 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 19.86 }}
+{{Election box end}}
+
+===1967===
+{{Election box begin|title= [[1967 Madras Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[William (Vilavancode Mla)|William]] |party=Indian National Congress |votes=21,423 |percentage=42.40 |change= }}
+{{Election box candidate with party link|candidate=Paniadimai |party=Swatantra Party |votes=15,767 |percentage=31.20 |change= }}
+{{Election box candidate with party link|candidate=Russel Raj. C |party=Independent politician |votes=11,887 |percentage=23.53 |change= }}
+{{Election box candidate with party link|candidate=A. Gabriel |party=Independent politician |votes=1,451 |percentage=2.87 |change= }}
+{{Election box margin of victory |votes=5,656 |percentage=11.19 |change=-25.40 }}
+{{Election box turnout |votes=50,528 |percentage=71.16 |change= 15.06 }}
+{{Election box registered electors |reg. electors = 73,403 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= -17.65 }}
+{{Election box end}}
+
+===1962===
+{{Election box begin|title= [[1962 Madras Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[R. Ponnappan Nadar]] |party=Indian National Congress |votes=25,278 |percentage=60.05 |change= }}
+{{Election box candidate with party link|candidate=G. Devadas |party=Independent politician |votes=9,872 |percentage=23.45 |change= }}
+{{Election box candidate with party link|candidate=A. Gabriel |party=Independent politician |votes=4,271 |percentage=10.15 |change= }}
+{{Election box candidate with party link|candidate=V. Abraham |party=Independent politician |votes=2,676 |percentage=6.36 |change= }}
+{{Election box margin of victory |votes=15,406 |percentage=36.60 |change= }}
+{{Election box turnout |votes=42,097 |percentage=56.09 |change= 56.09 }}
+{{Election box registered electors |reg. electors = 78,086 |change = }}
+{{Election box hold with party link  |winner=Indian National Congress |swing= }}
+{{Election box end}}
+
+===1957===
+{{Election box begin|title= [[1957 Madras Legislative Assembly election]]: Killiyoor<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Madras_1957.pdf | title=Statistical Report on General Election, 1957 : To the Legislative Assembly of Madras | publisher=Election Commission of India | access-date=2015-07-26 |archive-url=https://web.archive.org/web/20130127200447/https://eci.gov.in/eci_main/StatisticalReports/SE_1957/StatRep_Madras_1957.pdf |archive-date=27 Jan 2013}}</ref>}}
+{{Election box winning candidate unopposed with party link|candidate=[[Marshal Nesamony|A. Nesamony]] |party=Indian National Congress |change= }}
+
+{{Election box registered electors |reg. electors = 66,513 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Travancore Tamil Nadu Congress |swing= }}
+{{Election box end}}
+
+
+===1954===
+
+{{Election box begin|title= [[1954 Travancore-Cochin Legislative Assembly election]]: Killiyoor}}
+{{Election box winning candidate with party link|candidate=[[R. Ponnappan Nadar|Ponnappan Nadar]] |party=Travancore Tamil Nadu Congress |votes=17113|percentage=85.61|change= }}
+{{Election box candidate with party link|candidate= Gabrial |party=Indian National Congress |votes=2,877|percentage=14.39|change= }}
+{{Election box margin of victory |votes=14,236|percentage=71.22|change=14.91}}
+{{Election box turnout |votes=19,990|percentage=55.16|change=−11.26 }}
+{{Election box registered electors |reg. electors =36,237|change = }}
+{{Election box hold with party link |winner=Travancore Tamil Nadu Congress |swing= }}
+{{Election box end}}
+
+===1952===
+
+{{Election box begin|title= [[1952 Travancore-Cochin Legislative Assembly election]]: Killiyur}}
+{{Election box winning candidate with party link|candidate=[[R. Ponnappan Nadar]] |party=Travancore Tamil Nadu Congress |votes=17084 |percentage=66.96 |change= }}
+
+{{Election box candidate with party link|candidate=A. Gabrial |party=Indian National Congress |votes=2,718 |percentage=10.65 |change= }}
+{{Election box candidate with party link|candidate=A . Challia Nadar |party=Tamil Nadu Toilers' Party |votes=1,871 |percentage=7.33 |change= }}
+{{Election box candidate with party link|candidate=P. Samuel |party=Tamil Nadu People Front |votes=1,783 |percentage=6.99 |change= }}
+{{Election box candidate with party link|candidate=S. Challiah |party=Socialist Party (India, 1948) |votes=1,035 |percentage=4.06 |change= }}
+{{Election box candidate with party link|candidate=P. Maria Arul |party=Independent politician |votes=1,021 |percentage=4.00 |change= }}
+
+{{Election box margin of victory |votes=14,366|percentage=56.31  |change=}}
+{{Election box turnout |votes=25,512|percentage=66.42|change= }}
+{{Election box registered electors |reg. electors =38,410  |change = }}
+{{Election box new seat win |winner=Travancore Tamil Nadu Congress |swing= }}
+{{Election box end}}
+
+== References ==
+{{Reflist}}
+* {{cite web|url=http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp |title=Statistical reports of assembly elections |access-date=8 July 2010 |publisher=Election Commission of India |url-status=dead |archive-url=https://web.archive.org/web/20101005110118/http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp |archive-date=5 October 2010 }}
+
+{{Tamil Nadu assembly elections|state=expanded}}
+{{Assembly constituencies of Tamil Nadu}}
+
+{{coord|8.27|77.21|display=title}}
+
+[[Category:Assembly constituencies of Tamil Nadu]]
+[[Category:Kanyakumari district]]
+[[Category:Politics of Tamil Nadu]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:1951 establishments in Madras State]]

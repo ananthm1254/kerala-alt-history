@@ -14,7 +14,7 @@ import pandas as pd  # noqa: E402
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-import bt_climate, bt_demography, bt_fiscal, bt_military  # noqa: E402,E401
+import bt_climate, bt_demography, bt_fiscal, bt_military, bt_politics  # noqa: E402,E401
 
 from kerala_sim import data, params  # noqa: E402
 
@@ -60,6 +60,8 @@ def main():
     m = bt_military.run()
     params.save("military", m["params"], {"fitted": dt.date.today().isoformat(), "by": "backtests/bt_military.py"})
     chart_demography(d)
+    po = bt_politics.main()            # writes REPORT_politics.md and params/politics.yaml
+    po_v = {k: po[k]["verdict"] for k in ("b1", "b2", "b3", "b4", "b5", "b6") if po.get(k)}
 
     rep = [f"# Backtest report\n\n*Generated {dt.date.today().isoformat()} by `sim/backtests/run_all.py`. "
            "Fitted parameters frozen in `sim/params/`.*\n",
@@ -72,6 +74,8 @@ def main():
            f"{f['table'][f['table'].year == 1903].error_pct.iloc[0]:.1f}% | **{f['verdict']}** |",
            f"| Military | 17 battles 1746–1803, leave-one-out Brier vs baselines | {m['brier']['model (LOO)']} vs "
            f"{m['brier']['bigger army wins (LOO)']} (headcount) / 0.25 (coin) | **{m['verdict']}** |",
+           "| Politics | B1-B6, see [REPORT_politics.md](REPORT_politics.md) | " +
+           ", ".join(f"{k.upper()} {v}" for k, v in po_v.items()) + " | see report |",
            "\n## Demography\n", "![demography](figures/demography.png)\n",
            "Parameters: " + ", ".join(f"{k}={v}" for k, v in d["params"].items()) + "\n",
            md(d["totals"]), "\n**Religion shares (%)**\n", md(d["religion"]),

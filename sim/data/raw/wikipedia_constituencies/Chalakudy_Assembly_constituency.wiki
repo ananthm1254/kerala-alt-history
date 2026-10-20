@@ -1,0 +1,270 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=June 2018}}
+{{Use Indian English|date=June 2018}}
+{{Infobox Indian constituency
+| name = Chalakudy
+| type = SLA
+| state = Kerala
+| constituency_no = 72
+| map_image = Chalakudy River bank on a summer sunrise.jpg
+| map_caption = A summer sunrise from the [[Chalakudy River]] bank in Chalakudy Assembly constituency.
+| established = 1957
+| reservation = None
+| incumbent_image = Tj saneesh kumar mla chalakudy.jpg
+| electors = 1,90,675 (2016)
+| mla = [[T. J. Saneesh Kumar Joseph]]
+| party = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = 2026
+| district = [[Thrissur district|Thrissur]]
+}}  
+'''Chalakudy State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Chalakudy Lok Sabha constituency]].<ref name="tsr">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thrissur.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Thrissur district, Kerala.
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[T. J. Saneesh Kumar Joseph]] of [[Indian National Congress]].
+
+==Local self-governed segments==
+Chalakudy Assembly constituency is composed of the following local self-governed segments:<ref name="tsr"/>
+{{srn}}
+{|class="wikitable sortable static-row-numbers static-row-header-hash"
+! width="100px" | Name
+! width="130px" | Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+! width="100px" | [[Tehsil|Taluk]]
+|-
+| [[Chalakudy]]
+| Municipality
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| [[Athirappilly]]
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| [[Kadukutty]]
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| [[Kodakara]]
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| [[Kodassery]]
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| [[Koratty]]
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| Melur
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|-
+| Pariyaram
+| Grama panchayat
+| [[Chalakudy taluk|Chalakudy]]
+|}
+
+== Members of Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Niyama Sabha
+!|Member
+! colspan="2"|Party
+|-
+| rowspan="2" |[[1957 Kerala Legislative Assembly election|1957]]
+| rowspan="2" |1st
+|[[P. K. Chathan Master|P. K. Chathan]]
+| {{Full party name with color|Communist Party of India}}
+|-
+|C. G. Janardhanan
+| {{Full party name with color|Praja Socialist Party}}
+|-
+| rowspan="2" |[[1960 Kerala Legislative Assembly election|1960]]
+| rowspan="2" |2nd
+|K. K. Balakrishnan
+| {{Full party name with color|Indian National Congress}}
+|-
+|C. G. Janardhanan
+| {{Full party name with color|Praja Socialist Party}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|3rd
+| rowspan="2" |[[P. P. George]]
+| {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|4th
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|5th
+| rowspan="2" |[[P. K. Ittoop]]
+| {{Full party name with color|Kerala Congress (B)}}
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|6th
+| {{Full party name with color|Kerala Congress}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|7th
+| rowspan="2" |[[K. J. George (politician, born 1934)|K. J. George]]
+| {{Full party name with color|Janata Party|rowspan=2}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|8th
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|9th
+|[[Rosamma Chacko]]
+| {{Full party name with color|Indian National Congress|rowspan=3}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|10th
+| rowspan="2" |[[Savithri Lakshmanan]]
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|11th
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|12th
+| rowspan="3" |[[B. D. Devassy]]
+| {{Full party name with color|Communist Party of India (Marxist)|rowspan=3}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+|  rowspan="2"|[[T. J. Saneesh Kumar Joseph]]
+| {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|}
+{{notelist}}
+
+== Election results ==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Chalakudy}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[T. J. Saneesh Kumar Joseph]]
+  |votes      = 71,202
+  |percentage = 51.63
+  |change     = {{increase}}8.4}}
+}}
+{{Election box  candidate with party link
+  |party      = Kerala Congress (M)
+  |candidate  = Biju S Chirayath
+  |votes      = 48,042
+  |percentage = 34.83
+  |change     = {{decrease}}7.66}}
+}}
+
+{{Election box candidate with party link
+  |party      = Twenty20 Party
+  |candidate  = Adv. Charly Paul
+  |votes      = 16,030
+  |percentage = 11.62
+  |change     = {{decrease}}0.42}}
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party 
+  |candidate  = Wilson Kallen
+  |votes      = 519
+  |percentage = 0.38
+  |change     = -
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 932
+  |percentage = 0.68
+  |change     = {{decrease}}0.02}}
+}}
+{{Election box margin of victory|
+   |votes      = 23,156
+   |percentage = 16.78
+   |change     = {{increase}}16.04}}
+}}
+{{Election box turnout|
+   |votes      = 137931
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,92,767 registered voters in the constituency for the 2021 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2021, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2021|website=eci.gov.in}}</ref>{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Chalakkudy}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[T. J. Saneesh Kumar Joseph]]|votes=61,888|percentage=43.23|change={{increase}}11.58}}
+{{Election box candidate with party link|party=Kerala Congress (M)|candidate=Dennies K. Antony|votes=60,831|percentage=42.49|change=-}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=Unnikrishnan K. A.|votes=17,301|percentage=12.09|change={{decrease}}5.35}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,000|percentage=0.70|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=T. N. Rajan|votes=713|percentage=0.50|change=-}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=M. S. Asokan|votes=617|percentage=0.43|change=-}}
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=P. K. Dharmajan|votes=253|percentage=0.18|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Rosilin|votes=248|percentage=0.17|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Joshy Vattoli|votes=160|percentage=0.11|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Cheriya|votes=143|percentage=0.10|change=-}}
+
+{{Election box margin of victory||votes=1,057|percentage=0.74|change={{decrease}}16.98}}
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing={{increase}}11.58}}{{Election box turnout||votes=1,43,154|percentage=74.26|change={{decrease}}4.61}}
+
+{{Election box end}}
+
+=== 2016 ===
+There were 1,90,675 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Chalakkudy}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=B. D. Devassy|votes=74,251|percentage=49.37|change={{decrease}}1.19}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=T. U. Radhakrishnan|votes=47,603|percentage=31.65|change={{decrease}}14.60}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=Unnikrishnan K. A.|votes=26,229|percentage=17.44|change=-}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=739|percentage=0.49|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Jjo|votes=367|percentage=0.24|change=-}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Sabu Chathely|votes=304|percentage=0.20|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=A. E. Sabira|votes=191|percentage=0.13|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=N. A. Devassy Nellippilly|votes=149|percentage=0.10|change=-}}{{Election box margin of victory||votes=26,648|percentage=17.72|change={{increase}}15.79}}
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{decrease}}1.19}}{{Election box turnout||votes=1,50,394|percentage=78.87|change={{increase}}2.41}}
+
+{{Election box end}}
+
+=== 2011 ===
+There were 1,76,055 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Chalakkudy}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=B. D. Devassy|votes=63,610|percentage=48.18|change=}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Benny K. T.|votes=61,061|percentage=46.25|change=}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Sudheer Baby|votes=5,976|percentage=4.53|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Pushpagadan P. M.|votes=681|percentage=0.52|change=}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Subramanian V. k.|votes=451|percentage=0.34|change=}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Jayakumar E.|votes=258|percentage=0.20|change=}}{{Election box margin of victory||votes=2,549|percentage=1.93|change=}}
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing=}}{{Election box turnout||votes=1,32,037|percentage=76.46|change=}}
+
+{{Election box end}}
+
+==See also==
+* [[Chalakudy]]
+* [[Thrissur district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+==References==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Thrissur district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Chalakudy]]

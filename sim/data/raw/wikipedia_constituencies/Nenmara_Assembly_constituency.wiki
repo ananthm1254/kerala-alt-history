@@ -1,0 +1,249 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=October 2019}}
+{{Use Indian English|date=October 2019}}
+{{Infobox Indian constituency
+| name = Nenmara
+| type = SLA
+| loksabha_cons    = [[Alathur Lok Sabha constituency|Alathur]]
+| state =  Kerala
+| constituency_no    =  59
+| map_image = {{Photomontage
+ | photo1a = Sithar Kundu View Point 01.jpg
+ | photo2a = Pudunagaram -palakkad road.jpg
+ | spacing = 1
+ | color_border = black
+ | color = white
+ | size = 200
+}}
+| map_caption = '''Top to bottom:''' Sitharkundu viewpoint at [[Nelliampathi]], [[Puthunagaram]] Town
+| established = 2008
+| reservation = None
+| electors = 1,92,592 (2021)
+| mla = [[K. Preman]]
+
+| party = [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Palakkad district|Palakkad]]
+}}
+'''Nenmara State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Alathur Lok Sabha constituency]].<ref>{{cite web
+ |url = http://www.ceo.kerala.gov.in/pdf/03-DELIMITATION/03-DELIMITED-LAC.pdf
+ |website = www.ceo.kerala.gov.in
+ |title = State Assembly Constituencies in Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election]], the current MLA is [[K. Preman]] of [[Communist Party of India (Marxist)|CPI(M).]]
+
+==Local self-governed segments==
+Nenmara Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url = http://www.ceo.kerala.gov.in/palakkad.html
+ |website = www.ceo.kerala.gov.in
+ |title = Local Self Governments in Assembly Constituencies of Palakkad District
+ |access-date = 10 October 2019
+ |archive-date = 3 September 2019
+ |archive-url = https://web.archive.org/web/20190903213246/http://www.ceo.kerala.gov.in/palakkad.html
+ |url-status = dead
+ }}</ref>
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="20px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|grama panchayat]]/[[municipality]])
+!width="50px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Elavancherry|Elavanchery]]
+|rowspan=10| Grama panchayat
+|rowspan=10| Chittur
+|-
+|2
+|[[Koduvayur (gram panchayat)|Koduvayur]]
+|-
+|3
+|[[Kollengode, Palakkad|Kollengode]]
+|-
+|4
+|[[Muthalamada, Palakkad|Muthalamada]]
+|-
+|5
+|[[Nelliampathi]]
+|-
+|6
+|[[Nenmara]]
+|-
+|7
+|[[Pallassena|Pallassana]]
+|-
+|8
+|[[Ayiloor (gram panchayat)|Ayiloor]]
+|-
+|9
+|[[Puthunagaram]]
+|-
+|10
+|[[Vadavannur]]
+|}
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Nenmara Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url = https://www.mapsofindia.com/assemblypolls/kerala/nemmara-assembly-constituency-map.html
+ |website = www.mapsofindia.com
+ |title = Members of Kerala Legislative Assembly: Nenmara
+}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Niyama<br>Sabha
+! Name
+! colspan="2"|Party
+! Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| [[V. Chenthamarakshan]]
+| {{Full party name with color|rowspan=4|Communist Party of India (Marxist)}}
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| rowspan="2" | [[K. Babu (CPI-M politician)|K. Babu]]
+| 2016 –2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| 2021 - 2026
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+|[[K. Preman]]
+|[[Incumbent]]
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Nenmara}}
+{{Election box winning candidate with party link
+  |party = Communist Party of India (Marxist) 
+  |candidate  = [[K. Preman]]
+  |votes =66,521 
+  |percentage =44.20 
+  |change ={{decrease}}8.69 
+}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=A. Thankappan|votes=63,216|percentage=42.00|change={{up}}8.05}}
+
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=A. N. Anurag|votes=18,107|percentage=12.03|change={{increase}}1.03}}
+
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Anvar Sadik|votes=793|percentage=0.53|change=}}
+
+{{Election box candidate with party link|party=Independent|candidate=Sankaranarayanan R.|votes=330|percentage=0.22|change=}}
+
+{{Election box candidate with party link|party=Independent|candidate=Radhakrishnan K.|votes=289|percentage=0.19|change=}}
+
+{{Election box candidate with party link|party=None of the above (India)|candidate=None of the above|votes=1,241|percentage=0.82|change=}}
+{{Election box margin of victory|
+   |votes = 2,305 
+   |percentage = 2.20
+   |change = {{down}}16.74
+}}
+{{Election box turnout||votes=1,50,497|percentage=|change=}}
+{{Election box hold with party link|
+   |winner = Communist Party of India (Marxist) 
+   |swing = {{down}}8.69
+}}
+{{Election box end}}
+
+=== 2021 ===
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Nenmara}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[K. Babu (CPI-M politician)|K. Babu]]|votes=80,145|percentage=52.89%|change={{increase}}9.99%}}
+{{Election box candidate with party link||party=Communist Marxist Party|candidate=C.N.Vijayakrishnan|votes=51,441|percentage=33.95%|change=-}}
+{{Election box candidate with party link||party=Bharath Dharma Jana Sena|candidate=A. N. Anurag|votes=16,666|percentage=11.00%|change=-}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Prakash.C|votes=1,350|percentage=0.89%|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=Babu S/o Kunchu|votes=863|percentage=0.57%|change=-}}
+
+{{Election box margin of victory|
+   |votes      = 28,704
+   |percentage = 18.94%
+   |change     ={{increase}}14.15% 
+}}
+{{Election box turnout||votes=1,51,535|percentage=|change=}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Communist Marxist Party
+   |swing      ={{increase}}9.99%}}
+
+{{Election box end}}
+
+=== 2016 ===
+There were 1,90,765 registered voters in Nenmara Constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |website     = eci.gov.in
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Nenmara]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[K. Babu (CPI-M politician)|K. Babu]]|votes=66,316|percentage=42.90%|change={{decrease}}4.96}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=A. V. Gopinathan|votes=58,908|percentage=38.11%|change=-}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=N. Sivarajan|votes=23,096|percentage=14.94%|change={{increase}}8.14}}
+{{Election box candidate with party link||party=All India Anna Dravida Munnetra Kazhagam|candidate=Menaka K.|votes=2,186|percentage=1.41%|change={{increase}}0.76}}
+
+{{Election box candidate with party link||party=Welfare Party of India|candidate=Ajith Kumar|votes=772|percentage=0.50%|change=-}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Sakkir Hussain S.|votes=487|percentage=0.32%|change={{decrease}}1.03}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Mohandasan|votes=461|percentage=0.30%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Babu Chathan|votes=324|percentage=0.21%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Babu Kumaran|votes=239|percentage=0.15%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Babu Thathakutty|votes=233|percentage=0.15%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Babu Vasu|votes=204|percentage=0.13%|change=-}}
+{{Election box candidate with party link||party=Shiv Sena|candidate=M. Vinod|votes=168|percentage=0.11%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=M. B. Gopinathan|votes=131|percentage=0.08%|change=-}}
+{{Election box candidate with party link||party=None of the above (India)|candidate=None of the above|votes=1,053|percentage=0.68%|change=-}}
+{{Election box margin of victory|
+   |votes = 7,408
+   |percentage = 4.79%
+   |change ={{decrease}}1.69% 
+}}
+{{Election box turnout||votes=1,54,578|percentage=81.03%|change={{increase}}3.11%}}
+{{Election box hold with party link|
+   |winner = Communist Party of India (Marxist)
+   |loser = Indian National Congress
+   |swing ={{decrease}}4.96% 
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,72,069 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: Nenmara}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[V. Chenthamarakshan]]|votes=64,169|percentage=47.86%|change=}}
+{{Election box candidate with party link||party=Communist Marxist Party|candidate=[[M. V. Raghavan]]|votes=55,475|percentage=41.38%|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=N. Sivarajan|votes=9,123|percentage=6.80%|change=}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Sakeer Hussain|votes=1,809|percentage=1.41%|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Chandran|votes=1,484|percentage=1.11%|change=}}
+{{Election box candidate with party link||party=All India Anna Dravida Munnetra Kazhagam|candidate=Sugunan S.|votes=1,279|percentage=0.95%|change=}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist–Leninist) Liberation|candidate=Joy Peter T.|votes=735|percentage=0.55%|change=}}
+
+{{Election box margin of victory|
+   |votes      = 8,694
+   |percentage = 6.48%
+   |change     = 
+}}
+{{Election box turnout||votes=1,34,074|percentage=77.92%|change=}}
+{{Election box new seat win|winner=Communist Party of India (Marxist)}}
+{{Election box end}}
+
+==See also==
+* [[Nenmara]]
+* [[Palakkad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Palakkad district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

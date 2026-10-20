@@ -1,0 +1,4560 @@
+{{Short description|none}}
+{{Use dmy dates|date=October 2025}}
+{{Infobox election
+| election_name      = 2011 Kerala Legislative Assembly election
+| country            = India
+| type               = parliamentary
+| ongoing            = no
+| previous_election  = 2006 Kerala State legislative assembly election
+| previous_year      = 2006
+| next_election      = 2016 Kerala Legislative Assembly election
+| next_year          = 2016
+| election_date      = 13 April 2011
+| seats_for_election = All 140 seats in the [[Kerala Legislative Assembly]]
+| majority_seats     = 71
+| image1             = {{CSS image crop|Image=V.S.Achuthanandan.jpg|bSize=130|cWidth=100|cHeight=120|oLeft=11|oTop=08}}
+| leader1            = [[V S Achuthanandan]]
+| leader_since1      =
+| party1             = Communist Party of India (Marxist)
+| alliance1          = Left Democratic Front (Kerala)
+| leaders_seat1      = [[Malampuzha Assembly constituency|Malampuzha]]
+| last_election1     = 30.45%, 61 seats
+| seats1             = '''45'''
+| seat_change1       = {{decrease}} 16
+| popular_vote1      = 7,846,703
+| percentage1        = 44.94%
+| swing1             = {{increase}} 14.49 [[Percentage point|pp]]
+| image2             = {{CSS image crop|Image=The Chief Minister of Kerala, Shri Oommen Chandy calling on the Union Minister for Housing and Urban Poverty Alleviation and Culture, Kum. Selja, in New Delhi on September 23, 2011 (cropped).jpg|bSize=150|cWidth=100|cHeight=120|oLeft=20|oTop=06}}
+| leader2            = [[Oommen Chandy]]
+| leader_since2      = 31 August 2004
+| party2             = Indian National Congress
+| alliance2          = United Democratic Front (Kerala)
+| leaders_seat2      = [[Puthuppally Assembly constituency|Puthuppally]]
+| last_election2     = 24.09%, 24 seats
+| seats2             = 38
+| seat_change2       = {{increase}} 14
+| popular_vote2      = '''8,002,874'''
+| percentage2        = '''45.83%'''
+| swing2             = {{increase}} 21.74 [[Percentage point|pp]]
+| map_image          = {{Switcher|[[File:2011 Kerala election result.svg|300px]]|Partywise result|[[File:2011 Kerala Legislative Assembly Election Alliance Wise Result Map.svg|300px]]|Alliance wise result}}
+| map2_image         = {{Switcher|[[File:India Kerala Parliament 2011.svg|300px]] | Partywise structure|[[File:Kerala Alliance wise Result in 2011.svg|300px]] | Alliance wise structure}}
+| map_size           = 
+| map_caption        = 
+| title              = [[Chief Minister of Kerala|Chief Minister]]
+| before_election    = [[V. S. Achuthanandan]]
+| before_party       = Communist Party of India (Marxist)
+| after_election     = [[Oommen Chandy]]
+| after_party        = Indian National Congress
+| turnout            = 75.26% ({{increase}} 3.18 [[Percentage point|pp]])
+| outgoing_members   = 12th Kerala Assembly#Members
+| elected_members    = 13th Kerala Assembly#Members
+| vote_type          = Coalition
+| 1blank = Alliance seats
+| 1data1 = 68
+| 1data2 = '''72'''
+| 2blank = Alliance seat change
+| 2data1 = {{decrease}} 30
+| 2data2 = {{increase}} 30
+}}
+
+[[File:Legislative assembly constituencies in Kerala.svg|thumb|Election map (By constituencies)]]
+
+'''2011 Kerala Legislative Assembly election''' was held on 13 April 2011 to elect members representing 140 constituencies in [[Kerala]]. Election results were released on 13 May 2011. The election proved to be one of the closest ones in Kerala's history, with the United Democratic Front (UDF) defeating the Left Democratic Front (LDF) by a margin of 4 seats.
+
+[[Oommen Chandy]] was sworn in as the Chief Minister for the second time on 18 May 2011.<ref>{{Cite web |author=Frontline News Desk |date=2023-07-18 |title=Former Kerala Chief Minister and Congress veteran Oommen Chandy passes away at 79 |url=https://frontline.thehindu.com/news/former-kerala-chief-minister-and-congress-veteran-oommen-chandy-passes-away-at-79/article67092728.ece |access-date=2026-03-24 |website=Frontline |language=en}}</ref>
+
+==Parties and coalitions==
+There are three major political coalitions in Kerala. The [[United Democratic Front (Kerala)|United Democratic Front]] ('''UDF''') is the coalition of centrist and centre-left parties led by the [[Indian National Congress]]. The [[Left Democratic Front (Kerala)|Left Democratic Front]] ('''LDF''') is the coalition of leftwing and far-left parties, led by the [[Communist Party of India (Marxist)]] (CPI-M). The right-wing [[Bharatiya Janata Party]] (BJP) is also contested in the state and fielded candidates in 139 constituencies, with one seat to their [[National Democratic Alliance (India)|NDA]] alliance partner [[Janata Dal (United)]].<ref>{{cite news |url=http://www.hindu.com/2011/03/29/stories/2011032962480600.htm |archive-url=https://web.archive.org/web/20110401040442/http://www.hindu.com/2011/03/29/stories/2011032962480600.htm |url-status=dead |archive-date=1 April 2011 |title=Kerala / Thiruvananthapuram News : Not eyeing specific posts: Kannanthanam |date=29 March 2011 |access-date=16 May 2011 |work=[[The Hindu]] |location=Chennai, India}}</ref><ref>{{cite web |url=http://mytips4help.blogspot.com/2011/04/kerala-assembly-elections-2011_04.html |title=Help Desc: Kerala Assembly Elections 2011 |publisher=Mytips4help.blogspot.com |date=4 April 2011 |access-date=16 May 2011}}</ref>
+
+Common election symbols are provided only to national parties and registered recognized state parties.<ref>{{cite web |url=http://eci.nic.in/eci_main/faq/RegisterationPoliticalParties.asp |title=Election Commission India |publisher=Eci.nic.in |access-date=16 May 2011}}</ref>
+Registered unrecognized parties are given free symbols as per availability, based on request.
+
+[http://www.ceo.kerala.gov.in/pdf/generalelection2011/CAND_LIST_LAC.pdf The official constituency-wise list of candidates with their election symbols]
+
+==Seat allotment==
+===United Democratic Front (Kerala)===
+<!-- Per [[MOS:NOSECTIONLINKS]]: for technical reasons, section headings should, among other things, not contain links, citations, or template transclusions. -->
+{{legend2|{{party color|United Democratic Front (Kerala)}}|[[United Democratic Front (Kerala)]]}}
+{| class="wikitable" width="60%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contesting seats
+|-
+| {{party color cell|Indian National Congress}}
+| [[Indian National Congress]] (Indira)
+| [[File:INC Flag Official.jpg|50px]]
+| [[File:INC Hand.svg|50px]]
+| [[Oommen Chandy]]
+| 81
+|-
+| {{party color cell|Indian Union Muslim League}}
+| [[Muslim League Kerala State Committee]]{{efn|name=MUL|[[Indian Union Muslim League]] contested the elections as [[Muslim League Kerala State Committee]].}}
+| [[File:Flag of the Indian Union Muslim League.svg|50px]]
+| [[File:Indian Election Symbol Lader.svg|50px]]
+| [[E. Ahmed]]
+| 23
+|-
+| {{party color cell|Kerala Congress (Mani)}}
+| [[Kerala Congress (Mani)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian election symbol two leaves.svg|50px]]
+| [[K. M. Mani]]
+| 15
+|-
+| {{party color cell|Socialist Janata (Democratic)|rowspan=2}}
+| rowspan=2|[[Socialist Janata (Democratic) Party]]{{efn|name=SJD|SJ(D) Contested both Television and Ring symbol each on 3 constituencies.}}
+| rowspan=2|[[File:SJD Flag.jpg|50px]]
+| [[File:Indian Election Symbol Television.jpg|50px]]
+| rowspan=2|[[M. P. Veerendra Kumar]]
+| rowspan=2|6
+|-
+| [[File:Ring Symbol.png|50px]]
+|-
+| {{party color cell|Janathipathiya Samrakshana Samithy}}
+| [[Janathipathiya Samrakshana Samithy]]
+| [[File:Janathipathiya samrakshana samithy Flag.jpg|50px]]
+| [[File:Indian Election Symbol Bus.png|60px]]
+| [[K. R. Gouri Amma]]
+| 4
+|-
+| {{party color cell|Kerala Congress (Jacob)|rowspan=2}}
+| rowspan=2|[[Kerala Congress (Jacob)]]{{efn|name=KCJ|[[Kerala Congress (Jacob)|KEC(J)]] Contested both Television on 1 and Sewing machine symbol on 2 constituencies respectively.}}
+| rowspan=2|[[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian Election Symbol Sewing Machine.jpg|50px]]
+| rowspan=2|[[T. M. Jacob]]
+| rowspan=2| 3
+|-
+| [[File:Indian Election Symbol Television.jpg|50px]]
+|-
+| {{party color cell|Communist Marxist Party}}
+| [[Communist Marxist Party]]
+| [[File:CMP-banner.svg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+|
+| 2
+|-
+| {{party color cell|Kerala Congress (B)}}
+| [[Kerala Congress (B)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian Election Symbol Television.jpg|50px]]
+| [[R. Balakrishna Pillai]]
+| 2
+|-
+| {{party color cell|Revolutionary Socialist Party (India)}}
+| [[Revolutionary Socialist Party (Baby John)]]
+| [[File:RSP-flag.svg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+| [[Shibu Baby John]]
+| 1
+|-
+| {{party color cell|Independent (politician)}}
+| [[Independent (politician)|UDF-Independents]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+|
+| 3
+|-
+! colspan=5 | Total
+! 140
+|}
+
+===Left Democratic Front (Kerala)===
+<!-- Per [[MOS:NOSECTIONLINKS]]: for technical reasons, section headings should, among other things, not contain links, citations, or template transclusions. -->
+{{legend2|{{party color|Left Democratic Front (Kerala)}}|[[Left Democratic Front (Kerala)]]}}
+{| class="wikitable" width="60%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contesting seats
+|-
+| {{party color cell|Communist Party of India (Marxist)}}
+| [[Communist Party of India (Marxist)]]
+| [[File:CPI-M-flag.svg|50px]]
+| [[File:CPIM election symbol.png|50px]]
+| [[V. S. Achuthanandan]]
+| 84
+|-
+| {{party color cell|Communist Party of India}}
+| [[Communist Party of India]]
+| [[File:CPI-banner.svg|50px]]
+| [[File:CPI symbol.svg|50px]]
+| [[A. B. Bardhan]]
+| 27
+|-
+| {{party color cell|Janata Dal (Secular)}}
+| [[Janata Dal (Secular)]]
+| [[File:Janata Dal (Secular) flag (1).svg|50px]]
+| [[File:Indian election symbol female farmer.svg|Janata Dal Election Symbol|50px]]
+| [[Mathew T. Thomas]]
+| 5
+|-
+| {{party color cell|Revolutionary Socialist Party (India)}}
+| [[Revolutionary Socialist Party (India)|Revolutionary Socialist Party]]
+| [[File:RSP-flag.svg|50px]]
+| [[File:Indian Election Symbol Spade and Stoker.png|50px]]
+|
+| 4
+|-
+| {{party color cell|Nationalist Congress Party}}
+| [[Nationalist Congress Party]]
+| [[File:NCP-flag.svg|50px]]
+| 
+| [[Sharad Pawar]]
+| 4
+|-
+| {{party color cell|Indian National League}}
+| [[Indian National League]]
+| [[File:INL FLAG.png|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+|
+| 2
+|-
+| {{party color cell|Kerala Congress (Anti-merger Group)}}
+| [[Kerala Congress (Anti-merger Group)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian Election Symbol Ceiling Fan.svg|50px]]
+|
+| 2
+|-
+| {{party color cell|Congress (Secular)}}
+| [[Congress (Secular)]]{{efn|name=CS|[[Congress (Secular)]] candidate [[Kadannappalli Ramachandran]] contested as [[Independent politician|Independent]] with support of [[Left Democratic Front|LDF]]}}
+| [[File:Congress (Secular) Flag.png|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+| [[Kadannappalli Ramachandran]]
+| 1
+|-
+| {{party color cell|Independent (politician)}}
+| [[Independent (politician)|LDF-Independents]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+|
+| 11
+|-
+! colspan=5 | Total
+! 140
+|}
+
+===National Democratic Alliance===
+<!-- Per [[MOS:NOSECTIONLINKS]]: for technical reasons, section headings should, among other things, not contain links, citations, or template transclusions. -->
+{{legend2|{{party color|National Democratic Alliance}}|[[National Democratic Alliance]]}}
+{| class="wikitable" width="60%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contesting seats
+|-
+| {{party color cell|Bharatiya Janata Party}}
+| [[Bharatiya Janata Party]]
+| [[File:BJP flag.svg|50px]]
+| [[File:Lotus flower symbol.svg|50px]]
+| [[V. Muraleedharan]]
+| 138
+|-
+| {{party color cell|Janata Dal (United)}}
+| [[Janata Dal (United)]]
+| [[File:Janata Dal (United) Flag.svg|50px]]
+| [[File:Indian Election Symbol Arrow.svg|50px]]
+| [[Nitish Kumar]]
+| 1
+|-
+! colspan=5 | Total
+! 139
+|}
+
+===Parties not in any coalition===
+{| class="wikitable" width="40%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contested seats
+|-
+| {{party color cell|Bahujan Samaj Party}}
+| [[Bahujan Samaj Party]]
+| [[File:Elephant Bahujan Samaj Party.svg|50px]]
+| [[File:Indian Election Symbol Elephant.png|50px]]
+| [[Mayawati Kumari]]
+| 140
+|-
+| {{party color cell|Social Democratic Party of India}}
+| [[Social Democratic Party of India]]<ref>{{cite web |url=http://www.popularfrontindia.org/pp/story/kerala-election-sdpi-and-sdf-will-fight-together-says-ram-vilas-paswan |archive-url=https://archive.today/20120907113019/http://www.popularfrontindia.org/pp/story/kerala-election-sdpi-and-sdf-will-fight-together-says-ram-vilas-paswan |url-status=dead |archive-date=7 September 2012 |title=Kerala Election: SDPI and SDF will Fight Together, Says Ram Vilas Paswan &#124; Popular Front of India |publisher=Popularfrontindia.org |date=25 March 2011 |access-date=16 May 2011}}</ref>
+| [[File:SDPI Flag.jpg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use image placeholders here per WP:IPH -->
+|
+| 84<ref>{{cite web |url=http://www.popularfrontindia.org/pp/story/sdpi-gets-tv-election-symbol-kerala |archive-url=https://archive.today/20120907221307/http://www.popularfrontindia.org/pp/story/sdpi-gets-tv-election-symbol-kerala |url-status=dead |archive-date=7 September 2012 |title=SDPI gets TV as election symbol in Kerala &#124; Popular Front of India |publisher=Popularfrontindia.org |date=1 April 2011 |access-date=16 May 2011}}</ref>
+|-
+| {{party color cell|Shiv Sena}}
+| [[Shiv Sena]]
+|
+| [[File:Indian Election Symbol Bow And Arrow.svg|70x70px]]
+| [[Uddhav Thackeray]]
+| 44<ref>{{cite news |url=http://www.hindu.com/2011/03/13/stories/2011031362510400.htm |archive-url=https://web.archive.org/web/20110320051912/http://www.hindu.com/2011/03/13/stories/2011031362510400.htm |url-status=dead |archive-date=20 March 2011 |title=Kerala / Kochi News : Shiv Sena candidates |date=13 March 2011 |access-date=16 May 2011 |work=[[The Hindu]] |location=Chennai, India}}</ref>
+|-
+| {{party color cell|Socialist Unity Centre of India (Communist)}}
+| [[Socialist Unity Centre of India (Communist)]]<ref>{{cite web |url=http://kerala.sucicommunist.org/index.php?option=com_content&view=article&id=235:26-&catid=50:state-committee&Itemid=74 |title=26 മണ്ഡലങ്ങളില് എസ്.യു.സി.ഐ (കമ്മ്യൂണിസ്റ്റ്) സ്ഥാനാര്ത്ഥികള് മല്സരിക്കും |trans-title=SUCI (Communist) Candidates Will Stand in 26 Constituencies |publisher=Kerala.sucicommunist.org |date=14 March 2011 |access-date=16 May 2011}}</ref>
+| [[File:SUCI flag.svg|50px]]
+| [[File:Indian Election Symbol Battery-Torch.png|50px]]
+| [[Provash Ghosh]]
+| 26
+|-
+| {{party color cell|All India Anna Dravida Munnetra Kazhagam}}
+| [[All India Anna Dravida Munnetra Kazhagam]]
+| [[File:AIADMK Flag.svg|50px]]
+| [[File:Indian election symbol two leaves.svg|70x70px]]
+| [[J. Jayalalithaa]]
+| 6
+|}
+
+==List of Candidates==
+{| class="wikitable sortable" style="line-height:20px;text-align:left;white-space:nowrap;font-size:90%;"
+! colspan="2" | Constituency
+! colspan="3" style="background:{{party color|United Democratic Front (Kerala)}}" |[[United Democratic Front (Kerala)|<span style="color:white;">UDF</span>]]
+! colspan="3" style="background:{{party color|Left Democratic Front (Kerala)}}" |[[Left Democratic Front|<span style="color:white;">LDF</span>]]
+! colspan="3" style="background:{{party color|National Democratic Alliance}}" |[[National Democratic Alliance|<span style="color:white;">NDA</span>]]
+|-
+! #
+! Name
+! colspan="2" | Party ||Candidate
+! colspan="2" | Party ||Candidate
+! colspan="2" | Party ||Candidate
+|-
+! 1
+| [[Manjeshwar Assembly constituency|Manjeshwar]]
+| {{party name with color|Indian Union Muslim League}}
+| [[P. B. Abdul Razak]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[C. H. Kunhambu]]
+| {{party name with color|Bharatiya Janata Party}}
+| [[K. Surendran (politician)|K. Surendran]]
+|-
+! 2
+| [[Kasaragod Assembly constituency|Kasaragod]]
+| {{party name with color|Indian Union Muslim League}}
+| [[N. A. Nellikkunnu]]
+| {{party name with color|Indian National League}}
+| Azeez Kadappuram
+| {{party name with color|Bharatiya Janata Party}}
+| Jayalakshmi N. Bhat
+|-
+! 3
+| [[Udma Assembly constituency|Udma]]
+| {{party name with color|Indian National Congress}}
+| C. K. Sreedharan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Kunhiraman]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sunitha Prasanth
+|-
+! 4
+| [[Kanhangad Assembly constituency|Kanhangad]]
+| {{party name with color|Indian National Congress}}
+| M. C. Jose
+| {{party name with color|Communist Party of India}}
+| [[E. Chandrasekharan]]
+| {{party name with color|Bharatiya Janata Party}}
+| Madikai Kammaran
+|-
+! 5
+| [[Thrikaripur Assembly constituency|Trikaripur]]
+| {{party name with color|Indian National Congress}}
+| K. V. Gangadharan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Kunhiraman (born 1943)|K. Kunhiraman]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. Radhakrishnan
+|-
+! 6
+| [[Payyanur Assembly constituency|Payyannur]]
+| {{party name with color|Indian National Congress}}
+| K. Brijesh Kumar
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[C. Krishnan (born 1949)|C. Krishnan]]
+| {{party name with color|Bharatiya Janata Party}}
+| C. K. Ramesan Master
+|-
+! 7
+| [[Kalliasseri Assembly constituency|Kalliasseri]]
+| {{party name with color|Indian National Congress}}
+| P. Indira
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[T. V. Rajesh]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sreekanth Ravi Varma
+|-
+! 8
+| [[Taliparamba Assembly constituency|Taliparamba]]
+| {{party name with color|Kerala Congress (M)}}
+| [[Job Maichil]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[James Mathew]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. Jayaprakash
+|-
+! 9
+| [[Irikkur Assembly constituency|Irikkur]]
+| {{party name with color|Indian National Congress}}
+| [[K. C. Joseph (Irikkur politician)|K. C. Joseph]]
+| {{party name with color|Communist Party of India}}
+| [[P. Santhosh Kumar]]
+| {{party name with color|Bharatiya Janata Party}}
+| M. G. Ramakrishnan Nair
+|-
+! 10
+| [[Azhikode Assembly constituency|Azhikode]]
+| {{party name with color|Indian Union Muslim League}}
+| [[K. M. Shaji]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. Prakashan Master
+| {{party name with color|Bharatiya Janata Party}}
+| M. K. Saseendran Master
+|-
+! 11
+| [[Kannur Assembly constituency|Kannur]]
+| {{party name with color|Indian National Congress}}
+| [[A. P. Abdullakutty]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[Kadannappalli Ramachandran|K. Ramachandran]]
+| {{party name with color|Bharatiya Janata Party}}
+| U. T. Jayandan
+|-
+! 12
+| [[Dharmadam Assembly constituency|Dharmadam]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Mambaram Divakaran
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. K. Narayanan]]
+| {{party name with color|Bharatiya Janata Party}}
+| C. P. Sangeetha
+|-
+! 13
+| [[Thalassery Assembly constituency|Thalassery]]
+| {{party name with color|Indian National Congress}}
+| Rijil Makkutty
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Kodiyeri Balakrishnan]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. Rathnakaran
+|-
+! 14
+| [[Kuthuparamba Assembly constituency|Kuthuparamba]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| [[K. P. Mohanan]]
+| {{party name with color|Independent politician|shortname=IND}}
+| S. A. Puthiya Valappil
+| {{party name with color|Bharatiya Janata Party}}
+| O. K. Vasu Master
+|-
+! 15
+| [[Mattanur Assembly constituency|Mattannur]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| Joseph Chaavara
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[E. P. Jayarajan]]
+| {{party name with color|Bharatiya Janata Party}}
+| Biju Elakkuzhi
+|-
+! 16
+| [[Peravoor Assembly constituency|Peravoor]]
+| {{party name with color|Indian National Congress}}
+| [[Sunny Joseph (politician)|Sunny Joseph]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. K. Shailaja]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. K. Velayudhan
+|-
+! 17
+| [[Mananthavady Assembly constituency|Mananthavady (ST)]]
+| {{party name with color|Indian National Congress}}
+| [[P. K. Jayalakshmi]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. C. Kunhiraman
+| {{party name with color|Bharatiya Janata Party}}
+| Irumuttoor Kunhaman
+|-
+! 18
+| [[Sulthan Bathery Assembly constituency|Sulthanbathery (ST)]]
+| {{party name with color|Indian National Congress}}
+| [[I. C. Balakrishnan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| E. A. Sankaran
+| {{party name with color|Bharatiya Janata Party}}
+| Palliyara Raman
+|-
+! 19
+| [[Kalpetta Assembly constituency|Kalpetta]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| [[M. V. Shreyams Kumar]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| P. A. Muhammed
+| {{party name with color|Bharatiya Janata Party}}
+| P. G. Anand Kumar 
+|-
+! 20
+| [[Vadakara Assembly constituency|Vadakara]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| M. K. Premnath
+| {{party name with color|Janata Dal (Secular)}}
+| [[C. K. Nanu]]
+| {{party name with color|Bharatiya Janata Party}}
+| M. P. Rajan
+|-
+! 21
+| [[Kuttiady Assembly constituency|Kuttiadi]]
+| {{party name with color|Indian Union Muslim League}}
+| Soopi Narikkatteri
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. K. Lathika]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. K. Sajeevan
+|-
+! 22
+| [[Nadapuram Assembly constituency|Nadapuram]]
+| {{party name with color|Indian National Congress}}
+| V. M. Chandran
+| {{party name with color|Communist Party of India}}
+| [[E. K. Vijayan]]
+| {{party name with color|Bharatiya Janata Party}}
+| Prakash Babu
+|-
+! 23
+| [[Quilandy Assembly constituency|Quilandy]]
+| {{party name with color|Indian National Congress}}
+| K. P. Anil Kumar
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Dasan]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. P. Jayachandran Master
+|-
+! 24
+| [[Perambra Assembly constituency|Perambra]]
+| {{party name with color|Kerala Congress (M)}}
+| Mohammed Ikbal
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Kunhammad]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. Chandrika Teacher
+|-
+! 25
+| [[Balussery Assembly constituency|Balusseri (SC)]]
+| {{party name with color|Indian National Congress}}
+| A. Balaram
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Purushan Kadalundy]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. K. Raman
+|-
+! 26
+| [[Elathur Assembly constituency|Elathur]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| Shaik P. Harriz
+| {{party name with color|Nationalist Congress Party}}
+| [[A. K. Saseendran]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. V. Rajan
+|-
+! 27
+| [[Kozhikode North Assembly constituency|Kozhikode North]]
+| {{party name with color|Indian National Congress}}
+| P. V. Gangadharan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[A. Pradeepkumar]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. Reghunath
+|-
+! 28
+| [[Kozhikode South Assembly constituency|Kozhikode South]]
+| {{party name with color|Indian Union Muslim League}}
+| [[M. K. Muneer]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| C. P. Musafer Ahammed
+| {{party name with color|Bharatiya Janata Party}}
+| Jaya Sadanandan
+|-
+! 29
+| [[Beypore Assembly constituency|Beypore]]
+| {{party name with color|Indian National Congress}}
+| M. P. Adam Mulsi 
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Elamaram Kareem]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. P. Sreesan
+|-
+! 30
+| [[Kunnamangalam Assembly constituency|Kunnamangalam]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[U. C. Raman]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[P. T. A. Rahim]]
+| {{party name with color|Bharatiya Janata Party}}
+| C. K. Padmanabhan
+|-
+! 31
+| [[Koduvally Assembly constituency|Koduvally]]
+| {{party name with color|Indian Union Muslim League}}
+| [[V. M. Ummer Master]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. Mehaboob
+| {{party name with color|Bharatiya Janata Party}}
+| Gireesh Thevally
+|-
+! 32
+| [[Thiruvambady Assembly constituency|Thiruvambady]]
+| {{party name with color|Indian Union Muslim League}}
+| [[C. Moyinkutty]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[George M. Thomas (Indian politician)|George M. Thomas]]
+| {{party name with color|Bharatiya Janata Party}}
+| Jose Kappattmala
+|-
+! 33
+| [[Kondotty Assembly constituency|Kondotty]]
+| {{party name with color|Indian Union Muslim League}}
+| K. Muhammedunni Haji
+| {{party name with color|Communist Party of India (Marxist)}}
+| P. C. Naushad
+| {{party name with color|Bharatiya Janata Party}}
+| Dr. Kumari Sukumaran
+|-
+! 34
+| [[Eranad Assembly constituency|Eranad]]
+| {{party name with color|Indian Union Muslim League}}
+| [[P. K. Basheer]]
+| {{party name with color|Communist Party of India}}
+| Ashrafali Kaliyath
+| {{party name with color|Bharatiya Janata Party}}
+| K. P. Baburaj Master
+|-
+! 35
+| [[Nilambur Assembly constituency|Nilambur]]
+| {{party name with color|Indian National Congress}}
+| [[Aryadan Muhammed]]
+| {{party name with color|Independent politician|shortname=IND}}
+| M. Thomas Mathew
+| {{party name with color|Bharatiya Janata Party}}
+| K. C. Velayudhan
+|-
+! 36
+| [[Wandoor Assembly constituency|Wandoor (SC)]]
+| {{party name with color|Indian National Congress}}
+| [[A. P. Anil Kumar]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| V. Ramesan
+| {{party name with color|Bharatiya Janata Party}}
+| Kotheri Ayyappan
+|-
+! 37
+| [[Manjeri Assembly constituency|Manjeri]]
+| {{party name with color|Indian Union Muslim League}}
+| [[M. Ummer]]
+| {{party name with color|Communist Party of India}}
+| P. Gouri
+| {{party name with color|Bharatiya Janata Party}}
+| P. G. Upendran
+|-
+! 38
+| [[Perinthalmanna Assembly constituency|Perinthalmanna]]
+| {{party name with color|Indian Union Muslim League}}
+| [[Manjalamkuzhi Ali]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| Sasikumar
+| {{party name with color|Bharatiya Janata Party}}
+| C. K. Kunhimuhammed
+|-
+! 39
+| [[Mankada Assembly constituency|Mankada]]
+| {{party name with color|Indian Union Muslim League}}
+| [[T. A. Ahmed Kabir]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| Kadeeja Sathar
+| {{party name with color|Bharatiya Janata Party}}
+| K. Manikandan 
+|-
+! 40
+| [[Malappuram Assembly constituency|Malappuram]]
+| {{party name with color|Indian Union Muslim League}}
+| [[P. Ubaidulla]]
+| {{party name with color|Janata Dal (Secular)}}
+| Madathil Sadikali
+| {{party name with color|Bharatiya Janata Party}}
+| K. Velayudhan
+|-
+! 41
+| [[Vengara Assembly constituency|Vengara]]
+| {{party name with color|Indian Union Muslim League}}
+| [[P. K. Kunhalikutty]]
+| {{party name with color|Indian National League}}
+| K. P. Ismayil
+| {{party name with color|Bharatiya Janata Party}}
+| Subrahmanian
+|-
+! 42
+| [[Vallikunnu Assembly constituency|Vallikkunnu]]
+| {{party name with color|Indian Union Muslim League}}
+| [[K. N. A. Khader]]
+| {{party name with color|Independent politician|shortname=IND}}
+| K. V. Sankaranarayanan
+| {{party name with color|Bharatiya Janata Party}}
+| Preman Master
+|-
+! 43
+| [[Tirurangadi Assembly constituency|Tirurangadi]]
+| {{party name with color|Indian Union Muslim League}}
+| [[P. K. Abdu Rabb]]
+| {{party name with color|Communist Party of India}}
+| K. K. Abdu Samad
+| {{party name with color|Bharatiya Janata Party}}
+| Sasidharan Punnassery
+|-
+! 44
+| [[Tanur Assembly constituency|Tanur]]
+| {{party name with color|Indian Union Muslim League}}
+| [[Abdurahiman Randathani]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| E. Jayan
+| {{party name with color|Bharatiya Janata Party}}
+| Ravi Thelath
+|-
+! 45
+| [[Tirur Assembly constituency|Tirur]]
+| {{party name with color|Indian Union Muslim League}}
+| [[C. Mammutty]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| P. P. Abdullakutty
+| {{party name with color|Bharatiya Janata Party}}
+| P. T. Ali Haji
+|-
+! 46
+| [[Kottakkal Assembly constituency|Kottakkal]]
+| {{party name with color|Indian Union Muslim League}}
+| [[M. P. Abdussamad Samadani|Abdussamad Samadani]]
+| {{party name with color|Nationalist Congress Party}}
+| C. P. K. Gurukkal
+| {{party name with color|Bharatiya Janata Party}}
+| K. K. Surendran
+|-
+! 47
+| [[Thavanur Assembly constituency|Thavanur]]
+| {{party name with color|Indian National Congress}}
+| V. V. Prakash
+| {{party name with color|Independent politician|shortname=IND}}
+| [[K. T. Jaleel]]
+| {{party name with color|Bharatiya Janata Party}}
+| Nirmala K. Punnakkal
+|-
+! 48
+| [[Ponnani Assembly constituency|Ponnani]]
+| {{party name with color|Indian National Congress}}
+| P. T. Ajay Mohan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[P. Sreeramakrishnan]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. T. Jayaprakash Master
+|-
+! 49
+| [[Thrithala Assembly constituency|Thrithala]]
+| {{party name with color|Indian National Congress}}
+| [[V. T. Balram]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[P. Mammikutty]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. Ramankutty
+|-
+! 50
+| [[Pattambi Assembly constituency|Pattambi]]
+| {{party name with color|Indian National Congress}}
+| [[C. P. Mohammed]]
+| {{party name with color|Communist Party of India}}
+| K. P. Suresh Raj
+| {{party name with color|Bharatiya Janata Party}}
+| Pookkattiri Babu
+|-
+! 51
+| [[Shornur Assembly constituency|Shornur]]
+| {{party name with color|Indian National Congress}}
+| Santha Jayaram
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. S. Saleekha]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. B. Muralidharan
+|-
+! 52
+| [[Ottapalam Assembly constituency|Ottapalam]]
+| {{party name with color|Indian National Congress}}
+| [[V. K. Sreekandan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[M. Hamsa]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. Venugopalan
+|-
+! 53
+| [[Kongad Assembly constituency|Kongad (SC)]]
+| {{party name with color|Indian National Congress}}
+| P. Swaminathan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. V. Vijayadas]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. Devayani
+|-
+! 54
+| [[Mannarkkad Assembly constituency|Mannarkkad]]
+| {{party name with color|Indian Union Muslim League}}
+| [[N. Samsudheen]]
+| {{party name with color|Communist Party of India}}
+| V. Chamunni
+| {{party name with color|Bharatiya Janata Party}}
+| O. P. Vasudevanunni
+|-
+! 55
+| [[Malampuzha Assembly constituency|Malampuzha]]
+| {{party name with color|Indian National Congress}}
+| Lathika Subhash
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[V. S. Achuthanandan]]
+| {{party name with color|Janata Dal (United)}}
+| P. K. Majeed Pedikkatt
+|-
+! 56
+| [[Palakkad Assembly constituency|Palakkad]]
+| {{party name with color|Indian National Congress}}
+| [[Shafi Parambil]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. K. Divakaran
+| {{party name with color|Bharatiya Janata Party}}
+| C. Udaybhaskar
+|-
+! 57
+| [[Tarur Assembly constituency|Tarur (SC)]]
+| {{party name with color|Kerala Congress (Jacob)}}
+| N. Vinesh
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[A. K. Balan]]
+| {{party name with color|Bharatiya Janata Party}}
+| M. Lakshmanan
+|-
+! 58
+| [[Chittur Assembly constituency|Chittur]]
+| {{party name with color|Indian National Congress}}
+| [[K. Achuthan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| S. Subhash Chandrabose
+| {{party name with color|Bharatiya Janata Party}}
+| A. K. Omanakuttan
+|-
+! 59
+| [[Nenmara Assembly constituency|Nenmara]]
+| {{party name with color|Communist Marxist Party}}
+| [[M. V. Raghavan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[V. Chenthamarakshan]]
+| {{party name with color|Bharatiya Janata Party}}
+| N. Sivarajan
+|-
+! 60
+| [[Alathur Assembly constituency|Alathur]]
+| {{party name with color|Kerala Congress (M)}}
+| K. Kusala Kumar
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[M. Chandran (politician)|M. Chandran]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. A. Sulaiman
+|-
+! 61
+| [[Chelakkara Assembly constituency|Chelakkara (SC)]]
+| {{party name with color|Indian National Congress}}
+| K. B. Sasikumar
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Radhakrishnan (politician)|K. Radhakrishnan]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. A. Krishnakumaran
+|-
+! 62
+| [[Kunnamkulam Assembly constituency|Kunnamkulam]]
+| {{party name with color|Communist Marxist Party}}
+| [[C. P. John]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Babu M. Palissery]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. K. Aneeshkumar
+|-
+! 63
+| [[Guruvayur Assembly constituency|Guruvayoor]]
+| {{party name with color|Indian Union Muslim League}}
+| Asharaf Kokkur
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. V. Abdul Khader]]
+| {{party name with color|Bharatiya Janata Party}}
+| Dayanandan Mampully
+|-
+! 64
+| [[Manalur Assembly constituency|Manalur]]
+| {{party name with color|Indian National Congress}}
+| [[P. A. Madhavan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| Baby John
+| {{party name with color|Bharatiya Janata Party}}
+| P. M. Gopinathan
+|-
+! 65
+| [[Wadakkanchery Assembly constituency|Wadakkanchery]]
+| {{party name with color|Indian National Congress}}
+| [[C. N. Balakrishnan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| N. R. Balan
+| {{party name with color|Bharatiya Janata Party}}
+| Shajumon Vattekad
+|-
+! 66
+| [[Ollur Assembly constituency|Ollur]]
+| {{party name with color|Indian National Congress}}
+| [[M. P. Vincent]]
+| {{party name with color|Communist Party of India}}
+| [[Rajaji Mathew Thomas|Rajaji M. Thomas]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sundararajan Master
+|-
+! 67
+| [[Thrissur Assembly constituency|Thrissur]]
+| {{party name with color|Indian National Congress}}
+| [[Therambil Ramakrishnan|Th. Ramakrishnan]]
+| {{party name with color|Communist Party of India}}
+| P. Balachandran
+| {{party name with color|Bharatiya Janata Party}}
+| Ravikumar Uppath
+|-
+! 68
+| [[Nattika Assembly constituency|Nattika (SC)]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Vikas Chakrapani
+| {{party name with color|Communist Party of India}}
+| [[Geetha Gopi]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sarju Thoyakkavu
+|-
+! 69
+| [[Kaipamangalam Assembly constituency|Kaipamangalam]]
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| Umesh Challiyil
+| {{party name with color|Communist Party of India}}
+| [[V. S. Sunil Kumar]]
+| {{party name with color|Bharatiya Janata Party}}
+| A. N. Radhakrishnan
+|-
+! 70
+| [[Irinjalakuda Assembly constituency|Irinjalakkuda]]
+| {{party name with color|Kerala Congress (M)}}
+| [[Thomas Unniyadan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. R. Vijaya
+| {{party name with color|Bharatiya Janata Party}}
+| K. C. Venu Master
+|-
+! 71
+| [[Puthukkad Assembly constituency|Puthukkad]]
+| {{party name with color|Indian National Congress}}
+| K. P. Viswanathan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[C. Raveendranath]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sobha Surendran
+|-
+! 72
+| [[Chalakudy Assembly constituency|Chalakkudy]]
+| {{party name with color|Indian National Congress}}
+| K. T. Benny 
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[B. D. Devassy]]
+| {{party name with color|Bharatiya Janata Party}}
+| Sudheer Baby
+|-
+! 73
+| [[Kodungallur Assembly constituency|Kodungallur]]
+| {{party name with color|Indian National Congress}}
+| [[T. N. Prathapan]]
+| {{party name with color|Communist Party of India}}
+| K. G. Sivanandhan
+| {{party name with color|Bharatiya Janata Party}}
+| I. R. Vijayan
+|-
+! 74
+| [[Perumbavoor Assembly constituency|Perumbavoor]]
+| {{party name with color|Indian National Congress}}
+| Jaison Joseph
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Saju Paul]]
+| {{party name with color|Bharatiya Janata Party}}
+| O. C. Asokan
+|-
+! 75
+| [[Angamaly Assembly constituency|Angamaly]]
+| {{party name with color|Kerala Congress (Jacob)}}
+| Johny Nelloor
+| {{party name with color|Janata Dal (Secular)}}
+| [[Jose Thettayil]]
+| {{party name with color|Bharatiya Janata Party}}
+| M. A. Brahmaraj
+|-
+! 76
+| [[Aluva Assembly constituency|Aluva]]
+| {{party name with color|Indian National Congress}}
+| [[Anwar Sadath]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| A. M. Yousaf
+| {{party name with color|Bharatiya Janata Party}}
+| M. N. Gopi
+|-
+! 77
+| [[Kalamassery Assembly constituency|Kalamassery]]
+| {{party name with color|Indian Union Muslim League}}
+| [[V. K. Ebrahimkunju]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. Chandran Pillai
+| {{party name with color|Bharatiya Janata Party}}
+| P. Krishnadas
+|-
+! 78
+| [[Paravur Assembly constituency|Paravur]]
+| {{party name with color|Indian National Congress}}
+| [[V. D. Satheesan]]
+| {{party name with color|Communist Party of India}}
+| [[Pannian Ravindran]]
+| {{party name with color|Bharatiya Janata Party}}
+| E. S. Purushothaman
+|-
+! 79
+| [[Vypen Assembly constituency|Vypen]]
+| {{party name with color|Indian National Congress}}
+| Ajay Tharayil
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[S. Sharma]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. G. Surendran
+|-
+! 80
+| [[Kochi Assembly constituency|Kochi]]
+| {{party name with color|Indian National Congress}}
+| [[Dominic Presentation]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[M. C. Josephine]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. Sasidharan Master
+|-
+! 81
+| [[Thrippunithura Assembly constituency|Thripunithura]]
+| {{party name with color|Indian National Congress}}
+| [[K. Babu]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| C. M. Dinesh Mani
+| {{party name with color|Bharatiya Janata Party}}
+| Sabu Vargheese
+|-
+! 82
+| [[Ernakulam Assembly constituency|Eranakulam]]
+| {{party name with color|Indian National Congress}}
+| [[Hibi Eden]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[Sebastian Paul]]
+| {{party name with color|Bharatiya Janata Party}}
+| C. G. Rajagopal
+|-
+! 83
+| [[Thrikkakara Assembly constituency|Thrikkakara]]
+| {{party name with color|Indian National Congress}}
+| [[Benny Behanan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. E. Hassainar
+| {{party name with color|Bharatiya Janata Party}}
+| N. Saji Kumar
+|-
+! 84
+| [[Kunnathunad Assembly constituency|Kunnathunad (SC)]]
+| {{party name with color|Indian National Congress}}
+| [[V. P. Sajeendran]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. A. Surendran
+| {{party name with color|Bharatiya Janata Party}}
+| M. Ravi
+|-
+! 85
+| [[Piravom Assembly constituency|Piravom]]
+| {{party name with color|Kerala Congress (Jacob)}}
+| [[T. M. Jacob]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. J. Jacob
+| {{party name with color|Bharatiya Janata Party}}
+| M. N. Madhu
+|-
+! 86
+| [[Muvattupuzha Assembly constituency|Muvattupuzha]]
+| {{party name with color|Indian National Congress}}
+| [[Joseph Vazhackan]]
+| {{party name with color|Communist Party of India}}
+| [[Babu Paul]]
+| {{party name with color|Bharatiya Janata Party}}
+| Jiji Joseph
+|-
+! 87
+| [[Kothamangalam Assembly constituency|Kothamangalam]]
+| {{party name with color|Kerala Congress (M)}}
+| [[T. U. Kuruvilla]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[Skariah Thomas]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. Radhakrishnan
+|-
+! 88
+| [[Devikulam Assembly constituency|Devikulam (SC)]]
+| {{party name with color|Indian National Congress}}
+| A. K. Moni
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[S. Rajendran (Keralite politician)|S. Rajendran]]
+| {{party name with color|Bharatiya Janata Party}}
+| S. Rajagopal
+|-
+! 89
+| [[Udumbanchola Assembly constituency|Udumbanchola]]
+| {{party name with color|Indian National Congress}}
+| Jossy Sebastian
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. K. Jayachandran]]
+| {{party name with color|Bharatiya Janata Party}}
+| Narayana Raju
+|-
+! 90
+| [[Thodupuzha Assembly constituency|Thodupuzha]]
+| {{party name with color|Kerala Congress (M)}}
+| [[P. J. Joseph]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Joseph Augustine
+| {{party name with color|Bharatiya Janata Party}}
+| P. M. Velayudhan
+|-
+! 91
+| [[Idukki Assembly constituency|Idukki]]
+| {{party name with color|Kerala Congress (M)}}
+| [[Roshy Augustine]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| C. V. Varghese
+| {{party name with color|Bharatiya Janata Party}}
+| C. C. Krishnan
+|-
+! 92
+| [[Peerumade Assembly constituency|Peerumade]]
+| {{party name with color|Indian National Congress}}
+| E. M. Augusthy
+| {{party name with color|Communist Party of India}}
+| [[E. S. Bijimol]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. P. Sanu
+|-
+! 93
+| [[Pala Assembly constituency|Pala]]
+| {{party name with color|Kerala Congress (M)}}
+| [[K. M. Mani]]
+| {{party name with color|Nationalist Congress Party}}
+| [[Mani C. Kappan]]
+| {{party name with color|Bharatiya Janata Party}}
+| B. Vijayakumar
+|-
+! 94
+| [[Kaduthuruthy Assembly constituency|Kaduthuruthy]]
+| {{party name with color|Kerala Congress (M)}}
+| [[Mons Joseph]]
+| {{party name with color|Kerala Congress (Anti-merger Group)}}
+| Stephen George
+| {{party name with color|Bharatiya Janata Party}}
+| P. G. Bijukumar
+|-
+! 95
+| [[Vaikom Assembly constituency|Vaikom (SC)]]
+| {{party name with color|Indian National Congress}}
+| A. Saneeshkumar
+| {{party name with color|Communist Party of India}}
+| [[K. Ajith]]
+| {{party name with color|Bharatiya Janata Party}}
+| Ramesh Kavimattam
+|-
+! 96
+| [[Ettumanoor Assembly constituency|Ettumanoor]]
+| {{party name with color|Kerala Congress (M)}}
+| [[Thomas Chazhikadan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[K. Suresh Kurup]]
+| {{party name with color|Bharatiya Janata Party}}
+| V. G. Gopakumar
+|-
+! 97
+| [[Kottayam Assembly constituency|Kottayam]]
+| {{party name with color|Indian National Congress}}
+| [[Thiruvanchoor Radhakrishnan|T. Radhakrishnan]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| V. N. Vasavan
+| {{party name with color|Bharatiya Janata Party}}
+| Narayanan Namboothiri
+|-
+! 98
+| [[Puthuppally Assembly constituency|Puthuppally]]
+| {{party name with color|Indian National Congress}}
+| [[Oommen Chandy]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| Suja Susan George
+| {{party name with color|Bharatiya Janata Party}}
+| P. Sunilkumar
+|-
+! 99
+| [[Changanassery Assembly constituency|Changanassery]]
+| {{party name with color|Kerala Congress (M)}}
+| [[C. F. Thomas]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| B. Ekbal
+| {{party name with color|Bharatiya Janata Party}}
+| M. B. Rajagopal
+|-
+! 100
+| [[Kanjirappally Assembly constituency|Kanjirappally]]
+| {{party name with color|Kerala Congress (M)}}
+| [[N. Jayaraj]]
+| {{party name with color|Communist Party of India}}
+| Suresh T. Nair
+| {{party name with color|Bharatiya Janata Party}}
+| Rajamohan
+|-
+! 101
+| [[Poonjar Assembly constituency|Poonjar]]
+| {{party name with color|Kerala Congress (M)}}
+| [[P. C. George]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Mohan Thomas
+| {{party name with color|Bharatiya Janata Party}}
+| K. M. Santhoshkumar
+|-
+! 102
+| [[Aroor Assembly constituency|Aroor]]
+| {{party name with color|Indian National Congress}}
+| A. A. Shukoor
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[A. M. Ariff]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. Sajeev Lal
+|-
+! 103
+| [[Cherthala Assembly constituency|Cherthala]]
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| [[K. R. Gouri Amma]]
+| {{party name with color|Communist Party of India}}
+| [[P. Thilothaman]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. K. Binoy
+|-
+! 104
+| [[Alappuzha Assembly constituency|Alappuzha]]
+| {{party name with color|Indian National Congress}}
+| P. J. Mathew
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[T. M. Thomas Isaac]]
+| {{party name with color|Bharatiya Janata Party}}
+| Kottaram Unnikrishnan
+|-
+! 105
+| [[Ambalappuzha Assembly constituency|Ambalapuzha]]
+| {{party name with color|Indian National Congress}}
+| M. Liju
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[G. Sudhakaran]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. K. Vasudevan
+|-
+! 106
+| [[Kuttanad Assembly constituency|Kuttanad]]
+| {{party name with color|Kerala Congress (M)}}
+| [[K. C. Joseph (Kuttanadu politician)|K. C. Joseph]]
+| {{party name with color|Nationalist Congress Party}}
+| [[Thomas Chandy]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. Soman
+|-
+! 107
+| [[Haripad Assembly constituency|Haripad]]
+| {{party name with color|Indian National Congress}}
+| [[Ramesh Chennithala]]
+| {{party name with color|Communist Party of India}}
+| G. Krishnaprasad
+| {{party name with color|Bharatiya Janata Party}}
+| Ajith Sankar
+|-
+! 108
+| [[Kayamkulam Assembly constituency|Kayamkulam]]
+| {{party name with color|Indian National Congress}}
+| M. Murali
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[C. K. Sadasivan]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. O. Noushad
+|-
+! 109
+| [[Mavelikara Assembly constituency|Mavelikara (SC)]]
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| K. K. Shaju
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[R. Rajesh]]
+| {{party name with color|Bharatiya Janata Party}}
+| S. Girija
+|-
+! 110
+| [[Chengannur Assembly constituency|Chengannur]]
+| {{party name with color|Indian National Congress}}
+| [[P. C. Vishnunadh]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[C. S. Sujatha]]
+| {{party name with color|Bharatiya Janata Party}}
+| B. Radhakrishna Menon
+|-
+! 111
+| [[Thiruvalla Assembly constituency|Thiruvalla]]
+| {{party name with color|Kerala Congress (M)}}
+| Victor T. Thomas
+| {{party name with color|Janata Dal (Secular)}}
+| [[Mathew T. Thomas]]
+| {{party name with color|Bharatiya Janata Party}}
+| Rajan Moolaveettil
+|-
+! 112
+| [[Ranni Assembly constituency|Ranni]]
+| {{party name with color|Indian National Congress}}
+| [[Peelipose Thomas]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Raju Abraham]]
+| {{party name with color|Bharatiya Janata Party}}
+| Suresh Kadambari
+|-
+! 113
+| [[Aranmula Assembly constituency|Aranmula]]
+| {{party name with color|Indian National Congress}}
+| [[K. Sivadasan Nair]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. C. Rajagopalan
+| {{party name with color|Bharatiya Janata Party}}
+| K. Haridas
+|-
+! 114
+| [[Konni Assembly constituency|Konni]]
+| {{party name with color|Indian National Congress}}
+| [[Adoor Prakash]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| M. S. Rajendran
+| {{party name with color|Bharatiya Janata Party}}
+| V. S. Harish Chandran
+|-
+! 115
+| [[Adoor Assembly constituency|Adoor (SC)]]
+| {{party name with color|Indian National Congress}}
+| [[Pandalam Sudhakaran]]
+| {{party name with color|Communist Party of India}}
+| [[Chittayam Gopakumar]]
+| {{party name with color|Bharatiya Janata Party}}
+| K. K. Sasi
+|-
+! 116
+| [[Karunagappally Assembly constituency|Karunagappally]]
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| [[A. N. Rajan Babu]]
+| {{party name with color|Communist Party of India}}
+| [[C. Divakaran]]
+| {{party name with color|Bharatiya Janata Party}}
+| Malumel Suresh
+|-
+! 117
+| [[Chavara Assembly constituency|Chavara]]
+| {{party name with color|Revolutionary Socialist Party (Baby John)|shortname=KRSP|color=gold}}
+| [[Shibu Baby John]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| [[N. K. Premachandran]]
+| {{party name with color|Bharatiya Janata Party}}
+| Nalini Sankaramangalam
+|-
+! 118
+| [[Kunnathur Assembly constituency|Kunnathur (SC)]]
+| {{party name with color|Indian National Congress}}
+| P. K. Ravi
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| [[Kovoor Kunjumon]]
+| {{party name with color|Bharatiya Janata Party}}
+| Raji Prasad
+|-
+! 119
+| [[Kottarakkara Assembly constituency|Kottarakkara]]
+| {{party name with color|Kerala Congress (B)}}
+| N. N. Murali
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[P. Aisha Potty]]
+| {{party name with color|Bharatiya Janata Party}}
+| Vayakkal Madhu
+|-
+! 120
+| [[Pathanapuram Assembly constituency|Pathanapuram]]
+| {{party name with color|Kerala Congress (B)}}
+| [[K. B. Ganesh Kumar]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| K. Rajagopal
+| {{party name with color|Bharatiya Janata Party}}
+| R. Subhash Pattazhy
+|-
+! 121
+| [[Punalur Assembly constituency|Punalur]]
+| {{party name with color|Indian National Congress}}
+| Johnson Abraham
+| {{party name with color|Communist Party of India}}
+| [[K. Raju]]
+| {{party name with color|Bharatiya Janata Party}}
+| B. Radhamani
+|-
+! 122
+| [[Chadayamangalam Assembly constituency|Chadayamangalam]]
+| {{party name with color|Indian National Congress}}
+| Shahida Kamal
+| {{party name with color|Communist Party of India}}
+| [[Mullakkara Retnakaran]]
+| {{party name with color|Bharatiya Janata Party}}
+| T. C. Saju Kumar
+|-
+! 123
+| [[Kundara Assembly constituency|Kundara]]
+| {{party name with color|Indian National Congress}}
+| P. Jermias
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[M. A. Baby]]
+| {{party name with color|Bharatiya Janata Party}}
+| Vellimon Dileep
+|-
+! 124
+| [[Kollam Assembly constituency|Kollam]]
+| {{party name with color|Indian National Congress}}
+| K. C. Rajan
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[P. K. Gurudasan]]
+| {{party name with color|Bharatiya Janata Party}}
+| G. Hari
+|-
+! 125
+| [[Eravipuram Assembly constituency|Eravipuram]]
+| {{party name with color|Indian Union Muslim League}}
+| P. K. K. Bava
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| [[A. A. Aziz]]
+| {{party name with color|Bharatiya Janata Party}}
+| Pattathanam Babu
+|-
+! 126
+| [[Chathannoor Assembly constituency|Chathannur]]
+| {{party name with color|Indian National Congress}}
+| [[Bindhu Krishna]]
+| {{party name with color|Communist Party of India}}
+| [[G. S. Jayalal]]
+| {{party name with color|Bharatiya Janata Party}}
+| Kizhakkanela Sudhakaran
+|-
+! 127
+| [[Varkala Assembly constituency|Varkala]]
+| {{party name with color|Indian National Congress}}
+| [[Varkala Kahar]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[A. A. Rahim (politician, born 1980)|A. A. Rahim]]
+| {{party name with color|Bharatiya Janata Party}}
+| Elakaman Satheesan
+|-
+! 128
+| [[Attingal Assembly constituency|Attingal (SC)]]
+| {{party name with color|Indian National Congress}}
+| Thankamony Divakaran
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[B. Satyan]]
+| {{party name with color|Bharatiya Janata Party}}
+| P. P. Vava
+|-
+! 129
+| [[Chirayinkeezhu Assembly constituency|Chirayinkeezhu (SC)]]
+| {{party name with color|Indian National Congress}}
+| K. Vidyadharan
+| {{party name with color|Communist Party of India}}
+| [[V. Sasi]]
+| colspan="3"|
+|-
+! 130
+| [[Nedumangad Assembly constituency|Nedumangad]]
+| {{party name with color|Indian National Congress}}
+| [[Palode Ravi]]
+| {{party name with color|Communist Party of India}}
+| P. Ramachandran Nair
+| {{party name with color|Bharatiya Janata Party}}
+| K. S. Anjana 
+|-
+! 131
+| [[Vamanapuram Assembly constituency|Vamanapuram]]
+| {{party name with color|Indian National Congress}}
+| C. Mohanachandran
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[Koliakode N. Krishnan Nair|K. N. Krishnan Nair]]
+| {{party name with color|Bharatiya Janata Party}}
+| Karette Sivaprasad
+|-
+! 132
+| [[Kazhakootam Assembly constituency|Kazhakkoottam]]
+| {{party name with color|Indian National Congress}}
+| [[M. A. Vaheed]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| C. Ajayakumar
+| {{party name with color|Bharatiya Janata Party}}
+| Padmakumar
+|-
+! 133
+| [[Vattiyoorkavu Assembly constituency|Vattiyoorkavu]]
+| {{party name with color|Indian National Congress}}
+| [[K. Muraleedharan]]
+| {{party name with color|Independent politician|shortname=IND}}
+| [[Cherian Philip]]
+| {{party name with color|Bharatiya Janata Party}}
+| [[V. V. Rajesh]]
+|-
+! 134
+| [[Thiruvananthapuram Assembly constituency|Thiruvananthapuram]]
+| {{party name with color|Indian National Congress}}
+| [[V. S. Sivakumar]]
+| {{party name with color|Kerala Congress (Anti-merger Group)}}
+| [[V. Surendran Pillai]]
+| {{party name with color|Bharatiya Janata Party}}
+| B. K. Shekhar
+|-
+! 135
+| [[Nemom Assembly constituency|Nemom]]
+| {{party name with color|Socialist Janata (Democratic)}}
+| Charupara Ravi
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[V. Sivankutty]]
+| {{party name with color|Bharatiya Janata Party}}
+| [[O. Rajagopal]]
+|-
+! 136
+| [[Aruvikkara Assembly constituency|Aruvikkara]]
+| {{party name with color|Indian National Congress}}
+| [[G. Karthikeyan]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| A. Sreedharan Nair
+| {{party name with color|Bharatiya Janata Party}}
+| C. Sivankutty 
+|-
+! 137
+| [[Parassala Assembly constituency|Parassala]]
+| {{party name with color|Indian National Congress}}
+| [[A. T. George]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| Anavoor Nagappan
+| {{party name with color|Bharatiya Janata Party}}
+| S. Suresh
+|-
+! 138
+| [[Kattakada Assembly constituency|Kattakkada]]
+| {{party name with color|Indian National Congress}}
+| [[N. Sakthan]]
+| {{party name with color|Independent politician|shortname=IND}}
+| M. V. Jayadali
+| {{party name with color|Bharatiya Janata Party}}
+| P. K. Krishnadas
+|-
+! 139
+| [[Kovalam Assembly constituency|Kovalam]]
+| {{party name with color|Indian National Congress}}
+| George Mercier
+| {{party name with color|Janata Dal (Secular)}}
+| [[Jameela Prakasam]]
+| {{party name with color|Bharatiya Janata Party}}
+| Venganoor Satheesh
+|-
+! 140
+| [[Neyyattinkara Assembly constituency|Neyyattinkara]]
+| {{party name with color|Indian National Congress}}
+| [[Thampanoor Ravi]]
+| {{party name with color|Communist Party of India (Marxist)}}
+| [[R. Selvaraj (politician)|R. Selvaraj]]
+| {{party name with color|Bharatiya Janata Party}}
+| Athiyannoor Sreekumar
+|-
+|}
+
+==Constituencies==
+There are 140 constituencies in Kerala, spread over 14 districts, based on the Delimitation commission of 2002.<ref>{{cite web |date=31 May 2005 |title=Delimitation Commission of India – Notification – Order No. 9 |url=http://eci.nic.in/delim/Final_Publications/KERALA/Final_Order_Kerala.pdf |url-status=live |access-date=16 May 2011 |website=eci.nic.in |archive-url=https://web.archive.org/web/20110721175753/http://eci.nic.in/delim/Final_Publications/KERALA/Final_Order_Kerala.pdf |archive-date=21 July 2011}}</ref>
+Many constituencies present in the 2006 elections become non-existent and 24 new constituencies came into existence following the delimitation.
+{{Div col|colwidth=22em}}
+# [[Kanhangad Assembly constituency|Kanhangad]]
+# [[Mattanur Assembly constituency|Mattannur]]
+# [[Dharmadam Assembly constituency|Dharmadam]]
+# [[Kalliasseri Assembly constituency|Kalliasseri]]
+# [[Elathur Assembly constituency|Elathur]]
+# [[Kuttiady Assembly constituency|Kuttiady]]
+# [[Eranad Assembly constituency|Eranad]]
+# [[Vallikunnu Assembly constituency|Vallikkunnu]]
+# [[Kottakkal Assembly constituency|Kottakkal]]
+# [[Vengara Assembly constituency|Vengara]]
+# [[Thavanur Assembly constituency|Thavanur]]
+# [[Kongad Assembly constituency|Kongad]]
+# [[Tarur Assembly constituency|Tarur]]
+# [[Shornur Assembly constituency|Shornur]]
+# [[Kaipamangalam Assembly constituency|Kaipamangalam]]
+# [[Puthukkad Assembly constituency|Puthukkad]]
+# [[Kalamassery Assembly constituency|Kalamassery]]
+# [[Kochi Assembly constituency|Kochi]]
+# [[Thrikkakara Assembly constituency|Thrikkakara]]
+# [[Vattiyoorkavu Assembly constituency|Vattiyoorkavu]]
+# [[Aruvikkara Assembly constituency|Aruvikkara]]
+# [[Nemom Assembly constituency|Nemom]]
+# [[Kattakada Assembly constituency|Kattakkada]]
+# [[Thiruvananthapuram Assembly constituency|Thiruvananthapuram]]
+{{div col end}}
+
+[[Aranmula]] constituency in Pathanamathitta district is the only seat in the state that has over two lakh voters at 203,411. The constituency that has the second-highest number of voters is [[Sultan Battery]] in Wayanad district with over 196,078 voters, followed by [[Kunnathur (Kerala)|Kunnathur]] in Kollam district with over 190,322 voters. [[Kozhikode South Assembly constituency|Kozhikode South]] constituency has the fewest voters with 130,254, followed by [[Ernakulam]] with 133,398 and Tanur in Malappuram district with 136,183 voters respectively.
+
+Female voters outnumber the male voters in 127 of the 140 assembly seats. The Aranmula constituency has the highest number of female voters in the state, followed by [[Adoor]] with 102,336 and [[Manalur]] with 102,300 females.<ref>{{cite web |url=http://keralaassembly.org/assembly_electorate.php?year=2011&no= |title=Kerala Assembly Elections 2011- Polling percentages |publisher=Keralaassembly.org |access-date=16 May 2011}}</ref>
+
+[[Peerumedu]] constituency has the most polling booths, with 195 booths.
+
+Thiruvananthapuram district has the largest number of 100 candidates in the fray, the fewest, with 17 candidates, is in Wayanad.<ref name="Mathrubhumi 2011">{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106681 |title=970 candidates left in fray in Kerala |publisher=Mathrubhumi English |date=31 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120328122539/http://www.mathrubhumi.com/english/story.php?id=106681 |archive-date=28 March 2012}}</ref>
+
+[[Poonjar]] constituency has the maximum number of candidates, 13.
+The fewest candidates is 4, in the constituencies of [[Sulthanbathery]], [[Alathur]], [[Malampuzha]] and [[Kaduthuruthy]].<ref>{{cite web |url=http://pib.nic.in/newsite/PrintRelease.aspx?relid=71418 |title=Print Release |publisher=Pib.nic.in |access-date=16 May 2011}}</ref>
+
+==Campaign==
+===Salient points===
+[[V. S. Achuthanandan]] started the LDF campaign in [[Malampuzha]], Palakkad on 21 March 2011.<ref>{{cite web |url=http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?contentId=9018956&tabId=1&programId=1080132912&channelId=-1073865030&BV_ID=@@@ |archive-url=https://archive.today/20120709121713/http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?contentId=9018956&tabId=1&programId=1080132912&channelId=-1073865030&BV_ID=@@@ |url-status=dead |archive-date=9 July 2012 |title=Corrupt and sexual abusers will be taken to task: VS |publisher=Manorama Online |access-date=16 May 2011}}</ref>
+
+An [[Asianet News]] journalist was allegedly roughed up by P. Jayarajan, a senior legislator of Kerala's ruling Left Democratic Front after a chat show in Kannur.<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106592 |title=Case against P Jayarajan for manhandling Asianet reporter |publisher=Mathrubhumi English |date=29 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20110402053530/http://www.mathrubhumi.com/english/story.php?id=106592 |archive-date=2 April 2011}}</ref><ref>{{cite web |url=http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?contentId=9064216&tabId=1&channelId=-1073865030&programId=1080132912&BV_ID=@@@ |archive-url=https://archive.today/20120713045959/http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?contentId=9064216&tabId=1&channelId=-1073865030&programId=1080132912&BV_ID=@@@ |url-status=dead |archive-date=13 July 2012 |title=CPI-M legislator 'roughs up' TV reporter |publisher=Manorama Online |access-date=16 May 2011}}</ref>
+
+The use of a [[helicopter]] by KPCC chief [[Ramesh Chennithala]] in poll campaign was criticised by LDF.<ref>{{cite web |url=http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?tabId=0&programId=1080132912&contentId=9061139&contentType=EDITORIAL |archive-url=https://archive.today/20120711022040/http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?tabId=0&programId=1080132912&contentId=9061139&contentType=EDITORIAL |url-status=dead |archive-date=11 July 2012 |title=CPM comes out against chopper campaign of Congress |publisher=Manorama Online |access-date=16 May 2011}}</ref>
+
+The Supreme Court upheld the Election Commission's order directing the state government to defer its decision to extend a scheme for providing rice at Rs. 2 per kg to all ration card holders that was announced on the eve of the assembly elections.<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106680 |title=Apex court upholds poll panel stay on Kerala's rice scheme |publisher=Mathrubhumi English |date=31 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120328122548/http://www.mathrubhumi.com/english/story.php?id=106680 |archive-date=28 March 2012}}</ref>
+
+Former UDF M.L.A. Sobhana George who gave nomination to contest as an independent candidate from [[Chenganoor]] later withdrew her candidature. Janakeeya Vikasana Munnai leader M. R. Murali also withdrew his nomination from contesting polls in [[Shoranur]].<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106657 |title=Shobhana George, MR Murali withdraw nomination |publisher=Mathrubhumi English |date=30 March 2011 |access-date=16 May 2011 |archive-url=https://web.archive.org/web/20120328122634/http://www.mathrubhumi.com/english/story.php?id=106657 |archive-date=28 March 2012 |url-status=dead}}</ref>
+
+===UDF manifesto===
+The main promises in the UDF manifesto are:-<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106434 |title=UDF promises Re 1 a kg rice to BPL families |publisher=Mathrubhumi English |date=25 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120328122528/http://www.mathrubhumi.com/english/story.php?id=106434 |archive-date=28 March 2012}}</ref>
+
+# 36 lakh jobs for unemployed youth.
+# 25&nbsp; kg of rice at Re one a kg rice for Below Poverty Line families and at Rs two per kg to others.
+# Farm loans at three percent interest.
+# Free bicycles to class X students.
+# Setting up of pepper and horticulture boards.
+# Back-door appointments to be reconsidered.
+# Interest-free loans for purchasing computers and motorbikes for students.
+# Making Kochi Metro project a reality.
+# Ensuring electricity connections to all households within one year.
+# Exploitation by operators of other state lotteries to be stopped.
+
+===LDF manifesto===
+The main promises in the LDF manifesto are:-<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106015 |title=Left manifesto promises 2.5&nbsp;million new jobs |publisher=Mathrubhumi English |date=15 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120328122523/http://www.mathrubhumi.com/english/story.php?id=106015 |archive-date=28 March 2012}}</ref>
+# Increase old age pension from Rs 400 to Rs 1000.
+# Creation of 25 lakh jobs in non-farm sectors and increasing the state spending on infrastructure projects.
+# A subsidy of Rs 20 per litre for kerosene for the weaker sections.
+# Several sops for women and children with various empowerment schemes totalling Rs 7500 crore.
+# The maternity leave with the wage for women working in the unorganized sector would be increased to three months from the present one month.
+# All the school children would be given a free meal, uniforms, and textbooks.
+# A welfare-cum-pension scheme for employees of places of worship of all religions will be introduced.
+# The operations of other-state lotteries would be contained while protecting the Kerala state lottery.
+# Total electrification of the state in six months.
+# Cent percent drinking water supply in five years.
+
+==Poll surveys==
+{| class="wikitable"
+|+ Pre-poll surveys
+! When conducted
+! Ref.
+! Polling organisation or agency
+! LDF
+! UDF
+! OTH
+|-
+| 9 March 2011
+| rowspan="2" |<ref>{{cite web |url=http://www.asianetindia.com/news/polls-opinion-survey-predicts-udf-victory_248847.html |title=Polls: Opinion survey predicts UDF victory |date=9 March 2011 |publisher=Asianetindia.com |url-status=dead |archive-url=https://web.archive.org/web/20110513144705/http://www.asianetindia.com/news/polls-opinion-survey-predicts-udf-victory_248847.html |archive-date=13 May 2011 |access-date=16 May 2011}}</ref>
+| rowspan="2" | ''Asianet News''
+| 60 – 68
+| 72 -80
+| 0 – 5
+|-
+| 31 March 2011
+| 50 – 60
+| 80 – 90
+| 0 – 2
+|-
+| 31 March 2011
+|<ref>{{Cite web |url=http://english.manoramaonline.com/cgi-bin/MMOnline.DLL/portal/ep/contentView.do?contentId=9077836&tabId=1&channelId=-1073865030&programId=1080132912&BV_ID=@@@ |title=Manorama Online {{!}} English News {{!}} Top Stories |url-status=dead |archive-url=https://web.archive.org/web/20110815174133/http://english.manoramaonline.com/cgi-bin/MMOnline.DLL/portal/ep/contentView.do?contentId=9077836&tabId=1&channelId=-1073865030&programId=1080132912&BV_ID=@@@ |archive-date=15 August 2011 |access-date=31 March 2011}}</ref>
+| ''Institute for Monitoring Economic Growth''
+| 58 – 68
+| 72 – 82
+| -
+|-
+| 1 April 2011
+|<ref>{{cite web |url=https://www.indiatoday.in/assembly-elections-2011/latest-updates/story/kerala-assembly-polls-united-democratic-fronts-udf-is-all-set-to-wrest-power-from-the-ruling-marxists-131512-2011-04-01 |title=Kerala polls: UDF set to stage cyclic comeback : News: India Today |author=Mail Today Bureau |date=2 April 2011 |work=India Today |access-date=16 May 2011}}</ref><ref>{{cite web |url=https://www.indiatoday.in/the-big-story/story/assembly-elections-2011-opinion-polls-131420-2011-03-31 |title=Assembly Elections 2011: Jaya Nadu and Mamata Bengal: The Big Story: India Today |author=MJ Akbar |date=1 April 2011 |work=India Today |access-date=16 May 2011}}</ref>
+| ''Mail Today-India Today-Headlines Today-Aaj Tak-ORG''
+| 41
+| 96
+| 3
+|}
+
+{| class="wikitable"
+|+
+Post-poll surveys
+! When conducted
+! Ref.
+! Polling organisation or agency
+! LDF
+! UDF
+! OTH
+|-
+| rowspan="3" | 10 May 2011
+|<ref>{{cite web |url=http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?channelId=&contentId=9298115&programId=1073750974&tabId=1&contentType=EDITORIAL&BV_ID=@@@ |title=Post-poll survey predicts cliffhanger for both fronts in Kerala |publisher=Manorama Online |url-status=dead |archive-url=https://archive.today/20120708073250/http://english.manoramaonline.com/cgi-bin/MMOnline.dll/portal/ep/contentView.do?channelId=&contentId=9298115&programId=1073750974&tabId=1&contentType=EDITORIAL&BV_ID=@@@ |archive-date=8 July 2012 |access-date=16 May 2011}}</ref>
+| ''Centre for Study of Developing Societies'' (CSDS)
+| 69 – 77
+| 63 – 71
+| -
+|-
+|<ref>{{cite web |url=http://www.asianetindia.com/news/post-poll-survey-predicts-udf-victory_268805.html |title=Post poll survey predicts UDF victory |date=10 May 2011 |publisher=Asianetindia.com |url-status=dead |archive-url=https://web.archive.org/web/20110513074538/http://www.asianetindia.com/news/post-poll-survey-predicts-udf-victory_268805.html |archive-date=13 May 2011 |access-date=16 May 2011}}</ref>
+| ''Centre for Forecasting and Research'' (C-fore)
+| 58 – 68
+| 72 – 82
+| 0 – 2
+|-
+|<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=108519 |title=Change in Bengal, close fight in Kerala, Tamil Nadu: Post-poll surveys |date=11 May 2011 |publisher=Mathrubhumi English |url-status=dead |archive-url=https://web.archive.org/web/20120328122901/http://www.mathrubhumi.com/english/story.php?id=108519 |archive-date=28 March 2012 |access-date=16 May 2011}}</ref>
+| ''Headlines Today-ORG''
+| 48 – 55
+| 85 – 92
+| -
+|-
+|
+|<ref>{{cite web |url=http://www.sify.com/news/exit-polls-left-to-lose-kerala-and-bengal-aiadmk-to-win-tn-news-national-lfktHCjeiah.html |archive-url=https://web.archive.org/web/20110513074744/http://www.sify.com/news/exit-polls-left-to-lose-kerala-and-bengal-aiadmk-to-win-tn-news-national-lfktHCjeiah.html |url-status=dead |archive-date=13 May 2011 |title=Exit polls: Left to lose Kerala and Bengal, AIADMK to win TN |website=[[Sify]] |access-date=16 May 2011}}</ref><ref>{{cite web |url=http://www.deccanchronicle.com/channels/cities/kochi/exit-polls-add-confusion-841 |title=Exit polls add to confusion |date=11 May 2011 |work=[[Deccan Chronicle]] |url-status=dead |archive-url=https://web.archive.org/web/20110514101927/http://www.deccanchronicle.com/channels/cities/kochi/exit-polls-add-confusion-841 |archive-date=14 May 2011 |access-date=16 May 2011}}</ref>
+| ''[[STAR News]]''
+| 49
+| 88
+| -
+|-
+|
+|<ref>{{cite web |url=http://www.deccanchronicle.com/channels/nation/south/udf-win-kerala-748 |title=UDF to win in Kerala? |author=Agencies Kerala |date=10 May 2011 |work=Deccan Chronicle |url-status=dead |archive-url=https://web.archive.org/web/20110513101310/http://www.deccanchronicle.com/channels/nation/south/udf-win-kerala-748 |archive-date=13 May 2011 |access-date=16 May 2011}}</ref>
+| '' Jai Hind TV channel''
+| 44 – 54
+| 86 – 96
+| -
+|-
+|
+|<ref>{{Cite web |url=http://www.madhyamam.com/news/77226/110510 |title=യു.ഡി.എഫ് അധികാരത്തിലേക്കെന്ന് സര്വേകള് {{!}} Madhyamam |url-status=dead |archive-url=https://web.archive.org/web/20110512054749/http://www.madhyamam.com/news/77226/110510 |archive-date=12 May 2011 |access-date=11 May 2011}}</ref>
+| ''News24 channel -Today's Chanakya Agency''
+| 84 – 102
+| 35 – 53
+| 0 – 6
+|-
+|
+|<ref>{{cite web |url=http://www.rediff.com/news/slide-show/slide-show-1-tn-assembly-exit-poll/20110510.htm |title=Exit poll: DMK routed, Left loses Kerala, Bengal&nbsp;– Rediff.com News |date=10 May 2011 |work=Rediff.com |access-date=16 May 2011}}</ref>
+| ''CVB News-C-Voter''
+| 49 – 57
+| 83 – 91
+| 1 – 4
+|}
+
+==Election==
+The thirteenth legislative assembly election was held on 13 April 2011.
+The filing of nominations for the elections ended on 26 March 2011. A total of 1373 contestants filed nominations.
+The scrutiny of nominations took place on 29 March 2011.
+According to the latest revised electoral list, there are a total of 22,878,767 voters, with 11,919,652 women and 10,959,115 men. There are 20,758 polling booths in 11,662 polling locations in the state.<ref>{{cite web |url=http://www.mathrubhumi.com/english/story.php?id=106502 |title=1,373 nominations for Kerala polls |publisher=Mathrubhumi English |date=27 March 2011 |access-date=16 May 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120328122509/http://www.mathrubhumi.com/english/story.php?id=106502 |archive-date=28 March 2012}}</ref>
+
+A total of 971 candidates contested the elections, after the withdrawal of nominations closed.<ref name="Mathrubhumi 2011" />
+
+===Voting===
+The polling to elect members of the assembly from the 140 constituencies in [[Kerala]] was held successfully on 13 April 2011. 75.12 percent of voter turnout was recorded in the state. The district-wise and constituency-wise polling percentage is as given below.<ref>{{Cite web |title=Voter Turnout Report : General Elections 2011 to KLA |url=http://www.ceo.kerala.gov.in/pdf/generalelection2011/GE2011_VT_REP.pdf |url-status=live |website=ceo.kerala.gov.in |archive-url=https://web.archive.org/web/20110727143204/http://www.ceo.kerala.gov.in/pdf/generalelection2011/GE2011_VT_REP.pdf |archive-date=27 July 2011}}</ref><ref>{{cite news |url=http://www.thehindu.com/multimedia/archive/00551/Polling_Percentages_551834a.pdf |archive-url=https://web.archive.org/web/20110627074606/http://www.thehindu.com/multimedia/archive/00551/Polling_Percentages_551834a.pdf |url-status=dead |archive-date=27 June 2011 |title=HP-LA Polling Percentage |location=Chennai, India |work=The Hindu}}</ref>
+
+{| class="wikitable sortable collapsible"
+|-
+! scope="col" | Sl. No:
+! scope="col" class="unsortable" | Constituency
+! scope="col" | No. of voters
+! scope="col" | Polling stations
+! scope="col" | Percentage of polling
+|-
+| colspan="4" | '''[[Kasaragod district|Kasaragod]]'''||'''76.3%'''
+|-
+| 1 ||[[Manjeshwar Assembly constituency|Manjeshwar]]|| 176801 || 160 || 75.1%
+|-
+| 2 ||[[Kasaragod Assembly constituency|Kasargod]]|| 159251 || 140 || 73.6%
+|-
+| 3 ||[[Udma Assembly constituency|Udma]]|| 173441 || 152 || 74.0%
+|-
+| 4 ||[[Kanhangad Assembly constituency|Kanhangad]]|| 177812 || 158 || 78.4%
+|-
+| 5 ||[[Thrikaripur Assembly constituency|Trikaripur]]|| 169019 || 162 || 80.4%
+|-
+| colspan="4" | '''[[Kannur district|Kannur]]'''||'''80.7%'''
+|-
+| 6 ||[[Payyanur Assembly constituency|Payyannur]]|| 157667 || 151 || 82.3%
+|-
+| 7 ||[[Kalliasseri Assembly constituency|Kalliasseri]]|| 156598 || 148 || 79.4%
+|-
+| 8 ||[[Taliparamba Assembly constituency|Taliparamba]]|| 173593 || 161 || 82.7%
+|-
+| 9 ||[[Irikkur Assembly constituency|Irikkur]]|| 168376 || 163 || 77.3%
+|-
+| 10 ||[[Azhikode Assembly constituency|Azhikode]]|| 147413 || 128 || 82.2%
+|-
+| 11 ||[[Kannur Assembly constituency|Kannur]]|| 143181 || 122 || 78.7%
+|-
+| 12 ||[[Dharmadam Assembly constituency|Dharmadam]]|| 162161 || 139 || 83.4%
+|-
+| 13 ||[[Thalassery Assembly constituency|Thalassery]]|| 149174 || 144 || 78.6%
+|-
+| 14 ||[[Kuthuparamba Assembly constituency|Kuthuparamba]]|| 160026 || 147 || 79.7%
+|-
+| 15 ||[[Mattanur Assembly constituency|Mattannur]]|| 159815 || 146 || 82.7%
+|-
+| 16 ||[[Peravoor Assembly constituency|Peravoor]]|| 145437 || 126 || 80.0%
+|-
+| colspan="4" | '''[[Wayanad district|Wayanad]]'''||'''73.8%'''
+|-
+| 17 ||[[Mananthavady Assembly constituency|Mananthavady]] (ST) || 166823 || 134 || 74.2%
+|-
+| 18 ||[[Sulthan Bathery Assembly constituency|Sulthanbathery (ST)]]|| 198272 || 179 || 73.2%
+|-
+| 19 ||[[Kalpetta Assembly constituency|Kalpetta]]|| 170042 || 137 || 75.0%
+|-
+| colspan="4" | '''[[Kozhikode district|Kozhikode]]'''||'''81.3%'''
+|-
+| 20 ||[[Vadakara Assembly constituency|Vadakara]]|| 141290 || 137 || 80.5%
+|-
+| 21 ||[[Kuttiady Assembly constituency|Kuttiady]]|| 162140 || 140 || 87.2%
+|-
+| 22 ||[[Nadapuram Assembly constituency|Nadapuram]]|| 179213 || 160 || 81.4%
+|-
+| 23 ||[[Quilandy Assembly constituency|Koyilandy]]|| 165945 || 141 || 81.6%
+|-
+| 24 ||[[Perambra Assembly constituency|Perambra]]|| 159050 || 145 || 84.3%
+|-
+| 25 ||[[Balussery Assembly constituency|Balusseri]] (SC) || 183851 || 161 || 81.5%
+|-
+| 26 ||[[Elathur Assembly constituency|Elathur]]|| 161999 || 137 || 82.0%
+|-
+| 27 ||[[Kozhikode North Assembly constituency|Kozhikode North]]|| 149890 || 134 || 77.1%
+|-
+| 28 ||[[Kozhikode South Assembly constituency|Kozhikode South]]|| 132621 || 128 || 77.9%
+|-
+| 29 ||[[Beypore Assembly constituency|Beypore]]|| 163840 || 131 || 78.7%
+|-
+| 30 ||[[Kunnamangalam Assembly constituency|Kunnamangalam]]|| 177622 || 140 || 84.0%
+|-
+| 31 ||[[Koduvally Assembly constituency|Koduvally]]|| 142154 || 121 || 79.7%
+|-
+| 32 ||[[Thiruvambady Assembly constituency|Thiruvambadi]]|| 145446 || 127 || 79.1%
+|-
+| colspan="4" | '''[[Malappuram district|Malappuram]]'''||'''74.6%'''
+|-
+| 33 ||[[Kondotty Assembly constituency|Kondotty]]|| 157911 || 131 || 77.5%
+|-
+| 34 ||[[Eranad Assembly constituency|Ernad]]|| 141704 || 125 || 80.4%
+|-
+| 35 ||[[Nilambur Assembly constituency|Nilambur]]|| 174633 || 151 || 77.8%
+|-
+| 36 ||[[Wandoor Assembly constituency|Wandoor]] (SC) || 180536 || 158 || 73.3%
+|-
+| 37 ||[[Manjeri Assembly constituency|Manjeri]]|| 164036 || 136 || 71.0%
+|-
+| 38 ||[[Perinthalmanna Assembly constituency|Perinthalmanna]]|| 164998 || 143 || 81.3%
+|-
+| 39 ||[[Mankada Assembly constituency|Mankada]]|| 164006 || 131 || 73.6%
+|-
+| 40 ||[[Malappuram Assembly constituency|Malappuram]]|| 167667 ||143 || 72.6%
+|-
+| 41 ||[[Vengara Assembly constituency|Vengara]]|| 144304 || 118 || 68.9%
+|-
+| 42 ||[[Vallikunnu Assembly constituency|Vallikunnu]]|| 156165 || 123 || 72.2%
+|-
+| 43 ||[[Tirurangadi Assembly constituency|Tirurangadi]]|| 152828 || 124 || 65.5%
+|-
+| 44 ||[[Tanur Assembly constituency|Tanur]]|| 138051 || 110 || 75.3%
+|-
+| 45 ||[[Tirur Assembly constituency|Tirur]]|| 166273 || 142 || 75.9%
+|-
+| 46 ||[[Kottakkal Assembly constituency|Kottakkal]]|| 167435 || 132 || 70.5%
+|-
+| 47 ||[[Thavanur Assembly constituency|Thavanur]]|| 156189 || 124 || 78.1%
+|-
+| 48 ||[[Ponnani Assembly constituency|Ponnani]]|| 158627 || 141 || 76.2%
+|-
+| colspan="4" | '''[[Palakkad district|Palakkad]]'''||'''75.6%'''
+|-
+| 49 ||[[Thrithala Assembly constituency|Thrithala]]|| 155363 ||127 || 78.4%
+|-
+| 50 ||[[Pattambi Assembly constituency|Pattambi]]|| 153467 || 122 || 76.5%
+|-
+| 51 ||[[Shornur Assembly constituency|Shornur]]|| 163390 || 141 || 73.4%
+|-
+| 52 ||[[Ottapalam Assembly constituency|Ottappalam]]|| 174363 || 152 || 75.0%
+|-
+| 53 ||[[Kongad Assembly constituency|Kongad]] (SC) || 155410 || 134 || 72.7%
+|-
+| 54 ||[[Mannarkkad Assembly constituency|Mannarkkad]]|| 166126 || 141 || 72.7%
+|-
+| 55 ||[[Malampuzha Assembly constituency|Malampuzha]]|| 180267 || 150 || 75.2%
+|-
+| 56 ||[[Palakkad Assembly constituency|Palakkad]]|| 154101 || 134 || 72.6%
+|-
+| 57 ||[[Tarur Assembly constituency|Tarur]] (SC) || 148716 || 131 || 75.3%
+|-
+| 58 ||[[Chittur Assembly constituency|Chittur]]|| 167503 || 143 || 81.0%
+|-
+| 59 ||[[Nenmara Assembly constituency|Nemmara]]|| 171567 || 159 || 77.9%
+|-
+| 60 ||[[Alathur Assembly constituency|Alathur]]|| 152355 || 131 || 76.1%
+|-
+| colspan="4" | '''[[Thrissur district|Thrissur]]'''||'''74.9%'''
+|-
+| 61 ||[[Chelakkara Assembly constituency|Chelakkara]] (SC)|| 173352 || 147 || 76.6%
+|-
+| 62 ||[[Kunnamkulam Assembly constituency|Kunnamkulam]]|| 173993 || 155 || 75.3%
+|-
+| 63 ||[[Guruvayur Assembly constituency|Guruvayoor]]|| 178107 || 150 || 71.9%
+|-
+| 64 ||[[Manalur Assembly constituency|Manalur]]|| 189796 || 169 || 73.3%
+|-
+| 65 ||[[Wadakkanchery Assembly constituency|Wadakkanchery]]|| 177837 || 149 || 77.9%
+|-
+| 66 ||[[Ollur Assembly constituency|Ollur]]|| 176637 || 145 || 73.8%
+|-
+| 67 ||[[Thrissur Assembly constituency|Thrissur]]|| 161697 || 135 || 68.7%
+|-
+| 68 ||[[Nattika Assembly constituency|Nattika]] (SC) || 179470 || 148 || 71.4%
+|-
+| 69 ||[[Kaipamangalam Assembly constituency|Kaipamangalam]]|| 151281 || 135 || 77.2%
+|-
+| 70 ||[[Irinjalakuda Assembly constituency|Irinjalakuda]]|| 174061 || 151 || 75.8%
+|-
+| 71 ||[[Puthukkad Assembly constituency|Puthukkad]]|| 175850 || 155 || 78.0%
+|-
+| 72 ||[[Chalakudy Assembly constituency|Chalakudy]]|| 172486 || 157 || 76.2%
+|-
+| 73 ||[[Kodungallur Assembly constituency|Kodungallur]]|| 168902 || 156 || 75.9%
+|-
+| colspan="4" | '''[[Ernakulam district|Ernakulam]]'''||'''77.6%'''
+|-
+| 74 ||[[Perumbavoor Assembly constituency|Perumbavoor]]|| 154283 || 153 || 81.1%
+|-
+| 75 ||[[Angamaly Assembly constituency|Angamaly]]|| 152250 || 144 || 80.7%
+|-
+| 76 ||[[Aluva Assembly constituency|Aluva]]|| 158819 || 144 || 80.3%
+|-
+| 77 ||[[Kalamassery Assembly constituency|Kalamassery]]|| 164999 || 144 || 79.3%
+|-
+| 78 ||[[Paravur Assembly constituency|Paravur]]|| 170940 || 154 || 84.0%
+|-
+| 79 ||[[Vypen Assembly constituency|Vypin]]|| 151879 || 138 || 79.3%
+|-
+| 80 ||[[Kochi Assembly constituency|Kochi]]|| 157604 || 148 || 66.9%
+|-
+| 81 ||[[Thrippunithura Assembly constituency|Thripunithura]]|| 171429 || 157 || 76.3%
+|-
+| 82 ||[[Ernakulam Assembly constituency|Ernakulam]]|| 135512 || 122 || 71.6%
+|-
+| 83 ||[[Thrikkakara Assembly constituency|Thrikkakara]]|| 159701 || 139 || 73.6%
+|-
+| 84 ||[[Kunnathunad Assembly constituency|Kunnathunad]] (SC) || 152939 || 171 || 83.4%
+|-
+| 88 ||[[Piravom Assembly constituency|Piravom]]|| 175995 || 134 || 79.1%
+|-
+| 86 ||[[Muvattupuzha Assembly constituency|Muvattupuzha]]|| 154304 || 125 || 74.9%
+|-
+| 87 ||[[Kothamangalam Assembly constituency|Kothamangalam]]|| 144146 || 136 || 74.1%
+|-
+| colspan="4" | '''[[Idukki district|Idukki]]'''||'''71.1%'''
+|-
+| 88 ||[[Devikulam Assembly constituency|Devikulam]] (SC) || 147765 || 170 || 72.3%
+|-
+| 89 ||[[Udumbanchola Assembly constituency|Udumbanchola]]|| 153386 || 157 || 71.9%
+|-
+| 90 ||[[Thodupuzha Assembly constituency|Thodupuzha]]|| 177341 || 181 || 71.6%
+|-
+| 91 ||[[Idukki Assembly constituency|Idukki]]|| 169711 || 175 || 70.3%
+|-
+| 92 ||[[Peerumade Assembly constituency|Peerumade]]|| 165179 || 195 || 69.6%
+|-
+| colspan="4" | '''[[Kottayam district|Kottayam]]'''||'''73.8%'''
+|-
+| 93 ||[[Pala Assembly constituency|Pala]]|| 168981 ||170 || 73.4%
+|-
+| 94 ||[[Kaduthuruthy Assembly constituency|Kaduthuruthy]]|| 171075 || 166|| 72.0%
+|-
+| 95 ||[[Vaikom Assembly constituency|Vaikom]] (SC) || 153205 || 148 ||  78.7%
+|-
+| 96 ||[[Ettumanoor Assembly constituency|Ettumanoor]]|| 150427 || 154 || 78.2%
+|-
+| 97 ||[[Kottayam Assembly constituency|Kottayam]]|| 147990 || 158 || 77.4%
+|-
+| 98 ||[[Puthuppally Assembly constituency|Puthuppally]]|| 157002 || 156 || 73.8%
+|-
+| 99 ||[[Changanassery Assembly constituency|Changanassery]]|| 148860 || 139 || 72.5%
+|-
+| 100 ||[[Kanjirappally Assembly constituency|Kanjirappally]]|| 161393 || 154 || 69.9%
+|-
+| 101 ||[[Poonjar Assembly constituency|Poonjar]]|| 167745 || 160 || 70.0%
+|-
+| colspan="4" | '''[[Alappuzha district|Alappuzha]]'''||'''79.1%'''
+|-
+| 102 ||[[Aroor Assembly constituency|Aroor]]|| 173906 || 159 || 84.0%
+|-
+| 103 ||[[Cherthala Assembly constituency|Cherthala]]|| 190467 || 166 || 84.7%
+|-
+| 104 ||[[Alappuzha Assembly constituency|Alappuzha]]|| 173665 || 153 || 80.7%
+|-
+| 105 ||[[Ambalappuzha Assembly constituency|Ambalappuzha]]|| 146369 || 130 || 79.3%
+|-
+| 106 ||[[Kuttanad Assembly constituency|Kuttanad]]|| 149121 || 168 || 78.6%
+|-
+| 107 ||[[Haripad Assembly constituency|Haripad]]|| 168698 || 181 || 79.5%
+|-
+| 108 ||[[Kayamkulam Assembly constituency|Kayamkulam]]|| 179130 || 179 || 77.6%
+|-
+| 109 ||[[Mavelikara Assembly constituency|Mavelikkara]] (SC) || 175720 || 179 || 75.8%
+|-
+| 110 ||[[Chengannur Assembly constituency|Chengannur]]|| 175610 || 154 || 71.2%
+|-
+| colspan="4" | '''[[Pathanamthitta district|Pathanamthitta]]'''||'''68.2%'''
+|-
+| 111 ||[[Thiruvalla Assembly constituency|Thiruvalla]]|| 193159 || 163 || 65.4%
+|-
+| 112 ||[[Ranni Assembly constituency|Ranni]]|| 175285 || 150 || 68.5%
+|-
+| 113 ||[[Aranmula Assembly constituency|Aranmula]]|| 205978 || 181 || 65.8%
+|-
+| 114 ||[[Konni Assembly constituency|Konni]]|| 181196 || 163 ||  72.1%
+|-
+| 115 ||[[Adoor Assembly constituency|Adoor]] (SC) || 192721 || 170 || 69.8%
+|-
+| colspan="4" | '''[[Kollam district|Kollam]]'''||'''72.8%'''
+|-
+| 116 ||[[Karunagappally Assembly constituency|Karunagapally]]|| 181575 || 162 || 75.4%
+|-
+| 117 ||[[Chavara Assembly constituency|Chavara]]|| 159260 || 134 || 79.1%
+|-
+| 118 ||[[Kunnathur, Kerala Assembly constituency|Kunnathur]] (SC) || 193106 || 172 || 73.7%
+|-
+| 119 ||[[Kottarakkara Assembly constituency|Kottarakkara]]|| 183590 || 169 || 74.3%
+|-
+| 120 ||[[Pathanapuram Assembly constituency|Pathanapuram]]|| 172337 || 157 || 74.1%
+|-
+| 121 ||[[Punalur Assembly constituency|Punalur]]|| 186470 || 179 || 71.2%
+|-
+| 122 ||[[Chadayamangalam Assembly constituency|Chadayamangalam]]|| 177021 || 165 || 71.6%
+|-
+| 123 ||[[Kundara Assembly constituency|Kundara]]|| 178050 || 152 || 71.2%
+|-
+| 124 ||[[Kollam Assembly constituency|Kollam]]|| 160267 || 151 || 70.6%
+|-
+| 125 ||[[Eravipuram Assembly constituency|Eravipuram]]|| 153383 || 136 || 67.9%
+|-
+| 126 ||[[Chathannoor Assembly constituency|Chathannoor]]|| 160019 || 136 || 71.0%
+|-
+| colspan="4" | '''[[Thiruvananthapuram district|Thiruvananthapuram]]'''||'''68.3%'''
+|-
+| 127 ||[[Varkala Assembly constituency|Varkala]]|| 151613 || 154 || 72.5%
+|-
+| 128 ||[[Attingal Assembly constituency|Attingal]] (SC) || 171316 || 162 || 66.7%
+|-
+| 129 ||[[Chirayinkeezhu Assembly constituency|Chirayinkeezhu]] (SC) || 169784 || 172 || 66.1%
+|-
+| 130 ||[[Nedumangad Assembly constituency|Nedumangad]]|| 174889 || 153 || 70.7%
+|-
+| 131 ||[[Vamanapuram Assembly constituency|Vamanapuram]]|| 173748 || 166 || 70.6%
+|-
+| 132 ||[[Kazhakootam Assembly constituency|Kazhakoottam]]|| 162600 || 137 || 66.9%
+|-
+| 133 ||[[Vattiyoorkavu Assembly constituency|Vattiyoorkavu]]|| 174721 || 140 || 63.9%
+|-
+| 134 ||[[Thiruvananthapuram Assembly constituency|Thiruvananthapuram]]|| 177098 || 148 || 60.2%
+|-
+| 135||[[Nemom Assembly constituency|Nemom]]|| 171841 || 144 || 67.5%
+|-
+| 136||[[Aruvikkara Assembly constituency|Aruvikkara]]|| 164890 || 139 || 70.2%
+|-
+| 137||[[Parassala Assembly constituency|Parassala]]|| 187565 || 166 || 71.0%
+|-
+| 138||[[Kattakada Assembly constituency|Kattakkada]]|| 165300 || 136 || 70.6%
+|-
+| 139||[[Kovalam Assembly constituency|Kovalam]]|| 183116 || 161 || 67.6%
+|-
+| 140||[[Neyyattinkara Assembly constituency|Neyyattinkara]]|| 157004 || 140 || 70.7%
+|-
+|    ||  || '''23147871''' || '''2118''' || '''75.12%'''
+|}
+Re-polling was conducted on two polling stations in the state on 16-April-2011, in the Legislative Assembly constituencies of [[Pattambi]] and [[Chalakkudy]].
+
+==Results==
+[[File:Map of Kerala showing 2011 Assembly Election Results.svg|thumb|UDF Vs LDF results]]
+The election resulted in a slender victory for the [[United Democratic Front (Kerala)|UDF]] coalition winning 72 out of the 140 assembly seats while the incumbent [[Left Democratic Front (Kerala)|LDF]] garnered the remaining 68 seats. The UDF lead was further extended to 73 through the subsequent by-election in Neyyattinkara constituency in which the incumbent MLA, R. Selvaraj, resigned from LDF to join UDF and got re-elected.
+
+===Results===
+{| class="wikitable" style="text-align:center; width:300px; height:50px"
+|-
+! [[United Democratic Front (Kerala)|UDF]] !! [[Left Democratic Front (Kerala)|LDF]]!! [[Bharatiya Janata Party|BJP]]
+|-
+| style="background:{{party color|United_Democratic_Front_(India)}}; width:25%"|72 ||style="background:{{party color|Communist_Party_of_India_(Marxist)}}; width:25%"| 68 ||style= width:25%| 0
+|}
+
+{| class="wikitable" style="width:100%; text-align:center;"
+|+
+|- style="color:white;"
+| colspan=7 align=center style="background:Blue" | '''UDF (72)'''
+| colspan="6" align="center" style="background:Red" | '''LDF (68)'''
+|- style="color:white;"
+| style="background:blue; width:27.1%;" | '''38'''
+| style="background:green; width:14.3%;" | '''20'''
+| style="background:{{party color|Kerala Congress (Mani)}}; width:6.4%;" | '''9'''
+| style="background:green; width:1.4%;" | '''2'''
+| style="background:{{party color|Kerala Congress (Mani)}}; width:0.7%;" | '''1'''
+| style="background:{{party color|Kerala Congress (Mani)}}; width:0.7%;" | '''1'''
+| style="background:red; width:0.7%;" | '''1'''
+| style="background:red; width:32.1%;" | '''45'''
+| style="background:red; width:9.3%;" | '''13'''
+| style="background:green; width:2.9%;" | '''4'''
+| style="background:#A2A2A2; width:1.4%;" | '''2'''
+| style="background:#00B2B2; width:1.4%;" | '''2'''
+| style="background:red; width:1.4%;" | '''2'''
+|-
+| {{color|blue|INC}}
+| {{color|green|IUML}}
+| {{color|{{party color|Kerala Congress (Mani)}}|KC<br />(M)}}
+| {{color|green|SJ<br />(D)}}
+| {{color|{{party color|Kerala Congress (Mani)}}|KC<br />(B)}}
+| {{color|{{party color|Kerala Congress (Mani)}}|KC<br />(J)}}
+| {{color|{{party color|Revolutionary_Socialist_Party_(India)}}|RSP<br />B}}
+| {{color|red|CPI(M)}}
+| {{color|red|CPI}}
+| {{color|green|JDS}}
+| {{color|#A2A2A2|IND}}
+| {{color|#00B2B2|NCP}}
+| {{color|red|RSP}}
+|}
+
+===By region===
+{| class="wikitable sortable" style="text-align:centre;"
+! {{nowrap|Region map of Kerala}}
+! Region
+! Total seats
+! style="background:{{party color|United Democratic Front (Kerala)}}; color:white;" |UDF
+! style="background:{{party color|Left Democratic Front (Kerala)}}; color:white;" |LDF
+! style="background:#FF9933; color:white;" |NDA
+! style="background:grey; color:white;" |OTH
+|-
+| rowspan="3" | [[File:Regions of Kerala.svg|416x416px]]
+| North Kerala
+| 48
+| style="background:#ADD8E6 | '''27'''
+| 21
+| 0
+| 0
+|-
+| Central Kerala
+| 44
+| style="background:#ADD8E6 | '''24'''
+| 20
+| 0
+| 0
+|-
+| South Kerala
+| 48
+| 21
+| style="background:#FFE6E6 | '''27'''
+| 0
+| 0
+|}
+
+===By district===
+{| class="wikitable sortable" style="text-align:centre;"
+! {{nowrap|District map of Kerala}}
+! District
+! Total seats
+! style="background:{{party color|United Democratic Front (Kerala)}}; color:white;" |UDF
+! style="background:{{party color|Left Democratic Front (Kerala)}}; color:white;" |LDF
+! style="background:#FF9933; color:white;" |NDA
+! style="background:grey; color:white;" |OTH
+|-
+| rowspan="14" | [[File:Political map of Kerala.svg|416x416px]]
+| [[Kasaragod district|Kasaragod]]
+| 5
+| 2
+| style="background:#FFE6E6 | '''3'''
+| 0
+| 0
+|-
+| [[Kannur district|Kannur]]
+| 11
+| 5
+| style="background:#FFE6E6 | '''6'''
+| 0
+| 0
+|-
+| [[Wayanad district|Wayanad]]
+| 3
+| style="background:#ADD8E6" | '''3'''
+| 0
+| 0
+| 0
+|-
+| [[Kozhikode district|Kozhikode]]
+| 13
+| 3
+| style="background:#FFE6E6 | '''10'''
+| 0
+| 0
+|-
+| [[Malappuram district|Malappuram]]
+| 16
+| style="background:#ADD8E6" | '''14'''
+| 2
+| 0
+| 0
+|-
+| [[Palakkad district|Palakkad]]
+| 12
+| 5
+| style="background:#FFE6E6 | '''7'''
+| 0
+| 0
+|-
+| [[Thrissur district|Thrissur]]
+| 13
+| 6
+| style="background:#FFE6E6 | '''7'''
+| 0
+| 0
+|-
+| [[Ernakulam district|Ernakulam]]
+| 14
+| style="background:#ADD8E6" | '''11'''
+| 3
+| 0
+| 0
+|-
+| [[Idukki district|Idukki]]
+| 5
+| 2
+| style="background:#FFE6E6 | '''3'''
+| 0
+| 0
+|-
+| [[Kottayam district|Kottayam]]
+| 9
+| style="background:#ADD8E6" | '''7'''
+| 2
+| 0
+| 0
+|-
+| [[Alappuzha district|Alappuzha]]
+| 9
+| 2
+| style="background:#FFE6E6 | '''7'''
+| 0
+| 0
+|-
+| [[Pathanamthitta district|Pathanamthitta]]
+| 5
+| 2
+| style="background:#FFE6E6 | '''3'''
+| 0
+| 0
+|-
+| [[Kollam district|Kollam]]
+| 11
+| 2
+| style="background:#FFE6E6 | '''9'''
+| 0
+| 0
+|-
+| [[Thiruvananthapuram district|Trivandrum]]
+| 14
+| style="background:#ADD8E6" | '''8'''
+| 6
+| 0
+| 0
+|}
+
+===Results by constituency===
+{| class="wikitable sortable"
+! colspan="2" | Constituency
+! colspan="7" | Winner
+! colspan="7" | Runner-up
+! rowspan="2" data-sort-type=number|Margin
+|-
+! No.
+! Name
+! Candidate
+! colspan="2" | Party
+! colspan="2" | Alliance
+! data-sort-type=number|Votes
+! %
+! Candidate
+! colspan="2" | Party
+! colspan="2" | Alliance
+! data-sort-type=number|Votes
+! %
+|-
+! colspan="17" | [[Kasaragod district]]
+|-
+! 1
+| [[Manjeshwar Assembly constituency|Manjeshwar]]
+| [[P. B. Abdul Razak]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 49,817
+| 37.46
+| [[K. Surendran]]
+| {{Party name with color|Bharatiya Janata Party}}
+| {{Party name with color|National Democratic Alliance}}
+| 43,989
+| 33.08
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,828
+|-
+! 2
+| [[Kasaragod Assembly constituency|Kasaragod]]
+| [[N. A. Nellikkunnu]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 53,068
+| 45.35
+| Jayalakshmi N. Bhatt
+| {{Party name with color|Bharatiya Janata Party}}
+| {{Party name with color|National Democratic Alliance}}
+| 43,330
+| 37.02
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |9,738
+|-
+! 3
+| [[Udma Assembly constituency|Udma]]
+| [[K. Kunhiraman]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 61,646
+| 47.93
+| C.K. Sreedharan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 50,266
+| 39.08
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |11,380
+|-
+! 4
+| [[Kanhangad Assembly constituency|Kanhangad]]
+| [[E. Chandrasekharan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 66,640
+| 47.65
+| M.C. Jose
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,462
+| 38.95
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |12,178
+|-
+! 5
+| [[Thrikaripur Assembly constituency|Thrikaripur]]
+| [[K. Kunhiraman (born 1943)|K. Kunhiraman]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 67,871
+| 49.91
+| E. Gangadharan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,106
+| 43.46
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,765
+|-
+! colspan="17" | [[Kannur district]]
+|-
+! 6
+| [[Payyanur Assembly constituency|Payyanur]]
+| [[C. Krishnan (CPI-M)|C. Krishnan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 78,116
+| 59.78
+| K. Brijesh Kumar
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 45,992
+| 35.20
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |32,124
+|-
+! 7
+| [[Kalliasseri Assembly constituency|Kalliasseri]]
+| [[T. V. Rajesh]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 73,190
+| 58.62
+| P. Indira
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 43,244
+| 34.64
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |29,966
+|-
+! 8
+| [[Taliparamba Assembly constituency|Taliparamba]]
+| [[James Mathew]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 81,031
+| 56.13
+| Job Michel
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 53,170
+| 36.83
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |27,861
+|-
+! 9
+| [[Irikkur Assembly constituency|Irikkur]]
+| [[K. C. Joseph (Irikkur politician)|K. C. Joseph]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 68,503
+| 52.41
+| P. Santhosh Kumar
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 56,746
+| 43.42
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |11,757
+|-
+! 10
+| [[Azhikode Assembly constituency|Azhikode]]
+| [[K. M. Shaji]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,077
+| 45.21
+| M. Prakashan Master
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,584
+| 44.80
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |493
+|-
+! 11
+| [[Kannur Assembly constituency|Kannur]]
+| [[A. P. Abdullakutty]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,427
+| 48.89
+| Ramchandran Kaddanappalli
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 48,984
+| 43.21
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |6,443
+|-
+! 12
+| [[Dharmadam Assembly constituency|Dharmadam]]
+| [[K. K. Narayanan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 72,354
+| 53.13
+| Mambaram Divakaran
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,192
+| 42.00
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |15,162
+|-
+! 13
+| [[Thalassery Assembly constituency|Thalassery]]
+| [[Kodiyeri Balakrishnan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 66,870
+| 56.78
+| Rijil Makkutty
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 40,361
+| 34.27
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |26,509
+|-
+! 14
+| [[Kuthuparamba Assembly constituency|Kuthuparamba]]
+| [[K. P. Mohanan]]
+| {{Party name with color|Socialist Janata (Democratic)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,164
+| 44.68
+| S. A. Puthiya Valappil
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 53,861
+| 42.10
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |3,303
+|-
+! 15
+| [[Mattanur Assembly constituency|Mattanur]]
+| [[E. P. Jayarajan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 75,177
+| 56.55
+| Joseph Chaavara
+| {{Party name with color|Socialist Janata (Democratic)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 44,665
+| 33.60
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |30,512
+|-
+! 16
+| [[Peravoor Assembly constituency|Peravoor]]
+| [[Sunny Joseph (politician)|Sunny Joseph]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,151
+| 48.07
+| [[K. K. Shailaja]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 52,711
+| 45.12
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |3,440
+|-
+! colspan="17" | [[Wayanad district]]
+|-
+! 17
+| [[Mananthavady Assembly constituency|Mananthavady]] (ST)
+| [[P. K. Jayalakshmi]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 62,996
+| 50.78
+| K. C. Kunhiraman
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 50,262
+| 40.52
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,734
+|-
+! 18
+| [[Sulthan Bathery Assembly constituency|Sulthan Bathery]] (ST)
+| [[I. C. Balakrishnan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 71,509
+| 49.14
+| E. A. Sankaran
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,926
+| 43.93
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |7,583
+|-
+! 19
+| [[Kalpetta Assembly constituency|Kalpetta]]
+| [[M. V. Shreyams Kumar]]
+| {{Party name with color|Socialist Janata (Democratic)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,018
+| 53.94
+| P. A. Muhammed
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 48,849
+| 38.59
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |18,169
+|-
+! colspan="17" | [[Kozhikode district]]
+|-
+! 20
+| [[Vadakara Assembly constituency|Vadakara]]
+| [[C. K. Nanu]]
+| {{Party name with color|Janata Dal (Secular)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 46,912
+| 41.05
+| M. K. Premnath
+| {{Party name with color|Socialist Janata (Democratic)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 46,065
+| 40.31
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |847
+|-
+! 21
+| [[Kuttiady Assembly constituency|Kuttiady]]
+| [[K. K. Lathika]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 70,258
+| 49.32
+| Soopi Nirakkatteri
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 63,286
+| 44.93
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |6,972
+|-
+! 22
+| [[Nadapuram Assembly constituency|Nadapuram]]
+| [[E. K. Vijayan]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 72,078
+| 49.22
+| V. M. Chandran
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 64,532
+| 44.07
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |7,546
+|-
+! 23
+| [[Quilandy Assembly constituency|Quilandy]]
+| [[K. Dasan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 64,374
+| 47.20
+| K. P. Anil Kumar
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 60,235
+| 44.16
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |4,139
+|-
+! 24
+| [[Perambra Assembly constituency|Perambra]]
+| [[K. Kunhammad Master]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 70,248
+| 51.91
+| Mohammad Ikbal
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,979
+| 40.62
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |15,269
+|-
+! 25
+| [[Balussery Assembly constituency|Balussery]] (SC)
+| [[Purushan Kadalundi]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 74,259
+| 49.18
+| A. Balaram
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,377
+| 43.29
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,882
+|-
+! 26
+| [[Elathur Assembly constituency|Elathur]]
+| [[A. K. Saseendran]]
+| {{Party name with color|Nationalist Congress Party}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 67,143
+| 50.14
+| Shaikh P. Harriz
+| {{Party name with color|Socialist Janata (Democratic)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,489
+| 39.20
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |14,654
+|-
+! 27
+| [[Kozhikode North Assembly constituency|Kozhikode North]]
+| [[A. Pradeep Kumar]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,123
+| 49.12
+| P. V. Gangadharan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 48,125
+| 41.38
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,998
+|-
+! 28
+| [[Kozhikode South Assembly constituency|Kozhikode South]]
+| [[M. K. Muneer]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,771
+| 46.08
+| C. P. Musafer Ahamed
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 46,395
+| 44.75
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |1,376
+|-
+! 29
+| [[Beypore Assembly constituency|Beypore]]
+| [[Elamaram Kareem]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,550
+| 46.80
+| Adam Mulsi M.P.
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,234
+| 42.69
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |5,316
+|-
+! 30
+| [[Kunnamangalam Assembly constituency|Kunnamangalam]]
+| [[P. T. A. Rahim]]
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 66,169
+| 44.06
+| U. C. Raman
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 62,900
+| 41.68
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |3,269
+|-
+! 31
+| [[Koduvally Assembly constituency|Koduvally]]
+| [[V. M. Ummer Master]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 60,365
+| 53.03
+| M. Mehboob
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 43,813
+| 38.49
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |16,652
+|-
+! 32
+| [[Thiruvambady Assembly constituency|Thiruvambady]]
+| [[C. Moyinkutty]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,388
+| 48.71
+| George M. Thomas
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 52,553
+| 45.40
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |3,833
+|-
+! colspan="17" | [[Malappuram district]]
+|-
+! 33
+| [[Kondotty Assembly constituency|Kondotty]]
+| [[K. Muhammedunni]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,998
+| 56.82
+| P. C. Naushad
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 39,849
+| 33.30
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |28,149
+|-
+! 34
+| [[Eranad Assembly constituency|Eranad]]
+| [[P. K. Basheer]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 58,698
+| 51.29
+| [[P. V. Anvar]]
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 47,452
+| 41.47
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |11,246
+|-
+! 35
+| [[Nilambur Assembly constituency|Nilambur]]
+| [[Aryadan Mohammed]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 66,339
+| 48.64
+| M. Thomas Mathew
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,733
+| 44.54
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,598
+|-
+! 36
+| [[Wandoor Assembly constituency|Wandoor]] (SC)
+| [[A. P. Anil Kumar]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 77,580
+| 56.50
+| V. Ramesan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 48,661
+| 36.69
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |28,919
+|-
+! 37
+| [[Manjeri Assembly constituency|Manjeri]]
+| [[M. Ummer]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,594
+| 57.99
+| P. Gouri
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 38,515
+| 33.05
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |29,079
+|-
+! 38
+| [[Perinthalmanna Assembly constituency|Perinthalmanna]]
+| [[Manjalmkuzhi Ali]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,730
+| 52.97
+| P. C. Naushad
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,141
+| 44.97
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |9,589
+|-
+! 39
+| [[Mankada Assembly constituency|Mankada]]
+| [[T. A. Ahmed Kabeer]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,756
+| 55.88
+| Kadeeja Sathar
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 44,163
+| 36.42
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |23,593
+|-
+! 40
+| [[Malappuram Assembly constituency|Malappuram]]
+| [[P. Ubaidulla]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 77,928
+| 63.75
+| Madathil Saidkali
+| {{Party name with color|Janata Dal (Secular)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 33,420
+| 27.34
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |44,508
+|-
+! 41
+| [[Vengara Assembly constituency|Vengara]]
+| [[P. K. Kunhalikutty]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 63,198
+| 63.44
+| K. P. Ismayil
+| {{Party name with color|Indian National League}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 24,901
+| 25.02
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |38,297
+|-
+! 42
+| [[Vallikunnu Assembly constituency|Valikunnu]]
+| [[K. N. A. Khader]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,250
+| 50.53
+| K. V. Sankaranarayanan
+| {{Party name with color|Indian National League}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 39,128
+| 34.53
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |18,122
+|-
+! 43
+| [[Tirurangadi Assembly constituency|Tirurangadi]]
+| [[P. K. Abdu Rabb]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 58,666
+| 58.48
+| K. K. Abdu Samad
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 28,458
+| 28.37
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |30,208
+|-
+! 44
+| [[Tanur Assembly constituency|Tanur]]
+| [[Abdurahiman Randathani]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 51,549
+| 49.52
+| E. Jayan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 42,116
+| 40.45
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |9,433
+|-
+! 45
+| [[Tirur Assembly constituency|Tirur]]
+| [[C. Mammootty]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,305
+| 54.85
+| P. P. Abdullakutty
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 45,739
+| 36.20
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |23,566
+|-
+! 46
+| [[Kottakkal Assembly constituency|Kottakkal]]
+| [[M. P. Abdussamad Samadani]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,717
+| 58.91
+| C. P. K. Gurukkal
+| {{Party name with color|Nationalist Congress Party}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 33,815
+| 28.57
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |35,902
+|-
+! 47
+| [[Thavanur Assembly constituency|Thavanur]]
+| [[K. T. Jaleel]]
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,229
+| 44.06
+| V. V. Prakash
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 50,875
+| 41.68
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |6,347
+|-
+! 48
+| [[Ponnani Assembly constituency|Ponnani]]
+| [[P. Sreeramakrishnan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,615
+| 47.55
+| P. T. Ajay Mohan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 53,514
+| 44.17
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |4,101
+|-
+! colspan="17" | [[Palakkad district]]
+|-
+! 49
+| [[Thrithala Assembly constituency|Thrithala]]
+| [[V. T. Balram]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,848
+| 47.37
+| Mammikutty P.
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,651
+| 44.75
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |3,197
+|-
+! 50
+| [[Pattambi Assembly constituency|Pattambi]]
+| [[C. P. Mohammed]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,728
+| 49.00
+| K. P. Suresh Raj
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 45,253
+| 38.41
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,475
+|-
+! 51
+| [[Shornur Assembly constituency|Shornur]]
+| K. S. Saleekha
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 59,616
+| 49.57
+| Santha Jayaram
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 46,123
+| 38.35
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |13,493
+|-
+! 52
+| [[Ottapalam Assembly constituency|Ottapalam]]
+| M. Hamza
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 65,020
+| 49.47
+| [[V. K. Sreekandan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 51,820
+| 39.43
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |13,200
+|-
+! 53
+| [[Kongad Assembly constituency|Kongad]] (SC)
+| [[K. V. Vijayadas]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 52,920
+| 46.63
+| P. Swaminathan
+| {{party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 49,355
+| 43.49
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |3,565
+|-
+! 54
+| [[Mannarkkad Assembly constituency|Mannarkkad]]
+| [[N. Samsudheen]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 60,191
+| 49.66
+| V. Chamunni
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 51,921
+| 42.84
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |8,270
+|-
+! 55
+| [[Malampuzha Assembly constituency|Malampuzha]]
+| [[V. S. Achuthanandan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 77,752
+| 57.04
+| Lathika Subhash
+| {{party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,312
+| 39.84
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |23,440
+|-
+! 56
+| [[Palakkad Assembly constituency|Palakkad]]
+| [[Shafi Parambil]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,631
+| 42.41
+| K. K. Dinakaran
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 40,238
+| 35.82
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |7,393
+|-
+! 57
+| [[Tarur Assembly constituency|Tarur]] (SC)
+| [[A. K. Balan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 64,175
+| 57.15
+| N. Vinesh
+| {{Party name with color|Kerala Congress (Jacob)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 38,419
+| 34.21
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |25,756
+|-
+! 58
+| [[Chittur Assembly constituency|Chittur]]
+| [[K. Achuthan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,916
+| 51.33
+| S. Subhash Chandrabose
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,586
+| 42.28
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,330
+|-
+! 59
+| [[Nenmara Assembly constituency|Nenmara]]
+| [[V. Chentharamakrishnan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 64,169
+| 47.86
+| M. V. Raghavan
+| bgcolor="{{party color|Communist Marxist Party (John)}}"|
+| [[Communist Marxist Party (John)|CMP(J)]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,475
+| 41.48
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,694
+|-
+! 60
+| [[Alathur Assembly constituency|Alathur]]
+| [[M. Chandran (politician)|M. Chandran]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 66,977
+| 57.72
+| K. Kusala Kumar
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 42,236
+| 36.40
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |24,741
+|-
+! colspan="17" | [[Thrissur district]]
+|-
+! 61
+| [[Chelakkara Assembly constituency|Chelakkara]] (SC)
+| [[K. Radhakrishnan (politician)|K. Radhakrishnan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 73,683
+| 55.42
+| K. B. Sasikumar
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 49,007
+| 36.86
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |24,676
+|-
+! 62
+| [[Kunnamkulam Assembly constituency|Kunnamkulam]]
+| [[Babu M. Palissery]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 58,244
+| 44.34
+| C. P. John
+| bgcolor="{{party color|Communist Marxist Party (John)}}"|
+| [[Communist Marxist Party (John)|CMP(J)]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,763
+| 43.98
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |481
+|-
+! 63
+| [[Guruvayur Assembly constituency|Guruvayur]]
+| [[K. V. Abdul Khader]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 62,246
+| 48.53
+| Ashraf Kokkur
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,278
+| 40.75
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |9,968
+|-
+! 64
+| [[Manalur Assembly constituency|Manalur]]
+| [[P. A. Madhavan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 63,077
+| 45.22
+| Baby John
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 62,596
+| 44.87
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |481
+|-
+! 65
+| [[Wadakkanchery Assembly constituency|Wadakkanchery]]
+| [[C. N. Balakrishnan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,911
+| 48.79
+| N. R. Balan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 61,226
+| 43.99
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |6,685
+|-
+! 66
+| [[Ollur Assembly constituency|Ollur]]
+| [[M. P. Vincent]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 64,823
+| 49.21
+| Rajaji Mathew Thomas
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 58,576
+| 44.47
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |6,247
+|-
+! 67
+| [[Thrissur Assembly constituency|Thrissur]]
+| [[Therambil Ramakrishnan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,991
+| 53.19
+| P. Balachandran
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 62,596
+| 38.85
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |16,169
+|-
+! 68
+| [[Nattika Assembly constituency|Nattika]] (SC)
+| [[Geetha Gopi]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 64,555
+| 50.21
+| Vikas Chakrapani
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 48,501
+| 37.72
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |16,054
+|-
+! 69
+| [[Kaipamangalam Assembly constituency|Kaipamangalam]]
+| [[V. S. Sunil Kumar]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 64,555
+| 50.20
+| Umesh Challiyil
+| bgcolor="{{party color|Janadhipathya Samrakshana Samithi}}"|
+| [[Janadhipathya Samrakshana Samithi|JPSS]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 45,259
+| 38.61
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |13,570
+|-
+! 70
+| [[Irinjalakuda Assembly constituency|Irinjalakuda]]
+| [[Thomas Unniyadan]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 68,441
+| 51.70
+| K. R. Vijaya
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 56,045
+| 42.33
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,396
+|-
+! 71
+| [[Puthukkad Assembly constituency|Puthukkad]]
+| [[C. Raveendranath]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 73,047
+| 52.84
+| K. P. Viswanathan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 46,565
+| 33.68
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |26,482
+|-
+! 72
+| [[Chalakudy Assembly constituency|Chalakudy]]
+| [[B. D. Devassy]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,610
+| 48.18
+| K. T. Benny
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 61,061
+| 46.25
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |2,549
+|-
+! 73
+| [[Kodungallur Assembly constituency|Kodungallur]]
+| [[T. N. Prathapan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 64,495
+| 50.11
+| K. G. Sivanandhan
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 55,063
+| 42.78
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |9,432
+|-
+! colspan="17" | [[Ernakulam district]]
+|-
+! 74
+| [[Perumbavoor Assembly constituency|Perumbavoor]]
+| [[Saju Paul]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 59,628
+| 47.42
+| Jaison Joseph 
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,246
+| 44.73
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |3,382
+|-
+! 75
+| [[Angamaly Assembly constituency|Angamaly]]
+| [[Jose Thettayil]]
+| {{Party name with color|Janata Dal (Secular)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 61,500
+| 47.42
+| Johnny Nelloor
+| {{Party name with color|Kerala Congress (Jacob)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,330
+| 43.78
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |7,170
+|-
+! 76
+| [[Aluva Assembly constituency|Aluva]]
+| [[Anwar Sadath]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 64,244
+| 50.24
+| N. R. Balan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 51,030
+| 39.91
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |13,214
+|-
+! 77
+| [[Kalamassery Assembly constituency|Kalamassery]]
+| [[V. K. Ebrahim Kunju]]
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 62,843
+| 47.73
+| K. Chandran Pillai
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 55,054
+| 41.81
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |7,792
+|-
+! 78
+| [[Paravur Assembly constituency|Paravur]]
+| [[V. D. Satheesan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 74,632
+| 51.78
+| [[Pannyan Raveendran]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,283
+| 43.91
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |11,349
+|-
+! 79
+| [[Vypen Assembly constituency|Vypen]]
+| [[S. Sharma]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,814
+| 50.37
+| Ajay Tharayil
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,572
+| 46.03
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |5,242
+|-
+! 80
+| [[Kochi Assembly constituency|Kochi]]
+| [[Dominic Presentation]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,352
+| 53.37
+| M. C. Josephine
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 39,849
+| 37.74
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |16,503
+|-
+! 81
+| [[Thrippunithura Assembly constituency|Thrippunithura]]
+| [[K. Babu]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,886
+| 53.37
+| C. M. Dinesh Mani
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,108
+| 41.31
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |15,778
+|-
+! 82
+| [[Ernakulam Assembly constituency|Ernakulam]]
+| [[Hibi Eden]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,919
+| 61.58
+| Sebastian Paul
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 27,482
+| 28.25
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |32,487
+|-
+! 83
+| [[Thrikkakara Assembly constituency|Thrikkakara]]
+| [[Benny Behanan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,854
+| 55.88
+| M. E. Hassainar
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 43,448
+| 36.87
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |22,406
+|-
+! 84
+| [[Kunnathunad Assembly constituency|Kunnathunad]] (SC)
+| [[V. P. Sajeendran]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 63,624
+| 49.72
+| M. A. Surendran
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,892
+| 42.89
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |8,732
+|-
+! 85
+| [[Piravom Assembly constituency|Piravom]]
+| [[T. M. Jacob]]
+| {{Party name with color|Kerala Congress (Jacob)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 66,503
+| 47.53
+| M. J. Jacob
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 66,346
+| 47.41
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |157
+|-
+! 86
+| [[Muvattupuzha Assembly constituency|Muvattupuzha]]
+| [[Joseph Vazhackkan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 58,012
+| 49.90
+| Babu Paul
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 52,849
+| 45.46
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,163
+|-
+! 87
+| [[Kothamangalam Assembly constituency|Kothamangalam]]
+| [[T. U. Kuruvilla]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,924
+| 49.26
+| Skariah Thomas
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 40,702
+| 37.88
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,222
+|-
+! colspan="17" | [[Idukki district]]
+|-
+! 88
+| [[Devikulam Assembly constituency|Devikulam]] (SC)
+| [[S. Rajendran (CPI(M) politician)|S. Rajendran]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 51,849
+| 48.43
+| A. K. Moni
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,771
+| 44.62
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |4,078
+|-
+! 89
+| [[Udumbanchola Assembly constituency|Udumbanchola]]
+| [[K. K. Jayachandran]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 56,923
+| 51.48
+| Jossy Sebastian
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,090
+| 42.59
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |9,833
+|-
+! 90
+| [[Thodupuzha Assembly constituency|Thodupuzha]]
+| [[P. J. Joseph]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 66,325
+| 51.92
+| Skariah Thomas
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 43,457
+| 34.02
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |22,867
+|-
+! 91
+| [[Idukki Assembly constituency|Idukki]]
+| [[Roshy Augustine]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,734
+| 54.88
+| C. V. Varghese
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 49,928
+| 41.69
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |15,806
+|-
+! 92
+| [[Peerumade Assembly constituency|Peerumade]]
+| [[E. S. Bijimol]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 56,748
+| 49.26
+| E. M. Augusthy
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 51,971
+| 45.11
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |4,777
+|-
+! colspan="17" | [[Kottayam district]]
+|-
+! 93
+| [[Pala Assembly constituency|Pala]]
+| [[K. M. Mani]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 61,239
+| 49.14
+| [[Mani C. Kappan]]
+| {{Party name with color|Nationalist Congress Party}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 55,980
+| 44.92
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,259
+|-
+! 94
+| [[Kaduthuruthy Assembly constituency|Kaduthurthy]]
+| [[Mons Joseph]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 68,787
+| 56.37
+| Stephen George
+| bgcolor="{{party color|Kerala Congress (Anti-merger Group)}}"|
+| [[Kerala Congress (Anti-merger Group)|KC(AMG)]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 45,730
+| 37.48
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |23,057
+|-
+! 95
+| [[Vaikom Assembly constituency|Vaikom]] (SC)
+| [[K. Ajith]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 62,603
+| 51.62
+| A. Saneeshkumar
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,035
+| 42.91
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |10,568
+|-
+! 96
+| [[Ettumanoor Assembly constituency|Ettumanoor]]
+| [[K. Suresh Kurup]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,381
+| 48.52
+| [[Thomas Chazhikadan]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,580
+| 47.00
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |1,801
+|-
+! 97
+| [[Kottayam Assembly constituency|Kottayam]]
+| [[Thiruvanchoor Radhakrishnan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 53,825
+| 46.84
+| V. N. Vasavan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 53,114
+| 46.23
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |711
+|-
+! 98
+| [[Puthuppally Assembly constituency|Puthuppally]]
+| [[Oommen Chandy]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 69,922
+| 59.74
+| Suja Susan George
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 36,667
+| 31.33
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |33,255
+|-
+! 99
+| [[Changanassery Assembly constituency|Changanassery]]
+| [[C. F. Thomas]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 51,019
+| 47.13
+| B. Ekbal
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 48,465
+| 44.77
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |2,554
+|-
+! 100
+| [[Kanjirappally Assembly constituency|Kanjirappally]]
+| [[N. Jayaraj]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,021
+| 50.40
+| Suresh T. Nair
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 44,815
+| 39.61
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,206
+|-
+! 101
+| [[Poonjar Assembly constituency|Poonjar]]
+| [[P. C. George]]
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,809
+| 50.77
+| Mohan Thomas
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 44,105
+| 37.44
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |15,704
+|-
+! colspan="17" | [[Alappuzha district]]
+|-
+! 102
+| [[Aroor Assembly constituency|Aroor]]
+| [[A. M. Ariff]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 76,675
+| 52.28
+| A. A. Shukoor
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,823
+| 40.79
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |16,852
+|-
+! 103
+| [[Cherthala Assembly constituency|Cherthala]]
+| [[P. Thilothaman]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 86,193
+| 53.11
+| K. R. Gouriamma
+| bgcolor="{{party color|Janadhipathya Samrakshana Samithi}}"|
+| [[Janadhipathya Samrakshana Samithi|JPSS]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,878
+| 41.83
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |18,315
+|-
+! 104
+| [[Alappuzha Assembly constituency|Alappuzha]]
+| [[T. M. Thomas Issac]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 75,857
+| 53.71
+| J. P. Mathew
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,515
+| 42.14
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |16,342
+|-
+! 105
+| [[Ambalappuzha Assembly constituency|Ambalappuzha]]
+| [[G. Sudhakaran]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,728
+| 54.48
+| M. Liju
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,148
+| 40.31
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |16,580
+|-
+! 106
+| [[Kuttanad Assembly constituency|Kuttanad]]
+| [[Thomas Chandy]]
+| {{Party name with color|Nationalist Congress Party}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,010
+| 50.81
+| K. C. Joseph
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,039
+| 44.06
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |7,971
+|-
+! 107
+| [[Haripad Assembly constituency|Haripad]]
+| [[Ramesh Chennithala]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 67,378
+| 50.03
+| G. Krishnaprasad
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 61,858
+| 45.93
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,520
+|-
+! 108
+| [[Kayamkulam Assembly constituency|Kayamkulam]]
+| [[C. K. Sadasivan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 67,409
+| 48.28
+| M. Murali
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 66,094
+| 47.34
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |1,315
+|-
+! 109
+| [[Mavelikara Assembly constituency|Mavelikara]] (SC)
+| [[R. Rajesh]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 65,903
+| 49.30
+| K. R. Gouriamma
+| bgcolor="{{party color|Janadhipathya Samrakshana Samithi}}"|
+| [[Janadhipathya Samrakshana Samithi|JPSS]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 60,754
+| 45.45
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |5,149
+|-
+! 110
+| [[Chengannur Assembly constituency|Chengannur]]
+| [[P. C. Vishnunath]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,156
+| 51.98
+| C. S. Sujatha
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 52,656
+| 42.01
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,500
+|-
+! colspan="17" | [[Pathanamthitta district]]
+|-
+! 111
+| [[Thiruvalla Assembly constituency|Thiruvalla]]
+| [[Mathew T. Thomas]]
+| {{Party name with color|Janata Dal (Secular)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,289
+| 49.97
+| Victor T. Thomas
+| {{Party name with color|Kerala Congress (Mani)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,522
+| 41.47
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |10,767
+|-
+! 112
+| [[Ranni Assembly constituency|Ranni]]
+| [[Raju Abrham]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 58,391
+| 48.51
+| Peelipose Thomas
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 51,777
+| 43.02
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |6,614
+|-
+! 113
+| [[Aranmula Assembly constituency|Aranmula]]
+| [[K. Sivadasan Nair]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 64,845
+| 47.69
+| K. Rajagopalan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 58,334
+| 42.90
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |6,511
+|-
+! 114
+| [[Konni Assembly constituency|Konni]]
+| [[Adoor Prakash]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,724
+| 47.69
+| M. S. Rajendran
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,950
+| 42.90
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |7,774
+|-
+! 115
+| [[Adoor Assembly constituency|Adoor]] (SC)
+| [[Chittayam Gopakumar]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,501
+| 48.51
+| Pandalam Sudhakaran
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 62,894
+| 43.02
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |607
+|-
+! colspan="17" | [[Kollam district]]
+|-
+! 116
+| [[Karunagappally Assembly constituency|Karunagappally]]
+| [[C. Divakaran]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 69,086
+| 50.13
+| A. N. Rajanbabu
+| bgcolor="{{party color|Janadhipathya Samrakshana Samithi}}"|
+| [[Janadhipathya Samrakshana Samithi|JPSS]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,565
+| 39.59
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |14,521
+|-
+! 117
+| [[Chavara Assembly constituency|Chavara]]
+| [[Shibu Baby John]]
+| bgcolor="{{party color|Kerala Revolutionary Socialist Party (Baby John)}}"|
+| [[Kerala Revolutionary Socialist Party (Baby John)|KRSP]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 65,002
+| 51.16
+| [[N. K. Premachandran]]
+| {{Party name with color|Revolutionary Socialist Party (India)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 58,941
+| 46.39
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |6,061
+|-
+! 118
+| [[Kunnathur Assembly constituency|Kunnathur]] (SC)
+| [[Kovoor Kunjomon]]
+| {{Party name with color|Revolutionary Socialist Party (India)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 71,923
+| 50.13
+| P. K. Ravi
+| bgcolor="{{party color|Janadhipathya Samrakshana Samithi}}"|
+| [[Janadhipathya Samrakshana Samithi|JPSS]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,835
+| 39.59
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |12,088
+|-
+! 119
+| [[Kottarakkara Assembly constituency|Kottarakkara]]
+| [[P. Aisha Potty]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 74,069
+| 53.89
+| N. Murali
+| {{Party name with color|Kerala Congress (B)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 53,477
+| 38.91
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |20,592
+|-
+! 120
+| [[Pathanapuram Assembly constituency|Pathanapuram]]
+| [[K. B. Ganesh Kumar]]
+| {{Party name with color|Kerala Congress (B)}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 71,421
+| 55.64
+| K. Rajagopal
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 51,019
+| 39.74
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |20,402
+|-
+! 121
+| [[Punalur Assembly constituency|Punalur]]
+| [[K. Raju]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 72,648
+| 54.62
+| Johnson Abraham
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 54,643
+| 41.01
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |18,005
+|-
+! 122
+| [[Chadayamangalam Assembly constituency|Chadayamangalam]]
+| [[Mullakkara Ratnakaran]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 71,231
+| 55.90
+| Shahida Kamal
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,607
+| 37.36
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |23,624
+|-
+! 123
+| [[Kundara Assembly constituency|Kundara]]
+| [[M. A. Baby]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 67,135
+| 52.48
+| P. Jermias
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,342
+| 40.92
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |14,793
+|-
+! 124
+| [[Kollam Assembly constituency|Kollam]]
+| [[P. K. Gurudasan]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,986
+| 50.86
+| K. C. Rajan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 49,446
+| 43.37
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,540
+|-
+! 125
+| [[Eravipuram Assembly constituency|Eravipuram]]
+| [[A. A. Azeez]]
+| {{Party name with color|Revolutionary Socialist Party (India)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 51,271
+| 49.00
+| P.K.K. Bawa
+| {{Party name with color|Indian Union Muslim League}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 43,259
+| 41.34
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |8,012
+|-
+! 126
+| [[Chathannoor Assembly constituency|Chathanoor]]
+| [[G. S. Jayalal]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,187
+| 52.66
+| Bindu Krishna
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,598
+| 41.64
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |12,589
+|-
+! colspan="17" | [[Thiruvananthapuram district]]
+|-
+! 127
+| [[Varkala Assembly constituency|Varkala]]
+| [[Varkala Kahar]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 57,755
+| 51.98
+| A. A. Rahim
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 47,045
+| 42.68
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |10,710
+|-
+! 128
+| [[Attingal Assembly constituency|Attingal]] (SC)
+| [[B. Satyan]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 63,558
+| 55.44
+| Thankamony Diwakaran
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 33,493
+| 29.22
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |30,065
+|-
+! 129
+| [[Chirayinkeezhu Assembly constituency|Chirayinkeezhu]] (SC)
+| [[V. Sasi]]
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 59,601
+| 52.93
+| K. Vidyadharan
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 47,376
+| 42.07
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |12,225
+|-
+! 130
+| [[Nedumangad Assembly constituency|Nedumangad]]
+| [[Palode Ravi]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 59,789
+| 47.87
+| P. Ramachandran Nair
+| {{Party name with color|Communist Party of India}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,759
+| 43.84
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,030
+|-
+! 131
+| [[Vamanapuram Assembly constituency|Vamanapuram]]
+| Koliakode N. Krishnan Nair
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 57,381
+| 46.51
+| C. Mohanchandran
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 55,145
+| 44.70
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |2,236
+|-
+! 132
+| [[Kazhakootam Assembly constituency|Kazhakootam]]
+| [[M. A. Vaheed]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 50,787
+| 46.38
+| K. Rajagopalan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 48,591
+| 44.38
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |2,196
+|-
+! 133
+| [[Vattiyoorkavu Assembly constituency|Vattiyoorkavu]]
+| [[K. Muraleedharan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,531
+| 50.19
+| Philip Cheriyan
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 40,364
+| 35.84
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |16,167
+|-
+! 134
+| [[Thiruvananthapuram Assembly constituency|Thiruvananthapuram]]
+| [[V. S. Sivakumar]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 49,122
+| 45.87
+| V. Surendran Pillai
+| bgcolor="{{party color|Kerala Congress (Anti-merger Group)}}"|
+| [[Kerala Congress (Anti-merger Group)|KC(AMG)]]
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 43,770
+| 40.87
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |5,352
+|-
+! 135
+| [[Nemom Assembly constituency|Nemom]]
+| [[V. Sivankutty]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 50,076
+| 42.99
+| [[O. Rajagopal]]
+| {{Party name with color|Bharatiya Janata Party}}
+| {{Party name with color|National Democratic Alliance}}
+| 43,861
+| 37.49
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |6,215
+|-
+! 136
+| [[Aruvikkara Assembly constituency|Aruvikkara]]
+| [[G. Karthikeyan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 56,797
+| 48.79
+| A. Sreedharan Nair
+| {{Party name with color|Revolutionary Socialist Party (India)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 46,123
+| 39.62
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |10,674
+|-
+! 137
+| [[Parassala Assembly constituency|Parassala]]
+| [[A. T. George]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 60,578
+| 44.80
+| Anavoor Nagappan
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 60,073
+| 44.43
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |505
+|-
+! 138
+| [[Kattakada Assembly constituency|Kattakada]]
+| [[N. Sakthan]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,368
+| 44.63
+| M. V. Jayadali
+| bgcolor="{{party color|Independent politician}}"|
+| [[Independent politician|IND]]
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 39,452
+| 33.62
+| style="background:{{party color|United Democratic Front (Kerala)}} ; color:white;" |12,916
+|-
+! 139
+| [[Kovalam Assembly constituency|Kovalam]]
+| [[Jameela Prakasam]]
+| {{Party name with color|Janata Dal (Secular)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 59,510
+| 47.60
+| George Mercier
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 52,305
+| 41.84
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |7,305
+|-
+! 140
+| [[Neyyattinkara Assembly constituency|Neyyatinkara]]
+| [[R. Selvaraj (politician)|R. Selvaraj]]
+| {{Party name with color|Communist Party of India (Marxist)}}
+| {{Party name with color|Left Democratic Front (Kerala)}}
+| 54,711
+| 48.98
+| [[Thampanoor Ravi]]
+| {{Party name with color|Indian National Congress}}
+| {{Party name with color|United Democratic Front (Kerala)}}
+| 48,009
+| 42.98
+| style="background:{{party color|Left Democratic Front (Kerala)}} ; color:white;" |6,702
+|}
+
+Note:-
+
+* (SC) – Constituency reserved for [[Scheduled caste]] candidates.
+* (ST) – Constituency reserved for [[Scheduled tribe]] candidates.
+
+===Performance of political parties===
+{| class="wikitable sortable collapsible"
+|-
+! scope="col" colspan='2' | Political Party
+! scope="col" class="unsortable" | No. of Candidates
+! scope="col" | Seats won
+! scope="col" | Votes
+! scope="col" | Percentage
+|-
+| 1|| [[Bharatiya Janata Party]] (BJP)|| 138 ||0 ||1,053,654 ||6.03
+|-
+| 2|| [[Communist Marxist Party]] (CMP)|| 3 ||0 ||161,739 ||0.93
+|-
+| 3|| [[Communist Party of India]] (CPI)|| 27 ||13 ||1,522,478 ||8.72
+|-
+| 4|| [[Communist Party of India (Marxist)]] (CPI (M))|| 84 ||45 ||4,921,354 ||28.18
+|-
+| 5|| [[Indian National Congress]] (INC)|| 82 ||38 ||4,667,520 ||26.73
+|-
+| 6|| Others / [[Independent politician|Independents]]|| 313 ||0 ||278,608 ||1.60
+|-
+| 7|| [[Janata Dal (Secular)]] (JDS)|| 5 ||4 ||264,631 ||1.52
+|-
+| 8|| [[Kerala Congress (Jacob)]]|| 3 ||1 ||159,252 ||0.91
+|-
+| 9|| [[Kerala Congress (B)|Kerala Congress (Balakrishna Pillai)]]|| 2 ||1 ||124,898 ||0.72
+|-
+| 10|| [[Kerala Congress (M)|Kerala Congress (Mani) (KC M)]]|| 15 ||9 ||861,829 ||4.94
+|-
+| 11|| LDF supported Independents   || 9 ||2 ||418,619 ||2.40
+|-
+| 12|| [[Indian Union Muslim League|Muslim League (IUML)]]|| 24 ||20 ||1,446,570 ||8.28
+|-
+| 13|| [[Nationalist Congress Party]] (NCP)|| 8 ||2 ||216,948 ||1.24
+|-
+| 14|| [[Revolutionary Socialist Party (India)|Revolutionary Socialist Party (RSP)]]|| 4 ||2 ||228,258 ||1.31
+|-
+| 15|| [[Kerala Revolutionary Socialist Party (Baby John)|Revolutionary Socialist Party (Baby John) (RSP B)]]|| 1 ||1 ||65,002 ||0.37
+|-
+| 16|| [[Social Democratic Party of India]] (SDPI)|| 69 ||0 ||139,481 ||0.80
+|-
+| 17|| [[Socialist Janata (Democratic)]] (SJD)|| 6 ||2 ||287,649 ||1.65
+|-
+| colspan="2" | '''Total'''
+| ''' '''||'''140'''||'''17,461,779'''||'''100.00'''
+|-
+! colspan="9" |
+|-
+| style="text-align:left;" colspan="4" | Valid votes
+| align="left" | 17,461,779
+| align="left" | 99.97
+|-
+| style="text-align:left;" colspan="4" | Invalid votes
+| align="left" | 5,439
+| align="left" | 0.03
+|-
+| style="text-align:left;" colspan="4" | '''Votes cast / turnout'''
+| align="left" | '''17,467,218'''
+| align="left" | '''75.26'''
+|-
+| style="text-align:left;" colspan="4" | Abstentions
+| align="left" | 5,740,920
+| align="left" | 24.74
+|-
+| style="text-align:left;" colspan="4" | '''Registered voters'''
+| align="left" | '''23,208,138'''
+| colspan="1" style="background-color:#E9E9E9"|
+|}
+
+===Performance of political fronts===
+{| class="wikitable sortable collapsible"
+|-
+! scope="col" | Sl. No:
+! scope="col" | Front
+! scope="col" class="unsortable" | No. of Candidates
+! scope="col" | Seats won
+! scope="col" | Votes
+! scope="col" | Percentage
+|-
+| 1||[[United Democratic Front (Kerala)|United Democratic Front]] ||140 ||72|| 8,002,874||45.83
+|-
+| 2||[[Left Democratic Front (Kerala)|Left Democratic Front]] ||136 ||68|| 7,618,445||43.63
+|-
+| 3||[[National Democratic Alliance (India)|National Democratic Alliance]] ||140 ||0|| 1,058,504||6.06
+
+|-
+| 5||Independents and Others ||550 ||0|| 553,832||3.17
+|}
+
+== Aftermath ==
+
+[[R. Selvaraj (Politician)|R. Selvaraj]] won the election as a [[Communist Party of India (Marxist)]] (CPI (M)) candidate but later resigned and won again from [[Neyyanttinkara]] Constituency in the by-election.
+
+==By-elections==
+1.[[Piravom]]
+Bye-election was held in [[Piravom]] Assembly constituency following the death of sitting MLA and minister [[T. M. Jacob]] on 30 October 2011.<ref>{{cite web |title=Anoop Jacob to contest in Piravom |url=http://kaumudiglobal.com/innerpage1.php?newsid=12692 |publisher=kaumudiglobal.com |access-date=21 November 2011 |archive-date=23 May 2012 |archive-url=https://web.archive.org/web/20120523000319/http://kaumudiglobal.com/innerpage1.php?newsid=12692 |url-status=dead}}</ref><ref>{{cite web |title=M J Jacob to face son of late UDF minister in Piravom by-poll |url=http://news.in.msn.com/national/article.aspx?cp-documentid=5615541 |publisher=MSN |access-date=23 November 2011 |archive-url=https://web.archive.org/web/20140903134827/http://news.in.msn.com/national/article.aspx?cp-documentid=5615541 |archive-date=3 September 2014 |url-status=dead}}</ref>
+
+2.[[Neyyattinkara]]
+By-election was held in [[Neyyattinkara]] Assembly constituency following the resignation<ref>{{cite news |title=Kerala CPI(M) MLA resigns |url=https://www.thehindu.com/news/national/kerala/kerala-cpim-mla-resigns/article2977040.ece |work=[[The Hindu]] |access-date=9 March 2012 |location=Chennai, India |date=9 March 2012 |archive-url=https://web.archive.org/web/20120310191244/http://www.thehindu.com/news/states/kerala/article2977040.ece |archive-date=10 March 2012 |url-status=live}}</ref><ref>{{cite web |title=Kerala shocker: CPM MLA R Selvaraj resigns |url=http://ibnlive.in.com/news/kerala-shocker-cpm-mla-resigns/237616-62-126.html |archive-url=https://web.archive.org/web/20120312063842/http://ibnlive.in.com/news/kerala-shocker-cpm-mla-resigns/237616-62-126.html |url-status=dead |archive-date=12 March 2012 |publisher=[[IBN Live]] |access-date=9 March 2012}}</ref><ref>{{cite web |title=Factionalism in Kerala CPI(M); MLA resigns |url=http://newindianexpress.com/states/kerala/article342407.ece |archive-url=https://web.archive.org/web/20150828221208/http://www.newindianexpress.com/states/kerala/article342407.ece |url-status=dead |archive-date=28 August 2015 |work=[[The New Indian Express]] |access-date=9 March 2012}}</ref> of sitting MLA [[R. Selvaraj (Politician)|R. Selvaraj]] on 9 March 2012.
+
+3.[[Aruvikkara]]
+Bye-election was held in [[Aruvikkara]] Assembly constituency following the death of sitting MLA and SPEAKER [[G. Karthikeyan]] on 7 March 2015
+
+{| class="wikitable sortable collapsible"
+|-
+! scope="col" | Sl. No:
+! scope="col" | Constituency
+! scope="col" class="unsortable" style="background:skyblue; color:black;" | UDF candidate
+! scope="col" | Party
+! scope="col" | Votes
+! scope="col" class="unsortable" style="background:#f00; color:black;" | LDF candidate
+! scope="col" | Party
+! scope="col" | Votes
+! scope="col" class="unsortable" style="background:ORANGE; color:black;" | BJP candidate
+! scope="col" | Votes
+! scope="col" style="bgcolor:gold;" | Winner
+! scope="col" | Margin
+! scope="col" style="bgcolor:gold;" | Winning alliance
+|-
+| 1 ||[[Piravom]] ||style="background-color:lightgreen"|[[Anoop Jacob]] ||KC(J) || 82756||M.J. Jacob ||CPI(M) || 70686||K. R. Rajagopal ||3241 ||Anoop Jacob || 12070|| style="background-color:skyblue"| UDF
+|-
+| 2 ||[[Neyyattinkara]] ||style="background-color:lightgreen"|[[R. Selvaraj (politician)|R. Selvaraj]]||INC || 52528 ||F. Lawrence ||CPI(M) || 46194 ||[[O. Rajagopal]] || 30507 || R. Selvaraj ||6334 || style="background-color:skyblue"| UDF
+|-
+| 3 ||[[Aruvikkara]] ||style="background-color:lightgreen"|[[K. S. Sabarinathan]] ||INC || 56448||[[M. Vijayakumar]] ||CPI(M) || 46320||O. Rajagopal ||34145||K. S. Sabarinathan || 10128|| style="background-color:skyblue"| UDF
+|}
+
+{| class="wikitable" style="border-collapse: collapse; border: 2px #DEE8F1 solid; font-weight: bold; font-size: small; font-family: verdana"
+|+ Alliance wise result (after by elections)
+! style="background:#f00; color:white;" |LDF+
+! style="background:#f00; color:white;" |Seats
+! style="background:#00BFFF; color:white;" |UDF+
+! style="background:#00BFFF; color:white;" |Seats
+! style="background:#848482; color:white;" |Others
+! style="background:#848482; color:white;" |Seats
+|-
+| [[Communist Party of India (Marxist)|CPI(M]])
+| 44*
+| [[Indian National Congress|INC]]
+| 40*
+| [[Bharatiya Janata Party|BJP]]
+| 0
+|-
+| [[Communist Party of India|CPI]]
+| 13
+| [[Indian Union Muslim League|IUML]]
+| 20
+| [[Janata Dal (United)|JD(U)]]
+| 0
+|-
+| [[Janata Dal (Secular)|JD(S)]]
+| 4
+| [[Kerala Congress (M)|KC(M)]]
+| 9
+|
+|
+|
+|-
+| [[Nationalist Congress Party|NCP]]
+| 2
+| [[Socialist Janata (Democratic)|SJ(D)]]
+| 2
+|
+|
+|-
+| [[Kerala Congress (Anti-merger Group)|KC]]
+| 0
+| [[Communist Marxist Party|CMP]]
+| 0
+|
+|
+|
+|-
+| [[Indian National Congress (Socialist)|IC(S)]]
+| 0
+| [[Kerala Congress (Jacob)|KC(J)]]
+| 1
+|
+|
+|-
+| [[Janathipathiya Samrakshana Samithy|JSS]]
+| 0
+| [[Kerala Congress (B)|KC(B)]]
+| 1
+|
+|
+|-
+| [[Independent (politician)|IND]]
+| 2
+| [[Kerala Revolutionary Socialist Party (Baby John)|KRSP(BJ)]]
+| 0
+|
+|
+|-
+| [[Revolutionary Socialist Party (India)|RSP]]
+| 2
+| [[Revolutionary Socialist Party (India)|RSP(B)]]
+| 1
+|
+|
+|-
+| style="background:#ffe6e6;" |Total (2011)
+| style="background:#ffe6e6;" |67*
+| style="background:#9f9;" |Total (2011)
+| style="background:#9f9;" |73*
+| style="background:#fff3e1;" |Total (2011)
+| style="background:#fff3e1;" |0
+|-
+| style="background:#ffe6e6;" |Total (2006)
+| style="background:#ffe6e6;" |98
+| style="background:#9f9;" |Total (2006)
+| style="background:#9f9;" |42
+| style="background:#fff3e1;" |Total (2006)
+| style="background:#fff3e1;" |0
+|}
+<nowiki>*</nowiki> indicates one extra seat won by INC from CPI(M) after by-elections in Neyyatinkara constituency assembly seat sharing post the by-election results:
+{| class="wikitable" style="text-align:center; width:300px; height:50px"
+|-
+! [[United Democratic Front (Kerala)|UDF]] !! [[Left Democratic Front (Kerala)|LDF]]!! Others
+|-
+| style="background:{{party color|United_Democratic_Front_(India)}}; width:25%"|73 ||style="background:{{party color|Communist_Party_of_India_(Marxist)}}; width:25%"| 67 ||style= width:25%| 0
+|}
+
+== Notes ==
+{{notelist}}
+
+==References==
+{{reflist}}
+
+==External links==
+* [http://www.keralaassembly.com/kerala-ministry-2011/ Kerala-election-2011-ministry]
+* [http://www.keralaassembly.com/kerala-election-2011-candidate-list/ Kerala-election-2011-candidate-list]
+* [http://keralaassembly.org/election/index.php?year=2011 Constituencywise Results: 2011]
+* [http://www.ceo.kerala.gov.in/ Official website of Chief Electoral Officer]
+* [https://web.archive.org/web/20110420125800/http://indiatoday.intoday.in/site/specials/assembly-elections-2011/ Kerala-election-2011-live-coverage]
+* [https://web.archive.org/web/20140513114743/http://trend.kerala.gov.in/ Official website for election Results]
+* [https://web.archive.org/web/20110518113526/http://www.tehelka.com/story_main49.asp?filename=Ws130511Congress.asp Congress limps back to power with fractured majority in Kerala 13 May 2011 ''Tehelka'']
+
+{{Kerala Niyamasabha elections}}
+{{Authority control}}
+
+[[Category:2011 State Assembly elections in India|Kerala]]
+[[Category:State Assembly elections in Kerala|2011]]

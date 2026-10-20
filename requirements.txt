@@ -5,6 +5,7 @@ mkdocs-roamlinks-plugin==0.3.2
 numpy==2.5.3
 openpyxl==3.1.5
 pandas==3.0.6
+pypdf==6.21.1
 pytest==9.1.1
 PyYAML==6.0.3
 scipy==1.18.1

@@ -1,0 +1,353 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name            = Kalliasseri
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  7
+| map_image = Mattul Kannur.jpg
+| map_caption = [[Mattool]] in Kalliasseri Assembly constituency
+| established     = 2008
+| reservation     = None
+| electors        = 1,84,923 (2021)
+| mla             = [[M. Vijin]]
+| party           = [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance        = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kannur district|Kannur]]
+}}  
+'''Kalliasseri State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]].  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Kasaragod Lok Sabha constituency]].<ref>{{cite web
+|url         = https://kannur.nic.in/constituencies
+|website     = kannur.nic.in
+|title       = State Assembly Constituencies in Kannur district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[M. Vijin]] of [[Communist Party of India (Marxist)|CPI(M)]].
+
+==Local self-governed segments==
+Kalliasseri Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kannur.html
+ |title         = Local Self Governments in Assembly Constituencies of Kannur District
+ |access-date         = 7 March 2021
+ |archive-date         = 23 April 2021
+ |archive-url         = https://web.archive.org/web/20210423160037/http://www.ceo.kerala.gov.in/kannur.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Cherukunnu]]
+|Grama panchayat
+|[[Kannur taluk|Kannur]]
+|-
+|2
+|[[Kalliasseri]]
+|Grama panchayat
+|[[Kannur taluk|Kannur]]
+|-
+|3
+|[[Kannapuram]]
+|Grama panchayat
+|[[Kannur taluk|Kannur]]
+|-
+|4
+|[[Mattool]]
+|Grama panchayat
+|[[Kannur taluk|Kannur]]
+|-
+|5
+|[[Cheruthazham]]
+|Grama panchayat
+|[[Payyanur Taluk|Payyanur]]
+|-
+|6
+|[[Ezhome]]
+|Grama panchayat
+|[[Payyanur Taluk|Payyanur]]
+|-
+|7
+|[[Kadannappalli]]-[[Panapuzha]]
+|Grama panchayat
+|[[Payyanur Taluk|Payyanur]]
+|-
+|8
+|[[Kunhimangalam]]
+|Grama panchayat
+|[[Payyanur Taluk|Payyanur]]
+|-
+|9
+|[[Madayi]]
+|Grama panchayat
+|[[Payyanur Taluk|Payyanur]]
+|-
+|10
+|[[Pattuvam]]
+|Grama panchayat
+|[[Taliparamba taluk|Taliparamba]]
+|}
+
+== Members of Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Niyama<br/>Sabha
+!Name
+!colspan=2 |Party
+!Tenure
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+| rowspan="2" |[[T. V. Rajesh]]
+| {{Full party name with color|rowspan=4|Communist Party of India (Marxist)}}
+|2011-2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|2016-2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+|rowspan="2"|[[M. Vijin]]
+|2021-2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|2026- 
+|}
+{{notelist}}
+
+== Election results ==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kalliasseri}}
+{{Election box winning candidate with party link
+  |party      = CPI(M)
+  |candidate  = [[M. Vijin]]
+  |votes      = 81,428
+  |percentage = 50.93
+  |change     = {{down}}9.69
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress
+  |candidate  = Rajeevan Kappachery
+  |votes      = 62,995
+  |percentage = 39.40
+  |change     = {{up}}9.27
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = A. V. Sanil Kumar 
+  |votes      = 13,110
+  |percentage = 8.20
+  |change     = {{up}}0.39
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = K. K. Abdul Jabbar 
+  |votes      = 1,281
+  |percentage = 0.80
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Rajeevan Kannoth
+  |votes      = 160
+  |percentage = 0.10
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 893
+  |percentage = 0.56
+  |change     = {{up}}0.10
+}}
+{{Election box margin of victory|
+   |votes      = 18,433
+   |percentage = 11.53
+   |change     = {{down}}18.98
+}}
+{{Election box turnout|
+   |votes      = 1,59,867
+   |percentage = 78.00
+   |change     = {{down}}1.26
+ }}
+{{Election box hold with party link|
+   |winner     = CPI(M)
+   |swing      = {{down}}9.69
+}}
+{{Election box end}}
+{| class="wikitable"
+|'''Panchayat'''
+|Booth Rows
+|UDF Votes
+|LDF Votes
+|NDA/BJP Votes
+|Leading Front
+|Lead
+|-
+|'''Kunhimangalam'''
+| align="right" |16
+| align="right" |4,733
+| align="right" |7,309
+| align="right" |1,093
+|LDF
+| align="right" |2,576
+|-
+|'''Cheruthazham'''
+| align="right" |26
+| align="right" |7,148
+| align="right" |13,662
+| align="right" |2,158
+|LDF
+| align="right" |6,514
+|-
+|'''Kadannappalli-Panapuzha'''
+| align="right" |16
+| align="right" |3,845
+| align="right" |7,894
+| align="right" |1,275
+|LDF
+| align="right" |4,049
+|-
+|'''Madayi'''
+| align="right" |30
+| align="right" |13,297
+| align="right" |6,708
+| align="right" |1,137
+|UDF
+| align="right" |6,589
+|-
+|'''Ezhome'''
+| align="right" |16
+| align="right" |4,866
+| align="right" |7,935
+| align="right" |797
+|LDF
+| align="right" |3,069
+|-
+|'''Pattuvam'''
+| align="right" |13
+| align="right" |4,554
+| align="right" |5,574
+| align="right" |917
+|LDF
+| align="right" |1,020
+|-
+|'''Cherukunnu'''
+| align="right" |12
+| align="right" |3,757
+| align="right" |4,871
+| align="right" |703
+|LDF
+| align="right" |1,114
+|-
+|'''Kannapuram'''
+| align="right" |17
+| align="right" |3,534
+| align="right" |9,071
+| align="right" |1,698
+|LDF
+| align="right" |5,537
+|-
+|'''Mattool'''
+| align="right" |21
+| align="right" |11,177
+| align="right" |4,092
+| align="right" |416
+|UDF
+| align="right" |7,085
+|-
+|'''Kalliasseri'''
+| align="right" |23
+| align="right" |5,212
+| align="right" |12,457
+| align="right" |2,711
+|LDF
+| align="right" |7,245
+|-
+|
+|
+|
+|
+|
+|
+|
+|-
+|TOTAL
+| align="right" |190
+| align="right" |62,123
+| align="right" |79,573
+| align="right" |12,905
+|LDF
+| align="right" |17,450
+|}
+
+=== 2021 ===
+There were 1,83,672 registered voters in the constituency for the 2021 election.
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kalliasseri}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=M. Vijin |votes=88,252|percentage=60.62|change={{increase}}0.89|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Adv Brijesh Kumar|votes=43,859|percentage=30.13|change={{increase}}1.22|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Arun Kaithapram|votes=11,365|percentage=7.81|change={{decrease}}0.14|}}
+
+{{Election box candidate with party link|party=Welfare Party of India|candidate=Faizal Madayi|votes=1,169|percentage=0.78|change={{increase}}0.02|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=666|percentage=0.46|change={{increase}}0.01|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Brijeshkumar M|votes=274|percentage=0.19|change=-|}}
+
+{{Election box margin of victory||votes=44,393|percentage=30.51|change={{decrease}} 0.41}}
+{{Election box turnout||votes=1,45,585|percentage=79.26|change={{decrease}} 0.93}}
+{{Election box hold with party link||winner=Communist Party of India (Marxist)|swing={{increase}}0.89|}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,77,121 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref><br />
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kalliasseri}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=T. V. Rajesh|votes=83,006|percentage=59.83|change={{increase}}1.21|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Amritha Ramakrishnan|votes=40,115|percentage=28.91|change={{decrease}} 5.73|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=K. P. Arun|votes=11,036|percentage=7.95|change={{increase}}3.55|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Sunil Koyilerian|votes=1,455|percentage=1.05|change=-|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=K. Subair|votes=1,435|percentage=1.03|change={{decrease}}0.80|}}{{Election box candidate with party link|party=Welfare Party of India|candidate=Sainudeen Karivellur|votes=1,080|percentage=0.78|change=-}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=620|percentage=0.45|change=-}}{{Election box margin of victory||votes=42,891|percentage=30.92|change={{increase}} 6.94}}
+{{Election box turnout||votes=1,38,747|percentage=78.33|change={{decrease}} 1.00}}
+{{Election box hold with party link||winner=Communist Party of India (Marxist)|swing={{increase}}1.21}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,57,384 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kalliasseri}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=T. V. Rajesh|votes=73,190|percentage=58.62|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=P. Indira|votes=43,244|percentage=34.64|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Sreenath Ravi Varma|votes=5,499|percentage=4.40|change=|}}
+
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=A. P. Mahmood|votes=2,281|percentage=1.83|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=K. Gopalakrishnan|votes=640|percentage=0.51|change=-|}}
+
+{{Election box margin of victory||votes=29,966|percentage=23.98|change=}}
+{{Election box turnout||votes=1,24,854|percentage=79.33|change=}}
+{{Election box hold with party link||winner=Communist Party of India (Marxist)|swing=}}
+{{Election box end}}
+
+==See also==
+* [[Kalliasseri]]
+* [[Kannur district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Kannur district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

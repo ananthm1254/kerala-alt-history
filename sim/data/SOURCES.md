@@ -35,3 +35,15 @@ Raw files are in `sim/data/raw/` (unchanged), hand-entered sourced tables in `si
 | All-India wholesale price index 1914–1947 (1914 = 100) | anchors: economicsdiscussion.net (1920, 1929, 1933); others prior knowledge | spliced to the Allen–Studer CPI after 1920 (A-FV1) | 2026-10-19 | `manual/india_wpi_1914_1947.csv` |
 | India export and import prices 1927–1939 (1914 = 100) | Glasgow thesis 11008053, Table 1.1, from *Index Numbers of Indian Prices 1861–1931* and supplements | macro terms of trade | 2026-10-19 | `manual/india_export_prices_1927_1939.csv` |
 | India literacy 1891–1951 | census (prior knowledge; 1931 men/women searched) | macro schooling gap | 2026-10-19 | `manual/india_literacy.csv` |
+
+## Politics engine (added 2026-10-20)
+
+| Dataset | Source | Contents | Accessed | Notes |
+|---|---|---|---|---|
+| Census of India 2011, C-01 religion by sub-district (Kerala, Karnataka, Tamil Nadu), PCA and SC tables | censusindia.gov.in (xls) | Taluk population, religion, SC share, urban share, literacy, worker categories | 2026-10-20 | `raw/census2011/`; built into `politics/geography/taluks_base.csv` by `data/build_politics_data.py` |
+| Wikipedia constituency articles (159) and the list of Kerala Legislative Assembly constituencies | en.wikipedia.org (raw wikitext) | Names, taluk or town, reservation, 2008 numbers | 2026-10-20 | `raw/wikipedia_constituencies/`; labels only (`constituency_names.csv`); manual taluk fixes in the build script |
+| Kerala assembly results 1957–2026, candidate level | data-analytics Kerala assembly dataset (`assembly_kerala_detail.csv`) | Every candidate's party and votes by constituency and year | 2026-10-20 | `raw/data_analytics_kerala/`, copied to `manual/kerala_elections/candidates.csv`. 1982 labels most INC(I) candidates IND (D-PO-4). Cross-check parser of the Wikipedia pages: `data/build_kerala_elections.py` (fails 2001+) |
+| Wikipedia Kerala Legislative Assembly election pages | en.wikipedia.org | Statewide results; cross-check 2021: LDF 45.43%, UDF 39.47%, 99/41 seats (front inference gives 45.3/39.4, 99/41) | 2026-10-20 | `raw/wikipedia_kerala_elections/` |
+| Bundeswahlleiterin: Bundestag results 2013, 2017, 2021, 2025 (kerg files) and seat calculations | bundeswahlleiterin.de | First and second votes by constituency and Land; official seat distributions | 2026-10-20 | `raw/bundestag/`, `manual/bundestag/`; backtest B6 |
+| Lokniti-CSDS, *Kerala Post Poll 2021: Survey findings* | lokniti.org (PDF) | Topline frequencies only (3,424 respondents) | 2026-10-20 | `raw/lokniti/`; no community cross-tabs (D-PO-2) |
+| *Imperial Gazetteer of India* (1908) OCR | archive.org | Taluk tables | 2026-10-20 | `raw/imperial_gazetteer_1908/` (local only, git-ignored: 31 MB); tables garbled, unused (D-PO-1) |

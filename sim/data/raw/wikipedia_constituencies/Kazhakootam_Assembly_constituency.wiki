@@ -1,0 +1,252 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name = Kazhakootam
+| type = SLA
+| state = Kerala
+| constituency_no = 132
+| map_image = Technopark Trivandum Ganga and Yamuna Buildings.jpg
+| map_caption = [[Technopark, Trivandrum|Technopark]] at [[Kazhakootam]] is first and largest [[Information Technology]] park in India.
+| established = 1965
+| reservation = None
+| incumbent_image = File:The Minister of State for External Affairs and Parliamentary Affairs, Shri V. Muraleedharan.jpg
+| electors = 1,81,771 (2016)
+| mla = [[V Muraleedharan]]
+| party = [[File:Logo of the Bharatiya Janata Party.svg|20px]] [[Bharatiya Janata Party|BJP]]
+| alliance = {{legend2|#FF9933|'''[[National Democratic Alliance|NDA]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Thiruvananthapuram district|Thiruvananthapuram]]
+}}  
+'''Kazhakootam''' is No 132 of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Thiruvananthapuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://trivandrum.nic.in/constituencies
+ |website     = trivandrum.nic.in
+ |title       = State Assembly Constituencies in Thiruvananthapuram district
+ |access-date  = 16 March 2020
+}}</ref>
+
+== Local governed segments==
+{| class="wikitable"
+! Name
+! Type
+! Taluk
+|-
+| Wards 1–12, 14, 76 and 81 including [[Kazhakoottam]], [[Sreekaryam]], [[Ulloor]], Medical college, [[Mannanthala]], [[Pallithura]] and Poundukadavu of [[Thiruvananthapuram Corporation]] 
+| Corporation wards
+| [[Thiruvananthapuram Taluk|Thiruvananthapuram]]
+|}
+
+== Members of Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<ref>{{Cite web|title=Kazhakoottam Assembly Election Results 2016, Winning MLA List, Constituency Map|url=https://www.mapsofindia.com/assemblypolls/kerala/kazhakoottam-assembly-constituency-map.html|access-date=2020-06-03|website=www.mapsofindia.com}}</ref>
+
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan=2|Party
+|-
+|1965
+|N. Lakshmanan
+|{{Full party name with color|Indian National Congress}}
+
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|M. H. Sahib
+|{{Full party name with color|Indian Union Muslim League}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|P. Neelakandan
+|{{Full party name with color|Samyukta Socialist Party}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|[[Thalekunnil Basheer]]
+|{{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|[[A. K. Antony]]
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+| rowspan="2" |M. M. Hassan
+|{{Full party name with color|Indian National Congress (Urs)|dab=y}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|{{Full party name with color|rowspan=2|Independent (politician)}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|[[Nabeesa Ummal]]
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|[[M. V. Raghavan]]
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|[[Kadakampally Surendran]]
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="3" |[[M. A. Vaheed]]
+|{{Full party name with color|Independent}}
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|{{Full party name with color|rowspan=2|Indian National Congress}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="2"|[[Kadakampally Surendran]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|[[V. Muraleedharan]]
+|{{Full party name with color|Bharatiya Janata Party}}
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediately previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kazhakootam}}
+
+{{Election box winning candidate with party link|party=Bharatiya Janata Party|candidate=[[V. Muraleedharan]]|votes=46,564|percentage=35.39|change={{increase}}6.33}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Kadakampally Surendran]]|votes=46,136|percentage=35.06|change={{decrease}}10.98}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=T. Sarath Chandra Prasad|votes=37,183|percentage=28.26|change={{increase}}4.41}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=981|percentage=0.75|change=}}
+
+{{Election box margin of victory|
+   |votes      = 428
+   |percentage = 0.32
+   |change     = {{decrease}}16.68
+}}
+
+{{Election box turnout||votes=131587|percentage=|change=}}
+
+{{Election box gain with party link
+   |winner     = Bharatiya Janata Party
+   |loser      = Communist Party of India (Marxist)
+   |swing      = {{decrease}}10.98
+}}
+
+{{Election box end}}
+
+=== 2021 ===
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Kadakampally Surendran]]|votes=63,690|percentage=46.04|change={{increase}}9.48|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[Shobha Surendran]]|votes=40,193|percentage=29.06|change={{decrease}}2.84|}}{{Election box candidate with party link|party=Indian National Congress|candidate=S.S Lal|votes=33,995|percentage=23.85|change={{decrease}}4.97|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=668|percentage=0.48|change=|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Kochumani|votes=1899|percentage=0.27|change={{Increase}}1.12}}{{Election box candidate with party link|party=Independent politician|candidate=V. Sasikumaran Nair|votes=199|percentage=0.09|change=|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Lalumon|votes=22|percentage=0.08|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Syamlal|votes=21|percentage=0.06|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Adv. Sen A. G.|votes=20|percentage=0.05|change=}}{{Election box margin of victory||votes=23,497|percentage=17.0|change=}}
+{{Election box turnout||votes=1,40,707|percentage=|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|loser=Bharatiya Janata Party|swing=}}{{Election box end}}
+
+=== 2016 ===
+There were 1,81,771 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Kadakampally Surendran]]|votes=50,079|percentage=37.38|change={{decrease}}7.00|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[V. Muraleedharan]]|votes=42,732|percentage=31.90|change={{increase}}25.04|}}{{Election box candidate with party link|party=Indian National Congress|candidate=[[M. A. Vaheed]]|votes=38,602|percentage=28.82|change={{decrease}}17.56|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=822|percentage=0.61|change=|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Kochumani|votes=496|percentage=0.37|change={{decrease}}0.25}}{{Election box candidate with party link|party=Independent politician|candidate=N. A. Vahid|votes=412|percentage=0.31|change=|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Aneesh|votes=370|percentage=0.28|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Surendran Pillai|votes=108|percentage=0.08|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Manimekhala|votes=84|percentage=0.06|change={{decrease}}0.15}}{{Election box candidate with party link|party=Independent politician|candidate=Sasikala|votes=83|percentage=0.06|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Murukan A.|votes=59|percentage=0.04|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Muraleedharan|votes=58|percentage=0.04|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Prasad P.|votes=54|percentage=0.04|change=}}{{Election box margin of victory||votes=7,347|percentage=5.48|change=}}
+{{Election box turnout||votes=1,33,959|percentage=73.70|change={{increase}}6.61}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2011 ===
+There were 1,63,199 registered voters in the constituency for the 2011 election.<ref name=":0">{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=M. A. Vaheed|votes=50,787|percentage=46.38|change=|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=C. Ajayakumar|votes=48,591|percentage=44.38|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=J. R. Padmakumar|votes=7,508|percentage=6.86|change=|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=M. Wahid|votes=986|percentage=0.90|change=|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=K. Bhuvanendran Chettiyar|votes=678|percentage=0.62|change=}}
+
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=M. A. Jaleel|votes=418|percentage=0.38|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Sudarshanan S.|votes=325|percentage=0.30|change=}}{{Election box candidate with party link|party=Independent politician|candidate=K. Ajithkumar|votes=205|percentage=0.19|change=}}{{Election box margin of victory||votes=2,196|percentage=2.00|change=}}
+{{Election box turnout||votes=1,09,498|percentage=67.09|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2006 ===
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[M. A. Vaheed]]|votes=51,296|percentage=46.89|change=|}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)||candidate=[[Kadakampally Surendran]]|votes=51,081|percentage=46.70|change=|}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Madavoor Radhakrishnan Unnithan|votes=2,499|percentage=2.28|change=|}}
+
+{{Election box margin of victory||votes=215|percentage=0.19|change=}}
+{{Election box turnout||votes=1,09,379|percentage=|change=}}
+{{Election box gain with party link|winner=Indian National Congress|loser= Independent|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,74,313 registered voters in the constituency for the 2001 election.{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Independent politician|candidate=[[M. A. Vaheed]]|votes=49,917|percentage=44.45|change=|}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)||candidate=Bindu Ummar|votes=45,624|percentage=40.62|change=|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Mohammedali Nishad|votes=10,408|percentage=9.27|change=|}}
+
+{{Election box margin of victory||votes=4,293|percentage=3.83|change=}}
+{{Election box turnout||votes=1,12,307|percentage=64.43|change=}}
+{{Election box gain with party link|winner=Independent|loser= Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1996 ===
+There were 1,68,659 registered voters in the constituency for the 1996 election.{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Kadakampally Surendran]]|votes=56,425|percentage=53.87|change=|}}
+
+{{Election box candidate with party link|party=Independent politician||candidate=E A Rasheed|votes=32,368|percentage=30.90|change=|}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Padmakumar|votes=9,230|percentage=8.81|change=|}}
+
+{{Election box margin of victory||votes=24,057|percentage=22.97|change=}}
+{{Election box turnout||votes=1,04,740|percentage=63.84|change=}}
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser= Communist Marxist Party|swing=}}{{Election box end}}
+
+=== 1991 ===
+There were 1,55,360 registered voters in the constituency for the 1991 election.{{Election box begin|title=[[1991 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Communist Marxist Party|candidate=[[M. V. Raghavan]]|votes=51,243|percentage=48.38|change=|}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)||candidate=A Nabeesa Ummal|votes=50,554|percentage=47.73|change=|}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Padmakumar|votes=2,298|percentage=2.17|change=|}}
+
+{{Election box margin of victory||votes=689|percentage=0.65|change=}}
+{{Election box turnout||votes=1,05,924|percentage=69.47|change=}}
+{{Election box gain with party link|winner=Communist Marxist Party|loser= Independent|swing=}}{{Election box end}}
+
+=== 1977 by-election ===
+There were 86,434 registered voters in the constituency for the 1977 election.
+
+{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[A. K. Antony]]|votes=38,463|percentage=55.33|change=|}}{{Election box candidate with party link|party=Independent|candidate=P. Sreedharan Nair|votes=29,794|percentage=42.86|change=|}}
+{{Election box margin of victory||votes=8669|percentage=12.47|change=}}
+{{Election box turnout||votes=69,504|percentage=80.41|change=}}
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1977 Assembly election ===
+{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Kazhakootam}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[Thalekunnil Basheer]]|votes=37,014|percentage=59.94|change=|}}{{Election box candidate with party link|party=Muslim League (Opposition)|candidate=A Essuddin|votes=22,637|percentage=36.66|change=|}}
+{{Election box margin of victory||votes=14,377|percentage=23.28|change=}}
+{{Election box turnout||votes=61,747|percentage=76.61|change=}}
+{{Election box gain with party link|winner=Indian National Congress|loser= Samyukta Socialist Party|swing=}}{{Election box end}}
+
+==See also==
+* [[Kazhakootam]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1965]]
+[[Category:1965 establishments in Kerala]]

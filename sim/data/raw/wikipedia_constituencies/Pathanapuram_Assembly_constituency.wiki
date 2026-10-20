@@ -1,0 +1,358 @@
+{{short description|Constituency of the Kerala legislative assembly, India}}
+{{Use dmy dates|date=November 2019}}
+{{Use Indian English|date=November 2019}}
+{{Infobox Indian constituency
+| name                 = Pathanapuram
+| type                 = SLA
+| constituency_no      = 120
+| map_image            = File:Kollam district wise kerala assambly election 2016 constituency map.svg
+| map_caption          = Pathanapuram within Kollam district 
+| state                =  [[Kerala]]
+| district             = [[Kollam district|Kollam]]
+| loksabha_cons        =  [[Mavelikara Lok Sabha constituency|Mavelikara]]
+| established          = 1957
+| incumbent_image =Jyothikumar-chamakkala.jpg
+| electors             = 1,85,116 (2021)
+| reservation          = None
+| mla                  = [[Jyothikumar Chamakkala]]
+| party                = [[Indian National Congress]]
+| alliance = {{legend2|#0087BD|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Pathanapuram Assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]], India. It is one of the seven assembly segments that constitute the [[Mavelikara Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://kollam.gov.in/constituencies/
+ |website     = kollam.gov.in
+ |title       = State Assembly Constituencies in Kollam district, Kerala
+}}</ref> Since 2001, it has been represented by [[K. B. Ganesh Kumar]] of the [[Kerala Congress (B)]]. In the [[2026 Kerala Legislative Assembly election]], he was defeated by [[Jyothikumar Chamakkala]] of the [[Indian National Congress]].
+
+==Local self-governed segments==
+Pathanapuram Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kollam.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Kollam District
+ |access-date         = 6 November 2019
+ |archive-date         = 1 August 2019
+ |archive-url         = https://web.archive.org/web/20190801123818/http://ceo.kerala.gov.in/kollam.html
+ |url-status         = dead
+ }}</ref>
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Pathanapuram]]
+|Grama panchayat
+|[[Pathanapuram]]<ref>{{cite web
+ |url         = https://kollam.gov.in/tehsil/
+ |website     = kollam.gov.in
+ |title       = Taluks and Villages in the Kollam district.
+}}</ref>
+|-
+|2
+|[[Pattazhy]]
+|Grama panchayat
+|[[Pathanapuram]]
+|-
+|3
+|[[Pattazhy Vadakkekara]]
+|Grama panchayat
+|[[Pathanapuram]]
+|-
+|4
+|[[Piravanthoor]]
+|Grama panchayat
+|[[Pathanapuram]]
+|-
+|5
+|[[Thalavoor]]
+|Grama panchayat
+|[[Pathanapuram]]
+|-
+|6
+|[[Vilakkudy]]
+|Grama panchayat
+|[[Pathanapuram]]
+|-
+|7
+|[[Melila, Kollam|Melila]]
+|Grama panchayat
+|[[Kottarakkara#Towns and villages in Kottarakara Taluk|Kottarakkara]]
+|-
+|8
+|[[Vettikkavala]]
+|Grama panchayat
+|[[Kottarakkara#Towns and villages in Kottarakara Taluk|Kottarakkara]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all the members of the [[Kerala Legislative Assembly]] who have represented the Pathanapuram Assembly constituency during various legislative assemblies.<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/pathanapuram-assembly-constituency-map.html
+ |website     = www.mapsofindia.com
+ |title       = Members of Kerala Legislative Assembly: Pathanapuram
+}}</ref>
+
+'''Key'''
+
+{{Party index link|Communist Party of India}} {{Party index link|Indian National Congress}} {{Party index link|Kerala Congress}} {{Party index link|Kerala Congress (B)}}
+ 
+{| class="wikitable sortable" width="55%" 
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Member
+! style="background-color:#666666; color:white" colspan="2"|Party
+|-
+| [[1957 Kerala Legislative Assembly election|1957]]
+| [[N. Rajagopalan Nair]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1960 Kerala Legislative Assembly election|1960]]
+| [[R. Balakrishna Pillai]]
+| {{Full party name with color|Indian National Congress}}
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| rowspan="2" |[[P. K. Raghavan]]
+| {{Full party name with color|Communist Party of India|dab=y|rowspan=4}}
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| rowspan="2" |[[E. K. Pillai]]
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| A. George
+| {{Full party name with color|Kerala Congress}}
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| [[E. Chandrasekharan Nair]]
+| {{Full party name with color|Communist Party of India|dab=y|rowspan=3}}
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+| rowspan="2" |[[K. Prakash Babu]]
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="5" |[[K. B. Ganesh Kumar]]
+| {{Full party name with color|Kerala Congress (B)|dab=y|rowspan=5}}
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+|[[Jyothi Kumar Chamakkala]]
+|{{full party name with color|Indian National Congress}}
+
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Pathanapuram}}
+{{Election box candidate with party link
+|party=Indian National Congress
+|candidate=[[Jyothi Kumar Chamakkala]]
+|votes=68,275
+|percentage=49.61
+|change={{gain}}10.58}}
+{{Election box  candidate with party link
+|party=Kerala Congress (B)
+|candidate=[[K. B. Ganesh Kumar]]
+|votes=59,965
+|percentage=43.57
+|change={{loss}}5.52}}
+{{Election box candidate with party link
+|party=Twenty20 Party
+|candidate=S. Anilkumar
+|votes=7,031
+|percentage=5.11
+|change={{loss}}3.94}}
+{{Election box candidate with party link
+|party      = None of the above (India)
+|candidate  = None of the above
+|votes      = 613
+|percentage = 0.45
+|change     = {{increase}}0.10
+}}
+{{Election box margin of victory|
+   |votes      = 8310
+   |percentage = 6.03
+   |change     = {{decrease}}4.44
+}}
+{{Election box turnout
+|votes      = 1,37,623
+|percentage = 
+|change     = 
+}}
+{{Election box gain with party link|
+   |winner     = Indian National Congress
+   |loser      = Kerala Congress (B)
+   |swing      = }}
+{{Election box end}}
+
+===2021===
+There were 1,85,116 registered voters in the Pathanapuram constituency for the 2021 Kerala Assembly election.<ref>{{Cite web |url=https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |title=Legislative Assembly 2021 |archive-url=https://web.archive.org/web/20260121075941/https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |website=ceo.kerala.gov.in |archive-date=21 January 2026|url-status=live}}</ref>
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Pathanapuram}}{{Election box winning candidate with party link
+|party      = Kerala Congress (B)
+|candidate  = [[K. B. Ganesh Kumar]]
+|votes      = 67,276
+|percentage = 49.09
+|change     = {{loss}}3.30
+}}
+{{Election box candidate with party link
+|party      = Indian National Congress
+|candidate  = Jyothikumar Chamakkala
+|votes      = 52,940
+|percentage = 38.63
+|change     = {{gain}}3.53
+}}
+{{Election box candidate with party link
+|party      = Bharatiya Janata Party
+|candidate  = V. S. Jithin Dev
+|votes      = 12,398
+|percentage = 9.05
+|change     = {{gain}}0.81
+}}
+{{Election box candidate with party link
+|party      = Marxist Communist Party of India (United)
+|candidate  = P. Krishnammal
+|votes      = 2,091
+|percentage = 1.53
+|change     = –
+}}
+{{Election box candidate with party link
+|party      = Social Democratic Party of India
+|candidate  = Adv. Faizy. M. Pasha
+|votes      = 1,192
+|percentage = 0.87
+|change     = {{loss}}1.84
+}}
+{{Election box candidate with party link
+|party      = None of the above
+|candidate  = None of the above
+|votes      = 474
+|percentage = 0.35
+|change     = {{gain}}0.03
+}}
+{{Election box candidate with party link
+|party      = Anna Democratic Human Rights Movement Party of India
+|candidate  = Baiju Pathanapuram
+|votes      = 411
+|percentage = 0.30
+|change     = –
+}}
+{{Election box candidate with party link
+|party      = Independent (politician)
+|candidate  = Aji Kadassery
+|votes      = 254
+|percentage = 0.19
+|change     = –
+}}
+{{Election box margin of victory
+|votes      = 14,336
+|percentage = 10.47
+|change     = {{loss}}6.82
+}}
+{{Election box turnout
+|votes      = 1,37,327
+|percentage = 74.18
+|change     = {{loss}}0.65
+}}
+{{Election box hold with party link
+|winner     = Kerala Congress (B)
+|swing      = {{loss}}3.30
+}}
+{{Election box end}}
+
+===2016===
+There were 1,89,837 registered voters in the Pathanapuram constituency for the 2016 Kerala Assembly election.<ref>{{cite web|url= 
+https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website
+ = eci.gov.in|title = Kerala Niyamasabha Election Results 2016, Election commission of India}}</ref>
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: Pathanapuram}}{{Election box winning candidate with party link||party=Kerala Congress (B)|candidate=[[K. B. Ganesh Kumar]]|votes=74,429|percentage=52.39%|change={{loss}}3.25}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=[[Jagadish|P. V. Jagadish Kumar]]|votes=49,867|percentage=35.10%|change=–}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=[[Bheeman Raghu|Raghu Damodharan]]|votes=11,700|percentage=8.24%|change={{increase}}6.03}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Adv. Faizy M. Pasha|votes=3,843|percentage=2.71%|change=–}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Perinadu Gopalakrishnan|votes=846|percentage=0.60%|change={{loss}}0.07}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=454|percentage=0.32%|change=–}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Rekhu P.|votes=366|percentage=0.26%|change=–}}
+{{Election box candidate with party link||party=Shiv Sena|candidate=Sudheer M. G.|votes=254|percentage=0.18%|change=–}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Chandrasekhara Pillai M. G.|votes=194|percentage=0.14%|change=–}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Madhu R.|votes=105|percentage=0.07%|change=–}}
+{{Election box margin of victory||votes = 24,562|percentage = 17.29%|change = {{gain}}1.39}}
+{{Election box turnout||votes=1,42,058|percentage=74.83%|change={{increase}}0.60}}
+{{Election box hold with party link||winner = Kerala Congress (B)|loser = Indian National Congress|swing ={{decrease}}3.25}}{{Election box end}}
+
+=== 2011 ===
+There were 1,72,946 registered voters in the Pathanapuram constituency for the 2011 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url= 
+https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: Pathanapuram}}{{Election box winning candidate with party link||party=Kerala Congress (B)|candidate=[[K. B. Ganesh Kumar]]|votes=71,421|percentage=55.64%|change={{gain}}2.16}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=K. Rajagopal|votes=51,019|percentage=39.74%|change=–}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=R. Subhash Pattazhy|votes=2,839|percentage=2.21%|change={{loss}}0.04}}
+{{Election box candidate with party link||party=Independent politician|candidate=Aneesh Anthony|votes=1,613|percentage=1.26%|change={{gain}}0.44}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Punalur Salim|votes=864|percentage=0.67%|change={{gain}}0.16}}
+{{Election box candidate with party link||party=Independent politician|candidate=N. Sunilkumar|votes=611|percentage=0.48%|change=–}}
+{{Election box margin of victory||votes= 20,402|percentage = 15.90%|change={{gain}}4.53}}
+{{Election box turnout||votes=1,28,367|percentage=74.23%|change={{gain}}2.10}}
+{{Election box hold with party link||winner = Kerala Congress (B)|loser = Indian National Congress|swing={{gain}}2.16}} 
+{{Election box end}}
+
+===2006===
+There were 1,44,025 registered voters in the Pathanapuram constituency for the 2006 Kerala Assembly election.<ref>{{Cite web|title=Kerala 2006 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2006_ST_REP.pdf
+ |url-status=live|archive-url= 
+https://web.archive.org/web/20260109051444/http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2006_ST_REP.pdf
+ |archive-date=9 January 2026}}</ref>
+
+{{Election box begin | title=[[2006 Kerala Legislative Assembly election]]: Pathanapuram}}{{Election box winning candidate with party link|party = Kerala Congress (B)|candidate = [[K. B. Ganesh Kumar]]|votes = 55,554|percentage = 53.48|change = {{gain}}0.72}}
+{{Election box candidate with party link|party = Communist Party of India|candidate = K. R. Chandramohanan|votes = 43,740|percentage = 42.11|change = {{loss}}1.65}}
+{{Election box candidate with party link|party = Bharatiya Janata Party|candidate = Vilakkudi Chandran|votes = 2,334|percentage = 2.25|change = {{loss}}0.04}}
+{{Election box candidate with party link|party = Independent (politician)|candidate = Aneesh Antony|votes = 859|percentage = 0.82|change = –}}
+{{Election box candidate with party link|party = Independent (politician)|candidate = Madappara Muraleedharan|votes = 615|percentage = 0.59|change = –}}
+{{Election box candidate with party link|party = Bahujan Samaj Party|candidate = Kuzhicheyil Sunil|votes = 526|percentage = 0.51|change = –}}
+{{Election box candidate with party link|party = Independent (politician)|candidate = S. Krishnankutty|votes = 248|percentage = 0.24|change = –}}{{Election box margin of victory||votes = 11,814|percentage = 11.37|change = {{gain}}2.37}}
+{{Election box turnout||votes = 103,883|percentage = 72.13|change = {{gain}}1.10}}
+{{Election box hold with party link||winner = Kerala Congress (B)|swing = {{gain}}0.72}}{{Election box end}}
+
+===2001===
+There were 1,55,397 registered voters in the Pathanapuram constituency for the 2001 Kerala Assembly election.<ref>{{Cite web|title=Kerala 2001 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2001_ST_REP.pdf
+ |url-status=live|archive-url= 
+https://web.archive.org/web/20260109060755/http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2001_ST_REP.pdf
+ |archive-date=9 January 2026}}</ref>
+
+{{Election box begin | title=[[2001 Kerala Legislative Assembly election]]: Pathanapuram}}{{Election box winning candidate with party link|party = Kerala Congress (B)|candidate = [[K. B. Ganesh Kumar]]|votes = 58,224|percentage = 52.76|change = {{gain}}7.44}}
+{{Election box candidate with party link|party = Communist Party of India|candidate = [[K. Prakash Babu|Adv. K. Prakash Babu]]|votes = 48,293|percentage = 43.76|change = {{loss}}6.13}}
+{{Election box candidate with party link|party = Bharatiya Janata Party|candidate = A. V. Muraleedharan|votes = 2,525|percentage = 2.29|change = –}}
+{{Election box candidate with party link|party = Independent (politician)|candidate = Thomas Baby|votes = 1,319|percentage = 1.20|change = –}}
+{{Election box margin of victory||votes = 9,931|percentage = 9.00|change = {{gain}}4.43}}{{Election box turnout||votes = 110,383|percentage = 71.03|change = {{gain}}1.18}}
+{{Election box gain with party link||winner = Kerala Congress (B)|loser = Communist Party of India|swing = {{gain}}7.44}}{{Election box end}}
+
+==See also==
+* [[Pathanapuram]]
+* [[Kollam district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:Assembly constituencies of Kollam district]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]

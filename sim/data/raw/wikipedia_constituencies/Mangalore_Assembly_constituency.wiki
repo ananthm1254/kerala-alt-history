@@ -1,0 +1,246 @@
+{{Short description|Constituency of the Karnataka legislative assembly in India}}
+{{Use dmy dates|date=April 2018}}
+{{Use Indian English|date=April 2018}}
+{{For|defunct constituency in Tamil Nadu|Mangalore, Tamil Nadu Assembly constituency}}
+{{Infobox Indian constituency
+| name         = Mangalore
+| type  = SLA
+| reservation    =  None
+| map_image = 204-Mangalore constituency.svg
+| constituency_no = 204
+| state        = [[Karnataka]]
+| district     = [[Dakshina Kannada]]
+| loksabha_cons = [[Dakshina Kannada Lok Sabha constituency|Dakshina Kannada]]
+| established  = 2008
+| electors     = {{formatnum:205149}} (2023)<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| incumbent_image = U. T. Khader.jpg
+| mla          = [[U. T. Khader]]
+| party        = [[Indian National Congress]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by  = U. T. Fareed
+}}
+
+'''Mangalore Assembly constituency''' (former name  '''[[Ullal Assembly constituency|Ullal]]''') is one of the 224 constituencies of [[Karnataka Legislative Assembly|Karnataka Legislative Assemblies]] or [[Vidhan Sabha]] constituencies in [[Karnataka]], [[India]] which belongs to [[Dakshina Kannada Lok Sabha constituency]]. Mangalore constituency, along with [[Mangalore City South]] and [[Mangalore City North]], represents [[Mangalore|Mangalore City]].<ref>{{Cite news|url=https://www.thehindu.com/news/cities/Mangalore/shock-for-bjp-congress-in-awe/article4698571.ece|title=Shock for BJP, Congress in awe|date=2013-05-09|newspaper=The Hindu|language=en-IN|issn=0971-751X|access-date=2016-11-25}}</ref> The constituency has 45% Muslims population and 6% Christians.<ref>{{Cite web |title=Assembly Constituency Details: Mangalore |url=https://chanakyya.com/Assembly-Details/Karnataka/Mangalore |website=chanakyya.com}}</ref>
+
+== History ==
+As per the "delimitation notification" issued by the [[Government of India|Union Government]] in 2007, [[Vitla|Vittla]] Assembly constituency was merged with Mangalore constituency which was previously known as ''Ullal''.<ref>{{Cite news|url=https://www.thehindu.com/todays-paper/tp-national/tp-karnataka/Mangalore-to-have-three-Assembly-segments/article14802322.ece|title=Mangalore to have three Assembly segments|date=2007-07-24|newspaper=The Hindu|language=en-IN|issn=0971-751X|access-date=2016-11-25}}</ref>
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#ABDADC" | [[1952 Madras State Legislative Assembly election|1952]] || L. C. Pais || {{Full party name with color|Indian National Congress}}
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || P. F. Rodrigues || {{Full party name with color|Indian National Congress (I)}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] || [[V. Dhananjay Kumar]] || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]] || rowspan="2" | [[Blasius D'Souza]] || {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]]
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]] || rowspan="3" | [[N. Yogish Bhat]] || {{Full party name with color|Bharatiya Janata Party|rowspan=3}}
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]]
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]] || rowspan="4" | [[U. T. Khader|Uppala T. Khader Fareed]] || {{Full party name with color|Indian National Congress|rowspan=4}}
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]]
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]]
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Mangalore }}
+{{Election box winning candidate with party link |candidate = [[U. T. Khader|Uppala T. Khader Fareed]] |party = Indian National Congress |votes = 83,219 |percentage = 52.01% |change = {{decrease}}2.10 }}
+{{Election box candidate with party link |candidate = Sathish Kumpala |party = Bharatiya Janata Party |votes = 60,429 |percentage = 37.77% |change = {{decrease}}3.12 }}
+{{Election box candidate with party link |candidate = Riyaz Farangipete |party = Social Democratic Party of India |votes = 15,054 |percentage = 9.41% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 720 |percentage = 0.45% |change = {{decrease}}0.10 }}
+{{Election box margin of victory |votes = 22,790 |percentage = 14.24% |change = {{increase}}1.02 }}
+{{Election box turnout |votes = 160,270 |percentage = 78.12% |change = {{increase}}1.78 }}
+{{Election box total valid |votes= 159,999}}
+{{Election box registered electors |reg. electors = 205,149 |ref = |change = {{increase}}4.80 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}2.10 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|url=http://eciresults.nic.in/ConstituencywiseS10204.htm?ac=204 | title=Mangalore Assembly Election 2013, Karnataka}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[U. T. Khader|Uppala T. Khader Fareed]] |party = Indian National Congress |votes = 80,813 |percentage = 54.11% |change = {{increase}}9.64 }}
+{{Election box candidate with party link |candidate = Santhosh Kumar Rai Boliyaru |party = Bharatiya Janata Party |votes = 61,074 |percentage = 40.89% |change = {{increase}}15.06 }}
+{{Election box candidate with party link |candidate = K. Ashraf |party = Janata Dal (Secular) |votes = 3,692 |percentage = 2.47% |change = {{increase}}1.09 }}
+{{Election box candidate with party link |candidate = Nithin Kuthar |party = Communist Party of India (Marxist) |votes = 2,372 |percentage = 1.59% |change = {{decrease}}0.85 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 821 |percentage = 0.55% |change = ''New'' }}
+{{Election box margin of victory |votes = 19,739 |percentage = 13.22% |change = {{decrease}}5.42 }}
+{{Election box turnout |votes = 149,436 |percentage = 76.34% |change = {{increase}}2.09 }}
+{{Election box total valid |votes= 149,358}}
+{{Election box registered electors |reg. electors = 195,746 |ref = |change = {{increase}}16.29 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}9.64 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[U. T. Khader|Uppala T. Khader Fareed]] |party = Indian National Congress |votes = 69,450 |percentage = 44.47% |change = {{decrease}}3.97 }}
+{{Election box candidate with party link |candidate = Chandrahas Ullal |party = Bharatiya Janata Party |votes = 40,339 |percentage = 25.83% |change = {{decrease}}15.88 }}
+{{Election box candidate with party link |candidate = Mohammed Akram Hasan |party = Social Democratic Party of India |votes = 4,808 |percentage = 3.08% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Krishnappa Salian |party = Communist Party of India (Marxist) |votes = 3,815 |percentage = 2.44% |change = {{decrease}}1.44 }}
+{{Election box candidate with party link |candidate = Abdul Aziz Malar |party = Janata Dal (Secular) |votes = 2,152 |percentage = 1.38% |change = {{decrease}}1.20 }}
+{{Election box margin of victory |votes = 29,111 |percentage = 18.64% |change = {{increase}}11.91 }}
+{{Election box turnout |votes = 124,979 |percentage = 74.25% |change = {{increase}}0.41 }}
+{{Election box total valid |votes= 156,188}}
+{{Election box registered electors |reg. electors = 168,319 |ref = |change = {{increase}}18.63 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}3.97 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[U. T. Khader|Uppala T. Khader Fareed]] |party = Indian National Congress |votes = 50,718 |percentage = 48.44% |change = {{increase}}6.08 }}
+{{Election box candidate with party link |candidate = K. Padmanabha Kottary |party = Bharatiya Janata Party |votes = 43,669 |percentage = 41.71% |change = {{decrease}}9.35 }}
+{{Election box candidate with party link |candidate = K. Yadava Shetty |party = Communist Party of India (Marxist) |votes = 4,065 |percentage = 3.88% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Nazeer Ullal |party = Janata Dal (Secular) |votes = 2,698 |percentage = 2.58% |change = {{increase}}0.18 }}
+{{Election box candidate with party link |candidate = Victor D'souza |party = Independent politician |votes = 1,310 |percentage = 1.25% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Abdul Hameed Ullal |party = Bahujan Samaj Party |votes = 1,227 |percentage = 1.17% |change = ''New'' }}
+{{Election box margin of victory |votes = 7,049 |percentage = 6.73% |change = {{decrease}}1.97 }}
+{{Election box turnout |votes = 104,767 |percentage = 73.84% |change = {{increase}}9.52 }}
+{{Election box total valid |votes= 104,702}}
+{{Election box registered electors |reg. electors = 141,882 |ref = |change = {{increase}}55.67 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{decrease}}2.62 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 29,928 |percentage = 51.06% |change = {{decrease}}3.71 }}
+{{Election box candidate with party link |candidate = Lancelot Pinto |party = Indian National Congress |votes = 24,827 |percentage = 42.36% |change = {{decrease}}2.11 }}
+{{Election box candidate with party link |candidate = Sadashiva Das Pandeshwar |party = Independent politician |votes = 1,552 |percentage = 2.65% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Aslam. D. M |party = Janata Dal (Secular) |votes = 1,404 |percentage = 2.40% |change = {{increase}}1.79 }}
+{{Election box candidate with party link |candidate = Mathai. K |party = Kannada Nadu Party |votes = 590 |percentage = 1.01% |change = ''New'' }}
+{{Election box margin of victory |votes = 5,101 |percentage = 8.70% |change = {{decrease}}1.60 }}
+{{Election box turnout |votes = 58,625 |percentage = 64.32% |change = {{decrease}}0.65 }}
+{{Election box total valid |votes= 58,610}}
+{{Election box registered electors |reg. electors = 91,140 |ref = |change = {{decrease}}7.41 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}3.71 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 34,628 |percentage = 54.77% |change = {{increase}}11.32 }}
+{{Election box candidate with party link |candidate = [[Blasius D'Souza]] |party = Indian National Congress |votes = 28,116 |percentage = 44.47% |change = {{increase}}14.82 }}
+{{Election box candidate with party link |candidate = Sylviya D. Souza |party = Janata Dal (Secular) |votes = 384 |percentage = 0.61% |change = ''New'' }}
+{{Election box margin of victory |votes = 6,512 |percentage = 10.30% |change = {{decrease}}3.50 }}
+{{Election box turnout |votes = 63,950 |percentage = 64.97% |change = {{increase}}1.84 }}
+{{Election box total valid |votes= 63,229}}
+{{Election box rejected |votes = 706 |percentage = 1.10% |change = {{increase}}0.43 }}
+{{Election box registered electors |reg. electors = 98,435 |ref = |change = {{increase}}6.83 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}11.32 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 25,106 |percentage = 43.45% |change = {{increase}}7.25 }}
+{{Election box candidate with party link |candidate = [[Blasius D'Souza]] |party = Indian National Congress |votes = 17,130 |percentage = 29.65% |change = {{decrease}}9.64 }}
+{{Election box candidate with party link |candidate = K. Suresh Ballal |party = Janata Dal |votes = 13,525 |percentage = 23.41% |change = {{increase}}2.71 }}
+{{Election box candidate with party link |candidate = Benedicta D'souza |party = Karnataka Pradesh Congress Committee |votes = 814 |percentage = 1.41% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Bagilakeri Kamalaksha |party = Independent politician |votes = 709 |percentage = 1.23% |change = ''New'' }}
+{{Election box margin of victory |votes = 7,976 |percentage = 13.80% |change = {{increase}}10.70 }}
+{{Election box turnout |votes = 58,170 |percentage = 63.13% |change = {{decrease}}2.33 }}
+{{Election box total valid |votes= 57,782}}
+{{Election box rejected |votes = 388 |percentage = 0.67% |change = {{decrease}}2.36 }}
+{{Election box registered electors |reg. electors = 92,142 |ref = |change = {{decrease}}3.19 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}4.16 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Blasius D'Souza]] |party = Indian National Congress |votes = 23,739 |percentage = 39.29% |change = {{decrease}}5.14 }}
+{{Election box candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 21,869 |percentage = 36.20% |change = {{increase}}10.37 }}
+{{Election box candidate with party link |candidate = Ramakrishna Nayak |party = Janata Dal |votes = 12,507 |percentage = 20.70% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Antony S. Souza |party = Janata Party |votes = 1,749 |percentage = 2.90% |change = ''New'' }}
+{{Election box candidate with party link |candidate = P. V. Mohan |party = Independent politician |votes = 458 |percentage = 0.76% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,870 |percentage = 3.10% |change = {{decrease}}12.81 }}
+{{Election box turnout |votes = 62,301 |percentage = 65.46% |change = {{decrease}}0.26 }}
+{{Election box total valid |votes= 60,413}}
+{{Election box rejected |votes = 1,888 |percentage = 3.03% |change = {{increase}}2.44 }}
+{{Election box registered electors |reg. electors = 95,179 |ref = |change = {{increase}}12.80 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}5.14 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Blasius D'Souza]] |party = Indian National Congress |votes = 24,494 |percentage = 44.43% |change = {{increase}}7.15 }}
+{{Election box candidate with party link |candidate = Judith Mascarenhas |party = Janata Party |votes = 15,725 |percentage = 28.53% |change = {{increase}}14.27 }}
+{{Election box candidate with party link |candidate = [[V. Dhananjay Kumar]] |party = Bharatiya Janata Party |votes = 14,241 |percentage = 25.83% |change = {{decrease}}18.97 }}
+{{Election box candidate with party link |candidate = Adah Hussain |party = Independent politician |votes = 597 |percentage = 1.08% |change = ''New'' }}
+{{Election box margin of victory |votes = 8,769 |percentage = 15.91% |change = {{increase}}8.39 }}
+{{Election box turnout |votes = 55,452 |percentage = 65.72% |change = {{decrease}}4.20 }}
+{{Election box total valid |votes= 55,127}}
+{{Election box rejected |votes = 325 |percentage = 0.59% |change = {{decrease}}0.33 }}
+{{Election box registered electors |reg. electors = 84,377 |ref = |change = {{increase}}14.31 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{decrease}}0.37 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[V. Dhananjay Kumar]] |party = Bharatiya Janata Party |votes = 22,909 |percentage = 44.80% |change = ''New'' }}
+{{Election box candidate with party link |candidate = P. F. Rodrigues |party = Indian National Congress |votes = 19,062 |percentage = 37.28% |change = {{increase}}35.61 }}
+{{Election box candidate with party link |candidate = Padmanabha. K. M |party = Janata Party |votes = 7,290 |percentage = 14.26% |change = {{decrease}}33.54 }}
+{{Election box candidate with party link |candidate = K. Aboobakar Pravakara |party = All-India Muslim League |votes = 1,872 |percentage = 3.66% |change = ''New'' }}
+{{Election box margin of victory |votes = 3,847 |percentage = 7.52% |change = {{increase}}5.19 }}
+{{Election box turnout |votes = 51,610 |percentage = 69.92% |change = {{decrease}}5.79 }}
+{{Election box total valid |votes= 51,133}}
+{{Election box rejected |votes = 477 |percentage = 0.92% |change = {{increase}}0.10 }}
+{{Election box registered electors |reg. electors = 73,817 |ref = |change = {{increase}}4.53 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress (I) |swing = {{decrease}}5.33 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Mangalore <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = P. F. Rodrigues |party = Indian National Congress (I) |votes = 26,579 |percentage = 50.13% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sharda Achar |party = Janata Party |votes = 25,344 |percentage = 47.80% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Addy Saldanha |party = Indian National Congress |votes = 885 |percentage = 1.67% |change = {{decrease}}43.00 }}
+{{Election box margin of victory |votes = 1,235 |percentage = 2.33% |change = {{decrease}}14.64 }}
+{{Election box turnout |votes = 53,461 |percentage = 75.71% |change = {{increase}}14.56 }}
+{{Election box total valid |votes= 53,024}}
+{{Election box rejected |votes = 437 |percentage = 0.82% |change = {{increase}}0.82 }}
+{{Election box registered electors |reg. electors = 70,616 |ref = |change = {{decrease}}13.44 }}
+{{Election box gain |winner = Indian National Congress (I) |loser = Indian National Congress |swing = {{increase}}5.46 }}
+{{Election box end}}
+
+=== Assembly Election 1952 ===
+{{Election box begin |title = [[1952 Madras State Legislative Assembly election]] : Mangalore <ref>{{cite web| last = Election Commission of India| title=Statistical Report on General Election 1951 : To the Legislative Assembly of Madras| url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf| access-date=2014-10-14|archive-date=27 January 2013|archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = L. C. Pais |party = Indian National Congress |votes = 22,285 |percentage = 44.67% |change = ''New'' }}
+{{Election box candidate with party link |candidate = A. Shantha Ram Pai |party = Communist Party of India |votes = 13,818 |percentage = 27.70% |change = ''New'' }}
+{{Election box candidate with party link |candidate = C. L. Lobo |party = Independent politician |votes = 6,649 |percentage = 13.33% |change = ''New'' }}
+{{Election box candidate with party link |candidate = D. Mohan Rao |party = Socialist Party (India, 1948) |votes = 3,465 |percentage = 6.95% |change = ''New'' }}
+{{Election box candidate with party link |candidate = W. Anantha Mallaya |party = Bharatiya Jana Sangh |votes = 2,949 |percentage = 5.91% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Y. Krishna Rao |party = Independent politician |votes = 724 |percentage = 1.45% |change = ''New'' }}
+{{Election box margin of victory |votes = 8,467 |percentage = 16.97% |change = }}
+{{Election box turnout |votes = 49,890 |percentage = 61.15% |change = }}
+{{Election box total valid |votes= 49,890}}
+{{Election box registered electors |reg. electors = 81,580 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |swing = }}
+{{Election box end}}
+
+== See also ==
+* [[Mangalore City South]]
+* [[Mangalore City North]]
+* [[Ullal City Municipal]]
+* [[Ullal]]
+
+== References ==
+{{Reflist}}
+
+{{Vidhan Sabha constituencies of Karnataka}}
+{{coords|12.92|74.84|display=title}}
+
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Government of Mangalore]]
+[[Category:Politics of Karnataka]]
+[[Category:2008 establishments in Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]
