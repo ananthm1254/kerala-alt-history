@@ -33,6 +33,7 @@ NARR = {
         "summary": "Sovereignty on 15 August; Pattom A. Thanu Pillai's first cabinet; a clash at Tellicherry; the first Onam of the kingdom.",
         "headlines": ["**Kerala becomes a sovereign constitutional monarchy on 15 August 1947** (see [[1947]]); Pattom A. Thanu Pillai's cabinet is sworn in.",
                       "India and Pakistan are born in partition; the violence of the north echoes in Malabar (a clash at Tellicherry).",
+                      "The first sovereign session passes the Citizenship and Reserve Bank Bills; a Communist no-confidence motion is lost 19–135.",
                       "Heavy August rain (172% of normal) and the first Onam of the sovereign kingdom on 29 August."],
         "politics": ["- (◆ D10) 15 August: **the first sovereign cabinet** is sworn in: [[Pattom A. Thanu Pillai]] (Prime Minister, Foreign Affairs and Defence); "
                      "[[T. M. Varghese]] (Finance); [[C. Kesavan]] (Home); [[K. Kelappan]] (Revenue and Land); [[Panampilly Govinda Menon]] (Industries and Labour); "
@@ -96,10 +97,10 @@ NARR = {
         "storylines": ["sl-memberships", "sl-peg", "sl-communal"],
     },
     "1948-02": {
-        "summary": "Ceylon independent; Kerala bans the RSS after Gandhi's murder (pending approval); the Tenancy Bill session; Nirmala.",
-        "headlines": ["Ceylon becomes independent; Kerala names an envoy to Colombo.",
+        "summary": "The Tenancy, Defence Force and Atomic Minerals Bills pass; the treaty terms approved; Kerala bans the RSS (pending approval); Nirmala.",
+        "headlines": ["**The Assembly passes the Malabar and Canara Tenancy Bill** (19 February, 137–8) under the guillotine, with the Defence Force and Atomic Minerals Bills.",
                       "**Kerala bans the RSS** after Gandhi's murder, following India (a K7 draw, 21%; *pending approval*).",
-                      "The Assembly's spring session opens on the **Tenancy Bill**; the film *Nirmala* is released."],
+                      "Ceylon becomes independent; the film *Nirmala* is released."],
         "society": [f"- (◆ direction 6; *pending approval*) 6 February: Home Minister C. Kesavan **bans the Rashtriya Swayamsevak Sangh** "
                     "in Kerala, citing Gandhi's murder and the Kozhikode riot; about forty organisers are detained under the public-safety rules. The "
                     "Communist Party and the League support the ban; the community lists and the Loyalists call it an overreach."],
@@ -109,8 +110,8 @@ NARR = {
         "storylines": ["sl-communal", "sl-tenancy"],
     },
     "1948-03": {
-        "summary": "The Tenancy Act; the Calcutta Thesis and the CPK's mass-agitation line; the League chooses joint electorates.",
-        "headlines": ["**The Malabar and Canara Tenancy Act** gives tenants fixity of tenure and fair rent (P1).",
+        "summary": "The Tenancy Act in force; the Calcutta Thesis and the CPK's mass-agitation line; the League chooses joint electorates.",
+        "headlines": ["**The Malabar and Canara Tenancy Act** receives assent (6 March) and gives tenants fixity of tenure and fair rent (P1).",
                       "After the Calcutta Thesis, **the CPK takes the line of mass agitation**, not arms: land campaigns in Malabar, strikes in the coir belt.",
                       "The Kerala Muslim League, after the Indian Union Muslim League's founding, chooses **joint electorates** and loyal opposition."],
         "politics": ["- (◆ P3, direction 3) After the Calcutta Thesis the CPK's state committee rejects \"the Telangana way\" for a party with members in "
@@ -195,12 +196,13 @@ NARR = {
         "storylines": ["sl-monazite", "sl-mahe"],
     },
     "1948-11": {
-        "summary": "Kerala joins the United Nations; the Assembly calls for a Constituent Assembly; birthday honours; the Ceylon Act in force.",
+        "summary": "Kerala joins the United Nations; the Assembly resolves to call a Constituent Assembly (pending approval); birthday honours; the Ceylon Act in force.",
         "headlines": ["**Kerala is admitted to the United Nations** on 22 November.",
-                      "**The Assembly opens the question of a written constitution**: a government resolution calls for a Constituent Assembly.",
+                      "**The Assembly resolves to call a Constituent Assembly** (12 November, 137–11): a government resolution moved by Pattom (*pending approval*).",
                       "Malayalis from Ceylon begin to come home under the new citizenship law."],
         "crown": ["- (◆ D12) 7 November: the Maharaja's birthday honours; the poet [[Vallathol Narayana Menon]], founder of the Kerala Kalamandalam, heads the list."],
         "society": [f"- (S: {R}) Returns from Ceylon after its Citizenship Act: about **{A['ceylon_returns']:,.0f}** people by the end of the year (draw, A-MG1)."],
+        "decisions": ["Constituent Assembly: the call (government resolution, adopted 12 Nov 1948), the form (the sitting Assembly as a constituent assembly, recommended 79%) and the questions preview — see the legislature run's proposals"],
         "storylines": ["sl-constitution", "sl-memberships"],
     },
     "1948-12": {

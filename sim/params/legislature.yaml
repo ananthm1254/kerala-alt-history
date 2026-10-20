@@ -1,0 +1,163 @@
+# Legislature engine parameters (kerala_sim/legislature). Every value is an explicit assumption with an A-LG id.
+# Basis: sim/kerala_sim/legislature/RESEARCH.md (section numbers in brackets) and the real tables in
+# sim/data/manual/legislature_*.csv. "check" = compared in backtests/bt_legislature.py (REPORT_legislature.md).
+# Canon options (state_council.mode, reserve powers) are the user's: change them only on approval.
+version: 1
+values:
+  # ------------------------------------------------------------------ calendar (A-LG-C*)
+  session_months: {spring: [2, 3], budget: [7, 8], winter: [11, 12]}   # canon (recurring.yaml legislature-business, D12)
+  sittings_mean: {spring: 18, budget: 30, winter: 18, special: 3}      # A-LG-C1: ~66 a year; Kerala 1957-70: 64-72 a year [2]; check B1
+  sittings_shape: 12.0              # A-LG-C2: gamma-Poisson shape of the sittings draw (CV ~ 0.3)
+  sittings_load: 0.25               # A-LG-C2: +25% sittings per unit of excess agenda load (pending major bills / 4)
+  hours_per_sitting: 5.0            # A-LG-C3: sitting length (PRS: ~6 h now; 1950s shorter, assumption)
+  question_hour: 1.0                # A-LG-C3: first hour of each sitting (Indian and Kerala practice, P)
+  holiday_skip: 0.06                # A-LG-C5: chance a weekday in session is skipped (festival, adjournment)
+  special_sitting_h0: 0.02          # A-LG-C4: monthly hazard of a special sitting outside the session months
+  special_sitting_urgent: 0.08      # A-LG-C4: + per urgent major government bill or lapsing ordinance waiting
+  address_days: 3                   # A-LG-C6: motion of thanks on the Maharaja's address (first session of each year; Kerala Governor's address, P)
+
+  # ------------------------------------------------------------------ bills (A-LG-B*)
+  routine_bills: {spring: 8, budget: 4, winter: 8, special: 0}   # A-LG-B1: routine amendment bills a session (Poisson); acts ~35 a year with the agenda (Kerala 1958-79 mean 35 [2]); check B2
+  supplementary_p: 0.8              # A-LG-B2: a supplementary Appropriation Bill in the winter and spring sessions (money Acts 3-9 a year [2])
+  stage_hours:                      # A-LG-B3: floor time of each stage (hours) before the controversy and length factors
+    introduce: 0.1
+    consider: 2.5                   #   x (1 + 2 c) x sqrt(clauses / 20)
+    clause_per_amendment: 0.12
+    clause_per_clause: 0.04
+    third_reading: 0.8              #   x (1 + c)
+    resolution: 2.5
+  select_committee: {a: -2.2, controversy: 3.0, long: 0.8, urgency: -1.5}   # A-LG-B4: logit of referral (1950s: major bills only [2]; modern 84-99%)
+  committee_same_session_urgency: 0.6   # A-LG-B4: urgency above which a select committee reports within the session
+  committee_sittings: [3, 9]        # A-LG-B4: committee meetings (uniform range)
+  amendments: {base: 0.25, controversy: 2.2, opposition: 2.0, dispersion: 3.0}   # A-LG-B5: mean moved = clauses x (base + controversy c) x (0.3 + opposition share x opposition)
+  amendment_split: {government: 0.18, committee: 0.12}   # A-LG-B5: shares of moved amendments from ministers and the committee; the rest from members
+  amendment_adopt: {government: 0.92, committee: 0.80, member_gov_side: 0.10, member_opposition: 0.03}   # A-LG-B5
+  dilution_per_amendment: 0.01      # A-LG-B6: share of a bill's policy shift lost per adopted non-government amendment (cap 0.3)
+  withdraw_if_support_below: 0.5    # A-LG-B7: a government withdraws or defers a bill whose expected support is below this
+  pmb_per_day: 1.5                  # A-LG-B8: private members' bills introduced per private members' day
+  pmb_pass: 0.01                    # A-LG-B8: chance a private member's bill passes (Lok Sabha 1952-57: 7 enacted [3])
+  pm_day_every: 10                  # A-LG-B8: a private members' afternoon every N sittings (alternate Fridays)
+  guillotine: {base: 0.5, obstruction: 0.4, min_share: 0.6}   # A-LG-B9: allocation-of-time motion when a priority bill would miss the session
+
+  # ------------------------------------------------------------------ divisions (A-LG-V*)
+  line_threshold: 0.02              # A-LG-V1: spatial-utility band within which a party abstains
+  opposition_reflex: 0.03           # A-LG-V1: opposition parties' dislike of government business (utility)
+  attendance: {ordinary: 0.80, major: 0.95}   # A-LG-V2: Kerala confidence votes: 91-100% of members vote [2]; check B6
+  division_claimed: {major: 0.75, ordinary: 0.25, amendment: 0.08}   # A-LG-V3: a division is demanded instead of a voice vote
+  member_lambda: 0.35               # A-LG-V5: weight of the member's seat-and-community position against the party's
+  rebel: {r0: 0.20, theta: 0.12, scale: 0.03, cross: 0.4}   # A-LG-V4: dissent = r0 x logistic((d - theta)/scale); cross-vote share of rebels (strong whips; Norton, qualitative [3])
+  axis_weights:                     # A-LG-V6: issue tag -> axis weights (econ, social, identity, crown, india, bloc)
+    land: [1.0, 0.2, 0, 0, 0, 0]
+    wages: [1.0, 0.1, 0, 0, 0, 0]
+    prices: [0.8, 0, 0, 0, 0.1, 0]
+    jobs: [0.8, 0, 0, 0, 0, 0]
+    caste: [0.2, 1.0, 0.2, 0, 0, 0]
+    language: [0, 0.2, 1.0, 0, 0.2, 0]
+    religion: [0, 0.8, 0.6, 0, 0, 0]
+    corruption: [0, 0.3, 0, 0, 0, 0]
+    crown: [0, 0.1, 0.1, 1.0, 0, 0]
+    india: [0, 0, 0.3, 0, 1.0, 0.1]
+    defence: [0.2, 0, 0.4, 0.3, 0.3, 0.4]
+    finance: [0.6, 0, 0, 0, 0, 0]
+    minerals: [0.6, 0, 0.2, 0, 0.3, 0.5]
+    citizenship: [0, 0.3, 0.8, 0, 0.6, 0]
+    general: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+  status_quo: electorate_mean       # A-LG-V7: the starting policy point = the electorate's weighted mean position
+
+  # ------------------------------------------------------------------ questions and motions (A-LG-Q*, A-LG-N*)
+  question_notices: {1947: 40, 1960: 90, 1990: 250, 2021: 377}   # A-LG-Q1: notices a sitting (2021: 6,408 in 17 sittings [2]; 1948 assumed)
+  question_starred_share: 0.35      # A-LG-Q1: admitted as starred (2021: 510 / 6,408 = 8%; 1950s lists shorter, assumption)
+  question_oral_per_sitting: 9      # A-LG-Q1: starred questions reached in the hour
+  question_disallowed: 0.03         # A-LG-Q1: 2021: 81 / 6,408 [2]
+  adjournment_notices: {base: 0.30, unrest: 4.0, grievance: 2.0}   # A-LG-N1: Poisson rate a sitting (2021: 14 in 17 sittings [2])
+  adjournment_admit: 0.005          # A-LG-N2: a notice admitted and debated (Kerala 1957-79: 6 debated [2]); check B5
+  calling_attention: 0.6            # A-LG-N3: statements a sitting (2021: 29 in 17 sittings; 1948 lower, assumption)
+  walkout: {refused_notice: 0.12, contested_stage: 0.25}   # A-LG-N4: opposition walkout chance (x line multiplier)
+  no_confidence: {h0: 0.138, margin_k: 4.0, approval_k: 4.0, unrest_k: 3.0}   # A-LG-N5: notice hazard a session; Kerala 1957-2021: 18 motions, ~0.28 a year [2]; check B4
+  leave_min_share: 0.10             # A-LG-N6: members who must rise for leave (Lok Sabha 50 of ~500, P; Kerala refused leave twice [2])
+  disorder: {h0: 0.012, controversy: 3.0}   # A-LG-N7: disorderly-scene hazard a sitting (x line multiplier)
+  suspension_given_disorder: 0.3    # A-LG-N7
+  privilege_per_session: 0.25       # A-LG-N8: privilege issue raised (referred to the Committee of Privileges)
+  resolution_pass_pm: 0.08          # A-LG-N9: private member's resolution adopted (with government acceptance)
+  thanks_amendments: [3, 12]        # A-LG-N10: opposition amendments to the motion of thanks (uniform range)
+  line_multiplier:                  # A-LG-N4/N1/N7: opposition behaviour by party line (canon: CPK "mass agitation" 1948)
+    parliamentary: 1.0
+    agitation: 2.2
+    insurrection: 3.0
+    loyal: 0.6
+
+  # ------------------------------------------------------------------ money business (A-LG-M*)
+  budget_general_days: 3            # A-LG-M1: general discussion of the budget
+  demands: 30                       # A-LG-M2: demands for grants (assumption: one per major head of ME 1124)
+  demand_days: 12                   # A-LG-M3: days allotted to the demands (Kerala now 10-15 [2])
+  demands_per_day: 2                # A-LG-M5: demands debated a day; the rest are guillotined on the last allotted day
+  cut_motions: {per_member: 0.25, dispersion: 2.0, token: 0.6, economy: 0.2, policy: 0.2, withdrawn: 0.3, pressed_division: 0.4}   # A-LG-M4
+  supplementary_demands: 6          # A-LG-M6: supplementary demands a statement (Poisson)
+  finance_bill_days: 2              # A-LG-M7
+  vote_on_account_if_late: true     # A-LG-M8: a vote on account when the budget cannot pass by 1 Chingam
+
+  # ------------------------------------------------------------------ ordinances (A-LG-O*)
+  ordinance_background: 1.0         # A-LG-O1: routine ordinances a month between sessions (Kerala 1958-69 mean 6.9 a year [2]); check B3
+  ordinance_urgent: 0.5             # A-LG-O2: monthly chance x urgency that an urgent unpassed bill is promulgated
+  ordinance_urgency_min: 0.65       # A-LG-O2
+  ordinance_lapse_weeks: 6          # A-LG-O3: lapses six weeks after the Assembly reassembles unless replaced (Indian rule, P)
+
+  # ------------------------------------------------------------------ the Crown and the State Council (A-LG-K*)
+  assent_withhold: 0.0              # A-LG-K1: chance of refusal for an ordinary bill (UK: none since 1708, P)
+  assent_return_crown: 0.03         # A-LG-K1: chance the Maharaja returns a bill cutting the Crown's powers (crown shift < -0.1) for reconsideration
+  assent_lag_days: [3, 21]          # A-LG-K1
+  state_council:                    # A-LG-K2: canon option (open; default as the user's brief): mixed body, delaying power only
+    mode: mixed                     #   mixed | nominated | elected | abolished
+    seats: 37                       #   Kerala Constitution Act 1932 (offices.yaml)
+    elected: 22                     #   elected by local bodies (district boards and municipalities)
+    nominated: 15                   #   nominated by the Crown
+    notable_tilt: 0.3               #   extra weight of the Loyalists and community lists among local-body electors
+    nominees: government            #   nominees appointed on the government's advice vote with it, except on the Crown's powers (Ceylon Senate 1947 [3])
+    delay_months: 6                 #   ordinary bills (Ceylon Senate: delaying power only [3])
+    money_days: 14                  #   money bills: recommendations only
+  council_lag_sittings: [2, 6]      # A-LG-K3: sittings between Assembly passage and Council consideration
+  council_amend: 0.15               # A-LG-K4: Council amends a contested bill (x controversy)
+  council_amend_accept: 0.5         # A-LG-K4
+
+  # ------------------------------------------------------------------ constitution-making (A-LG-X*)
+  ca_call_movers:                   # A-LG-X1: who moves the call; weights before the parties' positions
+    government_resolution: 1.0      #   Sri Lanka 1970; Ireland 1937 [4]
+    royal_proclamation: 0.5         #   Travancore 4 Sep 1947 [1]
+    opposition_resolution: 0.6      #   a CPK or community-list private member's resolution
+    backbench_resolution: 0.3       #   a Congress private member
+  ca_call_fit: {crown_k: 3.0, seats_k: 1.0}   # A-LG-X1: a mover's weight x exp(-crown_k x its crown position) x (1 + seats_k x seat share)
+  ca_call_timing:                   # A-LG-X1: when the call comes, by mover (shares over the 1947-48 sessions)
+    government_resolution: {"1947-winter": 0.15, "1948-spring": 0.40, "1948-budget": 0.25, "1948-winter": 0.20}
+    royal_proclamation: {"1947-winter": 0.35, "1948-spring": 0.15, "1948-budget": 0.30, "1948-winter": 0.20}
+    opposition_resolution: {"1947-winter": 0.25, "1948-spring": 0.30, "1948-budget": 0.20, "1948-winter": 0.25}
+    backbench_resolution: {"1947-winter": 0.20, "1948-spring": 0.30, "1948-budget": 0.25, "1948-winter": 0.25}
+  ca_forms: [assembly_as_ca, elected_ca, mixed_ca, commission_act]   # A-LG-X2: the four real types [4]
+  ca_form_utility:                  # A-LG-X2: utility of each form to a party (linear in its seat share, the gap between
+    assembly_as_ca: {seat_share: 3.0, const: 0.0}            #   its vote and seat shares, and its crown position);
+    elected_ca: {underrep: 6.0, crown: -0.8, const: 0.2}     #   the government's view weighs 0.65, the opposition's 0.2,
+    mixed_ca: {crown: 1.2, identity: -0.8, const: -0.3}      #   the Crown's 0.15 (the Crown prefers mixed or commission)
+    commission_act: {crown: 1.5, const: -0.8}
+  ca_form_weights: {government: 0.65, opposition: 0.20, crown: 0.15}
+  ca_form_temperature: 0.8          # A-LG-X2: softmax temperature over forms (wide: no real case had a 140-of-160 majority choosing)
+  ca_crown_preference: {assembly_as_ca: 0.2, elected_ca: -0.4, mixed_ca: 0.8, commission_act: 0.6}   # A-LG-X2
+  ca_position_noise: 0.08           # A-LG-X9: s.d. of party positions in the Monte Carlo behind question outcomes
+  ca_elected_system: fptp           # A-LG-X3: system for an elected constituent assembly (fptp | pr | mmp)
+  ca_nominees: 20                   # A-LG-X3: Crown and community nominees in a mixed body
+  ca_committees:                    # A-LG-X4: India had 22 (8 major) [4]
+    rules: 15
+    steering: 11
+    drafting: 7
+    fundamental_rights: 21
+    minorities: 21
+    crown_and_executive: 15
+    language: 15
+    local_government: 15
+    electoral_system: 11
+  ca_draft_articles: [180, 280]     # A-LG-X5: draft length (India 395 articles; a smaller state, assumption)
+  ca_duration: {median_months: 18, sigma: 0.6, dual_role: 1.5, single_purpose: 0.8, per_hard_question: 0.12, dominance: -0.5}   # A-LG-X5: benchmarks 3.5-35.5 months [4]; check B7
+  ca_sittings_per_month: {single_purpose: 4.6, dual_role: 2.4}   # A-LG-X6: India 165 days in 35.5 months; Travancore 36 in ~15 [4]
+  ca_amendments: {tabled_per_member_per_100_articles: 6.45, moved_share: 0.324, adopted_share: 0.15}   # A-LG-X7: India 7,635 / 2,473 for 299 members and 395 articles [4]; adopted share assumed
+  ca_stall_hazard: 0.04             # A-LG-X8: yearly hazard of a stall or dissolution (Pakistan 1954) x (1 + hard questions)
+  ca_adoption: {threshold: 0.667, plebiscite: {assembly_as_ca: 0.25, elected_ca: 0.15, mixed_ca: 0.3, commission_act: 0.5}}   # A-LG-X10
+  ca_commencement_months: [1, 4]    # A-LG-X11: adoption to commencement (India 2 months; Burma 3.5 [4])
+  ca_mc: 400                        # Monte Carlo draws behind each constitution proposal

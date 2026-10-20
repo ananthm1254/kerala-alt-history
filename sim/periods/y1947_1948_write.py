@@ -77,9 +77,14 @@ def write_month(y, m, M, K7, F, B, L, NARR):
         ms = "; ".join(f"{k.split('-')[0]} campaign: support {v['support']:.1%}, radicalism {v['radicalism']:.2f}" for k, v in mo["movements"].items())
         S["politics"].append(f"- (S: {RID}, {MN[m][:3]}) CPK-led campaigns: {ms}.")
     # ---------------------------------------------------------------- legislature
-    for e in L.get(key, []):
+    leg_draws = []
+    for e in sorted(L.get(key, []), key=lambda e: e.get("iso", "")):
+        mk = e.get("marker", f"(S: {LEG})").strip("()")
+        if e.get("section") == "draws":
+            leg_draws.append(f"| Legislature: {e['text']} | {e.get('probability', '')} | {e.get('outcome', '')} | {LEG} |")
+            continue
         sec = e.get("section", "law")
-        S[sec if sec in S else "law"].append(f"- ({e.get('marker', 'S: ' + LEG)}) {e['date'] + ': ' if e.get('date') else ''}{e['text']}")
+        S[sec if sec in S else "law"].append(f"- ({mk}) {e['date'] + ': ' if e.get('date') else ''}{e['text']}")
     # ---------------------------------------------------------------- economy
     food = mo["food"]; money = mo["money"]
     yoy = f"; {ind['cpi_yoy']:+.1%} on a year earlier" if ind.get("cpi_yoy") is not None else ""
@@ -162,7 +167,11 @@ def write_month(y, m, M, K7, F, B, L, NARR):
             dr.append(f"| {d['title']} | {d['p']:.4f} | {'**died**' if d['fired'] else 'no'} | A-PP1 |")
         else:
             dr.append(f"| Politics engine: {d['text']} | {d['p']:.2f} | proposal | {d['id']} |")
+    dr += leg_draws
     for k_, v in K7.items():
+        if k_.startswith("const_") and v.get("month") == key:
+            dr.append(f"| K7: {v['negotiation']} | — | superseded | replaced by the legislature engine's constitution module ({LEG}); drawn and kept so other draws do not shift |")
+            continue
         if v.get("month") == key:
             pr = ", ".join(f"{a} {b:.2f}" for a, b in v["probs"].items())
             dr.append(f"| K7: {v['negotiation']} | {pr} | **{v['outcome']}** | {'; '.join(v.get('mods', {}))} |")

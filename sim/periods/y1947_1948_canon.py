@@ -337,7 +337,7 @@ def run():
             E(y, m).append(ev(y, m, 0, "foreign", "◆", "Kerala applies to join the WHO, the IMF and World Bank, FIFA and the GATT (D5).", "low"))
         if key == "1948-02":
             ctx["tenancy_stage"] = "debated"
-            E(y, m).append(ev(y, m, 0, "politics", "◆", "The budget-year's spring session opens with the **[[Malabar and Canara Tenancy Act 1948|Tenancy Bill]]** (fixity of tenure, fair rent, no eviction) as its main business (P1).", "high"))
+            E(y, m).append(ev(y, m, 0, "politics", "◆", "The spring session's main business is the **[[Malabar and Canara Tenancy Act 1948|Tenancy Bill]]** (fixity of tenure, fair rent, no eviction; P1).", "high"))
         if key == "1948-03":
             ctx["tenancy_stage"] = "passed"; ctx["tenancy_act"] = True
             pw.apply_shock({"id": "k-tenancy-1948", "years": [1948], "engine": "politics", "type": "policy", "policy": "land_tenure_fixity", "approved": True}, 1948, None, force=True)

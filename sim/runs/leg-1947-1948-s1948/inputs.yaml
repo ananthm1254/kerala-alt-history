@@ -1,0 +1,166 @@
+run_id: leg-1947-1948-s1948
+engine: leg
+period: 1947-1948
+seed: 1948
+date_run: '2026-10-20'
+inputs:
+  engine: kerala_sim.legislature
+  agenda:
+  - title: Kerala Citizenship Bill, 1947
+    sponsor: C. Kesavan
+    portfolio: Home
+    priority: 1
+    urgency: 0.9
+    controversy: 0.35
+    clauses: 22
+    tags:
+    - citizenship
+    - language
+    shift:
+      identity: 0.12
+      india: -0.08
+      social: 0.03
+    earliest: 1947-08
+    canon_session: 1947-11
+    notes: birth or descent; 5-year registration for Malayalis abroad; 7-year residence
+  - title: Reserve Bank of Kerala Bill, 1947
+    sponsor: T. M. Varghese
+    portfolio: Finance
+    priority: 1
+    urgency: 0.8
+    controversy: 0.2
+    clauses: 58
+    tags:
+    - finance
+    - india
+    shift:
+      econ: 0.03
+      india: -0.08
+      identity: 0.05
+    earliest: 1947-08
+    canon_session: 1947-11
+    link: Reserve Bank of Kerala Act 1947
+    notes: the Kerala rupee pegged 1:1 to the Indian rupee
+  - title: Kerala Defence Force Bill, 1948
+    sponsor: Pattom A. Thanu Pillai
+    portfolio: Defence
+    priority: 1
+    urgency: 0.7
+    controversy: 0.45
+    clauses: 48
+    tags:
+    - defence
+    shift:
+      identity: 0.08
+      crown: 0.04
+      india: -0.04
+      econ: -0.03
+    earliest: 1948-02
+    canon_session: 1948-02
+    notes: armed neutrality; option B, 1% of output
+  - title: Malabar and Canara Tenancy Bill, 1948
+    sponsor: K. Kelappan
+    portfolio: Revenue and Land
+    priority: 1
+    urgency: 0.7
+    controversy: 0.8
+    clauses: 42
+    tags:
+    - land
+    shift:
+      econ: 0.22
+      social: 0.04
+    earliest: 1948-02
+    canon_session: 1948-02
+    notes: fixity of tenure, fair rent, no eviction, no ceiling; revised from the
+      1946 bill
+  - title: Atomic Minerals Bill, 1948
+    sponsor: Panampilly Govinda Menon
+    portfolio: Industries
+    priority: 2
+    urgency: 0.7
+    controversy: 0.35
+    clauses: 30
+    tags:
+    - minerals
+    shift:
+      econ: 0.1
+      bloc: -0.05
+      india: -0.05
+      identity: 0.03
+    earliest: 1948-02
+    canon_session: 1948-02
+    notes: state monopoly of monazite; export ban kept; licensed civil sales
+  - title: Minimum Wages Bill, 1948
+    sponsor: Panampilly Govinda Menon
+    portfolio: Labour
+    priority: 2
+    urgency: 0.5
+    controversy: 0.5
+    clauses: 32
+    tags:
+    - wages
+    shift:
+      econ: 0.12
+    earliest: 1948-02
+    canon_session: 1948-07
+    notes: coir, cashew and plantations
+  - title: Resolution approving the Treaty of Friendship with India
+    kind: resolution
+    sponsor: Pattom A. Thanu Pillai
+    portfolio: Foreign Affairs
+    priority: 1
+    urgency: 0.6
+    controversy: 0.3
+    clauses: 1
+    tags:
+    - india
+    shift:
+      india: 0.08
+      econ: -0.02
+      identity: -0.02
+    earliest: 1948-02
+    canon_session: 1948-02
+    link: Treaty of Friendship (Kerala–India)
+    notes: 'the working terms: own tariff with a free-trade clause (D1 as changed
+      by the user)'
+  cabinet:
+  - name: Pattom A. Thanu Pillai
+    portfolio: Prime Minister, Foreign Affairs and Defence
+  - name: T. M. Varghese
+    portfolio: Finance
+  - name: C. Kesavan
+    portfolio: Home
+  - name: K. Kelappan
+    portfolio: Revenue and Land
+  - name: Panampilly Govinda Menon
+    portfolio: Industries and Labour
+  - name: A. J. John
+    portfolio: Education
+  - name: K. P. Kesava Menon
+    portfolio: Food and Supply
+  - name: M. Mammu Haji
+    portfolio: Health
+  - name: N. P. Raman
+    portfolio: Public Works
+  fiscal:
+    label: ME 1124
+    unit: lakh
+    revenue: 2290
+    expenditure: 2133
+    heads:
+      general administration and police: 1279
+      schools and the university: 429
+      institutions (health, research, KIRI): 91
+      interest: 5
+      public works: 24
+      foreign service, dues, Reserve Bank (5 missions): 23
+      the Kerala Defence Force: 132
+      tenancy tribunals and the labour office: 8
+      food department (handling loss): 142
+    source: month-1947-1948-s1948/budget_1124.json
+  line:
+    communist_party:
+      to 1948-02: parliamentary
+      from 1948-03: agitation
+shocks: []
