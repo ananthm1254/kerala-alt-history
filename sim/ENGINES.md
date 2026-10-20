@@ -30,6 +30,11 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
 
 ## Planned (build when the story reaches them)
+**From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
+need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
+The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calendar of what is due each month is
+`sim/calendar/`, read by `kerala_sim/calendar.py`. The rows below are the pre-1947 plan.
+
 | Engine | Needed by | Notes |
 |---|---|---|
 | Agrarian unrest (butterfly P-3) | ~1800 (Malabar settlement) | rent burden × price × harvest → outbreak hazard; calibrate on real Mappila outbreaks 1836–1921 under British tenure, then run under Kerala tenure |

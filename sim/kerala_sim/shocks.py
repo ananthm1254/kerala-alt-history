@@ -12,8 +12,11 @@ A shock is a YAML record in ``sim/shocks/*.yaml``::
       kind: real                    # real | alternate | policy
       reason: "Doji bara famine (Madras Presidency); Wikipedia famine timeline"
       approved: true                # alternate/policy shocks need user approval for canon runs
+      months: [7, 8]                # optional (from 1947): only these months of the listed years
 
-Engines call ``apply(value, shocks, engine, target, year, division)``.
+Engines call ``apply(value, shocks, engine, target, year, division)``; monthly engines also pass ``month=``.
+A shock with ``months`` applies only in those months when an engine passes ``month``; an annual engine (no
+``month``) sees it for the whole year, so give it a pro-rated value or keep it out of annual targets.
 """
 from __future__ import annotations
 
@@ -37,11 +40,14 @@ def load(names: list[str] | None = None, directory: Path = SHOCKS) -> list[dict]
     return out
 
 
-def active(shocks: list[dict], engine: str, target: str, year: int, division: str | None = None):
+def active(shocks: list[dict], engine: str, target: str, year: int, division: str | None = None,
+           month: int | None = None):
     for s in shocks:
         if s.get("engine") not in (engine, "any") or s.get("target") != target:
             continue
         if year not in _years(s):
+            continue
+        if month is not None and s.get("months") and month not in s["months"]:
             continue
         divs = s.get("divisions")
         if division is not None and divs and division not in divs:
@@ -50,8 +56,8 @@ def active(shocks: list[dict], engine: str, target: str, year: int, division: st
 
 
 def apply(value: float, shocks: list[dict], engine: str, target: str, year: int,
-          division: str | None = None) -> float:
-    for s in active(shocks, engine, target, year, division):
+          division: str | None = None, month: int | None = None) -> float:
+    for s in active(shocks, engine, target, year, division, month):
         if s.get("op", "mult") == "add":
             value += s["value"]
         else:

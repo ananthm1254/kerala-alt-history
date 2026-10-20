@@ -167,7 +167,7 @@ def collect() -> list[Page]:
         pages.append(Page(f"wiki/{rel}", title, body, meta, rel.split("/")[0]))
     tl = ROOT / "timeline"
     for f in sorted(tl.rglob("*.md")):
-        if "archive" in f.parts:
+        if {"archive", "_templates"} & set(f.parts):
             continue
         meta, body = front(f.read_text(encoding="utf-8"))
         rel = f.relative_to(tl).as_posix()

@@ -1,0 +1,29 @@
+# Who holds each office, with dates. The single source for "who was PM in March 1953".
+# Each office has a `holders` list (newest last). Dates are ISO; use YYYY or YYYY-MM when the day is not in canon.
+# Updated at each month's close from the government, elections and crown engines.
+
+head_of_state:
+  title: Maharaja of Travancore and Kerala
+  holders:
+    - {name: Chithira Thirunal, from: "1924", full_powers: "1931-11-06", note: "Constitutional monarch of sovereign Kerala from 1947-08-15"}
+
+prime_minister:
+  title: Prime Minister of Kerala
+  holders:
+    - {name: Pattom A. Thanu Pillai, party: Kerala State Congress, from: "1946", note: "First PM after the 1946 universal-franchise election; month not fixed in canon"}
+
+legislature:
+  assembly:
+    seats: 160
+    system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated)
+    last_general_election: "1946"   # month not fixed in canon
+    term_years: 5           # PROPOSED (earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46)
+    term_status: proposed
+  state_council:
+    seats: 37               # Kerala Constitution Act 1932 (real model: Sri Chitra State Council)
+    note: "How it is chosen after 1947 is open"
+
+fiscal_year:
+  start_month: 8            # PROPOSED: Travancore kept its accounts by the Malayalam-era year from Chingam (mid-August; verify before approval)
+  status: proposed
+  alternative: "April-March, as India from 1867"

@@ -1,0 +1,2 @@
+period,population_m,cpi_1939_100,rice_rs_per_kg,inr_per_krs,reserve_rs_crore,debt_rs_crore,govt_approval_pct,rain_pct_normal,source
+1947-08,16.31,,,1.00,14.9,1.83,,,"population: 1 Jan 1948 (demog-1938-1947-s1938); reserve and debt end-1947 (econ-1938-1947-s1938); peg 1:1 (user canon 2026-10-19). Blank = not yet simulated"

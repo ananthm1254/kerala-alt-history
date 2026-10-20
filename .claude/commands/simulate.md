@@ -19,3 +19,11 @@ present the proposal and stop for the user → write it all up and commit.
 
 Choose the level of detail that fits the period: a quiet year may need a page; a war or election
 month may need daily detail and several simulations.
+
+**From 15 August 1947 the simulation is monthly:** follow `sim/MONTHLY.md`. In short:
+- the year is the unit of approval;
+- `tools/month_plan.py --year YYYY` gives the year's schedule and its decision points;
+- `research/real/YYYY.md` holds the real world and its correlation table;
+- a year proposal goes to the user;
+- `tools/month_plan.py YYYY-MM` writes each month's skeleton from the calendar (`sim/calendar/`);
+- the engines to build are listed in `sim/ENGINES-ROADMAP.md`.

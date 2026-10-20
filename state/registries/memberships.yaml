@@ -1,0 +1,27 @@
+# Kerala's memberships of international bodies and sport federations.
+# Read by sim/kerala_sim/calendar.py: calendar items with `requires: [member:<key>]` are run only when the status is
+# `member`. With `undecided` or `applied` the planner flags "needs decision"; with `none` the item is context only.
+#
+# status: member | applied | observer | none | undecided
+# exists_from: the year the body exists in our history (the planner never asks before it does)
+# Change a status only with an approved decision; record it in state/decisions.md and note it here.
+
+un:            {name: United Nations, exists_from: 1945, status: undecided, note: "Admission needs the Security Council; Cold War vetoes delayed Ceylon until the 1955 package deal"}
+commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: undecided, note: "Kerala was a Protected Kingdom under the Crown; membership is a canon choice"}
+nam:           {name: Non-Aligned Movement, exists_from: 1961, status: undecided, note: "Fits armed neutrality"}
+saarc:         {name: South Asian Association for Regional Cooperation, exists_from: 1985, status: undecided}
+iaea:          {name: International Atomic Energy Agency, exists_from: 1957, status: undecided, note: "Monazite and thorium"}
+who:           {name: World Health Organization, exists_from: 1948, status: undecided}
+imf:           {name: International Monetary Fund and World Bank, exists_from: 1945, status: undecided, note: "Bears on the peg and the float"}
+gatt:          {name: GATT / WTO, exists_from: 1948, status: undecided}
+colombo_plan:  {name: Colombo Plan, exists_from: 1951, status: undecided}
+
+# Sport
+ioc:           {name: International Olympic Committee (a Kerala National Olympic Committee), exists_from: 1894, status: undecided, note: "London 1948 is the first decision point"}
+asian_games:   {name: Asian Games Federation (Olympic Council of Asia from 1982), exists_from: 1949, status: undecided}
+cgf:           {name: Commonwealth Games Federation, exists_from: 1930, status: undecided, note: "Requires Commonwealth membership"}
+fifa:          {name: FIFA, exists_from: 1904, status: undecided}
+afc:           {name: Asian Football Confederation, exists_from: 1954, status: undecided}
+icc:           {name: International Cricket Council (Imperial Cricket Conference to 1965; associates from 1965), exists_from: 1965, status: undecided, note: "Associate first; Test status like Ceylon (1981) is a later draw"}
+saf:           {name: South Asian Sports Federation (South Asian Games), exists_from: 1983, status: undecided}
+fide:          {name: FIDE (world chess federation), exists_from: 1924, status: undecided}

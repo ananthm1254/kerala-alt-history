@@ -1,0 +1,144 @@
+# Calendar registry: what is due when. Read by sim/kerala_sim/calendar.py and tools/month_plan.py.
+# kerala.yaml holds the domestic cycle in the same format; real/*.csv hold real dated events.
+#
+# Fields
+#   id          unique key
+#   title       shown in plans and skeletons
+#   section     month-template section it fills: world politics crown foreign economy finance society culture sport
+#               science infrastructure law people draws
+#   layer       M heartbeat · Q quarterly · A annual · S scheduled from real dates · D decennial/cyclic · T triggered ·
+#               L storyline  (see sim/MONTHLY.md §1)
+#   rule        monthly | {quarterly: [3,6,9,12]} | {annual: 3} | {months: [6,7,8,9]} | {every: 10, start: 1951, month: 3}
+#               | {term: legislature.assembly} | {real: olympics_summer} | {once: 1985-10} | {hazard: monthly}
+#               | {storyline: quarterly}  (storyline checks: monthly, quarterly = Mar/Jun/Sep/Dec, annual = Jan)
+#   requires    [member:<key>] from state/registries/memberships.yaml
+#   from/until  first and last year the item can be due
+#   context     true = still listed as world context when Kerala is not a member
+#   engine      engine key in sim/ENGINES-ROADMAP.md
+#   research    what to look up (research/real/LOOKUP.md)
+#   wiki        page pattern written when it happens
+#   importance  high | medium | low
+#   status      approved (canon or method) | proposed (a canon choice awaiting the user) | transplant (a real Kerala
+#               event or institution whose occurrence is simulated)
+
+# ---------------------------------------------------------------- M: heartbeat (every month)
+- {id: world-feed, title: "The world this month: world, India, neighbours, with Kerala's reactions", section: world, layer: M,
+   rule: monthly, engine: foreign, research: "Wikipedia month article; YYYY in India / Sri Lanka / Pakistan; real Kerala items", importance: high, status: approved}
+- {id: rain-month, title: "Monthly rainfall against normal; floods and landslides", section: infrastructure, layer: M,
+   rule: monthly, engine: climate, research: "IMD Kerala subdivision monthly (real to 2015, IMD/ERA5 after)", importance: medium, status: approved}
+- {id: prices, title: "Prices: CPI, rice and tapioca", section: economy, layer: M,
+   rule: monthly, engine: money, research: "Indian CPI/WPI, world rice price", importance: medium, status: approved}
+- {id: money, title: "Money: the peg, reserves, interest rates, banks", section: economy, layer: M,
+   rule: monthly, engine: money, research: "INR/USD, sterling area, Ceylon rupee", importance: medium, status: approved}
+- {id: approval, title: "Government approval and polls", section: politics, layer: M,
+   rule: monthly, engine: opinion, importance: medium, status: approved}
+- {id: legislature-business, title: "Legislature business: bills, motions, acts passed", section: law, layer: M,
+   rule: {months: [2, 3, 7, 8, 11, 12]}, engine: legislation, importance: medium, status: proposed,
+   notes: "Session months are proposed (budget, monsoon and winter sessions); fixed once the fiscal year is decided"}
+- {id: notable-deaths, title: "Births and deaths of notable people", section: people, layer: M,
+   rule: monthly, engine: people, research: "real death dates of real people (P-2; natural-death rule open)", importance: medium, status: approved}
+
+# ---------------------------------------------------------------- T: hazards drawn every month
+- {id: hz-government, title: "Hazard: no-confidence, dissolution, coalition break, PM change", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: government, importance: high, status: approved}
+- {id: hz-party, title: "Hazard: party splits, mergers, new parties, leadership changes", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: government, importance: medium, status: approved}
+- {id: hz-strike, title: "Hazard: strikes and lockouts (coir, cashew, plantations, transport, public sector)", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: labour, importance: medium, status: approved}
+- {id: hz-order, title: "Hazard: protests, hartals, communal incidents, insurgency", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: public_order, importance: medium, status: approved}
+- {id: hz-epidemic, title: "Hazard: epidemic outbreak (real global outbreaks enter as shocks)", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: health, importance: medium, status: approved}
+- {id: hz-disaster, title: "Hazard: cyclone, flood or landslide damage given real weather", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: climate, importance: medium, status: approved}
+- {id: hz-bank, title: "Hazard: bank run or failure", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: money, importance: low, status: approved}
+- {id: hz-founding, title: "Hazard: founding of an important company or institution", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: firms, importance: medium, status: approved}
+- {id: hz-crown, title: "Hazard: royal health, succession, constitutional crisis", section: draws, layer: T,
+   rule: {hazard: monthly}, engine: crown, importance: low, status: approved}
+
+# ---------------------------------------------------------------- Q: quarterly
+- {id: gdp-flash, title: "Quarterly output estimate (from the annual macro path)", section: economy, layer: Q,
+   rule: {quarterly: [3, 6, 9, 12]}, engine: macro, importance: low, status: approved}
+- {id: trade, title: "Trade: exports by commodity at real world prices; the port", section: economy, layer: Q,
+   rule: {quarterly: [3, 6, 9, 12]}, engine: trade, research: "World Bank Pink Sheet (from 1960), IMF IFS", importance: medium, status: approved}
+- {id: remittances, title: "Remittances and emigration", section: economy, layer: Q,
+   rule: {quarterly: [3, 6, 9, 12]}, engine: migration, from: 1970, research: "Kerala Migration Surveys, Gulf oil output", importance: medium, status: approved}
+
+# ---------------------------------------------------------------- A: annual engines (run at year kickoff, cited monthly)
+- {id: annual-engines, title: "Year kickoff: demography, macro, firms, education annual runs", section: draws, layer: A,
+   rule: {annual: 1}, engine: macro, importance: high, status: approved}
+- {id: budget, title: "The budget and the economic survey", section: finance, layer: A,
+   rule: {annual: 7}, engine: fiscal, importance: high, status: proposed,
+   notes: "Month follows the fiscal year (proposed: Chingam, so the budget in July); March if April-March is chosen"}
+- {id: honours, title: "Honours list on the sovereign's birthday", section: crown, layer: A,
+   rule: {annual: 11}, engine: crown, importance: low, status: proposed, notes: "Chithira Thirunal born 7 November 1912"}
+- {id: independence-day, title: "Independence Day, 15 August", section: crown, layer: A,
+   rule: {annual: 8}, from: 1948, engine: crown, importance: low, status: approved}
+- {id: nobel, title: "Nobel prizes announced (world; any Kerala nominee or laureate)", section: science, layer: A,
+   rule: {annual: 10}, engine: science, research: "nobelprize.org", importance: low, status: approved, context: true}
+- {id: unga, title: "UN General Assembly session opens", section: foreign, layer: A,
+   rule: {annual: 9}, requires: [member:un], context: true, engine: foreign, importance: low, status: approved}
+
+# ---------------------------------------------------------------- D: decennial and cyclic
+- {id: census, title: "Census (reference date 1 March)", section: society, layer: D,
+   rule: {every: 10, start: 1951, month: 3}, engine: demography, research: "Census of India for the same year (real Kerala and neighbours)",
+   wiki: "society/{year}-census-of-kerala", importance: high, status: approved}
+- {id: general-election, title: "General election due", section: politics, layer: D,
+   rule: {term: legislature.assembly}, engine: elections, wiki: "elections/{year}-kerala-general-election", importance: high, status: proposed,
+   notes: "Term length is proposed; dissolution earlier comes from hz-government"}
+- {id: periyar-expiry, title: "Periyar lease expires (99 years from 29 October 1886, E15)", section: foreign, layer: D,
+   rule: {once: 1985-10}, engine: territory, importance: high, status: approved}
+
+# ---------------------------------------------------------------- S: real international calendar
+- {id: olympics, title: "Summer Olympics", section: sport, layer: S, rule: {real: olympics_summer},
+   requires: [member:ioc], context: true, engine: sport_multisport, research: "Olympedia: results of events with a plausible Kerala entrant",
+   wiki: "sport/kerala-at-the-{year}-summer-olympics", importance: high, status: approved}
+- {id: asian-games, title: "Asian Games", section: sport, layer: S, rule: {real: asian_games},
+   requires: [member:asian_games], context: true, engine: sport_multisport, research: "OCA results",
+   wiki: "sport/kerala-at-the-{year}-asian-games", importance: high, status: approved}
+- {id: commonwealth-games, title: "Commonwealth Games", section: sport, layer: S, rule: {real: commonwealth_games},
+   requires: [member:commonwealth, member:cgf], context: true, engine: sport_multisport, importance: medium, status: approved}
+- {id: fifa-world-cup, title: "FIFA World Cup finals (qualifiers in the 1-2 years before: research dates per edition)", section: sport, layer: S,
+   rule: {real: fifa_world_cup}, requires: [member:fifa], context: true, engine: football, research: "RSSSF qualifying groups", importance: high, status: approved}
+- {id: asian-cup, title: "AFC Asian Cup finals (qualifiers before: research dates)", section: sport, layer: S,
+   rule: {real: afc_asian_cup}, requires: [member:afc], context: true, engine: football, research: "RSSSF", importance: high, status: approved}
+- {id: cricket-world-cup, title: "Cricket World Cup", section: sport, layer: S, rule: {real: cricket_world_cup},
+   requires: [member:icc], context: true, engine: cricket, research: "ESPNcricinfo", importance: medium, status: approved}
+- {id: icc-trophy, title: "ICC Trophy / World Cup Qualifier", section: sport, layer: S, rule: {real: icc_trophy},
+   requires: [member:icc], engine: cricket, importance: medium, status: approved}
+- {id: t20-world-cup, title: "T20 World Cup", section: sport, layer: S, rule: {real: t20_world_cup},
+   requires: [member:icc], context: true, engine: cricket, importance: medium, status: approved}
+- {id: south-asian-games, title: "South Asian Games", section: sport, layer: S, rule: {real: south_asian_games},
+   requires: [member:saf], context: true, engine: sport_multisport, importance: medium, status: approved}
+- {id: chess-olympiad, title: "Chess Olympiad", section: sport, layer: S, rule: {real: chess_olympiad},
+   requires: [member:fide], engine: sport_other, importance: low, status: approved}
+- {id: india-election, title: "Indian general election (Kerala reacts as a neighbour)", section: world, layer: S,
+   rule: {real: india_general_elections}, engine: foreign, importance: medium, status: approved}
+- {id: ceylon-election, title: "Ceylon / Sri Lanka election", section: world, layer: S,
+   rule: {real: ceylon_elections}, engine: foreign, importance: low, status: approved}
+- {id: nam-summit, title: "Non-Aligned summit", section: foreign, layer: S, rule: {real: nam_summits},
+   requires: [member:nam], context: true, engine: foreign, importance: medium, status: approved}
+- {id: saarc-summit, title: "SAARC summit", section: foreign, layer: S, rule: {real: saarc_summits},
+   requires: [member:saarc], context: true, engine: foreign, importance: medium, status: approved}
+
+# ---------------------------------------------------------------- L: storylines (from state/storylines.md)
+- {id: sl-memberships, title: "Storyline: international recognition and memberships (UN, Commonwealth, IOC, FIFA...)", section: foreign, layer: L,
+   rule: {storyline: monthly}, until: 1960, engine: foreign, importance: high, status: approved}
+- {id: sl-tenancy, title: "Storyline: tenancy and land reform in Malabar (jenmi riots 1946)", section: politics, layer: L,
+   rule: {storyline: quarterly}, engine: legislation, importance: high, status: approved}
+- {id: sl-mahe, title: "Storyline: Mahé and France (E10)", section: foreign, layer: L,
+   rule: {storyline: quarterly}, until: 1965, engine: territory, importance: medium, status: approved}
+- {id: sl-peg, title: "Storyline: the Kerala rupee's peg (1966 Indian devaluation; a float)", section: economy, layer: L,
+   rule: {storyline: annual}, engine: money, importance: medium, status: approved}
+- {id: sl-mmp, title: "Storyline: the change to German-style MMP", section: politics, layer: L,
+   rule: {storyline: annual}, engine: elections, importance: high, status: approved}
+- {id: sl-canara-border, title: "Storyline: Canara and the Kerala-Mysore border (E23)", section: foreign, layer: L,
+   rule: {storyline: quarterly}, from: 1953, engine: territory, importance: high, status: approved}
+- {id: sl-tamil-taluks, title: "Storyline: the Tamil taluks of the south and the high ranges", section: politics, layer: L,
+   rule: {storyline: quarterly}, engine: territory, importance: medium, status: approved}
+- {id: sl-monazite, title: "Storyline: monazite, thorium and the atomic powers", section: science, layer: L,
+   rule: {storyline: annual}, engine: science, importance: medium, status: approved}
+- {id: sl-defence, title: "Storyline: armed neutrality: force size and cost", section: foreign, layer: L,
+   rule: {storyline: annual}, engine: defence, importance: medium, status: approved}

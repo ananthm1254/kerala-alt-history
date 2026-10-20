@@ -24,6 +24,15 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   year awaiting approval), build `video/pipeline/make_kingdom_remade.py`, scene `video/scenes/kingdom_remade.py`.
 
 - **Engines added 2026-10-19:** macro, firms, elections and fiscal v2 (`sim/periods/y1888_1947.py`; register in `sim/ENGINES.md`).
+- **Monthly structure set up 2026-10-20** (not canon):
+  - procedure in `sim/MONTHLY.md`;
+  - engine roadmap in `sim/ENGINES-ROADMAP.md`;
+  - calendar in `sim/calendar/`;
+  - planner in `tools/month_plan.py`;
+  - registries in `state/registries/`;
+  - indicators in `state/indicators.csv`.
+
+  **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
 
 ## Head of state and government
 - **Travancore:** Maharaja Anizham Thirunal Marthanda Varma (r. 1729–1758, aged ~51, in failing
