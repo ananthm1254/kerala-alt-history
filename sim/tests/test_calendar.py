@@ -28,7 +28,8 @@ def test_census_every_ten_years_in_march():
 
 
 def test_term_rule_counts_from_the_last_election():
-    assert "general-election" in ids(1951, 1)          # 1946 + 5, month not fixed -> January
+    assert "general-election" in ids(1951, 2)          # February 1946 + 5 (user 2026-10-20, D8)
+    assert "general-election" not in ids(1951, 1)
     regs = copy.deepcopy(REGS)
     regs["offices"]["legislature"]["assembly"]["last_general_election"] = "1951-11"
     assert "general-election" in ids(1956, 11, regs) and "general-election" not in ids(1956, 1, regs)

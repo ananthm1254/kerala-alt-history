@@ -16,14 +16,14 @@ legislature:
   assembly:
     seats: 160
     system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated)
-    last_general_election: "1946"   # month not fixed in canon
-    term_years: 5           # PROPOSED (earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46)
-    term_status: proposed
+    last_general_election: "1946-02"   # February 1946 (user 2026-10-20, D8)
+    term_years: 5           # approved 2026-10-20 (D8); earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46
+    term_status: approved
   state_council:
     seats: 37               # Kerala Constitution Act 1932 (real model: Sri Chitra State Council)
     note: "How it is chosen after 1947 is open"
 
 fiscal_year:
-  start_month: 8            # PROPOSED: Travancore kept its accounts by the Malayalam-era year from Chingam (mid-August; verify before approval)
-  status: proposed
-  alternative: "April-March, as India from 1867"
+  start_month: 8            # the Malayalam-era year from 1 Chingam (mid-August); budget in July (user 2026-10-20, D7)
+  status: approved
+  note: "The start month of Travancore's real budget year is not confirmed by a source"

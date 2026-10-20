@@ -24,7 +24,7 @@
 - {id: school-exams, title: "School-leaving examination (results in May)", section: society, layer: A,
    rule: {months: [3, 5]}, engine: education, importance: medium, status: approved}
 - {id: university-convocation, title: "University results and convocation", section: science, layer: A,
-   rule: {annual: 12}, engine: education, importance: low, status: proposed}
+   rule: {annual: 12}, engine: education, importance: low, status: approved}
 
 # ---------------------------------------------------------------- festivals and religion
 - {id: onam, title: "Onam (Thiruvonam in Chingam)", section: culture, layer: A,
@@ -45,19 +45,19 @@
    rule: {annual: 8}, from: 1952, engine: sport_other, importance: medium, status: transplant,
    notes: "Real: first held 1952 for Nehru's visit (Nehru Trophy). Here its founding, occasion and name are simulated"}
 - {id: football-season, title: "Domestic football: league and cup", section: sport, layer: A,
-   rule: {months: [10, 11, 12, 1, 2, 3, 4]}, engine: football, importance: medium, status: proposed,
+   rule: {months: [10, 11, 12, 1, 2, 3, 4]}, engine: football, importance: medium, status: approved,
    notes: "Season months proposed (avoids the monsoon); clubs from the works teams of state and private firms"}
 - {id: national-football-championship, title: "Inter-division football championship (a Santosh-Trophy analogue)", section: sport, layer: A,
-   rule: {annual: 5}, engine: football, importance: low, status: proposed}
+   rule: {annual: 5}, engine: football, importance: low, status: approved}
 - {id: cricket-season, title: "Domestic first-class cricket season", section: sport, layer: A,
-   rule: {months: [11, 12, 1, 2, 3]}, engine: cricket, importance: low, status: proposed}
+   rule: {months: [11, 12, 1, 2, 3]}, engine: cricket, importance: low, status: approved}
 - {id: athletics-championships, title: "National athletics championships", section: sport, layer: A,
-   rule: {annual: 1}, engine: sport_multisport, importance: low, status: proposed}
+   rule: {annual: 1}, engine: sport_multisport, importance: low, status: approved}
 - {id: youth-festival, title: "School arts festival (Kalolsavam)", section: culture, layer: A,
    rule: {annual: 1}, from: 1957, engine: culture, importance: low, status: transplant,
    notes: "Real: first State School Kalolsavam about 1956-57 (verify); here simulated"}
 - {id: film-awards, title: "National film awards", section: culture, layer: A,
-   rule: {annual: 6}, from: 1950, engine: culture, importance: low, status: proposed,
+   rule: {annual: 6}, from: 1950, engine: culture, importance: low, status: approved,
    notes: "Real Kerala State Film Awards from 1969; a sovereign Kerala may start earlier"}
 - {id: literary-awards, title: "National literary awards", section: culture, layer: A,
-   rule: {annual: 12}, engine: culture, importance: low, status: proposed}
+   rule: {annual: 12}, engine: culture, importance: low, status: approved}

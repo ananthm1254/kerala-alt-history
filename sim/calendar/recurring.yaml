@@ -33,8 +33,8 @@
 - {id: approval, title: "Government approval and polls", section: politics, layer: M,
    rule: monthly, engine: opinion, importance: medium, status: approved}
 - {id: legislature-business, title: "Legislature business: bills, motions, acts passed", section: law, layer: M,
-   rule: {months: [2, 3, 7, 8, 11, 12]}, engine: legislation, importance: medium, status: proposed,
-   notes: "Session months are proposed (budget, monsoon and winter sessions); fixed once the fiscal year is decided"}
+   rule: {months: [2, 3, 7, 8, 11, 12]}, engine: legislation, importance: medium, status: approved,
+   notes: "Sessions Feb-Mar, Jul-Aug (budget; Malayalam-era fiscal year from Chingam) and Nov-Dec (user 2026-10-20, D12)"}
 - {id: notable-deaths, title: "Births and deaths of notable people", section: people, layer: M,
    rule: monthly, engine: people, research: "real death dates of real people (P-2; natural-death rule open)", importance: medium, status: approved}
 
@@ -70,10 +70,10 @@
 - {id: annual-engines, title: "Year kickoff: demography, macro, firms, education annual runs", section: draws, layer: A,
    rule: {annual: 1}, engine: macro, importance: high, status: approved}
 - {id: budget, title: "The budget and the economic survey", section: finance, layer: A,
-   rule: {annual: 7}, engine: fiscal, importance: high, status: proposed,
+   rule: {annual: 7}, engine: fiscal, importance: high, status: approved,
    notes: "Month follows the fiscal year (proposed: Chingam, so the budget in July); March if April-March is chosen"}
 - {id: honours, title: "Honours list on the sovereign's birthday", section: crown, layer: A,
-   rule: {annual: 11}, engine: crown, importance: low, status: proposed, notes: "Chithira Thirunal born 7 November 1912"}
+   rule: {annual: 11}, engine: crown, importance: low, status: approved, notes: "Chithira Thirunal born 7 November 1912"}
 - {id: independence-day, title: "Independence Day, 15 August", section: crown, layer: A,
    rule: {annual: 8}, from: 1948, engine: crown, importance: low, status: approved}
 - {id: nobel, title: "Nobel prizes announced (world; any Kerala nominee or laureate)", section: science, layer: A,
@@ -86,7 +86,7 @@
    rule: {every: 10, start: 1951, month: 3}, engine: demography, research: "Census of India for the same year (real Kerala and neighbours)",
    wiki: "society/{year}-census-of-kerala", importance: high, status: approved}
 - {id: general-election, title: "General election due", section: politics, layer: D,
-   rule: {term: legislature.assembly}, engine: elections, wiki: "elections/{year}-kerala-general-election", importance: high, status: proposed,
+   rule: {term: legislature.assembly}, engine: elections, wiki: "elections/{year}-kerala-general-election", importance: high, status: approved,
    notes: "Term length is proposed; dissolution earlier comes from hz-government"}
 - {id: periyar-expiry, title: "Periyar lease expires (99 years from 29 October 1886, E15)", section: foreign, layer: D,
    rule: {once: 1985-10}, engine: territory, importance: high, status: approved}
@@ -116,6 +116,10 @@
    requires: [member:fide], engine: sport_other, importance: low, status: approved}
 - {id: india-election, title: "Indian general election (Kerala reacts as a neighbour)", section: world, layer: S,
    rule: {real: india_general_elections}, engine: foreign, importance: medium, status: approved}
+- {id: cold-war-feed, title: "Cold War event: its effect on the Communist Party of Kerala (user 2026-10-20)", section: politics, layer: S,
+   rule: {real: cold_war}, engine: politics, research: "the event and the CPI's response; the Cominform line", importance: high, status: approved}
+- {id: india-language-feed, title: "India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20)", section: foreign, layer: S,
+   rule: {real: india_language_states}, engine: territory, research: "the Indian event; Mysore and Madras politics; Kannada and Tamil movements", importance: high, status: approved}
 - {id: ceylon-election, title: "Ceylon / Sri Lanka election", section: world, layer: S,
    rule: {real: ceylon_elections}, engine: foreign, importance: low, status: approved}
 - {id: nam-summit, title: "Non-Aligned summit", section: foreign, layer: S, rule: {real: nam_summits},
@@ -134,11 +138,21 @@
    rule: {storyline: annual}, engine: money, importance: medium, status: approved}
 - {id: sl-mmp, title: "Storyline: the change to German-style MMP", section: politics, layer: L,
    rule: {storyline: annual}, engine: elections, importance: high, status: approved}
-- {id: sl-canara-border, title: "Storyline: Canara and the Kerala-Mysore border (E23)", section: foreign, layer: L,
-   rule: {storyline: quarterly}, from: 1953, engine: territory, importance: high, status: approved}
+- {id: sl-canara-border, title: "Storyline: language and the border: Canara, the Tamil taluks and India's linguistic states (E23; user 2026-10-20: a flashpoint with India)", section: foreign, layer: L,
+   rule: {storyline: quarterly}, from: 1948, engine: territory, importance: high, status: approved}
 - {id: sl-tamil-taluks, title: "Storyline: the Tamil taluks of the south and the high ranges", section: politics, layer: L,
    rule: {storyline: quarterly}, engine: territory, importance: medium, status: approved}
 - {id: sl-monazite, title: "Storyline: monazite, thorium and the atomic powers", section: science, layer: L,
    rule: {storyline: annual}, engine: science, importance: medium, status: approved}
 - {id: sl-defence, title: "Storyline: armed neutrality: force size and cost", section: foreign, layer: L,
    rule: {storyline: annual}, engine: defence, importance: medium, status: approved}
+- {id: sl-cold-war, title: "Storyline: the Cold War and the Communist Party of Kerala (user 2026-10-20)", section: politics, layer: L,
+   rule: {storyline: quarterly}, until: 1991, engine: politics, importance: high, status: approved}
+- {id: sl-india-relations, title: "Storyline: relations with India: friendship with sovereignty, a minor military (user 2026-10-20)", section: foreign, layer: L,
+   rule: {storyline: annual}, engine: foreign, importance: high, status: approved}
+- {id: sl-trade-policy, title: "Storyline: outward policy: limited engagement through trade, not isolation (user 2026-10-20)", section: economy, layer: L,
+   rule: {storyline: annual}, engine: trade, importance: medium, status: approved}
+- {id: sl-reservation, title: "Storyline: reservation and affirmative action (India's from 1950; Kerala's decision later, user 2026-10-20)", section: society, layer: L,
+   rule: {storyline: annual}, from: 1950, engine: community, importance: high, status: approved}
+- {id: sl-communal, title: "Storyline: partition and Hindu-Muslim relations in Kerala (user 2026-10-20)", section: society, layer: L,
+   rule: {storyline: quarterly}, engine: community, importance: high, status: approved}

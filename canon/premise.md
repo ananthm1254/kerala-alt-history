@@ -74,3 +74,25 @@ when the time comes.
 - [x] Defence: **armed neutrality**, no alliance, no foreign bases (2026-10-19)
 - [x] Citizenship: **birth or descent; 5-year registration for Malayalis abroad; 7-year residence registration** (2026-10-19)
 - [x] Party system: the 1946 result (dominant Congress, Communist opposition); **FPTP, set to change to German-style MMP** (2026-10-19)
+
+## Directions after independence (user, 2026-10-20)
+Standing structure for the monthly simulation. Engines, storylines and proposals follow these; specific decisions are
+still made as the events come.
+1. **Outward policy: limited engagement through trade, not isolation.** Kerala trades and joins economic and
+   technical bodies; it keeps out of blocs and other people's quarrels (consistent with "Kerala stays out of global
+   politics").
+2. **India: friendship with sovereignty.** Kerala keeps its own sovereignty and its own military, which stays minor
+   compared with India's. No military clause with India (the Treaty of Friendship).
+3. **The Cold War reaches the Communist Party of Kerala.** Real Cold War events (`sim/calendar/real/cold_war.csv`)
+   move the CPK's line, radicalism, splits and the government's response; each is handled as it comes.
+4. **Language and the border are critical.** When India's struggles for linguistic states begin, Kerala's minority
+   regions (Kannada, Tulu and Konkani Canara; the Tamil taluks of the south and the high ranges) are drawn in, and the
+   question becomes a flashpoint with India (`sim/calendar/real/india_language_states.csv`; E23).
+5. **Reservation and affirmative action** becomes a live question once India adopts it under its constitution
+   (1950). Kerala's decision is made later.
+6. **Partition and Hindu–Muslim relations in Kerala** (user, 2026-10-20, mid-turn). Partition next door (August 1947),
+   Gandhi's murder (January 1948) and Hyderabad (September 1948) reach Kerala's communities through the politics
+   engine's religion grievance and salience, a monthly communal-incident hazard (K1), the Muslim League's line
+   (joint electorates, a demand for separate representation, or Malabar autonomy: a draw) and a small emigration of
+   Malabar Muslims to Pakistan (drawn). There was no partition here, so the hazard is a neighbour's shock, not a
+   civil war.

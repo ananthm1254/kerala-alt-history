@@ -1,6 +1,6 @@
 ---
 period: 1948
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: draft             # proposal approved 2026-10-20; months being simulated -> approved after batch review
 summary: "Proposal for the first monthly batch, 15 August 1947 - 31 December 1948 (with timeline/1947/_year.md)."
 sim_runs: [kickoff-1948-preview-s1948]
 months: [1948/01, 1948/02, 1948/03, 1948/04, 1948/05, 1948/06, 1948/07, 1948/08, 1948/09, 1948/10, 1948/11, 1948/12]
@@ -12,6 +12,12 @@ months: [1948/01, 1948/02, 1948/03, 1948/04, 1948/05, 1948/06, 1948/07, 1948/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1947–48 (for the user)
+> **Approved 2026-10-20** (user: "for anything non-conflicting approve as recommended"). **D1 changed:** Kerala keeps
+> its **own tariff with a free-trade treaty with India** (option b), because a customs union on India's tariff
+> conflicted with the user's directions 1–2. Five standing directions were added (canon/premise.md): trade-led limited
+> engagement; friendship with India with sovereignty and a minor military; the Cold War's effect on the CPK; language
+> and the border as a flashpoint with India; reservation as a later decision; and (added mid-turn) partition's effect on Hindu–Muslim relations in Kerala. The months are simulated next and
+> come back for batch approval.
 *Covers **15 August 1947 – 31 December 1948**, the first approval unit of the monthly simulation. Written
 2026-10-20. Evidence: `research/real/1947.md`, `research/real/1948.md`; kickoff run
 `kickoff-1948-preview-s1948` (`sim/periods/y1947_1948.py --preview`, 200 politics draws per branch). Nothing below
