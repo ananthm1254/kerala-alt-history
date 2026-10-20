@@ -33,3 +33,4 @@ year,wpi_1914,quality,source
 1945,245,P,"EA 1945-46 ~245; prior knowledge"
 1946,265,P,"EA 1946-47 ~275; prior knowledge"
 1947,295,P,"EA 1947-48 ~308; prior knowledge"
+1948,356,I,"Interpolated (A-K3): 1947 x 1.21, the 1948/1947 mean ratio of the Economic Adviser index from manual/india_wpi_ea1939_1947_1948.csv (linear Jan-Jul 1948 to the July peak of 390, then 376-385 under reimposed controls; post-July values are an assumption). Replace with the RBI Report on Currency and Finance series"

@@ -33,6 +33,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - indicators in `state/indicators.csv`.
 
   **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
+- **1947–48 proposal written 2026-10-20** (not canon): `timeline/1948/_year.md` (with `timeline/1947/_year.md`), kickoff run `kickoff-1948-preview-s1948`. **Waiting for the user's approval** before the 17 month files are simulated.
 - **Politics engine built 2026-10-20** (not canon): `sim/kerala_sim/politics/` (guide README.md, `/politics` command).
   Initial political state (Jan 1947) = `sim/runs/pol-1946-backfill-s1946/` (seat-level detail under the canon 1946
   totals; 320 politicians in `state/politicians.csv`, 7 of them the real KSC leaders). Next general election falls due

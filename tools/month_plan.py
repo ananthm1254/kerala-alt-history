@@ -86,6 +86,8 @@ def schedule_lines(year: int, show_hidden: bool = False) -> tuple[list[str], lis
     big: dict[str, list[int]] = {}
     decide: list[str] = []
     for m, dues in sched.items():
+        if m not in months_of(year):
+            continue
         rest = [d for d in dues if d.item["id"] not in every]
         lines.append(f"**{pycal.month_name[m]}**")
         lines += [f"- {d.line()}" for d in rest] or ["- (heartbeat only)"]
@@ -104,6 +106,11 @@ def schedule_lines(year: int, show_hidden: bool = False) -> tuple[list[str], lis
     return lines, spans, decide
 
 
+def months_of(year: int) -> range:
+    """The simulated months of a year: from August in 1947 (the monthly simulation starts on independence day)."""
+    return range(FIRST_MONTH[1] if year == FIRST_MONTH[0] else 1, 13)
+
+
 def year_file(year: int, show_hidden: bool = False) -> str:
     text = (TEMPLATES / "year.md").read_text(encoding="utf-8").replace("{year}", str(year))
     lines, big, _ = schedule_lines(year, show_hidden)
@@ -115,7 +122,7 @@ def year_file(year: int, show_hidden: bool = False) -> str:
 def research_seed(year: int) -> str:
     text = (TEMPLATES.parents[1] / "research" / "real" / "_template.md").read_text(encoding="utf-8")
     blocks = []
-    for m in range(1, 13):
+    for m in months_of(year):
         blocks.append(f"### {pycal.month_name[m]}\n- World:\n- India:\n- Neighbours (Ceylon/Sri Lanka, Pakistan, Burma, "
                       f"Maldives):\n- Real Kerala:\n- Sport, science and culture:\n- Prices and data:\n")
     return text.replace("{year}", str(year)).replace("{month_blocks}", "\n".join(blocks))

@@ -126,6 +126,17 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-PO-C1–C3 | Politicians: Gompertz death, retirement after 65, women's share of candidates by year; real people (no birth year) are left to canon | politics/candidates.py |
 | A-PO-B1–B8 | 1946 back-fill: KSC leaders' home seats (T. M. Varghese's not researched); votes raked per party to the canon totals; narrowest seats flipped when no draw matches (each flip logged in the run); division vote spread fitted (abs α_div ≤ 0.5); League seats confined to Malabar; intercepts refitted after the 1946 party-ID update; grievances start at the defaults' steady state; Aggregator parties start at their rule's equilibrium | politics/backfill.py |
 | A-PO-PL | Policy effects (`params/politics_policies.yaml`) | politics |
+| A-K1 | 1948 kickoff: modernisation intensity held at its realised 1947 value (0.704) until planning is decided | periods/y1947_1948.py |
+| A-K2 | Export terms of trade neutral (1.0) in 1948 until the trade engine (W1) | periods/y1947_1948.py |
+| A-K3 | India's 1948 wholesale index: real anchors (Jan 1947 290.5, Nov 302, Dec 314.2, Jul 1948 390.1); linear between; eases to 376 by Dec 1948 (assumption); 1948/1947 annual ratio 1.21 → `india_wpi_1914_1947.csv` 1948 = 356 (quality I) | data/manual, y1947_1948.py |
+| A-K4 | Kerala consumer prices move 0.8 × India's wholesale index (rationing and own procurement) | y1947_1948.py (money engine replaces it) |
+| A-K5 | 1948 food shock for politics = 0.35 (Mundakan share of the rice year) × the Oct–Dec 1947 rain shortfall against 1901–46 (real IMD: 49% of normal) = 0.18 | y1947_1948.py (agriculture engine replaces it) |
+| A-K6 | Government approval +5 points in the year of sovereignty (weak) | y1947_1948.py |
+| A-K7 | Organised share of modern workers 0.35 in 1947–48 | y1947_1948.py |
+| A-K8 | New sovereign costs Rs 20 lakh a year (four missions, dues, Reserve Bank start-up); weak, no Ceylon figure in hand | y1947_1948.py |
+| A-K9 | Defence options at 0.5 / 1 / 2% of GDP; Rs 3,900 a regular a year (India about Rs 157 crore in 1948–49 for about 0.4 M men, weak); a reservist costs 0.1 of a regular | y1947_1948.py |
+| A-K10 | The Communist Party of Kerala's 1948 line drawn: parliamentary 0.35, mass agitation 0.40, insurrection 0.25 (analogues: CPI, Burma, Malaya, Indonesia took up arms; Ceylon and Japan did not) | y1947_1948.py |
+| A-K11 | Memberships (K7 v0): P(success by the date if applied) = base rate among comparable new states 1945–49 × logged modifiers (`MEMBERSHIPS` in the script) | y1947_1948.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
