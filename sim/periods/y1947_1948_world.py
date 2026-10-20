@@ -16,7 +16,7 @@ WORLD = {
         ("R", "Delhi and the Punjab: the refugee crisis deepens.", None),
     ],
     (1947, 10): [
-        ("R", "**Kashmir** accedes to India (26 October); Indian troops land at Srinagar and the first war with Pakistan begins.",
+        ("R", "**Kashmir** accedes to India (the Instrument signed 26 October, accepted 27 October); Indian troops land at Srinagar and the first war with Pakistan begins.",
          "Kerala declares its neutrality in the dispute and offers its good offices to both governments."),
         ("R", "GATT is signed at Geneva (30 October) by 23 countries, among them India, Pakistan, Ceylon and Burma.",
          "Kerala, not yet a contracting party, sends an observer's note asking how a new state may accede (trade-led engagement)."),
@@ -32,7 +32,7 @@ WORLD = {
     ],
     (1948, 1): [
         ("R", "**Burma** becomes independent (4 January) and leaves the Commonwealth.", "Kerala recognises the Union of Burma; Burma is Kerala's main rice supplier."),
-        ("R", "India takes the Kashmir question to the UN (1 January). Gandhi fasts for communal peace (13–19 January).", None),
+        ("R", "India takes the Kashmir question to the UN (1 January). Gandhi fasts for communal peace (13–18 January).", None),
         ("R", "**Mahatma Gandhi is assassinated in Delhi on 30 January.**",
          "The Maharaja and the Prime Minister send condolences; Kerala observes a day of mourning on 31 January, with schools and offices closed and prayer meetings in every taluk."),
     ],
@@ -40,14 +40,14 @@ WORLD = {
         ("R", "**Ceylon becomes independent** (4 February) as a dominion, with a defence agreement giving Britain bases.",
          "Kerala recognises Ceylon on the day and names its first envoy to Colombo (approved policy P7)."),
         ("R", "India bans the Rashtriya Swayamsevak Sangh after Gandhi's murder (4 February).", "See the society section for Kerala's decision."),
-        ("R", "Junagadh's plebiscite (24 February) confirms accession to India.", None),
+        ("R", "Junagadh's plebiscite (20 February) confirms accession to India.", None),
         ("R", "The Communist Party of India's Second Congress opens at Calcutta on 28 February.", None),
     ],
     (1948, 3): [
         ("R", "The Calcutta Congress (to 6 March) adopts the **Calcutta Thesis** of armed struggle; B. T. Ranadive replaces P. C. Joshi as general secretary.",
          "See the Cold War entry under politics: the CPK's line was drawn as mass agitation, not arms."),
         ("R", "The **Indian Union Muslim League** is founded at Madras (10 March).", "See the society section for the Kerala League's line."),
-        ("R", "Burma's communists rise against the new government (28 March).", None),
+        ("R", "Burma's communists go underground (28 March) and rise against the new government.", None),
     ],
     (1948, 4): [
         ("R", "India's **Industrial Policy Resolution** (6 April) and Atomic Energy Act (April).", "Kerala's own industrial statement and atomic-minerals law follow (approved policies P4, P6)."),
@@ -63,7 +63,7 @@ WORLD = {
         ("R", "The Berlin blockade begins (24 June). C. Rajagopalachari succeeds Mountbatten as Governor-General of India (21 June).", None),
     ],
     (1948, 7): [
-        ("R", "India's wholesale prices peak at **390** (July); New Delhi reverses decontrol and controls return over the following months.", None),
+        ("R", "India's wholesale prices peak at **390** (July); after the peak New Delhi reverses decontrol, and food controls return in the autumn.", None),
         ("R", "The **London Olympics** open on 29 July: 59 nations, first appearances for Burma and Ceylon.",
          "Kerala's Olympic association, formed in January, is not recognised in time (the D4 draw); Kerala sends observers only."),
         ("R", "The Damodar Valley Corporation is created in India (7 July).", None),
@@ -72,6 +72,8 @@ WORLD = {
         ("R", "India's **Atomic Energy Commission** is constituted (10 August) under Homi Bhabha.", "See monazite under foreign relations."),
         ("R", "India wins the Olympic hockey final against Great Britain (12 August); the Games close on 14 August. Ceylon's Duncan White won silver in the 400 m hurdles (31 July).",
          "India's football team lost 1–2 to France on 31 July without T. M. Varghese, who is Kerala's under P-2; the result is unchanged (one defender was not decisive)."),
+        ("R", "The USSR vetoes Ceylon's application to join the UN in the Security Council (18 August), calling it not truly independent while Britain keeps bases there.",
+         "In the same month the Council recommends Kerala, which has no foreign bases (see foreign relations)."),
         ("R", "Ceylon's Parliament passes the **Ceylon Citizenship Act** (20 August), which will leave most people of Indian origin stateless.",
          "Kerala's Foreign Office reminds Malayalis in Ceylon of their five-year right to register as Kerala citizens."),
     ],
@@ -88,7 +90,7 @@ WORLD = {
          "Registrations of Malayalis from Ceylon rise; see migration."),
     ],
     (1948, 12): [
-        ("R", "The UN General Assembly adopts the **Universal Declaration of Human Rights** (10 December). The USSR vetoes Ceylon's admission (mid-December).",
+        ("R", "The UN General Assembly adopts the **Universal Declaration of Human Rights** (10 December). The USSR vetoes Ceylon's admission for the second time (15 December).",
          "Kerala, a member since the autumn (see foreign relations), votes for the Declaration."),
         ("R", "India's Linguistic Provinces (Dhar) Commission reports against redrawing provinces by language (December).",
          "Canara's Kannada and Tulu leaders read the report as a pause, not an end; see the border storyline."),

@@ -98,7 +98,7 @@ def hz_mults(key, y, m, ctx) -> dict:
         if ctx.get("rss_ban"):
             mm["RSS banned"] = 0.85
     elif key == "tamil":
-        mm = {"minority-taluk languages (canon)": 0.5, "TTNC campaign season (real Feb 1948)": 3.0 if (y, m) == (1948, 2) else 1.0}
+        mm = {"minority-taluk languages (canon)": 0.5, "TTNC campaign season (Feb 1948; the real firing is unverified)": 3.0 if (y, m) == (1948, 2) else 1.0}
     elif key == "kannada":
         mm = {"minority-taluk languages (canon)": 0.5, "Dhar Commission sitting": 2.0 if (y, m) >= (1948, 6) else 1.0}
     elif key == "epidemic":

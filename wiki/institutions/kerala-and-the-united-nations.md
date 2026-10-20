@@ -23,10 +23,10 @@ sim_runs: [kickoff-1948-preview-s1948, month-1947-1948-s1948]
 
 </div>
 
-The **Kingdom of Kerala** has been a member of the **United Nations** since 22 November 1948, when the General Assembly meeting in Paris admitted it on the Security Council's recommendation. Kerala applied in December 1947, four months after independence, with India's sponsorship. It was admitted in the same year that Burma joined and that the Soviet Union vetoed Ceylon.[^run][^real]
+The **Kingdom of Kerala** has been a member of the **United Nations** since 22 November 1948, when the General Assembly meeting in Paris admitted it on the Security Council's recommendation. Kerala applied in December 1947, four months after independence, with India's sponsorship. It was admitted in the year that Burma joined and that the Soviet Union twice vetoed Ceylon; the Council recommended Kerala in the same month as the first of those vetoes.[^run][^real]
 
 ## Background
-Admission needed a recommendation by the Security Council, where any permanent member could veto it. In 1947–48 the Soviet Union blocked states it saw as tied to Britain: Ceylon, whose defence agreement gave Britain bases, was vetoed in December 1948 and did not join until 1955. Burma, neutral and without foreign bases, had been admitted in April 1948.[^real]
+Admission needed a recommendation by the Security Council, where any permanent member could veto it. In 1947–48 the Soviet Union blocked states it saw as tied to Britain: Ceylon, whose defence agreement gave Britain bases, was vetoed on 18 August and again on 15 December 1948 and did not join until 1955. Burma, neutral and without foreign bases, had been admitted in April 1948.[^real]
 
 ## Admission
 The government's estimate at the time of applying put the chance of admission in 1948 at about one in two. Armed neutrality and the absence of foreign bases counted for it; a monarchy that had been a British protectorate, and the lack of relations with Moscow, counted against.[^pre] Kerala opened relations with the Soviet Union in 1948, and no permanent member objected when the Council considered the application in August.[^run] The General Assembly voted Kerala in on 22 November. Three weeks later its delegation voted for the Universal Declaration of Human Rights.[^run]
