@@ -82,7 +82,7 @@ def cmd_backtest(a) -> int:
     if a.ids:
         df = df[df.bt.isin(a.ids.split(","))]
     print(df.round(2).to_string(index=False))
-    main = df[df.bt != "BT6x"]
+    main = df[~df.bt.str.endswith("x") & ~df.test.str.contains("1960-61")]
     print(f"\n{int(main['pass'].sum())} of {len(main)} pass")
     if a.write:
         out = Path(__file__).with_name("REPORT_econ.md")

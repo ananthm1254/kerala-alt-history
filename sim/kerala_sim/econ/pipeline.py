@@ -57,7 +57,7 @@ def build_sam(f: dict) -> tuple[np.ndarray, np.ndarray]:
     sam = np.zeros((D, 6, 6))
     flows = [
         (F, H, f["C"] + f["T_ind"]), (G, H, f["T_dir"]),
-        (H, F, f["Y"] - f["g_wages"] - f["rp"]), (G, F, f["T_ind"] + f["soe"]),
+        (H, F, f["Y"] - f["g_wages"] - f["rp"] - f["soe"]), (G, F, f["T_ind"] + f["soe"]),
         (W, F, f["M"]), (F, W, f["X"]),
         (H, G, f["g_wages"]), (F, G, f["Gc"] - f["g_wages"] + f["K_g"]),
         (B, G, f["interest"] - f["fi"]), (W, G, f["fi"] + f["fsvc"]), (H, B, f["interest"] - f["fi"]),
@@ -220,7 +220,8 @@ class Model:
         ex_prev = self.ex
         ex = external.step(self.ecal, ex_prev, core.year, ctx, self.rng, hold_reserves=hold)
         if not hold:
-            assert external.bop_identity(ex, ex_prev) < 1e-9, "balance of payments identity broken"
+            if external.bop_identity(ex, ex_prev) >= 1e-9:
+                raise accounts.InvariantError("balance of payments identity broken")
         # labour, households
         lit = literacy(self.mode, core.year, self.pp, par)
         lab = labour.step(self.lpar, self.lab, core.year, core.L, va, cal.beta, core.Y, core.Ystar, cal.nt, lit)
@@ -228,13 +229,14 @@ class Model:
             self.lpar["households"]["sales_tax_share_of_new_taxes"] * fs.head["income and sales taxes"]
         T_dir = fs.head["land revenue"] + (1 - self.lpar["households"]["sales_tax_share_of_new_taxes"]) * fs.head["income and sales taxes"]
         other_tr = fs.rev_spend - Gc - fs.interest - fsvc
-        assert (other_tr > -1e-6).all(), f"{core.year}: government consumption exceeds revenue spending net of interest"
+        if not (other_tr > -1e-6).all():
+            raise accounts.InvariantError(f"{core.year}: government consumption exceeds revenue spending net of interest")
         other_tr = np.maximum(other_tr, 0.0)
         cpi = prices_cpi(core, cal)
         gw = self.par["demand"]["govt_wage_share"] * Gc
         rp = self.lpar["households"]["retained_profit_share"] * (Y - gw)
         hh = households.step(self.lpar, self.mode, core.year, {
-            "Y": Y, "C": C, "pop": pop, "cpi": cpi, "direct_tax": T_dir + T_ind, "retained": rp, "remit": remit,
+            "Y": Y, "C": C, "pop": pop, "cpi": cpi, "direct_tax": T_dir + T_ind, "retained": rp + fs.head[fiscal.SOE], "remit": remit,
             "interest": fs.interest - ex.fi + other_tr, "v": core.v, "L": core.L,
             "queue_share": lab.unemployed_educated / lab.labour_force, "community": self.community,
             "policy_dsigma": self.policy.get("dsigma", 0.0), "survey_ratio": self.survey}, self.hh)
@@ -279,6 +281,8 @@ class Model:
         accounts.check_sam(s)
         accounts.check_regions(s)
         accounts.check_nfa_closed(s)
+        if not np.allclose(nfa[:, G], -fs.debt, atol=1e-8):
+            raise accounts.InvariantError("government net financial assets differ from minus the public debt")
         if not hold and self.prev_state is not None:
             accounts.check_stocks(self.prev_state, s)
         self.ex, self.lab, self.hh, self.nfa, self.prev_state = ex, lab, hh, nfa, s

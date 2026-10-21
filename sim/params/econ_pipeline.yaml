@@ -18,7 +18,7 @@ sovereign:
 real:
   invest_from: india            # India's gross capital formation share (WDI), as in E1-1
 
-# A-EC45 (C): Kerala literacy for the sovereign path before the data begin (Census 1961): linear from the 1948 value.
+# A-EC42 (C): Kerala literacy for the sovereign path before the data begin (Census 1961): linear from the 1948 value.
 literacy:
   sov_1948: 0.45
   real_cap: 0.95

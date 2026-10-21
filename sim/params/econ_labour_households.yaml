@@ -18,6 +18,8 @@ labour:
     construction_utilities: 0.3
     trade_transport_tourism: 0.2
   queue_rho: 0.7
+  queue_cap_share: 0.25      # outlet (C): educated job seekers never exceed this share of the educated labour force; without it the
+                             # queue grew without limit (validator review, E1-8)
   u_other_base: 0.04         # open unemployment of the less educated at full capacity (C)
   u_other_slack: 0.5         # added per unit of capacity slack in the demand-set sectors
   wage_wedge: {}             # per-sector multiplier on the marginal-product wage (union or public pay); default 1

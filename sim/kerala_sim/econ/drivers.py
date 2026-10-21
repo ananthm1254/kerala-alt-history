@@ -76,7 +76,7 @@ class Drivers:
     govt_share: float = 0.0     # Kerala state revenue spending / NSDP
     # optional overrides set by the pipeline (sovereign mode); None = use the production.yaml placeholder (E1-1)
     g_cons_share: float | None = None    # government consumption / nominal GDP (fiscal.py)
-    ca_gdp: float | None = None          # current account deficit / GDP (external.py)
+    ca_gdp: float | None = None          # current account surplus / GDP (absorption = income x (1 + remittances - ca)) (external.py)
     remit_gdp: float | None = None       # remittances / GDP (migration.py)
 
 

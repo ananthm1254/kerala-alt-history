@@ -117,14 +117,45 @@ def bt6(annual: pd.DataFrame, tg: pd.DataFrame) -> list:
     return out
 
 
+def coconut_primary_workers(par: dict) -> float:
+    """Share of the coconut-and-coir sector's base-year WORKERS that are farm workers (nuts); the rest are household coir."""
+    va, parts = production.base_va(1960, par)
+    _, core = production.calibrate(1960, 1, par)
+    tot = float(core.L[0].sum())
+    w = lambda k: float(inputs.series(f"workers_share:{k}", "KERALA")[1961]) / 100 * tot      # noqa: E731
+    cv = parts["crop_va"]
+    farm = (w("cultivators") + w("agricultural labourers")) * cv["coconut_coir"] / sum(cv.values())
+    return farm / float(core.L[0, production.IX["coconut_coir"]])
+
+
 def bt9(annual: pd.DataFrame, par: dict) -> list:
-    cp = coconut_primary_share(par)
+    """Census 1971 and 1981 are taken in March, so they are compared with model years 1970 and 1980 (fiscal 1970-71, 1980-81).
+    The coconut sector is split by its base-year worker mix, not its value-added mix. The Census changed its worker
+    definition between 1961 and 1971, which affects the targets and the model's labour input alike."""
+    cp = coconut_primary_workers(par)
     out = []
-    for y in (1971, 1981):
-        sh = _shares(annual, "emp", y, cp)
+    for cy in (1971, 1981):
+        sh = _shares(annual, "emp", cy - 1, cp)
         for k in ("primary", "secondary", "tertiary"):
-            t = float(inputs.series(f"workers_share:{k}", "KERALA")[y])
-            out.append(("BT9", f"workers in {k} {y}", t, sh[k], 5.0, "pts"))
+            t = float(inputs.series(f"workers_share:{k}", "KERALA")[cy])
+            out.append(("BT9", f"workers in {k} {cy}", t, sh[k], 5.0, "pts"))
+    return out
+
+
+def bt_extra(states: dict, annual: pd.DataFrame) -> list:
+    """Informational (not in the pass count): nominal GDP level against DES NSDP, and the volatility of annual inflation."""
+    n = inputs.series("nsdp_current:Net State Domestic Product", "KERALA") / 100
+    out = []
+    for y in (1970, 1980, 1990):
+        if y in states:
+            out.append(("BT0x", f"nominal GDP {y} (Rs crore, bar = 15% of target)", float(n[y]), float(annual.set_index("year").gdp_crore[y]),
+                        0.15 * float(n[y]), "Rs crore"))
+    cpi = annual.set_index("year").cpi
+    infl = 100 * (cpi / cpi.shift(1) - 1).dropna()
+    ind = inputs.series("FP.CPI.TOTL", "IND")
+    ti = 100 * (ind / ind.shift(1) - 1).loc[1961:1990]
+    out.append(("BT3x", "sd of annual CPI inflation 1961-90 (India CPI as proxy)", float(ti.std()), float(infl.loc[1961:1990].std()), 3.0, "pts"))
+    out.append(("BT3x", "largest one-year CPI fall 1961-90 (India CPI as proxy)", float(ti.min()), float(infl.loc[1961:1990].min()), 3.0, "pts"))
     return out
 
 
@@ -136,7 +167,7 @@ def run_all(D: int = 1, seed: int = 0, end: int = 1990):
                                         for j, k in enumerate(SECTORS)}} for y, s in sorted(m.states.items())])
     annual = annual.merge(re, on="year")
     tg = targets()
-    rows = bt1(m.states, tg) + bt2(annual, tg, par) + bt3(annual) + bt6(annual, tg) + bt9(annual, par)
+    rows = bt1(m.states, tg) + bt2(annual, tg, par) + bt3(annual) + bt6(annual, tg) + bt9(annual, par) + bt_extra(m.states, annual)
     df = pd.DataFrame(rows, columns=["bt", "test", "target", "model", "bar", "unit"])
     df["error"] = df.model - df.target
     df["pass"] = df.error.abs() <= df.bar
@@ -144,7 +175,7 @@ def run_all(D: int = 1, seed: int = 0, end: int = 1990):
 
 
 def report(df: pd.DataFrame, annual: pd.DataFrame, notes: str = "") -> str:
-    main = df[df.bt != "BT6x"]
+    main = df[~df.bt.str.endswith("x") & ~df.test.str.contains("1960-61")]       # extras and the calibration year are not counted
     lines = ["# Economic engine: real-mode backtest (E1-7)", "",
              "Real mode, base 1960-61, run to 1990-91, one central draw. Bars are DESIGN section 5's and were not moved. "
              f"**{int(main['pass'].sum())} of {len(main)} tests pass.**", "",

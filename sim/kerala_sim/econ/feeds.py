@@ -46,7 +46,7 @@ def politics_inputs(states: dict, year: int) -> dict:
 
 
 def demography_shocks(states: dict, year: int, divisions=("travancore", "cochin", "malabar", "canara")) -> list:
-    """Excess mortality when the food price rise is extreme (> 40% a year) and poverty is high; otherwise none (A-EC49)."""
+    """Excess mortality when the food price rise is extreme (> 35% a year) and poverty is high; otherwise none (A-EC49)."""
     pi = politics_inputs(states, year)
     if pi.get("food", 0.0) > 0.35 and pi.get("poverty", 0.0) > 50:
         return [{"engine": "demography", "target": "excess_mortality", "years": [year], "division": d,
@@ -97,6 +97,6 @@ def wiki_tables(states: dict, years=None) -> str:
     return "\n".join(rows)
 
 
-def run_canon(to_year: int, D: int = 1, seed: int = 1948, policy: dict | None = None):
+def run_canon(to_year: int, D: int = 1, seed: int = 0, policy: dict | None = None):
     """The sovereign run 1948 -> ``to_year`` from the approved benchmark. Returns the ``Model``."""
     return pipeline.run("sovereign", 1948, to_year, D=D, seed=seed, policy=policy)
