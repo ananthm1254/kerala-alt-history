@@ -124,6 +124,7 @@ class Calib:
     y0: float             # real GDP per head, base
     base: Drivers
     drv_fn: object = None  # year -> Drivers (the pipeline injects sovereign overrides here)
+    mode: str = "real"     # selects the border-price pass-through (prices.traded)
 
 
 @dataclass
@@ -167,8 +168,10 @@ def calibrate_benchmark(D: int, par: dict, bm=None, over: dict | None = None) ->
     va, L = bm.state["gva_nat"][0], bm.emp_nat
     m = bm.state.meta
     constr = float(va[IX["construction_utilities"]])
-    return _finish(1948, D, par, va, L, base, m["Gc"], m["I"], constr,
-                   lambda y: drivers(y, par, ypl, over))
+    cal, core = _finish(1948, D, par, va, L, base, m["Gc"], m["I"], constr,
+                        lambda y: drivers(y, par, ypl, over))
+    cal.mode = "sovereign"
+    return cal, core
 
 
 def _finish(year, D, par, va, L, base, G, I, construction_va, drv_fn) -> tuple[Calib, Core]:
@@ -249,7 +252,7 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     K = (1 - mob["delta"]) * core.K + core.I_s
     Ystar = np.where(act, cal.scale * np.exp(lnA) * K ** cal.alpha * np.maximum(L, 1e-12) ** cal.beta, 0.0)
     # prices of tradables and the cost push on non-tradables
-    PT = prices.traded(drv, cal.base, par)
+    PT = prices.traded(drv, cal.base, par, cal.mode)
     T = act & ~cal.nt
     wT = cal.va0 * T
     pT_prev = (core.P * wT).sum(axis=1) / wT.sum()

@@ -23,6 +23,12 @@ factor_shares:
 non_tradable: [construction_utilities, trade_transport_tourism, finance_realestate, public_admin_edu_health]
 # A-EC15 (C): where a tradable's price comes from in real mode. "world:<Pink Sheet series>" = world price x INR/USD;
 # "india" = India's GDP deflator (protected or India-traded goods). Several world series are averaged with weights.
+# A-EC50 (C): a world-priced sector sells the share x_s of its output to the rest of the world (from econ_external.yaml:
+# sector_share x export_share x (1 - India's share of that commodity's exports)); the rest is priced off India's deflator.
+# The world-linked part reaches producers with pass-through phi: P = P_dom^(1-phi) P_border^phi. Real mode 0.5 (a priori:
+# commodity boards, floor prices, export duties and farmgate lags damp border prices; to be estimated against India's WPI
+# commodity series); sovereign mode 1 (no Indian controls; a stabilisation fund would be a named switch).
+passthrough: {real: 0.5, sovereign: 1.0}
 price_source:
   rice_food: india
   plantations: {"Rubber, RSS3": 0.45, "Tea, avg 3 auctions": 0.35, "Coffee, Arabica": 0.20}

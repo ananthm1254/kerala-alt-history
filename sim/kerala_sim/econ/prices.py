@@ -22,17 +22,41 @@ from .state import SECTORS
 S = len(SECTORS)
 
 
-def traded(drv: Drivers, base: Drivers, params: dict) -> np.ndarray:
-    """(S,) price index of every sector priced outside Kerala; non-tradables get nan."""
+def world_exposure(params: dict) -> dict:
+    """{sector: share of its output sold to the rest of the world}: sum over the sector's commodities of
+    sector_share x export_share x (1 - India's share of that commodity's exports), over the sector's covered share
+    (econ_external.yaml, A-EC28/29). Sales to India are interstate and priced at India's domestic level (A-EC50)."""
+    import yaml
+    from ..paths import SIM
+    ext = yaml.safe_load((SIM / "params" / "econ_external.yaml").read_text(encoding="utf-8"))
+    num, den = {}, {}
+    for c, d in ext["commodities"].items():
+        s = d["sector"]
+        row = ext["partners"][c]
+        num[s] = num.get(s, 0.0) + d["sector_share"] * d["export_share"] * (1.0 - row[0])
+        den[s] = den.get(s, 0.0) + d["sector_share"]
+    return {s: num[s] / den[s] for s in num}
+
+
+def traded(drv: Drivers, base: Drivers, params: dict, mode: str = "real") -> np.ndarray:
+    """(S,) price index of every sector priced outside Kerala; non-tradables get nan.
+
+    World-priced sectors (A-EC50): P_s = (1 - x_s) P_dom + x_s P_dom^(1-phi) P_border^phi, where P_dom is India's deflator
+    index, P_border = world basket x INR/USD, x_s the share sold to the rest of the world and phi the pass-through of
+    border prices to producers (real mode: boards, floors, duties and lags damp it; sovereign mode: 1, no Indian controls)."""
     out = np.full(S, np.nan)
+    dom = drv.deflator_india / base.deflator_india
+    x = world_exposure(params)
+    phi = params.get("passthrough", {}).get(mode, 1.0)
     for j, s in enumerate(SECTORS):
         src = params["price_source"].get(s)
         if src == "india":
-            out[j] = drv.deflator_india / base.deflator_india
+            out[j] = dom
         elif isinstance(src, dict):
             w = sum(src.values())
-            pw = sum(v / w * drv.pw[c] / base.pw[c] for c, v in src.items())
-            out[j] = pw * drv.e / base.e
+            border = sum(v / w * drv.pw[c] / base.pw[c] for c, v in src.items()) * drv.e / base.e
+            xs = x.get(s, 1.0)
+            out[j] = (1 - xs) * dom + xs * dom ** (1 - phi) * border ** phi
     return out
 
 

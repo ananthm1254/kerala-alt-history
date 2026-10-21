@@ -4,40 +4,40 @@ Real mode, base 1960-61, run to 1990-91, one central draw. Bars are DESIGN secti
 
 | Test | Target | Model | Error | Bar | Result |
 |---|---|---|---|---|---|
-| BT1 real GSDP growth 1960-1970 | 3.83 | 3.61 | -0.22 | ±1 pts/yr | pass |
-| BT1 real GSDP growth 1970-1980 | 2.28 | 1.29 | -0.99 | ±1 pts/yr | pass |
-| BT1 real GSDP growth 1980-1990 | 3.25 | 2.90 | -0.35 | ±1 pts/yr | pass |
+| BT1 real GSDP growth 1960-1970 | 3.83 | 3.63 | -0.20 | ±1 pts/yr | pass |
+| BT1 real GSDP growth 1970-1980 | 2.28 | 1.13 | -1.15 | ±1 pts/yr | **FAIL** |
+| BT1 real GSDP growth 1980-1990 | 3.25 | 2.70 | -0.55 | ±1 pts/yr | pass |
 | BT2 primary share 1960-61 | 56.00 | 56.08 | +0.08 | ±5 pts | pass |
 | BT2 secondary share 1960-61 | 15.20 | 15.14 | -0.06 | ±5 pts | pass |
 | BT2 tertiary share 1960-61 | 28.80 | 28.78 | -0.02 | ±5 pts | pass |
-| BT2 primary share 1970-71 | 49.40 | 54.12 | +4.72 | ±5 pts | pass |
-| BT2 secondary share 1970-71 | 16.30 | 15.84 | -0.46 | ±5 pts | pass |
-| BT2 tertiary share 1970-71 | 34.20 | 30.03 | -4.17 | ±5 pts | pass |
-| BT2 primary share 1980-81 | 39.23 | 51.59 | +12.36 | ±5 pts | **FAIL** |
-| BT2 secondary share 1980-81 | 24.37 | 16.33 | -8.04 | ±5 pts | **FAIL** |
-| BT2 tertiary share 1980-81 | 36.40 | 32.08 | -4.32 | ±5 pts | pass |
-| BT3 CPI inflation 1960-1970 [India CPI (proxy)] | 6.17 | 6.43 | +0.26 | ±1.5 pts/yr | pass |
-| BT3 CPI inflation 1970-1981 [Kerala CPI-AIW] | 7.82 | 7.81 | -0.01 | ±1.5 pts/yr | pass |
-| BT3 CPI inflation 1981-1988 [Kerala CPI-AIW] | 8.10 | 8.06 | -0.04 | ±1.5 pts/yr | pass |
-| BT6 own tax / GSDP 1975-76 | 7.20 | 8.09 | +0.89 | ±2 pts | pass |
-| BT6 own tax / GSDP 1980-81 | 9.40 | 9.11 | -0.29 | ±2 pts | pass |
-| BT6 own tax / GSDP 1985-86 | 11.40 | 10.45 | -0.95 | ±2 pts | pass |
-| BT6 own tax / GSDP 1989-90 | 11.80 | 11.81 | +0.01 | ±2 pts | pass |
-| BT6 debt / GSDP 1985-86 | 30.84 | 37.56 | +6.72 | ±5 pts | **FAIL** |
-| BT6 debt / GSDP 1990-91 | 32.74 | 44.19 | +11.45 | ±5 pts | **FAIL** |
-| BT6x central transfers / revenue spending 1980-81 (extra) | 30.39 | 35.84 | +5.45 | ±10 pts | pass |
-| BT6x central transfers / revenue spending 1985-86 (extra) | 34.46 | 33.35 | -1.11 | ±10 pts | pass |
-| BT9 workers in primary 1971 | 56.00 | 44.24 | -11.76 | ±5 pts | **FAIL** |
-| BT9 workers in secondary 1971 | 17.40 | 20.88 | +3.48 | ±5 pts | pass |
-| BT9 workers in tertiary 1971 | 26.60 | 34.88 | +8.28 | ±5 pts | **FAIL** |
-| BT9 workers in primary 1981 | 51.70 | 41.91 | -9.79 | ±5 pts | **FAIL** |
-| BT9 workers in secondary 1981 | 18.90 | 21.50 | +2.60 | ±5 pts | pass |
-| BT9 workers in tertiary 1981 | 29.40 | 36.60 | +7.20 | ±5 pts | **FAIL** |
-| BT0x nominal GDP 1970 (Rs crore, bar = 15% of target) | 1254.64 | 1056.36 | -198.28 | ±188.196 Rs crore | **FAIL** |
-| BT0x nominal GDP 1980 (Rs crore, bar = 15% of target) | 3822.73 | 2818.11 | -1004.62 | ±573.409 Rs crore | **FAIL** |
-| BT0x nominal GDP 1990 (Rs crore, bar = 15% of target) | 12173.49 | 7819.69 | -4353.80 | ±1826.02 Rs crore | **FAIL** |
-| BT3x sd of annual CPI inflation 1961-90 (India CPI as proxy) | 6.24 | 16.16 | +9.92 | ±3 pts | **FAIL** |
-| BT3x largest one-year CPI fall 1961-90 (India CPI as proxy) | -7.63 | -30.13 | -22.50 | ±3 pts | **FAIL** |
+| BT2 primary share 1970-71 | 49.40 | 54.83 | +5.43 | ±5 pts | **FAIL** |
+| BT2 secondary share 1970-71 | 16.30 | 15.33 | -0.97 | ±5 pts | pass |
+| BT2 tertiary share 1970-71 | 34.20 | 29.84 | -4.36 | ±5 pts | pass |
+| BT2 primary share 1980-81 | 39.23 | 52.73 | +13.50 | ±5 pts | **FAIL** |
+| BT2 secondary share 1980-81 | 24.37 | 15.84 | -8.53 | ±5 pts | **FAIL** |
+| BT2 tertiary share 1980-81 | 36.40 | 31.44 | -4.96 | ±5 pts | pass |
+| BT3 CPI inflation 1960-1970 [India CPI (proxy)] | 6.17 | 6.06 | -0.10 | ±1.5 pts/yr | pass |
+| BT3 CPI inflation 1970-1981 [Kerala CPI-AIW] | 7.82 | 8.80 | +0.98 | ±1.5 pts/yr | pass |
+| BT3 CPI inflation 1981-1988 [Kerala CPI-AIW] | 8.10 | 8.05 | -0.05 | ±1.5 pts/yr | pass |
+| BT6 own tax / GSDP 1975-76 | 7.20 | 8.60 | +1.40 | ±2 pts | pass |
+| BT6 own tax / GSDP 1980-81 | 9.40 | 9.53 | +0.13 | ±2 pts | pass |
+| BT6 own tax / GSDP 1985-86 | 11.40 | 10.96 | -0.44 | ±2 pts | pass |
+| BT6 own tax / GSDP 1989-90 | 11.80 | 12.36 | +0.56 | ±2 pts | pass |
+| BT6 debt / GSDP 1985-86 | 30.84 | 30.06 | -0.78 | ±5 pts | pass |
+| BT6 debt / GSDP 1990-91 | 32.74 | 36.45 | +3.71 | ±5 pts | pass |
+| BT6x central transfers / revenue spending 1980-81 (extra) | 30.39 | 35.47 | +5.08 | ±10 pts | pass |
+| BT6x central transfers / revenue spending 1985-86 (extra) | 34.46 | 33.10 | -1.36 | ±10 pts | pass |
+| BT9 workers in primary 1971 | 56.00 | 46.28 | -9.72 | ±5 pts | **FAIL** |
+| BT9 workers in secondary 1971 | 17.40 | 19.39 | +1.99 | ±5 pts | pass |
+| BT9 workers in tertiary 1971 | 26.60 | 34.33 | +7.73 | ±5 pts | **FAIL** |
+| BT9 workers in primary 1981 | 51.70 | 44.88 | -6.82 | ±5 pts | **FAIL** |
+| BT9 workers in secondary 1981 | 18.90 | 19.81 | +0.91 | ±5 pts | pass |
+| BT9 workers in tertiary 1981 | 29.40 | 35.32 | +5.92 | ±5 pts | **FAIL** |
+| BT0x nominal GDP 1970 (Rs crore, bar = 15% of target) | 1254.64 | 1093.89 | -160.75 | ±188.196 Rs crore | pass |
+| BT0x nominal GDP 1980 (Rs crore, bar = 15% of target) | 3822.73 | 2832.79 | -989.94 | ±573.409 Rs crore | **FAIL** |
+| BT0x nominal GDP 1990 (Rs crore, bar = 15% of target) | 12173.49 | 8209.54 | -3963.95 | ±1826.02 Rs crore | **FAIL** |
+| BT3x sd of annual CPI inflation 1961-90 (India CPI as proxy) | 6.24 | 5.55 | -0.69 | ±3 pts | pass |
+| BT3x largest one-year CPI fall 1961-90 (India CPI as proxy) | -7.63 | -6.09 | +1.54 | ±3 pts | pass |
 
 <!-- notes -->
 
