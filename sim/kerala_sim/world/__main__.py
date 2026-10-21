@@ -6,7 +6,9 @@ from pathlib import Path
 
 from .. import paths
 from .canon import CanonSource
+from .check import check, load_rules, report_md as check_report_md
 from .contract import labels, parse_label
+from .diff import diff, report_md as diff_report_md
 from .modes import Modes
 from .registry import load_engines
 from .runner import make_world, run, write_run
@@ -101,6 +103,55 @@ def cmd_rerun(args):
     print(f"Rerun completed: {out_dir}")
 
 
+def cmd_diff(args):
+    folder_a = Path(args.a)
+    if not folder_a.exists():
+        folder_a = paths.RUNS / args.a
+    folder_b = Path(args.b)
+    if not folder_b.exists():
+        folder_b = paths.RUNS / args.b
+
+    a_name = folder_a.name
+    b_name = folder_b.name
+    d = diff(folder_a, folder_b, tol=args.tol, shadow=args.shadow)
+    md = diff_report_md(d, a_name, b_name)
+
+    if args.shadow:
+        out_file = folder_b / f"diff_{a_name}_shadow_{args.shadow}.md"
+    else:
+        out_file = folder_b / f"diff_{a_name}.md"
+
+    out_file.write_text(md, encoding="utf-8")
+    print(
+        f"diff {a_name} -> {b_name}: {len(d['only_a'])} only-a, {len(d['only_b'])} only-b, "
+        f"{len(d['indicators'])} indicators, {len(d['events_added'])} events added, "
+        f"{len(d['events_removed'])} removed, {len(d['draws_changed'])} draws"
+    )
+
+
+def cmd_check(args):
+    folder = Path(args.run)
+    if not folder.exists():
+        folder = paths.RUNS / args.run
+
+    rules = load_rules(Path(args.rules)) if args.rules else None
+    findings = check(folder, rules=rules)
+    md = check_report_md(findings, folder.name)
+
+    if args.out:
+        out_file = Path(args.out)
+    else:
+        out_file = folder / "check.md"
+
+    out_file.write_text(md, encoding="utf-8")
+
+    n_errors = sum(1 for f in findings if f.get("severity") == "error")
+    n_warnings = sum(1 for f in findings if f.get("severity") == "warn")
+    print(f"check {folder.name}: {n_errors} errors, {n_warnings} warnings")
+    if n_errors > 0:
+        sys.exit(1)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -126,6 +177,19 @@ def main(argv=None):
     p_rerun.add_argument("--tag", type=str, default="", help="Run tag")
     p_rerun.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
+    # diff
+    p_diff = sub.add_parser("diff", help="Diff two runs")
+    p_diff.add_argument("a", help="Run A id or path")
+    p_diff.add_argument("b", help="Run B id or path")
+    p_diff.add_argument("--tol", type=float, default=1e-9, help="Indicator tolerance")
+    p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
+
+    # check
+    p_check = sub.add_parser("check", help="Run consistency checks on a run")
+    p_check.add_argument("run", help="Run id or path")
+    p_check.add_argument("--rules", type=str, default=None, help="Path to checks.yaml")
+    p_check.add_argument("--out", type=str, default=None, help="Output path for check.md")
+
     args = parser.parse_args(argv)
     if args.subcommand == "list":
         cmd_list(args)
@@ -133,6 +197,10 @@ def main(argv=None):
         cmd_run(args)
     elif args.subcommand == "rerun":
         cmd_rerun(args)
+    elif args.subcommand == "diff":
+        cmd_diff(args)
+    elif args.subcommand == "check":
+        cmd_check(args)
 
 
 if __name__ == "__main__":
