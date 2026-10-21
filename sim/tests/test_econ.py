@@ -204,3 +204,30 @@ def test_legacy_responds_to_its_input():
     base, big = legacy.run_1947_48(), legacy.run_1947_48(pop1=legacy.preview_population()[1] * 1.05)
     assert big.year_total(1948, "imports_t") > base.year_total(1948, "imports_t")
     assert big.compare_with_run() != []
+
+
+# ------------------------------------------------------------------------------------------------ E0-5 1948 benchmark
+def test_benchmark_1948_pinned_to_canon(tmp_path):
+    from kerala_sim.econ import benchmark
+    bm = benchmark.build()
+    s, c = bm.state, bm.canon
+    accounts.check_all(s)                                                     # SAM balances, regions add up
+    assert abs(s["gva_nat"].sum() - 464.19) < 0.01                           # canon GDP (budget_1124, A-MA8b)
+    assert abs(c["income_per_head"] - 284.6) < 0.1
+    assert abs(s.meta["net_lending"]["government"] - 0.5693) < 1e-3          # ME 1124 overall surplus Rs 56.9 lakh
+    assert abs(c["rice_imports_t"] / 1e6 - 0.472) < 0.001                    # canon 1948 rice imports
+    assert abs(sum(c["modern_emp"].values()) - 547987) < 1                   # canon modern workers
+    assert abs(s["population"].sum() * 1e3 - sum(c["pop"].values())) < 1     # canon population by division
+    assert np.all(s["gva"][0, 4] == 0) and abs(s.meta["CA"]) < 1e-12          # islands off; CA placeholder
+    assert abs(s["investment"].sum() - s.meta["I"]) < 1e-9 and abs(s["saving"].sum() - s["investment"].sum()) < 1e-9
+    assert 0 < s.meta["hh_saving_rate"] < 0.15
+    s.save(tmp_path / "bm")
+
+
+def test_benchmark_shares_follow_params():
+    from kerala_sim.econ import benchmark
+    p = benchmark._p()
+    sh = benchmark.sector_shares(p, benchmark.canon())
+    assert abs(sh.sum() - 1) < 1e-12 and sh[-1] == 0                        # IT dormant in 1948
+    cs = benchmark.crop_split(p)
+    assert abs(sum(cs.values()) - 1) < 1e-12

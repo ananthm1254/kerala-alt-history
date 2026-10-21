@@ -6,6 +6,7 @@
   report [--year Y]                                           yearly economy tables (E1-6)
   budget --year Y                                             budget document for legislature/money.py (E1-2)
   legacy                                                      reproduce the 1947-48 monthly economy via legacy.py (E0-4)
+  benchmark [--write] [--log]                                 the 1948 benchmark balanced to canon (E0-5); --write updates BENCHMARK_1948.md
 
 Runs are logged through ``kerala_sim.runlog.Run`` (engine id ``econ``) only when ``--log`` is given.
 """
@@ -43,6 +44,24 @@ def cmd_legacy(a) -> int:
     return 0
 
 
+def cmd_benchmark(a) -> int:
+    from pathlib import Path
+    from . import benchmark
+    bm = benchmark.build()
+    tab = benchmark.table(bm)
+    print(tab)
+    if a.write:
+        out = Path(__file__).with_name("BENCHMARK_1948.md")
+        head, sep, _ = out.read_text(encoding="utf-8").partition("<!-- tables -->")
+        out.write_text(head + sep + "\n" + tab + "\n", encoding="utf-8")
+    if a.log:
+        with Run(engine="econ", period="1948", seed=0, tag="benchmark", overwrite=True,
+                 inputs={"params": "params/econ_benchmark_1948.yaml"}) as run:
+            run.summary = "1948 benchmark (E0-5), pending the user's approval"
+            bm.state.save(run.dir / "state")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m kerala_sim.econ", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -61,7 +80,12 @@ def main(argv=None) -> int:
         q.add_argument("--ids")
     lg = sub.add_parser("legacy")
     lg.add_argument("--seed", type=int, default=1948)
+    bmp = sub.add_parser("benchmark")
+    bmp.add_argument("--write", action="store_true")
+    bmp.add_argument("--log", action="store_true")
     a = p.parse_args(argv)
+    if a.cmd == "benchmark":
+        return cmd_benchmark(a)
     if a.cmd == "run":
         return cmd_run(a)
     if a.cmd == "legacy":
