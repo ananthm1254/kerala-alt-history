@@ -101,4 +101,17 @@ python -m kerala_sim.world rerun 1949 --shadow <keys>
 
 WPI anchors (`sim/params/wpi_anchors.yaml`) and population (`sim/params/population_interim.yaml`) are interim until P2 and P3.
 
+## Politics, legislature and econ adapters
+
+| Key | Owns | Native | Import | Handover |
+|---|---|---|---|---|
+| `econ` | `econ.year`, `econ.politics_inputs`, `econ.budget`, `econ.check` | Annual pipeline (`pipeline.Model`, sovereign mode) stepped each January | None (returns empty Result) | Runs model up to previous canon year; records `econ.check` comparing fiscal totals with canon budgets |
+| `politics` | `politics.approval`, `politics.intention`, `politics.unrest`, `politics.proposals_seen` | Monthly political world step (`PoliticalWorld.step`); tracks opinion, movements, and proposals | Loads approval, intention, unrest, and CPI history from canon month | Loads `PoliticalWorld` state from canon run politics dir (refused mid-span) |
+| `legislature` | `legislature.stats` | Monthly legislative step (`Legislature.step`); updates house opinion and processes agenda/calendar | None (returns empty Result) | Loads `Legislature` state from canon run legislature state JSON (refused mid-span) |
+
+Elections are not run yet.
+Narrative events (the canon scripts' `evs`) do not exist natively yet (they come with the K1 and K7 kits in P1).
+Handover is only allowed at the end of an approved span.
+
+
 

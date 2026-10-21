@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+from pathlib import Path
+import pandas as pd
+import yaml
+
+from ... import paths
+from ..contract import BaseEngine, Result, Tick
+from ...econ import feeds, pipeline
+from ...econ.pipeline import Model
+from .agriculture import prev_label
+
+
+def _load_adapters() -> dict:
+    p = paths.SIM / "params" / "world_adapters.yaml"
+    if p.is_file():
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {}
+
+
+class EconAnnual(BaseEngine):
+    """Annual economic engine adapter wrapping kerala_sim.econ.pipeline.Model.
+
+    A-WO2: After handover the econ engine's own fiscal state is used; canon budget
+    files are compared (econ.check), not imposed.
+    """
+
+    key = "econ"
+    cadence = frozenset({"A"})
+    calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
+    reads = ()
+    writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check")
+
+    def __init__(self) -> None:
+        self.model: Model | None = None
+        self.states: dict = {}
+
+    def _ensure_model(self, year: int) -> None:
+        if self.model is None:
+            cfg = _load_adapters().get("econ", {})
+            mode = cfg.get("mode", "sovereign")
+            seed = int(cfg.get("seed", 0))
+            self.model = Model.new(mode=mode, seed=seed)
+            if self.model.core.year in self.model.states:
+                self.states[self.model.core.year] = self.model.states[self.model.core.year]
+
+        while self.model.core.year < year:
+            s = self.model.advance()
+            self.states[self.model.core.year] = s
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()
+
+    def handover(self, world, tick: Tick, canon) -> None:
+        """After handover the econ engine's own fiscal state is used; canon budget files
+        are compared (econ.check), not imposed. (A-WO2)
+        """
+        prev_year = tick.year - 1
+        self._ensure_model(prev_year)
+
+        prev = prev_label(tick.label)
+        b = feeds.budget_document(self.model, prev_year)
+        c_run = canon.run_for(prev)
+        c_budgets = c_run.budgets()
+
+        check = {
+            "year": prev_year,
+            "econ": {
+                "revenue_total": b.revenue_total,
+                "expenditure_total": b.expenditure_total,
+            },
+            "econ_revenue_total": b.revenue_total,
+            "econ_expenditure_total": b.expenditure_total,
+            "canon": {},
+        }
+        for name, c_b in c_budgets.items():
+            lbl = c_b.get("label", name)
+            entry = {
+                "label": lbl,
+                "revenue_total": c_b.get("revenue_total"),
+                "expenditure_total": c_b.get("expenditure_total"),
+                "econ_revenue_total": b.revenue_total,
+                "econ_expenditure_total": b.expenditure_total,
+            }
+            check["canon"][name] = entry
+            check[name] = entry
+            if lbl:
+                check[lbl] = entry
+
+        world.put("econ.check", check, self.key)
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        y = tick.year
+        self._ensure_model(y)
+
+        sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
+        df = pipeline.annual(sub_states)
+        row = df[df["year"] == y].iloc[0].to_dict()
+        econ_year = {k: (float(v) if not pd.isna(v) else None) for k, v in row.items()}
+        world.put("econ.year", econ_year, self.key)
+
+        pol_inputs = feeds.politics_inputs(self.states, y)
+        world.put("econ.politics_inputs", pol_inputs, self.key)
+
+        if self.model.core.year == y:
+            b = feeds.budget_document(self.model, y)
+            budget_doc = {
+                "year": y,
+                "label": b.label,
+                "unit": "lakh",
+                "revenue": round(b.revenue_total),
+                "expenditure": round(b.expenditure_total),
+                "heads": {k: round(v) for k, v in b.expenditure.items()},
+                "source": "econ engine",
+            }
+        else:
+            budget_doc = None
+        world.put("econ.budget", budget_doc, self.key)
+
+        return Result(
+            indicators={
+                "econ_gdp_crore": econ_year["gdp_crore"],
+                "econ_growth_per_head": pol_inputs["growth"],
+            },
+            assumptions=["A-WO2"],
+        )
+
+    def save(self, folder: Path) -> None:
+        """Pickle is not allowed; save only econ.year etc. (already in World state)."""
+        pass
+
+    def load(self, folder: Path) -> None:
+        """A loaded World rebuilds the econ model by re-running from 1948 (deterministic) at the next January."""
+        self.model = None
+        self.states = {}
