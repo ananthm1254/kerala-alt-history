@@ -57,7 +57,7 @@ def ensure_worktree(tid):
     return branch, wt
 
 
-def run_agy(tid, rel, wt, model, followup, timeout):
+def run_agy(tid, rel, wt, model, followup, timeout, safe):
     runs = REPO / "collab" / "runs"
     runs.mkdir(parents=True, exist_ok=True)
     out = runs / f"{tid}.json"
@@ -72,15 +72,32 @@ def run_agy(tid, rel, wt, model, followup, timeout):
                   f"collab/reports/{tid}.md, setting the task status to done, and committing on this branch.")
         extra = []
     cmd = [str(AGY), "-p", prompt, "--model", model, "--mode", "accept-edits",
-           "--output-format", "json", "--print-timeout", f"{timeout}s", *extra]
+           "--output-format", "stream-json", "--print-timeout", f"{timeout}s", *extra]
+    if not safe:
+        # user decision 2026-10-21: auto-approve tools; containment is the worktree, branch, AGENTS.md and scope check
+        cmd.append("--dangerously-skip-permissions")
     started = datetime.now().isoformat(timespec="seconds")
     r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True, encoding="utf-8")
-    try:
-        result = json.loads(r.stdout.strip().splitlines()[-1])
-    except (json.JSONDecodeError, IndexError):
-        result = {"status": "UNPARSED", "stdout": r.stdout[-4000:]}
+    result, steps = {"status": "UNPARSED", "stdout": r.stdout[-4000:]}, {}
+    for line in r.stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("event") == "result":
+            result = ev["result"]
+        step = ev.get("step_update", {})
+        if step.get("step_type") == "tool":
+            # last state per step wins; a step left ACTIVE was denied or cut off
+            info = step.get("tool_info", {})
+            steps[step.get("step_index")] = {"tool": info.get("name"), "params": info.get("parameters"),
+                                             "state": step.get("state")}
+    tools = list(steps.values())
     history.append({"started": started, "prompt": prompt, "model": model, "exit": r.returncode,
-                    "stderr": r.stderr[-4000:], "result": result})
+                    "stderr": r.stderr[-4000:], "tools": tools, "result": result})
+    for t in tools:
+        if t["tool"] == "run_command" or t["state"] != "DONE":
+            print(f"  tool {t['tool']} [{t['state']}]: {json.dumps(t['params'], ensure_ascii=False)[:200]}")
     out.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
     return result, r.stderr
 
@@ -104,12 +121,14 @@ def main():
     ap.add_argument("--followup")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--safe", action="store_true", help="use the settings.json allow-list instead of skipping permissions")
     a = ap.parse_args()
     path, rel = find_task(a.task)
     meta, scope = task_meta(path.read_text(encoding="utf-8"))
     branch, wt = ensure_worktree(a.task)
     if not a.summary:
-        result, err = run_agy(a.task, rel, wt, meta.get("model", "gemini-3.8-flash-high"), a.followup, a.timeout)
+        result, err = run_agy(a.task, rel, wt, meta.get("model", "gemini-3.8-flash-high"), a.followup, a.timeout,
+                              a.safe)
         print(f"agy status {result.get('status')}  turns {result.get('num_turns')}  "
               f"{result.get('duration_seconds', 0):.0f}s  denied {result.get('denied_actions', [])}")
         if err.strip():

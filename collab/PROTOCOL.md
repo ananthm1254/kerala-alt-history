@@ -24,7 +24,12 @@ so in the commit message.*
 ## Two ways a task runs
 1. **Headless (`runner: cli`)**: Claude runs `python tools/agy_dispatch.py T-NNNN`. The script makes a git worktree
    outside OneDrive on branch `agy/T-NNNN`, runs `agy -p` there with the task, and saves the result to `collab/runs/`.
-   Claude is notified when it exits and reviews the branch.
+   Claude is notified when it exits and reviews the branch. Headless runs use `--dangerously-skip-permissions`
+   (user decision, 2026-10-21); containment is the separate worktree, the branch, `AGENTS.md` and the script's
+   scope check. `--safe` uses the narrow allow-list in `~\.gemini\antigravity-cli\settings.json` instead.
+   **The worktree holds only committed files**: commit any input a task needs (and its task file) on `main`
+   before dispatch. Untracked data (e.g. downloads in ignored folders) must be named in the task by absolute path.
+   Every tool call is logged in `collab/runs/T-NNNN.json`.
 2. **Interactive (`runner: ide`)**: the user opens Antigravity in this repo and says "check the board". Antigravity
    picks the oldest `open` task marked `runner: ide`, sets it to `claimed`, works on branch `agy/T-NNNN`, writes the
    report and sets `done`. Use this for research that needs the web or long back-and-forth.
