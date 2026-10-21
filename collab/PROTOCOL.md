@@ -1,0 +1,46 @@
+# Claude ↔ Antigravity collaboration protocol
+
+*Set up 2026-10-21. Shared by Claude Code (planner, reasoner, reviewer) and Antigravity (worker: the IDE and the
+`agy` CLI). The user is the guide and has the final say on canon. Change this file if a better way turns up, and say
+so in the commit message.*
+
+## Roles
+| Claude (Claude Code) | Antigravity (Gemini) |
+|---|---|
+| Canon proposals, causality, the outline, engine design and specs | Research sweeps into `research/` (sourced, tagged) |
+| Writes task files; reviews and merges every result | Coding to a spec: loaders, data files, tests, plots, refactors |
+| Talks to the user about decisions | Runs simulations and backtests and reports the outputs |
+| Fact-checks, code review, sim validation | Bulk drafts of wiki and timeline prose **from approved canon only** |
+
+## The board
+- `collab/tasks/T-NNNN-<slug>.md`: one file per task, written by Claude from `collab/tasks/_TEMPLATE.md`.
+- `collab/reports/T-NNNN.md`: the worker's report (what was done, files changed, commands and run ids, doubts).
+- `collab/runs/T-NNNN.json`: the raw `agy` result for headless runs (conversation id, status, tokens).
+- `collab/BOARD.md`: one line per task; Claude keeps it current.
+
+**Status flow** (the `status:` line at the top of each task): `open` → `claimed` → `done` → `reviewed` (merged) or
+`rejected` (with Claude's notes under **Review**, and possibly a new task).
+
+## Two ways a task runs
+1. **Headless (`runner: cli`)**: Claude runs `python tools/agy_dispatch.py T-NNNN`. The script makes a git worktree
+   outside OneDrive on branch `agy/T-NNNN`, runs `agy -p` there with the task, and saves the result to `collab/runs/`.
+   Claude is notified when it exits and reviews the branch.
+2. **Interactive (`runner: ide`)**: the user opens Antigravity in this repo and says "check the board". Antigravity
+   picks the oldest `open` task marked `runner: ide`, sets it to `claimed`, works on branch `agy/T-NNNN`, writes the
+   report and sets `done`. Use this for research that needs the web or long back-and-forth.
+
+## Firm rules for the worker (also in `AGENTS.md`)
+1. **Never touch canon or project control files:** `canon/`, `state/`, approved `timeline/` years, `CLAUDE.md`,
+   `AGENTS.md`, `.claude/`, `.agents/`, `collab/PROTOCOL.md`. Only the files the task's **Scope** lists may change.
+2. **Never work on `main`.** Work on `agy/T-NNNN`; commit there. Never push, merge, rebase or delete branches.
+3. **Real facts only, sourced.** Tag research lines `[S]` `[W]` `[C]` `[?]`; never guess a number.
+4. **Don't fudge simulations.** Change only logged assumptions or inputs the task names; report every run id; never
+   hand-edit an output.
+5. **Don't delete work**; archive it.
+6. **When stuck or unsure, stop and write the question in the report** (status `done`, first line `BLOCKED:`). Do
+   not improvise canon or redesign an engine.
+
+## How Claude reviews
+`git diff main...agy/T-NNNN`, run the tests or backtests named in the task, fact-check research lines, then merge
+(`reviewed`) or reject with notes. Nothing a worker produces counts as canon until Claude reviews it and the user
+approves anything canonical.
