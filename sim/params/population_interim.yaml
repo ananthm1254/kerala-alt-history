@@ -1,0 +1,7 @@
+# Interim monthly population (A-WO1) until demography v2 (sim/BUILD-PLAN.md P3). Persons.
+# 1947-08..1948-12: linear from aug1947 to jan1949 over 17 months (A-DM1, as econ/legacy.py and the 1947-48 canon).
+# 1949-01..1949-12: linear from jan1949 to jan1950 over 12 months (as the 1949 canon).
+# After the last anchor: grow at the last year's rate (jan1950 / jan1949), compounded monthly (A-WO1; weak).
+aug1947: {formula: "16.31e6 * (1 - 0.0244 * 4.5 / 12)"}
+jan1949: {run: kickoff-1948-preview-s1948, key: [demography, jan1949]}      # sum of the dict's values
+jan1950: {run: kickoff-1949-preview-s1949, key: [demography, jan1950]}      # sum of the dict's values

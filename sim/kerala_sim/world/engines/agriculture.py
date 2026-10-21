@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..contract import BaseEngine, Result, Tick, parse_label
+from ...monthly import economy_m as eco
+
+
+def prev_label(label: str) -> str:
+    y, m = parse_label(label)
+    if m == 1:
+        return f"{y - 1}-12"
+    return f"{y}-{m - 1:02d}"
+
+
+class Agriculture(BaseEngine):
+    key = "agriculture"
+    cadence = frozenset({"M"})
+    reads = ("population.total",)
+    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t")
+
+    def __init__(self) -> None:
+        self.fs = eco.FoodState()
+        self.hv: dict[tuple[str, int], dict] = {}
+
+    def _fill_harvests(self, year: int) -> None:
+        for c in eco.CROPS:
+            for s in range(1947, year + 2):
+                if (c, s) not in self.hv:
+                    self.hv[(c, s)] = eco.crop_outcome(c, s)
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        self._fill_harvests(tick.year)
+        pop = world.get("population.total", self.key)
+        food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv)
+        world.put("agriculture.food", food, self.key)
+        world.put("agriculture.stock_t", self.fs.stock_t, self.key)
+        world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
+        return Result(indicators={
+            "rice_stock_months": round(food["stock_months"], 2),
+            "rice_imports_t": round(food["imports_t"]),
+            "rice_open_market_premium": round(food["open_market_premium"], 3),
+        })
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        self._fill_harvests(tick.year)
+        rec = canon.month(tick.label).record
+        world.put("agriculture.food", rec["food"], self.key)
+        world.put("agriculture.stock_t", rec["food"]["stock_t"], self.key)
+        world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
+        return Result()
+
+    def handover(self, world, tick: Tick, canon) -> None:
+        prev = prev_label(tick.label)
+        rec = canon.month(prev).record
+        self.fs = eco.FoodState()
+        self.fs.stock_t = rec["food"]["stock_t"]
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        data = {
+            "stock_t": self.fs.stock_t,
+            "ration_share": self.fs.ration_share,
+            "rationing": self.fs.rationing,
+            "imports_ytd_t": self.fs.imports_ytd_t,
+        }
+        (folder / "fs.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    def load(self, folder: Path) -> None:
+        folder = Path(folder)
+        p = folder / "fs.json"
+        if p.is_file():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            self.fs = eco.FoodState(
+                stock_t=data["stock_t"],
+                ration_share=data["ration_share"],
+                rationing=data["rationing"],
+                imports_ytd_t=data["imports_ytd_t"],
+            )

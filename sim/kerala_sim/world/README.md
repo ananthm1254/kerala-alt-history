@@ -89,3 +89,16 @@ python -m kerala_sim.world rerun 1947-08..1948-12
 python -m kerala_sim.world rerun 1949 --shadow <keys>
 ```
 
+## Monthly adapters
+
+| Key | Owns | Native | Import | Handover |
+|---|---|---|---|---|
+| `climate` | `climate.month` | Real IMD Kerala monthly rain vs 1901-46 normal (`eco.climate_month`) | Loads canon `climate` block | None |
+| `population` | `population.total` | Interim monthly population interpolation / compounding (`population(y, m)`) | Evaluates `population(y, m)` | None |
+| `agriculture` | `agriculture.food`, `agriculture.harvests`, `agriculture.stock_t` | Crop harvests, rice consumption, state imports, open-market premium (`eco.food_month`) | Loads canon `food` block; populates lazy harvests | Rebuilds `FoodState(stock_t)` from last imported month |
+| `money` | `money.month` | Kerala CPI, bank rate, Reserve Bank of Kerala note issue (`eco.money_month`) | Loads canon `money` block; tracks CPI history | Rebuilds `MoneyState` (CPI, WPI, premium, bank rate, notes, RBK open) from last imported month |
+| `festivals` | `festivals.month` | Computes moving festival dates falling in month (`festivals.year_dates`) | Same as native | None |
+
+WPI anchors (`sim/params/wpi_anchors.yaml`) and population (`sim/params/population_interim.yaml`) are interim until P2 and P3.
+
+
