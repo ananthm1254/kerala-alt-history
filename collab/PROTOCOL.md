@@ -36,11 +36,14 @@ so in the commit message.*
 
 ## Models (the task's `model:` line; `agy models` lists them)
 User direction, 2026-10-21: agy's Claude models may be used until their quota runs out, then fall back to Gemini.
-- `gemini-3.8-flash-high`: default for research, data plumbing, mechanical code, sim runs, bulk drafts.
-- `claude-sonnet-4-6`: non-trivial coding to a spec, multi-file changes, careful prose from canon.
-- `claude-opus-4-6-thinking`: hard engine code or debugging. Use sparingly; design and causality still stay with
-  Claude Code.
-- If a run fails on quota, rerun the task on the next model down and note it on the board.
+**Google gives Claude models on Antigravity much smaller limits than Gemini Flash**, so Gemini is the workhorse.
+- `gemini-3.8-flash-high`: default for almost everything: research, verification, data plumbing, code, sim runs,
+  bulk drafts. Tell it explicitly to cite as it goes (a URL fetched in the run for every `[S]`), or it tags from
+  memory (R-0001).
+- `claude-sonnet-4-6`: only short, hard coding tasks where Gemini has failed or the change is delicate.
+- `claude-opus-4-6-thinking`: rarely; a single hard bug. Design and causality stay with Claude Code.
+- If a run fails on quota, rerun the task on Gemini in the same worktree (the edits stay there) and note it on the
+  board.
 
 ## Firm rules for the worker (also in `AGENTS.md`)
 1. **Never touch canon or project control files:** `canon/`, `state/`, approved `timeline/` years, `CLAUDE.md`,
