@@ -4,10 +4,11 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
-| T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High) | open | — | first of P0; `sim/BUILD-PLAN.md` |
+| T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High) | open | — | first of P0; detailed spec with skeletons and tests for Gemini |
 | T-0005 | Import approved canon runs into the World (P0) | cli | open | — | after T-0004 |
 | T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli | open | — | after T-0005 |
 | T-0007 | Adapters: politics, legislature, econ; 1949 smoke run (P0) | cli | open | — | after T-0006 |
+| T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
 | T-0008 | World diff and consistency check v0 (P0) | cli | open | — | after T-0005; parallel with T-0006/7 |
 | T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli | open | — | research; can run now |
 | T-0003 | Real world 1949 into research/real/1949.md | cli (Gemini Flash High, 1,179 s) | reviewed (merged) | agy/T-0003 | 58 searches, no page reads; Burma–China date and a Cochin Jews detail corrected, one line downgraded; key dates checked by Claude |
