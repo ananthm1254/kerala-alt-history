@@ -178,4 +178,5 @@ A survey of what exists after 1947 against this plan, the calendar and the appro
 5. **1976–:** E2 Gulf inside `econ/` plus `diaspora` (built from causes, per the user's 2026-10-22 constraint),
    `talent`, `spillover`, `environment`, `disasters`, `ageing`.
 
-Code and data packets here suit Antigravity (`collab/`), with Claude reviewing.
+Code and data packets here suit Antigravity (`collab/`), with Claude reviewing. **The phased build plan is
+`sim/BUILD-PLAN.md`** (2026-10-22), which supersedes this order where they differ.
