@@ -1,0 +1,44 @@
+# Economic engine: status and next packet
+
+**Read this file first, and usually only this file.** Then read only the files the packet lists.
+
+## Where it stands (2026-10-21)
+- Research done (`research/`, reference only). Data builders and processed data done (`sim/data/build_econ_*.py`).
+- Design v2 (`DESIGN.md`, lean): the user said to go ahead with code writing in a Sonnet session (2026-10-21); the cuts stay reversible module by module. v1 is archived in `archive/`. All researched data (`research/`, `sim/data/processed/econ/`, manual CSVs) is kept and used through the E0-2 digest.
+- No engine code yet.
+
+## How to continue cheaply
+1. One packet per session. Do not start the next one in the same session unless it is tiny.
+2. Do not read `research/`, `archive/` or the big data CSVs; grep them for one fact if needed.
+3. No research sweeps. Fetch a missing series only for the packet in hand (one `researcher` agent at most).
+4. Use the cheapest agent that fits (CLAUDE.md "Subagents"). Most packets need none: do them inline.
+5. At the end: tick the packet below, write one line in the log, commit.
+
+## Packets
+Model = what the packet needs if delegated (or which model to run the session on).
+
+### E0 framework
+| Id | Packet | Reads | Done when | Model | ✓ |
+|---|---|---|---|---|---|
+| E0-1 | Package skeleton: `state.py`, `accounts.py` (invariants), `__main__.py` CLI stub, `tests/test_econ.py`; re-mark `simulation-points.csv` statuses to v2 scope | DESIGN §3–4, `kerala_sim/runlog.py`, `politics/__main__.py` | a zero state saves, loads, and passes invariants | Sonnet | |
+| E0-2 | Input digest: `sim/data/build_econ_inputs.py` → `processed/econ_inputs.csv` with only the series E1 uses (list them in the script) | BRIEF data table, heads of the processed CSVs | digest < 2 MB, every series has unit and source | Haiku (`scout`) given the series list, else Sonnet | |
+| E0-3 | `regions.py`: region axis and taluk/district downscaling from `politics/geography.at(year)` and 2011 shares | `politics/geography.py`, manual district GDVA | shares sum to 1; a change-log move moves the map | Sonnet | |
+| E0-4 | `legacy.py`: wrap `economy_m` for 1947–48 and test exact reproduction | `monthly/economy_m.py`, the s1948 run | test passes bit-for-bit | Sonnet | |
+| E0-5 | 1948 benchmark SAM balanced to the canon numbers in BRIEF; table for the user's approval | BRIEF, `periods/y1947_1948_canon.py` | invariants hold; benchmark table shown to the user | Opus (`architect`) | |
+
+### E1 (canon 1949–56)
+| Id | Packet | Done when | Model | ✓ |
+|---|---|---|---|---|
+| E1-1 | `production.py` + `prices.py`: closure, catch-up TFP, IO fixed point, CPI, real exchange rate | a real-mode 1961–1990 run completes | Opus | |
+| E1-2 | `fiscal.py`: revenue heads, spending, debt, budget document | 1948 budget reproduced; a 1949 budget document produced | Sonnet | |
+| E1-3 | `external.py`: trade, BoP, reserves, Reserve Bank, crisis → proposal | BoP identity holds; reserves follow the balance | Sonnet | |
+| E1-4 | `labour.py` + `households.py` | unemployment, wages, poverty, Gini by region | Sonnet | |
+| E1-5 | `firms2.py` (wraps `firms.py`) + `migration.py` pre-Gulf | end-1947 firms state seeds 1948 | Sonnet | |
+| E1-6 | `feeds.py`: politics, demography, legislature, indicators (append columns only) | canon pipeline can call `econ` for 1949 | Sonnet | |
+| E1-7 | `backtest.py`: BT1–3, 6, 9 on 1960–90; REPORT_econ.md; register A-EC* in `ENGINES.md` | report written, failures included | Sonnet | |
+| E1-8 | `sim-validator` review and fixes | review addressed | Opus (validator) | |
+
+E2 and E3 packets are written here when E1 is done (outline in DESIGN §4, §6).
+
+## Log
+- 2026-10-21: research and data builders finished; design v1 drafted, then rescoped to lean v2 to cut usage.
