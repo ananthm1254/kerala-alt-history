@@ -1,0 +1,29 @@
+[
+  {
+    "started": "2026-10-21T22:29:35",
+    "prompt": "You are the worker. Read AGENTS.md and collab/PROTOCOL.md, then carry out task T-0001 (collab/tasks/T-0001-smoke-test.md) exactly as written. You are already on branch agy/T-0001. Finish by writing collab/reports/T-0001.md, setting the task status to done, and committing on this branch.",
+    "model": "gemini-3.8-flash-high",
+    "exit": 0,
+    "stderr": "jetski: no output produced — a tool required the \"command\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. command(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.\n",
+    "result": {
+      "conversation_id": "3d8cef74-320e-4ce7-96f6-b78f8484c7f5",
+      "status": "SUCCESS",
+      "response": "",
+      "duration_seconds": 9.7701832,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 17072,
+        "output_tokens": 671,
+        "thinking_tokens": 516,
+        "cache_read_tokens": 0,
+        "total_tokens": 17743
+      },
+      "denied_actions": [
+        {
+          "action": "command",
+          "display_name": "RunCommand"
+        }
+      ]
+    }
+  }
+]
