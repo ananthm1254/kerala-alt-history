@@ -103,6 +103,19 @@ def cmd_rerun(args):
     print(f"Rerun completed: {out_dir}")
 
 
+CANON_PREFIXES = ("month-", "leg-", "kickoff-", "pol-")
+
+
+def safe_out(folder: Path, name: str) -> Path:
+    """Where a report about ``folder`` goes: never inside an approved canon run (read-only); those reports go to
+    sim/runs/scratch/ (git-ignored) instead."""
+    if folder.name.startswith(CANON_PREFIXES):
+        scratch = paths.RUNS / "scratch"
+        scratch.mkdir(parents=True, exist_ok=True)
+        return scratch / f"{folder.name}_{name}"
+    return folder / name
+
+
 def cmd_diff(args):
     folder_a = Path(args.a)
     if not folder_a.exists():
@@ -116,10 +129,12 @@ def cmd_diff(args):
     d = diff(folder_a, folder_b, tol=args.tol, shadow=args.shadow)
     md = diff_report_md(d, a_name, b_name)
 
-    if args.shadow:
-        out_file = folder_b / f"diff_{a_name}_shadow_{args.shadow}.md"
+    if args.out:
+        out_file = Path(args.out)
+    elif args.shadow:
+        out_file = safe_out(folder_b, f"diff_{a_name}_shadow_{args.shadow}.md")
     else:
-        out_file = folder_b / f"diff_{a_name}.md"
+        out_file = safe_out(folder_b, f"diff_{a_name}.md")
 
     out_file.write_text(md, encoding="utf-8")
     print(
@@ -141,7 +156,7 @@ def cmd_check(args):
     if args.out:
         out_file = Path(args.out)
     else:
-        out_file = folder / "check.md"
+        out_file = safe_out(folder, "check.md")
 
     out_file.write_text(md, encoding="utf-8")
 
@@ -183,6 +198,7 @@ def main(argv=None):
     p_diff.add_argument("b", help="Run B id or path")
     p_diff.add_argument("--tol", type=float, default=1e-9, help="Indicator tolerance")
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
+    p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
 
     # check
     p_check = sub.add_parser("check", help="Run consistency checks on a run")

@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude (rewritten after T-0005 was merged)
@@ -164,4 +164,6 @@ def test_cli_diff_and_check(tmp_path):  # run main(["diff", str(a), str(b)]) and
 - `sim/tests/test_world_canon.py` (style)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 14 tests. Claude added a guard: reports about canon runs (`month-`, `leg-`,
+`kickoff-`, `pol-`) never go into those folders but into `sim/runs/scratch/`; `diff` gained `--out`. Canon checks:
+0 errors, 1 warning (offices registry has no death dates). 148 tests pass on main.
