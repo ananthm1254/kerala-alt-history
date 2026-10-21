@@ -120,7 +120,11 @@ decided as they come.
   export zones, directed credit, the large business groups) comes before Gulf money arrives from 1973. Remittances are
   turned into investment through Kerala's own banks, a sterilising fund and Kerala contractors in the Gulf. A
   corporatist labour pact replaces Korea's wage repression. The ceiling is roughly Malaysia's (manufacturing 20–25% of
-  output), not Korea's. Free trade with India is a recurring flashpoint.
+  output), not Korea's. Free trade with India is a recurring flashpoint. **Countering Gulf wage inflation (user,
+  2026-10-22):** (1) temporary work permits for Indian workers, mainly from Tamil Nadu, layered on the open border
+  (Singapore-style levy and caps with workers' rights, not kafala); (2) investment in skilled, high-value industries
+  that use Kerala's human capital (an Ireland-style development agency: electronics, pharmaceuticals, fine chemicals,
+  rare earths, ship design, medical devices, later software).
 - **E. Sri Lanka (1948–2009).** The chain from Ceylon's citizenship laws to the end of the war reaches Kerala through
   repatriates, its own Tamil taluks, coastal security and neutral diplomacy. Kerala can inherit the investment,
   tourism and hub role Colombo lost after 1983. Needs a branch-check before canon.

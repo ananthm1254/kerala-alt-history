@@ -142,6 +142,39 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
     the same response.
   - **Korea's export turn:** a devaluation and an interest-rate reform in 1964–65, with deposit rates raised from 12% to
     26.4% to draw in savings [W]. That's a template for the 1966 decision.
+- **Two counters to Gulf-driven wage inflation (user direction, 2026-10-22):**
+  1. **Temporary work permits for Indian workers, mainly from Tamil Nadu.** This is grounded: real Kerala filled
+     the gap left by Gulf emigration with workers from other states. Tamil workers came first, from the 1970s–80s,
+     then workers from Bengal, Odisha and Assam. Kerala now has millions of such workers (numbers to research). Points
+     for this world:
+     - **The treaty question comes first.** The 1948 working terms already give an open border with no passports, so
+       Indians can probably enter, and perhaps work, freely. Kerala then needs a **work-permit regime layered on the open
+       border**, not a visa. Whether it may restrict work by Indian citizens, or only regulate it, depends on how the
+       Treaty of Friendship is read. That's a decision (below).
+     - **Model:** Singapore's work permits, with a foreign-worker levy and caps on the share of foreign workers per
+       firm (1980s), rather than the Gulf's kafala system. Kerala's own people suffer under kafala in the Gulf, so
+       copying it would be a political scandal. Workers would have rights, housing standards and permits not tied to
+       one employer.
+     - **Effect:** the permits hold down wages in construction, farming, headload work and services, which is where
+       Dutch disease bites, while Keralites move up into skilled jobs or go to the Gulf. The levy is revenue.
+     - **Frictions to simulate:** unions and the CPK (protecting local wages, against "cheap Tamil labour"); Tamil
+       Nadu politics (the DMK from 1967 sees both remittances and mistreatment); Kerala's own Tamil taluks and the
+       border question (E23); communal and housing tensions in the towns; and the pressure to give long-stayers
+       residence after the 7-year citizenship rule.
+  2. **Investment in skilled, high-value industries that use Kerala's human capital.** Grounded in Ireland's
+     approach from the 1970s: low tax, an educated English-speaking workforce, and its development agency (the IDA)
+     courting electronics and pharmaceutical multinationals. Also Singapore's deliberate high-wage push of 1979–81
+     to move up from assembly.
+     - **Candidates:** electronics (Keltron, 1973, is real), pharmaceuticals and fine chemicals (FACT, TCC), rare-earth
+       and titanium chemistry, ship design and repair (Cochin), precision engineering and instruments, medical devices
+       (a natural next step from rubber goods and Kerala's health workforce), and later software (arc F).
+     - **This turns high wages from a problem into a filter.** Labour-heavy work goes to the permit workforce or stays
+       small; Kerala graduates go into high-productivity jobs. That also eases the educated-unemployment hazard (C).
+     - **Neutrality as an asset:** a non-aligned, stable, English-speaking Kerala can court US, European and Japanese
+       firms at once.
+  Together this is a **two-tier labour market**, as in Singapore and the Gulf. The sim must carry its costs: a
+  nativist backlash, abuse of permit workers, and the risk that the permit workforce becomes permanent, with no path
+  to citizenship.
 
 ### E. The Sri Lankan war and its effects (user 4), 1956–2009 — research first
 Not a single event but a chain; each link touches Kerala differently. Needs a `/branch-check` before canon.
@@ -267,6 +300,9 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
 11. ✚ Monazite for wheat: whether to sell thorium concentrates to the US for food aid (1950–52), set against armed
     neutrality and India's objections. (From the 2026-10-21 research.)
 12. ✚ Whether to take estate-Tamil repatriates from Ceylon (1964–76), and on what terms.
+13. ✚ Whether the Treaty of Friendship lets Indian citizens work freely in Kerala. Then the work-permit regime for
+    Indian workers: its start date, levy, caps, rights, and any path to residence (1970s–).
+14. ✚ An industrial development agency (Ireland's IDA as the model) and its target industries (late 1960s–1970s).
 
 ## Research status (2026-10-21)
 Collected in R-0001 (8 notes and 24 CSVs in `research/`), checked by T-0002, and reviewed in
