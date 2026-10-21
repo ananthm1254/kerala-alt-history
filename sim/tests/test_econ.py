@@ -164,3 +164,43 @@ def test_geography_change_log_moves_the_map():
     assert moved.region_pop_share()[1] < base.region_pop_share()[1]
     x = np.ones((5, len(SECTORS))); x[4] = 0
     assert moved.district_values(x).loc["Palakkad", "modern_mfg"] != base.district_values(x).loc["Palakkad", "modern_mfg"]
+
+
+# ------------------------------------------------------------------------------------------------ E0-4 legacy
+import json as _json  # noqa: E402
+
+from kerala_sim.econ import legacy  # noqa: E402
+from kerala_sim.paths import RUNS  # noqa: E402
+
+HAVE_RUN = (RUNS / legacy.CANON_RUN / "months.json").exists() and (RUNS / legacy.PREVIEW / "kickoff.json").exists()
+needs_run = pytest.mark.skipif(not HAVE_RUN, reason="approved run month-1947-1948-s1948 not in runs/")
+
+
+@needs_run
+def test_legacy_reproduces_approved_run_exactly():
+    res = legacy.run_1947_48()
+    assert res.compare_with_run() == []                       # every climate/food/money float identical
+    saved = pd.read_csv(RUNS / legacy.CANON_RUN / "indicators.csv").set_index("period")
+    t = res.table().set_index("period")
+    assert (t.cpi.round(1) == saved.cpi_1939_100).all()
+    assert (t.rice_imports_t.round() == saved.rice_imports_t).all()
+    assert (t.rbk_notes_crore.round(1) == saved.rbk_notes_crore).all()
+    assert (t.rice_stock_months.round(2) == saved.rice_stock_months).all()
+
+
+@needs_run
+def test_legacy_matches_canon_numbers():
+    res = legacy.run_1947_48()
+    t = res.table().set_index("period")
+    assert round(t.cpi.loc["1948-12"]) == 342 and round(t.cpi.max()) == 367 and t.cpi.idxmax() == "1948-07"
+    assert round(t.rbk_notes_crore.loc["1948-12"], 1) == 19.6
+    assert abs(res.year_total(1948, "imports_t") - 0.47e6) < 0.02e6
+    assert "CPI" in res.summary()
+
+
+@needs_run
+def test_legacy_responds_to_its_input():
+    """Not a replay of a file: a different population changes the answer."""
+    base, big = legacy.run_1947_48(), legacy.run_1947_48(pop1=legacy.preview_population()[1] * 1.05)
+    assert big.year_total(1948, "imports_t") > base.year_total(1948, "imports_t")
+    assert big.compare_with_run() != []

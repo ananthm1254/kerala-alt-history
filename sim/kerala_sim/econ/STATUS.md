@@ -5,7 +5,7 @@
 ## Where it stands (2026-10-21)
 - Research done (`research/`, reference only). Data builders and processed data done (`sim/data/build_econ_*.py`).
 - Design v2 (`DESIGN.md`, lean): the user said to go ahead with code writing in a Sonnet session (2026-10-21); the cuts stay reversible module by module. v1 is archived in `archive/`. All researched data (`research/`, `sim/data/processed/econ/`, manual CSVs) is kept and used through the E0-2 digest.
-- E0 framework in progress (see the log); no E1 engine code yet.
+- E0-1 to E0-4 done (framework, digest, regions, legacy months); E0-5 (balanced 1948 SAM, for the user's approval) is next. No E1 engine code yet.
 
 ## How to continue cheaply
 1. One packet per session. Do not start the next one in the same session unless it is tiny.
@@ -23,7 +23,7 @@ Model = what the packet needs if delegated (or which model to run the session on
 | E0-1 | Package skeleton: `state.py`, `accounts.py` (invariants), `__main__.py` CLI stub, `tests/test_econ.py`; re-mark `simulation-points.csv` statuses to v2 scope | DESIGN §3–4, `kerala_sim/runlog.py`, `politics/__main__.py` | a zero state saves, loads, and passes invariants | Sonnet | x |
 | E0-2 | Input digest: `sim/data/build_econ_inputs.py` → `processed/econ_inputs.csv` with only the series E1 uses (list them in the script) | BRIEF data table, heads of the processed CSVs | digest < 2 MB, every series has unit and source | Haiku (`scout`) given the series list, else Sonnet | x |
 | E0-3 | `regions.py`: region axis and taluk/district downscaling from `politics/geography.at(year)` and 2011 shares | `politics/geography.py`, manual district GDVA | shares sum to 1; a change-log move moves the map | Sonnet | x |
-| E0-4 | `legacy.py`: wrap `economy_m` for 1947–48 and test exact reproduction | `monthly/economy_m.py`, the s1948 run | test passes bit-for-bit | Sonnet | |
+| E0-4 | `legacy.py`: wrap `economy_m` for 1947–48 and test exact reproduction | `monthly/economy_m.py`, the s1948 run | test passes bit-for-bit | Sonnet | x |
 | E0-5 | 1948 benchmark SAM balanced to the canon numbers in BRIEF; table for the user's approval | BRIEF, `periods/y1947_1948_canon.py` | invariants hold; benchmark table shown to the user | Opus (`architect`) | |
 
 ### E1 (canon 1949–56)
@@ -45,3 +45,4 @@ E2 and E3 packets are written here when E1 is done (outline in DESIGN §4, §6).
 - 2026-10-21: E0-1 done: `state.py`, `accounts.py`, `__main__.py` stub, `tests/test_econ.py` (7 tests); `simulation-points.csv` re-marked to v2 (63 taluk/district rows -> derived at 5 regions, 3 deferred: NA16, EX05, OU04; notes say why). A-EC1, A-EC2 registered.
 - 2026-10-21: E0-2 done: `sim/data/build_econ_inputs.py` -> `processed/econ_inputs.csv` (1.86 MB, 18k rows, 459 series, 9 groups, committed with `git add -f`); `econ/inputs.py` loader reads only the digest; A-EC3. Data gaps in the digest (nothing fetched): (1) RBI bank rate 1950- (HBIE table 40 was not extracted; WDI `FR.INR.LEND` from 1960 stands in; before that use A-MO1's 3%); (2) world prices before 1960 except oil (Energy Institute 1861-); (3) UN Comtrade India unit values only 1988-95 (preview API limit; heading 0801 net weight is not in tonnes, so cashew needs FAOSTAT prices 1991- or heading 0802); (4) pepper, cashew, copra and coir have no Pink Sheet price (FAOSTAT India producer price 1991- and Comtrade unit values stand in); (5) district GDVA only 2022-23, taluk shares come from 2011 Census (E0-3); (6) PLFS only 2017-; Kerala unemployment 1950-2016 not in the digest.
 - 2026-10-21: E0-3 done: `regions.py` (1 or 5 regions, islands flag off by default; taluk and district downscaling from `politics/geography.at(year)`, 2011 persons and 2022-23 district GDVA intensity); 4 tests (shares sum to 1, regions add back, islands flag, a `taluk_transfer` moves the map). A-EC4, A-EC5, D-EC-1 registered. Decision for the user: the Islands unit (not approved) stays off; its 0.19% population share is a placeholder.
+- 2026-10-21: E0-4 done: `legacy.py` replays `economy_m` for Aug 1947 - Dec 1948; tests show every climate/food/money float equals `month-1947-1948-s1948` (CPI 341.8 in Dec, peak 367.1 in Jul, 1948 rice imports 0.472 Mt, notes Rs 19.6 crore). `python -m kerala_sim.econ legacy` prints it. A-EC6 registered. `sim/tests`: 68 pass. Next: E0-5 (Opus).
