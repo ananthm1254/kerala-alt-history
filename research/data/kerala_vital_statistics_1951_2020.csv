@@ -1,22 +1,22 @@
 year,value,unit,source,tag
-1955,38.9,Births per 1000 persons (Kerala Crude Birth Rate - CBR 1951-60 avg),Census of India / Sample Registration System (SRS),[S]
-1955,16.1,Deaths per 1000 persons (Kerala Crude Death Rate - CDR 1951-60 avg),Census of India / SRS,[S]
-1955,5.6,Children per woman (Kerala Total Fertility Rate - TFR estimate),Census of India / Registrar General,[W]
-1971,31.1,Births per 1000 persons (Kerala CBR 1971),SRS Bulletin / Registrar General of India,[S]
-1971,9.0,Deaths per 1000 persons (Kerala CDR 1971),SRS Bulletin / Registrar General of India,[S]
-1971,4.1,Children per woman (Kerala TFR 1971),SRS Bulletin / Registrar General of India,[S]
-1981,25.6,Births per 1000 persons (Kerala CBR 1981),SRS Bulletin / Registrar General of India,[S]
-1981,6.6,Deaths per 1000 persons (Kerala CDR 1981),SRS Bulletin / Registrar General of India,[S]
-1981,2.8,Children per woman (Kerala TFR 1981),SRS Bulletin / Registrar General of India,[S]
-1991,18.3,Births per 1000 persons (Kerala CBR 1991),SRS Bulletin / Registrar General of India,[S]
-1991,6.0,Deaths per 1000 persons (Kerala CDR 1991 - lowest recorded trough),SRS Bulletin / Registrar General of India,[S]
-1991,1.8,Children per woman (Kerala TFR 1991; fell below 2.1 replacement c. 1988),SRS / NFHS-1 (1992-93),[S]
-2001,17.2,Births per 1000 persons (Kerala CBR 2001),SRS Bulletin / Registrar General of India,[S]
-2001,6.4,Deaths per 1000 persons (Kerala CDR 2001),SRS Bulletin / Registrar General of India,[S]
-2001,1.7,Children per woman (Kerala TFR 2001),SRS / NFHS-2,[S]
-2011,15.2,Births per 1000 persons (Kerala CBR 2011),SRS Bulletin / Registrar General of India,[S]
-2011,7.0,Deaths per 1000 persons (Kerala CDR 2011 - rise due to population ageing),SRS Bulletin / Registrar General of India,[S]
-2011,1.7,Children per woman (Kerala TFR 2011),SRS / NFHS-3/4,[S]
-2020,13.2,Births per 1000 persons (Kerala CBR 2020),SRS Statistical Report 2020,[S]
-2020,7.2,Deaths per 1000 persons (Kerala CDR 2020),SRS Statistical Report 2020,[S]
-2020,1.5,Children per woman (Kerala TFR 2020),SRS 2020 / NFHS-5 (2019-21),[S]
+1955,38.9,Births per 1000 persons (Kerala Crude Birth Rate - CBR 1951-60 avg),Census of India / Sample Registration System (SRS),W
+1955,16.1,Deaths per 1000 persons (Kerala Crude Death Rate - CDR 1951-60 avg),Census of India / SRS,W
+1955,5.6,Children per woman (Kerala Total Fertility Rate - TFR estimate),Census of India / Registrar General,W
+1971,31.1,Births per 1000 persons (Kerala CBR 1971),SRS Bulletin / Registrar General of India,W
+1971,9.0,Deaths per 1000 persons (Kerala CDR 1971),SRS Bulletin / Registrar General of India,W
+1971,4.1,Children per woman (Kerala TFR 1971),SRS Bulletin / Registrar General of India,W
+1981,25.6,Births per 1000 persons (Kerala CBR 1981),SRS Bulletin / Registrar General of India,W
+1981,6.6,Deaths per 1000 persons (Kerala CDR 1981),SRS Bulletin / Registrar General of India,W
+1981,2.8,Children per woman (Kerala TFR 1981),SRS Bulletin / Registrar General of India,W
+1991,18.3,Births per 1000 persons (Kerala CBR 1991),SRS Bulletin / Registrar General of India,W
+1991,6.0,Deaths per 1000 persons (Kerala CDR 1991; lowest historical CDR),SRS Bulletin / Registrar General of India,W
+1991,1.8,Children per woman (Kerala TFR 1991; below replacement level 2.1),SRS Bulletin / NFHS-1,W
+2001,17.2,Births per 1000 persons (Kerala CBR 2001),SRS Bulletin / Registrar General of India,W
+2001,6.4,Deaths per 1000 persons (Kerala CDR 2001),SRS Bulletin / Registrar General of India,W
+2001,1.7,Children per woman (Kerala TFR 2001),SRS Bulletin / NFHS-2,W
+2011,15.2,Births per 1000 persons (Kerala CBR 2011),SRS Bulletin / Registrar General of India,W
+2011,7.0,Deaths per 1000 persons (Kerala CDR 2011; structural rise from ageing),SRS Bulletin / Registrar General of India,W
+2011,1.7,Children per woman (Kerala TFR 2011),SRS Bulletin / NFHS-3/4,W
+2020,13.2,Births per 1000 persons (Kerala CBR 2020),SRS Statistical Report 2020,W
+2020,7.2,Deaths per 1000 persons (Kerala CDR 2020),SRS Statistical Report 2020,W
+2020,1.5,Children per woman (Kerala TFR 2020),NFHS-5 (2019-21) / SRS 2020,W

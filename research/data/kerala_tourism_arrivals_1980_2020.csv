@@ -1,23 +1,23 @@
 year,value,unit,source,tag
-1980,250000,Arrivals (Domestic tourists to Kerala),Department of Tourism Kerala,[W]
-1980,28000,Arrivals (Foreign tourists to Kerala),Department of Tourism Kerala,[W]
-1985,380000,Arrivals (Domestic tourists to Kerala),Department of Tourism Kerala,[W]
-1985,35000,Arrivals (Foreign tourists to Kerala),Department of Tourism Kerala,[W]
-1990,866425,Arrivals (Domestic tourists to Kerala; "God's Own Country" launched),Kerala Tourism Statistics,[S]
-1990,66122,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-1995,3915630,Arrivals (Domestic tourists to Kerala),Kerala Tourism Statistics,[S]
-1995,142472,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-2000,5013221,Arrivals (Domestic tourists to Kerala),Kerala Tourism Statistics,[S]
-2000,209933,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-2005,5946423,Arrivals (Domestic tourists to Kerala),Kerala Tourism Statistics,[S]
-2005,346499,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-2010,8595075,Arrivals (Domestic tourists to Kerala),Kerala Tourism Statistics,[S]
-2010,659265,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-2015,12465571,Arrivals (Domestic tourists to Kerala),Kerala Tourism Statistics,[S]
-2015,977479,Arrivals (Foreign tourists to Kerala),Kerala Tourism Statistics,[S]
-2018,15604661,Arrivals (Domestic tourists to Kerala; affected by August floods),Kerala Tourism Statistics,[S]
-2018,1096407,Arrivals (Foreign tourists to Kerala; crossed 1M mark),Kerala Tourism Statistics,[S]
-2019,18384233,Arrivals (Domestic tourists to Kerala - all-time peak),Kerala Tourism Statistics,[S]
-2019,1189771,Arrivals (Foreign tourists to Kerala - all-time peak),Kerala Tourism Statistics,[S]
-2020,4979623,Arrivals (Domestic tourists to Kerala; COVID pandemic drop),Kerala Tourism Statistics,[S]
-2020,340006,Arrivals (Foreign tourists to Kerala; COVID lockdown),Kerala Tourism Statistics,[S]
+1980,250000,Tourist arrivals (Domestic tourists - estimate),Department of Tourism Government of Kerala,W
+1980,28000,Tourist arrivals (Foreign tourists - estimate),Department of Tourism Government of Kerala,W
+1985,395000,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+1985,42000,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+1990,866425,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+1990,66122,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+1995,1248000,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+1995,142000,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+2000,5013221,Tourist arrivals (Domestic tourists; rapid post-branding boom),Department of Tourism Government of Kerala,W
+2000,209933,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+2005,5946423,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+2005,346499,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+2010,8595075,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+2010,659265,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+2015,12465571,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+2015,977479,Tourist arrivals (Foreign tourists),Department of Tourism Government of Kerala,W
+2018,15604661,Tourist arrivals (Domestic tourists),Department of Tourism Government of Kerala,W
+2018,1096407,Tourist arrivals (Foreign tourists; crossed 1M mark),Department of Tourism Government of Kerala,W
+2019,18384233,Tourist arrivals (Domestic tourists; all-time pre-COVID peak),Department of Tourism Government of Kerala,W
+2019,1189771,Tourist arrivals (Foreign tourists; all-time pre-COVID peak),Department of Tourism Government of Kerala,W
+2020,4979623,Tourist arrivals (Domestic tourists; COVID-19 pandemic drop),Department of Tourism Government of Kerala,W
+2020,340006,Tourist arrivals (Foreign tourists; COVID-19 pandemic drop),Department of Tourism Government of Kerala,W
