@@ -42,7 +42,8 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
 
 speaker:
   title: Speaker of the Assembly
-  holders: []               # not named in canon: open for the next proposal (the legislature engine leaves the chair unnamed)
+  holders:
+  - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949)"}
 state_council:
   composition: "open for the user; the legislature engine's default (A-LG-K2): 22 elected by local bodies, 15 Crown nominees on the government's advice; 6-month delaying power"
 crown_reserve_powers: "open for the user; engine default (A-LG-K1): assent never refused for ordinary bills; 3% chance of returning a bill that cuts the Crown's powers"

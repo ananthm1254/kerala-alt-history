@@ -27,8 +27,8 @@ LEG = "leg-1949-s1949"
 MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
       "November", "December"]
 MONTHS = [(1949, m) for m in range(1, 13)]
-STATUS = "draft"             # simulated 2026-10-22; set to "approved" when the user approves the 1949 batch
-APPROVED = "approved"
+STATUS = "approved"          # the user approved the 1949 batch, 2026-10-22 ("Ok approved")
+APPROVED = "approved 2026-10-22"
 APPROVE_TEXT = [             # wording that was "pending approval" while the batch was a draft
     (" (pending approval of who calls the [[Constituent Assembly of Kerala]], its form and timetable)",
      " (who called the [[Constituent Assembly of Kerala]], and its form, were settled by the user's approval of the batch)"),
@@ -205,7 +205,7 @@ def write_month(y, m, M, K7, F, B, L, NARR):
     fm = ["---", f"title: {MN[m]} {y}", f"period: {key}", f"status: {STATUS}", f"summary: \"{n.get('summary', '')}\"",
           f"sim_runs: [{RID}, kickoff-1949-preview-s1949, econ-1948-1952-sovereign-e1-s0" + (f", {LEG}" if L.get(key) else "") + "]",
           f"real_sources: [research/real/{y}.md]", "decisions: [" + ", ".join(json.dumps("approved 2026-10-22: " + d, ensure_ascii=False) for d in n.get("decisions", [])) + "]",
-          f"storylines: [{', '.join(n.get('storylines', []))}]", ('approved: "pending (the 1949 batch)"' if STATUS != "approved" else 'approved: "the 1949 batch"'), "---", ""]
+          f"storylines: [{', '.join(n.get('storylines', []))}]", ('approved: "pending (the 1949 batch)"' if STATUS != "approved" else 'approved: "2026-10-22 (user: Ok approved)"'), "---", ""]
     title = f"# {MN[m]} {y}" + (" (from 15 August)" if (y, m) == (1947, 8) else "")
     body = [title, "", f"*Previous: {nb_prev} · Next: {nb_next} · Year: [[{y}]]*", ""]
     if (y, m) == (1947, 8):

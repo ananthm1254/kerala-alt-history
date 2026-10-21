@@ -138,7 +138,7 @@ stands, D9 of 1948); *Vellinakshatram* (January), Udaya's first film, enters the
   the audit and fact-check, then a commit.
 
 ## The year in brief
-*Simulated 2026-10-22 (`month-1949-s1949`, `leg-1949-s1949`); the month files are drafts until the user approves the 1949 batch.*
+*Simulated 2026-10-22 (`month-1949-s1949`, `leg-1949-s1949`); **batch approved by the user 2026-10-22** ("Ok approved").*
 
 **Politics.** The [[Constituent Assembly of Kerala|Constituent Assembly]] first sat in [[February 1949]] and spent the year in committee (26 sittings); its contested chapters, with the electoral chapter last, fall in 1950–51. V. Itty Kurian was elected Speaker. The [[Communist Party of Kerala]] left the agitation line in [[April 1949]], and its vote intention rose from 18% to 22%; the government's approval eased from 39.4% to 37.5%. The RSS ban was lifted in February. The Assembly passed the Passports and Foreigners Act, the Haj Committee Act and the ME 1125 Finance Act.
 

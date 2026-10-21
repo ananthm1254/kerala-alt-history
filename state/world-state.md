@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1949** (approved 2026-10-20) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1950** (approved 2026-10-22) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -34,7 +34,8 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 
   **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
 - **1947–48 batch approved 2026-10-20**: proposal and overview `timeline/1948/_year.md`; months `timeline/1947/08`–`1948/12`; runs `kickoff-1948-preview-s1948`, `month-1947-1948-s1948`, `leg-1947-1948-s1948`. Canon politics state: `runs/politics_current.txt`.
-- **1949 proposal approved 2026-10-22** (`timeline/1949/_year.md`, run `kickoff-1949-preview-s1949`): bilateral relations (Pakistan and others, registry `state/registries/foreign_relations.yaml`), the devaluation, the Commonwealth, the CPK's parliamentary line, the electoral chapter last, malaria control. Next: the 1949 month runs.
+- **1949 proposal approved 2026-10-22** (`timeline/1949/_year.md`, run `kickoff-1949-preview-s1949`): bilateral relations (Pakistan and others, registry `state/registries/foreign_relations.yaml`), the devaluation, the Commonwealth, the CPK's parliamentary line, the electoral chapter last, malaria control. 
+- **1949 batch approved 2026-10-22** (user: "Ok approved"): months `timeline/1949/01`–`12`, runs `month-1949-s1949`, `leg-1949-s1949`. Next: the 1950 year proposal (Korea from June; the census in March 1951 and the general election by February 1951 ahead).
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
@@ -64,6 +65,15 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1950 (approved 2026-10-22; monthly batch 1949)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 140 of 160); cabinet unchanged since Sep 1948. Speaker **V. Itty Kurian** (KSC, from Feb 1949). Approval **37.5%**; vote intention KSC 33%, CPK 22%. The **Constituent Assembly** (the sitting Assembly) has sat since Feb 1949, in committee; chapters in 1950–51, electoral chapter last. General election due by **Feb 1951**.
+- **Laws 1949:** Passports and Foreigners Act (Mar), Haj Committee Act and the ME 1125 Finance Act (Aug), a resolution endorsing the Commonwealth application (Aug, 132–16); the RSS ban lifted (Feb).
+- **Foreign:** **Commonwealth member (Oct 1949)** with its own Maharaja; WHO (Jun), IMF and World Bank (Sep), Asian Games Federation (founder, Feb). Eight resident posts (Delhi, London, Colombo, Washington, Paris, the Karachi trade commission, Rangoon, the Singapore commissioner). Pakistan: trade-level relations; legations and a trade arrangement deferred; visa letters with India. Holy See relations (Oct); Indonesia recognised; China to be recognised in Jan 1950; Moscow non-resident. Mahé: a referendum date named for 1950.
+- **Defence:** Kerala Defence Force at full strength, **6,200 regulars** (Dec 1949), reserve building.
+- **Economy and money:** devalued with India (19 Sep 1949), peg 1:1 kept (US$0.21 per rupee). Consumer index 352 (Dec; about +3% on the year). Real output +1.7% (E1). Rice imports about 0.54 Mt (Burma late; Siam 60,000 t). Reserve Bank notes Rs 39.2 crore. ME 1125: revenue Rs 2,322 lakh; revenue deficit Rs 37 lakh in the estimates, about +Rs 72 lakh revised.
+- **Society:** population **17.12 M** (1 Jan 1950); adult literacy 61.3%; death rate 18.8. Malaria control from Jul 1949. The first Cochin Jewish families left for Israel. About 700 Hajj pilgrims. A failed 29-day coir strike (Aug); a land clash in Ernad and a Tamil-taluk hartal in Devikulam (Dec).
+- **Culture and sport:** Ulloor died (Jun). Police AC won the first Kerala Football League (1948–49); Travancore the inter-division title (May).
 
 ## State at 1 January 1949 (approved 2026-10-20; monthly batch Aug 1947 – Dec 1948)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 140 of 160). Cabinet as `state/registries/offices.yaml` (D10); Panampilly Govinda Menon resigned Sep 1948, M. P. John Varkey at Industries and Labour. Approval **39.8%** (from 47.6% in Aug 1947; prices). Vote intention KSC 35%, CPK 18%. No by-election, split or fall drawn. The Assembly resolved on 12 Nov 1948 (137–11) to call a **Constituent Assembly**: the sitting Assembly will sit as the constituent body from Feb 1949 (approved). Open: the Speaker, the State Council's composition, the Crown's reserve powers.
