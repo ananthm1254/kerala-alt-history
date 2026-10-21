@@ -7,7 +7,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High, 501 s) | reviewed (merged) | agy/T-0004 | 20 tests, 114 total pass; spec followed |
 | T-0005 | Import approved canon runs 1947–49 into the World (P0; absorbs T-0009) | cli (Gemini, 702 s) | reviewed (merged) | agy/T-0005 | 11 tests; 1947–48 and 1949 reproduced exactly; one spec gap fixed by Claude |
 | T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli (Gemini) | reviewed (merged) | agy/T-0006 | 9 tests; exact parity 1947-08..1949-12 native and via handover |
-| T-0007 | Adapters: politics, legislature, econ; 1949 smoke run (P0) | cli | open | — | after T-0006 |
+| T-0007 | Adapters: politics, legislature, econ; 1950 smoke run (P0) | cli | running | agy/T-0007 | wiring copied from the 1949 canon scripts; elections not run yet |
 | T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
 | T-0008 | World diff and consistency check v0 (P0) | cli | running | agy/T-0008 | parallel with T-0006 (disjoint files) |
 | T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli | running | — | research; can run now |
