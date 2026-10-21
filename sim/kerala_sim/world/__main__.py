@@ -69,7 +69,7 @@ def cmd_run(args):
     run(world, args.start, args.end, canon_source=canon)
     out_dir = write_run(
         world,
-        period=f"{args.start}..{args.end}",
+        period=f"{args.start}_{args.end}",
         tag=args.tag or "",
         log=not args.no_log,
     )
@@ -97,7 +97,7 @@ def cmd_rerun(args):
 
     canon = CanonSource()
     run(world, start, end, canon_source=canon)
-    out_dir = write_run(world, period=f"{start}..{end}", tag=tag, log=not args.no_log)
+    out_dir = write_run(world, period=f"{start}_{end}", tag=tag, log=not args.no_log)
     print(f"Rerun completed: {out_dir}")
 
 

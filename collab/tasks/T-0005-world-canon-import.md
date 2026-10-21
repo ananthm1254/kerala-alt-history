@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude (rewritten after T-0004 was merged; now also covers 1949, formerly T-0009)
@@ -233,4 +233,7 @@ def test_parse_span():                # the four parse_span cases above
   event text)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. Correct to spec. Gemini rightly reported BLOCKED on one point: `test_world.py`
+hard-coded 6 engines (a gap in Claude's spec); Claude changed that test to count only toy engines. Claude also changed
+run periods from `A..B` to `A_B` (folder names with `..` are awkward on Windows). 125 tests pass on main; `rerun 1949`
+reproduces `month-1949-s1949` exactly (events, draws, indicators).

@@ -288,8 +288,7 @@ def test_write_run_folder(tmp_path, monkeypatch):
 
 def test_registry_yaml_loads():
     eng_yaml = paths.SIM / "params" / "engines.yaml"
-    engs = registry.load_engines(eng_yaml, include_disabled=True)
-    assert len(engs) == 6
+    engs = [e for e in registry.load_engines(eng_yaml, include_disabled=True) if e.key.startswith("toy")]
     assert [e.key for e in engs] == [
         "toyclock",
         "toyreader",
