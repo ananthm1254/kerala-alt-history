@@ -82,7 +82,10 @@ still made as the events come.
    technical bodies; it keeps out of blocs and other people's quarrels (consistent with "Kerala stays out of global
    politics").
 2. **India: friendship with sovereignty.** Kerala keeps its own sovereignty and its own military, which stays minor
-   compared with India's. No military clause with India (the Treaty of Friendship).
+   compared with India's. No military clause with India (the Treaty of Friendship). **Border (user revision
+   2026-10-22):** a trade treaty without an open border. Travel is on a non-passport Kerala–India Travel Permit (no
+   work), with local border passes; work needs a passport and a work permit. The regime may change by stages
+   (`timeline/proposed/archive/treaty-border-regime.md`).
 3. **The Cold War reaches the Communist Party of Kerala.** Real Cold War events (`sim/calendar/real/cold_war.csv`)
    move the CPK's line, radicalism, splits and the government's response; each is handled as it comes.
 4. **Language and the border are critical.** When India's struggles for linguistic states begin, Kerala's minority
@@ -121,8 +124,8 @@ decided as they come.
   turned into investment through Kerala's own banks, a sterilising fund and Kerala contractors in the Gulf. A
   corporatist labour pact replaces Korea's wage repression. The ceiling is roughly Malaysia's (manufacturing 20–25% of
   output), not Korea's. Free trade with India is a recurring flashpoint. **Countering Gulf wage inflation (user,
-  2026-10-22):** (1) temporary work permits for Indian workers, mainly from Tamil Nadu, layered on the open border
-  (Singapore-style levy and caps with workers' rights, not kafala); (2) investment in skilled, high-value industries
+  2026-10-22):** (1) temporary work permits for Indian workers, mainly from Tamil Nadu, on top of the semi-open border
+  (travel permit; passport plus work permit for work; later a restricted Kerala–India passport; Singapore-style levy and caps with workers' rights, not kafala); (2) investment in skilled, high-value industries
   that use Kerala's human capital (an Ireland-style development agency: electronics, pharmaceuticals, fine chemicals,
   rare earths, ship design, medical devices, later software).
 - **E. Sri Lanka (1948–2009).** The chain from Ceylon's citizenship laws to the end of the war reaches Kerala through

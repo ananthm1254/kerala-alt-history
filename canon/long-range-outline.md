@@ -147,10 +147,11 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
      the gap left by Gulf emigration with workers from other states. Tamil workers came first, from the 1970s–80s,
      then workers from Bengal, Odisha and Assam. Kerala now has millions of such workers (numbers to research). Points
      for this world:
-     - **The treaty question comes first.** The 1948 working terms already give an open border with no passports, so
-       Indians can probably enter, and perhaps work, freely. Kerala then needs a **work-permit regime layered on the open
-       border**, not a visa. Whether it may restrict work by Indian citizens, or only regulate it, depends on how the
-       Treaty of Friendship is read. That's a decision (below).
+     - **The treaty is settled (user revision, 2026-10-22):** the border is semi-open. Indians visit on a
+       non-passport Kerala–India Travel Permit that forbids work, and work needs a passport and a Kerala work permit.
+       The guest-worker scheme is therefore a **sector work-permit and levy** on that base, probably with a cheap
+       restricted Kerala–India passport, as Malaysia and Singapore used from 1967 (`timeline/proposed/archive/
+       treaty-border-regime.md`). The price is reciprocity for Malayalis working in Indian cities.
      - **Model:** Singapore's work permits, with a foreign-worker levy and caps on the share of foreign workers per
        firm (1980s), rather than the Gulf's kafala system. Kerala's own people suffer under kafala in the Gulf, so
        copying it would be a political scandal. Workers would have rights, housing standards and permits not tied to
@@ -249,7 +250,7 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
 - **"Extremely stable" must be earned, not stated:** it comes from MMP (A), the labour pact (D), no coups, steady
   courts and a clean central bank, and the sim measures it (a rule-of-law and stability index).
 - **Hard conflicts:** an offshore centre needs a convertible currency and an open capital account, which clashes with
-  a 1:1 peg to an inconvertible rupee and an open border with India (capital flight route). So the peg must change
+  a 1:1 peg to an inconvertible rupee and free trade with India (a capital-flight route). So the peg must change
   before this arc (the 1966 decision in C, or later). India will push back on treaty shopping and hawala; the FATF
   (1989), the Asian crisis (1997) and 2008 are the stress tests.
 - **Research findings (2026-10-22, `research/real-it-finance-1965-2025.md`):**
@@ -300,8 +301,8 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
 11. ✚ Monazite for wheat: whether to sell thorium concentrates to the US for food aid (1950–52), set against armed
     neutrality and India's objections. (From the 2026-10-21 research.)
 12. ✚ Whether to take estate-Tamil repatriates from Ceylon (1964–76), and on what terms.
-13. ✚ Whether the Treaty of Friendship lets Indian citizens work freely in Kerala. Then the work-permit regime for
-    Indian workers: its start date, levy, caps, rights, and any path to residence (1970s–).
+13. ✚ The guest-worker permit regime for Indian workers on the semi-open border (treaty settled 2026-10-22): its start
+    date, levy, caps, rights, a restricted Kerala–India passport, and any path to residence (1970s–).
 14. ✚ An industrial development agency (Ireland's IDA as the model) and its target industries (late 1960s–1970s).
 
 ## Research status (2026-10-21)

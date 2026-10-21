@@ -33,7 +33,7 @@ Kerala had been one customs area since the convention of 1865 with Madras, which
 ## Terms
 The treaty itself provides for perpetual peace and friendship. The December 1947 protocol set the working terms:[^run]
 - **Trade.** Each state keeps its own tariff. Goods of either country cross free of duty. India's negotiators accepted Kerala's tariff on condition of a clause sharing the revenue from re-exported foreign goods (a negotiation draw; the alternatives were rules of origin alone, or interim terms).
-- **People.** Citizens of each state may cross the border without passports and reside under the other's laws.
+- **People.** The border is semi-open. Citizens of either state travel on a **Kerala–India Travel Permit**, a non-passport document issued by district offices, valid for two years and many entries, for stays of up to six months: visits, family, trade, study, pilgrimage and medical care, but not work. Residents of the border taluks hold local border passes for frequent short crossings. Work in either country needs a passport and the host state's work permit; citizens of the other state already working there on 15 August 1947 were grandfathered on registration. The terms follow the permit systems of the period, such as India's and Pakistan's of 1948.[^border]
 - **The Periyar lease** of 1886 continues on its terms.
 - **Currency.** The Indian rupee remains legal tender in Kerala until 15 August 1950, while the [[Reserve Bank of Kerala]] replaces Indian notes at par.
 - **Railways.** Kerala buys the Madras Railway's lines in Malabar and Canara at their book value, in ten yearly instalments.
@@ -57,3 +57,4 @@ The treaty exists only in this history. Its trade terms follow the user's change
 [^dir]: Directions after independence (user, 2026-10-20), `canon/premise.md`.
 [^run]: Simulation run `month-1947-1948-s1948` (K7 draws `treaty_month`, `treaty_india`, `railway_price`); [[December 1947]].
 [^bud]: Run `month-1947-1948-s1948`, `budget_1124.json`; [[July 1948]].
+[^border]: User canon revision of 2026-10-22, replacing free movement without passports; the frameworks behind it are in `timeline/proposed/archive/treaty-border-regime.md`.
