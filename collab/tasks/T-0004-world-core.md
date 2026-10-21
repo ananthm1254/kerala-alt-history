@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high   <!-- fallback claude-sonnet-4-6 if review rejects the first run -->
 created: 2026-10-22 by Claude (rewritten 2026-10-22 with full skeletons and tests)
@@ -476,4 +476,7 @@ Every test must be independent and must not write outside `tmp_path`.
 - `sim/tests/conftest.py`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. Followed the spec; 114 tests pass (94 + 20), re-run by Claude in the worktree; scope
+clean; main tree untouched during the run. Notes for later tasks: `World.history` is not saved in `world/`
+(run folders hold `months.json`, so `--from` resumes without history: fine); `write_run` uses `overwrite=True`
+(only `world-*` ids, no clash with canon runs).
