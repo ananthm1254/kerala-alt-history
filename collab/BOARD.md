@@ -10,7 +10,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0007 | Adapters: politics, legislature, econ; 1950 smoke run (P0) | cli | running | agy/T-0007 | wiring copied from the 1949 canon scripts; elections not run yet |
 | T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
 | T-0008 | World diff and consistency check v0 (P0) | cli (Gemini) | reviewed (merged) | agy/T-0008 | 14 tests; canon-folder write guard added by Claude |
-| T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli (Gemini) | reviewed (merged) | — | research; can run now |
+| T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli (Gemini) | reviewed (merged) | agy/T-0010 | 586 rows; rubber verified against UN bulletin OCR; coir and cashew not found |
 | T-0003 | Real world 1949 into research/real/1949.md | cli (Gemini Flash High, 1,179 s) | reviewed (merged) | agy/T-0003 | 58 searches, no page reads; Burma–China date and a Cochin Jews detail corrected, one line downgraded; key dates checked by Claude |
 | R-0001 | Long-range research brief (7+1 blocks) | ide (user) | reviewed: needs verification | — | 8 notes + 24 CSVs merged as unverified; review in `research/_briefs/R-0001-review.md` (no URLs, some invented citations) |
 | T-0002 | Verify R-0001 against the web, URL per `[S]` | cli (Gemini Flash; Sonnet run hit quota) | reviewed (merged) | agy/T-0002 | 239 -> 77 [S]; searches only, no page reads; one more invented citation removed by Claude |
