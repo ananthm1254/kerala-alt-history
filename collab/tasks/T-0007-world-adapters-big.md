@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high   <!-- fallback claude-sonnet-4-6 -->
 created: 2026-10-22 by Claude (rewritten after T-0006 was merged, with the wiring copied from the 1949 canon scripts)
@@ -214,4 +214,10 @@ def test_save_load(world, tmp_path):       # world.save(tmp_path); World.load(..
 - `sim/tests/test_world_monthly.py` (fixture pattern)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 9 tests; 157 pass on main. Smoke run `world-1947-08_1950-12-smoke-s1950` (left in the
+worktree, not canon) imports 1947-49 unchanged and runs 1950 natively. Findings for the next phases: (1) 1950 prices are
+flat because the WPI anchors end in Dec 1949 (P2-3 must feed T-0010's real series); (2) econ's 1949 revenue matches the
+canon budget (Rs 2,323 vs 2,322 lakh) but spending is Rs 2,170 vs 2,359 lakh: the approved 1949 spending decisions
+(missions, malaria, the Constituent Assembly) are not in econ's fiscal state, so a policy ledger must feed econ (new
+P2-5); (3) politics is nearly static in 1950 (approval 37.4 to 37.0) with no narrative events: K1/K7 (P1) supply them;
+(4) elections are flagged, not run: an elections adapter is needed before 1951 (new P1-7).

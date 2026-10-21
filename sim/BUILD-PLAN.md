@@ -119,6 +119,7 @@ Phases overlap where files do not: P4 runs alongside P3, and P2 research can sta
 | P1-3 | **Names research** (research task, ide) | Malayalam personal-name conventions by community (Nair, Ezhava, Namboothiri, Syrian Christian, Latin Catholic, Mappila, Dalit groups, Tamil and Konkani minorities), sex and era 1900–2020; house-name and initial systems; frequency lists where sourced. Output `research/names-kerala.md` + `sim/data/manual/names_*.csv` |
 | P1-4 | **K8 people + names** (`world/kits/people.py`, `world/kits/names.py`) | One registry for all notable people (merging `state/politicians.csv` and `wiki/_meta/entities.yaml` ids, read-only on those files: writes go to the run folder), fields: id, name, sex, community, birth, death, home taluk, careers. Life table by era for fictional people (Gompertz from SRS life tables); real people keep real dates (rule P-2, the open question on natural deaths stays the user's). Careers are allocated by other engines through `assign(role, criteria)`. Names drawn from P1-3's tables |
 | P1-5 | **K5 cohort** (`world/kits/cohort.py`) | Population array age (single years 0–100) × sex × community × division; step with ASFR, life table, migration flows by age profile; aggregation helpers. Validated by reproducing the real Kerala 1951–2011 census age pyramids from real SRS rates (backtest bar: total within 3%, 0–14 share within 2 points) |
+| P1-7 (new, from T-0007) | **Elections adapter** | `politics.run_election` wired in the World when due, with the result as a proposal that stops the run for the user; before 1951 |
 | P1-6 | **K2 tournament v1** (`world/kits/tournament.py`) | Generalise `monthly/kits.py` match and League: formats (league, groups + knockout, qualifiers, round robin), sport-specific match models (football Poisson; cricket a runs model; athletics a performance draw against the real field), real fields read from `calendar/real/*.csv` plus a results file per event; only Kerala's matches simulated when Kerala joins a real event |
 
 ### P2 — Data layer
@@ -127,6 +128,7 @@ Phases overlap where files do not: P4 runs alongside P3, and P2 research can sta
 | P2-1 = T-0010 (research, task file written) | D-EC-2: India's GDP deflator, WPI, CPI, INR/USD, bank rate 1949–60; London/Singapore/New York prices of rubber, tea, coffee, pepper, coconut oil and copra, coir, cashew kernels 1948–60, monthly where available (Korean War peak months matter). URL per `[S]`. Output `sim/data/manual/world_prices_1948_1960.csv` (+ notes) |
 | P2-2 (research) | Real exogenous series still missing for 1950–75: India GDP growth, oil price, Ceylon's export prices and budget; the US/UK immigration regime dates; IMD rain after 2015 (ERA5 or IMD gridded) |
 | P2-3 | `world/drivers.py`: one loader for every exogenous series (real by default; an alternate-world override file per series; a ledger entry for each override). `econ/drivers.py` and `monthly/economy_m.py` are migrated to read through it, with parity tests |
+| P2-5 (new, from T-0007) | **Policy ledger into econ**: approved spending and tax decisions (missions, programmes, duties) as named switches that `econ`'s fiscal state applies; the 1949 canon budget (ME 1125) reproduced from econ + ledger |
 | P2-4 | `world/bridge.py`: annual → monthly (Denton with a seasonal profile per series: births, deaths, output, tax receipts, harvests) and monthly → annual (sums, means, end-of-year). `econ` runs at the kickoff and its monthly paths come from here |
 
 ### P3 — Engines for 1949–56 (order = need-by)
@@ -225,3 +227,9 @@ those months filled too.
 - 2026-10-22: plan written; P0 task files T-0004 to T-0008 and the P2-1 research task T-0010 on the board (T-0010 can
   run now, in parallel with P0). T-0009 (1949 import) waits for the 1949 canon commit. Dispatch order: T-0004 →
   T-0005 → T-0006 → T-0007, with T-0008 after T-0005; P1 task files are written when T-0004 is merged.
+- 2026-10-22: **P0 complete** (T-0004 to T-0008 merged; T-0009 folded into T-0005). 157 tests. The World imports every
+  approved month 1947-08..1949-12 exactly, re-simulates climate/food/money exactly, and runs 1950 natively (smoke run, not
+  canon). T-0010 (P2-1, real prices 1948-60) merged and spot-checked. Gate findings (T-0007 review): flat 1950 prices until
+  P2-3; econ spending misses the approved 1949 decisions (new P2-5, policy ledger); no narrative events until P1 kits;
+  elections need an adapter (new P1-7). Next: P1 task files (K1 hazard first, since the canon scripts' hazard table is
+  the bulk of the monthly events) and P2-3/P2-5.
