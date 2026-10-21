@@ -1,5 +1,6 @@
 # Kerala's bilateral relations: one entry per country (memberships of bodies are in memberships.yaml).
-# Created 2026-10-22 for the 1949 proposal. Entries hold approved canon only; proposals live in the year file until
+# Created 2026-10-22 for the 1949 proposal; the 1949 policies (approved 2026-10-22) are under `policy_1949` and take
+# effect in the month runs, which update level and mission when they happen. Entries hold approved canon only; proposals live in the year file until
 # approved. Change an entry only with an approved decision or a canon run, and log it in state/decisions.md.
 #
 # recognised: date Kerala recognised the state (or "undecided")
@@ -26,6 +27,7 @@ pakistan:
   treaties: []
   interests: [about 2,700 Malabar Muslims emigrated to Karachi (1947-48 draw), Kashmir at the UN, trade (no study yet), the Muslim League's ties, transit to India across the semi-open border]
   next: "1949 proposal: the level of relations, the Kashmir line, emigrants' citizenship, trade after the devaluation"
+  policy_1949: "Trade commissioner in Karachi, Colombo envoy accredited; Kashmir: back the UNCIP resolutions, no side on the merits; emigrants keep citizenship until they take Pakistan's or Aug 1952; no evacuee law; visa list shared with India; trade in Kerala goods under rules of origin"
 
 ceylon:
   recognised: "1948-02-04"
@@ -34,6 +36,7 @@ ceylon:
   treaties: []
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
   next: "1949: the Indian and Pakistani Residents (Citizenship) Act and Malayali registrations"
+  policy_1949: "Talks on the status of long-resident Malayalis; Kerala takes back registrants"
 
 burma:
   recognised: "1948-01-04"
@@ -42,6 +45,7 @@ burma:
   treaties: []
   interests: [Kerala's main rice supplier, Malayalis in Burma (returns drawn 1948)]
   next: "1949: the Karen rising and rice supply"
+  policy_1949: "Upgrade to a resident legation in Rangoon; standing rice contract"
 
 united_kingdom:
   recognised: "1947-08-15"
@@ -50,6 +54,7 @@ united_kingdom:
   treaties: ["treaty relations replacing paramountcy (form not yet canon)"]
   interests: [the sterling area, the monazite plant partner (Oct 1948), tea and rubber estates (about half European-owned), the Commonwealth question]
   next: "1949: the London Declaration (April) reopens the Commonwealth question; the September devaluation"
+  policy_1949: "Apply to the Commonwealth in May 1949 (K7 draw: admitted 1949-50); follow the September devaluation"
 
 united_states:
   recognised: "1947-08-15"
@@ -58,6 +63,7 @@ united_states:
   treaties: []
   interests: [the dollar market for pepper, cashew and coir; thorium interest]
   next: "1949: Point Four (announced January) and aid; the devaluation raises dollar earnings"
+  policy_1949: "Point Four technical aid for public health and fisheries only; no military clause"
 
 france:
   recognised: "1947-08-15"
@@ -74,17 +80,18 @@ soviet_union:
   treaties: []
   interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium]
   next: "1949: whether to exchange envoys; the Soviet atomic test (Aug) raises thorium interest"
+  policy_1949: "Non-resident: the London envoy accredited to Moscow"
   note: "Canon says only that Kerala 'opened relations with Moscow' in 1948 (timeline/1948/08.md); the level is set here as non-resident pending a decision"
 
 # Not yet decided (no canon). The 1949 proposal raises the ones marked 1949.
-china: {recognised: undecided, interests: [the civil war's end; the People's Republic (Oct 1949)], next: "1949-50: recognition of the People's Republic"}
-indonesia: {recognised: undecided, interests: [Asian solidarity, the New Delhi conference (Jan 1949)], next: "1949: the New Delhi conference; recognition at the transfer of sovereignty (Dec)"}
-israel: {recognised: undecided, interests: [the Cochin Jews' emigration, Arab and Muslim opinion in Malabar], next: "1949: recognition and the Cochin Jews' emigration"}
-holy_see: {recognised: undecided, interests: [Kerala's Catholics (Syro-Malabar and Latin)], next: "1949: diplomatic relations"}
-saudi_arabia: {recognised: undecided, interests: [the Hajj from Malabar], next: "1949: a Hajj arrangement"}
+china: {recognised: undecided, interests: [the civil war's end; the People's Republic (Oct 1949)], next: "1949-50: recognition of the People's Republic", policy_1949: "Recognise the People's Republic in early Jan 1950 (after India)"}
+indonesia: {recognised: undecided, interests: [Asian solidarity, the New Delhi conference (Jan 1949)], next: "1949: the New Delhi conference; recognition at the transfer of sovereignty (Dec)", policy_1949: "Attend the New Delhi conference (Jan 1949); recognise at the transfer of sovereignty (27 Dec 1949)"}
+israel: {recognised: undecided, interests: [the Cochin Jews' emigration, Arab and Muslim opinion in Malabar], next: "1949: recognition and the Cochin Jews' emigration", policy_1949: "Recognise with India (1950), no mission; Cochin Jews free to emigrate with their property's value"}
+holy_see: {recognised: undecided, interests: [Kerala's Catholics (Syro-Malabar and Latin)], next: "1949: diplomatic relations", policy_1949: "Diplomatic relations in 1949, nuncio in New Delhi accredited non-resident"}
+saudi_arabia: {recognised: undecided, interests: [the Hajj from Malabar], next: "1949: a Hajj arrangement", policy_1949: "Recognise; Kerala Hajj Committee; seasonal Hajj officer in Jeddah; sailings via Bombay by arrangement with India"}
 nepal: {recognised: undecided}
 afghanistan: {recognised: undecided}
 netherlands: {recognised: undecided, interests: [historic ties; Indonesia]}
 portugal: {recognised: undecided, interests: [Goa, Malayalis in Goa]}
-malaya_singapore: {recognised: "British colonies (no recognition question)", interests: [Malayali estate workers and clerks; the Emergency], next: "a trade and welfare commissioner in Singapore"}
+malaya_singapore: {recognised: "British colonies (no recognition question)", interests: [Malayali estate workers and clerks; the Emergency], next: "a trade and welfare commissioner in Singapore", policy_1949: "A trade and welfare commissioner in Singapore"}
 gulf_protectorates: {recognised: "British-protected (no recognition question yet)", interests: [future labour markets (arc D)], next: "1960s"}

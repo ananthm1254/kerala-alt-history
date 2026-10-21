@@ -1,6 +1,6 @@
 ---
 period: 1949
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # proposal approved by the user as recommended, 2026-10-22
 summary: "Year proposal for 1949: bilateral relations (Pakistan and others), the devaluation, the Commonwealth, the Constituent Assembly and MMP, malaria control."
 sim_runs: [kickoff-1949-preview-s1949, econ-1948-1952-sovereign-e1-s0]
 months: [1949/01, 1949/02, 1949/03, 1949/04, 1949/05, 1949/06, 1949/07, 1949/08, 1949/09, 1949/10, 1949/11, 1949/12]
@@ -12,6 +12,8 @@ months: [1949/01, 1949/02, 1949/03, 1949/04, 1949/05, 1949/06, 1949/07, 1949/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1949 (for the user)
+> **Approved 2026-10-22** (user: "Approve the 1949 proposal as recommended"): every item as recommended. The months are simulated next and come back for batch approval.
+
 *Written 2026-10-22. Evidence: `research/real/1949.md` (Antigravity T-0003, reviewed by Claude); kickoff run
 `kickoff-1949-preview-s1949` (`sim/periods/y1949.py --preview`, 200 politics draws for each branch), carried on
 from the approved end-1948 canon. Nothing below is canon until approved. Each item has a recommendation;

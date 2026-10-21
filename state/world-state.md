@@ -33,7 +33,8 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - indicators in `state/indicators.csv`.
 
   **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
-- **1947–48 batch approved 2026-10-20**: proposal and overview `timeline/1948/_year.md`; months `timeline/1947/08`–`1948/12`; runs `kickoff-1948-preview-s1948`, `month-1947-1948-s1948`, `leg-1947-1948-s1948`. Canon politics state: `runs/politics_current.txt`. Next: the 1949 year proposal.
+- **1947–48 batch approved 2026-10-20**: proposal and overview `timeline/1948/_year.md`; months `timeline/1947/08`–`1948/12`; runs `kickoff-1948-preview-s1948`, `month-1947-1948-s1948`, `leg-1947-1948-s1948`. Canon politics state: `runs/politics_current.txt`.
+- **1949 proposal approved 2026-10-22** (`timeline/1949/_year.md`, run `kickoff-1949-preview-s1949`): bilateral relations (Pakistan and others, registry `state/registries/foreign_relations.yaml`), the devaluation, the Commonwealth, the CPK's parliamentary line, the electoral chapter last, malaria control. Next: the 1949 month runs.
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
