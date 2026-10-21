@@ -1,0 +1,8 @@
+# Constants the World adapters pass to the wrapped engines (A-WO3). Values as in the 1949 canon (sim/periods/y1949.py).
+politics:
+  union: 0.37          # A-L2: organised share of modern workers (1949 value, held until the labour engine, P3)
+  lang_status: 0.7     # as in 1947-49
+  food_premium_weight: 0.5
+econ:
+  mode: sovereign
+  seed: 0              # the econ engine's own seed (its draws are internal; A-WO2)

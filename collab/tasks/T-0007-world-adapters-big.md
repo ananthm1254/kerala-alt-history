@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: cli
 model: gemini-3.8-flash-high   <!-- fallback claude-sonnet-4-6 -->
 created: 2026-10-22 by Claude (rewritten after T-0006 was merged, with the wiring copied from the 1949 canon scripts)

@@ -6,6 +6,9 @@
 - {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true}
+- {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true}
+- {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true}
+- {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true}
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
 - {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}
