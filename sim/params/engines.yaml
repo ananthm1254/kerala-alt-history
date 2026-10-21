@@ -1,0 +1,8 @@
+# World engines (sim/BUILD-PLAN.md §2). One entry per engine; tasks add a line each.
+# key: engine key; module: python module; class: class name; enabled: run by default
+- {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
+- {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
+- {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}
+- {key: toylag,    module: kerala_sim.world.engines.toy, class: ToyLag,    enabled: false}
+- {key: toyannual, module: kerala_sim.world.engines.toy, class: ToyAnnual, enabled: false}
+- {key: toycanon,  module: kerala_sim.world.engines.toy, class: ToyCanon,  enabled: false}

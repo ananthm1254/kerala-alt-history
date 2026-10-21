@@ -1,0 +1,21 @@
+"""Errors raised by the World core."""
+
+
+class WorldError(Exception):
+    """Base class."""
+
+
+class OwnershipError(WorldError):
+    """An engine wrote a path it does not own, or two engines claim the same path."""
+
+
+class ShadowLeak(WorldError):
+    """A non-shadow engine read a path owned by an engine running in shadow mode."""
+
+
+class OrderError(WorldError):
+    """The engines' read/write graph has a cycle."""
+
+
+class ModeError(WorldError):
+    """Bad mode, or import mode without a canon source."""
