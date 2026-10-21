@@ -1,0 +1,171 @@
+# Long-range outline, 1949–2025 (DRAFT, not canon)
+
+*Status: proposal from the outline review of 2026-10-21. Nothing here is canon until the user approves it.
+Once approved, each arc becomes a **target reached through inputs** (the same rule as the 1947 target in
+`premise.md`): the simulation produces the outcome from logged levers and shocks, it is measured against real
+comparators, and if it falls short Claude proposes levers. No output is edited to hit a target.*
+
+## How this fits the project
+- **Directions, not scripts.** Each arc is a direction with: real anchors, the alternate mechanism, the
+  preconditions that must already be true, the levers (ledger switches), the risks the sim must be allowed to
+  draw, comparator countries, indicators, and the decision points that come to the user.
+- **Where it lives once approved:** a "Long-range directions (user, 2026-10-21)" section in `canon/premise.md`
+  (one paragraph per arc), one row per arc in `state/storylines.md`, and the engine notes in
+  `sim/ENGINES-ROADMAP.md` (waves W1–W3). The econ E2 design rule (Gulf and IT generated from causes; real series
+  only as backtest drivers) already matches this.
+- **Comparators throughout:** Ceylon/Sri Lanka (the closest twin, and richer than Kerala in 1947), Taiwan and
+  South Korea (state-led export industry), Malaysia and Mauritius (commodity exporter turned manufacturer; EPZs),
+  Singapore and Ireland (small open economy, services, finance), the Philippines (remittances without industry:
+  the failure case).
+
+## The arcs in order (user's six plus proposed additions, marked ✚)
+
+### A. Constitution and MMP (user 3), 1949–51 — moved first
+- **Why first:** the Constituent Assembly sits from Feb 1949 (canon). MMP is already canon in principle
+  ("FPTP, set to change to German-style MMP"). The written constitution is the natural moment, and MMP shapes
+  everything after it (coalitions, the labour pact in D, the stability in G).
+- **Plausibility problem:** a party with 140 of 160 seats rarely gives up FPTP. The realistic motive is fear:
+  incumbents adopt PR when a rising left threatens to sweep them under FPTP (the Rokkan/Boix pattern; Germany 1949,
+  NZ 1993 after "wrong winner" results). The CPK on the mass-agitation line at 18% is exactly that threat.
+- **Options for the sim:** (1) MMP written into the 1949–51 constitution (Congress insures itself); (2) FPTP first,
+  MMP after a crisis election (a wrong-winner result or a CPK landslide on a minority vote), with a referendum, as in
+  NZ. Recommended: let the constitution module draw it, with (1) favoured.
+- **Design choices for the user:** threshold (5% as Germany, or lower), list vs constituency split (50/50),
+  overhang rules, whether community parties (League, NSS/SNDP/Christian lists) survive the threshold.
+
+### B. Korean War commodity windfall (user 1), 1950–53
+- **Real anchors:** Korean War June 1950–July 1953; rubber, pepper, tea, coir and cashew prices spike 1950–51 and
+  fall back by 1952–53. The rupee (and so Kerala's pegged rupee) devalued with sterling in Sept 1949, which already
+  lifted export prices. US stockpiling raised demand for titanium minerals and thorium.
+- **Mechanism:** the state captures the windfall through export duties (Kerala's own tariff; pepper duty is an old
+  instrument), the Coir Export Board monopoly, Kerala Titanium and KIRI dividends. Spend it as **capital, not
+  recurrent cost**: school and hospital buildings, a medical college, teacher training colleges, an engineering
+  college, a stabilisation reserve.
+- **The trap to model honestly:** Ceylon got the same boom, spent it on a rice subsidy, and when prices fell the
+  subsidy cut brought the 1953 hartal. Kerala imports about 0.47 Mt of rice a year; the CPK will push for a food
+  subsidy. Recurrent costs of new schools outlast the boom. The sim should draw this, not skip it.
+- **Conflicts to settle:** rubber goes to India's tyre makers, and India controlled rubber prices; under free trade
+  with India, does Kerala rubber sell at the world price or India's? Monazite: the Atomic Minerals Act bans ore
+  exports, so the boom reaches Kerala only through the Alwaye plant's products.
+- **Size check:** a terms-of-trade windfall of a few percent of output for two years, not a transformation. It
+  buys a head start in education and health, which then matters in D, E and F.
+
+### ✚ C. Land, food and the educated-unemployed decade, 1955–72 (missing)
+- **Land reform:** ceiling and ownership to tenants (real Kerala 1957–70). Without it the CPK grows; with it the
+  jenmis' grievance peaks. Needed before any industrial arc.
+- **Food:** the 1965–66 Indian food crisis, PL-480, rationing. Kerala is a food-deficit state; the rice price is
+  the most political number in the country.
+- **Educated unemployment:** the price of arc B. Real Kerala had Naxalite attacks (Thalassery and Pulpally, 1968);
+  Ceylon had the JVP rising (1971). Before the Gulf and before industry, many matriculates and graduates have no
+  jobs. This is the main danger of an education-first state and should be a live hazard.
+- **The 1966 decision:** India devalues 36.5% (June 1966). Kerala must follow, re-peg or float. This is the hinge
+  for D: a competitive currency is a precondition of export manufacturing.
+- **Also here:** India's wars of 1962, 1965 and 1971 (armed neutrality tested), the Indo-Norwegian fisheries project
+  (real, Neendakara, from 1952–53), Thumba (1963), the NPT (1968) and thorium.
+
+### D. Export turn, then Gulf capital into industry (user 2), c. 1966–90
+- **Split it in two.** Korea and Taiwan turned outward in the early 1960s without remittances. If Kerala waits for
+  the Gulf (from 1973), remittances arrive first and raise wages and the real exchange rate (Dutch disease), which
+  is roughly what happened to real Kerala and the Philippines. So:
+  1. **Export turn (c. 1966–72):** re-peg or managed float, export-processing zones (Kandla 1965, Taiwan's Kaohsiung
+     1966, Penang 1972 as models), KIRI and the Industrial Bank directing credit to exporters, the top business groups
+     as chaebol analogues (Kandathil, Meenachil, Thrissur, Vanchinad, Venad already exist).
+  2. **Gulf capital (from 1973–74):** remittances remove the foreign-exchange constraint (India's binding limit),
+     which pays for imported machines. Channels that turn remittances into investment: Kerala's own banks keep the
+     deposits at home (real Kerala's credit–deposit ratio was low because the money left for other states), NRI
+     deposit and bond schemes, a sovereign stabilisation fund that sterilises the inflow, and Kerala contractors in the
+     Gulf (Korean construction firms in the Middle East, 1974–80, are the analogue, not only labourers).
+- **The labour question:** Korea held wages down under dictatorship; Kerala is a democracy with a strong left.
+  The plausible route is a **corporatist pact** (Austria, the Nordics, Singapore's National Wages Council of 1972):
+  wage restraint for welfare, housing and a say in the board. MMP coalitions with the CPK make this possible.
+  Without it the hazard of hartals and the "militant Kerala" image (the real reason investors stayed away) stays.
+- **What Kerala can actually make** (dense, no coal, hydro power, monsoon-limited): rubber goods (tyres, latex gloves
+  as in Malaysia), titanium pigment and sponge, rare earths and thorium chemistry from monazite, fertilisers and
+  chemicals (FACT), shipbuilding and repair (Cochin), electronics assembly (Keltron, 1973, is real), pharmaceuticals,
+  coir and cashew moving up the value chain, food processing, light engineering.
+- **The big hinge: free trade with India.** Kerala sets its own tariff but trades freely with India's licence-raj
+  market. Cheap imported inputs plus duty-free sale into India is a huge arbitrage, and India will answer with rules
+  of origin and value-added tests, or reopen the treaty. Plan for this as a recurring flashpoint.
+- **Scale check:** a realistic ceiling is Malaysia or Thailand, manufacturing about 20–25% of output by the late
+  1980s, not Korea's 30%. Land (the densest country in Asia outside city-states), power and water are the limits.
+  Environment (Silent Valley, 1970s–83) belongs to this arc.
+
+### E. The Sri Lankan war and its effects (user 4), 1956–2009 — research first
+Not a single event but a chain; each link touches Kerala differently. Needs a `/branch-check` before canon.
+- **Before the war:** Ceylon's citizenship laws of 1948–49 left the estate Tamils stateless; the Sirimavo–Shastri pact
+  (1964) repatriated many to India. Malayalis in Ceylon also return. Sinhala Only (1956) next to Kerala's
+  multi-language settlement (canon) makes Kerala the foil. The JVP (1971) is the warning for arc C.
+- **Kerala's own Tamils:** the high-range estate Tamils in Idukki share their origins with Ceylon's estate Tamils.
+  How E23 (the Tamil taluks and India) has gone decides whether Tamil nationalism spills into Kerala.
+- **1977–83:** Sri Lanka liberalises (1977) and aims to be the region's Singapore; Black July (1983) ends that.
+  **Kerala can inherit what Colombo lost:** transshipment, investors and tourists leaving Sri Lanka, tea buyers,
+  insurance and shipping business. This is a real causal feed into F and G.
+- **The war years:** refugees by sea to the southern coast, LTTE smuggling and arms routes along Kerala's coast,
+  pressure on Kerala's small navy, India's IPKF (1987–90) next door with Kerala neutral, the Rajiv Gandhi
+  assassination (1991). Possible role: neutral mediator (Norway did it from 2002).
+- **To research:** sea routes and refugee numbers from Sri Lanka to India 1983–2009; the Malayali population in Ceylon
+  in 1948; estate Tamil numbers in Travancore's high ranges; Sri Lanka's tourism, tea and port figures before and after
+  1983.
+
+### F. IT boom (user 5), c. 1985–2010
+- **Real anchors:** TCS (1968), Texas Instruments in Bangalore (1985, own satellite link), Technopark at
+  Thiruvananthapuram (1990, real Kerala was early), Y2K, India's STPI scheme (1991). Real Kerala lost out on
+  infrastructure, an image of strikes, too few engineering seats (private engineering colleges came only in 2001)
+  and the move of its engineers to Bangalore and the Gulf.
+- **What a sovereign Kerala controls that real Kerala did not:** its own **telecoms** (no Indian DoT monopoly;
+  early satellite and data links are a cheap lever), its own engineering-college policy (expand in the 1960s–70s
+  from arc B), its own airports and air rights (direct flights to the Gulf and Singapore), its own IP and contract
+  law, and its own visa diplomacy.
+- **Two quiet advantages:** the Malayali nurse diaspora in the US after the 1965 immigration act is a network; and
+  US green-card per-country caps would count Kerala separately from India, so Kerala engineers would not face
+  India's queue. Both are real-world rules that bend in Kerala's favour, so they can be modelled, not invented.
+- **Competition:** after 1991 India liberalises, and Bangalore, Hyderabad and Chennai compete hard. Kerala's edge
+  must be stability, English, cost and connectivity, not size.
+- **Scale check:** IT and business-services exports of around 8–12% of output (the Philippines' BPO share is about
+  7–8%; Ireland is higher via multinationals). Above that needs a specific cause.
+
+### G. Finance, audit and consultancy hub (user 6), c. 1980–2025
+- **The grounded mechanism is the Mauritius route.** Mauritius's 1982 tax treaty with India made it the channel for
+  about a third of India's foreign investment until India renegotiated in 2016. A sovereign Kerala next door, with
+  English common law and a double-tax treaty with India, is a natural rival or replacement. Add Singapore-style
+  arbitration (a neutral seat for Indian disputes) and Dubai-style common-law courts (DIFC, 2004).
+- **Home-grown strengths that are real:** Kerala banks (Federal, South Indian, Catholic Syrian), gold-loan firms
+  (Muthoot, Manappuram), chit funds, and the Malayali exchange houses of the Gulf (UAE Exchange, Lulu) that carry
+  the remittances. Audit and consultancy follow the IT workforce (offshore delivery centres of the big firms).
+- **"Extremely stable" must be earned, not stated:** it comes from MMP (A), the labour pact (D), no coups, steady
+  courts and a clean central bank, and the sim measures it (a rule-of-law and stability index).
+- **Hard conflicts:** an offshore centre needs a convertible currency and an open capital account, which clashes with
+  a 1:1 peg to an inconvertible rupee and an open border with India (capital flight route). So the peg must change
+  before this arc (the 1966 decision in C, or later). India will push back on treaty shopping and hawala; the FATF
+  (1989), the Asian crisis (1997) and 2008 are the stress tests.
+
+### ✚ H. Other threads the outline should carry
+- **Demography and ageing:** real Kerala reached replacement fertility around 1990; here, earlier education may make it
+  earlier. Ageing, nurses abroad and Gulf returns shape the 2000s.
+- **The Periyar lease expiry (Oct 1985, E15):** water and the Mullaperiyar dam with Tamil Nadu; a flashpoint already in
+  canon.
+- **Gulf shocks:** Kuwait evacuation (1990), the 2008 crash, Saudi Nitaqat (2011), COVID-19 (2020); remittances
+  are not permanent.
+- **Tourism:** gains from Sri Lanka's war (E) and a 1980s–90s brand.
+- **Environment and land:** hydro versus forests, sand mining, the 2018 floods; land is the scarcest input for D.
+- **Health exports:** nurses and doctors; a medical-tourism sector from arc B's colleges.
+- **Thorium and space:** monazite, the IAEA (1957), the NPT (1968), Thumba.
+
+## Decision points that will come to the user (in order)
+1. MMP in the constitution or after a crisis; threshold and design (1949–51).
+2. Use of the Korea windfall: capital fund vs food subsidy (1950–51).
+3. The rubber price regime with India (1950).
+4. Land ceiling and its timing (1950s).
+5. The 1966 devaluation: follow, re-peg (to the dollar or a basket) or float.
+6. Export zones and the labour pact (late 1960s).
+7. Gulf diplomacy, passports and a stabilisation fund (1973–75).
+8. Telecoms and engineering-college policy (1970s–80s).
+9. A double-tax treaty with India and capital-account opening (1980s).
+10. Kerala's stance on Sri Lanka: refugees, mediation, coastal security (1983–).
+
+## To verify before canon (research list)
+Korean War price paths for rubber, pepper, coir, cashew and tea (1949–54); Travancore-Cochin's real export
+structure and duties c. 1950; Ceylon's 1950–53 budget use of the boom; the Kerala credit–deposit ratio in the
+1970s–80s; real Gulf migration and remittance series (Kerala Migration Surveys) for the backtest driver;
+India–Mauritius treaty FDI shares; Sri Lanka items listed under E; Kerala IT export figures today; manufacturing
+shares of output for Malaysia, Thailand, Taiwan and Korea in 1970–90.
