@@ -90,8 +90,10 @@ def run_agy(tid, rel, wt, model, followup, timeout, safe):
         if step.get("step_type") == "tool":
             # last state per step wins; a step left ACTIVE was denied or cut off
             info = step.get("tool_info", {})
+            # keep the URLs a tool's output showed (search results, fetched pages) for the URL cross-check
             steps[step.get("step_index")] = {"tool": info.get("name"), "params": info.get("parameters"),
-                                             "state": step.get("state")}
+                                             "state": step.get("state"),
+                                             "urls": sorted(set(URL.findall(str(info.get("output", "")))))}
     tools = list(steps.values())
     history.append({"started": started, "prompt": prompt, "model": model, "exit": r.returncode,
                     "stderr": r.stderr[-4000:], "tools": tools, "result": result})
@@ -100,6 +102,21 @@ def run_agy(tid, rel, wt, model, followup, timeout, safe):
             print(f"  tool {t['tool']} [{t['state']}]: {json.dumps(t['params'], ensure_ascii=False)[:200]}")
     out.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
     return result, r.stderr
+
+
+URL = re.compile(r"https?://[^\s)\]>\"'`,]+")
+
+
+def url_check(tid, branch):
+    """URLs added on the branch that never appear in any logged tool call (opened or searched) of any run."""
+    runs = REPO / "collab" / "runs" / f"{tid}.json"
+    seen = set(URL.findall(runs.read_text(encoding="utf-8"))) if runs.exists() else set()
+    added = {u.rstrip(".") for line in git("diff", f"main...{branch}").splitlines()
+             if line.startswith("+") for u in URL.findall(line)}
+    unseen = sorted(u for u in added if u not in seen and u.rstrip("/") not in {s.rstrip("/") for s in seen})
+    print(f"urls added {len(added)}, not in tool log {len(unseen)}")
+    for u in unseen[:40]:
+        print(f"  UNSEEN {u}")
 
 
 def summary(tid, branch, wt, scope):
@@ -113,6 +130,7 @@ def summary(tid, branch, wt, scope):
     bad = [p for p in changed if not p.startswith(ALWAYS_ALLOWED)
            and not any(p == s or p.startswith(s.rstrip("/") + "/") for s in scope)]
     print("SCOPE VIOLATIONS:\n" + "\n".join(f"  {p}" for p in bad) if bad else "scope: ok")
+    url_check(tid, branch)
 
 
 def main():
