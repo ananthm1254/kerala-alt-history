@@ -166,6 +166,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-DM1 | Monthly population interpolated linearly between 15 Aug 1947 and 1 Jan 1949 | y1947_1948_canon.py |
 | A-EC1 | Economic engine state: numpy float64, D draws first, money Rs crore, persons thousand; 13 sectors, 5 regions (islands behind a flag), 15 household cells a region (5 quintiles x 3 communities), 6 institutions | econ/state.py |
 | A-EC2 | Economic accounts invariants raise an error at relative tolerance 1e-9: SAM row sums = column sums; nfa_t = nfa_{t-1} + saving - investment + valuation and net financial assets sum to zero; regions sum to the national total | econ/accounts.py |
+| A-EC3 | Economic engine input digest (`data/processed/econ_inputs.csv`, < 2 MB, the only processed data file in git): annual core, so monthly source series are stored as annual means (needs 6+ months); values rounded to 7 significant figures; text of source truncated to 100 characters | data/build_econ_inputs.py, econ/inputs.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 

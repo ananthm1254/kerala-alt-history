@@ -78,3 +78,38 @@ def test_cli_stub(capsys):
     assert main(["run", "--zero"]) == 0
     assert main(["budget", "--year", "1949"]) == 2
     assert "not built yet" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------------------------------------ E0-2 inputs
+from kerala_sim.econ import inputs  # noqa: E402
+
+
+def test_digest_size_units_sources():
+    assert inputs.DIGEST.stat().st_size < 2_000_000
+    d = inputs.load()
+    assert set(d.group.unique()) == set(inputs.GROUPS)
+    assert d.unit.notna().all() and d.source.notna().all() and d.value.notna().all()
+
+
+def test_digest_has_what_e1_needs():
+    assert inputs.series("Rubber, RSS3", "WLD").loc[1980] > 0
+    assert inputs.series("Coconut oil", "WLD").index.min() <= 1960
+    assert inputs.series("Crude oil, average", "WLD").index.max() >= 2020
+    assert inputs.series("crude_oil_price_money_of_day", "WLD").index.min() < 1900     # oil back to the 1860s
+    assert inputs.series("ctfp", "USA").loc[1990] > 0 and inputs.series("hc", "IND").loc[2000] > 1
+    assert inputs.series("wpi_1914_base", "IND").loc[1939] > 0
+    assert len(inputs.series("nas:Gross Domestic Product|constant|2011-12|Back", "IND")) > 50
+    assert inputs.series("state_income_const1960:Agriculture", "KERALA").index.min() == 1950
+    assert any("gsva" in s for s in inputs.find("gsva"))
+    assert "Thiruvananthapuram" in inputs.regions("gdva_const2011:1 Agriculture, forestry and fishing")
+    assert len(inputs.find("emigrants")) >= 1 and len(inputs.find("installed_capacity")) >= 1
+    assert inputs.series("UNE_2EAP_RT:AGE_YTHADULT_YGE15", "IND").iloc[-1] > 0
+    assert inputs.series("workers_remittances", "LKA").size > 5
+    assert inputs.unit_value("0904", "IND").median() > 100          # pepper, US$ per tonne
+
+
+def test_inputs_errors_and_meta():
+    unit, src = inputs.meta("Rubber, RSS3", "WLD")
+    assert "kg" in unit and "Pink Sheet" in src
+    with pytest.raises(KeyError):
+        inputs.series("no such series")
