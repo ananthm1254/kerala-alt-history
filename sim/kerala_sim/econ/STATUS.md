@@ -5,7 +5,7 @@
 ## Where it stands (2026-10-21)
 - Research done (`research/`, reference only). Data builders and processed data done (`sim/data/build_econ_*.py`).
 - Design v2 (`DESIGN.md`, lean): the user said to go ahead with code writing in a Sonnet session (2026-10-21); the cuts stay reversible module by module. v1 is archived in `archive/`. All researched data (`research/`, `sim/data/processed/econ/`, manual CSVs) is kept and used through the E0-2 digest.
-- No engine code yet.
+- E0 framework in progress (see the log); no E1 engine code yet.
 
 ## How to continue cheaply
 1. One packet per session. Do not start the next one in the same session unless it is tiny.
@@ -20,7 +20,7 @@ Model = what the packet needs if delegated (or which model to run the session on
 ### E0 framework
 | Id | Packet | Reads | Done when | Model | ✓ |
 |---|---|---|---|---|---|
-| E0-1 | Package skeleton: `state.py`, `accounts.py` (invariants), `__main__.py` CLI stub, `tests/test_econ.py`; re-mark `simulation-points.csv` statuses to v2 scope | DESIGN §3–4, `kerala_sim/runlog.py`, `politics/__main__.py` | a zero state saves, loads, and passes invariants | Sonnet | |
+| E0-1 | Package skeleton: `state.py`, `accounts.py` (invariants), `__main__.py` CLI stub, `tests/test_econ.py`; re-mark `simulation-points.csv` statuses to v2 scope | DESIGN §3–4, `kerala_sim/runlog.py`, `politics/__main__.py` | a zero state saves, loads, and passes invariants | Sonnet | x |
 | E0-2 | Input digest: `sim/data/build_econ_inputs.py` → `processed/econ_inputs.csv` with only the series E1 uses (list them in the script) | BRIEF data table, heads of the processed CSVs | digest < 2 MB, every series has unit and source | Haiku (`scout`) given the series list, else Sonnet | |
 | E0-3 | `regions.py`: region axis and taluk/district downscaling from `politics/geography.at(year)` and 2011 shares | `politics/geography.py`, manual district GDVA | shares sum to 1; a change-log move moves the map | Sonnet | |
 | E0-4 | `legacy.py`: wrap `economy_m` for 1947–48 and test exact reproduction | `monthly/economy_m.py`, the s1948 run | test passes bit-for-bit | Sonnet | |
@@ -42,3 +42,4 @@ E2 and E3 packets are written here when E1 is done (outline in DESIGN §4, §6).
 
 ## Log
 - 2026-10-21: research and data builders finished; design v1 drafted, then rescoped to lean v2 to cut usage.
+- 2026-10-21: E0-1 done: `state.py`, `accounts.py`, `__main__.py` stub, `tests/test_econ.py` (7 tests); `simulation-points.csv` re-marked to v2 (63 taluk/district rows -> derived at 5 regions, 3 deferred: NA16, EX05, OU04; notes say why). A-EC1, A-EC2 registered.

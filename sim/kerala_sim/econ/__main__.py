@@ -1,0 +1,74 @@
+"""Economic engine CLI (stub until E1). Run from ``sim/``:  ``../.venv/Scripts/python -m kerala_sim.econ <command>``
+
+  run --from Y --to Y [--draws N] [--seed S] [--zero] [--log]   advance the state; E0 only builds and checks a zero state
+  ensemble --draws N                                          Monte Carlo draws (E1)
+  backtest [--ids BT1,BT2]                                    real-mode backtests (E1-7)
+  report [--year Y]                                           yearly economy tables (E1-6)
+  budget --year Y                                             budget document for legislature/money.py (E1-2)
+  legacy                                                      reproduce the 1947-48 monthly economy via legacy.py (E0-4)
+
+Runs are logged through ``kerala_sim.runlog.Run`` (engine id ``econ``) only when ``--log`` is given.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from ..runlog import Run
+from . import accounts
+from .state import Dims, EconState
+
+PENDING = {"ensemble": "E1", "backtest": "E1-7", "report": "E1-6", "budget": "E1-2"}
+
+
+def cmd_run(a) -> int:
+    if not a.zero:
+        print("run: the production/fiscal/external modules arrive in E1; use --zero to check the E0 framework")
+        return 2
+    s = EconState.zeros(a.start, Dims(D=a.draws))
+    accounts.check_all(s)
+    print(f"zero state {a.start}: draws={a.draws}, fields={len(s.a)}, invariants hold")
+    if a.log:
+        with Run(engine="econ", period=f"{a.start}-{a.to}", seed=a.seed, tag="zero", overwrite=True,
+                 inputs={"draws": a.draws, "zero": True}) as run:
+            run.summary = f"E0 zero-state check, {a.draws} draw(s); invariants hold"
+            s.save(run.dir / "state")
+    return 0
+
+
+def cmd_legacy(a) -> int:
+    from . import legacy
+    res = legacy.run_1947_48(seed=a.seed)
+    print(res.summary())
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="python -m kerala_sim.econ", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--from", dest="start", type=int, default=1948)
+    r.add_argument("--to", type=int, default=1949)
+    r.add_argument("--draws", type=int, default=1)
+    r.add_argument("--seed", type=int, default=1948)
+    r.add_argument("--zero", action="store_true")
+    r.add_argument("--log", action="store_true")
+    for name in PENDING:
+        q = sub.add_parser(name)
+        q.add_argument("--draws", type=int, default=1)
+        q.add_argument("--year", type=int)
+        q.add_argument("--ids")
+    lg = sub.add_parser("legacy")
+    lg.add_argument("--seed", type=int, default=1948)
+    a = p.parse_args(argv)
+    if a.cmd == "run":
+        return cmd_run(a)
+    if a.cmd == "legacy":
+        return cmd_legacy(a)
+    print(f"{a.cmd}: not built yet (packet {PENDING[a.cmd]}); see sim/kerala_sim/econ/STATUS.md")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

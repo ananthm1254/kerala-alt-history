@@ -164,6 +164,8 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-PP1 | Life-table death hazard for a man of 42 in 1948 Kerala: 0.9% a year (weak) | y1947_1948_canon.py |
 | A-FB1–FB4 | Budget ME 1124: heads ×1.03 on prices; railway book value Rs 5 crore (weak); Alwaye plant Rs 50 lakh state share; imported rice Rs 600 a tonne landed, 5% handling loss | y1947_1948_canon.py |
 | A-DM1 | Monthly population interpolated linearly between 15 Aug 1947 and 1 Jan 1949 | y1947_1948_canon.py |
+| A-EC1 | Economic engine state: numpy float64, D draws first, money Rs crore, persons thousand; 13 sectors, 5 regions (islands behind a flag), 15 household cells a region (5 quintiles x 3 communities), 6 institutions | econ/state.py |
+| A-EC2 | Economic accounts invariants raise an error at relative tolerance 1e-9: SAM row sums = column sums; nfa_t = nfa_{t-1} + saving - investment + valuation and net financial assets sum to zero; regions sum to the national total | econ/accounts.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
