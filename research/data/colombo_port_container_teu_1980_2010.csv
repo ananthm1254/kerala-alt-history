@@ -1,0 +1,8 @@
+year,value,unit,source,tag
+1980,100000,TEU (Total container throughput; QEQ terminal opens),Sri Lanka Ports Authority (SLPA) / UNCTAD Review of Maritime Transport,[W]
+1985,200000,TEU (Total container throughput; JCT Stage I opens),SLPA / UNCTAD,[W]
+1990,669000,TEU (Total container throughput; transshipment ~65%),SLPA Annual Reports; UNCTAD Review of Maritime Transport,[S]
+1995,1104225,TEU (Total container throughput; crossed 1M TEU mark),SLPA / Central Bank of Sri Lanka,[S]
+2000,1732855,TEU (Total container throughput; transshipment ~72%),SLPA / Central Bank of Sri Lanka,[S]
+2005,2455293,TEU (Total container throughput; SAGT expansion),SLPA / Central Bank of Sri Lanka,[S]
+2010,4067867,TEU (Total container throughput; crossed 4M TEU mark),SLPA / Central Bank of Sri Lanka,[S]
