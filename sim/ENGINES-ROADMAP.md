@@ -123,3 +123,59 @@ These are canon, so they go to the user in a year proposal (`sim/MONTHLY.md` §9
 - the term of the legislature;
 - each membership (whether the S-layer sport and summit items run);
 - Thumba and space (science).
+
+## 6. Gap review (2026-10-22)
+A survey of what exists after 1947 against this plan, the calendar and the approved long-range outline
+(`canon/long-range-outline.md`). Not canon; a build plan.
+
+### 6.1 What actually exists after 1947
+- **Built:** `politics/` (sentiment, movements, parties, elections FPTP/PR/MMP, government fall hazard),
+  `legislature/` (bills, budget, ordinances, constitution-making), `econ/` E0–E1 (annual 13-sector model, fiscal,
+  external and the peg, labour, households, firms v2, pre-Gulf migration), `monthly/` W0 (K1 hazard, K7 negotiate,
+  K2 Elo match and league, monthly climate, three rice crops, CPI and notes), festival dates.
+- **Stale rows above:** `macro`, `fiscal`, `trade`, `labour`, `firms` and pre-Gulf `migration` are now covered in part
+  by `econ/` (annual). `government` and `opinion` are built inside `politics/`, not "package".
+- **Everything else in §2 is still new**, and kits K3 founding, K4 diffusion, K5 cohort, K6 project and K8 people
+  are not built (K1, K2, K7 exist only as the small v0 helpers in `monthly/kits.py`).
+
+### 6.2 Missing infrastructure (blocks running 75 years cheaply)
+| Id | Piece | Why it is needed |
+|---|---|---|
+| I-1 | **Orchestrator**: one `World` state and a `step(month)` that reads `sim/calendar/` due items and dispatches by engine key, in the §3 data-flow order | Each year is a hand-written period script (`periods/y1947_1948*.py`, `y1949.py`). The calendar names ~30 engine keys but nothing dispatches them. Without this every year costs a new script |
+| I-2 | **Engine contract and registry**: each engine exposes `init(state)`, `month(state, rng)` / `year(state, rng)`, reads and writes named state fields, logs assumptions | Lets engines be added one at a time and keeps runs reproducible |
+| I-3 | **Monthly ↔ annual bridge**: `econ/` is annual, `economy_m` is monthly; a disaggregator (annual totals → monthly path) and an aggregator (monthly shocks → annual inputs) | Monthly timeline pages need monthly prices, strikes and harvests consistent with the annual accounts |
+| I-4 | **Exogenous world driver library**: one loader for the real world paths every engine uses (India growth and deflator, INR/USD, oil, world commodity prices, Gulf demand, US/UK immigration rules), with switches for the alternate world | D-EC-2 (1949–59 prices) blocks the Korea boom; each engine currently loads its own series |
+| I-5 | **Ensemble and sensitivity runner**: N seeds, quantile bands, tornado plot of logged assumptions, for any engine | Only `politics/` has Monte Carlo; proposals to the user need ranges, not single draws |
+| I-6 | **Output generators**: census tables, budget documents, election results, medal tables, infobox data → wiki markdown and `state/indicators.csv` | `econ/feeds.py` does part; the encyclopaedia needs many standard tables per year |
+| I-7 | **Consistency checker**: indicators against registries (people alive, offices held, dates), totals across engines (population in demography = politics = econ) | Goal 4; the continuity auditor reads prose, not numbers |
+
+### 6.3 Engines not in §2 that the outline needs
+| Key | Simulates | Arc | Data anchor | Need-by |
+|---|---|---|---|---|
+| `commodities` | Monthly world prices for rubber, pepper, tea, coffee, coir, cashew, copra, fish, monazite; boom-and-bust paths; export duty capture; a stabilisation fund | B (Korea 1950–53), C, D | World Bank Pink Sheet (1960–), FAO, Ceylon customs; research note `real-1949-1955-korea-boom.md` | **1950** |
+| `census` | Decennial census output: population by district, religion, caste group, literacy, workers by industry, urban share, language | all | Censuses 1951–2011 (real Kerala as the backtest) | **1951** |
+| `power` | Hydro reservoir balance from monthly rain, demand growth, load shedding, new stations (Idukki analogue), later thermal and solar | D, H | KSEB statistics (`econ_kerala_power_kseb.csv`), IMD rain; real power cuts 1983, 1987, 2016–17 | 1950s |
+| `fisheries` | Catch by craft (country boats, mechanised trawlers after the Indo-Norwegian project), prices, monsoon trawling bans, fisher conflicts | C | FAO FishStat (in `data/`), CMFRI landings | 1953 |
+| `plantations` | Area, yield and replanting in rubber, tea, coffee, cardamom; estate labour (high-range Tamils), the Rubber Board's price regime with India | B, C, E | Rubber Board and Tea Board series | 1950 |
+| `land` | Holdings, tenancy, ceilings and surplus land, land prices, conversion of paddy land, sand and laterite mining | C, D, H | Kerala land-reform statistics, NSS land holdings | 1950s |
+| `diaspora` | Malayalis abroad by destination (Gulf, US nurses after 1965, UK, Singapore and Malaysia), citizenship registration, network stocks, return | D, F, H | Kerala Migration Surveys, UN DESA migrant stock (in `data/`) | 1948 (registration) |
+| `talent` | Graduates by field (engineering, medicine, nursing), the pipeline into IT and health exports, brain drain | F, H | AISHE, Kerala education statistics | 1960s |
+| `banking` | Deposits, credit–deposit ratio, chit funds and co-operative banks, gold loans, bank failures (K1), later the offshore centre (treaty network, capital flows) | D, G | RBI district banking statistics | 1950s |
+| `spillover` | Neighbour conflicts reaching Kerala: refugee arrivals by sea, smuggling and arms seizures, maritime incidents, repatriates from Ceylon | E | UNHCR Tamil refugee figures in Tamil Nadu (analogue), real Sri Lanka war phases | 1964 (repatriates), 1983 |
+| `disasters` | Damage and deaths from floods, landslides, cyclones and the 2004 tsunami, given exposure and infrastructure; relief spending | H | IMD, IBTrACS, real 1961, 2004, 2017, 2018 events | 1961 |
+| `ageing` | Pensions and health costs from the cohort model; the old-age dependency ratio and its fiscal pressure | H | SRS, Kerala Ageing Survey | 1980s |
+| `names` | A name generator for fictional people by community, sex and era (Malayalam naming conventions), so K8 never invents inconsistent names | all | Census and electoral-roll name patterns | **now** |
+
+### 6.4 Suggested build order (by need-by)
+1. **Now (1949 months):** I-1 and I-2 thin first version wrapping the existing pieces; `health` v1 (malaria
+   programme, A-L6); `names`.
+2. **1950–51:** I-4 with the D-EC-2 data packet, then `commodities` and `plantations` (Korea boom, rubber regime);
+   K5 cohort → `demography` v2 and `census` (1951); `crown` and K8 `people`; `sport_federations` and `football`
+   on the K2 kit (Asian Games 1951).
+3. **1952–56:** `defence`, `territory` (Mahé 1954, 1956 border), `fisheries`, `education`, `land`; I-5 and I-6.
+4. **1957–75:** `justice`, `community`, `media`, `culture`, `science`, `power`, `infrastructure`, `cricket`,
+   `banking`; the 1966 devaluation inside `econ/`.
+5. **1976–:** E2 Gulf inside `econ/` plus `diaspora` (built from causes, per the user's 2026-10-22 constraint),
+   `talent`, `spillover`, `environment`, `disasters`, `ageing`.
+
+Code and data packets here suit Antigravity (`collab/`), with Claude reviewing.
