@@ -116,6 +116,7 @@ $PY video/pipeline/check_video.py cues <slug> video/scenes/<file>.py   # every n
 $PY video/pipeline/check_video.py sheet <slug> <seg>    # frame sheet of one rendered chapter; `frame <slug> <s>` for one frame
 $PY video/pipeline/agy_paint.py <slug> --missing        # paint every prompts/<id>.txt without an image (agy, headless)
 $PY video/pipeline/agy_paint.py <slug> <id> --force     # redo one painting (the old one goes to images/_archive)
+$PY video/pipeline/agy_paint.py <slug> <id> --ref <picture>   # with a reference picture (else from references.yaml used_by)
 $PY video/pipeline/ingest_downloads.py <slug> <id> <chat-id>   # fallback: file a Gemini app download (after clicking Download)
 $PY video/pipeline/thumbnail.py --image <png> --title "The Wars for|Kerala" --years "1757–1799" --out thumb.jpg
 powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
@@ -171,7 +172,10 @@ Simplifying the borders to half a screen pixel at each view (`kg.borders`) cut m
   Since 2026-10-21 the Antigravity CLI (`agy`, on the user's Google AI Pro plan) paints headless instead
   (`agy_paint.py`); the 2026-10-21 test on the 1893 bullock-cart prompt matched the browser image in style, with no
   frame and no Gemini sparkle, but softer detail at 100% (1376x768 native). It passes the house prompt verbatim and
-  records the prompt actually sent in each image's `.json` (flagged if agy changed it). A Real-ESRGAN 2x/4x model in
+  records the prompt actually sent in each image's `.json` (flagged if agy changed it). Reference pictures work too
+  (agy's `ImagePaths`; from `references.yaml` `used_by`, or `--ref`): the Vadakkunnathan test followed the photo's
+  gatehouse in the house style. Without the "this Prompt is final" instruction agy's image sub-agent rewrote the
+  prompt for reference shots and drifted to brighter colours, so keep that wording in `ask()`. A Real-ESRGAN 2x/4x model in
   ComfyUI could replace the Lanczos upscale (download needs the user's OK).
   SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
