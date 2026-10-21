@@ -2,6 +2,8 @@
 # years: "1947-1949" | "1950-" | "1951"; engines: a list of keys or "*"; mode: import | native | shadow | off
 # T-0005 adds the import rows for approved years; T-0006/T-0007 add their engines to them.
 rules:
+  # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
+  - {years: "1947-1949", engines: [canon], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}
   - {years: "1950-", engines: "*", mode: native}
 default: "off"

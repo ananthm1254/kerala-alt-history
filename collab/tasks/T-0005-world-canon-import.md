@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude (rewritten after T-0004 was merged; now also covers 1949, formerly T-0009)
