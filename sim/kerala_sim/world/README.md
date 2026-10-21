@@ -1,0 +1,78 @@
+# World Core
+
+The World core runs every post-1947 engine month by month from a single command. It orchestrates state, calendar dispatch, dependency ordering, and execution modes.
+
+## The World
+
+`World` holds all global state during a simulation run.
+- It exposes a unified read/write interface for engines via `world.get()` and `world.put()`.
+- State paths follow `engine_key.field` notation.
+- An engine owns only the paths it explicitly declares in `writes`. Writing outside this raises `OwnershipError`.
+
+## The Four Modes
+
+Each engine runs in one of four modes per year, configured in `sim/params/world_modes.yaml`:
+
+| Mode | Behavior | Use Case |
+|---|---|---|
+| `import` | Loads approved canon records; performs no simulation. | Approved historical years. |
+| `native` | Runs step logic and updates shared state read by other engines. | Unapproved or forward simulation years. |
+| `shadow` | Simulates normally, but writes exclusively to `world.shadow[key]`. | Testing new engines across approved years without mutating canon. |
+| `off` | The engine is skipped entirely. | Engines before their active era. |
+
+If a non-shadow engine attempts to read state from a shadow engine, `ShadowLeak` is raised.
+
+## Adding an Engine
+
+1. Subclass `BaseEngine` in `sim/kerala_sim/world/engines/<key>.py`.
+2. Set class attributes:
+   - `key`: Unique engine identifier string.
+   - `cadence`: Subset of `{"M", "Q", "A", "S", "D", "T", "L"}`.
+   - `reads`: Tuple of path strings read by this engine.
+   - `writes`: Tuple of owned path prefixes (each starting with `f"{key}."`).
+   - `after`: Optional tuple of engine keys that must run before this engine.
+3. Implement `step(self, world, tick, due, rng) -> Result`.
+4. Register the engine in `sim/params/engines.yaml`:
+   ```yaml
+   - {key: myengine, module: kerala_sim.world.engines.myengine, class: MyEngine, enabled: true}
+   ```
+
+## Lagged Reads
+
+Direct reads `reads = ("other.field",)` enforce run-order dependencies. If two engines require each other's data in the same month, an `OrderError` cycle is raised.
+To break cycles, use a lagged read:
+- Prefix the path with `~`, such as `~other.field`.
+- The engine reads the value from the previous month snapshot stored in `world.lag`.
+- Lagged reads create no dependency edge during topological sort.
+
+## Run Folder Layout
+
+Runs are written by `write_run()` into `sim/runs/<run_id>/`:
+```
+sim/runs/<run_id>/
+  inputs.yaml           # Metadata, engine list, and active mode rules
+  months.json           # Monthly records excluding shadow data
+  indicators.csv        # Table of monthly indicator values (period first)
+  proposals.json        # Proposals generated across all months
+  summary.md            # Run summary markdown
+  world/
+    world.json          # Serialized world state, shadow state, and ledger
+    <engine_key>/       # Custom state saved by individual engines
+  shadow/
+    <engine_key>/
+      months.json       # Shadow engine monthly outputs
+```
+
+## CLI Usage
+
+Run from `sim/`:
+```bash
+# Print registered engines and topological order
+python -m kerala_sim.world list
+
+# Run months
+python -m kerala_sim.world run 1950-01 1950-12 --seed 1950 [--tag mytag]
+
+# Rerun a year with specific engines in shadow mode
+python -m kerala_sim.world rerun 1948 --shadow health,census --seed 1948
+```
