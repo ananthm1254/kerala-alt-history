@@ -6,10 +6,10 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 |---|---|---|---|---|---|
 | T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High, 501 s) | reviewed (merged) | agy/T-0004 | 20 tests, 114 total pass; spec followed |
 | T-0005 | Import approved canon runs 1947–49 into the World (P0; absorbs T-0009) | cli (Gemini, 702 s) | reviewed (merged) | agy/T-0005 | 11 tests; 1947–48 and 1949 reproduced exactly; one spec gap fixed by Claude |
-| T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli | open | — | after T-0005 |
+| T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli | running | agy/T-0006 | recipe checked by Claude: 0 diffs 1947-08..1949-12 |
 | T-0007 | Adapters: politics, legislature, econ; 1949 smoke run (P0) | cli | open | — | after T-0006 |
 | T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
-| T-0008 | World diff and consistency check v0 (P0) | cli | open | — | after T-0005; parallel with T-0006/7 |
+| T-0008 | World diff and consistency check v0 (P0) | cli | running | agy/T-0008 | parallel with T-0006 (disjoint files) |
 | T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli | running | — | research; can run now |
 | T-0003 | Real world 1949 into research/real/1949.md | cli (Gemini Flash High, 1,179 s) | reviewed (merged) | agy/T-0003 | 58 searches, no page reads; Burma–China date and a Cochin Jews detail corrected, one line downgraded; key dates checked by Claude |
 | R-0001 | Long-range research brief (7+1 blocks) | ide (user) | reviewed: needs verification | — | 8 notes + 24 CSVs merged as unverified; review in `research/_briefs/R-0001-review.md` (no URLs, some invented citations) |
