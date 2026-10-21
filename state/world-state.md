@@ -34,6 +34,11 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 
   **Next:** the 1947–48 year proposal (the first decision points are in `sim/MONTHLY.md` §9), then the W0 engines.
 - **1947–48 batch approved 2026-10-20**: proposal and overview `timeline/1948/_year.md`; months `timeline/1947/08`–`1948/12`; runs `kickoff-1948-preview-s1948`, `month-1947-1948-s1948`, `leg-1947-1948-s1948`. Canon politics state: `runs/politics_current.txt`. Next: the 1949 year proposal.
+- **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
+  directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
+  `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
+- **Claude–Antigravity collaboration set up 2026-10-21** (not canon): `collab/PROTOCOL.md`, board `collab/BOARD.md`,
+  dispatch `tools/agy_dispatch.py`; headless paintings `video/pipeline/agy_paint.py`.
 - **Politics engine built 2026-10-20** (not canon): `sim/kerala_sim/politics/` (guide README.md, `/politics` command).
   Initial political state (Jan 1947) = `sim/runs/pol-1946-backfill-s1946/` (seat-level detail under the canon 1946
   totals; 320 politicians in `state/politicians.csv`, 7 of them the real KSC leaders). Next general election falls due

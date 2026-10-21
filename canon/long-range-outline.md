@@ -1,7 +1,7 @@
-# Long-range outline, 1949–2025 (DRAFT, not canon)
+# Long-range outline, 1949–2025 (approved as directions, 2026-10-22)
 
-*Status: proposal from the outline review of 2026-10-21. Nothing here is canon until the user approves it.
-Once approved, each arc becomes a **target reached through inputs** (the same rule as the 1947 target in
+*Status: **approved by the user on 2026-10-22 as long-range directions** (summary in `canon/premise.md`, rows in
+`state/storylines.md`). The arcs are directions, not scripted events: each arc is a **target reached through inputs** (the same rule as the 1947 target in
 `premise.md`): the simulation produces the outcome from logged levers and shocks, it is measured against real
 comparators, and if it falls short Claude proposes levers. No output is edited to hit a target.*
 

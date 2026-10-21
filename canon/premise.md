@@ -100,3 +100,35 @@ still made as the events come.
    1947–48 a **call for a Constituent Assembly** to write a written constitution begins. Who moves it, whether it
    passes, the body's form (the sitting Assembly, a separately elected assembly, or a mixed body) and its timetable are
    simulated by the legislature engine's constitution module and come to the user as proposals.
+
+## Long-range directions, 1949–2025 (user, approved 2026-10-22)
+Approved from the outline review (`canon/long-range-outline.md`, which holds the mechanisms, research findings,
+comparators and risks for each arc). Like the 1947 target, each is a **direction reached through inputs**: the
+simulation produces the outcome from logged levers and shocks, measured against real comparators. If a result falls
+short, Claude proposes levers for approval and never edits an output. Specific events, dates and numbers are still
+decided as they come.
+- **A. Constitution and MMP (1949–51 or after a crisis).** German-style MMP, already canon in principle, arrives
+  through the written constitution, or after a disproportionate FPTP result followed by a referendum. The motive is
+  the Congress's insurance against a rising CPK. Threshold and design come to the user as decisions.
+- **B. The Korean War windfall (1950–53).** Kerala keeps its own export duties, which the real Travancore-Cochin lost
+  to the Union on 1 April 1950. It spends the windfall as capital (schools, hospitals, a medical and an engineering
+  college, a stabilisation reserve) more widely than the real state did. Ceylon's food-subsidy trap and the 1953
+  hartal are live risks. Rubber pricing with India and monazite for wheat are decision points.
+- **C. Land, food and the educated-unemployed years (1955–72).** Land reform, the food crises, an unemployment and
+  radicalism hazard among the educated (Naxalite and JVP analogues), and the June 1966 devaluation decision.
+- **D. Export turn, then Gulf capital into industry (c. 1966–90).** An outward turn in the late 1960s (currency,
+  export zones, directed credit, the large business groups) comes before Gulf money arrives from 1973. Remittances are
+  turned into investment through Kerala's own banks, a sterilising fund and Kerala contractors in the Gulf. A
+  corporatist labour pact replaces Korea's wage repression. The ceiling is roughly Malaysia's (manufacturing 20–25% of
+  output), not Korea's. Free trade with India is a recurring flashpoint.
+- **E. Sri Lanka (1948–2009).** The chain from Ceylon's citizenship laws to the end of the war reaches Kerala through
+  repatriates, its own Tamil taluks, coastal security and neutral diplomacy. Kerala can inherit the investment,
+  tourism and hub role Colombo lost after 1983. Needs a branch-check before canon.
+- **F. A much larger IT sector (c. 1985–2010).** Built from engineering expansion, early telecom liberalisation, air
+  links, the US diaspora and Kerala's separate green-card queue. Target: IT and services exports of about 8–12% of
+  output.
+- **G. Finance, audit and consultancy hub (c. 1980–2025).** A tax treaty with India, common-law courts and arbitration,
+  home-grown banks and remittance firms, and Big Four delivery work. It requires the end of the 1:1 rupee peg, and the
+  stability it rests on must be produced by the simulation, not asserted.
+- **H. Threads carried throughout.** Demography and ageing, the Periyar lease expiry (1985), Gulf shocks, tourism,
+  environment and land, health exports, thorium and space.
