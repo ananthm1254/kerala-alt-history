@@ -110,6 +110,38 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
 - **Scale check:** a realistic ceiling is Malaysia or Thailand, manufacturing about 20–25% of output by the late
   1980s, not Korea's 30%. Land (the densest country in Asia outside city-states), power and water are the limits.
   Environment (Silent Valley, 1970s–83) belongs to this arc.
+- **Research findings (2026-10-22; `research/real-gulf-migration-1970-2025.md`, `real-industry-comparators-1960-1995.md`;
+  nearly all `[W]`, so these are bounds and directions, not engine inputs yet):**
+  - **The gap to close is large.** Real Kerala's manufacturing stayed at about 12% of output from 1960 to 1990, below
+    India's 14–17%. Over the same years Malaysia rose from 8.5% to 24%, Korea to 27% and Taiwan to 33–36% [W]. The
+    outline's ceiling of 20–25% means roughly doubling the real share, which is Malaysia's path. It's plausible, but
+    only with the levers below.
+  - **Where real Kerala's remittances went:** mostly consumption, housing and land [W]. Kerala banks' credit–deposit
+    ratio fell to about 44–47% in 1995–2001, against India's 60–65%, and its rebound after 2005 was retail credit, not
+    industry [W]. An estimated 30–45% of 1970s–80s remittances came through hawala [W]. **So the channel is the hard
+    part, not the inflow.** Kerala needs its own banks to lend at home, and a legal remittance route cheap enough to
+    beat hawala.
+  - **The Korean model, in numbers:** Korean firms' Middle East contracts went from $0.26 billion (1974) to $10.5 billion
+    (1981). About 171,000 Korean workers were there at the 1982 peak, in company camps, with most wages sent home through
+    Korean banks. The earnings paid for heavy industry [W]. Kerala's version needs **Kerala contractors as employers**,
+    not only Keralites as workers. A KIRI-backed construction group in the Gulf is the obvious candidate.
+  - **The scale of dependence:** remittances were about 31% of Kerala's output around 2010, against about 11% in the
+    Philippines and 8% in Sri Lanka [W]. In 2023 they were 19.5% (KMS 2023: Rs 2,16,893 crore, 2.2 million
+    emigrants) [S]. That much inflow is what Dutch disease feeds on, so sterilising it (the fund) is not optional.
+  - **Labour:** in 1965–85 Kerala lost 2,500–4,200 workdays per 1,000 workers a year, among India's top three. Nokkukooli
+    (headload workers' fees for work they didn't do) and hartals kept Indian industrial houses away [W]. This is the
+    hazard the corporatist pact must lower. Singapore's wage council (1972) is the model [S]. Note that from 1979–81 it
+    deliberately pushed wages up to drive out low-wage assembly [S], a second-stage tool for the 1980s.
+  - **A ready-made product: rubber goods.** Kerala grew over 85% of India's natural rubber, yet more than 80% left as raw
+    sheet [W]. Malaysia, by contrast, turned latex into gloves after the AIDS-era demand of 1987 and took over 60% of the
+    world glove market by 2000 [W]. Kerala has the rubber and the timing. This is the clearest candidate industry
+    for the export turn.
+  - **The free-trade flashpoint has a real precedent:** India let Nepal's trade and transit treaties lapse in March 1989
+    and closed 13 of 15 crossings for 15 months [W]. It later fought Nepal and Sri Lanka over goods processed from cheap
+    imported inputs (vanaspati, copper) [W]. If Kerala's export turn uses cheap imported inputs to sell into India, expect
+    the same response.
+  - **Korea's export turn:** a devaluation and an interest-rate reform in 1964–65, with deposit rates raised from 12% to
+    26.4% to draw in savings [W]. That's a template for the 1966 decision.
 
 ### E. The Sri Lankan war and its effects (user 4), 1956–2009 — research first
 Not a single event but a chain; each link touches Kerala differently. Needs a `/branch-check` before canon.
@@ -155,6 +187,23 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
   must be stability, English, cost and connectivity, not size.
 - **Scale check:** IT and business-services exports of around 8–12% of output (the Philippines' BPO share is about
   7–8%; Ireland is higher via multinationals). Above that needs a specific cause.
+- **Research findings (2026-10-22, `research/real-it-finance-1965-2025.md`; mostly `[W]`):**
+  - **Real Kerala's baseline:** about Rs 23,750 crore of IT exports (2023–24), roughly 1.5% of India's, from Technopark
+    (opened 31 Mar 1990, one of India's first) and Infopark (2004) [W]. The alternate target is several times that.
+  - **The two real bottlenecks were policy, and a sovereign Kerala holds both levers:**
+    - **Engineering seats:** a ban on private and self-financing engineering colleges until 2001 left Kerala with
+      about 12 colleges and 4,600 seats in 2000, while its neighbours had many times more [W]. Expanding engineering
+      from the arc B windfall is therefore a direct cause, not decoration.
+    - **Telecoms:** Texas Instruments' Bangalore centre (1985) needed special approval for India's first private
+      satellite uplink (64 kbps). India's Department of Telecommunications held the monopoly until STPI's satellite links
+      (1991), and VSNL controlled international links (internet from 15 Aug 1995) [W]. Kerala's own telecom law
+      could allow private uplinks in the early 1980s, years ahead of India.
+  - **The diaspora network is real:** about 20,000–30,000 Kerala nurses went to US hospitals between 1968 and 1980 [W].
+  - **The green-card quirk is real:** no country of birth may receive more than 7% of US employment green cards
+    (about 9,800 a year) [W]. Kerala-born engineers would sit in a much shorter queue than Indians, a quiet but strong
+    pull for Kerala hiring and training.
+  - **Scale comparators:** IT and outsourcing exports are about 7–8% of GDP in the Philippines [W], 14–16% in Israel
+    [W], and 18–22% in Ireland (inflated by intellectual-property accounting) [W]. The 8–12% target holds.
 
 ### G. Finance, audit and consultancy hub (user 6), c. 1980–2025
 - **The grounded mechanism is the Mauritius route.** Mauritius's 1982 tax treaty with India made it the channel for
@@ -170,6 +219,27 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
   a 1:1 peg to an inconvertible rupee and an open border with India (capital flight route). So the peg must change
   before this arc (the 1966 decision in C, or later). India will push back on treaty shopping and hawala; the FATF
   (1989), the Asian crisis (1997) and 2008 are the stress tests.
+- **Research findings (2026-10-22, `research/real-it-finance-1965-2025.md`):**
+  - **The Mauritius route, in numbers:** the India–Mauritius treaty was signed on 24 Aug 1982 and took effect on 1 Apr
+    1983. Its capital-gains clause taxed share sales only in the seller's country, and Mauritius had no capital-gains
+    tax [W]. About $141 billion of India's $470 billion FDI in 2000–20 came through Mauritius, about a third [W]. **India
+    closed the gap with the 10 May 2016 protocol** [S], and Mauritius's share fell to about 15% by 2023 [W]. A Kerala
+    treaty would ride the same wave. Expect India to close it the same way once round-tripping (Indian money laundered
+    abroad and brought back as "foreign" investment) and black-money pressure build up, so Kerala needs more than a tax
+    loophole.
+  - **Arbitration demand exists:** Indian companies are among the largest foreign users of the Singapore International
+    Arbitration Centre (SIAC, 1991), at 25–40% of its international cases [W]. A neutral, English-speaking,
+    common-law seat next door is a real market. The DIFC courts (2004) show a small state can import common-law courts
+    [W].
+  - **Audit and consulting delivery:** the Big Four employ over 220,000 people in India (2023) [W]. EY opened at Technopark
+    in 2002 and has over 12,000 staff in Kerala, and PwC and Deloitte opened at Infopark in 2022–23 [W]. In real history this
+    came very late. Here it can come in the 1990s if arc F's skills and telecoms are in place.
+  - **Home-grown finance is real:** KSFE (state chit funds, founded 6 Nov 1969) [S], Federal Bank, South Indian Bank,
+    Muthoot and Manappuram, and the Gulf exchange houses (UAE Exchange, 1980, which collapsed in 2020 after irregularities)
+    [W]. That last one is a warning about scandal risk in a remittance-finance centre.
+  - **What the centres share:** a hard peg to the dollar (Hong Kong from 1983, the UAE at 3.6725 from 1997) or a
+    managed basket (Singapore from 1981), plus common-law courts [W]. This confirms the outline's point that **the 1:1
+    peg to the inconvertible Indian rupee has to end before arc G.**
 
 ### ✚ H. Other threads the outline should carry
 - **Demography and ageing:** real Kerala reached replacement fertility around 1990; here, earlier education may make it
