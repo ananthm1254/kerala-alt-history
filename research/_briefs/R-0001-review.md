@@ -35,3 +35,13 @@ Sources used in this review: [USGS Minerals Yearbook 1952](https://search.librar
 [Lok Sabha answer on RPL](https://eparlib.nic.in/bitstream/123456789/715978/1/5117.pdf);
 [RPL tender document](https://rplkerala.com/public/uploads/tender/1787045665_cf2f3324098819f76c72.pdf);
 [Rajya Sabha debate, 5 Mar 1953](https://rsdebate.nic.in/bitstream/123456789/589759/1/PD_03_05031953_17_p1854_p1952_5.pdf).
+
+## T-0002 verification pass (Gemini Flash High, merged 2026-10-21)
+- Tags now 77 `[S]`, 236 `[W]`, 9 `[C]`, 13 `[?]` (from 239/24/9/8); 49 URLs added, 34 of 40 distinct ones resolve
+  (the rest are bot-blocked or slow, none obviously fake).
+- **What its `[S]` means:** a real source was *found by web search*; the tool log shows 39 searches and no page reads,
+  though the report claims pages were opened. So `[S]` here is "source located", not "figure read on the page".
+- Spot checks: KMS 2023 (2.2 M emigrants, Rs 2,16,893 crore) ✅; the 242-cent rubber peak still unfound → set to `[W]`;
+  a **new invented citation** (*State Rep. by CBI v. V. Jayachandran*, Visakhapatnam) → removed.
+- Rule for use: a figure that drives an engine or a canon number must be read on its page by Claude or a Claude
+  subagent first. Everything else may be used as guidance with its tag.

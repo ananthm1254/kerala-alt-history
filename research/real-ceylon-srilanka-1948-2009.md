@@ -138,7 +138,7 @@ Compiled 2026-10-21 by Antigravity for the 1949–2025 outline. Tags: [S] [W] [C
 * **The MV Ahat (MV Yahata) Interception (January 1993):** [W]
   * On 13–16 January 1993, the Indian Navy (*INS Savitri*, *INS Kirpan*) and Coast Guard intercepted the LTTE-linked arms ship *MV Ahat* (also referred to as *MV Yahata*).
   * Top LTTE commander **Sathasivam Krishnakumar (Kittu)** and cadres were on board.
-  * On 16 January 1993, cornered by naval vessels, Kittu and cadres died as the vessel caught fire/scuttled; surviving crew members were captured, brought to shore, and tried under TADA before the Designated Court at Visakhapatnam (*State Rep. by CBI v. V. Jayachandran*). (The previously cited case *State of Tamil Nadu v. Stanny Fernandez & Ors* is removed as non-existent [?]).
+  * On 16 January 1993, cornered by naval vessels, Kittu and cadres died as the vessel caught fire/scuttled; surviving crew members were captured, brought to shore, and tried under TADA [?] (Claude review 2026-10-21: the case name *State Rep. by CBI v. V. Jayachandran* and the Visakhapatnam court given by T-0002 could not be found and are removed as a probable invented citation). (The previously cited case *State of Tamil Nadu v. Stanny Fernandez & Ors* is removed as non-existent [?]).
 * **Kerala Coast Smuggling Infrastructure:** [W]
   * *Boat Building:* Tamil Nadu 'Q' Branch and Kerala Police investigated and disrupted covert boat construction networks at **Munambam** (near Kochi) and **Beypore** (Kozhikode), where high-powered fiberglass boats and concealed fuel tanks were fabricated for LTTE logistics.
   * *Fuel and Supplies:* Kerala ports and backwaters were utilized as secondary conduits for diesel, petrol, gelatin sticks, iron filings, and boat engines shipped through the Palk Strait when Tamil Nadu coastal policing intensified after 1991 (Reports of the Special Investigation Team, Rajiv Gandhi Case; Ministry of Home Affairs Annual Reports).
@@ -211,4 +211,5 @@ Compiled 2026-10-21 by Antigravity for the 1949–2025 outline. Tags: [S] [W] [C
 
 ## Removed citations
 
-* "Supreme Court of India, *State of Tamil Nadu v. Stanny Fernandez & Ors* (Appeal [Crl.] 1007 of 1999, judgment 28 November 2000 regarding MV Ahat / Kittu interception)": Deleted as an invented citation (no such Supreme Court case exists; the surviving crew of the MV Ahat / MV Yahata were prosecuted by the CBI under TADA in the Designated Court at Visakhapatnam in *State Rep. by CBI v. V. Jayachandran*). Claim tagged `[?]`.
+* "Supreme Court of India, *State of Tamil Nadu v. Stanny Fernandez & Ors* (Appeal [Crl.] 1007 of 1999, judgment 28 November 2000 regarding MV Ahat / Kittu interception)": Deleted as an invented citation (no such Supreme Court case exists). Claim tagged `[?]`.
+* "*State Rep. by CBI v. V. Jayachandran*, TADA Designated Court, Visakhapatnam" (added by T-0002 as a replacement): removed by Claude's review, not found in any source.
