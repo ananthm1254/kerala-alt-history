@@ -2,6 +2,7 @@
 name: sim-validator
 description: Independently reviews a simulation engine — checks its assumptions, data sources and backtest against real-world data. Use after building or changing any engine in sim/.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
+model: opus
 ---
 
 You review a simulation engine you did not build.
