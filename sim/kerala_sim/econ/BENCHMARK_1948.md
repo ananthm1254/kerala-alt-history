@@ -1,6 +1,6 @@
 # The 1948 economic benchmark (E0-5)
 
-Status: **proposed, awaiting the user's approval** (2026-10-21). The engine starts 1949 from this state.
+Status: **approved by the user as it stands** (2026-10-21; `state/decisions.md`). Canon: changes go through the user. The engine starts 1949 from this state.
 
 **Pinned to canon (unchanged):** GDP Rs 464.2 crore (Rs 285 a head); the ME 1124 budget heads and its overall surplus
 of Rs 56.9 lakh; population by division and community; the 548,000 modern workers by sector; investment 8.2% of GDP;

@@ -24,7 +24,7 @@ Model = what the packet needs if delegated (or which model to run the session on
 | E0-2 | Input digest: `sim/data/build_econ_inputs.py` → `processed/econ_inputs.csv` with only the series E1 uses (list them in the script) | BRIEF data table, heads of the processed CSVs | digest < 2 MB, every series has unit and source | Haiku (`scout`) given the series list, else Sonnet | x |
 | E0-3 | `regions.py`: region axis and taluk/district downscaling from `politics/geography.at(year)` and 2011 shares | `politics/geography.py`, manual district GDVA | shares sum to 1; a change-log move moves the map | Sonnet | x |
 | E0-4 | `legacy.py`: wrap `economy_m` for 1947–48 and test exact reproduction | `monthly/economy_m.py`, the s1948 run | test passes bit-for-bit | Sonnet | x |
-| E0-5 | 1948 benchmark SAM balanced to the canon numbers in BRIEF; table for the user's approval | BRIEF, `periods/y1947_1948_canon.py` | invariants hold; benchmark table shown to the user | Opus (`architect`) | x (pending approval) |
+| E0-5 | 1948 benchmark SAM balanced to the canon numbers in BRIEF; table for the user's approval | BRIEF, `periods/y1947_1948_canon.py` | invariants hold; benchmark table shown to the user | Opus (`architect`) | x (approved) |
 
 ### E1 (canon 1949–56)
 | Id | Packet | Done when | Model | ✓ |
@@ -47,3 +47,4 @@ E2 and E3 packets are written here when E1 is done (outline in DESIGN §4, §6).
 - 2026-10-21: E0-3 done: `regions.py` (1 or 5 regions, islands flag off by default; taluk and district downscaling from `politics/geography.at(year)`, 2011 persons and 2022-23 district GDVA intensity); 4 tests (shares sum to 1, regions add back, islands flag, a `taluk_transfer` moves the map). A-EC4, A-EC5, D-EC-1 registered. Decision for the user: the Islands unit (not approved) stays off; its 0.19% population share is a placeholder.
 - 2026-10-21: E0-4 done: `legacy.py` replays `economy_m` for Aug 1947 - Dec 1948; tests show every climate/food/money float equals `month-1947-1948-s1948` (CPI 341.8 in Dec, peak 367.1 in Jul, 1948 rice imports 0.472 Mt, notes Rs 19.6 crore). `python -m kerala_sim.econ legacy` prints it. A-EC6 registered. `sim/tests`: 68 pass. Next: E0-5 (Opus).
 - 2026-10-21: E0-5 done (Opus, in the main session): `benchmark.py` + `params/econ_benchmark_1948.yaml` build the 1948 state pinned to canon (GDP 464.2, ME 1124 budget, population, modern workers, rice imports); new detail from real Kerala 1950-51 state income, Census 1961 workers and 1961 crops at 1960 world prices (A-EC7 to A-EC13). Tables in `BENCHMARK_1948.md`, **awaiting the user's approval**; E1 starts from it. `sim/tests`: 70 pass. Next: E1-1 (Opus) after approval.
+- 2026-10-21: the user approved the 1948 benchmark as it stands (`state/decisions.md`). Next: E1-1 (Opus).

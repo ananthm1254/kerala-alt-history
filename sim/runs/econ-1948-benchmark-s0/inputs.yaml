@@ -1,0 +1,8 @@
+run_id: econ-1948-benchmark-s0
+engine: econ
+period: '1948'
+seed: 0
+date_run: '2026-10-21'
+inputs:
+  params: params/econ_benchmark_1948.yaml
+shocks: []

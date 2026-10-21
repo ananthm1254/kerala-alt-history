@@ -57,7 +57,7 @@ def cmd_benchmark(a) -> int:
     if a.log:
         with Run(engine="econ", period="1948", seed=0, tag="benchmark", overwrite=True,
                  inputs={"params": "params/econ_benchmark_1948.yaml"}) as run:
-            run.summary = "1948 benchmark (E0-5), pending the user's approval"
+            run.summary = "1948 benchmark (E0-5), approved by the user 2026-10-21"
             bm.state.save(run.dir / "state")
     return 0
 
