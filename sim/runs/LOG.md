@@ -150,3 +150,4 @@
 | econ-1960-1990-real-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1-1 real mode 1960-1990, 1 draw(s): production and prices only (no remittances, fiscal or external modules yet) |
 | econ-1960-1990-real-e1-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1 real mode 1960-1990, 1 draw(s): all blocks joined (pipeline.py) |
 | econ-1948-1952-sovereign-e1-s0 | 2026-10-21 | econ | 1948-1952 | 0 | — | E1 sovereign mode 1948-1952, 1 draw(s): all blocks joined (pipeline.py) |
+| kickoff-1949-preview-s1949 | 2026-10-22 | kickoff | 1949 | 1949 | — | Preview for the 1949 proposal (not canon). Population 1 Jan 1950 17.12 M; R 1.121; adult literacy 61.3%; ME 1125 revenue Rs 2442 lakh, revenue surplus Rs 33 lakh; CPK line draw: parliamentary |
