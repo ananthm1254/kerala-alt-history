@@ -116,6 +116,7 @@ def summary(tid, branch, wt, scope):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("task")
     ap.add_argument("--followup")

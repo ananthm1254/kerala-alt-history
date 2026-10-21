@@ -1,6 +1,6 @@
 status: open
 runner: cli
-model: claude-sonnet-4-6
+model: gemini-3.8-flash-high
 created: 2026-10-21 by Claude
 
 # T-0002: Verify the long-range research notes (R-0001) against the web
@@ -34,8 +34,11 @@ actually opened in this run.
      file.
 3. Do the same for each CSV: put a URL in the `source` column, or set `tag` to `W` or `?`.
 4. Never invent a URL. Never mark `[S]` from memory. Only a page you fetched in this run counts.
-5. If you run out of time, finish whole files rather than half of every file, and say in the report which files are
-   done.
+5. **Work alone, one file at a time.** Do not invoke subagents (a first run on Sonnet spent its whole quota on four
+   parallel subagents and saved nothing). After finishing each file, commit it on your branch
+   (`T-0002: verify <file>`) so progress survives a quota stop. Say in the report which files are done.
+6. Every URL you write must be one you opened with your web tools in this run; Claude cross-checks the URLs in
+   the files against your tool log.
 
 ## Done when
 - Every `[S]` line in the files you finished carries a URL you fetched.

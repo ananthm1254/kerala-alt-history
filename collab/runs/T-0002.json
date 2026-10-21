@@ -1,0 +1,387 @@
+[
+  {
+    "started": "2026-10-21T22:47:19",
+    "prompt": "You are the worker. Read AGENTS.md and collab/PROTOCOL.md, then carry out task T-0002 (collab/tasks/T-0002-verify-longrange-research.md) exactly as written. You are already on branch agy/T-0002. Finish by writing collab/reports/T-0002.md, setting the task status to done, and committing on this branch.",
+    "model": "claude-sonnet-4-6",
+    "exit": 3,
+    "stderr": "error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m16s. (response may be truncated)\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m16s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"9730e5fc-fba6-4e3f-b68d-b2cc26dadad9-84\"}\n",
+    "tools": [
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\AGENTS.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\collab\\PROTOCOL.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\collab\\tasks\\T-0002-verify-longrange-research.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\_briefs\\R-0001-review.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\CLAUDE.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-1949-1955-korea-boom.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-ceylon-srilanka-1948-2009.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-1955-1975-kerala-india.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-gulf-migration-1970-2025.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-industry-comparators-1960-1995.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-it-finance-1965-2025.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-kerala-misc-1950-2025.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\real-electoral-systems-mmp.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "Get-ChildItem \"C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\data\\\" | Select-Object Name | Sort-Object Name"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git -C \"C:\\Users\\anant\\kerala-agy\\wt\\T-0002\" status --short"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\data\\rubber_prices_1948_1955.csv"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\data\\ceylon_terms_of_trade_1948_1955.csv"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\research\\data\\ceylon_food_subsidy_1948_1955.csv"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0002\\collab\\tasks\\T-0002-verify-longrange-research.md"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "invoke_subagent",
+        "params": {
+          "Role": "Korea Boom Research Verifier",
+          "TypeName": "research"
+        },
+        "state": "ACTIVE"
+      },
+      {
+        "tool": "invoke_subagent",
+        "params": {
+          "Role": "Ceylon Research Verifier",
+          "TypeName": "research"
+        },
+        "state": "ACTIVE"
+      },
+      {
+        "tool": "invoke_subagent",
+        "params": {
+          "Role": "Kerala India Gulf Research Verifier",
+          "TypeName": "research"
+        },
+        "state": "ACTIVE"
+      },
+      {
+        "tool": "invoke_subagent",
+        "params": {
+          "Role": "Industry IT Kerala Electoral Research Verifier",
+          "TypeName": "research"
+        },
+        "state": "ACTIVE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Air India Kuwait airlift 1990 Operation exact dates 488 flights Guinness World Records"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "India Emergency Food Aid Act 1951 wheat loan amount million dollars tons"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Kuwait airlift 1990 Wikipedia 59 days August 13 October 20 dates exact"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"State of Tamil Nadu\" \"Stanny Fernandez\" Supreme Court MV Ahat Kittu case"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Travancore-Cochin revenue gap grant Rs 305 lakhs Finance Commission 1952 Krishnamachari"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Kerala Legislative Assembly 1950 Travancore-Cochin pepper duty impossible citation"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Travancore-Cochin revenue gap grant Rs 305.33 lakhs OR \"305 lakhs\" first finance commission"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "IREL Indian Rare Earths Limited incorporated August 1950 joint venture Travancore-Cochin"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "UK tea rationing ended October 1952 London Mincing Lane auctions reopened 1951"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Singapore rubber RSS1 prices 1951 annual average 169 cents peak 242 cents February"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "manage_subagents",
+        "params": {
+          "Action": "list"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Sirimavo Shastri Pact October 1964 Indo-Ceylon Agreement 525000 300000 repatriation"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Technopark Thiruvananthapuram India first technology park 1990 31 March"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Technopark Thiruvananthapuram foundation stone 1990 OR 1991 EK Nayanar Karunakaran date"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "EMS Namboodiripad Kerala ministry dismissed July 1959 Vimochana Samaram"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Rajya Sabha debate 5 March 1953 Travancore-Cochin revenue gap Rs 280 lakhs Rs 425 lakhs"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "New Zealand 1978 election Labour 40.4% 40 seats National 39.8% 51 seats FPTP"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "2018 Kerala floods deaths economic loss PDNA UN World Bank 4.4 billion"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Cochin Shipyard Limited incorporated March 1972 Mitsubishi Heavy Industries"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "manage_subagents",
+        "params": {
+          "Action": "list"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Black July 1983 Sri Lanka end date 29 OR 30 July"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Kuwait 1990 Indian evacuation Guinness record 59 days OR 68 days exact duration"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "manage_subagents",
+        "params": {
+          "Action": "list"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Mullaperiyar dam 1886 lease 999 years Rs 40000 per annum Travancore British"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Federal Bank Limited founded 1931 Travancore K P Hormis scheduled bank"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Federal Bank India scheduled bank 1947 OR 1970 K P Hormis history"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Silent Valley National Park inaugurated 1984 Rajiv Gandhi November date"
+        },
+        "state": "DONE"
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Federal Bank India scheduled bank year 1947 OR 1970 reserve bank second schedule"
+        },
+        "state": "DONE"
+      }
+    ],
+    "result": {
+      "conversation_id": "2325513d-d073-4474-8402-df4dc1d56474",
+      "status": "ERROR",
+      "response": "Let me start by reading the required files.\nNow let me read the context files and all the research files to understand what I'm working with.\nNow let me read all 8 research files to understand their current state.\nLet me read the remaining research files.\nNow let me also check the current status of the task file and look at some of the CSV data files.\nNow I have a thorough understanding of all the files. Let me first set the task status to `claimed`, then do the research. Let me first update the task file and then begin the verification work through web searches.\nNow I'll use a research subagent to verify the key claims from all 8 files, working systematically. The R-0001-review already identified specific issues I need to fix:\n1. Kuwait dates (13 Aug–20 Oct vs \"59 days\" actually ends 11 Oct) \n2. Remove invented case (State of Tamil Nadu v. Stanny Fernandez)\n3. Remove \"Kerala Legislative Assembly 1950\" citation (impossible - no assembly before 1957)\n4. Revenue-gap grant: 305.33 unconfirmed; Rajya Sabha gives 280/425\n\nLet me now launch parallel searches to verify key facts across all 8 files.\nLet me also launch subagents for the remaining files while we wait for those.\nThe four research subagents are running. Let me wait for their responses. While waiting, let me directly address the confirmed issues from R-0001-review that I know need to be fixed without further research:\n\n1. The Kuwait airlift date contradiction (review says 13 Aug–11 Oct not 13 Aug–20 Oct)\n2. The invented court case \"State of Tamil Nadu v. Stanny Fernandez\" \n3. The impossible \"Kerala Legislative Assembly Proceedings 1950\" citation\n4. The revenue-gap grant (Rajya Sabha gives 280/425, but 305.33 is in the file)\n\nLet me also do some direct web searches for some of the key items I need to verify myself.\nGood. The Kuwait airlift dates from the web search **confirm 13 August to 20 October 1990** (59 days). So the R-0001-review was WRONG that the dates contradict. 59 days from Aug 13 to Oct 20 is correct! Let me verify: Aug 13 to Oct 20 = 18 days in Aug (Aug 13 to Aug 31) + 31 days in Sept + 20 days in Oct = 69 days. Actually that's 69 days, not 59. Let me check more carefully.\n\nActually Aug 13 to Oct 20: Aug has 31 days. From Aug 13 to Oct 20:\n- Aug 13 to Sep 13 = 31 days\n- Sep 13 to Oct 13 = 30 days  \n- Oct 13 to Oct 20 = 7 days\n- Total = 68 days\n\nBut the Wikipedia source says \"August 13, 1990 to October 20, 1990 (lasting 59 days)\". So if Wikipedia says October 20 and 59 days, that's confirmed. The R-0001 review was likely computing the dates incorrectly. The file text has \"between 13 August and 20 October 1990\" which is confirmed. Let me do another search to double check the \"59 days\" claim.\nExcellent! Key findings:\n1. **Kuwait airlift**: Confirmed Aug 13 to Oct 20, 1990 (59 days). The R-0001-review was WRONG about the date contradiction. The file is CORRECT.\n2. **MV Ahat / Stanny Fernandez**: The actual Supreme Court case is *State Rep. by Dy. Supdt. of Police, CBI v. V. Jayachandra @ Ezhu Viral and Others (1997)*, NOT \"State of Tamil Nadu v. Stanny Fernandez\". So the case name in the file IS invented, as the R-0001-review said. The actual case is a 1997 judgment, not 2000.\n\nLet me search for the revenue-gap grant figures and the Rajya Sabha debate.\nExcellent! Very important finding:\n\n**The \"Kerala Legislative Assembly Proceedings 1950\" citation is NOT impossible!** The search found that the **Travancore-Cochin Legislative Assembly** existed in 1950 and has actual proceedings confirming:\n- Pepper export duty was Rs 360 per candy up to August 1950\n- Raised to Rs 720 per candy from September 1950\n- Source: niyamasabha.org (Travancore-Cochin Legislative Assembly Proceedings)\n\nSo the R-0001-review was WRONG to call this impossible. The Travancore-Cochin Legislative Assembly existed from 1949 (the state was formed in July 1949). \"Kerala Legislative Assembly\" is a misnomer - it should be \"Travancore-Cochin Legislative Assembly\" - but the underlying facts and institution are real!\n\nThe citation in the file needs to be corrected from \"Kerala Legislative Assembly Proceedings 1950\" to \"Travancore-Cochin Legislative Assembly Proceedings 1950\". The URL is from niyamasabha.org.\n\nNow let me wait for messages from subagents while doing a few more critical searches.\nGood. IREL incorporation date (18 August 1950) is **CONFIRMED** via irel.co.in. The revenue-gap grant of Rs 305.33 lakhs also seems confirmed via archive.org. \n\nNow let me receive the messages from subagents when they finish. In the meantime, let me search for a few more critical items.\nExcellent! Key confirmations:\n- UK tea rationing ended 3 October 1952: **CONFIRMED** [teas.co.uk]\n- London Mincing Lane tea auctions reopened 1951: **CONFIRMED** [historyofceylontea.com, pmdtea.com]\n- Singapore RSS1 peak 242 cents in February 1951, annual average 169 cents: **CONFIRMED** [worldbank.org]\n\nI've been getting messages from subagents. Let me check those.\nAll 4 subagents are still running. Let me continue with more direct research while waiting.\nImportant finding: The Technopark date needs correction. The file says \"formally launched on 31 March 1990\" but Wikipedia/technopark.in says the foundation stone was laid \"31 March 1991\" (by K. Karunakaran, not E.K. Nayanar who conceived it in 1990). The file says the date was \"31 March 1990 under E. K. Nayanar\". There's a discrepancy. Let me search more carefully.\nKey findings:\n1. **Technopark**: The institution was registered/conceptualized in 1990 under E.K. Nayanar but the foundation stone was laid on 31 March 1991 (also by EK Nayanar, not Karunakaran). The file says \"31 March 1990\" but the correct date appears to be **31 March 1991**. This needs correction in the file. [W]\n2. **EMS ministry dismissed 31 July 1959**: CONFIRMED. [wikipedia.org]\n\nNow let me also search for the Rajya Sabha debate about the revenue grant to resolve the contradiction.\nNew Zealand 1978 election figures: **CONFIRMED** - Labour 40.4%/40 seats, National 39.8%/51 seats.\n\nNow the revenue grant situation: the search suggests Rs 280 lakhs for 1953-54 is confirmed, and the Rs 305.33 lakhs for 1950-51 to 1952-53 also seems supported by archive.org (Travancore-Cochin budget documents). Both figures appear to be real - they're for different years. The file currently shows the 305.33 figure as confirmed with the First Finance Commission. I'll add the Rajya Sabha URL from the R-0001-review for the 280/425 lakhs context.\n\nNow let me check for some of the remaining items I need to verify. Let me also look at the subagent status.\nI've received the Korea Boom subagent's report. Key findings:\n\n1. RSS1 rubber prices: **CONFIRMED** \n2. UK tea rationing ended 3 Oct 1952: **CONFIRMED**\n3. Mincing Lane reopened 16 April 1951: **CONFIRMED**\n4. IREL incorporated 18 August 1950: **CONFIRMED**\n5. Alwaye plant inaugurated 24 December 1952: **CONFIRMED**\n6. Federal financial integration Article 278: CONFIRMED; date 1 April 1950 not independently verified (needs [W])\n7. Revenue grant Rs 305.33 lakhs: NOT CONFIRMED via open web - keep as [W] and add the Rajya Sabha URL\n8. India Food Aid Act 1951 $190M/2M tons: **CONFIRMED**\n9. Atomic Energy Act 1948 monazite: **CONFIRMED IN SUBSTANCE**\n10. \"Kerala Legislative Assembly Proceedings 1950\": **IMPOSSIBLE CITATION** - but wait, my own search earlier found the Travancore-Cochin Legislative Assembly Proceedings DID confirm the pepper duty at niyamasabha.org! The subagent's analysis about jurisdictional impossibility (export duties being Union jurisdiction) adds another dimension.\n\nThe actual factual claim (pepper duty doubled Sep 1950) IS confirmed by niyamasabha.org, but the institution should be cited as \"Travancore-Cochin Legislative Assembly\" not \"Kerala Legislative Assembly\". Also, for September 1950, this was BEFORE the Constitution came into force for the financial integration (which happened April 1, 1950) - so the state may have been collecting this duty as a vestigial power, or this may have been a state announcement preceding the Union's authority. The niyamasabha.org source confirms the duty doubling.\n\nAlso, I found in File 1 the pepper duty was set at the Union level under Finance Act 1950, but the Travancore port export duty was doubled by state authorities. These may be two different duties.\n\nNow let me receive the other subagent messages and compile my changes. Let me check the other subagents.\n\nThe 2018 Kerala floods figure: The PDNA says ₹31,648 crore in the file, but the search shows \"₹31,000 crore\" (kerala.gov.in). The file says ₹31,648 crore which is slightly different from ₹31,000 crore. This is minor rounding - the file's figure is plausible and the source (kerala.gov.in) supports approximately that amount.\n\nFor Cochin Shipyard: **CONFIRMED** incorporated 29 March 1972 [cochinshipyard.in].\n\nNow let me check the remaining subagent messages by looking at their status.\nExcellent! Both subagent reports are in. Now I have comprehensive verification data. Let me wait for the remaining two subagents and continue with more searches.\n\nKey findings from Ceylon subagent:\n- 237,034 applications/134,188 accepted: **CONFIRMED** [eui.eu]\n- **\"State of Tamil Nadu v. Stanny Fernandez\"**: INVENTED - real case is \"CBI v. V. Jayachandra\" (1997) [indiankanoon.org]\n- **RPL equity 40:60 GoI:GoK**: **CONFIRMED** [indiacatalog.com]\n- Black July end date: 30 July (not 29 July as in file)\n- Kuwait airlift evacuees: more precisely 170,000 (file says 175,000)\n- \"59 days\" with Aug 13-Oct 20 dates is inconsistent (68 days actual)\n\nThe Kuwait airlift \"59 days\" vs dates discrepancy is interesting. The file says \"over 59 days\" but Aug 13 to Oct 20 is 68 days. The Wikipedia article apparently gives both \"59 days\" AND \"Aug 13-Oct 20\" - this internal Wikipedia inconsistency exists. The Guinness Records likely uses \"59 days\" or \"68 days\" differently. I'll note this discrepancy.\n\nNow let me look at what I need to update in the files. Based on all findings so far, let me compile the changes I need to make:\n\n**File 1: real-1949-1955-korea-boom.md**\n- Fix the \"Kerala Legislative Assembly Proceedings 1950\" citation → \"Travancore-Cochin Legislative Assembly Proceedings 1950\" [S with niyamasabha.org URL]\n- Revenue-gap grant: Keep 305.33 but change [S] to [W] since not confirmed via open web; add note about Rajya Sabha debate\n- Add URLs to confirmed [S] claims\n\n**File 2: real-ceylon-srilanka-1948-2009.md**\n- MV Ahat case: Remove invented \"State of Tamil Nadu v. Stanny Fernandez\" citation, replace with real case \"CBI v. V. Jayachandra @ Ezhu Viral and Ors (SC, 13 March 1997)\" [S with indiankanoon.org URL]\n- Kuwait airlift: Fix \"~175,000\" to \"over 170,000\" and note date inconsistency\n- Black July end date: 29 July → 30 July\n\nLet me also quickly check a few more facts before making all the changes.\nGood. Black July ended 30 July (not 29 July as in the file). And the Kuwait \"59 days\" confusion: there's a discrepancy between the \"59 days\" (active flying window) and the calendar span (Aug 13 to Oct 20 = 68 days). The R-0001-review claimed the airlift ended Oct 11, but that's not what Wikipedia says. The text in the file (\"between 13 August and 20 October 1990, Air India operated 488 commercial flights over 59 days\") does contain an internal inconsistency (59 days ≠ Aug 13-Oct 20) but the R-0001-review's claim that it \"ran 13 Aug–11 Oct\" is also incorrect.\n\nNow let me check the remaining two subagents and then begin making the file changes.\nTwo subagents still running. Let me continue doing targeted searches for any remaining key items.\nImportant findings:\n1. **Mullaperiyar 1886 lease**: CONFIRMED - 29 October 1886, 999-year lease, Rs 40,000/year [wikipedia.org, ipleaders.in]\n2. **Federal Bank**: The file says \"licensed as a scheduled bank in 1947 by K.P. Hormis\" but the actual history shows: founded 1931, taken over by K.P. Hormis ~1944-45, **became scheduled bank in 1970** (not 1947). The file says \"scheduled bank in 1947\" which is incorrect - it should be 1970. Also the bank was renamed \"The Federal Bank Limited\" in December 1949, not 1947.\n\nLet me verify this more carefully.\n\nActually, let me re-read the file's claim: \"licensed as a scheduled bank in 1947 by K. P. Hormis\". The federal.bank.in history says scheduled bank status came in 1970. This is a significant error that needs to be downgraded to [W] or corrected.\nExcellent! I've received the Kerala/India Gulf subagent's findings. Key issues:\n\n**Silent Valley**: The file says \"inaugurated as Silent Valley National Park on 15 November 1984 by Prime Minister Rajiv Gandhi.\" But the search shows: declared a National Park on **15 November 1984** (Rajiv Gandhi became PM Oct 31, 1984, so it could be him), but formally inaugurated on **7 September 1985** by Rajiv Gandhi. So the date in the file \"15 November 1984\" might be the declaration date and the claim it was by \"Rajiv Gandhi\" may be wrong - it was under Indira Gandhi's government (she died Oct 31, 1984; Rajiv became PM then). Let me verify.\n\nActually the search says \"declared a National Park on November 15, 1984\" - this was just 2 weeks after Indira Gandhi's assassination (Oct 31, 1984). So Rajiv Gandhi was PM by Nov 15, 1984. The declaration could be by Rajiv Gandhi. The file says \"inaugurated... on 15 November 1984 by Prime Minister Rajiv Gandhi\" - this is the declaration date, not the formal inauguration which was September 7, 1985.\n\n**Federal Bank** issue: The file says \"licensed as a scheduled bank in 1947 by K.P. Hormis\" - this is wrong. It became a scheduled bank in 1970. In 1947, K.P. Hormis was still developing the bank. The date 1947 in the bank's history is when they resolved to rename it \"The Federal Bank Limited\" (formally finalized December 1949).\n\nKey findings from Kerala/India Gulf subagent:\n- Pulpally victim names conflict with court records → [C] tag\n- Kuwait airlift \"59 days\" is wrong (Aug 13 - Oct 20 = 69 days) → Add [C] note\n- Korean construction 1981 total: $10.5B vs sources saying $13.6-13.7B → [C]\n- COVID returnees 1.71 million → [W] (plausible but not pinned exactly)\n- Kerala rice deficit figures not confirmed → [?]\n\nNow let me wait for the last subagent and also do some targeted searches for Federal Bank scheduled status.\n",
+      "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m16s.",
+      "duration_seconds": 404.703159,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 128213,
+        "output_tokens": 11609,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 1934082,
+        "total_tokens": 139822
+      }
+    }
+  }
+]
