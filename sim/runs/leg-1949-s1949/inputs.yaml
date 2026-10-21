@@ -1,0 +1,80 @@
+run_id: leg-1949-s1949
+engine: leg
+period: '1949'
+seed: 1949
+date_run: '2026-10-22'
+inputs:
+  engine: kerala_sim.legislature
+  from: C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\runs\leg-1947-1948-s1948\legislature_state.json
+  agenda:
+  - title: Kerala Passports and Foreigners Bill, 1949
+    sponsor: C. Kesavan
+    portfolio: Home
+    priority: 1
+    urgency: 0.6
+    controversy: 0.3
+    clauses: 26
+    tags:
+    - citizenship
+    - india
+    shift:
+      india: 0.04
+      identity: 0.04
+    earliest: 1949-02
+    canon_session: 1949-02
+    notes: passports and visas; the Kerala-India Travel Permit only for Kerala and
+      Indian citizens; the visa list shared with India (approved F3)
+  - title: Kerala Haj Committee Bill, 1949
+    sponsor: M. Mammu Haji
+    portfolio: Health
+    priority: 2
+    urgency: 0.45
+    controversy: 0.15
+    clauses: 14
+    tags:
+    - religion
+    shift:
+      identity: 0.02
+    earliest: 1949-02
+    canon_session: 1949-07
+    notes: a statutory Hajj committee and a seasonal officer at Jeddah (approved F11)
+  - title: Resolution endorsing Kerala's application to join the Commonwealth
+    kind: resolution
+    sponsor: Pattom A. Thanu Pillai
+    portfolio: Foreign Affairs
+    priority: 1
+    urgency: 0.5
+    controversy: 0.35
+    clauses: 1
+    tags:
+    - crown
+    - india
+    shift:
+      crown: 0.05
+      india: 0.03
+      bloc: 0.03
+    earliest: 1949-06
+    canon_session: 1949-07
+    link: Kerala and the Commonwealth
+    notes: the King as Head of the Commonwealth; Kerala keeps its own Maharaja (approved
+      F5)
+  fiscal:
+    label: ME 1125
+    unit: lakh
+    revenue: 2322
+    expenditure: 2359
+    heads:
+      general administration and police: 1301
+      schools and the university: 438
+      institutions (health, research, KIRI): 93
+      public works: 24
+      the Kerala Defence Force: 293
+      tenancy tribunals and the labour office: 8
+      food department (handling loss): 143
+      interest: 6
+      foreign service, dues, Reserve Bank (8 missions): 32
+      the Constituent Assembly: 6
+      malaria control (new): 15
+    source: month-1949-s1949/budget_1125.json
+  cpk_line_from: 1949-04
+shocks: []

@@ -1,0 +1,43 @@
+{
+ "label": "ME 1125",
+ "revenue": {
+  "land revenue": 123.60450210608987,
+  "customs, excise and stamps": 1894.426640374505,
+  "income and sales taxes": 242.4578756381536,
+  "state enterprises": 61.3424143471221,
+  "Periyar lease": 0.4
+ },
+ "expenditure": {
+  "general administration and police": 1301.0899825614456,
+  "schools and the university": 438.0271800134232,
+  "institutions (health, research, KIRI)": 92.7579272025141,
+  "public works": 24.414874123873727,
+  "the Kerala Defence Force": 293.0,
+  "tenancy tribunals and the labour office": 8.080319443397343,
+  "food department (handling loss)": 142.9527485110162,
+  "interest": 5.77068980462304,
+  "foreign service, dues, Reserve Bank (8 missions)": 32.31589748774535,
+  "the Constituent Assembly": 6.0,
+  "malaria control (new)": 15.0
+ },
+ "capital": {
+  "railway purchase (2nd of 10 instalments)": 50.0,
+  "public capital outlay": 141.6518119770815
+ },
+ "revenue_total": 2322.2314324658705,
+ "expenditure_total": 2359.4096191480385,
+ "capital_total": 191.6518119770815,
+ "surplus_revenue_account": -37.17818668216796,
+ "overall": -228.82999865924947,
+ "e1_notes": "",
+ "adds_to_e1": {
+  "the Kerala Defence Force": 159.37129713330614,
+  "foreign service, dues, Reserve Bank (5 missions)": 9.0,
+  "the Constituent Assembly": 6.0,
+  "malaria control (new)": 15.0
+ },
+ "revised_devaluation_gain": 109.27687449548256,
+ "dollar_duty_share_draw": 0.15021987104338552,
+ "revised_surplus_revenue_account": 72.09868781331443,
+ "revised_overall": -119.55312416376708
+}

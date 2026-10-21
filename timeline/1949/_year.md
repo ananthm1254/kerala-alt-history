@@ -138,7 +138,17 @@ stands, D9 of 1948); *Vellinakshatram* (January), Udaya's first film, enters the
   the audit and fact-check, then a commit.
 
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+*Simulated 2026-10-22 (`month-1949-s1949`, `leg-1949-s1949`); the month files are drafts until the user approves the 1949 batch.*
+
+**Politics.** The [[Constituent Assembly of Kerala|Constituent Assembly]] first sat in [[February 1949]] and spent the year in committee (26 sittings); its contested chapters, with the electoral chapter last, fall in 1950–51. V. Itty Kurian was elected Speaker. The [[Communist Party of Kerala]] left the agitation line in [[April 1949]], and its vote intention rose from 18% to 22%; the government's approval eased from 39.4% to 37.5%. The RSS ban was lifted in February. The Assembly passed the Passports and Foreigners Act, the Haj Committee Act and the ME 1125 Finance Act.
+
+**Foreign relations.** Relations with Pakistan began at trade-commission level in Karachi ([[May 1949]]); Pakistan asked for full legations, which Kerala deferred, and a trade arrangement after the devaluation was put off after Indian objections ([[November 1949]]). The visa letters with India keep the travel permit for Kerala and Indian citizens only. Kerala joined the **Commonwealth** in [[October 1949]], keeping its own Maharaja, as well as the WHO (June), the IMF and World Bank (September) and the Asian Games Federation (February). It opened relations with the Holy See, legations in Rangoon and a commissioner in Singapore (eight posts abroad), and recognised Indonesia; it will recognise China in January 1950. France named a 1950 date for a referendum in Mahé. Talks with Ceylon on Malayalis stalled.
+
+**Economy and money.** Kerala devalued with India on 19 September and kept the 1:1 peg. Consumer prices rose about 2% on the year (the price path is a weak assumption, A-L1). The economic engine gives real growth of 1.7%, below population growth. Rice imports reached about 0.54 Mt, with Burma's deliveries late and a Siamese contract as a second source. The ME 1125 budget showed the first revenue deficit (Rs 37 lakh) as the Defence Force reached full strength (6,200 regulars by December); the devaluation's export duties turn it to a surplus of about Rs 72 lakh in the revised estimates.
+
+**Society.** Malaria control began in the hills in July with WHO help. The first Cochin Jewish families sold up to emigrate to Israel, free to leave with their property's value. About 700 pilgrims made the Hajj under the new committee. A plantation strike won an award; a 29-day coir strike failed. Late in the year a land-campaign clash in Ernad and a Tamil-taluk hartal in Devikulam.
+
+**Culture and sport.** Ulloor S. Parameswara Iyer died in June. Thiruvananthapuram Police AC won the first Kerala Football League; Travancore won the inter-division championship.
 
 ## Months
 - [[January 1949]]: timeline/1949/01.md
@@ -155,15 +165,16 @@ stands, D9 of 1948); *Vellinakshatram* (January), Udaya's first film, enters the
 - [[December 1949]]: timeline/1949/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Kickoff (preview, `kickoff-1949-preview-s1949`) and the economic engine (`econ-1948-1952-sovereign-e1-s0`): see "What the
+engines say" in the proposal above. Population on 1 January 1950: 17.12 M; adult literacy 61.3%.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1949 (Maddison 2011 $) | 1,115 (macro engine; E1 gives slower growth) | 995 | not looked up | `kickoff-1949-preview-s1949`; Maddison |
+| Adult literacy | 61.3% | about 18% (1951 census, prior knowledge) | about 65% (1953 census, prior knowledge) | `kickoff-1949-preview-s1949` |
+| Death rate, per 1,000 | 18.8 (malaria control starts mid-year; its effect is due from 1950) | about 27 (prior knowledge) | about 13 (prior knowledge) | `kickoff-1949-preview-s1949` |
+| Infant mortality | not modelled yet (demography v2) | — | — | — |
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.

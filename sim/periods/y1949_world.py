@@ -1,0 +1,102 @@
+"""The real-world feed for 1949 (source: research/real/1949.md, Antigravity T-0003 reviewed by Claude; the key dates
+checked by Claude 2026-10-22), with Kerala's reaction where it has one. Reactions stay inside the approved 1949 policies
+(timeline/1949/_year.md, approved 2026-10-22). Kerala-side events that are draws or policies come from the month run
+(y1949_canon.py), not from here. Links are wiki titles."""
+
+WORLD = {
+    (1949, 1): [
+        ("R", "The **Kashmir ceasefire** takes effect a minute before midnight on 1 January; on 5 January the UN Commission for India and Pakistan adopts its resolution on a plebiscite.",
+         "Kerala's Foreign Office welcomes the ceasefire and both governments' acceptance of the Commission's resolutions (approved line F2)."),
+        ("R", "The Reserve Bank of India is nationalised (1 January).", None),
+        ("R", "Truman's inaugural address (20 January) announces the **Point Four** programme of technical aid.", None),
+        ("R", "The **New Delhi conference on Indonesia** (20–23 January), called by Nehru, condemns the Dutch police action and demands the release of the Republic's leaders.", None),
+        ("R", "Burma: the Karen rising; the **siege of Insein** begins on 31 January, nine miles from Rangoon.",
+         "Rice merchants in Kochi warn that Burmese shipments will slip; see foreign relations."),
+        ("R", "China: the People's Liberation Army enters Beijing (31 January); Chiang Kai-shek steps down as president (21 January).", None),
+    ],
+    (1949, 2): [
+        ("R", "The **Asian Games Federation** is founded at Patiala House, New Delhi (13 February), with the Maharaja of Patiala as president.", None),
+        ("R", "India: mass arrests of communist and union leaders ahead of the railway strike called for March.",
+         "The [[Communist Party of Kerala]]'s paper calls the arrests a warning of where the insurrectionary line leads."),
+        ("R", "Ceylon passes the **Indian and Pakistani Residents (Citizenship) Act** (28 February): seven to ten years' unbroken residence and income tests.", None),
+        ("R", "Israel and Egypt sign an armistice at Rhodes (24 February).", None),
+    ],
+    (1949, 3): [
+        ("R", "India's railway strike of 9 March collapses after the arrests and the socialists' withdrawal.",
+         "In Kerala the strike call is not taken up; see politics."),
+        ("R", "Pakistan's Constituent Assembly adopts the **Objectives Resolution** (12 March), moved by Liaquat Ali Khan.", None),
+        ("R", "Greater Rajasthan is inaugurated (30 March); India's integration of the princely states goes on through the year.",
+         "Kerala's press notes that the princely states India absorbs had treaties with the Crown like Travancore's before 1947."),
+    ],
+    (1949, 4): [
+        ("R", "**NATO** is founded in Washington (4 April).",
+         "The Foreign Office repeats its 1947 line, \"friendship with all, trade with all, alliances with none\", and makes no other comment."),
+        ("R", "India: the **JVP Committee** reports against linguistic provinces for now (1 April).",
+         "The report lowers the temperature in Kerala's Tamil and Kannada taluks for the year; see the language storyline."),
+        ("R", "Ireland becomes a republic and leaves the Commonwealth (18 April).", None),
+        ("R", "The Commonwealth Prime Ministers' meeting in London (22–27 April) issues the **London Declaration** (28 April): India stays in as a republic, with the King as Head of the Commonwealth.",
+         "The declaration reopens Kerala's Commonwealth question (approved F5)."),
+        ("R", "P. S. Kumaraswamy Raja becomes Premier of Madras (6 April).", None),
+    ],
+    (1949, 5): [
+        ("R", "**Israel** is admitted to the United Nations (11 May).", "Kerala abstains: it has not yet recognised Israel, and recognition waits for India's (approved F7; the abstention is a detail chosen inside that policy)."),
+        ("R", "The Berlin blockade is lifted (12 May).", None),
+        ("R", "Burma: government troops relieve Insein (22 May) after 111 days; the civil war goes on in the delta and the north.", None),
+        ("R", "Germany's **Basic Law** comes into force (23 May); its electoral law gives the first mixed-member system.",
+         "The Constituent Assembly's library orders the text; see the constitution storyline (approved C2)."),
+        ("R", "India's Constituent Assembly ratifies Commonwealth membership (16–17 May). Siam renames itself Thailand (11 May).", None),
+    ],
+    (1949, 6): [
+        ("R", "Chandernagore votes in a plebiscite to join India (19 June, about 98.5% for).",
+         "Mahé's Mahajana Sabha holds meetings demanding the same; see foreign relations."),
+        ("R", "The **Second World Health Assembly** meets in Rome (June).", None),
+        ("R", "Bao Dai becomes head of the State of Vietnam (14 June). Orwell's *Nineteen Eighty-Four* is published (8 June).", None),
+    ],
+    (1949, 7): [
+        ("R", "Pope Pius XII's **Decree against Communism** (published 13 July) excommunicates Catholics who profess or spread communism.",
+         "Kerala's Catholic bishops read it from the pulpits; the Communist Party answers that its members \"are workers first\". See politics."),
+        ("R", "India lifts its ban on the **RSS** (11–12 July) after Golwalkar accepts a written constitution.", None),
+        ("R", "The **Karachi Agreement** (27 July) fixes the ceasefire line in Kashmir.", None),
+        ("R", "India launches the Grow More Food campaign anew, aiming to end food imports by 1951.", None),
+    ],
+    (1949, 8): [
+        ("R", "India and Bhutan sign a Treaty of Friendship (8 August); Bhutan agrees to be guided by India in its foreign relations.",
+         "Kerala's papers contrast it with Kerala's own treaty, which has no foreign-policy clause."),
+        ("R", "The Hague Round Table Conference on Indonesia opens (23 August). NATO comes into force (24 August).", None),
+        ("R", "The **Soviet Union tests its first atomic bomb** (29 August; Truman announces it on 23 September).",
+         "Interest in Kerala's monazite rises in London and Washington; see science."),
+        ("R", "West Germany's first Bundestag election (14 August), under the new mixed-member law.", None),
+    ],
+    (1949, 9): [
+        ("R", "Britain **devalues sterling by 30.5%** (18 September); India follows on 19 September (Rs 4.76 to the dollar), and so do Ceylon and Burma. **Pakistan does not devalue.**",
+         "Kerala devalues with India the same day and keeps the 1:1 peg (approved M1); see the economy."),
+        ("R", "India refuses to trade at Pakistan's new rate: jute and coal stop moving across the border, the start of a 17-month deadlock.", None),
+        ("R", "India's Constituent Assembly adopts the **Munshi–Ayyangar formula** (14 September): Hindi in Devanagari as the Union's language, English for fifteen years.",
+         "Kerala's Malayalam-only official-language settlement (1947) is held up in the Assembly as the alternative."),
+        ("R", "The **DMK** is founded in Madras (17 September) by C. N. Annadurai.", "The Tamil taluks' papers report it widely."),
+        ("R", "The Soviet Union vetoes Ceylon's UN application a third time (13 September). Adenauer becomes West Germany's chancellor (15 September).", None),
+    ],
+    (1949, 10): [
+        ("R", "**The People's Republic of China is proclaimed** in Beijing (1 October); the Soviet Union recognises it the next day.",
+         "The Communist Party of Kerala holds rallies in Kozhikode and Alappuzha; the government notes the event and says Kerala will decide on recognition with its neighbours (approved F6)."),
+        ("R", "The German Democratic Republic is founded (7 October). The Greek civil war ends (16 October).", None),
+        ("R", "Nehru visits the United States (11 October – 7 November).", None),
+        ("R", "India ends appeals to the Privy Council (10 October).", None),
+    ],
+    (1949, 11): [
+        ("R", "The Hague agreements (2 November) transfer sovereignty to the United States of Indonesia by the end of the year.", None),
+        ("R", "Godse and Apte are hanged at Ambala (15 November).", None),
+        ("R", "Ceylon's **Parliamentary Elections Amendment Act** (24 November) restricts the vote to citizens, disenfranchising about 700,000 Indian Tamils.",
+         "Malayali registrations at the Colombo legation rise; see foreign relations."),
+        ("R", "**India adopts its Constitution** (26 November); it comes fully into force on 26 January 1950.",
+         "The Kerala Constituent Assembly sends greetings; its own drafting goes on."),
+    ],
+    (1949, 12): [
+        ("R", "Burma recognises the People's Republic of China (16 December), the first non-communist state to do so; India follows on 30 December.", None),
+        ("R", "The Nationalist government moves to Taipei (7 December).", None),
+        ("R", "India stops coal exports to Pakistan (23 December) in the jute dispute.", None),
+        ("R", "Ayodhya: idols are placed in the Babri Masjid (22–23 December).",
+         "Kerala's Muslim League raises it in the Assembly; the government appeals for calm."),
+        ("R", "The Netherlands transfers sovereignty to the **United States of Indonesia** (27 December).", None),
+    ],
+}

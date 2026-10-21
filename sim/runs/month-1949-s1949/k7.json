@@ -1,0 +1,269 @@
+{
+ "cpk_switch": {
+  "negotiation": "Month the CPK leaves the agitation line (approved C1 draw: parliamentary)",
+  "probs": {
+   "1949-02": 0.169,
+   "1949-03": 0.331,
+   "1949-04": 0.331,
+   "1949-05": 0.169
+  },
+  "draw": 0.6476584200902944,
+  "outcome": "1949-04",
+  "mods": {
+   "India's railway strike collapses on 9 March": {
+    "1949-03": 1.3,
+    "1949-04": 1.3
+   }
+  }
+ },
+ "india_letters": {
+  "negotiation": "Exchange of letters with India on visas for Pakistani nationals (F3): month",
+  "probs": {
+   "1949-02": 0.3,
+   "1949-03": 0.4,
+   "1949-05": 0.3
+  },
+  "draw": 0.5137813100973689,
+  "outcome": "1949-03",
+  "mods": {}
+ },
+ "india_letters_out": {
+  "negotiation": "India's answer on the visa clause (F3)",
+  "probs": {
+   "letters exchanged as proposed": 0.7,
+   "India asks for a joint watch list as well (agreed)": 0.3
+  },
+  "draw": 0.1434775335343469,
+  "outcome": "letters exchanged as proposed",
+  "mods": {}
+ },
+ "karachi_month": {
+  "negotiation": "Karachi trade commission opens (F1b): month",
+  "probs": {
+   "1949-03": 0.3,
+   "1949-05": 0.4,
+   "1949-07": 0.3
+  },
+  "draw": 0.5183939550299774,
+  "outcome": "1949-05",
+  "mods": {}
+ },
+ "pakistan_reply": {
+  "negotiation": "Pakistan's answer to Kerala's trade commission (F1)",
+  "probs": {
+   "opens a trade office in Kochi": 0.545,
+   "asks for full legations on both sides": 0.273,
+   "no reply this year": 0.182
+  },
+  "draw": 0.6398889816029817,
+  "outcome": "asks for full legations on both sides",
+  "mods": {
+   "Liaquat courts Muslim-majority and neutral states in 1949": {
+    "opens a trade office in Kochi": 1.2
+   }
+  }
+ },
+ "pak_trade": {
+  "negotiation": "Kerala-Pakistan trade arrangement for Kerala goods after the devaluation (F4)",
+  "probs": {
+   "signed: Kerala goods under certificates of origin": 0.55,
+   "talks continue into 1950": 0.35,
+   "deferred after Indian objections": 0.1
+  },
+  "draw": 0.9785443310321872,
+  "outcome": "deferred after Indian objections",
+  "mods": {}
+ },
+ "pak_trade_month": {
+  "negotiation": "Trade arrangement: month",
+  "probs": {
+   "1949-11": 0.5,
+   "1949-12": 0.5
+  },
+  "draw": 0.29104145706373585,
+  "outcome": "1949-11",
+  "mods": {}
+ },
+ "moscow": {
+  "negotiation": "The London envoy accredited to Moscow (F13): month",
+  "probs": {
+   "1949-03": 0.5,
+   "1949-06": 0.5
+  },
+  "draw": 0.4939558416246451,
+  "outcome": "1949-03",
+  "mods": {}
+ },
+ "rangoon": {
+  "negotiation": "Rangoon legation opens (F9): month",
+  "probs": {
+   "1949-03": 0.5,
+   "1949-05": 0.5
+  },
+  "draw": 0.5697046397599141,
+  "outcome": "1949-05",
+  "mods": {}
+ },
+ "burma_rice": {
+  "negotiation": "Burma's rice deliveries to Kerala in 1949 (the Karen war)",
+  "probs": {
+   "most of the contract, late": 0.5,
+   "about half": 0.35,
+   "deliveries stop for months": 0.15
+  },
+  "draw": 0.12069952305395237,
+  "outcome": "most of the contract, late",
+  "mods": {}
+ },
+ "siam": {
+  "negotiation": "Rice contract with Siam (Thailand) (F9)",
+  "probs": {
+   "signed for about 60,000 t": 0.6,
+   "signed for about 30,000 t": 0.25,
+   "price too high: spot purchases only": 0.15
+  },
+  "draw": 0.06908539520919132,
+  "outcome": "signed for about 60,000 t",
+  "mods": {}
+ },
+ "siam_month": {
+  "negotiation": "Siam contract: month",
+  "probs": {
+   "1949-04": 0.4,
+   "1949-06": 0.4,
+   "1949-08": 0.2
+  },
+  "draw": 0.4834074055473596,
+  "outcome": "1949-06",
+  "mods": {}
+ },
+ "singapore": {
+  "negotiation": "Trade and welfare commissioner in Singapore (F14): month",
+  "probs": {
+   "1949-06": 0.5,
+   "1949-09": 0.5
+  },
+  "draw": 0.28706654847505186,
+  "outcome": "1949-06",
+  "mods": {}
+ },
+ "holy_see": {
+  "negotiation": "Diplomatic relations with the Holy See (F8)",
+  "probs": {
+   "established: the internuncio in New Delhi accredited to Kerala": 0.85,
+   "the Vatican asks for a resident mission; deferred to 1950": 0.15
+  },
+  "draw": 0.6461651819200638,
+  "outcome": "established: the internuncio in New Delhi accredited to Kerala",
+  "mods": {}
+ },
+ "holy_see_month": {
+  "negotiation": "Holy See: month",
+  "probs": {
+   "1949-04": 0.3,
+   "1949-07": 0.4,
+   "1949-10": 0.3
+  },
+  "draw": 0.9495529533642415,
+  "outcome": "1949-10",
+  "mods": {}
+ },
+ "ceylon": {
+  "negotiation": "Talks with Ceylon on the status of Malayalis (F10)",
+  "probs": {
+   "letters: Kerala takes back registrants; Ceylon to treat long residents case by case": 0.485,
+   "talks stall": 0.34,
+   "Ceylon grants citizenship to a quota of long-resident Malayalis": 0.175
+  },
+  "draw": 0.754208535929437,
+  "outcome": "talks stall",
+  "mods": {
+   "Ceylon's 1949 Acts are aimed at Indian Tamils, not Malayalis as such": {
+    "Ceylon grants citizenship to a quota of long-resident Malayalis": 1.2
+   }
+  }
+ },
+ "ceylon_month": {
+  "negotiation": "Ceylon talks: month",
+  "probs": {
+   "1949-06": 0.3,
+   "1949-08": 0.4,
+   "1949-11": 0.3
+  },
+  "draw": 0.3731805777713596,
+  "outcome": "1949-08",
+  "mods": {}
+ },
+ "commonwealth": {
+  "negotiation": "Commonwealth: month of admission (approved draw: admitted 1949-50, F5)",
+  "probs": {
+   "1949-10": 0.25,
+   "1949-12": 0.25,
+   "1950-02": 0.25,
+   "1950-04": 0.25
+  },
+  "draw": 0.2033078102628456,
+  "outcome": "1949-10",
+  "mods": {}
+ },
+ "imf": {
+  "negotiation": "IMF and World Bank: month of membership (approved draw: 1949)",
+  "probs": {
+   "1949-06": 0.3,
+   "1949-09": 0.3,
+   "1949-12": 0.4
+  },
+  "draw": 0.4406695173140629,
+  "outcome": "1949-09",
+  "mods": {}
+ },
+ "mahe": {
+  "negotiation": "Mah\u00e9 after Chandernagore's vote (France's step in 1949)",
+  "probs": {
+   "France names a referendum date in 1950": 0.35,
+   "France holds municipal elections first and promises a vote later": 0.4,
+   "France delays without a date": 0.25
+  },
+  "draw": 0.1899070903641643,
+  "outcome": "France names a referendum date in 1950",
+  "mods": {}
+ },
+ "point_four": {
+  "negotiation": "Point Four request for public health and fisheries (F13)",
+  "probs": {
+   "a technical-aid agreement is agreed in principle for 1950": 0.5,
+   "the request is under study at year's end": 0.5
+  },
+  "draw": 0.17820529122748197,
+  "outcome": "a technical-aid agreement is agreed in principle for 1950",
+  "mods": {}
+ },
+ "monazite_powers": {
+  "negotiation": "After the Soviet test: the powers' approach on monazite",
+  "probs": {
+   "the United States asks to buy thorium; Kerala offers civil-use sales only": 0.4,
+   "Britain asks for priority for its partner's output": 0.35,
+   "no approach this year": 0.25
+  },
+  "draw": 0.17493970389518942,
+  "outcome": "the United States asks to buy thorium; Kerala offers civil-use sales only",
+  "mods": {}
+ },
+ "cochin_jews_month": {
+  "negotiation": "Cochin Jews: month the first families sell up and the government confirms free emigration (F7)",
+  "probs": {
+   "1949-03": 0.111,
+   "1949-04": 0.111,
+   "1949-05": 0.111,
+   "1949-06": 0.111,
+   "1949-07": 0.111,
+   "1949-08": 0.111,
+   "1949-09": 0.111,
+   "1949-10": 0.111,
+   "1949-11": 0.111
+  },
+  "draw": 0.8550198555400111,
+  "outcome": "1949-10",
+  "mods": {}
+ }
+}
