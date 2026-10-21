@@ -15,7 +15,9 @@ so in the commit message.*
 ## The board
 - `collab/tasks/T-NNNN-<slug>.md`: one file per task, written by Claude from `collab/tasks/_TEMPLATE.md`.
 - `collab/reports/T-NNNN.md`: the worker's report (what was done, files changed, commands and run ids, doubts).
-- `collab/runs/T-NNNN.json`: the raw `agy` result for headless runs (conversation id, status, tokens).
+- `collab/runs/T-NNNN.json`: the raw `agy` result for headless runs (conversation id, status, tokens). The dispatcher
+  writes it to `C:\Users\anant\kerala-agy\runs\` first, so a running task changes nothing in this checkout; Claude
+  copies it here when merging (2026-10-22).
 - `collab/BOARD.md`: one line per task; Claude keeps it current.
 
 **Status flow** (the `status:` line at the top of each task): `open` → `claimed` → `done` → `reviewed` (merged) or

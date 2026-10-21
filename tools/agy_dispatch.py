@@ -7,7 +7,8 @@ Usage (from the repo root):
 
 The task file (collab/tasks/T-0001-*.md) must be committed on main first. The run happens in a git worktree
 outside OneDrive (KERALA_AGY_HOME, default C:\\Users\\anant\\kerala-agy) on branch agy/T-0001, so the worker never
-touches this checkout. Results go to collab/runs/T-0001.json. See collab/PROTOCOL.md.
+touches this checkout. The raw result log goes to KERALA_AGY_HOME\\runs\\T-0001.json (outside the repo, so nothing
+lands in this checkout before review); Claude copies it to collab/runs/ when the task is merged. See collab/PROTOCOL.md.
 """
 import argparse
 import json
@@ -22,6 +23,7 @@ REPO = Path(__file__).resolve().parents[1]
 AGY = Path(os.environ.get("LOCALAPPDATA", "")) / "agy" / "bin" / "agy.exe"
 AGY_HOME = Path(os.environ.get("KERALA_AGY_HOME", r"C:\Users\anant\kerala-agy"))
 ALWAYS_ALLOWED = ("collab/tasks/", "collab/reports/")
+RUNLOG = AGY_HOME / "runs"          # raw agy results, kept outside the repo until review
 
 
 def git(*args, cwd=REPO, check=True):
@@ -58,9 +60,8 @@ def ensure_worktree(tid):
 
 
 def run_agy(tid, rel, wt, model, followup, timeout, safe):
-    runs = REPO / "collab" / "runs"
-    runs.mkdir(parents=True, exist_ok=True)
-    out = runs / f"{tid}.json"
+    RUNLOG.mkdir(parents=True, exist_ok=True)
+    out = RUNLOG / f"{tid}.json"
     history = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
     if followup:
         if not history:
@@ -109,7 +110,7 @@ URL = re.compile(r"https?://[^\s)\]>\"'`,]+")
 
 def url_check(tid, branch):
     """URLs added on the branch that never appear in any logged tool call (opened or searched) of any run."""
-    runs = REPO / "collab" / "runs" / f"{tid}.json"
+    runs = RUNLOG / f"{tid}.json"
     seen = set(URL.findall(runs.read_text(encoding="utf-8"))) if runs.exists() else set()
     added = {u.rstrip(".") for line in git("diff", f"main...{branch}").splitlines()
              if line.startswith("+") for u in URL.findall(line)}
