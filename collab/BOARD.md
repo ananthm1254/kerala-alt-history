@@ -5,7 +5,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
 | T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High, 501 s) | reviewed (merged) | agy/T-0004 | 20 tests, 114 total pass; spec followed |
-| T-0005 | Import approved canon runs into the World (P0) | cli | open | — | after T-0004 |
+| T-0005 | Import approved canon runs 1947–49 into the World (P0; absorbs T-0009) | cli | running | agy/T-0005 | detailed spec rewritten on the merged core |
 | T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli | open | — | after T-0005 |
 | T-0007 | Adapters: politics, legislature, econ; 1949 smoke run (P0) | cli | open | — | after T-0006 |
 | T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
