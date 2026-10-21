@@ -44,6 +44,10 @@ User direction, 2026-10-21: agy's Claude models may be used until their quota ru
 - `claude-opus-4-6-thinking`: rarely; a single hard bug. Design and causality stay with Claude Code.
 - If a run fails on quota, rerun the task on Gemini in the same worktree (the edits stay there) and note it on the
   board.
+- **Claude Code's own subagents are the other pool** (user, 2026-10-21): Haiku (`scout`) for mechanical jobs and
+  Sonnet (`researcher`, `writer`, `fact-checker`, `continuity-auditor`) when a task needs Claude-quality care or agy is
+  out of quota. They stay under the spawn cap in `CLAUDE.md` (6 per session, 2 at once). Rule of thumb: bulk and
+  first drafts go to Gemini via agy; checking Gemini's output and judgement-heavy research go to a Claude subagent.
 
 ## Firm rules for the worker (also in `AGENTS.md`)
 1. **Never touch canon or project control files:** `canon/`, `state/`, approved `timeline/` years, `CLAUDE.md`,
