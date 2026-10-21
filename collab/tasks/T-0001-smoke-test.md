@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-21 by Claude
@@ -29,3 +29,4 @@ branch.
 - `AGENTS.md`, `collab/PROTOCOL.md`
 
 ## Review
+Merged 2026-10-21 by Claude. Count (190) and heading verified; timeline/proposed/ is an empty untracked folder, so absent from the worktree (expected).

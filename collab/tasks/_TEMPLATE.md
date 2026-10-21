@@ -1,6 +1,6 @@
 status: open
 runner: cli            <!-- cli (headless, dispatched by Claude) | ide (user opens Antigravity) -->
-model: gemini-3.8-flash-high
+model: gemini-3.8-flash-high   <!-- or claude-sonnet-4-6 / claude-opus-4-6-thinking (see PROTOCOL.md) -->
 created: YYYY-MM-DD by Claude
 
 # T-NNNN: <title>

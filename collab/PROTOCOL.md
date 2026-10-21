@@ -34,6 +34,14 @@ so in the commit message.*
    picks the oldest `open` task marked `runner: ide`, sets it to `claimed`, works on branch `agy/T-NNNN`, writes the
    report and sets `done`. Use this for research that needs the web or long back-and-forth.
 
+## Models (the task's `model:` line; `agy models` lists them)
+User direction, 2026-10-21: agy's Claude models may be used until their quota runs out, then fall back to Gemini.
+- `gemini-3.8-flash-high`: default for research, data plumbing, mechanical code, sim runs, bulk drafts.
+- `claude-sonnet-4-6`: non-trivial coding to a spec, multi-file changes, careful prose from canon.
+- `claude-opus-4-6-thinking`: hard engine code or debugging. Use sparingly; design and causality still stay with
+  Claude Code.
+- If a run fails on quota, rerun the task on the next model down and note it on the board.
+
 ## Firm rules for the worker (also in `AGENTS.md`)
 1. **Never touch canon or project control files:** `canon/`, `state/`, approved `timeline/` years, `CLAUDE.md`,
    `AGENTS.md`, `.claude/`, `.agents/`, `collab/PROTOCOL.md`. Only the files the task's **Scope** lists may change.
