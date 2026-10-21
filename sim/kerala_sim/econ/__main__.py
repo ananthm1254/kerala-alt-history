@@ -1,13 +1,14 @@
-"""Economic engine CLI (stub until E1). Run from ``sim/``:  ``../.venv/Scripts/python -m kerala_sim.econ <command>``
+"""Economic engine CLI. Run from ``sim/``:  ``../.venv/Scripts/python -m kerala_sim.econ <command>``
 
-  run --from Y --to Y [--draws N] [--seed S] [--zero] [--log]   --zero: check the E0 framework on a zero state
-  run --real --from 1960 --to 1990 [--draws N] [--log]          real mode (E1-1): base 1960-61, production and prices
-  ensemble --draws N                                          Monte Carlo draws (E1)
-  backtest [--ids BT1,BT2]                                    real-mode backtests (E1-7)
-  report [--year Y]                                           yearly economy tables (E1-6)
-  budget --year Y                                             budget document for legislature/money.py (E1-2)
-  legacy                                                      reproduce the 1947-48 monthly economy via legacy.py (E0-4)
-  benchmark [--write] [--log]                                 the 1948 benchmark balanced to canon (E0-5); --write updates BENCHMARK_1948.md
+  run --real --from 1960 --to 1990 [--draws N] [--seed S] [--log]    real mode: Kerala inside India, base 1960-61 (backtests)
+  run --sovereign --to Y [--draws N] [--seed S] [--log]             sovereign mode from the approved 1948 benchmark (canon pipeline)
+  run --zero [--from Y]                                              check the E0 framework on a zero state
+  ensemble --draws N [--real | --sovereign] [--to Y]                 Monte Carlo bands (5/50/95 percent) of the headline series
+  backtest [--ids BT1,BT2] [--draws N] [--write]                     real-mode backtests BT1-3, 6, 9; --write refreshes REPORT_econ.md
+  report [--year Y] [--real]                                         yearly economy table (sovereign by default)
+  budget --year Y [--seed S]                                         the budget document for the July session of year Y (lakh)
+  legacy                                                             reproduce the 1947-48 monthly economy via legacy.py (E0-4)
+  benchmark [--write] [--log]                                        the 1948 benchmark balanced to canon (E0-5)
 
 Runs are logged through ``kerala_sim.runlog.Run`` (engine id ``econ``) only when ``--log`` is given.
 """
@@ -15,47 +16,98 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
+
+import numpy as np
 
 from ..runlog import Run
 from . import accounts
 from .state import Dims, EconState
 
-PENDING = {"ensemble": "E1", "backtest": "E1-7", "report": "E1-6", "budget": "E1-2"}
+HEAD = ["year", "gdp_crore", "real_growth_pct", "cpi", "tax_gdp_pct", "rev_spend_gdp_pct", "debt_gdp_pct", "exports_gdp_pct",
+        "remit_gdp_pct", "reserves", "unemployment_pct", "poverty_pct", "gini"]
 
 
-def cmd_real(a) -> int:
-    from . import production
-    states, _ = production.run(a.start, a.to, D=a.draws, seed=a.seed)
-    for s in states.values():
-        accounts.check_all(s)
-    df = production.annual(states)
-    cols = ["year", "gdp_crore", "real_growth_pct", "cpi", "rer_tn", "va_rice_food", "va_public_admin_edu_health",
-            "emp_rice_food", "emp_trade_transport_tourism"]
-    print(df[df.year % 5 == 0][cols].round(2).to_string(index=False))
-    if a.log:
-        with Run(engine="econ", period=f"{a.start}-{a.to}", seed=a.seed, tag="real", overwrite=True,
-                 inputs={"draws": a.draws, "mode": "real", "params": "params/econ_production.yaml"}) as run:
-            run.summary = (f"E1-1 real mode {a.start}-{a.to}, {a.draws} draw(s): production and prices only "
-                           "(no remittances, fiscal or external modules yet)")
-            df.to_csv(run.dir / "annual.csv", index=False)
-            states[a.to].save(run.dir / "state")
-    return 0
+def _run_model(a, mode: str):
+    from . import pipeline
+    start = a.start if mode == "real" else 1948
+    return pipeline.run(mode, start, a.to, D=a.draws, seed=a.seed)
 
 
 def cmd_run(a) -> int:
-    if a.real:
-        return cmd_real(a)
-    if not a.zero:
-        print("run: use --real (E1-1 real mode) or --zero (E0 framework check); sovereign mode arrives with E1-6")
+    if a.zero:
+        s = EconState.zeros(a.start, Dims(D=a.draws))
+        accounts.check_all(s)
+        print(f"zero state {a.start}: draws={a.draws}, fields={len(s.a)}, invariants hold")
+        return 0
+    if not (a.real or a.sovereign):
+        print("run: use --real, --sovereign or --zero")
         return 2
-    s = EconState.zeros(a.start, Dims(D=a.draws))
-    accounts.check_all(s)
-    print(f"zero state {a.start}: draws={a.draws}, fields={len(s.a)}, invariants hold")
+    from . import pipeline
+    mode = "real" if a.real else "sovereign"
+    m = _run_model(a, mode)
+    df = pipeline.annual(m.states)
+    print(df[df.year % 5 == 0][HEAD].round(2).to_string(index=False) if mode == "real" else df[HEAD].round(2).to_string(index=False))
+    for p in m.proposals:
+        print("PROPOSAL (needs the user's approval):", p)
     if a.log:
-        with Run(engine="econ", period=f"{a.start}-{a.to}", seed=a.seed, tag="zero", overwrite=True,
-                 inputs={"draws": a.draws, "zero": True}) as run:
-            run.summary = f"E0 zero-state check, {a.draws} draw(s); invariants hold"
-            s.save(run.dir / "state")
+        start = a.start if mode == "real" else 1948
+        with Run(engine="econ", period=f"{start}-{a.to}", seed=a.seed, tag=f"{mode}-e1", overwrite=True,
+                 inputs={"draws": a.draws, "mode": mode, "params": ["econ_production", "econ_fiscal", "econ_external",
+                                                                      "econ_labour_households", "econ_firms_migration",
+                                                                      "econ_pipeline"]}) as run:
+            run.summary = f"E1 {mode} mode {start}-{a.to}, {a.draws} draw(s): all blocks joined (pipeline.py)"
+            df.to_csv(run.dir / "annual.csv", index=False)
+            m.states[a.to].save(run.dir / "state")
+    return 0
+
+
+def cmd_ensemble(a) -> int:
+    from . import pipeline
+    mode = "sovereign" if a.sovereign else "real"
+    m = _run_model(a, mode)
+    s = m.states[a.to]
+    rows = {"gdp (Rs crore)": s["gdp"], "debt (Rs crore)": s["debt"], "cpi": s["cpi"][:, 0], "poverty (%)": s["poverty"][:, 0],
+            "reserves (Rs crore)": s["reserves"], "unemployed (thousand)": s["unemployed"][:, 0]}
+    print(f"{mode} {a.to}, {a.draws} draws (5th / 50th / 95th percentile)")
+    for k, v in rows.items():
+        p = np.percentile(v, [5, 50, 95])
+        print(f"  {k:<24}{p[0]:>12,.2f}{p[1]:>12,.2f}{p[2]:>12,.2f}")
+    return 0
+
+
+def cmd_backtest(a) -> int:
+    from . import backtest
+    df, annual, _ = backtest.run_all(D=a.draws)
+    if a.ids:
+        df = df[df.bt.isin(a.ids.split(","))]
+    print(df.round(2).to_string(index=False))
+    main = df[df.bt != "BT6x"]
+    print(f"\n{int(main['pass'].sum())} of {len(main)} pass")
+    if a.write:
+        out = Path(__file__).with_name("REPORT_econ.md")
+        head, sep, tail = (out.read_text(encoding="utf-8") if out.exists() else "").partition("<!-- notes -->")
+        out.write_text(backtest.report(df, annual) + "\n\n<!-- notes -->" + (tail if sep else "\n"), encoding="utf-8")
+    return 0
+
+
+def cmd_report(a) -> int:
+    from . import pipeline
+    mode = "real" if a.real else "sovereign"
+    a.to = a.year or (1990 if a.real else 1955)
+    m = _run_model(a, mode)
+    df = pipeline.annual(m.states)
+    print(df[df.year == a.year][HEAD].round(2).to_string(index=False) if a.year else df[HEAD].round(2).to_string(index=False))
+    return 0
+
+
+def cmd_budget(a) -> int:
+    from . import feeds
+    if not a.year:
+        print("budget: --year Y is required")
+        return 2
+    m = feeds.run_canon(a.year, seed=a.seed)
+    print(feeds.budget_document(m, a.year).text())
     return 0
 
 
@@ -67,7 +119,6 @@ def cmd_legacy(a) -> int:
 
 
 def cmd_benchmark(a) -> int:
-    from pathlib import Path
     from . import benchmark
     bm = benchmark.build()
     tab = benchmark.table(bm)
@@ -88,33 +139,29 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m kerala_sim.econ", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run")
-    r.add_argument("--from", dest="start", type=int, default=1948)
-    r.add_argument("--to", type=int, default=1949)
-    r.add_argument("--draws", type=int, default=1)
-    r.add_argument("--seed", type=int, default=1948)
-    r.add_argument("--zero", action="store_true")
-    r.add_argument("--real", action="store_true")
-    r.add_argument("--log", action="store_true")
-    for name in PENDING:
+    for name in ("run", "ensemble", "backtest", "report", "budget"):
         q = sub.add_parser(name)
+        q.add_argument("--from", dest="start", type=int, default=1960)
+        q.add_argument("--to", type=int, default=1990)
         q.add_argument("--draws", type=int, default=1)
+        q.add_argument("--seed", type=int, default=1948 if name == "budget" else 0)
         q.add_argument("--year", type=int)
         q.add_argument("--ids")
+        q.add_argument("--zero", action="store_true")
+        q.add_argument("--real", action="store_true")
+        q.add_argument("--sovereign", action="store_true")
+        q.add_argument("--log", action="store_true")
+        q.add_argument("--write", action="store_true")
     lg = sub.add_parser("legacy")
     lg.add_argument("--seed", type=int, default=1948)
     bmp = sub.add_parser("benchmark")
     bmp.add_argument("--write", action="store_true")
     bmp.add_argument("--log", action="store_true")
     a = p.parse_args(argv)
-    if a.cmd == "benchmark":
-        return cmd_benchmark(a)
-    if a.cmd == "run":
-        return cmd_run(a)
-    if a.cmd == "legacy":
-        return cmd_legacy(a)
-    print(f"{a.cmd}: not built yet (packet {PENDING[a.cmd]}); see sim/kerala_sim/econ/STATUS.md")
-    return 2
+    if a.cmd == "run" and a.sovereign and "--to" not in (argv or sys.argv):
+        a.to = 1949
+    return {"run": cmd_run, "ensemble": cmd_ensemble, "backtest": cmd_backtest, "report": cmd_report, "budget": cmd_budget,
+            "legacy": cmd_legacy, "benchmark": cmd_benchmark}[a.cmd](a)
 
 
 if __name__ == "__main__":

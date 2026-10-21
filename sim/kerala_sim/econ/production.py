@@ -123,6 +123,7 @@ class Calib:
     ic: float             # construction value added per unit of investment
     y0: float             # real GDP per head, base
     base: Drivers
+    drv_fn: object = None  # year -> Drivers (the pipeline injects sovereign overrides here)
 
 
 @dataclass
@@ -142,16 +143,42 @@ class Core:
 
 
 def calibrate(year: int, D: int, par: dict) -> tuple[Calib, Core]:
-    base = drivers(year, par, par["tfp"]["years_per_lit"])
+    """Real mode: Kerala at ``year`` (1960 = 1960-61) from the DES state accounts and Census shares."""
+    ypl = par["tfp"]["years_per_lit"]
+    base = drivers(year, par, ypl)
     va, parts = base_va(year, par)
     Ltot = base.pop * base.wpr / 100
     L = base_workers(year, Ltot, parts, va)
+    dm = par["demand"]
+    Yn = va.sum()
+    G = base.govt_share * dm["govt_consumption_of_revenue_spending"] * Yn
+    I = base.invest_share * Yn
+    return _finish(year, D, par, va, L, base, G, I, parts["construction"], lambda y: drivers(y, par, ypl))
+
+
+def calibrate_benchmark(D: int, par: dict, bm=None, over: dict | None = None) -> tuple[Calib, Core]:
+    """Sovereign mode: the approved 1948 benchmark (E0-5). ``over`` = driver overrides held for every year
+    (pop, wpr ...); the pipeline adds per-year ones through ``Calib.drv_fn``."""
+    bm = bm or benchmark.build()
+    ypl = par["tfp"]["years_per_lit"]
+    pop = sum(bm.canon["pop"].values()) / 1e3
+    over = {"pop": pop, **(over or {})}
+    base = drivers(1948, par, ypl, over)
+    va, L = bm.state["gva_nat"][0], bm.emp_nat
+    m = bm.state.meta
+    constr = float(va[IX["construction_utilities"]])
+    return _finish(1948, D, par, va, L, base, m["Gc"], m["I"], constr,
+                   lambda y: drivers(y, par, ypl, over))
+
+
+def _finish(year, D, par, va, L, base, G, I, construction_va, drv_fn) -> tuple[Calib, Core]:
     fs = par["factor_shares"]
     alpha = np.array([fs[s][0] for s in SECTORS])
     beta = np.array([fs[s][1] for s in SECTORS])
     active = (va > 0) & (L > 0)
     nt = np.array([s in par["non_tradable"] for s in SECTORS])
-    ky = float(inputs.series("rnna", "IND")[year] / inputs.series("rgdpna", "IND")[year])
+    ky = float(inputs.series("rnna", "IND")[year if year >= 1950 else 1950] /
+               inputs.series("rgdpna", "IND")[year if year >= 1950 else 1950])
     abar = np.average(alpha[active], weights=va[active])
     K = np.where(active, ky * va * alpha / abar, 0.0)
     scale = np.where(active, va / np.maximum(K, 1e-12) ** alpha / np.maximum(L, 1e-12) ** beta, 0.0)
@@ -162,13 +189,11 @@ def calibrate(year: int, D: int, par: dict) -> tuple[Calib, Core]:
     # demand at base: G, I, margins; consumption shares of non-tradables are the residual
     dm = par["demand"]
     Yn = va.sum()
-    G = base.govt_share * dm["govt_consumption_of_revenue_spending"] * Yn
-    I = base.invest_share * Yn
     C = Yn * (1 + dm["remittances_gdp"] - dm["current_account_gdp"]) - G - I
     extra = np.zeros(S)
     extra[IX["public_admin_edu_health"]] = dm["govt_wage_share"]
     ic = dm["construction_share_of_investment"]
-    ic = parts["construction"] / I if ic == "calibrate" else float(ic)
+    ic = construction_va / I if ic == "calibrate" else float(ic)
     extra[IX["construction_utilities"]] = ic
     extra[IX["trade_transport_tourism"]] = dm["trade_margin_on_goods"]
     extra[IX["finance_realestate"]] = dm["finance_share_of_gdp_intermediate"]
@@ -182,9 +207,10 @@ def calibrate(year: int, D: int, par: dict) -> tuple[Calib, Core]:
     ct = np.array([s in CONSUMER_TRADABLES for s in SECTORS])
     w0[ct] = (1 - cN.sum()) * va[ct] / va[ct].sum()
     eps = _vec(par["engel"], 1.0)
-    cal = Calib(year, va, alpha, beta, scale, active, nt, v0, r0, w0, eps, extra, ic, va.sum() / base.pop, base)
+    cal = Calib(year, va, alpha, beta, scale, active, nt, v0, r0, w0, eps, extra, ic, va.sum() / base.pop, base, drv_fn)
     t = lambda x: np.tile(x, (D, 1))          # noqa: E731
     I_s = t(I * K / K.sum())                  # base investment, spread on capital (P_I = 1)
+    Ltot = float(L.sum())
     core = Core(year, t(K), t(L), np.zeros((D, S)), t(np.where(active, par["tfp"]["gap0"], 0.0)), np.ones((D, S)),
                 t(va), t(va), t(v0), t(r0), I_s,
                 {"Yn": np.full(D, Yn), "G": np.full(D, G), "I": np.full(D, I), "C": np.full(D, C),
@@ -205,13 +231,13 @@ def demand_extra(extra: np.ndarray, G, I, goods, Yn) -> np.ndarray:
 # ---------------------------------------------------------------- one year
 def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drivers | None = None) -> Core:
     year = core.year + 1
-    drv = drv or drivers(year, par, par["tfp"]["years_per_lit"])
+    drv = drv or cal.drv_fn(year)
     D = core.K.shape[0]
     tp, mob, dm = par["tfp"], par["mobility"], par["demand"]
     act = cal.active
     # TFP: frontier growth plus catch-up
     gF = np.where(np.array(SECTORS) == "it_business", drv.g_world, drv.g_india) * _vec(tp["frontier_mult"], 1.0)
-    conv = tp["lambda"] * (-core.gap) * (1 + tp["theta_h"] * drv.school_gap) * tp["rho"]
+    conv = tp["lambda"] * np.maximum(0.0, -core.gap) * (1 + tp["theta_h"] * drv.school_gap) * tp["rho"]   # no negative catch-up above the frontier
     eps = rng.normal(0.0, tp["sigma"], (D, S))
     eps[0] = 0.0
     dlnA = np.where(act, gF + conv + eps, 0.0)
@@ -234,12 +260,15 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     Y = np.where(cal.nt, core.Y, Ystar)
     # fixed point on nominal income
     fp = par["fixed_point"]
+    remit = drv.remit_gdp if drv.remit_gdp is not None else dm["remittances_gdp"]
+    ca = drv.ca_gdp if drv.ca_gdp is not None else dm["current_account_gdp"]
     Yn = (P * Y).sum(axis=1)
     for it in range(fp["max_iter"]):
         yrel = Y.sum(axis=1) / drv.pop / cal.y0
-        G = drv.govt_share * dm["govt_consumption_of_revenue_spending"] * Yn
+        G = (drv.g_cons_share if drv.g_cons_share is not None
+             else drv.govt_share * dm["govt_consumption_of_revenue_spending"]) * Yn
         I = drv.invest_share * Yn
-        C = Yn * (1 + dm["remittances_gdp"] - dm["current_account_gdp"]) - G - I
+        C = Yn * (1 + remit - ca) - G - I
         w = prices.budget_shares(cal.w0, cal.eps, yrel)
         dem = w * C[:, None] + demand_extra(cal.extra, G, I, (P * Y * T).sum(axis=1), Yn)
         pN, yN = prices.nontraded(Pc, dem, Ystar, par["prices"]["kappa"])

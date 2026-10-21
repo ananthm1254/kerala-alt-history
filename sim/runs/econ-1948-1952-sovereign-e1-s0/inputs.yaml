@@ -1,0 +1,16 @@
+run_id: econ-1948-1952-sovereign-e1-s0
+engine: econ
+period: 1948-1952
+seed: 0
+date_run: '2026-10-21'
+inputs:
+  draws: 1
+  mode: sovereign
+  params:
+  - econ_production
+  - econ_fiscal
+  - econ_external
+  - econ_labour_households
+  - econ_firms_migration
+  - econ_pipeline
+shocks: []

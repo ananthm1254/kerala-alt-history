@@ -148,3 +148,5 @@
 | month-1947-1948-s1948 | 2026-10-20 | month | 1947-1948 | 1948 | — | Aug 1947 - Dec 1948: CPI 283.6 -> 341.8; approval 47.6% -> 39.8%; hazards fired 7; politics proposals 0 |
 | econ-1948-benchmark-s0 | 2026-10-21 | econ | 1948 | 0 | — | 1948 benchmark (E0-5), approved by the user 2026-10-21 |
 | econ-1960-1990-real-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1-1 real mode 1960-1990, 1 draw(s): production and prices only (no remittances, fiscal or external modules yet) |
+| econ-1960-1990-real-e1-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1 real mode 1960-1990, 1 draw(s): all blocks joined (pipeline.py) |
+| econ-1948-1952-sovereign-e1-s0 | 2026-10-21 | econ | 1948-1952 | 0 | — | E1 sovereign mode 1948-1952, 1 draw(s): all blocks joined (pipeline.py) |

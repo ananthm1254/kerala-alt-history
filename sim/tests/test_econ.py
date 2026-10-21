@@ -74,10 +74,11 @@ def test_regions_sum_to_national():
         accounts.check_regions(s)
 
 
-def test_cli_stub(capsys):
+def test_cli_run_zero_and_budget(capsys):
     assert main(["run", "--zero"]) == 0
-    assert main(["budget", "--year", "1949"]) == 2
-    assert "not built yet" in capsys.readouterr().out
+    assert main(["budget", "--year", "1949"]) == 0               # built in E1-2
+    assert "Kerala budget ME 1125" in capsys.readouterr().out
+    assert main(["budget"]) == 2
 
 
 # ------------------------------------------------------------------------------------------------ E0-2 inputs

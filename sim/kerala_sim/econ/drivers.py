@@ -74,6 +74,10 @@ class Drivers:
     school_gap: float = 0.0     # Kerala minus India, years of schooling (A-MA2: 5 x literacy gap)
     invest_share: float = 0.0   # India gross capital formation / GDP
     govt_share: float = 0.0     # Kerala state revenue spending / NSDP
+    # optional overrides set by the pipeline (sovereign mode); None = use the production.yaml placeholder (E1-1)
+    g_cons_share: float | None = None    # government consumption / nominal GDP (fiscal.py)
+    ca_gdp: float | None = None          # current account deficit / GDP (external.py)
+    remit_gdp: float | None = None       # remittances / GDP (migration.py)
 
 
 def world_series(params: dict) -> list[str]:
@@ -84,15 +88,24 @@ def world_series(params: dict) -> list[str]:
     return sorted(out)
 
 
-def drivers(year: int, params: dict, years_per_lit: float = 5.0) -> Drivers:
+def _fx(year: int) -> float:
+    """INR per US$: WDI from 1960, the Penn/IMF series (1950-) before it (A-EC22: held flat before 1950)."""
+    if year >= 1960:
+        return _interp(_ser("PA.NUS.FCRF", "IND"), year)
+    return _interp(_ser("exchange_rate_XDC_USD_PA_RT", "IND"), year)
+
+
+def drivers(year: int, params: dict, years_per_lit: float = 5.0, over: dict | None = None) -> Drivers:
+    """``over``: field overrides (sovereign mode: pop, wpr, invest_share, govt_share ...). Pre-1960 world and India
+    prices are held at their 1960 level (gap 2 in STATUS.md); a ledger or a data packet replaces them."""
     tf_i, tf_w = _ser("rtfpna", "IND"), _ser("rtfpna", "USA")
     g_i = np.log(_interp(tf_i, year) / _interp(tf_i, year - 1))
     g_w = np.log(_interp(tf_w, year) / _interp(tf_w, year - 1))
     lit_k = _trend(_ser("literacy_rate_persons", "KERALA"), year, 95.0)
     lit_i = _trend(_india_lit(), year, 95.0)
     wpr = _ser("work_participation_rate", "KERALA")
-    return Drivers(
-        year=year, e=_interp(_ser("PA.NUS.FCRF", "IND"), year),
+    d = Drivers(
+        year=year, e=_fx(year),
         deflator_india=_interp(_ser("NY.GDP.DEFL.ZS", "IND"), year),
         cpi_india=_interp(_ser("FP.CPI.TOTL", "IND"), year),
         pw={k: _interp(_ser(k, "WLD"), year) for k in world_series(params)},
@@ -101,3 +114,6 @@ def drivers(year: int, params: dict, years_per_lit: float = 5.0) -> Drivers:
         school_gap=years_per_lit * (lit_k - lit_i) / 100,
         invest_share=_interp(_ser("NE.GDI.TOTL.ZS", "IND"), year) / 100,
         govt_share=_interp(_govt_share(), year))
+    for k, v in (over or {}).items():
+        setattr(d, k, v)
+    return d
