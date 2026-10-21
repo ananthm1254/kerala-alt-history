@@ -5,12 +5,34 @@ import sys
 from pathlib import Path
 
 from .. import paths
+from .canon import CanonSource
 from .contract import labels, parse_label
 from .modes import Modes
 from .registry import load_engines
 from .runner import make_world, run, write_run
 from .state import World
 from . import order
+
+
+def parse_span(s: str) -> tuple[str, str]:
+    s = s.strip()
+    if ".." in s:
+        start, end = s.split("..", 1)
+        start, end = start.strip(), end.strip()
+        if len(start) == 4 and start.isdigit():
+            start = f"{start}-01"
+        if len(end) == 4 and end.isdigit():
+            end = f"{end}-12"
+    elif len(s) == 4 and s.isdigit():
+        start = f"{s}-01"
+        end = f"{s}-12"
+    else:
+        start = s
+        end = s
+
+    if start < "1947-08":
+        start = "1947-08"
+    return start, end
 
 
 def cmd_list(args):
@@ -35,7 +57,16 @@ def cmd_run(args):
         world = World.load(world_dir, engines=engines, modes=modes)
     else:
         world = make_world(seed=args.seed, only=only)
-    run(world, args.start, args.end)
+
+    y1, _ = parse_label(args.start)
+    y2, _ = parse_label(args.end)
+    needs_import = any(
+        world.mode_of(e.key, y) == "import"
+        for y in range(y1, y2 + 1)
+        for e in world.engines
+    )
+    canon = CanonSource() if needs_import else None
+    run(world, args.start, args.end, canon_source=canon)
     out_dir = write_run(
         world,
         period=f"{args.start}..{args.end}",
@@ -46,16 +77,27 @@ def cmd_run(args):
 
 
 def cmd_rerun(args):
-    shadow_keys = [k.strip() for k in args.shadow.split(",") if k.strip()]
+    start, end = parse_span(args.span)
+    first_year, _ = parse_label(start)
+    last_year, _ = parse_label(end)
+    shadow_keys = [k.strip() for k in args.shadow.split(",") if k.strip()] if args.shadow else []
     modes_yaml = paths.SIM / "params" / "world_modes.yaml"
-    modes = Modes.from_yaml(modes_yaml).with_override(shadow_keys, str(args.year), "shadow")
-    seed = args.seed if args.seed is not None else int(args.year)
+    modes = Modes.from_yaml(modes_yaml)
+    if shadow_keys:
+        override_years = f"{first_year}-{last_year}"
+        modes = modes.with_override(shadow_keys, override_years, "shadow")
+    seed = args.seed if args.seed is not None else last_year
     world = make_world(seed=seed, modes=modes)
-    tag = f"shadow-{args.tag}" if args.tag else "shadow"
-    start = f"{args.year}-01"
-    end = f"{args.year}-12"
-    run(world, start, end)
-    out_dir = write_run(world, period=str(args.year), tag=tag, log=not args.no_log)
+
+    tag = "rerun"
+    if shadow_keys:
+        tag += "-shadow"
+    if args.tag:
+        tag += f"-{args.tag}"
+
+    canon = CanonSource()
+    run(world, start, end, canon_source=canon)
+    out_dir = write_run(world, period=f"{start}..{end}", tag=tag, log=not args.no_log)
     print(f"Rerun completed: {out_dir}")
 
 
@@ -77,10 +119,10 @@ def main(argv=None):
     p_run.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
     # rerun
-    p_rerun = sub.add_parser("rerun", help="Rerun a year with shadow engines")
-    p_rerun.add_argument("year", type=int, help="Year to rerun")
-    p_rerun.add_argument("--shadow", type=str, required=True, help="Comma-separated shadow engine keys")
-    p_rerun.add_argument("--seed", type=int, default=None, help="Random seed (default: year)")
+    p_rerun = sub.add_parser("rerun", help="Rerun a span with optional shadow engines")
+    p_rerun.add_argument("span", type=str, help="Span to rerun (e.g. 1949 or 1947-08..1948-12)")
+    p_rerun.add_argument("--shadow", type=str, default="", help="Comma-separated shadow engine keys")
+    p_rerun.add_argument("--seed", type=int, default=None, help="Random seed (default: last year of span)")
     p_rerun.add_argument("--tag", type=str, default="", help="Run tag")
     p_rerun.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 

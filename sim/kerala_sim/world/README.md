@@ -76,3 +76,16 @@ python -m kerala_sim.world run 1950-01 1950-12 --seed 1950 [--tag mytag]
 # Rerun a year with specific engines in shadow mode
 python -m kerala_sim.world rerun 1948 --shadow health,census --seed 1948
 ```
+
+## Importing Canon
+
+Approved historical periods are configured in `sim/params/canon_runs.yaml`, mapping month spans to canon run outputs.
+In `import` mode, the `canon` engine (`CanonRecord`) re-emits the exact monthly events, draws, and indicators from approved runs so historical months match canon without re-simulation.
+Other domain engines implement `load_canon` to populate their internal state during imported months and `handover` to rebuild it before the first native month begins.
+
+CLI commands:
+```bash
+python -m kerala_sim.world rerun 1947-08..1948-12
+python -m kerala_sim.world rerun 1949 --shadow <keys>
+```
+
