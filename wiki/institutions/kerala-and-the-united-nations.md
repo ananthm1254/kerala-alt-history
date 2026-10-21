@@ -34,6 +34,8 @@ The government's estimate at the time of applying put the chance of admission in
 ## Other bodies
 Kerala applied in January 1948 to the World Health Organization, the International Monetary Fund and World Bank, the GATT, FIFA and the International Olympic Committee. None of these applications succeeded in 1948.[^pre] It stayed outside the Commonwealth, whose members then owed common allegiance to the Crown.[^d3]
 
+In 1949 the results changed. Kerala was admitted to the World Health Organization at the Second World Health Assembly in Rome in June (probability 0.94), and to the International Monetary Fund and World Bank in September (0.61), with a par value equal to that of the Indian rupee. It was not reached at the GATT's Annecy round, which closed in August (0.36), and the next chance is the Torquay round of 1950–51. Its football association was due to join FIFA at the 1950 congress (0.70). Kerala also joined the [[Kerala and the Commonwealth|Commonwealth]] in October.[^y49] In the General Assembly's general debate in September 1949 Kerala's delegate supported the resolutions of the United Nations Commission for India and Pakistan on Kashmir, which India and Pakistan had both accepted, and took no side on the merits; India had been told in advance.[^y49] See [[Kerala–Pakistan relations]].
+
 ## Notes
 Kerala's membership exists only in this history. The admission is a seeded draw (probability 0.47) approved by the user on 2026-10-20; the months of the Council's recommendation and the Assembly's vote are later draws.
 
@@ -44,3 +46,4 @@ Kerala's membership exists only in this history. The admission is a seeded draw 
 [^pre]: Kickoff run `kickoff-1948-preview-s1948` (membership odds, assumption A-K11); [[1948]] year proposal, D2, D4, D5.
 [^run]: Simulation run `month-1947-1948-s1948` (K7 draws `un_sc`, `un_ga`); [[August 1948]], [[November 1948]], [[December 1948]].
 [^d3]: [[1948]] year proposal, D3.
+[^y49]: [[1949]] year proposal (draws table, F2); `state/registries/memberships.yaml`; run `month-1949-s1949`; [[June 1949]], [[August 1949]], [[September 1949]].

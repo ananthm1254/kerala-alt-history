@@ -36,7 +36,7 @@ NARR = {
     },
     "1949-02": {
         "summary": "The Constituent Assembly's first sitting; a Speaker elected; the RSS ban lifted; Kerala a founder of the Asian Games Federation.",
-        "headlines": ["**The [[Constituent Assembly of Kerala]] holds its first sitting**: the sitting Assembly, 160 members, with seven committees.",
+        "headlines": ["**The [[Constituent Assembly of Kerala]] holds its first sitting**: the sitting Assembly, 160 members, with nine committees.",
                       f"The Assembly elects **{SPK}** as Speaker.",
                       "The government lifts the RSS ban at its yearly review, on conditions.",
                       "Kerala is a founding member of the Asian Games Federation."],

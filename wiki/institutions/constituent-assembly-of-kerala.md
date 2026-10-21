@@ -53,6 +53,9 @@ Under the recommended form the engine previews the likely outcomes:[^leg]
 - **Emergency powers:** on ministerial advice, with the Assembly's approval within 30 days.
 - **The State Council:** an elected senate, 61%.
 
+## Proceedings in 1949
+The Assembly held its first sitting on 5 February 1949 as the sitting Assembly of 160 members. It appointed nine committees: rules (15 members), steering (11), drafting (7), fundamental rights (21), minorities (21), crown and executive (15), language (15), local government (15) and electoral system (11).[^leg49] The Assembly elected V. Itty Kurian of the Kerala State Congress as Speaker in February.[^leg49] The user approved on 2026-10-22 that the electoral chapter be taken last, so that the question of German-style MMP is decided with the polls of the time and the new German law in hand; the other chapters take the engine's previews as defaults, each drawn when the Assembly reaches it.[^y49] The Assembly spent the year in committee, with 26 sittings, and by the December sitting had adopted 1 of 215 articles. Its contested chapters fall in 1950–51, and the cost of Rs 6 lakh is carried in the budget for ME 1125.[^leg49][^y49]
+
 ## Notes
 The Assembly exists only in this history. The call and the form were approved on 2026-10-20; the durations and the question previews are the legislature engine's estimates (A-LG-X1 to X11).
 
@@ -61,3 +64,5 @@ The Assembly exists only in this history. The call and the form were approved on
 
 [^leg]: Simulation run `leg-1947-1948-s1948` (constitution module); [[November 1947]], [[February 1948]], [[November 1948]].
 [^research]: `sim/kerala_sim/legislature/RESEARCH.md`.
+[^leg49]: Simulation run `leg-1949-s1949` (events of 5 February and the monthly sitting notes); [[February 1949]], [[December 1949]].
+[^y49]: [[1949]] year proposal, C2 and C3, and "The year in brief".

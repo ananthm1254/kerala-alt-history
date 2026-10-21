@@ -54,6 +54,12 @@ K7_MONTH = {"cpk_switch": _own("cpk_switch"), "india_letters": _own("india_lette
             "cochin_jews_month": _own("cochin_jews_month")}
 
 
+# Text corrections to engine prose, each logged in state/decisions.md (no numbers change). The legislature engine's
+# opening address lists every agenda item of the year, so in February it "promised" the Commonwealth resolution before
+# the London Declaration (28 April) made an application possible.
+CORRECTIONS = [((1949, 2), "[[Kerala and the Commonwealth|Resolution endorsing Kerala's application to join the Commonwealth]], ", "")]
+
+
 def load():
     d = RUNS / RID
     M = json.load(open(d / "months.json", encoding="utf-8"))
@@ -226,6 +232,10 @@ def write_month(y, m, M, K7, F, B, L, NARR):
             text = text.replace(a, b)
         text = text.replace("| Legislature: PROPOSAL (constitution_call)", "| Legislature: PROPOSAL, **approved 2026-10-20** (constitution_call)")
         text = text.replace("| Legislature: PROPOSAL (constitution_form)", "| Legislature: PROPOSAL, **approved 2026-10-20** (constitution_form)")
+    for (cy, cm), a, b in CORRECTIONS:
+        if (cy, cm) == (y, m):
+            assert a in text, a
+            text = text.replace(a, b)
     p.write_text(text, encoding="utf-8")
     return p
 
