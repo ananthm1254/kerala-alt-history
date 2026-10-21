@@ -49,6 +49,19 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
   exports, so the boom reaches Kerala only through the Alwaye plant's products.
 - **Size check:** a terms-of-trade windfall of a few percent of output for two years, not a transformation. It
   buys a head start in education and health, which then matters in D, E and F.
+- **Research findings (2026-10-21, `research/real-1949-1955-korea-boom.md`; tags as there):**
+  - The real Travancore-Cochin **handed its customs and export duties to the Union on 1 April 1950** [S], weeks before
+    the boom. The Union put a 30% export duty on pepper (Finance Act 1950) [S], collecting about Rs 75 lakh in
+    1950–51 and **Rs 2.5 crore in 1951–52** [S, figures to be read on the page]. The state got a fixed revenue-gap
+    grant (Rs 280 lakh) [S]. **Here, Kerala keeps that duty.** The pepper duty alone is about 11% of Kerala's ME 1124
+    revenue (Rs 22.9 crore), so the windfall is real money to the treasury, even if small against output.
+  - Rubber, pepper and coir prices roughly doubled to quadrupled in 1950–51 and fell back in 1952–53 [W]. Tea rose
+    only about 1.4×, since rationing ended in Oct 1952 and the London auctions reopened in Apr 1951 [S].
+  - **Ceylon's trap, quantified:** the food subsidy was 24.5% of government spending in 1952 [S]. The July 1953
+    budget raised the ration rice price from 25 to 70 cents a measure, which led to the hartal of 12 August 1953 [S].
+  - **A new hook: monazite for wheat.** During the India Emergency Food Aid Act debate (1951), US lawmakers tried to tie
+    the food aid to monazite and thorium [S]. Kerala holds the monazite, is short of food and is neutral: the US
+    could offer wheat for thorium concentrates. This is a decision point (below).
 
 ### ✚ C. Land, food and the educated-unemployed decade, 1955–72 (missing)
 - **Land reform:** ceiling and ownership to tenants (real Kerala 1957–70). Without it the CPK grows; with it the
@@ -62,6 +75,14 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
   for D: a competitive currency is a precondition of export manufacturing.
 - **Also here:** India's wars of 1962, 1965 and 1971 (armed neutrality tested), the Indo-Norwegian fisheries project
   (real, Neendakara, from 1952–53), Thumba (1963), the NPT (1968) and thorium.
+- **Research findings (2026-10-21, `research/real-1955-1975-kerala-india.md`):**
+  - The Indo-Norwegian Project agreement (UN, Norway, India) was signed on 17 Oct 1952 and began at Neendakara in
+    1953 [S]. Here Kerala signs it directly, which is an early test of its UN-and-aid diplomacy.
+  - TERLS (Thumba Equatorial Rocket Launching Station) was chosen in 1962 because the magnetic equator runs over it; St
+    Mary Magdalene church gave up its land; the first Nike-Apache flew on 21 Nov 1963 [S]. Here, a neutral Kerala
+    hosting a US-supplied rocket range is a diplomatic choice, not a given.
+  - The Naxalite years were real and violent: A. Varghese was killed in a staged encounter on 18 Feb 1970 [S]. This
+    supports making educated unemployment a live hazard.
 
 ### D. Export turn, then Gulf capital into industry (user 2), c. 1966–90
 - **Split it in two.** Korea and Taiwan turned outward in the early 1960s without remittances. If Kerala waits for
@@ -103,9 +124,20 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
 - **The war years:** refugees by sea to the southern coast, LTTE smuggling and arms routes along Kerala's coast,
   pressure on Kerala's small navy, India's IPKF (1987–90) next door with Kerala neutral, the Rajiv Gandhi
   assassination (1991). Possible role: neutral mediator (Norway did it from 2002).
-- **To research:** sea routes and refugee numbers from Sri Lanka to India 1983–2009; the Malayali population in Ceylon
-  in 1948; estate Tamil numbers in Travancore's high ranges; Sri Lanka's tourism, tea and port figures before and after
-  1983.
+- **Research findings (2026-10-21, `research/real-ceylon-srilanka-1948-2009.md`):**
+  - Ceylon's 1948–49 laws left about 700,000–750,000 estate Tamils stateless and disenfranchised [S; the application
+    counts are still unconfirmed]. The 1964 pact (30 Oct) and the 1974 pact sent many to India. **Real Kerala took some
+    of them:** Rehabilitation Plantations Ltd at Punalur (5 May 1976) settled 675 repatriate families on rubber estates
+    [S]. Here, a sovereign Kerala decides for itself whether to accept repatriates. That's a citizenship and labour
+    question, settled under the 1947 citizenship law.
+  - **Malayalis in Ceylon were themselves targets:** A. E. Goonesinha's anti-"Kochiya" campaign in the 1930s and the
+    1939 rules pushed out about 20,000 Indians, many of them Malayalis [S]. Kerala's diaspora policy has a precedent.
+  - The refugee waves to India (about 134,000 in 1983–87 and 122,000 in 1989–91, landing on the Ramanathapuram coast)
+    [S] went to Tamil Nadu, not Kerala. Kerala would see small numbers unless it chose to take more.
+  - India's own 1956 States Reorganisation kept Devikulam and Peermade in Kerala but gave the southern Tamil taluks to
+    Madras [S]. Here those taluks are inside a sovereign Kerala (E23), so their loyalty during the war is a real
+    variable.
+  - **Still to read on the page:** the Colombo port, tourism and tea series, and the war-cost estimates (all `[W]`).
 
 ### F. IT boom (user 5), c. 1985–2010
 - **Real anchors:** TCS (1968), Texas Instruments in Bangalore (1985, own satellite link), Technopark at
@@ -162,8 +194,16 @@ Not a single event but a chain; each link touches Kerala differently. Needs a `/
 8. Telecoms and engineering-college policy (1970s–80s).
 9. A double-tax treaty with India and capital-account opening (1980s).
 10. Kerala's stance on Sri Lanka: refugees, mediation, coastal security (1983–).
+11. ✚ Monazite for wheat: whether to sell thorium concentrates to the US for food aid (1950–52), set against armed
+    neutrality and India's objections. (From the 2026-10-21 research.)
+12. ✚ Whether to take estate-Tamil repatriates from Ceylon (1964–76), and on what terms.
 
-## To verify before canon (research list)
+## Research status (2026-10-21)
+Collected in R-0001 (8 notes and 24 CSVs in `research/`), checked by T-0002, and reviewed in
+`research/_briefs/R-0001-review.md`. A figure that drives an engine or a canon number must still be read on its
+source page first; `[W]` lines are guidance only.
+
+## Original to-verify list (now covered by R-0001)
 Korean War price paths for rubber, pepper, coir, cashew and tea (1949–54); Travancore-Cochin's real export
 structure and duties c. 1950; Ceylon's 1950–53 budget use of the boom; the Kerala credit–deposit ratio in the
 1970s–80s; real Gulf migration and remittance series (Kerala Migration Surveys) for the backtest driver;
