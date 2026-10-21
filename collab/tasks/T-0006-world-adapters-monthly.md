@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude (rewritten after T-0005 was merged, with a recipe Claude checked to reproduce 1947–49 exactly)
@@ -223,4 +223,6 @@ def test_wpi_restored():               # after a test that ran Money, eco.WPI_AN
 - `sim/tests/test_world_canon.py` (test style)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; parity tests compare the World state with the canon records by `==` for every
+month 1947-08..1949-12, natively and after import/handover. 134 tests pass. Interim pieces (WPI anchors in a global,
+population A-WO1) stay until P2/P3.
