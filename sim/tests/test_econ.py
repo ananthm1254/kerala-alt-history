@@ -113,3 +113,54 @@ def test_inputs_errors_and_meta():
     assert "kg" in unit and "Pink Sheet" in src
     with pytest.raises(KeyError):
         inputs.series("no such series")
+
+
+# ------------------------------------------------------------------------------------------------ E0-3 regions
+from kerala_sim.econ import regions  # noqa: E402
+from kerala_sim.econ.state import SECTORS  # noqa: E402
+
+
+def test_shares_sum_to_one_per_region_and_sector():
+    m = regions.build(1948)
+    for r in range(4):
+        k = (m.taluks.region == r).to_numpy()
+        assert np.allclose(m.share[k].sum(axis=0), 1.0)
+    assert m.R == 5 and (m.taluks.region < 4).all()                 # islands off by default
+    m1 = regions.build(1948, n=1)
+    assert m1.names == ("Kerala",) and np.allclose(m1.share.sum(axis=0), 1.0)
+
+
+def test_downscaling_adds_back_and_districts_sum():
+    m = regions.build(1960)
+    x = np.random.default_rng(3).random((5, len(SECTORS))) * 100
+    x[4] = 0.0
+    tv, dv = m.taluk_values(x), m.district_values(x)
+    assert np.allclose(tv.sum().to_numpy(), x.sum(axis=0))
+    assert np.allclose(dv.sum().to_numpy(), x.sum(axis=0))
+    M = m.downscale_matrix()
+    assert np.allclose(np.einsum("trs,rs->ts", M, x), tv.to_numpy())
+    # a rich-in-fishing district gets more fish than its population share alone would give
+    assert dv.loc["Ernakulam", "fisheries"] / dv["fisheries"].sum() > dv.loc["Ernakulam", "rice_food"] / dv["rice_food"].sum() / 2
+
+
+def test_islands_flag_off_rejects_output_and_on_adds_region():
+    x = np.ones((5, len(SECTORS)))
+    with pytest.raises(ValueError):
+        regions.build(1948).taluk_values(x)
+    m = regions.build(1948, islands=True)
+    assert np.allclose(m.taluk_values(x).sum().to_numpy(), x.sum(axis=0))
+    ps = m.region_pop_share()
+    assert abs(ps[4] - regions.ISLANDS_POP_SHARE) < 1e-9 and abs(ps.sum() - 1) < 1e-12
+    assert regions.build(1948).region_pop_share()[4] == 0.0
+
+
+def test_geography_change_log_moves_the_map():
+    base = regions.build(1950)
+    ch = [{"id": "t-1", "year": 1949, "op": "taluk_transfer", "taluk_id": 5650, "division": "malabar", "approved": True}]
+    moved = regions.build(1950, changes=ch)                          # Chittur, Cochin -> Malabar
+    assert regions.build(1948, changes=ch).taluks.set_index("taluk_id").region.loc[5650] == 1   # before the edit
+    assert base.taluks.set_index("taluk_id").region.loc[5650] == 1
+    assert moved.taluks.set_index("taluk_id").region.loc[5650] == 2
+    assert moved.region_pop_share()[1] < base.region_pop_share()[1]
+    x = np.ones((5, len(SECTORS))); x[4] = 0
+    assert moved.district_values(x).loc["Palakkad", "modern_mfg"] != base.district_values(x).loc["Palakkad", "modern_mfg"]

@@ -167,6 +167,8 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-EC1 | Economic engine state: numpy float64, D draws first, money Rs crore, persons thousand; 13 sectors, 5 regions (islands behind a flag), 15 household cells a region (5 quintiles x 3 communities), 6 institutions | econ/state.py |
 | A-EC2 | Economic accounts invariants raise an error at relative tolerance 1e-9: SAM row sums = column sums; nfa_t = nfa_{t-1} + saving - investment + valuation and net financial assets sum to zero; regions sum to the national total | econ/accounts.py |
 | A-EC3 | Economic engine input digest (`data/processed/econ_inputs.csv`, < 2 MB, the only processed data file in git): annual core, so monthly source series are stored as annual means (needs 6+ months); values rounded to 7 significant figures; text of source truncated to 100 characters | data/build_econ_inputs.py, econ/inputs.py |
+| A-EC4 | Economic downscaling to taluks and districts (derived, not simulated): taluk share of a region's sector output ∝ taluk 2011 Census persons x the district's GDVA per head relative to Kerala in the sector's category (Economic Review 2023, 2022-23 prices; agri less fishing, fishing, mining, manufacturing, construction+utilities, tertiary); districts without data (Udupi, Dakshina Kannada, Tirunelveli, Kanniyakumari) intensity 1; the 2022-23 mix is used for every year; weak | econ/regions.py |
+| A-EC5 | Islands region is a proposed unit, not canon: off by default (zero weight, no output allowed); when switched on, population share 0.19% (Lakshadweep scale) and one pseudo-taluk; weak | econ/regions.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
@@ -185,3 +187,4 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | D-PO-3 | Real Kerala yearly growth, inflation and unemployment 1980–2026 for the fundamentals backtest | politics B3 |
 | D-PO-4 | The 1982 results file labels most Congress (I) candidates IND; 1957–2006 seats are not mapped to taluks | politics B1, B3 |
 | D-5 | 1918 influenza mortality by district (to check the fitted 8.4%/3.1%) | demography |
+| D-EC-1 | Census 2011 workers by sector for each taluk are not in hand; downscaling uses district GDVA per head 2022-23 instead (A-EC4) | econ regions |
