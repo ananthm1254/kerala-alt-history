@@ -59,6 +59,20 @@ FIELDS: dict[str, tuple[tuple[str, ...], str, str]] = {
     "nfa": (("D", "I"), "Rs crore, current", "net financial assets, end of year; sums to zero over I"),
     "exports": (("D", "C"), "Rs crore, current", "export value by commodity"),
     "exports_partner": (("D", "P"), "Rs crore, current", "export value by partner"),
+    # E1-1 production and prices
+    "output_real": (("D", "R", "S"), "Rs crore, base-year prices", "real value added"),
+    "capacity": (("D", "R", "S"), "Rs crore, base-year prices", "capacity output Y*"),
+    "tfp_gap": (("D", "R", "S"), "log", "ln(A / A_frontier)"),
+    "vmp_ratio": (("D", "R", "S"), "ratio", "value of marginal product of labour / economy mean"),
+    "rent_ratio": (("D", "R", "S"), "ratio", "rental rate of capital / economy mean"),
+    "invest_real": (("D", "R", "S"), "Rs crore, base-year prices", "investment arriving next year, by sector"),
+    "gdp": (("D",), "Rs crore, current", "GDP at factor cost (sum of sector value added)"),
+    "consumption": (("D",), "Rs crore, current", "household consumption"),
+    "govt_consumption": (("D",), "Rs crore, current", "government consumption"),
+    "investment_total": (("D",), "Rs crore, current", "gross investment"),
+    "cpi": (("D", "R"), "index, base = 1", "consumer prices, mean household"),
+    "cpi_cell": (("D", "R", "H"), "index, base = 1", "consumer prices by household cell (quintile x community)"),
+    "rer_tn": (("D", "R"), "ratio, base = 1", "non-traded / traded prices (rise = real appreciation)"),
 }
 
 

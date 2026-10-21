@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "year": 1990,
+ "dims": {
+  "D": 1,
+  "R": 1,
+  "S": 13,
+  "H": 15,
+  "I": 6,
+  "C": 8,
+  "P": 4
+ },
+ "fields": {
+  "gva": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "gva_nat": {
+   "dims": [
+    "D",
+    "S"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "employment": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "thousand"
+  },
+  "capital": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, 1948-49"
+  },
+  "tfp": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "index, 1948 = 1"
+  },
+  "price": {
+   "dims": [
+    "D",
+    "S"
+   ],
+   "unit": "index, 1948 = 1"
+  },
+  "population": {
+   "dims": [
+    "D",
+    "R",
+    "H"
+   ],
+   "unit": "thousand"
+  },
+  "hh_income": {
+   "dims": [
+    "D",
+    "R",
+    "H"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "sam": {
+   "dims": [
+    "D",
+    "I",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "saving": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "investment": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "valuation": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "nfa": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "exports": {
+   "dims": [
+    "D",
+    "C"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "exports_partner": {
+   "dims": [
+    "D",
+    "P"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "output_real": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, base-year prices"
+  },
+  "capacity": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, base-year prices"
+  },
+  "tfp_gap": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "log"
+  },
+  "vmp_ratio": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "ratio"
+  },
+  "rent_ratio": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "ratio"
+  },
+  "invest_real": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, base-year prices"
+  },
+  "gdp": {
+   "dims": [
+    "D"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "consumption": {
+   "dims": [
+    "D"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "govt_consumption": {
+   "dims": [
+    "D"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "investment_total": {
+   "dims": [
+    "D"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "cpi": {
+   "dims": [
+    "D",
+    "R"
+   ],
+   "unit": "index, base = 1"
+  },
+  "cpi_cell": {
+   "dims": [
+    "D",
+    "R",
+    "H"
+   ],
+   "unit": "index, base = 1"
+  },
+  "rer_tn": {
+   "dims": [
+    "D",
+    "R"
+   ],
+   "unit": "ratio, base = 1"
+  }
+ },
+ "meta": {
+  "mode": "real",
+  "base_year": 1960
+ }
+}

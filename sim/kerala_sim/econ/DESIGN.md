@@ -53,6 +53,7 @@ office) that would take many expensive sessions to build. v2 keeps v1's economic
 | `regions.py` | region axis and downscaling, from `politics/geography.at(year)` | E0 |
 | `inputs.py` | reads **only** `sim/data/processed/econ_inputs.csv` (the digest) | E0 |
 | `legacy.py` | wraps `monthly/economy_m.py` for 1947–48 | E0 |
+| `drivers.py` | the world's and India's real paths (exchange rate, deflator, world prices, frontier TFP, Kerala population and schooling) | E1 |
 | `production.py` | capacity, catch-up TFP, tradable supply, non-tradable IO demand, the fixed point | E1 |
 | `prices.py` | traded and non-traded prices, CPI by quintile, real exchange rate | E1 |
 | `fiscal.py` | revenue heads (fiscal v2 rules), spending by type and COFOG, debt, the budget document for `legislature/money.py` | E1 |

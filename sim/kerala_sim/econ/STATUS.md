@@ -5,7 +5,7 @@
 ## Where it stands (2026-10-21)
 - Research done (`research/`, reference only). Data builders and processed data done (`sim/data/build_econ_*.py`).
 - Design v2 (`DESIGN.md`, lean): the user said to go ahead with code writing in a Sonnet session (2026-10-21); the cuts stay reversible module by module. v1 is archived in `archive/`. All researched data (`research/`, `sim/data/processed/econ/`, manual CSVs) is kept and used through the E0-2 digest.
-- E0-1 to E0-4 done (framework, digest, regions, legacy months); E0-5 (balanced 1948 SAM, for the user's approval) is next. No E1 engine code yet.
+- E0 done (framework, digest, regions, legacy months, 1948 benchmark approved by the user). E1-1 done (production, prices, drivers; real mode 1960-90). Next: E1-2 (Sonnet).
 
 ## How to continue cheaply
 1. One packet per session. Do not start the next one in the same session unless it is tiny.
@@ -29,7 +29,7 @@ Model = what the packet needs if delegated (or which model to run the session on
 ### E1 (canon 1949–56)
 | Id | Packet | Done when | Model | ✓ |
 |---|---|---|---|---|
-| E1-1 | `production.py` + `prices.py`: closure, catch-up TFP, IO fixed point, CPI, real exchange rate | a real-mode 1961–1990 run completes | Opus | |
+| E1-1 | `production.py` + `prices.py`: closure, catch-up TFP, IO fixed point, CPI, real exchange rate | a real-mode 1961–1990 run completes | Opus | x |
 | E1-2 | `fiscal.py`: revenue heads, spending, debt, budget document | 1948 budget reproduced; a 1949 budget document produced | Sonnet | |
 | E1-3 | `external.py`: trade, BoP, reserves, Reserve Bank, crisis → proposal | BoP identity holds; reserves follow the balance | Sonnet | |
 | E1-4 | `labour.py` + `households.py` | unemployment, wages, poverty, Gini by region | Sonnet | |
@@ -48,3 +48,4 @@ E2 and E3 packets are written here when E1 is done (outline in DESIGN §4, §6).
 - 2026-10-21: E0-4 done: `legacy.py` replays `economy_m` for Aug 1947 - Dec 1948; tests show every climate/food/money float equals `month-1947-1948-s1948` (CPI 341.8 in Dec, peak 367.1 in Jul, 1948 rice imports 0.472 Mt, notes Rs 19.6 crore). `python -m kerala_sim.econ legacy` prints it. A-EC6 registered. `sim/tests`: 68 pass. Next: E0-5 (Opus).
 - 2026-10-21: E0-5 done (Opus, in the main session): `benchmark.py` + `params/econ_benchmark_1948.yaml` build the 1948 state pinned to canon (GDP 464.2, ME 1124 budget, population, modern workers, rice imports); new detail from real Kerala 1950-51 state income, Census 1961 workers and 1961 crops at 1960 world prices (A-EC7 to A-EC13). Tables in `BENCHMARK_1948.md`, **awaiting the user's approval**; E1 starts from it. `sim/tests`: 70 pass. Next: E1-1 (Opus) after approval.
 - 2026-10-21: the user approved the 1948 benchmark as it stands (`state/decisions.md`). Next: E1-1 (Opus).
+- 2026-10-21: E1-1 done (Opus): `production.py` (capacity, catch-up TFP, factor movement, tradables at outside prices, non-tradables demand-set, fixed point on nominal income), `prices.py` (traded/non-traded, CPI by quintile, P_N/P_T), `drivers.py` (real India/world paths), `params/econ_production.yaml`; A-EC14 to A-EC22. Real mode calibrates on 1960-61 NSDP (Rs 432 crore) and runs 1961-90 in 0.2 s (200 draws fine); run `econ-1960-1990-real-s0`. `sim/tests`: 75 pass. First look, not the backtest (E1-7): real growth 3.8 / 1.7 / 3.6% a year by decade, CPI inflation 6.4 / 8.2 / 6.8% (India CPI 6.2 / 7.8 / 8.9%); 1965 real output 484 against DES 488. Known gaps for later packets: no remittances (Gulf from 1975), so services and construction stay too small (non-tradables 35% of GDP in 1990, real Kerala about half) and trade workers stay near 8%; investment uses India's rate; the input-output table is a margins stand-in; the DES real-estate series collapses after 1980 (check before E1-7). Next: E1-2 (Sonnet).

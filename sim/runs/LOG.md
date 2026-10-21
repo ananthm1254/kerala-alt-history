@@ -146,3 +146,5 @@
 | kickoff-1948-preview-s1948 | 2026-10-20 | kickoff | 1948 | 1948 | — | Preview for the 1947-48 proposal (not canon). 1948: population 1 Jan 1949 16.71 M; R 1.116; adult literacy 60.6%; revenue Rs 2167 lakh; surplus before defence Rs 440 lakh; CPK line draw: agitation |
 | leg-1947-1948-s1948 | 2026-10-20 | leg | 1947-1948 | 1948 | — | 1947: 15 Acts, 1948: 18 Acts; 3 proposals; constitution: recommended {'mover': 'government_resolution', 'session': '1948-spring', 'form': 'assembly_as_ca'} |
 | month-1947-1948-s1948 | 2026-10-20 | month | 1947-1948 | 1948 | — | Aug 1947 - Dec 1948: CPI 283.6 -> 341.8; approval 47.6% -> 39.8%; hazards fired 7; politics proposals 0 |
+| econ-1948-benchmark-s0 | 2026-10-21 | econ | 1948 | 0 | — | 1948 benchmark (E0-5), approved by the user 2026-10-21 |
+| econ-1960-1990-real-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1-1 real mode 1960-1990, 1 draw(s): production and prices only (no remittances, fiscal or external modules yet) |

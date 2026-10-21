@@ -231,3 +231,64 @@ def test_benchmark_shares_follow_params():
     assert abs(sh.sum() - 1) < 1e-12 and sh[-1] == 0                        # IT dormant in 1948
     cs = benchmark.crop_split(p)
     assert abs(sum(cs.values()) - 1) < 1e-12
+
+
+# ---------------------------------------------------------------- E1-1 production and prices
+def test_prices_helpers_close():
+    from kerala_sim.econ import prices
+    m = prices.quintile_means(0.6)
+    assert abs(m.mean() - 1) < 1e-9 and np.all(np.diff(m) > 0)
+    w = prices.budget_shares(np.array([0.5, 0.3, 0.2]), np.array([0.6, 1.0, 1.4]), np.array([1.0, 2.0]))
+    assert np.allclose(w.sum(axis=-1), 1) and w[1, 0] < w[0, 0] and w[1, 2] > w[0, 2]
+    pc, dem, cap, k = np.array([1.1, 0.9]), np.array([50.0, 20.0]), np.array([40.0, 25.0]), 0.3
+    p, y = prices.nontraded(pc, dem, cap, k)
+    assert np.allclose(p * y, dem) and np.allclose(p, pc * (y / cap) ** k)
+
+
+def test_real_base_1960_matches_nsdp():
+    from kerala_sim.econ import inputs, production
+    par = production.load_params()
+    cal, core = production.calibrate(1960, 2, par)
+    assert abs(cal.va0.sum() - inputs.series("nsdp_current:Net State Domestic Product", "KERALA")[1960] / 100) < 1e-6
+    assert abs(core.L[0].sum() - cal.base.pop * cal.base.wpr / 100) < 1e-6
+    assert abs(cal.w0.sum() - 1) < 1e-12 and (cal.w0 >= 0).all()
+    assert np.allclose(core.Ystar, core.Y)          # base output at capacity, every price 1
+
+
+def test_real_run_1961_1990_completes():
+    from kerala_sim.econ import accounts, production
+    states, cal = production.run(1960, 1990, D=4, seed=3)
+    assert sorted(states) == list(range(1960, 1991))
+    for y, s in states.items():
+        accounts.check_all(s)
+        for k in ("gva", "price", "employment", "capital", "cpi", "rer_tn"):
+            assert np.isfinite(s[k]).all(), (y, k)
+        assert (s["price"] > 0).all() and (s["gva"] >= 0).all()
+    s90 = states[1990]
+    assert s90["gva_nat"].sum(1).min() > 5 * cal.va0.sum()            # nominal growth over 30 years
+    assert 1.5 < (s90["output_real"][0, 0].sum() / cal.va0.sum()) < 4  # real growth, draw 0
+    df = production.annual(states)
+    assert len(df) == 31 and df.cpi.iloc[-1] > 3
+
+
+def test_draw_zero_is_central_and_reproducible():
+    from kerala_sim.econ import production
+    a, _ = production.run(1960, 1970, D=1, seed=1)
+    b, _ = production.run(1960, 1970, D=5, seed=2)
+    assert np.allclose(a[1970]["gva_nat"][0], b[1970]["gva_nat"][0])
+    assert not np.allclose(b[1970]["gva_nat"][1], b[1970]["gva_nat"][0])
+
+
+def test_remittances_appreciate_the_real_exchange_rate():
+    """Dutch disease: extra income spent at home raises non-traded prices relative to traded ones."""
+    from kerala_sim.econ import production
+    par = production.load_params()
+    base, _ = production.run(1960, 1975, par=par)
+    par2 = production.load_params()
+    cal, core = production.calibrate(1960, 1, par2)
+    par2["demand"]["remittances_gdp"] = 0.10
+    rng = np.random.default_rng(0)
+    for _ in range(15):
+        core = production.step(core, cal, par2, rng)
+    s = production.to_state(core, cal, par2)
+    assert s["rer_tn"][0, 0] > base[1975]["rer_tn"][0, 0] * 1.02

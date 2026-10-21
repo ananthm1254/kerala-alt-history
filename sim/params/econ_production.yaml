@@ -1,0 +1,100 @@
+# Economic engine E1-1: production and prices (production.py, prices.py, drivers.py). Assumptions A-EC14..A-EC24
+# in sim/ENGINES.md. Grades: A official statistic, B secondary compilation, C placeholder or stylised. Change a number
+# here, never an output. Placeholders marked "until E1-x" are replaced by that packet's module.
+
+# A-EC14 (C): factor shares by sector [capital alpha, labour beta]; land takes 1 - alpha - beta. Stylised values in
+# line with PWT India's labour share (labsh about 0.6 in 1960) and farm land shares of 0.25-0.3.
+factor_shares:
+  rice_food: [0.20, 0.50]
+  plantations: [0.30, 0.45]
+  coconut_coir: [0.20, 0.55]
+  cashew: [0.25, 0.75]
+  fisheries: [0.30, 0.50]
+  forestry_mining: [0.30, 0.40]
+  other_traditional: [0.25, 0.75]
+  modern_mfg: [0.40, 0.60]
+  construction_utilities: [0.35, 0.65]
+  trade_transport_tourism: [0.30, 0.70]
+  finance_realestate: [0.60, 0.40]
+  public_admin_edu_health: [0.20, 0.80]
+  it_business: [0.30, 0.70]
+
+# Sector classes. Tradables are supply-set at their price; non-tradables are demand-set (DESIGN section 1).
+non_tradable: [construction_utilities, trade_transport_tourism, finance_realestate, public_admin_edu_health]
+# A-EC15 (C): where a tradable's price comes from in real mode. "world:<Pink Sheet series>" = world price x INR/USD;
+# "india" = India's GDP deflator (protected or India-traded goods). Several world series are averaged with weights.
+price_source:
+  rice_food: india
+  plantations: {"Rubber, RSS3": 0.45, "Tea, avg 3 auctions": 0.35, "Coffee, Arabica": 0.20}
+  coconut_coir: {"Coconut oil": 1.0}
+  cashew: {"Rubber, RSS3": 0.45, "Tea, avg 3 auctions": 0.35, "Coffee, Arabica": 0.20}   # no cashew price before 1991
+  fisheries: {"Shrimps, Mexican": 1.0}
+  forestry_mining: india
+  other_traditional: india
+  modern_mfg: india
+  it_business: india
+
+# A-EC16 (C): catch-up TFP (DESIGN v1 section 4.2, v2 section 1).
+#   dlnA_s = g_F * m_s + lambda * (-gap_s) * (1 + theta_h * school_gap_years) * open^omega * infra^psi * rho + eps
+# gap_s = ln(A_s / A_F_s) <= 0. Frontier F = India (PWT rtfpna IND) for every sector but it_business (USA).
+tfp:
+  lambda: 0.02             # convergence speed a year
+  theta_h: 0.10            # extra convergence per year of schooling advantage
+  gap0: -0.163             # ln(0.85): real Kerala's income per head relative to India 1960-61 (BENCHMARK_1948 notes)
+  omega: 0.0               # openness term off until E1-3
+  psi: 0.0                 # infrastructure term off until fiscal/infra
+  rho: 1.0                 # policy regime; real mode = India's (ledger switch in sovereign mode)
+  sigma: 0.01              # sd of the yearly sector shock for draws > 0 (draw 0 is central)
+  frontier_mult: {}        # sector multipliers on g_F (default 1)
+  years_per_lit: 5.0       # A-MA2: years of schooling per literate adult
+
+# A-EC17 (C): factor movement. Each year labour shares move toward sectors whose value of marginal product has risen
+# relative to its 1960-61 level (the base-year gaps are kept as wedges: dualism is not arbitraged away in a year).
+# Capital is allocated the same way on the rental rate.
+mobility:
+  labour_mu: 0.15
+  capital_mu: 0.5
+  delta: 0.05              # depreciation
+  ky_source: PWT IND rnna / rgdpna, base year   # capital-output ratio, scaled by alpha_s / mean alpha
+
+# A-EC18 (C): demand side. Placeholders until E1-2 (fiscal) and E1-3 (external).
+demand:
+  investment_share: india          # India's gross capital formation share (WDI NE.GDI.TOTL.ZS); until E1-5
+  govt_consumption_of_revenue_spending: 0.70   # share of state revenue spending that is government consumption; until E1-2
+  govt_wage_share: 0.60            # as A-EC12
+  construction_share_of_investment: calibrate   # base construction value added / base investment (India's rate
+                                                 # applied to Kerala's small 1960-61 construction gives about 0.16)
+  trade_margin_on_goods: 0.15      # trade and transport value added per unit of goods value added (IO stand-in)
+  finance_share_of_gdp_intermediate: 0.02
+  current_account_gdp: 0.0         # absorption = income until E1-3
+  remittances_gdp: 0.0             # until migration.py (E1-5 / E2)
+
+# A-EC19 (C): Engel income elasticities of consumer demand (budget share moves with real income per head to the
+# power elasticity - 1). Literature magnitudes for low-income economies.
+engel:
+  rice_food: 0.6
+  fisheries: 0.8
+  coconut_coir: 0.6
+  other_traditional: 0.9
+  modern_mfg: 1.3
+  construction_utilities: 1.2
+  trade_transport_tourism: 1.2
+  finance_realestate: 1.2
+  public_admin_edu_health: 1.4
+  default: 1.0
+
+# A-EC20 (C): non-tradable prices. dlnP_N = dlnP_T + (dlnA_T - dlnA_s) + kappa * ln(demand / capacity)
+prices:
+  kappa: 0.3
+  quintile_sigma: 0.6      # lognormal sd of income within the population for CPI-by-quintile weights; until E1-4
+
+# A-EC21 (B/C): real-mode base year 1960-61 from DES Kerala NSDP at current prices (digest group kerala).
+# Agriculture is split by the 1961 crop values (A-EC9) after taking livestock out at its 1950-51 share; manufacturing
+# by the 1948 benchmark mix (A-EC7, A-EC10); workers from Census 1961 shares.
+base_1960:
+  livestock_share_of_agriculture: 0.0705     # 1279.71 / (16884.40 + 1279.71), state income 1950-51
+  manufacturing_mix: benchmark               # cashew / coir / other traditional / modern from the 1948 benchmark
+
+fixed_point:
+  tol: 1.0e-9
+  max_iter: 60

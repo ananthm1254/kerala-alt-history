@@ -1,0 +1,103 @@
+"""Exogenous paths for the economic engine (packet E1-1): the world's and India's real history, read and never
+simulated (DESIGN v1 section 4.1). Real mode uses them as they are; sovereign mode changes them only through named
+ledger switches.
+
+    drivers(year) -> Drivers: INR/USD, India's GDP deflator and CPI, world prices by Pink Sheet series, India's and
+    the US's TFP growth (PWT), Kerala's population and workers, the schooling gap with India, India's investment
+    share and the state's revenue spending as a share of NSDP.
+
+Gaps (A-EC22, C): series are linearly interpolated between observed years and held flat beyond the last one, except
+literacy, which follows its last decade's trend (capped at 95%). Kerala's work participation is held at 1981 after 1981.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+
+from .. import data
+from . import inputs
+
+
+def _interp(s: pd.Series, year: float) -> float:
+    s = s.dropna().sort_index()
+    return float(np.interp(year, s.index.astype(float), s.to_numpy(float)))
+
+
+def _trend(s: pd.Series, year: float, cap: float) -> float:
+    s = s.dropna().sort_index()
+    if year <= s.index[-1]:
+        return _interp(s, year)
+    y1, y0 = s.index[-1], s.index[-2]
+    slope = (s.iloc[-1] - s.iloc[-2]) / (y1 - y0)
+    return float(min(cap, s.iloc[-1] + slope * (year - y1)))
+
+
+@lru_cache(maxsize=None)
+def _ser(name: str, region: str) -> pd.Series:
+    return inputs.series(name, region)
+
+
+@lru_cache(maxsize=1)
+def _kerala_pop() -> pd.Series:
+    s = _ser("population", "KERALA")
+    return s[s > 1e6] / 1e3                    # persons -> thousand (census rows in lakh are dropped)
+
+
+@lru_cache(maxsize=1)
+def _india_lit() -> pd.Series:
+    return data.manual("india_literacy").set_index("year")["literacy_total"] * 100
+
+
+@lru_cache(maxsize=1)
+def _govt_share() -> pd.Series:
+    """State revenue spending / NSDP at current prices, at the years both are observed or interpolable."""
+    rev = _ser("state_revenue_expenditure", "KERALA")
+    nsdp = _ser("nsdp_current:Net State Domestic Product", "KERALA") / 100          # Rs lakh -> crore
+    ln = np.log(nsdp)
+    return pd.Series({y: rev[y] / float(np.exp(_interp(ln, y))) for y in rev.index})
+
+
+@dataclass
+class Drivers:
+    year: int
+    e: float                    # INR per US$
+    deflator_india: float       # India GDP deflator (WDI, base varies)
+    cpi_india: float            # WDI 2010 = 100
+    pw: dict = field(default_factory=dict)  # world prices by series, $/unit
+    g_india: float = 0.0        # dlnTFP India (PWT rtfpna) from year-1 to year
+    g_world: float = 0.0        # dlnTFP USA
+    pop: float = 0.0            # Kerala, thousand
+    wpr: float = 0.0            # work participation, % of population
+    school_gap: float = 0.0     # Kerala minus India, years of schooling (A-MA2: 5 x literacy gap)
+    invest_share: float = 0.0   # India gross capital formation / GDP
+    govt_share: float = 0.0     # Kerala state revenue spending / NSDP
+
+
+def world_series(params: dict) -> list[str]:
+    out = set()
+    for src in params["price_source"].values():
+        if isinstance(src, dict):
+            out |= set(src)
+    return sorted(out)
+
+
+def drivers(year: int, params: dict, years_per_lit: float = 5.0) -> Drivers:
+    tf_i, tf_w = _ser("rtfpna", "IND"), _ser("rtfpna", "USA")
+    g_i = np.log(_interp(tf_i, year) / _interp(tf_i, year - 1))
+    g_w = np.log(_interp(tf_w, year) / _interp(tf_w, year - 1))
+    lit_k = _trend(_ser("literacy_rate_persons", "KERALA"), year, 95.0)
+    lit_i = _trend(_india_lit(), year, 95.0)
+    wpr = _ser("work_participation_rate", "KERALA")
+    return Drivers(
+        year=year, e=_interp(_ser("PA.NUS.FCRF", "IND"), year),
+        deflator_india=_interp(_ser("NY.GDP.DEFL.ZS", "IND"), year),
+        cpi_india=_interp(_ser("FP.CPI.TOTL", "IND"), year),
+        pw={k: _interp(_ser(k, "WLD"), year) for k in world_series(params)},
+        g_india=float(g_i), g_world=float(g_w), pop=_interp(_kerala_pop(), year),
+        wpr=_interp(wpr, min(year, int(wpr.index.max()))),
+        school_gap=years_per_lit * (lit_k - lit_i) / 100,
+        invest_share=_interp(_ser("NE.GDI.TOTL.ZS", "IND"), year) / 100,
+        govt_share=_interp(_govt_share(), year))

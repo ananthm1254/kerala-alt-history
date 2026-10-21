@@ -1,6 +1,7 @@
 """Economic engine CLI (stub until E1). Run from ``sim/``:  ``../.venv/Scripts/python -m kerala_sim.econ <command>``
 
-  run --from Y --to Y [--draws N] [--seed S] [--zero] [--log]   advance the state; E0 only builds and checks a zero state
+  run --from Y --to Y [--draws N] [--seed S] [--zero] [--log]   --zero: check the E0 framework on a zero state
+  run --real --from 1960 --to 1990 [--draws N] [--log]          real mode (E1-1): base 1960-61, production and prices
   ensemble --draws N                                          Monte Carlo draws (E1)
   backtest [--ids BT1,BT2]                                    real-mode backtests (E1-7)
   report [--year Y]                                           yearly economy tables (E1-6)
@@ -22,9 +23,30 @@ from .state import Dims, EconState
 PENDING = {"ensemble": "E1", "backtest": "E1-7", "report": "E1-6", "budget": "E1-2"}
 
 
+def cmd_real(a) -> int:
+    from . import production
+    states, _ = production.run(a.start, a.to, D=a.draws, seed=a.seed)
+    for s in states.values():
+        accounts.check_all(s)
+    df = production.annual(states)
+    cols = ["year", "gdp_crore", "real_growth_pct", "cpi", "rer_tn", "va_rice_food", "va_public_admin_edu_health",
+            "emp_rice_food", "emp_trade_transport_tourism"]
+    print(df[df.year % 5 == 0][cols].round(2).to_string(index=False))
+    if a.log:
+        with Run(engine="econ", period=f"{a.start}-{a.to}", seed=a.seed, tag="real", overwrite=True,
+                 inputs={"draws": a.draws, "mode": "real", "params": "params/econ_production.yaml"}) as run:
+            run.summary = (f"E1-1 real mode {a.start}-{a.to}, {a.draws} draw(s): production and prices only "
+                           "(no remittances, fiscal or external modules yet)")
+            df.to_csv(run.dir / "annual.csv", index=False)
+            states[a.to].save(run.dir / "state")
+    return 0
+
+
 def cmd_run(a) -> int:
+    if a.real:
+        return cmd_real(a)
     if not a.zero:
-        print("run: the production/fiscal/external modules arrive in E1; use --zero to check the E0 framework")
+        print("run: use --real (E1-1 real mode) or --zero (E0 framework check); sovereign mode arrives with E1-6")
         return 2
     s = EconState.zeros(a.start, Dims(D=a.draws))
     accounts.check_all(s)
@@ -72,6 +94,7 @@ def main(argv=None) -> int:
     r.add_argument("--draws", type=int, default=1)
     r.add_argument("--seed", type=int, default=1948)
     r.add_argument("--zero", action="store_true")
+    r.add_argument("--real", action="store_true")
     r.add_argument("--log", action="store_true")
     for name in PENDING:
         q = sub.add_parser(name)

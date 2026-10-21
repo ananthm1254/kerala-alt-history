@@ -6,3 +6,6 @@ year,literacy_total,quality,source
 1931,0.095,P,"prior knowledge; men 15.6% women 2.9% (swarajyamag, S)"
 1941,0.161,P,"prior knowledge (1941 count disputed)"
 1951,0.1833,P,"prior knowledge"
+1961,0.2402,P,"Census of India 1961, all ages (prior knowledge; same basis as the Kerala digest rows)"
+1971,0.2945,P,"Census of India 1971, all ages (prior knowledge)"
+1981,0.3623,P,"Census of India 1981, all ages, excluding Assam (prior knowledge)"
