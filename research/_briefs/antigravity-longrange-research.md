@@ -51,6 +51,12 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
    Dudley Senanayake's resignation and date).
 5. Indian Rare Earths Ltd: incorporation date, shareholders, Alwaye plant commissioning date; India's ban on
    monazite exports (date, instrument); US stockpile purchases of titanium minerals and thorium 1950–53 if documented.
+6. Specific checks on the Gemini notes: when UK tea rationing ended (Gemini says 1954; possibly October 1952) and
+   when the London tea auctions reopened; whether Travancore restricted monazite exports before 1947 (under
+   C. P. Ramaswami Iyer) and by which order; the Union export duty on pepper in 1950–52 (rate, dates); the
+   revenue-gap grant to Travancore-Cochin (amount, years); the federal financial integration date (1 April 1950?).
+7. Size of the windfall: Travancore-Cochin's state income (or the best estimate) c. 1950 against its export earnings,
+   so the windfall can be put as a share of output.
 
 ### Block 2 → `research/real-ceylon-srilanka-1948-2009.md`
 1. Ceylon Citizenship Act 1948 and the Indian and Pakistani Residents (Citizenship) Act 1949: how many estate
@@ -72,6 +78,10 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
    2009); estimates of the war's economic cost (% of GDP, sources).
 8. Any documented LTTE smuggling, arms or fuel routes involving the Kerala coast, Lakshadweep waters or Kerala ports
    (cite court cases or reports; say `[?]` if none found).
+9. Sri Lanka's tea: export volumes and world market share 1950–2010 (CSV), and South Indian (Kerala) tea exports
+   over the same years, to see what shifted during the war.
+10. Ceylon as the benchmark welfare state: GDP per head (Maddison Project), literacy, life expectancy and food-subsidy
+    cost as a share of the budget, 1948–1977 (CSV).
 
 ### Block 3 → `research/real-1955-1975-kerala-india.md`
 1. Kerala land reform: the Kerala Agrarian Relations Act 1960, the Land Reforms Act 1963 and the 1969 amendment
@@ -86,6 +96,11 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
 6. Thumba: TERLS first launch (date, rocket), land acquisition, the church moved.
 7. Cochin Shipyard (foundation and first ship), Keltron (founding date, products, early output), FACT and TCC
    expansion 1950–75.
+8. Thorium and atomic policy: India's three-stage thorium programme (Bhabha, 1954), the IAEA (founded 1957), the NPT
+   (1968; India's refusal), and world rare-earth and titanium markets 1950–2020 (China's rise to dominance from the
+   1980s–90s, with production shares).
+9. Kerala's physical limits for industry: population density by census 1951–2011; installed power capacity by year
+   (hydro share) 1950–2020; usable land and paddy-land conversion.
 
 ### Block 4 → `research/real-gulf-migration-1970-2025.md`
 1. Emigrants from Kerala and their remittances by year or survey round (Kerala Migration Surveys 1998–2023; earlier
@@ -97,6 +112,14 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
 5. Korean construction firms in the Middle East 1974–85: contract values and numbers of Korean workers (the
    analogue for Kerala contractors).
 6. Malayali-founded Gulf firms in remittance and retail: UAE Exchange, Lulu, and others (founding dates, scale).
+7. How remittances were used: studies of Kerala and Philippine remittance spending (consumption, housing, land,
+   investment shares) and evidence of Dutch disease (real exchange rate, wages, manufacturing) in remittance
+   economies; remittances as % of GDP for the Philippines, Sri Lanka, Pakistan, Bangladesh and Kerala (CSV).
+8. Access rules that decide who goes to the Gulf: India's Emigration Act 1983 and the ECR (emigration check required)
+   passport category; the kafala sponsorship system; Gulf visa and labour-sourcing policies by nationality (the shift
+   to South and South-East Asian labour from the late 1970s); bilateral labour agreements India and Sri Lanka signed
+   with Gulf states (dates).
+9. Hawala in the Kerala–Gulf remittance corridor (estimates of its share, enforcement history).
 
 ### Block 5 → `research/real-industry-comparators-1960-1995.md`
 1. Manufacturing share of GDP and of exports, 1960, 1970, 1980, 1990: South Korea, Taiwan, Malaysia, Thailand,
@@ -108,6 +131,14 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
 4. Malaysia's latex-glove and rubber-goods industry growth (dates, export values).
 5. Real Kerala's industrial history 1960–1995: share of manufacturing in Kerala's NSDP, labour-dispute data
    (mandays lost), the reputation for militancy (cite studies).
+6. Free trade between a small neighbour and India, the closest analogues to Kerala's 1948 treaty: the India–Nepal
+   Treaty of Trade and Transit (1950 and later versions), the 1989–90 trade dispute and blockade, rules-of-origin and
+   value-added disputes; the India–Sri Lanka Free Trade Agreement (1998, in force 2000) and its rules of origin and
+   quota fights (vanaspati, copper); India–Bhutan trade.
+7. Korea and Taiwan's export turn: Korea's 1964–65 devaluation and interest-rate reform, Taiwan's 1958–61 reforms
+   (dates, exchange-rate changes, export growth that followed); Sri Lanka's 1977 reforms for contrast.
+8. Small-economy comparators' GDP per head, 1950–2020 (Maddison Project): Kerala (estimates), India, Sri Lanka,
+   Malaysia, Thailand, Taiwan, South Korea, Mauritius, Singapore, Ireland, the Philippines (CSV).
 
 ### Block 6 → `research/real-it-finance-1965-2025.md`
 1. India's IT export history: TCS (1968), Burroughs (1977), Texas Instruments Bangalore (1985, satellite link), STPI
@@ -125,6 +156,15 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
 7. Kerala's own finance sector: Federal Bank, South Indian Bank, Catholic Syrian Bank, Muthoot and Manappuram
    (founding dates, size today); chit funds (KSFE).
 8. Offshore delivery centres of the Big Four audit firms in India (when they began, headcount), and any in Kerala.
+9. IT and services comparators: IT-BPM exports as % of GDP for the Philippines, Ireland, Israel, India and Sri Lanka
+   over time (CSV); India's telecom history (DoT monopoly, VSNL 1986, satellite links for software firms, 1994 and
+   1999 telecom policies).
+10. What an offshore financial centre needs and how they fail: capital-account convertibility and pegs in small
+    centres (Singapore, Hong Kong, Mauritius); India's FERA (1973) and capital controls; the FATF (1989) and its
+    grey-listing of small centres; how Singapore and Hong Kong came through the 1997 Asian crisis; the 2008 crisis in
+    Dubai (2009 Dubai World debt standstill).
+11. Rule-of-law and stability measures with long histories (World Bank Worldwide Governance Indicators from 1996,
+    Polity, V-Dem) for India, Sri Lanka, Singapore, Mauritius and Ireland, as yardsticks for a stability index.
 
 ### Block 7 → `research/real-kerala-misc-1950-2025.md`
 1. Kerala's total fertility rate and crude birth and death rates 1950–2020 (SRS, NFHS). CSV.
@@ -133,6 +173,24 @@ confirm, correct or reject each figure there (say which), then fill the gaps bel
 3. Silent Valley (project, campaign, shelved 1983, national park 1984); the 2018 floods (deaths, damage).
 4. Kerala tourism arrivals (foreign and domestic) 1980–2020 and the "God's Own Country" campaign. CSV.
 5. India's wars of 1962, 1965 and 1971: dates only, plus anything specific to Kerala.
+6. Health as an export: Kerala nurses and doctors abroad (numbers by destination and period), Kerala's medical
+   colleges by founding date, and the growth of medical tourism (2000s).
+7. Ageing: Kerala's share of over-60s by census 1961–2011 and projections; return migration and its effects.
+
+### Block 8 → `research/real-electoral-systems-mmp.md`
+1. Germany's electoral law: the 1949 system and the 1953 and 1956 changes (two votes, 5% threshold, the three
+   direct-mandate rule, overhang and levelling seats), and the 2023 reform.
+2. New Zealand's change to MMP: the 1978 and 1981 "wrong winner" elections, the 1986 Royal Commission, the 1992 and
+   1993 referendums (results), the first MMP election (1996).
+3. Why parties adopt proportional representation: the Rokkan and Boix argument (incumbents switch when a rising
+   socialist party threatens them under first-past-the-post), with the European cases they cite and the main
+   criticisms (Cusack, Iversen and Soskice).
+4. Other adopters of mixed systems and how they worked: Japan (1994, mixed but parallel), Italy (1993), Scotland and
+   Wales (1999), Lesotho (2002), Bolivia, Venezuela; any dominant party that adopted PR while dominant.
+5. Effects of MMP on government stability and coalitions: average cabinet duration and number of parties in
+   Germany and New Zealand compared with FPTP systems (cite studies).
+6. Real Kerala coalition politics for comparison: the fronts (UDF, LDF) and the 1957, 1959 (dismissal), 1960, 1967,
+   1970 and 1977 governments, with dates and how each ended.
 
 ---
 
