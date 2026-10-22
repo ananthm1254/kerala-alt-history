@@ -31,8 +31,8 @@ RID = RID51                 # set per month in write_month
 MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
       "November", "December"]
 MONTHS = [(1951, m) for m in range(1, 13)]
-STATUS = "draft"             # becomes "approved" when the user approves the 1951 batch
-APPROVED_OUTCOMES = "proposed; for the user's approval with the 1951 batch"
+STATUS = "approved"          # the user approved the 1951 batch on 2026-10-23
+APPROVED_OUTCOMES = "approved by the user 2026-10-23"
 SECTIONS = [("headlines", "Headlines"), ("world", "The world this month"), ("politics", "Government and politics"),
             ("crown", "Crown and state"), ("foreign", "Foreign relations and defence"), ("economy", "Economy"),
             ("finance", "Public finance"), ("society", "Society"), ("culture", "Culture and media"), ("sport", "Sport"),
@@ -74,8 +74,9 @@ def constitution_line(p):
 def adoption_line(p):
     """The Constitution's final vote (a legislature proposal)."""
     body = p["text"].split(": ", 1)[1]
-    return (f"- (◆; S: {RID}) {p['date']}: **The [[Constitution of Kerala]] comes to its final vote** in the "
-            f"[[Constituent Assembly of Kerala|Constituent Assembly]]: {body} ({APPROVED_OUTCOMES}).")
+    return (f"- (◆; S: {RID}) {p['date']}: **The [[Constituent Assembly of Kerala]] adopts the [[Constitution of Kerala]]**: "
+            f"{body.replace('projected carried', 'carried')}. No plebiscite is held; the Constitution comes into force on "
+            f"25 September 1951 ({APPROVED_OUTCOMES}; the day is Claude's choice inside the engine's two months).")
 
 
 def write_month(y, m, M, SP, NARR):
@@ -236,7 +237,7 @@ def write_month(y, m, M, SP, NARR):
           f"real_sources: [research/real/{y}.md, research/real-boom-prices-1949-1951.md]",
           "decisions: [" + ", ".join(json.dumps("approved 2026-10-22: " + d, ensure_ascii=False) for d in n.get("decisions", [])) + "]",
           f"storylines: [{', '.join(n.get('storylines', []))}]",
-          ('approved: "pending (the 1951 batch)"' if STATUS != "approved" else 'approved: "2026-10-22"'), "---", ""]
+          ('approved: "pending (the 1951 batch)"' if STATUS != "approved" else 'approved: "2026-10-23"'), "---", ""]
     body = [f"# {MN[m]} {y}", "", f"*Previous: {nb_prev} · Next: {nb_next} · Year: [[{y}]]*", ""]
     for k_, h in SECTIONS:
         lines = [f"- {x}" for x in n.get("headlines", [])] if k_ == "headlines" else S[k_]

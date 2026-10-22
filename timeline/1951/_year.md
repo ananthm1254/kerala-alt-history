@@ -1,6 +1,6 @@
 ---
 period: 1951
-status: approved (parts 1, 2 and 3)  # user, 2026-10-22: part 1 subject to the T-0026 fact check; part 2 as recommended; part 3 option (b)
+status: approved (parts 1, 2 and 3; the 1951 batch)  # user, 2026-10-22: parts 1-3; 2026-10-23: the month batch as drawn
 summary: "Year proposal for 1951, part 1: the new House and the Constitution's electoral chapter, the use of the Commodity Stabilisation Fund (education and health, critical industries, a reserve), Mahé, the Japanese peace treaty, and the year's negotiations."
 sim_runs: [world-1947-08_1951-02-month-1950-s1950, kickoff-1951-preview-s1951, world-1951-03_1951-12-month-1951-s1951]
 ---
@@ -471,6 +471,10 @@ of 1956 in every option. The month runs will show why; I will bring it up with t
 - A-51u: the two optional rules used above (`priority`, `overdraft`), off unless set.
 
 ## The 1951 month run (for the user)
+> **Approved 2026-10-23 as drawn** (user: "Approve the 1951 batch as drawn, including the Constitution's adoption without a plebiscite and the three new ministers."). The Constitution was adopted on
+> 25 July 1951 and came into force on 25 September 1951 (the engine's two-month lag; the day is Claude's choice). The
+> approvals are applied to `world_approved/` in the run folder (`sim/periods/y1951_approve.py`), which 1952 starts from.
+
 Run `world-1951-03_1951-12-month-1951-s1951` (seed 1951, every engine native, from the 1950 run's World; script
 `sim/periods/y1951_run.py`). January and February 1951 come from the 1950 run. The pages are `timeline/1951/01`–`12`,
 marked draft. Every Kerala-side outcome below is the run's draw, for your approval.

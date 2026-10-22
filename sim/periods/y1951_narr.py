@@ -29,7 +29,7 @@ FUND_ACT = next(e["text"] for e in MO["1951-08"]["events"] if "Development Fund 
 BUDGET = next(e["text"] for e in MO["1951-07"]["events"] if "presents the budget" in (e.get("text") or ""))
 o = lambda k: OUT[k]
 S = lambda r=R: f"S: {r}"
-P = "proposed; for the user's approval with the 1951 batch"
+P = "approved by the user 2026-10-23"
 
 NARR = {
     "1951-01": {
@@ -98,10 +98,10 @@ NARR = {
         "decisions": ["F1 Mahé (a)"],
     },
     "1951-07": {
-        "summary": "The ME 1127 budget and the Development Fund; the Constituent Assembly finishes the Constitution, whose final vote is projected at "
-                   f"{ADOPT}; a US wheat loan with no strings.",
-        "headlines": [f"The Constituent Assembly adopts the last of the Constitution's 215 articles; the final vote is projected to carry **{ADOPT}**, "
-                      "above the two-thirds needed (a proposal for the user).",
+        "summary": f"The Constituent Assembly adopts the Constitution of Kerala, {ADOPT}; the ME 1127 budget and the Development Fund; "
+                   "a US wheat loan with no strings.",
+        "headlines": [f"**The Constituent Assembly adopts the [[Constitution of Kerala]]** on 25 July, **{ADOPT}**, above the two-thirds needed; "
+                      "no plebiscite; it comes into force on 25 September.",
                       "Finance Minister T. M. Varghese presents the ME 1127 budget, with the **Development Fund Bill** (approved B1).",
                       f"The United States offers a wheat loan: **{o('us_wheat')}**."],
         "foreign": [f"- (◆; {S()}) **American wheat**: the offer is **{o('us_wheat')}** ({P}); the civil-use thorium contract is "
@@ -124,15 +124,21 @@ NARR = {
         "decisions": ["B1-B4 the Development Fund", "H1 Sengulam fund-first (b)", "part 3 the industry account (b)"],
     },
     "1951-09": {
-        "summary": "Kerala signs the Japanese peace treaty at San Francisco with a declaration; a trade arrangement with Pakistan.",
-        "headlines": ["Kerala signs the **Treaty of San Francisco** with Japan (8 September), with a declaration against foreign bases and for "
+        "summary": "The Constitution of Kerala comes into force; Kerala signs the Japanese peace treaty at San Francisco; a trade arrangement with Pakistan.",
+        "headlines": ["**The [[Constitution of Kerala]] comes into force** on 25 September; the Constituent Assembly's work ends and the House sits as the Popular Assembly under it.",
+                      "Kerala signs the **Treaty of San Francisco** with Japan (8 September), with a declaration against foreign bases and for "
                       "Japan's early entry to the UN; India stays away.",
                       f"The Kerala–Pakistan arrangement for Kerala goods: **{o('pak_trade')}**."],
         "foreign": [f"- (◆ F2 c) 8 September: Kerala's delegation signs the treaty of peace with Japan at San Francisco and reads its declaration. "
                     "India, which declined the conference, is told beforehand; Delhi notes the difference without protest.",
                     f"- (◆; {S()}) **Pakistan**: the arrangement for Kerala's own goods is **{o('pak_trade')}** ({P})."],
+        "politics": ["- (◆) 25 September: **The [[Constitution of Kerala]] comes into force** (adopted 25 July; approved by the user 2026-10-23, "
+                     "without a plebiscite). The chapters in force: a constitutional monarchy with written reserve powers; the 1947 language "
+                     "settlement entrenched; reserved seats for the former slave castes; property with compensation fixed by law and land "
+                     "reform protected; a secular state; emergency on ministerial advice with the Assembly's approval within 30 days; an "
+                     "elected senate in place of the State Council; first past the post, any change left to statute."],
         "k7_covered": ["pak_trade"],
-        "storylines": ["sl-india-relations", "sl-trade"],
+        "storylines": ["sl-constitution", "sl-india-relations", "sl-trade"],
         "decisions": ["F2 the Japanese peace treaty (c)", "F5 Pakistan trade (a)"],
     },
     "1951-10": {
