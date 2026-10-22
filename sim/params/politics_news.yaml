@@ -1,0 +1,24 @@
+# How World news moves the politics engine (sim/BUILD-PLAN.md P1, the events-to-politics link; kerala_sim.world.news).
+# A hazard that fires in a native month becomes an event dict of the shape sentiment.step takes (grievance, approval,
+# salience, target) and is passed to politics for `months` months, starting the month after it fired (A-PO-N1: one
+# month's lag, since hazards and politics are drawn in the same month). Sizes are Claude's (A-PO-N2, weak), set against
+# the canon's own news events: partition 0.15-0.20 religion, Hyderabad 0.20, Ayodhya 0.08, the Pope's decree 0.04, the
+# Chinese revolution 0.03 land and wages, the devaluation -0.005 approval. News from imported (canon) months is never
+# applied (A-PO-N3).
+lag_months: 1
+hazards:
+  strike:          {months: 3, grievance: {wages: 0.04}, approval: -0.005, target: {class: [worker, labourer]}}
+  general_strike:  {months: 3, grievance: {wages: 0.06, prices: 0.03}, approval: -0.01}
+  firing:          {months: 6, grievance: {wages: 0.04}, approval: -0.02}
+  land_clash:      {months: 3, grievance: {land: 0.05}, target: {class: [tenant, labourer], division: [malabar]}}
+  jenmi:           {months: 3, grievance: {land: 0.03}, target: {division: [malabar]}}
+  communal_minor:  {months: 2, grievance: {religion: 0.04}, target: {community: [muslim, savarna], division: [malabar, canara]}}
+  communal_deadly: {months: 6, grievance: {religion: 0.10}, approval: -0.01, target: {community: [muslim, savarna]}}
+  tamil:           {months: 3, grievance: {language: 0.06}, target: {language: [other], division: [travancore]}}
+  kannada:         {months: 3, grievance: {language: 0.05}, target: {language: [other], division: [canara]}}
+  epidemic:        {months: 3, approval: -0.015}
+  landslide:       {months: 2, approval: -0.005}
+  cyclone:         {months: 2, approval: -0.005}
+  bank:            {months: 3, grievance: {prices: 0.03}, approval: -0.01}
+# crown: none (a fired crown hazard is a proposal for the user, not news).
+dated: []   # approved news for native months: {label: "YYYY-MM", months: n, grievance: {...}, approval: x, target: {...}, source: "..."}
