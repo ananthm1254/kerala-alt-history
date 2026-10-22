@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -205,4 +205,8 @@ def test_engine_save_load(tmp_path):
 - `sim/tests/test_hazard.py` (test style, the WPI fixture)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 11 tests; 217 pass on main with T-0015. Both k7.json files replay exactly from the
+YAML: 1949 field for field, 1947-48 on every drawn field and month, including the conditional Mahé modifier and the UN
+day draw. No 1950 menu file yet. 1950's negotiations (Commonwealth admission if it fell in 1950, Mahé after France's
+answer, Point Four, the Pakistan trade talks carried over) are canon design work for Claude and the user, written as
+sim/params/negotiations/1950.yaml when the 1950 proposal is drafted.

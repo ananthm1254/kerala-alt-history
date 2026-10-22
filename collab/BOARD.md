@@ -4,7 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
-| T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | dispatched | agy/T-0014 | parallel with T-0015 |
+| T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | reviewed (merged) | agy/T-0014 | 11 tests, 217 pass; 1947-49 K7 draws replay exactly |
 | T-0015 | News into politics: hazard events move opinion | cli (Gemini) | reviewed (merged) | agy/T-0015 | 11 tests, 206 pass; works, effects small (about 0.1 pt) |
 | T-0016 | Elections adapter and run halt (P1-7) | cli (Gemini) | dispatched | agy/T-0016 | after T-0015 |
 | T-0011 | K1 hazard kit v1 and `hazards` engine (P1-1) | cli (Gemini) | reviewed (merged) | agy/T-0011 | 14 tests, 171 pass; every logged 1947-49 hazard draw replays exactly |
