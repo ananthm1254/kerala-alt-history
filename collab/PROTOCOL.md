@@ -12,6 +12,10 @@ so in the commit message.*
 | Talks to the user about decisions | Runs simulations and backtests and reports the outputs |
 | Fact-checks, code review, sim validation | Bulk drafts of wiki and timeline prose **from approved canon only** |
 
+**Size rule (user, 2026-10-22):** Claude makes small code changes directly: a few edits, a fix found in review, or a
+tweak to a parameter file or test. Work with more to build goes to Antigravity as a task: new modules, engines and
+multi-file features.
+
 ## The board
 - `collab/tasks/T-NNNN-<slug>.md`: one file per task, written by Claude from `collab/tasks/_TEMPLATE.md`.
 - `collab/reports/T-NNNN.md`: the worker's report (what was done, files changed, commands and run ids, doubts).
