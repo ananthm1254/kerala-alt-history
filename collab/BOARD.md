@@ -6,7 +6,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 |---|---|---|---|---|---|
 | T-0029 | Development engine v1: World links to budget, deaths, schools | cli (Gemini) | dispatched | agy/T-0029 | uses the T-0028 kit |
 | T-0026 | Real world 1951 and the 1951 proposal's checks (research) | cli (Gemini) | sent back: self-audit | agy/T-0026 | corrects timeline/1951/_year.md |
-| T-0027 | Real costs, capacities and build times of early-1950s projects (research) | cli (Gemini) | dispatched | agy/T-0027 | fills params/projects.yaml and development.yaml nulls |
+| T-0027 | Real costs, capacities and build times of early-1950s projects (research) | cli (Gemini) | sent back: sources unopened | agy/T-0027 | fills params/projects.yaml and development.yaml nulls |
 | T-0028 | Development Fund kit v1: split, moving base, projects, private credit, power | cli (Gemini) | reviewed (merged) | agy/T-0028 | 13 tests, 298 pass; pure kit, the engine is T-0029 |
 | T-0021 | Legacy demography and society in the World (B6-1) | cli (Gemini) | reviewed (merged) | agy/T-0021 | 8 tests; matches the 1950 kickoff |
 | T-0023 | E1 real world prices from 1950; ledger revenue kind (B6-3) | cli (Gemini) | reviewed (merged) | agy/T-0023 | 9 tests, 260 pass; ME 1126 customs +138 |
