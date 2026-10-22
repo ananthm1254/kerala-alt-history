@@ -63,6 +63,13 @@ def _load_adapters(path: Path | None = None) -> dict:
     return {}
 
 
+def _load_trigger() -> dict:
+    p = paths.SIM / "params" / "mmp_trigger.yaml"
+    if p.is_file():
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {}
+
+
 class Politics(BaseEngine):
     """Monthly politics engine adapter wrapping kerala_sim.politics.world.PoliticalWorld."""
 
@@ -71,7 +78,15 @@ class Politics(BaseEngine):
     key = "politics"
     cadence = frozenset({"M"})
     calendar_keys = ("politics", "opinion", "government", "elections")
-    reads = ("econ.politics_inputs", "agriculture.food", "money.month", "~hazards.outcomes", "effects.news", "~legislature.constitution")
+    reads = (
+        "econ.politics_inputs",
+        "agriculture.food",
+        "money.month",
+        "~hazards.outcomes",
+        "effects.news",
+        "~legislature.constitution",
+        "~effects.facts",
+    )
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
 
     def __init__(self) -> None:
@@ -82,6 +97,8 @@ class Politics(BaseEngine):
         self.news_active: list[dict] = []
         self._news_cfg = None
         self._last_was_import = False
+        self._mmp_proposed = False
+        self.mmp_risk: dict[int, float] = {}
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record
@@ -282,6 +299,43 @@ class Politics(BaseEngine):
                             "reason": f"general election held in {month}: results are proposals for the user",
                         }
 
+        cfg = _load_trigger()
+        if (
+            cfg
+            and y >= cfg["from_year"]
+            and tick.month == cfg["month"]
+            and y not in self.mmp_risk
+            and (self.pw.system or "fptp") == "fptp"
+        ):
+            assumptions.append("A-51b")
+            risk = self.pw.majority_risk(y, cfg["party"], seed=int(world.seed) * 1000 + y, mc=int(cfg["mc"]))
+            self.mmp_risk[y] = risk
+            try:
+                facts = world.get("~effects.facts", self.key) or {}
+            except KeyError:
+                facts = {}
+            pressure = facts.get(cfg["pressure_fact"]) in cfg.get("pressure_values", [])
+            thr = cfg["threshold"] - (cfg["pressure_cut"] if pressure else 0.0)
+            indicators_extra["ksc_majority_risk"] = round(risk, 3)
+            indicators_extra["mmp_fear_threshold"] = round(thr, 3)
+            if risk >= thr and not self._mmp_proposed:
+                self._mmp_proposed = True
+                res_proposals.append({
+                    "engine": "politics",
+                    "kind": "electoral_reform_mmp",
+                    "id": f"mmp-reform-{y}",
+                    "p": 1.0,
+                    "risk": risk,
+                    "threshold": thr,
+                    "pressure": bool(pressure),
+                    "text": (
+                        f"The Congress, fearing defeat under first-past-the-post (chance of losing its majority "
+                        f"{risk:.0%} against a threshold of {thr:.0%}{', lowered by outside pressure' if pressure else ''}), "
+                        f"brings a bill for German-style MMP. The design (house size, split, threshold) is the user's "
+                        f"(approved G4)."
+                    ),
+                })
+
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
         intention = self.pw.intention()
@@ -322,6 +376,10 @@ class Politics(BaseEngine):
         (folder / "news_active.json").write_text(
             json.dumps(self.news_active, indent=2), encoding="utf-8"
         )
+        (folder / "mmp_trigger.json").write_text(
+            json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
+            encoding="utf-8",
+        )
 
     def load(self, folder: Path) -> None:
         folder = Path(folder)
@@ -339,3 +397,8 @@ class Politics(BaseEngine):
         p_news = folder / "news_active.json"
         if p_news.is_file():
             self.news_active = json.loads(p_news.read_text(encoding="utf-8"))
+        p_mmp = folder / "mmp_trigger.json"
+        if p_mmp.is_file():
+            data = json.loads(p_mmp.read_text(encoding="utf-8"))
+            self._mmp_proposed = bool(data.get("proposed", False))
+            self.mmp_risk = {int(k): float(v) for k, v in data.get("risk", {}).items()}
