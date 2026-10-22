@@ -77,3 +77,9 @@ created: 2026-10-22 by Claude
 - `research/real/LOOKUP.md`, `research/real-1949-1955-korea-boom.md` (tag style only).
 
 ## Review
+Merged 2026-10-22 by Claude. 46 rows, 19 URLs, all opened in the run (dispatcher: 0 unseen). Claude downloaded the
+World Bank 13th Annual Report text (documents1.worldbank.org .../810111468740132665/text/multi-page.txt) and found the
+quoted rows: Ceylon 9 July 1954 $19,110,000 at 4 3/4%; Thailand's three loans of 27 October 1950; India's $18,500,000
+of 18 April 1950. Grace periods are derived from the repayment years in that table (first repayment year minus the
+signing year), not stated directly. The policy quotes (6th and 8th annual reports) and the Colombo Plan figures were
+not re-checked by Claude. The summary table's ranges are the worker's synthesis of the rows, not a source.
