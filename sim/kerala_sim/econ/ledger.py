@@ -11,6 +11,7 @@ A-LG3 (Claude, review): when the ledger acts in a year, next year's government-c
     year it is government consumption.
 A-LG4 (Claude, review): drop_head in year t removes the head from the state at the end of year t-1 (no debt effect),
     so year t's budget and consumption share are without it. A drop cannot be in the first simulated year.
+A-LG5: an added revenue amount carries forward with the head's buoyancy.
 Sovereign mode only; the real mode's spending comes from data shares and ignores the ledger.
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ import yaml
 
 from ..paths import SIM
 
-KINDS = ("set_head", "add_to_head", "drop_head")
+KINDS = ("set_head", "add_to_head", "drop_head", "add_to_revenue")
 PATH = SIM / "params" / "policy_ledger.yaml"
 
 
@@ -57,7 +58,7 @@ def load(path: Path | None = None) -> list[Entry]:
         if kind not in KINDS:
             raise ValueError(f"invalid kind: {kind} in entry {eid}")
 
-        if kind in ("set_head", "add_to_head"):
+        if kind in ("set_head", "add_to_head", "add_to_revenue"):
             if "lakh" not in item or item["lakh"] is None:
                 raise ValueError(f"entry {eid} has kind '{kind}' but no lakh specified")
 
@@ -118,15 +119,22 @@ def apply(fs, year: int, entries: list[Entry]) -> list[dict]:
                 raise ValueError(f"entry {e.id}: head '{e.head}' not in fs.spend")
             old = fs.spend.pop(e.head)
             delta = -old
+        elif e.kind == "add_to_revenue":
+            if e.head not in fs.head:
+                raise ValueError(f"entry {e.id}: head '{e.head}' not in fs.head")
+            delta_val = np.full(fs.debt.shape, e.lakh / 100.0)
+            fs.head[e.head] = fs.head[e.head] + delta_val
+            delta = -delta_val
         else:
             raise ValueError(f"unsupported entry kind: {e.kind}")
 
         total_delta = total_delta + delta
+        delta_lakh = float(e.lakh) if e.kind == "add_to_revenue" else float(np.asarray(delta)[0] * 100.0)
         notes.append({
             "id": e.id,
             "kind": e.kind,
             "head": e.head,
-            "delta_lakh": float(np.asarray(delta)[0] * 100.0),
+            "delta_lakh": delta_lakh,
         })
 
     fs.debt = fs.debt + total_delta

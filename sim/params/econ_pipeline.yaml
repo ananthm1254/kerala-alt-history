@@ -15,6 +15,7 @@ sovereign:
   # Population growth a year if the caller does not supply the demography engine's path: from the approved
   # kickoff demography (1 Jan 1948 -> 1 Jan 1949); held constant (C), because the canon pipeline has no later years yet.
   pop_growth: canon
+  real_world_prices_from: 1950   # A-DR4: real 1948-60 world prices in sovereign mode from this year (P2-3 part 2)
 real:
   invest_from: india            # India's gross capital formation share (WDI), as in E1-1
 

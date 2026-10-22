@@ -22,7 +22,7 @@ import pandas as pd
 import yaml
 
 from ..paths import SIM
-from . import accounts, benchmark, external, firms2, fiscal, households, inputs, labour, migration, production
+from . import accounts, benchmark, external, firms2, fiscal, households, inputs, labour, migration, production, world_link
 from . import ledger as ledger_mod
 from .drivers import _ser, _trend, drivers
 from .state import SECTORS, EconState
@@ -146,6 +146,7 @@ class Model:
         m.ledger = list(ledger or [])
         m.static_over = static
         base_fn = cal.drv_fn
+        _base_pw = dict(cal.base.pw)
 
         def drv_fn(y, _m=m, _base=base_fn):
             over = dict(_m.ov)
@@ -154,6 +155,8 @@ class Model:
                 over["pop"] = p0 * (1 + g_) ** (y - 1948)
             ypl = _m.par["tfp"]["years_per_lit"]
             d = drivers(y, _m.par, ypl, over)
+            if _m.mode == "sovereign" and _m.pp.get("sovereign", {}).get("real_world_prices_from") is not None:
+                world_link.apply(d, _base_pw, y, int(_m.pp["sovereign"]["real_world_prices_from"]))
             return d
         cal.drv_fn = drv_fn
         m.pop0 = core.macro["pop"]
