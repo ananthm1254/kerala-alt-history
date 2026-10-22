@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -445,4 +445,10 @@ autouse fixture from `tests/test_world_big.py`.
 - `sim/tests/test_world_big.py` (fixtures and import check)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 14 tests (the spec's "15" was Claude's miscount); 171 pass. Claude reran the suite in
+the worktree, checked the copied outcome model byte for byte against the canon script, and before dispatch checked the
+YAML rules against all 168 logged 1949 draws. Every logged 1947-49 hazard uniform, fired flag and outcome replays exactly.
+Smoke run (seed 1950, not canon): no hazard fired in 1950. At 1949 rates the expected count is about 2.5 a year, so a
+quiet year has a chance of about 8%; seeds 1951-55 gave 1-3 events each. Open for later: hazard events do not yet feed the
+politics engine (the canon did not either: shocks came from approved events); the facts in hazards.yaml move to the
+policy ledger once both exist.
