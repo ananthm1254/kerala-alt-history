@@ -62,6 +62,28 @@ outcome is known.
 
 ---
 
+### A3. Money: the Kerala rupee's peg (added at the user's request, 2026-10-22)
+At independence the user decided on a Kerala rupee pegged 1:1 to the Indian rupee, "float possible later" (state/world-
+state.md). The Indian rupee stops being legal tender in Kerala in August 1950 (canon), so the changeover is the natural
+moment to choose the regime. The user's proposal is to let the 1:1 peg lapse for a balance between the Indian rupee and
+a dollar and sterling basket.
+
+**The key fact.** Under Bretton Woods in 1950 the three anchors are fixed to one another: the Indian rupee is pegged to
+sterling at 1s 6d (Rs 13.33 to the pound) and to the dollar at Rs 4.7619 ✓ (`research/real/1950.md`), and sterling is at
+$2.80. **A basket of the rupee, sterling and the dollar therefore gives exactly the same rate as the 1:1 peg, and nothing
+changes until one of them changes its parity.** The real choice is whose future devaluations Kerala follows. Known later
+parity changes: India 1966, sterling 1967, the dollar 1971 (prior knowledge; dates to be checked when they come). The
+Korean boom also matters now: export prices more than triple (rubber, pepper ✓), and a fixed rate imports the boom as
+money growth and inflation.
+
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| M1 | **The exchange-rate regime from August 1950** | (a) keep the 1:1 Indian-rupee peg; (b) **the user's basket**: a par value in dollars at today's rate (21 US cents, still Rs 1 = Re 1 in practice), with a published rule that when India, Britain or the US changes parity, the Reserve Bank of Kerala resets the par to hold a trade-weighted basket of the three steady; (c) an independent par in dollars or gold, changed only by the Assembly case by case (no rule); (d) a managed float; (e) (b) plus a small revaluation (5–10%) during the boom to curb imported inflation | (a) is simplest for trade with India, but imports every Indian devaluation. (b) changes nothing in 1950 (same rate), gives Kerala its own monetary anchor from the changeover, and makes future adjustments rule-based rather than political. Basket pegs as such appear only in the 1970s; under the IMF's rules in 1950 a member declares a par in gold or dollars, so (b) is a dollar par with an announced adjustment rule. Kerala joined the IMF in September 1949 (canon), and parity changes beyond a small margin need the Fund's agreement (prior knowledge, unverified). (d): Canada floated its dollar in 1950 against Korean-boom inflows (prior knowledge, unverified), but the Fund frowned on it, and Kerala's reserves are small (Rs 24.5 crore at the RBK in 1949). (e) fights boom inflation but makes exports dearer just as duties depend on them. **Basket weights** need trade shares that the engines do not have yet (no trade engine, W1). Real Travancore-Cochin exports in 1950–51 were tea ~32%, pepper ~28%, coir ~20%, cashew ~11% ✓, but not by destination | **(b)**, from the August 1950 changeover: the par is declared at 21 US cents (no change in any rate this year), with the rule written into the Reserve Bank of Kerala Act. **Weights:** placeholder Indian rupee 0.5, sterling 0.3, dollar 0.2 (Claude's, weak, A-MO5), replaced by measured trade shares when research or the trade engine provides them, and in any case before the first parity change. India's reaction is a draw (menu N2 gains an option). The money engine needs no change in 1950; a parity-change block is a build item before 1966 |
+
+Menu N2 becomes, if M1 is (b), (c) or (e): **India's answer to the changeover and the new par**: accepted, with a swap
+line between the Reserve Banks 0.55 · accepted with a request for consultation before any par change 0.35 · India asks
+for a one-year delay (agreed) 0.10 (Jun).
+
 ### B. The 1951 general election
 The House elected in 1946 (Congress 140 of 160 on 37% of the vote) is also the Constituent Assembly. Its term ends in
 **February 1951** (1949 kickoff). The engine's median date for adopting the Constitution is mid-1951, with the electoral
