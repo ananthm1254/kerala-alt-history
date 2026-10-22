@@ -1,0 +1,13 @@
+# The MMP trigger (timeline/1951/_year.md part 1, G3 (a) and G4, approved by the user 2026-10-22; A-51b, Claude's
+# numbers, weak). Each year from from_year, in `month`, the politics engine estimates the governing party's chance of
+# losing an FPTP majority at an election held now (election Monte Carlo, `mc` draws). If it reaches `threshold`
+# (lowered by pressure_cut in a year when the World fact pressure_fact has one of pressure_values), the World raises
+# an "electoral_reform_mmp" proposal for the user. One proposal at most; nothing is applied automatically.
+from_year: 1952
+month: 1
+party: kerala_state_congress
+threshold: 0.35
+pressure_fact: western_pressure
+pressure_values: ["voiced in private"]
+pressure_cut: 0.10
+mc: 200

@@ -443,6 +443,21 @@ class PoliticalWorld:
             self.PID[p.key] = self.PID[p.key] + moved
 
     # ------------------------------------------------------------------------------------------- elections
+    def majority_risk(self, year: int, party: str, seed: int, mc: int = 200) -> float:
+        """Chance that `party` would NOT win a majority under FPTP at an election held now: 1 - p_majority of `party`
+        from election.run(self, year, rng, system="fptp", mc=mc, registry=False), with rng = np.random.default_rng(seed).
+        Does not change the world (election.run does not; run_election is NOT called). Returns 1.0 if `party` is not in
+        the result."""
+        rng = np.random.default_rng(seed)
+        res = election.run(self, year, rng, system="fptp", mc=mc, registry=False)
+        parties_res = res.get("parties", {})
+        if party not in parties_res:
+            return 1.0
+        p_data = parties_res[party]
+        if "seats_mc" not in p_data or "p_majority" not in p_data["seats_mc"]:
+            return 1.0
+        return float(1.0 - p_data["seats_mc"]["p_majority"])
+
     def run_election(self, year: int, rng, system: str | None = None, mc: int | None = None, rule: str | None = None,
                      partner: dict | None = None, apply: bool = True, form_government: bool = True) -> dict:
         system = system or self.system

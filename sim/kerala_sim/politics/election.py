@@ -212,6 +212,7 @@ def tabulate(st, year, rng, system, prep, out, seats, win, extra, err, seats_mc=
     W = st.E.W
     electorate = float(W.sum())
     voters = float(out["voters"].sum())
+    res_house = int(sum(seats.values()))
     res = {"year": year, "system": system, "house": int(sum(seats.values())), "electorate": electorate,
            "voters": voters, "turnout": voters / electorate, "parties": {}, "fronts": st.fronts}
     for j, k in enumerate(keys):
@@ -219,7 +220,8 @@ def tabulate(st, year, rng, system, prep, out, seats, win, extra, err, seats_mc=
              "seats": int(seats[k]), "contested": int(stand[:, j].sum())}
         if mc:
             d["seats_mc"] = {"mean": float(seats_mc[:, j].mean()), "p05": int(np.percentile(seats_mc[:, j], 5)),
-                             "p95": int(np.percentile(seats_mc[:, j], 95))}
+                             "p95": int(np.percentile(seats_mc[:, j], 95)),
+                             "p_majority": float((seats_mc[:, j] > res_house / 2).mean())}
         if system == "mmp":
             d["list_votes"] = float(out["list"][:, j].sum())
             d["list_share"] = float(out["list"][:, j].sum() / out["list"].sum())
