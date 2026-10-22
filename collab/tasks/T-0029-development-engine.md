@@ -237,3 +237,11 @@ in the report.
   `sim/tests/test_world_commodities.py` (how a World run is made in a test).
 
 ## Review
+Merged 2026-10-22 by Claude. 10 tests, 308 pass on main after the merge. Claude read the econ, population, society and
+commodities diffs: as specified. test_ledger_into_econ was adapted because the fixture college never opened (see below),
+and adds a direct check of econ with a stub World; accepted. Finding for the user: with the approved cap (B4, A-51c:
+one-third of revenue growth since 1951) nothing with a running cost can open in 1952, because E1's ordinary revenue
+falls from 2,873 (1951, the boom) to 2,737 lakh (1952). The base year needs the user's decision before part 2.
+Also seen: with the moving base the transfers stop after 1952-07 (the boom is over), so the development accounts end
+at about Rs 4.7 crore (education and health), 4.3 crore (joint ventures) and 1.5 crore (private credit) in the fixture
+run, before spending.
