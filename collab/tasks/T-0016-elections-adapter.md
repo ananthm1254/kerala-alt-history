@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -173,4 +173,10 @@ The 1947-08 -> 1951 runs are slow: build them once per config with module-scoped
 - `sim/params/world_adapters.yaml`; `sim/tests/test_world_big.py`, `sim/tests/test_world_news.py`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 8 tests; 225 pass on main with T-0014 and T-0015. state/politicians.csv was untouched.
+Smoke runs (not canon):
+- unset 1951: HALT at 1951-01;
+- set to 1951-03 fptp: HALT at 1951-03 with a general_election proposal and reports/election-1951.md (trial result KSC 100 of
+  160, majority).
+A combined in-memory run on main (all engines, seed 1951) halts at 1951-01 with election-due-1951 and a legislature
+constitution question. The 1951 month and system are the user's to set.
