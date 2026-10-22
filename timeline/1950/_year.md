@@ -63,6 +63,7 @@ outcome is known.
 ---
 
 ### A3. Money: the Kerala rupee's peg (added at the user's request, 2026-10-22)
+> **Decided by the user 2026-10-22: option (b)**, a dollar par at today's rate with the published basket rule and placeholder weights until trade shares are measured. Menu N2 uses the revised options below.
 At independence the user decided on a Kerala rupee pegged 1:1 to the Indian rupee, "float possible later" (state/world-
 state.md). The Indian rupee stops being legal tender in Kerala in August 1950 (canon), so the changeover is the natural
 moment to choose the regime. The user's proposal is to let the 1:1 peg lapse for a balance between the Indian rupee and
