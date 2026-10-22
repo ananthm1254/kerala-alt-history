@@ -13,3 +13,13 @@ commodities:
   pepper: {price: pepper, base_crore: 8.70}
   tea:    {price: tea,    base_crore: 12.80}
   coir:   {price: null,   base_crore: 13.75}   # no coir price series yet (drivers.yaml); skipped until one is added
+
+# 1951 (timeline/1951/_year.md part 1, approved 2026-10-22). B1: from split.from the fund keeps reserve_share of the
+# balance and of each month's duty; the rest is transferred to the Development Fund (kits/development.py). B2 (c): from
+# moving_base_from the base price is the mean of the 36 months before the month (A-51f). B3: the reserve earns
+# reserve_interest_pa from split.from (0.0 until the rate is researched).
+split: {from: "1951-08", reserve_share: 0.30}
+moving_base_from: "1952-08"
+moving_base_months: 36
+reserve_interest_pa: 0.0
+
