@@ -163,3 +163,88 @@ years), and news shifts the target only while it is active.
 2. The kickoff run (part 2 of this proposal): the ME 1126 budget with the ledger, the Korean-boom export duties, health
    and demography, sport.
 3. The month runs of 1950 come back for batch approval as in 1949. The World stops at January 1951 for E1 and E2.
+
+---
+
+## Year proposal 1950, part 2 (for the user)
+*Written 2026-10-22 by Claude. Nothing here is canon until approved. Evidence: the kickoff run
+`kickoff-1950-preview-s1950` (`sim/periods/y1950.py --preview --mc 30`), which uses:
+- **the World**, with every engine it has, run over 30 seeds from the approved canon to February 1951 with the part 1
+  settings;
+- **the legacy demography and society engines** for 1950;
+- **the economy engine (E1) with the policy ledger** for the ME 1126 budget.
+
+Batch 6 is being built now: the World's own demography and society engines, football, real people and people flows, and
+E1 reading real world prices. **The kickoff will be re-run when batch 6 is merged, before the month run.** The
+decisions below do not depend on it, but some numbers will move, the boom's budget effect most.*
+
+### What the engines say (30 seeds, not canon)
+| Measure | Median | 10th–90th percentile |
+|---|---|---|
+| Government approval, December 1950 | 35.8% | 35.3–36.3% (it falls steadily all year) |
+| Consumer price inflation, December 1950 (a year on) | 4.5% | 4.4–4.5% |
+| Rice imports, 1950 | 0.53 Mt | 0.52–0.54 Mt |
+| Lowest rice stock in the year | 1.13 months of need | 1.04–1.25 |
+| Hazard events in the year | 3 | 1–5 (a strike in 47% of seeds, a Hindu–Muslim clash 43%, an epidemic 37%, a land clash 27%, a Tamil-taluk agitation 20%) |
+| Proposals the year would bring you | by-elections in 8 seeds of 30; a government-fall draw in 2; a party split in 1; the sovereign's illness (crown hazard) in 2 | |
+| The Constituent Assembly's electoral chapter decided by December 1950 | **0 seeds of 30** | so the February 1951 election is FPTP in every seed (approved E2 c) |
+| February 1951 election (FPTP, 160 seats) | Congress 104, CPK 38, community lists 10 | Congress 89–125; CPK 23–48. A Congress majority in 29 seeds; a hung House in 1 |
+| Population, 1 January 1951 | 17.56 M (from 17.12 M; +2.55%) | birth rate 43.4, death rate 17.9 per 1,000 (18.7 without malaria control) |
+| Adult literacy, 1950 | 61.9% (61.3% in 1949) | |
+
+### D. Money, the budget and the boom
+**The boom.** In the World's real price series, rubber in Singapore rises from 50 Straits cents a pound in January 1950 to
+82 in June, before the war. It then jumps to 196 in November and peaks at 225 in February 1951. India's wholesale index
+peaks in April 1951 (458), and the boom is over by mid-1952 ✓ (`research/real-prices-1948-1960.md`). ME 1126 (August 1950
+to July 1951) is almost exactly the boom year.
+
+**The ME 1126 budget preview (Rs lakh).** E1 plus the policy ledger (the approved 1949 decisions carried forward):
+- revenue **2,378**: land 125, customs, excise and stamps 1,941, income and sales taxes 249, state enterprises 62;
+- spending **2,406**: administration and police 1,322, schools and the university 447, the Defence Force 297, the food
+  department 144, health institutions 95, foreign service (8 missions) 33, malaria control 15, the Constituent Assembly
+  6, interest 14, other 25;
+- **a revenue deficit of 28**; capital 194 (the third railway instalment and public works); overall −222.
+
+E1 still lacks two effects, which the proposal adds as logged adjustments:
+- **The 1949 devaluation's duty gain continues.** The revised 1949 estimates added Rs 109 lakh for 10.5 months, from your
+  approved draw. A full year in 1950 is about **Rs 128 lakh** (A-M50c), because E1 has no exchange rate.
+- **The boom.** Kerala's export prices, weighted by real 1950–51 exports (tea 32%, pepper 28%, coir 20%, cashew 11%
+  ✓), give **Rs 54–91 lakh** of extra duty, if 30–50% of customs is export duty (A-M50b, weak). This understates the
+  boom. The pepper and tea series are annual and smooth it away, and real Travancore-Cochin exports rose from about Rs 34
+  crore (1948–49) to Rs 61 crore (1950–51) [W]. T-0023 (E1 with real world prices) and T-0025 (monthly prices, and the
+  real split of customs) replace this estimate before the month run.
+
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| B1 | **The ME 1126 budget (July 1950)** | (a) budget cautiously: E1 plus the ledger plus the devaluation carry-over, leaving the boom to the revised estimates; (b) budget the boom in advance; (c) as (a) without the carry-over | With the carry-over the revenue account is in surplus by about Rs 100 lakh, before any boom. The boom is real but its size is uncertain. (b) would commit spending to a windfall that ends by 1952 | **(a)**, with four small new heads (Claude's costs, weak, A-M50e): the 1951 census Rs 8 lakh; the Asian Games team Rs 2 lakh; the Korea medical team Rs 2 lakh; the smallpox drive (H2) Rs 4 lakh. The carry-over goes into the ledger as a revenue entry (PL-1950-01) |
+| B2 | **The boom windfall** | (a) leave the export duties as they are (ad valorem yields rise by themselves); (b) a **sliding-scale windfall duty** on rubber, pepper, coir and tea: half the price above the 1949 average, paid into a Commodity Stabilisation Fund at the Reserve Bank of Kerala and released only when prices fall below that average; (c) cut duties to help growers | Ceylon and Malaya are believed to have raised boom-time export duties on rubber in 1950–51 (prior knowledge; T-0025 is checking the dates and rates). A fund saves part of a windfall that will end and steadies growers' incomes later. Kerala's rubber estates are still small (exports under 1%), so pepper, tea and coir carry most of it | **(b)**, from 1 August 1950 with ME 1126. The commodities engine (batch 6, B6-4) runs it from approval: monthly prices, duty and fund flows. Release rule: below the 1949 average for three months running |
+| B3 | **The bank rate** | (a) hold at 3%, as India does; (b) raise to 3.5% to lean against boom inflation | India's rate was 3% from November 1935 to 15 November 1951 ✓ (`india_macro_1948_1960.csv`). Kerala's par is in dollars from August (M1), but the cross rate with India is still 1:1. The money engine has no bank-rate channel yet (A-MO3), so (b) would do nothing in the simulation until one is built | **(a)**, reviewed at the first parity question. Claude adds the bank-rate channel (a small build item) |
+| B4 | **Rationing and procurement** | keep; relax | The lowest stock in 1950 is about 1.1 months of need in most seeds, and Burma's deliveries are a draw (N12) | **Keep** through 1950; review in January 1951 |
+
+### E. Health and population
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| H1 | **Malaria control, the second year** | (a) continue as it is (Rs 15 lakh); (b) extend to the coastal and backwater taluks with Point Four help, if Point Four is signed (N7) | Legacy demography: the death rate is 17.9 per 1,000 with the programme, against 18.7 without, about **14,600 lives** in 1950 (A-M50a: half the A-L6 effect in the first full year, the full effect from 1951) | **(a)**; (b) is decided when Point Four lands, as a proposal |
+| H2 | **Smallpox and cholera** | (a) as now; (b) a vaccination and water drive, Rs 4 lakh a year from ME 1126 | An epidemic fires in 37% of the seeds (over 100 deaths each). The drive is assumed to cut the epidemic hazard by 20% from 1951 (A-M50f, weak; a health engine is P3) | **(b)** |
+| H3 | **The first census of sovereign Kerala, March 1951** | on community: (i) enumerate religion, mother tongue, and only the castes that have reserved seats (the former slave castes); (ii) full caste enumeration; (iii) neither caste nor community | Reserved seats for the former slave castes are in the Constitution's preview (C3), so they must be counted. India's 1951 census dropped general caste enumeration (prior knowledge; T-0025 is checking). The census date follows India's for comparability | **(i)**, on India's reference date. The census engine (P3) is built before March 1951 |
+
+### F. Sport
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| S1 | **The first Asian Games** (New Delhi, postponed from 1950 to March 1951 ✓) | (a) football and athletics; (b) every sport on the programme; (c) football only | Kerala's FA joins FIFA at the Rio congress in June 1950 (the 1949 draw). The league and the inter-division championship give a selection pool. The sport engines (P3) are due before the Games | **(a)**: trials in December 1950, Rs 2 lakh (B1). Other sports when T-0025 confirms the programme |
+
+### New assumptions (registered on approval)
+- **A-M50a:** malaria control in its first full year has half the A-L6 effect.
+- **A-M50b:** export duty is 30–50% of customs, and the export price index is weighted by real 1950–51 exports.
+- **A-M50c:** the devaluation's duty gain continues at about Rs 128 lakh a year.
+- **A-M50d:** the windfall duty and fund (B2).
+- **A-M50e:** the new heads' costs.
+- **A-M50f:** the vaccination drive cuts the epidemic hazard by 20%.
+
+All are Claude's, and all are weak.
+
+### After approval of part 2
+1. Claude writes the ledger entries (PL-1950-01 carry-over; the four new heads), the H2 hazard multiplier, and the B2
+   design into the commodities engine's spec (B6-4).
+2. Batch 6 is merged and the kickoff re-run with every engine.
+3. The 1950 month run (the World, seed 1950) comes back for batch approval. It stops in February 1951 for the election.
