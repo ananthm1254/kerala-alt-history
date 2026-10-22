@@ -127,6 +127,7 @@ def new_state(cfg: dict) -> dict:
                 "wait_budget_months": 0,
                 "opened_label": None,
                 "fund_covers_loan": False,
+                "fund_first": False,
                 "finance": {str(i): "pending" for i, _ in enumerate(p.get("finance", []))},
                 "finance_wait": {str(i): 0 for i, _ in enumerate(p.get("finance", []))},
             }
@@ -223,6 +224,7 @@ def month_step(
     revenue_now: float | None,
     revenue_base: float | None,
     rng,
+    strike_mult: float = 1.0,
 ) -> tuple[dict, dict]:
     """One month. Never changes `state` in place (copy.deepcopy first). Returns (new_state, out)."""
     if label < cfg.get("act_from", "1951-08"):
@@ -241,10 +243,13 @@ def month_step(
                 pst["finance"] = {str(i): "pending" for i, _ in enumerate(p.get("finance", []))}
             if "finance_wait" not in pst:
                 pst["finance_wait"] = {str(i): 0 for i, _ in enumerate(p.get("finance", []))}
+            if "fund_first" not in pst:
+                pst["fund_first"] = False
 
     skipped: list[str] = []
     events: list[dict] = []
     spent_lakh: dict[str, float] = {a: 0.0 for a in ACCOUNTS}
+    reimbursed_lakh = 0.0
 
     # 2. Credit the transfer
     accounts = st["accounts"]
@@ -371,7 +376,8 @@ def month_step(
                                     "source": entry["source"],
                                 })
 
-                if any(st_fin.get(str(i)) == "pending" for i in range(len(fin_list))):
+                start_before = bool(p.get("start_before_finance"))
+                if any(st_fin.get(str(i)) == "pending" for i in range(len(fin_list))) and not start_before:
                     continue
 
                 secured_share = sum(
@@ -387,6 +393,8 @@ def month_step(
                 pst["fund_need"] = fund_need
                 pst["status"] = "building"
                 pst["start_label"] = label
+                if start_before:
+                    pst["fund_first"] = True
 
                 for i, entry in enumerate(fin_list):
                     if st_fin.get(str(i)) == "secured":
@@ -432,6 +440,75 @@ def month_step(
                 pst["status"] = "building"
                 pst["start_label"] = label
                 events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
+
+    # 4b. Later finance for fund_first projects
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"][pid]
+        if not pst.get("fund_first"):
+            continue
+        if pst["status"] not in ("building", "complete", "open"):
+            continue
+        if pst.get("start_label") == label:
+            continue
+
+        fin_list = p.get("finance", [])
+        st_fin = pst["finance"]
+        st_wait = pst["finance_wait"]
+        cost_actual = float(pst["cost_actual"])
+
+        for i, entry in enumerate(fin_list):
+            k = str(i)
+            if st_fin.get(k) == "pending":
+                v = facts.get(entry["fact"]) if facts is not None else None
+                ok = entry.get("ok", [])
+                refused = entry.get("refused", [])
+                wait_max = entry.get("wait_max_months", cfg.get("loan_wait_max_months", 24))
+                if v in ok:
+                    st_fin[k] = "secured"
+                    sh = float(entry["share"])
+                    amount = cost_actual * sh
+                    accounts[p["account"]] += amount
+                    reimbursed_lakh += amount
+                    external_secured_lakh += amount
+                    if entry.get("kind") in DEBT_KINDS:
+                        st["loans"].append({
+                            "project": pid,
+                            "source": entry["source"],
+                            "principal": amount,
+                            "outstanding": amount,
+                            "rate_pct": entry.get("rate_pct"),
+                            "maturity_years": entry.get("maturity_years"),
+                            "grace_years": entry.get("grace_years"),
+                            "start_year": int(label[:4]),
+                        })
+                    events.append({
+                        "kind": "finance secured",
+                        "id": pid,
+                        "name": p["name"],
+                        "label": label,
+                        "source": entry["source"],
+                        "share": sh,
+                    })
+                    events.append({
+                        "kind": "repaid",
+                        "id": pid,
+                        "name": p["name"],
+                        "label": label,
+                        "source": entry["source"],
+                        "amount": amount,
+                    })
+                elif v in refused or st_wait.get(k, 0) >= wait_max:
+                    st_fin[k] = "refused"
+                    events.append({
+                        "kind": "finance refused",
+                        "id": pid,
+                        "name": p["name"],
+                        "label": label,
+                        "source": entry["source"],
+                    })
+                else:
+                    st_wait[k] = st_wait.get(k, 0) + 1
 
     # 5. Pay for building projects and programmes
     for p in cfg.get("projects", []):
@@ -508,10 +585,32 @@ def month_step(
     out_power = {k: v for k, v in pw.items() if k != "skipped"}
 
     industry_output: dict[str, float] = {}
-    for p in cfg.get("projects", []):
-        if p.get("kind") in INDUSTRY_KINDS and st["projects"][p["id"]]["status"] == "open":
-            val = float(p.get("output_value") or 0.0) * float(pw["factor"])
-            industry_output[p["id"]] = val
+    strikes: list[str] = []
+    ps_cfg = cfg.get("plant_strikes")
+    if ps_cfg:
+        factor = float(ps_cfg["factor"])
+        base_pa = float(ps_cfg["base_pa"])
+        p_month = 1.0 - math.exp(-(factor * base_pa * float(strike_mult)) / 12.0)
+        for p in cfg.get("projects", []):
+            if p.get("kind") in INDUSTRY_KINDS and st["projects"][p["id"]]["status"] == "open":
+                val = float(p.get("output_value") or 0.0) * float(pw["factor"])
+                u = rng.random()
+                if u < p_month:
+                    industry_output[p["id"]] = 0.0
+                    strikes.append(p["id"])
+                    events.append({
+                        "kind": "strike",
+                        "id": p["id"],
+                        "name": p["name"],
+                        "label": label,
+                    })
+                else:
+                    industry_output[p["id"]] = val
+    else:
+        for p in cfg.get("projects", []):
+            if p.get("kind") in INDUSTRY_KINDS and st["projects"][p["id"]]["status"] == "open":
+                val = float(p.get("output_value") or 0.0) * float(pw["factor"])
+                industry_output[p["id"]] = val
 
     cdr_cut = sum(
         float(p.get("cdr_cut_per_1000") or 0.0)
@@ -565,7 +664,9 @@ def month_step(
         "running_total_lakh": float(st["running_total_lakh"]),
         "spent_lakh": {a: float(spent_lakh[a]) for a in ACCOUNTS},
         "external_secured_lakh": float(external_secured_lakh),
+        "reimbursed_lakh": float(reimbursed_lakh),
         "debt_outstanding_lakh": float(debt_outstanding_lakh),
+        "strikes": strikes,
         "skipped": sorted(list(set(skipped))),
     }
 

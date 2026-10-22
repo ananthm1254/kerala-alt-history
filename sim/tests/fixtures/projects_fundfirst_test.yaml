@@ -1,0 +1,36 @@
+projects:
+  - id: dam_f
+    name: "Dam F"
+    account: industry_jv
+    kind: hydro
+    start: "1951-08"
+    cost_lakh: 120.0
+    build_months: 12
+    power_mw: 20.0
+    running_cost_lakh: 0.0
+    jobs: 100
+    start_before_finance: true
+    finance:
+      - source: world_bank
+        kind: loan
+        share: 0.40
+        fact: wb
+        ok: ["yes"]
+        refused: ["no"]
+        wait_max_months: 24
+        rate_pct: 4.0
+        maturity_years: 20
+        grace_years: 5
+  - id: plant_x
+    name: "Plant X"
+    account: industry_jv
+    kind: fertiliser
+    start: "1951-08"
+    cost_lakh: 30.0
+    build_months: 2
+    fund_share: 1.0
+    power_need_mw: 0.0
+    output_value: 100.0
+    output_unit: "t"
+    running_cost_lakh: 0.0
+    jobs: 10

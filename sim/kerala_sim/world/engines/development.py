@@ -83,6 +83,11 @@ def event_text(ev: dict) -> str:
     elif kind == "waiting for finance":
         src = devkit.SOURCE_NAMES[ev["source"]]
         return f"{n}: waiting for {src}."
+    elif kind == "repaid":
+        src = devkit.SOURCE_NAMES[ev["source"]]
+        return f"{n}: {src} repays the Development Fund Rs {ev['amount']:.0f} lakh, its share of the cost."
+    elif kind == "strike":
+        return f"{n}: a strike stops work for the month."
     else:
         raise ValueError(f"Unknown event kind: {kind}")
 
@@ -90,7 +95,7 @@ def event_text(ev: dict) -> str:
 class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
-    reads = ("commodities.month", "~effects.facts", "~econ.budget")
+    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
     writes = ("development.month", "development.health", "development.education", "development.ledger")
 
     def __init__(self) -> None:
@@ -145,8 +150,14 @@ class Development(BaseEngine):
         revenue_base = self.revenue.get(base_year) if base_year is not None else None
         revenue_now = self.revenue[max(self.revenue)] if self.revenue else None
 
+        try:
+            sm = world.get("~hazards.strike_mult", self.key)
+            strike_mult = 1.0 if sm is None else float(sm)
+        except KeyError:
+            strike_mult = 1.0
+
         self.state, out = devkit.month_step(
-            self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng
+            self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng, strike_mult=strike_mult
         )
         self.history[tick.label] = out
 
@@ -185,6 +196,8 @@ class Development(BaseEngine):
             "dev_cdr_cut_per_1000": round(out["cdr_cut_per_1000"], 3),
             "dev_external_secured_lakh": round(out["external_secured_lakh"], 1),
             "dev_debt_outstanding_lakh": round(out["debt_outstanding_lakh"], 1),
+            "dev_reimbursed_lakh": round(out.get("reimbursed_lakh", 0.0), 1),
+            "dev_plant_strikes": int(len(out.get("strikes", []))),
         }
 
         events: list[dict] = []
