@@ -47,6 +47,11 @@ User direction, 2026-10-21: agy's Claude models may be used until their quota ru
   bulk drafts. Tell it explicitly to cite as it goes (a URL fetched in the run for every `[S]`), or it tags from
   memory (R-0001). Also tell it to copy the exact URL it opened, never a tidied or guessed one: T-0025 read the right
   CBSL file but cited a 404 path. Claude checks the dispatcher's UNSEEN list at review and lowers those lines to [W].
+  **A fetched URL is not enough** (T-0026): Gemini adds details that the page it cites doesn't state, such as exact
+  dates, numbers, names and causes. The base fact is usually right; the extras are not on the page. At review, Claude
+  re-reads 5–10 of the lines a proposal depends on against their pages. If any fails, the task goes back for a
+  line-by-line self-audit before merging. Research briefs should say: "every clause of an [S] line must be on that
+  page".
 - `claude-sonnet-4-6`: only short, hard coding tasks where Gemini has failed or the change is delicate.
 - `claude-opus-4-6-thinking`: rarely; a single hard bug. Design and causality stay with Claude Code.
 - If a run fails on quota, rerun the task on Gemini in the same worktree (the edits stay there) and note it on the
