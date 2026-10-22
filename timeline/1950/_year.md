@@ -1,0 +1,127 @@
+---
+period: 1950
+status: proposal          # draft for the user, 2026-10-22; nothing below is canon until approved
+summary: "Year proposal for 1950, part 1: the year's negotiations (K7 menus), the 1951 general election (timing and system), and how strongly news moves opinion."
+sim_runs: []              # evidence runs were made in memory (not saved); see "How the evidence was made"
+---
+
+# 1950
+
+## Year proposal 1950, part 1 (for the user)
+*Written 2026-10-22 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as
+recommended" takes all of them. This part covers what the World needs before 1950 can be run month by month: the
+year's negotiations, the 1951 election settings, and the strength of news in politics. Part 2 (the ME 1126 budget, the
+Korean boom's export duties, malaria and demography, sport) comes with the kickoff run once part 1 is settled.*
+
+**Real-world facts.** Facts marked ✓ are already in reviewed project research (`research/real/1949.md`,
+`research/real-1949-1955-korea-boom.md`). Facts marked **[verify]** are from Claude's own knowledge. Antigravity is
+checking each of them now (T-0017, `research/real/1950.md`), and **any that fail will be corrected before you are asked
+to approve**.
+
+---
+
+### A. Negotiations in 1950 (the K7 menus)
+In 1950 the World draws each menu once, at the start of the year, with the same kit that reproduces the 1947–49 draws
+exactly (T-0014). The approved outcomes become canon, and **every draw in a year not yet approved comes back to you as
+a proposal**, never as an event. Some menus need a policy decision from you first; those are in A1.
+
+#### A1. Policy decisions the menus depend on
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| P1 | **Pakistan's request for full legations** (its 1949 reply) | (a) upgrade both missions to legations after the Liaquat–Nehru Pact; (b) keep trade commissions; (c) upgrade now | Approved F1 (1949) said to upgrade "when India–Pakistan relations ease (the Liaquat–Nehru pact of April 1950 is the first check)". The pact was signed in April 1950 **[verify: 8 April]**. In 1949 K7 v0 put India's formal objection to a legation at about 0.33 | **(a)**: a legation in Karachi from mid-1950, with the Colombo envoy's accreditation to Karachi ended. India is told in advance (menu N3 draws its reaction) |
+| P2 | **The Kerala–Pakistan trade arrangement** (deferred in November 1949 after Indian objections) | (a) reopen talks after the pact, for Kerala's own goods with certificates of origin only; (b) wait for India's own settlement with Pakistan; (c) drop it | India–Pakistan trade stalled for 17 months, to February 1951 ✓ (`research/real/1949.md` and the approved F4). Kerala's coconut oil, copra and coir became cheaper in Pakistan after the devaluation | **(a)**: reopen after the pact, with India consulted first. Menu N4 draws the outcome |
+| P3 | **Korea** (from 25 June 1950 **[verify]**) | (a) vote for the Security Council resolutions and send a field ambulance, as India did **[verify: the 60th Parachute Field Ambulance]**; (b) vote for them and send nothing; (c) abstain and offer good offices | Kerala is a UN member (1948), not on the Security Council, so it votes only in the General Assembly. Its directions are armed neutrality and staying out of other people's quarrels (directions 1–2). The war makes Kerala's rubber, pepper and coir boom ✓ (T-0010 prices: rubber from 50 to 196 Straits cents a lb, January to November 1950) | **(b) with a medical gesture**: vote for the June resolutions in the General Assembly debate, and send a civilian medical team through the Red Cross, not a military unit. Abstain on crossing the 38th parallel (October), with India **[verify: India's vote on GA 376]** |
+| P4 | **China's UN seat** | (a) vote to seat the People's Republic; (b) abstain; (c) vote against | Kerala recognised the People's Republic in January 1950 (approved F6). India voted to seat it **[verify]** | **(a)**, consistent with recognition. This also makes N8's best outcome more likely |
+| P5 | **The Colombo Plan** (Commonwealth member since October 1949) | (a) join from the start; (b) observer | The Colombo conference of Commonwealth foreign ministers met in January 1950 **[verify: 9–14 January]**, and the Plan's Consultative Committee met later that year **[verify: Sydney in May, London in September–October]**. The Plan funds technical aid with no military clause | **(a)**: join, and ask for aid for fisheries, ports and technical training. Menu N10 draws whether Kerala is in the room in January |
+
+#### A2. The menus (`sim/params/negotiations/1950.yaml`, written after approval)
+Weights are Claude's (weak, A-NG3), set from the 1949 draws and from what comparable states got. "Month" is when the
+outcome is known.
+
+| Key | Question | Options and weights | Month | Why these weights |
+|---|---|---|---|---|
+| N1 india_republic | India's step on the 1947 Treaty of Friendship after it becomes a republic (26 January 1950 ✓) | confirmed by an exchange of letters 0.70 · India asks to reopen the tariff and re-export clauses 0.25 · India asks for a new treaty 0.05 | Feb or Mar (0.5 each) | The treaty works, and the 1949 visa letters showed India dealing by exchange of letters; the re-export clause is India's live worry (F4) |
+| N2 rupee_changeover | India's answer on the end of the Indian rupee's legal-tender status in Kerala (August 1950, canon) | agreed, with a swap line between the Reserve Banks 0.60 · India asks for a one-year extension (agreed) 0.30 · India objects; the date holds 0.10 | Jun | The change is Kerala's sovereign right; India's interest is an orderly border trade |
+| N3 pakistan_legation_india | (needs P1 = a) India's reaction to a Kerala legation in Karachi | no objection after the pact 0.65 · a formal note of concern 0.30 · India asks Kerala to wait 0.05 | Jun | 1949 K7 v0 gave 0.33 for an objection before the pact; the pact lowers it |
+| N4 pak_trade | (needs P2 = a) The trade arrangement | signed for Kerala goods under certificates of origin 0.35 · waits for India's own settlement (February 1951 ✓) 0.50 · dropped 0.15 | Sep | India objected in 1949, and its own trade war lasts to February 1951 |
+| N5 mahe_referendum | Mahé: the referendum France promised for 1950 (1949 draw) | held on the date 0.55 · postponed by France 0.35 · cancelled; France offers talks on a transfer instead 0.10 | Jun | Chandernagore voted in June 1949 ✓; France's other settlements in India were in flux **[verify]** |
+| N6 mahe_vote | Mahé: the result, if held | merger wins by over 80% 0.75 · merger wins narrowly 0.20 · stays French 0.05 | with N5 | Chandernagore voted about 98.5% for India on 19 June 1949 ✓; Mahé's merger movement rose in October 1948 (canon) |
+| N7 point_four | The Point Four agreement (agreed in principle in 1949) | signed for public health and fisheries 0.60 · health only 0.25 · the US asks for a wider clause; no agreement 0.15 | Mar, Jul or Dec (equal) | India signed its own technical-cooperation agreement in 1950 **[verify: December]**; Kerala asked for health and fisheries only (F13) |
+| N8 china_relations | Beijing's answer to Kerala's recognition | relations at chargé level, as with Britain **[verify]** 0.35 · Beijing waits for Kerala's UN vote, then relations 0.50 · no reply this year 0.15 (P4 = a: the second option ×1.3) | Apr | India established relations in April 1950 **[verify: 1 April]**; Pakistan and Ceylon waited longer **[verify]** |
+| N9 monazite_us | The United States' answer to Kerala's civil-use-only thorium offer (1949) | a civil-use purchase contract 0.35 · declines, buys from Brazil and India instead 0.40 · presses, linking Point Four 0.25 (after June: the Korean War ×1.3 on "presses") | Sep | Kerala's offer kept a strict civil clause; the war raises US demand for strategic minerals |
+| N10 colombo | (needs P5 = a) The Colombo conference, January 1950 | full participant 0.60 · observer 0.30 · not invited 0.10 | Jan | Kerala joined the Commonwealth in October 1949 (canon); the conference was of Commonwealth foreign ministers **[verify: who attended]** |
+| N11 ceylon | Talks on Malayalis in Ceylon (stalled in 1949) | an exchange of letters: Kerala takes back registrants 0.40 · stall again 0.45 · Ceylon grants citizenship to a quota of long residents 0.15 | Aug | Ceylon's 1949 Acts were aimed at Indian Tamils, not Malayalis ✓ (the 1949 modifier is kept) |
+| N12 burma_rice | Burma's rice deliveries in 1950 (the Karen war continues **[verify]**) | most of the contract, late 0.55 · about half 0.35 · deliveries stop for months 0.10 | Jun | Better than 1949's weights, since the siege of Insein ended in May 1949 ✓ |
+| N13 siam_rice | The Siamese contract for 1950 | renewed for about 60,000 t 0.60 · about 30,000 t 0.25 · spot purchases only 0.15 | Apr | The 1949 contract was signed for about 60,000 t (canon) |
+| N14 gatt | GATT accession at Torquay (1950–51 **[verify]**) | admitted 0.50 · not admitted 0.50 | Dec | 0.36 at Annecy in 1949 (not admitted); a second application and Commonwealth membership help |
+
+---
+
+### B. The 1951 general election
+The House elected in 1946 (Congress 140 of 160 on 37% of the vote) is also the Constituent Assembly. Its term ends in
+**February 1951** (1949 kickoff). The engine's median date for adopting the Constitution is mid-1951, with the electoral
+chapter last (approved C2 and C3). So the election falls before the Constitution is likely to be finished. The World
+now **stops at January 1951** until you set the month and system (T-0016).
+
+#### What the engines say (5 seeds, a February 1951 election, not canon)
+| Seed | Vote: KSC / CPK / community lists / Loyalists / League | FPTP seats (160): KSC / CPK / lists / League | FPTP government | MMP seats (320, 5% threshold, engine's rule): KSC / CPK / lists / Loyalists / League | MMP government |
+|---|---|---|---|---|---|
+| 1951 | 39.9 / 20.4 / 21.1 / 6.6 / 7.2 | 129 / 21 / 6 / 4 | KSC majority | 133 / 69 / 69 / 25 / 24 | KSC + lists (hung) |
+| 1952 | 29.6 / 18.1 / 29.0 / 8.5 / 6.5 | 70 / 23 / 61 / 6 | hung: KSC + lists | 102 / 64 / 99 / 32 / 23 | KSC + lists (hung) |
+| 1953 | 37.3 / 19.4 / 17.1 / 12.0 / 7.4 | 132 / 22 / 1 / 5 | KSC majority | 127 / 68 / 57 / 43 / 25 | KSC + lists (hung) |
+| 1954 | 38.0 / 21.0 / 21.6 / 8.7 / 6.2 | 118 / 33 / 5 / 4 | KSC majority | 126 / 71 / 71 / 31 / 21 | KSC + lists (hung) |
+| 1955 | 32.7 / 23.7 / 23.8 / 6.6 / 7.7 | 90 / 48 / 17 / 5 | KSC majority | 109 / 80 / 79 / 26 / 26 | KSC + lists (hung) |
+
+- Under FPTP the Congress keeps a majority in 4 seeds of 5, but with 70 to 132 seats: the plurality bonus is large
+  and unstable. Under MMP no party has a majority in any seed, and the Congress governs with the community lists every
+  time; the CPK triples its seats.
+- Turnout is about 76%. Approval in January 1951 is about 36% in every seed.
+- The engine's MMP rule is a 50/50 split with a 5% threshold (its "germany_2023" rule scaled to 320 seats). The only
+  real MMP in 1950 is West Germany's 1949 law ✓ (`research/real-electoral-systems-mmp.md`: 400 seats, 60% single-member
+  seats and 40% lists; one vote). The design (house size, split, threshold) is yours if MMP is chosen.
+
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| E1 | **When** | (a) **February 1951**, at the end of the term; (b) extend the House's term by statute until the Constitution is adopted (about mid-1951, up to a year); (c) an early election in November–December 1950, after the monsoon and inside the Korean boom | (a) keeps the regularity of the 1946 mandate. (b) has a 140-seat majority extending its own term while writing the Constitution, so it carries a legitimacy cost (the engine has no lever for it yet; it would be a logged approval shock). (c) catches the boom but cuts the Constituent Assembly short. Real India held its first general election from October 1951 to February 1952 **[verify]** | **(a) February 1951** |
+| E2 | **Under which system** | (a) FPTP under the existing law; (b) MMP brought forward by an interim electoral act, taken out of the Constitution's order; (c) **the system the Constituent Assembly adopts in 1950**: MMP if the electoral chapter passes by December 1950, otherwise FPTP | Approved C2 left the electoral chapter to the Assembly, with the engine re-running the question on the year's polls. (b) overrides that. (c) keeps C2, and the 1950 month runs decide it. The design comes back to you if MMP passes (C2) | **(c)**. The settings are written at the end of the 1950 batch: `world_adapters.yaml` politics.elections 1951 = {month: "1951-02", system: the Assembly's choice} |
+| E3 | **The campaign** | (a) the engine's default; (b) set a campaign month | The engine has no campaign phase yet. Hazards and news run as usual through 1950 and January 1951 | **(a)** now; a campaign kit is a later build item |
+
+---
+
+### C. How strongly news moves opinion (A-PO-N2)
+Since T-0015, every strike, riot, epidemic or flood drawn in a native month is passed to the politics engine for a few
+months as grievance and approval effects. The sizes were set against the canon's own news events (partition 0.15–0.20
+on religion; Hyderabad 0.20; Ayodhya 0.08; the Pope's decree 0.04; the Chinese revolution 0.03; the devaluation −0.005
+on approval). In use the effect is small: a smallpox outbreak with 770 deaths moves approval by about 0.1 points. The
+politics engine moves approval only about 2.4% of the way to its target each month (A-PO-S1, calibrated in the canon
+years), and news shifts the target only while it is active.
+
+**What the engines say** (approval in December 1950, same 5 seeds, everything else equal):
+
+| Setting | Seed 1951 (epidemic) | 1952 (epidemic, strike) | 1953 (epidemic, firing, clash) | 1954 (clash, strike, epidemic) | 1955 (land clash) | Spread |
+|---|---|---|---|---|---|---|
+| (a) as now | 36.4 | 36.4 | 36.2 | 36.4 | 36.5 | 0.3 pt |
+| (b) sizes ×3 | 36.3 | 36.2 | 35.5 | 36.2 | 36.5 | 1.0 pt |
+| (c) sizes ×3, durations ×2 | 36.0 | 35.9 | 34.8 | 36.1 | 36.5 | 1.7 pt |
+| (d) sizes ×6, durations ×2 | 35.4 | 35.3 | 33.2 | 35.6 | 36.5 | 3.3 pt |
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| N | **News strength** | (a) as now; (b) ×3; (c) ×3 and durations ×2; (d) ×6 and ×2 | **(c), capped** so that no single hazard's grievance exceeds 0.20 (the canon's largest news event, Hyderabad). A police firing with deaths then costs about 0.5 points of approval at the low point; a bad year (seed 1953) costs about 1.5. The approval rate itself (A-PO-S1) stays as calibrated |
+
+---
+
+### How the evidence was made
+- Elections: the World run from August 1947 (canon imported) to February 1951 (native from 1950), all engines, seeds
+  1951–1955, with temporary copies of `world_adapters.yaml` setting the 1951 election to February under each system and
+  `autonomous: true`. The engine's `run_election` was used (Monte Carlo spread, one seeded result per seed). Run in
+  memory by Claude on 2026-10-22; nothing was saved to `sim/runs`. Script: Claude's scratchpad (`p1950/evidence.py`);
+  it can be re-run on request into a run folder.
+- News: the same World to December 1950, with temporary copies of `politics_news.yaml` scaled as in the table.
+- No 1950 menu file exists yet, so these runs had no 1950 negotiations.
+
+### After approval
+1. Claude writes `sim/params/negotiations/1950.yaml` (A2 as approved) and the news setting (C), and registers A-NG3.
+2. The kickoff run (part 2 of this proposal): the ME 1126 budget with the ledger, the Korean-boom export duties, health
+   and demography, sport.
+3. The month runs of 1950 come back for batch approval as in 1949. The World stops at January 1951 for E1 and E2.
