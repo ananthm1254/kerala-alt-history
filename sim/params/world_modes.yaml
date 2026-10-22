@@ -4,7 +4,7 @@
 rules:
   - {years: "1947-", engines: [drivers], mode: native}   # real-world drivers in every year (P2-3)
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
-  - {years: "1947-1949", engines: [canon, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects], mode: import}
+  - {years: "1947-1949", engines: [canon, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}
   - {years: "1950-", engines: "*", mode: native}
 default: "off"

@@ -3,7 +3,8 @@
 - {key: canon, module: kerala_sim.world.engines.canon_record, class: CanonRecord, enabled: true}
 - {key: drivers,     module: kerala_sim.world.engines.drivers_m,   class: Drivers,          enabled: true}
 - {key: climate,     module: kerala_sim.world.engines.climate_m,   class: ClimateMonthly,   enabled: true}
-- {key: population,  module: kerala_sim.world.engines.population,  class: PopulationInterim, enabled: true}
+- {key: population,  module: kerala_sim.world.engines.population,  class: PopulationDemography, enabled: true}
+- {key: society,     module: kerala_sim.world.engines.society,     class: Society,          enabled: true}
 - {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true}
