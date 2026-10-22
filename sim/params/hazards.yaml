@@ -1,0 +1,145 @@
+# K1 hazard catalogue and multiplier rules (sim/BUILD-PLAN.md P1-1). Order matters: one uniform is drawn per hazard
+# per month in this order. Bases and notes from sim/periods/y1947_1948_canon.py HZ (A-HZ1..12, A-CM1, weak).
+# Rules reproduce sim/periods/y1949_canon.py hz_1949 (A-L13) and are used from 1949-01 on. The 1947-48 rules
+# (hz_mults) are not ported: those months are imported, never re-drawn.
+# Rule forms (kerala_sim.world.kits.hazard.eval_rule): a number | {flag: fact, then: R, else: R} |
+#   {months: [..], then: R, else: R} | {since: "YYYY-MM", then: R, else: R} | {window: ["YYYY-MM","YYYY-MM"], then: R, else: R} |
+#   {squeeze: var, k: K, x0: X} -> 1 + K*max(0, var - X) | {linear: var, a: A, b: B} -> A + B*var | {var: name}
+# A multiplier with `only_if: fact` is left out of the month's dict when the fact is false.
+valid_from: "1949-01"
+facts:                      # dated facts: the value of the latest change whose `from` <= the month, else `default`
+  cpk_parl:     {default: false, changes: [{from: "1949-04", value: true}]}   # approved C1 draw (k7.json cpk_switch)
+  rss_ban:      {default: false, changes: [{from: "1949-01", value: true}, {from: "1949-02", value: false}]}  # lifted Feb 1949 (C4)
+  min_wages:    {default: true}
+  tenancy_act:  {default: true}
+  rbk:          {default: true}
+  league_mult:  {default: 0.8}  # 1948 K7 League line: "loyal opposition, joint electorates" (month-1947-1948-s1948/k7.json)
+hazards:
+  - key: strike
+    title: "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)"
+    base: 1.2
+    section: economy
+    importance: medium
+    note: "A-HZ1: about one major strike a year in the coir and cashew belts in the 1940s (weak)"
+    mults:
+      - {name: "CPK line", rule: {flag: cpk_parl, then: 0.9, else: 1.8}}
+      - {name: "price squeeze", rule: {squeeze: infl_yoy, k: 4, x0: 0.08}}
+      - {name: "Minimum Wages Act", rule: 0.8, only_if: min_wages}
+  - key: general_strike
+    title: "General strike"
+    base: 0.05
+    section: economy
+    importance: high
+    note: "A-HZ2"
+    mults:
+      - {name: "CPK line", rule: {flag: cpk_parl, then: 0.9, else: 2.88}}
+      - {name: "price squeeze", rule: {squeeze: infl_yoy, k: 4, x0: 0.08}}
+  - key: firing
+    title: "Police firing with deaths"
+    base: 0.15
+    section: society
+    importance: high
+    note: "A-HZ3"
+    mults:
+      - {name: "CPK line", rule: {flag: cpk_parl, then: 0.8, else: 2.5}}
+      - {name: "strike this month", rule: {flag: strike_now, then: 2.0, else: 1.0}}
+      - {name: "police restraint (P3)", rule: 0.6}
+  - key: land_clash
+    title: "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)"
+    base: 0.3
+    section: society
+    importance: medium
+    note: "A-HZ4"
+    mults:
+      - {name: "CPK line", rule: {flag: cpk_parl, then: 0.7, else: 2.0}}
+      - {name: "Tenancy Act in force", rule: 0.6, only_if: tenancy_act}
+  - key: jenmi
+    title: "Jenmi protest or riot against the Tenancy Act"
+    base: 0.2
+    section: society
+    importance: medium
+    note: "A-HZ5: the 1946 riots drew at 20%"
+    mults:
+      - {name: "Tenancy Act stage", rule: 0.7}          # stage "in force" from 1949
+  - key: communal_minor
+    title: "Hindu-Muslim clash, no deaths"
+    base: 0.6
+    section: society
+    importance: medium
+    note: "A-CM1"
+    mults:
+      - {name: "Ayodhya (Dec)", rule: {window: ["1949-12", "1949-12"], then: 1.5, else: 1.0}}
+      - {name: "League line", rule: {var: league_mult}}
+      - {name: "RSS banned", rule: 0.85, only_if: rss_ban}
+  - key: communal_deadly
+    title: "Hindu-Muslim riot with deaths"
+    base: 0.06
+    section: society
+    importance: high
+    note: "A-CM1"
+    mults:
+      - {name: "Ayodhya (Dec)", rule: {window: ["1949-12", "1949-12"], then: 1.5, else: 1.0}}
+      - {name: "League line", rule: {var: league_mult}}
+      - {name: "RSS banned", rule: 0.85, only_if: rss_ban}
+  - key: tamil
+    title: "Tamil-taluk agitation (merger with Madras)"
+    base: 0.4
+    section: politics
+    importance: medium
+    note: "A-HZ6"
+    mults:
+      - {name: "minority-taluk languages (canon)", rule: 0.5}
+      - {name: "JVP report (Apr)", rule: {since: "1949-04", then: 0.7, else: 1.0}}
+      - {name: "DMK founded (Sep)", rule: {since: "1949-10", then: 1.3, else: 1.0}}
+  - key: kannada
+    title: "Kannada-Tulu agitation in Canara"
+    base: 0.15
+    section: politics
+    importance: low
+    note: "A-HZ7"
+    mults:
+      - {name: "minority-taluk languages (canon)", rule: 0.5}
+      - {name: "JVP report (Apr)", rule: {since: "1949-04", then: 0.7, else: 1.0}}
+  - key: epidemic
+    title: "Epidemic outbreak (cholera or smallpox, over 100 deaths)"
+    base: 0.5
+    section: society
+    importance: high
+    note: "A-HZ8"
+    mults:
+      - {name: "food stress", rule: {linear: food_short, a: 1, b: 2}}
+      - {name: "monsoon", rule: {months: [6, 7, 8], then: 1.5, else: 1.0}}
+      - {name: "public health (PHI cap)", rule: 0.6}
+  - key: landslide
+    title: "Flood or landslide damage"
+    base: 0.4
+    section: infrastructure
+    importance: medium
+    note: "A-HZ9"
+    mults:
+      - {name: "flood month", rule: {flag: flood, then: 6.0, else: {months: [6, 7, 8, 9, 10], then: 0.5, else: 0.0}}}
+  - key: cyclone
+    title: "Cyclone on the coast"
+    base: 0.05
+    section: infrastructure
+    importance: medium
+    note: "A-HZ10"
+    mults:
+      - {name: "season", rule: {months: [10, 11, 12, 5], then: 3.0, else: 0.0}}
+  - key: bank
+    title: "Bank run or failure"
+    base: 0.1
+    section: economy
+    importance: medium
+    note: "A-HZ11: 1921, 1927, 1933 in thirty years"
+    mults:
+      - {name: "Reserve Bank as lender of last resort", rule: {flag: rbk, then: 0.5, else: 1.0}}
+      - {name: "price squeeze", rule: {squeeze: infl_yoy, k: 4, x0: 0.08}}
+  - key: crown
+    title: "Serious illness of the sovereign"
+    base: 0.02
+    section: crown
+    importance: high
+    note: "A-HZ12"
+    proposal: true            # the sovereign is a real person: a fired draw becomes a canon question, never an event
+    mults: []

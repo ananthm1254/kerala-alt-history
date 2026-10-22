@@ -3,7 +3,7 @@
 # T-0005 adds the import rows for approved years; T-0006/T-0007 add their engines to them.
 rules:
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
-  - {years: "1947-1949", engines: [canon, climate, population, agriculture, money, festivals, econ, politics, legislature], mode: import}
+  - {years: "1947-1949", engines: [canon, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}
   - {years: "1950-", engines: "*", mode: native}
 default: "off"
