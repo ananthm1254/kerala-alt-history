@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -265,4 +265,10 @@ def test_save_load(tmp_path):          # Effects save then load keeps facts, cap
 - `sim/params/negotiations/1950.yaml`, `README.md`; `sim/tests/test_negotiate.py`, `test_world_big.py`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 10 tests; 246 pass on main with T-0020 (economy_m.py auto-merged: different
+functions). The dispatcher flagged econ.py, hazards.py and politics.py as out of scope; that was a false alarm caused
+by Claude's spec, which listed four paths on one Scope line. Lesson: one path per Scope bullet. Seed 1950 (not canon):
+- Burma delivers "about half", so imports are capped at 45,000 t a month from June;
+- approval in December is 35.9 against 36.5 without the effects;
+- the Mahé result is void because France cancelled the referendum;
+- facts and registry items reach state.

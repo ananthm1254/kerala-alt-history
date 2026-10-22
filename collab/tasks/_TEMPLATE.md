@@ -8,7 +8,7 @@ created: YYYY-MM-DD by Claude
 ## Goal
 <one paragraph: what and why>
 
-## Scope (the only files you may create or change)
+## Scope (the only files you may create or change; one path per bullet, or the dispatcher's scope check misreads it)
 - `path/one`
 - `path/two`
 
