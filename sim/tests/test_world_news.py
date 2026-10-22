@@ -81,7 +81,7 @@ def test_from_hazards():
     assert len(items) == 1
     item = items[0]
     assert item["source"] == "hazard:strike:1950-03"
-    assert item["left"] == 3
+    assert item["left"] == 6              # strike: 6 months since the 1950 approval (x2)
     assert "months" not in item["event"]
     assert "grievance" in item["event"]
     assert "approval" in item["event"]

@@ -17,3 +17,6 @@ menus:                          # drawn in this order, one rng call each
     month: "1948-06"            # optional: month the outcome is known; or {from_menu: <key>} = that menu's outcome
     canon: true                 # default true: in native years the outcome is a proposal for the user
 ```
+
+`requires: {menu: <earlier key>, equals: "..."}` (or `startswith`): the menu is still drawn, so later draws do not
+shift, but when the condition fails its result is marked `"void": true` and is never proposed or stored (A-NG4).

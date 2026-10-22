@@ -43,7 +43,7 @@ def test_load_both_files():
 
 
 def test_load_missing_year():
-    assert load("1950") is None
+    assert load("1951") is None
 
 
 def test_load_rejects_bad(tmp_path):
@@ -213,7 +213,8 @@ menus:
     assert "test_nc" in outcomes
 
 
-def test_engine_native_no_file():
+def test_engine_native_no_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(Negotiations, "FOLDER", tmp_path)          # an empty menus folder: no 1950 file
     canon = CanonSource()
     world = runner.make_world(seed=1950, only=["canon", "negotiations"])
     runner.run(world, "1947-08", "1950-02", canon_source=canon, calendar_fn=None)
@@ -241,3 +242,47 @@ def test_engine_save_load(tmp_path):
     assert eng2.drawn_years == eng.drawn_years
     assert eng2.pending == {"1950-03": [["c", True, {"draw": 0.5, "outcome": "x"}]]}
     assert eng2._seen_runs == eng._seen_runs
+
+
+def test_1950_file():
+    """The approved 1950 menus (timeline/1950/_year.md A2): load, draw, and come back as proposals in their months."""
+    mf = load("1950")
+    assert len(mf.menus) == 16                     # 14 questions + 2 month draws
+    for m in mf.menus:
+        assert abs(sum(m.options.values()) - 1.0) < 1e-9, m.key
+    world = runner.make_world(seed=1950, only=["canon", "negotiations"])
+    runner.run(world, "1947-08", "1950-12", canon_source=CanonSource(), calendar_fn=None)
+    props = {p["id"] for lbl in labels("1950-01", "1950-12") for p in world.history[lbl]["proposals"]
+             if p.get("engine") == "negotiations"}
+    canon_keys = {m.key for m in mf.menus if m.canon and m.key != "gatt"}      # gatt is known in April 1951
+    void = {d["id"] for lbl in labels("1950-01", "1950-12") for d in world.history[lbl]["draws"]
+            if d.get("kind") == "negotiation" and d.get("void")}
+    assert props == {f"k7-{k}-1950" for k in canon_keys - void}
+    assert "k7-colombo-1950" in {p["id"] for p in world.history["1950-01"]["proposals"]}
+
+
+def test_requires_voids(tmp_path):
+    """A-NG4: a dependent menu is drawn (same rng use) but void when its condition fails."""
+    (tmp_path / "1960.yaml").write_text("""year: "1960"
+seed_offset: 2
+menus:
+  - {key: a, title: A, options: {"yes": 0.5, "no": 0.5}}
+  - {key: b, title: B, options: {"x": 1.0}, requires: {menu: a, equals: "yes"}}
+  - {key: c, title: C, options: {"p": 0.5, "q": 0.5}}
+""", encoding="utf-8")
+    mf = load("1960", folder=tmp_path)
+    seen = set()
+    for seed in range(40):
+        res = draw_file(mf, np.random.default_rng(seed))
+        assert res["b"].get("void", False) == (res["a"]["outcome"] != "yes")
+        seen.add(res["b"].get("void", False))
+        plain = draw_file(load("1960", folder=tmp_path), np.random.default_rng(seed))
+        assert res["c"]["draw"] == plain["c"]["draw"]
+    assert seen == {True, False}
+    (tmp_path / "1961.yaml").write_text("""year: "1961"
+seed_offset: 2
+menus:
+  - {key: b, title: B, options: {"x": 1.0}, requires: {menu: a, equals: "yes"}}
+""", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load("1961", folder=tmp_path)

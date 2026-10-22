@@ -64,8 +64,10 @@ class Negotiations(BaseEngine):
         draws = []
         proposals = []
         for (k, canon_flag, r) in self.pending.pop(tick.label, []):
-            self.outcomes[k] = r["outcome"]
             draws.append({"kind": "negotiation", "id": k, **r})
+            if r.get("void"):                                  # A-NG4: its condition failed; drawn, never used
+                continue
+            self.outcomes[k] = r["outcome"]
             if canon_flag:
                 proposals.append({
                     "engine": "negotiations",
@@ -76,7 +78,7 @@ class Negotiations(BaseEngine):
                     "options": r.get("probs", {}),
                 })
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
-        return Result(draws=draws, proposals=proposals, assumptions=["A-NG1", "A-NG2"])
+        return Result(draws=draws, proposals=proposals, assumptions=["A-NG1", "A-NG2", "A-NG4"])
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)

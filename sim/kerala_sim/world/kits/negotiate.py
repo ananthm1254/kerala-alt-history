@@ -25,6 +25,7 @@ class Menu:
     hi: int | None = None
     month: object = None        # str | {"from_menu": key} | None
     canon: bool = True
+    requires: dict | None = None  # {menu: earlier key, equals: str | startswith: str}: else the result is void (A-NG4)
 
 
 @dataclass
@@ -74,6 +75,10 @@ def load(year: str, folder: Path | None = None) -> MenuFile | None:
                     f"mods_if in '{key}' refers to menu '{ref_menu}' which is not earlier in the file"
                 )
 
+        req = m.get("requires")
+        if req is not None and (req.get("menu") not in seen_keys or not ({"equals", "startswith"} & set(req))):
+            raise ValueError(f"requires in '{key}' must name an earlier menu and give equals or startswith")
+
         menu = Menu(
             key=key,
             title=m.get("title", key),
@@ -85,6 +90,7 @@ def load(year: str, folder: Path | None = None) -> MenuFile | None:
             hi=m.get("hi"),
             month=m.get("month"),
             canon=m.get("canon", True),
+            requires=req,
         )
         menus.append(menu)
         seen_keys.add(key)
@@ -129,9 +135,21 @@ def month_of(menu: Menu, done: dict) -> str | None:
     return None
 
 
+def requirement_met(menu: Menu, done: dict) -> bool:
+    """True when the menu has no `requires`, or the earlier menu's outcome equals / starts with the given text."""
+    req = menu.requires
+    if not req:
+        return True
+    earlier = str(done[req["menu"]]["outcome"])
+    return earlier == req["equals"] if "equals" in req else earlier.startswith(req["startswith"])
+
+
 def draw_file(mf: MenuFile, rng) -> dict:
-    """{key: result} for every menu in order (draw_menu with the results so far)."""
+    """{key: result} for every menu in order (draw_menu with the results so far). A-NG4: a menu whose `requires` is not
+    met is still drawn, so later draws do not shift, but its result gets "void": True and is never proposed."""
     results: dict = {}
     for m in mf.menus:
         results[m.key] = draw_menu(m, rng, results)
+        if not requirement_met(m, results):
+            results[m.key]["void"] = True
     return results

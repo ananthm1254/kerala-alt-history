@@ -1,6 +1,6 @@
 ---
 period: 1950
-status: proposal          # draft for the user, 2026-10-22; nothing below is canon until approved
+status: approved (part 1)  # user, 2026-10-22: M1 option (b); the rest as recommended. Part 2 to come
 summary: "Year proposal for 1950, part 1: the year's negotiations (K7 menus), the 1951 general election (timing and system), and how strongly news moves opinion."
 sim_runs: []              # evidence runs were made in memory (not saved); see "How the evidence was made"
 ---
@@ -8,6 +8,7 @@ sim_runs: []              # evidence runs were made in memory (not saved); see "
 # 1950
 
 ## Year proposal 1950, part 1 (for the user)
+> **Approved 2026-10-22.** M1: option (b), the user's own choice (a dollar par with the published basket rule). Everything else as recommended: P1–P5 (a, a, b, a, a), the A2 menus as listed (with the revised N2), E1 (a) February 1951, E2 (c) the system the Constituent Assembly adopts in 1950, E3 (a), news strength (c) capped at 0.20. Written into `sim/params/negotiations/1950.yaml` and `sim/params/politics_news.yaml`.
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as
 recommended" takes all of them. This part covers what the World needs before 1950 can be run month by month: the
 year's negotiations, the 1951 election settings, and the strength of news in politics. Part 2 (the ME 1126 budget, the
