@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -131,4 +131,6 @@ def test_mmp_rule_set(tmp_path, monkeypatch):        # same, with mmp_rule "germ
 - `timeline/1950/_year.md` section B
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 5 new tests (251 on the branch). Smoke run, seed 1951 (not canon): the electoral
+chapter was still undecided in December 1950 (the Assembly reaches it in January 1951), so FPTP. HALT at 1951-02 with
+a general_election proposal: KSC 129 of 160, majority. The MMP-design halt and a set mmp_rule are both covered by tests.
