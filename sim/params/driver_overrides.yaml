@@ -1,0 +1,5 @@
+# Alternate-world changes to real drivers (sim/BUILD-PLAN.md P2-3). Empty by default: the real series are used.
+# Each override: {id, name, from: "YYYY-MM", to: "YYYY-MM", factor, reason, assumption}; `name` is a key of
+# drivers.yaml `prices`, or wpi_india, or inr_usd. The value is multiplied by `factor` for from <= month <= to.
+# Every override needs the user's approval of its reason first; each use is logged in the month's drivers.
+overrides: []

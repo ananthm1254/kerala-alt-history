@@ -1,7 +1,7 @@
 """Monthly money engine wrapper around kerala_sim.monthly.economy_m.
 
-Interim: loads WPI anchors from sim/params/wpi_anchors.yaml into the global
-eco.WPI_ANCHORS dictionary until the world-driver library is ready (BUILD-PLAN P2-3).
+Loads WPI anchors from the world-driver library (BUILD-PLAN P2-3) into the global
+eco.WPI_ANCHORS dictionary.
 """
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from .. import drivers
 from ..contract import BaseEngine, Result, Tick, labels, parse_label
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
@@ -18,7 +19,7 @@ from .agriculture import prev_label
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("agriculture.food",)
+    reads = ("agriculture.food", "drivers.month")
     writes = ("money.month",)
 
     def __init__(self) -> None:
@@ -26,10 +27,7 @@ class Money(BaseEngine):
         self.cpi_history: list[float] = []
 
     def init(self, world, tick: Tick) -> None:
-        p = paths.SIM / "params" / "wpi_anchors.yaml"
-        if p.is_file():
-            anchors = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-            eco.WPI_ANCHORS.update(anchors)
+        eco.WPI_ANCHORS.update(drivers.wpi_anchors())
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         if (tick.year, tick.month) >= (1948, 1):
@@ -38,10 +36,16 @@ class Money(BaseEngine):
         mo = eco.money_month(self.ms, tick.year, tick.month, food["open_market_premium"])
         world.put("money.month", mo, self.key)
 
+        try:
+            inr_usd_val = world.get("drivers.month", self.key)["inr_usd"]
+        except KeyError:
+            inr_usd_val = drivers.inr_usd(tick.label)
+
         indicators = {
             "cpi_1939_100": round(mo["cpi_kerala"], 1),
             "wpi_india_1939_100": round(mo["wpi_india"], 1),
             "inr_per_krs": 1.0,
+            "usd_per_krs": round(1.0 / inr_usd_val, 5),
             "rbk_notes_crore": round(mo["rbk_notes_crore"], 1),
         }
         if len(self.cpi_history) >= 12:
