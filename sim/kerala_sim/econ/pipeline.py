@@ -23,6 +23,7 @@ import yaml
 
 from ..paths import SIM
 from . import accounts, benchmark, external, firms2, fiscal, households, inputs, labour, migration, production
+from . import ledger as ledger_mod
 from .drivers import _ser, _trend, drivers
 from .state import SECTORS, EconState
 
@@ -109,11 +110,13 @@ class Model:
     pop0: float = 0.0
     priv0: float = 0.0
     survey: float = 1.0
+    ledger: list = field(default_factory=list)
+    ledger_notes: dict = field(default_factory=dict)
 
     # ------------------------------------------------------------------ construction
     @classmethod
     def new(cls, mode: str = "real", start: int | None = None, D: int = 1, seed: int = 0, policy: dict | None = None,
-            par: dict | None = None) -> "Model":
+            par: dict | None = None, ledger: list | None = None) -> "Model":
         par = par or production.load_params()
         pp = load_params()
         if mode == "sovereign":
@@ -140,6 +143,7 @@ class Model:
             fcal, fs = fiscal.calibrate_sovereign(bm, fpar, D)
         m = cls(mode, D, seed, policy, par, pp, cal, core, fcal, fs, external.calibrate(mode), None, lpar=lpar, rng=rng,
                 rng_f=np.random.default_rng(seed + 1))
+        m.ledger = list(ledger or [])
         m.static_over = static
         base_fn = cal.drv_fn
 
@@ -316,6 +320,8 @@ class Model:
             rst = np.asarray(drv.govt_share) * Y
         fs = fiscal.step(self.fcal, self.fs, year, va, pop, rev_spend_total=rst, policy=self.policy.get("fiscal"),
                          state_share=share, gov_consumption=mac["G"] if self.mode == "sovereign" else None)
+        if self.ledger and self.mode == "sovereign":
+            self.ledger_notes[year] = ledger_mod.apply(fs, year, ledger_mod.entries_for(self.ledger, year))
         self.fs, self.core = fs, core
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
@@ -349,8 +355,8 @@ def prices_cpi(core, cal) -> np.ndarray:
 
 
 def run(mode: str = "real", start: int | None = None, end: int = 1990, D: int = 1, seed: int = 0,
-        policy: dict | None = None) -> Model:
-    m = Model.new(mode, start, D, seed, policy)
+        policy: dict | None = None, ledger: list | None = None) -> Model:
+    m = Model.new(mode, start, D, seed, policy, ledger=ledger)
     m.run(end)
     return m
 

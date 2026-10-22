@@ -6,7 +6,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
-from ...econ import feeds, pipeline
+from ...econ import feeds, ledger, pipeline
 from ...econ.pipeline import Model
 from .agriculture import prev_label
 
@@ -40,7 +40,8 @@ class EconAnnual(BaseEngine):
             cfg = _load_adapters().get("econ", {})
             mode = cfg.get("mode", "sovereign")
             seed = int(cfg.get("seed", 0))
-            self.model = Model.new(mode=mode, seed=seed)
+            led = ledger.load() if cfg.get("ledger", False) else None
+            self.model = Model.new(mode=mode, seed=seed, ledger=led)
             if self.model.core.year in self.model.states:
                 self.states[self.model.core.year] = self.model.states[self.model.core.year]
 
@@ -122,7 +123,7 @@ class EconAnnual(BaseEngine):
                 "econ_gdp_crore": econ_year["gdp_crore"],
                 "econ_growth_per_head": pol_inputs["growth"],
             },
-            assumptions=["A-WO2"],
+            assumptions=["A-WO2", "A-LG1", "A-LG2"],
         )
 
     def save(self, folder: Path) -> None:

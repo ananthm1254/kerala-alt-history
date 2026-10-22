@@ -5,4 +5,5 @@ politics:
   food_premium_weight: 0.5
 econ:
   mode: sovereign
-  seed: 0              # the econ engine's own seed (its draws are internal; A-WO2)
+  seed: 1949           # the seed the approved 1949 run used for E1 (feeds.run_canon(1949, seed=1949)); A-WO2
+  ledger: true         # apply sim/params/policy_ledger.yaml (A-LG1, A-LG2)
