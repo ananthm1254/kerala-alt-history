@@ -237,7 +237,7 @@ Sources: *Kerala District Gazetteers: Quilon* (1964), pp. 302–303; Wikipedia, 
 * **Plant Machinery**: Four horizontal Pelton wheel reaction turbines driving alternators rated at **12,000 kW (12 MW) each**, giving a total installed capacity of **48,000 kW (48 MW)**.
 
 ### Commissioning Dates [S][W]
-* **Unit 1 Commissioning**: **1 May 1954** [W] (KSEB historical records / system statistics).
+* **Unit 1 Commissioning**: [?] 1 May 1954 is not on any page opened in T-0033 (Claude's review, 2026-10-22); only the year 1954 is supported.
 * **Station Full Commissioning**: **1954** [W][S].
   > Quote: `"The project was commissioned in 1954 with a capacity of 48 MW (4 x 12 MW)."` (Wikipedia, *Sengulam Dam*, citing KSEB Dam Safety records).
 

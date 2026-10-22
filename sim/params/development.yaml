@@ -10,9 +10,12 @@ running_cost_cap:                       # B4 (a), A-51c (Claude, weak)
                                         # so growth from it stayed zero in 1952 and nothing could open; T-0029 review)
 power:                                  # D1: industry needs power; hydro supplies it
   base_mw: 38.5                         # canon: Pallivasal I and II (state/world-state.md, 1947)
-  base_load_mw_1951: 30.0               # A-51m (Claude, weak): about 80% of capacity already loaded in 1951; no 1951
-                                        # load figure found (research/real-project-costs-1945-1960.md)
-  base_load_growth_pa: 0.08             # A-51m (Claude, weak)
+  base_load_mw_1951: 30.0               # A-51m (Claude, moderate; T-0033, research/real-power-travancore-cochin-1948-1956.md):
+                                        # 1948-49 Pallivasal peak 17.5 MW with 3.5 MW of FACT and aluminium load cut, plus
+                                        # Papanasam and Trivandrum thermal: about 25 MW uncut; 6% a year to 1951 and
+                                        # Malabar's ~1.5 MW give about 30 (1951 generation 163.8 MU = 18.7 MW average)
+  base_load_growth_pa: 0.08             # A-51m: real sales grew 6% a year while supply was short (1948-51) and 11% in
+                                        # 1951-56 including the aluminium smelter's doubling; 8% between
 private_credit:                         # D2 (a): Industrial Bank credit line for local private firms (A-51n, Claude, weak)
   lend_max_lakh_pa: 30.0                # how fast local firms can take up the line
   loan_years: 7                         # as the World Bank's 7-year machinery loans (India 1949, Pakistan 1952;

@@ -274,7 +274,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-51j | Each batch of 10 rural health centres cuts the national death rate by 0.3 per 1,000 (5% fewer deaths where they serve, about a third of the rural population; Claude, weak) | params/projects.yaml |
 | A-51k | No polytechnic, teacher-college or school-building cost found: Rs 10 lakh a polytechnic or teacher college, Rs 20 lakh a year for school buildings, Rs 5 lakh a year for scholarships (Claude placeholders, weak) | params/projects.yaml |
 | A-51l | Sengulam costed from the real Poringalkuthu scheme (Rs 399 lakh for 32 MW, Trichur gazetteer): about Rs 12.5 lakh a MW, 48 MW (weak) | params/projects.yaml |
-| A-51m | Grid load already on the 38.5 MW in 1951: 30 MW, growing 8% a year (no 1951 load figure found; weak) | params/development.yaml |
+| A-51m | Grid load already on the 38.5 MW in 1951: 30 MW, growing 8% a year (derived from the 1948-49 Pallivasal peak and cuts, 1951 generation and 1948-56 sales growth, T-0033; moderate) | params/development.yaml |
 | A-51n | Private credit line: Rs 30 lakh a year lent, 7-year loans at 5%, 3% default, output 0.33 a year per rupee of capital, a job per Rs 10,000 (weak) | params/development.yaml |
 | A-51o | Delay and overrun multipliers: default median 1.2 and 1.15; hydro 1.4 and 1.3 (Poringalkuthu: work from 1946, first power 1957; weak) | params/development.yaml |
 | A-51p | Plant costs, outputs and power needs not in the research: FACT expansion at Sindri's cost per tonne (Rs 18.41 crore for 350,000 t), rare-earths plant Rs 100 lakh, dock Rs 200 lakh, power needs, jobs (weak) | params/projects.yaml |

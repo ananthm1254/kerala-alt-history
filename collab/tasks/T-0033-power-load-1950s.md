@@ -51,3 +51,4 @@ Lok Sabha answers on eparlib.nic.in.
 - `research/real/LOOKUP.md`, `research/real-external-finance-1948-1958.md` (the quote style).
 
 ## Review
+Merged 2026-10-22 by Claude. Claude downloaded every cited page and found all 39 quotes on them; checked the context of the bare-number quotes for 1951 (33,180 kW, 163.834 MU sit in the Travancore-Cochin row). One unsupported date (Sengulam unit 1 on 1 May 1954) marked [?]; the year 1954 stands. Used for A-51m: the 1951 grid load (30 MW) and its growth (8%) are kept, now derived from the data.
