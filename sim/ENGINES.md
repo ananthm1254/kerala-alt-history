@@ -250,6 +250,8 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-PO-N3 | News from imported (canon) months is never applied to native politics (C) | world/engines/politics.py |
 | A-PO-E1 | The World runs a general election only in a month the user has set in world_adapters.yaml; a due election without one halts the run (C) | world/engines/politics.py, params/world_adapters.yaml |
 | A-MO6 | Kerala rupee from August 1950 (user decision M1 b): a par of 21 US cents with a published basket rule; placeholder weights Indian rupee 0.5, sterling 0.3, dollar 0.2 until trade shares are measured (weak) | timeline/1950/_year.md; money engine (parity block to build before 1966) |
+| A-MO7 | The Reserve Bank of Kerala moves its reserves from Indian-rupee assets to the basket's currency mix over 12 months from the par date (weak) | world/fx.py, params/fx.yaml |
+| A-MO8 | The RBK's gain or loss on revaluing its reserves at a parity event is reported (rbk_fx_valuation_crore), not fed back into the note cover (C) | world/fx.py, world/engines/money.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 

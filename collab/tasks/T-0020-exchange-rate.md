@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -181,4 +181,7 @@ def test_save_load(tmp_path):          # par_usd, par_label and resets survive s
 - `sim/tests/test_world_drivers.py`, `test_world_big.py`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 9 tests; 236 pass on main. 1950 (not canon): par 21 US cents from 1950-08, inr_per_krs 1.0,
+and the reserves' INR share falls by 1/24 a month towards the basket. The test-only Indian devaluation resets the par by
+the rule and lowers Kerala's CPI. Note: after a parity change the indicator wpi_india_1939_100 is India's WPI in Kerala
+rupees (money_month returns the scaled value). Rename or split it when the first real parity change comes (1966).

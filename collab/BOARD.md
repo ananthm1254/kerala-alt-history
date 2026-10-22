@@ -5,7 +5,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
 | T-0018 | K7 effects layer: outcomes change engine inputs (P1-8) | cli (Gemini) | dispatched | agy/T-0018 | parallel with T-0020 |
-| T-0020 | Exchange-rate block: dollar par and basket rule (P1-10) | cli (Gemini) | dispatched | agy/T-0020 | parallel with T-0018 |
+| T-0020 | Exchange-rate block: dollar par and basket rule (P1-10) | cli (Gemini) | reviewed (merged) | agy/T-0020 | 9 tests, 236 pass; no 1950 rate changes, rule tested on a TEST event |
 | T-0019 | Election system from the Constitution (P1-9) | cli (Gemini) | open | agy/T-0019 | after T-0018 |
 | T-0017 | Real world 1950 into research/real/1950.md | cli (Gemini) | reviewed (merged) | agy/T-0017 | 79 pages fetched; corrected the 1950 proposal |
 | T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | reviewed (merged) | agy/T-0014 | 11 tests, 217 pass; 1947-49 K7 draws replay exactly |
