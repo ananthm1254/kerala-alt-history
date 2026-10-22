@@ -11,12 +11,13 @@ from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick
 from ..kits.negotiate import load, draw_file, month_of
+from ..effects import effects_of
 
 
 class Negotiations(BaseEngine):
     key = "negotiations"
     cadence = frozenset({"M"})
-    writes = ("negotiations.outcomes",)
+    writes = ("negotiations.outcomes", "negotiations.resolved")
     FOLDER: Path | None = None
 
     def __init__(self) -> None:
@@ -24,6 +25,7 @@ class Negotiations(BaseEngine):
         self.drawn_years: set[str] = set()
         self.pending: dict[str, list] = {}
         self._seen_runs: set[str] = set()
+        self._menus: dict = {}
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         for run in canon.spans():
@@ -38,6 +40,7 @@ class Negotiations(BaseEngine):
                 for k, v in cur_run.k7().items():
                     self.outcomes[k] = v["outcome"]
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
+        world.put("negotiations.resolved", [], self.key)
         return Result()
 
     def handover(self, world, tick: Tick, canon) -> None:
@@ -48,6 +51,7 @@ class Negotiations(BaseEngine):
                     for k, v in run.k7().items():
                         self.outcomes[k] = v["outcome"]
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
+        world.put("negotiations.resolved", [], self.key)
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = str(tick.year)
@@ -55,6 +59,8 @@ class Negotiations(BaseEngine):
             mf = load(y, folder=self.FOLDER)
             self.drawn_years.add(y)
             if mf:
+                for menu in mf.menus:
+                    self._menus[menu.key] = menu
                 results = draw_file(mf, rng)
                 for menu in mf.menus:
                     lbl = month_of(menu, results) or tick.label
@@ -63,11 +69,26 @@ class Negotiations(BaseEngine):
                     self.pending.setdefault(lbl, []).append((menu.key, menu.canon, results[menu.key]))
         draws = []
         proposals = []
+        resolved = []
         for (k, canon_flag, r) in self.pending.pop(tick.label, []):
             draws.append({"kind": "negotiation", "id": k, **r})
             if r.get("void"):                                  # A-NG4: its condition failed; drawn, never used
                 continue
             self.outcomes[k] = r["outcome"]
+            menu = self._menus.get(k)
+            if menu is None:
+                mf = load(y, folder=self.FOLDER)
+                if mf:
+                    for m in mf.menus:
+                        self._menus[m.key] = m
+                menu = self._menus.get(k)
+            resolved.append({
+                "key": k,
+                "outcome": r["outcome"],
+                "label": tick.label,
+                "year": y,
+                "effects": effects_of(menu, r["outcome"]),
+            })
             if canon_flag:
                 proposals.append({
                     "engine": "negotiations",
@@ -78,6 +99,7 @@ class Negotiations(BaseEngine):
                     "options": r.get("probs", {}),
                 })
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
+        world.put("negotiations.resolved", resolved, self.key)
         return Result(draws=draws, proposals=proposals, assumptions=["A-NG1", "A-NG2", "A-NG4"])
 
     def save(self, folder: Path) -> None:

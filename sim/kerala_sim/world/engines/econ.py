@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import dataclasses
 import pandas as pd
 import yaml
 
@@ -28,7 +29,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ()
+    reads = ("effects.ledger",)
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check")
 
     def __init__(self) -> None:
@@ -92,6 +93,32 @@ class EconAnnual(BaseEngine):
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year
+        try:
+            effects_ledger = world.get("effects.ledger", self.key) or []
+        except KeyError:
+            effects_ledger = []
+
+        if self.model is None:
+            self._ensure_model(y - 1)
+
+        proposals = []
+        existing_ids = {e.id for e in self.model.ledger}
+        entry_fields = {f.name for f in dataclasses.fields(ledger.Entry)}
+        for entry in effects_ledger:
+            if entry["id"] not in existing_ids:
+                if entry["year"] > self.model.core.year:
+                    kwargs = {k: entry[k] for k in entry_fields if k in entry}
+                    self.model.ledger.append(ledger.Entry(**kwargs))
+                    existing_ids.add(entry["id"])
+                else:
+                    proposals.append({
+                        "engine": "econ",
+                        "kind": "ledger_effect_too_late",
+                        "id": f"late-{entry['id']}",
+                        "p": 1.0,
+                        "text": f"Ledger entry {entry['id']} for year {entry['year']} arrived too late (model at {self.model.core.year})",
+                    })
+
         self._ensure_model(y)
 
         sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
@@ -123,6 +150,7 @@ class EconAnnual(BaseEngine):
                 "econ_gdp_crore": econ_year["gdp_crore"],
                 "econ_growth_per_head": pol_inputs["growth"],
             },
+            proposals=proposals,
             assumptions=["A-WO2", "A-LG1", "A-LG2"],
         )
 
