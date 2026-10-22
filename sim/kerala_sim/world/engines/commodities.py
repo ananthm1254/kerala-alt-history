@@ -60,6 +60,10 @@ class Commodities(BaseEngine):
         for c, val in rel.items():
             indicators[f"export_price_rel_{c}"] = round(val, 3)
 
+        transfer_total = float(out.get("transfer_total_lakh", 0.0))
+        if transfer_total > 0:
+            indicators["fund_transfer_lakh"] = round(transfer_total, 2)
+
         events: list[dict] = []
         if tick.label == self.cfg.get("start", "1950-08"):
             priced = [c for c, c_info in self.cfg.get("commodities", {}).items() if c_info.get("price") is not None]

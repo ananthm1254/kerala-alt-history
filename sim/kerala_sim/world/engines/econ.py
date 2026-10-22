@@ -29,7 +29,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("effects.ledger",)
+    reads = ("effects.ledger", "development.ledger")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check")
 
     def __init__(self) -> None:
@@ -97,6 +97,10 @@ class EconAnnual(BaseEngine):
             effects_ledger = world.get("effects.ledger", self.key) or []
         except KeyError:
             effects_ledger = []
+        try:
+            dev_ledger = world.get("development.ledger", self.key) or []
+        except KeyError:
+            dev_ledger = []
 
         if self.model is None:
             self._ensure_model(y - 1)
@@ -104,7 +108,7 @@ class EconAnnual(BaseEngine):
         proposals = []
         existing_ids = {e.id for e in self.model.ledger}
         entry_fields = {f.name for f in dataclasses.fields(ledger.Entry)}
-        for entry in effects_ledger:
+        for entry in effects_ledger + dev_ledger:
             if entry["id"] not in existing_ids:
                 if entry["year"] > self.model.core.year:
                     kwargs = {k: entry[k] for k in entry_fields if k in entry}
