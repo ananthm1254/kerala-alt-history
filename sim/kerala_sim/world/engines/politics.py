@@ -8,6 +8,7 @@ from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError
 from ...politics.world import PoliticalWorld
+from .. import news
 from .agriculture import prev_label
 
 
@@ -21,16 +22,20 @@ def _load_adapters() -> dict:
 class Politics(BaseEngine):
     """Monthly politics engine adapter wrapping kerala_sim.politics.world.PoliticalWorld."""
 
+    NEWS_PATH = None
     key = "politics"
     cadence = frozenset({"M"})
     calendar_keys = ("politics", "opinion", "government", "elections")
-    reads = ("econ.politics_inputs", "agriculture.food", "money.month")
+    reads = ("econ.politics_inputs", "agriculture.food", "money.month", "~hazards.outcomes")
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
 
     def __init__(self) -> None:
         self.pw: PoliticalWorld | None = None
         self.cpi_hist: list[float] = []
         self._election_due_years: set[int] = set()
+        self.news_active: list[dict] = []
+        self._news_cfg = None
+        self._last_was_import = False
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record
@@ -46,7 +51,16 @@ class Politics(BaseEngine):
             self.key,
         )
         world.put("politics.unrest", ind["unrest"], self.key)
+        self._last_was_import = True
         return Result()
+
+    def _active_news_tick(self) -> list[dict]:
+        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0."""
+        events = [item["event"] for item in self.news_active]
+        for item in self.news_active:
+            item["left"] -= 1
+        self.news_active = [item for item in self.news_active if item["left"] > 0]
+        return events
 
     def handover(self, world, tick: Tick, canon) -> None:
         prev = prev_label(tick.label)
@@ -80,13 +94,25 @@ class Politics(BaseEngine):
         m = tick.month
         self.pw.year = y + (m - 1) / 12
 
+        if self._news_cfg is None:
+            self._news_cfg = news.load(self.NEWS_PATH)
+        if not self._last_was_import:
+            try:
+                lagged = world.get("~hazards.outcomes", self.key) or {}
+            except KeyError:
+                lagged = {}
+            self.news_active += news.from_hazards(lagged, self._news_cfg, prev_label(tick.label))
+        self._last_was_import = False
+        self.news_active += news.dated_for(tick.label, self._news_cfg)
+        events = self._active_news_tick()
+
         inp = {
             "growth": growth,
             "inflation": float(inflation),
             "union": union,
             "lang_status": lang_status,
             "food": food_in,
-            "events": [],
+            "events": events,
             "policy_effects": list(self.pw.policies_in_force),
         }
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
@@ -135,9 +161,15 @@ class Politics(BaseEngine):
             "intention_ksc": round(intention.get("kerala_state_congress", 0.0), 3),
             "intention_cpk": round(intention.get("communist_party", 0.0), 3),
             "unrest": unrest,
+            "news_active": len(events),
         }
 
-        return Result(draws=res_draws, indicators=indicators, proposals=res_proposals)
+        return Result(
+            draws=res_draws,
+            indicators=indicators,
+            proposals=res_proposals,
+            assumptions=["A-PO-N1", "A-PO-N2", "A-PO-N3"],
+        )
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
@@ -147,6 +179,9 @@ class Politics(BaseEngine):
         (folder / "cpi_hist.json").write_text(json.dumps(self.cpi_hist), encoding="utf-8")
         (folder / "election_due_years.json").write_text(
             json.dumps(list(self._election_due_years)), encoding="utf-8"
+        )
+        (folder / "news_active.json").write_text(
+            json.dumps(self.news_active, indent=2), encoding="utf-8"
         )
 
     def load(self, folder: Path) -> None:
@@ -159,3 +194,6 @@ class Politics(BaseEngine):
         p_el = folder / "election_due_years.json"
         if p_el.is_file():
             self._election_due_years = set(json.loads(p_el.read_text(encoding="utf-8")))
+        p_news = folder / "news_active.json"
+        if p_news.is_file():
+            self.news_active = json.loads(p_news.read_text(encoding="utf-8"))
