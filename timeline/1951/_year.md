@@ -1,6 +1,6 @@
 ---
 period: 1951
-status: approved (part 1); part 2 proposed  # user, 2026-10-22: part 1 subject to the T-0026 fact check
+status: approved (parts 1 and 2)  # user, 2026-10-22: part 1 subject to the T-0026 fact check; part 2 as recommended
 summary: "Year proposal for 1951, part 1: the new House and the Constitution's electoral chapter, the use of the Commodity Stabilisation Fund (education and health, critical industries, a reserve), Mahé, the Japanese peace treaty, and the year's negotiations."
 sim_runs: [world-1947-08_1951-02-month-1950-s1950, kickoff-1951-preview-s1951]
 ---
@@ -269,6 +269,12 @@ the month run.
 ---
 
 ## Year proposal 1951, part 2 (for the user)
+> **Approved 2026-10-22 as recommended** (user: "Approve the 1951 proposal part 2 as recommended"):
+> - H1 (b): Sengulam starts in August 1951 on the fund's money, and later loans and grants repay the fund.
+> - H2 (a), H3 (a) (the finance menus as listed), H4 (a) Rs 30 lakh a year, H5 (research on the 1950-52 power load
+>   before the month run), H6 (a) 0.7 times the strike rate in the new plants, H7 (drop the Constituent Assembly head
+>   after adoption).
+> - The Asian Games menu as proposed.
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Evidence: the kickoff run
 `kickoff-1951-preview-s1951` (`sim/periods/y1951.py --preview --mc 30 --end 1954-12`).*
 

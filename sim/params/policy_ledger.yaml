@@ -82,3 +82,10 @@ entries:
     head: "the Asian Games team (new)"
     title: "The Games are over (one-off)"
     source: "timeline/1950/_year.md part 2, B1 (a): the Games head is a one-off; A-LG4"
+  # 1951 part 2 (timeline/1951/_year.md, approved by the user 2026-10-22: H7)
+  - id: PL-1952-03
+    year: 1952
+    kind: drop_head
+    head: "the Constituent Assembly"
+    title: "The Constitution is adopted (July 1951 in every kickoff seed); the Constituent Assembly head ends"
+    source: "timeline/1951/_year.md part 2, H7; A-LG4"

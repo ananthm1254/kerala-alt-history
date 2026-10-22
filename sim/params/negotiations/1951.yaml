@@ -1,6 +1,6 @@
-# K7 menus for 1951. The menus marked APPROVED come from timeline/1951/_year.md part 1, section F (approved by the
-# user 2026-10-22, subject to the T-0026 fact check, which changed no weight). The menus marked PROPOSED are part 2's
-# external-finance menus (not yet approved): they are here so the kickoff evidence run can show their effect.
+# K7 menus for 1951. All approved by the user 2026-10-22: the first twelve in timeline/1951/_year.md part 1, section F
+# (subject to the T-0026 fact check, which changed no weight); the external-finance menus and the Asian Games menus in
+# part 2 (H3 and section I, approved as recommended).
 # Weights are Claude's (A-NG3, weak). Drawn once at the first native month of 1951, in this order (A-NG1); every
 # outcome comes back to the user as a proposal until the 1951 months are approved (A-NG2).
 year: "1951"
@@ -157,7 +157,7 @@ menus:
       "an exchange of letters": [{kind: fact, name: ceylon_letters, value: true}]
       "a residence quota": [{kind: fact, name: ceylon_quota, value: true}]
 
-  # ---------------------------------------------------------------- PROPOSED (part 2, external finance; not approved)
+  # ---------------------------------------------------------------- APPROVED (part 2, H3: external finance)
   - key: wb_sengulam_month
     title: "If the World Bank's appraisal runs into 1952: the month of its answer"
     requires: {menu: world_bank_power, equals: "appraisal runs into 1952"}
@@ -203,3 +203,26 @@ menus:
     effects:
       "approved": [{kind: fact, name: wb_cochin_dock, value: "approved"}]
       "refused": [{kind: fact, name: wb_cochin_dock, value: "refused"}]
+
+  # ---------------------------------------------------------------- APPROVED (part 2, section I: the first Asian Games,
+  # New Delhi, March 1951; football and athletics, approved S1 (a) in 1950)
+  - key: asian_games_football
+    title: "Kerala's football team at the first Asian Games"
+    options:
+      "out in the first round": 0.45
+      "a semi-final lost": 0.35
+      "the final lost": 0.15
+      "gold": 0.05
+    month: "1951-03"
+    effects:
+      "the final lost": [{kind: news, months: 2, approval: 0.003}]
+      "gold": [{kind: news, months: 3, approval: 0.008}]
+  - key: asian_games_athletics
+    title: "Kerala's athletes at the first Asian Games"
+    options:
+      "no medal": 0.50
+      "one or two bronzes": 0.35
+      "a gold": 0.15
+    month: "1951-03"
+    effects:
+      "a gold": [{kind: news, months: 2, approval: 0.003}]
