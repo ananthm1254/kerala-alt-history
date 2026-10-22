@@ -1,6 +1,6 @@
 ---
 period: 1951
-status: proposed          # nothing here is canon until the user approves
+status: approved (part 1, subject to the T-0026 fact check)  # user, 2026-10-22
 summary: "Year proposal for 1951, part 1: the new House and the Constitution's electoral chapter, the use of the Commodity Stabilisation Fund (education and health, critical industries, a reserve), Mahé, the Japanese peace treaty, and the year's negotiations."
 sim_runs: [world-1947-08_1951-02-month-1950-s1950]
 ---
@@ -8,6 +8,13 @@ sim_runs: [world-1947-08_1951-02-month-1950-s1950]
 # 1951
 
 ## Year proposal 1951, part 1 (for the user)
+> **Approved 2026-10-22 as recommended, subject to the T-0026 fact check** (user: "Approve the 1951 proposal part 1 as
+> recommended (subject to the T-0026 fact check)").
+> - **Taken as approved:** G1–G4 (a, a, a, the trigger at 0.35); B1 (a), B2 (c), B3 (a), B4 (a); C1 in the order 1, 6, 3,
+>   2, 5, 4, 7; D1 (projects 1–3 now, 4–5 from 1953), D2 (a, about 75/25), D3 (a), D4 (b); F1 (a), F2 (c), F3 (a),
+>   F4 (c), F5 (a); the F menus as listed; O1 (b).
+> - **When T-0026 is reviewed:** any item whose facts change comes back to you, with the change marked. Everything
+>   else stands.
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as
 recommended" takes all of them. It assumes the 1950 batch (draft) is approved as drawn. Part 1 covers what the World
 needs before it can run past the February 1951 election: the new House, the Constitution, the fund, foreign policy and
