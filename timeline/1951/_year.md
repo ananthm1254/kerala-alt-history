@@ -13,6 +13,9 @@ sim_runs: [world-1947-08_1951-02-month-1950-s1950]
 > - **Taken as approved:** G1–G4 (a, a, a, the trigger at 0.35); B1 (a), B2 (c), B3 (a), B4 (a); C1 in the order 1, 6, 3,
 >   2, 5, 4, 7; D1 (projects 1–3 now, 4–5 from 1953), D2 (a, about 75/25), D3 (a), D4 (b); F1 (a), F2 (c), F3 (a),
 >   F4 (c), F5 (a); the F menus as listed; O1 (b).
+> - **Changed by the user (2026-10-22), after the T-0029 review:** the B4 cap is measured from the 1950 budget, not
+>   1951. 1951 was the boom peak: E1's ordinary revenue falls from 2,873 to 2,737 lakh in 1952, so growth since 1951
+>   stayed zero and nothing could open.
 > - **When T-0026 is reviewed:** any item whose facts change comes back to you, with the change marked. Everything
 >   else stands.
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as

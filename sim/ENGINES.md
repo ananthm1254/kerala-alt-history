@@ -264,7 +264,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-CM2 | Prices in their market's own units, only the relative to the 1949 mean used; the fund earns no interest and is off-budget; it does not yet feed money or E1 (C) | world/kits/commodity.py |
 | A-51a | The 1951 fund projection holds 1949 export volumes (A-CM1); prices after 1951 are interpolated between annual points (weak) | sim/periods/y1951_fund_path.py |
 | A-51b | MMP trigger: the Congress brings an MMP bill when its chance of losing an FPTP majority at the next election passes 0.35; outside pressure (menu N8) lowers it by 0.10 for that year (Claude, weak; approved G4) | politics (T-0029, to build) |
-| A-51c | New running costs from Development Fund projects capped at one-third of ordinary revenue growth since 1951 (Claude, weak; approved B4) | params/development.yaml |
+| A-51c | New running costs from Development Fund projects capped at one-third of ordinary revenue growth since 1950, the last pre-boom budget (Claude, weak; approved B4; base year 1950 by the user, 2026-10-22) | params/development.yaml |
 | A-51d | Industry's 40% split about 75% joint ventures, 25% private credit line (Claude, weak; approved D2) | params/development.yaml |
 | A-51e | Labour-hazard factor for the new plants below real Kerala's, set in 1951 part 2 from T-0027 strike data (approved D4) | to set |
 | A-51f | From 1952-08 the windfall duty and release rule use a 36-month moving base (approved B2 c) | params/commodities.yaml |

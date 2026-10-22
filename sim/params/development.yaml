@@ -6,7 +6,8 @@ act_from: "1951-08"                     # B1 (a): the Kerala Development Fund Ac
 accounts: {edu_health: 0.30, industry_jv: 0.30, private_credit: 0.10}
 running_cost_cap:                       # B4 (a), A-51c (Claude, weak)
   share_of_revenue_growth: 0.3333
-  revenue_base_year: 1951               # ordinary revenue of the 1951 budget is the base
+  revenue_base_year: 1950               # user 2026-10-22: the pre-boom 1950 budget is the base (1951 was the boom peak,
+                                        # so growth from it stayed zero in 1952 and nothing could open; T-0029 review)
 power:                                  # D1: industry needs power; hydro supplies it
   base_mw: 38.5                         # canon: Pallivasal I and II (state/world-state.md, 1947)
   base_load_mw_1951: null               # load already on the grid in 1951 (research)
