@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -60,4 +60,11 @@ Use the T-0010 conventions for `period` (YYYY-MM) and `note` (page or table numb
   `research/real/1950.md` (style)
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-22: merged (no-ff) after fixes on the branch (5c3899b). The dispatcher flagged 16 cited URLs never
+opened in the run. The 77 Colombo rows (CBSL Table 32) cite a CBSL URL that returns 404; Claude fetched the real file
+the run opened (archives/en/1951_13_Appendix_02_en.pdf) and checked the tea and rubber values: they match, so the URLs
+were replaced. 13 note lines and 4 CSV rows (Singapore rubber Sep-Dec 1951, UN MBS Jun 1952) citing unopened URLs were
+lowered to [W] and marked. Singapore rubber 1949 monthly averages exactly to the annual 38.19. Not used: the Gazette
+pepper per candy (about Rs 874 per cwt at 500 lb, against the UN annual Rs 680 per cwt, inconsistent: [C] for later);
+coir has 1951 prices only, so the windfall rule (1949 base) still cannot price it. Conflict to resolve later: the
+pepper export duty is dated November 1949 in one note and the Finance Act 1950 in the earlier research file.

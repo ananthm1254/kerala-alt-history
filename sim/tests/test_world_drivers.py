@@ -42,7 +42,10 @@ def test_points_unknown_raises():
 def test_points_rubber():
     rub = drivers.points("rubber_rss1", "Straits cents per lb", "Singapore")
     assert rub["1950-08"] == 133.77
-    assert rub["1949-07"] == 38.19
+    # T-0025 added 1949-01..09 monthly; their 12-month mean with Oct-Dec is the annual 38.19, and a monthly value
+    # replaces the annual one placed at July (A-DR2)
+    assert rub["1949-07"] == 33.32
+    assert abs(sum(rub[f"1949-{m:02d}"] for m in range(1, 13)) / 12 - 38.19) < 0.005
     # 1950 annual is 108.18, but monthly 1950-07 is 95.16
     assert rub["1950-07"] == 95.16
     assert rub["1950-07"] != 108.18

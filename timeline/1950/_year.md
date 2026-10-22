@@ -173,6 +173,8 @@ years), and news shifts the target only while it is active.
 > census enumerates the reserved-seat castes only; S1 (a) football and athletics at the Asian Games. Written into
 > `sim/params/policy_ledger.yaml` (PL-1950-01..05, PL-1952-01..02) and `sim/params/hazards.yaml` (h2_drive). ME 1126 with
 > them: revenue 2,669, spending 2,548, a revenue surplus of 122 (preview, not the final month-run budget).
+> *Note (Claude, after T-0025 merged): with the real monthly Colombo tea prices for 1950 (tea dipped in mid-1950), the
+> preview is revenue 2,657, spending 2,538, surplus 119. No decision changes.*
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Evidence: the kickoff run
 `kickoff-1950-preview-s1950` (`sim/periods/y1950.py --preview --mc 30`), which uses:
 - **the World**, with every engine it has, run over 30 seeds from the approved canon to February 1951 with the part 1

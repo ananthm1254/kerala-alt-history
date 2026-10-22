@@ -45,7 +45,8 @@ User direction, 2026-10-21: agy's Claude models may be used until their quota ru
 **Google gives Claude models on Antigravity much smaller limits than Gemini Flash**, so Gemini is the workhorse.
 - `gemini-3.8-flash-high`: default for almost everything: research, verification, data plumbing, code, sim runs,
   bulk drafts. Tell it explicitly to cite as it goes (a URL fetched in the run for every `[S]`), or it tags from
-  memory (R-0001).
+  memory (R-0001). Also tell it to copy the exact URL it opened, never a tidied or guessed one: T-0025 read the right
+  CBSL file but cited a 404 path. Claude checks the dispatcher's UNSEEN list at review and lowers those lines to [W].
 - `claude-sonnet-4-6`: only short, hard coding tasks where Gemini has failed or the change is delicate.
 - `claude-opus-4-6-thinking`: rarely; a single hard bug. Design and causality stay with Claude Code.
 - If a run fails on quota, rerun the task on Gemini in the same worktree (the edits stay there) and note it on the
