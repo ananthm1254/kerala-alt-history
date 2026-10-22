@@ -1,0 +1,23 @@
+# Development Fund v1 (timeline/1951/_year.md part 1, approved by the user 2026-10-22: B1, B3, B4, C1, D1, D2).
+# Amounts in Rs lakh. `null` = not yet researched (T-0027); the kit then skips that piece and says so in `out["skipped"]`.
+act_from: "1951-08"                     # B1 (a): the Kerala Development Fund Act, with the ME 1127 budget
+# Shares of the gross fund (the reserve's 0.30 stays in commodities.yaml split.reserve_share). The transfer from the
+# commodities kit is divided in proportion: 0.30 : 0.30 : 0.10. A-51d: the industry 0.40 is split 75/25.
+accounts: {edu_health: 0.30, industry_jv: 0.30, private_credit: 0.10}
+running_cost_cap:                       # B4 (a), A-51c (Claude, weak)
+  share_of_revenue_growth: 0.3333
+  revenue_base_year: 1951               # ordinary revenue of the 1951 budget is the base
+power:                                  # D1: industry needs power; hydro supplies it
+  base_mw: 38.5                         # canon: Pallivasal I and II (state/world-state.md, 1947)
+  base_load_mw_1951: null               # load already on the grid in 1951 (research)
+  base_load_growth_pa: null             # yearly growth of that load (research)
+private_credit:                         # D2 (a): Industrial Bank credit line for local private firms
+  lend_max_lakh_pa: null                # how fast the line can be lent out (research or Claude, weak)
+  loan_years: null
+  interest_pa: null
+  default_pa: null
+  output_per_lakh_capital: null         # yearly output (Rs lakh) per Rs lakh of capital
+  jobs_per_lakh_capital: null
+risk:                                   # delay and overrun draws by kind (lognormal multipliers; research)
+  default: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}
+loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead

@@ -27,7 +27,38 @@ def load(path: Path | None = None) -> dict:
     for c, c_info in commodities.items():
         if not isinstance(c_info, dict) or "base_crore" not in c_info or c_info["base_crore"] is None:
             raise ValueError(f"Commodity '{c}' lacks base_crore")
+
+    if "split" in data and data["split"] is not None:
+        rs = data["split"].get("reserve_share")
+        if rs is not None:
+            if not (0.0 <= float(rs) <= 1.0):
+                raise ValueError(f"split.reserve_share must be in [0, 1], got {rs}")
+    if "moving_base_months" in data and data["moving_base_months"] is not None:
+        if int(data["moving_base_months"]) < 1:
+            raise ValueError(f"moving_base_months must be >= 1, got {data['moving_base_months']}")
+    if "reserve_interest_pa" in data and data["reserve_interest_pa"] is not None:
+        if float(data["reserve_interest_pa"]) < 0.0:
+            raise ValueError(f"reserve_interest_pa must be >= 0, got {data['reserve_interest_pa']}")
+
     return data
+
+
+def _minus_months(label: str, k: int) -> str:
+    """'1952-08', 1 -> '1952-07'; '1952-01', 1 -> '1951-12'; '1952-08', 36 -> '1949-08'."""
+    y = int(label[:4])
+    m = int(label[5:7])
+    tot = y * 12 + (m - 1) - k
+    ny = tot // 12
+    nm = (tot % 12) + 1
+    return f"{ny:04d}-{nm:02d}"
+
+
+@functools.lru_cache(maxsize=None)
+def moving_base(name: str, label: str, months: int) -> float:
+    """Mean of drivers.price(name, L)[0] over the `months` labels before `label` (L = label minus 1 month, minus 2
+    months, ... minus `months` months; `label` itself is not included). Use the helper _minus_months below."""
+    vals = [drivers.price(name, _minus_months(label, i))[0] for i in range(1, months + 1)]
+    return float(sum(vals) / float(months))
 
 
 @functools.lru_cache(maxsize=None)
@@ -81,6 +112,11 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
     duty_dict: dict[str, float] = {}
     release_dict: dict[str, float] = {}
     fund_dict: dict[str, float] = {}
+    transfer_dict: dict[str, float] = {}
+    interest_dict: dict[str, float] = {}
+    base_price_dict: dict[str, float] = {}
+
+    base_kind = "moving" if ("moving_base_from" in cfg and label >= cfg["moving_base_from"]) else "1949"
 
     for c, c_info in cfg.get("commodities", {}).items():
         price_name = c_info.get("price")
@@ -88,7 +124,10 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
             skipped.append(c)
             continue
 
-        base_p = base_price(price_name, base_year)
+        if "moving_base_from" in cfg and label >= cfg["moving_base_from"]:
+            base_p = moving_base(price_name, label, int(cfg["moving_base_months"]))
+        else:
+            base_p = base_price(price_name, base_year)
         rel = float(prices[price_name]) / base_p
         base_crore = float(c_info["base_crore"])
         B = base_crore * 100.0 / 12.0
@@ -98,7 +137,25 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
         below_run = (st["below_run"].get(c, 0) + 1) if rel < 1.0 else 0
         fund_before = float(st["fund"].get(c, 0.0))
         release = min(fund_before + duty, rate * B * (1.0 - rel)) if below_run >= release_after else 0.0
-        fund = fund_before + duty - release
+
+        split = cfg.get("split")
+        if split and label >= split["from"]:
+            rs = float(split["reserve_share"])
+            one_off = (1.0 - rs) * fund_before if label == split["from"] else 0.0
+            transfer = one_off + (1.0 - rs) * duty
+            fund = fund_before - one_off + rs * duty - release
+            if fund < 0.0:
+                release = release + fund
+                fund = 0.0
+        else:
+            transfer = 0.0
+            fund = fund_before + duty - release
+
+        if split and label >= split["from"]:
+            interest = fund * float(cfg.get("reserve_interest_pa", 0.0)) / 12.0
+            fund = fund + interest
+        else:
+            interest = 0.0
 
         st["fund"][c] = fund
         st["below_run"][c] = below_run
@@ -112,6 +169,9 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
         duty_dict[c] = duty
         release_dict[c] = release
         fund_dict[c] = fund
+        transfer_dict[c] = transfer
+        interest_dict[c] = interest
+        base_price_dict[c] = base_p
 
     out = {
         "label": label,
@@ -121,9 +181,15 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
         "duty_lakh": duty_dict,
         "release_lakh": release_dict,
         "fund_lakh": fund_dict,
+        "transfer_lakh": transfer_dict,
+        "interest_lakh": interest_dict,
+        "base_price": base_price_dict,
         "duty_total_lakh": sum(duty_dict.values()),
         "release_total_lakh": sum(release_dict.values()),
         "fund_total_lakh": sum(fund_dict.values()),
+        "transfer_total_lakh": sum(transfer_dict.values()),
+        "interest_total_lakh": sum(interest_dict.values()),
+        "base_kind": base_kind,
         "skipped": skipped,
         "first_release": first_release,
     }

@@ -1,0 +1,432 @@
+"""Development Fund kit v1 (timeline/1951/_year.md part 1: B1, B3, B4, C1, D1, D2). Amounts in Rs
+lakh. Pure functions; the engine (T-0029) keeps the state. A-51c, A-51d, A-51g; null parameters are skipped and
+listed in out["skipped"]."""
+from __future__ import annotations
+
+import copy
+import math
+from pathlib import Path
+import yaml
+
+from ...paths import SIM
+
+PATH = SIM / "params" / "development.yaml"
+PROJECTS_PATH = SIM / "params" / "projects.yaml"
+ACCOUNTS = ("edu_health", "industry_jv", "private_credit")
+HEALTH_KINDS = ("medical_college", "health_centre")
+EDUCATION_KINDS = ("polytechnic", "college", "school", "scholarship")
+INDUSTRY_KINDS = ("fertiliser", "minerals", "chemicals", "shipyard")
+
+
+def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
+    """Read both YAML files (utf-8). Return the development dict with an added key "projects" = the list from
+    projects.yaml. ValueError if: the three account keys are not exactly ACCOUNTS; an account share is negative; a
+    project id repeats; a project's account is not in ("edu_health", "industry_jv"); a project's kind is not in
+    HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + ("hydro",); a non-programme project's fund_share is not null
+    and not in (0, 1]."""
+    p_dev = Path(path) if path is not None else PATH
+    p_proj = Path(projects_path) if projects_path is not None else PROJECTS_PATH
+
+    dev_data = yaml.safe_load(p_dev.read_text(encoding="utf-8")) or {}
+    proj_data = yaml.safe_load(p_proj.read_text(encoding="utf-8")) or {}
+
+    data = copy.deepcopy(dev_data)
+    projects = proj_data.get("projects", [])
+    data["projects"] = projects
+
+    acc_dict = data.get("accounts", {})
+    if set(acc_dict.keys()) != set(ACCOUNTS) or len(acc_dict) != len(ACCOUNTS):
+        raise ValueError(f"Account keys must be exactly {ACCOUNTS}, got {list(acc_dict.keys())}")
+
+    for a, share in acc_dict.items():
+        if share is not None and float(share) < 0.0:
+            raise ValueError(f"Account share for '{a}' cannot be negative: {share}")
+
+    seen_ids = set()
+    valid_kinds = HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + ("hydro",)
+    for p in projects:
+        pid = p.get("id")
+        if pid in seen_ids:
+            raise ValueError(f"Duplicate project id: {pid}")
+        seen_ids.add(pid)
+
+        acc = p.get("account")
+        if acc not in ("edu_health", "industry_jv"):
+            raise ValueError(f"Project '{pid}' account must be in ('edu_health', 'industry_jv'), got '{acc}'")
+
+        k = p.get("kind")
+        if k not in valid_kinds:
+            raise ValueError(f"Project '{pid}' kind '{k}' is invalid")
+
+        if not p.get("programme"):
+            fs = p.get("fund_share")
+            if fs is not None and not (0.0 < float(fs) <= 1.0):
+                raise ValueError(f"Project '{pid}' fund_share must be in (0, 1], got {fs}")
+
+    return data
+
+
+def new_state(cfg: dict) -> dict:
+    """{"accounts": {a: 0.0 for a in ACCOUNTS},
+        "projects": {p["id"]: {"status": "planned", "start_label": None, "months_total": None, "months_done": 0,
+                               "cost_actual": None, "fund_need": None, "fund_paid": 0.0, "stalled_months": 0,
+                               "wait_loan_months": 0, "wait_budget_months": 0, "opened_label": None,
+                               "fund_covers_loan": False} for p in cfg["projects"]},
+        "private": {"outstanding": 0.0, "capital": 0.0, "lent_total": 0.0, "defaults_total": 0.0},
+        "running_total_lakh": 0.0}"""
+    return {
+        "accounts": {a: 0.0 for a in ACCOUNTS},
+        "projects": {
+            p["id"]: {
+                "status": "planned",
+                "start_label": None,
+                "months_total": None,
+                "months_done": 0,
+                "cost_actual": None,
+                "fund_need": None,
+                "fund_paid": 0.0,
+                "stalled_months": 0,
+                "wait_loan_months": 0,
+                "wait_budget_months": 0,
+                "opened_label": None,
+                "fund_covers_loan": False,
+            }
+            for p in cfg.get("projects", [])
+        },
+        "private": {
+            "outstanding": 0.0,
+            "capital": 0.0,
+            "lent_total": 0.0,
+            "defaults_total": 0.0,
+        },
+        "running_total_lakh": 0.0,
+    }
+
+
+def risk_for(cfg: dict, kind: str) -> dict:
+    """cfg["risk"][kind] if present, else cfg["risk"]["default"]."""
+    risk_dict = cfg.get("risk", {})
+    if kind in risk_dict:
+        return risk_dict[kind]
+    return risk_dict.get("default", {})
+
+
+def draw_build(cfg: dict, project: dict, rng) -> tuple[int, float]:
+    """(months_total, cost_actual) for a project that starts now. r = risk_for(cfg, project["kind"]).
+    If any of r's four values is None: return (int(project["build_months"]), float(project["cost_lakh"])) and draw
+    nothing. Else, in this order, delay = rng.lognormal(math.log(r["delay_median"]), r["delay_sigma"]) and
+    overrun = rng.lognormal(math.log(r["overrun_median"]), r["overrun_sigma"]);
+    return (max(1, round(project["build_months"] * delay)), project["cost_lakh"] * overrun)."""
+    r = risk_for(cfg, project.get("kind", ""))
+    keys = ("delay_median", "delay_sigma", "overrun_median", "overrun_sigma")
+    if any(r.get(k) is None for k in keys):
+        return int(project["build_months"]), float(project["cost_lakh"])
+
+    delay = rng.lognormal(math.log(float(r["delay_median"])), float(r["delay_sigma"]))
+    overrun = rng.lognormal(math.log(float(r["overrun_median"])), float(r["overrun_sigma"]))
+    months_total = max(1, round(float(project["build_months"]) * delay))
+    cost_actual = float(project["cost_lakh"]) * overrun
+    return months_total, cost_actual
+
+
+def power_balance(cfg: dict, state: dict, label: str) -> dict:
+    """{"supply_mw", "base_load_mw", "available_mw", "need_mw", "factor", "skipped"}.
+    supply = cfg["power"]["base_mw"] + sum of power_mw over projects with status "open" and kind "hydro".
+    If base_load_mw_1951 or base_load_growth_pa is None: base_load = 0.0 and "skipped" = ["power.base_load"]
+    (month_step adds it to its own skipped list and leaves the "skipped" key out of out["power"]); else "skipped" = [].
+    Else base_load = base_load_mw_1951 * (1 + growth) ** (year - 1951),
+    with year = int(label[:4]).
+    available = max(0.0, supply - base_load); need = sum of power_need_mw (None counts as 0) over open projects of the
+    INDUSTRY_KINDS; factor = 1.0 if need == 0 else min(1.0, available / need)."""
+    pw_cfg = cfg.get("power", {})
+    supply = float(pw_cfg.get("base_mw", 0.0))
+    for p in cfg.get("projects", []):
+        if p.get("kind") == "hydro" and state.get("projects", {}).get(p["id"], {}).get("status") == "open":
+            supply += float(p.get("power_mw") or 0.0)
+
+    bl_1951 = pw_cfg.get("base_load_mw_1951")
+    growth = pw_cfg.get("base_load_growth_pa")
+    if bl_1951 is None or growth is None:
+        base_load = 0.0
+        skipped = ["power.base_load"]
+    else:
+        skipped = []
+        year = int(label[:4])
+        base_load = float(bl_1951) * ((1.0 + float(growth)) ** (year - 1951))
+
+    available = max(0.0, supply - base_load)
+
+    need = 0.0
+    for p in cfg.get("projects", []):
+        if p.get("kind") in INDUSTRY_KINDS and state.get("projects", {}).get(p["id"], {}).get("status") == "open":
+            need += float(p.get("power_need_mw") or 0.0)
+
+    factor = 1.0 if need == 0.0 else min(1.0, available / need)
+
+    return {
+        "supply_mw": float(supply),
+        "base_load_mw": float(base_load),
+        "available_mw": float(available),
+        "need_mw": float(need),
+        "factor": float(factor),
+        "skipped": skipped,
+    }
+
+
+def month_step(
+    cfg: dict,
+    state: dict,
+    label: str,
+    transfer_lakh: float,
+    facts: dict,
+    revenue_now: float | None,
+    revenue_base: float | None,
+    rng,
+) -> tuple[dict, dict]:
+    """One month. Never changes `state` in place (copy.deepcopy first). Returns (new_state, out)."""
+    if label < cfg.get("act_from", "1951-08"):
+        return copy.deepcopy(state), {"label": label, "active": False}
+
+    st = copy.deepcopy(state)
+    skipped: list[str] = []
+    events: list[dict] = []
+    spent_lakh: dict[str, float] = {a: 0.0 for a in ACCOUNTS}
+
+    # 2. Credit the transfer
+    accounts = st["accounts"]
+    total = sum(cfg.get("accounts", {}).values())
+    credited: dict[str, float] = {}
+    for a in ACCOUNTS:
+        share = cfg.get("accounts", {}).get(a, 0.0)
+        amt = float(transfer_lakh) * share / total if total > 0.0 else 0.0
+        accounts[a] += amt
+        credited[a] = amt
+
+    # 3. Private credit line
+    pc = cfg.get("private_credit", {})
+    pc_keys = ("lend_max_lakh_pa", "loan_years", "interest_pa", "default_pa")
+    if any(pc.get(k) is None for k in pc_keys):
+        skipped.append("private_credit")
+        lend = 0.0
+        repay = 0.0
+        defaults = 0.0
+        interest = 0.0
+        private_output_lakh_pa = 0.0
+        private_jobs = 0.0
+    else:
+        priv = st["private"]
+        outstanding = priv["outstanding"]
+        capital = priv["capital"]
+        lent_total = priv["lent_total"]
+        defaults_total = priv["defaults_total"]
+
+        defaults = outstanding * float(pc["default_pa"]) / 12.0
+        outstanding -= defaults
+
+        repay = outstanding / (float(pc["loan_years"]) * 12.0)
+        interest = outstanding * float(pc["interest_pa"]) / 12.0
+        outstanding -= repay
+        accounts["private_credit"] += repay + interest
+
+        lend = min(accounts["private_credit"], float(pc["lend_max_lakh_pa"]) / 12.0)
+        accounts["private_credit"] -= lend
+        outstanding += lend
+        capital += lend - defaults
+        lent_total += lend
+        defaults_total += defaults
+
+        priv["outstanding"] = outstanding
+        priv["capital"] = capital
+        priv["lent_total"] = lent_total
+        priv["defaults_total"] = defaults_total
+
+        if pc.get("output_per_lakh_capital") is None:
+            private_output_lakh_pa = 0.0
+            skipped.append("private_credit.output")
+        else:
+            private_output_lakh_pa = capital * float(pc["output_per_lakh_capital"])
+
+        if pc.get("jobs_per_lakh_capital") is None:
+            private_jobs = 0.0
+            skipped.append("private_credit.jobs")
+        else:
+            private_jobs = capital * float(pc["jobs_per_lakh_capital"])
+
+    # 4. Start projects
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"][pid]
+        if pst["status"] == "planned":
+            is_prog = bool(p.get("programme"))
+            if (not is_prog and p.get("cost_lakh") is None) or (is_prog and p.get("annual_lakh") is None):
+                skipped.append(f"project.{pid}")
+                continue
+
+            if label < p["start"]:
+                continue
+
+            if is_prog:
+                pst["status"] = "running"
+                pst["start_label"] = label
+                continue
+
+            if p.get("build_months") is None or (p.get("fund_share") is None and not is_prog):
+                skipped.append(f"project.{pid}")
+                continue
+
+            # loan check
+            if p.get("loan_fact"):
+                lf = p["loan_fact"]
+                v = facts.get(lf["name"]) if facts is not None else None
+                refused = lf.get("refused", [])
+                ok = lf.get("ok", [])
+                loan_wait_max = cfg.get("loan_wait_max_months", 24)
+                if v in refused or pst["wait_loan_months"] >= loan_wait_max:
+                    pst["fund_covers_loan"] = True
+                    events.append({"kind": "finance", "id": pid, "name": p["name"], "label": label})
+                elif v not in ok:
+                    pst["wait_loan_months"] += 1
+                    if pst["wait_loan_months"] == 1:
+                        events.append({"kind": "waiting for the loan", "id": pid, "name": p["name"], "label": label})
+                    continue
+
+            # start
+            months_total, cost_actual = draw_build(cfg, p, rng)
+            share = 1.0 if pst["fund_covers_loan"] else float(p["fund_share"])
+            fund_need = cost_actual * share
+            pst["months_total"] = months_total
+            pst["cost_actual"] = cost_actual
+            pst["fund_need"] = fund_need
+            pst["status"] = "building"
+            pst["start_label"] = label
+            events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
+
+    # 5. Pay for building projects and programmes
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"][pid]
+        acc_name = p["account"]
+        if pst["status"] == "building":
+            due = pst["fund_need"] / pst["months_total"]
+            if accounts[acc_name] >= due:
+                accounts[acc_name] -= due
+                spent_lakh[acc_name] += due
+                pst["fund_paid"] += due
+                pst["months_done"] += 1
+                pst["_stalled_run"] = 0
+                if pst["months_done"] >= pst["months_total"]:
+                    pst["status"] = "complete"
+                    events.append({"kind": "complete", "id": pid, "name": p["name"], "label": label})
+            else:
+                pst["stalled_months"] += 1
+                stalled_run = pst.get("_stalled_run", 0) + 1
+                pst["_stalled_run"] = stalled_run
+                if stalled_run == 1:
+                    events.append({"kind": "stalled", "id": pid, "name": p["name"], "label": label})
+        elif pst["status"] == "running" and p.get("programme"):
+            due = float(p.get("annual_lakh") or 0.0) / 12.0
+            pay = min(due, accounts[acc_name])
+            accounts[acc_name] -= pay
+            spent_lakh[acc_name] += pay
+            pst["fund_paid"] += pay
+
+    # 6. Open completed projects
+    # Running programmes add their running_cost_lakh once in the month they start
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"][pid]
+        if p.get("programme") and pst["status"] == "running" and pst["start_label"] == label:
+            rc = p.get("running_cost_lakh")
+            if rc is not None:
+                st["running_total_lakh"] += float(rc)
+
+    has_complete = any(st["projects"][p["id"]]["status"] == "complete" for p in cfg.get("projects", []))
+    if has_complete:
+        if revenue_now is None or revenue_base is None:
+            room = math.inf
+            skipped.append("running_cost_cap")
+        else:
+            share = float(cfg.get("running_cost_cap", {}).get("share_of_revenue_growth", 0.3333))
+            growth = max(0.0, float(revenue_now) - float(revenue_base))
+            room = share * growth - st["running_total_lakh"]
+    else:
+        room = math.inf
+
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"][pid]
+        if pst["status"] == "complete":
+            rc = float(p.get("running_cost_lakh") or 0.0)
+            if rc <= room:
+                pst["status"] = "open"
+                pst["opened_label"] = label
+                st["running_total_lakh"] += rc
+                if room != math.inf:
+                    room -= rc
+                events.append({"kind": "open", "id": pid, "name": p["name"], "label": label})
+            else:
+                pst["wait_budget_months"] += 1
+                if pst["wait_budget_months"] == 1:
+                    events.append({"kind": "waiting for budget room", "id": pid, "name": p["name"], "label": label})
+
+    # 7. Outputs
+    pw = power_balance(cfg, st, label)
+    for sk in pw.get("skipped", []):
+        skipped.append(sk)
+    out_power = {k: v for k, v in pw.items() if k != "skipped"}
+
+    industry_output: dict[str, float] = {}
+    for p in cfg.get("projects", []):
+        if p.get("kind") in INDUSTRY_KINDS and st["projects"][p["id"]]["status"] == "open":
+            val = float(p.get("output_value") or 0.0) * float(pw["factor"])
+            industry_output[p["id"]] = val
+
+    cdr_cut = sum(
+        float(p.get("cdr_cut_per_1000") or 0.0)
+        for p in cfg.get("projects", [])
+        if p.get("kind") in HEALTH_KINDS and st["projects"][p["id"]]["status"] == "open"
+    )
+
+    education_running_lakh = sum(
+        float(p.get("running_cost_lakh") or 0.0)
+        for p in cfg.get("projects", [])
+        if p.get("kind") in EDUCATION_KINDS and st["projects"][p["id"]]["status"] in ("open", "running")
+    )
+
+    jobs = sum(
+        float(p.get("jobs") or 0.0)
+        for p in cfg.get("projects", [])
+        if (p.get("kind") in INDUSTRY_KINDS or p.get("kind") == "hydro")
+        and st["projects"][p["id"]]["status"] == "open"
+    )
+
+    out_private = {
+        "outstanding": float(st["private"]["outstanding"]),
+        "capital": float(st["private"]["capital"]),
+        "lent": float(lend),
+        "repaid": float(repay),
+        "defaults": float(defaults),
+        "interest": float(interest),
+        "output_lakh_pa": float(private_output_lakh_pa),
+        "jobs": float(private_jobs),
+    }
+
+    out = {
+        "label": label,
+        "active": True,
+        "credited": credited,
+        "accounts": {a: float(accounts[a]) for a in ACCOUNTS},
+        "private": out_private,
+        "projects": {p["id"]: st["projects"][p["id"]]["status"] for p in cfg.get("projects", [])},
+        "events": events,
+        "power": out_power,
+        "industry_output": industry_output,
+        "jobs": float(jobs),
+        "cdr_cut_per_1000": float(cdr_cut),
+        "education_running_lakh": float(education_running_lakh),
+        "running_total_lakh": float(st["running_total_lakh"]),
+        "spent_lakh": {a: float(spent_lakh[a]) for a in ACCOUNTS},
+        "skipped": sorted(list(set(skipped))),
+    }
+
+    return st, out
