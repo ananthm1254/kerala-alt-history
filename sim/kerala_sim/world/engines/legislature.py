@@ -15,12 +15,22 @@ class LegislatureMonthly(BaseEngine):
     cadence = frozenset({"M"})
     calendar_keys = ("legislature", "legislation")
     reads = ("politics.approval", "politics.unrest", "econ.budget")
-    writes = ("legislature.stats",)
+    writes = ("legislature.stats", "legislature.constitution")
 
     def __init__(self) -> None:
         self.leg: Legislature | None = None
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
+        world.put(
+            "legislature.constitution",
+            {
+                "stage": None,
+                "electoral_system": None,
+                "electoral_source": None,
+                "electoral_label": None,
+            },
+            self.key,
+        )
         return Result()
 
     def handover(self, world, tick: Tick, canon) -> None:
@@ -51,6 +61,39 @@ class LegislatureMonthly(BaseEngine):
             e["period"] = e["iso"][:7]
 
         world.put("legislature.stats", self.leg.stats.get(str(y), {}), self.key)
+
+        con = getattr(self.leg, "constitution", {}) or {}
+        stage = con.get("stage")
+        decisions = con.get("decisions") or {}
+        electoral_system = None
+        electoral_source = None
+        electoral_label = None
+
+        dec = decisions.get("question:electoral_system")
+        if dec and isinstance(dec, dict) and "option" in dec:
+            electoral_system = dec["option"]
+            electoral_source = "approved"
+            electoral_label = None
+        else:
+            for prop in getattr(self.leg, "proposals", []):
+                if prop.get("kind") == "constitution_question":
+                    sh_val = prop.get("shock", {}).get("value", {})
+                    if isinstance(sh_val, dict) and sh_val.get("question") == "electoral_system":
+                        electoral_system = sh_val.get("option")
+                        electoral_source = "run"
+                        electoral_label = prop.get("iso", "")[:7] if prop.get("iso") else None
+                        break
+
+        world.put(
+            "legislature.constitution",
+            {
+                "stage": stage,
+                "electoral_system": electoral_system,
+                "electoral_source": electoral_source,
+                "electoral_label": electoral_label,
+            },
+            self.key,
+        )
 
         return Result(
             events=r["events"],

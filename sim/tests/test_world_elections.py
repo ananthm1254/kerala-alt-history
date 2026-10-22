@@ -30,6 +30,7 @@ def _make_tmp_adapters(folder: Path, elections_cfg: dict, autonomous: bool = Fal
 
 
 _REAL_WORLD: World | None = None
+_UNSET_WORLD: World | None = None
 _ELECTION_HALT_WORLD: World | None = None
 
 
@@ -47,6 +48,21 @@ def _get_real_world() -> World:
     return _REAL_WORLD
 
 
+def _get_unset_world(folder: Path) -> World:
+    global _UNSET_WORLD
+    if _UNSET_WORLD is None:
+        cfg_p = _make_tmp_adapters(folder, {"1951": {"month": None, "system": None}}, autonomous=False)
+        orig = Politics.ADAPTERS_PATH
+        try:
+            Politics.ADAPTERS_PATH = cfg_p
+            w = runner.make_world(seed=1951)
+            runner.run(w, "1947-08", "1951-12", canon_source=CanonSource())
+            _UNSET_WORLD = w
+        finally:
+            Politics.ADAPTERS_PATH = orig
+    return _UNSET_WORLD
+
+
 def _get_election_halt_world(folder: Path) -> World:
     global _ELECTION_HALT_WORLD
     if _ELECTION_HALT_WORLD is None:
@@ -62,8 +78,8 @@ def _get_election_halt_world(folder: Path) -> World:
     return _ELECTION_HALT_WORLD
 
 
-def test_due_not_set_halts():
-    world = _get_real_world()
+def test_due_not_set_halts(tmp_path):
+    world = _get_unset_world(tmp_path)
     assert world.halt is not None
     assert world.halt["label"] == "1951-01"
     assert world.halt["engine"] == "politics"
@@ -80,7 +96,7 @@ def test_due_not_set_halts():
 def test_halt_written(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "RUNS", tmp_path)
     monkeypatch.setattr(runlog, "RUNS", tmp_path)
-    world = _get_real_world()
+    world = _get_unset_world(tmp_path)
     out_dir = runner.write_run(world, period="1947-08_1951-12", tag="halt-test", log=False)
     meta = yaml.safe_load((out_dir / "inputs.yaml").read_text(encoding="utf-8"))
     assert "inputs" in meta

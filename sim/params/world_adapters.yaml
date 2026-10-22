@@ -6,8 +6,9 @@ politics:
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:
-    "1951": {month: null, system: null}     # due: 1946 + 5 years. Month and system are the user's (the Constituent
-                                            # Assembly's electoral chapter may change the system)
+    "1951": {month: "1951-02", system: constitution, cutoff: "1950-12", mmp_rule: null}   # approved E1 (a), E2 (c),
+                                            # 2026-10-22: February 1951; the Assembly's electoral chapter if decided
+                                            # by December 1950, else FPTP; an MMP design comes back to the user (C2)
   autonomous: false   # true only for long exploratory runs: elections are run and applied without halting (never canon)
 econ:
   mode: sovereign
