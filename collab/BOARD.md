@@ -4,6 +4,8 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0031 | External finance sources per project, and debt service in the budget | cli (Gemini) | dispatched | agy/T-0031 | mechanism only; real sources in 1951 part 2 |
+| T-0030 | External finance terms 1948-58 (research, quotes required) | cli (Gemini) | dispatched | agy/T-0030 | feeds the part 2 menus |
 | T-0029 | Development engine v1: World links to budget, deaths, schools | cli (Gemini) | reviewed (merged) | agy/T-0029 | 10 tests, 308 pass; cap base year flagged to the user |
 | T-0026 | Real world 1951 and the 1951 proposal's checks (research) | cli (Gemini) | reviewed (merged) | agy/T-0026 | after a self-audit; Abadan lines fixed by Claude; [S] spot-checked only |
 | T-0027 | Real costs, capacities and build times of early-1950s projects (research) | cli (Gemini) | sent back: sources unopened | agy/T-0027 | fills params/projects.yaml and development.yaml nulls |

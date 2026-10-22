@@ -244,6 +244,17 @@ still draws in April 1951 as approved.
    - the census report from the population engine;
    - the 1951 menu file.
 
+7. **External finance per project** (user, 2026-10-22: "add per-project external-finance menus (World Bank, Colombo
+   Plan, US technical aid, partners) to part 2, with a research check on terms first"):
+   - **T-0030 research:** real terms of 1948–58 lending and aid to South and Southeast Asia, with a quote for every
+     number.
+   - **T-0031 build:** each project can list several sources, each with a share of the cost. A World fact decides
+     each source, and the fund pays the rest. Loans carry interest, maturity and grace, and their yearly service
+     goes into the budget.
+   - **Part 2 proposes:** which sources each project gets, and a menu for each source with odds and timing. These
+     are grounded in the real cases (for example, Ceylon joined the Bank in 1950 and signed its first loan, for
+     hydro, in 1954; Canada paid for India's Kundah scheme in equipment).
+
 Then the 1951 kickoff (30 seeds) and part 2 of this proposal (ME 1127 in numbers, census, Games, health and food), then
 the month run.
 
