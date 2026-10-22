@@ -153,3 +153,5 @@
 | kickoff-1949-preview-s1949 | 2026-10-22 | kickoff | 1949 | 1949 | — | Preview for the 1949 proposal (not canon). Population 1 Jan 1950 17.12 M; R 1.121; adult literacy 61.3%; ME 1125 revenue Rs 2442 lakh, revenue surplus Rs 33 lakh; CPK line draw: parliamentary |
 | leg-1949-s1949 | 2026-10-22 | leg | 1949 | 1949 | — | 1949: 58 sittings, 39 Acts; Speaker V. Itty Kurian; Constituent Assembly sitting (26 sittings, 1 of 215 articles, questions done []); 0 proposals |
 | month-1949-s1949 | 2026-10-22 | month | 1949 | 1949 | — | 1949: CPI 345.4 -> 352.1; approval 39.4% -> 37.5%; CPK switch 1949-04; hazards fired 5; ME 1125 revenue surplus Rs -37 lakh (revised 72) |
+| kickoff-1950-preview-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
+| kickoff-1950-allengines-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |

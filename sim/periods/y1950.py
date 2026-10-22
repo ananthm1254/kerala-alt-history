@@ -157,6 +157,15 @@ def ensemble(out: dict, n: int, tmp: Path) -> dict:
             "legislature_proposals": [p.get("kind") for l in y50 for p in h[l]["proposals"] if p.get("engine") == "legislature"],
             "electoral": {k: con.get(k) for k in ("electoral_system", "electoral_source", "electoral_label")},
             "election": el[0] if el else None,
+            # batch 6 engines (T-0021 demography and society, T-0022 sport/people/flows, T-0024 commodities)
+            "population_m_1951_01": h["1951-01"]["indicators"].get("population_m"),
+            "cdr_1950": h["1950-01"]["indicators"].get("cdr"),
+            "adult_literacy_1951_01": h["1951-01"]["indicators"].get("adult_literacy"),
+            "windfall_duty_lakh": sum(h[l]["indicators"].get("windfall_duty_lakh", 0) for l in labels("1950-08", "1951-02")),
+            "fund_lakh_1951_02": h["1951-02"]["indicators"].get("stabilisation_fund_lakh"),
+            "sport_events": [e.get("text") for l in y50 for e in h[l]["events"] if e.get("engine") == "sport"],
+            "people_proposals": [p.get("kind") for l in y50 for p in h[l]["proposals"] if p.get("engine") == "people"],
+            "flows_events": len([e for l in y50 for e in h[l]["events"] if e.get("engine") == "flows"]),
         })
         print(s, rows[-1]["approval_1950_12"], len(rows[-1]["hazards"]), rows[-1]["electoral"].get("electoral_label"),
               (rows[-1]["election"] or {}).get("kind"), flush=True)
@@ -190,14 +199,20 @@ def ensemble(out: dict, n: int, tmp: Path) -> dict:
         "seats_lists": q([s.get("community_lists") for s in seats]),
         "governments": dict(gov),
         "k7_outcomes": {k: dict(Counter(r["k7"].get(k) for r in rows if k in r["k7"])) for k in sorted({k for r in rows for k in r["k7"]})},
+        "population_m_1951_01": q([r["population_m_1951_01"] for r in rows]),
+        "adult_literacy_1951_01": q([r["adult_literacy_1951_01"] for r in rows]),
+        "windfall_duty_lakh_to_1951_02": q([r["windfall_duty_lakh"] for r in rows]),
+        "fund_lakh_1951_02": q([r["fund_lakh_1951_02"] for r in rows]),
+        "people_proposal_share": sum(1 for r in rows if r["people_proposals"]) / n,
+        "league_winners": dict(Counter(next((x for x in r["sport_events"] if "League" in (x or "")), None) for r in rows)),
         "rows": rows,
     }
     return out["ensemble"]
 
 
-def preview(n: int):
+def preview(n: int, tag: str = "preview"):
     out: dict = {}
-    with Run(engine="kickoff", period="1950", seed=SEED, tag="preview", overwrite=True,
+    with Run(engine="kickoff", period="1950", seed=SEED, tag=tag, overwrite=True,
              inputs={"canon": "month-1947-1948-s1948, month-1949-s1949", "part1": "timeline/1950/_year.md (approved 2026-10-22)",
                      "assumptions": ["A-M50a", "A-M50b"], "mc": n},
              summary="1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951") as r:
@@ -230,6 +245,6 @@ if __name__ == "__main__":
         annual_only()
     elif "--preview" in sys.argv:
         n = int(sys.argv[sys.argv.index("--mc") + 1]) if "--mc" in sys.argv else 40
-        preview(n)
+        preview(n, sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else "preview")
     else:
         print("use --preview [--mc N]")

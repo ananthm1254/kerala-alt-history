@@ -1,0 +1,13 @@
+run_id: kickoff-1950-allengines-s1950
+engine: kickoff
+period: '1950'
+seed: 1950
+date_run: '2026-10-22'
+inputs:
+  canon: month-1947-1948-s1948, month-1949-s1949
+  part1: timeline/1950/_year.md (approved 2026-10-22)
+  assumptions:
+  - A-M50a
+  - A-M50b
+  mc: 30
+shocks: []
