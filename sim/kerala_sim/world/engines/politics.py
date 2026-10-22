@@ -29,7 +29,7 @@ class Politics(BaseEngine):
     key = "politics"
     cadence = frozenset({"M"})
     calendar_keys = ("politics", "opinion", "government", "elections")
-    reads = ("econ.politics_inputs", "agriculture.food", "money.month", "~hazards.outcomes")
+    reads = ("econ.politics_inputs", "agriculture.food", "money.month", "~hazards.outcomes", "effects.news")
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
 
     def __init__(self) -> None:
@@ -120,6 +120,11 @@ class Politics(BaseEngine):
             self.news_active += news.from_hazards(lagged, self._news_cfg, prev_label(tick.label))
         self._last_was_import = False
         self.news_active += news.dated_for(tick.label, self._news_cfg)
+        try:
+            effects_news = world.get("effects.news", self.key) or []
+        except KeyError:
+            effects_news = []
+        self.news_active += effects_news
         events = self._active_news_tick()
 
         inp = {

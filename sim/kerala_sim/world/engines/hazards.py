@@ -17,7 +17,7 @@ from ..kits.hazard_outcomes import event_text, MN
 class Hazards(BaseEngine):
     key = "hazards"
     cadence = frozenset({"M"})
-    reads = ("money.month", "agriculture.food", "climate.month")
+    reads = ("money.month", "agriculture.food", "climate.month", "effects.facts")
     writes = ("hazards.fired", "hazards.outcomes")
 
     def __init__(self) -> None:
@@ -51,8 +51,13 @@ class Hazards(BaseEngine):
         cpi = world.get("money.month", self.key)["cpi_kerala"]
         self.cpi_hist.append(cpi)
         infl_yoy = cpi / self.cpi_hist[-13] - 1 if len(self.cpi_hist) >= 13 else 0.0
+        try:
+            effects_facts = world.get("effects.facts", self.key) or {}
+        except KeyError:
+            effects_facts = {}
         self.ctx = {
             **facts_at(self.cat.facts, tick.label),
+            **{k: v for k, v in effects_facts.items()},
             "infl_yoy": infl_yoy,
             "food_short": world.get("agriculture.food", self.key)["shortfall"],
             "flood": bool(world.get("climate.month", self.key)["flood"]),

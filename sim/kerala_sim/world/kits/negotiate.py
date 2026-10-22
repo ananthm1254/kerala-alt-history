@@ -3,12 +3,13 @@ kits.negotiate so the probabilities are the canon's. A-NG1: all of a year's menu
 in file order (as the canon did); A-NG2: a canon-setting outcome in a native year is a proposal, never applied."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import yaml
 
 from ...paths import SIM
 from ...monthly import kits
+from .. import effects
 
 FOLDER: Path | None = None
 
@@ -26,6 +27,7 @@ class Menu:
     month: object = None        # str | {"from_menu": key} | None
     canon: bool = True
     requires: dict | None = None  # {menu: earlier key, equals: str | startswith: str}: else the result is void (A-NG4)
+    effects: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -79,6 +81,9 @@ def load(year: str, folder: Path | None = None) -> MenuFile | None:
         if req is not None and (req.get("menu") not in seen_keys or not ({"equals", "startswith"} & set(req))):
             raise ValueError(f"requires in '{key}' must name an earlier menu and give equals or startswith")
 
+        eff = m.get("effects") or {}
+        effects.validate(eff, key, m.get("options") or {})
+
         menu = Menu(
             key=key,
             title=m.get("title", key),
@@ -91,6 +96,7 @@ def load(year: str, folder: Path | None = None) -> MenuFile | None:
             month=m.get("month"),
             canon=m.get("canon", True),
             requires=req,
+            effects=eff,
         )
         menus.append(menu)
         seen_keys.add(key)

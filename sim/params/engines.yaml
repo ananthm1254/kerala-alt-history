@@ -9,6 +9,7 @@
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true}
 - {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true}
 - {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true}
+- {key: effects,     module: kerala_sim.world.engines.effects,     class: Effects,          enabled: true}
 - {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true}
 - {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true}
 - {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true}

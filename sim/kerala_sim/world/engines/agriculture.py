@@ -17,7 +17,7 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total",)
+    reads = ("population.total", "effects.import_cap_mult")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t")
 
     def __init__(self) -> None:
@@ -33,7 +33,11 @@ class Agriculture(BaseEngine):
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         self._fill_harvests(tick.year)
         pop = world.get("population.total", self.key)
-        food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv)
+        try:
+            mult = world.get("effects.import_cap_mult", self.key)
+        except KeyError:
+            mult = 1.0
+        food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv, import_cap_t=60000.0 * mult)
         world.put("agriculture.food", food, self.key)
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)

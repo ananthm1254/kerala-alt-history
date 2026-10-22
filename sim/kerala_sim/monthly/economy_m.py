@@ -100,10 +100,10 @@ def _expected_arrivals(y: int, m: int, harvests: dict) -> float:
     return out
 
 
-def food_month(fs: FoodState, y: int, m: int, pop: float, harvests: dict, horizon: int = 4) -> dict:
+def food_month(fs: FoodState, y: int, m: int, pop: float, harvests: dict, horizon: int = 4, import_cap_t: float = 60000.0) -> dict:
     """Harvest arrivals this month, consumption, and the state's imports. A-AG6 (revised 2026-10-20): the food
     department plans ahead: it imports enough that the stock projected over the next ``horizon`` months (known harvest
-    forecasts, steady consumption) never falls below one and a half months' need, within a cap of 60,000 t a month (the
+    forecasts, steady consumption) never falls below one and a half months' need, within a cap of import_cap_t (default 60,000 t a month; the
     ports' and shipping limit; weak). The open-market premium rises when stocks fall below that floor."""
     need = pop * RICE_NEED_PER_HEAD_T / 12
     arrive = _expected_arrivals(y, m, harvests)
@@ -120,7 +120,7 @@ def food_month(fs: FoodState, y: int, m: int, pop: float, harvests: dict, horizo
         low = min(low, proj)
     # spread the needed imports over the horizon (ships booked ahead), at most the cap this month
     gap = max(0.0, floor - low)
-    imports = float(min(60000.0, max(gap / horizon if low > floor - need else gap, max(0.0, floor - (fs.stock_t + arrive - need)))))
+    imports = float(min(import_cap_t, max(gap / horizon if low > floor - need else gap, max(0.0, floor - (fs.stock_t + arrive - need)))))
     fs.stock_t = fs.stock_t + arrive + imports - need
     fs.imports_ytd_t += imports
     short = max(0.0, (floor - fs.stock_t) / floor)
