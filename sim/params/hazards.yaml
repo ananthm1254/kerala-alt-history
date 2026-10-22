@@ -13,6 +13,7 @@ facts:                      # dated facts: the value of the latest change whose 
   min_wages:    {default: true}
   tenancy_act:  {default: true}
   rbk:          {default: true}
+  h2_drive:     {default: false, changes: [{from: "1951-01", value: true}]}   # 1950 part 2 H2 (b), approved 2026-10-22
   league_mult:  {default: 0.8}  # 1948 K7 League line: "loyal opposition, joint electorates" (month-1947-1948-s1948/k7.json)
 hazards:
   - key: strike
@@ -110,6 +111,7 @@ hazards:
       - {name: "food stress", rule: {linear: food_short, a: 1, b: 2}}
       - {name: "monsoon", rule: {months: [6, 7, 8], then: 1.5, else: 1.0}}
       - {name: "public health (PHI cap)", rule: 0.6}
+      - {name: "vaccination and water drive (H2)", rule: 0.8, only_if: h2_drive}   # A-M50f (Claude, weak)
   - key: landslide
     title: "Flood or landslide damage"
     base: 0.4

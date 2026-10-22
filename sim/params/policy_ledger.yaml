@@ -33,3 +33,52 @@ entries:
     lakh: 15.0
     title: "Malaria-control programme"
     source: "sim/periods/y1949.py MALARIA; sim/periods/y1949_canon.py budget_1125"
+  # 1950 (timeline/1950/_year.md part 2, approved by the user 2026-10-22: B1 (a), H2 (b), H3 (i), S1 (a), P3 (b))
+  - id: PL-1950-01
+    year: 1950
+    kind: add_to_revenue
+    head: "customs, excise and stamps"
+    lakh: 128.0
+    title: "The 1949 devaluation's duty gain continues for a full year (E1 has no exchange rate)"
+    source: "timeline/1950/_year.md part 2, B1 (a) and A-M50c (Rs 109 lakh for 10.5 months in the revised 1949 estimates); carries forward with the head's buoyancy (A-LG5)"
+  - id: PL-1950-02
+    year: 1950
+    kind: set_head
+    head: "the 1951 census (new)"
+    lakh: 8.0
+    title: "The census of March 1951 (H3 (i): reserved-seat castes only)"
+    source: "timeline/1950/_year.md part 2, B1 (a), H3 (i); cost A-M50e (Claude, weak)"
+  - id: PL-1950-03
+    year: 1950
+    kind: set_head
+    head: "the Asian Games team (new)"
+    lakh: 2.0
+    title: "Football and athletics at the first Asian Games, New Delhi, March 1951 (S1 (a))"
+    source: "timeline/1950/_year.md part 2, B1 (a), S1 (a); cost A-M50e (Claude, weak)"
+  - id: PL-1950-04
+    year: 1950
+    kind: set_head
+    head: "the Korea medical team (new)"
+    lakh: 2.0
+    title: "A civilian Red Cross medical team for Korea (part 1, P3 (b)); ending it is a later entry"
+    source: "timeline/1950/_year.md part 1 P3 (b), part 2 B1 (a); cost A-M50e (Claude, weak)"
+  - id: PL-1950-05
+    year: 1950
+    kind: set_head
+    head: "smallpox and cholera drive (new)"
+    lakh: 4.0
+    title: "Vaccination and water drive, Rs 4 lakh a year (H2 (b))"
+    source: "timeline/1950/_year.md part 2, H2 (b); cost A-M50e; hazard effect A-M50f in sim/params/hazards.yaml"
+  # one-off 1950-51 heads end after the census and the Games (Claude, judgement inside the approved B1 (a))
+  - id: PL-1952-01
+    year: 1952
+    kind: drop_head
+    head: "the 1951 census (new)"
+    title: "The census is done (one-off)"
+    source: "timeline/1950/_year.md part 2, B1 (a): the census head is a one-off; A-LG4"
+  - id: PL-1952-02
+    year: 1952
+    kind: drop_head
+    head: "the Asian Games team (new)"
+    title: "The Games are over (one-off)"
+    source: "timeline/1950/_year.md part 2, B1 (a): the Games head is a one-off; A-LG4"

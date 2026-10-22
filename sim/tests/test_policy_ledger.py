@@ -32,10 +32,18 @@ def _setup_runs():
 
 
 def test_load():
-    entries = ledger.load()
+    entries = [e for e in ledger.load() if e.year == 1949]   # later years' entries are added as years are approved
     assert len(entries) == 4
     assert [e.id for e in entries] == ["PL-1949-01", "PL-1949-02", "PL-1949-03", "PL-1949-04"]
     assert [e.kind for e in entries] == ["set_head", "add_to_head", "set_head", "set_head"]
+
+
+def test_load_1950():
+    # timeline/1950/_year.md part 2 (approved 2026-10-22): the carry-over, four new heads, two one-off drops in 1952
+    ids = {e.id: e for e in ledger.load()}
+    assert ids["PL-1950-01"].kind == "add_to_revenue" and ids["PL-1950-01"].lakh == 128.0
+    assert sum(ids[f"PL-1950-0{i}"].lakh for i in range(2, 6)) == 16.0
+    assert [ids[i].kind for i in ("PL-1952-01", "PL-1952-02")] == ["drop_head", "drop_head"]
 
 
 def test_load_rejects_bad_kind(tmp_path: Path):

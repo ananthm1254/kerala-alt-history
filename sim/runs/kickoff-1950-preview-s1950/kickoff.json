@@ -73,7 +73,7 @@
   "label": "ME 1126",
   "revenue": {
    "land revenue": 127.12121543296284,
-   "customs, excise and stamps": 2078.9872169039013,
+   "customs, excise and stamps": 2206.9872169039013,
    "income and sales taxes": 269.4543141447242,
    "state enterprises": 65.40499659702479,
    "Periyar lease": 0.4
@@ -89,17 +89,21 @@
    "foreign service, dues, Reserve Bank (8 missions)": 34.572861698031026,
    "the Constituent Assembly": 6.461951069233701,
    "malaria control (new)": 16.15487767308425,
+   "the 1951 census (new)": 8.0,
+   "the Asian Games team (new)": 2.0,
+   "the Korea medical team (new)": 2.0,
+   "smallpox and cholera drive (new)": 4.0,
    "interest": 13.604319722037244
   },
   "capital": {
    "railway purchase (3rd of 10 instalments)": 50.0,
    "public capital outlay": 151.544870651241
   },
-  "revenue_total": 2541.3677430786133,
-  "expenditure_total": 2531.622986626835,
+  "revenue_total": 2669.3677430786133,
+  "expenditure_total": 2547.622986626835,
   "capital_total": 201.544870651241,
-  "surplus_revenue_account": 9.744756451778358,
-  "overall": -191.80011419946266,
+  "surplus_revenue_account": 121.74475645177836,
+  "overall": -79.80011419946266,
   "ledger_notes": {
    "1949": [
     {
@@ -127,7 +131,38 @@
      "delta_lakh": 15.0
     }
    ],
-   "1950": []
+   "1950": [
+    {
+     "id": "PL-1950-01",
+     "kind": "add_to_revenue",
+     "head": "customs, excise and stamps",
+     "delta_lakh": 128.0
+    },
+    {
+     "id": "PL-1950-02",
+     "kind": "set_head",
+     "head": "the 1951 census (new)",
+     "delta_lakh": 8.0
+    },
+    {
+     "id": "PL-1950-03",
+     "kind": "set_head",
+     "head": "the Asian Games team (new)",
+     "delta_lakh": 2.0
+    },
+    {
+     "id": "PL-1950-04",
+     "kind": "set_head",
+     "head": "the Korea medical team (new)",
+     "delta_lakh": 2.0
+    },
+    {
+     "id": "PL-1950-05",
+     "kind": "set_head",
+     "head": "smallpox and cholera drive (new)",
+     "delta_lakh": 4.0
+    }
+   ]
   },
   "boom": {
    "price_relatives": {
@@ -142,8 +177,8 @@
     0.5
    ],
    "gain_lakh": [
-    58.22896176562973,
-    97.04826960938287
+    61.814028112069465,
+    103.02338018678245
    ],
    "note": "coir and cashew held at 1.0 (no monthly series); diagnostic only since T-0023: E1 prices the boom itself (A-DR4), so this is not added to the budget"
   }

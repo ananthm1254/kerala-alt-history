@@ -1,6 +1,6 @@
 ---
 period: 1950
-status: approved (part 1)  # user, 2026-10-22: M1 option (b); the rest as recommended. Part 2 to come
+status: approved (parts 1 and 2)  # user, 2026-10-22: part 1 with M1 option (b); part 2 as recommended. 1950 months not yet simulated
 summary: "Year proposal for 1950, part 1: the year's negotiations (K7 menus), the 1951 general election (timing and system), and how strongly news moves opinion."
 sim_runs: []              # evidence runs were made in memory (not saved); see "How the evidence was made"
 ---
@@ -167,6 +167,12 @@ years), and news shifts the target only while it is active.
 ---
 
 ## Year proposal 1950, part 2 (for the user)
+> **Approved 2026-10-22** as recommended: B1 (a) a cautious ME 1126 budget with the devaluation carry-over and four small
+> heads; B2 (b) a sliding-scale windfall duty into a Commodity Stabilisation Fund from 1 August 1950; B3 (a) the bank rate
+> held at 3%; B4 rationing kept; H1 (a) malaria control continues; H2 (b) the smallpox and cholera drive; H3 (i) the 1951
+> census enumerates the reserved-seat castes only; S1 (a) football and athletics at the Asian Games. Written into
+> `sim/params/policy_ledger.yaml` (PL-1950-01..05, PL-1952-01..02) and `sim/params/hazards.yaml` (h2_drive). ME 1126 with
+> them: revenue 2,669, spending 2,548, a revenue surplus of 122 (preview, not the final month-run budget).
 *Written 2026-10-22 by Claude. Nothing here is canon until approved. Evidence: the kickoff run
 `kickoff-1950-preview-s1950` (`sim/periods/y1950.py --preview --mc 30`), which uses:
 - **the World**, with every engine it has, run over 30 seeds from the approved canon to February 1951 with the part 1
