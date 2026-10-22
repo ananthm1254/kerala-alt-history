@@ -4,6 +4,11 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0021 | Legacy demography and society in the World (B6-1) | cli (Gemini) | dispatched | agy/T-0021 | parallel with T-0023, T-0025 |
+| T-0023 | E1 real world prices from 1950; ledger revenue kind (B6-3) | cli (Gemini) | dispatched | agy/T-0023 | parallel |
+| T-0025 | Monthly boom prices 1949-51 and part 2 facts (research) | cli (Gemini) | dispatched | agy/T-0025 | parallel |
+| T-0022 | Canon-month extras: football, real-people deaths, foundings, flows (B6-2) | cli (Gemini) | to write | — | next |
+| T-0024 | Commodities engine v1 (B6-4) | cli (Gemini) | to write | — | after T-0025 and the part 2 approval |
 | T-0018 | K7 effects layer: outcomes change engine inputs (P1-8) | cli (Gemini) | reviewed (merged) | agy/T-0018 | 10 tests, 246 pass; Burma half caps rice imports at 45,000 t |
 | T-0020 | Exchange-rate block: dollar par and basket rule (P1-10) | cli (Gemini) | reviewed (merged) | agy/T-0020 | 9 tests, 236 pass; no 1950 rate changes, rule tested on a TEST event |
 | T-0019 | Election system from the Constitution (P1-9) | cli (Gemini) | reviewed (merged) | agy/T-0019 | 5 tests; Feb 1951 under FPTP unless the chapter passes by Dec 1950 |
