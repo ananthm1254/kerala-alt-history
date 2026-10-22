@@ -1,0 +1,1088 @@
+[
+  {
+    "started": "2026-10-22T13:27:01",
+    "prompt": "You are the worker. Read AGENTS.md and collab/PROTOCOL.md, then carry out task T-0017 (collab/tasks/T-0017-real-world-1950.md) exactly as written. You are already on branch agy/T-0017. Finish by writing collab/reports/T-0017.md, setting the task status to done, and committing on this branch.",
+    "model": "gemini-3.8-flash-high",
+    "exit": 0,
+    "stderr": "root agent idle; waiting up to 1h0m0s for 2 background task(s)\n",
+    "tools": [
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/collab/PROTOCOL.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/CLAUDE.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/collab/tasks/T-0017-real-world-1950.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/_template.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/LOOKUP.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 100,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/1949.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 500,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/1949.md",
+          "StartLine": 400
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request; resp = urllib.request.urlopen('https://en.wikipedia.org/wiki/1950_in_India'); print(resp.status, len(resp.read()))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request; req = urllib.request.Request('https://en.wikipedia.org/wiki/1950_in_India', headers={'User-Agent': 'Mozilla/5.0'}); resp = urllib.request.urlopen(req); print(resp.status, len(resp.read()))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/collab/tasks/T-0017-real-world-1950.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "dir research\\real"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 60,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/1947.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 60,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/research/real/1948.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import os; print(os.path.exists(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7'))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import os; p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch'; os.makedirs(p, exist_ok=True); print('scratch created')\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetcher.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python \"C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetcher.py\" count"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Constitution of India\" \"26 January 1950\" republic"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Colombo Conference\" Commonwealth foreign ministers January 1950 dates countries"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Colombo Plan\" \"Consultative Committee\" 1950 meeting Sydney London start date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Colombo Plan\" \"1 July 1951\" start date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Liaquat-Nehru Pact\" OR \"Delhi Pact\" 1950 date main terms"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"India\" \"Pakistan\" trade agreement 1950 devaluation deadlock raw jute"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Indo-Pakistan Trade Agreement\" April 1950 raw jute"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"diplomatic relations\" \"People's Republic of China\" India Pakistan Ceylon Britain 1950 chargé d'affaires"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Ceylon\" recognize People's Republic of China 1950 diplomatic relations 1957"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"United Kingdom\" recognize \"People's Republic of China\" 1950 \"chargé d'affaires\" UN seat Taiwan"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Chinese representation\" UN \"General Assembly\" 1950 India resolution vote"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Security Council resolution 82\" \"83\" \"84\" India vote Korean war 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"60th Parachute Field Ambulance\" Korea November 1950 Jalagopal Pusan"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"General Assembly resolution 376\" 1950 date India vote"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Point Four\" \"technical cooperation agreement\" India United States 1950 date \"Act for International Development\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"India\" recognition Israel \"17 September 1950\" \"recognition of\" 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Nehru\" recognition Vietnam \"Bao Dai\" \"Ho Chi Minh\" 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"French India\" 1950 Chandernagore \"2 May 1950\" Pondicherry referendum postponed"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"French India\" 1950 referendum Mahe Pondicherry Karaikal Yanam agreement"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Chandernagore\" \"2 May 1950\" \"de facto\" transfer"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"referendum\" \"French India\" 1950 postponed OR \"neutral observers\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Torquay round\" GATT dates countries acceded 1950 1951"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Torquay\" \"September 28, 1950\" \"April 21, 1951\" GATT acceded"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"FIFA Congress\" 1950 Rio de Janeiro dates members admitted"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1950 World Cup\" India withdrawal reason barefoot myth AIFF"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Indian and Pakistani Residents (Citizenship) Act\" Ceylon 1950 applications progress India talks"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Ceylon Indian Congress\" boycott 1950 Nehru Senanayake Colombo talks"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Burma\" rice exports 1950 tonnage Siam Thailand rice exports 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Saw Ba U Gyi\" \"12 August 1950\" Karen \"Burma\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"monazite\" India United States 1950 embargo thorium \"atomic energy\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Representation of the People Act, 1950\" \"Representation of the People Act, 1951\" dates \"Travancore-Cochin\" election dates"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1951–52 Travancore-Cochin Legislative Assembly election\" polling dates ECI"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Edappally\" police station attack 1950 February 28"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Sabarimala\" arson OR fire 1950 \"Kesava Menon\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import csv; [print(r['SUBDIVISION'], r['YEAR'], {m: r[m] for m in ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC','ANNUAL','JF','MAM','JJAS','OND']}) for r in csv.DictReader(open('sim/data/raw/imd_subdivision_rainfall_1901-2015.csv')) if r['YEAR']=='1950' and r['SUBDIVISION'] in ['KERALA','COASTAL KARNATAKA']]\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import csv; f = open('sim/data/raw/imd_subdivision_rainfall_1901-2015.csv'); r = csv.reader(f); print(next(r)); [print(row) for row in r if len(row)>1 and row[1]=='1950' and 'KERALA' in row[0].upper()]\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import csv; f = open('sim/data/raw/imd_subdivision_rainfall_1901-2015.csv'); r = csv.reader(f); [print(row) for row in r if len(row)>1 and row[1]=='1950' and 'KARNATAKA' in row[0].upper()]\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetch_all.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python \"C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetch_all.py\""
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/1949%E2%80%9350_Ranji_Trophy",
+          "https://en.wikipedia.org/wiki/1950",
+          "https://en.wikipedia.org/wiki/1950%E2%80%9351_Santosh_Trophy",
+          "https://en.wikipedia.org/wiki/1950_British_Empire_Games",
+          "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup",
+          "https://en.wikipedia.org/wiki/1950_in_India",
+          "https://en.wikipedia.org/wiki/1950_in_Pakistan",
+          "https://en.wikipedia.org/wiki/1951%E2%80%9352_Indian_general_election",
+          "https://en.wikipedia.org/wiki/1951%E2%80%9352_Travancore-Cochin_Legislative_Assembly_election",
+          "https://en.wikipedia.org/wiki/60th_Parachute_Field_Ambulance",
+          "https://en.wikipedia.org/wiki/April_1950",
+          "https://en.wikipedia.org/wiki/August_1950",
+          "https://en.wikipedia.org/wiki/Briggs%27_Plan",
+          "https://en.wikipedia.org/wiki/Californium",
+          "https://en.wikipedia.org/wiki/Central_Bank_of_Sri_Lanka",
+          "https://en.wikipedia.org/wiki/Ceylon_Citizenship_Act",
+          "https://en.wikipedia.org/wiki/Chandernagore",
+          "https://en.wikipedia.org/wiki/China%E2%80%93India_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93Pakistan_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93Sri_Lanka_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93United_Kingdom_relations",
+          "https://en.wikipedia.org/wiki/China_and_the_United_Nations",
+          "https://en.wikipedia.org/wiki/Colombo_Plan",
+          "https://en.wikipedia.org/wiki/Commonwealth_Conference_on_Foreign_Affairs",
+          "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+          "https://en.wikipedia.org/wiki/Constitution_of_India",
+          "https://en.wikipedia.org/wiki/December_1950",
+          "https://en.wikipedia.org/wiki/February_1950",
+          "https://en.wikipedia.org/wiki/French_India",
+          "https://en.wikipedia.org/wiki/General_Agreement_on_Tariffs_and_Trade",
+          "https://en.wikipedia.org/wiki/India%E2%80%93Israel_relations",
+          "https://en.wikipedia.org/wiki/India_at_the_FIFA_World_Cup",
+          "https://en.wikipedia.org/wiki/Indian_and_Pakistani_Residents_(Citizenship",
+          "https://en.wikipedia.org/wiki/January_1950",
+          "https://en.wikipedia.org/wiki/July_1950",
+          "https://en.wikipedia.org/wiki/June_1950",
+          "https://en.wikipedia.org/wiki/Karen_conflict",
+          "https://en.wikipedia.org/wiki/Korean_War",
+          "https://en.wikipedia.org/wiki/Liaquat%E2%80%93Nehru_Pact",
+          "https://en.wikipedia.org/wiki/M._M._Lawrence",
+          "https://en.wikipedia.org/wiki/Malayan_Emergency",
+          "https://en.wikipedia.org/wiki/March_1950",
+          "https://en.wikipedia.org/wiki/May_1950",
+          "https://en.wikipedia.org/wiki/Neutral_Nations_Repatriation_Commission",
+          "https://en.wikipedia.org/wiki/November_1950",
+          "https://en.wikipedia.org/wiki/October_1950",
+          "https://en.wikipedia.org/wiki/Paravoor_T._K._Narayana_Pillai",
+          "https://en.wikipedia.org/wiki/Planning_Commission_(India",
+          "https://en.wikipedia.org/wiki/Point_Four_Program",
+          "https://en.wikipedia.org/wiki/Representation_of_the_People_Act",
+          "https://en.wikipedia.org/wiki/Republic_Day_(India",
+          "https://en.wikipedia.org/wiki/Sabarimala",
+          "https://en.wikipedia.org/wiki/Saw_Ba_U_Gyi",
+          "https://en.wikipedia.org/wiki/September_1950",
+          "https://en.wikipedia.org/wiki/Sino-Soviet_Treaty_of_Friendship",
+          "https://en.wikipedia.org/wiki/Travancore-Cochin",
+          "https://en.wikipedia.org/wiki/Tripartite_Declaration_of_1950",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_376_(V",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_377_(V",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_82",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_83",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_84",
+          "https://en.wikipedia.org/wiki/United_States_of_Indonesia",
+          "https://en.wikipedia.org/wiki/Vallabhbhai_Patel",
+          "https://niyamasabha.org/codes/ginfo_2_3.htm"
+        ]
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "e21bfc67-8a3e-4607-9bb8-bd84b49b1be7/task-110"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "schedule",
+        "params": {
+          "DurationSeconds": 20,
+          "Prompt": "Background fetch check"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "e21bfc67-8a3e-4607-9bb8-bd84b49b1be7/task-110"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/.gemini/antigravity-cli/brain/e21bfc67-8a3e-4607-9bb8-bd84b49b1be7/.system_generated/tasks/task-110.log"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import json, os; p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'; print(len(json.load(open(p)))) if os.path.exists(p) else print('not found')\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import time, json, os; time.sleep(8); p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'; print(len(json.load(open(p))))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "e21bfc67-8a3e-4607-9bb8-bd84b49b1be7/task-110"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import time, json, os; time.sleep(8); p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'; d = json.load(open(p)); print(len(d), sum(1 for v in d.values() if v.get('status') == 200))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "site:en.wikipedia.org \"Representation of the People Act\" 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request; req = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJgoP3fBPLSbc-Le4-AepawB_bkyOPDzcUt4sRK5h1TqsSHkiDGNqF5JfJWfv-CpICqAwdJDrbMMwk6J3I40RLIDYmKGTk5jqtoGQr3fjFC8bNZq3NLcRAP2gKBSbPBuW6f1iVF1lvrzp00123z2Lsw90baQ=='); print(urllib.request.urlopen(req).geturl())\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        print('Redirected to:', newurl)\n        return None\nopener = urllib.request.build_opener(NoRedirect)\nreq = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJgoP3fBPLSbc-Le4-AepawB_bkyOPDzcUt4sRK5h1TqsSHkiDGNqF5JfJWfv-CpICqAwdJDrbMMwk6J3I40RLIDYmKGTk5jqtoGQr3fjFC8bNZq3NLcRAP2gKBSbPBuW6f1iVF1lvrzp00123z2…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Representation_of_the_People_Act"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request, json\ndef wiki_search(q):\n    url = 'https://en.wikipedia.org/w/api.php?action=opensearch&search=' + urllib.parse.quote(q) + '&limit=5&namespace=0&format=json'\n    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})\n    with urllib.request.urlopen(req) as resp:\n        data = json.loads(resp.read().decode())\n        print(q, '->', list(zip(data[1], data[3])))\nwiki_search('Colombo Conference')\nwiki_search('United Nations General Assembly Resolution 376')\n…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_Assembly_election",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_2066_(XX",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_2758_(XXVI",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_3379",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_377_(V",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_resolution_67/19"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request, json\ndef wiki_full_search(q):\n    url = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + urllib.parse.quote(q) + '&utf8=&format=json'\n    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})\n    with urllib.request.urlopen(req) as resp:\n        data = json.loads(resp.read().decode())\n        print(q, '->', [(item['title']) for item in data['query']['search'][:3]])\n\nwiki_full_search('Colombo conference 1950 foreign ministers')\nwik…"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Resolution 376 (V)\" \"7 October 1950\" site:un.org"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        print('Redirected to:', newurl)\n        return None\nopener = urllib.request.build_opener(NoRedirect)\nreq = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNxoH-SKDQM2lSXvvh3NJcr-28GRy_qurA-Djq6ArGFSdRxkkE3dywO2NpxnhcXimhDskn0B4CV2uh94wvT5KogoRf1cSbnu93RCfDrDv78Z55gLAmGxTG2dnhK5tOEGQI')\ntry:\n    opener…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://mandates.un.org/mandate/A/RES/376(V"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\n\nurls = [\n    'https://en.wikipedia.org/wiki/Representation_of_the_People_Act',\n    'https://en.wikipedia.org/wiki/D._S._Senanayake',\n    'https://en.wikipedia.org/wiki/Timeline_of_Kerala',\n    'https://en.wikipedia.org/wiki/V._Viswanatha_Menon',\n    'https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_Assembly_election,_1951',\n    'https:/…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/D._S._Senanayake",
+          "https://en.wikipedia.org/wiki/Representation_of_the_People_Act",
+          "https://en.wikipedia.org/wiki/Timeline_of_Kerala",
+          "https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_Assembly_election",
+          "https://en.wikipedia.org/wiki/V._Viswanatha_Menon",
+          "https://mandates.un.org/mandate/A/RES/376(V"
+        ]
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "site:history.state.gov \"monazite\" India 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        print('Redirected to:', newurl)\n        return None\nopener = urllib.request.build_opener(NoRedirect)\nreq = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHL2rvwBi1qkAt_9Cd1jEfToR4VBL41AG_HqE_YFvHB4K6WodoEURGQmHILHShZKYH7hUw6Nn74Pup6LTuxkK7HMUk8cjW1vuEbUZwjX6nERki_Cokx3_7Q1GYh0c-rif9v2kpdCyb-Cv0TnDB_IT…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://history.state.gov/historicaldocuments/frus1951v01/d240"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\nok, res = fetch_url('https://history.state.gov/historicaldocuments/frus1951v01/d240')\nprint(ok, len(res))\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import json\np = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'\nd = json.load(open(p))\nprint(d['https://history.state.gov/historicaldocuments/frus1951v01/d240']['snippet'])\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\nok, res = fetch_url('https://history.state.gov/historicaldocuments/frus1951v01/d240')\nprint(res[300:2500])\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"FIFA Congress\" \"Rio de Janeiro\" 1950 \"members admitted\" OR \"admitted\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        print('Redirected to:', newurl)\n        return None\nopener = urllib.request.build_opener(NoRedirect)\nreq = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJBQUUBZR0FL-NxIaHN1Aj6x7Lk4iXnfYe_La8O72rdsRHtUoUFJBOzzrJ4zU4CFHs7uu1oZsIJvsLTqNrVAzuGghDxZduFwqlmGTb2BOnCmM4IgUk3-ffWULbe-a-6vpmXhrRDSciALWLQ52qjW…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://inside.fifa.com/en/news/fifa-celebrates-120th-anniversary-of-foundation-in-paris"
+        ]
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"FIFA\" Congress \"Rio de Janeiro\" 1950 readmitted OR admitted Germany Japan"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"27th Ordinary FIFA Congress\" \"June 1950\" members OR affiliations"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        print('Redirected to:', newurl)\n        return None\nopener = urllib.request.build_opener(NoRedirect)\nreq = urllib.request.Request('https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9Of5zW8Roov6pwHJKUMIBUCvGgp1wGcA6ZnTi0hPz14ZgDFlG-KEXXocZ227kaEUe2fjGJ6kIEwAZX75H4qDMlX0QRLxIw6GbZYYh-ssif8sNv19j4XEsphfXKnFyenva')\ntry:\n    opener…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/FIFA_Congress"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\nfor u in ['https://en.wikipedia.org/wiki/FIFA_Congress', 'https://inside.fifa.com/en/news/fifa-celebrates-120th-anniversary-of-foundation-in-paris']:\n    ok, res = fetch_url(u)\n    print(ok, u, len(res))\n\""
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/FIFA_Congress",
+          "https://inside.fifa.com/en/news/fifa-celebrates-120th-anniversary-of-foundation-in-paris"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import json\np = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'\nd = json.load(open(p))\nprint('Total entries in registry:', len(d))\nvalid = [k for k, v in d.items() if v.get('status') == 200]\nprint('Valid 200 OK fetched URLs:', len(valid))\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "site:en.wikipedia.org \"born in\" Kerala 1950 OR \"born\" \"Travancore\" 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"List of Malayalam films of 1950\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\n\nurls = [\n    'https://en.wikipedia.org/wiki/List_of_Malayalam_films_of_1950',\n    'https://en.wikipedia.org/wiki/Sreenivasan',\n    'https://en.wikipedia.org/wiki/Nirupama_Rao',\n    'https://en.wikipedia.org/wiki/Kanam_Rajendran',\n    'https://en.wikipedia.org/wiki/Ramana_Maharshi',\n    'https://en.wikipedia.org/wiki/Sri_Aurobindo',\n    'https://en…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/1950_Assam%E2%80%93Tibet_earthquake",
+          "https://en.wikipedia.org/wiki/Kanam_Rajendran",
+          "https://en.wikipedia.org/wiki/List_of_Malayalam_films_of_1950",
+          "https://en.wikipedia.org/wiki/Nirupama_Rao",
+          "https://en.wikipedia.org/wiki/Purushottam_Das_Tandon",
+          "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+          "https://en.wikipedia.org/wiki/Sreenivasan",
+          "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+        ]
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "e21bfc67-8a3e-4607-9bb8-bd84b49b1be7/task-176"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/1950_Assam%E2%80%93Tibet_earthquake",
+          "https://en.wikipedia.org/wiki/Kanam_Rajendran",
+          "https://en.wikipedia.org/wiki/List_of_Malayalam_films_of_1950",
+          "https://en.wikipedia.org/wiki/Nirupama_Rao",
+          "https://en.wikipedia.org/wiki/Purushottam_Das_Tandon",
+          "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+          "https://en.wikipedia.org/wiki/Sreenivasan",
+          "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import json; p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'; d = json.load(open(p)); print(d.get('https://en.wikipedia.org/wiki/List_of_Malayalam_films_of_1950'))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import urllib.request, json\nurl = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + urllib.parse.quote('Malayalam films 1950') + '&utf8=&format=json'\nreq = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})\nwith urllib.request.urlopen(req) as resp:\n    data = json.loads(resp.read().decode())\n    print([(item['title']) for item in data['query']['search'][:5]])\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\nfor u in ['https://en.wikipedia.org/wiki/List_of_Malayalam_films_before_1960', 'https://en.wikipedia.org/wiki/Chechi']:\n    ok, res = fetch_url(u)\n    print(ok, u, len(res))\n\""
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Chechi",
+          "https://en.wikipedia.org/wiki/List_of_Malayalam_films_before_1960"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import sys\nsys.path.append(r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch')\nfrom fetcher import fetch_url\nok, res = fetch_url('https://en.wikipedia.org/wiki/List_of_Malayalam_films_before_1960')\nidx = res.find('1950')\nprint(res[idx:idx+800])\n\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import json\np = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'\nd = json.load(open(p))\nval = [k for k, v in d.items() if v.get('status') == 200]\nprint(f'Total valid fetched URLs: {len(val)}')\nfor u in sorted(val):\n    print(u)\n\""
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/1949%E2%80%9350_Ranji_Trophy",
+          "https://en.wikipedia.org/wiki/1950",
+          "https://en.wikipedia.org/wiki/1950%E2%80%9351_Santosh_Trophy",
+          "https://en.wikipedia.org/wiki/1950_Assam%E2%80%93Tibet_earthquake",
+          "https://en.wikipedia.org/wiki/1950_British_Empire_Games",
+          "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup",
+          "https://en.wikipedia.org/wiki/1950_in_India",
+          "https://en.wikipedia.org/wiki/1950_in_Pakistan",
+          "https://en.wikipedia.org/wiki/1951%E2%80%9352_Indian_general_election",
+          "https://en.wikipedia.org/wiki/60th_Parachute_Field_Ambulance",
+          "https://en.wikipedia.org/wiki/April_1950",
+          "https://en.wikipedia.org/wiki/August_1950",
+          "https://en.wikipedia.org/wiki/Briggs%27_Plan",
+          "https://en.wikipedia.org/wiki/Californium",
+          "https://en.wikipedia.org/wiki/Central_Bank_of_Sri_Lanka",
+          "https://en.wikipedia.org/wiki/Ceylon_Citizenship_Act",
+          "https://en.wikipedia.org/wiki/Chandernagore",
+          "https://en.wikipedia.org/wiki/Chechi",
+          "https://en.wikipedia.org/wiki/China%E2%80%93India_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93Pakistan_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93Sri_Lanka_relations",
+          "https://en.wikipedia.org/wiki/China%E2%80%93United_Kingdom_relations",
+          "https://en.wikipedia.org/wiki/China_and_the_United_Nations",
+          "https://en.wikipedia.org/wiki/Colombo_Plan",
+          "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+          "https://en.wikipedia.org/wiki/Constitution_of_India",
+          "https://en.wikipedia.org/wiki/D._S._Senanayake",
+          "https://en.wikipedia.org/wiki/December_1950",
+          "https://en.wikipedia.org/wiki/FIFA_Congress",
+          "https://en.wikipedia.org/wiki/February_1950",
+          "https://en.wikipedia.org/wiki/French_India",
+          "https://en.wikipedia.org/wiki/General_Agreement_on_Tariffs_and_Trade",
+          "https://en.wikipedia.org/wiki/India%E2%80%93Israel_relations",
+          "https://en.wikipedia.org/wiki/India_at_the_FIFA_World_Cup",
+          "https://en.wikipedia.org/wiki/January_1950",
+          "https://en.wikipedia.org/wiki/July_1950",
+          "https://en.wikipedia.org/wiki/June_1950",
+          "https://en.wikipedia.org/wiki/Kanam_Rajendran",
+          "https://en.wikipedia.org/wiki/Karen_conflict",
+          "https://en.wikipedia.org/wiki/Korean_War",
+          "https://en.wikipedia.org/wiki/Liaquat%E2%80%93Nehru_Pact",
+          "https://en.wikipedia.org/wiki/List_of_Malayalam_films_before_1960",
+          "https://en.wikipedia.org/wiki/M._M._Lawrence",
+          "https://en.wikipedia.org/wiki/Malayan_Emergency",
+          "https://en.wikipedia.org/wiki/March_1950",
+          "https://en.wikipedia.org/wiki/May_1950",
+          "https://en.wikipedia.org/wiki/Neutral_Nations_Repatriation_Commission",
+          "https://en.wikipedia.org/wiki/Nirupama_Rao",
+          "https://en.wikipedia.org/wiki/November_1950",
+          "https://en.wikipedia.org/wiki/October_1950",
+          "https://en.wikipedia.org/wiki/Paravoor_T._K._Narayana_Pillai",
+          "https://en.wikipedia.org/wiki/Planning_Commission_(India",
+          "https://en.wikipedia.org/wiki/Point_Four_Program",
+          "https://en.wikipedia.org/wiki/Purushottam_Das_Tandon",
+          "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+          "https://en.wikipedia.org/wiki/Representation_of_the_People_Act",
+          "https://en.wikipedia.org/wiki/Republic_Day_(India",
+          "https://en.wikipedia.org/wiki/Sabarimala",
+          "https://en.wikipedia.org/wiki/Saw_Ba_U_Gyi",
+          "https://en.wikipedia.org/wiki/September_1950",
+          "https://en.wikipedia.org/wiki/Sino-Soviet_Treaty_of_Friendship",
+          "https://en.wikipedia.org/wiki/Sreenivasan",
+          "https://en.wikipedia.org/wiki/Sri_Aurobindo",
+          "https://en.wikipedia.org/wiki/Timeline_of_Kerala",
+          "https://en.wikipedia.org/wiki/Travancore-Cochin",
+          "https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_Assembly_election",
+          "https://en.wikipedia.org/wiki/Tripartite_Declaration_of_1950",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_377_(V",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_82",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_83",
+          "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_84",
+          "https://en.wikipedia.org/wiki/United_States_of_Indonesia",
+          "https://en.wikipedia.org/wiki/V._Viswanatha_Menon",
+          "https://en.wikipedia.org/wiki/Vallabhbhai_Patel",
+          "https://history.state.gov/historicaldocuments/frus1951v01/d240",
+          "https://inside.fifa.com/en/news/fifa-celebrates-120th-anniversary-of-foundation-in-paris",
+          "https://mandates.un.org/mandate/A/RES/376(V",
+          "https://niyamasabha.org/codes/ginfo_2_3.htm"
+        ]
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0017\\research\\real\\1950.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"lines = open('research/real/1950.md', encoding='utf-8').readlines(); print('Total lines:', len(lines))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"lines = open('research/real/1950.md', encoding='utf-8').readlines(); s_lines = [l for l in lines if '[S]' in l or '[C]' in l or '[W]' in l or '[?]' in l]; print('Tagged lines:', len(s_lines))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import re, json\np = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'\nreg = json.load(open(p))\ntext = open('research/real/1950.md', encoding='utf-8').read()\nurls = set(re.findall(r'https?://[^\\s\\)\\],]+', text))\nprint('Unique URLs in 1950.md:', len(urls))\nunfetched = []\nfor u in urls:\n    if u not in reg:\n        unfetched.append((u, 'NOT IN REGISTRY'))\n    elif reg[u].get('status') != 200:\n        unfetched.append((u, reg[u].get('status…"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en.wikipedia.org/wiki/Planning_Commission_(India",
+          "https://en.wikipedia.org/wiki/Republic_Day_(India",
+          "https://en.wikipedia.org/wiki/Sino-Soviet_Treaty_of_Friendship",
+          "https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_Assembly_election",
+          "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_377_(V",
+          "https://mandates.un.org/mandate/A/RES/376(V"
+        ]
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "python -c \"import re, json\np = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\e21bfc67-8a3e-4607-9bb8-bd84b49b1be7\\scratch\\fetched_urls.json'\nreg = json.load(open(p))\ntext = open('research/real/1950.md', encoding='utf-8').read()\n# URLs in markdown are either at line end or followed by whitespace\nurls = set(re.findall(r'https?://\\S+', text))\n# clean trailing punctuation if any\ncleaned_urls = set()\nfor u in urls:\n    u = u.rstrip('.,;')\n    cleaned_urls.add(u)\nprint('Unique URLs in 1950.md:', len(cleaned_urls…"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0017\\collab\\reports\\T-0017.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0017/collab/tasks/T-0017-real-world-1950.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add collab/tasks/T-0017-real-world-1950.md collab/reports/T-0017.md research/real/1950.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git commit -m \"T-0017: real world 1950\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git log -n 2 --oneline"
+        },
+        "state": "DONE",
+        "urls": []
+      }
+    ],
+    "result": {
+      "conversation_id": "e21bfc67-8a3e-4607-9bb8-bd84b49b1be7",
+      "status": "ERROR",
+      "response": "I have claimed task T-0017 and started fetching and caching the primary and secondary source pages required for verifying all 16 items in Part 1 and conducting the 1950 regional sweep. I will continue once the fetches are complete.\nFetching pages in the background. Will proceed once completed.\nI have completed task **T-0017** strictly following `AGENTS.md` and `collab/PROTOCOL.md`.\n\n### Summary of Work Done\n- **Part 1 Verification (Checks for the 1950 proposal):** Verified all 16 items with exact dates, terms, and context, tagging every line `[S]` with a web page fetched and verified in this run (or `[C]` where sources disagree):\n  1. **India Republic Day:** 26 January 1950 ([`Constitution_of_India`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L47-L50), [`Republic_Day_(India)`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L47-L50)).\n  2. **Colombo Conference & Colombo Plan:** 9–14/15 January 1950 (7 countries); Consultative Committee meetings in Sydney (15–19 May 1950) and London (Sep–Oct 1950); Plan start date 1 July 1951 ([`Colombo_Plan`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L52-L58), [`D._S._Senanayake`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L52-L58)).\n  3. **Liaquat–Nehru Pact (Delhi Pact):** Signed 8 April 1950 on minority protections and refugee rights ([`Liaquat–Nehru_Pact`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L60-L64)).\n  4. **Indo-Pakistan Trade Deadlock:** September 1949 currency impasse; interim barter pact signed 21 April 1950 (raw jute vs jute goods/coal); full resolution on 25 February 1951 ([`1950_in_Pakistan`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L66-L71), [`1950_in_India`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L66-L71)).\n  5. **PRC Diplomatic Relations:** India (recognition 30 Dec 1949, ties 1 April 1950); Pakistan (recognition 4 Jan 1950, ties 21 May 1951); Ceylon (recognition 6 Jan 1950, ties 7 Feb 1957); Britain (recognition 6 Jan 1950, relations restricted to *chargé d'affaires* due to UN votes, Taiwan consulate in Tamsui, and aircraft disputes) ([`China–India_relations`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L73-L79), [`China–United_Kingdom_relations`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L73-L79)).\n  6. **UN Chinese Representation:** 19 September 1950; Indian resolution A/1368 defeated (16–33–10); Canadian Resolution 490 (V) adopted ([`China_and_the_United_Nations`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L81-L86)).\n  7. **Korean War & UN Resolutions:** 25 June 1950; UNSC 82 (India voted for); UNSC 83 (India abstained 27 June, accepted substance 29 June); UNSC 84 (India abstained); UNGA 376 (V) on 7 October 1950 (India abstained); 60th Parachute Field Ambulance arrived at Pusan on 20 November 1950; NNRC chaired by India in 1953 ([`Korean_War`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L88-L97), [`60th_Parachute_Field_Ambulance`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L88-L97)).\n  8. **Point Four Program:** US Act for International Development passed 5 June 1950; India–US Technical Cooperation Agreement signed 28 December 1950 ([`Point_Four_Program`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L99-L103)).\n  9. **Diplomatic Recognitions:** India recognized Israel *de jure* on 17 September 1950; recognized United States of Indonesia (Dec 1949/Jan 1950); maintained strict non-recognition of both Bao Dai and Ho Chi Minh in Indochina ([`India–Israel_relations`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L105-L111)).\n  10. **French India:** Mahé, Pondicherry, Karaikal, Yanam under colonial rule; referendums repeatedly postponed throughout 1950 over electoral fraud, goonda violence, and observer disputes; Chandernagore *de facto* transfer on 2 May 1950 ([`French_India`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L113-L118), [`Chandernagore`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L113-L118)).\n  11. **GATT Torquay Round:** 28 September 1950 – 21 April 1951; 38 nations; acceding countries included West Germany, Austria, Peru, Turkey, Philippines, Korea ([`General_Agreement_on_Tariffs_and_Trade`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L120-L124)).\n  12. **FIFA 1950 Congress & World Cup:** 27th Congress in Rio de Janeiro (22–23 June 1950); DFB (Germany) and Japan readmissions approved in principle (effective Sept 1950); World Cup in Brazil (24 June – 16 July 1950; Uruguay champions); India withdrew due to travel costs, inadequate preparation, team disputes, and prioritizing 1951 Asian Games / 1952 Olympics (barefoot ban myth refuted) ([`1950_FIFA_World_Cup`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L126-L133), [`India_at_the_FIFA_World_Cup`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L126-L133)).\n  13. **Ceylon 1950:** Citizenship amendment (Act No. 37 of 1950); CIC lifted boycott; Nehru–Senanayake talks deadlocked over burdensome proof requirements ([`Ceylon_Citizenship_Act`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L135-L140)).\n  14. **Burma 1950:** Karen insurgency, Saw Ba U Gyi killed 12 August 1950; rice exports ~1.1m tons; Siam rice exports ~1.2–1.5m tons with state contracts ([`Saw_Ba_U_Gyi`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L142-L147), [`Karen_conflict`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L142-L147)).\n  15. **Monazite & Thorium:** Indian Atomic Energy Act 1948 export embargo; US monitored Kerala beach sands and Congressional factions pushed to condition food grain aid on mineral access, which Nehru rejected ([`FRUS 1951 Vol. I Doc 240`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L149-L153)).\n  16. **Electoral Legislation:** Representation of the People Act 1950 (12 May 1950); Representation of the People Act 1951 (17 July 1951); Lok Sabha election (25 October 1951 – 21 February 1952); Travancore-Cochin Assembly election (10 December 1951 – 27 March 1952) ([`Representation_of_the_People_Act`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L155-L161), [`Travancore-Cochin_Legislative_Assembly_election,_1951`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md#L155-L161)).\n- **Part 2 Regional Sweep:** 117 tagged lines with exact dates and fetched URLs covering India, Pakistan, Ceylon, Burma, Southeast Asia, Middle East & Gulf, Great Powers & UN, World Economy & Prices, Science & Technology, Sport, and Real Kerala (Paravoor T. K. Narayana Pillai ministry, Edappally police-station attack of 28 February 1950, Sabarimala temple arson in May 1950, food rationing, Malayalam film releases).\n- **Engine Data & Rainfall:** Verified monthly rainfall tables from `sim/data/raw/imd_subdivision_rainfall_1901-2015.csv` for Kerala (3,146.6 mm annual) and Coastal Karnataka (3,766.1 mm annual), plus exchange rates, price indices, and commodity market prices.\n\n### Files Changed & Committed on Branch `agy/T-0017`\n- [`research/real/1950.md`](file:///C:/Users/anant/kerala-agy/wt/T-0017/research/real/1950.md) (new; 411 lines, 79 verified fetched URLs cited)\n- [`collab/reports/T-0017.md`](file:///C:/Users/anant/kerala-agy/wt/T-0017/collab/reports/T-0017.md) (new; worker report)\n- [`collab/tasks/T-0017-real-world-1950.md`](file:///C:/Users/anant/kerala-agy/wt/T-0017/collab/tasks/T-0017-real-world-1950.md) (status set to `done`)\n- Commit: `2fa16c8` (`T-0017: real world 1950`) on branch `agy/T-0017`.\n",
+      "error": "The stream was interrupted. Please continue the task you were working on.",
+      "duration_seconds": 1067.8002897,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 332830,
+        "output_tokens": 60480,
+        "thinking_tokens": 27053,
+        "cache_read_tokens": 9130280,
+        "total_tokens": 393310
+      }
+    }
+  }
+]

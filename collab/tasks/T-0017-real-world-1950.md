@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -67,4 +67,4 @@ famine or food events). 40 lines at least, all tagged and dated.
 - `research/real/1949.md` (layout and tag style), `research/real/_template.md`, `research/real/LOOKUP.md`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. 79 pages fetched; all 16 check items answered ([S], one [C] on the Colombo dates). Claude spot-read the Korea, China, Point Four, Mahe and Ceylon lines and used them to correct the 1950 proposal (timeline/1950/_year.md). The Burma 1950 rice tonnage cites a general page and is weak.

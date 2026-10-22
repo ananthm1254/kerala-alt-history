@@ -4,6 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0017 | Real world 1950 into research/real/1950.md | cli (Gemini) | reviewed (merged) | agy/T-0017 | 79 pages fetched; corrected the 1950 proposal |
 | T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | reviewed (merged) | agy/T-0014 | 11 tests, 217 pass; 1947-49 K7 draws replay exactly |
 | T-0015 | News into politics: hazard events move opinion | cli (Gemini) | reviewed (merged) | agy/T-0015 | 11 tests, 206 pass; works, effects small (about 0.1 pt) |
 | T-0016 | Elections adapter and run halt (P1-7) | cli (Gemini) | reviewed (merged) | agy/T-0016 | 8 tests, 225 pass; runs halt at a due or held election |
