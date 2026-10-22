@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -166,4 +166,8 @@ Import `periods/y1950.py` in tests with `sys.path.insert(0, str(paths.SIM / "per
 - `sim/tests/test_world_big.py`
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-22: merged (no-ff). Matches the 1950 kickoff exactly (17.119 M -> 17.556 M, CBR 43.39, CDR 17.85,
+adult literacy 0.6185); 1951 CDR 16.82 with the full malaria cut. 259 pass in the worktree. Notes for later: food shocks
+come from the real climate series, not the World's climate engine (identical while climate imports real rainfall, to
+2015); the malaria multiplier divides by the previous year's CDR, as the kickoff does; society uses the 1947 policy paths
+(A-M50a, until the 1950 decisions change them).
