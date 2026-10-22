@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -143,4 +143,8 @@ def test_add_to_revenue_bad_head():      # an unknown revenue head -> ValueError
 - `sim/kerala_sim/world/drivers.py`, `world/fx.py`; `sim/tests/test_policy_ledger.py`, `test_econ_e1.py`
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-22: merged (no-ff). Code matches the spec; 1948-49 and real mode identical (tests), 260 pass in the
+worktree, 39 targeted tests pass on main. The 1960 join is continuous because base.pw is the 1960 Pink Sheet level held
+(base x R(1959) in 1959, pinksheet(1960) x R(1959) in 1960). lkr_usd is a local step lookup, fine. E1's 1950 customs
++138 lakh, 1951 +273; the 1950 kickoff budget re-run and part 2 updated (the hand boom estimate is now a check only).
+Gaps for later: pepper, coir and cashew still have no price link (no E1 sector maps to them; T-0024).

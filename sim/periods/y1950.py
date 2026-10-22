@@ -122,7 +122,8 @@ def budget_1126(out: dict) -> dict:
                      "capital_total": b.capital_total, "surplus_revenue_account": b.surplus_revenue_account,
                      "overall": b.overall, "ledger_notes": m.ledger_notes,
                      "boom": {"price_relatives": rel, "duty_weighted_index": idx, "export_duty_share": EXPORT_DUTY_SHARE,
-                              "gain_lakh": gain, "note": "coir and cashew held at 1.0 (no monthly series)"}}
+                              "gain_lakh": gain, "note": "coir and cashew held at 1.0 (no monthly series); diagnostic only "
+                              "since T-0023: E1 prices the boom itself (A-DR4), so this is not added to the budget"}}
     return out["budget"]
 
 

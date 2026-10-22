@@ -199,24 +199,31 @@ peaks in April 1951 (458), and the boom is over by mid-1952 ✓ (`research/real-
 to July 1951) is almost exactly the boom year.
 
 **The ME 1126 budget preview (Rs lakh).** E1 plus the policy ledger (the approved 1949 decisions carried forward):
-- revenue **2,378**: land 125, customs, excise and stamps 1,941, income and sales taxes 249, state enterprises 62;
-- spending **2,406**: administration and police 1,322, schools and the university 447, the Defence Force 297, the food
-  department 144, health institutions 95, foreign service (8 missions) 33, malaria control 15, the Constituent Assembly
-  6, interest 14, other 25;
-- **a revenue deficit of 28**; capital 194 (the third railway instalment and public works); overall −222.
+*Updated after T-0023 merged. E1 now reads the real 1948–60 world prices from 1950 (A-DR4), so the boom is inside
+the engine rather than added by hand.*
+- revenue **2,541**: land 127, customs, excise and stamps 2,079, income and sales taxes 269, state enterprises 65.
+  Customs is **138 higher** than with prices held at 1960 levels (1,941). That is the boom as E1 sees it, through
+  rubber, tea, coffee and coconut oil.
+- spending **2,532**: administration and police 1,392, schools and the university 475, the Defence Force 309, the food
+  department 149, health institutions 101, foreign service (8 missions) 35, public works 26, malaria control 16, tenancy
+  tribunals and the labour office 8, the Constituent Assembly 6, interest 14. The heads grow with the larger economy.
+- **a revenue surplus of 10**; capital 202 (the third railway instalment 50, public outlay 152); overall −192.
 
-E1 still lacks two effects, which the proposal adds as logged adjustments:
+E1 still lacks one effect, which the proposal adds as a logged adjustment:
 - **The 1949 devaluation's duty gain continues.** The revised 1949 estimates added Rs 109 lakh for 10.5 months, from your
   approved draw. A full year in 1950 is about **Rs 128 lakh** (A-M50c), because E1 has no exchange rate.
-- **The boom.** Kerala's export prices, weighted by real 1950–51 exports (tea 32%, pepper 28%, coir 20%, cashew 11%
-  ✓), give **Rs 54–91 lakh** of extra duty, if 30–50% of customs is export duty (A-M50b, weak). This understates the
-  boom. The pepper and tea series are annual and smooth it away, and real Travancore-Cochin exports rose from about Rs 34
-  crore (1948–49) to Rs 61 crore (1950–51) [W]. T-0023 (E1 with real world prices) and T-0025 (monthly prices, and the
-  real split of customs) replace this estimate before the month run.
+
+The boom is probably still understated:
+- E1's 1950 is a calendar year, but ME 1126 (August 1950 to July 1951) is the peak.
+- Pepper, coir and cashew have no world-price link yet.
+- Real Travancore-Cochin exports rose from about Rs 34 crore (1948–49) to Rs 61 crore (1950–51) [W].
+
+The earlier hand estimate (Rs 54–91 lakh) is kept in the run file as a check only, so it is not counted twice. T-0025
+(monthly prices, and the real split of customs) and the commodities engine (T-0024) refine this before the month run.
 
 | # | Question | Options | Evidence | Recommended |
 |---|---|---|---|---|
-| B1 | **The ME 1126 budget (July 1950)** | (a) budget cautiously: E1 plus the ledger plus the devaluation carry-over, leaving the boom to the revised estimates; (b) budget the boom in advance; (c) as (a) without the carry-over | With the carry-over the revenue account is in surplus by about Rs 100 lakh, before any boom. The boom is real but its size is uncertain. (b) would commit spending to a windfall that ends by 1952 | **(a)**, with four small new heads (Claude's costs, weak, A-M50e): the 1951 census Rs 8 lakh; the Asian Games team Rs 2 lakh; the Korea medical team Rs 2 lakh; the smallpox drive (H2) Rs 4 lakh. The carry-over goes into the ledger as a revenue entry (PL-1950-01) |
+| B1 | **The ME 1126 budget (July 1950)** | (a) budget cautiously: E1 plus the ledger plus the devaluation carry-over, leaving the boom to the revised estimates; (b) budget the boom in advance; (c) as (a) without the carry-over | With the carry-over the revenue account is in surplus by about Rs 138 lakh (10 plus 128), with E1's part of the boom already in. The boom is real but its size is uncertain. (b) would commit spending to a windfall that ends by 1952 | **(a)**, with four small new heads (Claude's costs, weak, A-M50e): the 1951 census Rs 8 lakh; the Asian Games team Rs 2 lakh; the Korea medical team Rs 2 lakh; the smallpox drive (H2) Rs 4 lakh. The carry-over goes into the ledger as a revenue entry (PL-1950-01) |
 | B2 | **The boom windfall** | (a) leave the export duties as they are (ad valorem yields rise by themselves); (b) a **sliding-scale windfall duty** on rubber, pepper, coir and tea: half the price above the 1949 average, paid into a Commodity Stabilisation Fund at the Reserve Bank of Kerala and released only when prices fall below that average; (c) cut duties to help growers | Ceylon and Malaya are believed to have raised boom-time export duties on rubber in 1950–51 (prior knowledge; T-0025 is checking the dates and rates). A fund saves part of a windfall that will end and steadies growers' incomes later. Kerala's rubber estates are still small (exports under 1%), so pepper, tea and coir carry most of it | **(b)**, from 1 August 1950 with ME 1126. The commodities engine (batch 6, B6-4) runs it from approval: monthly prices, duty and fund flows. Release rule: below the 1949 average for three months running |
 | B3 | **The bank rate** | (a) hold at 3%, as India does; (b) raise to 3.5% to lean against boom inflation | India's rate was 3% from November 1935 to 15 November 1951 ✓ (`india_macro_1948_1960.csv`). Kerala's par is in dollars from August (M1), but the cross rate with India is still 1:1. The money engine has no bank-rate channel yet (A-MO3), so (b) would do nothing in the simulation until one is built | **(a)**, reviewed at the first parity question. Claude adds the bank-rate channel (a small build item) |
 | B4 | **Rationing and procurement** | keep; relax | The lowest stock in 1950 is about 1.1 months of need in most seeds, and Burma's deliveries are a draw (N12) | **Keep** through 1950; review in January 1951 |

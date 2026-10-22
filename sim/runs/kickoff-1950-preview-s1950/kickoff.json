@@ -72,34 +72,34 @@
  "budget": {
   "label": "ME 1126",
   "revenue": {
-   "land revenue": 125.36652671930987,
-   "customs, excise and stamps": 1940.8414956564704,
-   "income and sales taxes": 249.20954358242713,
-   "state enterprises": 62.02700479812435,
+   "land revenue": 127.12121543296284,
+   "customs, excise and stamps": 2078.9872169039013,
+   "income and sales taxes": 269.4543141447242,
+   "state enterprises": 65.40499659702479,
    "Periyar lease": 0.4
   },
   "expenditure": {
-   "general administration and police": 1322.3851150045834,
-   "schools and the university": 446.6452233079623,
-   "institutions (health, research, KIRI)": 94.73668342486474,
-   "public works": 24.85481964015476,
-   "the Kerala Defence Force": 296.8296119204604,
-   "tenancy tribunals and the labour office": 8.159379239915047,
-   "food department (handling loss)": 144.35143271998797,
-   "foreign service, dues, Reserve Bank (8 missions)": 32.845153587020235,
-   "the Constituent Assembly": 6.1081174158135445,
-   "malaria control (new)": 15.27029353953386,
+   "general administration and police": 1391.8352687157428,
+   "schools and the university": 474.9472585474594,
+   "institutions (health, research, KIRI)": 101.25751649019561,
+   "public works": 26.29462032499534,
+   "the Kerala Defence Force": 309.2319100677726,
+   "tenancy tribunals and the labour office": 8.413590906802884,
+   "food department (handling loss)": 148.8488114114799,
+   "foreign service, dues, Reserve Bank (8 missions)": 34.572861698031026,
+   "the Constituent Assembly": 6.461951069233701,
+   "malaria control (new)": 16.15487767308425,
    "interest": 13.604319722037244
   },
   "capital": {
    "railway purchase (3rd of 10 instalments)": 50.0,
-   "public capital outlay": 143.97172543424725
+   "public capital outlay": 151.544870651241
   },
-  "revenue_total": 2377.844570756332,
-  "expenditure_total": 2405.7901495223336,
-  "capital_total": 193.97172543424725,
-  "surplus_revenue_account": -27.945578766001745,
-  "overall": -221.917304200249,
+  "revenue_total": 2541.3677430786133,
+  "expenditure_total": 2531.622986626835,
+  "capital_total": 201.544870651241,
+  "surplus_revenue_account": 9.744756451778358,
+  "overall": -191.80011419946266,
   "ledger_notes": {
    "1949": [
     {
@@ -142,10 +142,10 @@
     0.5
    ],
    "gain_lakh": [
-    54.35973070196714,
-    90.59955116994523
+    58.22896176562973,
+    97.04826960938287
    ],
-   "note": "coir and cashew held at 1.0 (no monthly series)"
+   "note": "coir and cashew held at 1.0 (no monthly series); diagnostic only since T-0023: E1 prices the boom itself (A-DR4), so this is not added to the budget"
   }
  },
  "ensemble": {

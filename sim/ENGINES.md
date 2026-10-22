@@ -238,9 +238,11 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-LG2 | After its first year a ledger head follows E1's normal spending rule (nominal GDP growth ^ spend_eps, default 1.0) (C) | econ/ledger.py |
 | A-LG3 | When the ledger acts, next year's government-consumption share of GDP is taken after the ledger; a renamed head keeps its non-consumption class; in its first year an added amount is booked as other transfers in the accounts (C) | econ/pipeline.py, econ/ledger.py |
 | A-LG4 | drop_head in year t removes the head at the end of year t-1, with no debt effect; a drop cannot be in the first simulated year (C) | econ/pipeline.py, econ/ledger.py |
+| A-LG5 | An add_to_revenue entry raises the head in its year and reduces debt; it carries forward with the head's buoyancy (C) | econ/ledger.py |
 | A-DR1 | Exogenous drivers: approved canon months (to 1949-12) keep the canon's own WPI anchors; the real CSV series apply after (C) | world/drivers.py, params/drivers.yaml |
 | A-DR2 | Driver gaps: a calendar-year value sits at July and an April-March fiscal-year value at October of its first year unless a monthly value exists there; linear between points; flat beyond the ends (C) | world/drivers.py |
 | A-DR3 | The 1952-53=100 WPI is put on the 1939=100 base by the ratio of the two indices in 1956-57 (414.0 / 105.3), used only where no 1939-based point exists (C) | world/drivers.py |
+| A-DR4 | E1 sovereign mode from 1950 scales each Pink Sheet price by the real 1948-59 US-dollar series relative to 1948 (rubber NY, coffee NY, tea Colombo, coconut oil Colombo linked to London); from 1960 the Pink Sheet times R(1959); shrimps unchanged (C) | econ/world_link.py |
 | A-NG1 | All of a year's K7 menus are drawn at the year's first native month, in file order, from the negotiations engine's own World stream (C) | world/kits/negotiate.py, world/engines/negotiations.py |
 | A-NG2 | A canon-setting K7 outcome in a year not yet approved is a proposal for the user, never applied (C) | world/engines/negotiations.py |
 | A-NG4 | A menu with `requires` is drawn in its place (so later draws do not shift) but is void, never proposed or stored, when its condition on an earlier outcome fails (C) | world/kits/negotiate.py, world/engines/negotiations.py |
