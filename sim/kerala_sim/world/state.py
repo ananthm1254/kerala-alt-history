@@ -56,6 +56,7 @@ class World:
         self.ledger: list[dict] = []
         self.tick: Tick | None = None
         self.owner: dict[str, str] = check_ownership(engines) if engines else {}
+        self.halt: dict | None = None
         self._initialised: set[str] = set()
         self._imported: set[str] = set()
         self._handed_over: set[str] = set()
@@ -197,6 +198,7 @@ class World:
             "seed": self.seed,
             "run_id": self.run_id,
             "tick": self.tick.label if self.tick is not None else None,
+            "halt": self.halt,
             "ledger": _plain(self.ledger),
             "state": _extract_plain(self.state),
             "shadow": _extract_plain(self.shadow),
@@ -222,6 +224,7 @@ class World:
             folder=folder,
         )
         world.ledger = data.get("ledger", [])
+        world.halt = data.get("halt")
         world.state = data.get("state", {})
         world.shadow = data.get("shadow", {})
         tick_label = data.get("tick")

@@ -7,13 +7,15 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError
+from ...politics import report
 from ...politics.world import PoliticalWorld
 from .. import news
 from .agriculture import prev_label
 
 
-def _load_adapters() -> dict:
-    p = paths.SIM / "params" / "world_adapters.yaml"
+def _load_adapters(path: Path | None = None) -> dict:
+    p = path or Politics.ADAPTERS_PATH or (paths.SIM / "params" / "world_adapters.yaml")
+    p = Path(p)
     if p.is_file():
         return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
     return {}
@@ -23,6 +25,7 @@ class Politics(BaseEngine):
     """Monthly politics engine adapter wrapping kerala_sim.politics.world.PoliticalWorld."""
 
     NEWS_PATH = None
+    ADAPTERS_PATH = None
     key = "politics"
     cadence = frozenset({"M"})
     calendar_keys = ("politics", "opinion", "government", "elections")
@@ -33,6 +36,7 @@ class Politics(BaseEngine):
         self.pw: PoliticalWorld | None = None
         self.cpi_hist: list[float] = []
         self._election_due_years: set[int] = set()
+        self._election_done_years: set[int] = set()
         self.news_active: list[dict] = []
         self._news_cfg = None
         self._last_was_import = False
@@ -75,6 +79,18 @@ class Politics(BaseEngine):
             for lbl in labels(canon.first_label(), prev):
                 if canon.covers(lbl):
                     self.cpi_hist.append(canon.month(lbl).record["money"]["cpi_kerala"])
+
+    def _election_cfg(self, year: int) -> tuple[str | None, str | None, bool]:
+        """(month, system, autonomous) from world_adapters.yaml politics.elections[str(year)] (None, None if absent)."""
+        cfg = _load_adapters().get("politics", {})
+        autonomous = bool(cfg.get("autonomous", False))
+        elections = cfg.get("elections", {}) or {}
+        el = elections.get(str(year))
+        if not el or not isinstance(el, dict):
+            return None, None, autonomous
+        month = el.get("month")
+        system = el.get("system")
+        return month, system, autonomous
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         growth = world.get("econ.politics_inputs", self.key)["growth"]
@@ -133,19 +149,40 @@ class Politics(BaseEngine):
             })
         world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
 
-        is_election_due = self.pw.due(y) or any(
-            getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") == "elections"
-            for d in due
-        )
-        if is_election_due and y not in self._election_due_years:
-            self._election_due_years.add(y)
-            res_proposals.append({
-                "engine": "politics",
-                "kind": "general_election_due",
-                "text": "General election due (run by the elections task; stops for the user)",
-                "p": 1.0,
-                "id": f"election-due-{y}",
-            })
+        indicators_extra = {}
+        y = tick.year
+        if self.pw.due(y) and y not in self._election_done_years:
+            month, system, autonomous = self._election_cfg(y)
+            if month is None:
+                if y not in self._election_due_years:
+                    self._election_due_years.add(y)
+                    res_proposals.append({"engine": "politics", "kind": "general_election_due", "p": 1.0,
+                        "id": f"election-due-{y}",
+                        "text": f"General election due in {y} (last {self.pw.last_election}, term {self.pw.term_years} years). "
+                                f"Set politics.elections.\"{y}\".month and system in sim/params/world_adapters.yaml."})
+                    if not autonomous:
+                        world.halt = {"label": tick.label, "engine": self.key,
+                                      "reason": f"general election due in {y}: month and system not set"}
+            elif tick.label == month:
+                n_before = len(self.pw.proposals)
+                res = self.pw.run_election(y, rng, system=system or self.pw.system)
+                self._election_done_years.add(y)
+                seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
+                shares = {k: round(float(v["share"]), 4) for k, v in res["parties"].items()}
+                gov = res.get("government") or {}
+                res_proposals.append({"engine": "politics", "kind": "general_election", "p": 1.0, "id": f"election-{y}",
+                    "text": f"General election {month} ({res['system']}): seats {seats}; government "
+                            f"{'/'.join(gov.get('parties', []))} ({gov.get('type', '?')}, {gov.get('seats', '?')}/{res['house']})",
+                    "result": {"seats": seats, "shares": shares, "turnout": float(res["turnout"]), "house": int(res["house"]),
+                               "system": res["system"], "government": {k: gov.get(k) for k in ("parties", "type", "seats", "hung")}},
+                    "report_md": report.results(res, self.pw)})
+                for p in self.pw.proposals[n_before:]:                 # e.g. hung_assembly
+                    res_proposals.append({"engine": "politics", **p})
+                world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+                indicators_extra = {"election_held": 1, **{f"seats_{k}": v for k, v in seats.items()}}
+                if not autonomous:
+                    world.halt = {"label": tick.label, "engine": self.key,
+                                  "reason": f"general election held in {month}: results are proposals for the user"}
 
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
@@ -162,13 +199,14 @@ class Politics(BaseEngine):
             "intention_cpk": round(intention.get("communist_party", 0.0), 3),
             "unrest": unrest,
             "news_active": len(events),
+            **indicators_extra,
         }
 
         return Result(
             draws=res_draws,
             indicators=indicators,
             proposals=res_proposals,
-            assumptions=["A-PO-N1", "A-PO-N2", "A-PO-N3"],
+            assumptions=["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"],
         )
 
     def save(self, folder: Path) -> None:
@@ -179,6 +217,9 @@ class Politics(BaseEngine):
         (folder / "cpi_hist.json").write_text(json.dumps(self.cpi_hist), encoding="utf-8")
         (folder / "election_due_years.json").write_text(
             json.dumps(list(self._election_due_years)), encoding="utf-8"
+        )
+        (folder / "election_done_years.json").write_text(
+            json.dumps(list(self._election_done_years)), encoding="utf-8"
         )
         (folder / "news_active.json").write_text(
             json.dumps(self.news_active, indent=2), encoding="utf-8"
@@ -194,6 +235,9 @@ class Politics(BaseEngine):
         p_el = folder / "election_due_years.json"
         if p_el.is_file():
             self._election_due_years = set(json.loads(p_el.read_text(encoding="utf-8")))
+        p_done = folder / "election_done_years.json"
+        if p_done.is_file():
+            self._election_done_years = set(json.loads(p_done.read_text(encoding="utf-8")))
         p_news = folder / "news_active.json"
         if p_news.is_file():
             self.news_active = json.loads(p_news.read_text(encoding="utf-8"))
