@@ -1,0 +1,15 @@
+# Commodities engine v1 (sim/BUILD-PLAN.md B6-4). User decision B2 (b), timeline/1950/_year.md part 2 (approved
+# 2026-10-22): from `start`, a windfall duty of `rate` x (price - 1949 average) on each listed commodity's exports, paid
+# into the Commodity Stabilisation Fund; released after `release_after` months running below the 1949 average.
+# A-M50d (the rule, user). A-CM1: export volumes are held at E1's 1949 level (base_crore, Rs crore a year at 1949
+# prices; Claude from feeds.run_canon(1949)), so export value = base x price relative. A-CM2: prices in their market's
+# own units (drivers.yaml); only the relative to the 1949 mean is used; the fund earns no interest and is off-budget.
+start: "1950-08"
+base_year: 1949
+rate: 0.5
+release_after: 3
+commodities:
+  rubber: {price: rubber, base_crore: 3.84}
+  pepper: {price: pepper, base_crore: 8.70}
+  tea:    {price: tea,    base_crore: 12.80}
+  coir:   {price: null,   base_crore: 13.75}   # no coir price series yet (drivers.yaml); skipped until one is added
