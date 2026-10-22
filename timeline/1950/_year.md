@@ -263,3 +263,37 @@ All are Claude's, and all are weak.
    design into the commodities engine's spec (B6-4).
 2. Batch 6 is merged and the kickoff re-run with every engine.
 3. The 1950 month run (the World, seed 1950) comes back for batch approval. It stops in February 1951 for the election.
+
+---
+
+## The 1950 batch (draft, for approval)
+*Written 2026-10-22 by Claude.* The months are in `timeline/1950/01.md`–`12.md`, written by `sim/periods/y1950_write.py`
+from the World run **`world-1947-08_1951-02-month-1950-s1950`** (seed 1950, every engine, the 1947–49 canon imported
+unchanged). The all-engine kickoff `kickoff-1950-allengines-s1950` (30 seeds) is the ensemble behind it.
+
+**Outcomes accepted by the user (2026-10-22, "Accept the 1950 outcomes as drawn"):**
+- K7: the Colombo conference, full participant; the Treaty of Friendship confirmed by letters; Siam's rice renewed for
+  about 60,000 t; Beijing at chargé level; India accepts the rupee changeover with a swap line; no objection to the
+  Karachi legation; **Mahé: France cancels the referendum and offers talks on a transfer**; Burma delivers about half;
+  Point Four signed for public health and fisheries; the Ceylon talks stall; the Pakistan trade talks are dropped; the
+  United States signs a civil-use thorium purchase contract.
+- The Constituent Assembly: a constitutional monarchy with written reserve powers; the 1947 language settlement
+  entrenched; reserved seats kept for the former slave castes; a right to property with compensation fixed by law and
+  land-reform laws protected; a secular state that regulates aided schools and protects minorities; emergencies need the
+  Assembly's approval within 30 days; and (January 1951) an elected senate in place of the State Council.
+- No hazard fired in 1950 under seed 1950 (the 30-seed median is 3).
+
+**Details Claude chose inside approved events:** the Karachi legation opens in July, after India's June answer; the
+Red Cross team sails for Korea in November, when India's field ambulance landed; Kerala's Colombo Plan delegation goes
+to Sydney in May.
+
+**Real 1950 events in Kerala that do not happen here:** the Edappally police-station attack (28 February), because
+the CPK left the insurrectionary line in April 1949 (canon).
+
+**Open for the user:** the Sabarimala temple fire (real, May 1950, arson) has no engine and no decision; it is left out
+of the pages until you decide whether and how it happens. Kerala's answer to France's offer of talks on Mahé belongs to
+the 1951 proposal, with the February 1951 election result (`reports/election-1951.md` in the run: KSC 97 of 160).
+
+**Fixes made while writing:** the World legislature now cites the World run instead of the canon run it loaded
+(runner fills the id at record time); the sport engine saves a copy of each month's table and its results (the saved
+tables had all shown the final values). Neither changes any number: the indicators are identical before and after.

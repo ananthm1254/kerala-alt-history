@@ -89,6 +89,7 @@ class Sport(BaseEngine):
         self.season: str = ""
         self.cfg: dict | None = None
         self.tables: dict[str, list] = {}
+        self.month_results: dict[str, list] = {}
 
     def _load_cfg(self) -> dict:
         if self.cfg is None:
@@ -148,7 +149,8 @@ class Sport(BaseEngine):
                 "results": res,
             }
             world.put("sport.league", league_data, self.key)
-            self.tables[tick.label] = standings
+            self.tables[tick.label] = [(c, dict(s)) for c, s in standings]   # a copy: the live table changes later
+            self.month_results[tick.label] = list(res)
 
             if m == 4:
                 winner, stats = standings[0]
@@ -222,6 +224,7 @@ class Sport(BaseEngine):
             "results": self.league.results if self.league else [],
             "rounds": self.rounds if self.rounds else [],
             "tables": self.tables,
+            "month_results": self.month_results,
         }
         (folder / "sport.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
@@ -234,6 +237,7 @@ class Sport(BaseEngine):
             self.round_index = data.get("round_index", 0)
             self.rounds = [[tuple(pair) for pair in rd] for rd in data.get("rounds", [])]
             self.tables = data.get("tables", {})
+            self.month_results = data.get("month_results", {})
             clubs = data.get("clubs", {})
             if clubs:
                 self.league = kits.League(clubs=clubs)

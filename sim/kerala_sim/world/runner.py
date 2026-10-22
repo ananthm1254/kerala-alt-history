@@ -198,6 +198,14 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
         inputs=inputs,
         summary=summary,
     ) as r:
+        for rec in world.history.values():          # native events made before the run id existed (legislature)
+            for e in rec.get("events", []):
+                if e.get("run_id") == "world-run":
+                    e["run_id"] = r.run_id
+                    e["marker"] = f"(S: {r.run_id})"
+            for p in rec.get("proposals", []):
+                if p.get("run_id") == "world-run":
+                    p["run_id"] = r.run_id
         clean_months = {
             lbl: {k: v for k, v in rec.items() if k != "shadow"}
             for lbl, rec in world.history.items()

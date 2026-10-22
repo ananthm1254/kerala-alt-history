@@ -42,6 +42,8 @@ class LegislatureMonthly(BaseEngine):
         if state_path is None or not Path(state_path).is_file():
             raise FileNotFoundError(f"Legislature state not found for canon span ending {prev}")
         self.leg = Legislature.load(state_path)
+        # native events cite this World run, not the canon run whose state was loaded; runner.record fills it in
+        self.leg.run_id = getattr(world, "run_id", "") or "world-run"
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year

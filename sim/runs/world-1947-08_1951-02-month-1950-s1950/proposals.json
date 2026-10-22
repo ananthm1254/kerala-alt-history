@@ -31,7 +31,7 @@
   "date": "20 February",
   "p": 0.75,
   "text": "Constituent Assembly decides: The Crown's powers, or a republic: constitutional monarchy with codified reserve powers 75%, ceremonial monarchy (no reserve powers, Swedish model) 25%, executive monarchy kept (the 1932 powers) 0%, a republic 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-02-20-4",
    "engine": "legislature",
@@ -66,7 +66,7 @@
   "date": "20 April",
   "p": 0.973,
   "text": "Constituent Assembly decides: Language and the minority taluks: entrench the 1947 settlement (Malayalam national; local languages in minority taluks) 97%, Malayalam only in the constitution; minority languages left to statute 3%, regional autonomy for the minority taluks 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-04-20-5",
    "engine": "legislature",
@@ -149,7 +149,7 @@
   "date": "20 June",
   "p": 1.0,
   "text": "Constituent Assembly decides: Reservation: keep reserved seats for former slave castes; the rest left to Parliament 100%, end reserved seats; equality clause only 0%, reserved seats, posts and school places for depressed classes 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-06-20-6",
    "engine": "legislature",
@@ -196,7 +196,7 @@
   "date": "20 August",
   "p": 1.0,
   "text": "Constituent Assembly decides: Property and land reform: right to property, compensation fixed by law, land reform laws protected 100%, absolute right to property with full compensation 0%, no right to property; land to the tiller 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-08-20-7",
    "engine": "legislature",
@@ -231,7 +231,7 @@
   "date": "20 October",
   "p": 0.97,
   "text": "Constituent Assembly decides: Religion and education: secular state; aided schools regulated, minority rights protected 97%, state control of all aided schools 3%, minority and community schools protected, state aid guaranteed 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-10-20-8",
    "engine": "legislature",
@@ -266,7 +266,7 @@
   "date": "20 November",
   "p": 1.0,
   "text": "Constituent Assembly decides: Emergency powers: emergency on ministerial advice, Assembly approval within 30 days 100%, broad emergency and preventive-detention powers 0%, no emergency powers beyond the ordinary law 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1950-11-20-9",
    "engine": "legislature",
@@ -289,7 +289,7 @@
   "date": "20 January",
   "p": 0.608,
   "text": "Constituent Assembly decides: The State Council: an elected senate 61%, keep the State Council with a delaying power 39%, abolish the State Council 0%",
-  "run_id": "leg-1949-s1949",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
   "shock": {
    "id": "leg-constitution_question-1951-01-20-10",
    "engine": "legislature",
