@@ -321,7 +321,12 @@ class Model:
         fs = fiscal.step(self.fcal, self.fs, year, va, pop, rev_spend_total=rst, policy=self.policy.get("fiscal"),
                          state_share=share, gov_consumption=mac["G"] if self.mode == "sovereign" else None)
         if self.ledger and self.mode == "sovereign":
-            self.ledger_notes[year] = ledger_mod.apply(fs, year, ledger_mod.entries_for(self.ledger, year))
+            todo = [e for e in ledger_mod.entries_for(self.ledger, year) if e.kind != "drop_head"]   # drops: A-LG4
+            self.ledger_notes[year] = self.ledger_notes.get(year, []) + ledger_mod.apply(fs, year, todo)
+            nc = self.fcal.par["non_consumption"]          # a renamed head keeps its consumption class (A-LG3)
+            for e in todo:
+                if e.rename_to and e.head in nc:
+                    nc[nc.index(e.head)] = e.rename_to
         self.fs, self.core = fs, core
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
@@ -339,7 +344,17 @@ class Model:
                 priv = np.clip(self.priv0 + sv["invest_private_slope"] * np.log(np.maximum(mac["yrel"], 1e-6)),
                                sv["invest_private_floor"], sv["invest_private_cap"])
                 self.ov["g_cons_share"] = mac["G"] / Y
+                if self.ledger_notes.get(year):            # ledger spending stays in next year's G share (A-LG3)
+                    self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
                 self.ov["invest_share"] = priv + fs.capital / Y
+        if self.ledger and self.mode == "sovereign":
+            # A-LG4: a head dropped in year t leaves the state before year t is simulated (no debt effect; the
+            # consumption share for t is taken without it)
+            drops = [e for e in ledger_mod.entries_for(self.ledger, year + 1) if e.kind == "drop_head"]
+            if drops:
+                self.ledger_notes[year + 1] = ledger_mod.drop_before_year(fs, drops)
+                if "g_cons_share" in self.ov:
+                    self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
         self.states[year] = s
         return s
 

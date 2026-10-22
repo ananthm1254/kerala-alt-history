@@ -4,6 +4,13 @@ A-LG1: a ledger amount is the approved budget-document amount for its year (Rs l
     that year; the debt takes the difference (everything the state spends is borrowed or taxed; nothing is hidden).
 A-LG2: after its first year a ledger head follows E1's normal spending rule (nominal GDP growth ^ spend_eps, default
     1.0), like every other head.
+A-LG3 (Claude, review): when the ledger acts in a year, next year's government-consumption share of GDP is
+    taken after the ledger (E1 otherwise rescales consumption heads back to production's pre-ledger share), and a
+    renamed head keeps its place in econ_fiscal.yaml non_consumption. In its first year an added consumption amount is
+    booked in the national accounts as other transfers (production has already fixed that year's G); from the next
+    year it is government consumption.
+A-LG4 (Claude, review): drop_head in year t removes the head from the state at the end of year t-1 (no debt effect),
+    so year t's budget and consumption share are without it. A drop cannot be in the first simulated year.
 Sovereign mode only; the real mode's spending comes from data shares and ignores the ledger.
 """
 from __future__ import annotations
@@ -125,4 +132,21 @@ def apply(fs, year: int, entries: list[Entry]) -> list[dict]:
     fs.debt = fs.debt + total_delta
     fs.gap = (fs.rev_spend + fs.capital - fs.revenue) / fs.revenue
 
+    return notes
+
+
+def drop_before_year(fs, entries: list[Entry]) -> list[dict]:
+    """A-LG4: remove each drop_head entry's head from fs.spend (missing -> ValueError); the debt is not changed.
+    Returns notes like apply() with delta_lakh = 0.0 and "dropped_lakh" = the head's last value."""
+    notes = []
+    for e in entries:
+        if e.kind != "drop_head":
+            raise ValueError(f"{e.id}: drop_before_year takes drop_head entries only")
+        if e.head not in fs.spend:
+            raise ValueError(f"{e.id}: head {e.head!r} is not in the fiscal state")
+        old = fs.spend.pop(e.head)
+        notes.append({"id": e.id, "kind": e.kind, "head": e.head, "delta_lakh": 0.0,
+                      "dropped_lakh": float(np.asarray(old)[0] * 100)})
+    if entries:
+        fs.gap = (fs.rev_spend + fs.capital - fs.revenue) / fs.revenue
     return notes
