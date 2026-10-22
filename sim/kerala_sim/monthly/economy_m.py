@@ -162,8 +162,9 @@ CPI_PASS = 0.8
 FOOD_WEIGHT = 0.35
 
 
-def money_month(ms: MoneyState, y: int, m: int, premium: float) -> dict:
-    w = wpi_india(y, m)
+def money_month(ms: MoneyState, y: int, m: int, premium: float, inr_per_krs: float = 1.0) -> dict:
+    """Monthly money and prices. A-MO6: India's WPI enters Kerala's prices in Kerala rupees (scaled by inr_per_krs)."""
+    w = wpi_india(y, m) / inr_per_krs
     if ms.cpi == 0.0:
         ms.cpi = CPI_START_RATIO * w
         ms.wpi_prev, ms.premium_prev = w, premium
