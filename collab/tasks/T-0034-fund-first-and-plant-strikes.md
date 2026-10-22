@@ -144,3 +144,4 @@ def test_event_texts():              # the two new texts for name "X", source "w
   `sim/tests/test_development_finance.py`, `sim/tests/test_world_development.py`, `sim/periods/y1951.py`.
 
 ## Review
+Merged 2026-10-22 by Claude. 10 tests, 336 pass on main after the merge. Claude read the report and the kit's new step 4b. Seed 1951 from the saved 1950 World: Sengulam starts in 1951-08 but stalls 15 months because the industry account cannot carry it alongside FACT and the rare-earths plant (cost Rs 755 lakh with the overrun); Canada's grant repaid Rs 113 lakh in 1952-11; no plant strike in 1951-54. A-51s (plant strike base 0.25 a year) to register.
