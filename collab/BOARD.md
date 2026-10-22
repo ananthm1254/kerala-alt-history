@@ -4,6 +4,8 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0034 | Fund-first start with repayment (H1); strikes in the new plants (H6) | cli (Gemini) | dispatched | agy/T-0034 | 1951 part 2 builds |
+| T-0033 | Power in Travancore-Cochin 1948-56 (research, H5) | cli (Gemini) | dispatched | agy/T-0033 | sets the grid load before the month run |
 | T-0032 | MMP trigger: fear of losing an FPTP majority, outside pressure | cli (Gemini) | reviewed (merged) | agy/T-0032 | 8 tests, 326 pass; fires 1953-54 in 25 of 30 kickoff seeds |
 | T-0031 | External finance sources per project, and debt service in the budget | cli (Gemini) | reviewed (merged) | agy/T-0031 | 10 tests, 318 pass; mechanism only |
 | T-0030 | External finance terms 1948-58 (research, quotes required) | cli (Gemini) | reviewed (merged) | agy/T-0030 | 46 rows; World Bank rows checked by Claude |
