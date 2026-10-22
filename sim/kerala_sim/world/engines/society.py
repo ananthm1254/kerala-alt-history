@@ -16,7 +16,7 @@ from ... import params, paths, periodkit as pk
 from ..contract import BaseEngine, Result, Tick
 
 
-def _policy(g: dict) -> dict:
+def _policy(g: dict, extra_rs: float = 0.0) -> dict:
     periods_path = str(paths.SIM / "periods")
     if periods_path not in sys.path:
         sys.path.insert(0, periods_path)
@@ -44,6 +44,12 @@ def _policy(g: dict) -> dict:
             "girls": 1.0,
             "w_mult": {"muslim": 1.8} if d == "malabar" else {},
         }
+    if extra_rs > 0:
+        pop_total = sum(sum(g[d].values()) for d in g)
+        if pop_total > 0:
+            for d in g:
+                pop_d = sum(g[d].values())
+                policy[d]["state_rs"] += extra_rs * pop_d / pop_total
     return policy
 
 
@@ -55,7 +61,7 @@ class Society(BaseEngine):
 
     key = "society"
     cadence = frozenset({"M"})
-    reads = ("population.groups",)
+    reads = ("population.groups", "~development.education")
     writes = ("society.literacy", "society.rows", "society.agitations")
 
     def __init__(self) -> None:
@@ -97,7 +103,12 @@ class Society(BaseEngine):
                 self._load_handover()
             raw_groups = world.get("population.groups", self.key)
             g = raw_groups["next"] if isinstance(raw_groups, dict) and "next" in raw_groups else raw_groups
-            policy = _policy(g)
+            try:
+                v = world.get("~development.education", self.key)
+            except KeyError:
+                v = None
+            extra = float(v.get("spend_lakh", 0.0)) * 100000.0 if v else 0.0
+            policy = _policy(g, extra)
             sp = params.society()
             rng_soc = np.random.default_rng(y * 10 + 7)
             rows, sev = pk.society_year(sp, self.st, y, g, policy, rng_soc)

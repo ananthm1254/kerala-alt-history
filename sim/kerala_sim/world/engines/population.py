@@ -66,6 +66,7 @@ class PopulationDemography(BaseEngine):
 
     key = "population"
     cadence = frozenset({"M"})
+    reads = ("~development.health",)
     writes = ("population.total", "population.groups", "population.vitals")
 
     def __init__(self) -> None:
@@ -74,6 +75,7 @@ class PopulationDemography(BaseEngine):
         self.vitals: dict[int, dict] = {}
         self.cdr_prev: float | None = None
         self.groups_by_year: dict[int, dict] = {}
+        self.dev_cut: float = 0.0
 
     def _load_handover(self) -> None:
         kickoff_path = paths.RUNS / "kickoff-1949-preview-s1949" / "kickoff.json"
@@ -120,6 +122,23 @@ class PopulationDemography(BaseEngine):
                 })
         return out
 
+    def _development_shocks(self, y: int) -> list[dict]:
+        """[] if self.dev_cut <= 0. Else one shock: {"id": f"development-health-{y}", "years": [y],
+        "engine": "demography", "target": "deaths_mult", "op": "mult",
+        "value": 1.0 - (self.dev_cut / 1000.0) / (self.cdr_prev / 1000.0), "kind": "sim"}."""
+        if self.dev_cut <= 0:
+            return []
+        val = 1.0 - (self.dev_cut / 1000.0) / (self.cdr_prev / 1000.0)
+        return [{
+            "id": f"development-health-{y}",
+            "years": [y],
+            "engine": "demography",
+            "target": "deaths_mult",
+            "op": "mult",
+            "value": val,
+            "kind": "sim",
+        }]
+
     def _project(self, y: int) -> None:
         if self.divs is None:
             self._load_handover()
@@ -133,6 +152,7 @@ class PopulationDemography(BaseEngine):
         can = dict(zip(cl.year, cl.canara_anom))
         shocks = [x for x in shk.load(["real"]) if x["id"] != "famine-1876-78"] + pk.food_shocks(y, anom, can)
         shocks.extend(self._malaria_shocks(y))
+        shocks.extend(self._development_shocks(y))
 
         df = demography.project(
             self.divs,
@@ -169,6 +189,13 @@ class PopulationDemography(BaseEngine):
             world.put("population.vitals", {}, self.key)
             return Result(indicators={"population_m": round(total / 1e6, 3)}, assumptions=["A-WO1"])
 
+        if m == 1:
+            try:
+                v = world.get("~development.health", self.key)
+            except KeyError:
+                v = None
+            self.dev_cut = float(v.get("cdr_cut_per_1000", 0.0)) if v else 0.0
+
         if m == 1 or y not in self.vitals:
             self._project(y)
 
@@ -196,6 +223,7 @@ class PopulationDemography(BaseEngine):
             "vitals": {str(k): v for k, v in self.vitals.items()},
             "cdr_prev": self.cdr_prev,
             "groups_by_year": {str(k): v for k, v in self.groups_by_year.items()},
+            "dev_cut": self.dev_cut,
         }
         (folder / "population.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
@@ -216,4 +244,5 @@ class PopulationDemography(BaseEngine):
             self.vitals = {int(k): v for k, v in data.get("vitals", {}).items()}
             self.cdr_prev = data.get("cdr_prev")
             self.groups_by_year = {int(k): v for k, v in data.get("groups_by_year", {}).items()}
+            self.dev_cut = float(data.get("dev_cut", 0.0))
 
