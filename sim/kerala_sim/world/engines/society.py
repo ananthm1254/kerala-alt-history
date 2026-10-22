@@ -1,0 +1,163 @@
+"""The legacy society engine in the World (B6-1): each January of a native year, periodkit.society_year for the
+year on that January's population groups, with the policy paths held at 1947 (A-L*, as the 1948-50 kickoffs).
+Import months: nothing (Result()). Handover: the state from runs/kickoff-1949-preview-s1949/society.json
+["state_jan1950"].
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+
+from ... import params, paths, periodkit as pk
+from ..contract import BaseEngine, Result, Tick
+
+
+def _policy(g: dict) -> dict:
+    periods_path = str(paths.SIM / "periods")
+    if periods_path not in sys.path:
+        sys.path.insert(0, periods_path)
+    import y1947_1948 as K
+    from ...engines import economy
+
+    policy = {}
+    for d in g:
+        mis = K.OLD.interp(K.OLD.MISSIONS[d], 1947)
+        pscale = K.OLD.cpi_s(1948) / economy.cpi_rel_smooth(1817, K.OLD.CPI_WINDOW)
+        econ = {
+            s: K.OLD.interp(K.OLD.ECON_INDEX[s], 1947) + (K.OLD.ECON_GAINS if s == "avarna" else 0.0)
+            for s in K.OLD.ECON_INDEX
+        }
+        policy[d] = {
+            "abolish": [],
+            "econ": econ,
+            "converts": {"avarna": mis, "bonded": mis * 0.15},
+            "mission": mis * 0.13,
+            "print_reach": K.OLD.interp(K.OLD.PRINT, 1947) * (
+                K.OLD.interp(K.OLD.PRINT_CANARA, 1947) if d == "canara" else 1.0
+            ),
+            "state_rs": K.OLD.interp(K.OLD.BUDGET, 1947) * pscale * sum(g[d].values()),
+            "open": {"avarna": 1.0, "bonded": 1.0},
+            "girls": 1.0,
+            "w_mult": {"muslim": 1.8} if d == "malabar" else {},
+        }
+    return policy
+
+
+class Society(BaseEngine):
+    """The legacy society engine in the World (B6-1): each January of a native year, periodkit.society_year for the
+    year on that January's population groups, with the policy paths held at 1947 (A-L*, as the 1948-50 kickoffs).
+    Import months: nothing (Result()). Handover: the state from runs/kickoff-1949-preview-s1949/society.json
+    ["state_jan1950"]."""
+
+    key = "society"
+    cadence = frozenset({"M"})
+    reads = ("population.groups",)
+    writes = ("society.literacy", "society.rows", "society.agitations")
+
+    def __init__(self) -> None:
+        self.st: dict | None = None
+        self.years_done: set[int] = set()
+        self.literacy: dict[int, float] = {}
+        self.last_lit: float | None = None
+        self.last_rows: list[dict] = []
+        self.last_agitations: list[dict] = []
+
+    def _load_handover(self) -> None:
+        path = paths.RUNS / "kickoff-1949-preview-s1949" / "society.json"
+        with open(path, encoding="utf-8") as f:
+            soc = json.load(f)
+        self.st = copy.deepcopy(soc["state_jan1950"])
+
+    def handover(self, world, tick: Tick, canon) -> None:
+        self._load_handover()
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        world.put("society.literacy", None, self.key)
+        world.put("society.rows", [], self.key)
+        world.put("society.agitations", [], self.key)
+        return Result()
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        y, m = tick.year, tick.month
+        if y < 1950:
+            world.put("society.literacy", None, self.key)
+            world.put("society.rows", [], self.key)
+            world.put("society.agitations", [], self.key)
+            return Result()
+
+        events = []
+        indicators = {}
+
+        if m == 1 or y not in self.years_done:
+            if self.st is None:
+                self._load_handover()
+            raw_groups = world.get("population.groups", self.key)
+            g = raw_groups["next"] if isinstance(raw_groups, dict) and "next" in raw_groups else raw_groups
+            policy = _policy(g)
+            sp = params.society()
+            rng_soc = np.random.default_rng(y * 10 + 7)
+            rows, sev = pk.society_year(sp, self.st, y, g, policy, rng_soc)
+            pop = sum(sum(v.values()) for v in g.values())
+            lit = sum(r["lit_total"] * sum(g[r["division"]].values()) for r in rows) / pop
+
+            self.last_lit = lit
+            self.literacy[y] = lit
+            self.last_rows = rows
+            self.last_agitations = sev
+            self.years_done.add(y)
+
+            if m == 1:
+                indicators["adult_literacy"] = round(lit, 4)
+
+            if sev:
+                for ag in sev:
+                    events.append({
+                        "date": "1 January",
+                        "y": y,
+                        "m": m,
+                        "day": 1,
+                        "section": "society",
+                        "marker": "S",
+                        "importance": "medium",
+                        "text": f"Caste agitation in {ag['division'].capitalize()} by {ag['stratum']} community",
+                        "run_id": getattr(world, "run_id", ""),
+                        "engine": self.key,
+                        "division": ag["division"],
+                        "stratum": ag["stratum"],
+                        "hazard": ag["hazard"],
+                    })
+
+        world.put("society.literacy", self.last_lit, self.key)
+        world.put("society.rows", self.last_rows, self.key)
+        world.put("society.agitations", self.last_agitations, self.key)
+
+        return Result(events=events, indicators=indicators)
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        data = {
+            "st": self.st,
+            "years_done": sorted(self.years_done),
+            "literacy": {str(k): v for k, v in self.literacy.items()},
+            "last_lit": self.last_lit,
+            "last_rows": self.last_rows,
+            "last_agitations": self.last_agitations,
+        }
+        (folder / "society.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    def load(self, folder: Path) -> None:
+        folder = Path(folder)
+        p = folder / "society.json"
+        if p.is_file():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            self.st = data.get("st")
+            self.years_done = set(data.get("years_done", []))
+            self.literacy = {int(k): v for k, v in data.get("literacy", {}).items()}
+            self.last_lit = data.get("last_lit")
+            self.last_rows = data.get("last_rows", [])
+            self.last_agitations = data.get("last_agitations", [])

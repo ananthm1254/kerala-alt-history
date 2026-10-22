@@ -5,9 +5,15 @@ Assumption registered:
 """
 from __future__ import annotations
 
+import copy
 import json
+from pathlib import Path
+import yaml
+import numpy as np
 
-from ... import paths
+from ... import params, paths, shocks as shk
+from ... import periodkit as pk
+from ...engines import climate, demography
 from ..contract import BaseEngine, Result, Tick
 
 POP0: float = 16.31e6 * (1 - 0.0244 * 4.5 / 12)
@@ -50,3 +56,164 @@ class PopulationInterim(BaseEngine):
         pop = population(tick.year, tick.month)
         world.put("population.total", pop, self.key)
         return Result()
+
+
+class PopulationDemography(BaseEngine):
+    """Population from the legacy demography engine in native years (B6-1, replaces A-WO1 from 1950). Import months:
+    the interim anchors, as PopulationInterim. Native: each January project the year with demography.project from the
+    groups at 1 January (real shocks, food shocks from the year's real climate, the policy shocks in
+    demography_shocks.yaml); the monthly total is linear from 1 January to the next 1 January, as the 1949 canon did."""
+
+    key = "population"
+    cadence = frozenset({"M"})
+    writes = ("population.total", "population.groups", "population.vitals")
+
+    def __init__(self) -> None:
+        self.divs: dict[str, demography.Division] | None = None
+        self.jan: dict[int, float] = {}
+        self.vitals: dict[int, dict] = {}
+        self.cdr_prev: float | None = None
+        self.groups_by_year: dict[int, dict] = {}
+
+    def _load_handover(self) -> None:
+        kickoff_path = paths.RUNS / "kickoff-1949-preview-s1949" / "kickoff.json"
+        with open(kickoff_path, encoding="utf-8") as f:
+            pre = json.load(f)
+        self.divs = {
+            k: demography.Division(k, dict(v))
+            for k, v in pre["demography"]["jan1950_groups"].items()
+        }
+        self.cdr_prev = float(pre["demography"]["cdr"])
+
+    def handover(self, world, tick: Tick, canon) -> None:
+        self._load_handover()
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        pop = population(tick.year, tick.month)
+        world.put("population.total", pop, self.key)
+        world.put("population.groups", {}, self.key)
+        world.put("population.vitals", {}, self.key)
+        return Result()
+
+    def _malaria_shocks(self, y: int) -> list[dict]:
+        shocks_path = paths.SIM / "params" / "demography_shocks.yaml"
+        if not shocks_path.is_file():
+            return []
+        with open(shocks_path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+        out = []
+        for s in cfg.get("malaria", []):
+            y_exact = s.get("year")
+            y_from = s.get("year_from", s.get("from"))
+            y_to = s.get("year_to", s.get("to"))
+            if y_exact == y or (y_from is not None and y_from <= y and (y_to is None or y <= y_to)):
+                cut = float(s["cdr_cut_per_1000"])
+                m = 1.0 - (cut / 1000.0) / (self.cdr_prev / 1000.0)
+                out.append({
+                    "id": s.get("id", f"malaria-{y}"),
+                    "years": [y],
+                    "engine": "demography",
+                    "target": "deaths_mult",
+                    "op": "mult",
+                    "value": m,
+                    "kind": "sim",
+                })
+        return out
+
+    def _project(self, y: int) -> None:
+        if self.divs is None:
+            self._load_handover()
+        dp = params.demography()
+        pop0 = sum(d.total for d in self.divs.values())
+        jan_groups = {k: dict(d.pop) for k, d in self.divs.items()}
+        self.jan[y] = pop0
+
+        cl = climate.series([y - 1, y], np.random.default_rng(y))
+        anom = dict(zip(cl.year, cl.kerala_anom))
+        can = dict(zip(cl.year, cl.canara_anom))
+        shocks = [x for x in shk.load(["real"]) if x["id"] != "famine-1876-78"] + pk.food_shocks(y, anom, can)
+        shocks.extend(self._malaria_shocks(y))
+
+        df = demography.project(
+            self.divs,
+            range(y, y + 1),
+            dp,
+            shocks,
+            phi_path={d: (lambda yy: 1.0) for d in self.divs},
+        )
+        flows = df.to_dict("records")
+        births = float(sum(f.get("births", 0) for f in flows))
+        deaths = float(sum(f.get("deaths", 0) for f in flows))
+        cbr = births / pop0 * 1000.0
+        cdr = deaths / pop0 * 1000.0
+        pop1 = float(sum(d.total for d in self.divs.values()))
+        next_groups = {k: dict(d.pop) for k, d in self.divs.items()}
+
+        self.jan[y + 1] = pop1
+        self.vitals[y] = {
+            "cbr": cbr,
+            "cdr": cdr,
+            "births": births,
+            "deaths": deaths,
+            "shocks": shocks,
+        }
+        self.cdr_prev = cdr
+        self.groups_by_year[y] = {"jan": jan_groups, "next": next_groups}
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        y, m = tick.year, tick.month
+        if y < 1950:
+            total = population(y, m)
+            world.put("population.total", total, self.key)
+            world.put("population.groups", {}, self.key)
+            world.put("population.vitals", {}, self.key)
+            return Result(indicators={"population_m": round(total / 1e6, 3)}, assumptions=["A-WO1"])
+
+        if m == 1 or y not in self.vitals:
+            self._project(y)
+
+        total = self.jan[y] + (self.jan[y + 1] - self.jan[y]) * (m - 1) / 12.0
+        world.put("population.total", total, self.key)
+        world.put("population.groups", self.groups_by_year[y], self.key)
+        world.put("population.vitals", self.vitals[y], self.key)
+
+        ind = {"population_m": round(total / 1e6, 3)}
+        if m == 1:
+            ind["cbr"] = round(self.vitals[y]["cbr"], 2)
+            ind["cdr"] = round(self.vitals[y]["cdr"], 2)
+
+        return Result(indicators=ind, assumptions=["A-M50a"])
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        div_groups = {k: dict(d.pop) for k, d in self.divs.items()} if self.divs is not None else None
+        div_phi = {k: d.phi for k, d in self.divs.items()} if self.divs is not None else None
+        data = {
+            "div_groups": div_groups,
+            "div_phi": div_phi,
+            "jan": {str(k): v for k, v in self.jan.items()},
+            "vitals": {str(k): v for k, v in self.vitals.items()},
+            "cdr_prev": self.cdr_prev,
+            "groups_by_year": {str(k): v for k, v in self.groups_by_year.items()},
+        }
+        (folder / "population.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    def load(self, folder: Path) -> None:
+        folder = Path(folder)
+        p = folder / "population.json"
+        if p.is_file():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if data.get("div_groups"):
+                phi_map = data.get("div_phi") or {}
+                self.divs = {
+                    k: demography.Division(k, dict(v), phi=phi_map.get(k, 0.0))
+                    for k, v in data["div_groups"].items()
+                }
+            else:
+                self.divs = None
+            self.jan = {int(k): v for k, v in data.get("jan", {}).items()}
+            self.vitals = {int(k): v for k, v in data.get("vitals", {}).items()}
+            self.cdr_prev = data.get("cdr_prev")
+            self.groups_by_year = {int(k): v for k, v in data.get("groups_by_year", {}).items()}
+

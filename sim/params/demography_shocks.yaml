@@ -1,0 +1,6 @@
+# Policy shocks to the demography engine in native years (World; A-M50a). Each: {id, from, to (null = open), target,
+# op, value, note}. A malaria-control cut in deaths per 1,000 is converted to deaths_mult = 1 - cut / CDR, with the CDR
+# of the year before (the engine's own).
+malaria:
+  - {id: malaria-1950, year: 1950, cdr_cut_per_1000: 0.625, note: "A-M50a: half of A-L6's mid value (1.25) in the first full year"}
+  - {id: malaria-1951-on, year_from: 1951, cdr_cut_per_1000: 1.25, note: "A-L6: 1.0-1.5 by 1951, mid value, held"}
