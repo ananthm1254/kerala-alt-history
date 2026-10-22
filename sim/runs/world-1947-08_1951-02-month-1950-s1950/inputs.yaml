@@ -1,0 +1,61 @@
+run_id: world-1947-08_1951-02-month-1950-s1950
+engine: world
+period: 1947-08_1951-02
+seed: 1950
+date_run: '2026-10-22'
+inputs:
+  engines:
+  - canon
+  - drivers
+  - climate
+  - population
+  - society
+  - commodities
+  - festivals
+  - negotiations
+  - effects
+  - agriculture
+  - money
+  - hazards
+  - sport
+  - people
+  - flows
+  - econ
+  - politics
+  - legislature
+  modes:
+  - years: 1947-
+    engines:
+    - drivers
+    mode: native
+  - years: 1947-1949
+    engines:
+    - canon
+    - climate
+    - population
+    - agriculture
+    - money
+    - festivals
+    - econ
+    - politics
+    - legislature
+    - hazards
+    - negotiations
+    - effects
+    - society
+    - commodities
+    - sport
+    - people
+    - flows
+    mode: import
+  - years: 1947-1949
+    engines: '*'
+    mode: shadow
+  - years: 1950-
+    engines: '*'
+    mode: native
+  halt:
+    label: 1951-02
+    engine: politics
+    reason: 'general election held in 1951-02: results are proposals for the user'
+shocks: []

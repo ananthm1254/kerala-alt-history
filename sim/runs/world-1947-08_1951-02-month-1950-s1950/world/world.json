@@ -1,0 +1,1360 @@
+{
+  "seed": 1950,
+  "run_id": "",
+  "tick": "1951-02",
+  "halt": {
+    "label": "1951-02",
+    "engine": "politics",
+    "reason": "general election held in 1951-02: results are proposals for the user"
+  },
+  "ledger": [],
+  "state": {
+    "canon": {
+      "month": {
+        "events": [
+          {
+            "date": "27 December",
+            "y": 1949,
+            "m": 12,
+            "day": 27,
+            "section": "foreign",
+            "marker": "\u25c6",
+            "text": "Kerala recognises the **United States of Indonesia** on the transfer of sovereignty (approved F12).",
+            "importance": "medium",
+            "run_id": "month-1949-s1949"
+          },
+          {
+            "date": "31 December",
+            "y": 1949,
+            "m": 12,
+            "day": 31,
+            "section": "foreign",
+            "marker": "\u25c6",
+            "text": "The cabinet records its decision to recognise the **People's Republic of China** in the first week of January 1950, after India (approved F6).",
+            "importance": "medium",
+            "run_id": "month-1949-s1949"
+          },
+          {
+            "date": "December",
+            "y": 1949,
+            "m": 12,
+            "day": 0,
+            "section": "foreign",
+            "marker": "\u25c6",
+            "text": "Point Four: a technical-aid agreement is agreed in principle for 1950 (K7 draw; approved F13: health and fisheries only, no military clause).",
+            "importance": "low",
+            "run_id": "month-1949-s1949"
+          }
+        ],
+        "draws": [
+          {
+            "kind": "hazard",
+            "hazard": "strike",
+            "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+            "when": "December 1949",
+            "p": 0.06946910418879426,
+            "draw": 0.2903133142142159,
+            "fired": false,
+            "mults": {
+              "CPK line": 0.9,
+              "price squeeze": 1.0,
+              "Minimum Wages Act": 0.8
+            },
+            "base": 1.2
+          },
+          {
+            "kind": "hazard",
+            "hazard": "general_strike",
+            "title": "General strike",
+            "when": "December 1949",
+            "p": 0.0037429775308289726,
+            "draw": 0.21597432407975747,
+            "fired": false,
+            "mults": {
+              "CPK line": 0.9,
+              "price squeeze": 1.0
+            },
+            "base": 0.05
+          },
+          {
+            "kind": "hazard",
+            "hazard": "firing",
+            "title": "Police firing with deaths",
+            "when": "December 1949",
+            "p": 0.005982035946064723,
+            "draw": 0.45753325694284375,
+            "fired": false,
+            "mults": {
+              "CPK line": 0.8,
+              "strike this month": 1.0,
+              "police restraint (P3)": 0.6
+            },
+            "base": 0.15
+          },
+          {
+            "kind": "hazard",
+            "hazard": "land_clash",
+            "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+            "when": "December 1949",
+            "p": 0.010445067432100719,
+            "draw": 0.00041231927637985777,
+            "fired": true,
+            "mults": {
+              "CPK line": 0.7,
+              "Tenancy Act in force": 0.6
+            },
+            "base": 0.3
+          },
+          {
+            "kind": "hazard",
+            "hazard": "jenmi",
+            "title": "Jenmi protest or riot against the Tenancy Act",
+            "when": "December 1949",
+            "p": 0.011598875001476161,
+            "draw": 0.7146526751026077,
+            "fired": false,
+            "mults": {
+              "Tenancy Act stage": 0.7
+            },
+            "base": 0.2
+          },
+          {
+            "kind": "hazard",
+            "hazard": "communal_minor",
+            "title": "Hindu-Muslim clash, no deaths",
+            "when": "December 1949",
+            "p": 0.05823546641575128,
+            "draw": 0.7996165161865211,
+            "fired": false,
+            "mults": {
+              "Ayodhya (Dec)": 1.5,
+              "League line": 0.8
+            },
+            "base": 0.6
+          },
+          {
+            "kind": "hazard",
+            "hazard": "communal_deadly",
+            "title": "Hindu-Muslim riot with deaths",
+            "when": "December 1949",
+            "p": 0.005982035946064723,
+            "draw": 0.45557133763908786,
+            "fired": false,
+            "mults": {
+              "Ayodhya (Dec)": 1.5,
+              "League line": 0.8
+            },
+            "base": 0.06
+          },
+          {
+            "kind": "hazard",
+            "hazard": "tamil",
+            "title": "Tamil-taluk agitation (merger with Madras)",
+            "when": "December 1949",
+            "p": 0.015052232038854307,
+            "draw": 0.007764611104161934,
+            "fired": true,
+            "mults": {
+              "minority-taluk languages (canon)": 0.5,
+              "JVP report (Apr)": 0.7,
+              "DMK founded (Sep)": 1.3
+            },
+            "base": 0.4
+          },
+          {
+            "kind": "hazard",
+            "hazard": "kannada",
+            "title": "Kannada-Tulu agitation in Canara",
+            "when": "December 1949",
+            "p": 0.004365443628953969,
+            "draw": 0.6792341667427146,
+            "fired": false,
+            "mults": {
+              "minority-taluk languages (canon)": 0.5,
+              "JVP report (Apr)": 0.7
+            },
+            "base": 0.15
+          },
+          {
+            "kind": "hazard",
+            "hazard": "epidemic",
+            "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+            "when": "December 1949",
+            "p": 0.024690087971667385,
+            "draw": 0.6159545597141292,
+            "fired": false,
+            "mults": {
+              "food stress": 1.0,
+              "monsoon": 1.0,
+              "public health (PHI cap)": 0.6
+            },
+            "base": 0.5
+          },
+          {
+            "kind": "hazard",
+            "hazard": "landslide",
+            "title": "Flood or landslide damage",
+            "when": "December 1949",
+            "p": 0.0,
+            "draw": 0.19556144403251763,
+            "fired": false,
+            "mults": {
+              "flood month": 0.0
+            },
+            "base": 0.4
+          },
+          {
+            "kind": "hazard",
+            "hazard": "cyclone",
+            "title": "Cyclone on the coast",
+            "when": "December 1949",
+            "p": 0.012422199506118559,
+            "draw": 0.8918403571623644,
+            "fired": false,
+            "mults": {
+              "season": 3.0
+            },
+            "base": 0.05
+          },
+          {
+            "kind": "hazard",
+            "hazard": "bank",
+            "title": "Bank run or failure",
+            "when": "December 1949",
+            "p": 0.004157998154890041,
+            "draw": 0.7560231234058178,
+            "fired": false,
+            "mults": {
+              "Reserve Bank as lender of last resort": 0.5,
+              "price squeeze": 1.0
+            },
+            "base": 0.1
+          },
+          {
+            "kind": "hazard",
+            "hazard": "crown",
+            "title": "Serious illness of the sovereign",
+            "when": "December 1949",
+            "p": 0.0016652785490612887,
+            "draw": 0.4534542574780298,
+            "fired": false,
+            "mults": {},
+            "base": 0.02
+          },
+          {
+            "kind": "people",
+            "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+            "p": 0.000791353381289106,
+            "draw": 0.4833971081916466,
+            "fired": false
+          }
+        ],
+        "indicators": {
+          "period": "1949-12",
+          "population_m": 17.084,
+          "cpi_1939_100": 352.1,
+          "wpi_india_1939_100": 391.0,
+          "cpi_yoy": 0.03,
+          "inr_per_krs": 1.0,
+          "usd_per_krs": 0.21,
+          "rice_stock_months": 2.37,
+          "rice_imports_t": 3741,
+          "rice_open_market_premium": 0.002,
+          "rain_mm": 1.8,
+          "rain_pct_normal": 4,
+          "govt_approval_pct": 37.5,
+          "rbk_notes_crore": 39.2,
+          "defence_regulars": 6200,
+          "missions": 8,
+          "intention_ksc": 0.329,
+          "intention_cpk": 0.223,
+          "unrest": 0.0121
+        },
+        "outcomes": {
+          "land_clash": {
+            "day": 22,
+            "place": "Ernad",
+            "injured": 63,
+            "dead": 0
+          },
+          "tamil": {
+            "day": 3,
+            "place": "the high ranges (Devikulam)",
+            "kind": "a hartal and march"
+          }
+        },
+        "climate": {
+          "rain_mm": 1.8,
+          "normal_mm": 47.93478260869565,
+          "ratio": 0.03755102040816327,
+          "flood": false,
+          "drought": false
+        },
+        "food": {
+          "need_t": 140234.2167208549,
+          "harvest_t": 259498.35483460483,
+          "imports_t": 3740.6412610494444,
+          "stock_t": 332934.93852416705,
+          "stock_months": 2.374134831778575,
+          "shortfall": 0.0,
+          "open_market_premium": 0.0020005680577740675
+        },
+        "money": {
+          "wpi_india": 391.0,
+          "cpi_kerala": 352.1142800488655,
+          "bank_rate": 0.03,
+          "peg_inr_per_krs": 1.0,
+          "rbk_notes_crore": 39.199999999999996,
+          "rbk_reserves_crore": 39.199999999999996
+        },
+        "fired": {
+          "land_clash": true,
+          "tamil": true
+        },
+        "movements": {
+          "land-1948": {
+            "support": 0.01732609693799596,
+            "radicalism": 0.5654640841991243
+          },
+          "wages-1948": {
+            "support": 0.005029155450794821,
+            "radicalism": 0.45150156756348137
+          }
+        },
+        "league": {
+          "season": "1949\u201350",
+          "results": [
+            {
+              "date": "December 1949",
+              "home": "Kollam Cashew Workers' Club",
+              "away": "Kerala Defence Force XI",
+              "score": "1\u20133"
+            },
+            {
+              "date": "December 1949",
+              "home": "Alappuzha Coir Mills SC",
+              "away": "Titanium SC (Kochuveli)",
+              "score": "1\u20135"
+            },
+            {
+              "date": "December 1949",
+              "home": "Thiruvananthapuram Police AC",
+              "away": "Mangalore Sporting",
+              "score": "3\u20131"
+            },
+            {
+              "date": "December 1949",
+              "home": "FACT SC (Alwaye)",
+              "away": "Kozhikode United",
+              "score": "4\u20130"
+            }
+          ],
+          "table": [
+            [
+              "FACT SC (Alwaye)",
+              {
+                "P": 5,
+                "W": 4,
+                "D": 1,
+                "L": 0,
+                "GF": 15,
+                "GA": 3,
+                "Pts": 9
+              }
+            ],
+            [
+              "Thiruvananthapuram Police AC",
+              {
+                "P": 5,
+                "W": 2,
+                "D": 2,
+                "L": 1,
+                "GF": 7,
+                "GA": 4,
+                "Pts": 6
+              }
+            ],
+            [
+              "Kerala Defence Force XI",
+              {
+                "P": 5,
+                "W": 3,
+                "D": 0,
+                "L": 2,
+                "GF": 9,
+                "GA": 8,
+                "Pts": 6
+              }
+            ],
+            [
+              "Alappuzha Coir Mills SC",
+              {
+                "P": 5,
+                "W": 2,
+                "D": 1,
+                "L": 2,
+                "GF": 10,
+                "GA": 10,
+                "Pts": 5
+              }
+            ],
+            [
+              "Kozhikode United",
+              {
+                "P": 5,
+                "W": 2,
+                "D": 1,
+                "L": 2,
+                "GF": 5,
+                "GA": 7,
+                "Pts": 5
+              }
+            ],
+            [
+              "Titanium SC (Kochuveli)",
+              {
+                "P": 5,
+                "W": 1,
+                "D": 2,
+                "L": 2,
+                "GF": 7,
+                "GA": 6,
+                "Pts": 4
+              }
+            ],
+            [
+              "Mangalore Sporting",
+              {
+                "P": 5,
+                "W": 1,
+                "D": 1,
+                "L": 3,
+                "GF": 3,
+                "GA": 9,
+                "Pts": 3
+              }
+            ],
+            [
+              "Kollam Cashew Workers' Club",
+              {
+                "P": 5,
+                "W": 1,
+                "D": 0,
+                "L": 4,
+                "GF": 6,
+                "GA": 15,
+                "Pts": 2
+              }
+            ]
+          ],
+          "final": false
+        }
+      },
+      "label": "1949-12"
+    },
+    "drivers": {
+      "month": {
+        "label": "1951-02",
+        "wpi_india": 423.4,
+        "inr_usd": 4.7619,
+        "prices": {
+          "rubber": 225.05,
+          "tea": 2.46,
+          "coffee": 55.5,
+          "pepper": 654.5833333333334,
+          "coconut_oil": 108.41666666666667,
+          "rice_export": 78.98333333333333
+        },
+        "units": {
+          "rubber": "Straits cents per lb",
+          "tea": "Ceylon Rs per lb",
+          "coffee": "US cents per lb",
+          "pepper": "Rupees per 112 lb cwt",
+          "coconut_oil": "GBP per long ton",
+          "rice_export": "Baht per 60 kg"
+        },
+        "overrides": []
+      }
+    },
+    "climate": {
+      "month": {
+        "rain_mm": 6.5,
+        "normal_mm": 15.408695652173915,
+        "ratio": 0.4218397291196388,
+        "flood": false,
+        "drought": false
+      }
+    },
+    "population": {
+      "total": 17594573.0222549,
+      "groups": {
+        "jan": {
+          "travancore": {
+            "hindu": 4584121.074595612,
+            "christian": 2985216.671157741,
+            "muslim": 504066.84277465387
+          },
+          "cochin": {
+            "hindu": 1087232.94814551,
+            "christian": 817751.6723499947,
+            "muslim": 141936.44667808744
+          },
+          "malabar": {
+            "hindu": 3806761.5259131743,
+            "christian": 185142.03136190274,
+            "muslim": 1904388.1141474978
+          },
+          "canara": {
+            "hindu": 962818.7281237519,
+            "christian": 140591.57678626163,
+            "muslim": 435653.2707678842
+          }
+        },
+        "next": {
+          "travancore": {
+            "hindu": 4690362.1120954165,
+            "christian": 3087916.123443489,
+            "muslim": 518025.40102949296
+          },
+          "cochin": {
+            "hindu": 1112430.5279073273,
+            "christian": 845884.5210197457,
+            "muslim": 145866.93365186895
+          },
+          "malabar": {
+            "hindu": 3894986.5722080157,
+            "christian": 191511.41332323424,
+            "muslim": 1957124.200268193
+          },
+          "canara": {
+            "hindu": 985132.8989180155,
+            "christian": 145428.30373859336,
+            "muslim": 447717.3286326133
+          }
+        }
+      },
+      "vitals": {
+        "cbr": 43.40841743203171,
+        "cdr": 16.82412053019846,
+        "births": 762064.3249323798,
+        "deaths": 295358.89149844536,
+        "shocks": [
+          {
+            "id": "influenza-1918",
+            "years": [
+              1918
+            ],
+            "engine": "demography",
+            "target": "excess_mortality",
+            "op": "add",
+            "value": 0.08433,
+            "kind": "real",
+            "reason": "1918 influenza pandemic. Fitted on 1911-21 decade (Malabar/Canara PHI=0, Travancore/Cochin PHI~1). Likely absorbs other 1911-21 Malabar losses.",
+            "phi_scaling": 0.62961,
+            "approved": true
+          },
+          {
+            "id": "india-mortality-divide-1921",
+            "years": {
+              "from": 1921,
+              "to": 1951
+            },
+            "engine": "demography",
+            "target": "excess_mortality",
+            "op": "add",
+            "value": -0.00694,
+            "kind": "real",
+            "reason": "End of the epidemic/famine mortality era in India (Davis 1951). Size from all-India growth change 1881-1911 vs 1921-41 (Maddison 2023).",
+            "approved": true
+          },
+          {
+            "id": "subsidy-1805",
+            "years": {
+              "from": 1805,
+              "to": 1947
+            },
+            "engine": "fiscal",
+            "target": "subsidy_extra_rs",
+            "op": "add",
+            "value": 401655,
+            "kind": "real",
+            "reason": "Additional subsidy under the 1805 treaty (Wikipedia 'Travancore rebellion'). In this world payable to Calcutta (butterfly E8).",
+            "approved": true
+          },
+          {
+            "id": "food-1951-k",
+            "years": [
+              1951
+            ],
+            "engine": "demography",
+            "target": "excess_mortality",
+            "op": "add",
+            "value": 0.0,
+            "kind": "sim",
+            "divisions": [
+              "travancore",
+              "cochin",
+              "malabar"
+            ]
+          },
+          {
+            "id": "food-1951-c",
+            "years": [
+              1951
+            ],
+            "engine": "demography",
+            "target": "excess_mortality",
+            "op": "add",
+            "value": 0.0,
+            "kind": "sim",
+            "divisions": [
+              "canara"
+            ]
+          },
+          {
+            "id": "malaria-1951-on",
+            "years": [
+              1951
+            ],
+            "engine": "demography",
+            "target": "deaths_mult",
+            "op": "mult",
+            "value": 0.9299865336439065,
+            "kind": "sim"
+          }
+        ]
+      }
+    },
+    "society": {
+      "literacy": 0.6220934520708956,
+      "rows": [
+        {
+          "year": 1951,
+          "division": "canara",
+          "lit_male": 0.5927373554784234,
+          "lit_female": 0.4766015125969986,
+          "lit_total": 0.534669434037711,
+          "lit_m_savarna": 0.9179423110164041,
+          "lit_m_avarna": 0.5744499794794085,
+          "lit_m_bonded": 0.3008529915904702,
+          "lit_m_christian": 0.8467567692288805,
+          "lit_m_muslim": 0.406335821876811,
+          "state_places": 0.7405583080134078,
+          "disabilities": 0.0,
+          "salience": 0.20929020036113438,
+          "identity": 0.5474389788266688,
+          "haz_avarna": 0.0,
+          "haz_bonded": 0.0
+        },
+        {
+          "year": 1951,
+          "division": "cochin",
+          "lit_male": 0.706703792290573,
+          "lit_female": 0.5712625531652634,
+          "lit_total": 0.6389831727279183,
+          "lit_m_savarna": 0.9183237080646791,
+          "lit_m_avarna": 0.5826977176528382,
+          "lit_m_bonded": 0.31013169703557836,
+          "lit_m_christian": 0.8535990961628475,
+          "lit_m_muslim": 0.4068513055126503,
+          "state_places": 0.7405583080134078,
+          "disabilities": 0.0,
+          "salience": 0.20555235439363548,
+          "identity": 0.9922344866582812,
+          "haz_avarna": 0.0,
+          "haz_bonded": 0.0
+        },
+        {
+          "year": 1951,
+          "division": "malabar",
+          "lit_male": 0.6470829434936128,
+          "lit_female": 0.5418777020035287,
+          "lit_total": 0.5944803227485708,
+          "lit_m_savarna": 0.9176980707378204,
+          "lit_m_avarna": 0.5697637503582107,
+          "lit_m_bonded": 0.29558098382912273,
+          "lit_m_christian": 0.8425403740427124,
+          "lit_m_muslim": 0.6767242676178854,
+          "state_places": 0.7405583080134077,
+          "disabilities": 0.0,
+          "salience": 0.2114097083168967,
+          "identity": 0.992050606519607,
+          "haz_avarna": 0.0,
+          "haz_bonded": 0.0
+        },
+        {
+          "year": 1951,
+          "division": "travancore",
+          "lit_male": 0.7212733489131892,
+          "lit_female": 0.5878397531291099,
+          "lit_total": 0.6545565510211495,
+          "lit_m_savarna": 0.9192734707319058,
+          "lit_m_avarna": 0.6032872234587273,
+          "lit_m_bonded": 0.33329489106720384,
+          "lit_m_christian": 0.8694966147187996,
+          "lit_m_muslim": 0.4081381496255183,
+          "state_places": 0.7405583080134077,
+          "disabilities": 0.0,
+          "salience": 0.19623427753653228,
+          "identity": 0.9925071717658683,
+          "haz_avarna": 0.0,
+          "haz_bonded": 0.0
+        }
+      ],
+      "agitations": []
+    },
+    "commodities": {
+      "month": {
+        "label": "1951-02",
+        "active": true,
+        "rel": {
+          "rubber": 5.89328968903437,
+          "pepper": 1.6248642498836428,
+          "tea": 1.1021779713752333
+        },
+        "export_value_lakh": {
+          "rubber": 188.58527004909985,
+          "pepper": 117.80265811656407,
+          "tea": 117.5656502800249
+        },
+        "duty_lakh": {
+          "rubber": 78.29263502454992,
+          "pepper": 22.651329058282045,
+          "tea": 5.449491806679111
+        },
+        "release_lakh": {
+          "rubber": 0.0,
+          "pepper": 0.0,
+          "tea": 0.0
+        },
+        "fund_lakh": {
+          "rubber": 411.0486415711947,
+          "pepper": 148.95362517453583,
+          "tea": 7.6996473760630835
+        },
+        "duty_total_lakh": 106.39345588951107,
+        "release_total_lakh": 0.0,
+        "fund_total_lakh": 567.7019141217936,
+        "skipped": [
+          "coir"
+        ],
+        "first_release": []
+      }
+    },
+    "festivals": {
+      "month": []
+    },
+    "negotiations": {
+      "outcomes": {
+        "treaty_month": "1947-12",
+        "treaty_india": "free trade with a re-export revenue clause",
+        "railway_price": "1.0",
+        "un_sc": "1948-08",
+        "monazite": "Britain",
+        "monazite_month": "1948-10",
+        "mahe_france": "agrees in principle to a referendum",
+        "league": "loyal opposition, joint electorates",
+        "rss": "ban",
+        "cabinet_tension": "a minister resigns",
+        "const_call": "the government (a KSC resolution)",
+        "const_month": "1948-11",
+        "un_ga": "1948-11",
+        "un_ga_day": "22",
+        "mahe_rising": "no rising",
+        "mahe_outcome": "French rule restored by a warship; volunteers withdraw to Kerala",
+        "cpk_switch": "1949-04",
+        "india_letters": "1949-03",
+        "india_letters_out": "letters exchanged as proposed",
+        "karachi_month": "1949-05",
+        "pakistan_reply": "asks for full legations on both sides",
+        "pak_trade": "dropped",
+        "pak_trade_month": "1949-11",
+        "moscow": "1949-03",
+        "rangoon": "1949-05",
+        "burma_rice": "about half",
+        "siam": "signed for about 60,000 t",
+        "siam_month": "1949-06",
+        "singapore": "1949-06",
+        "holy_see": "established: the internuncio in New Delhi accredited to Kerala",
+        "holy_see_month": "1949-10",
+        "ceylon": "talks stall",
+        "ceylon_month": "1949-08",
+        "commonwealth": "1949-10",
+        "imf": "1949-09",
+        "mahe": "France names a referendum date in 1950",
+        "point_four": "signed for public health and fisheries",
+        "monazite_powers": "the United States asks to buy thorium; Kerala offers civil-use sales only",
+        "cochin_jews_month": "1949-10",
+        "india_republic_month": "1950-02",
+        "point_four_month": "1950-07",
+        "colombo": "full participant",
+        "india_republic": "confirmed by an exchange of letters",
+        "siam_rice": "renewed for about 60,000 t",
+        "china_relations": "charge level only, as with Britain",
+        "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+        "pakistan_legation_india": "no objection after the pact",
+        "mahe_referendum": "cancelled; France offers talks on a transfer instead",
+        "monazite_us": "a civil-use purchase contract"
+      },
+      "resolved": []
+    },
+    "effects": {
+      "facts": {
+        "colombo_plan": "member",
+        "treaty_status": "confirmed with the Republic",
+        "rbk_inr_swap_line": true,
+        "mahe_status": "transfer talks",
+        "point_four": "public health and fisheries",
+        "thorium_sales_us": "civil-use contract"
+      },
+      "news": [],
+      "import_cap_mult": 1.0,
+      "ledger": []
+    },
+    "agriculture": {
+      "food": {
+        "need_t": 144422.1202243423,
+        "harvest_t": 0.0,
+        "imports_t": 60000.0,
+        "stock_t": 443373.7881194778,
+        "stock_months": 3.0699853140969697,
+        "shortfall": 0.0,
+        "open_market_premium": 0.03115866179647407
+      },
+      "stock_t": 443373.7881194778,
+      "harvests": {
+        "virippu-1947": {
+          "crop": "virippu",
+          "season": 1947,
+          "rain_anomaly": -0.02098507382137993,
+          "index": 0.990556716780379,
+          "tonnes": 475467.22405458195
+        },
+        "virippu-1948": {
+          "crop": "virippu",
+          "season": 1948,
+          "rain_anomaly": 0.06432724261111611,
+          "index": 1.0032163621305559,
+          "tonnes": 481543.8538226668
+        },
+        "mundakan-1947": {
+          "crop": "mundakan",
+          "season": 1947,
+          "rain_anomaly": -0.1490101739694235,
+          "index": 0.9329454217137594,
+          "tonnes": 503790.5277254301
+        },
+        "mundakan-1948": {
+          "crop": "mundakan",
+          "season": 1948,
+          "rain_anomaly": -0.21102957661986677,
+          "index": 0.90503669052106,
+          "tonnes": 488719.81288137235
+        },
+        "puncha-1947": {
+          "crop": "puncha",
+          "season": 1947,
+          "rain_anomaly": 2.145875770661887,
+          "index": 0.753118634400717,
+          "tonnes": 135561.35419212907
+        },
+        "puncha-1948": {
+          "crop": "puncha",
+          "season": 1948,
+          "rain_anomaly": 0.22811591841168966,
+          "index": 1.0057028979602922,
+          "tonnes": 181026.5216328526
+        },
+        "virippu-1949": {
+          "crop": "virippu",
+          "season": 1949,
+          "rain_anomaly": 0.04083890479086527,
+          "index": 1.0020419452395433,
+          "tonnes": 480980.1337149808
+        },
+        "mundakan-1949": {
+          "crop": "mundakan",
+          "season": 1949,
+          "rain_anomaly": -0.08643329354234708,
+          "index": 0.9611050179059438,
+          "tonnes": 518996.70966920967
+        },
+        "puncha-1949": {
+          "crop": "puncha",
+          "season": 1949,
+          "rain_anomaly": -0.7301393302371058,
+          "index": 0.8357186506966512,
+          "tonnes": 150429.35712539722
+        },
+        "virippu-1950": {
+          "crop": "virippu",
+          "season": 1950,
+          "rain_anomaly": 0.03754480863314735,
+          "index": 1.0018772404316574,
+          "tonnes": 480901.07540719555
+        },
+        "mundakan-1950": {
+          "crop": "mundakan",
+          "season": 1950,
+          "rain_anomaly": 0.1305649310121253,
+          "index": 1.0065282465506062,
+          "tonnes": 543525.2531373274
+        },
+        "puncha-1950": {
+          "crop": "puncha",
+          "season": 1950,
+          "rain_anomaly": -0.3053586463510687,
+          "index": 0.9312943045710096,
+          "tonnes": 167632.97482278172
+        },
+        "virippu-1951": {
+          "crop": "virippu",
+          "season": 1951,
+          "rain_anomaly": -0.20855759271521113,
+          "index": 0.906149083278155,
+          "tonnes": 434951.5599735144
+        },
+        "mundakan-1951": {
+          "crop": "mundakan",
+          "season": 1951,
+          "rain_anomaly": 0.10659338661689755,
+          "index": 1.0053296693308449,
+          "tonnes": 542878.0214386563
+        },
+        "puncha-1951": {
+          "crop": "puncha",
+          "season": 1951,
+          "rain_anomaly": -0.7263912653792879,
+          "index": 0.8365619652896602,
+          "tonnes": 150581.15375213884
+        },
+        "virippu-1952": {
+          "crop": "virippu",
+          "season": 1952,
+          "rain_anomaly": -0.21949017271691318,
+          "index": 0.9012294222773891,
+          "tonnes": 432590.12269314675
+        },
+        "mundakan-1952": {
+          "crop": "mundakan",
+          "season": 1952,
+          "rain_anomaly": -0.37757606238903463,
+          "index": 0.8300907719249344,
+          "tonnes": 448249.0168394646
+        },
+        "puncha-1952": {
+          "crop": "puncha",
+          "season": 1952,
+          "rain_anomaly": -0.04299410630381062,
+          "index": 0.9903263260816426,
+          "tonnes": 178258.73869469567
+        }
+      }
+    },
+    "money": {
+      "month": {
+        "wpi_india": 423.4,
+        "cpi_kerala": 379.05571565462276,
+        "bank_rate": 0.03,
+        "peg_inr_per_krs": 1.0,
+        "rbk_notes_crore": 49.0,
+        "rbk_reserves_crore": 49.0
+      }
+    },
+    "hazards": {
+      "fired": {},
+      "outcomes": {}
+    },
+    "politics": {
+      "approval": 35.8,
+      "intention": {
+        "kerala_state_congress": 0.3293881353980137,
+        "communist_party": 0.22408976114688417,
+        "community_lists": 0.22350862626347914,
+        "loyalist": 0.09272548422363205,
+        "muslim_league": 0.07514873186895982,
+        "independents": 0.05513926109903109
+      },
+      "unrest": 0.0139,
+      "proposals_seen": 0
+    },
+    "legislature": {
+      "constitution": {
+        "stage": "sitting"
+      },
+      "stats": {
+        "sittings": 17,
+        "bills_introduced": 6,
+        "bills_passed_assembly": 7,
+        "acts": 1,
+        "acts_major": 0,
+        "ordinances": 1,
+        "ordinances_lapsed": 0,
+        "divisions": 6,
+        "walkouts": 1,
+        "adjournment_notices": 7,
+        "adjournment_admitted": 0,
+        "questions_notices": 909,
+        "questions_oral": 150,
+        "calling_attention": 15,
+        "no_confidence": 0,
+        "disorder": 0,
+        "suspensions": 0,
+        "amendments_moved": 3,
+        "amendments_adopted": 1,
+        "cut_motions": 0,
+        "pmb_introduced": 0,
+        "resolutions": 1
+      }
+    },
+    "sport": {
+      "league": {
+        "season": "1950\u201351",
+        "table": [
+          [
+            "FACT SC (Alwaye)",
+            {
+              "P": 9,
+              "W": 7,
+              "D": 1,
+              "L": 1,
+              "GF": 21,
+              "GA": 6,
+              "Pts": 15
+            }
+          ],
+          [
+            "Mangalore Sporting",
+            {
+              "P": 9,
+              "W": 5,
+              "D": 2,
+              "L": 2,
+              "GF": 15,
+              "GA": 10,
+              "Pts": 12
+            }
+          ],
+          [
+            "Thiruvananthapuram Police AC",
+            {
+              "P": 9,
+              "W": 4,
+              "D": 2,
+              "L": 3,
+              "GF": 10,
+              "GA": 11,
+              "Pts": 10
+            }
+          ],
+          [
+            "Kozhikode United",
+            {
+              "P": 9,
+              "W": 2,
+              "D": 5,
+              "L": 2,
+              "GF": 17,
+              "GA": 17,
+              "Pts": 9
+            }
+          ],
+          [
+            "Kerala Defence Force XI",
+            {
+              "P": 9,
+              "W": 2,
+              "D": 3,
+              "L": 4,
+              "GF": 17,
+              "GA": 17,
+              "Pts": 7
+            }
+          ],
+          [
+            "Kollam Cashew Workers' Club",
+            {
+              "P": 9,
+              "W": 3,
+              "D": 1,
+              "L": 5,
+              "GF": 15,
+              "GA": 19,
+              "Pts": 7
+            }
+          ],
+          [
+            "Titanium SC (Kochuveli)",
+            {
+              "P": 9,
+              "W": 2,
+              "D": 2,
+              "L": 5,
+              "GF": 9,
+              "GA": 14,
+              "Pts": 6
+            }
+          ],
+          [
+            "Alappuzha Coir Mills SC",
+            {
+              "P": 9,
+              "W": 2,
+              "D": 2,
+              "L": 5,
+              "GF": 12,
+              "GA": 22,
+              "Pts": 6
+            }
+          ]
+        ],
+        "results": [
+          {
+            "date": "February 1951",
+            "home": "Thiruvananthapuram Police AC",
+            "away": "Titanium SC (Kochuveli)",
+            "score": "3\u20132"
+          },
+          {
+            "date": "February 1951",
+            "home": "Mangalore Sporting",
+            "away": "Kozhikode United",
+            "score": "1\u20130"
+          },
+          {
+            "date": "February 1951",
+            "home": "Alappuzha Coir Mills SC",
+            "away": "FACT SC (Alwaye)",
+            "score": "1\u20131"
+          },
+          {
+            "date": "February 1951",
+            "home": "Kerala Defence Force XI",
+            "away": "Kollam Cashew Workers' Club",
+            "score": "2\u20133"
+          },
+          {
+            "date": "February 1951",
+            "home": "Titanium SC (Kochuveli)",
+            "away": "Mangalore Sporting",
+            "score": "0\u20130"
+          },
+          {
+            "date": "February 1951",
+            "home": "Thiruvananthapuram Police AC",
+            "away": "Alappuzha Coir Mills SC",
+            "score": "0\u20131"
+          },
+          {
+            "date": "February 1951",
+            "home": "Kozhikode United",
+            "away": "Kerala Defence Force XI",
+            "score": "1\u20130"
+          },
+          {
+            "date": "February 1951",
+            "home": "FACT SC (Alwaye)",
+            "away": "Kollam Cashew Workers' Club",
+            "score": "2\u20130"
+          }
+        ]
+      },
+      "championship": {
+        "semis": [
+          "Travancore 1\u20130 Malabar",
+          "Cochin 1\u20132 Canara"
+        ],
+        "final": "Travancore 0\u20132 Canara",
+        "champion": "Canara",
+        "venue": "Thrissur"
+      }
+    },
+    "people": {
+      "alive": [
+        "P. Krishna Pillai"
+      ]
+    },
+    "flows": {
+      "year": {}
+    },
+    "econ": {
+      "check": {
+        "year": 1949,
+        "econ": {
+          "revenue_total": 2322.2314324658705,
+          "expenditure_total": 2359.4096191480385
+        },
+        "econ_revenue_total": 2322.2314324658705,
+        "econ_expenditure_total": 2359.4096191480385,
+        "canon": {
+          "budget_1125": {
+            "label": "ME 1125",
+            "revenue_total": 2322.2314324658705,
+            "expenditure_total": 2359.4096191480385,
+            "econ_revenue_total": 2322.2314324658705,
+            "econ_expenditure_total": 2359.4096191480385
+          }
+        },
+        "budget_1125": {
+          "label": "ME 1125",
+          "revenue_total": 2322.2314324658705,
+          "expenditure_total": 2359.4096191480385,
+          "econ_revenue_total": 2322.2314324658705,
+          "econ_expenditure_total": 2359.4096191480385
+        },
+        "ME 1125": {
+          "label": "ME 1125",
+          "revenue_total": 2322.2314324658705,
+          "expenditure_total": 2359.4096191480385,
+          "econ_revenue_total": 2322.2314324658705,
+          "econ_expenditure_total": 2359.4096191480385
+        }
+      },
+      "year": {
+        "year": 1951.0,
+        "gdp_crore": 535.2426506466462,
+        "real_growth_pct": 1.577031570681764,
+        "workers_k": 5910.638437639729,
+        "cpi": 1.0239432277775,
+        "cpi_q1": 1.0185844208490233,
+        "cpi_q5": 1.029658684819988,
+        "rer_tn": 0.9991376975121208,
+        "investment_share": 0.08333506476897082,
+        "va_rice_food": 19.2725702799029,
+        "emp_rice_food": 19.410045015527505,
+        "va_plantations": 20.891572382194564,
+        "emp_plantations": 14.728963768828946,
+        "va_coconut_coir": 16.68680938616233,
+        "emp_coconut_coir": 15.230643446905528,
+        "va_cashew": 3.6385090858432463,
+        "emp_cashew": 3.0907578618082323,
+        "va_fisheries": 0.7432612029269074,
+        "emp_fisheries": 0.9016652188887477,
+        "va_forestry_mining": 1.8876720910157505,
+        "emp_forestry_mining": 2.327675744080324,
+        "va_other_traditional": 5.693490525568941,
+        "emp_other_traditional": 7.633003188935693,
+        "va_modern_mfg": 1.1611535171134124,
+        "emp_modern_mfg": 1.6680468202775414,
+        "va_construction_utilities": 1.3950413297747433,
+        "emp_construction_utilities": 1.2024234618115897,
+        "va_trade_transport_tourism": 14.600143597875196,
+        "emp_trade_transport_tourism": 8.397518553231286,
+        "va_finance_realestate": 3.27658545479419,
+        "emp_finance_realestate": 0.0,
+        "va_public_admin_edu_health": 10.753191146827817,
+        "emp_public_admin_edu_health": 25.40925691970461,
+        "va_it_business": 0.0,
+        "emp_it_business": 0.0,
+        "tax_gdp_pct": 5.233173296076583,
+        "revenue_gdp_pct": 5.3667703380270515,
+        "rev_spend_gdp_pct": 5.048365364761614,
+        "ct_pct_rev_spend": 0.0,
+        "debt_gdp_pct": 0.9977930205335565,
+        "overall_gdp_pct": -0.0750106017818674,
+        "exports_gdp_pct": 13.539004223992759,
+        "imports_gdp_pct": 15.180761045404083,
+        "remit_gdp_pct": 1.5749159706985862,
+        "ca_gdp_pct": -0.13772108842702005,
+        "reserves": 20.621802159236992,
+        "unemployment_pct": 4.7056165494357955,
+        "educated_unemployed_k": 51.94165093761467,
+        "poverty_pct": 40.8844913982659,
+        "gini": 0.30414345086412187,
+        "wage_mean": 514.0587041488302
+      },
+      "politics_inputs": {
+        "growth": 0.01577031570681764,
+        "inflation": 0.019669540863433754,
+        "food": 0.0,
+        "unemployment": 0.23182165861129633,
+        "poverty": 40.8844913982659,
+        "gini": 0.30414345086412187,
+        "note": "unemployment is the educated job-seeker rate (the sentiment engine weights it by literacy)",
+        "source": "econ engine 1951"
+      },
+      "budget": {
+        "year": 1951,
+        "label": "ME 1127",
+        "unit": "lakh",
+        "revenue": 2873,
+        "expenditure": 2691,
+        "heads": {
+          "general administration and police": 1474,
+          "schools and the university": 509,
+          "institutions (health, research, KIRI)": 109,
+          "public works": 28,
+          "the Kerala Defence Force": 324,
+          "tenancy tribunals and the labour office": 9,
+          "food department (handling loss)": 154,
+          "foreign service, dues, Reserve Bank (8 missions)": 37,
+          "the Constituent Assembly": 7,
+          "malaria control (new)": 17,
+          "the Korea medical team (new)": 2,
+          "smallpox and cholera drive (new)": 4,
+          "interest": 17
+        },
+        "source": "econ engine"
+      }
+    }
+  },
+  "shadow": {},
+  "initialised": [
+    "population",
+    "agriculture",
+    "sport",
+    "commodities",
+    "people",
+    "politics",
+    "drivers",
+    "festivals",
+    "hazards",
+    "econ",
+    "flows",
+    "negotiations",
+    "effects",
+    "climate",
+    "canon",
+    "society",
+    "legislature",
+    "money"
+  ],
+  "imported": [
+    "population",
+    "agriculture",
+    "sport",
+    "commodities",
+    "people",
+    "politics",
+    "festivals",
+    "hazards",
+    "econ",
+    "flows",
+    "negotiations",
+    "effects",
+    "climate",
+    "canon",
+    "society",
+    "legislature",
+    "money"
+  ],
+  "handed_over": [
+    "population",
+    "agriculture",
+    "sport",
+    "commodities",
+    "people",
+    "politics",
+    "festivals",
+    "hazards",
+    "econ",
+    "flows",
+    "negotiations",
+    "effects",
+    "climate",
+    "canon",
+    "society",
+    "legislature",
+    "money"
+  ]
+}

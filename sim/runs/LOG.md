@@ -155,3 +155,4 @@
 | month-1949-s1949 | 2026-10-22 | month | 1949 | 1949 | — | 1949: CPI 345.4 -> 352.1; approval 39.4% -> 37.5%; CPK switch 1949-04; hazards fired 5; ME 1125 revenue surplus Rs -37 lakh (revised 72) |
 | kickoff-1950-preview-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
 | kickoff-1950-allengines-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
+| world-1947-08_1951-02-month-1950-s1950 | 2026-10-22 | world | 1947-08_1951-02 | 1950 | — |  |
