@@ -23,6 +23,7 @@ import yaml
 
 from ..paths import SIM
 from . import accounts, benchmark, external, firms2, fiscal, households, inputs, labour, migration, production
+from . import ledger as ledger_mod
 from .drivers import _ser, _trend, drivers
 from .state import SECTORS, EconState
 
@@ -109,11 +110,13 @@ class Model:
     pop0: float = 0.0
     priv0: float = 0.0
     survey: float = 1.0
+    ledger: list = field(default_factory=list)
+    ledger_notes: dict = field(default_factory=dict)
 
     # ------------------------------------------------------------------ construction
     @classmethod
     def new(cls, mode: str = "real", start: int | None = None, D: int = 1, seed: int = 0, policy: dict | None = None,
-            par: dict | None = None) -> "Model":
+            par: dict | None = None, ledger: list | None = None) -> "Model":
         par = par or production.load_params()
         pp = load_params()
         if mode == "sovereign":
@@ -140,6 +143,7 @@ class Model:
             fcal, fs = fiscal.calibrate_sovereign(bm, fpar, D)
         m = cls(mode, D, seed, policy, par, pp, cal, core, fcal, fs, external.calibrate(mode), None, lpar=lpar, rng=rng,
                 rng_f=np.random.default_rng(seed + 1))
+        m.ledger = list(ledger or [])
         m.static_over = static
         base_fn = cal.drv_fn
 
@@ -316,6 +320,13 @@ class Model:
             rst = np.asarray(drv.govt_share) * Y
         fs = fiscal.step(self.fcal, self.fs, year, va, pop, rev_spend_total=rst, policy=self.policy.get("fiscal"),
                          state_share=share, gov_consumption=mac["G"] if self.mode == "sovereign" else None)
+        if self.ledger and self.mode == "sovereign":
+            todo = [e for e in ledger_mod.entries_for(self.ledger, year) if e.kind != "drop_head"]   # drops: A-LG4
+            self.ledger_notes[year] = self.ledger_notes.get(year, []) + ledger_mod.apply(fs, year, todo)
+            nc = self.fcal.par["non_consumption"]          # a renamed head keeps its consumption class (A-LG3)
+            for e in todo:
+                if e.rename_to and e.head in nc:
+                    nc[nc.index(e.head)] = e.rename_to
         self.fs, self.core = fs, core
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
@@ -333,7 +344,17 @@ class Model:
                 priv = np.clip(self.priv0 + sv["invest_private_slope"] * np.log(np.maximum(mac["yrel"], 1e-6)),
                                sv["invest_private_floor"], sv["invest_private_cap"])
                 self.ov["g_cons_share"] = mac["G"] / Y
+                if self.ledger_notes.get(year):            # ledger spending stays in next year's G share (A-LG3)
+                    self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
                 self.ov["invest_share"] = priv + fs.capital / Y
+        if self.ledger and self.mode == "sovereign":
+            # A-LG4: a head dropped in year t leaves the state before year t is simulated (no debt effect; the
+            # consumption share for t is taken without it)
+            drops = [e for e in ledger_mod.entries_for(self.ledger, year + 1) if e.kind == "drop_head"]
+            if drops:
+                self.ledger_notes[year + 1] = ledger_mod.drop_before_year(fs, drops)
+                if "g_cons_share" in self.ov:
+                    self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
         self.states[year] = s
         return s
 
@@ -349,8 +370,8 @@ def prices_cpi(core, cal) -> np.ndarray:
 
 
 def run(mode: str = "real", start: int | None = None, end: int = 1990, D: int = 1, seed: int = 0,
-        policy: dict | None = None) -> Model:
-    m = Model.new(mode, start, D, seed, policy)
+        policy: dict | None = None, ledger: list | None = None) -> Model:
+    m = Model.new(mode, start, D, seed, policy, ledger=ledger)
     m.run(end)
     return m
 

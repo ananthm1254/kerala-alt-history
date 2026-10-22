@@ -97,6 +97,7 @@ def wiki_tables(states: dict, years=None) -> str:
     return "\n".join(rows)
 
 
-def run_canon(to_year: int, D: int = 1, seed: int = 0, policy: dict | None = None):
-    """The sovereign run 1948 -> ``to_year`` from the approved benchmark. Returns the ``Model``."""
-    return pipeline.run("sovereign", 1948, to_year, D=D, seed=seed, policy=policy)
+def run_canon(to_year: int, D: int = 1, seed: int = 0, policy: dict | None = None, ledger: list | None = None):
+    """The sovereign run 1948 -> ``to_year`` from the approved benchmark. Returns the ``Model``.
+    ``ledger``: policy-ledger entries (econ.ledger.load()); None = E1 alone, as the canon scripts use it."""
+    return pipeline.run("sovereign", 1948, to_year, D=D, seed=seed, policy=policy, ledger=ledger)

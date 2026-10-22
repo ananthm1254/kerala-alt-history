@@ -1,0 +1,35 @@
+# Policy ledger (sim/BUILD-PLAN.md P2-5): approved fiscal decisions that the econ engine (E1) does not model, applied to
+# its fiscal state in the year named, right after fiscal.step (kerala_sim.econ.ledger.apply). Amounts in Rs lakh (the
+# budget document's unit). The fiscal state carries forward, so a head set in 1949 grows by the normal spending rule
+# from 1950 (A-LG2). kinds: set_head (head := lakh) | add_to_head (head += lakh; optional rename_to) | drop_head.
+# Every entry names the approved decision it comes from; a new entry needs the user's approval of the decision first.
+entries:
+  - id: PL-1949-01
+    year: 1949
+    kind: set_head
+    head: "the Kerala Defence Force"
+    lakh: 293.0
+    title: "Defence option B at full strength (about 6,200 regulars and 6,200 reservists)"
+    source: "sim/periods/y1947_1948_canon.py DEF_FULL (approved option B); sim/periods/y1949_canon.py budget_1125"
+  - id: PL-1949-02
+    year: 1949
+    kind: add_to_head
+    head: "foreign service, dues, Reserve Bank (5 missions)"
+    rename_to: "foreign service, dues, Reserve Bank (8 missions)"
+    lakh: 9.0
+    title: "Three new resident missions at Rs 3 lakh each"
+    source: "sim/periods/y1949.py MISSION_COST; sim/periods/y1949_canon.py budget_1125"
+  - id: PL-1949-03
+    year: 1949
+    kind: set_head
+    head: "the Constituent Assembly"
+    lakh: 6.0
+    title: "The Constituent Assembly (first sat February 1949; continues while it sits, median adoption mid-1951)"
+    source: "timeline/1949/_year.md (approved); sim/periods/y1949_canon.py budget_1125. Ending it is a later entry."
+  - id: PL-1949-04
+    year: 1949
+    kind: set_head
+    head: "malaria control (new)"
+    lakh: 15.0
+    title: "Malaria-control programme"
+    source: "sim/periods/y1949.py MALARIA; sim/periods/y1949_canon.py budget_1125"
