@@ -136,6 +136,7 @@
   },
   "politics_proposals": {
    "byelection": 29,
+   "electoral_reform_mmp": 25,
    "party_split": 5,
    "government_fall": 4
   },
@@ -510,7 +511,23 @@
     "p90": 18.989
    }
   },
-  "ksc_majority_risk": {}
+  "ksc_majority_risk": {
+   "1952-01": {
+    "p10": 0.14,
+    "median": 0.18,
+    "p90": 0.215
+   },
+   "1953-01": {
+    "p10": 0.204,
+    "median": 0.2625,
+    "p90": 0.3505
+   },
+   "1954-01": {
+    "p10": 0.3295,
+    "median": 0.3925,
+    "p90": 0.535
+   }
+  }
  },
  "rows": [
   {
@@ -627,7 +644,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.21,
+    "1953-01": 0.265,
+    "1954-01": 0.345
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -1220,7 +1241,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.175,
+    "1953-01": 0.24,
+    "1954-01": 0.28
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -1784,6 +1809,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-11",
      "byelection"
     ]
@@ -1804,7 +1833,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.18,
+    "1953-01": 0.265,
+    "1954-01": 0.385
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -2366,6 +2399,10 @@
     [
      "1952-06",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -2384,7 +2421,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.165,
+    "1953-01": 0.25,
+    "1954-01": 0.39
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -2932,6 +2973,10 @@
    },
    "politics_proposals": [
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-06",
      "byelection"
     ]
@@ -2952,7 +2997,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.16,
+    "1953-01": 0.26,
+    "1954-01": 0.405
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -3542,6 +3591,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-07",
      "byelection"
     ]
@@ -3562,7 +3615,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.14,
+    "1953-01": 0.205,
+    "1954-01": 0.35
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -4118,7 +4175,12 @@
      "1954-01"
     ]
    },
-   "politics_proposals": [],
+   "politics_proposals": [
+    [
+     "1954-01",
+     "electoral_reform_mmp"
+    ]
+   ],
    "legislature_proposals": [
     [
      "1951-03",
@@ -4135,7 +4197,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.185,
+    "1953-01": 0.19,
+    "1954-01": 0.395
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -4684,6 +4750,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-06",
      "byelection"
     ]
@@ -4704,7 +4774,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.16,
+    "1953-01": 0.225,
+    "1954-01": 0.385
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -5287,6 +5361,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-03",
      "byelection"
     ]
@@ -5307,7 +5385,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.2,
+    "1953-01": 0.27,
+    "1954-01": 0.47
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -5885,6 +5967,10 @@
     [
      "1953-03",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -5903,7 +5989,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.145,
+    "1953-01": 0.27,
+    "1954-01": 0.42
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -6497,6 +6587,10 @@
     [
      "1952-04",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -6515,7 +6609,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.18,
+    "1953-01": 0.29,
+    "1954-01": 0.435
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -7075,6 +7173,10 @@
    },
    "politics_proposals": [
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-06",
      "byelection"
     ]
@@ -7095,7 +7197,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.135,
+    "1953-01": 0.22,
+    "1954-01": 0.325
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -7688,7 +7794,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.14,
+    "1953-01": 0.205,
+    "1954-01": 0.33
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -8265,7 +8375,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.195,
+    "1953-01": 0.185,
+    "1954-01": 0.345
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -8798,6 +8912,10 @@
     [
      "1953-01",
      "byelection"
+    ],
+    [
+     "1953-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -8816,7 +8934,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.205,
+    "1953-01": 0.35,
+    "1954-01": 0.535
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -9396,6 +9518,10 @@
     [
      "1953-01",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -9414,7 +9540,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.185,
+    "1953-01": 0.285,
+    "1954-01": 0.45
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -9998,6 +10128,10 @@
    },
    "politics_proposals": [
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-04",
      "byelection"
     ],
@@ -10022,7 +10156,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.14,
+    "1953-01": 0.23,
+    "1954-01": 0.35
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -10591,6 +10729,10 @@
    },
    "politics_proposals": [
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-08",
      "byelection"
     ]
@@ -10611,7 +10753,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.175,
+    "1953-01": 0.245,
+    "1954-01": 0.41
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -11166,6 +11312,10 @@
     [
      "1953-05",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -11184,7 +11334,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.175,
+    "1953-01": 0.295,
+    "1954-01": 0.395
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -11719,6 +11873,10 @@
     [
      "1953-06",
      "byelection"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -11737,7 +11895,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.15,
+    "1953-01": 0.265,
+    "1954-01": 0.35
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -12321,6 +12483,10 @@
      "party_split"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-02",
      "byelection"
     ],
@@ -12353,7 +12519,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.185,
+    "1953-01": 0.245,
+    "1954-01": 0.405
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -12881,6 +13051,10 @@
     [
      "1952-11",
      "byelection"
+    ],
+    [
+     "1953-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -12899,7 +13073,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.255,
+    "1953-01": 0.355,
+    "1954-01": 0.535
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -13451,6 +13629,10 @@
     [
      "1953-06",
      "party_split"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -13469,7 +13651,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.15,
+    "1953-01": 0.195,
+    "1954-01": 0.375
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -14069,7 +14255,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.2,
+    "1953-01": 0.24,
+    "1954-01": 0.32
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -14640,6 +14830,10 @@
      "government_fall"
     ],
     [
+     "1953-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1953-09",
      "byelection"
     ],
@@ -14664,7 +14858,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.25,
+    "1953-01": 0.475,
+    "1954-01": 0.615
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -15228,6 +15426,10 @@
     [
      "1953-10",
      "government_fall"
+    ],
+    [
+     "1954-01",
+     "electoral_reform_mmp"
     ]
    ],
    "legislature_proposals": [
@@ -15246,7 +15448,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.205,
+    "1953-01": 0.265,
+    "1954-01": 0.36
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -15835,6 +16041,10 @@
      "byelection"
     ],
     [
+     "1953-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-07",
      "byelection"
     ]
@@ -15855,7 +16065,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.215,
+    "1953-01": 0.44,
+    "1954-01": 0.585
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -16433,6 +16647,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-02",
      "government_fall"
     ],
@@ -16457,7 +16675,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.185,
+    "1953-01": 0.265,
+    "1954-01": 0.415
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -17036,6 +17258,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-04",
      "government_fall"
     ],
@@ -17060,7 +17286,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.165,
+    "1953-01": 0.23,
+    "1954-01": 0.485
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {
@@ -17629,6 +17859,10 @@
      "byelection"
     ],
     [
+     "1954-01",
+     "electoral_reform_mmp"
+    ],
+    [
      "1954-05",
      "byelection"
     ]
@@ -17649,7 +17883,11 @@
     "electoral_label": "1951-03"
    },
    "constitution_stage": "adoption_proposed",
-   "ksc_majority_risk": {},
+   "ksc_majority_risk": {
+    "1952-01": 0.215,
+    "1953-01": 0.265,
+    "1954-01": 0.385
+   },
    "fund_reserve_end": 262.0,
    "fund_transfer_total": 1294.8500000000001,
    "dev_accounts_end": {

@@ -142,3 +142,4 @@ def test_pressure_lowers_threshold():   # put effects.facts {"western_pressure":
   `sim/tests/test_world_elections.py`.
 
 ## Review
+Merged 2026-10-22 by Claude. 8 tests, 326 pass on main after the merge. Claude read the politics engine diff: the trigger uses its own generator (seed * 1000 + year) and the January indicator, as specified; the 1951 election is unchanged. In the 1951 kickoff (30 seeds) the fear measure is 18% in January 1952, 26% in 1953 and 39% in 1954, and the trigger fires in 25 seeds (4 in 1953, 21 in 1954).

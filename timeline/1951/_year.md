@@ -378,10 +378,24 @@ rare-earths plant open but run far below capacity for years. Two things drive th
 - **GATT:** not admitted in every seed. The draw was made in 1950 (the 1950 menus file, decided April 1951), so it is
   the same in all seeds. **It is a 1951 outcome for your approval with the month run.**
 
+
+**The MMP trigger (T-0032, merged; approved G3 (a) and G4).** Each January, the politics engine estimates Congress's
+chance of losing an FPTP majority at an election held then (200 Monte Carlo draws). In the 30 seeds:
+
+| January | Chance of losing the majority: median (10th–90th) |
+|---|---|
+| 1952 | 18% (14–22) |
+| 1953 | 26% (20–35) |
+| 1954 | **39%** (33–54) |
+
+- **The fear grows with the cost of ruling:** approval falls from 35% to 27%, and the CPK gains on Congress.
+- **It crosses the 0.35 threshold in 25 of 30 seeds:** 4 in 1953 and 21 in 1954. In those seeds the World raises the
+  proposal for an MMP bill, ahead of the 1956 election.
+- **Western pressure** lowered the threshold in 3 seeds.
+- **The MMP design** (house size, split, threshold) comes to you when the month run raises the proposal (G4). The
+  real seed decides when.
+
 **Not yet in the evidence:**
-- **The MMP trigger's fear measure (T-0032)** is still being built. The kickoff is re-run when it is merged, which
-  takes about four minutes for 30 seeds. Congress's falling approval and the CPK's rise (23% to 25%) suggest the fear
-  grows from 1952.
 - **The census (March 1951)** reports the population engine's numbers: 17.56 M on 1 January 1951. The census report
   itself is a small build.
 - **The Asian Games (March 1951):** the results need a sport build or a menu. Proposed menu (weak):

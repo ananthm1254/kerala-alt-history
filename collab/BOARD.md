@@ -4,6 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0032 | MMP trigger: fear of losing an FPTP majority, outside pressure | cli (Gemini) | reviewed (merged) | agy/T-0032 | 8 tests, 326 pass; fires 1953-54 in 25 of 30 kickoff seeds |
 | T-0031 | External finance sources per project, and debt service in the budget | cli (Gemini) | reviewed (merged) | agy/T-0031 | 10 tests, 318 pass; mechanism only |
 | T-0030 | External finance terms 1948-58 (research, quotes required) | cli (Gemini) | reviewed (merged) | agy/T-0030 | 46 rows; World Bank rows checked by Claude |
 | T-0029 | Development engine v1: World links to budget, deaths, schools | cli (Gemini) | reviewed (merged) | agy/T-0029 | 10 tests, 308 pass; cap base year flagged to the user |
