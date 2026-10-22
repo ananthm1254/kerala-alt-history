@@ -262,6 +262,13 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-M50f | The smallpox and cholera drive cuts the epidemic hazard by 20% from 1951-01 (weak) | params/hazards.yaml |
 | A-CM1 | Commodities engine: export volumes held at E1's 1949 level by commodity (Rs crore at 1949 prices), so export value = base x price relative to the 1949 mean (weak) | params/commodities.yaml |
 | A-CM2 | Prices in their market's own units, only the relative to the 1949 mean used; the fund earns no interest and is off-budget; it does not yet feed money or E1 (C) | world/kits/commodity.py |
+| A-51a | The 1951 fund projection holds 1949 export volumes (A-CM1); prices after 1951 are interpolated between annual points (weak) | sim/periods/y1951_fund_path.py |
+| A-51b | MMP trigger: the Congress brings an MMP bill when its chance of losing an FPTP majority at the next election passes 0.35; outside pressure (menu N8) lowers it by 0.10 for that year (Claude, weak; approved G4) | politics (T-0029, to build) |
+| A-51c | New running costs from Development Fund projects capped at one-third of ordinary revenue growth since 1951 (Claude, weak; approved B4) | params/development.yaml |
+| A-51d | Industry's 40% split about 75% joint ventures, 25% private credit line (Claude, weak; approved D2) | params/development.yaml |
+| A-51e | Labour-hazard factor for the new plants below real Kerala's, set in 1951 part 2 from T-0027 strike data (approved D4) | to set |
+| A-51f | From 1952-08 the windfall duty and release rule use a 36-month moving base (approved B2 c) | params/commodities.yaml |
+| A-51g | Programme projects (school buildings, scholarships) have no build: they spend annual_lakh from their start while the account allows | params/projects.yaml |
 | A-NG5 | Effects of K7 outcomes (params/negotiations/<year>.yaml `effects`) are Claude's and act from the outcome's month: facts, news, import caps (Burma taken as about 60% of rice imports, no 1950 supplier data), ledger entries, registry changes (weak) | world/effects.py, world/engines/effects.py |
 | A-PO-E2 | `system: constitution`: the election uses the Constituent Assembly's electoral chapter if it is approved or was decided in the run by the cutoff (1950-12 for 1951), else FPTP; an MMP or list-PR outcome without an approved design halts for the user (approved 1949 C2, 1950 E2 c) (C) | world/engines/politics.py, world/engines/legislature.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |

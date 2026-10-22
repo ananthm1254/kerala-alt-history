@@ -347,3 +347,8 @@ def test_deterministic():                      # same fixture, same seed (numpy 
   `sim/kerala_sim/world/drivers.py` (only `price`), `sim/kerala_sim/paths.py`.
 
 ## Review
+Merged 2026-10-22 by Claude. 13 tests, 298 pass on main after the merge. Claude read the commodity diff and the whole of
+`month_step`; both follow the spec. Two harmless deviations, kept: unpriced projects are listed in `skipped` from the
+first active month, not only from their start month (the report flags this); the stall counter is stored as
+`_stalled_run` in each project's state. The pre-split months are unchanged (test 9: 12 months, 12 keys). Assumptions
+A-51a to A-51g registered in sim/ENGINES.md. Next: T-0029 wires the kit into the World.
