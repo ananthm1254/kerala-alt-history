@@ -75,6 +75,8 @@ def cmd_run(args):
         tag=args.tag or "",
         log=not args.no_log,
     )
+    if world.halt:
+        print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
     print(f"Run completed: {out_dir}")
 
 
@@ -100,6 +102,8 @@ def cmd_rerun(args):
     canon = CanonSource()
     run(world, start, end, canon_source=canon)
     out_dir = write_run(world, period=f"{start}_{end}", tag=tag, log=not args.no_log)
+    if world.halt:
+        print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
     print(f"Rerun completed: {out_dir}")
 
 

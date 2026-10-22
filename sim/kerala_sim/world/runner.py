@@ -169,6 +169,8 @@ def run(
         tick = Tick(y, m)
         dues = calendar_fn(y, m) if calendar_fn is not None else None
         step_month(world, tick, canon_source=canon_source, dues=dues)
+        if world.halt:
+            break
     return world
 
 
@@ -184,6 +186,7 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
     inputs = {
         "engines": [e.key for e in world.engines],
         "modes": [dict(r) for r in world.modes.rules],
+        "halt": world.halt,
     }
     with runlog.Run(
         engine="world",
@@ -205,6 +208,12 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
         r.save_table("indicators", df)
         proposals = [p for rec in world.history.values() for p in rec.get("proposals", [])]
         r.save_json("proposals", proposals)
+
+        for p in proposals:
+            if "report_md" in p and p.get("report_md") is not None:
+                rep_dir = r.dir / "reports"
+                rep_dir.mkdir(parents=True, exist_ok=True)
+                (rep_dir / f"{p['id']}.md").write_text(p["report_md"], encoding="utf-8")
 
         shadow_keys = set()
         for rec in world.history.values():

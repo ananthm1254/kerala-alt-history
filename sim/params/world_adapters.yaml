@@ -3,6 +3,12 @@ politics:
   union: 0.37          # A-L2: organised share of modern workers (1949 value, held until the labour engine, P3)
   lang_status: 0.7     # as in 1947-49
   food_premium_weight: 0.5
+  # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
+  # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
+  elections:
+    "1951": {month: null, system: null}     # due: 1946 + 5 years. Month and system are the user's (the Constituent
+                                            # Assembly's electoral chapter may change the system)
+  autonomous: false   # true only for long exploratory runs: elections are run and applied without halting (never canon)
 econ:
   mode: sovereign
   seed: 1949           # the seed the approved 1949 run used for E1 (feeds.run_canon(1949, seed=1949)); A-WO2
