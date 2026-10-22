@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -169,4 +169,8 @@ def test_save_load(tmp_path):          # the three engines round-trip their stat
 - `sim/tests/test_world_big.py`
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-22: merged (no-ff); the world_modes import row conflicted with T-0021/T-0024 and was resolved by
+listing all engines (society, commodities, sport, people, flows). 285 pass on main. Smoke 1950: FACT SC win the
+1949-50 league, Canara the inter-division championship at Thrissur, Hajj about 300, returns from Malaya, Burma, Ceylon
+and Pakistan; Krishna Pillai's hazard did not fire under seed 1950 (any death comes back as a proposal, D9). Eid al-Adha
+in month 9 matches 1950 (late September).
