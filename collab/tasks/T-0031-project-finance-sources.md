@@ -169,3 +169,6 @@ def test_debt_entry():              # debt_entry(1953, 1.94) == the dict above w
   `sim/tests/test_development_kit.py`, `sim/tests/test_world_development.py`, the fixtures in `sim/tests/fixtures/`.
 
 ## Review
+Merged 2026-10-22 by Claude. 10 tests, 318 pass on main after the merge. debt_service and the finance list follow the
+spec. Simplification, registered as A-51h: a loan's whole principal counts from signature (interest from the next
+year), not as it is drawn during construction. No real project has a finance list yet (the 1951 part 2 proposal).

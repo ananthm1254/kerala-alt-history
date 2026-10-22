@@ -269,6 +269,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-51e | Labour-hazard factor for the new plants below real Kerala's, set in 1951 part 2 from T-0027 strike data (approved D4) | to set |
 | A-51f | From 1952-08 the windfall duty and release rule use a 36-month moving base (approved B2 c) | params/commodities.yaml |
 | A-51g | Programme projects (school buildings, scholarships) have no build: they spend annual_lakh from their start while the account allows | params/projects.yaml |
+| A-51h | A project's external loan counts in full from signature: interest from the next year, repayments after the grace period, not drawn down with construction (T-0031; weak) | world/kits/development.py |
 | A-NG5 | Effects of K7 outcomes (params/negotiations/<year>.yaml `effects`) are Claude's and act from the outcome's month: facts, news, import caps (Burma taken as about 60% of rice imports, no 1950 supplier data), ledger entries, registry changes (weak) | world/effects.py, world/engines/effects.py |
 | A-PO-E2 | `system: constitution`: the election uses the Constituent Assembly's electoral chapter if it is approved or was decided in the run by the cutoff (1950-12 for 1951), else FPTP; an MMP or list-PR outcome without an approved design halts for the user (approved 1949 C2, 1950 E2 c) (C) | world/engines/politics.py, world/engines/legislature.py |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |

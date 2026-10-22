@@ -73,3 +73,12 @@ capacity, jobs, foreign partner or supplier, how it was financed)
   `sim/data/manual/world_prices_1948_1960.csv` (one example of a manual CSV with tags and URLs).
 
 ## Review
+Merged 2026-10-22 by Claude after one self-audit round. First pass: 9 cited URLs never opened, and the First Plan
+review it leaned on did not contain the figures cited to it; sent back. Second pass: rows re-sourced to opened texts
+(the First Plan review, Programmes of Industrial Development 1951-56, the Kerala district gazetteers), with the exact
+phrase for each kept number in the report; numbers not found were emptied and tagged [?]. Claude downloaded the texts
+and confirmed four: Sindri Rs 18.41 crore spent to March 1951, Koyna Rs 33.22 crore and 240,000 kW, Trivandrum Medical
+College "more than hundred and fifty lakhs", Travancore Titanium paid-up capital Rs 73,10,670. Claude relabelled the
+titanium row (1,662 t is 1957-58 sales; Rs 73.11 lakh is paid-up capital, not plant cost). Still [?]: the Kerala hydro
+costs (Pallivasal II, Sengulam, Neriamangalam, Panniar), polytechnic and school costs. The dispatcher still lists 4
+URLs as not opened in the run; their rows should be re-read before use.
