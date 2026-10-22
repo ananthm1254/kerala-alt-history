@@ -32,6 +32,20 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
   NZ. Recommended: let the constitution module draw it, with (1) favoured.
 - **Design choices for the user:** threshold (5% as Germany, or lower), list vs constituency split (50/50),
   overhang rules, whether community parties (League, NSS/SNDP/Christian lists) survive the threshold.
+- **User direction (2026-10-22): MMP as a Congress defence against a CPK majority.** Congress brings in MMP when it
+  fears it can't hold power under FPTP, and/or under Western pressure. The motive is to stop a CPK majority won on a
+  minority of the vote. In real Kerala in 1957, the CPI won a bare majority with about 35% of the vote, plus
+  independents. So the path should be drawn from two triggers, not fixed:
+  - **Fear:** the CPK's vote share and its seats-to-votes bonus under FPTP. The politics engine already measures
+    both.
+  - **Pressure:** US and British concern about a communist government in a non-aligned Commonwealth state on the
+    thorium sands.
+  - **Real precedents:** France's 1951 apparentement law, aimed at the PCF; Germany 1949. To check: the claimed US
+    funding of Congress in real Kerala, which Moynihan reported.
+  - **What MMP does:** it stops a minority-vote majority, but it gives the CPK a proportional share. A CPK-led
+    government then needs coalition partners, which tames it. That fits the labour pact in D.
+  - **The 1951 batch:** the electoral chapter is still open (0 of 30 seeds decided it in 1950). The Congress, with 97
+    of 160 seats, drafts it with these motives.
 
 ### B. Korean War commodity windfall (user 1), 1950–53
 - **Real anchors:** Korean War June 1950–July 1953; rubber, pepper, tea, coir and cashew prices spike 1950–51 and
@@ -49,6 +63,30 @@ comparators, and if it falls short Claude proposes levers. No output is edited t
   exports, so the boom reaches Kerala only through the Alwaye plant's products.
 - **Size check:** a terms-of-trade windfall of a few percent of output for two years, not a transformation. It
   buys a head start in education and health, which then matters in D, E and F.
+- **User direction (2026-10-22): split the windfall, and get a head start in heavy industry.**
+  - **The split (user, 2026-10-22: "The split looks good"):** about 30% to the price-support reserve, 30% to
+    education and health, and 40% to critical industries. Education and health spending goes on buildings and
+    equipment, with running costs paid from the interest on an endowment.
+  - **Ownership (user):** a mix of foreign-plus-state joint ventures and local private firms. The state and foreign
+    partners take the big plants (Travancore's real FACT and titanium ventures are the model), and local private
+    firms come in with incentives.
+  - **The head start:** Kerala starts heavy industry in the 1950s–60s, before Korea's heavy and chemical industry
+    drive (1973–79). The likely sectors use hydro power and local minerals:
+    - power;
+    - fertiliser and chemicals (FACT);
+    - aluminium, titanium, rare earths and thorium;
+    - ship repair and shipbuilding;
+    - cement, paper and rubber goods.
+  - **Kerala never matches Korea**, because the CPK comes to power and unions restrict industry. The unions are less
+    militant than in real Kerala.
+  - **Making it emerge, not assert it:** the limits must come from logged inputs, not a capped output:
+    - the labour-hazard rates and wage settlements, set milder than real Kerala;
+    - the CPK government's policies when it holds office;
+    - power and land limits, and the small home market;
+    - India's protection policy, which the treaty market cuts both ways.
+    The ceiling in D (Malaysia's path, 20–25% of output in manufacturing) stays the target band.
+  - **Build:** a development-fund engine, a capital-projects kit (build time, overrun, output, power use), and links
+    from education and health spending to literacy and death rates.
 - **Research findings (2026-10-21, `research/real-1949-1955-korea-boom.md`; tags as there):**
   - The real Travancore-Cochin **handed its customs and export duties to the Union on 1 April 1950** [S], weeks before
     the boom. The Union put a 30% export duty on pepper (Finance Act 1950) [S], collecting about Rs 75 lakh in
