@@ -89,3 +89,11 @@ technology, sport (cricket, football), and real Travancore-Cochin in 1951. 50 li
 - `research/real/1950.md` (layout and tag style), `research/real/_template.md`, `research/real/LOOKUP.md`
 
 ## Review
+Merged 2026-10-22 by Claude after one self-audit round. First pass: Claude's spot checks found [S] lines with details
+not on the cited page (Sabarimala dates and inquiry, Abadan's supply to Asia, monazite cited to the wrong FRUS memo,
+census caste, French India fraud), so the task went back for a clause-by-clause audit (62 lines changed, 19 now [?]).
+Second pass: the Sabarimala, monazite (FRUS 1951 v01 d240, checked) and census lines are now sound; the Abadan dates
+(31 July shutdown, HMS Mauritius) were still not on the page, and Claude fixed those lines on main. The file's status
+line says that [S] lines are spot-checked only and must be re-read against their pages before they become canon. Facts
+Claude checked and used in timeline/1951/_year.md: San Francisco (India's reason, the 1952 treaty, Ceylon and Pakistan
+signed), Trivandrum Medical College (August intake, 27 November dedication), Sengulam (48 MW, 1954), Sabarimala.
