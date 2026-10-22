@@ -114,7 +114,7 @@ Phases overlap where files do not: P4 runs alongside P3, and P2 research can sta
 ### P1 — Shared kits
 | Task | Kit | Spec outline |
 |---|---|---|
-| P1-1 | **K1 hazard v1** (`world/kits/hazard.py`, `params/hazards.yaml`) | Move the hazard table out of `periods/y1947_1948_canon.py` (`hz_mults`, base rates) into YAML: key, base rate a year, the source of the rate, multipliers as named functions of state, outcome sub-model (size, deaths, duration). Monthly draw `1-(1-h)^(1/12)`. Replay mode: given the logged uniforms, reproduce 1947–49 `fired` exactly |
+| P1-1 = T-0011 | **K1 hazard v1** (`world/kits/hazard.py`, `params/hazards.yaml`) | Move the hazard table out of `periods/y1947_1948_canon.py` (`hz_mults`, base rates) into YAML: key, base rate a year, the source of the rate, multipliers as named functions of state, outcome sub-model (size, deaths, duration). Monthly draw `1-exp(-λ/12)` (the canon `kits.Hazard`). Replay mode: given the logged uniforms, reproduce 1947–49 `fired` exactly |
 | P1-2 | **K7 negotiation v1** (`world/kits/negotiate.py`, `params/negotiations/*.yaml`) | Menus as data: options with base weights, modifiers keyed to state facts (relations index, memberships, policies), a dated schedule; outcome logged as a draw; outcomes that set canon return a proposal unless the year runs autonomously |
 | P1-3 | **Names research** (research task, ide) | Malayalam personal-name conventions by community (Nair, Ezhava, Namboothiri, Syrian Christian, Latin Catholic, Mappila, Dalit groups, Tamil and Konkani minorities), sex and era 1900–2020; house-name and initial systems; frequency lists where sourced. Output `research/names-kerala.md` + `sim/data/manual/names_*.csv` |
 | P1-4 | **K8 people + names** (`world/kits/people.py`, `world/kits/names.py`) | One registry for all notable people (merging `state/politicians.csv` and `wiki/_meta/entities.yaml` ids, read-only on those files: writes go to the run folder), fields: id, name, sex, community, birth, death, home taluk, careers. Life table by era for fictional people (Gompertz from SRS life tables); real people keep real dates (rule P-2, the open question on natural deaths stays the user's). Careers are allocated by other engines through `assign(role, criteria)`. Names drawn from P1-3's tables |
@@ -127,8 +127,8 @@ Phases overlap where files do not: P4 runs alongside P3, and P2 research can sta
 |---|---|
 | P2-1 = T-0010 (research, task file written) | D-EC-2: India's GDP deflator, WPI, CPI, INR/USD, bank rate 1949–60; London/Singapore/New York prices of rubber, tea, coffee, pepper, coconut oil and copra, coir, cashew kernels 1948–60, monthly where available (Korean War peak months matter). URL per `[S]`. Output `sim/data/manual/world_prices_1948_1960.csv` (+ notes) |
 | P2-2 (research) | Real exogenous series still missing for 1950–75: India GDP growth, oil price, Ceylon's export prices and budget; the US/UK immigration regime dates; IMD rain after 2015 (ERA5 or IMD gridded) |
-| P2-3 | `world/drivers.py`: one loader for every exogenous series (real by default; an alternate-world override file per series; a ledger entry for each override). `econ/drivers.py` and `monthly/economy_m.py` are migrated to read through it, with parity tests |
-| P2-5 (new, from T-0007) | **Policy ledger into econ**: approved spending and tax decisions (missions, programmes, duties) as named switches that `econ`'s fiscal state applies; the 1949 canon budget (ME 1125) reproduced from econ + ledger |
+| P2-3 = T-0012 (first part) | `world/drivers.py`: one loader for every exogenous series (real by default; an alternate-world override file per series; a ledger entry for each override). `econ/drivers.py` and `monthly/economy_m.py` are migrated to read through it, with parity tests |
+| P2-5 = T-0013 | **Policy ledger into econ**: approved spending and tax decisions (missions, programmes, duties) as named switches that `econ`'s fiscal state applies; the 1949 canon budget (ME 1125) reproduced from econ + ledger |
 | P2-4 | `world/bridge.py`: annual → monthly (Denton with a seasonal profile per series: births, deaths, output, tax receipts, harvests) and monthly → annual (sums, means, end-of-year). `econ` runs at the kickoff and its monthly paths come from here |
 
 ### P3 — Engines for 1949–56 (order = need-by)
@@ -221,7 +221,7 @@ those months filled too.
 `A-TE` territory · `A-ED` education · `A-LA` labour · `A-PU` public order · `A-FS` fisheries · `A-LD` land ·
 `A-JU` justice · `A-CY` community · `A-GE` gender · `A-ME` media · `A-CU` culture · `A-SC` science ·
 `A-IN` infrastructure · `A-PW` power · `A-CK` cricket · `A-TR` tourism · `A-BK` banking · `A-DI` diaspora ·
-`A-TA` talent · `A-SP` spillover · `A-EN` environment · `A-DS` disasters · `A-AG2` ageing.
+`A-TA` talent · `A-LG` policy ledger · `A-SP` spillover · `A-EN` environment · `A-DS` disasters · `A-AG2` ageing.
 
 ## 8. Log
 - 2026-10-22: plan written; P0 task files T-0004 to T-0008 and the P2-1 research task T-0010 on the board (T-0010 can
@@ -233,3 +233,4 @@ those months filled too.
   P2-3; econ spending misses the approved 1949 decisions (new P2-5, policy ledger); no narrative events until P1 kits;
   elections need an adapter (new P1-7). Next: P1 task files (K1 hazard first, since the canon scripts' hazard table is
   the bulk of the monthly events) and P2-3/P2-5.
+- 2026-10-22: next batch written: T-0011 (K1 hazard kit + `hazards` engine; the 1949 rules as data, replay of every logged 1947-49 hazard draw), T-0013 (policy ledger: the four approved 1949 spending decisions reproduce ME 1125 exactly; E1 seed set to 1949 as in canon), T-0012 (world drivers: canon WPI anchors to 1949-12, then the real index with a rebase rule; the econ engine's own drivers move in a later task, after T-0013). T-0011 and T-0013 run in parallel; T-0012 after one of them.

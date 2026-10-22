@@ -4,11 +4,14 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0011 | K1 hazard kit v1 and `hazards` engine (P1-1) | cli (Gemini) | open | agy/T-0011 | parallel with T-0013 |
+| T-0013 | Policy ledger into econ (P2-5) | cli (Gemini) | open | agy/T-0013 | parallel with T-0011 |
+| T-0012 | World drivers: real WPI and prices from 1950 (P2-3, part 1) | cli (Gemini) | open | agy/T-0012 | after T-0011 or T-0013 |
 | T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High, 501 s) | reviewed (merged) | agy/T-0004 | 20 tests, 114 total pass; spec followed |
 | T-0005 | Import approved canon runs 1947–49 into the World (P0; absorbs T-0009) | cli (Gemini, 702 s) | reviewed (merged) | agy/T-0005 | 11 tests; 1947–48 and 1949 reproduced exactly; one spec gap fixed by Claude |
 | T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli (Gemini) | reviewed (merged) | agy/T-0006 | 9 tests; exact parity 1947-08..1949-12 native and via handover |
 | T-0007 | Adapters: politics, legislature, econ; 1950 smoke run (P0) | cli (Gemini, 828 s) | reviewed (merged) | agy/T-0007 | 9 tests; 1950 smoke run passes; 4 findings in the task's Review |
-| T-0009 | Import of the approved 1949 runs (P0) | cli | to write | — | 1949 now committed (2c5571e); written after T-0005 |
+| T-0009 | Import of the approved 1949 runs (P0) | — | folded into T-0005 | — | — |
 | T-0008 | World diff and consistency check v0 (P0) | cli (Gemini) | reviewed (merged) | agy/T-0008 | 14 tests; canon-folder write guard added by Claude |
 | T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli (Gemini) | reviewed (merged) | agy/T-0010 | 586 rows; rubber verified against UN bulletin OCR; coir and cashew not found |
 | T-0003 | Real world 1949 into research/real/1949.md | cli (Gemini Flash High, 1,179 s) | reviewed (merged) | agy/T-0003 | 58 searches, no page reads; Burma–China date and a Cochin Jews detail corrected, one line downgraded; key dates checked by Claude |
