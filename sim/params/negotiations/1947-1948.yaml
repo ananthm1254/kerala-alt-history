@@ -1,0 +1,124 @@
+year: "1947-1948"
+seed_offset: 2
+menus:
+  - key: treaty_month
+    title: "Treaty of Friendship working terms: month signed"
+    options: {"1947-11": 0.3, "1947-12": 0.3, "1948-01": 0.25, "1948-03": 0.15}
+    month: {from_menu: treaty_month}
+
+  - key: treaty_india
+    title: "India's answer to Kerala's own tariff"
+    options:
+      "free trade with rules of origin": 0.6
+      "free trade with a re-export revenue clause": 0.3
+      "interim free trade, final terms in 1949": 0.1
+    month: {from_menu: treaty_month}
+
+  - key: railway_price
+    title: "Madras Railway lines in Malabar and Canara: price as a share of book value"
+    options:
+      "0.8": 0.25
+      "1.0": 0.5
+      "1.2": 0.25
+    month: {from_menu: treaty_month}
+
+  - key: un_sc
+    title: "UN: month of the Security Council's recommendation (draw D2 succeeded)"
+    options: {"1948-04": 0.2, "1948-08": 0.3, "1948-10": 0.3, "1948-11": 0.2}
+    month: {from_menu: un_sc}
+
+  - key: monazite
+    title: "Atomic Minerals Act: the processing partner"
+    options: {"France": 0.40, "Britain": 0.30, "United States": 0.10, "none yet": 0.20}
+    mods:
+      "armed neutrality":
+        "Britain": 0.8
+        "United States": 0.6
+    month: {from_menu: monazite_month}
+
+  - key: monazite_month
+    title: "Monazite partner agreement: month"
+    options: {"1948-09": 0.3, "1948-10": 0.3, "1948-11": 0.2, "1948-12": 0.2}
+    month: {from_menu: monazite_month}
+
+  - key: mahe_france
+    title: "Mahé: France's answer to Kerala's request for talks"
+    options:
+      "agrees in principle to a referendum": 0.45
+      "talks on customs and the border only": 0.40
+      "refuses": 0.15
+    month: "1948-06"
+
+  - key: league
+    title: "The Kerala Muslim League's line after partition (direction 6)"
+    options:
+      "loyal opposition, joint electorates": 0.5
+      "demands reserved seats or separate electorates": 0.4
+      "demands Malabar autonomy": 0.1
+    month: "1948-03"
+
+  - key: rss
+    title: "Kerala's answer to India's ban on the RSS after Gandhi's murder"
+    options:
+      "no ban; watch and prosecute offences": 0.75
+      "ban": 0.25
+    mods:
+      "civil liberties since 1910; little RSS presence":
+        "ban": 0.8
+    month: "1948-02"
+
+  - key: cabinet_tension
+    title: "Cabinet dispute over police and labour (the Cochin 1947 transplant)"
+    options:
+      "no open dispute": 0.6
+      "a minister resigns": 0.3
+      "the PM is forced out": 0.1
+    mods:
+      "police restraint (P3)":
+        "a minister resigns": 0.7
+        "the PM is forced out": 0.7
+    month: "1948-09"
+
+  - key: const_call
+    title: "Who first calls for a Constituent Assembly (direction 7): the mover"
+    options:
+      "the government (a KSC resolution)": 0.45
+      "the Communist Party (a republic and a new constitution)": 0.25
+      "a cross-party convention of jurists and the community organisations": 0.30
+    month: {from_menu: const_month}
+
+  - key: const_month
+    title: "Month of the call"
+    options: {"1948-08": 0.4, "1948-11": 0.35, "1948-12": 0.25}
+    month: {from_menu: const_month}
+
+  - key: un_ga
+    title: "UN: month the General Assembly admits Kerala (Paris session)"
+    options: {"1948-10": 0.5, "1948-11": 0.5}
+    month: {from_menu: un_ga}
+
+  - key: un_ga_day
+    title: "un_ga_day"
+    kind: uniform_int
+    lo: 4
+    hi: 29
+    month: {from_menu: un_ga}
+
+  - key: mahe_rising
+    title: "Mahé: a pro-merger rising on 21 October 1948 (transplant)"
+    options:
+      "rising": 0.5
+      "no rising": 0.5
+    mods_if:
+      - menu: mahe_france
+        startswith: "agrees"
+        reason: "France agreed in principle to a referendum"
+        mult: {rising: 0.5}
+    month: "1948-10"
+
+  - key: mahe_outcome
+    title: "Mahé: if a rising, how it ends"
+    options:
+      "French rule restored by a warship; volunteers withdraw to Kerala": 0.7
+      "France brings the referendum forward": 0.3
+    month: "1948-10"
