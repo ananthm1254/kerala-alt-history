@@ -6,11 +6,12 @@ draws and the outcomes (draws first)."""
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick, labels
 from .agriculture import prev_label
-from ..kits.hazard import load_catalogue, facts_at, draw_month, Catalogue
+from ..kits.hazard import load_catalogue, facts_at, draw_month, multipliers, Catalogue
 from ..kits.hazard_outcomes import event_text, MN
 
 
@@ -18,7 +19,7 @@ class Hazards(BaseEngine):
     key = "hazards"
     cadence = frozenset({"M"})
     reads = ("money.month", "agriculture.food", "climate.month", "effects.facts")
-    writes = ("hazards.fired", "hazards.outcomes")
+    writes = ("hazards.fired", "hazards.outcomes", "hazards.strike_mult")
 
     def __init__(self) -> None:
         self.cat: Catalogue | None = None
@@ -34,6 +35,7 @@ class Hazards(BaseEngine):
         self.cpi_hist.append(rec["money"]["cpi_kerala"])
         world.put("hazards.fired", dict(rec.get("fired") or {}), self.key)
         world.put("hazards.outcomes", dict(rec.get("outcomes") or {}), self.key)
+        world.put("hazards.strike_mult", 1.0, self.key)
         return Result()
 
     def handover(self, world, tick: Tick, canon) -> None:
@@ -63,6 +65,8 @@ class Hazards(BaseEngine):
             "flood": bool(world.get("climate.month", self.key)["flood"]),
             "strike_now": False,
         }
+        mult = float(math.prod(multipliers(self.cat.hazards["strike"], self.ctx, tick.year, tick.month).values()))
+        world.put("hazards.strike_mult", mult, self.key)
         when = f"{MN[tick.month]} {tick.year}"
         out = draw_month(self.cat, self.ctx, tick.year, tick.month, rng, rng, when)
         world.put("hazards.fired", out["fired"], self.key)
