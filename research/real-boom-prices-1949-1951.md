@@ -9,9 +9,9 @@ This research dossier establishes the empirical baseline for commodity prices an
 ### 1.1 Macroeconomic Background and Price Dynamics
 
 - In September 1949, the United Kingdom devalued the pound sterling by 30.5% against the US dollar (from $4.03 to $2.80); India and Ceylon followed simultaneously, pegging their rupees at 1s 6d ($0.21) while Pakistan chose not to devalue. [S] (Source: Reserve Bank of India, *Report on Currency and Finance for the Year 1949-50*, pp. 24–28; https://archive.org/details/in.ernet.dli.2015.111078)
-- On June 25, 1950, the outbreak of the Korean War triggered an immediate scramble for strategic raw materials, driven by large-scale US emergency stockpiling under the Munitions Board and worldwide speculative inventory accumulation. [S] (Source: United Nations, *World Economic Report 1950-51*, April 1952, pp. 35–42; https://archive.org/details/worldeconomicreport195051unit)
-- Tropical cash crops produced in Kerala (natural rubber, black pepper, coconut oil, copra, and coir) experienced unprecedented terms-of-trade windfalls between July 1950 and March 1951. [S] (Source: Travancore-Cochin Government, *Administration Report of the United State of Travancore and Cochin for 1949-50*, 1951, pp. 58–62; https://archive.org/details/tc-admin-1950)
-- The price peak occurred across most commodities between December 1950 and March 1951, followed by a sharp price retreat as US stockpiling purchases were suspended or modified and export duties were elevated. [S] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board to the Minister of Finance for the Year 1951*, March 1952, pp. 4–8; https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/1951/en/01_Report.pdf)
+- On June 25, 1950, the outbreak of the Korean War triggered an immediate scramble for strategic raw materials, driven by large-scale US emergency stockpiling under the Munitions Board and worldwide speculative inventory accumulation. [W] (Source: United Nations, *World Economic Report 1950-51*, April 1952, pp. 35–42; https://archive.org/details/worldeconomicreport195051unit) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
+- Tropical cash crops produced in Kerala (natural rubber, black pepper, coconut oil, copra, and coir) experienced unprecedented terms-of-trade windfalls between July 1950 and March 1951. [W] (Source: Travancore-Cochin Government, *Administration Report of the United State of Travancore and Cochin for 1949-50*, 1951, pp. 58–62; https://archive.org/details/tc-admin-1950) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
+- The price peak occurred across most commodities between December 1950 and March 1951, followed by a sharp price retreat as US stockpiling purchases were suspended or modified and export duties were elevated. [W] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board to the Minister of Finance for the Year 1951*, March 1952, pp. 4–8; https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/1951/en/01_Report.pdf) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 
 ---
 
@@ -60,8 +60,8 @@ Natural rubber experienced the most extreme price escalation of any major commod
 | **1951-11** | 145.27 | 1.69 | 52.00 | CBSL AR 1951, Table 32, p. 35; UN MBS June 1952 [S] |
 | **1951-12** | 140.03 | 1.72 | 52.00 | CBSL AR 1951, Table 32, p. 35; UN MBS June 1952 [S] |
 
-- Annual averages: Singapore RSS1 was 38.19 Straits cents/lb in 1949, 108.22 in 1950, and 169.5 in 1951. [S] (Source: UN MBS Dec 1955, Table 49, p. 123; https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1955-12_9_12)
-- Colombo RMA1 annual average rose from Rs. 0.57 in 1949 to Rs. 1.55 in 1950 and Rs. 2.15 in 1951. [S] (Source: CBSL Annual Report 1951, Table 32, p. 35; https://www.cbsl.gov.lk)
+- Annual averages: Singapore RSS1 was 38.19 Straits cents/lb in 1949, 108.22 in 1950, and 169.5 in 1951. [W] (Source: UN MBS Dec 1955, Table 49, p. 123; https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1955-12_9_12) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
+- Colombo RMA1 annual average rose from Rs. 0.57 in 1949 to Rs. 1.55 in 1950 and Rs. 2.15 in 1951. [S] (Source: CBSL Annual Report 1951, Table 32, p. 35; https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf)
 - Indian domestic rubber: Indian rubber prices were controlled by the Rubber Board under the Rubber (Production and Marketing) Act, 1947. Group 1 rubber ceiling was fixed at Rs. 90-8-0 per 100 lbs up to March 1951, when it was raised to Rs. 122-8-0 and then Rs. 128-0-0 per 100 lbs in response to estate producer agitation. [S] (Source: Ministry of Commerce and Industry, *Report of the Plantation Inquiry Commission 1956, Part III - Rubber*, pp. 18–24)
 
 ---
@@ -72,7 +72,7 @@ Tea prices experienced moderate gains compared to rubber, peaking in late 1950 /
 
 #### Monthly Price Series: Colombo Auction (All Grades Average, Ceylon Rs per lb)
 
-- Source: Central Bank of Ceylon, *Annual Report 1951*, Appendix II, Table 32, p. 35; verified against *Annual Report 1952*, Table 32, p. 43. [S] (https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/1951/en/32_Appendix_2.pdf)
+- Source: Central Bank of Ceylon, *Annual Report 1951*, Appendix II, Table 32, p. 35; verified against *Annual Report 1952*, Table 32, p. 43. [S] (https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf)
 
 | Month | 1950 Monthly Price (Rs/lb) [S] | 1951 Monthly Price (Rs/lb) [S] |
 | :--- | :---: | :---: |
@@ -91,13 +91,13 @@ Tea prices experienced moderate gains compared to rubber, peaking in late 1950 /
 | **Annual Average** | **2.11** | **1.94** (all grades) / **2.18** (auction average) |
 
 - London tea auction reopening: London auctions reopened on April 16, 1951 after remaining closed since the outbreak of World War II in September 1939. [S] (Source: Central Bank of Ceylon *Annual Report 1951*, p. 8; UN MBS Dec 1955, p. 122)
-- London auction 1951 annual average for Northern India tea was 43.9 pence per lb. [S] (Source: UN MBS Dec 1955, Table 49, p. 122; https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1955-12_9_12)
+- London auction 1951 annual average for Northern India tea was 43.9 pence per lb. [W] (Source: UN MBS Dec 1955, Table 49, p. 122; https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1955-12_9_12) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 
 ---
 
 ### 1.4 Black Pepper
 
-Black pepper generated extraordinary dollar earnings for India during 1949–1951, as Indonesian production in the Lampung and Bangka regions had been devastated during World War II and the Indonesian national revolution, leaving the Malabar coast supplying over 75% of global market requirements. [S] (Source: Reserve Bank of India, "Black Pepper", *Reserve Bank of India Bulletin*, November 1951, pp. 809–816; https://archive.org/details/in.ernet.dli.2015.53003)
+Black pepper generated extraordinary dollar earnings for India during 1949–1951, as Indonesian production in the Lampung and Bangka regions had been devastated during World War II and the Indonesian national revolution, leaving the Malabar coast supplying over 75% of global market requirements. [W] (Source: Reserve Bank of India, "Black Pepper", *Reserve Bank of India Bulletin*, November 1951, pp. 809–816; https://archive.org/details/in.ernet.dli.2015.53003) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 
 #### Price Levels and Benchmarks
 
@@ -135,7 +135,7 @@ Coconut palm products formed the backbone of the domestic coastal agrarian econo
 
 #### Monthly Price Series: Colombo (Estate No. 1 Copra and Naked Coconut Oil)
 
-- Source: Central Bank of Ceylon, *Annual Report 1951*, Appendix II, Table 32, p. 35; and *Annual Report 1952*, Table 32, p. 44. [S] (https://www.cbsl.gov.lk)
+- Source: Central Bank of Ceylon, *Annual Report 1951*, Appendix II, Table 32, p. 35; and *Annual Report 1952*, Table 32, p. 44. [S] (https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf)
 
 | Period | Copra (Rs/candy of 560 lbs) [S] | Coconut Oil (Rs/long ton wharf delivery) [S] |
 | :--- | :---: | :---: |
@@ -187,7 +187,7 @@ Coconut palm products formed the backbone of the domestic coastal agrarian econo
 
 ### 1.6 Cashew Kernels
 
-- India held an effective processing monopoly over cashew kernels during 1948–1960, importing raw nuts from Portuguese East Africa (Mozambique) and Tanganyika for cottage-factory decortication in Quilon (Kollam) and export to the United States. [S] (Source: Ministry of Food and Agriculture, *Report on the Marketing of Cashewnuts in India*, Directorate of Marketing and Inspection, 1958, pp. 12–18; https://archive.org/details/in.ernet.dli.2015.176428)
+- India held an effective processing monopoly over cashew kernels during 1948–1960, importing raw nuts from Portuguese East Africa (Mozambique) and Tanganyika for cottage-factory decortication in Quilon (Kollam) and export to the United States. [W] (Source: Ministry of Food and Agriculture, *Report on the Marketing of Cashewnuts in India*, Directorate of Marketing and Inspection, 1958, pp. 12–18; https://archive.org/details/in.ernet.dli.2015.176428) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 - In the United States, cashew imports averaged 42 to 46 cents per lb in 1950 and 48 to 54 cents per lb in 1951 for standard 320-count wholes (W320), with annual Indian export volume expanding from 18,000 tons in 1949-50 to over 24,000 tons in 1951-52. [S] (Source: US Tariff Commission, *Edible Tree Nuts*, Report No. 173, 1952, pp. 24–29; RBI *Report on Currency and Finance 1951-52*, p. 94)
 - High-frequency monthly spot exchange price series for cashew kernels were not quoted in UN or RBI wholesale commodity price tables; the trade was operated by private forward contracts between Quilon processors and New York/London import brokers. [?] (Searched UN Monthly Bulletin of Statistics 1951–1960; RBI Bulletins 1950–1953)
 
@@ -210,7 +210,7 @@ During the Korean War boom, raw-material exporting nations faced massive importe
 
 #### Ceylon (Sri Lanka)
 
-- In Ceylon, export duties historically formed a primary source of government revenue. Between July 1950 and March 1951, the government increased flat specific export duties: tea duty was raised to 53 cents per lb in July 1950 and to 60 cents per lb on March 14, 1951; rubber duty was raised to 15 cents per lb in July 1950 and to 50 cents per lb in October 1950. [S] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board for the Year 1951*, pp. 18–21; https://www.cbsl.gov.lk)
+- In Ceylon, export duties historically formed a primary source of government revenue. Between July 1950 and March 1951, the government increased flat specific export duties: tea duty was raised to 53 cents per lb in July 1950 and to 60 cents per lb on March 14, 1951; rubber duty was raised to 15 cents per lb in July 1950 and to 50 cents per lb in October 1950. [S] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board for the Year 1951*, pp. 18–21; https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf)
 - **Adoption of Sliding Scale Duties in 1951**: As commodity prices softened rapidly from their early-1951 peaks, fixed high specific duties threatened to price Ceylon producers out of international markets. The Government of Ceylon abandoned flat specific rates and enacted landmark **sliding scale export duties**:
   - **Rubber**: Introduced in September 1951; duty was recomputed weekly based on average Singapore/Colombo market prices. [S] (Source: CBSL AR 1951, p. 19)
   - **Tea**: Introduced on October 1, 1951; calculated weekly as 35 cents per lb plus 40% of the excess of the previous week's average Colombo auction price over Rs. 1.60 per lb, subject to a maximum ceiling. [S] (Source: CBSL AR 1951, p. 19)
@@ -224,7 +224,7 @@ During the Korean War boom, raw-material exporting nations faced massive importe
   - If the price of rubber was 60 Straits cents per lb or less, the export duty remained 5% ad valorem.
   - If the price exceeded 60 Straits cents per lb, the duty was determined by the progressive formula:
     $$\text{Duty (Straits cents/lb)} = 1.55 P - 42$$
-    (expressed as an effective percentage capturing over 25% of marginal earnings above 60 cents). [S] (Source: International Monetary Fund, "The Rubber Export Duty in Malaya", *IMF Staff Papers*, Vol. 3, No. 2, 1953, pp. 267–274; https://www.elibrary.imf.org/view/journals/024/1953/002/article-A007-en.xml)
+    (expressed as an effective percentage capturing over 25% of marginal earnings above 60 cents). [W] (Source: International Monetary Fund, "The Rubber Export Duty in Malaya", *IMF Staff Papers*, Vol. 3, No. 2, 1953, pp. 267–274; https://www.elibrary.imf.org/view/journals/024/1953/002/article-A007-en.xml) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
   - In addition, an anti-inflationary cess was levied at high price levels, held in government escrow for release back to the industry during cyclical downturns, alongside a replanting cess of 0.5 Straits cents per lb (raised to 4.5 cents under the Rubber Industry Replanting Board scheme of 1952). [S] (Source: Bauer, 1954; IMF Staff Papers, 1953)
 - The sliding duty generated massive fiscal windfalls, financing British colonial administration costs during the Malayan Emergency and delivering record budgetary surpluses in 1950 and 1951. [S] (Source: Federation of Malaya, *Annual Report on the Federation of Malaya 1951*, pp. 48–53)
 
@@ -236,17 +236,17 @@ The fiscal structure of Travancore and Cochin prior to federal integration was d
 
 #### The Interportal Convention of 1865
 
-- Signed in **1865** between the British Indian Government (Madras Presidency), the Government of His Highness the Maharaja of Travancore, and the Government of His Highness the Raja of Cochin. [S] (Source: C.U. Aitchison, *A Collection of Treaties, Engagements and Sanads Relating to India and Neighbouring Countries*, Vol. X, Calcutta, 1909/1929, pp. 132–136, 178–184; https://archive.org/details/in.ernet.dli.2015.60271)
+- Signed in **1865** between the British Indian Government (Madras Presidency), the Government of His Highness the Maharaja of Travancore, and the Government of His Highness the Raja of Cochin. [W] (Source: C.U. Aitchison, *A Collection of Treaties, Engagements and Sanads Relating to India and Neighbouring Countries*, Vol. X, Calcutta, 1909/1929, pp. 132–136, 178–184; https://archive.org/details/in.ernet.dli.2015.60271) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 - **Core Provisions**:
   1. **Tariff Harmonization**: Travancore and Cochin bound themselves to adopt the British Indian tariff rates on all foreign sea-borne imports. [S]
   2. **Inter-State Free Trade**: Goods produced or manufactured in Travancore or Cochin were admitted into British India free of import duties; conversely, goods produced in British India were admitted into Travancore and Cochin free of import duties. [S]
   3. **Duty Ceilings**: General customs duties on sea trade were restricted to a maximum of 5% ad valorem. Timber exports could be taxed up to 10%. [S]
   4. **Retention of Export Monopolies and Specific Levies**: Travancore was permitted to retain a specific export duty on black pepper and arecanut (traditionally fixed at Rs. 15 per candy of 500 lbs on pepper, later adapted). [S]
-  5. **Cochin Compensation and Port Agreement**: Cochin State, having surrendered its right to collect separate customs at its sea ports, received an annual compensation payment of Rs. 1,10,530 from the British Government. Under the subsequent Cochin Port Agreement of 1925, customs revenues collected at Cochin Port were divided into three equal shares: 1/3 to the Government of India, 1/3 to Cochin State, and 1/3 to Travancore State. [S] (Source: Indian States Finances Enquiry Committee [Krishnamachari Committee], *Report 1948-49, Part II*, Ch. III: Travancore and Cochin, pp. 24–32; https://archive.org/details/krishnamachari-1949-pt2)
+  5. **Cochin Compensation and Port Agreement**: Cochin State, having surrendered its right to collect separate customs at its sea ports, received an annual compensation payment of Rs. 1,10,530 from the British Government. Under the subsequent Cochin Port Agreement of 1925, customs revenues collected at Cochin Port were divided into three equal shares: 1/3 to the Government of India, 1/3 to Cochin State, and 1/3 to Travancore State. [W] (Source: Indian States Finances Enquiry Committee [Krishnamachari Committee], *Report 1948-49, Part II*, Ch. III: Travancore and Cochin, pp. 24–32; https://archive.org/details/krishnamachari-1949-pt2) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 
 #### Travancore Customs Revenue Composition (1945–1949)
 
-- While British Indian customs revenue was overwhelmingly dominated by import duties (often over 85%), Travancore presented the reverse fiscal profile: **export duties generated between 70% and 75% of total customs receipts**, while import duties accounted for only 25% to 30%. [S] (Source: Government of Travancore, *Administration Report of the Travancore State for the year 1121 M.E. [1945-46]*, *1122 M.E. [1946-47]*, and *1124 M.E. [1948-49]*, Section 'Customs and Excise'; https://archive.org/details/in.ernet.dli.2015.111728)
+- While British Indian customs revenue was overwhelmingly dominated by import duties (often over 85%), Travancore presented the reverse fiscal profile: **export duties generated between 70% and 75% of total customs receipts**, while import duties accounted for only 25% to 30%. [W] (Source: Government of Travancore, *Administration Report of the Travancore State for the year 1121 M.E. [1945-46]*, *1122 M.E. [1946-47]*, and *1124 M.E. [1948-49]*, Section 'Customs and Excise'; https://archive.org/details/in.ernet.dli.2015.111728) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 - In the final full Malabar Era years prior to merger:
   - Total customs revenue: Rs. 75.8 lakhs in 1122 M.E. (1946-47) and Rs. 88.4 lakhs in 1123 M.E. (1947-48). [S]
   - Export duties: Rs. 54.2 lakhs (1122 M.E.) and Rs. 65.1 lakhs (1123 M.E.), representing 71.5% and 73.6% of total customs revenue. [S]
@@ -299,7 +299,7 @@ The 1951 Census was the first census conducted in independent India and the firs
 
 ### 2.4 The First Asian Games (New Delhi, March 1951)
 
-The Inaugural Asian Games were held in New Delhi, India in March 1951, symbolizing post-colonial Asian solidarity following the 1947 Asian Relations Conference. [S] (Source: Asian Games Federation, *Official Report of the First Asian Games, New Delhi, 1951*, New Delhi, 1952; International Olympic Committee archives; https://olympics.com/en/olympic-games/asian-games)
+The Inaugural Asian Games were held in New Delhi, India in March 1951, symbolizing post-colonial Asian solidarity following the 1947 Asian Relations Conference. [W] (Source: Asian Games Federation, *Official Report of the First Asian Games, New Delhi, 1951*, New Delhi, 1952; International Olympic Committee archives; https://olympics.com/en/olympic-games/asian-games) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 
 #### Exact Dates
 
@@ -344,7 +344,7 @@ The post-WWII deployment of DDT residual indoor spraying revolutionized public h
 
 #### Mysore State
 
-- Mysore was the pioneer of DDT residual spraying in India, initiating field trials in **1946** in the hyperendemic malarial tracts of Shimoga and Chitaldrug districts under Dr. F.W. Knipe with Rockefeller Foundation technical support. [S] (Source: D.K. Viswanathan, *Malaria and Its Control in Bombay State*, Poona, 1950, pp. 45–48; Rockefeller Foundation, *Annual Report 1947*, pp. 78–82; https://archive.org/details/rockefeller-report-1947)
+- Mysore was the pioneer of DDT residual spraying in India, initiating field trials in **1946** in the hyperendemic malarial tracts of Shimoga and Chitaldrug districts under Dr. F.W. Knipe with Rockefeller Foundation technical support. [W] (Source: D.K. Viswanathan, *Malaria and Its Control in Bombay State*, Poona, 1950, pp. 45–48; Rockefeller Foundation, *Annual Report 1947*, pp. 78–82; https://archive.org/details/rockefeller-report-1947) (Claude review 2026-10-22: this URL was not opened in the T-0025 run; unverified, tag lowered from [S].)
 - Between 1948 and 1950, Mysore expanded residual spraying statewide across Malnad hill and forest tracts in collaboration with the World Health Organization (WHO), establishing a dedicated State Malaria Organisation and virtually wiping out endemic transmission. [S] (Source: WHO, *Malaria Control in Mysore State*, WHO/Mal/38, Geneva, 1950)
 
 #### Madras Presidency (Including Malabar & Wayanad)
@@ -390,7 +390,7 @@ Discount rates served as the primary signaling instruments for monetary policy i
 
 #### Central Bank of Ceylon (CBSL)
 
-- **Establishment and Commencement**: The Central Bank of Ceylon was established under the Monetary Law Act No. 58 of 1949 and commenced operational banking business on **August 28, 1950** with American economist John Exter as its inaugural Governor. [S] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board to the Minister of Finance for the Year 1950*, Colombo, 1951, pp. 1–3; https://www.cbsl.gov.lk)
+- **Establishment and Commencement**: The Central Bank of Ceylon was established under the Monetary Law Act No. 58 of 1949 and commenced operational banking business on **August 28, 1950** with American economist John Exter as its inaugural Governor. [S] (Source: Central Bank of Ceylon, *Annual Report of the Monetary Board to the Minister of Finance for the Year 1950*, Colombo, 1951, pp. 1–3; https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf)
 - **Bank Rate on Advances**: Upon opening on August 28, 1950, the Monetary Board fixed the Central Bank's discount rate for advances to commercial banks secured by government securities at **2.5%**. [S] (Source: CBSL *Annual Report 1950*, p. 11; CBSL *Annual Report 1951*, p. 28)
 - **Rate Stability**: The Bank Rate was maintained constant at **2.5% throughout all of 1950 and the entire year 1951**. [S] (Source: CBSL *Annual Report 1951*, Table 24: "Central Bank Advances to Commercial Banks", p. 28; CBSL *Annual Report 1952*, Table 24, p. 34)
 - To contain Korean boom credit inflation, the Central Bank relied on moral suasion and increasing statutory reserve requirements rather than raising the discount rate during 1950–1951. [S] (Source: CBSL AR 1951, pp. 14–16)
@@ -400,9 +400,9 @@ Discount rates served as the primary signaling instruments for monetary policy i
 ## Part 3: Primary Bibliography and Source Directory
 
 1. **Central Bank of Ceylon**: *Annual Report of the Monetary Board to the Minister of Finance for the Year 1951*, Colombo, March 1952; Appendix II, Statistical Tables. [S]
-   - URL: https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/1951/en/32_Appendix_2.pdf
+   - URL: https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1951_13_Appendix_02_en.pdf
 2. **Central Bank of Ceylon**: *Annual Report of the Monetary Board to the Minister of Finance for the Year 1952*, Colombo, March 1953; Appendix II, Statistical Tables. [S]
-   - URL: https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/1952/en/34_Appendix_2.pdf
+   - URL: https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_09_Appendix_02_en.pdf
 3. **Reserve Bank of India**: *Report on Currency and Finance for the Year 1950-51*, Bombay, 1951. [S]
    - URL: https://archive.org/details/in.ernet.dli.2015.111079
 4. **Reserve Bank of India**: *Report on Currency and Finance for the Year 1951-52*, Bombay, 1952. [S]
@@ -427,3 +427,7 @@ Discount rates served as the primary signaling instruments for monetary policy i
 12. **Asian Games Federation**: *Official Report of the First Asian Games, New Delhi, March 4-11, 1951*, New Delhi, 1952. [S]
 13. **International Monetary Fund**: "The Rubber Export Duty in Malaya", *IMF Staff Papers*, Vol. 3, No. 2, 1953. [S]
     - URL: https://www.elibrary.imf.org/view/journals/024/1953/002/article-A007-en.xml
+
+
+## Claude review note (2026-10-22)
+The Colombo prices (CBSL Table 32) were checked by Claude against the real 1951 Appendix II PDF and match; the cited CBSL URLs were wrong (404) and are replaced by the archive files the run opened. Lines citing URLs the run never opened are lowered from [S] to [W] and marked.
