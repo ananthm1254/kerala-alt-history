@@ -156,3 +156,4 @@
 | kickoff-1950-preview-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
 | kickoff-1950-allengines-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
 | world-1947-08_1951-02-month-1950-s1950 | 2026-10-22 | world | 1947-08_1951-02 | 1950 | — |  |
+| kickoff-1951-preview-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1954-12 |
