@@ -8,7 +8,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0023 | E1 real world prices from 1950; ledger revenue kind (B6-3) | cli (Gemini) | reviewed (merged) | agy/T-0023 | 9 tests, 260 pass; ME 1126 customs +138 |
 | T-0025 | Monthly boom prices 1949-51 and part 2 facts (research) | cli (Gemini) | dispatched | agy/T-0025 | parallel |
 | T-0022 | Canon-month extras: football, real-people deaths, foundings, flows (B6-2) | cli (Gemini) | dispatched | agy/T-0022 | after T-0023 |
-| T-0024 | Commodities engine v1: windfall duty and stabilisation fund (B6-4) | cli (Gemini) | dispatched | agy/T-0024 | parallel with T-0022, T-0025; coir price later |
+| T-0024 | Commodities engine v1: windfall duty and stabilisation fund (B6-4) | cli (Gemini) | reviewed (merged) | agy/T-0024 | 7 tests, 276 pass; fund Rs 572 lakh by Feb 1951 |
 | T-0018 | K7 effects layer: outcomes change engine inputs (P1-8) | cli (Gemini) | reviewed (merged) | agy/T-0018 | 10 tests, 246 pass; Burma half caps rice imports at 45,000 t |
 | T-0020 | Exchange-rate block: dollar par and basket rule (P1-10) | cli (Gemini) | reviewed (merged) | agy/T-0020 | 9 tests, 236 pass; no 1950 rate changes, rule tested on a TEST event |
 | T-0019 | Election system from the Constitution (P1-9) | cli (Gemini) | reviewed (merged) | agy/T-0019 | 5 tests; Feb 1951 under FPTP unless the chapter passes by Dec 1950 |

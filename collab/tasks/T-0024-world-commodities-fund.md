@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -189,4 +189,7 @@ def test_save_load(tmp_path):      # after a few month_steps through the engine 
 - `sim/tests/test_world_demography.py` (World-run test pattern)
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-22: merged (no-ff); 276 pass on main. Code matches the spec. Smoke 1950-08..1951-02: rubber rel
+3.2-5.5, pepper 1.55-1.63 (annual series, smooth), tea 1.17 falling to 1.10; duty Rs 65-99 lakh a month, fund Rs 572
+lakh by 1951-02. Weak points for later: the 1949 base mixes pre- and post-devaluation months (Sep 1949); pepper and tea
+monthly series (T-0025) will sharpen it; coir has no price yet; the fund does not yet feed the money or econ engines.
