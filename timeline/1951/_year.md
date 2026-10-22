@@ -1,8 +1,8 @@
 ---
 period: 1951
-status: approved (part 1, subject to the T-0026 fact check)  # user, 2026-10-22
+status: approved (part 1); part 2 proposed  # user, 2026-10-22: part 1 subject to the T-0026 fact check
 summary: "Year proposal for 1951, part 1: the new House and the Constitution's electoral chapter, the use of the Commodity Stabilisation Fund (education and health, critical industries, a reserve), Mahé, the Japanese peace treaty, and the year's negotiations."
-sim_runs: [world-1947-08_1951-02-month-1950-s1950]
+sim_runs: [world-1947-08_1951-02-month-1950-s1950, kickoff-1951-preview-s1951]
 ---
 
 # 1951
@@ -265,3 +265,140 @@ the month run.
 - **A-51c:** the cap on new running costs is one-third of ordinary revenue growth.
 - **A-51d:** the industry account splits about 75% to the joint ventures and 25% to the private credit line.
 - **A-51e:** the labour-hazard factor for the new plants is set in part 2.
+
+---
+
+## Year proposal 1951, part 2 (for the user)
+*Written 2026-10-22 by Claude. Nothing here is canon until approved. Evidence: the kickoff run
+`kickoff-1951-preview-s1951` (`sim/periods/y1951.py --preview --mc 30 --end 1954-12`).*
+
+**How the evidence was made.**
+- **The base:** all 30 seeds start from the saved World of the 1950 month run, so each one carries the accepted 1950
+  outcomes and the February 1951 election (Congress 97 of 160). Only March 1951 onwards varies.
+- **The inputs:** the part 1 decisions; the 1951 menus (`sim/params/negotiations/1951.yaml`), which hold the twelve
+  approved menus plus the finance menus proposed below; and the project parameters, now filled.
+- **The run:** to December 1954, so the projects' starts, openings and debts show.
+- **Adjustments to the loaded World:** these are logged as A-51q in `sim/ENGINES.md`.
+
+**One engine fix, made while preparing the run (A-51r).** The demography shock for "the end of the epidemic and famine
+mortality era in India" (−6.9 deaths per 1,000 from 1921) was set to stop in 1951. That was the edge of its backtest
+window, not of the effect. So every native year from 1952 jumped back to pre-1921 mortality: the death rate went from
+16.8 in 1951 to 24.6 in 1952. The shock now runs on, and no year up to 1951 changes. With the fix, the death rate is
+17.7 in 1952 (a small food shock that year) and 16.2 in 1953.
+
+**Where the project numbers come from** (`sim/params/projects.yaml`; research T-0027 and T-0030, checked by Claude
+where marked):
+- **Trivandrum Medical College:** Rs 150 lakh. The Trivandrum gazetteer says the whole scheme "cost the State
+  Exchequer more than hundred and fifty lakhs".
+- **Sengulam, 48 MW:** costed from the real Poringalkuthu scheme, which cost Rs 399 lakh for 32 MW and had work from
+  1946 to first power in May 1957 (Trichur gazetteer).
+- **FACT's expansion:** Sindri's cost per tonne (Rs 18.41 crore spent by March 1951 for 350,000 t a year) applied to
+  half the 1947 Alwaye plant (46,000 t), so 23,000 t a year more for about Rs 120 lakh.
+- **The rare-earths plant:** 1,500 t of monazite a year at first, from the First Plan review.
+- **The titanium expansion:** the real company's paid-up capital (Rs 73.1 lakh) and its government share (52%).
+- **Health centres:** costed from the Second Plan scheme.
+- **The World Bank loan terms:** Ceylon's 1954 hydro loan (4¾%, 25 years).
+- **No source found** for polytechnics, teacher colleges, school buildings, grid load or private credit. Those are
+  Claude's placeholders, each registered as a weak assumption (A-51i to A-51p).
+
+### What the engines say (30 seeds, March 1951 to December 1954; not canon)
+| Measure | Median | 10th–90th percentile |
+|---|---|---|
+| Government approval, December 1951 | 34.6% | 32.4–35.0 |
+| Government approval, December 1954 | **27.2%** | 22.1–28.4 (it falls about 2 points a year; Congress vote intention 33% to 30%, the CPK 23% to 25%) |
+| Consumer prices, December 1951 (a year on) | **−7.1%** | −7.1 to −4.5 (the boom ends) |
+| Lowest rice stock, 1951 | 0.93 months | **0.25**–0.98 (Burma delivers about half in 9 seeds, stops in 4) |
+| Hazard events, 1951 | 2 | 0–4 (a strike in 57% of seeds, a minor communal clash 43%, a landslide 17%) |
+| Proposals by 1954 | by-elections in 29 of 30 seeds; a party split in 5; a government fall in 4 | |
+| The Constitution | adopted in all 30 seeds; the electoral chapter, FPTP with change by statute, decided in March 1951 | |
+| The commodity fund | Rs 1,295 lakh passed to the Development Fund in all, the same in every seed (prices are real); the reserve holds Rs 262 lakh at the end of 1954 with no release | |
+| Development Fund spent by 1954 | Rs 811 lakh | 709–936 |
+| Accounts left, December 1954 | education and health 174; industry 128; private credit 110 (Rs lakh) | industry 2–223 |
+| Running costs in the budget, 1954 | Rs 9.9 lakh | 8.6–32.4 (32 when the medical college has opened) |
+| Outside money secured | Rs 392 lakh | 36–563 |
+| External debt, December 1954 | Rs 316 lakh | 25–461 (service in the 1954 budget about Rs 9 lakh) |
+| Death rate | 16.8 (1951) → 15.6 (1954) | the health centres' cut is part of it (A-51j) |
+| Adult literacy | 62.5% (1952) → 63.0% (1954) | |
+| Population, 1 January 1954 | 18.99 M | |
+
+**Projects by December 1954 (30 seeds):**
+- **Open in nearly every seed:**
+  - the three polytechnics (from mid-1953 to mid-1954);
+  - the first two batches of rural health centres;
+  - the teacher colleges;
+  - the rare-earths plant (median October 1953).
+- **Open in about half:**
+  - the Trivandrum Medical College (13 of 30, median September 1954; its build runs 27 to 87 months, median 42);
+  - the FACT expansion (16 of 30).
+- **Still building in every seed:**
+  - **Sengulam.** It waits for its finance, starting in February 1953 at the median. Its cost runs to Rs 550–1,100
+    lakh against Rs 600 lakh planned, with a median build of 50 months, so it opens around 1957.
+  - **The Calicut Medical College**, started in April 1953.
+- **Planned or building:** the dry dock.
+
+**The main finding: industry waits for power.** Until Sengulam opens, the grid stays at 38.5 MW. The new plants then
+get about **10%** of the power they need (median power factor 0.10, at most 0.35). So the FACT expansion and the
+rare-earths plant open but run far below capacity for years. Two things drive this:
+1. **Sengulam waits for its loans.** It doesn't start until the World Bank and Canada answer, or until the waiting
+   time runs out. That conflicts with "power first" (approved D1).
+2. **The grid's 1951 load (30 MW of 38.5) is a weak assumption.** No 1951 load figure was found (A-51m). This number
+   decides how much spare power there is, so it needs research before the month run.
+
+### H. Decisions for part 2
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| H1 | **Power first: when Sengulam starts** | (a) as now: start when the loans are answered; (b) **start in August 1951 on the fund's money, and let any loan or grant that comes later repay the fund** (a small build: reimbursement); (c) wait at most 6 months for the loans; (d) also build a temporary diesel station for the new plants | (a) starts in February 1953 at the median and opens around 1957, with the plants at about 10% of their power meanwhile. The World Bank financed projects already under way (Damodar Valley); Ceylon's loan came 13 months after the project was submitted. The industry account (about Rs 430 lakh by mid-1952) can carry Sengulam's first two years alone | **(b)** |
+| H2 | **The plants' order** | (a) as approved (FACT and rare earths now); (b) delay the FACT expansion until Sengulam is near done | The rare-earths plant needs only about 2 MW and has a buyer (the US civil-use contract), so it can run. The FACT expansion needs about 5 MW | **(a)** with H1 (b). Revisit if power is still short in 1953 |
+| H3 | **The finance menus** (proposed in the menus file) | (a) as listed below; (b) change weights | Below | **(a)** |
+| H4 | **The private credit line** | (a) Rs 30 lakh a year (as run: Rs 98 lakh lent by 1954, about 1,000 jobs; Rs 110 lakh left idle); (b) Rs 50 lakh a year | The line is limited by how fast local firms can borrow, which is a weak assumption (A-51n) | **(a)** for now. The idle balance is a lever for 1953 |
+| H5 | **Grid load (research)** | a research task on 1950–52 Travancore-Cochin power: load, sales, shortages | The finding above rests on it | **Yes**, before the month run |
+| H6 | **Labour in the new plants** (approved D4 (b)) | the strike hazard in the new plants at (a) 0.7 times the World's current rate; (b) 0.5; (c) as now | T-0027 found no Kerala strike series (only Singapore 1955). The World's strike hazard is calibrated on the 1947–49 canon | **(a)**, as a build item. The plants have no strike hazard of their own yet |
+| H7 | **The Constituent Assembly's budget head** | drop it after the Constitution is adopted | The run keeps Rs 7 lakh a year for it into 1954 | **Drop it** in the budget after adoption (a ledger entry) |
+
+**The finance menus (H3; weights Claude's, weak):**
+- **World Bank, Sengulam.** The approved menu gives 0.20 approval within 1951, and that drew 6 in 30. If the
+  appraisal runs into 1952 (21 in 30), the answer comes in June 1952, December 1952 or June 1953, with 0.65 approval.
+  Overall 18 approvals, 12 refusals.
+- **Canada, Sengulam (equipment).** 0.15 in the approved first-year menu, then 0.35 in a 1952 round. Secured in 18 of
+  30 seeds in all.
+- **New Zealand, the Calicut Medical College grant:** 0.30 (granted in 12 of 30).
+- **World Bank, the Cochin dock** (January 1954): approved 0.35, refused 0.25, no answer 0.40.
+- **The rare-earths partner** (approved menu): French 15, American 8, British 3, none 4.
+- **Western pressure:** one draw a year for the January check, not one a quarter as approved, because the trigger
+  reads it only once a year. The effect is the same (3 of 30 seeds).
+
+### I. Outcomes the kickoff shows (not canon; they come back with the month run)
+**The 1951 menus' outcomes** (30 seeds):
+- **Mahé:** the talks drag in 21 seeds; France withdraws its offer in 6; a treaty in 3. India has no objection in 22
+  and sends a note in 8.
+- **US wheat:** a loan with Congress pressing on monazite in 14; a loan with no link in 10; no offer in 6.
+- **Pakistan trade:** signed in 13; stalled in 12; dropped in 5.
+- **Rice:** Burma delivers most of the contract in 17, about half in 9, and stops in 4. Siam renews in 19.
+- **China:** chargé level kept in 21, ambassadors in 9.
+- **GATT:** not admitted in every seed. The draw was made in 1950 (the 1950 menus file, decided April 1951), so it is
+  the same in all seeds. **It is a 1951 outcome for your approval with the month run.**
+
+**Not yet in the evidence:**
+- **The MMP trigger's fear measure (T-0032)** is still being built. The kickoff is re-run when it is merged, which
+  takes about four minutes for 30 seeds. Congress's falling approval and the CPK's rise (23% to 25%) suggest the fear
+  grows from 1952.
+- **The census (March 1951)** reports the population engine's numbers: 17.56 M on 1 January 1951. The census report
+  itself is a small build.
+- **The Asian Games (March 1951):** the results need a sport build or a menu. Proposed menu (weak):
+  - football: out in the first round 0.45, a semi-final lost 0.35, the final 0.15, gold 0.05;
+  - athletics: no medal 0.50, one or two bronzes 0.35, a gold 0.15.
+
+### After approval of part 2
+1. **The builds:**
+   - reimbursement of the fund by later loans and grants (H1);
+   - the new plants' strike hazard (H6);
+   - the Constituent Assembly ledger entry (H7);
+   - the census report and the Asian Games menu.
+2. **Research on Travancore-Cochin power, 1950–52 (H5).** Then the grid load is set.
+3. **Reviews and re-run:** T-0032 is reviewed, and the kickoff is re-run with the MMP fear measure.
+4. **The 1951 month run** (seed 1951), which comes back for batch approval.
+
+### New assumptions (registered in sim/ENGINES.md)
+A-51h to A-51r: the loan timing, running costs, health-centre effect, placeholder costs, Sengulam's analogue, grid
+load, private credit, delay and overrun, plant figures, the kickoff method, and the mortality-divide fix. All are
+Claude's and weak, except A-51r, which is a fix.
