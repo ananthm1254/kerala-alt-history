@@ -4,6 +4,9 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | dispatched | agy/T-0014 | parallel with T-0015 |
+| T-0015 | News into politics: hazard events move opinion | cli (Gemini) | dispatched | agy/T-0015 | parallel with T-0014 |
+| T-0016 | Elections adapter and run halt (P1-7) | cli (Gemini) | open | agy/T-0016 | after T-0015 |
 | T-0011 | K1 hazard kit v1 and `hazards` engine (P1-1) | cli (Gemini) | reviewed (merged) | agy/T-0011 | 14 tests, 171 pass; every logged 1947-49 hazard draw replays exactly |
 | T-0013 | Policy ledger into econ (P2-5) | cli (Gemini) | reviewed (merged) | agy/T-0013 | 11 tests; ME 1125 reproduced exactly; two E1 interactions fixed by Claude (A-LG3, A-LG4) |
 | T-0012 | World drivers: real WPI and prices from 1950 (P2-3, part 1) | cli (Gemini) | reviewed (merged) | agy/T-0012 | 13 tests, 195 pass; canon WPI unchanged to 1949-12; Korea boom visible in 1950 |
