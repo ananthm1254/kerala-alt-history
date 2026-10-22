@@ -161,3 +161,4 @@
 | kickoff-1951-industry-borrow-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
 | kickoff-1951-industry-leave-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
 | kickoff-1951-industry-power_first-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
+| world-1951-03_1951-12-month-1951-s1951 | 2026-10-23 | world | 1951-03_1951-12 | 1951 | — | 1951 month run, March-December, from the 1950 month run's World (parts 1-3 approved) |

@@ -33,4 +33,5 @@ loan_wait_max_months: 24                # D1: a project waiting for a loan this 
 plant_strikes:                      # H6 (a), approved 2026-10-22; A-51s (Claude, weak): the base rate
   factor: 0.7                       # approved: 0.7 times the World's rate
   base_pa: 0.25                     # strikes a year in one new plant before the World's multipliers (weak)
-
+overdraft:                          # part 3 (b), approved by the user 2026-10-22 (timeline/1951/_year.md); A-51u
+  industry_jv: {limit_lakh: 300.0, rate_pa: 0.05}   # a bank loan against the Fund's later transfers (rate: Claude, weak)

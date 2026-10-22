@@ -1,8 +1,8 @@
 ---
 period: 1951
-status: approved (parts 1 and 2)  # user, 2026-10-22: part 1 subject to the T-0026 fact check; part 2 as recommended
+status: approved (parts 1, 2 and 3)  # user, 2026-10-22: part 1 subject to the T-0026 fact check; part 2 as recommended; part 3 option (b)
 summary: "Year proposal for 1951, part 1: the new House and the Constitution's electoral chapter, the use of the Commodity Stabilisation Fund (education and health, critical industries, a reserve), Mahé, the Japanese peace treaty, and the year's negotiations."
-sim_runs: [world-1947-08_1951-02-month-1950-s1950, kickoff-1951-preview-s1951]
+sim_runs: [world-1947-08_1951-02-month-1950-s1950, kickoff-1951-preview-s1951, world-1951-03_1951-12-month-1951-s1951]
 ---
 
 # 1951
@@ -424,6 +424,9 @@ load, private credit, delay and overrun, plant figures, the kickoff method, and 
 Claude's and weak, except A-51r, which is a fix.
 
 ## Year proposal 1951, part 3: the industry account (for the user)
+> **Approved 2026-10-22: option (b)** (user: "Approve part 3 option (b): the industry account may borrow up to Rs 300
+> lakh at 5%. Then run the 1951 months."). Set in `sim/params/development.yaml` (`overdraft`).
+
 
 **Why it needs a choice.** The industry account gets 30 of the 70 points of each transfer, about Rs 13 lakh a month
 in 1951–54. Sengulam alone needs Rs 9–16 lakh a month while it is being built: about the account's whole income.
@@ -466,3 +469,41 @@ of 1956 in every option. The month runs will show why; I will bring it up with t
   consumption is the heads, and private consumption takes the difference. Without this, the economy engine stopped in
   1955 in some runs.
 - A-51u: the two optional rules used above (`priority`, `overdraft`), off unless set.
+
+## The 1951 month run (for the user)
+Run `world-1951-03_1951-12-month-1951-s1951` (seed 1951, every engine native, from the 1950 run's World; script
+`sim/periods/y1951_run.py`). January and February 1951 come from the 1950 run. The pages are `timeline/1951/01`–`12`,
+marked draft. Every Kerala-side outcome below is the run's draw, for your approval.
+
+**A bug found and fixed before the pages were written.** The legislature engine never took in the House elected in
+February 1951: the 1951 sittings were simulated on the 1947 House (Congress 140 seats). It now rebuilds the House from
+the politics engine after every election or by-election (A-LG-H1). With the real House (Congress 97 of 160) the final
+vote on the Constitution falls from a projected 135–11 to 120–29, and the CPK's no-confidence motion of November is
+drawn (it was not in the faulty run).
+
+**Outcomes to approve**
+
+| Month | Outcome | Source |
+|---|---|---|
+| Jan | State Council: **an elected senate** (model 61%; the alternative, keep it with a delaying power, 39%) | 1950 run, Constituent Assembly |
+| Mar | Electoral chapter: **FPTP kept, a change left to statute** (model 88%), as approved in G3 (a) | Constituent Assembly |
+| Mar | Asian Games: football **out in the first round**; athletics **no medal** | K7 |
+| Mar | **New ministers** for the three who lost Malabar seats (K. Kelappan, N. P. Raman, M. Mammu Haji): E. K. Padmanabhan Kartha (Revenue and Land, Taliparamba), E. Kesavan (Public Works, Balussery), O. E. Usman Saheb (Health, Belthangady, Canara's first minister). Simulated members, **Claude's choice**: no other real person sits for the Congress | `sim/params/cabinet.yaml` |
+| Apr | GATT at Torquay: **not admitted** (1950 menu); Burma's rice **about half** | K7 |
+| Jun | India on Mahé: **no objection**; China: chargé level kept; Siam rice renewed; the Stabilisation Fund's first payment (tea growers, Rs 11.8 lakh) | K7, commodities |
+| Jul | ME 1127 budget (surplus Rs 182 lakh); the Finance Bill carried 90–54 | legislature |
+| Jul | **The Constitution: all 215 articles done; final vote projected carried 120–29** (needs two-thirds; 9 Congress members against or abstaining); a plebiscite at 25%; commencement about two months after adoption. This is the big one: approve the adoption, or ask for a plebiscite | legislature |
+| Jul | A US wheat loan **with no link** to monazite | K7 |
+| Aug | The Development Fund Act; work begins on the medical college, three polytechnics, Sengulam (on the fund's money) and the FACT expansion; Ceylon: **an exchange of letters** | development, K7 |
+| Sep | Pakistan: arrangement **signed under certificates of origin**; Kerala signs at San Francisco with its declaration (approved F2 c) | K7, canon |
+| Oct | **Mahé: France withdraws the offer** (approval −0.5 points for three months) | K7 |
+| Nov | Rare-earths partner: **French** (supplier credit 30%); **no-confidence motion lost 62–91** | K7, legislature |
+| Dec | **World Bank refuses** the Sengulam loan (Canada's grant still to come, October 1952); Colombo Plan: technical aid and scholarships; no Western word on the CPK; **a by-election in Nedumangad** (the member died) | K7, politics |
+
+No hazard fired in 1951 (no major strike, riot or epidemic). Approval held between 34.5% and 36.0%; rice stocks fell to
+0.7 months in July before the Siamese and Burmese rice arrived. The industry account ended the year at Rs 284 lakh, with
+nothing borrowed yet.
+
+**Real-world feed:** `sim/periods/y1951_world.py`, from research/real/1951.md (T-0026, spot-checked). Left out as
+real Kerala events that do not happen here: the Travancore-Cochin ministries and election, Nehru's dedication of the
+medical college, the Sabarimala rebuilding (O1 b).

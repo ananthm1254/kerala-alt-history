@@ -2,10 +2,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import yaml
+
+from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..errors import ModeError
 from ...legislature.engine import Legislature
 from .agriculture import prev_label
+
+CABINET_PATH = paths.SIM / "params" / "cabinet.yaml"
+MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+      "November", "December"]
 
 
 class LegislatureMonthly(BaseEngine):
@@ -45,10 +52,45 @@ class LegislatureMonthly(BaseEngine):
         # native events cite this World run, not the canon run whose state was loaded; runner.record fills it in
         self.leg.run_id = getattr(world, "run_id", "") or "world-run"
 
+    def _sync_house(self, world, tick: Tick, rng) -> list[dict]:
+        """A-LG-H1 (Claude, 2026-10-22): the House follows the politics engine's members. After a general election or a
+        by-election the politics engine's seat -> member map changes; the House is rebuilt from it (House.refresh keeps
+        the cabinet and the Speaker where they still sit), and portfolios left vacant are filled from
+        params/cabinet.yaml (approved appointments, dated). Before this the House kept its 1947 members for good.
+        The politics engine runs first (this engine reads politics.approval)."""
+        pol = world.by_key.get("politics")
+        pw = getattr(pol, "pw", None)
+        house = self.leg.house
+        out = []
+        iso = f"{tick.year}-{tick.month:02d}-01"
+        def ev(text):
+            out.append({"date": f"1 {MN[tick.month]}", "iso": iso, "section": "politics", "marker": f"(S: {self.leg.run_id})",
+                        "text": text, "run_id": self.leg.run_id, "importance": "high", "links": []})
+        if pw is not None and {s: v["pid"] for s, v in pw.members.items()} != {mb.seat: mb.pid for mb in house.members}:
+            before = {mb.name: mb.minister for mb in house.members if mb.minister}
+            pm = house.pm
+            house.refresh(pw, self.leg.P, rng)
+            house.pm = house.pm or pm                 # the politics engine's result carries no leader name
+            after = {mb.name for mb in house.members if mb.minister}
+            gone = [f"{n} ({p})" for n, p in before.items() if n not in after]
+            ev(f"The new House takes its seats: {len(house.members)} members"
+               + (f"; ministers who lost their seats leave the cabinet: {', '.join(gone)}" if gone else "") + ".")
+        cfg = yaml.safe_load(CABINET_PATH.read_text(encoding="utf-8")) if CABINET_PATH.is_file() else {}
+        for a in (cfg or {}).get("appointments", []):
+            if a["from"] > tick.label or any(mb.minister == a["portfolio"] for mb in house.members):
+                continue
+            mb = next((x for x in house.members if x.name == a["name"] and not x.minister), None)
+            if mb is not None:
+                mb.minister = a["portfolio"]
+                ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
+                   f"minister for {a['portfolio']}.")
+        return out
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year
         m = tick.month
 
+        house_events = self._sync_house(world, tick, rng)
         self.leg.house.approval = world.get("politics.approval", self.key) / 100
         self.leg.house.unrest = world.get("politics.unrest", self.key)
 
@@ -59,6 +101,7 @@ class LegislatureMonthly(BaseEngine):
                 self.leg.set_fiscal(y, fiscal_data)
 
         r = self.leg.step((y, m), rng, [])
+        r["events"] = house_events + r["events"]
         for e in r["events"]:
             e["period"] = e["iso"][:7]
 
