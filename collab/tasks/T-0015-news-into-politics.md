@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -181,4 +181,9 @@ def test_save_load_news(tmp_path):    # Politics adapter: save then load keeps t
 - `sim/params/hazards.yaml`; `sim/tests/test_world_big.py`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 11 tests; 206 pass on main. News from imported months is skipped and the one-month lag
+works. Finding: the effect is small. A smallpox outbreak with 770 deaths moves approval by about 0.1 points (37.2 against
+37.3), because the politics engine moves approval only about 2.4% of the way to its target each month (A-PO-S1,
+approval_rho 0.75 a year) and an event shifts the target only while it is active. That is the engine's calibrated
+behaviour, the same as in the canon months, so it was not tuned. Whether hazard news should be stronger or last longer
+(A-PO-N2) is a question for the user before long native runs.
