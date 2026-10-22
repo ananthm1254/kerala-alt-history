@@ -73,6 +73,7 @@ real_shares:
 # Which heads are government consumption (the rest of non-interest spending is a transfer or foreign): A-EC12.
 non_consumption:
   - foreign service, dues, Reserve Bank (5 missions)
+  - "external debt service: Development Fund projects (new)"   # A-51t (Claude): payments abroad are a transfer, not G
 
 # Capital spending. Sovereign: committed items from the canon budget plus the state's share of investment. Real: share of NSDP.
 capital:

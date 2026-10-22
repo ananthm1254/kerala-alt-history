@@ -1,0 +1,27 @@
+run_id: kickoff-1951-industry-slow-s1951
+engine: kickoff
+period: '1951'
+seed: 1951
+date_run: '2026-10-22'
+inputs:
+  base: runs\world-1947-08_1951-02-month-1950-s1950\world
+  part1: timeline/1951/_year.md (approved 2026-10-22)
+  menus: params/negotiations/1951.yaml
+  projects: params/projects.yaml
+  mc: 30
+  end: 1956-12
+  assumptions:
+  - A-51c
+  - A-51d
+  - A-51g
+  - A-51h
+  - A-51i
+  - A-51j
+  - A-51k
+  - A-51l
+  - A-51m
+  - A-51n
+  - A-51o
+  - A-51p
+  - A-51q
+shocks: []

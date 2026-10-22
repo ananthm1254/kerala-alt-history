@@ -213,6 +213,12 @@ class Model:
         cal, par = self.cal, self.par
         mac = core.macro
         Y, C, Gc, I = mac["Yn"], mac["C"], mac["G"], mac["I"]
+        if self.ledger and self.mode == "sovereign" and not hold:
+            # A-LG6 (Claude): a ledger cut to a consumption head after production fixed this year's G (a set_head below
+            # the head's grown value) leaves consumption heads under G; the year's G is the heads and C (the demand
+            # residual) takes the difference, the mirror of A-LG3's added amounts booked as other transfers
+            cut = np.maximum(Gc - fs.gov_consumption(self.fcal.par), 0.0)
+            Gc, C = Gc - cut, C + cut
         drv = mac.get("drv")
         va = core.P * core.Y
         pop = mac["pop"]

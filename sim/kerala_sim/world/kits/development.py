@@ -511,13 +511,22 @@ def month_step(
                     st_wait[k] = st_wait.get(k, 0) + 1
 
     # 5. Pay for building projects and programmes
+    # Optional (1951 industry-account choice): `overdraft` {account: {limit_lakh, rate_pa}} lets an account go
+    # negative down to -limit, a bank loan against the Fund's future transfers; interest is added to the debt monthly.
+    # A project with `priority: true` that stalls stops every later project of its account from paying that month.
+    overdraft = cfg.get("overdraft") or {}
+    for a, od in overdraft.items():
+        if accounts[a] < 0.0:
+            accounts[a] -= -accounts[a] * float(od["rate_pa"]) / 12.0
+    blocked: set[str] = set()
     for p in cfg.get("projects", []):
         pid = p["id"]
         pst = st["projects"][pid]
         acc_name = p["account"]
         if pst["status"] == "building":
             due = pst["fund_need"] / pst["months_total"]
-            if accounts[acc_name] >= due:
+            floor = -float(overdraft[acc_name]["limit_lakh"]) if acc_name in overdraft else 0.0
+            if acc_name not in blocked and accounts[acc_name] - due >= floor:
                 accounts[acc_name] -= due
                 spent_lakh[acc_name] += due
                 pst["fund_paid"] += due
@@ -527,6 +536,8 @@ def month_step(
                     pst["status"] = "complete"
                     events.append({"kind": "complete", "id": pid, "name": p["name"], "label": label})
             else:
+                if p.get("priority"):
+                    blocked.add(acc_name)
                 pst["stalled_months"] += 1
                 stalled_run = pst.get("_stalled_run", 0) + 1
                 pst["_stalled_run"] = stalled_run
@@ -534,7 +545,7 @@ def month_step(
                     events.append({"kind": "stalled", "id": pid, "name": p["name"], "label": label})
         elif pst["status"] == "running" and p.get("programme"):
             due = float(p.get("annual_lakh") or 0.0) / 12.0
-            pay = min(due, accounts[acc_name])
+            pay = max(0.0, min(due, accounts[acc_name]))
             accounts[acc_name] -= pay
             spent_lakh[acc_name] += pay
             pst["fund_paid"] += pay
@@ -667,6 +678,7 @@ def month_step(
         "reimbursed_lakh": float(reimbursed_lakh),
         "debt_outstanding_lakh": float(debt_outstanding_lakh),
         "strikes": strikes,
+        "overdraft_lakh": {a: max(0.0, -float(accounts[a])) for a in overdraft},
         "skipped": sorted(list(set(skipped))),
     }
 

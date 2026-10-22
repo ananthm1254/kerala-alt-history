@@ -422,3 +422,47 @@ chance of losing an FPTP majority at an election held then (200 Monte Carlo draw
 A-51h to A-51r: the loan timing, running costs, health-centre effect, placeholder costs, Sengulam's analogue, grid
 load, private credit, delay and overrun, plant figures, the kickoff method, and the mortality-divide fix. All are
 Claude's and weak, except A-51r, which is a fix.
+
+## Year proposal 1951, part 3: the industry account (for the user)
+
+**Why it needs a choice.** The industry account gets 30 of the 70 points of each transfer, about Rs 13 lakh a month
+in 1951–54. Sengulam alone needs Rs 9–16 lakh a month while it is being built: about the account's whole income.
+Under today's rule each project is paid in list order and a project that cannot be paid waits, so the smaller plants'
+payments keep going through while Sengulam waits. Without Sengulam the grid has nothing to spare for industry: the
+other load reaches the 38.5 MW of Pallivasal by 1954 (A-51m), and the new plants run without power.
+
+**What the engines say** (30 seeds from the saved 1950 World, March 1951 to December 1956; not canon;
+`sim/runs/kickoff-1951-industry-*-s1951`, script `sim/periods/y1951_industry_options.py`):
+
+| | Leave it | (a) Power first | (b) Borrow | (c) Slow the plants |
+|---|---|---|---|---|
+| Rule | as now | while Sengulam waits, no other industry project is paid | the account may borrow up to Rs 300 lakh from the banks against later transfers, at 5% | FACT built over 54 months, not 36; titanium and the dry dock start in 1955, not 1953 |
+| Sengulam open by end 1956 | 6 of 30 | 7 | **20** | 9 |
+| Months Sengulam waits for money (median) | 26 | 24 | **0** | 21 |
+| FACT expansion open | 29 | 16 | 30 | 10 |
+| Titanium expansion open | 27 | 12 | 28 | 1 |
+| Power for the new plants, end 1956 | none | none | **all they need** | none |
+| Jobs in the new plants, end 1956 (median) | 2,480 | 2,180 | 2,780 | 1,780 |
+| Industry account, end 1956 (median) | Rs 2 lakh | Rs 11 lakh | **Rs 257 lakh owed** | Rs 1 lakh |
+
+- (a) and (c) barely help: Sengulam's monthly cost is about the account's whole income, so holding the others back
+  only delays them too.
+- (b) keeps every project on time. The cost is a debt of about Rs 260 lakh to the banks at the end of 1956 (interest
+  about Rs 13 lakh a year), repaid from later transfers, while the dry dock (Rs 200 lakh, from 1954 or 1955) still has
+  to be paid for and the commodity boom is fading. The debt is the Fund's own, separate from the World Bank loans
+  (Rs 272 lakh, the same in every option).
+- In no option does the dry dock open by 1956 (48 months to build, with delays).
+
+**Recommendation: (b), borrowing up to Rs 300 lakh.** Power is the bottleneck for everything else in arc B, and
+borrowing is the only option that finishes Sengulam in most runs. A second option to weigh: (b) with a lower ceiling
+(for example Rs 200 lakh), which keeps the debt smaller but lets Sengulam wait some months.
+
+**Noticed in passing (not part of the choice):** median approval falls from 34.6 in December 1951 to 18.5 by the end
+of 1956 in every option. The month runs will show why; I will bring it up with them.
+
+**Engine fixes made while running this (registered in sim/ENGINES.md):**
+- A-51t: the Development Fund's external debt service is no longer counted as government consumption.
+- A-LG6 (econ/ledger.py): when the ledger lowers a spending head below its grown value, that year's government
+  consumption is the heads, and private consumption takes the difference. Without this, the economy engine stopped in
+  1955 in some runs.
+- A-51u: the two optional rules used above (`priority`, `overdraft`), off unless set.

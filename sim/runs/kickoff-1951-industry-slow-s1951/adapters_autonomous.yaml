@@ -1,0 +1,15 @@
+econ:
+  ledger: true
+  mode: sovereign
+  seed: 1949
+politics:
+  autonomous: true
+  elections:
+    '1951':
+      cutoff: 1950-12
+      mmp_rule: null
+      month: 1951-02
+      system: constitution
+  food_premium_weight: 0.5
+  lang_status: 0.7
+  union: 0.37

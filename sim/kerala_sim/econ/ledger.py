@@ -12,6 +12,8 @@ A-LG3 (Claude, review): when the ledger acts in a year, next year's government-c
 A-LG4 (Claude, review): drop_head in year t removes the head from the state at the end of year t-1 (no debt effect),
     so year t's budget and consumption share are without it. A drop cannot be in the first simulated year.
 A-LG5: an added revenue amount carries forward with the head's buoyancy.
+A-LG6 (Claude, 2026-10-22): a ledger cut to a consumption head below its grown value leaves the heads under the G
+    production fixed; that year's G is the heads and private consumption takes the difference (econ/pipeline.py).
 Sovereign mode only; the real mode's spending comes from data shares and ignores the ledger.
 """
 from __future__ import annotations
