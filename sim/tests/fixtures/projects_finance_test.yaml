@@ -1,0 +1,38 @@
+projects:
+  - id: dam_x
+    name: "Dam X"
+    account: industry_jv
+    kind: hydro
+    start: "1951-08"
+    cost_lakh: 120.0
+    build_months: 12
+    power_mw: 20.0
+    running_cost_lakh: 0.0
+    jobs: 100
+    finance:
+      - source: world_bank
+        kind: loan
+        share: 0.40
+        fact: wb
+        ok: ["yes"]
+        refused: ["no"]
+        wait_max_months: 6
+        rate_pct: 4.0
+        maturity_years: 20
+        grace_years: 5
+      - source: colombo_canada
+        kind: grant
+        share: 0.20
+        fact: cc
+        ok: ["yes"]
+        refused: ["no"]
+        wait_max_months: 6
+  - id: school_y
+    name: "School Y"
+    account: edu_health
+    kind: polytechnic
+    start: "1951-08"
+    cost_lakh: 24.0
+    build_months: 6
+    fund_share: 1.0
+    running_cost_lakh: 3.0

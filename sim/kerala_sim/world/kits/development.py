@@ -16,6 +16,19 @@ ACCOUNTS = ("edu_health", "industry_jv", "private_credit")
 HEALTH_KINDS = ("medical_college", "health_centre")
 EDUCATION_KINDS = ("polytechnic", "college", "school", "scholarship")
 INDUSTRY_KINDS = ("fertiliser", "minerals", "chemicals", "shipyard")
+SOURCE_NAMES = {
+    "world_bank": "the World Bank",
+    "colombo_canada": "Canada under the Colombo Plan",
+    "colombo_australia": "Australia under the Colombo Plan",
+    "colombo_uk": "Britain under the Colombo Plan",
+    "colombo_nz": "New Zealand under the Colombo Plan",
+    "us_tca": "the United States (technical cooperation)",
+    "us_eximbank": "the US Export-Import Bank",
+    "partner": "the foreign partner",
+    "supplier_credit": "the plant's suppliers",
+}
+FINANCE_KINDS = ("loan", "grant", "equity", "supplier_credit")
+DEBT_KINDS = ("loan", "supplier_credit")
 
 
 def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
@@ -63,6 +76,26 @@ def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
             if fs is not None and not (0.0 < float(fs) <= 1.0):
                 raise ValueError(f"Project '{pid}' fund_share must be in (0, 1], got {fs}")
 
+        if "finance" in p and p.get("finance") is not None:
+            if p.get("loan_fact") is not None:
+                raise ValueError(f"Project '{pid}' has both finance and loan_fact")
+            if p.get("fund_share") is not None:
+                raise ValueError(f"Project '{pid}' has both finance and fund_share")
+            tot_share = 0.0
+            for entry in p["finance"]:
+                src = entry.get("source")
+                if src not in SOURCE_NAMES:
+                    raise ValueError(f"Project '{pid}' invalid finance source '{src}'")
+                knd = entry.get("kind")
+                if knd not in FINANCE_KINDS:
+                    raise ValueError(f"Project '{pid}' invalid finance kind '{knd}'")
+                sh = entry.get("share")
+                if sh is None or not (0.0 < float(sh) < 1.0):
+                    raise ValueError(f"Project '{pid}' finance share must be in (0, 1), got {sh}")
+                tot_share += float(sh)
+            if not (tot_share < 1.0):
+                raise ValueError(f"Project '{pid}' sum of finance shares must be < 1, got {tot_share}")
+
     return data
 
 
@@ -71,9 +104,13 @@ def new_state(cfg: dict) -> dict:
         "projects": {p["id"]: {"status": "planned", "start_label": None, "months_total": None, "months_done": 0,
                                "cost_actual": None, "fund_need": None, "fund_paid": 0.0, "stalled_months": 0,
                                "wait_loan_months": 0, "wait_budget_months": 0, "opened_label": None,
-                               "fund_covers_loan": False} for p in cfg["projects"]},
+                               "fund_covers_loan": False,
+                               "finance": {str(i): "pending" for i, _ in enumerate(p.get("finance", []))},
+                               "finance_wait": {str(i): 0 for i, _ in enumerate(p.get("finance", []))}} for p in cfg["projects"]},
         "private": {"outstanding": 0.0, "capital": 0.0, "lent_total": 0.0, "defaults_total": 0.0},
-        "running_total_lakh": 0.0}"""
+        "running_total_lakh": 0.0,
+        "loans": [],
+        "debt_paid": {}}"""
     return {
         "accounts": {a: 0.0 for a in ACCOUNTS},
         "projects": {
@@ -90,6 +127,8 @@ def new_state(cfg: dict) -> dict:
                 "wait_budget_months": 0,
                 "opened_label": None,
                 "fund_covers_loan": False,
+                "finance": {str(i): "pending" for i, _ in enumerate(p.get("finance", []))},
+                "finance_wait": {str(i): 0 for i, _ in enumerate(p.get("finance", []))},
             }
             for p in cfg.get("projects", [])
         },
@@ -100,6 +139,8 @@ def new_state(cfg: dict) -> dict:
             "defaults_total": 0.0,
         },
         "running_total_lakh": 0.0,
+        "loans": [],
+        "debt_paid": {},
     }
 
 
@@ -188,6 +229,19 @@ def month_step(
         return copy.deepcopy(state), {"label": label, "active": False}
 
     st = copy.deepcopy(state)
+    if "loans" not in st:
+        st["loans"] = []
+    if "debt_paid" not in st:
+        st["debt_paid"] = {}
+    for p in cfg.get("projects", []):
+        pid = p["id"]
+        pst = st["projects"].get(pid)
+        if pst is not None:
+            if "finance" not in pst:
+                pst["finance"] = {str(i): "pending" for i, _ in enumerate(p.get("finance", []))}
+            if "finance_wait" not in pst:
+                pst["finance_wait"] = {str(i): 0 for i, _ in enumerate(p.get("finance", []))}
+
     skipped: list[str] = []
     events: list[dict] = []
     spent_lakh: dict[str, float] = {a: 0.0 for a in ACCOUNTS}
@@ -253,6 +307,7 @@ def month_step(
             private_jobs = capital * float(pc["jobs_per_lakh_capital"])
 
     # 4. Start projects
+    external_secured_lakh = 0.0
     for p in cfg.get("projects", []):
         pid = p["id"]
         pst = st["projects"][pid]
@@ -270,36 +325,113 @@ def month_step(
                 pst["start_label"] = label
                 continue
 
-            if p.get("build_months") is None or (p.get("fund_share") is None and not is_prog):
+            has_finance = bool(p.get("finance"))
+            if p.get("build_months") is None or (p.get("fund_share") is None and not is_prog and not has_finance):
                 skipped.append(f"project.{pid}")
                 continue
 
-            # loan check
-            if p.get("loan_fact"):
-                lf = p["loan_fact"]
-                v = facts.get(lf["name"]) if facts is not None else None
-                refused = lf.get("refused", [])
-                ok = lf.get("ok", [])
-                loan_wait_max = cfg.get("loan_wait_max_months", 24)
-                if v in refused or pst["wait_loan_months"] >= loan_wait_max:
-                    pst["fund_covers_loan"] = True
-                    events.append({"kind": "finance", "id": pid, "name": p["name"], "label": label})
-                elif v not in ok:
-                    pst["wait_loan_months"] += 1
-                    if pst["wait_loan_months"] == 1:
-                        events.append({"kind": "waiting for the loan", "id": pid, "name": p["name"], "label": label})
+            if has_finance:
+                fin_list = p["finance"]
+                st_fin = pst["finance"]
+                st_wait = pst["finance_wait"]
+                for i, entry in enumerate(fin_list):
+                    k = str(i)
+                    if st_fin.get(k) == "pending":
+                        v = facts.get(entry["fact"]) if facts is not None else None
+                        ok = entry.get("ok", [])
+                        refused = entry.get("refused", [])
+                        wait_max = entry.get("wait_max_months", cfg.get("loan_wait_max_months", 24))
+                        if v in ok:
+                            st_fin[k] = "secured"
+                            events.append({
+                                "kind": "finance secured",
+                                "id": pid,
+                                "name": p["name"],
+                                "label": label,
+                                "source": entry["source"],
+                                "share": float(entry["share"]),
+                            })
+                        elif v in refused or st_wait.get(k, 0) >= wait_max:
+                            st_fin[k] = "refused"
+                            events.append({
+                                "kind": "finance refused",
+                                "id": pid,
+                                "name": p["name"],
+                                "label": label,
+                                "source": entry["source"],
+                            })
+                        else:
+                            st_wait[k] = st_wait.get(k, 0) + 1
+                            if st_wait[k] == 1:
+                                events.append({
+                                    "kind": "waiting for finance",
+                                    "id": pid,
+                                    "name": p["name"],
+                                    "label": label,
+                                    "source": entry["source"],
+                                })
+
+                if any(st_fin.get(str(i)) == "pending" for i in range(len(fin_list))):
                     continue
 
-            # start
-            months_total, cost_actual = draw_build(cfg, p, rng)
-            share = 1.0 if pst["fund_covers_loan"] else float(p["fund_share"])
-            fund_need = cost_actual * share
-            pst["months_total"] = months_total
-            pst["cost_actual"] = cost_actual
-            pst["fund_need"] = fund_need
-            pst["status"] = "building"
-            pst["start_label"] = label
-            events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
+                secured_share = sum(
+                    float(entry["share"])
+                    for i, entry in enumerate(fin_list)
+                    if st_fin.get(str(i)) == "secured"
+                )
+                fund_share_eff = 1.0 - secured_share
+                months_total, cost_actual = draw_build(cfg, p, rng)
+                fund_need = cost_actual * fund_share_eff
+                pst["months_total"] = months_total
+                pst["cost_actual"] = cost_actual
+                pst["fund_need"] = fund_need
+                pst["status"] = "building"
+                pst["start_label"] = label
+
+                for i, entry in enumerate(fin_list):
+                    if st_fin.get(str(i)) == "secured":
+                        sh = float(entry["share"])
+                        external_secured_lakh += cost_actual * sh
+                        if entry.get("kind") in DEBT_KINDS:
+                            st["loans"].append({
+                                "project": pid,
+                                "source": entry["source"],
+                                "principal": cost_actual * sh,
+                                "outstanding": cost_actual * sh,
+                                "rate_pct": entry.get("rate_pct"),
+                                "maturity_years": entry.get("maturity_years"),
+                                "grace_years": entry.get("grace_years"),
+                                "start_year": int(label[:4]),
+                            })
+
+                events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
+            else:
+                # loan check
+                if p.get("loan_fact"):
+                    lf = p["loan_fact"]
+                    v = facts.get(lf["name"]) if facts is not None else None
+                    refused = lf.get("refused", [])
+                    ok = lf.get("ok", [])
+                    loan_wait_max = cfg.get("loan_wait_max_months", 24)
+                    if v in refused or pst["wait_loan_months"] >= loan_wait_max:
+                        pst["fund_covers_loan"] = True
+                        events.append({"kind": "finance", "id": pid, "name": p["name"], "label": label})
+                    elif v not in ok:
+                        pst["wait_loan_months"] += 1
+                        if pst["wait_loan_months"] == 1:
+                            events.append({"kind": "waiting for the loan", "id": pid, "name": p["name"], "label": label})
+                        continue
+
+                # start
+                months_total, cost_actual = draw_build(cfg, p, rng)
+                share = 1.0 if pst["fund_covers_loan"] else float(p["fund_share"])
+                fund_need = cost_actual * share
+                pst["months_total"] = months_total
+                pst["cost_actual"] = cost_actual
+                pst["fund_need"] = fund_need
+                pst["status"] = "building"
+                pst["start_label"] = label
+                events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
 
     # 5. Pay for building projects and programmes
     for p in cfg.get("projects", []):
@@ -411,6 +543,12 @@ def month_step(
         "jobs": float(private_jobs),
     }
 
+    debt_outstanding_lakh = sum(float(l["outstanding"]) for l in st.get("loans", []))
+    for l in st.get("loans", []):
+        if l.get("rate_pct") is None or l.get("maturity_years") is None or l.get("grace_years") is None:
+            skipped.append("finance.terms")
+            break
+
     out = {
         "label": label,
         "active": True,
@@ -426,7 +564,91 @@ def month_step(
         "education_running_lakh": float(education_running_lakh),
         "running_total_lakh": float(st["running_total_lakh"]),
         "spent_lakh": {a: float(spent_lakh[a]) for a in ACCOUNTS},
+        "external_secured_lakh": float(external_secured_lakh),
+        "debt_outstanding_lakh": float(debt_outstanding_lakh),
         "skipped": sorted(list(set(skipped))),
     }
 
     return st, out
+
+
+def debt_service(state: dict, year: int) -> tuple[dict, dict]:
+    """Debt service due in `year` on every loan in state["loans"], and the state after paying it (deep copy; the
+    input is not changed). For each loan with no None among rate_pct, maturity_years and grace_years:
+      age = year - start_year (a loan signed in 1952 has age 1 in 1953);
+      if age < 1: nothing is due;
+      interest = outstanding * rate_pct / 100;
+      repay = 0.0 if age <= grace_years else min(outstanding, principal / (maturity_years - grace_years));
+      outstanding -= repay.
+    Loans with a None term are skipped (no service). Returns (new_state, {"year": year, "interest_lakh",
+    "principal_lakh", "total_lakh", "by_loan": [{"project", "source", "interest", "repay", "outstanding"}]}).
+    new_state["debt_paid"][str(year)] = the totals dict without "by_loan". If str(year) is already in
+    state["debt_paid"], return (copy of state, that stored dict with "by_loan": []) and change nothing (so calling it
+    twice for the same year never pays twice)."""
+    new_state = copy.deepcopy(state)
+    if "loans" not in new_state:
+        new_state["loans"] = []
+    if "debt_paid" not in new_state:
+        new_state["debt_paid"] = {}
+
+    year_str = str(year)
+    if year_str in new_state["debt_paid"]:
+        stored = dict(new_state["debt_paid"][year_str])
+        stored["by_loan"] = []
+        return new_state, stored
+
+    interest_total = 0.0
+    principal_total = 0.0
+    by_loan = []
+
+    for loan in new_state["loans"]:
+        if (
+            loan.get("rate_pct") is None
+            or loan.get("maturity_years") is None
+            or loan.get("grace_years") is None
+        ):
+            continue
+
+        age = year - int(loan["start_year"])
+        if age < 1:
+            by_loan.append({
+                "project": loan["project"],
+                "source": loan["source"],
+                "interest": 0.0,
+                "repay": 0.0,
+                "outstanding": float(loan["outstanding"]),
+            })
+            continue
+
+        interest = float(loan["outstanding"]) * float(loan["rate_pct"]) / 100.0
+        if age <= int(loan["grace_years"]):
+            repay = 0.0
+        else:
+            repay = min(
+                float(loan["outstanding"]),
+                float(loan["principal"]) / (int(loan["maturity_years"]) - int(loan["grace_years"])),
+            )
+
+        loan["outstanding"] = float(loan["outstanding"]) - repay
+        interest_total += interest
+        principal_total += repay
+
+        by_loan.append({
+            "project": loan["project"],
+            "source": loan["source"],
+            "interest": float(interest),
+            "repay": float(repay),
+            "outstanding": float(loan["outstanding"]),
+        })
+
+    totals = {
+        "year": year,
+        "interest_lakh": float(interest_total),
+        "principal_lakh": float(principal_total),
+        "total_lakh": float(interest_total + principal_total),
+    }
+    new_state["debt_paid"][year_str] = copy.deepcopy(totals)
+
+    res = dict(totals)
+    res["by_loan"] = by_loan
+    return new_state, res

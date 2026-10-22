@@ -12,6 +12,7 @@ from ..kits import development as devkit
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 LEDGER_HEAD = "Development Fund projects: running costs (new)"
+DEBT_HEAD = "external debt service: Development Fund projects (new)"
 
 
 def ledger_entry(year: int, running_lakh: float) -> dict:
@@ -28,6 +29,22 @@ def ledger_entry(year: int, running_lakh: float) -> dict:
         "rename_to": None,
         "title": "Running costs of the Development Fund's open schools, colleges and health centres (B4)",
         "source": "timeline/1951/_year.md part 1, B4 (a); world/engines/development.py",
+    }
+
+
+def debt_entry(year: int, total_lakh: float) -> dict:
+    """{"id": f"DEV-{year}-debt", "year": year, "kind": "set_head", "head": DEBT_HEAD, "lakh": round(total_lakh, 1),
+        "rename_to": None, "title": "Interest and repayments on the Development Fund projects' external loans",
+        "source": "timeline/1951/_year.md part 2 (external finance); world/engines/development.py"}"""
+    return {
+        "id": f"DEV-{year}-debt",
+        "year": year,
+        "kind": "set_head",
+        "head": DEBT_HEAD,
+        "lakh": round(total_lakh, 1),
+        "rename_to": None,
+        "title": "Interest and repayments on the Development Fund projects' external loans",
+        "source": "timeline/1951/_year.md part 2 (external finance); world/engines/development.py",
     }
 
 
@@ -57,6 +74,15 @@ def event_text(ev: dict) -> str:
         return f"{n}: opens."
     elif kind == "waiting for budget room":
         return f"{n}: finished, but waiting for room in the budget for its running costs."
+    elif kind == "finance secured":
+        src = devkit.SOURCE_NAMES[ev["source"]]
+        return f"{n}: {src} agrees to provide {round(100 * ev['share'])}% of the cost."
+    elif kind == "finance refused":
+        src = devkit.SOURCE_NAMES[ev["source"]]
+        return f"{n}: {src} declines, and the Development Fund pays that share."
+    elif kind == "waiting for finance":
+        src = devkit.SOURCE_NAMES[ev["source"]]
+        return f"{n}: waiting for {src}."
     else:
         raise ValueError(f"Unknown event kind: {kind}")
 
@@ -133,6 +159,13 @@ class Development(BaseEngine):
             if not any(e["id"] == entry["id"] for e in self.ledger):
                 self.ledger.append(entry)
 
+        if tick.month == 12:
+            self.state, svc = devkit.debt_service(self.state, tick.year + 1)
+            if svc["total_lakh"] > 0:
+                entry = debt_entry(tick.year + 1, svc["total_lakh"])
+                if not any(e["id"] == entry["id"] for e in self.ledger):
+                    self.ledger.append(entry)
+
         world.put("development.month", out, self.key)
         world.put("development.health", {"cdr_cut_per_1000": out["cdr_cut_per_1000"]}, self.key)
         world.put("development.education", {"spend_lakh": out["education_running_lakh"]}, self.key)
@@ -150,6 +183,8 @@ class Development(BaseEngine):
             "dev_jobs": int(round(out["jobs"] + out["private"]["jobs"])),
             "private_credit_capital_lakh": round(out["private"]["capital"], 1),
             "dev_cdr_cut_per_1000": round(out["cdr_cut_per_1000"], 3),
+            "dev_external_secured_lakh": round(out["external_secured_lakh"], 1),
+            "dev_debt_outstanding_lakh": round(out["debt_outstanding_lakh"], 1),
         }
 
         events: list[dict] = []
@@ -175,7 +210,7 @@ class Development(BaseEngine):
             proj = proj_map.get(ev["id"], {})
             acc = proj.get("account")
             section = "economy" if acc == "industry_jv" else "society"
-            importance = "high" if ev.get("kind") in ("start", "open") else "medium"
+            importance = "high" if ev.get("kind") in ("start", "open", "finance secured") else "medium"
             events.append({
                 "date": f"1 {MN[tick.month]}",
                 "y": tick.year,
