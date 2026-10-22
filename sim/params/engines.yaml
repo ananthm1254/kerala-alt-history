@@ -7,6 +7,7 @@
 - {key: society,     module: kerala_sim.world.engines.society,     class: Society,          enabled: true}
 - {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true}
+- {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true}
 - {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true}
 - {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true}
