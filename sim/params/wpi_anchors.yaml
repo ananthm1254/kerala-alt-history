@@ -1,6 +1,6 @@
-# India's wholesale price index (Economic Adviser, Aug 1939 = 100): monthly anchors, linear between (np.interp),
-# held flat after the last one. A-K3 (1947-48) and the 1949 canon anchors (periods/y1949_canon.py WPI_1949).
-# Interim: replaced by the world-driver library (sim/BUILD-PLAN.md P2-3) once T-0010's series are reviewed.
+# India's wholesale price index (Economic Adviser, Aug 1939 = 100): monthly anchors, linear between (np.interp).
+# Approved canon anchors to 1949-12 (A-DR1), read by kerala_sim.world.drivers (BUILD-PLAN P2-3).
+# Values after 1949-12 are exogenous series loaded from real data by the world-driver library.
 "1947-01": 290.5
 "1947-11": 302.0
 "1947-12": 314.2
