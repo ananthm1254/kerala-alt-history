@@ -243,3 +243,16 @@ those months filled too.
 - 2026-10-22: **1950 proposal part 1 approved** (M1 = the user's basket rule; the rest as recommended). Written: `params/negotiations/1950.yaml` (16 menus, A-NG3), news strength x3 and x2 capped at 0.20 (A-PO-N2), the World-era assumptions registered in ENGINES.md (A-WO, A-HZ13, A-LG, A-DR, A-NG, A-PO-N, A-PO-E1, A-MO6). Claude added `requires` to the K7 kit (A-NG4: a dependent menu, such as Mahé's result, is void when its condition fails). The user gave standing permission (2026-10-22) to design and add any simulation part that is lacking. New packets from the approval: P1-8 K7 effects layer and P1-9 election system from the Constitution (both before the 1950 month runs and January 1951), P1-10 exchange-rate block. Open calibration question: approval moves slowly (A-PO-S1).
 - 2026-10-22: batch 5 written: T-0018 (K7 effects, with Claude's effect sizes for the 1950 menus, A-NG5), T-0020 (exchange-rate block, A-MO6..8), T-0019 (election system from the Constitution, A-PO-E2; sets the approved February 1951 date). T-0018 and T-0020 in parallel; T-0019 after T-0018.
 - 2026-10-22: **batch 5 merged** (T-0018 effects, T-0019 election system, T-0020 exchange rate). The World is ready to run 1950: the approved menus with their effects, real prices, hazards and news, the dollar par from August, and a stop in February 1951 for the election. Next: the 1950 proposal part 2 (budget ME 1126, the Korean boom, health, sport) and its kickoff run; then the 1950 month run for batch approval. Size rule (user): small code changes by Claude directly.
+- 2026-10-22: **Engine coverage audit (user asked that every possible engine be used).** In the World: canon, drivers,
+  climate, population (interim), agriculture, money (with fx), festivals, hazards, negotiations, effects, econ (E1 and
+  ledger), politics (with news and elections), legislature (with the Constitution). Run beside it in the 1950 kickoff:
+  legacy demography and society (no World adapter yet). **Missing from the World, but present in the canon months**: the
+  football league and inter-division championship (the canon scripts' sport block), natural deaths of real people
+  (P-2), foundings (studio, films), people flows (Hajj, returns from Malaya, Burma, Ceylon). **Batch 6 (before the 1950
+  month run):** B6-1 World adapters for the legacy demography and society engines (yearly, bridged to months), replacing
+  the interim population; B6-2 sport adapter (the league and championship from monthly/kits, continuing the 1949-50
+  season) and the people kit v0 (P-2 natural-death draws for named real people; replaces nothing in K8, a stub for it);
+  B6-3 E1 real world prices and the exchange rate (P2-3 part 2), so the devaluation and the Korean boom reach E1's
+  customs by themselves; B6-4 commodities engine v1 (P3, need-by June 1950: export unit values, duty yields, the windfall
+  fund if approved). Then the census engine (March 1951). Small items Claude does directly: ledger revenue kinds and a
+  stabilisation fund; a bank-rate channel in money (no transmission today, A-MO3).
