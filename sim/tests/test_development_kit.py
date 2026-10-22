@@ -11,6 +11,8 @@ from kerala_sim.world.kits import commodity, development
 FIXTURE_DEV = SIM / "tests" / "fixtures" / "development_test.yaml"
 FIXTURE_PROJ = SIM / "tests" / "fixtures" / "projects_test.yaml"
 
+FIX = SIM / "tests" / "fixtures"
+
 
 def test_commodity_unchanged_before_split():
     # 9. real prices: month_step from new_state, 1950-08..1951-07; every out key that existed
@@ -310,7 +312,7 @@ def test_null_skips():
     # transfer 100: no project starts, every project id is in skipped as
     # "project.<id>", "private_credit" and "power.base_load" in skipped, the
     # accounts hold the 100 split 30:30:10, no error
-    cfg = development.load()
+    cfg = development.load(FIX / "development_null.yaml", FIX / "projects_null.yaml")
     st = development.new_state(cfg)
     rng = np.random.default_rng(0)
 

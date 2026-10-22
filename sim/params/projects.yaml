@@ -1,24 +1,58 @@
 # Capital projects v1 (timeline/1951/_year.md part 1, approved 2026-10-22: C1 and D1). Order = funding priority within
-# each account. Units: Rs lakh; months; MW. `null` = to be filled from research (T-0027); a project with cost_lakh null
-# is skipped ("unpriced"). kinds: hydro, fertiliser, minerals, chemicals, shipyard, medical_college, polytechnic,
-# health_centre, college, school, scholarship. A `programme: true` project has no build: it spends annual_lakh a year
-# from `start` while the account allows, and has no outputs other than its running cost (A-51g).
+# each account. Units: Rs lakh; months; MW. kinds: hydro, fertiliser, minerals, chemicals, shipyard, medical_college,
+# polytechnic, health_centre, college, school, scholarship. A `programme: true` project has no build: it spends
+# annual_lakh a year from `start` while the account allows (A-51g).
+#
+# Numbers (filled by Claude 2026-10-22). Sources are research/real-project-costs-1945-1960.md (T-0027, checked rows)
+# and the Kerala district gazetteers that Claude searched. Every number that is not from a source is a logged weak
+# assumption:
+#   A-51i  running cost = 15% of the capital cost a year for colleges, hospitals and schools of all kinds. Basis: the
+#          Second Plan primary health centre scheme (Lok Sabha, 4 June 1962): up to Rs 67,500 non-recurring central
+#          subsidy, 75% of buildings, so about Rs 87,500 in all, against at least Rs 8,500 a year recurring from the
+#          centre with the states paying the balance.
+#   A-51j  each batch of 10 rural health centres cuts the national death rate by 0.3 per 1,000: a 5% cut in deaths
+#          where they serve, times about a third of the rural population (Claude, weak).
+#   A-51k  no polytechnic, teacher-college or school costs found: Rs 10 lakh a polytechnic or teacher college, Rs 20
+#          lakh a year for school buildings and Rs 5 lakh a year for scholarships (Claude, weak placeholders).
+#   A-51l  Sengulam is costed from the real Poringalkuthu scheme: Rs 399 lakh for 32 MW (Trichur gazetteer), so about
+#          Rs 12.5 lakh a MW, times 48 MW (Sengulam's real size, commissioned 1954).
+#   A-51p  plant costs, outputs and power needs where noted (Claude, weak).
+# The `finance` lists are PROPOSED in timeline/1951/_year.md part 2 (not approved): they are here for the kickoff
+# evidence run, and each is decided by a menu in sim/params/negotiations/1951.yaml.
 projects:
   # education and health (C1)
-  - {id: tvm_medical_college, name: "Trivandrum Medical College", account: edu_health, kind: medical_college, start: "1951-08", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null, cdr_cut_per_1000: null}
-  - {id: polytechnic_alwaye, name: "Alwaye Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null}
-  - {id: polytechnic_quilon, name: "Quilon Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null}
-  - {id: polytechnic_calicut, name: "Calicut Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null}
-  - {id: rhc_batch_1, name: "Rural health centres, first batch", account: edu_health, kind: health_centre, start: "1951-10", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null, cdr_cut_per_1000: null}
-  - {id: rhc_batch_2, name: "Rural health centres, second batch", account: edu_health, kind: health_centre, start: "1952-10", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null, cdr_cut_per_1000: null}
-  - {id: rhc_batch_3, name: "Rural health centres, third batch", account: edu_health, kind: health_centre, start: "1953-10", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null, cdr_cut_per_1000: null}
-  - {id: calicut_medical_college, name: "Calicut Medical College", account: edu_health, kind: medical_college, start: "1952-08", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null, cdr_cut_per_1000: null}
-  - {id: teacher_training, name: "Teacher training colleges", account: edu_health, kind: college, start: "1952-01", cost_lakh: null, build_months: null, fund_share: 1.0, running_cost_lakh: null}
-  - {id: school_buildings, name: "School buildings programme", account: edu_health, kind: school, start: "1952-01", programme: true, annual_lakh: null, running_cost_lakh: null}
-  - {id: scholarships_abroad, name: "Scholarships abroad", account: edu_health, kind: scholarship, start: "1951-08", programme: true, annual_lakh: null, running_cost_lakh: null}
-  # industry joint ventures (D1, D2): fund_share is the fund's equity; the partner and the loan pay the rest
-  - {id: hydro_sengulam, name: "Sengulam hydro-electric scheme", account: industry_jv, kind: hydro, start: "1951-08", cost_lakh: null, build_months: null, fund_share: null, loan_fact: {name: world_bank_power, ok: ["approved within the year"], refused: ["refused"]}, power_mw: null, running_cost_lakh: null, jobs: null}
-  - {id: fact_expansion, name: "FACT expansion, Alwaye", account: industry_jv, kind: fertiliser, start: "1951-08", cost_lakh: null, build_months: null, fund_share: null, power_need_mw: null, output_value: null, output_unit: "t/yr ammonium sulphate", running_cost_lakh: 0.0, jobs: null}
-  - {id: alwaye_rare_earths, name: "Alwaye rare-earths and thorium plant", account: industry_jv, kind: minerals, start: "1951-11", cost_lakh: null, build_months: null, fund_share: null, power_need_mw: null, output_value: null, output_unit: "t/yr monazite processed", running_cost_lakh: 0.0, jobs: null}
-  - {id: titanium_expansion, name: "Kerala Titanium pigment expansion", account: industry_jv, kind: chemicals, start: "1953-01", cost_lakh: null, build_months: null, fund_share: null, power_need_mw: null, output_value: null, output_unit: "t/yr titanium dioxide", running_cost_lakh: 0.0, jobs: null}
-  - {id: cochin_dry_dock, name: "Cochin ship-repair dry dock", account: industry_jv, kind: shipyard, start: "1953-01", cost_lakh: null, build_months: null, fund_share: null, power_need_mw: null, output_value: null, output_unit: "ships repaired a year", running_cost_lakh: 0.0, jobs: null}
+  - {id: tvm_medical_college, name: "Trivandrum Medical College", account: edu_health, kind: medical_college, start: "1951-08", cost_lakh: 150.0, build_months: 36, fund_share: 1.0, running_cost_lakh: 22.5, cdr_cut_per_1000: 0.0}
+    # cost: the whole scheme "cost the State Exchequer more than hundred and fifty lakhs" (Trivandrum gazetteer, 1962);
+    # first students August 1951, dedicated 27 November 1951 (real). Running cost A-51i.
+  - {id: polytechnic_alwaye, name: "Alwaye Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: 10.0, build_months: 24, fund_share: 1.0, running_cost_lakh: 1.5}
+    # the real Government Polytechnic, Kalamasseri (near Alwaye) started in 1951 (Ernakulam gazetteer). A-51k.
+  - {id: polytechnic_quilon, name: "Quilon Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: 10.0, build_months: 24, fund_share: 1.0, running_cost_lakh: 1.5}
+  - {id: polytechnic_calicut, name: "Calicut Polytechnic", account: edu_health, kind: polytechnic, start: "1951-08", cost_lakh: 10.0, build_months: 24, fund_share: 1.0, running_cost_lakh: 1.5}
+  - {id: rhc_batch_1, name: "Rural health centres, first batch (10)", account: edu_health, kind: health_centre, start: "1951-10", cost_lakh: 8.75, build_months: 12, fund_share: 1.0, running_cost_lakh: 1.3, cdr_cut_per_1000: 0.3}
+    # 10 centres at about Rs 87,500 each (A-51i basis); running 15% (A-51i); death rate A-51j.
+  - {id: rhc_batch_2, name: "Rural health centres, second batch (10)", account: edu_health, kind: health_centre, start: "1952-10", cost_lakh: 8.75, build_months: 12, fund_share: 1.0, running_cost_lakh: 1.3, cdr_cut_per_1000: 0.3}
+  - {id: rhc_batch_3, name: "Rural health centres, third batch (10)", account: edu_health, kind: health_centre, start: "1953-10", cost_lakh: 8.75, build_months: 12, fund_share: 1.0, running_cost_lakh: 1.3, cdr_cut_per_1000: 0.3}
+  - {id: calicut_medical_college, name: "Calicut Medical College", account: edu_health, kind: medical_college, start: "1952-08", cost_lakh: 150.0, build_months: 36, running_cost_lakh: 22.5, cdr_cut_per_1000: 0.0, finance: [{source: colombo_nz, kind: grant, share: 0.15, fact: colombo_calicut_mc, ok: ["granted"], refused: ["declined"], wait_max_months: 18}]}
+    # costed as Trivandrum; New Zealand's Colombo Plan grant helped build the All-India Institute of Medical Sciences
+    # (research/real-external-finance-1948-1958.md), the model for the proposed grant.
+  - {id: teacher_training, name: "Teacher training colleges", account: edu_health, kind: college, start: "1952-01", cost_lakh: 10.0, build_months: 24, fund_share: 1.0, running_cost_lakh: 1.5}
+  - {id: school_buildings, name: "School buildings programme", account: edu_health, kind: school, start: "1952-01", programme: true, annual_lakh: 20.0, running_cost_lakh: 0.0}
+    # buildings only: the teachers are paid from the ordinary schools head, so no running cost here (A-51k)
+  - {id: scholarships_abroad, name: "Scholarships abroad", account: edu_health, kind: scholarship, start: "1951-08", programme: true, annual_lakh: 5.0, running_cost_lakh: 0.0}
+  # industry joint ventures (D1, D2): the fund's equity plus partners and loans
+  - {id: hydro_sengulam, name: "Sengulam hydro-electric scheme", account: industry_jv, kind: hydro, start: "1951-08", cost_lakh: 600.0, build_months: 36, power_mw: 48.0, running_cost_lakh: 0.0, jobs: 300, finance: [{source: world_bank, kind: loan, share: 0.40, fact: wb_sengulam, ok: ["approved"], refused: ["refused"], wait_max_months: 30, rate_pct: 4.75, maturity_years: 25, grace_years: 4}, {source: colombo_canada, kind: grant, share: 0.15, fact: colombo_sengulam, ok: ["granted"], refused: ["declined"], wait_max_months: 18}]}
+    # cost A-51l; 36 months to the real 1954 commissioning; loan terms as Ceylon's Aberdeen-Laksapana hydro loan of
+    # 9 July 1954 ($19.11 million, 4 3/4%, repayments 1959-79); Canada's equipment grants (Mayurakshi $3 million).
+  - {id: fact_expansion, name: "FACT expansion, Alwaye", account: industry_jv, kind: fertiliser, start: "1951-08", cost_lakh: 120.0, build_months: 36, fund_share: 0.51, power_need_mw: 5.0, output_value: 23000, output_unit: "t/yr ammonium sulphate", running_cost_lakh: 0.0, jobs: 400}
+    # half again the real 1947 plant's 46,000 t of ammonium sulphate a year (Programmes of Industrial Development
+    # 1951-56), costed at Sindri's rate: Rs 18.41 crore spent to March 1951 for 350,000 t a year, about Rs 5.3 lakh
+    # a 1,000 t (A-51p); fund_share 0.51 = the state's stake (canon: the state 51%, Seshasayee 49%); power, jobs A-51p
+  - {id: alwaye_rare_earths, name: "Alwaye rare-earths and thorium plant", account: industry_jv, kind: minerals, start: "1951-11", cost_lakh: 100.0, build_months: 18, power_need_mw: 2.0, output_value: 1500, output_unit: "t/yr monazite processed", running_cost_lakh: 0.0, jobs: 250, finance: [{source: partner, kind: supplier_credit, share: 0.30, fact: partner_minerals_credit, ok: ["agreed"], refused: ["refused"], wait_max_months: 12, rate_pct: 5.5, maturity_years: 8, grace_years: 2}]}
+    # the real Alwaye plant began production in 1952 and later doubled its capacity to 3,000 t of monazite a year (First
+    # Plan review), so 1,500 t at the start; 18 months as the real plant (work in 1951, production 1952); cost A-51p
+  - {id: titanium_expansion, name: "Kerala Titanium pigment expansion", account: industry_jv, kind: chemicals, start: "1953-01", cost_lakh: 73.0, build_months: 24, fund_share: 0.52, power_need_mw: 2.0, output_value: 1660, output_unit: "t/yr titanium dioxide", running_cost_lakh: 0.0, jobs: 300}
+    # a doubling of the real plant: paid-up capital Rs 73,10,670 (the government Rs 38,25,000, so 52%), 300 workers,
+    # 1,662 t sold in 1957-58 (Trivandrum gazetteer); power A-51p
+  - {id: cochin_dry_dock, name: "Cochin ship-repair dry dock", account: industry_jv, kind: shipyard, start: "1953-01", cost_lakh: 200.0, build_months: 48, power_need_mw: 1.0, output_value: 40, output_unit: "ships repaired a year", running_cost_lakh: 0.0, jobs: 600, finance: [{source: world_bank, kind: loan, share: 0.40, fact: wb_cochin_dock, ok: ["approved"], refused: ["refused"], wait_max_months: 30, rate_pct: 4.75, maturity_years: 20, grace_years: 4}]}
+    # cost: of the order of the real Cochin harbour's additional wharf berths (Rs 224 lakh, T-0027); the World Bank
+    # lent for ports (Bangkok 1950, Karachi 1955); output and jobs A-51p

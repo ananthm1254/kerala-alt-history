@@ -1,0 +1,205 @@
+# K7 menus for 1951. The menus marked APPROVED come from timeline/1951/_year.md part 1, section F (approved by the
+# user 2026-10-22, subject to the T-0026 fact check, which changed no weight). The menus marked PROPOSED are part 2's
+# external-finance menus (not yet approved): they are here so the kickoff evidence run can show their effect.
+# Weights are Claude's (A-NG3, weak). Drawn once at the first native month of 1951, in this order (A-NG1); every
+# outcome comes back to the user as a proposal until the 1951 months are approved (A-NG2).
+year: "1951"
+seed_offset: 2
+menus:
+  # ---------------------------------------------------------------- APPROVED (part 1, F)
+  - key: mahe_talks
+    title: "Mahe: France's answer in the talks on a treaty of cession (F1 a)"
+    options:
+      "a treaty of cession signed within the year": 0.25
+      "talks drag, France tying Mahe to the other establishments": 0.55
+      "France withdraws the offer": 0.20
+    month: "1951-10"
+    effects:
+      "a treaty of cession signed within the year": [{kind: fact, name: mahe_status, value: "treaty of cession signed"}]
+      "talks drag, France tying Mahe to the other establishments": [{kind: fact, name: mahe_status, value: "transfer talks dragging"}]
+      "France withdraws the offer":
+        - {kind: fact, name: mahe_status, value: "French offer withdrawn"}
+        - {kind: news, months: 3, approval: -0.005}
+
+  - key: india_mahe
+    title: "India's reaction to Kerala's talks with France on Mahe"
+    options:
+      "no objection: Mahe is inside Kerala": 0.70
+      "a note asking that the French establishments be settled together": 0.25
+      "a formal objection": 0.05
+    month: "1951-06"
+    effects:
+      "a note asking that the French establishments be settled together": [{kind: fact, name: india_note_on_mahe, value: true}]
+      "a formal objection":
+        - {kind: fact, name: india_objects_mahe, value: true}
+        - {kind: news, months: 6, approval: -0.01, grievance: {india: 0.05}}
+
+  - key: us_wheat
+    title: "A US wheat offer (F3 a: only if the civil-use thorium terms stay unchanged)"
+    options:
+      "a loan with no link": 0.35
+      "a loan, with Congress pressing for monazite": 0.35
+      "no offer": 0.30
+    month: "1951-07"
+    effects:
+      "a loan with no link": [{kind: fact, name: us_wheat_loan, value: "no link"}]
+      "a loan, with Congress pressing for monazite":
+        - {kind: fact, name: us_wheat_loan, value: "monazite pressed"}
+        - {kind: fact, name: us_pressure_monazite, value: true}
+
+  - key: colombo_aid
+    title: "The first year's Colombo Plan aid (F4 c: technical and capital aid asked for)"
+    options:
+      "technical aid and scholarships": 0.60
+      "plus capital aid for the hydro scheme": 0.15
+      "little this year": 0.25
+    month: "1951-12"
+    effects:
+      "technical aid and scholarships": [{kind: fact, name: colombo_technical_aid, value: true}]
+      "plus capital aid for the hydro scheme":
+        - {kind: fact, name: colombo_technical_aid, value: true}
+        - {kind: fact, name: colombo_sengulam, value: "granted"}
+
+  - key: pak_trade
+    title: "The Kerala-Pakistan arrangement for Kerala goods, after the India-Pakistan agreement of 25 February 1951 (F5 a)"
+    options:
+      "signed under certificates of origin": 0.50
+      "stalls": 0.40
+      "India objects; dropped": 0.10
+    month: "1951-09"
+    effects:
+      "signed under certificates of origin":
+        - {kind: fact, name: pak_trade_arrangement, value: true}
+        - {kind: registry, registry: foreign_relations, item: Pakistan, field: trade, value: "arrangement for Kerala goods (1951)"}
+
+  - key: world_bank_power
+    title: "A World Bank loan for the hydro scheme (D1)"
+    options:
+      "approved within the year": 0.20
+      "appraisal runs into 1952": 0.60
+      "refused": 0.20
+    month: "1951-12"
+    effects:
+      "approved within the year": [{kind: fact, name: wb_sengulam, value: "approved"}]
+      "refused": [{kind: fact, name: wb_sengulam, value: "refused"}]
+
+  - key: partner_minerals
+    title: "The rare-earths plant's technical partner, by open tender (D3)"
+    options:
+      "French": 0.35
+      "American": 0.30
+      "British": 0.20
+      "none found this year": 0.15
+    month: "1951-11"
+    effects:
+      "French":
+        - {kind: fact, name: minerals_partner, value: "French"}
+        - {kind: fact, name: partner_minerals_credit, value: "agreed"}
+      "American":
+        - {kind: fact, name: minerals_partner, value: "American"}
+        - {kind: fact, name: partner_minerals_credit, value: "agreed"}
+      "British":
+        - {kind: fact, name: minerals_partner, value: "British"}
+        - {kind: fact, name: partner_minerals_credit, value: "agreed"}
+
+  - key: western_pressure
+    title: "US or British concern, voiced in private, about a possible CPK government (G4)"
+    # Approved as "each quarter, active only while the CPK can win under FPTP in over a quarter of the runs". The MMP
+    # trigger reads the fact once a year (January), so one draw a year is equivalent; the condition is left to the
+    # trigger itself, since pressure only lowers its threshold (Claude, noted in part 2).
+    options:
+      "voiced in private": 0.15
+      "none": 0.85
+    month: "1951-12"
+    effects:
+      "voiced in private": [{kind: fact, name: western_pressure, value: "voiced in private"}]
+
+  - key: china
+    title: "Beijing's relations with Kerala (charge level since 1950)"
+    options:
+      "ambassadors": 0.20
+      "charge level kept": 0.80
+    month: "1951-06"
+    effects:
+      "ambassadors": [{kind: registry, registry: foreign_relations, item: China, field: level, value: "ambassadors (1951)"}]
+
+  - key: burma_rice
+    title: "Burma's rice deliveries to Kerala in 1951"
+    options:
+      "most of the contract": 0.60
+      "about half": 0.30
+      "deliveries stop for months": 0.10
+    month: "1951-04"
+    effects:
+      "most of the contract": [{kind: import_cap, mult: 0.9, to: "1951-12"}]
+      "about half": [{kind: import_cap, mult: 0.75, to: "1951-12"}]
+      "deliveries stop for months": [{kind: import_cap, mult: 0.55, to: "1951-12"}]
+
+  - key: siam_rice
+    title: "Rice contract with Siam for 1951"
+    options:
+      "renewed": 0.65
+      "reduced": 0.25
+      "spot purchases only": 0.10
+    month: "1951-06"
+    effects:
+      "reduced": [{kind: import_cap, mult: 0.95, to: "1951-12"}]
+      "spot purchases only": [{kind: import_cap, mult: 0.9, to: "1951-12"}]
+
+  - key: ceylon
+    title: "Talks with Ceylon on Malayalis"
+    options:
+      "an exchange of letters": 0.30
+      "talks stall": 0.55
+      "a residence quota": 0.15
+    month: "1951-08"
+    effects:
+      "an exchange of letters": [{kind: fact, name: ceylon_letters, value: true}]
+      "a residence quota": [{kind: fact, name: ceylon_quota, value: true}]
+
+  # ---------------------------------------------------------------- PROPOSED (part 2, external finance; not approved)
+  - key: wb_sengulam_month
+    title: "If the World Bank's appraisal runs into 1952: the month of its answer"
+    requires: {menu: world_bank_power, equals: "appraisal runs into 1952"}
+    options: {"1952-06": 0.35, "1952-12": 0.40, "1953-06": 0.25}
+    canon: false
+  - key: wb_sengulam_answer
+    title: "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)"
+    requires: {menu: world_bank_power, equals: "appraisal runs into 1952"}
+    options:
+      "approved": 0.65
+      "refused": 0.35
+    month: {from_menu: wb_sengulam_month}
+    effects:
+      "approved": [{kind: fact, name: wb_sengulam, value: "approved"}]
+      "refused": [{kind: fact, name: wb_sengulam, value: "refused"}]
+
+  - key: colombo_sengulam_1952
+    title: "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)"
+    options:
+      "granted": 0.35
+      "declined": 0.65
+    month: "1952-10"
+    effects:
+      "granted": [{kind: fact, name: colombo_sengulam, value: "granted"}]
+
+  - key: colombo_calicut_mc
+    title: "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)"
+    options:
+      "granted": 0.30
+      "declined": 0.70
+    month: "1953-03"
+    effects:
+      "granted": [{kind: fact, name: colombo_calicut_mc, value: "granted"}]
+      "declined": [{kind: fact, name: colombo_calicut_mc, value: "declined"}]
+
+  - key: wb_cochin_dock
+    title: "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)"
+    options:
+      "approved": 0.35
+      "refused": 0.25
+      "no answer before the dock must start": 0.40
+    month: "1954-01"
+    effects:
+      "approved": [{kind: fact, name: wb_cochin_dock, value: "approved"}]
+      "refused": [{kind: fact, name: wb_cochin_dock, value: "refused"}]

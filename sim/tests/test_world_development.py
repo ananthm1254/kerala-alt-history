@@ -41,9 +41,14 @@ def _run_through(w, start, end, canon):
 
 @pytest.fixture(scope="module")
 def real_world():
-    w = runner.make_world(seed=1950)
-    canon = CanonSource()
-    halts = _run_through(w, "1947-08", "1952-12", canon)
+    # The engine with the project parameters all null (the state when T-0029 was written; the real files were filled
+    # on 2026-10-22): tests/fixtures/development_null.yaml and projects_null.yaml.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(devkit, "PATH", paths.SIM / "tests" / "fixtures" / "development_null.yaml")
+        mp.setattr(devkit, "PROJECTS_PATH", paths.SIM / "tests" / "fixtures" / "projects_null.yaml")
+        w = runner.make_world(seed=1950)
+        canon = CanonSource()
+        halts = _run_through(w, "1947-08", "1952-12", canon)
     w._test_halts = halts
     return w
 

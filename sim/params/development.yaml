@@ -10,15 +10,19 @@ running_cost_cap:                       # B4 (a), A-51c (Claude, weak)
                                         # so growth from it stayed zero in 1952 and nothing could open; T-0029 review)
 power:                                  # D1: industry needs power; hydro supplies it
   base_mw: 38.5                         # canon: Pallivasal I and II (state/world-state.md, 1947)
-  base_load_mw_1951: null               # load already on the grid in 1951 (research)
-  base_load_growth_pa: null             # yearly growth of that load (research)
-private_credit:                         # D2 (a): Industrial Bank credit line for local private firms
-  lend_max_lakh_pa: null                # how fast the line can be lent out (research or Claude, weak)
-  loan_years: null
-  interest_pa: null
-  default_pa: null
-  output_per_lakh_capital: null         # yearly output (Rs lakh) per Rs lakh of capital
-  jobs_per_lakh_capital: null
-risk:                                   # delay and overrun draws by kind (lognormal multipliers; research)
-  default: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}
+  base_load_mw_1951: 30.0               # A-51m (Claude, weak): about 80% of capacity already loaded in 1951; no 1951
+                                        # load figure found (research/real-project-costs-1945-1960.md)
+  base_load_growth_pa: 0.08             # A-51m (Claude, weak)
+private_credit:                         # D2 (a): Industrial Bank credit line for local private firms (A-51n, Claude, weak)
+  lend_max_lakh_pa: 30.0                # how fast local firms can take up the line
+  loan_years: 7                         # as the World Bank's 7-year machinery loans (India 1949, Pakistan 1952;
+                                        # research/real-external-finance-1948-1958.md)
+  interest_pa: 0.05
+  default_pa: 0.03
+  output_per_lakh_capital: 0.33         # a capital-output ratio of about 3 (weak; not found in the First Plan review)
+  jobs_per_lakh_capital: 10             # about Rs 10,000 of capital a job (weak)
+risk:                                   # delay and overrun draws by kind (lognormal multipliers; A-51o, Claude, weak)
+  default: {delay_median: 1.2, delay_sigma: 0.2, overrun_median: 1.15, overrun_sigma: 0.15}
+  hydro:   {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}   # Poringalkuthu: work from 1946,
+                                        # first power May 1957 (Trichur gazetteer); hydro runs late
 loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead

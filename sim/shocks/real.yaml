@@ -25,7 +25,9 @@
   approved: true
 
 - id: india-mortality-divide-1921
-  years: {from: 1921, to: 1951}
+  years: {from: 1921, to: 2025}   # Claude 2026-10-22 (A-51r): was "to: 1951", the end of the backtest window, not of the
+                                  # effect; the divide is a lasting regime change, and ending it threw native years back
+                                  # to pre-1921 mortality (CDR 16.8 in 1951 -> 24.6 in 1952). Years to 1951 unchanged.
   engine: demography
   target: excess_mortality
   op: add

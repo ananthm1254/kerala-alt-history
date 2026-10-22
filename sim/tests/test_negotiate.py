@@ -43,7 +43,7 @@ def test_load_both_files():
 
 
 def test_load_missing_year():
-    assert load("1951") is None
+    assert load("1999") is None
 
 
 def test_load_rejects_bad(tmp_path):
