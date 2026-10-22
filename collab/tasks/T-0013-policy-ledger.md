@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -217,4 +217,15 @@ say which in the report.
 - `sim/runs/month-1949-s1949/budget_1125.json`
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude after fixes on the branch. Gemini's work was to spec, with exact 1949 parity: E1 plus the ledger
+gives the approved ME 1125 budget head for head. Two 1950 tests failed. Gemini correctly diagnosed both, which lay outside its
+Scope:
+- E1 rescales consumption heads to production's consumption share, which is computed before the ledger, so the 1949
+  additions were scaled away in 1950.
+- The mission-head rename dropped the head from `non_consumption`.
+Claude fixed both in `pipeline.py` (A-LG3). Drops now take effect before their year (A-LG4, `ledger.drop_before_year`),
+because a mid-year drop broke E1's accounts identity. 11 tests; 182 pass on main after merging with T-0011. 1950 with the
+ledger (not canon): revenue 2,378, spending 2,406 lakh (E1 alone 2,202); defence 297; debt Rs 6.3 crore against 2.6.
+For the user later: the devaluation's revised revenue gain (Rs 109 lakh in the 1949 revised estimates) is not in the
+ledger, because E1's customs model carries its own price effect from 1950. The Constituent Assembly head runs until a
+drop entry is approved.
