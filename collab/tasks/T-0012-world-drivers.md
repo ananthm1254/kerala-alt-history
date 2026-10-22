@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-22 by Claude
@@ -220,4 +220,8 @@ def test_world_1950_prices():         # runner.make_world(seed=1950, only=["cano
 - `sim/tests/test_world_big.py` (fixtures, import check)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-22 by Claude. To spec; 13 tests; 195 pass on main with T-0011 and T-0013. The 1947-49 WPI path is unchanged
+bit for bit. Fiscal-year means of the gap-filled WPI are within 1.3% of the reported averages. 1950 (not canon): WPI 391 to
+413 with the Korean-boom rise from July, CPI inflation 3% to 4-6% a year, approval 37.4 to 36.4. Minor: money.step falls
+back to drivers.inr_usd when no drivers engine is loaded (test worlds); harmless. Next part of P2-3: move econ/drivers.py's
+pre-1960 world prices (held at 1960 levels today) onto this library, with parity tests.
