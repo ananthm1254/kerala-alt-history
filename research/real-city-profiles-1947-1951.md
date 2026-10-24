@@ -285,3 +285,30 @@ Tagging scheme:
   - Meenachil River water routes.
 - **Rivalries & Pairings**:
   - Changanassery (twin commercial towns of central Travancore).
+
+## 11. Palakkad (`palakkad`)
+
+- **Wiki Title**: Palakkad
+- **1951 Population**: 69,504 (`city proper`, Palghat Municipality). Source: Census of India 1951, Madras State, 1951 Census Handbook: Malabar District (`https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf`), quote: `"Palghat (M) ... 1951 69,504"`.
+- **Names**:
+  - `Palghat`: Colonial English administrative name.
+  - `Palakkad`: Traditional Malayalam name.
+- **Functions**:
+  - `gateway_to_kerala_and_pass`: Located at the Palakkad Gap, a low-mountain break in the Western Ghats connecting Kerala with Coimbatore and the rest of India. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Gateway to Kerala... Palakkad Gap... primary natural corridor connecting Kerala to the rest of peninsular India"`.
+  - `military_fortress`: Palakkad Fort built in 1766 by Hyder Ali of Mysore. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Palakkad Fort (1766 & Hyder Ali): Built in 1766 AD by Hyder Ali, the Sultan of Mysore"`.
+  - `education`: Government Victoria College (est. 1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Government Victoria College, Palakkad (1866): Founded originally as a 'Rate School' in 1866 under the Madras Presidency"`.
+- **Economic Base**: Paddy cultivation and rice mills ("Rice Bowl of Kerala"), interstate trading and transit across the Gap.
+- **Institutions**:
+  - Palakkad Fort / Tipu's Fort (1766).
+  - Government Victoria College (1866).
+  - Palakkad Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Palakkad Municipality (1866): Formed on November 1, 1866, under the Madras Act X of 1865"`.
+  - Olavakkode Railway Junction (1861). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Olavakkode is a vital neighborhood and suburb of Palakkad town, famous for housing the Palakkad Junction railway station"`.
+- **Culture**:
+  - Kalpathy Ratholsavam (Chariot Festival at Kalpathy Viswanatha Swamy Temple in November), Carnatic music traditions. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Kalpathy Ratholsavam: temple car festival held at the historic Sree Viswanatha Swamy Temple in Kalpathy, Palakkad"`.
+- **Politics**:
+  - One of the oldest municipalities in Kerala (est. November 1, 1866). Headquarters of Palghat Taluk in Malabar District.
+- **Links**:
+  - Palakkad Gap passage.
+  - Southern Railway broad gauge line via Olavakkode.
+- **Rivalries & Pairings**:
+  - Coimbatore (trans-Ghat trade corridor pairing).
