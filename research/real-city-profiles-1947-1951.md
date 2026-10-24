@@ -131,22 +131,22 @@ Tagging scheme:
   - `Mangaluru`: Reinstated officially in 2014 by the Government of Karnataka.
 - **Functions**:
   - `district_headquarters`: Administrative headquarters of South Kanara (South Canara) District in Madras State.
-  - `banking_and_financial_cradle`: Known as the "Cradle of Indian Banking" due to the founding of major national banks. Source: Wikipedia (`https://en.wikipedia.org/wiki/Economy_of_Mangalore`), quote: `"coastal districts of Dakshina Kannada (South Canara) and Udupi—with Mangalore at its heart—are proudly dubbed the 'Cradle of Indian Banking'... Canara Bank (1906), Karnataka Bank (1924), Vijaya Bank (1931)"`.
-  - `industrial_and_port_centre`: Mangalore tile manufacture and coastal port. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_tiles`), quote: `"The Swiss-German Protestant Basel Mission established its first tile factory at Jeppu in Mangalore in 1865... This marked the birth of the famous Mangalore tile industry"`.
-  - `education`: St. Aloysius College (est. 1880). Source: Wikipedia (`https://en.wikipedia.org/wiki/St_Aloysius_College_(Mangalore)`), quote: `"Founded in 1880 by Italian Jesuit missionaries... famed historically for its campus on Light House Hill and the stunning frescoes inside its chapel"`.
+  - `banking_and_financial_centre`: Birthplace of Canara Bank in 1906. Source: Wikipedia (`https://en.wikipedia.org/wiki/Canara_Bank`), quote: `"Established in 1906 in Mangalore by Mr. Ammembal Subba Rao Pai, the bank was nationalised in 1969."`.
+  - `industrial_and_port_centre`: Mangalore tile manufacture. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_tiles`), quote: `"The factory began producing tiles on December 4, 1865 with just two workers, using clay from the banks of the Gurupura... and Nethravathi"`.
+  - `education`: St. Aloysius College (est. 1880). Source: Wikipedia (`https://en.wikipedia.org/wiki/St_Aloysius_College_(Mangalore)`), quote: `"Founded in 1880, the college's name reflects its early history as a liberal arts college and preparatory school"`.
 - **Economic Base**: Mangalore tiles, indigenous banking, coffee curing, cashew export, coastal trade at Bunder.
 - **Institutions**:
-  - St. Aloysius College (1880).
-  - Canara Bank (1906).
+  - St. Aloysius College (1880). Source: Wikipedia (`https://en.wikipedia.org/wiki/St_Aloysius_College_(Mangalore)`), quote: `"Founded in 1880, the college's name reflects its early history as a liberal arts college and preparatory school"`.
+  - Canara Bank (1906). Source: Wikipedia (`https://en.wikipedia.org/wiki/Canara_Bank`), quote: `"Established in 1906 in Mangalore by Mr. Ammembal Subba Rao Pai, the bank was nationalised in 1969."`.
   - Karnataka Bank (1924).
   - Vijaya Bank (1931).
-  - Basel Mission Tile Works (1865).
+  - Basel Mission Tile Works (1865). Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_tiles`), quote: `"The factory began producing tiles on December 4, 1865 with just two workers, using clay from the banks of the Gurupura... and Nethravathi"`.
 - **Culture**:
   - St. Aloysius Chapel murals, Yakshagana, Tulu cultural traditions.
 - **Politics**:
   - Major commercial and civic municipal centre of South Kanara under Madras Presidency until 1956.
 - **Links**:
-  - Mangalore Central Railway Station opened in 1907 connecting via Netravati Railway Bridge. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_Central_railway_station`), quote: `"Rail connectivity reached Mangalore in 1907 with the completion of the historic Netravati (Ullal) Railway Bridge and the establishment of the coastal town's first railway station... heavily utilized to transport goods—most notably the world-famous Mangalore tiles"`.
+  - Mangalore Central Railway Station opened in 1907. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_Central_railway_station`), quote: `"Though some records say that the first train that chugged on the newly constructed Netravathi bridge on 4 November 1907... This broad gauge railway route was formed mainly for the transportation of world famous Mangalore tiles to Madras Harbour"`.
   - Mangalore Old Port (Bunder).
 - **Rivalries & Pairings**:
   - Calicut and Udupi (Madras west coast trading network).
