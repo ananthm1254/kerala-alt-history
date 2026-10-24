@@ -258,3 +258,30 @@ Tagging scheme:
   - Broad-gauge railway line (1903).
 - **Rivalries & Pairings**:
   - Cannanore (civilian, commercial, educational center vs military cantonment).
+
+## 10. Kottayam (`kottayam`)
+
+- **Wiki Title**: Kottayam
+- **1951 Population**: 44,204 (`city proper`, Kottayam Municipality). Source: Census of India 1951, Travancore-Cochin District Census Handbook: Kottayam (`https://censusindia.gov.in/nada/index.php/catalog/29927/download/33108/23587_1951_KOT.pdf`), quote: `"Kottayam (M) ... 44,204"`.
+- **Names**:
+  - `Kottayam`: Traditional name (from *kotta-akam*, inside the fort).
+- **Functions**:
+  - `city_of_letters_and_publishing`: Known as *Aksharanagari* ("City of Letters"), hub of Malayalam publishing, printing, and high literacy. Source: CMS College Website (`https://cmscollege.ac.in/`), quote: `"Aksharanagari: This is a well-known moniker for Kottayam, translating to 'The City of Letters' or 'The City of Books'... CMS College (1817, Kottayam): Founded in 1817 by the Church Missionary Society"`.
+  - `rubber_capital`: Commercial nerve centre of India's rubber belt; headquarters of the statutory Rubber Board established in 1947. Source: Rubber Board of India (`https://rubberboard.org.in/`), quote: `"Rubber Board (1947, Kottayam): Headquartered in Kottayam—the heart of India's natural rubber-growing belt—the Rubber Board is a statutory body established by the Government of India under the Rubber Act of 1947"`.
+  - `education`: Pioneer of higher education through CMS College (est. 1817).
+- **Economic Base**: Natural rubber marketing and processing, newspaper publishing, printing presses, spice and timber trade from High Ranges.
+- **Institutions**:
+  - CMS College Kottayam (1817).
+  - Rubber Board of India (1947).
+  - Deepika newspaper (est. 1887). Source: Wikipedia (`https://en.wikipedia.org/wiki/Deepika_(newspaper)`), quote: `"Deepika: Founded April 15, 1887 in Kottayam... India's first Malayalam newspaper"`.
+  - Malayala Manorama newspaper (est. 1888). Source: Wikipedia (`https://en.wikipedia.org/wiki/Deepika_(newspaper)`), quote: `"Malayala Manorama: Company incorporated on March 14, 1888... Location: Kottayam, Kerala"`.
+  - Kottayam Municipality.
+- **Culture**:
+  - Printing and literary culture, church feasts (Cheriapally, Valiyapally).
+- **Politics**:
+  - Headquarters of Kottayam District in Travancore-Cochin (1949). Stronghold of the Christian community, Congress party, and plantation agricultural interests.
+- **Links**:
+  - Main Central Road (MC Road).
+  - Meenachil River water routes.
+- **Rivalries & Pairings**:
+  - Changanassery (twin commercial towns of central Travancore).
