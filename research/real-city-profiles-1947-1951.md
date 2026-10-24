@@ -77,22 +77,22 @@ Tagging scheme:
   - `Calicut`: Traditional English and maritime trade name (from which *calico* was named).
   - `Kozhikode`: Native Malayalam name.
 - **Functions**:
-  - `administrative_centre`: District headquarters of Malabar District in Madras Presidency / State until 1956.
-  - `timber_trade_hub`: Kallai on the Kallai river, one of Asia's primary timber trade centers fed by river log-floating from Nilambur/Wayanad. Source: Kozhikode District Portal (`https://kozhikode.nic.in/`), quote: `"Kallai (Kallayi) grew into one of the largest timber-trading centers in Asia during the 19th and 20th centuries. Powered by timber floated down from the forests of Nilambur and Wayanad via the Conolly Canal and the river, Kallai's sawmills exported high-quality teak and rosewood globally"`.
-  - `port_and_commerce`: Sweetmeat Street (S.M. Street) commercial market and anchorage port. Source: Kerala Tourism (`https://www.keralatourism.org/destination/sweet-meat-street-kozhikode/240`), quote: `"Sweetmeat Street (S.M. Street / Mittai Theruvu): A historic, centuries-old pedestrian shopping street in the heart of Kozhikode"`.
-  - `education`: The Zamorin's Guruvayurappan College (est. 1877). Source: Wikipedia (`https://en.wikipedia.org/wiki/The_Zamorin%27s_Guruvayurappan_College`), quote: `"Founded in June 1877 by HH Shri Manavikraman Maharaja Bahadur (the Zamorin of Eranad)"`.
-- **Economic Base**: Timber processing and sawmills at Kallai, retail and wholesale confectionery/spices on S.M. Street, tile manufacturing.
+  - `administrative_centre`: District headquarters of Malabar District in Madras Presidency / State until 1956. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode`), quote: `"Kozhikode was the administrative capital of the Malabar District"`.
+  - `timber_trade_hub`: Kallai on the Kallai river, one of the world's primary timber trade centers. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kallayi`), quote: `"During this period, Kallai was one of the most important centers in the world for the timber business."`.
+  - `port_and_commerce`: Sweetmeat Street (S.M. Street) commercial market. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mithaitheruvu`), quote: `"S.M. Street, abbreviation for Sweetmeat Street, also known as Mittai Theruvu, is the busiest shopping street in the city of Kozhikode"`.
+  - `education`: The Zamorin's Guruvayurappan College (est. 1877). Source: Wikipedia (`https://en.wikipedia.org/wiki/Guruvayurappan_College`), quote: `"The original institution was founded by the Zamorin of Eranad, HH Shri. Manavikraman Maharaja Bahadur in June 1877"`.
+- **Economic Base**: Timber processing and sawmills at Kallai, retail and wholesale confectionery/spices on S.M. Street.
 - **Institutions**:
-  - Kozhikode Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode_Municipal_Corporation`), quote: `"Formed on November 1, 1866, under the Madras Act 10 of 1865... Kozhikode Municipality was the first modern municipality in the state of Kerala. It later became a Municipal Corporation in 1962"`.
+  - Kozhikode Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode`), quote: `"Kozhikode municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."`.
   - The Zamorin's Guruvayurappan College (1877).
-  - Malabar Christian College (1909). Source: College Portal (`https://mcccalicut.ac.in/`), quote: `"Malabar Christian College (Calicut): established in 1909 by the Basel Evangelical Mission"`.
+  - Malabar Christian College (1909). Source: Wikipedia (`https://en.wikipedia.org/wiki/Malabar_Christian_College`), quote: `"The Malabar Christian College (MCC), established in 1909, is one of the oldest institutions located in Kozhikode"`.
 - **Culture**:
   - S.M. Street street culture, historic Zamorin heritage, Mappila culinary and literary traditions.
 - **Politics**:
-  - First municipality established in Kerala (1866). Main political arena for Malabar Congress, Muslim League, and early Communist organizing.
+  - First municipality established in Kerala (1866). Administrative capital of Malabar District.
 - **Links**:
-  - Kozhikode Railway Station opened January 2, 1888 as terminus of Madras Railway. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode_railway_station`), quote: `"On January 2, 1888, the Kozhikode Railway Station was officially opened to traffic, serving as the western terminus of the Madras Railway"`.
-  - Conolly Canal inland waterway.
+  - Kozhikode Railway Station opened January 2, 1888 as terminus of Madras Railway. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode_railway_station`), quote: `"The railway line to Kozhikode was opened to traffic on 2 January 1888 and at that time was western terminus of the Madras Railway."`.
+  - Chaliyar River and Kallai River inland water transport for timber.
 - **Rivalries & Pairings**:
   - Cannanore / Tellicherry (regional balance between South and North Malabar).
 

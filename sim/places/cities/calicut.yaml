@@ -9,13 +9,13 @@ baseline_1951:
   communities: []
   languages: []
 functions:
-  - {function: "administrative_centre", evidence: "Headquarters of Malabar District under Madras State", tag: "[S]", src: 1}
-  - {function: "timber_trade_hub", evidence: "Kallai grew into one of the largest timber-trading centers in Asia during the 19th and 20th centuries", tag: "[S]", src: 2}
-  - {function: "port_and_commerce", evidence: "Centuries-old pedestrian shopping street and historic port city", tag: "[S]", src: 3}
-  - {function: "education", evidence: "The Zamorin's Guruvayurappan College founded in June 1877", tag: "[S]", src: 4}
+  - {function: "administrative_centre", evidence: "Kozhikode was the administrative capital of the Malabar District", tag: "[S]", src: 5}
+  - {function: "timber_trade_hub", evidence: "During this period, Kallai was one of the most important centers in the world for the timber business", tag: "[S]", src: 2}
+  - {function: "port_and_commerce", evidence: "S.M. Street, abbreviation for Sweetmeat Street... is the busiest shopping street in the city of Kozhikode", tag: "[S]", src: 3}
+  - {function: "education", evidence: "The original institution was founded by the Zamorin of Eranad, HH Shri. Manavikraman Maharaja Bahadur in June 1877", tag: "[S]", src: 4}
 economic_base:
-  - {sector: "timber_sawmills", evidence: "Kallai sawmills exported high-quality teak and rosewood globally", tag: "[S]", src: 2}
-  - {sector: "confectionery_and_retail", evidence: "Sweetmeat Street (S.M. Street) commercial market renowned for Kozhikodan halwa and goods", tag: "[S]", src: 3}
+  - {sector: "timber_sawmills", evidence: "Kallai was one of the most important centers in the world for the timber business", tag: "[S]", src: 2}
+  - {sector: "confectionery_and_retail", evidence: "S. M. Street derives its name from the time it was lined with sweetmeat and halvah stalls", tag: "[S]", src: 3}
 institutions:
   - {name: "Kozhikode Municipality", kind: "municipal_body", founded: 1866, tag: "[S]", src: 5}
   - {name: "The Zamorin's Guruvayurappan College", kind: "college", founded: 1877, tag: "[S]", src: 4}
@@ -23,11 +23,11 @@ institutions:
 culture:
   - {name: "Sweetmeat Street (S.M. Street / Mittai Theruvu) Bazaar", kind: "trade_and_culture", month_or_season: "year-round", tag: "[S]", src: 3}
 politics:
-  - {item: "Kozhikode Municipality formed November 1, 1866 under Madras Act 10 of 1865, first modern municipality in Kerala", tag: "[S]", src: 5}
-  - {item: "Administrative capital of Malabar District within Madras Presidency / State until 1956", tag: "[S]", src: 1}
+  - {item: "Kozhikode municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865", tag: "[S]", src: 5}
+  - {item: "Kozhikode was the administrative capital of the Malabar District", tag: "[S]", src: 5}
 links:
-  - {link: "Kozhikode Railway Station opened January 2, 1888 as western terminus of Madras Railway", tag: "[S]", src: 7}
-  - {link: "Conolly Canal and Kallai River inland water transport for timber", tag: "[S]", src: 2}
+  - {link: "The railway line to Kozhikode was opened to traffic on 2 January 1888", tag: "[S]", src: 7}
+  - {link: "Chaliyar River and Kallai River inland water transport for timber", tag: "[S]", src: 2}
 rivalries_pairings:
   - {with: "cannanore", about: "South Malabar administrative hub vs North Malabar military and commercial center", tag: "[W]", src: null}
 later_real_world:
@@ -36,9 +36,9 @@ later_real_world:
   - {year: 1962, event: "Kozhikode upgraded from Municipality to Municipal Corporation"}
 sources:
   1: {url: "https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf", quote: "Kozhikode (M) ... 1951 158,724"}
-  2: {url: "https://kozhikode.nic.in/", quote: "Kallai (Kallayi) grew into one of the largest timber-trading centers in Asia during the 19th and 20th centuries. Powered by timber floated down from the forests of Nilambur and Wayanad via the Conolly Canal and the river, Kallai's sawmills exported high-quality teak and rosewood globally"}
-  3: {url: "https://www.keralatourism.org/destination/sweet-meat-street-kozhikode/240", quote: "Sweetmeat Street (S.M. Street / Mittai Theruvu): A historic, centuries-old pedestrian shopping street in the heart of Kozhikode"}
-  4: {url: "https://en.wikipedia.org/wiki/The_Zamorin%27s_Guruvayurappan_College", quote: "Founded in June 1877 by HH Shri Manavikraman Maharaja Bahadur (the Zamorin of Eranad)"}
-  5: {url: "https://en.wikipedia.org/wiki/Kozhikode_Municipal_Corporation", quote: "Formed on November 1, 1866, under the Madras Act 10 of 1865... Kozhikode Municipality was the first modern municipality in the state of Kerala. It later became a Municipal Corporation in 1962"}
-  6: {url: "https://mcccalicut.ac.in/", quote: "Malabar Christian College (Calicut): established in 1909 by the Basel Evangelical Mission"}
-  7: {url: "https://en.wikipedia.org/wiki/Kozhikode_railway_station", quote: "On January 2, 1888, the Kozhikode Railway Station was officially opened to traffic, serving as the western terminus of the Madras Railway"}
+  2: {url: "https://en.wikipedia.org/wiki/Kallayi", quote: "During this period, Kallai was one of the most important centers in the world for the timber business."}
+  3: {url: "https://en.wikipedia.org/wiki/Mithaitheruvu", quote: "S.M. Street, abbreviation for Sweetmeat Street, also known as Mittai Theruvu, is the busiest shopping street in the city of Kozhikode"}
+  4: {url: "https://en.wikipedia.org/wiki/Guruvayurappan_College", quote: "The original institution was founded by the Zamorin of Eranad, HH Shri. Manavikraman Maharaja Bahadur in June 1877"}
+  5: {url: "https://en.wikipedia.org/wiki/Kozhikode", quote: "Kozhikode municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."}
+  6: {url: "https://en.wikipedia.org/wiki/Malabar_Christian_College", quote: "The Malabar Christian College (MCC), established in 1909, is one of the oldest institutions located in Kozhikode"}
+  7: {url: "https://en.wikipedia.org/wiki/Kozhikode_railway_station", quote: "The railway line to Kozhikode was opened to traffic on 2 January 1888 and at that time was western terminus of the Madras Railway."}
