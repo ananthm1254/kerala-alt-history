@@ -63,7 +63,7 @@ Sources:
 * Census of India 2011, Table A-4: *Towns and Urban Agglomerations Classified by Population Size Class in 2011 with Variation Since 1901*, Office of the Registrar General & Census Commissioner, India.
   URL: `https://censusindia.gov.in/nada/index.php/catalog/42876/download/46544/CLASS_I.xlsx`
 * Census of India 1961, *Urban Centres and Town Groups of India 1961*, Part II-A(i).
-  URL: `https://censusindia.gov.in/nada/index.php/catalog/32822/download/36006/24295_1961_URB.pdf`
+  URL: `https://censusindia.gov.in/nada/index.php/catalog/32513/download/35694/24295_1961_URB.pdf`
 
 In the Indian Census:
 * **City Proper / Statutory Town (M / MC)**: Population residing strictly within the municipal administrative boundary (Municipality `M`, or Municipal Corporation `MC` / `M.Corp.`).
