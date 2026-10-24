@@ -96,3 +96,29 @@ Tagging scheme:
   - Conolly Canal inland waterway.
 - **Rivalries & Pairings**:
   - Cannanore / Tellicherry (regional balance between South and North Malabar).
+
+## 4. Quilon (`quilon`)
+
+- **Wiki Title**: Quilon
+- **1951 Population**: 66,126 (`city proper`, Quilon Municipality). Source: Census of India 1951, Travancore-Cochin District Census Handbook: Quilon (`https://censusindia.gov.in/nada/index.php/catalog/29926/download/33107/20626_1951_QUI.pdf`), quote: `"Quilon (M) ... 66,126"`.
+- **Names**:
+  - `Quilon`: Traditional Anglicized name used across European colonial periods.
+  - `Kollam`: Malayalam name.
+- **Functions**:
+  - `cashew_processing_capital`: World cashew capital; dominant hub of cashew processing factories and exports. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam`), quote: `"Kollam is globally renowned as the 'Cashew Capital of the World'... handling a vast majority of India's export-quality cashew kernels and employing hundreds of thousands of workers (predominantly women)"`.
+  - `lake_port_and_transport_hub`: Historic port and junction connecting the backwater canal system to the railway through the Western Ghats. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam%E2%80%93Sengottai_railway_line`), quote: `"Commissioned and officially opened by the British in 1904... it was the first railway line in the erstwhile Travancore state. Historically, it served as a crucial trade route built to transport forest products, spices, and cashew"`.
+  - `education`: Emerging higher education centre with Sree Narayana College (est. 1948) and Fatima Mata National College (est. 1951).
+- **Economic Base**: Cashew kernel roasting, shelling and packing; coir processing; fishing.
+- **Institutions**:
+  - Sree Narayana College (1948). Source: College Website (`https://snckollam.ac.in/`), quote: `"Founded in 1948, Sree Narayana College in Kollam is one of the oldest and most prestigious institutions of higher education in Kerala... established under the leadership of R. Sankar"`.
+  - Fatima Mata National College (1951). Source: Wikipedia (`https://en.wikipedia.org/wiki/Fatima_Mata_National_College`), quote: `"Established in 1951, Fatima Mata National College is another premier arts and science institution located in Kollam"`.
+  - Quilon Municipality.
+- **Culture**:
+  - Ashtamudi Lake backwater lifestyle, boat regattas, temple and church festivals.
+- **Politics**:
+  - Epicentre of the Revolutionary Socialist Party (RSP) and militant cashew factory trade union movements. Source: Wikipedia (`https://en.wikipedia.org/wiki/Revolutionary_Socialist_Party_(India)`), quote: `"built its strongest political base in Kerala around labor unions—particularly among cashew workers, coir laborers, and fisherfolk in the Kollam district"`.
+- **Links**:
+  - Kollam–Sengottai railway line (1904).
+  - Ashtamudi Lake and TS Canal backwaters.
+- **Rivalries & Pairings**:
+  - Alappuzha (manufacturing and trade rivalry in southern Kerala).
