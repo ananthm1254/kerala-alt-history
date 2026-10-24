@@ -35,8 +35,9 @@ class EconAnnual(BaseEngine):
     def __init__(self) -> None:
         self.model: Model | None = None
         self.states: dict = {}
+        self.pending: int | None = None          # a year planned in January and not yet closed (econ_m native)
 
-    def _ensure_model(self, year: int) -> None:
+    def _ensure_model(self, year: int, split: bool = False) -> None:
         if self.model is None:
             cfg = _load_adapters().get("econ", {})
             mode = cfg.get("mode", "sovereign")
@@ -47,6 +48,10 @@ class EconAnnual(BaseEngine):
                 self.states[self.model.core.year] = self.model.states[self.model.core.year]
 
         while self.model.core.year < year:
+            if split and self.model.core.year == year - 1:
+                self.model.plan()          # econ_m is native: the year is closed at December (close_year)
+                self.pending = year
+                return
             s = self.model.advance()
             self.states[self.model.core.year] = s
 
@@ -123,8 +128,22 @@ class EconAnnual(BaseEngine):
                         "text": f"Ledger entry {entry['id']} for year {entry['year']} arrived too late (model at {self.model.core.year})",
                     })
 
-        self._ensure_model(y)
+        split = world.mode_of("econ_m", y) == "native"
+        self._ensure_model(y, split=split)
+        if self.pending == y:
+            return Result(proposals=proposals, assumptions=["A-WO2", "A-LG1", "A-LG2"])
+        indicators = self._publish(world, y)
+        return Result(indicators=indicators, proposals=proposals, assumptions=["A-WO2", "A-LG1", "A-LG2"])
 
+    def close_year(self, world, y: int, realised: dict | None = None) -> dict:
+        """December of a year planned in January (econ_m native): close the model's year and publish it. Returns the
+        indicators of the year."""
+        s = self.model.close(self.model.last_plan, realised)
+        self.states[y] = s
+        self.pending = None
+        return self._publish(world, y)
+
+    def _publish(self, world, y: int) -> dict:
         sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
         df = pipeline.annual(sub_states)
         row = df[df["year"] == y].iloc[0].to_dict()
@@ -149,14 +168,10 @@ class EconAnnual(BaseEngine):
             budget_doc = None
         world.put("econ.budget", budget_doc, self.key)
 
-        return Result(
-            indicators={
-                "econ_gdp_crore": econ_year["gdp_crore"],
-                "econ_growth_per_head": pol_inputs["growth"],
-            },
-            proposals=proposals,
-            assumptions=["A-WO2", "A-LG1", "A-LG2"],
-        )
+        return {
+            "econ_gdp_crore": econ_year["gdp_crore"],
+            "econ_growth_per_head": pol_inputs["growth"],
+        }
 
     def save(self, folder: Path) -> None:
         """Pickle is not allowed; save only econ.year etc. (already in World state)."""
@@ -166,3 +181,4 @@ class EconAnnual(BaseEngine):
         """A loaded World rebuilds the econ model by re-running from 1948 (deterministic) at the next January."""
         self.model = None
         self.states = {}
+        self.pending = None

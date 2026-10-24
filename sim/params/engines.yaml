@@ -20,6 +20,7 @@
 - {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true, phase: public}
 - {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true, phase: opinion}
 - {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true, phase: opinion}
+- {key: econ_m,      module: kerala_sim.world.engines.econ_m,      class: EconMonthly,         enabled: true, phase: market}
 - {key: ledger,      module: kerala_sim.world.engines.ledger,      class: LedgerEngine,       enabled: true, phase: close}
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}

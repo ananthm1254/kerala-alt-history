@@ -124,6 +124,7 @@ class Model:
     survey: float = 1.0
     ledger: list = field(default_factory=list)
     ledger_notes: dict = field(default_factory=dict)
+    last_plan: object = None
 
     # ------------------------------------------------------------------ construction
     @classmethod
@@ -351,7 +352,8 @@ class Model:
                 if e.rename_to and e.head in nc:
                     nc[nc.index(e.head)] = e.rename_to
         self.fs, self.core = fs, core
-        return Plan(year=year, core0=core0, core=core, fs=fs, fr=fr, Y=Y, pop=pop)
+        self.last_plan = Plan(year=year, core0=core0, core=core, fs=fs, fr=fr, Y=Y, pop=pop)
+        return self.last_plan
 
     def close(self, plan: Plan, realised: dict | None = None) -> EconState:
         """December: the year's accounts (external, labour, households, SAM and stock-flow checks), then the overrides

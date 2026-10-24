@@ -71,3 +71,63 @@ def test_utilisation_cut():
     year_base = sum(mo["output"][0, sector] for mo in base)
     year_cut = year_base - base[month - 1]["output"][0, sector] + cut["output"][0, sector]
     assert year_cut / year_base - 1 == pytest.approx(-0.1 / 12, rel=1e-9)
+
+
+# ---------------------------------------------------------------------------------------------------- World tests
+from kerala_sim.world import runner
+from kerala_sim.world.canon import CanonSource
+from kerala_sim.world.contract import labels
+from kerala_sim.world.errors import PostError  # noqa: F401  (declared kinds are checked by the runner)
+
+import sys
+from kerala_sim import paths
+
+PERIODS_DIR = str(paths.SIM / "periods")
+if PERIODS_DIR not in sys.path:
+    sys.path.insert(0, PERIODS_DIR)
+import y1951 as K
+
+END = "1952-02"          # January 1952 plans the year (econ steps in January), February is the first econ_m month
+
+
+def _run(off: bool):
+    w = K.load_world(1951)
+    if off:
+        w.modes.rules.insert(0, {"years": "1947-", "engines": ["econ_m"], "mode": "off"})
+    runner.run(w, "1951-03", END, canon_source=CanonSource())
+    return w
+
+
+@pytest.fixture(scope="module")
+def worlds():
+    return _run(off=False), _run(off=True)
+
+
+def _strip(rec: dict) -> dict:
+    rec = {k: v for k, v in rec.items() if k != "shadow"}
+    rec["by_engine"] = {k: v for k, v in rec["by_engine"].items() if k != "econ_m"}
+    return rec
+
+
+def test_shadow_parity(worlds):
+    # constraint (b): econ_m in shadow changes nothing the World records outside its shadow slot
+    w_on, w_off = worlds
+    for lbl in labels("1951-03", END):
+        assert _strip(w_on.history[lbl]) == _strip(w_off.history[lbl]), lbl
+    assert w_on.mode_of("econ_m", 1952) == "shadow"
+
+
+def test_shadow_posts(worlds):
+    # econ_m's posts are in the shadow record, use declared kinds, and leave the ledger's books unchanged
+    w_on, w_off = worlds
+    active = [lbl for lbl in labels("1951-03", END) if w_on.history[lbl]["shadow"].get("econ_m", {}).get("posts")]
+    assert active == ["1952-02"], active          # January's plan is made after this engine's January step
+    posts = w_on.history["1952-02"]["shadow"]["econ_m"]["posts"]
+    kinds = {p["kind"] for p in posts}
+    assert {"wage:private", "tax:direct", "tax:indirect", "gov_purchase:budget"} <= kinds
+    allowed = tuple(w_on.by_key["econ_m"].posts)
+    assert all(p["kind"].startswith(allowed) and p["engine"] == "econ_m" for p in posts)
+    assert not any(p["engine"] == "econ_m" for lbl in labels("1951-03", END) for p in w_on.history[lbl]["posts"])
+    led_on, led_off = w_on.by_key["ledger"].ledger, w_off.by_key["ledger"].ledger
+    assert led_on.to_plain()["balances"] == led_off.to_plain()["balances"]
+    assert led_on.net_lending("1952-02") == led_off.net_lending("1952-02")
