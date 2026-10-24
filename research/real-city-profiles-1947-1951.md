@@ -204,3 +204,30 @@ Tagging scheme:
   - Sea pier (iron screw pile pier for open roadstead ship loading).
 - **Rivalries & Pairings**:
   - Quilon and Cochin (competition for coastal export dominance).
+
+## 8. Cannanore (`cannanore`)
+
+- **Wiki Title**: Cannanore
+- **1951 Population**: 42,431 (`city proper`, Cannanore Municipality and Cantonment). Source: Census of India 1951, Madras State, 1951 Census Handbook: Malabar District (`https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf`), quote: `"Cannanore (MC) ... 1951 42,431"`.
+- **Names**:
+  - `Cannanore`: Colonial Anglicized name.
+  - `Kannur`: Native Malayalam name.
+- **Functions**:
+  - `military_cantonment_and_fort`: Strategic coastal garrison based around St. Angelo Fort (built 1505) and Cannanore Cantonment. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"St. Angelo Fort (Cannanore Fort / 1505)... began on October 24, 1505, by Dom Francisco de Almeida... Cannanore Cantonment: During the British Raj, Kannur grew into a crucial strategic military base"`.
+  - `royal_seat`: Royal seat of the Arakkal Kingdom. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"Arakkal Palace: The official residence of the Arakkal Ali Rajas, who were the only Muslim royal family ruling a territory in erstwhile Kerala"`.
+  - `handloom_textile_centre`: Major centre of handloom weaving ("Land of Looms and Lores"). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Land of Looms and Lores: This is the prominent nickname for Kannur. 'Looms' refers to its rich, centuries-old legacy of handloom weaving... 'Lores' refers to the vibrant traditional folk arts... most notably the magnificent ritual dance Theyyam"`.
+- **Economic Base**: Handloom textile weaving mills and societies, military base supplies, marine fishing.
+- **Institutions**:
+  - St. Angelo Fort (1505).
+  - Arakkal Palace.
+  - Cannanore Cantonment (1852).
+  - Cannanore Municipality (1867). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation`), quote: `"The Cannanore (Kannur) Municipality was officially established by the British colonial administration in 1867, making it one of the oldest municipalities in the state of Kerala"`.
+- **Culture**:
+  - Theyyam rituals in local kavoos and shrines, Mappila songs, football heritage.
+- **Politics**:
+  - Early British municipal establishment (1867); working-class Communist and trade union movement among weavers and beedi workers.
+- **Links**:
+  - Madras Railway southern mainline connection (1903).
+  - Mopla Bay port.
+- **Rivalries & Pairings**:
+  - Tellicherry (twin urban poles of North Malabar: military/textile vs commercial/educational).
