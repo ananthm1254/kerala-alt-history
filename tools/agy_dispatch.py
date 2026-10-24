@@ -158,7 +158,7 @@ def active_runs():
     """(worker runs, other agy processes) running now. A worker run is any headless `agy -p` (a first run or a
     --followup); others are interactive sessions, which share the same account limits."""
     ps = ("Get-CimInstance Win32_Process -Filter \"Name='agy.exe'\" | "
-          "ForEach-Object { $_.CommandLine }")
+          "ForEach-Object { $_.CommandLine -replace '[\\r\\n]+', ' ' }")    # one line per process: prompts span lines
     r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, encoding="utf-8")
     lines = [l for l in r.stdout.splitlines() if l.strip()]
     workers = sum(1 for l in lines if " -p " in f" {l} " or "--print" in l)

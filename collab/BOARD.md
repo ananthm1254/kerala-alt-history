@@ -10,7 +10,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
 | T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0046 follow-up) | — | spec finalised before dispatch |
 | T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | open (waits for T-0036, T-0040) | — | spec finalised before dispatch |
-| T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | open (deps met; spec finalised 2026-10-24; next to dispatch) | — | |
+| T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | dispatched | agy/T-0041 | |
 | T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
 | T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | reviewed (merged) | agy/T-0039 | kit sound; Claude fixed the spec's 1951 total and pre-1971 fertility: totals within 3% except 1971 (+4.4%), 0-14 fails 2001; 0.56 M tokens |
 | T-0038 | Kerala vital rates and age structure 1951-2011 (research R-A2) | cli (Gemini) | reviewed (merged) | agy/T-0038 | 426 age + 883 rate rows; 1961 groups [W], 2011 ages missing; 1.90 M wasted + 0.24 M salvage |
