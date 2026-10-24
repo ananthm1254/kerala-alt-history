@@ -185,3 +185,32 @@ def test_kickoff_small(runs_tmp):
     assert text.startswith("## Year proposal (generated)") and "### 5. Alarms" in text
     with pytest.raises(FileExistsError):
         kickoff(1951, mc=2, end="1951-06", procs=1, log=False)
+
+
+def test_snapshots_and_rollback(runs_tmp):
+    # run 1951 to August with monthly snapshots (World.save and streams.json), without the directive
+    _, out = runner.run_steer(steer.load(1951), end="1951-08", log=False)
+    assert out.name == "world-1951-03_1951-08-steer-s1951"
+    for m in ("1951-03", "1951-04", "1951-05", "1951-06", "1951-07", "1951-08"):
+        assert (out / "snapshots" / m / "world.json").is_file()
+        assert (out / "snapshots" / m / "streams.json").is_file()
+    orig = json.loads((out / "months.json").read_text(encoding="utf-8"))
+    # roll back to June with a pin on the Mahe talks (menu month 1951-10): the months before June are the original's,
+    # the months to August draw what the original drew (the pin resolves in October), and the pinned outcome is there
+    pinned = "a treaty of cession signed within the year"
+    st = steer.load(1951)
+    st["directives"] = [{"id": "S51-1", "pin": "k7.mahe_talks", "outcome": pinned, "reason": "test"}]
+    steer.validate(st, 1951)
+    _, out2 = runner.rollback(st, "1951-06", out.name, "S51-1", log=False)
+    assert out2.name == "world-1951-06_1951-12-rollback-S51-1-s1951"
+    new = json.loads((out2 / "months.json").read_text(encoding="utf-8"))
+    for m in ("1951-03", "1951-04", "1951-05"):
+        assert new[m] == orig[m]
+    for m in ("1951-06", "1951-07", "1951-08"):
+        assert new[m]["indicators"] == orig[m]["indicators"], m
+    draws = [d for m in new for d in new[m]["draws"] if d.get("id") == "mahe_talks"]
+    assert len(draws) == 1 and draws[0]["outcome"] == pinned and draws[0].get("pinned") is True
+    assert (out2 / f"diff_{out.name}.md").is_file()
+    # a directive that is not in the steering file, or is not a pin, is an error
+    with pytest.raises(steer.SteerError):
+        runner.rollback(st, "1951-06", out.name, "S51-9", log=False)

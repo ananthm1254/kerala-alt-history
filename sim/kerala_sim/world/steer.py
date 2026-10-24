@@ -129,6 +129,8 @@ def validate(data, year: int | None = None) -> dict:
         if d["id"] in ids:
             raise SteerError(f"directive id {d['id']} is repeated")
         ids.add(d["id"])
+        if "pin" in d and (not isinstance(d["pin"], str) or not d["pin"].startswith("k7.") or "outcome" not in d):
+            raise SteerError(f"directive {d['id']}: a pin is {{pin: k7.<menu>, outcome: \"...\"}}")
 
     for name in ("shocks", "proposals"):
         for x in data.get(name) or []:
@@ -205,8 +207,22 @@ def load_world(steer: dict, seed: int | None = None, runs_root: Path | None = No
             new = _merge(getattr(by[key], attr, None), value)
             if new is not None:
                 setattr(by[key], attr, new)
+    apply_pins(w, pins_of(steer))
     w.steer = steer
     return w
+
+
+def pins_of(steer: dict) -> dict:
+    """The pins of a steering object: menu key -> outcome, from its pin directives (pin: k7.<menu>)."""
+    return {d["pin"][len("k7."):]: d["outcome"] for d in steer.get("directives") or [] if "pin" in d}
+
+
+def apply_pins(world: World, pins: dict) -> None:
+    """Set the negotiations engine's pins (merged). A pin of a menu already drawn and pending takes its outcome now."""
+    eng = world.by_key.get("negotiations")
+    if eng is None:
+        raise SteerError("no negotiations engine in this World: pins cannot be applied")
+    eng.set_pins(dict(pins))
 
 
 def _merge(target, value):
@@ -335,4 +351,4 @@ def write_approval(steer: dict, run_id: str) -> None:
 
 
 __all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end",
-           "approve", "resolve_decisions", "run_id_for"]
+           "approve", "resolve_decisions", "run_id_for", "pins_of", "apply_pins"]

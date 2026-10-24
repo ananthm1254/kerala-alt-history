@@ -16,7 +16,9 @@ from .events import load_taxonomy, reset_counters
 from .modes import Modes
 from . import order, registry, schema
 from . import steer as S
+from .diff import diff as diff_runs, report_md as diff_report_md
 from .order import _phase_index
+from .rng import Streams
 from .state import World
 
 CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec", "S/D/T/L": "when due"}
@@ -449,4 +451,54 @@ def run_steer(steer: dict, start: str | None = None, end: str | None = None, sna
     out = write_run(w, period=period, tag="steer", log=log,
                     summary=f"{steer['year']} steering run, {start} to {end} (steer/{steer['year']}.yaml, "
                             f"start_from {steer.get('start_from')})")
+    return w, out
+
+
+def _prev_label(label: str) -> str:
+    y, m = parse_label(label)
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+def rollback(steer: dict, label: str, run_id: str, directive_id: str, snapshots: bool = True,
+             log: bool = True) -> tuple[World, Path]:
+    """`rollback <YYYY-MM> --run <run id> --with <directive id>` (D6 §7): restore the snapshot of the month before
+    `label` (World and streams), apply the directive (a pin: the menu's outcome), and re-run to December with the same
+    seed. The months before `label` are the original run's records. Writes a new run id,
+    world-<label>_<YYYY-12>-rollback-<directive>-s<seed>, and the world diff against the original run
+    (diff_<original>.md in the new folder). Returns (world, run folder)."""
+    year, _ = parse_label(label)
+    if year != steer["year"]:
+        raise S.SteerError(f"{label} is not in the steering year {steer['year']}")
+    directive = next((d for d in steer.get("directives") or [] if d["id"] == directive_id), None)
+    if directive is None:
+        raise S.SteerError(f"no directive {directive_id} in steer/{steer['year']}.yaml")
+    if "pin" not in directive:
+        raise NotImplementedError(f"directive {directive_id}: only pin directives can be applied by rollback so far")
+    orig = paths.RUNS / run_id
+    prev = _prev_label(label)
+    snap = orig / "snapshots" / prev
+    if not (snap / "world.json").is_file():
+        raise FileNotFoundError(f"no snapshot of {prev} in {orig} (run it with snapshots)")
+    w0 = make_world(seed=steer["seeds"]["canon"])
+    w = World.load(snap, w0.engines, w0.modes)
+    w.streams = Streams.from_plain(json.loads((snap / "streams.json").read_text(encoding="utf-8")))
+    w.steer = steer
+    S.apply_pins(w, {directive["pin"][len("k7."):]: directive["outcome"]})
+    w.run_id = "world-run"
+    original = json.loads((orig / "months.json").read_text(encoding="utf-8"))
+    for lbl, rec in original.items():
+        if lbl < label:
+            w.history[lbl] = rec
+    end = S.default_end(steer)
+    period = f"{label}_{end}"
+    new_id = f"world-{period}-rollback-{directive_id}-s{w.seed}"
+    if (paths.RUNS / new_id).exists():
+        raise FileExistsError(f"run {new_id} exists; rollbacks are never overwritten")
+    snap_root = paths.RUNS / new_id / "snapshots" if snapshots else None
+    run(w, label, end, canon_source=CanonSource(), snapshot_dir=snap_root)
+    out = write_run(w, period=period, tag=f"rollback-{directive_id}", log=log,
+                    summary=f"rollback of {run_id} to {label} with {directive_id} ({directive['pin']} = "
+                            f"{directive['outcome']}), to {end}")
+    d = diff_runs(orig, out)
+    (out / f"diff_{orig.name}.md").write_text(diff_report_md(d, orig.name, out.name), encoding="utf-8")
     return w, out

@@ -11,7 +11,7 @@ from .contract import labels, parse_label
 from .diff import diff, report_md as diff_report_md
 from .modes import Modes
 from .registry import load_engines
-from .runner import make_world, run, run_steer, write_run
+from .runner import make_world, rollback, run, run_steer, write_run
 from .state import World
 from . import order
 from . import steer as steer_mod
@@ -204,6 +204,15 @@ def cmd_propose(args):
         print(text)
 
 
+def cmd_rollback(args):
+    steer = steer_mod.load(int(args.label[:4]))
+    world, out_dir = rollback(steer, args.label, args.run, args.with_directive,
+                              snapshots=not args.no_snapshots, log=not args.no_log)
+    if world.halt:
+        print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
+    print(f"Rollback completed: {out_dir}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -237,6 +246,15 @@ def main(argv=None):
     p_diff.add_argument("--tol", type=float, default=1e-9, help="Indicator tolerance")
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
     p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
+
+    # rollback
+    p_roll = sub.add_parser("rollback", help="Re-run a steering run from the month before a directive's month")
+    p_roll.add_argument("label", type=str, help="Month to roll back to (YYYY-MM); the snapshot of the month before")
+    p_roll.add_argument("--run", type=str, required=True, help="The steering run to roll back (run id)")
+    p_roll.add_argument("--with", dest="with_directive", type=str, required=True,
+                        help="Directive id in the year's steering file")
+    p_roll.add_argument("--no-snapshots", action="store_true", help="Rollback run: no monthly snapshots")
+    p_roll.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
     # kickoff
     p_kick = sub.add_parser("kickoff", help="Ensemble of the year from its steering file (N seeds in parallel)")
@@ -280,6 +298,8 @@ def main(argv=None):
         cmd_kickoff(args)
     elif args.subcommand == "propose":
         cmd_propose(args)
+    elif args.subcommand == "rollback":
+        cmd_rollback(args)
 
 
 if __name__ == "__main__":
