@@ -1,0 +1,30 @@
+# Steering files (sim/steer/)
+
+One YAML file per year, `<year>.yaml`, replaces the year's hand-written scripts (`sim/periods/y<year>*.py`) and its
+settings in `world_adapters.yaml` and elsewhere. Design: `sim/design/D6-steering.md` §1; loader and validation:
+`sim/kerala_sim/world/steer.py`. Invalid keys are an error (`SteerError`), so a typo cannot pass silently.
+
+## Keys
+| Key | Meaning |
+|---|---|
+| `year`, `status` | the year; `draft`, `proposed` or `approved` |
+| `seeds` | `canon`: the seed of the canon run (`run`, `approve`); `ensemble`: the default `kickoff --mc` |
+| `start_from` | `<run id>/world`: a saved World (relative to `sim/runs/`) that the year continues; or `{canon_runs: "a..b"}` (the import of canon runs; not implemented) |
+| `reseed` | true: the World's seed and random streams are replaced by the run's seed |
+| `clear_halt` | true: the halt left by the saved run is cleared |
+| `redraw_menus` | years whose negotiation menus are drawn again (removed from `drawn_years`) |
+| `engine_state` | `{engine: {attribute: value}}`, merged into the engine's attributes (dicts key by key) |
+| `autonomy` | `autonomous` (true: a due election is run and not halted on); `stop_at`, `list_from` (D6 §6, recorded only) |
+| `elections` | `"YYYY": {month, system, cutoff, mmp_rule}`; replaces `world_adapters.yaml` politics.elections when the World carries the steering object |
+| `directives` | the user's steering: `pin` (a menu's outcome, for `rollback`), `forbid`, `bias`, `set_param`, `force` (the last four are validated but not yet applied) |
+| `shocks`, `proposals` | alternate events and the user's ideas (recorded; not yet applied) |
+| `decisions` | `{target, run, proposal, approved: true, value}`: the proposals the user approved, applied by `approve` through the target engine's `apply_decision`; `value` overrides keys of the proposal's shock value |
+
+## Files
+- `1950.yaml`: the 1950 settings; its start is the 1947–49 canon (not a saved World yet).
+- `1951.yaml`: the approved 1951 batch; `start_from` is the 1950 month run's World. The parity test
+  (`sim/tests/test_world_steer.py`) checks that `run 1951` and `approve 1951` reproduce the approved 1951 runs.
+
+## Commands
+`python -m kerala_sim.world kickoff|propose|run|approve|rollback …` (see D6 §2). A new year starts with a new file;
+approved years are not edited (their settings are canon once approved).

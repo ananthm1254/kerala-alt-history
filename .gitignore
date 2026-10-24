@@ -29,3 +29,6 @@ sim/data/raw/imperial_gazetteer_1908/
 # sim/data/build_econ_*.py; only the scripts, manual CSVs and the small digest are committed
 sim/data/raw/econ/
 sim/data/processed/econ/
+
+# Monthly World snapshots of steering runs (T-0042, ~2 MB a month): kept on disk for rollback, not committed
+sim/runs/*/snapshots/

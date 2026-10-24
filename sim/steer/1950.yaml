@@ -1,0 +1,14 @@
+# 1950 steering (D6 §1). Settings as approved on 2026-10-22: timeline/1950/_year.md (part 1); the 1951 election in
+# world_adapters.yaml's politics.elections. The 1950 World was built from the 1947-49 canon runs (imported), not from a
+# saved World, so start_from is the canon span: load_world does not start from it yet (see steer/README.md).
+year: 1950
+status: approved
+seeds: {canon: 1950, ensemble: 30}
+start_from: {canon_runs: "1947-08..1949-12"}
+autonomy: {autonomous: false}
+elections:
+  "1951": {month: "1951-02", system: constitution, cutoff: "1950-12", mmp_rule: null}   # E1 (a), E2 (c)
+directives: []
+shocks: []
+proposals: []
+decisions: []

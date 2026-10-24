@@ -1,0 +1,354 @@
+"""Steering files (D6 §1): one YAML per year in sim/steer/, validated here, and the loader that turns a steering
+object into a World (the kickoff-only adjustments of A-51q as generic steps driven by keys of the file).
+
+A steering object is the plain dict that `load(year)` returns. Keys (all optional except year and seeds):
+- year, status (draft | proposed | approved), seeds {canon, ensemble};
+- start_from: `<run id>/world` (a saved World, relative to paths.RUNS), or {canon_runs: "YYYY-MM..YYYY-MM"} (the
+  canon-import start, not implemented here);
+- reseed (bool), clear_halt (bool), redraw_menus ([year strings]), engine_state ({engine: {attr: value}});
+- autonomy {autonomous: bool, stop_at, list_from} and elections {"YYYY": {month, system, cutoff, mmp_rule}}, which
+  replace world_adapters.yaml's politics settings when the steering object is given to the World;
+- directives (list), shocks (list), proposals (list), decisions (list of {target, run, proposal, approved, value}).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+from pathlib import Path
+
+import yaml
+
+from .. import paths
+from .contract import parse_label
+from .rng import Streams
+from .state import World
+
+STEER_DIR = paths.SIM / "steer"
+STATUSES = ("draft", "proposed", "approved")
+TOP_KEYS = {
+    "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
+    "elections", "directives", "shocks", "proposals", "decisions",
+}
+SEED_KEYS = {"canon", "ensemble"}
+AUTONOMY_KEYS = {"autonomous", "stop_at", "list_from"}
+ELECTION_KEYS = {"month", "system", "cutoff", "mmp_rule"}
+SYSTEMS = ("fptp", "mmp", "constitution")
+DIRECTIVE_KINDS = {"pin": {"pin", "outcome"}, "forbid": {"forbid", "until"}, "bias": {"bias", "logit"},
+                   "set_param": {"set_param", "value", "from"}, "force": {"force", "month"}}
+DIRECTIVE_COMMON = {"id", "reason"}
+DECISION_KEYS = {"target", "run", "proposal", "approved", "value"}
+
+
+class SteerError(ValueError):
+    """A steering file is malformed, or a steering step cannot be carried out."""
+
+
+def path_for(year: int) -> Path:
+    return STEER_DIR / f"{int(year)}.yaml"
+
+
+def _keys(d: dict, allowed: set, where: str) -> None:
+    bad = sorted(set(d) - allowed)
+    if bad:
+        raise SteerError(f"{where}: unknown key(s) {bad}; allowed: {sorted(allowed)}")
+
+
+def _is_label(s) -> bool:
+    return isinstance(s, str) and len(s) == 7 and s[4] == "-" and s[:4].isdigit() and s[5:].isdigit()
+
+
+def validate(data, year: int | None = None) -> dict:
+    """Return data if it is a valid steering object; raise SteerError naming the first problem otherwise."""
+    if not isinstance(data, dict):
+        raise SteerError("a steering file is a mapping")
+    _keys(data, TOP_KEYS, "top level")
+    for req in ("year", "seeds"):
+        if req not in data:
+            raise SteerError(f"missing required key '{req}'")
+    if not isinstance(data["year"], int):
+        raise SteerError("year must be an integer")
+    if year is not None and data["year"] != int(year):
+        raise SteerError(f"file for {year} says year {data['year']}")
+    if data.get("status", "draft") not in STATUSES:
+        raise SteerError(f"status must be one of {STATUSES}")
+
+    seeds = data["seeds"]
+    if not isinstance(seeds, dict):
+        raise SteerError("seeds must be a mapping")
+    _keys(seeds, SEED_KEYS, "seeds")
+    if not isinstance(seeds.get("canon"), int):
+        raise SteerError("seeds.canon must be an integer")
+    if "ensemble" in seeds and (not isinstance(seeds["ensemble"], int) or seeds["ensemble"] < 1):
+        raise SteerError("seeds.ensemble must be a positive integer")
+
+    sf = data.get("start_from")
+    if isinstance(sf, dict):
+        _keys(sf, {"canon_runs"}, "start_from")
+        span = sf["canon_runs"]
+        if not (isinstance(span, str) and ".." in span):
+            raise SteerError("start_from.canon_runs must be a 'YYYY-MM..YYYY-MM' span")
+    elif sf is not None and not isinstance(sf, str):
+        raise SteerError("start_from must be a run id path (string) or {canon_runs: span}")
+
+    for flag in ("reseed", "clear_halt"):
+        if flag in data and not isinstance(data[flag], bool):
+            raise SteerError(f"{flag} must be true or false")
+    if "redraw_menus" in data:
+        if not (isinstance(data["redraw_menus"], list) and all(isinstance(y, str) for y in data["redraw_menus"])):
+            raise SteerError("redraw_menus must be a list of year strings")
+    if "engine_state" in data:
+        es = data["engine_state"]
+        if not (isinstance(es, dict) and all(isinstance(v, dict) for v in es.values())):
+            raise SteerError("engine_state must map engine keys to {attribute: value} mappings")
+
+    if "autonomy" in data:
+        _keys(data["autonomy"], AUTONOMY_KEYS, "autonomy")
+        if "autonomous" in data["autonomy"] and not isinstance(data["autonomy"]["autonomous"], bool):
+            raise SteerError("autonomy.autonomous must be true or false")
+
+    for y, el in (data.get("elections") or {}).items():
+        if not str(y).isdigit():
+            raise SteerError(f"elections key {y!r} must be a year")
+        if not isinstance(el, dict):
+            raise SteerError(f"elections.{y} must be a mapping")
+        _keys(el, ELECTION_KEYS, f"elections.{y}")
+        if not _is_label(el.get("month")):
+            raise SteerError(f"elections.{y}.month must be YYYY-MM")
+        if el.get("system") not in SYSTEMS:
+            raise SteerError(f"elections.{y}.system must be one of {SYSTEMS}")
+
+    ids = set()
+    for d in data.get("directives") or []:
+        if not isinstance(d, dict) or "id" not in d:
+            raise SteerError("each directive is a mapping with an id")
+        kinds = [k for k in DIRECTIVE_KINDS if k in d]
+        if len(kinds) != 1:
+            raise SteerError(f"directive {d.get('id')}: exactly one of {sorted(DIRECTIVE_KINDS)} is needed")
+        _keys(d, DIRECTIVE_KINDS[kinds[0]] | DIRECTIVE_COMMON | {"id"}, f"directive {d['id']}")
+        if d["id"] in ids:
+            raise SteerError(f"directive id {d['id']} is repeated")
+        ids.add(d["id"])
+        if "pin" in d and (not isinstance(d["pin"], str) or not d["pin"].startswith("k7.") or "outcome" not in d):
+            raise SteerError(f"directive {d['id']}: a pin is {{pin: k7.<menu>, outcome: \"...\"}}")
+
+    for name in ("shocks", "proposals"):
+        for x in data.get(name) or []:
+            if not (isinstance(x, dict) and "id" in x):
+                raise SteerError(f"each {name} item is a mapping with an id")
+
+    for dec in data.get("decisions") or []:
+        if not isinstance(dec, dict):
+            raise SteerError("each decision is a mapping")
+        _keys(dec, DECISION_KEYS, "decision")
+        for req in ("target", "run", "proposal", "approved"):
+            if req not in dec:
+                raise SteerError(f"decision {dec.get('proposal')}: missing '{req}'")
+        if dec["approved"] is not True:
+            raise SteerError(f"decision {dec['proposal']}: only approved: true is applied")
+        if "value" in dec and not isinstance(dec["value"], dict):
+            raise SteerError(f"decision {dec['proposal']}: value must be a mapping of overrides")
+    return data
+
+
+def load_file(path: Path, year: int | None = None) -> dict:
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return validate(data, year)
+
+
+def load(year: int) -> dict:
+    """The steering object of `year` (sim/steer/<year>.yaml), validated."""
+    p = path_for(year)
+    if not p.is_file():
+        raise SteerError(f"no steering file for {year}: {p}")
+    return load_file(p, year)
+
+
+def load_world(steer: dict, seed: int | None = None, runs_root: Path | None = None) -> World:
+    """The World a steering object starts from, with the A-51q kickoff steps applied in this order:
+    1. make_world(seed); World.load(paths.RUNS / start_from), then the fresh engines, owner, seed and streams are set;
+    2. reseed: the seed and its streams are replaced by `seed` (default: seeds.canon);
+    3. clear_halt: the halt left by the saved run is cleared;
+    4. redraw_menus: each listed year is removed from the negotiations engine's drawn years (its menus are drawn again);
+    5. engine_state: each value is merged into the engine's attribute (dicts are merged key by key).
+    The steering object is kept on the World as world.steer (the politics engine reads elections and autonomy from it).
+    """
+    from .runner import make_world
+
+    steer = validate(copy.deepcopy(steer))
+    year = steer["year"]
+    seed = steer["seeds"]["canon"] if seed is None else int(seed)
+    start = steer.get("start_from")
+    if start is None:
+        raise SteerError(f"steering {year} has no start_from")
+    if isinstance(start, dict):
+        raise NotImplementedError(
+            f"start_from {start}: starting from canon runs (the import of 1947-49, as y1950.py does) is not "
+            f"implemented; only a saved World (start_from: <run id>/world) can start a steering run")
+
+    w0 = make_world(seed=seed)
+    root = Path(runs_root) if runs_root is not None else paths.RUNS
+    w = World.load(root / start, w0.engines, w0.modes)
+    w.engines = w0.engines
+    w.owner = w0.owner
+    if steer.get("reseed"):
+        w.seed = seed
+        w.streams = Streams(seed)
+    if steer.get("clear_halt"):
+        w.halt = None
+    w.run_id = f"kickoff-{year}-s{seed}"
+    by = {e.key: e for e in w.engines}
+    for y in steer.get("redraw_menus") or []:
+        by["negotiations"].drawn_years.discard(str(y))
+    for key, attrs in (steer.get("engine_state") or {}).items():
+        if key not in by:
+            raise SteerError(f"engine_state: no engine '{key}' in this World")
+        for attr, value in attrs.items():
+            new = _merge(getattr(by[key], attr, None), value)
+            if new is not None:
+                setattr(by[key], attr, new)
+    apply_pins(w, pins_of(steer))
+    w.steer = steer
+    return w
+
+
+def pins_of(steer: dict) -> dict:
+    """The pins of a steering object: menu key -> outcome, from its pin directives (pin: k7.<menu>)."""
+    return {d["pin"][len("k7."):]: d["outcome"] for d in steer.get("directives") or [] if "pin" in d}
+
+
+def apply_pins(world: World, pins: dict) -> None:
+    """Set the negotiations engine's pins (merged). A pin of a menu already drawn and pending takes its outcome now."""
+    eng = world.by_key.get("negotiations")
+    if eng is None:
+        raise SteerError("no negotiations engine in this World: pins cannot be applied")
+    eng.set_pins(dict(pins))
+
+
+def _merge(target, value):
+    """The value to set for an engine attribute: when both are dicts, the target is updated key by key (recursively)
+    and None is returned (nothing to set); otherwise the value itself."""
+    if isinstance(target, dict) and isinstance(value, dict):
+        for k, v in value.items():
+            if isinstance(v, dict) and isinstance(target.get(k), dict):
+                _merge(target[k], v)
+            else:
+                target[k] = v
+        return None
+    return value
+
+
+def first_label(world: World) -> str:
+    """The month after the World's tick (the first month a steering run simulates)."""
+    if world.tick is None:
+        raise SteerError("the World has no tick; its start_from run is not a saved month")
+    y, m = world.tick.year, world.tick.month
+    return f"{y + 1}-01" if m == 12 else f"{y}-{m + 1:02d}"
+
+
+def default_end(steer: dict) -> str:
+    return f"{steer['year']}-12"
+
+
+def run_id_for(steer: dict) -> str:
+    """The run id of the year's steering run: world-<first month>_<YYYY-12>-steer-s<canon seed>. The first month is the
+    month after the tick of the start_from World."""
+    sf = steer.get("start_from")
+    if not isinstance(sf, str):
+        raise SteerError(f"steering {steer['year']}: start_from must be a saved World to name its run")
+    tick = json.loads((paths.RUNS / sf / "world.json").read_text(encoding="utf-8")).get("tick")
+    if not tick:
+        raise SteerError(f"start_from {sf} has no tick")
+    y, m = parse_label(tick)
+    start = f"{y + 1}-01" if m == 12 else f"{y}-{m + 1:02d}"
+    return f"world-{start}_{default_end(steer)}-steer-s{steer['seeds']['canon']}"
+
+
+def resolve_decisions(steer: dict) -> list[dict]:
+    """The steering file's decisions, each resolved to the proposal it names (in the run's proposals.json), sorted by
+    the proposal's iso date: {target, id, run, iso, shock (approved, with the value overrides), when (year, month)}."""
+    out = []
+    cache: dict[str, list] = {}
+    for dec in steer.get("decisions") or []:
+        run = dec["run"]
+        if run not in cache:
+            p = paths.RUNS / run / "proposals.json"
+            if not p.is_file():
+                raise SteerError(f"decision: proposals of run {run} not found ({p})")
+            cache[run] = json.loads(p.read_text(encoding="utf-8"))
+        found = [x for x in cache[run] if x.get("id") == dec["proposal"]]
+        if len(found) != 1 or "shock" not in found[0]:
+            raise SteerError(f"decision: proposal {dec['proposal']} with a shock is not in run {run}")
+        x = found[0]
+        sh = dict(x["shock"], approved=True)
+        if "value" in dec:
+            sh["value"] = {**(sh.get("value") or {}), **dec["value"]}
+        y, m = int(x["iso"][:4]), int(x["iso"][5:7])
+        out.append({"target": dec["target"], "id": x["id"], "run": run, "iso": x["iso"], "shock": sh,
+                    "when": (y, m)})
+    return sorted(out, key=lambda d: d["iso"])
+
+
+def approve(steer: dict, run_id: str | None = None, write: bool = False) -> Path:
+    """`approve <year>`: copy the steering run's world/ to world_approved/ (a new folder: an existing one is an error),
+    load it, apply the steering file's decisions in iso order through each target engine's apply_decision(world,
+    decision), and save it back. With write, the canon_runs.yaml row and the world_modes.yaml import rule for the year
+    are written too (write_approval). Returns the world_approved folder."""
+    from .runner import make_world
+
+    steer = validate(copy.deepcopy(steer))
+    run_id = run_id or run_id_for(steer)
+    folder = paths.RUNS / run_id
+    src = folder / "world"
+    dst = folder / "world_approved"
+    if not (src / "world.json").is_file():
+        raise SteerError(f"no run world at {src}")
+    if dst.exists():
+        raise FileExistsError(f"{dst} exists; an approved World is never overwritten")
+    decisions = resolve_decisions(steer)
+    shutil.copytree(src, dst)
+    w0 = make_world(seed=steer["seeds"]["canon"])
+    w = World.load(dst, w0.engines, w0.modes)
+    by = {e.key: e for e in w.engines}
+    for d in decisions:
+        eng = by.get(d["target"])
+        if eng is None or not hasattr(eng, "apply_decision"):
+            raise SteerError(f"decision {d['id']}: engine '{d['target']}' has no apply_decision")
+        eng.apply_decision(w, d)
+        print(d["iso"], d["shock"].get("decision"), json.dumps(d["shock"].get("value"), ensure_ascii=False)[:100])
+    w.save(dst)
+    if write:
+        write_approval(steer, run_id)
+    return dst
+
+
+def write_approval(steer: dict, run_id: str) -> None:
+    """approve --write: the canon_runs.yaml row for the year's span (month = the run) and the world_modes.yaml import
+    rule for the year, appended or inserted as text so the files' comments stay. Canon: only after the user's approval."""
+    import re
+    from .canon import CANON_RUNS
+
+    year = steer["year"]
+    start = run_id.split("_", 1)[0][len("world-"):]
+    row = f'- {{span: "{start}..{year}-12", month: {run_id}}}\n'
+    text = CANON_RUNS.read_text(encoding="utf-8")
+    if row not in text:
+        CANON_RUNS.write_text(text.rstrip("\n") + "\n" + row, encoding="utf-8")
+    modes_p = paths.SIM / "params" / "world_modes.yaml"
+    lines = modes_p.read_text(encoding="utf-8").splitlines(keepends=True)
+    if any(ln.startswith(f'  - {{years: "{year}"') for ln in lines):
+        return
+    template = next((ln for ln in lines if 'years: "1947-1949"' in ln and "mode: import" in ln), None)
+    if template is None:
+        raise SteerError("world_modes.yaml has no import rule to copy the engine list from")
+    engines = re.search(r"engines: (\[[^\]]*\])", template).group(1)
+    new_rule = f'  - {{years: "{year}", engines: {engines}, mode: import}}\n'
+    idx = next((k for k, ln in enumerate(lines) if ln.startswith('  - {years: "1950-"')), None)
+    if idx is None:
+        raise SteerError("world_modes.yaml has no 1950- rule to insert before")
+    lines.insert(idx, new_rule)
+    modes_p.write_text("".join(lines), encoding="utf-8")
+
+
+__all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end",
+           "approve", "resolve_decisions", "run_id_for", "pins_of", "apply_pins"]

@@ -139,8 +139,16 @@ class Politics(BaseEngine):
                 if canon.covers(lbl):
                     self.cpi_hist.append(canon.month(lbl).record["money"]["cpi_kerala"])
 
-    def _election_cfg(self, year: int) -> tuple[str | None, str | None, bool, dict]:
-        """(month, system, autonomous, cfg_entry) from world_adapters.yaml politics.elections[str(year)] (None, None, False, {} if absent)."""
+    def _election_cfg(self, year: int, world=None) -> tuple[str | None, str | None, bool, dict]:
+        """(month, system, autonomous, cfg_entry) from world_adapters.yaml politics.elections[str(year)] (None, None, False, {} if absent).
+        When the World carries a steering object (world.steer, D6 §1), its elections and autonomy are read instead."""
+        steer = getattr(world, "steer", None)
+        if steer is not None:
+            autonomous = bool((steer.get("autonomy") or {}).get("autonomous", False))
+            el = (steer.get("elections") or {}).get(str(year))
+            if not el or not isinstance(el, dict):
+                return None, None, autonomous, {}
+            return el.get("month"), el.get("system"), autonomous, el
         cfg = _load_adapters().get("politics", {})
         autonomous = bool(cfg.get("autonomous", False))
         elections = cfg.get("elections", {}) or {}
@@ -216,7 +224,7 @@ class Politics(BaseEngine):
         assumptions = ["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"]
         y = tick.year
         if self.pw.due(y) and y not in self._election_done_years:
-            month, system, autonomous, cfg_entry = self._election_cfg(y)
+            month, system, autonomous, cfg_entry = self._election_cfg(y, world)
             if month is None:
                 if y not in self._election_due_years:
                     self._election_due_years.add(y)
