@@ -164,3 +164,21 @@ def test_approve_1951_parity(runs_tmp):
     assert not (APPROVED / "world_approved" / "params").exists()
     with pytest.raises(FileExistsError):
         steer.approve(steer.load(1951), run_id=APPROVED.name)
+
+
+def test_kickoff_small(runs_tmp):
+    from kerala_sim.world.ensemble import kickoff
+    out = kickoff(1951, mc=2, end="1951-06", procs=1, log=False)
+    assert out == runs_tmp / "kickoff-1951-s1951"
+    ens = pd.read_csv(out / "ensemble.csv")
+    assert sorted(ens["seed"].unique()) == [1951, 1952]
+    assert sorted(ens["month"].unique()) == [f"1951-{m:02d}" for m in range(3, 7)]
+    assert {"govt_approval_pct"} <= set(ens["indicator"])
+    assert json.loads((out / "alarms.json").read_text(encoding="utf-8")) == []
+    seeds = json.loads((out / "seeds.json").read_text(encoding="utf-8"))
+    assert [s["seed"] for s in seeds] == [1951, 1952] and all(s["last"] == "1951-06" for s in seeds)
+    decisions = json.loads((out / "decisions.json").read_text(encoding="utf-8"))
+    assert all(d.get("kind") == "negotiation" or d.get("proposal") or d.get("importance") in ("major", "critical")
+               for d in decisions)
+    with pytest.raises(FileExistsError):
+        kickoff(1951, mc=2, end="1951-06", procs=1, log=False)

@@ -192,6 +192,11 @@ def cmd_approve(args):
     print(f"approved: {dst}")
 
 
+def cmd_kickoff(args):
+    from .ensemble import kickoff
+    kickoff(args.year, mc=args.mc, end=args.end, procs=args.procs, log=not args.no_log)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -226,6 +231,14 @@ def main(argv=None):
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
     p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
 
+    # kickoff
+    p_kick = sub.add_parser("kickoff", help="Ensemble of the year from its steering file (N seeds in parallel)")
+    p_kick.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_kick.add_argument("--mc", type=int, default=None, help="Number of seeds (default: steer seeds.ensemble)")
+    p_kick.add_argument("--end", type=str, default=None, help="Last month (YYYY-MM; default: December)")
+    p_kick.add_argument("--procs", type=int, default=None, help="Processes (default: cpu_count - 1)")
+    p_kick.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
+
     # approve
     p_approve = sub.add_parser("approve", help="Approve a steering run: world_approved/ with the year's decisions")
     p_approve.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
@@ -251,6 +264,8 @@ def main(argv=None):
         cmd_check(args)
     elif args.subcommand == "approve":
         cmd_approve(args)
+    elif args.subcommand == "kickoff":
+        cmd_kickoff(args)
 
 
 if __name__ == "__main__":
