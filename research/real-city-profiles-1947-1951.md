@@ -159,18 +159,19 @@ Tagging scheme:
   - `Trichur`: Anglicized administrative name.
   - `Thrissur`: Traditional Malayalam name.
 - **Functions**:
-  - `cultural_capital`: Cultural capital of Kerala; seat of festivals, arts, and religion. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur`), quote: `"Thrissur (often referred to as the Cultural Capital of Kerala, India)"`.
-  - `temple_and_festival_centre`: Vadakkunnathan Temple and Thrissur Pooram festival. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur_Pooram`), quote: `"Thekkinkadu Maidan: The massive, iconic 65-acre open ground surrounding the Vadakkunnathan Temple right in the heart of Thrissur city. It serves as the main venue for the world-famous Thrissur Pooram"`.
-  - `banking_and_finance`: Hub for early commercial banks.
-  - `education`: Sree Kerala Varma College (est. August 11, 1947) and St. Thomas College (est. 1919). Source: Wikipedia (`https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College`), quote: `"Established on August 11, 1947—just days before India's independence—by the then Maharaja of Cochin, Sri Kerala Varma XV"`.
-- **Economic Base**: Private commercial banking (South Indian Bank, Catholic Syrian Bank), retail commerce around Swaraj Round, gold smithing and textiles.
+  - `cultural_capital`: Cultural capital of Kerala; seat of festivals, arts, and religion. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur`), quote: `"Thrissur is known as City of Celebrations and also called the cultural capital of Kerala"`.
+  - `temple_and_festival_centre`: Vadakkunnathan Temple and Thrissur Pooram festival. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur_Pooram`), quote: `"The Pooram is centered on the Vadakkunnathan Temple, with all these temples sending their processions to pay obeisance"`.
+  - `banking_and_finance`: Hub for early commercial banks. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur`), quote: `"The city is the headquarters of four major scheduled banks, South Indian Bank Ltd, CSB Bank"`.
+  - `education`: Sree Kerala Varma College (est. August 11, 1947). Source: Wikipedia (`https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College`), quote: `"The establishment of a new college in Thrissur was proposed to the Maharaja of Cochin Aikya Keralam Thampuran... established 11 August 1947"`.
+- **Economic Base**: Private commercial banking (South Indian Bank, Catholic Syrian Bank), retail commerce around Swaraj Round, gold smithing and textiles. Source: Wikipedia (`https://en.wikipedia.org/wiki/CSB_Bank`), quote: `"CSB was founded on 26 November 1920... headquarters in Thrissur City"`.
 - **Institutions**:
-  - Sree Kerala Varma College (1947).
-  - St. Thomas College (1919). Source: College Website (`https://stthomas.ac.in/`), quote: `"received formal affiliation as a Second Grade College from the University of Madras in April 1919 under its first principal, Fr. John Palocaren, located in Thrissur"`.
-  - South Indian Bank (1929). Source: Bank Website (`https://www.southindianbank.bank.in/`), quote: `"South Indian Bank: Established on January 29, 1929, at Round South, Thrissur"`.
-  - Catholic Syrian Bank (1920). Source: Bank Website (`https://csb.bank.in/`), quote: `"Catholic Syrian Bank / CSB Bank: Incorporated on November 26, 1920, and headquartered in Thrissur"`.
+  - Sree Kerala Varma College (1947). Source: Wikipedia (`https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College`), quote: `"The establishment of a new college in Thrissur was proposed to the Maharaja of Cochin Aikya Keralam Thampuran... established = 1947-08-11"`.
+  - St. Thomas College (1918). Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Thomas_College,_Thrissur`), quote: `"St. Thomas College (Autonomous), Thrissur, is a government-aided Catholic college located in Thrissur, Kerala."`.
+  - South Indian Bank (1929). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur`), quote: `"The city is the headquarters of four major scheduled banks, South Indian Bank Ltd, CSB Bank"`.
+  - CSB Bank (1920). Source: Wikipedia (`https://en.wikipedia.org/wiki/CSB_Bank`), quote: `"CSB Bank Limited (erstwhile Catholic Syrian Bank Limited)... CSB was founded on 26 November 1920"`.
+  - Vadakkunnathan Temple. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur_Pooram`), quote: `"The Pooram is centered on the Vadakkunnathan Temple"`.
 - **Culture**:
-  - Thrissur Pooram in Medam (April/May) on Thekkinkadu Maidan with Kudamattom, Ilanjithara Melam, and elephant processions.
+  - Thrissur Pooram in Medam (April/May) on Thekkinkadu Maidan.
 - **Politics**:
   - Headquarters of Trichur District in Travancore-Cochin state from 1949.
 - **Links**:
