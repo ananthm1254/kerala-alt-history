@@ -467,3 +467,194 @@ def activity_shares(div_groups: dict, geo: Geo, cfg: dict) -> np.ndarray:
         for i in idx:
             act[geo.slot[i], int(cfg["activity"]["min_age_group"]):, :, :, :6] = share[None, None, :, :]
     return act
+
+
+# ------------------------------------------------------------------------------------------------------- the engine
+class Demography(BaseEngine):
+    """The World engine (shadow). Conditioned 1949-51, native from 1952; a late start builds the January anchor of its
+    first year and conditions over the remaining months (A-DM2-10)."""
+
+    key = "demography"
+    cadence = frozenset({"M"})
+    phase = "physical"
+    after = ("population",)
+    reads = ("population.groups", "population.vitals", "society.rows", "~flows.year")
+    writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes")
+
+    def __init__(self) -> None:
+        self.core: DemographyCore | None = None
+        self.off: Offsets | None = None
+        self.start_month: int | None = None
+        self.offsets: dict[int, dict] = {}
+        self.clashes: list[dict] = []
+        self.month_log: dict[str, dict] = {}
+        self.year_log: dict[int, dict] = {}
+        self.unmapped_flows: set[str] = set()
+        self._anchors: dict | None = None
+
+    # ---- helpers
+    def anchors(self) -> dict:
+        if self._anchors is None:
+            self._anchors = canon_anchors()
+        return self._anchors
+
+    def _groups(self, world, y: int, which: str) -> dict | None:
+        """persons by division x group at 1 January of `y` ('jan') or of y+1 ('next'): the World's population engine when it
+        holds them, else the canon files."""
+        try:
+            g = world.get("population.groups", self.key)
+        except KeyError:
+            g = None
+        if g and which in g:
+            return g[which]
+        jan = self.anchors()["jan"]
+        yy = y if which == "jan" else y + 1
+        return jan.get(yy)
+
+    def _state_deaths(self, world, y: int) -> float | None:
+        try:
+            v = world.get("population.vitals", self.key)
+        except KeyError:
+            v = None
+        if v and "deaths" in v:
+            return float(v["deaths"])
+        got = self.anchors()["vitals"].get(y)
+        return float(got["deaths"]) if got else None
+
+    def _setup_state(self, world, tick: Tick) -> bool:
+        y = tick.year
+        jan = self._groups(world, y, "jan")
+        if jan is None:
+            return False
+        self.core = self.core or DemographyCore()
+        an = self.anchors()["jan"]
+        if y <= 1951 and 1949 <= y and 1951 in an and y in an:
+            tot = lambda yy, d: sum(an[yy][d].values())
+            growth = {d: tot(1951, d) / tot(y, d) for d in DIVS}
+        else:
+            growth = {d: 1.0 for d in DIVS}
+        self.core.init_state({d: {g: float(jan[d][g]) for g in GROUPS} for d in DIVS}, growth)
+        self.start_month = tick.month
+        rows = society_rows(world, y)
+        self._edu = education_shares(rows, self.core.geo, self.core.cfg)
+        self._act = activity_shares({d: {g: float(jan[d][g]) for g in GROUPS} for d in DIVS}, self.core.geo, self.core.cfg)
+        return True
+
+    def _solve_year(self, world, tick: Tick) -> list[str]:
+        y, m = tick.year, tick.month
+        months = 13 - m
+        cond_years = self.core.cond["years"]
+        assumptions = []
+        if y in cond_years:
+            nxt = self._groups(world, y, "next")
+            targets = np.array([[float(nxt[d][g]) for g in GROUPS] for d in DIVS])
+            if y == 1949:
+                conversions_1949(self.anchors()["flows_1949"])
+                deaths = np.array([float(self.anchors()["flows_1949"][d]["deaths"]) for d in DIVS]) * months / 12.0
+            else:
+                deaths = float(self._state_deaths(world, y)) * months / 12.0
+            off, rep = self.core.solve(y, targets, deaths, months)
+            clashes = self.core.bounds_clashes(y, off)
+            self.clashes.extend(clashes)
+            plain = off.to_plain()
+            plain.update({"bounds": {"mortality": list(self.core.cond["mortality"].get("bounds", self.core.default_bounds)),
+                                     "fertility": list(self.core.cond["fertility"].get("bounds", self.core.default_bounds))},
+                          "solve": rep, "from_month": m, "clashes": len(clashes)})
+            self.offsets[y] = plain
+            assumptions.append(f"A-CC-demography-{y}")
+        else:
+            off = Offsets.unit()
+            self.offsets[y] = {**off.to_plain(), "from_month": m}
+        self.off = off
+        self.year_log[y] = {"births": np.zeros(4), "deaths": np.zeros(4), "from_month": m}
+        return assumptions
+
+    def _community_shares(self) -> dict:
+        t = self.core.aggregate().sum(axis=(1, 2))                    # (4, 5)
+        out = {}
+        for d, dn in enumerate(DIVS):
+            h = t[d, :3].sum()
+            out[dn] = {"savarna": t[d, 0] / h, "avarna": t[d, 1] / h, "dalit": t[d, 2] / h}
+        return out
+
+    # ---- engine interface
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        y, m = tick.year, tick.month
+        if self.core is None or self.core.N is None:
+            if not self._setup_state(world, tick):
+                return Result()
+        assumptions: list[str] = []
+        if m == 1 or self.off is None or y not in self.year_log:
+            assumptions = self._solve_year(world, tick)
+            world.put("demography.edu", self._edu, self.key)
+            world.put("demography.act", self._act, self.key)
+            world.put("demography.offsets", self.offsets, self.key)
+            world.put("demography.clashes", list(self.clashes), self.key)
+            self.year_log[y]["shares_jan"] = self._community_shares()
+        try:
+            flows = world.get("~flows.year", self.key)
+        except KeyError:
+            flows = {}
+        inn, unmapped = migration_inflow(flows, self.core.cfg, self.core, m)
+        self.unmapped_flows.update(unmapped)
+
+        before = float(self.core.N.sum())
+        out = self.core.step_full(self.off, inn=inn)
+        births, deaths = self.core.births_deaths(out)
+        after = float(self.core.N.sum())
+        gap = after - (before + float(out.births.sum()) - float(out.deaths.sum()) - float(out.out.sum()) + float(out.inn.sum()))
+        yl = self.year_log[y]
+        yl["births"] = yl["births"] + births
+        yl["deaths"] = yl["deaths"] + deaths
+        pop = after
+        self.month_log[tick.label] = {"births": float(births.sum()), "deaths": float(deaths.sum()), "pop": pop,
+                                      "identity_gap": gap}
+        if m == 12:
+            yl["groups_next"] = self.core.group_totals().tolist()
+            yl["shares_next"] = self._community_shares()
+            yl["pop_end"] = pop
+        world.put("demography.N", self.core.N.copy(), self.key)
+        ind = {
+            "demog_pop_m": round(pop / 1e6, 4),
+            "demog_cbr_ann": round(float(births.sum()) * 12.0 / pop * 1000.0, 2),
+            "demog_cdr_ann": round(float(deaths.sum()) * 12.0 / pop * 1000.0, 2),
+        }
+        return Result(indicators=ind, assumptions=assumptions)
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        data = {
+            "start_month": self.start_month,
+            "offsets": {str(k): v for k, v in self.offsets.items()},
+            "clashes": self.clashes,
+            "month_log": self.month_log,
+            "year_log": {str(k): {kk: (vv.tolist() if isinstance(vv, np.ndarray) else vv) for kk, vv in v.items()}
+                         for k, v in self.year_log.items()},
+            "off": None if self.off is None else {"mort": self.off.mort.tolist(), "fert": self.off.fert.tolist(),
+                                                  "scope": self.off.scope},
+        }
+        (folder / "demography.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+        if self.core is not None and self.core.N is not None:
+            np.savez_compressed(folder / "demography_N.npz", N=self.core.N, edu=self._edu, act=self._act)
+
+    def load(self, folder: Path) -> None:
+        folder = Path(folder)
+        p = folder / "demography.json"
+        if not p.is_file():
+            return
+        data = json.loads(p.read_text(encoding="utf-8"))
+        self.start_month = data.get("start_month")
+        self.offsets = {int(k): v for k, v in data.get("offsets", {}).items()}
+        self.clashes = list(data.get("clashes", []))
+        self.month_log = dict(data.get("month_log", {}))
+        self.year_log = {int(k): {kk: (np.array(vv) if kk in ("births", "deaths") else vv) for kk, vv in v.items()}
+                         for k, v in data.get("year_log", {}).items()}
+        o = data.get("off")
+        self.off = None if o is None else Offsets(np.array(o["mort"]), np.array(o["fert"]), o["scope"])
+        z = folder / "demography_N.npz"
+        if z.is_file():
+            with np.load(z) as npz:
+                self.core = DemographyCore()
+                self.core.N = np.array(npz["N"])
+                self._edu, self._act = np.array(npz["edu"]), np.array(npz["act"])
