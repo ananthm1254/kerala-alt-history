@@ -54,3 +54,15 @@ def test_channel(row, tmp_path):
         if name in ratios:
             assert moved[name] / base[name] == pytest.approx(ratios[name], rel=1e-6), (
                 f"{row}.{name}: ratio {moved[name] / base[name]!r}, expected {ratios[name]}")
+
+
+def test_coupling_report_covers_every_exists_row():
+    from kerala_sim.world import runner
+    from kerala_sim.world.check import coupling_report, coupling_report_md
+
+    rep = coupling_report(runner.make_world(seed=0))
+    assert rep["rows_without_test"] == []
+    assert rep["counts"]["exists"] == 12
+    assert set(rep["untestable"]) == {"L03"}
+    assert rep["rows_without_writer"] == []
+    assert "UNTESTABLE: L03" in coupling_report_md(rep, "test")
