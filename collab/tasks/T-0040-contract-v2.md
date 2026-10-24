@@ -3,8 +3,7 @@ runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
 phase: A-3 (sim/design/D8-build-phase-A.md)
-depends: T-0035 and T-0036 merged (Claude re-reads this spec against the merged code before dispatch; the parity test
-comes from T-0036)
+depends: T-0035 and T-0036 merged (both merged 2026-10-24; spec re-checked against the merged code the same day)
 
 # T-0040: Contract v2: phases, events, handlers, posts, fixed-point blocks (deep simulation A-3)
 
@@ -78,8 +77,10 @@ No existing engine gets a handler in this task. The machinery is tested with toy
   `legislature` sits in `opinion` for now because it reads `politics.approval` in the same month (Claude moves it in
   phase B). Every cross-phase read in this table is forward. If you find a backward one, stop:
   `BLOCKED: backward read <engine> <path>`.
-- `registry.load_engines` sets `engine.phase` from the YAML when the class leaves it empty. `WorldError` if the
-  value is not in PHASES.
+- `registry.load_engines` sets `engine.phase` from the YAML `phase` key when the class leaves it empty. A YAML line
+  with no `phase` key (the disabled toy engines) leaves it empty. `WorldError` if a given value is not in PHASES.
+  Checked against the merged code (2026-10-24): `params` is the second line of `engines.yaml`, and inside every
+  phase the table's order is already the YAML order.
 
 ### 3. `order.py`
 `sort(engines)`:
