@@ -5,6 +5,7 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-24 | Event: **agy quota reached again, reset in about 95 h (around 2026-10-28 13:00 IST)**, during T-0047's follow-up and T-0048. agy had used about 9.3 M tokens today. Claude saved both runs' work. Until agy resets: T-0047's last four cities go to a researcher subagent (Sonnet); T-0048 items 4-9 go to the Sonnet session after T-0043 | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0043 to the Sonnet session**, because its conditioning solver needs more care than Gemini Flash gives; agy takes T-0047 (research) at the reset | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0045 to the Sonnet session** (its 1e-9 annual-parity refactor suits it better than Gemini Flash); agy takes T-0043 and T-0047 after its quota resets (~17:31 IST) | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0044 to the idle Sonnet session** while agy's quota is out (fallback rule), after it finished T-0041. agy takes T-0043, T-0047 and T-0045 after the reset | Claude | collab/BOARD.md |

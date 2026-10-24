@@ -77,6 +77,10 @@ it into the script that writes the CSV. The dispatcher's URL check now counts a 
 a tool's output or in a command that fetches. A URL built in code (an f-string) can show as UNSEEN although it
 was fetched; check those by hand.
 
+**Two quota windows (2026-10-24).** agy has a short window (about 1h50m to reset; hit after about 7.8 M tokens
+that day) and a longer one (about 95 h; hit after about 9.3 M tokens). Plan big days at most about 8 M tokens, and
+keep Claude fallbacks ready.
+
 **Time limit (T-0038 lesson, 2026-10-24).** A headless run stops at agy's one-hour print limit, and unwritten work is lost:
 T-0038 used 1.9 M tokens and saved nothing. Every task file therefore tells the worker to write and commit after
 each item, and caps search time per item. A cut-off run is salvaged with one `--followup` ('stop searching, write
