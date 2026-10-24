@@ -34,7 +34,7 @@ class Catalogue:
     hazards: dict            # key -> HazardSpec, in YAML order (a plain dict keeps insertion order)
 
 
-def load_catalogue(path: Path | None = None) -> Catalogue:
+def load_catalogue(path: Path | None = None, tree: ParamTree | None = None) -> Catalogue:
     """Default path paths.SIM / "params" / "hazards.yaml". Open with encoding="utf-8"."""
     if path is None:
         path = paths.SIM / "params" / "hazards.yaml"
@@ -42,7 +42,11 @@ def load_catalogue(path: Path | None = None) -> Catalogue:
         data = yaml.safe_load(f) or {}
 
     valid_from = data.get("valid_from", "1949-01")
-    facts = data.get("facts", {})
+    if "facts_from" in data:
+        from ..params_tree import ParamTree
+        facts = (tree or ParamTree.load()).as_fact_specs(data["facts_from"])
+    else:
+        facts = data.get("facts", {})
     hazards = {}
     for h in data.get("hazards", []):
         spec = HazardSpec(

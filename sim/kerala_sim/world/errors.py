@@ -24,3 +24,7 @@ class ModeError(WorldError):
 class SchemaError(WorldError):
     """A path is not registered, or a value does not match its registered shape or unit."""
 
+
+class ParamError(WorldError):
+    """A param path is unknown, or a change would rewrite its history."""
+

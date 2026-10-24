@@ -1,0 +1,51 @@
+# Dated hazard facts (T-0036).
+hazard.fact.cpk_parl:
+  unit: bool
+  default: false
+  changes:
+    - from: "1949-04"
+      value: true
+      by: "k7-1949:cpk_switch"
+  note: "approved C1 draw (k7.json cpk_switch)"
+
+hazard.fact.rss_ban:
+  unit: bool
+  default: false
+  changes:
+    - from: "1949-01"
+      value: true
+      by: "canon:C4-1949"
+    - from: "1949-02"
+      value: false
+      by: "canon:C4-1949"
+  note: "lifted Feb 1949 (C4)"
+
+hazard.fact.min_wages:
+  unit: bool
+  default: true
+  changes: []
+
+hazard.fact.tenancy_act:
+  unit: bool
+  default: true
+  changes: []
+
+hazard.fact.rbk:
+  unit: bool
+  default: true
+  changes: []
+
+hazard.fact.h2_drive:
+  unit: bool
+  default: false
+  changes:
+    - from: "1951-01"
+      value: true
+      by: "canon:1950-part2-H2b"
+  note: "1950 part 2 H2 (b), approved 2026-10-22"
+
+hazard.fact.league_mult:
+  unit: mult
+  default: 0.8
+  changes: []
+  note: "1948 K7 League line: 'loyal opposition, joint electorates' (month-1947-1948-s1948/k7.json)"

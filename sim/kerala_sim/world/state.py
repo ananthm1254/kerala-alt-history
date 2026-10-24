@@ -9,7 +9,7 @@ import numpy as np
 
 from ..runlog import _plain
 from .contract import BaseEngine, Tick, parse_label
-from .errors import OwnershipError, ShadowLeak
+from .errors import OwnershipError, ShadowLeak, ParamError
 from .modes import Modes
 from .registry import check_ownership
 from .rng import Streams
@@ -93,6 +93,18 @@ class World:
 
     def mode_of(self, key: str, year: int) -> str:
         return self.modes.resolve(key, year)
+
+    def param(self, path: str, label: str | None = None):
+        """Value of a param at `label` (default: the current tick's label) from the params engine's tree.
+        ParamError if there is no params engine or the path is unknown."""
+        engine = self.by_key.get("params")
+        if engine is None or not hasattr(engine, "tree"):
+            raise ParamError("No params engine registered on World")
+        if label is None:
+            if self.tick is None:
+                raise ParamError("Cannot get param value without label when World.tick is None")
+            label = self.tick.label
+        return engine.tree.value(path, label)
 
     def get(self, path: str, reader: str):
         """Read a path like \"agriculture.food\" or \"agriculture.food.shortfall\".

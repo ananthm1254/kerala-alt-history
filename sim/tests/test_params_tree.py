@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+from pathlib import Path
+import pytest
+import yaml
+
+from kerala_sim import paths
+from kerala_sim.world import runner
+from kerala_sim.world.contract import Tick
+from kerala_sim.world.engines.params import ParamsEngine
+from kerala_sim.world.errors import ParamError
+from kerala_sim.world.params_tree import ParamTree
+
+
+def test_load_all():
+    tree = ParamTree.load()
+    for k in (
+        "adapter.politics.union",
+        "adapter.politics.lang_status",
+        "adapter.politics.food_premium_weight",
+    ):
+        assert tree.has(k), f"Missing adapter param: {k}"
+    for fact in (
+        "hazard.fact.cpk_parl",
+        "hazard.fact.rss_ban",
+        "hazard.fact.min_wages",
+        "hazard.fact.tenancy_act",
+        "hazard.fact.rbk",
+        "hazard.fact.h2_drive",
+        "hazard.fact.league_mult",
+    ):
+        assert tree.has(fact), f"Missing hazard fact: {fact}"
+    assert len(tree.params) == 10
+
+
+def test_value_by_date():
+    tree = ParamTree.load()
+    assert tree.value("hazard.fact.cpk_parl", "1949-03") is False
+    assert tree.value("hazard.fact.cpk_parl", "1949-04") is True
+    assert tree.value("hazard.fact.rss_ban", "1948-12") is False
+    assert tree.value("hazard.fact.rss_ban", "1949-01") is True
+    assert tree.value("hazard.fact.rss_ban", "1949-02") is False
+
+
+def test_set_appends_and_refuses_rewrite():
+    tree = ParamTree.load()
+    tree.set("hazard.fact.cpk_parl", "1952-01", False, by="canon:test")
+    assert tree.value("hazard.fact.cpk_parl", "1952-01") is False
+    with pytest.raises(ParamError):
+        tree.set("hazard.fact.cpk_parl", "1951-06", True, by="canon:test")
+
+
+def test_fact_specs_equal_old():
+    tree = ParamTree.load()
+    fixture_path = paths.SIM / "tests" / "fixtures" / "hazard_facts_before.yaml"
+    old_facts = yaml.safe_load(fixture_path.read_text(encoding="utf-8"))
+    assert tree.as_fact_specs("hazard.fact.") == old_facts
+
+
+def test_world_param():
+    w = runner.make_world(seed=1951)
+    assert w.param("adapter.politics.union", "1950-01") == 0.37
+    assert w.param("adapter.politics.lang_status", "1950-01") == 0.7
+    assert w.param("adapter.politics.food_premium_weight", "1950-01") == 0.5
+    w.tick = Tick(1950, 1)
+    assert w.param("adapter.politics.union") == 0.37
+    with pytest.raises(ParamError):
+        w.param("nonexistent.param")
+
+
+def test_roundtrip(tmp_path: Path):
+    tree = ParamTree.load()
+    plain = tree.to_plain()
+    restored = ParamTree.from_plain(plain)
+    assert restored == tree
+
+    eng = ParamsEngine()
+    eng.save(tmp_path)
+    eng2 = ParamsEngine()
+    eng2.load(tmp_path)
+    assert eng2.tree == eng.tree
