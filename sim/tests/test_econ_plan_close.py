@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from kerala_sim.econ import monthly
-from kerala_sim.econ.pipeline import Model
+from kerala_sim.econ.pipeline import H, F, G, Model
 
 YEARS = range(1949, 1961)
 
@@ -43,14 +43,45 @@ def test_month_sums_equal_year():
         np.testing.assert_allclose(np.array(r["value"]).sum(axis=1), s["gva"].reshape(s["gva"].shape[0], -1).sum(axis=1),
                                    rtol=1e-9)
         flows = monthly.annual_flows(plan, m)
-        for key in ("wage", "tax_direct", "tax_indirect", "gov_purchase", "transfer"):
+        for key in ("wage", "wage_public", "tax_direct", "tax_indirect", "gov_purchase", "transfer"):
             np.testing.assert_allclose(np.array(r[key]), flows[key], rtol=1e-9, atol=1e-12, err_msg=key)
-        np.testing.assert_allclose(np.array(r["gov_purchase"]), s["govt_consumption"].reshape(s["govt_consumption"].shape[0], -1).sum(axis=1),
+        np.testing.assert_allclose(np.array(r["gov_purchase"]) + np.array(r["wage_public"]), s["govt_consumption"].reshape(s["govt_consumption"].shape[0], -1).sum(axis=1),
                                    rtol=1e-9)
         # the profiles from the yaml (rice seasonal) keep the year too
         seasonal = monthly.run_year(plan, m, profiles=monthly.profiles_from())
-        for key in ("output_value", "wage", "gov_purchase"):
+        for key in ("output_value", "wage", "wage_public", "gov_purchase"):
             assert sum(float(mo[key][0]) for mo in seasonal) == pytest.approx(float(flows[key][0]), rel=1e-9)
+
+
+def test_govt_wages_and_purchases_against_sam_1952():
+    # F3: econ_m posts wage:public (gov to hh) for gw = govt_wage_share x G and gov_purchase:budget for G - gw.
+    # Check both against SAM cells for 1952.
+    m = _model()
+    for yr in range(1949, 1953):
+        plan = m.plan()
+        months = monthly.run_year(plan, m, flat=True)
+        s = m.close(plan, monthly.year_totals(months))
+        if yr == 1952:
+            sam = s["sam"][0]  # shape (6, 6)
+            # In SAM: (H, G) cell holds g_wages (plus other_tr, which is 0 in 1952)
+            sam_g_wages = sam[H, G]
+            # (F, G) cell holds Gc - g_wages + K_g
+            sam_gov_purchase = sam[F, G] - float(s["capital_spend"][0])
+
+            wage_public_year = sum(float(mo["wage_public"][0]) for mo in months)
+            gov_purchase_year = sum(float(mo["gov_purchase"][0]) for mo in months)
+
+            assert wage_public_year == pytest.approx(sam_g_wages, rel=1e-9)
+            assert gov_purchase_year == pytest.approx(sam_gov_purchase, rel=1e-9)
+
+            # Check posts for month 1 in Rs lakh
+            posts = monthly.posts_for(months[0], draw=0)
+            p_wp = next(p for p in posts if p["kind"] == "wage:public")
+            p_gp = next(p for p in posts if p["kind"] == "gov_purchase:budget")
+            assert p_wp["frm"] == "gov" and p_wp["to"] == "hh"
+            assert p_gp["frm"] == "gov" and p_gp["to"] == "firm"
+            assert p_wp["amount_lakh"] == pytest.approx(float(months[0]["wage_public"][0]) * monthly.LAKH_PER_CRORE)
+            assert p_gp["amount_lakh"] == pytest.approx(float(months[0]["gov_purchase"][0]) * monthly.LAKH_PER_CRORE)
 
 
 def test_utilisation_cut():
