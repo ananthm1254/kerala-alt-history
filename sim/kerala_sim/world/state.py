@@ -3,6 +3,9 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+import numpy as np
 
 from ..runlog import _plain
 from .contract import BaseEngine, Tick, parse_label
@@ -10,6 +13,9 @@ from .errors import OwnershipError, ShadowLeak
 from .modes import Modes
 from .registry import check_ownership
 from .rng import Streams
+
+if TYPE_CHECKING:
+    from .schema import Schema
 
 
 def is_plain(v) -> bool:
@@ -34,6 +40,27 @@ def _extract_plain(val):
         return None
 
 
+def _get_nested(store: dict, path: str):
+    parts = path.split(".")
+    curr = store
+    for p in parts:
+        if not isinstance(curr, dict) or p not in curr:
+            return None, False
+        curr = curr[p]
+    return curr, True
+
+
+def _set_nested(store: dict, path: str, val) -> None:
+    parts = path.split(".")
+    curr = store
+    for p in parts[:-1]:
+        if p not in curr or not isinstance(curr[p], dict):
+            curr[p] = {}
+        curr = curr[p]
+    if parts:
+        curr[parts[-1]] = val
+
+
 class World:
     def __init__(
         self,
@@ -42,6 +69,7 @@ class World:
         modes: Modes,
         run_id: str = "",
         folder: Path | None = None,
+        schema: Schema | None = None,
     ):
         self.seed = seed
         self.run_id = run_id
@@ -49,6 +77,7 @@ class World:
         self.engines = engines
         self.by_key = {e.key: e for e in engines}
         self.modes = modes
+        self.schema = schema
         self.state: dict[str, dict] = {}
         self.shadow: dict[str, dict] = {}
         self.lag: dict[str, object] = {}
@@ -132,6 +161,9 @@ class World:
                 f"Engine '{writer}' does not own path '{path}' (allowed: {allowed_writes})"
             )
 
+        if self.schema is not None and self.schema.has(path):
+            self.schema.validate_value(path, value)
+
         year = self.tick.year if self.tick is not None else 1947
         mode = self.mode_of(writer, year)
         target = self.shadow if mode == "shadow" else self.state
@@ -189,19 +221,36 @@ class World:
                     self.lag[clean] = copy.deepcopy(val)
 
     def save(self, folder: Path) -> None:
-        """folder/world.json = {\"seed\",\"run_id\",\"tick\": label or None,\"ledger\",\"state\": plain parts of self.state,
-        \"shadow\": plain parts}; a value is \"plain\" if json.dumps succeeds on it after runlog._plain(); non-plain
+        """folder/world.json = {"seed","run_id","tick": label or None,"ledger","state": plain parts of self.state,
+        "shadow": plain parts}; a value is "plain" if json.dumps succeeds on it after runlog._plain(); non-plain
         values are skipped here and each engine's own save(folder / key) is called."""
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
+        state_data = _extract_plain(self.state) or {}
+        shadow_data = _extract_plain(self.shadow) or {}
+
+        if self.schema is not None:
+            arrays_to_save: dict[str, np.ndarray] = {}
+            for path in self.schema.array_paths():
+                val, found = _get_nested(self.state, path)
+                if found and isinstance(val, np.ndarray):
+                    arrays_to_save[f"state:{path}"] = val
+                    _set_nested(state_data, path, "__array__")
+                val, found = _get_nested(self.shadow, path)
+                if found and isinstance(val, np.ndarray):
+                    arrays_to_save[f"shadow:{path}"] = val
+                    _set_nested(shadow_data, path, "__array__")
+            if arrays_to_save:
+                np.savez_compressed(folder / "arrays.npz", **arrays_to_save)
+
         data = {
             "seed": self.seed,
             "run_id": self.run_id,
             "tick": self.tick.label if self.tick is not None else None,
             "halt": self.halt,
             "ledger": _plain(self.ledger),
-            "state": _extract_plain(self.state),
-            "shadow": _extract_plain(self.shadow),
+            "state": state_data,
+            "shadow": shadow_data,
             "initialised": list(self._initialised),
             "imported": list(self._imported),
             "handed_over": list(self._handed_over),
@@ -211,7 +260,13 @@ class World:
             engine.save(folder / engine.key)
 
     @classmethod
-    def load(cls, folder: Path, engines: list[BaseEngine], modes: Modes) -> World:
+    def load(
+        cls,
+        folder: Path,
+        engines: list[BaseEngine],
+        modes: Modes,
+        schema: Schema | None = None,
+    ) -> World:
         """Inverse of save: rebuild a World with the given engines and modes, restore state/shadow/ledger/tick,
         then call engine.load(folder / key) for each engine."""
         folder = Path(folder)
@@ -222,6 +277,7 @@ class World:
             modes=modes,
             run_id=data.get("run_id", ""),
             folder=folder,
+            schema=schema,
         )
         world.ledger = data.get("ledger", [])
         world.halt = data.get("halt")
@@ -240,4 +296,17 @@ class World:
         world._handed_over = set(data.get("handed_over", []))
         for engine in world.engines:
             engine.load(folder / engine.key)
+
+        npz_file = folder / "arrays.npz"
+        if npz_file.exists():
+            with np.load(npz_file) as npz:
+                for key in npz.files:
+                    arr = np.array(npz[key], dtype=np.float64)
+                    if key.startswith("state:"):
+                        p = key[len("state:") :]
+                        _set_nested(world.state, p, arr)
+                    elif key.startswith("shadow:"):
+                        p = key[len("shadow:") :]
+                        _set_nested(world.shadow, p, arr)
+
         return world

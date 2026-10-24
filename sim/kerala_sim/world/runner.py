@@ -10,9 +10,9 @@ import pandas as pd
 from .. import calendar, paths, runlog
 from ..runlog import _plain
 from .contract import Result, Tick, labels, parse_label
-from .errors import ModeError
+from .errors import ModeError, SchemaError
 from .modes import Modes
-from . import order, registry
+from . import order, registry, schema
 from .state import World
 
 CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec", "S/D/T/L": "when due"}
@@ -40,6 +40,7 @@ def make_world(
     only: list[str] | None = None,
     modes: Modes | None = None,
     run_id: str = "",
+    schema_path: Path | None = None,
 ) -> World:
     """Load engines (registry.load_engines; default path = paths.SIM / "params" / "engines.yaml"), sort them
     (order.sort), load modes (default paths.SIM / "params" / "world_modes.yaml") unless `modes` is given, build
@@ -47,10 +48,14 @@ def make_world(
     eng_p = engines_path or (paths.SIM / "params" / "engines.yaml")
     raw_engines = registry.load_engines(eng_p, only=only)
     sorted_engines = order.sort(raw_engines)
+    sch = schema.load(schema_path)
+    problems = sch.check_engines(sorted_engines)
+    if problems:
+        raise SchemaError("; ".join(problems))
     if modes is None:
         m_p = modes_path or (paths.SIM / "params" / "world_modes.yaml")
         modes = Modes.from_yaml(m_p)
-    world = World(seed=seed, engines=sorted_engines, modes=modes, run_id=run_id)
+    world = World(seed=seed, engines=sorted_engines, modes=modes, run_id=run_id, schema=sch)
     world.engines = sorted_engines
     world.owner = registry.check_ownership(sorted_engines)
     return world
