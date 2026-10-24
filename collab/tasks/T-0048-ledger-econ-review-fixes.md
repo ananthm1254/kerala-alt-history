@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -107,4 +107,20 @@ depends: T-0041 and T-0045 merged (2026-10-24)
 - `collab/reports/T-0041.md`, `collab/reports/T-0045.md`, `sim/design/D2-ledger.md`
 
 ## Review
-<!-- Claude fills this in -->
+Claude, 2026-10-25. **Accepted and merged** (b7f995b). Items 1-3 came from agy before its weekly quota ran out; items
+4-9 from a Haiku subagent (0.38 M tokens, 68 min).
+- **Numbers:** parity 1951 and the econ fixture test pass, and the full suite passes. The T-0049 backtest (run after the
+  merge) still reproduces 1951 exactly, and the fresh 1947-51 run is unchanged.
+- **Accepted deviations:**
+  - `econ/pipeline.py` was changed outside the listed scope. The Plan's copy of the fiscal state needs it.
+  - `test_world_contract_v2.py` now uses real institutions, because item 7 rejects `a`/`b`.
+- **I-3 caveat.** The report's "falls" is measured at 1953-12 on the native replay path. On the 1951 replay path
+  (T-0049) the summed absolute I-3 gap rises, from about 4,070 to about 7,140 lakh over the ten months:
+  - item 4 moved the export duty's payer from row to firm, which uncovers the rice-import gap (gov to row, no financial
+    leg) in full;
+  - the duty now has no cash leg from firms;
+  - the Fund's legs show in bank and rbk.
+  These are MISSING-FLOW items, not errors.
+- **Found in review:** `interest_due` is not in the saved 1950 World, so on the replay path the interest computed in
+  December 1950 for 1951 is never posted. This is ledger-only; it is listed for phase B.
+- **PHASE-B items** are carried to D8 row B-12.

@@ -1,5 +1,5 @@
-status: open
-runner: Claude subagent (Haiku; agy's weekly quota is out until about 2026-10-28)
+status: reviewed
+runner: Claude (inline; one subagent spawn was left, so the test was written directly)
 created: 2026-10-25 by Claude
 phase: A, end of phase test (the user, 2026-10-25: "After completing the current implementation, test it out on the 1949-51 years
 which have already been simulated on older engines")
@@ -103,3 +103,12 @@ It must take under 60 seconds.
 - The smoke test, `tests/test_parity_1951.py` and the full suite pass.
 - `collab/reports/T-0049.md` gives what was run, the times, and the summary.
 - Commit message: `T-0049: phase A test on 1949-51 against the approved runs`.
+
+## Review
+Claude, 2026-10-25. Done inline; see `collab/reports/T-0049.md`. Deviations from the spec:
+- **The smoke test's econ_m check** uses a fresh run to 1950-03, because econ_m is inactive on the replay path (finding 1
+  in the report).
+- **Runs are not redirected to a temporary folder.** `y1951.load_world` reads the approved World from `paths.RUNS`. The
+  script never calls `write_run`, so nothing is written under `sim/runs/`.
+- **The age-shape check** uses Part 2 at 1 January 1951. Part 1 starts from the census shape itself (A-DM2-1), so
+  comparing there would be circular.
