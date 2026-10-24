@@ -49,26 +49,25 @@ Tagging scheme:
   - `Cochin`: Historic and colonial official name.
   - `Kochi`: Reverted officially to native Malayalam name in 1996. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kochi`), quote: `"reverted to its native Malayalam name, Kochi"`.
 - **Functions**:
-  - `port`: Modern deep-water port on Willingdon Island, opened to ocean steamships May 26, 1928, declared a major port on August 1, 1936. Source: The Hindu (`https://www.thehindu.com/news/cities/Kochi/cochin-port-history/article19403881.ece`), quote: `"first steamship (SS Padma) successfully sailed through the newly cut channel into the inner harbour... August 1, 1936: Cochin was officially declared a major port"`.
-  - `commercial_hub`: Commercial and financial capital of the region. Source: Wikipedia (`https://en.wikipedia.org/wiki/Travancore-Cochin`), quote: `"Functioned as the commercial and financial capital of Kerala with major port and booming trade"`.
-  - `judiciary`: Seat of High Court of Travancore-Cochin from July 7, 1949. Source: Supreme Court e-Committee (`https://ecommitteesci.gov.in/history-high-court-of-kerala`), quote: `"High Court of Travancore-Cochin was inaugurated with its primary seat at Ernakulam on July 7, 1949"`.
-  - `education`: Maharaja's College, Ernakulam (est. 1875). Source: Wikipedia (`https://en.wikipedia.org/wiki/Maharaja%27s_College,_Ernakulam`), quote: `"upgraded into a college in 1875 (initially as Ernakulam College, and later renamed Maharaja's College in 1925)"`.
+  - `port`: Modern deep-water port on Willingdon Island, established in 1928. Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Port`), quote: `"The port is governed by the Cochin Port Authority (CoPA), a Government of India establishment. It was established in 1928"`.
+  - `commercial_hub`: Commercial and financial capital of the region.
+  - `judiciary`: Seat of High Court of Travancore-Cochin from July 7, 1949. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kerala_High_Court`), quote: `"the High Court of Travancore-Cochin was established at Kochi on 7 July 1949 under the Travancore-Cochin High Court Act (1949)."`.
+  - `education`: Maharaja's College, Ernakulam (est. 1875). Source: Wikipedia (`https://en.wikipedia.org/wiki/Maharaja%27s_College,_Ernakulam`), quote: `"1875 - The Cochin Rajas Elementary school started by Cochin Sarkar is upgraded into a college."`.
 - **Economic Base**: Maritime port logistics, coir, spice trade centered in Mattancherry.
 - **Institutions**:
-  - Cochin Port Trust / Harbour Administration (1936).
+  - Cochin Port Authority (1928). Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Port`), quote: `"The port is governed by the Cochin Port Authority (CoPA), a Government of India establishment. It was established in 1928"`.
   - High Court of Travancore-Cochin (1949).
   - Maharaja's College (1875).
-  - Paradesi Synagogue (1568). Source: Wikipedia (`https://en.wikipedia.org/wiki/Paradesi_Synagogue`), quote: `"Built in 1568 by the Sephardic Jewish community... stands as the oldest active synagogue in the Commonwealth of Nations and is a major heritage landmark in Kochi's Jew Town"`.
+  - Paradesi Synagogue (1568). Source: Wikipedia (`https://en.wikipedia.org/wiki/Paradesi_Synagogue`), quote: `"The Paradesi Synagogue or the Mattancherry Synagogue is a synagogue located in Mattancherry Jew Town, a suburb of Kochi... completed = 1568"`.
 - **Culture**:
   - Cochin Jewish heritage, Mattancherry palace, port culture.
 - **Politics**:
-  - Multi-jurisdictional urban area until 1967 merger into Cochin Corporation. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kochi_Municipal_Corporation`), quote: `"amalgamating three historical municipalities—Ernakulam, Mattancherry... and Fort Kochi"`.
+  - Multi-jurisdictional urban area until 1967 merger into Cochin Corporation. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kochi_Municipal_Corporation`), quote: `"Fort Kochi, which was a part of Malabar District until 1956, was made a municipality on 1 November 1866... After independence, these 3 municipalities remained"`.
 - **Links**:
-  - Deep-water ship channel (1928).
-  - Ernakulam Junction railway station (1932).
-  - Cochin Harbour Terminus (1943). Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus`), quote: `"Cochin Harbour Terminus (CHTS): Located on Willingdon Island, it was officially opened in 1943... Ernakulam Junction (ERS): Opened earlier in 1932"`.
+  - Modern deep-water port opened in 1928.
+  - Cochin Harbour Terminus (1943). Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus_railway_station`), quote: `"The passenger trains became operational from the station in 1943 with the introduction of Cochin-Shornur Junction passenger."`.
 - **Rivalries & Pairings**:
-  - Trivandrum (commercial and judicial center vs administrative capital).
+  - Trivandrum (commercial and judicial center vs original capital). Source: Wikipedia (`https://en.wikipedia.org/wiki/Travancore-Cochin`), quote: `"Its original capital was Trivandrum ."`.
 
 ## 3. Calicut (`calicut`)
 
