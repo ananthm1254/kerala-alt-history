@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -74,4 +74,9 @@ the real rates (SRS from 1970–71; census-based estimates before) and the real 
 - `sim/data/manual/census.csv` (the existing pre-1951 census rows; do not change it)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-24 by Claude, with corrections. The first run hit agy's one-hour limit with nothing written (1.90
+M tokens); a 0.24 M follow-up wrote the files from what it had downloaded. Checked: the census totals 1961-2001
+match the real censuses; 1971-2001 groups sum to the totals; 1961 groups fall 1.43 M short (lowered to [W]); 1951
+is the 10% sample in ten-year groups; 2011 ages missing. The SRS series were checked against the PDF's text
+(the IMR column is scattered by the text layer; read in order it matches). Labels normalised to the spec. The
+education x activity table was not found (a scanned image). Corrections are listed at the end of the research file.

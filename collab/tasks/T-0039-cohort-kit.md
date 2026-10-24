@@ -3,7 +3,7 @@ runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
 phase: A-5a (sim/design/D8-build-phase-A.md)
-depends: T-0038 merged (its CSVs are the backtest's input); independent of the World core tasks
+depends: T-0038 merged (2026-10-24); independent of the World core tasks
 
 # T-0039: K5 cohort kit and its real-Kerala backtest 1951–2011 (deep simulation A-5a)
 
@@ -101,6 +101,15 @@ def life_expectancy(mx: np.ndarray) -> float           # the life table used by 
   - an age profile of 70% aged 20–34 and 30% aged 35–49, male share 0.85 (A-CO9, weak; documented as such);
   - zero before 1971 (A-CO10).
 - **Run.** Monthly from 1951-03 to 2011-03.
+
+**What the T-0038 data give** (reviewed 2026-10-24; labels are lower case, sex `t`/`m`/`f`, `e0` for life
+expectancy):
+- 1951 ages are the census's 10% sample in ten-year groups. Use the shape scaled to the 1951 total (Travancore-Cochin
+  + Malabar), split evenly into single years (A-CO5).
+- 1961 groups are `[W]`; use only the 1961 total and skip the 1961 0–14 bar.
+- 2011 has no age rows. The 2011 total target is the sum of `pop2011` over the 63 Kerala-district taluks in
+  `sim/data/politics/geography/taluks_base.csv` (districts 588–601); skip the 2011 0–14 bar.
+- SRS rates: CBR, CDR, IMR and TFR yearly 1971–2011; ASFR and ASDR as given; pre-SRS decade CBR and CDR.
 
 **Report** to `REPORT_cohort.md`:
 - the total population and the 0–14 share at every census year (1961 … 2011), against the census;
