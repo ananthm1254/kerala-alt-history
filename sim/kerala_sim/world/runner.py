@@ -9,11 +9,13 @@ import pandas as pd
 
 from .. import calendar, paths, runlog
 from ..runlog import _plain
+from .canon import CanonSource
 from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
 from .errors import ModeError, PostError, SchemaError
 from .events import load_taxonomy, reset_counters
 from .modes import Modes
 from . import order, registry, schema
+from . import steer as S
 from .order import _phase_index
 from .state import World
 
@@ -327,20 +329,33 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
     return record
 
 
+def snapshot(world: World, folder: Path) -> Path:
+    """A monthly snapshot: World.save into `folder`, and the random streams beside it (streams.json), so a rollback
+    restores both and redraws what the original run drew."""
+    folder = Path(folder)
+    world.save(folder)
+    (folder / "streams.json").write_text(json.dumps(world.streams.to_plain()), encoding="utf-8")
+    return folder
+
+
 def run(
     world: World,
     start: str,
     end: str,
     canon_source=None,
     calendar_fn: Callable[[int, int], list] | None = None,
+    snapshot_dir: Path | None = None,
 ) -> World:
     """For each label in contract.labels(start, end): step_month(world, Tick(y, m), canon_source,
-    dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)"""
+    dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)
+    With snapshot_dir, each month is snapshotted after its step to snapshot_dir/<label> (see snapshot)."""
     for lbl in labels(start, end):
         y, m = parse_label(lbl)
         tick = Tick(y, m)
         dues = calendar_fn(y, m) if calendar_fn is not None else None
         step_month(world, tick, canon_source=canon_source, dues=dues)
+        if snapshot_dir is not None:
+            snapshot(world, Path(snapshot_dir) / lbl)
         if world.halt:
             break
     return world
@@ -413,3 +428,25 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
 
     world.run_id = r.run_id
     return r.dir
+
+
+def run_steer(steer: dict, start: str | None = None, end: str | None = None, snapshots: bool = True,
+              log: bool = True) -> tuple[World, Path]:
+    """`run <year>`: the year's canon seed (steer.seeds.canon) from its steering file, month by month from the month
+    after start_from to December (or `end`), with monthly snapshots under <run>/snapshots/<YYYY-MM>/ (World.save plus
+    streams.json). Writes a new run id, world-<start>_<end>-steer-s<seed>; an existing id is an error (never
+    overwritten). Halts as the other runs do. Returns (world, run folder)."""
+    w = S.load_world(steer)
+    start = start or S.first_label(w)
+    end = end or S.default_end(steer)
+    period = f"{start}_{end}"
+    run_id = f"world-{period}-steer-s{w.seed}"
+    if (paths.RUNS / run_id).exists():
+        raise FileExistsError(f"run {run_id} exists; steering runs are never overwritten")
+    w.run_id = "world-run"                    # write_run stamps the real run id on events made during the run
+    snap_root = paths.RUNS / run_id / "snapshots" if snapshots else None
+    run(w, start, end, canon_source=CanonSource(), snapshot_dir=snap_root)
+    out = write_run(w, period=period, tag="steer", log=log,
+                    summary=f"{steer['year']} steering run, {start} to {end} (steer/{steer['year']}.yaml, "
+                            f"start_from {steer.get('start_from')})")
+    return w, out
