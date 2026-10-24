@@ -40,6 +40,25 @@ multi-file features.
    picks the oldest `open` task marked `runner: ide`, sets it to `claimed`, works on branch `agy/T-NNNN`, writes the
    report and sets `done`. Use this for research that needs the web or long back-and-forth.
 
+## Usage limits (user, 2026-10-24: "keep an eye on agy usage limits")
+agy has no quota command, but every run's result carries its token usage. The dispatcher:
+- logs it, one row per run, to `C:\Users\anant\kerala-agy\usage.csv`, and prints it after each run;
+- flags any quota or rate-limit text in the output as `QUOTA OR RATE LIMIT`;
+- refuses to start a third worker run while two are active (`--force` overrides). It also notes any interactive agy
+  session, which shares the account's limits.
+
+`python tools/agy_dispatch.py <task> --usage` prints totals by day and model and the largest runs.
+
+Rough sizes so far:
+- **code tasks**: 0.4–0.7 M tokens;
+- **research tasks**: 1–2 M tokens;
+- **2026-10-22**: 32 runs, 22.5 M in all.
+
+Rules:
+- Claude checks the log before each dispatch, and dispatches at most two worker runs at once.
+- Claude keeps Claude models on agy for real fallbacks only.
+- On any quota flag, Claude stops dispatching and tells the user.
+
 ## Models (the task's `model:` line; `agy models` lists them)
 User direction, 2026-10-21: agy's Claude models may be used until their quota runs out, then fall back to Gemini.
 **Google gives Claude models on Antigravity much smaller limits than Gemini Flash**, so Gemini is the workhorse.

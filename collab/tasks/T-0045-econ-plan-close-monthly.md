@@ -1,6 +1,6 @@
 status: open
 runner: cli
-model: claude-sonnet-4-6
+model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
 phase: A-7 (sim/design/D8-build-phase-A.md)
 depends: T-0040 and T-0041 merged. **Claude finalises this spec against the merged code before dispatch**; a

@@ -107,6 +107,58 @@ def run_agy(tid, rel, wt, model, followup, timeout, safe):
 
 URL = re.compile(r"https?://[^\s)\]>\"'`,]+")
 
+USAGE = AGY_HOME / "usage.csv"      # one row per agy run (user, 2026-10-24: keep an eye on agy usage limits)
+QUOTA = re.compile(r"quota|rate.?limit|resource.?exhausted|\b429\b|too many requests|usage limit", re.I)
+MAX_ACTIVE = 2                      # PROTOCOL.md: at most two agy runs at once
+
+
+def log_usage(tid, model, result, stderr):
+    """Append the run's token usage to USAGE and return a QUOTA warning string if the run hit a limit."""
+    u = result.get("usage") or {}
+    new = not USAGE.exists()
+    with USAGE.open("a", encoding="utf-8") as f:
+        if new:
+            f.write("finished,task,model,status,seconds,input_tokens,output_tokens,thinking_tokens,cache_read_tokens,"
+                    "total_tokens\n")
+        f.write(",".join(str(x) for x in (datetime.now().isoformat(timespec="seconds"), tid, model,
+                                           result.get("status"), round(result.get("duration_seconds", 0) or 0),
+                                           u.get("input_tokens", ""), u.get("output_tokens", ""),
+                                           u.get("thinking_tokens", ""), u.get("cache_read_tokens", ""),
+                                           u.get("total_tokens", ""))) + "\n")
+    text = f"{stderr}\n{result.get('error', '')}\n{str(result.get('response', ''))[-3000:]}"
+    hit = QUOTA.search(text)
+    return f"QUOTA OR RATE LIMIT: '{hit.group(0)}' in the run output; check before dispatching more" if hit else ""
+
+
+def usage_report(days=7):
+    """Print total tokens per day and model from USAGE, and the largest runs."""
+    if not USAGE.exists():
+        print("no usage logged yet")
+        return
+    import csv
+    from collections import defaultdict
+    rows = list(csv.DictReader(USAGE.open(encoding="utf-8")))
+    by = defaultdict(lambda: [0, 0])
+    for r in rows:
+        k = (r["finished"][:10], r["model"])
+        by[k][0] += int(r["total_tokens"] or 0)
+        by[k][1] += 1
+    for (day, model), (tok, n) in sorted(by.items())[-days * 3:]:
+        print(f"{day}  {model:28s} runs {n:2d}  total tokens {tok / 1e6:6.2f} M")
+    for r in sorted(rows, key=lambda r: -int(r["total_tokens"] or 0))[:5]:
+        print(f"  largest: {r['task']} {r['model']} {int(r['total_tokens'] or 0) / 1e6:.2f} M ({r['status']})")
+
+
+def active_runs():
+    """(worker runs, other agy processes) running now. A worker run is a headless `agy -p` started by this script
+    ("You are the worker" in its command line); others are interactive sessions, which share the same account limits."""
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name='agy.exe'\" | "
+          "ForEach-Object { $_.CommandLine }")
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, encoding="utf-8")
+    lines = [l for l in r.stdout.splitlines() if l.strip()]
+    workers = sum(1 for l in lines if "You are the worker" in l)
+    return workers, len(lines) - workers
+
 
 def url_check(tid, branch):
     """URLs added on the branch that never appear in any logged tool call (opened or searched) of any run."""
@@ -142,15 +194,32 @@ def main():
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--safe", action="store_true", help="use the settings.json allow-list instead of skipping permissions")
+    ap.add_argument("--usage", action="store_true", help="print the agy token usage log and exit")
+    ap.add_argument("--force", action="store_true", help="dispatch even if MAX_ACTIVE agy runs are active")
     a = ap.parse_args()
+    if a.usage:
+        usage_report()
+        return
     path, rel = find_task(a.task)
     meta, scope = task_meta(path.read_text(encoding="utf-8"))
     branch, wt = ensure_worktree(a.task)
+    if not a.summary and not a.followup and not a.force:
+        n, other = active_runs()
+        if other:
+            print(f"note: {other} other agy session(s) open (interactive); they share the account's limits")
+        if n >= MAX_ACTIVE:
+            sys.exit(f"{n} agy worker runs are active (limit {MAX_ACTIVE}); wait, or pass --force")
     if not a.summary:
         result, err = run_agy(a.task, rel, wt, meta.get("model", "gemini-3.8-flash-high"), a.followup, a.timeout,
                               a.safe)
         print(f"agy status {result.get('status')}  turns {result.get('num_turns')}  "
               f"{result.get('duration_seconds', 0):.0f}s  denied {result.get('denied_actions', [])}")
+        u = result.get("usage") or {}
+        print(f"usage: total {u.get('total_tokens', '?')} tokens (input {u.get('input_tokens', '?')}, "
+              f"output {u.get('output_tokens', '?')}, thinking {u.get('thinking_tokens', '?')})")
+        warn = log_usage(a.task, meta.get("model", "gemini-3.8-flash-high"), result, err)
+        if warn:
+            print(warn)
         if err.strip():
             print("stderr: " + err.strip()[-1500:])
         print("response: " + str(result.get("response", ""))[-2000:])
