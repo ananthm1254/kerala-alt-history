@@ -13,11 +13,14 @@ A steering object is the plain dict that `load(year)` returns. Keys (all optiona
 from __future__ import annotations
 
 import copy
+import json
+import shutil
 from pathlib import Path
 
 import yaml
 
 from .. import paths
+from .contract import parse_label
 from .rng import Streams
 from .state import World
 
@@ -231,4 +234,105 @@ def default_end(steer: dict) -> str:
     return f"{steer['year']}-12"
 
 
-__all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end"]
+def run_id_for(steer: dict) -> str:
+    """The run id of the year's steering run: world-<first month>_<YYYY-12>-steer-s<canon seed>. The first month is the
+    month after the tick of the start_from World."""
+    sf = steer.get("start_from")
+    if not isinstance(sf, str):
+        raise SteerError(f"steering {steer['year']}: start_from must be a saved World to name its run")
+    tick = json.loads((paths.RUNS / sf / "world.json").read_text(encoding="utf-8")).get("tick")
+    if not tick:
+        raise SteerError(f"start_from {sf} has no tick")
+    y, m = parse_label(tick)
+    start = f"{y + 1}-01" if m == 12 else f"{y}-{m + 1:02d}"
+    return f"world-{start}_{default_end(steer)}-steer-s{steer['seeds']['canon']}"
+
+
+def resolve_decisions(steer: dict) -> list[dict]:
+    """The steering file's decisions, each resolved to the proposal it names (in the run's proposals.json), sorted by
+    the proposal's iso date: {target, id, run, iso, shock (approved, with the value overrides), when (year, month)}."""
+    out = []
+    cache: dict[str, list] = {}
+    for dec in steer.get("decisions") or []:
+        run = dec["run"]
+        if run not in cache:
+            p = paths.RUNS / run / "proposals.json"
+            if not p.is_file():
+                raise SteerError(f"decision: proposals of run {run} not found ({p})")
+            cache[run] = json.loads(p.read_text(encoding="utf-8"))
+        found = [x for x in cache[run] if x.get("id") == dec["proposal"]]
+        if len(found) != 1 or "shock" not in found[0]:
+            raise SteerError(f"decision: proposal {dec['proposal']} with a shock is not in run {run}")
+        x = found[0]
+        sh = dict(x["shock"], approved=True)
+        if "value" in dec:
+            sh["value"] = {**(sh.get("value") or {}), **dec["value"]}
+        y, m = int(x["iso"][:4]), int(x["iso"][5:7])
+        out.append({"target": dec["target"], "id": x["id"], "run": run, "iso": x["iso"], "shock": sh,
+                    "when": (y, m)})
+    return sorted(out, key=lambda d: d["iso"])
+
+
+def approve(steer: dict, run_id: str | None = None, write: bool = False) -> Path:
+    """`approve <year>`: copy the steering run's world/ to world_approved/ (a new folder: an existing one is an error),
+    load it, apply the steering file's decisions in iso order through each target engine's apply_decision(world,
+    decision), and save it back. With write, the canon_runs.yaml row and the world_modes.yaml import rule for the year
+    are written too (write_approval). Returns the world_approved folder."""
+    from .runner import make_world
+
+    steer = validate(copy.deepcopy(steer))
+    run_id = run_id or run_id_for(steer)
+    folder = paths.RUNS / run_id
+    src = folder / "world"
+    dst = folder / "world_approved"
+    if not (src / "world.json").is_file():
+        raise SteerError(f"no run world at {src}")
+    if dst.exists():
+        raise FileExistsError(f"{dst} exists; an approved World is never overwritten")
+    decisions = resolve_decisions(steer)
+    shutil.copytree(src, dst)
+    w0 = make_world(seed=steer["seeds"]["canon"])
+    w = World.load(dst, w0.engines, w0.modes)
+    by = {e.key: e for e in w.engines}
+    for d in decisions:
+        eng = by.get(d["target"])
+        if eng is None or not hasattr(eng, "apply_decision"):
+            raise SteerError(f"decision {d['id']}: engine '{d['target']}' has no apply_decision")
+        eng.apply_decision(w, d)
+        print(d["iso"], d["shock"].get("decision"), json.dumps(d["shock"].get("value"), ensure_ascii=False)[:100])
+    w.save(dst)
+    if write:
+        write_approval(steer, run_id)
+    return dst
+
+
+def write_approval(steer: dict, run_id: str) -> None:
+    """approve --write: the canon_runs.yaml row for the year's span (month = the run) and the world_modes.yaml import
+    rule for the year, appended or inserted as text so the files' comments stay. Canon: only after the user's approval."""
+    import re
+    from .canon import CANON_RUNS
+
+    year = steer["year"]
+    start = run_id.split("_", 1)[0][len("world-"):]
+    row = f'- {{span: "{start}..{year}-12", month: {run_id}}}\n'
+    text = CANON_RUNS.read_text(encoding="utf-8")
+    if row not in text:
+        CANON_RUNS.write_text(text.rstrip("\n") + "\n" + row, encoding="utf-8")
+    modes_p = paths.SIM / "params" / "world_modes.yaml"
+    lines = modes_p.read_text(encoding="utf-8").splitlines(keepends=True)
+    if any(ln.startswith(f'  - {{years: "{year}"') for ln in lines):
+        return
+    template = next((ln for ln in lines if 'years: "1947-1949"' in ln and "mode: import" in ln), None)
+    if template is None:
+        raise SteerError("world_modes.yaml has no import rule to copy the engine list from")
+    engines = re.search(r"engines: (\[[^\]]*\])", template).group(1)
+    new_rule = f'  - {{years: "{year}", engines: {engines}, mode: import}}\n'
+    idx = next((k for k, ln in enumerate(lines) if ln.startswith('  - {years: "1950-"')), None)
+    if idx is None:
+        raise SteerError("world_modes.yaml has no 1950- rule to insert before")
+    lines.insert(idx, new_rule)
+    modes_p.write_text("".join(lines), encoding="utf-8")
+
+
+__all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end",
+           "approve", "resolve_decisions", "run_id_for"]

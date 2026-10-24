@@ -7,6 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..errors import ModeError
+from ...legislature.constitution import apply_decision as apply_constitution_decision
 from ...legislature.engine import Legislature
 from .agriculture import prev_label
 
@@ -145,6 +146,14 @@ class LegislatureMonthly(BaseEngine):
             proposals=[{"engine": "legislature", **p} for p in r["proposals"]],
             indicators=r["indicators"],
         )
+
+    def apply_decision(self, world, decision: dict) -> None:
+        """An approved decision (T-0042, `approve`): decision = {"shock": the proposal's shock with approved True and
+        the value as applied, "when": (year, month) of the proposal}. Calls kerala_sim.legislature.constitution's
+        apply_decision on this engine's Legislature and changes nothing else (not world.state)."""
+        if self.leg is None:
+            raise ModeError("legislature has no state to apply a decision to")
+        apply_constitution_decision(self.leg, decision["shock"], tuple(decision["when"]))
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)

@@ -103,3 +103,64 @@ def test_run_1951_parity(runs_tmp):
     pd.testing.assert_frame_equal(df_new[df_approved.columns], df_approved, check_exact=True)
     with pytest.raises(FileExistsError):
         runner.run_steer(steer.load(1951), log=False)
+
+
+def _files(folder: Path) -> list[str]:
+    return sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+
+
+def same_world(ref: Path, new: Path) -> list[str]:
+    """Constraint (b) of T-0042: the new World folder reproduces the approved one. Returns the extra files it has (they
+    must lie under engines the approved world.json does not list as initialised). Raises AssertionError otherwise.
+    - every approved file exists in the new folder;
+    - extra files only under engines not in the approved `initialised`;
+    - .json files equal after json.load, except: top-level keys the approved file lacks must be empty ([] or {}), and
+      the lists initialised, imported and handed_over are compared as sets; legislature/legislature_state.json equal;
+    - .csv equal as tables (same columns and rows, numbers to 1e-12 relative); .npz arrays equal; other files byte-equal.
+    """
+    import numpy as np
+    ref_files, new_files = _files(ref), _files(new)
+    missing = sorted(set(ref_files) - set(new_files))
+    assert not missing, f"files missing from the new World: {missing}"
+    init = set(json.loads((ref / "world.json").read_text(encoding="utf-8"))["initialised"])
+    extra = sorted(set(new_files) - set(ref_files))
+    for f in extra:
+        assert f.split("/")[0] not in init, f"extra file under an initialised engine: {f}"
+    for f in ref_files:
+        a, b = ref / f, new / f
+        if f == "legislature/legislature_state.json":
+            assert json.loads(a.read_text(encoding="utf-8")) == json.loads(b.read_text(encoding="utf-8")), f
+        elif f.endswith(".json"):
+            ja = json.loads(a.read_text(encoding="utf-8"))
+            jb = json.loads(b.read_text(encoding="utf-8"))
+            if isinstance(ja, dict) and isinstance(jb, dict):
+                for k in [k for k in jb if k not in ja]:
+                    assert jb[k] in ([], {}), f"{f}: key '{k}' is not in the approved file and not empty"
+                    del jb[k]
+                for k in ("initialised", "imported", "handed_over"):
+                    if k in ja and k in jb:
+                        assert set(ja.pop(k)) == set(jb.pop(k)), f"{f}: {k} differs as a set"
+            assert ja == jb, f
+        elif f.endswith(".csv"):
+            da, db = pd.read_csv(a), pd.read_csv(b)
+            assert list(da.columns) == list(db.columns), f
+            pd.testing.assert_frame_equal(da, db, check_exact=False, rtol=1e-12, atol=0, check_dtype=False)
+        elif f.endswith(".npz"):
+            with np.load(a) as A, np.load(b) as B:
+                assert sorted(A.files) == sorted(B.files), f
+                for k in A.files:
+                    assert np.array_equal(A[k], B[k]), f"{f}: {k}"
+        else:
+            assert a.read_bytes() == b.read_bytes(), f
+    return extra
+
+
+def test_approve_1951_parity(runs_tmp):
+    dst = steer.approve(steer.load(1951), run_id=APPROVED.name)
+    assert dst == runs_tmp / APPROVED.name / "world_approved"
+    extra = same_world(APPROVED / "world_approved", dst)
+    assert extra == ["params/tree.json"]
+    # the approved run itself is not touched by the command
+    assert not (APPROVED / "world_approved" / "params").exists()
+    with pytest.raises(FileExistsError):
+        steer.approve(steer.load(1951), run_id=APPROVED.name)

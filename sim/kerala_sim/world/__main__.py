@@ -186,6 +186,12 @@ def cmd_check(args):
         sys.exit(1)
 
 
+def cmd_approve(args):
+    steer = steer_mod.load(args.year)
+    dst = steer_mod.approve(steer, run_id=args.run, write=args.write)
+    print(f"approved: {dst}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -220,6 +226,12 @@ def main(argv=None):
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
     p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
 
+    # approve
+    p_approve = sub.add_parser("approve", help="Approve a steering run: world_approved/ with the year's decisions")
+    p_approve.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_approve.add_argument("--run", type=str, default=None, help="Run id (default: the year's steering run)")
+    p_approve.add_argument("--write", action="store_true", help="Also write the canon_runs.yaml row and world_modes.yaml rule")
+
     # check
     p_check = sub.add_parser("check", help="Run consistency checks on a run")
     p_check.add_argument("run", help="Run id or path")
@@ -237,6 +249,8 @@ def main(argv=None):
         cmd_diff(args)
     elif args.subcommand == "check":
         cmd_check(args)
+    elif args.subcommand == "approve":
+        cmd_approve(args)
 
 
 if __name__ == "__main__":
