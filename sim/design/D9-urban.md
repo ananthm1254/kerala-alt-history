@@ -94,6 +94,54 @@ the cohort array 242,400 cells (2 MB).
   - Port cities' activity follows trade volumes.
   - Pilgrimage towns (Guruvayur, Sabarimala's base towns) follow festival calendars.
 
+### 4.4a Cities with their own identity (added 2026-10-24 at the user's request)
+§4.1–4.3 give every city the same machinery, with only a list of functions to tell them apart. A real city has a
+character: who lives there, what it makes, its institutions, festivals and clubs, its politics, and its rivals. That
+character shapes what happens to it, and the encyclopaedia needs it. So each major city gets a **profile** and a
+**memory**.
+
+**Profile** (`sim/places/cities/<id>.yaml`, one file per city, sourced):
+- **Names.**
+  - `id` and `wiki` follow the existing place pages, which use the period names: `trivandrum`, `cochin`,
+    `calicut`, `quilon`, `mangalore`, `thrissur`, `alappuzha`, `cannanore`, `tellicherry`, `kottayam`, `palakkad`.
+  - `names_by_era` covers renaming, which is itself a possible event.
+- **Baseline 1947.** Population, area, community and language mix, sector location quotients (the economic base),
+  the port and rail links. From the 1951 census and research task R-U1, scaled to canon.
+- **Functions with weights.** Capital, port, trade, industry, education, pilgrimage, military, plantation service
+  town. For example, the capital's weight comes from the ministries; the port's from tonnage.
+- **Institutions.** The entity ids of the city's university and colleges, hospitals, the port trust, newspapers,
+  clubs, temples, churches and mosques of note, and the big firms.
+- **Cultural signature.** Recurring events tied to the city: its festivals (the calendar already has Thrissur Pooram
+  and the Punnamada boat race), arts, sport (clubs, grounds), cuisine and crafts where documented. Each event is a
+  calendar entry, so the city's year has its own rhythm.
+- **Political profile.** Party base, unions, the community organisations that are strong there, and the seats
+  inside it.
+- **Relations.** Rivalries and pairings, such as the capital against the commercial port city, or a regional
+  centre's pull on its hinterland. Each comes with its reason.
+- Every real fact carries a source. The canon facts come from the existing `wiki/places/*.md` pages, so profiles
+  and pages never disagree.
+
+**Memory and dynamics** (the `cities` engine, in D-urban):
+- **City state.** Population by cell (the `city` places), output by sector, the land price, service capacity, the
+  municipality's accounts and council (the mayor or chairman is a K8 person), and a **civic identity** index.
+- **Functions drift with what happens.** Port tonnage, a new university, an IT park or the capital's payroll each
+  change a function's weight, so a city can become something new, and the profile records when.
+- **Competition for siting.** When the government agent places a port, a university, a plant or an institute, the
+  candidate cities compete. The score combines:
+  - fit (functions, land, power, labour);
+  - cost;
+  - lobbying (the weight of the city's MLAs in the coalition, its community organisations, its business groups).
+
+  Losing cities accumulate grievance. This is how a "Malabar is neglected" or "Canara is left out" feeling arises
+  from causes. It feeds the regional identity axis (D10, G-12) and politics.
+- **Signature events persist and can change.** A festival's size follows the economy and religious life. A club's
+  strength follows the K2 ratings. A disaster or a riot becomes part of the city's history.
+- **Its own page.** Every event carries a place, so each city page gets an auto-built infobox (population, mayor,
+  economy, institutions) and a history timeline. Writers turn that into prose.
+
+**Starting cities**: the eleven above. Smaller towns get a light profile (functions and population) and can be
+promoted to the full profile when they pass a size or function threshold.
+
 ### 4.4 Prices and households
 - An urban/rural CPI pair, with urban baskets heavier in rent and services. The household income cells gain the
   settlement class: `hh.income[t, u, c, q]`.
@@ -125,6 +173,8 @@ the cohort array 242,400 cells (2 MB).
 of the demography retro-fill amendment (D7).
 
 ## 7. Research needed (one agy task, R-U1)
+0. A profile per starting city (§4.4a): 1951 population, area, community and language mix, economic base,
+   institutions, signature festivals and clubs, port and rail; each line sourced.
 1. The 1951 census populations of every town in Travancore-Cochin, Malabar and South Canara, with the urban
    share by district.
 2. Real Kerala city populations 1961–2011.
@@ -132,7 +182,7 @@ of the demography retro-fill amendment (D7).
 4. The urban–rural wage and consumption gap (NSS).
 5. Agglomeration elasticities from published reviews, with sources.
 
-## 8. Other structural gaps of the same kind (the survey turned these up)
+## 8. Other structural gaps of the same kind (superseded by the full audit in `D10-coverage-gaps.md`)
 These are smaller and cheap now, harder to add later. Each is a suggestion for the user.
 | Gap | Suggestion | Where |
 |---|---|---|

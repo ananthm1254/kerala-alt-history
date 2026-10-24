@@ -24,7 +24,8 @@ a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 | `D6-steering.md` | `steer/<year>.yaml`, the generic commands, the generated year proposal, fork detection, autonomy, rollback |
 | `D7-canon-conditioning.md` | How deep engines run over approved years without changing approved numbers |
 | `D8-build-phase-A.md` | Phase A tasks with scopes, interfaces, tests and gates; sketches of B–F |
-| `D9-urban.md` | **Proposed addendum (2026-10-24, not yet approved)**: settlement classes, urbanisation, city economies, municipal finance; plus four smaller structural gaps |
+| `D9-urban.md` | **Proposed addendum (2026-10-24, not yet approved)**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
+| `D10-coverage-gaps.md` | **Proposed (2026-10-24, not yet approved)**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
 
 ## Glossary
 | Term | Meaning |
