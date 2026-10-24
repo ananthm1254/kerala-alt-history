@@ -9,13 +9,13 @@ baseline_1951:
   communities: []
   languages: []
 functions:
-  - {function: "capital", evidence: "Administrative capital housing the seat of government (the Secretariat and the Legislature)", tag: "[S]", src: 2}
-  - {function: "education", evidence: "University of Travancore established on November 1, 1937, first university in the region", tag: "[S]", src: 3}
-  - {function: "healthcare", evidence: "Government Medical College, Thiruvananthapuram established in 1951 as Kerala's first-ever medical institution", tag: "[S]", src: 4}
-  - {function: "pilgrimage", evidence: "Sri Padmanabhaswamy Temple located in the heart of the city", tag: "[S]", src: 5}
+  - {function: "capital", evidence: "Its original capital was Trivandrum", tag: "[S]", src: 2}
+  - {function: "education", evidence: "the University of Kerala was founded on November 1, 1937, as the University of Travancore", tag: "[S]", src: 3}
+  - {function: "healthcare", evidence: "Founded in 1951, it was inaugurated by Prime Minister Jawaharlal Nehru and is Kerala's first ever Medical College", tag: "[S]", src: 4}
+  - {function: "pilgrimage", evidence: "Apart from the famous Padmanabhaswamy Temple, the city's architecture is championed by the Napier Museum", tag: "[S]", src: 5}
 economic_base:
-  - {sector: "government_administration", evidence: "Administrative capital housing the seat of government", tag: "[S]", src: 2}
-  - {sector: "services_and_commerce", evidence: "Livelihood classes dependent on Other services and miscellaneous sources, and Commerce", tag: "[S]", src: 1}
+  - {sector: "government_administration", evidence: "Its original capital was Trivandrum", tag: "[S]", src: 2}
+  - {sector: "services_and_commerce", evidence: "State capital administrative and urban commerce", tag: "[W]", src: null}
 institutions:
   - {name: "Kerala Government Secretariat", kind: "government", founded: 1869, tag: "[S]", src: 6}
   - {name: "University of Travancore", kind: "university", founded: 1937, tag: "[S]", src: 3}
@@ -23,29 +23,28 @@ institutions:
   - {name: "University Stadium", kind: "sports_ground", founded: 1940, tag: "[S]", src: 7}
   - {name: "Thiruvananthapuram Corporation", kind: "municipal_body", founded: 1940, tag: "[S]", src: 8}
 culture:
-  - {name: "Painkuni Festival and Arattu", kind: "temple_festival", month_or_season: "March/April", tag: "[S]", src: 9}
-  - {name: "Alpasi Festival and Arattu", kind: "temple_festival", month_or_season: "October/November", tag: "[S]", src: 9}
+  - {name: "Painkuni and Aipasi Festivals", kind: "temple_festival", month_or_season: "October/November and March/April", tag: "[S]", src: 9}
 politics:
-  - {item: "Trivandrum City Municipal Corporation established October 3, 1940", tag: "[S]", src: 8}
-  - {item: "Seat of government and legislature for Travancore-Cochin from July 1, 1949", tag: "[S]", src: 2}
+  - {item: "Thiruvananthapuram Municipality was converted into Municipal Corporation on 30 October 1940", tag: "[S]", src: 8}
+  - {item: "Its original capital was Trivandrum", tag: "[S]", src: 2}
 links:
-  - {link: "Trivandrum Central Railway Station opened November 4, 1931", tag: "[S]", src: 10}
-  - {link: "Trivandrum Airport established 1932, first airport in Kerala", tag: "[S]", src: 11}
+  - {link: "Thiruvananthapuram Central railway station inaugurated on 4 November 1931", tag: "[S]", src: 10}
+  - {link: "Thiruvananthapuram International Airport established in 1932, first airport in Kerala", tag: "[S]", src: 11}
 rivalries_pairings:
-  - {with: "cochin", about: "Administrative capital and legislature (Trivandrum) vs judicial seat and commercial hub (Cochin/Ernakulam)", tag: "[S]", src: 2}
+  - {with: "cochin", about: "Administrative capital (Trivandrum) vs commercial and judicial hub (Cochin/Ernakulam)", tag: "[W]", src: null}
 later_real_world:
   - {year: 1956, event: "Designated state capital of newly unified Kerala State"}
   - {year: 1957, event: "University of Travancore renamed University of Kerala"}
   - {year: 1991, event: "Officially renamed from Trivandrum to Thiruvananthapuram"}
 sources:
   1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29924/download/33105/20623_1951_TRI.pdf", quote: "Trivandrum Corporation: 186,931"}
-  2: {url: "https://en.wikipedia.org/wiki/Travancore-Cochin", quote: "Thiruvananthapuram was designated as the political and administrative capital, housing the seat of government (the Secretariat and the Legislature)"}
-  3: {url: "https://en.wikipedia.org/wiki/University_of_Kerala", quote: "The University of Travancore was established on November 1, 1937, by a royal promulgation of the Maharaja of Travancore, Chithira Thirunal Balarama Varma... It was the first university in the region"}
-  4: {url: "https://en.wikipedia.org/wiki/Government_Medical_College,_Thiruvananthapuram", quote: "Government Medical College, Thiruvananthapuram was established in 1951 as Kerala's first-ever medical institution. Its formal inauguration on November 27, 1951, was led by India's first Prime Minister, Jawaharlal Nehru"}
-  5: {url: "https://www.britannica.com/place/Thiruvananthapuram", quote: "referencing the deity at the historic Sri Padmanabhaswamy Temple located in the heart of the city"}
-  6: {url: "https://en.wikipedia.org/wiki/Government_Secretariat,_Thiruvananthapuram", quote: "The Kerala Government Secretariat is the central administrative hub... main building completed in 1869"}
-  7: {url: "https://en.wikipedia.org/wiki/University_Stadium_(Thiruvananthapuram)", quote: "The University Stadium... construction on the stadium began around 1940 under the Travancore University administration"}
-  8: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_Municipal_Corporation", quote: "Thiruvananthapuram was upgraded to a Municipal Corporation on October 3, 1940"}
-  9: {url: "https://www.keralatourism.org/event/painkuni-festival/43", quote: "celebrates two major biannual festivals—Painkuni and Alpasi—both of which culminate in a grand, centuries-old ritual known as the Arattu"}
-  10: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_Central_railway_station", quote: "officially began serving as the main city terminal on November 4, 1931"}
-  11: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_International_Airport", quote: "Established in 1932 (with the Kerala Flying Club), it holds the distinction of being the very first airport in the state of Kerala"}
+  2: {url: "https://en.wikipedia.org/wiki/Travancore-Cochin", quote: "Its original capital was Trivandrum ."}
+  3: {url: "https://en.wikipedia.org/wiki/University_of_Kerala", quote: "the University of Kerala was founded on November 1, 1937, as the University of Travancore in the erstwhile princely state of Travancore"}
+  4: {url: "https://en.wikipedia.org/wiki/Government_Medical_College,_Thiruvananthapuram", quote: "Founded in 1951, it was inaugurated by Prime Minister Jawaharlal Nehru and is Kerala's first ever Medical College."}
+  5: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram", quote: "The city takes its name from the Malayalam word thiru-anantha-puram... meaning 'The City of Lord Anantha'"}
+  6: {url: "https://en.wikipedia.org/wiki/Government_Secretariat,_Thiruvananthapuram", quote: "the building's foundation stone was laid by His Highness Ayilyam Thirunal , the Maharaja of Travancore in 1865 and completed in 1869."}
+  7: {url: "https://en.wikipedia.org/wiki/University_Stadium_(Thiruvananthapuram)", quote: "The stadium is owned by the University of Kerala and was opened in 1940."}
+  8: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_Municipal_Corporation", quote: "Thiruvananthapuram Municipality was converted into Municipal Corporation on 30 October 1940."}
+  9: {url: "https://en.wikipedia.org/wiki/Padmanabhaswamy_Temple", quote: "The major festivals are bi-annual. The Aipasi festival and the Panguni festival in the Tamil month of aipasi (October/November) and Panguni (March/April) respectively last for 10 days each."}
+  10: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_Central_railway_station", quote: "The terminus was moved to its present location at Thiruvananthapuram Central in 1931... and was inaugurated on 4 November 1931."}
+  11: {url: "https://en.wikipedia.org/wiki/Thiruvananthapuram_International_Airport", quote: "Established in 1932, it is the first airport in the state of Kerala and the fifth international airport of India"}
