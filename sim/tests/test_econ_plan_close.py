@@ -131,3 +131,20 @@ def test_shadow_posts(worlds):
     led_on, led_off = w_on.by_key["ledger"].ledger, w_off.by_key["ledger"].ledger
     assert led_on.to_plain()["balances"] == led_off.to_plain()["balances"]
     assert led_on.net_lending("1952-02") == led_off.net_lending("1952-02")
+
+
+def test_advance_matches_pre_refactor_fixture():
+    # Claude's review (2026-10-24): every numeric EconState field of 1949-1960 (sovereign, seed 0) as the pre-refactor
+    # advance() produced it (main at 16218bd's pipeline.py), so the plan/close split cannot drift unnoticed
+    from pathlib import Path
+    ref = np.load(Path(__file__).parent / "fixtures" / "econ_advance_1949_1960.npz")
+    m = _model()
+    seen = 0
+    for _ in YEARS:
+        s = m.advance()
+        for k in s.a:
+            key = f"{s.year}|{k}"
+            if key in ref.files:
+                np.testing.assert_allclose(np.asarray(s[k]), ref[key], rtol=1e-9, atol=0.0, err_msg=key)
+                seen += 1
+    assert seen == len(ref.files)
