@@ -104,20 +104,20 @@ Tagging scheme:
   - `Quilon`: Traditional Anglicized name used across European colonial periods.
   - `Kollam`: Malayalam name.
 - **Functions**:
-  - `cashew_processing_capital`: World cashew capital; dominant hub of cashew processing factories and exports. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam`), quote: `"Kollam is globally renowned as the 'Cashew Capital of the World'... handling a vast majority of India's export-quality cashew kernels and employing hundreds of thousands of workers (predominantly women)"`.
-  - `lake_port_and_transport_hub`: Historic port and junction connecting the backwater canal system to the railway through the Western Ghats. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam%E2%80%93Sengottai_railway_line`), quote: `"Commissioned and officially opened by the British in 1904... it was the first railway line in the erstwhile Travancore state. Historically, it served as a crucial trade route built to transport forest products, spices, and cashew"`.
-  - `education`: Emerging higher education centre with Sree Narayana College (est. 1948) and Fatima Mata National College (est. 1951).
+  - `cashew_processing_capital`: World cashew capital; dominant hub of cashew processing factories. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam`), quote: `"Known as the 'Cashew Capital of the World', Kollam is noted for its traditional cashew business"`.
+  - `lake_port_and_transport_hub`: Historic port and junction connecting the backwater canal system to the railway through the Western Ghats. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam-Sengottai_railway_line`), quote: `"1904 - On 1 June, His Highness Moolam Thirunal Rama Varma of Travancore flagged off the first train service"`.
+  - `education`: Emerging higher education centre with Sree Narayana College (est. 1948) and Fatima Mata National College (est. 1951). Source: College Website (`https://snckollam.ac.in/`), quote: `"in 1948 by great visionary and humanist, Sri R. Sankar, the former chief minister of Kerala"`.
 - **Economic Base**: Cashew kernel roasting, shelling and packing; coir processing; fishing.
 - **Institutions**:
-  - Sree Narayana College (1948). Source: College Website (`https://snckollam.ac.in/`), quote: `"Founded in 1948, Sree Narayana College in Kollam is one of the oldest and most prestigious institutions of higher education in Kerala... established under the leadership of R. Sankar"`.
-  - Fatima Mata National College (1951). Source: Wikipedia (`https://en.wikipedia.org/wiki/Fatima_Mata_National_College`), quote: `"Established in 1951, Fatima Mata National College is another premier arts and science institution located in Kollam"`.
+  - Sree Narayana College (1948). Source: College Website (`https://snckollam.ac.in/`), quote: `"in 1948 by great visionary and humanist, Sri R. Sankar, the former chief minister of Kerala"`.
+  - Fatima Mata National College (1951). Source: Wikipedia (`https://en.wikipedia.org/wiki/Fatima_Mata_National_College`), quote: `"The college was founded in 1951 by Jerome M. Fernandez Thuppasseril, the first native Bishop of Quilon."`.
   - Quilon Municipality.
 - **Culture**:
   - Ashtamudi Lake backwater lifestyle, boat regattas, temple and church festivals.
 - **Politics**:
-  - Epicentre of the Revolutionary Socialist Party (RSP) and militant cashew factory trade union movements. Source: Wikipedia (`https://en.wikipedia.org/wiki/Revolutionary_Socialist_Party_(India)`), quote: `"built its strongest political base in Kerala around labor unions—particularly among cashew workers, coir laborers, and fisherfolk in the Kollam district"`.
+  - Left-wing trade union movement and Revolutionary Socialist Party (RSP). Source: Wikipedia (`https://en.wikipedia.org/wiki/Revolutionary_Socialist_Party_(India)`), quote: `"In October 1949, the Kerala Socialist Party passed through a split. A section of its cadres, like N. Sreekandan Nair... [joined RSP]"`.
 - **Links**:
-  - Kollam–Sengottai railway line (1904).
+  - Kollam–Sengottai railway line (1904). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kollam-Sengottai_railway_line`), quote: `"1904 - On 1 June, His Highness Moolam Thirunal Rama Varma of Travancore flagged off the first train service"`.
   - Ashtamudi Lake and TS Canal backwaters.
 - **Rivalries & Pairings**:
   - Alappuzha (manufacturing and trade rivalry in southern Kerala).
