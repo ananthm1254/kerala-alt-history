@@ -322,3 +322,32 @@ def test_fund_release_paid_to_households():
     assert len(transfers) == 1
     assert (transfers[0]["frm"], transfers[0]["to"]) == ("gov", "hh")
     assert transfers[0]["amount_lakh"] == pytest.approx(out["release_total_lakh"], abs=1e-9)
+
+
+def test_opening_sheet_dates_and_holder_labels():
+    # F9 / T-0048 item 6: the 1951-03 sheet holds the end-1950 debt stock, not the end-1951 one; holder lines are assumptions
+    # (not sources); equity is 4.67% of GDP, not 5%; the 1952-01 external debt cites the kit's loans stock
+    p = paths.SIM / "params" / "ledger_opening.yaml"
+    raw = yaml.safe_load(p.read_text(encoding="utf-8"))["opening"]
+
+    def rows(date, instrument, institution=None, sub=None):
+        return [
+            r for r in raw[date]["entries"]
+            if r["instrument"] == instrument
+            and (institution is None or r["institution"] == institution)
+            and (sub is None or r["sub"] == sub)
+        ]
+
+    debt_march = rows("1951-03", "gov_debt_dom", "gov")[0]
+    assert debt_march["amount_lakh"] == pytest.approx(493.91, abs=0.01)
+    assert "1950" in debt_march["source"]
+    for date in ("1951-03", "1952-01"):
+        assert "source" not in rows(date, "gov_debt_dom", "bank")[0]
+        assert "assumption" in rows(date, "gov_debt_dom", "bank")[0]
+        assert "assumption" in rows(date, "deposits", "hh", "main")[0]
+        assert "assumption" in rows(date, "loans", "coop", "main")[0]
+        assert "4.67%" in rows(date, "equity", "firm")[0]["assumption"]
+        assert rows(date, "equity", "firm")[0]["amount_lakh"] / 53524.3 * 100 == pytest.approx(4.67, abs=0.01)
+    ext = rows("1952-01", "gov_debt_ext", "row")[0]
+    assert "debt_outstanding_lakh" in ext["source"]
+    assert "external_secured_lakh" not in ext["source"]
