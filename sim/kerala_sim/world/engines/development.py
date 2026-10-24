@@ -176,6 +176,7 @@ class Development(BaseEngine):
         self.history: dict[str, dict] = {}
         self.ledger: list[dict] = []
         self.revenue: dict[int, float] = {}
+        self.interest_due: dict[int, float] = {}     # year -> interest computed in the December before, paid in that year
 
     def init(self, world, tick: Tick) -> None:
         self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)
@@ -245,6 +246,8 @@ class Development(BaseEngine):
         svc = None
         if tick.month == 12:
             self.state, svc = devkit.debt_service(self.state, tick.year + 1)
+            if svc["interest_lakh"] > 0:
+                self.interest_due[int(svc["year"])] = float(svc["interest_lakh"])
             if svc["total_lakh"] > 0:
                 entry = debt_entry(tick.year + 1, svc["total_lakh"])
                 if not any(e["id"] == entry["id"] for e in self.ledger):
@@ -359,12 +362,15 @@ class Development(BaseEngine):
             })
 
         if svc is not None:
-            if svc.get("interest_lakh", 0.0) > 0:
+            # T-0048 item 8: the interest the kit computed in December y for year y+1 is paid in December y+1, the year it
+            # is due. The principal leaves the kit's stock in December y (the kit's timing, PHASE-B), so it is posted then.
+            due_interest = self.interest_due.pop(tick.year, 0.0)
+            if due_interest > 0:
                 posts.append({
                     "kind": "interest:external_debt",
                     "frm": "gov",
                     "to": "row",
-                    "amount_lakh": float(svc["interest_lakh"]),
+                    "amount_lakh": float(due_interest),
                 })
             if svc.get("principal_lakh", 0.0) > 0:
                 posts.append({
@@ -393,6 +399,7 @@ class Development(BaseEngine):
             "history": self.history,
             "ledger": self.ledger,
             "revenue": {str(k): v for k, v in self.revenue.items()},
+            "interest_due": {str(k): v for k, v in self.interest_due.items()},
         }
         (folder / "development.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
@@ -405,5 +412,6 @@ class Development(BaseEngine):
             self.history = data.get("history", {})
             self.ledger = data.get("ledger", [])
             self.revenue = {int(k): float(v) for k, v in data.get("revenue", {}).items()}
+            self.interest_due = {int(k): float(v) for k, v in data.get("interest_due", {}).items()}
         if self.cfg is None:
             self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)

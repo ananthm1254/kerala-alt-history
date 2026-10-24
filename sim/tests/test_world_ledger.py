@@ -418,3 +418,25 @@ def test_ledger_lists_negative_stock_as_warning():
     ledger.apply([], "1954-01")
     ledger.check("1954-01")
     assert len(ledger.negative_stocks("1954-01")) == 2
+
+
+def test_debt_service_interest_posted_in_due_year():
+    # F11 / T-0048 item 8: the external interest for year Y is posted in December Y, the year it is due. The kit computes it
+    # in December Y-1 (debt_service(state, Y)), and that is the amount the kit holds in debt_paid[Y]. Nothing is posted in
+    # the December the kit computed it in.
+    w = K.load_world(1951)
+    by = {e.key: e for e in w.engines}
+    dev = by["development"]
+    posted: dict[str, list[float]] = {}
+    for lbl in labels("1951-03", "1953-12"):
+        y, m = parse_label(lbl)
+        rec = runner.step_month(w, Tick(y, m), canon_source=CanonSource())
+        interest = [p["amount_lakh"] for p in rec["posts"] if p["kind"] == "interest:external_debt"]
+        if interest:
+            posted[lbl] = interest
+    assert "1951-12" not in posted
+    for year in (1952, 1953):
+        stored = dev.state["debt_paid"][str(year)]["interest_lakh"]
+        expected = [stored] if stored > 0 else []
+        assert posted.get(f"{year}-12", []) == pytest.approx(expected, abs=1e-9), year
+    assert set(posted) == {f"{y}-12" for y in (1952, 1953) if dev.state["debt_paid"][str(y)]["interest_lakh"] > 0}
