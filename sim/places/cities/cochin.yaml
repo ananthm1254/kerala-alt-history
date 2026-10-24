@@ -1,0 +1,47 @@
+id: cochin
+wiki: "Cochin"
+names_by_era:
+  - {name: "Cochin", from: null, note: "Anglicized colonial and post-independence official name"}
+  - {name: "Kochi", from: 1996, note: "Reverted officially to native Malayalam name in 1996"}
+baseline_1951:
+  population: {value: 166068, scope: "agglomeration", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "port", evidence: "harbour opened to ocean ships in 1928, officially declared a major port on August 1, 1936", tag: "[S]", src: 2}
+  - {function: "commercial_hub", evidence: "Functioned as the commercial and financial capital of Kerala with major port and booming trade", tag: "[S]", src: 3}
+  - {function: "judiciary", evidence: "High Court of Travancore-Cochin inaugurated with its primary seat at Ernakulam on July 7, 1949", tag: "[S]", src: 4}
+  - {function: "education", evidence: "Maharaja's College Ernakulam established 1875, one of the oldest and most prestigious institutions of higher education in Kerala", tag: "[S]", src: 5}
+economic_base:
+  - {sector: "maritime_trade_and_port", evidence: "Major port handling ocean-going shipping and trade following construction of Willingdon Island", tag: "[S]", src: 2}
+  - {sector: "spice_and_coir_commerce", evidence: "Historic spice trade centered around Mattancherry and port commerce", tag: "[S]", src: 6}
+institutions:
+  - {name: "Cochin Port Trust / Harbour Administration", kind: "port_authority", founded: 1936, tag: "[S]", src: 2}
+  - {name: "High Court of Travancore-Cochin", kind: "judiciary", founded: 1949, tag: "[S]", src: 4}
+  - {name: "Maharaja's College, Ernakulam", kind: "college", founded: 1875, tag: "[S]", src: 5}
+  - {name: "Paradesi Synagogue", kind: "place_of_worship", founded: 1568, tag: "[S]", src: 6}
+culture:
+  - {name: "Cochin Jewish Heritage and Synagogue services", kind: "religious_heritage", month_or_season: "year-round", tag: "[S]", src: 6}
+politics:
+  - {item: "Composed in 1951 of three separate municipal councils: Mattancheri, Ernakulam, and Fort Cochin", tag: "[S]", src: 7}
+  - {item: "Seat of the judiciary of Travancore-Cochin from July 1949", tag: "[S]", src: 4}
+links:
+  - {link: "Deep-water harbour and entrance channel dredged across the bar, opened 1928", tag: "[S]", src: 2}
+  - {link: "Ernakulam Junction Railway Station opened 1932", tag: "[S]", src: 8}
+  - {link: "Cochin Harbour Terminus opened 1943 on Willingdon Island", tag: "[S]", src: 8}
+rivalries_pairings:
+  - {with: "trivandrum", about: "Commercial capital and judicial seat (Cochin/Ernakulam) vs administrative and political capital (Trivandrum)", tag: "[S]", src: 3}
+later_real_world:
+  - {year: 1956, event: "High Court of Kerala established at Ernakulam"}
+  - {year: 1967, event: "Municipal Corporation of Cochin formed by amalgamating Ernakulam, Mattancherry, and Fort Kochi"}
+  - {year: 1996, event: "Officially renamed from Cochin to Kochi"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf", quote: "Mattancheri 73,904, Ernakulam 62,283, Fort Cochin 29,881; total urban core 166,068"}
+  2: {url: "https://www.thehindu.com/news/cities/Kochi/cochin-port-history/article19403881.ece", quote: "first steamship (SS Padma) successfully sailed through the newly cut channel into the inner harbour... August 1, 1936: Cochin was officially declared a major port"}
+  3: {url: "https://en.wikipedia.org/wiki/Travancore-Cochin", quote: "Kochi has traditionally functioned as the commercial and financial capital of Kerala... High Court in Kochi while Thiruvananthapuram remained the state capital"}
+  4: {url: "https://ecommitteesci.gov.in/history-high-court-of-kerala", quote: "High Court of Travancore-Cochin was inaugurated with its primary seat at Ernakulam on July 7, 1949"}
+  5: {url: "https://en.wikipedia.org/wiki/Maharaja%27s_College,_Ernakulam", quote: "upgraded into a college in 1875 (initially as Ernakulam College, and later renamed Maharaja's College in 1925)"}
+  6: {url: "https://en.wikipedia.org/wiki/Paradesi_Synagogue", quote: "Built in 1568 by the Sephardic Jewish community... stands as the oldest active synagogue in the Commonwealth of Nations and is a major heritage landmark in Kochi's Jew Town"}
+  7: {url: "https://en.wikipedia.org/wiki/Kochi_Municipal_Corporation", quote: "amalgamating three historical municipalities—Ernakulam, Mattancherry... and Fort Kochi"}
+  8: {url: "https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus", quote: "Cochin Harbour Terminus (CHTS): Located on Willingdon Island, it was officially opened in 1943... Ernakulam Junction (ERS): Opened earlier in 1932"}

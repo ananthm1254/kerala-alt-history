@@ -40,3 +40,32 @@ Tagging scheme:
   - Trivandrum International Airport established 1932. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thiruvananthapuram_International_Airport`), quote: `"Established in 1932 (with the Kerala Flying Club), it holds the distinction of being the very first airport in the state of Kerala"`.
 - **Rivalries & Pairings**:
   - Rivalry with Cochin (Ernakulam) regarding administrative capital status vs. commercial capital and judicial seat.
+
+## 2. Cochin (`cochin`)
+
+- **Wiki Title**: Cochin
+- **1951 Population**: 166,068 (`agglomeration`, combined statutory municipalities: Mattancheri 73,904, Ernakulam 62,283, Fort Cochin 29,881). Sources: Census of India 1951, Trichur DCHB (`https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf`) and Malabar DCHB (`https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf`).
+- **Names**:
+  - `Cochin`: Historic and colonial official name.
+  - `Kochi`: Reverted officially to native Malayalam name in 1996. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kochi`), quote: `"reverted to its native Malayalam name, Kochi"`.
+- **Functions**:
+  - `port`: Modern deep-water port on Willingdon Island, opened to ocean steamships May 26, 1928, declared a major port on August 1, 1936. Source: The Hindu (`https://www.thehindu.com/news/cities/Kochi/cochin-port-history/article19403881.ece`), quote: `"first steamship (SS Padma) successfully sailed through the newly cut channel into the inner harbour... August 1, 1936: Cochin was officially declared a major port"`.
+  - `commercial_hub`: Commercial and financial capital of the region. Source: Wikipedia (`https://en.wikipedia.org/wiki/Travancore-Cochin`), quote: `"Functioned as the commercial and financial capital of Kerala with major port and booming trade"`.
+  - `judiciary`: Seat of High Court of Travancore-Cochin from July 7, 1949. Source: Supreme Court e-Committee (`https://ecommitteesci.gov.in/history-high-court-of-kerala`), quote: `"High Court of Travancore-Cochin was inaugurated with its primary seat at Ernakulam on July 7, 1949"`.
+  - `education`: Maharaja's College, Ernakulam (est. 1875). Source: Wikipedia (`https://en.wikipedia.org/wiki/Maharaja%27s_College,_Ernakulam`), quote: `"upgraded into a college in 1875 (initially as Ernakulam College, and later renamed Maharaja's College in 1925)"`.
+- **Economic Base**: Maritime port logistics, coir, spice trade centered in Mattancherry.
+- **Institutions**:
+  - Cochin Port Trust / Harbour Administration (1936).
+  - High Court of Travancore-Cochin (1949).
+  - Maharaja's College (1875).
+  - Paradesi Synagogue (1568). Source: Wikipedia (`https://en.wikipedia.org/wiki/Paradesi_Synagogue`), quote: `"Built in 1568 by the Sephardic Jewish community... stands as the oldest active synagogue in the Commonwealth of Nations and is a major heritage landmark in Kochi's Jew Town"`.
+- **Culture**:
+  - Cochin Jewish heritage, Mattancherry palace, port culture.
+- **Politics**:
+  - Multi-jurisdictional urban area until 1967 merger into Cochin Corporation. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kochi_Municipal_Corporation`), quote: `"amalgamating three historical municipalities—Ernakulam, Mattancherry... and Fort Kochi"`.
+- **Links**:
+  - Deep-water ship channel (1928).
+  - Ernakulam Junction railway station (1932).
+  - Cochin Harbour Terminus (1943). Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus`), quote: `"Cochin Harbour Terminus (CHTS): Located on Willingdon Island, it was officially opened in 1943... Ernakulam Junction (ERS): Opened earlier in 1932"`.
+- **Rivalries & Pairings**:
+  - Trivandrum (commercial and judicial center vs administrative capital).
