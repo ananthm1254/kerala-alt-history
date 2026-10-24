@@ -61,3 +61,7 @@ class EconMonthly(BaseEngine):
             realised = monthly.year_totals(self._months)
             indicators.update(world.by_key["econ"].close_year(world, tick.year, realised))
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM1"])
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)
+        return Result()
