@@ -1,10 +1,21 @@
 from __future__ import annotations
 
+import functools
 import json
 from pathlib import Path
 
+import yaml
+
+from ... import paths
 from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
+
+
+@functools.lru_cache(maxsize=None)
+def import_cost_lakh_per_tonne() -> float:
+    """A-FB4: the landed cost of imported rice, from params/econ_benchmark_1948.yaml (Rs per tonne), in Rs lakh."""
+    bench = yaml.safe_load((paths.SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))
+    return float(bench["accounts"]["rice_import_cost_rs_t"]) / 1e5
 
 
 def prev_label(label: str) -> str:
@@ -43,7 +54,7 @@ class Agriculture(BaseEngine):
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
         imports_t = float(food.get("imports_t", 0.0))
-        cost_lakh = imports_t * 0.006  # A-FB4: Rs 600.0/tonne = 0.006 lakh/tonne
+        cost_lakh = imports_t * import_cost_lakh_per_tonne()  # A-FB4
         posts: list[dict] = []
         if cost_lakh > 0:
             posts.append({
