@@ -123,6 +123,8 @@ def test_native_1951_closes():
         assert "ledger_fund_lakh" in ind
         assert "stabilisation_fund_lakh" in ind
         assert ind["ledger_fund_lakh"] == pytest.approx(ind["stabilisation_fund_lakh"], abs=0.1)
+    # on the path the sheet was taken from, the sheet's rice stock holds (no override)
+    assert {e.key: e for e in w.engines}["ledger"].opening_note == ""
 
 
 class _StubWorld:

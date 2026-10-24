@@ -27,15 +27,16 @@ class LedgerEngine(BaseEngine):
 
     def __init__(self) -> None:
         self.ledger: Ledger | None = None
+        self.opening_note = ""
 
     def init(self, world, tick: Tick) -> None:
-        """Open the books from params/ledger_opening.yaml: the latest dated sheet at or before the first tick."""
+        """Open the books from params/ledger_opening.yaml: the latest dated sheet at or before the first tick (none: stay shut)."""
         if self.ledger is not None:
             return
         raw = yaml.safe_load(OPENING.read_text(encoding="utf-8"))["opening"]
         dates = sorted(d for d in raw if d <= tick.label)
         if not dates:
-            raise ValueError(f"no opening balance sheet at or before {tick.label} in {OPENING.name} (has {sorted(raw)})")
+            return          # before the first sheet the books are not open: the engine stays inactive
         sheet = raw[dates[-1]]
         self.ledger = Ledger(opening=sheet["entries"])
         for account, spec in sheet.get("physical", {}).items():
@@ -44,11 +45,26 @@ class LedgerEngine(BaseEngine):
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         if self.ledger is None:
             self.init(world, tick)
+        if self.ledger is None:
+            world.put("ledger.month", {"label": tick.label, "active": False}, self.key)
+            world.put("ledger.balances", {}, self.key)
+            return Result()
 
         posts = getattr(world, "month_record", {}).get("posts", [])
         self.ledger.apply(posts, label=tick.label)
 
         food = world.get("agriculture.food", self.key)
+        rice = self.ledger.physical("rice")
+        if not rice["history"]:
+            # First month on the books. The sheet's rice stock holds on the path it was taken from; on any other path
+            # (a different run reaching this month) the physical stock is the World's own, and the month says so.
+            implied = (
+                float(food.get("stock_t", 0.0)) - float(food.get("harvest_t", 0.0))
+                - float(food.get("imports_t", 0.0)) + float(food.get("need_t", 0.0))
+            )
+            if abs(implied - rice["stock"]) > 1e-6 * max(1.0, abs(implied)):
+                self.ledger.open_physical("rice", implied)
+                self.opening_note = f"rice opened at the World's own stock {implied:.1f} t, not the sheet's {rice['stock']:.1f} t"
         self.ledger.post_physical(
             "rice",
             tick.label,
@@ -73,6 +89,7 @@ class LedgerEngine(BaseEngine):
         ledger_month = {
             "label": tick.label,
             "net_lending": self.ledger.net_lending(tick.label),
+            "opening_note": self.opening_note,
             "i3_gaps": {k: round(v, 6) for k, v in self.ledger.i3_gaps(tick.label).items()},
             "indicators": indicators,
         }
