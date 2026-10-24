@@ -7,6 +7,7 @@ Class attribute FOLDER (Path | None) makes the menus folder configurable; when s
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick
@@ -26,6 +27,30 @@ class Negotiations(BaseEngine):
         self.pending: dict[str, list] = {}
         self._seen_runs: set[str] = set()
         self._menus: dict = {}
+        self.pins: dict[str, str] = {}           # menu key -> pinned outcome (T-0042: a directive, empty by default)
+
+    def set_pins(self, pins: dict[str, str]) -> None:
+        """Merge pins (menu key -> outcome) into self.pins. A pinned menu that is already drawn and pending (a
+        rollback) takes its pinned outcome now; one drawn later takes it in step."""
+        for k, v in pins.items():
+            self.pins[k] = v
+        for items in self.pending.values():
+            for item in items:
+                if item[0] in pins:
+                    self._pin(item[0], item[2])
+
+    def _pin(self, key: str, r: dict) -> None:
+        """Keep the draw r of menu `key` but give it the pinned outcome; the draw record gets "pinned": True. The
+        pinned outcome must be one of the menu's options (or a value in a uniform menu's range)."""
+        outcome = self.pins[key]
+        probs = r.get("probs") or {}
+        ok = outcome in probs or any(
+            (m := re.fullmatch(r"uniform (\d+)-(\d+)", k)) and str(outcome).isdigit()
+            and int(m.group(1)) <= int(outcome) <= int(m.group(2)) for k in probs)
+        if not ok:
+            raise ValueError(f"pin {key}: outcome {outcome!r} is not one of the menu's options {sorted(probs)}")
+        r["outcome"] = outcome
+        r["pinned"] = True
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         for run in canon.spans():
@@ -62,6 +87,9 @@ class Negotiations(BaseEngine):
                 for menu in mf.menus:
                     self._menus[menu.key] = menu
                 results = draw_file(mf, rng)
+                for k in self.pins:
+                    if k in results:
+                        self._pin(k, results[k])
                 for menu in mf.menus:
                     lbl = month_of(menu, results) or tick.label
                     if lbl < tick.label:
@@ -110,6 +138,7 @@ class Negotiations(BaseEngine):
             "drawn_years": sorted(self.drawn_years),
             "pending": self.pending,
             "seen_runs": sorted(self._seen_runs),
+            "pins": dict(self.pins),
         }
         (folder / "negotiations.json").write_text(
             json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -124,3 +153,4 @@ class Negotiations(BaseEngine):
             self.drawn_years = set(data.get("drawn_years", []))
             self.pending = {lbl: list(items) for lbl, items in data.get("pending", {}).items()}
             self._seen_runs = set(data.get("seen_runs", []))
+            self.pins = dict(data.get("pins", {}))

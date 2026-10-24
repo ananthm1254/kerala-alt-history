@@ -11,9 +11,10 @@ from .contract import labels, parse_label
 from .diff import diff, report_md as diff_report_md
 from .modes import Modes
 from .registry import load_engines
-from .runner import make_world, run, write_run
+from .runner import make_world, rollback, run, run_steer, write_run
 from .state import World
 from . import order
+from . import steer as steer_mod
 
 
 def parse_span(s: str) -> tuple[str, str]:
@@ -51,6 +52,20 @@ def cmd_list(args):
 
 
 def cmd_run(args):
+    if args.end is None:
+        # run <YYYY>: the steering run of that year (seed = steer seeds.canon)
+        if not (len(args.start) == 4 and args.start.isdigit()):
+            raise SystemExit("run: give an end month (run START END --seed N), or a year for the steering run (run YYYY)")
+        if args.seed is not None or args.from_run or args.engines or args.tag:
+            raise SystemExit("run YYYY takes no --seed, --from, --engines or --tag: the steering file sets them")
+        steer = steer_mod.load(int(args.start))
+        world, out_dir = run_steer(steer, snapshots=not args.no_snapshots, log=not args.no_log)
+        if world.halt:
+            print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
+        print(f"Run completed: {out_dir}")
+        return
+    if args.seed is None:
+        raise SystemExit("run START END needs --seed")
     only = [k.strip() for k in args.engines.split(",") if k.strip()] if args.engines else None
     if getattr(args, "from_run", None):
         world_dir = paths.RUNS / args.from_run / "world"
@@ -171,6 +186,33 @@ def cmd_check(args):
         sys.exit(1)
 
 
+def cmd_approve(args):
+    steer = steer_mod.load(args.year)
+    dst = steer_mod.approve(steer, run_id=args.run, write=args.write)
+    print(f"approved: {dst}")
+
+
+def cmd_kickoff(args):
+    from .ensemble import kickoff
+    kickoff(args.year, mc=args.mc, end=args.end, procs=args.procs, log=not args.no_log)
+
+
+def cmd_propose(args):
+    from .propose import propose
+    text = propose(args.year, write=args.write)
+    if not args.write:
+        print(text)
+
+
+def cmd_rollback(args):
+    steer = steer_mod.load(int(args.label[:4]))
+    world, out_dir = rollback(steer, args.label, args.run, args.with_directive,
+                              snapshots=not args.no_snapshots, log=not args.no_log)
+    if world.halt:
+        print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
+    print(f"Rollback completed: {out_dir}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -179,10 +221,11 @@ def main(argv=None):
     sub.add_parser("list", help="Print engines and run order")
 
     # run
-    p_run = sub.add_parser("run", help="Run simulation over a month range")
-    p_run.add_argument("start", help="Start month (YYYY-MM)")
-    p_run.add_argument("end", help="End month (YYYY-MM)")
-    p_run.add_argument("--seed", type=int, required=True, help="Random seed")
+    p_run = sub.add_parser("run", help="Run a month range (run START END --seed N), or a year's steering run (run YYYY)")
+    p_run.add_argument("start", help="Start month (YYYY-MM), or a year for the steering run")
+    p_run.add_argument("end", nargs="?", default=None, help="End month (YYYY-MM); omitted for the steering run")
+    p_run.add_argument("--seed", type=int, default=None, help="Random seed (month range runs only)")
+    p_run.add_argument("--no-snapshots", action="store_true", help="Steering run: no monthly snapshots")
     p_run.add_argument("--tag", type=str, default="", help="Run tag")
     p_run.add_argument("--engines", type=str, default=None, help="Comma-separated engine keys")
     p_run.add_argument("--from", dest="from_run", type=str, default=None, help="Resume from run id")
@@ -204,6 +247,34 @@ def main(argv=None):
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
     p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
 
+    # rollback
+    p_roll = sub.add_parser("rollback", help="Re-run a steering run from the month before a directive's month")
+    p_roll.add_argument("label", type=str, help="Month to roll back to (YYYY-MM); the snapshot of the month before")
+    p_roll.add_argument("--run", type=str, required=True, help="The steering run to roll back (run id)")
+    p_roll.add_argument("--with", dest="with_directive", type=str, required=True,
+                        help="Directive id in the year's steering file")
+    p_roll.add_argument("--no-snapshots", action="store_true", help="Rollback run: no monthly snapshots")
+    p_roll.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
+
+    # kickoff
+    p_kick = sub.add_parser("kickoff", help="Ensemble of the year from its steering file (N seeds in parallel)")
+    p_kick.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_kick.add_argument("--mc", type=int, default=None, help="Number of seeds (default: steer seeds.ensemble)")
+    p_kick.add_argument("--end", type=str, default=None, help="Last month (YYYY-MM; default: December)")
+    p_kick.add_argument("--procs", type=int, default=None, help="Processes (default: cpu_count - 1)")
+    p_kick.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
+
+    # propose
+    p_prop = sub.add_parser("propose", help="The generated year proposal from the year's kickoff")
+    p_prop.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_prop.add_argument("--write", action="store_true", help="Write the section into timeline/<year>/_year.md")
+
+    # approve
+    p_approve = sub.add_parser("approve", help="Approve a steering run: world_approved/ with the year's decisions")
+    p_approve.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_approve.add_argument("--run", type=str, default=None, help="Run id (default: the year's steering run)")
+    p_approve.add_argument("--write", action="store_true", help="Also write the canon_runs.yaml row and world_modes.yaml rule")
+
     # check
     p_check = sub.add_parser("check", help="Run consistency checks on a run")
     p_check.add_argument("run", help="Run id or path")
@@ -221,6 +292,14 @@ def main(argv=None):
         cmd_diff(args)
     elif args.subcommand == "check":
         cmd_check(args)
+    elif args.subcommand == "approve":
+        cmd_approve(args)
+    elif args.subcommand == "kickoff":
+        cmd_kickoff(args)
+    elif args.subcommand == "propose":
+        cmd_propose(args)
+    elif args.subcommand == "rollback":
+        cmd_rollback(args)
 
 
 if __name__ == "__main__":

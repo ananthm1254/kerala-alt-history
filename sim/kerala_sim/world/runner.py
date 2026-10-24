@@ -9,12 +9,16 @@ import pandas as pd
 
 from .. import calendar, paths, runlog
 from ..runlog import _plain
+from .canon import CanonSource
 from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
 from .errors import ModeError, PostError, SchemaError
 from .events import load_taxonomy, reset_counters
 from .modes import Modes
 from . import order, registry, schema
+from . import steer as S
+from .diff import diff as diff_runs, report_md as diff_report_md
 from .order import _phase_index
+from .rng import Streams
 from .state import World
 
 CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec", "S/D/T/L": "when due"}
@@ -327,20 +331,33 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
     return record
 
 
+def snapshot(world: World, folder: Path) -> Path:
+    """A monthly snapshot: World.save into `folder`, and the random streams beside it (streams.json), so a rollback
+    restores both and redraws what the original run drew."""
+    folder = Path(folder)
+    world.save(folder)
+    (folder / "streams.json").write_text(json.dumps(world.streams.to_plain()), encoding="utf-8")
+    return folder
+
+
 def run(
     world: World,
     start: str,
     end: str,
     canon_source=None,
     calendar_fn: Callable[[int, int], list] | None = None,
+    snapshot_dir: Path | None = None,
 ) -> World:
     """For each label in contract.labels(start, end): step_month(world, Tick(y, m), canon_source,
-    dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)"""
+    dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)
+    With snapshot_dir, each month is snapshotted after its step to snapshot_dir/<label> (see snapshot)."""
     for lbl in labels(start, end):
         y, m = parse_label(lbl)
         tick = Tick(y, m)
         dues = calendar_fn(y, m) if calendar_fn is not None else None
         step_month(world, tick, canon_source=canon_source, dues=dues)
+        if snapshot_dir is not None:
+            snapshot(world, Path(snapshot_dir) / lbl)
         if world.halt:
             break
     return world
@@ -413,3 +430,75 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
 
     world.run_id = r.run_id
     return r.dir
+
+
+def run_steer(steer: dict, start: str | None = None, end: str | None = None, snapshots: bool = True,
+              log: bool = True) -> tuple[World, Path]:
+    """`run <year>`: the year's canon seed (steer.seeds.canon) from its steering file, month by month from the month
+    after start_from to December (or `end`), with monthly snapshots under <run>/snapshots/<YYYY-MM>/ (World.save plus
+    streams.json). Writes a new run id, world-<start>_<end>-steer-s<seed>; an existing id is an error (never
+    overwritten). Halts as the other runs do. Returns (world, run folder)."""
+    w = S.load_world(steer)
+    start = start or S.first_label(w)
+    end = end or S.default_end(steer)
+    period = f"{start}_{end}"
+    run_id = f"world-{period}-steer-s{w.seed}"
+    if (paths.RUNS / run_id).exists():
+        raise FileExistsError(f"run {run_id} exists; steering runs are never overwritten")
+    w.run_id = "world-run"                    # write_run stamps the real run id on events made during the run
+    snap_root = paths.RUNS / run_id / "snapshots" if snapshots else None
+    run(w, start, end, canon_source=CanonSource(), snapshot_dir=snap_root)
+    out = write_run(w, period=period, tag="steer", log=log,
+                    summary=f"{steer['year']} steering run, {start} to {end} (steer/{steer['year']}.yaml, "
+                            f"start_from {steer.get('start_from')})")
+    return w, out
+
+
+def _prev_label(label: str) -> str:
+    y, m = parse_label(label)
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+def rollback(steer: dict, label: str, run_id: str, directive_id: str, snapshots: bool = True,
+             log: bool = True) -> tuple[World, Path]:
+    """`rollback <YYYY-MM> --run <run id> --with <directive id>` (D6 §7): restore the snapshot of the month before
+    `label` (World and streams), apply the directive (a pin: the menu's outcome), and re-run to December with the same
+    seed. The months before `label` are the original run's records. Writes a new run id,
+    world-<label>_<YYYY-12>-rollback-<directive>-s<seed>, and the world diff against the original run
+    (diff_<original>.md in the new folder). Returns (world, run folder)."""
+    year, _ = parse_label(label)
+    if year != steer["year"]:
+        raise S.SteerError(f"{label} is not in the steering year {steer['year']}")
+    directive = next((d for d in steer.get("directives") or [] if d["id"] == directive_id), None)
+    if directive is None:
+        raise S.SteerError(f"no directive {directive_id} in steer/{steer['year']}.yaml")
+    if "pin" not in directive:
+        raise NotImplementedError(f"directive {directive_id}: only pin directives can be applied by rollback so far")
+    orig = paths.RUNS / run_id
+    prev = _prev_label(label)
+    snap = orig / "snapshots" / prev
+    if not (snap / "world.json").is_file():
+        raise FileNotFoundError(f"no snapshot of {prev} in {orig} (run it with snapshots)")
+    w0 = make_world(seed=steer["seeds"]["canon"])
+    w = World.load(snap, w0.engines, w0.modes)
+    w.streams = Streams.from_plain(json.loads((snap / "streams.json").read_text(encoding="utf-8")))
+    w.steer = steer
+    S.apply_pins(w, {directive["pin"][len("k7."):]: directive["outcome"]})
+    w.run_id = "world-run"
+    original = json.loads((orig / "months.json").read_text(encoding="utf-8"))
+    for lbl, rec in original.items():
+        if lbl < label:
+            w.history[lbl] = rec
+    end = S.default_end(steer)
+    period = f"{label}_{end}"
+    new_id = f"world-{period}-rollback-{directive_id}-s{w.seed}"
+    if (paths.RUNS / new_id).exists():
+        raise FileExistsError(f"run {new_id} exists; rollbacks are never overwritten")
+    snap_root = paths.RUNS / new_id / "snapshots" if snapshots else None
+    run(w, label, end, canon_source=CanonSource(), snapshot_dir=snap_root)
+    out = write_run(w, period=period, tag=f"rollback-{directive_id}", log=log,
+                    summary=f"rollback of {run_id} to {label} with {directive_id} ({directive['pin']} = "
+                            f"{directive['outcome']}), to {end}")
+    d = diff_runs(orig, out)
+    (out / f"diff_{orig.name}.md").write_text(diff_report_md(d, orig.name, out.name), encoding="utf-8")
+    return w, out
