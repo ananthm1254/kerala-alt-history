@@ -61,6 +61,12 @@ Rules:
   to a Claude Code session on Sonnet at low or medium effort (user, 2026-10-24), with the same task file and the same
   review. Medium for code and engine tasks, low for mechanical or research-listing tasks.
 
+**Fallback sessions start from origin/main (T-0042 lesson, 2026-10-24).** A Claude Code session started from a card
+gets a worktree cut from `origin/main`, which lags local `main` (272 commits on 2026-10-24, unpushed). The Sonnet
+session for T-0042 found no task file and blocked. Until `main` is pushed, a fallback session's brief must begin
+with `git merge main` (the local branch). Alternatively, a subagent can work in the task's existing agy worktree,
+which is cut from local `main`.
+
 **Unopened sources (T-0046 lesson, 2026-10-24).** A worker can cite a URL it never fetched, for example by typing
 it into the script that writes the CSV. The dispatcher's URL check now counts a URL as opened only if it appears in
 a tool's output or in a command that fetches. A URL built in code (an f-string) can show as UNSEEN although it
