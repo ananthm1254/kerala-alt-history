@@ -1,0 +1,40 @@
+id: alappuzha
+wiki: "Alappuzha"
+names_by_era:
+  - {name: "Alleppey", from: null, note: "Anglicized colonial trade name"}
+  - {name: "Alappuzha", from: null, note: "Traditional Malayalam name"}
+baseline_1951:
+  population: {value: 116278, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "coir_capital_and_port", evidence: "He found Alappuzha as an ideal location and began constructing a well planned port city in Travancore", tag: "[S]", src: 2}
+  - {function: "waterway_commercial_hub", evidence: "nickname = 'Venice of the East'", tag: "[S]", src: 3}
+  - {function: "education", evidence: "Sanatana Dharma College is an Arts and Science college established in 1946 and affiliated to the University of Kerala", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "coir_manufacturing_and_export", evidence: "Coir is the most important commodity manufactured in Alappuzha", tag: "[S]", src: 2}
+  - {sector: "canal_trade_and_backwater_transport", evidence: "The town is famous for its waterways and canals", tag: "[S]", src: 2}
+institutions:
+  - {name: "Sanatana Dharma College (S.D. College)", kind: "college", founded: 1946, tag: "[S]", src: 4}
+  - {name: "Travancore Coir Factory Workers Union", kind: "trade_union", founded: 1938, tag: "[W]", src: null}
+  - {name: "Alleppey Municipality", kind: "municipal_body", founded: 1919, tag: "[W]", src: null}
+culture:
+  - {name: "Backwater Regattas and Canoe Racing", kind: "water_sport", month_or_season: "Monsoon / Onam season", tag: "[W]", src: null}
+politics:
+  - {item: "The Punnapra-Vayalar uprising (October 1946) was a militant communist movement in the Princely State of Travancore", tag: "[S]", src: 5}
+  - {item: "Stronghold of the Communist Party of India (CPI) and labor unions", tag: "[S]", src: 5}
+links:
+  - {link: "Commercial Canal and backwaters connecting to the port", tag: "[S]", src: 2}
+  - {link: "Alleppey sea pier and coastal open anchorage port", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "cochin", about: "Historic rivalry between Alleppey port canals and newly expanded Cochin deep-water harbour", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1952, event: "First prime-ministerial boat race held in Punnamada Lake, becoming the Nehru Trophy Boat Race"}
+  - {year: 1957, event: "Alappuzha district formed by carving out portions of Kottayam and Quilon districts"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29926/download/33107/20626_1951_QUI.pdf", quote: "Alleppey (M) ... 116,278"}
+  2: {url: "https://en.wikipedia.org/wiki/Alappuzha", quote: "He found Alappuzha as an ideal location and began constructing a well planned port city in Travancore... Coir is the most important commodity manufactured in Alappuzha"}
+  3: {url: "https://en.wikipedia.org/wiki/Alappuzha", quote: "nickname = 'Venice of the East'"}
+  4: {url: "https://sdcollege.in/", quote: "Sanatana Dharma College is an Arts and Science college established in 1946 and affiliated to the University of Kerala"}
+  5: {url: "https://en.wikipedia.org/wiki/Punnapra-Vayalar_uprising", quote: "The Punnapra-Vayalar uprising (October 1946) was a militant communist movement in the Princely State of Travancore"}

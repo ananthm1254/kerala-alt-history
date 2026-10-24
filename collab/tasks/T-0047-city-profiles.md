@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -65,4 +65,16 @@ sources:                             # numbered; src fields above point here
 - The report gives, per city, the counts of `[S]` and `[?]` lines.
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted after two verification passes.**
+- **First run (agy, 0.61 M tokens).** It used only web search and quoted search summaries as if they were the pages.
+  The dispatcher's URL check flagged 56 of 60 URLs.
+- **Follow-up (agy, 0.29 M).** It verified seven cities by fetching each page, then hit agy's weekly quota. Claude
+  spot-checked four of its quotes against raw Wikipedia pages: all genuine.
+- **Researcher subagent (Sonnet).** It verified cannanore, tellicherry, kottayam and palakkad: 11 lines downgraded
+  to `[W]`, none deleted.
+- **Final counts.** 135 `[S]`, 47 `[W]`, 11 `[?]`. All 11 files load, and every `[S]` line has a quoted source.
+- **Conflicts between sources are recorded in the research file**, for the phase-D writers to resolve:
+  - Tellicherry factory: 1694 or 1708;
+  - Victoria College: 1866 or 1888;
+  - Malayala Manorama: 1888 or 1890;
+  - Palakkad Junction: 1861 or 1898.

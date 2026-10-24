@@ -1,0 +1,39 @@
+id: quilon
+wiki: "Quilon"
+names_by_era:
+  - {name: "Quilon", from: null, note: "Anglicized historic trade name"}
+  - {name: "Kollam", from: null, note: "Traditional Malayalam name"}
+baseline_1951:
+  population: {value: 66126, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "cashew_processing_capital", evidence: "Known as the Cashew Capital of the World, Kollam is noted for its traditional cashew business", tag: "[S]", src: 2}
+  - {function: "lake_port_and_transport_hub", evidence: "1904 - On 1 June, His Highness Moolam Thirunal Rama Varma of Travancore flagged off the first train service", tag: "[S]", src: 3}
+  - {function: "education", evidence: "Founded in 1948 by great visionary and humanist, Sri R. Sankar", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "cashew_processing", evidence: "Known as the Cashew Capital of the World, Kollam is noted for its traditional cashew business", tag: "[S]", src: 2}
+  - {sector: "coir_and_marine", evidence: "Coir manufacturing and coastal fisheries", tag: "[W]", src: null}
+institutions:
+  - {name: "Sree Narayana College, Kollam", kind: "college", founded: 1948, tag: "[S]", src: 4}
+  - {name: "Fatima Mata National College", kind: "college", founded: 1951, tag: "[S]", src: 6}
+  - {name: "Quilon Municipality", kind: "municipal_body", founded: 1921, tag: "[W]", src: null}
+culture:
+  - {name: "Ashtamudi Lake Waterway and Regattas", kind: "water_transport_and_sport", month_or_season: "year-round", tag: "[W]", src: null}
+politics:
+  - {item: "In October 1949, the Kerala Socialist Party passed through a split, establishing the Kerala branch of RSP", tag: "[S]", src: 5}
+links:
+  - {link: "1904 - On 1 June, His Highness Moolam Thirunal Rama Varma of Travancore flagged off the first train service", tag: "[S]", src: 3}
+  - {link: "Ashtamudi Lake water transit and TS Canal backwaters", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "alappuzha", about: "Southern manufacturing and commercial rivalry (Kollam cashew/rail hub vs Alappuzha coir/waterways hub)", tag: "[W]", src: null}
+later_real_world:
+  - {year: 2000, event: "Quilon Municipality upgraded to Kollam Municipal Corporation"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29926/download/33107/20626_1951_QUI.pdf", quote: "Quilon (M) ... 66,126"}
+  2: {url: "https://en.wikipedia.org/wiki/Kollam", quote: "Known as the 'Cashew Capital of the World', Kollam is noted for its traditional cashew business"}
+  3: {url: "https://en.wikipedia.org/wiki/Kollam-Sengottai_railway_line", quote: "1904 - On 1 June, His Highness Moolam Thirunal Rama Varma of Travancore flagged off the first train service"}
+  4: {url: "https://snckollam.ac.in/", quote: "in 1948 by great visionary and humanist, Sri R. Sankar, the former chief minister of Kerala"}
+  5: {url: "https://en.wikipedia.org/wiki/Revolutionary_Socialist_Party_(India)", quote: "In October 1949, the Kerala Socialist Party passed through a split. A section of its cadres, like N. Sreekandan Nair... [joined RSP]"}
+  6: {url: "https://en.wikipedia.org/wiki/Fatima_Mata_National_College", quote: "The college was founded in 1951 by Jerome M. Fernandez Thuppasseril, the first native Bishop of Quilon."}

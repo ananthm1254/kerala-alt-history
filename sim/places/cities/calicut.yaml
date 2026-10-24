@@ -1,0 +1,44 @@
+id: calicut
+wiki: "Calicut"
+names_by_era:
+  - {name: "Calicut", from: null, note: "Historical English name derived from calico"}
+  - {name: "Kozhikode", from: null, note: "Traditional Malayalam name"}
+baseline_1951:
+  population: {value: 158724, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "administrative_centre", evidence: "Kozhikode was the administrative capital of the Malabar District", tag: "[S]", src: 5}
+  - {function: "timber_trade_hub", evidence: "During this period, Kallai was one of the most important centers in the world for the timber business", tag: "[S]", src: 2}
+  - {function: "port_and_commerce", evidence: "S.M. Street, abbreviation for Sweetmeat Street... is the busiest shopping street in the city of Kozhikode", tag: "[S]", src: 3}
+  - {function: "education", evidence: "The original institution was founded by the Zamorin of Eranad, HH Shri. Manavikraman Maharaja Bahadur in June 1877", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "timber_sawmills", evidence: "Kallai was one of the most important centers in the world for the timber business", tag: "[S]", src: 2}
+  - {sector: "confectionery_and_retail", evidence: "S. M. Street derives its name from the time it was lined with sweetmeat and halvah stalls", tag: "[S]", src: 3}
+institutions:
+  - {name: "Kozhikode Municipality", kind: "municipal_body", founded: 1866, tag: "[S]", src: 5}
+  - {name: "The Zamorin's Guruvayurappan College", kind: "college", founded: 1877, tag: "[S]", src: 4}
+  - {name: "Malabar Christian College", kind: "college", founded: 1909, tag: "[S]", src: 6}
+culture:
+  - {name: "Sweetmeat Street (S.M. Street / Mittai Theruvu) Bazaar", kind: "trade_and_culture", month_or_season: "year-round", tag: "[S]", src: 3}
+politics:
+  - {item: "Kozhikode municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865", tag: "[S]", src: 5}
+  - {item: "Kozhikode was the administrative capital of the Malabar District", tag: "[S]", src: 5}
+links:
+  - {link: "The railway line to Kozhikode was opened to traffic on 2 January 1888", tag: "[S]", src: 7}
+  - {link: "Chaliyar River and Kallai River inland water transport for timber", tag: "[S]", src: 2}
+rivalries_pairings:
+  - {with: "cannanore", about: "South Malabar administrative hub vs North Malabar military and commercial center", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1956, event: "Integrated into Kerala state upon dissolution of Malabar District"}
+  - {year: 1957, event: "Government Medical College, Kozhikode established"}
+  - {year: 1962, event: "Kozhikode upgraded from Municipality to Municipal Corporation"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf", quote: "Kozhikode (M) ... 1951 158,724"}
+  2: {url: "https://en.wikipedia.org/wiki/Kallayi", quote: "During this period, Kallai was one of the most important centers in the world for the timber business."}
+  3: {url: "https://en.wikipedia.org/wiki/Mithaitheruvu", quote: "S.M. Street, abbreviation for Sweetmeat Street, also known as Mittai Theruvu, is the busiest shopping street in the city of Kozhikode"}
+  4: {url: "https://en.wikipedia.org/wiki/Guruvayurappan_College", quote: "The original institution was founded by the Zamorin of Eranad, HH Shri. Manavikraman Maharaja Bahadur in June 1877"}
+  5: {url: "https://en.wikipedia.org/wiki/Kozhikode", quote: "Kozhikode municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."}
+  6: {url: "https://en.wikipedia.org/wiki/Malabar_Christian_College", quote: "The Malabar Christian College (MCC), established in 1909, is one of the oldest institutions located in Kozhikode"}
+  7: {url: "https://en.wikipedia.org/wiki/Kozhikode_railway_station", quote: "The railway line to Kozhikode was opened to traffic on 2 January 1888 and at that time was western terminus of the Madras Railway."}
