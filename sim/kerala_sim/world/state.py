@@ -269,9 +269,9 @@ class World:
             "ledger": _plain(self.ledger),
             "state": state_data,
             "shadow": shadow_data,
-            "initialised": list(self._initialised),
-            "imported": list(self._imported),
-            "handed_over": list(self._handed_over),
+            "initialised": sorted(self._initialised),     # sorted: sets have no stable order across processes
+            "imported": sorted(self._imported),
+            "handed_over": sorted(self._handed_over),
             "queue": _plain(self.queue),
         }
         (folder / "world.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
