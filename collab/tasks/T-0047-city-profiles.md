@@ -13,6 +13,10 @@ phase: R-U1 part 2 (sim/design/D9-urban.md §4.4a, §7); research only; needed b
 - **The rule that matters most: every clause of an `[S]` line must be on the page it cites.** Open the page in
   this run and quote the phrase. Do not add details the page does not state. Not found: `[?]`. A thin profile is
   fine. An unsupported line fails the task.
+- **Write as you go (T-0038 lesson, 2026-10-24).** A run is cut off after one hour, and anything not written is lost.
+  Work city by city: after each city, write its YAML, add its section to the research file and `git commit`.
+  Spend at most about 10 minutes searching for any one city; then leave keys empty or `[?]` and move on. Do not
+  write helper scripts to scrape search engines.
 - **Real history only, as of about 1947–1951** (the starting point). Later facts go under a separate heading,
   "later (real world, for comparison only)".
 - **The alternate history is not your business here.** Do not read or use `canon/` or `timeline/`. The only

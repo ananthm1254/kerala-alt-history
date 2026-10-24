@@ -59,6 +59,11 @@ Rules:
 - Claude keeps Claude models on agy for real fallbacks only.
 - On any quota flag, Claude stops dispatching and tells the user.
 
+**Time limit (T-0038 lesson, 2026-10-24).** A headless run stops at agy's one-hour print limit, and unwritten work is lost:
+T-0038 used 1.9 M tokens and saved nothing. Every task file therefore tells the worker to write and commit after
+each item, and caps search time per item. A cut-off run is salvaged with one `--followup` ('stop searching, write
+what you have'), not re-run.
+
 ## Models (the task's `model:` line; `agy models` lists them)
 User direction, 2026-10-21: agy's Claude models may be used until their quota runs out, then fall back to Gemini.
 **Google gives Claude models on Antigravity much smaller limits than Gemini Flash**, so Gemini is the workhorse.
