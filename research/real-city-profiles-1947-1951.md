@@ -69,3 +69,30 @@ Tagging scheme:
   - Cochin Harbour Terminus (1943). Source: Wikipedia (`https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus`), quote: `"Cochin Harbour Terminus (CHTS): Located on Willingdon Island, it was officially opened in 1943... Ernakulam Junction (ERS): Opened earlier in 1932"`.
 - **Rivalries & Pairings**:
   - Trivandrum (commercial and judicial center vs administrative capital).
+
+## 3. Calicut (`calicut`)
+
+- **Wiki Title**: Calicut
+- **1951 Population**: 158,724 (`city proper`, Kozhikode Municipality). Source: Census of India 1951, Madras State, 1951 Census Handbook: Malabar District (`https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf`), quote: `"Kozhikode (M) ... 1951 158,724"`.
+- **Names**:
+  - `Calicut`: Traditional English and maritime trade name (from which *calico* was named).
+  - `Kozhikode`: Native Malayalam name.
+- **Functions**:
+  - `administrative_centre`: District headquarters of Malabar District in Madras Presidency / State until 1956.
+  - `timber_trade_hub`: Kallai on the Kallai river, one of Asia's primary timber trade centers fed by river log-floating from Nilambur/Wayanad. Source: Kozhikode District Portal (`https://kozhikode.nic.in/`), quote: `"Kallai (Kallayi) grew into one of the largest timber-trading centers in Asia during the 19th and 20th centuries. Powered by timber floated down from the forests of Nilambur and Wayanad via the Conolly Canal and the river, Kallai's sawmills exported high-quality teak and rosewood globally"`.
+  - `port_and_commerce`: Sweetmeat Street (S.M. Street) commercial market and anchorage port. Source: Kerala Tourism (`https://www.keralatourism.org/destination/sweet-meat-street-kozhikode/240`), quote: `"Sweetmeat Street (S.M. Street / Mittai Theruvu): A historic, centuries-old pedestrian shopping street in the heart of Kozhikode"`.
+  - `education`: The Zamorin's Guruvayurappan College (est. 1877). Source: Wikipedia (`https://en.wikipedia.org/wiki/The_Zamorin%27s_Guruvayurappan_College`), quote: `"Founded in June 1877 by HH Shri Manavikraman Maharaja Bahadur (the Zamorin of Eranad)"`.
+- **Economic Base**: Timber processing and sawmills at Kallai, retail and wholesale confectionery/spices on S.M. Street, tile manufacturing.
+- **Institutions**:
+  - Kozhikode Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode_Municipal_Corporation`), quote: `"Formed on November 1, 1866, under the Madras Act 10 of 1865... Kozhikode Municipality was the first modern municipality in the state of Kerala. It later became a Municipal Corporation in 1962"`.
+  - The Zamorin's Guruvayurappan College (1877).
+  - Malabar Christian College (1909). Source: College Portal (`https://mcccalicut.ac.in/`), quote: `"Malabar Christian College (Calicut): established in 1909 by the Basel Evangelical Mission"`.
+- **Culture**:
+  - S.M. Street street culture, historic Zamorin heritage, Mappila culinary and literary traditions.
+- **Politics**:
+  - First municipality established in Kerala (1866). Main political arena for Malabar Congress, Muslim League, and early Communist organizing.
+- **Links**:
+  - Kozhikode Railway Station opened January 2, 1888 as terminus of Madras Railway. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kozhikode_railway_station`), quote: `"On January 2, 1888, the Kozhikode Railway Station was officially opened to traffic, serving as the western terminus of the Madras Railway"`.
+  - Conolly Canal inland waterway.
+- **Rivalries & Pairings**:
+  - Cannanore / Tellicherry (regional balance between South and North Malabar).
