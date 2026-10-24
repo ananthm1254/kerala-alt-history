@@ -150,13 +150,13 @@ def usage_report(days=7):
 
 
 def active_runs():
-    """(worker runs, other agy processes) running now. A worker run is a headless `agy -p` started by this script
-    ("You are the worker" in its command line); others are interactive sessions, which share the same account limits."""
+    """(worker runs, other agy processes) running now. A worker run is any headless `agy -p` (a first run or a
+    --followup); others are interactive sessions, which share the same account limits."""
     ps = ("Get-CimInstance Win32_Process -Filter \"Name='agy.exe'\" | "
           "ForEach-Object { $_.CommandLine }")
     r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, encoding="utf-8")
     lines = [l for l in r.stdout.splitlines() if l.strip()]
-    workers = sum(1 for l in lines if "You are the worker" in l)
+    workers = sum(1 for l in lines if " -p " in f" {l} " or "--print" in l)
     return workers, len(lines) - workers
 
 
@@ -203,7 +203,7 @@ def main():
     path, rel = find_task(a.task)
     meta, scope = task_meta(path.read_text(encoding="utf-8"))
     branch, wt = ensure_worktree(a.task)
-    if not a.summary and not a.followup and not a.force:
+    if not a.summary and not a.force:
         n, other = active_runs()
         if other:
             print(f"note: {other} other agy session(s) open (interactive); they share the account's limits")

@@ -5,7 +5,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
 | T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | cli (Gemini) | open | — | for D-urban (phase D) |
-| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | open | — | needed by T-0043 |
+| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | dispatched | agy/T-0046 | needed by T-0043 |
 | T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
 | T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
 | T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0039, T-0040, T-0046) | — | spec finalised before dispatch |
