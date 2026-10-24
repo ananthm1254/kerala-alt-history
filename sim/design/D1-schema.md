@@ -102,7 +102,7 @@ These are held at 5-year age groups g (21 groups) to stay small.
 |---|---|---|---|
 | `land.area[t, u]` | u = 9 | hectares | `land` |
 | `land.holdings[t, z, r]` | z = 6 size classes, r = 4 tenures | hectares | `land` |
-| `capital.K[o, n]` | o = 5 divisions + Islands, n = 13 econ sectors | Rs crore at 1948-49 prices | `econ` |
+| `capital.K[o, n]` | o = 5 (the four divisions + Islands, econ REGIONS5), n = 13 econ sectors | Rs crore at 1948-49 prices | `econ` |
 | `capital.taluk_share[t, n]` | taluk share of its division's sector capital | share | `econ` (downscaling for damage) |
 | `food.stock[f]` | f = rice, wheat, tapioca, pulses | tonnes | `agriculture` |
 | `water.storage[r]` | reservoir entities | million m³ | `power` |
@@ -160,7 +160,7 @@ Tenures (r = 4): owner-cultivated, tenant-cultivated (with fixity), tenant (at w
 | t (80) | division (4–5) | `geography.at(year)` |
 | t | seat | `politics/electorate` weights |
 | a (101) | g (21) | 5-year groups |
-| k (9) | politics CLASSES (6) | the 6 classes; unemployed and students are mapped to their parent's class for voting (A-SC2) |
+| k (9) | politics CLASSES (6) | the 6 classes; the unemployed, students and those outside the labour force are spread over the six in proportion to the cell's class shares (A-SC2) |
 | n (13) | labour sectors | identity (econ sectors) |
 
 ## 8. What this replaces

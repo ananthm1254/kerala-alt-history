@@ -4,6 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0035 | World schema, array storage, crosswalks (deep sim A-1) | cli (Gemini) | dispatched | agy/T-0035 | first phase-A task; design sim/design/ approved 2026-10-24 |
 | T-0034 | Fund-first start with repayment (H1); strikes in the new plants (H6) | cli (Gemini) | reviewed (merged) | agy/T-0034 | 10 tests, 336 pass; Sengulam starts 1951-08 but stalls on money |
 | T-0033 | Power in Travancore-Cochin 1948-56 (research, H5) | cli (Gemini) | reviewed (merged) | agy/T-0033 | 39 quotes found on their pages; grid load 30 MW, 8% kept (A-51m now derived) |
 | T-0032 | MMP trigger: fear of losing an FPTP majority, outside pressure | cli (Gemini) | reviewed (merged) | agy/T-0032 | 8 tests, 326 pass; fires 1953-54 in 25 of 30 kickoff seeds |
