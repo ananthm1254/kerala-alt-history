@@ -351,3 +351,70 @@ def test_opening_sheet_dates_and_holder_labels():
     ext = rows("1952-01", "gov_debt_ext", "row")[0]
     assert "debt_outstanding_lakh" in ext["source"]
     assert "external_secured_lakh" not in ext["source"]
+
+
+def test_runner_rejects_bad_posts():
+    # F10 / T-0048 item 7: the runner's post check rejects an unknown institution, an unknown instrument, and an amount
+    # that is not finite or is below 0; a valid post passes
+    from kerala_sim.world.contract import Result
+    from kerala_sim.world.errors import PostError
+
+    class _Eng:
+        key = "probe"
+        posts = ("loan", "fund", "gov_purchase")
+
+    good = {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": 1.0, "instrument": "gov_debt_ext"}
+    bad = [
+        {"kind": "loan", "frm": "xx", "to": "gov", "amount_lakh": 1.0, "instrument": "gov_debt_ext"},
+        {"kind": "loan", "frm": "row", "to": "yy", "amount_lakh": 1.0, "instrument": "gov_debt_ext"},
+        {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": 1.0, "instrument": "bonds"},
+        {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": float("nan"), "instrument": "gov_debt_ext"},
+        {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": float("inf"), "instrument": "gov_debt_ext"},
+        {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": -1.0, "instrument": "gov_debt_ext"},
+        {"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": "lots", "instrument": "gov_debt_ext"},
+    ]
+    for post in bad:
+        record = {"posts": []}
+        with pytest.raises(PostError):
+            runner._check_and_record_posts(_Eng(), Result(posts=[copy.deepcopy(post)]), record)
+        assert record["posts"] == []
+    record = {"posts": []}
+    runner._check_and_record_posts(_Eng(), Result(posts=[dict(good)]), record)
+    assert len(record["posts"]) == 1
+
+
+def test_ledger_check_raises_on_nonfinite_balance():
+    # a NaN balance would pass I-1 and I-2 (abs(nan) > tol is False); check() raises on it
+    ledger = Ledger(opening=[
+        {"institution": "gov", "sub": "main", "instrument": "gov_debt_dom", "amount_lakh": float("nan"), "side": "liability"},
+        {"institution": "bank", "sub": "main", "instrument": "gov_debt_dom", "amount_lakh": 1.0, "side": "asset"},
+    ])
+    with pytest.raises(InvariantError) as exc_info:
+        ledger.check("1951-03")
+    assert "non-finite" in str(exc_info.value)
+
+
+def test_ledger_check_raises_on_unknown_names():
+    # an unknown institution or instrument holds balances that the sums never see; check() raises on them
+    ledger = Ledger(opening=[{"institution": "xx", "sub": "main", "instrument": "deposits", "amount_lakh": 5.0, "side": "asset"}])
+    with pytest.raises(InvariantError):
+        ledger.check("1951-03")
+    ledger = Ledger(opening=[{"institution": "bank", "sub": "main", "instrument": "bonds", "amount_lakh": 5.0, "side": "liability"}])
+    with pytest.raises(InvariantError):
+        ledger.check("1951-03")
+
+
+def test_ledger_lists_negative_stock_as_warning():
+    # repaying more than is owed: the stocks go negative, I-1 and I-2 still hold, check() does not raise, and the
+    # negative balances are listed for the month
+    ledger = Ledger(opening=[
+        {"institution": "gov", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": 10.0, "side": "liability"},
+        {"institution": "row", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": 10.0, "side": "asset"},
+    ])
+    ledger.apply([{"kind": "repay", "frm": "gov", "to": "row", "amount_lakh": 15.0, "instrument": "gov_debt_ext", "direction": "decrease"}], "1953-12")
+    ledger.check("1953-12")
+    listed = {(r["institution"], r["instrument"]) for r in ledger.negative_stocks("1953-12")}
+    assert listed == {("gov", "gov_debt_ext"), ("row", "gov_debt_ext")}
+    ledger.apply([], "1954-01")
+    ledger.check("1954-01")
+    assert len(ledger.negative_stocks("1954-01")) == 2
