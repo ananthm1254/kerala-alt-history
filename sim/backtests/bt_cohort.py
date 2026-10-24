@@ -3,14 +3,21 @@
 Tests the K5 cohort demographic kit (kerala_sim/world/kits/cohort.py) against real Kerala
 decennial census data from 1 March 1951 to 1 March 2011.
 
-Assumptions registered in docstring (A-CO5 through A-CO10):
-- A-CO5: 1951 baseline population is reconstructed from Census 1951 10% sample table
-         for Travancore-Cochin + Malabar in sim/data/manual/kerala_census_age.csv, scaled
-         by 10 to full population (14,039,650), with 5-year and 10-year groups split evenly
-         into single years 0..100.
+Assumptions registered in docstring (A-CO5 through A-CO11):
+- A-CO5: 1951 baseline age-sex shape from the Census 1951 10% sample table for Travancore-Cochin +
+         Malabar in sim/data/manual/kerala_census_age.csv, with 10-year groups split evenly into single
+         years 0..100, scaled to Kerala's 1951 population on its 1961 territory, 13,549,118 (KERALA_1951).
+         Review correction (Claude, 2026-10-24): the first version scaled to the TC + Malabar total
+         (14,039,650), which includes the taluks that went to Madras in 1956 and omits Kasaragod, and so
+         started 3.6% high; the 1961 match then hid a 1951-61 growth of 20% against the real 24.76%.
 - A-CO6: ASFR schedules when unobserved (inter-quinquennial years 1971-2011) are scaled from
          the nearest observed ASFR quinquennial schedule to match that year's SRS TFR.
-         Before 1971, the 1971 ASFR schedule is held constant.
+         Before 1971 the 1971 ASFR shape is used, scaled by A-CO11.
+- A-CO11: Review addition (Claude, 2026-10-24). Before 1971 (no SRS), one fertility factor per decade
+         (calendar years 1951-60 and 1961-70) multiplies the 1971 ASFR so that the decade's simulated
+         crude birth rate equals the census decade estimate in kerala_vital_rates.csv (1951-60: 38.9,
+         1961-70: 37.5), found by bisection. Holding the 1971 schedule (TFR 4.1) instead gave a 1950s CBR
+         near 34 and too few women of childbearing age after 1971.
 - A-CO7: Central death rates mx when unobserved (1951-1970) are scaled from the 1971 ASDR standard
          by life expectancy at birth e0 via mx_from_e0(). Decadal actuarial e0 values are anchored
          at decade midpoints (1945.5 for 1941-50, 1955.5 for 1951-60, 1965.5 for 1961-70).
@@ -50,6 +57,13 @@ from kerala_sim.world.kits.cohort import (
 DATA_MANUAL = ROOT_DIR / "data" / "manual"
 POLITICS_GEO = ROOT_DIR / "data" / "politics" / "geography"
 REPORT_PATH = Path(__file__).resolve().parent / "REPORT_cohort.md"
+
+# A-CO5: Kerala 1951 on its 1961 territory. Source [W]: en.wikipedia.org/wiki/Demographics_of_Kerala, table row
+# "13,549,118" (1951); it agrees with the census 1961 total and growth (16,903,715 / 13,549,118 = 1.2476, the
+# published 24.76%). A census primary for this figure is still wanted (T-0043 data note).
+KERALA_1951 = 13549118.0
+# A-CO11: census decade CBR (kerala_vital_rates.csv rows "1951-60" and "1961-70"), applied by calendar year
+CBR_DECADES = {(1951, 1960): "1951-60", (1961, 1970): "1961-70"}
 
 # Decennial Census targets
 # Year -> (Target Total, Target 0-14 share % or None if skipped)
@@ -96,8 +110,8 @@ def load_initial_population(data_dir: Path | None = None) -> np.ndarray:
     N[0, :, 1, 0] += p_ns_m / float(A)
     N[0, :, 0, 0] += p_ns_f / float(A)
 
-    # Scale 10% sample to 100% total
-    N *= 10.0
+    # A-CO5: the sample's shape, scaled to Kerala's 1951 total on its 1961 territory
+    N *= KERALA_1951 / N.sum()
     return N
 
 
@@ -162,6 +176,51 @@ def build_vital_rate_schedules(data_dir: Path | None = None) -> tuple[dict[int, 
     mx_anchors[1965.5] = make_mx_from_e0(60.5, 61.2)
 
     return asfr_by_year, mx_anchors
+
+
+def decade_cbr(data_dir: Path | None = None) -> dict[tuple[int, int], float]:
+    """The census decade CBR per calendar-year span (A-CO11)."""
+    vr = pd.read_csv((data_dir or DATA_MANUAL) / "kerala_vital_rates.csv")
+    k = vr[(vr.region == "kerala") & (vr.measure == "cbr")]
+    return {span: float(k[k.year == lbl]["value"].iloc[0]) for span, lbl in CBR_DECADES.items()}
+
+
+def calibrate_pre1971_fertility(N_init: np.ndarray, asfr_by_year: dict, mx_anchors: dict,
+                                data_dir: Path | None = None) -> dict[int, float]:
+    """A-CO11: a fertility factor per pre-1971 decade so the decade's simulated CBR equals the census estimate.
+    Decades are solved in order, each starting from the population the previous one produced."""
+    targets = decade_cbr(data_dir)
+    factors: dict[int, float] = {}
+    start = Cohort(N_init)
+    y0, m0 = 1951, 3
+    for (a, b), cbr in sorted(targets.items()):
+
+        def run_decade(f: float) -> tuple[float, Cohort]:
+            c = Cohort(start.N)
+            births = pyears = 0.0
+            y, m = y0, m0
+            while y <= b:
+                rates = Rates(asfr=asfr_by_year[y], mx=interpolate_mx(y + (m - 1) / 12.0, mx_anchors))
+                pyears += c.total() / 12.0
+                births += c.step_month(rates, fert_mult=f).births.sum()
+                m += 1
+                if m > 12:
+                    m, y = 1, y + 1
+            return 1000.0 * births / pyears, c
+
+        lo, hi = 0.5, 3.0
+        for _ in range(40):
+            mid = 0.5 * (lo + hi)
+            if run_decade(mid)[0] < cbr:
+                lo = mid
+            else:
+                hi = mid
+        f = 0.5 * (lo + hi)
+        for y in range(a, b + 1):
+            factors[y] = f
+        start = run_decade(f)[1]
+        y0, m0 = b + 1, 1
+    return factors
 
 
 def interpolate_mx(year_float: float, mx_anchors: dict[float, np.ndarray]) -> np.ndarray:
@@ -233,8 +292,10 @@ def run_simulation(
     N_init = load_initial_population(data_dir=data_dir)
     cohort = Cohort(N_init)
     asfr_by_year, mx_anchors = build_vital_rate_schedules(data_dir=data_dir)
+    fert = calibrate_pre1971_fertility(N_init, asfr_by_year, mx_anchors, data_dir=data_dir)
 
     results: dict[int, dict] = {}
+    yearly: dict[int, list[float]] = {}         # year -> [births, deaths, person-years], for the CBR/CDR check
     curr_y = 1951
     curr_m = 3
 
@@ -273,20 +334,41 @@ def run_simulation(
         else:
             out_rate = None
 
-        cohort.step_month(rates, out_rate=out_rate)
+        acc = yearly.setdefault(curr_y, [0.0, 0.0, 0.0])
+        acc[2] += cohort.total() / 12.0
+        mo = cohort.step_month(rates, fert_mult=fert.get(curr_y, 1.0), out_rate=out_rate)
+        acc[0] += mo.births.sum()
+        acc[1] += mo.deaths.sum()
 
         curr_m += 1
         if curr_m > 12:
             curr_m = 1
             curr_y += 1
 
+    results["_yearly"] = yearly
+    results["_fert"] = fert
     return results, cohort
+
+
+def srs_rates(data_dir: Path | None = None) -> dict[int, tuple[float, float]]:
+    """SRS Kerala CBR and CDR by year (persons, all ages)."""
+    vr = pd.read_csv((data_dir or DATA_MANUAL) / "kerala_vital_rates.csv")
+    k = vr[(vr.region == "kerala") & (vr.sex == "t") & (vr.age_group == "all") & vr.year.astype(str).str.isdigit()]
+    out: dict[int, tuple[float, float]] = {}
+    for meas, i in (("cbr", 0), ("cdr", 1)):
+        for r in k[k.measure == meas].itertuples():
+            v = list(out.get(int(r.year), (float("nan"), float("nan"))))
+            v[i] = float(r.value)
+            out[int(r.year)] = tuple(v)
+    return out
 
 
 def run(quick: bool = False, write_report: bool = True) -> dict:
     """Run the backtest. If quick=True, runs 1951-1961 only."""
     end_year = 1961 if quick else 2011
     results_mig, _ = run_simulation(end_year=end_year, with_migration=True)
+    yearly = results_mig.pop("_yearly")
+    fert = results_mig.pop("_fert")
 
     # Check bars
     # B1: total within 3% at every census
@@ -309,10 +391,14 @@ def run(quick: bool = False, write_report: bool = True) -> dict:
 
     if not quick:
         results_no_mig, _ = run_simulation(end_year=2011, with_migration=False)
+        results_no_mig.pop("_yearly")
+        results_no_mig.pop("_fert")
         out["sensitivity_no_mig"] = results_no_mig
+        out["yearly"] = yearly
+        out["fert"] = fert
 
         if write_report:
-            generate_report(results_mig, results_no_mig, b1_pass, b2_pass)
+            generate_report(results_mig, results_no_mig, b1_pass, b2_pass, yearly=yearly, fert=fert)
 
     return out
 
@@ -323,6 +409,8 @@ def generate_report(
     b1_pass: bool,
     b2_pass: bool,
     path: Path | None = None,
+    yearly: dict | None = None,
+    fert: dict | None = None,
 ) -> None:
     """Write REPORT_cohort.md."""
     target_path = path or REPORT_PATH
@@ -376,19 +464,25 @@ def generate_report(
 
     lines.extend([
         "",
-        "## Demographic Findings and Failure Analysis",
+        "## Simulated crude rates against SRS (with migration)",
         "",
-        "1. **Pre-1971 Trajectory (1951–1971)**: The model matches census totals closely:",
-        f"   - 1961 error is {results_mig[1961]['error_total_pct']:+.2f}% (well within 3% tolerance).",
-        f"   - 1971 error is {results_mig[1971]['error_total_pct']:+.2f}% (well within 3% tolerance).",
-        "2. **Post-1971 Divergence**: Post-1971 cumulative net emigration from the KMS stock series",
-        "   (growing to 2.40M stock abroad by 2013) compounds with declining SRS fertility,",
-        "   causing the total population in the backtest to underestimate full census totals by 1991–2011",
-        "   (-6.18% in 1991, -8.68% in 2001, -9.19% in 2011). Without migration, 2011 total error is only -2.44%.",
-        "   This reflects the fact that KMS measures gross emigrant stock rather than closed net migration balance",
-        "   (omitting returnees, interstate in-migrants, and non-resident census enumeration effects).",
-        "3. **0–14 Share Trajectory**: The simulated 0–14 share captures the dramatic collapse from ~37% in 1971",
-        "   to ~23% in 2001, within ~1.7 to 3.4 percentage points of census observations.",
+        "Births and deaths per 1,000 person-years in each calendar year. Before 1971 the census decade CBR is an",
+        "input (A-CO11), so only the CDR there is a test.",
+        "",
+        "| Year | Sim CBR | SRS CBR | Sim CDR | SRS CDR |",
+        "|---|---|---|---|---|",
+    ])
+    srs = srs_rates()
+    fmt = lambda v: "—" if v != v else f"{v:.1f}"
+    for yr in (1952, 1956, 1960, 1965, 1970, 1971, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010):
+        if yearly and yr in yearly:
+            b, d, py = yearly[yr]
+            sc, sd = srs.get(yr, (float("nan"), float("nan")))
+            lines.append(f"| {yr} | {1000 * b / py:.1f} | {fmt(sc)} | {1000 * d / py:.1f} | {fmt(sd)} |")
+    if fert:
+        lines.extend(["", "Pre-1971 fertility factors on the 1971 ASFR (A-CO11): "
+                      + ", ".join(f"{a}-{b}: {fert[a]:.3f}" for a, b in CBR_DECADES)])
+    lines.extend([
         "",
         "## List of Assumptions Used",
         "",
@@ -396,12 +490,13 @@ def generate_report(
         "- **A-CO2**: Monthly sequence: deaths -> births -> out-migration -> in-migration -> ageing.",
         "- **A-CO3**: Uniform age distribution within year; 1/12 of ages 0..98 advances to next year; 1/12 of 99 into 100+.",
         "- **A-CO4**: Life table for mx_from_e0 uses Chiang/Greville linear separation (a0 = 0.3, ax = 0.5 for ages 1..99, open interval 100+ at 1/mx).",
-        "- **A-CO5**: 1951 baseline population reconstructed from Census 1951 10% sample table (TC + Malabar) scaled by 10 to 14,039,650.",
-        "- **A-CO6**: ASFR schedules unobserved in inter-quinquennial years are scaled from the nearest observed ASFR by annual SRS TFR; held at 1971 level before 1971.",
+        "- **A-CO5**: 1951 age-sex shape from the Census 1951 10% sample (TC + Malabar), scaled to Kerala's 1951 total on its 1961 territory, 13,549,118 ([W], see the module docstring).",
+        "- **A-CO6**: ASFR schedules unobserved in inter-quinquennial years are scaled from the nearest observed ASFR by annual SRS TFR; before 1971 the 1971 shape, scaled by A-CO11.",
         "- **A-CO7**: Central death rates mx before 1971 are scaled from the 1971 ASDR standard via mx_from_e0 using decadal actuarial e0 values.",
         "- **A-CO8**: Linear interpolation between anchor years; earliest observed values held prior to earliest anchor.",
         "- **A-CO9**: Net emigrant age profile from KMS stock is 70% 20–34, 30% 35–49, male share 0.85 (weak [W]).",
         "- **A-CO10**: Net emigration is zero before 1971.",
+        "- **A-CO11**: Before 1971, one fertility factor per decade on the 1971 ASFR, set so the simulated decade CBR equals the census decade estimate (38.9 for 1951-60, 37.5 for 1961-70).",
         "",
     ])
 
