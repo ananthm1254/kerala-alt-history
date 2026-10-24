@@ -212,24 +212,27 @@ Tagging scheme:
 - **Names**:
   - `Cannanore`: Colonial Anglicized name.
   - `Kannur`: Native Malayalam name.
-- **Functions**:
-  - `military_cantonment_and_fort`: Strategic coastal garrison. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument under the Archaeological Survey of India."`.
-  - `royal_seat`: Royal seat of the Arakkal Kingdom. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"capital city of the only Muslim Sultanate in Kerala, known as Arakkal"`.
-  - `handloom_textile_centre`: Major centre of handloom weaving. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known for its handloom industry and was called the 'Manchester of Kerala'."`.
-- **Economic Base**: Handloom textile weaving mills and societies. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known as the 'Land of Looms and Lores' for its handloom industry and folk traditions"`.
+- **Functions** (quotes re-checked against the raw Wikipedia wikitext in this run):
+  - `military_cantonment_and_fort`: St. Angelo Fort lies in the Cannanore Cantonment area. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument under the Archaeological Survey of India."`.
+  - `royal_seat`: Capital of the Arakkal Sultanate (17th century). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"During the 17th century, Kannur was the capital city of the only Muslim Sultanate in Kerala, known as Arakkal"`.
+  - `handloom_textile_centre`: Handloom industry. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known for its handloom industry and was called the "Manchester of Kerala"."`.
+- **Economic Base**:
+  - Handloom textiles. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known as the "Land of Looms and Lores" for its handloom industry and folk traditions."`.
+  - Military and administration `[W]`: the fort page says only "The fort is in the Cannanore Cantonment area"; the "administration" clause is unsupported (downgraded from `[S]`).
 - **Institutions**:
-  - St. Angelo Fort (1505). Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument"`.
-  - Arakkal Palace. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"capital city of the only Muslim Sultanate in Kerala, known as Arakkal"`.
-  - Cannanore Cantonment (1852).
-  - Cannanore Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation`), quote: `"Kannur municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."`.
+  - St. Angelo Fort (1505). Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The construction of the wooden fort was completed on 30 October 1505"`.
+  - Arakkal Palace (date not stated). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Arakkal Museum: A museum located in the former palace (durbar hall) of the Arakkal Kingdom, the only Muslim royal family of Kerala."`.
+  - Cannanore Cantonment (1852) `[W]`: the year 1852 is not on the fetched pages (Kannur page says only "Kannur Cantonment is the only cantonment board in Kerala."). Downgraded from `[S]`.
+  - Cannanore Municipality (1866; the earlier draft said 1867, which no page supports). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation`), quote: `"Kannur municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)"`.
 - **Culture**:
-  - Theyyam rituals. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Theyyam: Kannur district is the main centre for Theyyam, a ritual art form performed from October to May at shrines"`.
+  - Theyyam rituals (October to May; the page says "Kannur district"). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur district is the main centre for Theyyam, a ritual art form performed from October to May at shrines, ancestral houses (tharavadus) and sacred groves (kavus)."`.
 - **Politics**:
-  - Early British municipal establishment (1866); working-class Communist and trade union movement among weavers and beedi workers.
+  - Municipality formed 1 November 1866 (see above).
+  - Working-class Communist and trade union movement among weavers and beedi workers `[W]`: not on the fetched pages.
 - **Links**:
-  - Madras Railway southern mainline connection (1903).
-  - Mappila Bay harbour. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Mappila Bay harbour at Ayikkara"`.
-- **Rivalries & Pairings**:
+  - Madras Railway southern mainline connection (1903) `[W]`: not on the fetched pages (the Kannur page gives 1903 only for another structure).
+  - Mappila Bay harbour. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Mappila Bay harbour at Ayikkara."` (image caption).
+- **Rivalries & Pairings** `[W]`:
   - Tellicherry (twin urban poles of North Malabar: military/textile vs commercial/educational).
 
 ## 9. Tellicherry (`tellicherry`)
