@@ -302,22 +302,26 @@ Tagging scheme:
 - **Names**:
   - `Palghat`: Colonial English administrative name.
   - `Palakkad`: Traditional Malayalam name.
-- **Functions**:
-  - `gateway_to_kerala_and_pass`: Located at the Palakkad Gap, a low-mountain break in the Western Ghats connecting Kerala with Coimbatore and the rest of India. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Gateway to Kerala... Palakkad Gap... primary natural corridor connecting Kerala to the rest of peninsular India"`.
-  - `military_fortress`: Palakkad Fort built in 1766 by Hyder Ali of Mysore. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Palakkad Fort (1766 & Hyder Ali): Built in 1766 AD by Hyder Ali, the Sultan of Mysore"`.
-  - `education`: Government Victoria College (est. 1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Government Victoria College, Palakkad (1866): Founded originally as a 'Rate School' in 1866 under the Madras Presidency"`.
-- **Economic Base**: Paddy cultivation and rice mills ("Rice Bowl of Kerala"), interstate trading and transit across the Gap.
+- **Functions** (quotes re-checked against the raw Wikipedia wikitext in this run):
+  - `gateway_to_kerala_and_pass`: Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Palakkad is the gateway to Kerala due to the presence of the Palakkad Gap in the Western Ghats."`.
+  - `military_fortress`: Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Palakkad is famous for the ancient Palakkad Fort, which is in the heart of the city and was captured and rebuilt by Hyder Ali in 1766"`. The Palakkad Fort page (`https://en.wikipedia.org/wiki/Palakkad_Fort`) says: "The Palakkad Fort is said to have existed from very ancient times but believed to be constructed in the present form in 1766 CE". The earlier claim that it was "built" in 1766 "to facilitate communication between Coimbatore and the West Coast" is not on either page; the evidence line was narrowed to "captured and rebuilt".
+  - `education`: Government Victoria College (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Government Victoria College, Palakkad was established in the year 1866, making it one of the oldest institution of higher learning in Kerala."` The "Rate School" origin and "oldest in Malabar" are not on the fetched pages. Conflict: the same Palakkad page elsewhere says the college was "opened in 1888".
+- **Economic Base**:
+  - Interstate trade across the Gap. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"The presence of Palakkad Gap and proximity to Coimbatore makes Palakkad economically important."` (The "Trans-Ghat railway and road trade" wording was dropped as unsupported.)
+  - Paddy cultivation and rice mills ("Rice Bowl of Kerala") `[W]`: not on the fetched page.
 - **Institutions**:
-  - Palakkad Fort / Tipu's Fort (1766).
-  - Government Victoria College (1866).
-  - Palakkad Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Palakkad Municipality (1866): Formed on November 1, 1866, under the Madras Act X of 1865"`.
-  - Olavakkode Railway Junction (1861). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"Olavakkode is a vital neighborhood and suburb of Palakkad town, famous for housing the Palakkad Junction railway station"`.
+  - Palakkad Fort / Tipu's Fort (1766) `[W]`: the fort is "said to have existed from very ancient times"; 1766 is the date of the rebuilding, so "founded 1766" is not supported. Downgraded from `[S]`.
+  - Government Victoria College (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Government_Victoria_College,_Palakkad`), quote: `"The institution was started in the year 1866."`.
+  - Palakkad Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"The municipality of Palakkad was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850) of the British Indian Empire"`.
+  - Olavakkode Railway Junction (1861) `[W]`: the Olavakkode page says only that Palakkad Junction station is there ("Palakkad Junction (formerly called Olavakkode Junction)"); no opening year is stated, and the Palakkad Junction page carries the category "Railway stations in India opened in 1898" (conflict with 1861). Downgraded from `[S]`.
 - **Culture**:
-  - Kalpathy Ratholsavam (Chariot Festival at Kalpathy Viswanatha Swamy Temple in November), Carnatic music traditions. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad_Fort`), quote: `"Kalpathy Ratholsavam: temple car festival held at the historic Sree Viswanatha Swamy Temple in Kalpathy, Palakkad"`.
+  - Kalpathy Ratholsavam (chariot festival). Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"North on the Kalpathy River, the 15th-century Viswanatha Swamy Temple is the main venue of the Ratholsavam chariot festival."` The month (November) is not on the page and was set to null in the YAML.
+  - Carnatic music traditions `[W]` (the page mentions only the modern Chembai Memorial Government Music College).
 - **Politics**:
-  - One of the oldest municipalities in Kerala (est. November 1, 1866). Headquarters of Palghat Taluk in Malabar District.
+  - Municipality formed 1 November 1866 (see above); the page calls these "Kerala's oldest modern municipalities".
+  - Headquarters of Palghat Taluk in Malabar District, Madras Presidency `[W]`: the page says "Palakkad was included in the South Malabar region of Malabar District during the British Raj" and refers to "the erstwhile Taluk of Palakkad in Malabar District", but not that the city was the taluk headquarters in 1947-51. Downgraded from `[S]` (the earlier census citation never supported it).
 - **Links**:
-  - Palakkad Gap passage.
-  - Southern Railway broad gauge line via Olavakkode.
-- **Rivalries & Pairings**:
+  - Palakkad Gap passage. Source: Wikipedia (`https://en.wikipedia.org/wiki/Palakkad`), quote: `"the Palakkad Gap, the principal trade route between the Malabar Coast and Tamil Nadu"`.
+  - Southern Railway broad gauge line via Olavakkode `[W]`: the page says "Palakkad Junction is a broad gauge railway junction (at Olavakkode ...)" in the present tense; "Madras Railway mainline" and the 1947-51 situation are not stated. Downgraded from `[S]`.
+- **Rivalries & Pairings** `[W]`:
   - Coimbatore (trans-Ghat trade corridor pairing).

@@ -9,26 +9,26 @@ baseline_1951:
   communities: []
   languages: []
 functions:
-  - {function: "gateway_to_kerala_and_pass", evidence: "Celebrated as Gateway to Kerala; Palakkad Gap is a low-mountain pass in Western Ghats connecting Kerala to rest of peninsular India", tag: "[S]", src: 2}
-  - {function: "military_fortress", evidence: "Palakkad Fort built in 1766 by Hyder Ali to facilitate communication between Coimbatore and the West Coast", tag: "[S]", src: 3}
-  - {function: "education", evidence: "Government Victoria College founded originally as Rate School in 1866, oldest institution of higher education in Malabar", tag: "[S]", src: 3}
+  - {function: "gateway_to_kerala_and_pass", evidence: "Palakkad is the gateway to Kerala due to the presence of the Palakkad Gap in the Western Ghats", tag: "[S]", src: 2}
+  - {function: "military_fortress", evidence: "Palakkad Fort was captured and rebuilt by Hyder Ali in 1766", tag: "[S]", src: 3}
+  - {function: "education", evidence: "Government Victoria College, Palakkad was established in the year 1866, making it one of the oldest institution of higher learning in Kerala", tag: "[S]", src: 4}
 economic_base:
   - {sector: "agriculture_and_rice_granary", evidence: "Paddy cultivation across the fertile plains of the Palakkad Gap", tag: "[W]", src: null}
-  - {sector: "inter_state_trade_and_transport", evidence: "Trans-Ghat railway and road trade between Coimbatore and Malabar coast", tag: "[S]", src: 2}
+  - {sector: "inter_state_trade_and_transport", evidence: "The presence of Palakkad Gap and proximity to Coimbatore makes Palakkad economically important", tag: "[S]", src: 9}
 institutions:
-  - {name: "Palakkad Fort (Tipu's Fort)", kind: "fortress", founded: 1766, tag: "[S]", src: 3}
-  - {name: "Government Victoria College, Palakkad", kind: "college", founded: 1866, tag: "[S]", src: 3}
-  - {name: "Palakkad Municipality", kind: "municipal_body", founded: 1866, tag: "[S]", src: 2}
-  - {name: "Olavakkode Railway Junction", kind: "railway_junction", founded: 1861, tag: "[S]", src: 2}
+  - {name: "Palakkad Fort (Tipu's Fort)", kind: "fortress", founded: 1766, tag: "[W]", src: null}
+  - {name: "Government Victoria College, Palakkad", kind: "college", founded: 1866, tag: "[S]", src: 5}
+  - {name: "Palakkad Municipality", kind: "municipal_body", founded: 1866, tag: "[S]", src: 6}
+  - {name: "Olavakkode Railway Junction", kind: "railway_junction", founded: 1861, tag: "[W]", src: null}
 culture:
-  - {name: "Kalpathy Ratholsavam (Chariot Festival)", kind: "temple_festival", month_or_season: "November", tag: "[S]", src: 3}
+  - {name: "Kalpathy Ratholsavam (Chariot Festival)", kind: "temple_festival", month_or_season: null, tag: "[S]", src: 7}
   - {name: "Carnatic Classical Music Tradition", kind: "performing_arts", month_or_season: "year-round", tag: "[W]", src: null}
 politics:
-  - {item: "Formed on November 1, 1866 under Madras Act X of 1865, one of oldest modern urban civic bodies in Kerala", tag: "[S]", src: 2}
-  - {item: "Taluk headquarters under Malabar District in Madras Presidency", tag: "[S]", src: 1}
+  - {item: "Formed on November 1, 1866 under Madras Act X of 1865, one of oldest modern urban civic bodies in Kerala", tag: "[S]", src: 6}
+  - {item: "Taluk headquarters under Malabar District in Madras Presidency", tag: "[W]", src: null}
 links:
-  - {link: "Palakkad Gap mountain pass connecting Coimbatore and Malabar", tag: "[S]", src: 2}
-  - {link: "Broad-gauge Madras Railway mainline passing through Olavakkode / Palakkad Junction", tag: "[S]", src: 2}
+  - {link: "Palakkad Gap mountain pass connecting Coimbatore and Malabar", tag: "[S]", src: 8}
+  - {link: "Broad-gauge Madras Railway mainline passing through Olavakkode / Palakkad Junction", tag: "[W]", src: null}
 rivalries_pairings:
   - {with: "coimbatore", about: "Trans-gap commercial pairing and trade gateway with Tamil inland plateau", tag: "[W]", src: null}
 later_real_world:
@@ -36,5 +36,11 @@ later_real_world:
   - {year: 1957, event: "Palakkad District created as a separate district in Kerala"}
 sources:
   1: {url: "https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf", quote: "Palghat (M) ... 1951 69,504"}
-  2: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "Gateway to Kerala... Palakkad Gap... primary natural corridor connecting Kerala to the rest of peninsular India... Palakkad Municipality (1866): Formed on November 1, 1866, under the Madras Act X of 1865... Olavakkode is a vital neighborhood and suburb of Palakkad town, famous for housing the Palakkad Junction railway station"}
-  3: {url: "https://en.wikipedia.org/wiki/Palakkad_Fort", quote: "Palakkad Fort (1766 & Hyder Ali): Built in 1766 AD by Hyder Ali, the Sultan of Mysore... Government Victoria College, Palakkad (1866): Founded originally as a 'Rate School' in 1866 under the Madras Presidency... Kalpathy Ratholsavam: temple car festival held at the historic Sree Viswanatha Swamy Temple in Kalpathy, Palakkad"}
+  2: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "Palakkad is the gateway to Kerala due to the presence of the Palakkad Gap in the Western Ghats."}
+  3: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "Palakkad is famous for the ancient Palakkad Fort, which is in the heart of the city and was captured and rebuilt by Hyder Ali in 1766"}
+  4: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "Government Victoria College, Palakkad was established in the year 1866, making it one of the oldest institution of higher learning in Kerala."}
+  5: {url: "https://en.wikipedia.org/wiki/Government_Victoria_College,_Palakkad", quote: "The institution was started in the year 1866."}
+  6: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "The municipality of Palakkad was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850) of the British Indian Empire"}
+  7: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "North on the Kalpathy River, the 15th-century Viswanatha Swamy Temple is the main venue of the Ratholsavam chariot festival."}
+  8: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "the Palakkad Gap, the principal trade route between the Malabar Coast and Tamil Nadu"}
+  9: {url: "https://en.wikipedia.org/wiki/Palakkad", quote: "The presence of Palakkad Gap and proximity to Coimbatore makes Palakkad economically important."}
