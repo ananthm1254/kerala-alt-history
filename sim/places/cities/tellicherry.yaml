@@ -1,0 +1,44 @@
+id: tellicherry
+wiki: "Tellicherry"
+names_by_era:
+  - {name: "Tellicherry", from: null, note: "Colonial English trade name"}
+  - {name: "Thalassery", from: null, note: "Traditional Malayalam name"}
+baseline_1951:
+  population: {value: 40040, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "historic_spice_port_and_factory", evidence: "Tellicherry Fort built in 1708 by British East India Company to store spices like pepper and cardamom", tag: "[W]", src: null}
+  - {function: "cultural_hub_of_three_cs", evidence: "Thalassery is nicknamed the city of three Cs—Cake, Cricket and Circus", tag: "[S]", src: 2}
+  - {function: "education", evidence: "Government Brennen College traces origins to free school established in 1862 by Edward Brennen", tag: "[S]", src: 3}
+economic_base:
+  - {sector: "baking_and_confectionery", evidence: "Home to Mambally's Bakery where first modern biscuits and Christmas fruit cakes in India were baked", tag: "[W]", src: null}
+  - {sector: "spice_and_coffee_export", evidence: "Thalassery witnessed brisk development with its export of spices, coffee, fish, wood, and pepper", tag: "[S]", src: 4}
+institutions:
+  - {name: "Tellicherry Fort", kind: "fortress", founded: 1708, tag: "[W]", src: null}
+  - {name: "Government Brennen College", kind: "college", founded: 1862, tag: "[S]", src: 3}
+  - {name: "Thalassery Municipality", kind: "municipal_body", founded: 1866, tag: "[S]", src: 5}
+  - {name: "Tellicherry Pier (Kadalpalam)", kind: "port_pier", founded: 1910, tag: "[S]", src: 6}
+culture:
+  - {name: "Circus Training Academy of Keeleri Kunhikannan", kind: "performing_arts", month_or_season: null, tag: "[S]", src: 7}
+  - {name: "Cricket Tradition", kind: "sport", month_or_season: null, tag: "[S]", src: 8}
+politics:
+  - {item: "Thalassery Municipality established November 1, 1866 under Madras Act 10 of 1865", tag: "[S]", src: 5}
+  - {item: "Sub-divisional and judicial headquarters in North Malabar under Madras Presidency", tag: "[W]", src: null}
+links:
+  - {link: "Tellicherry Pier (Kadalpalam) constructed in 1910 for ship loading", tag: "[S]", src: 6}
+  - {link: "Broad-gauge Madras Railway mainline passing through Thalassery", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "cannanore", about: "Twin centres of North Malabar (educational and commercial Tellicherry vs cantonment and handloom Cannanore)", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1956, event: "Integrated into Kerala state upon reorganization of Malabar District"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf", quote: "Tellicherry (M) ... 1951 40,040"}
+  2: {url: "https://en.wikipedia.org/wiki/Thalassery", quote: "Thalassery is nicknamed the city of three Cs—Cake, Cricket and Circus."}
+  3: {url: "https://en.wikipedia.org/wiki/Government_Brennen_College", quote: "Government Brennen College developed out of the free school established in 1862 by Edward Brennen, a master attendant of Tellicherry Port."}
+  4: {url: "https://en.wikipedia.org/wiki/Thalassery_Pier", quote: "A busy commercial centre then, Thalassery witnessed brisk development with its export of spices, coffee, fish, wood, and pepper, attracting people from all over."}
+  5: {url: "https://en.wikipedia.org/wiki/Thalassery", quote: "Tellicherry municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865"}
+  6: {url: "https://en.wikipedia.org/wiki/Thalassery_Pier", quote: "In 1910, the East India Company constructed the pier, extending into the Arabian Sea for transporting commodities to and from ships."}
+  7: {url: "https://en.wikipedia.org/wiki/Thalassery", quote: "Keeleri Kunjikannan established the first dedicated circus school in India in 1901."}
+  8: {url: "https://en.wikipedia.org/wiki/Thalassery", quote: "In 1830, the Tellicherry Cricket Club (TCC) was formed. By the 1930s Thalassery had become a major cricket centre."}

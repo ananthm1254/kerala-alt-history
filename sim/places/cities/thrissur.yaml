@@ -1,0 +1,43 @@
+id: thrissur
+wiki: "Thrissur"
+names_by_era:
+  - {name: "Trichur", from: null, note: "Anglicized administrative name in princely Cochin and Travancore-Cochin"}
+  - {name: "Thrissur", from: null, note: "Traditional Malayalam name derived from Thiru-Shiva-Perur"}
+baseline_1951:
+  population: {value: 69515, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "cultural_capital", evidence: "Thrissur is known as City of Celebrations and also called the cultural capital of Kerala", tag: "[S]", src: 2}
+  - {function: "temple_and_festival_centre", evidence: "The Pooram is centered on the Vadakkunnathan Temple, with all these temples sending their processions to pay obeisance", tag: "[S]", src: 3}
+  - {function: "banking_and_finance", evidence: "The city is the headquarters of four major scheduled banks, South Indian Bank Ltd, CSB Bank", tag: "[S]", src: 2}
+  - {function: "education", evidence: "The establishment of a new college in Thrissur was proposed to the Maharaja of Cochin Aikya Keralam Thampuran... established 11 August 1947", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "private_banking_and_finance", evidence: "CSB was founded on 26 November 1920... headquarters in Thrissur City", tag: "[S]", src: 6}
+  - {sector: "textiles_and_commerce", evidence: "Commercial trade in central Kerala around Swaraj Round", tag: "[W]", src: null}
+institutions:
+  - {name: "Sree Kerala Varma College", kind: "college", founded: 1947, tag: "[S]", src: 4}
+  - {name: "St. Thomas College, Thrissur", kind: "college", founded: 1918, tag: "[S]", src: 5}
+  - {name: "South Indian Bank", kind: "commercial_bank", founded: 1929, tag: "[S]", src: 2}
+  - {name: "CSB Bank (Catholic Syrian Bank)", kind: "commercial_bank", founded: 1920, tag: "[S]", src: 6}
+  - {name: "Vadakkunnathan Temple", kind: "place_of_worship", founded: null, tag: "[S]", src: 3}
+culture:
+  - {name: "Thrissur Pooram", kind: "temple_festival", month_or_season: "Medam (April/May)", tag: "[S]", src: 3}
+politics:
+  - {item: "Headquarters of Trichur District in Travancore-Cochin State from 1949", tag: "[S]", src: 1}
+links:
+  - {link: "Thrissur Railway Station on the Shoranur-Cochin railway line opened 1902", tag: "[W]", src: null}
+  - {link: "Central highway hub linking northern and southern Kerala", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "cochin", about: "Cultural and royal heritage capital of Cochin state vs commercial port city (Ernakulam/Mattancheri)", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1956, event: "District headquarters of Thrissur District in unified Kerala State"}
+  - {year: 2000, event: "Thrissur Municipality upgraded to Municipal Corporation"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf", quote: "Trichur (M) ... 69,515"}
+  2: {url: "https://en.wikipedia.org/wiki/Thrissur", quote: "Thrissur is known as City of Celebrations and also called the cultural capital of Kerala... The city is the headquarters of four major scheduled banks, South Indian Bank Ltd, CSB Bank"}
+  3: {url: "https://en.wikipedia.org/wiki/Thrissur_Pooram", quote: "Thrissur Pooram was the brainchild of Sakthan Thampuran, the Maharaja of Cochin (1790–1805)... The Pooram is centered on the Vadakkunnathan Temple"}
+  4: {url: "https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College", quote: "The establishment of a new college in Thrissur was proposed to the Maharaja of Cochin Aikya Keralam Thampuran... established = 1947-08-11"}
+  5: {url: "https://en.wikipedia.org/wiki/St._Thomas_College,_Thrissur", quote: "St. Thomas College (Autonomous), Thrissur, is a government-aided Catholic college located in Thrissur, Kerala."}
+  6: {url: "https://en.wikipedia.org/wiki/CSB_Bank", quote: "CSB Bank Limited (erstwhile Catholic Syrian Bank Limited)... CSB was founded on 26 November 1920"}

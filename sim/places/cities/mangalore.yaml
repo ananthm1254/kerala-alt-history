@@ -1,0 +1,44 @@
+id: mangalore
+wiki: "Mangalore"
+names_by_era:
+  - {name: "Mangalore", from: null, note: "Anglicized historic name"}
+  - {name: "Mangaluru", from: 2014, note: "Official Kannada name reinstated in 2014"}
+baseline_1951:
+  population: {value: 117083, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "district_headquarters", evidence: "Administrative headquarters of South Kanara (South Canara) District in Madras State", tag: "[S]", src: 1}
+  - {function: "banking_and_financial_centre", evidence: "Established in 1906 in Mangalore by Mr. Ammembal Subba Rao Pai", tag: "[S]", src: 2}
+  - {function: "industrial_and_port_centre", evidence: "The factory began producing tiles on December 4, 1865 with just two workers, using clay from the banks of the Gurupura and Nethravathi", tag: "[S]", src: 3}
+  - {function: "education", evidence: "Founded in 1880, the college's name reflects its early history as a liberal arts college and preparatory school", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "tile_manufacturing", evidence: "The factory began producing tiles on December 4, 1865 with just two workers, using clay from the banks of the Gurupura and Nethravathi", tag: "[S]", src: 3}
+  - {sector: "banking_and_finance", evidence: "Established in 1906 in Mangalore by Mr. Ammembal Subba Rao Pai", tag: "[S]", src: 2}
+  - {sector: "coffee_and_cashew_trade", evidence: "This broad gauge railway route was formed mainly for the transportation of world famous Mangalore tiles to Madras Harbour", tag: "[S]", src: 5}
+institutions:
+  - {name: "St. Aloysius College", kind: "college", founded: 1880, tag: "[S]", src: 4}
+  - {name: "Canara Bank", kind: "commercial_bank", founded: 1906, tag: "[S]", src: 2}
+  - {name: "Karnataka Bank", kind: "commercial_bank", founded: 1924, tag: "[W]", src: null}
+  - {name: "Vijaya Bank", kind: "commercial_bank", founded: 1931, tag: "[W]", src: null}
+  - {name: "Basel Mission Tile Works", kind: "factory", founded: 1865, tag: "[S]", src: 3}
+culture:
+  - {name: "St. Aloysius Chapel Frescoes", kind: "sacred_art", month_or_season: "year-round", tag: "[W]", src: null}
+politics:
+  - {item: "South Kanara District headquarters within Madras Presidency until 1956 States Reorganisation", tag: "[S]", src: 1}
+links:
+  - {link: "first train that chugged on the newly constructed Netravathi bridge on 4 November 1907", tag: "[S]", src: 5}
+  - {link: "Old Port (Mangalore Bunder) on the Netravati-Gurupura estuary", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "calicut", about: "Western coast railway terminus and port trade under Madras Presidency", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1956, event: "Transferred from Madras State to Mysore State (later Karnataka) under States Reorganisation Act"}
+  - {year: 1974, event: "New Mangalore Port inaugurated at Panambur as an all-weather major deep-water port"}
+  - {year: 2014, event: "Officially renamed from Mangalore to Mangaluru"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/30068/download/33249/7746_1951.pdf", quote: "Mangalore (M) ... 1951 117,083"}
+  2: {url: "https://en.wikipedia.org/wiki/Canara_Bank", quote: "Established in 1906 in Mangalore by Mr. Ammembal Subba Rao Pai, the bank was nationalised in 1969."}
+  3: {url: "https://en.wikipedia.org/wiki/Mangalore_tiles", quote: "The factory began producing tiles on December 4, 1865 with just two workers, using clay from the banks of the Gurupura... and Nethravathi"}
+  4: {url: "https://en.wikipedia.org/wiki/St_Aloysius_College_(Mangalore)", quote: "Founded in 1880, the college's name reflects its early history as a liberal arts college and preparatory school"}
+  5: {url: "https://en.wikipedia.org/wiki/Mangalore_Central_railway_station", quote: "Though some records say that the first train that chugged on the newly constructed Netravathi bridge on 4 November 1907... This broad gauge railway route was formed mainly for the transportation of world famous Mangalore tiles to Madras Harbour"}

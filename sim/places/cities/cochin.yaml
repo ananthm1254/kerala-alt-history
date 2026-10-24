@@ -1,0 +1,46 @@
+id: cochin
+wiki: "Cochin"
+names_by_era:
+  - {name: "Cochin", from: null, note: "Anglicized colonial and post-independence official name"}
+  - {name: "Kochi", from: 1996, note: "Reverted officially to native Malayalam name in 1996"}
+baseline_1951:
+  population: {value: 166068, scope: "agglomeration", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "port", evidence: "The port is governed by the Cochin Port Authority... It was established in 1928", tag: "[S]", src: 2}
+  - {function: "commercial_hub", evidence: "Port and commercial center of central Kerala", tag: "[W]", src: null}
+  - {function: "judiciary", evidence: "the High Court of Travancore-Cochin was established at Kochi on 7 July 1949 under the Travancore-Cochin High Court Act", tag: "[S]", src: 4}
+  - {function: "education", evidence: "1875 - The Cochin Rajas Elementary school started by Cochin Sarkar is upgraded into a college", tag: "[S]", src: 5}
+economic_base:
+  - {sector: "maritime_trade_and_port", evidence: "The port is governed by the Cochin Port Authority... It was established in 1928", tag: "[S]", src: 2}
+  - {sector: "spice_and_coir_commerce", evidence: "The Malabari Jews or Yehudan Mappila formed a prosperous trading community", tag: "[S]", src: 6}
+institutions:
+  - {name: "Cochin Port Authority", kind: "port_authority", founded: 1928, tag: "[S]", src: 2}
+  - {name: "High Court of Travancore-Cochin", kind: "judiciary", founded: 1949, tag: "[S]", src: 4}
+  - {name: "Maharaja's College, Ernakulam", kind: "college", founded: 1875, tag: "[S]", src: 5}
+  - {name: "Paradesi Synagogue", kind: "place_of_worship", founded: 1568, tag: "[S]", src: 6}
+culture:
+  - {name: "Paradesi Jewish Heritage and Synagogue", kind: "religious_heritage", month_or_season: "year-round", tag: "[S]", src: 6}
+politics:
+  - {item: "After independence, these 3 municipalities remained and was brought under Indian laws", tag: "[S]", src: 7}
+  - {item: "the High Court of Travancore-Cochin was established at Kochi on 7 July 1949", tag: "[S]", src: 4}
+links:
+  - {link: "Port of Cochin opened to all vessels and modern shipping in 1928", tag: "[S]", src: 2}
+  - {link: "The passenger trains became operational from the station in 1943", tag: "[S]", src: 8}
+rivalries_pairings:
+  - {with: "trivandrum", about: "Commercial and judicial center (Cochin) vs original capital (Trivandrum)", tag: "[S]", src: 3}
+later_real_world:
+  - {year: 1956, event: "High Court of Kerala established at Ernakulam"}
+  - {year: 1967, event: "Municipal Corporation of Cochin formed by amalgamating Ernakulam, Mattancherry, and Fort Kochi"}
+  - {year: 1996, event: "Officially renamed from Cochin to Kochi"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf", quote: "Mattancheri 73,904, Ernakulam 62,283, Fort Cochin 29,881; total urban core 166,068"}
+  2: {url: "https://en.wikipedia.org/wiki/Cochin_Port", quote: "The port is governed by the Cochin Port Authority (CoPA), a Government of India establishment. It was established in 1928"}
+  3: {url: "https://en.wikipedia.org/wiki/Travancore-Cochin", quote: "Its original capital was Trivandrum ."}
+  4: {url: "https://en.wikipedia.org/wiki/Kerala_High_Court", quote: "the High Court of Travancore-Cochin was established at Kochi on 7 July 1949 under the Travancore-Cochin High Court Act (1949)."}
+  5: {url: "https://en.wikipedia.org/wiki/Maharaja%27s_College,_Ernakulam", quote: "1875 - The Cochin Rajas Elementary school started by Cochin Sarkar is upgraded into a college."}
+  6: {url: "https://en.wikipedia.org/wiki/Paradesi_Synagogue", quote: "The Paradesi Synagogue or the Mattancherry Synagogue is a synagogue located in Mattancherry Jew Town, a suburb of Kochi... completed = 1568"}
+  7: {url: "https://en.wikipedia.org/wiki/Kochi_Municipal_Corporation", quote: "Fort Kochi, which was a part of Malabar District until 1956, was made a municipality on 1 November 1866... After independence, these 3 municipalities remained"}
+  8: {url: "https://en.wikipedia.org/wiki/Cochin_Harbour_Terminus_railway_station", quote: "The passenger trains became operational from the station in 1943 with the introduction of Cochin-Shornur Junction passenger."}
