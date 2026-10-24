@@ -19,6 +19,20 @@ def _load_adapters() -> dict:
     return {}
 
 
+class PlanView:
+    """econ.plan (T-0048 item 9): the planned year as the monthly block reads it. `plan` is the Plan made in January
+    (its fiscal state is a copy taken at planning, so close() cannot change it). The other attributes are the model's
+    static parameters that econ.monthly reads, under the names it uses on a model."""
+
+    def __init__(self, plan, model) -> None:
+        self.plan = plan
+        self.year = plan.year
+        self.cal = model.cal
+        self.fcal = model.fcal
+        self.lpar = model.lpar
+        self.par = model.par
+
+
 class EconAnnual(BaseEngine):
     """Annual economic engine adapter wrapping kerala_sim.econ.pipeline.Model.
 
@@ -30,7 +44,7 @@ class EconAnnual(BaseEngine):
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
     reads = ("effects.ledger", "development.ledger")
-    writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check")
+    writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
         self.model: Model | None = None
@@ -130,6 +144,10 @@ class EconAnnual(BaseEngine):
 
         split = world.mode_of("econ_m", y) == "native"
         self._ensure_model(y, split=split)
+        plan = getattr(self.model, "last_plan", None)
+        if plan is not None and plan.year == y:
+            # the year's plan, published for econ_m (T-0048 item 9); the planned year is the one just made
+            world.put("econ.plan", PlanView(plan, self.model), self.key)
         if self.pending == y:
             return Result(proposals=proposals, assumptions=["A-WO2", "A-LG1", "A-LG2"])
         indicators = self._publish(world, y)

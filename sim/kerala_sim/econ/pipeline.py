@@ -14,6 +14,7 @@ and the household communities run once (draw 0) and are broadcast (A-EC39).
 """
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass, field
 
@@ -352,7 +353,9 @@ class Model:
                 if e.rename_to and e.head in nc:
                     nc[nc.index(e.head)] = e.rename_to
         self.fs, self.core = fs, core
-        self.last_plan = Plan(year=year, core0=core0, core=core, fs=fs, fr=fr, Y=Y, pop=pop)
+        # T-0048 item 9: the plan carries its own copy of the fiscal state, so close()'s drops (A-LG4, applied to
+        # self.fs for the next year) cannot change what the monthly block reads from the plan
+        self.last_plan = Plan(year=year, core0=core0, core=core, fs=copy.deepcopy(fs), fr=fr, Y=Y, pop=pop)
         return self.last_plan
 
     def close(self, plan: Plan, realised: dict | None = None) -> EconState:
@@ -385,9 +388,10 @@ class Model:
             # consumption share for t is taken without it)
             drops = [e for e in ledger_mod.entries_for(self.ledger, year + 1) if e.kind == "drop_head"]
             if drops:
-                self.ledger_notes[year + 1] = ledger_mod.drop_before_year(fs, drops)
+                # the drop is for the model's own fiscal state (the next year's starting point), not the plan's copy
+                self.ledger_notes[year + 1] = ledger_mod.drop_before_year(self.fs, drops)
                 if "g_cons_share" in self.ov:
-                    self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
+                    self.ov["g_cons_share"] = self.fs.gov_consumption(self.fcal.par) / Y
         if realised is not None:
             s.meta["realised"] = realised
         self.states[year] = s
