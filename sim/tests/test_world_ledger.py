@@ -11,7 +11,7 @@ import yaml
 from kerala_sim import paths
 from kerala_sim.world import runner
 from kerala_sim.world.canon import CanonSource
-from kerala_sim.world.contract import Tick, labels
+from kerala_sim.world.contract import Tick, labels, parse_label
 from kerala_sim.world.engines.agriculture import import_cost_lakh_per_tonne
 from kerala_sim.world.errors import InvariantError
 from kerala_sim.world.ledger import INSTITUTIONS, INSTRUMENTS, Ledger
@@ -231,3 +231,18 @@ def test_debt_service_posts_decrease_external_debt():
     assert ledger.balance("gov", "gov_debt_ext") == pytest.approx(80.0)
     assert ledger.balance("row", "gov_debt_ext") == pytest.approx(80.0)
     assert ledger.net_lending("1953-12")["gov"] == pytest.approx(-5.0)
+
+
+def test_external_debt_matches_kit_loans():
+    # F1: from 1951-03 to 1953-12 (native replay path), ledger's gov_debt_ext equals sum of kit's loans[].outstanding every month
+    w = K.load_world(1951)
+    all_months = labels("1951-03", "1953-12")
+    by = {e.key: e for e in w.engines}
+    dev = by["development"]
+    ledger_eng = by["ledger"]
+    for lbl in all_months:
+        y, m = parse_label(lbl)
+        runner.step_month(w, Tick(y, m), canon_source=CanonSource())
+        expected_debt = sum(float(l["outstanding"]) for l in dev.state.get("loans", []))
+        assert ledger_eng.ledger.balance("gov", "gov_debt_ext") == pytest.approx(expected_debt, abs=1e-5)
+

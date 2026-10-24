@@ -97,7 +97,7 @@ class Development(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
     writes = ("development.month", "development.health", "development.education", "development.ledger")
-    posts = ("fund", "gov_purchase:development", "loan", "interest:external_debt", "repay")
+    posts = ("fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -179,7 +179,7 @@ class Development(BaseEngine):
                 if not any(e["id"] == entry["id"] for e in self.ledger):
                     self.ledger.append(entry)
 
-        world.put("development.month", out, self.key)
+        world.put("development.month", {k: v for k, v in out.items() if k not in ("external_loan_lakh", "external_grant_lakh")}, self.key)
         world.put("development.health", {"cdr_cut_per_1000": out["cdr_cut_per_1000"]}, self.key)
         world.put("development.education", {"spend_lakh": out["education_running_lakh"]}, self.key)
         world.put("development.ledger", list(self.ledger), self.key)
@@ -264,7 +264,7 @@ class Development(BaseEngine):
                 "amount_lakh": spent_total,
             })
 
-        ext_loan = float(out.get("external_secured_lakh", 0.0))
+        ext_loan = float(out.get("external_loan_lakh", 0.0))
         if ext_loan > 0:
             posts.append({
                 "kind": "loan",
@@ -272,6 +272,16 @@ class Development(BaseEngine):
                 "to": "gov",
                 "amount_lakh": ext_loan,
                 "instrument": "gov_debt_ext",
+            })
+
+        ext_grant = float(out.get("external_grant_lakh", 0.0))
+        if ext_grant > 0:
+            posts.append({
+                "kind": "aid_grant",
+                "frm": "row",
+                "to": "gov",
+                "amount_lakh": ext_grant,
+                "capital": True,
             })
 
         if svc is not None:

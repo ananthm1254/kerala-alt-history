@@ -313,6 +313,8 @@ def month_step(
 
     # 4. Start projects
     external_secured_lakh = 0.0
+    external_loan_lakh = 0.0
+    external_grant_lakh = 0.0
     for p in cfg.get("projects", []):
         pid = p["id"]
         pst = st["projects"][pid]
@@ -399,18 +401,22 @@ def month_step(
                 for i, entry in enumerate(fin_list):
                     if st_fin.get(str(i)) == "secured":
                         sh = float(entry["share"])
-                        external_secured_lakh += cost_actual * sh
+                        amount = cost_actual * sh
+                        external_secured_lakh += amount
                         if entry.get("kind") in DEBT_KINDS:
+                            external_loan_lakh += amount
                             st["loans"].append({
                                 "project": pid,
                                 "source": entry["source"],
-                                "principal": cost_actual * sh,
-                                "outstanding": cost_actual * sh,
+                                "principal": amount,
+                                "outstanding": amount,
                                 "rate_pct": entry.get("rate_pct"),
                                 "maturity_years": entry.get("maturity_years"),
                                 "grace_years": entry.get("grace_years"),
                                 "start_year": int(label[:4]),
                             })
+                        else:
+                            external_grant_lakh += amount
 
                 events.append({"kind": "start", "id": pid, "name": p["name"], "label": label})
             else:
@@ -472,6 +478,7 @@ def month_step(
                     reimbursed_lakh += amount
                     external_secured_lakh += amount
                     if entry.get("kind") in DEBT_KINDS:
+                        external_loan_lakh += amount
                         st["loans"].append({
                             "project": pid,
                             "source": entry["source"],
@@ -482,6 +489,8 @@ def month_step(
                             "grace_years": entry.get("grace_years"),
                             "start_year": int(label[:4]),
                         })
+                    else:
+                        external_grant_lakh += amount
                     events.append({
                         "kind": "finance secured",
                         "id": pid,
@@ -675,6 +684,8 @@ def month_step(
         "running_total_lakh": float(st["running_total_lakh"]),
         "spent_lakh": {a: float(spent_lakh[a]) for a in ACCOUNTS},
         "external_secured_lakh": float(external_secured_lakh),
+        "external_loan_lakh": float(external_loan_lakh),
+        "external_grant_lakh": float(external_grant_lakh),
         "reimbursed_lakh": float(reimbursed_lakh),
         "debt_outstanding_lakh": float(debt_outstanding_lakh),
         "strikes": strikes,
