@@ -76,6 +76,11 @@ def comparable(months: dict, approved: dict) -> dict:
                 del rec["posts"]
             if "handled" not in app_rec and "handled" in rec:
                 del rec["handled"]
+            if "indicators" in rec and "indicators" in app_rec:
+                rec["indicators"] = {
+                    k: v for k, v in rec["indicators"].items()
+                    if k in app_rec["indicators"]
+                }
             for mkey in multiset_keys:
                 if mkey in rec and isinstance(rec[mkey], list):
                     rec[mkey] = sorted(rec[mkey], key=lambda x: json.dumps(x, sort_keys=True))

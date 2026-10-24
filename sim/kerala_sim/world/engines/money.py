@@ -24,6 +24,7 @@ class Money(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("agriculture.food", "drivers.month", "effects.facts")
     writes = ("money.month",)
+    posts = ("currency",)
     FX_PATH: Path | None = None
 
     def __init__(self) -> None:
@@ -88,8 +89,22 @@ class Money(BaseEngine):
         else:
             inr_per_krs = 1.0
 
+        prev_notes = self.ms.notes_kerala_crore
         mo = eco.money_month(self.ms, tick.year, tick.month, food["open_market_premium"], inr_per_krs=inr_per_krs)
         world.put("money.month", mo, self.key)
+
+        delta_crore = mo["rbk_notes_crore"] - prev_notes
+        delta_lakh = delta_crore * 100.0
+        posts: list[dict] = []
+        if delta_lakh != 0:
+            posts.append({
+                "kind": "currency" if delta_lakh > 0 else "repay",
+                "frm": "rbk",
+                "to": "hh",
+                "amount_lakh": abs(delta_lakh),
+                "instrument": "currency",
+                "direction": "increase" if delta_lakh > 0 else "decrease",
+            })
 
         try:
             inr_usd_val = world.get("drivers.month", self.key)["inr_usd"]
@@ -121,7 +136,7 @@ class Money(BaseEngine):
 
         self.cpi_history.append(mo["cpi_kerala"])
         assumptions = ["A-MO6", "A-MO7", "A-MO8"] if self.par_usd is not None else []
-        return Result(indicators=indicators, events=events, assumptions=assumptions)
+        return Result(indicators=indicators, events=events, assumptions=assumptions, posts=posts)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record

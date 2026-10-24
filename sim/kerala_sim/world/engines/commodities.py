@@ -16,6 +16,7 @@ class Commodities(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("drivers.month",)
     writes = ("commodities.month",)
+    posts = ("tax:export_duty", "fund", "fund_release", "interest:fund_reserve")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -107,7 +108,51 @@ class Commodities(BaseEngine):
                 "engine": self.key,
             })
 
-        return Result(indicators=indicators, events=events, assumptions=["A-M50d", "A-CM1", "A-CM2"])
+        posts: list[dict] = []
+        if duty_total > 0:
+            posts.append({
+                "kind": "tax:export_duty",
+                "frm": "row",
+                "to": "gov",
+                "amount_lakh": duty_total,
+            })
+        if duty_total > 0:
+            posts.append({
+                "kind": "fund",
+                "frm": "gov",
+                "to": "rbk",
+                "amount_lakh": duty_total,
+                "sub": {"frm_sub": "stabilisation_fund", "to_sub": "stabilisation_fund"},
+                "instrument": "fund",
+                "direction": "increase",
+            })
+        if release_total > 0:
+            posts.append({
+                "kind": "fund_release",
+                "frm": "rbk",
+                "to": "gov",
+                "amount_lakh": release_total,
+                "sub": {"frm_sub": "stabilisation_fund", "to_sub": "stabilisation_fund"},
+                "instrument": "fund",
+                "direction": "decrease",
+            })
+
+        interest_total = float(out.get("interest_total_lakh", 0.0))
+        if interest_total > 0:
+            # reserve interest: paid by the RBK to the government (current), and held on in the fund (financial)
+            posts.append({"kind": "interest:fund_reserve", "frm": "rbk", "to": "gov", "amount_lakh": interest_total})
+            posts.append({
+                "kind": "fund",
+                "frm": "gov",
+                "to": "rbk",
+                "amount_lakh": interest_total,
+                "sub": {"frm_sub": "stabilisation_fund", "to_sub": "stabilisation_fund"},
+                "instrument": "fund",
+                "direction": "increase",
+                "ref": "interest",
+            })
+
+        return Result(indicators=indicators, events=events, assumptions=["A-M50d", "A-CM1", "A-CM2"], posts=posts)
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
