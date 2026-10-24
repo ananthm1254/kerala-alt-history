@@ -66,4 +66,24 @@ phase: R-U1 part 1 (sim/design/D9-urban.md §7, D8); research only; needed by T-
 - `sim/design/D9-urban.md` (why this is needed; do not edit it)
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted after one follow-up.**
+- **First run.** The 1951 towns (124, all with quotes) and the Census 2011 city series were good. Each district's
+  town populations add up to its census urban total, with these exceptions:
+  - Trichur is 32,692 over: exactly the three supplementary towns (Cranganur, Thrippunithura, Njarackal), which the
+    district total leaves out;
+  - Kottayam is 6 under and Malabar 5 over: reading slips not traced to a row.
+
+  But the rows for the 1961–2011 urban share, the NSS consumption, the wages and the India agglomeration elasticity
+  cited pages that were never opened (the URLs only appeared inside the script that wrote the CSV). The dispatcher's
+  URL check now counts only URLs a tool fetched.
+- **The follow-up** sourced each of these from a page it opened:
+  - urban population and share from the State Planning Board's Economic Review 2011, ch. 2;
+  - NSS from DES Kerala (1989) p. 19;
+  - elasticities from Chauvin et al. (NBER w22002: India 0.076), Melo et al. (mean 0.058) and Combes and Gobillon
+    (IZA DP 8508: 0.04–0.07, about 0.02 with controls).
+
+  The wages are `[?]`, and the 1961, 1971 and 2011 town counts are `[?]`. Measure names now follow the spec.
+- **Checks.** Claude checked the elasticity quotes in the downloaded papers, and the NSS row on the page image.
+  From the same table Claude added the NSS 28th round (1973–74) and 38th round (1983) rows (rural/urban 44/56 and
+  145/176).
+- **Tokens:** 1.12 M first run plus the follow-up (see usage.csv).
