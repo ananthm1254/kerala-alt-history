@@ -16,6 +16,7 @@ class Commodities(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("drivers.month",)
     writes = ("commodities.month",)
+    posts = ("tax:export_duty", "fund")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -107,7 +108,26 @@ class Commodities(BaseEngine):
                 "engine": self.key,
             })
 
-        return Result(indicators=indicators, events=events, assumptions=["A-M50d", "A-CM1", "A-CM2"])
+        posts: list[dict] = []
+        if duty_total > 0:
+            posts.append({
+                "kind": "tax:export_duty",
+                "frm": "row",
+                "to": "gov",
+                "amount_lakh": duty_total,
+            })
+        fund_net = duty_total - release_total
+        if fund_net > 0:
+            posts.append({
+                "kind": "fund",
+                "frm": "gov",
+                "to": "rbk",
+                "amount_lakh": fund_net,
+                "sub": {"to_sub": "stabilisation_fund"},
+                "instrument": "fund",
+            })
+
+        return Result(indicators=indicators, events=events, assumptions=["A-M50d", "A-CM1", "A-CM2"], posts=posts)
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)

@@ -33,6 +33,10 @@ class PostError(WorldError):
     """A ledger post has missing fields or an undeclared kind."""
 
 
+class InvariantError(WorldError):
+    """A world or ledger invariant check failed."""
+
+
 class EventError(WorldError):
     """An event has an unknown kind or missing required size keys."""
 

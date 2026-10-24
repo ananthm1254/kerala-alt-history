@@ -1,0 +1,171 @@
+# End-1951 opening balance sheet (D2 §7)
+# Units: Rs lakh
+# Every line has a source key (the World path or the CSV row) or assumption: A-LD1 with a reason.
+
+- institution: rbk
+  sub: main
+  instrument: currency
+  amount_lakh: 4900.0
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.money.month.rbk_notes_crore (Rs 49.0 crore = Rs 4900.0 lakh)"
+
+- institution: hh
+  sub: main
+  instrument: currency
+  amount_lakh: 4900.0
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.money.month.rbk_notes_crore in circulation with the public"
+
+- institution: rbk
+  sub: main
+  instrument: reserves
+  amount_lakh: 4900.0
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.money.month.rbk_reserves_crore (Rs 49.0 crore = Rs 4900.0 lakh)"
+
+- institution: row
+  sub: main
+  instrument: reserves
+  amount_lakh: 4900.0
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: foreign currency reserves backing RBK note issue held abroad"
+
+- institution: rbk
+  sub: stabilisation_fund
+  instrument: fund
+  amount_lakh: 390.62
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.commodities.month.fund_total_lakh"
+
+- institution: gov
+  sub: stabilisation_fund
+  instrument: fund
+  amount_lakh: 390.62
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.commodities.month.fund_total_lakh Commodity Stabilisation Fund at RBK"
+
+- institution: gov
+  sub: edu_health
+  instrument: deposits
+  amount_lakh: 360.54
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.accounts.edu_health"
+
+- institution: gov
+  sub: industry_jv
+  instrument: deposits
+  amount_lakh: 283.64
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.accounts.industry_jv"
+
+- institution: gov
+  sub: private_credit
+  instrument: deposits
+  amount_lakh: 118.10
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.accounts.private_credit"
+
+- institution: bank
+  sub: development_fund
+  instrument: deposits
+  amount_lakh: 762.28
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.accounts sum (edu_health 360.54, industry_jv 283.64, private_credit 118.10)"
+
+- institution: gov
+  sub: main
+  instrument: gov_debt_ext
+  amount_lakh: 32.22
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.debt_outstanding_lakh"
+
+- institution: row
+  sub: main
+  instrument: gov_debt_ext
+  amount_lakh: 32.22
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.external_secured_lakh external loan creditor"
+
+- institution: gov
+  sub: main
+  instrument: gov_debt_dom
+  amount_lakh: 534.06
+  side: liability
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.econ.year (debt_gdp_pct 0.997793% x gdp_crore 535.24 crore = Rs 534.06 lakh)"
+
+- institution: bank
+  sub: main
+  instrument: gov_debt_dom
+  amount_lakh: 534.06
+  side: asset
+  source: "runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: commercial bank holdings of public debt"
+
+- institution: bank
+  sub: main
+  instrument: deposits
+  amount_lakh: 4929.58
+  side: liability
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent (scheduled bank deposits 9.21% of GDP; 9.21% of Rs 53,524.3 lakh = Rs 4929.58 lakh)"
+
+- institution: hh
+  sub: main
+  instrument: deposits
+  amount_lakh: 4929.58
+  side: asset
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent commercial bank deposits held by households and firms"
+
+- institution: bank
+  sub: main
+  instrument: loans
+  amount_lakh: 4807.30
+  side: asset
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,bank_credit,855.83,Rs_crores (credit-deposit ratio 855.83/877.59 = 97.52%; 97.52% of Rs 4929.58 lakh = Rs 4807.30 lakh)"
+
+- institution: firm
+  sub: main
+  instrument: loans
+  amount_lakh: 4807.30
+  side: liability
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: commercial bank credit to private commerce and industry"
+
+- institution: coop
+  sub: main
+  instrument: deposits
+  amount_lakh: 106.26
+  side: liability
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_deposits,10626,Rs_thousands"
+
+- institution: hh
+  sub: coop
+  instrument: deposits
+  amount_lakh: 106.26
+  side: asset
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_deposits,10626,Rs_thousands member deposits"
+
+- institution: coop
+  sub: main
+  instrument: loans
+  amount_lakh: 134.38
+  side: asset
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands"
+
+- institution: hh
+  sub: coop
+  instrument: loans
+  amount_lakh: 134.38
+  side: liability
+  source: "sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands member borrowings"
+
+- institution: firm
+  sub: equity
+  instrument: equity
+  amount_lakh: 2500.0
+  side: liability
+  assumption: "A-LD1: Corporate equity book value estimated at ~5% of GDP"
+
+- institution: hh
+  sub: equity
+  instrument: equity
+  amount_lakh: 2500.0
+  side: asset
+  assumption: "A-LD1: Corporate equity held by private investors and households"

@@ -19,6 +19,7 @@ class Agriculture(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("population.total", "effects.import_cap_mult")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t")
+    posts = ("import",)
 
     def __init__(self) -> None:
         self.fs = eco.FoodState()
@@ -41,11 +42,24 @@ class Agriculture(BaseEngine):
         world.put("agriculture.food", food, self.key)
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
-        return Result(indicators={
-            "rice_stock_months": round(food["stock_months"], 2),
-            "rice_imports_t": round(food["imports_t"]),
-            "rice_open_market_premium": round(food["open_market_premium"], 3),
-        })
+        imports_t = float(food.get("imports_t", 0.0))
+        cost_lakh = imports_t * 0.006  # A-FB4: Rs 600.0/tonne = 0.006 lakh/tonne
+        posts: list[dict] = []
+        if cost_lakh > 0:
+            posts.append({
+                "kind": "import",
+                "frm": "gov",
+                "to": "row",
+                "amount_lakh": cost_lakh,
+            })
+        return Result(
+            indicators={
+                "rice_stock_months": round(food["stock_months"], 2),
+                "rice_imports_t": round(food["imports_t"]),
+                "rice_open_market_premium": round(food["open_market_premium"], 3),
+            },
+            posts=posts,
+        )
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         self._fill_harvests(tick.year)
