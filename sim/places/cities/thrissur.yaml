@@ -1,0 +1,43 @@
+id: thrissur
+wiki: "Thrissur"
+names_by_era:
+  - {name: "Trichur", from: null, note: "Anglicized administrative name in princely Cochin and Travancore-Cochin"}
+  - {name: "Thrissur", from: null, note: "Traditional Malayalam name derived from Thiru-Shiva-Perur"}
+baseline_1951:
+  population: {value: 69515, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "cultural_capital", evidence: "Often referred to as the Cultural Capital of Kerala, home to iconic festivals and institutions", tag: "[S]", src: 2}
+  - {function: "temple_and_festival_centre", evidence: "Thrissur Pooram held at the 65-acre Thekkinkadu Maidan surrounding the Vadakkunnathan Temple", tag: "[S]", src: 3}
+  - {function: "banking_and_finance", evidence: "Headquarters and birthplace of major private scheduled banks including South Indian Bank and Catholic Syrian Bank", tag: "[S]", src: 2}
+  - {function: "education", evidence: "Sree Kerala Varma College established on August 11, 1947, and St. Thomas College affiliated 1919", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "private_banking_and_finance", evidence: "Home to South Indian Bank (1929) and Catholic Syrian Bank (1920) headquartered in Thrissur", tag: "[S]", src: 2}
+  - {sector: "textiles_and_commerce", evidence: "Commercial trade in central Kerala around Swaraj Round", tag: "[W]", src: null}
+institutions:
+  - {name: "Sree Kerala Varma College", kind: "college", founded: 1947, tag: "[S]", src: 4}
+  - {name: "St. Thomas College", kind: "college", founded: 1919, tag: "[S]", src: 5}
+  - {name: "South Indian Bank", kind: "commercial_bank", founded: 1929, tag: "[S]", src: 2}
+  - {name: "Catholic Syrian Bank", kind: "commercial_bank", founded: 1920, tag: "[S]", src: 6}
+  - {name: "Vadakkunnathan Temple", kind: "place_of_worship", founded: null, tag: "[S]", src: 3}
+culture:
+  - {name: "Thrissur Pooram", kind: "temple_festival", month_or_season: "Medam (April/May)", tag: "[S]", src: 3}
+politics:
+  - {item: "Headquarters of Trichur District in Travancore-Cochin State from 1949", tag: "[S]", src: 1}
+links:
+  - {link: "Thrissur Railway Station on the Shoranur-Cochin railway line opened 1902", tag: "[W]", src: null}
+  - {link: "Central highway hub linking northern and southern Kerala", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "cochin", about: "Cultural and royal heritage capital of Cochin state vs commercial port city (Ernakulam/Mattancheri)", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1956, event: "District headquarters of Thrissur District in unified Kerala State"}
+  - {year: 2000, event: "Thrissur Municipality upgraded to Municipal Corporation"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf", quote: "Trichur (M) ... 69,515"}
+  2: {url: "https://en.wikipedia.org/wiki/Thrissur", quote: "Thrissur (often referred to as the Cultural Capital of Kerala, India)... South Indian Bank: Established on January 29, 1929, at Round South, Thrissur... Catholic Syrian Bank / CSB Bank: Incorporated on November 26, 1920, and headquartered in Thrissur"}
+  3: {url: "https://en.wikipedia.org/wiki/Thrissur_Pooram", quote: "Thekkinkadu Maidan: The massive, iconic 65-acre open ground surrounding the Vadakkunnathan Temple right in the heart of Thrissur city. It serves as the main venue for the world-famous Thrissur Pooram"}
+  4: {url: "https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College", quote: "Established on August 11, 1947—just days before India's independence—by the then Maharaja of Cochin, Sri Kerala Varma XV"}
+  5: {url: "https://stthomas.ac.in/", quote: "received formal affiliation as a Second Grade College from the University of Madras in April 1919 under its first principal, Fr. John Palocaren, located in Thrissur"}
+  6: {url: "https://csb.bank.in/", quote: "Catholic Syrian Bank / CSB Bank: Incorporated on November 26, 1920, and headquartered in Thrissur"}

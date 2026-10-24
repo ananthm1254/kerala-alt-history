@@ -151,3 +151,30 @@ Tagging scheme:
   - Mangalore Old Port (Bunder).
 - **Rivalries & Pairings**:
   - Calicut and Udupi (Madras west coast trading network).
+
+## 6. Thrissur (`thrissur`)
+
+- **Wiki Title**: Thrissur
+- **1951 Population**: 69,515 (`city proper`, Trichur Municipality). Source: Census of India 1951, Travancore-Cochin District Census Handbook: Trichur (`https://censusindia.gov.in/nada/index.php/catalog/29925/download/33106/23588_1951_TRI.pdf`), quote: `"Trichur (M) ... 69,515"`.
+- **Names**:
+  - `Trichur`: Anglicized administrative name.
+  - `Thrissur`: Traditional Malayalam name.
+- **Functions**:
+  - `cultural_capital`: Cultural capital of Kerala; seat of festivals, arts, and religion. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur`), quote: `"Thrissur (often referred to as the Cultural Capital of Kerala, India)"`.
+  - `temple_and_festival_centre`: Vadakkunnathan Temple and Thrissur Pooram festival. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thrissur_Pooram`), quote: `"Thekkinkadu Maidan: The massive, iconic 65-acre open ground surrounding the Vadakkunnathan Temple right in the heart of Thrissur city. It serves as the main venue for the world-famous Thrissur Pooram"`.
+  - `banking_and_finance`: Hub for early commercial banks.
+  - `education`: Sree Kerala Varma College (est. August 11, 1947) and St. Thomas College (est. 1919). Source: Wikipedia (`https://en.wikipedia.org/wiki/Sree_Kerala_Varma_College`), quote: `"Established on August 11, 1947—just days before India's independence—by the then Maharaja of Cochin, Sri Kerala Varma XV"`.
+- **Economic Base**: Private commercial banking (South Indian Bank, Catholic Syrian Bank), retail commerce around Swaraj Round, gold smithing and textiles.
+- **Institutions**:
+  - Sree Kerala Varma College (1947).
+  - St. Thomas College (1919). Source: College Website (`https://stthomas.ac.in/`), quote: `"received formal affiliation as a Second Grade College from the University of Madras in April 1919 under its first principal, Fr. John Palocaren, located in Thrissur"`.
+  - South Indian Bank (1929). Source: Bank Website (`https://www.southindianbank.bank.in/`), quote: `"South Indian Bank: Established on January 29, 1929, at Round South, Thrissur"`.
+  - Catholic Syrian Bank (1920). Source: Bank Website (`https://csb.bank.in/`), quote: `"Catholic Syrian Bank / CSB Bank: Incorporated on November 26, 1920, and headquartered in Thrissur"`.
+- **Culture**:
+  - Thrissur Pooram in Medam (April/May) on Thekkinkadu Maidan with Kudamattom, Ilanjithara Melam, and elephant processions.
+- **Politics**:
+  - Headquarters of Trichur District in Travancore-Cochin state from 1949.
+- **Links**:
+  - Shoranur-Cochin railway line.
+- **Rivalries & Pairings**:
+  - Cochin (Ernakulam) (cultural capital of princely Cochin vs commercial port city).
