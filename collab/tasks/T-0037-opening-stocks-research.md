@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -71,4 +71,8 @@ gives the ratios.
 - `research/real-power-travancore-cochin-1948-1956.md` (the quote style to copy)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-24 by Claude, with corrections. Claude downloaded the six sources the tool log did not show and
+found all 27 quotes from them in the text. 14 rows corrected (listed at the end of the research file): derived
+figures retagged [C], four OCR-garbled gazetteer counts lowered to [W], two rows relabelled. The key gap remains:
+no Travancore-Cochin bank deposits or advances, so T-0041 uses a Ceylon or India ratio (A-LD1). Usage 1.39 M
+tokens, 2,881 s.
