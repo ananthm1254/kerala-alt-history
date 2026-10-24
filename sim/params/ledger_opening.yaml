@@ -71,16 +71,15 @@ opening:
     - institution: bank
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,bank_credit,855.83,Rs_crores (credit-deposit ratio 855.83/877.59 = 97.52%; 97.52% of Rs 4929.58 lakh = Rs 4807.30 lakh); A-LD1: held
-        at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: firm
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: commercial bank credit to private commerce and industry; A-LD1: held at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: coop
       sub: main
       instrument: deposits
@@ -223,15 +222,15 @@ opening:
     - institution: bank
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,bank_credit,855.83,Rs_crores (credit-deposit ratio 855.83/877.59 = 97.52%; 97.52% of Rs 4929.58 lakh = Rs 4807.30 lakh)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: firm
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: commercial bank credit to private commerce and industry'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: coop
       sub: main
       instrument: deposits
