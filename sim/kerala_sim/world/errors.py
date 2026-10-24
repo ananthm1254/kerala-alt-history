@@ -28,3 +28,11 @@ class SchemaError(WorldError):
 class ParamError(WorldError):
     """A param path is unknown, or a change would rewrite its history."""
 
+
+class PostError(WorldError):
+    """A ledger post has missing fields or an undeclared kind."""
+
+
+class EventError(WorldError):
+    """An event has an unknown kind or missing required size keys."""
+

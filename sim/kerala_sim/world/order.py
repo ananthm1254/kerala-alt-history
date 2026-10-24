@@ -1,21 +1,27 @@
 from __future__ import annotations
 
-from .contract import BaseEngine
+from .contract import BaseEngine, PHASES
 from .errors import OrderError
 
 
-def sort(engines: list[BaseEngine]) -> list[BaseEngine]:
-    """Topological order. Edge A -> B if B reads (no \"~\") a path whose engine key (first part) is A, or B.after
-    contains A. Reads of keys not among the engines are ignored. Kahn's algorithm; when several engines are ready,
-    take them in their input order (stable). On a cycle raise OrderError listing the engines left, with the hint
-    'use a \"~\" lagged read to break the cycle'."""
-    keys = [e.key for e in engines]
-    engine_map = {e.key: e for e in engines}
+def _phase_index(e: BaseEngine) -> int:
+    phase = getattr(e, "phase", "")
+    if not phase:
+        return len(PHASES)
+    if phase not in PHASES:
+        raise OrderError(f"Engine '{e.key}' phase '{phase}' is not in PHASES: {PHASES}")
+    return PHASES.index(phase)
+
+
+def _sort_group(group_engines: list[BaseEngine]) -> list[BaseEngine]:
+    """Topological order inside a single group using Kahn's algorithm."""
+    keys = [e.key for e in group_engines]
+    engine_map = {e.key: e for e in group_engines}
 
     in_deps: dict[str, set[str]] = {k: set() for k in keys}
     adj: dict[str, list[str]] = {k: [] for k in keys}
 
-    for e in engines:
+    for e in group_engines:
         k = e.key
         for r in getattr(e, "reads", ()):
             if r.startswith("~"):
@@ -51,3 +57,43 @@ def sort(engines: list[BaseEngine]) -> list[BaseEngine]:
         )
 
     return [engine_map[k] for k in result]
+
+
+def sort(engines: list[BaseEngine]) -> list[BaseEngine]:
+    """Topological order.
+    1. Group by PHASES.index(e.phase).
+    2. Inside a group, sort topologically as today.
+    3. An unlagged read of a path whose owner is in a later phase raises OrderError ("lag it with ~").
+    4. Engines with an empty phase are treated as one group after all the others, sorted as today.
+    """
+    engine_map = {e.key: e for e in engines}
+
+    # 3. An unlagged read of a path whose owner is in a later phase raises OrderError ("lag it with ~").
+    for e in engines:
+        e_idx = _phase_index(e)
+        for r in getattr(e, "reads", ()):
+            if r.startswith("~"):
+                continue
+            a_key = r.split(".")[0]
+            if a_key in engine_map and a_key != e.key:
+                owner_eng = engine_map[a_key]
+                owner_idx = _phase_index(owner_eng)
+                if owner_idx > e_idx:
+                    raise OrderError(
+                        f"Engine '{e.key}' in phase '{getattr(e, 'phase', '')}' has unlagged read of "
+                        f"'{r}' owned by '{a_key}' in later phase '{getattr(owner_eng, 'phase', '')}'. "
+                        f"Lag it with ~ to break cross-phase dependency."
+                    )
+
+    # 1 & 4. Group by phase index (0 to len(PHASES))
+    groups: dict[int, list[BaseEngine]] = {i: [] for i in range(len(PHASES) + 1)}
+    for e in engines:
+        groups[_phase_index(e)].append(e)
+
+    # 2. Inside a group, sort topologically as today
+    result: list[BaseEngine] = []
+    for i in range(len(PHASES) + 1):
+        if groups[i]:
+            result.extend(_sort_group(groups[i]))
+
+    return result

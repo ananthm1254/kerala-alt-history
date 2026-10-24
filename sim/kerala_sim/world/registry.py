@@ -4,7 +4,7 @@ import importlib
 from pathlib import Path
 import yaml
 
-from .contract import BaseEngine
+from .contract import BaseEngine, PHASES
 from .errors import OwnershipError, WorldError
 
 
@@ -62,6 +62,12 @@ def load_engines(path: Path, only: list[str] | None = None, include_disabled: bo
         mod = importlib.import_module(mod_name)
         cls = getattr(mod, cls_name)
         eng: BaseEngine = cls()
+        if "phase" in entry:
+            phase_val = entry["phase"]
+            if phase_val not in PHASES:
+                raise WorldError(f"Engine '{key}' phase '{phase_val}' is not in PHASES: {PHASES}")
+            if not getattr(eng, "phase", ""):
+                eng.phase = phase_val
         engines.append(eng)
 
     check_ownership(engines)
