@@ -1,0 +1,75 @@
+# T-0044: how the interaction matrix (design/interaction_matrix.csv) maps onto the World's engines and state paths.
+# `modules` turns the matrix's logical modules into World engine keys. `rows` covers the 12 rows marked `exists`:
+# `from` / `to` are {engine, path} (path = the state path or measure the test reads), `test` is the module in
+# tests/channels/ (c_<id>.py), or `untestable` gives the reason. coupling_report() reads this file.
+modules:
+  agriculture: [agriculture]
+  climate: [climate]
+  commodities: [commodities]
+  development: [development]
+  drivers: [drivers]
+  fiscal: [econ]
+  government: [politics]
+  labour: [hazards, econ]
+  money: [money]
+  negotiations: [negotiations]
+  politics: [politics]
+  power: [development]
+  prices: [money]
+  public_order: [hazards]
+  legislature: [legislature]
+  effects: [effects]
+  hazards: [hazards]
+  econ: [econ]
+  various: [effects, money, politics, agriculture, econ]
+rows:
+  A01:
+    from: {engine: agriculture, path: agriculture.food}
+    to: {engine: money, path: money.month}
+    test: c_A01
+  A05:
+    from: {engine: agriculture, path: agriculture.food}
+    to: {engine: politics, path: politics.pw.griev.prices}     # the grievance is engine-internal (PoliticalWorld)
+    test: c_A05
+  D01:
+    from: {engine: drivers, path: drivers.month}
+    to: {engine: commodities, path: commodities.month}
+    test: c_D01
+  D02:
+    from: {engine: commodities, path: commodities.month}
+    to: {engine: commodities, path: commodities.month}
+    test: c_D02
+  F03:
+    from: {engine: econ, path: econ.budget}
+    to: {engine: legislature, path: legislature.leg.fiscal}
+    test: c_F03
+  G03:
+    from: {engine: politics, path: politics.approval}
+    to: {engine: politics, path: politics.pw.gov}              # fall_hazard in politics/government.py
+    test: c_G03
+  L03:
+    from: {engine: econ, path: econ.politics_inputs}
+    to: {engine: politics, path: politics.pw.griev.jobs}
+    untestable: >-
+      the politics engine reads only econ.politics_inputs["growth"]; "unemployment" (the educated job-seeker rate) is
+      in the feed but never reaches sentiment.hurts, so the jobs grievance runs on its default 0.10 and does not respond
+  L04:
+    from: {engine: hazards, path: hazards.fired}
+    to: {engine: hazards, path: hazards.strike_mult}
+    test: c_L04
+  M01:
+    from: {engine: money, path: money.month}
+    to: {engine: politics, path: politics.approval}
+    test: c_M01
+  N01:
+    from: {engine: negotiations, path: negotiations.resolved}
+    to: {engine: effects, path: effects.facts}
+    test: c_N01
+  O03:
+    from: {engine: hazards, path: hazards.outcomes}
+    to: {engine: politics, path: politics.pw.griev}
+    test: c_O03
+  W01:
+    from: {engine: development, path: development.month}
+    to: {engine: development, path: development.month}
+    test: c_W01

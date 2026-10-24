@@ -277,3 +277,142 @@ def report_md(findings: list[dict], run_name: str) -> str:
         msg = f.get("message", "")
         lines.append(f"| {sev} | {rid} | {lbl} | {msg} |")
     return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------------- coupling
+def _matrix_rows(matrix_path: Path) -> list[dict]:
+    import csv
+    with Path(matrix_path).open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _related(a: str, b: str) -> bool:
+    """Two state paths name the same channel when one is the other or a dotted prefix of it."""
+    return a == b or a.startswith(b + ".") or b.startswith(a + ".")
+
+
+def _via_path(via: str) -> tuple[str, str]:
+    """('channel' | 'post' | 'event' | 'other', the path / kind / name) from a matrix `via` text: brackets and anything
+    after a space or slash are dropped from a channel path."""
+    via = via.strip()
+    for kind in ("channel", "post", "event"):
+        if via.startswith(kind + " "):
+            rest = via[len(kind) + 1:].strip()
+            if kind == "channel":
+                rest = rest.split("[")[0].split(" ")[0].split("/")[0]
+            return kind, rest
+    return "other", via
+
+
+def coupling_report(world, matrix_path: Path | None = None, map_path: Path | None = None) -> dict:
+    """Compare the interaction matrix with the engines' declared reads, writes, posts and handles (T-0044).
+    The `exists` rows go through params/matrix_map.yaml (matrix module -> engine keys, state paths, test module);
+    every other row is resolved from its `via` text when that names a World path, a post kind or an event.
+    Returns {"engines", "no_reader": [path, ...], "reads_without_row": [(engine, path), ...],
+    "rows_without_test": [id, ...], "untestable": {id: reason}, "unresolved_rows": [id, ...],
+    "rows_without_writer": [id, ...], "counts": {...}}."""
+    matrix_path = Path(matrix_path) if matrix_path else paths.SIM / "design" / "interaction_matrix.csv"
+    map_path = Path(map_path) if map_path else paths.SIM / "params" / "matrix_map.yaml"
+    mapping = yaml.safe_load(map_path.read_text(encoding="utf-8")) or {}
+    mapped = mapping.get("rows", {})
+    tests_dir = paths.SIM / "tests" / "channels"
+    rows = _matrix_rows(matrix_path)
+    engines = list(world.engines)
+
+    writes = {e.key: list(e.writes) for e in engines}
+    reads = {e.key: [r.lstrip("~") for r in e.reads] for e in engines}
+    posts = {e.key: list(getattr(e, "posts", ()) or ()) for e in engines}
+    handles = {e.key: list(getattr(e, "handles", ()) or ()) for e in engines}
+    all_reads = sorted({(k, r) for k, rs in reads.items() for r in rs})
+
+    # 1. channels (written paths) that no other engine reads
+    no_reader = sorted(
+        w for k, ws in writes.items() for w in ws
+        if not any(_related(w, r) for kk, r in all_reads if kk != k)
+    )
+
+    # what each row names: a World path, a post kind or an event
+    row_paths: dict[str, str] = {}
+    unresolved, no_writer = [], []
+    for row in rows:
+        rid = row["id"]
+        spec = mapped.get(rid)
+        if spec:
+            row_paths[rid] = spec["from"]["path"]
+            continue
+        kind, name = _via_path(row["via"])
+        if kind == "channel":
+            known = any(_related(name, p) for ws in writes.values() for p in ws) or any(
+                _related(name, r) for _, r in all_reads)
+            if known:
+                row_paths[rid] = name
+            else:
+                unresolved.append(rid)          # a logical channel with no World path yet
+        elif kind == "post":
+            if any(name == p or p.split(":")[0] == name.split(":")[0] for ps in posts.values() for p in ps):
+                row_paths[rid] = "post:" + name
+            else:
+                unresolved.append(rid)
+        elif kind == "event":
+            if any(name in hs for hs in handles.values()):
+                row_paths[rid] = "event:" + name
+            else:
+                unresolved.append(rid)
+        else:
+            unresolved.append(rid)
+    for rid, p in row_paths.items():
+        if p.startswith(("post:", "event:")):
+            continue
+        if not any(_related(p, w) for ws in writes.values() for w in ws):
+            no_writer.append(rid)
+
+    # 2. engine reads that no matrix row names
+    named = list(row_paths.values()) + [s["to"]["path"] for s in mapped.values() if "to" in s]
+    reads_without_row = [(k, r) for k, r in all_reads if not any(_related(r, p) for p in named)]
+
+    # 3. `exists` rows without a test
+    untestable = {rid: " ".join(str(s["untestable"]).split()) for rid, s in mapped.items() if "untestable" in s}
+    without_test = []
+    for row in rows:
+        if not row["today"].startswith("exists"):
+            continue
+        spec = mapped.get(row["id"], {})
+        if "test" in spec and (tests_dir / f"{spec['test']}.py").is_file():
+            continue
+        if row["id"] in untestable:
+            continue
+        without_test.append(row["id"])
+
+    today = [r["today"].split(":")[0].split(" ")[0] for r in rows]
+    counts = {"rows": len(rows), **{k: today.count(k) for k in ("exists", "partial", "missing")},
+              "tested": sum(1 for s in mapped.values() if "test" in s), "untestable": len(untestable)}
+    return {
+        "engines": [e.key for e in engines], "no_reader": no_reader, "reads_without_row": reads_without_row,
+        "rows_without_test": without_test, "untestable": untestable, "unresolved_rows": unresolved,
+        "rows_without_writer": no_writer, "counts": counts,
+    }
+
+
+def coupling_report_md(rep: dict, run_name: str) -> str:
+    c = rep["counts"]
+    lines = [
+        f"# Coupling report: {run_name}",
+        "",
+        f"{c['rows']} matrix rows ({c['exists']} exists, {c['partial']} partial, {c['missing']} missing); "
+        f"{c['tested']} channel tests, {c['untestable']} UNTESTABLE; {len(rep['engines'])} engines.",
+        "",
+        f"## Channels with no reader ({len(rep['no_reader'])})",
+        "",
+    ]
+    lines += [f"- `{p}`" for p in rep["no_reader"]] or ["- none"]
+    lines += ["", f"## Reads with no matrix row ({len(rep['reads_without_row'])})", ""]
+    lines += [f"- `{k}` reads `{r}`" for k, r in rep["reads_without_row"]] or ["- none"]
+    lines += ["", f"## `exists` rows without a test ({len(rep['rows_without_test'])})", ""]
+    lines += [f"- {r}" for r in rep["rows_without_test"]] or ["- none"]
+    lines += ["", f"## UNTESTABLE ({len(rep['untestable'])})", ""]
+    lines += [f"- UNTESTABLE: {r} {why}" for r, why in rep["untestable"].items()] or ["- none"]
+    lines += ["", f"## Rows whose channel no engine writes ({len(rep['rows_without_writer'])})", ""]
+    lines += [f"- {r}" for r in rep["rows_without_writer"]] or ["- none"]
+    lines += ["", f"## Rows with no World path, post or event ({len(rep['unresolved_rows'])})", "",
+              ", ".join(rep["unresolved_rows"]) or "none"]
+    return "\n".join(lines) + "\n"

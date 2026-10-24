@@ -1,4 +1,4 @@
-status: open
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -94,4 +94,18 @@ World engines and state paths behind the 12 rows. Put them in `matrix_map.yaml` 
 - The engines named in the 12 rows
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted.** Built by a Sonnet session while agy's quota was out.
+- **Results.** 11 of the 12 `exists` rows pass. **L03 is UNTESTABLE because the channel does not exist in the World:**
+  politics never passes `econ.politics_inputs["unemployment"]` to the jobs grievance. Claude marked L03 `missing
+  (World)` in `interaction_matrix.csv`, to be built in B-6.
+- **Judgement calls accepted:**
+  - O03 and L04 use the hazard key `firing`. The taxonomy kind is `police_firing`; the matrix now names both.
+  - A05 expects no move for owners and business under food rationing, at a +0.1 shortfall.
+  - F03 contrasts runs with and without the budget input.
+  - A01 reopens the ledger's rice account after an off-flow stock cut.
+- **Coupling report** on the approved 1951 World:
+  - 24 channels with no reader;
+  - 10 reads with no matrix row.
+
+  These go to phase B planning.
+- **Checks.** Full suite after merging main (T-0042): 405 pass.

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .. import paths
 from .canon import CanonSource
-from .check import check, load_rules, report_md as check_report_md
+from .check import check, coupling_report, coupling_report_md, load_rules, report_md as check_report_md
 from .contract import labels, parse_label
 from .diff import diff, report_md as diff_report_md
 from .modes import Modes
@@ -163,10 +163,32 @@ def cmd_diff(args):
     )
 
 
+def cmd_coupling(args, folder: Path):
+    """check --coupling: the interaction matrix against the engines of a saved World (a folder holding world.json, or
+    a run folder with world_approved / world inside)."""
+    world_dir = next((d for d in (folder, folder / "world_approved", folder / "world") if (d / "world.json").is_file()), None)
+    if world_dir is None:
+        raise SystemExit(f"no saved World (world.json) in {folder}")
+    w0 = make_world(seed=0)
+    world = World.load(world_dir, w0.engines, w0.modes)
+    rep = coupling_report(world)
+    run_dir = world_dir.parent if world_dir.name in ("world", "world_approved") else world_dir
+    md = coupling_report_md(rep, run_dir.name)
+    out_file = Path(args.out) if args.out else safe_out(run_dir, "coupling.md")
+    out_file.write_text(md, encoding="utf-8")
+    print(
+        f"coupling {run_dir.name}: {len(rep['no_reader'])} channels without a reader, "
+        f"{len(rep['reads_without_row'])} reads without a row, {len(rep['rows_without_test'])} exists rows without a test, "
+        f"{rep['counts']['untestable']} untestable -> {out_file}"
+    )
+
+
 def cmd_check(args):
     folder = Path(args.run)
     if not folder.exists():
         folder = paths.RUNS / args.run
+    if args.coupling:
+        return cmd_coupling(args, folder)
 
     rules = load_rules(Path(args.rules)) if args.rules else None
     findings = check(folder, rules=rules)
@@ -279,6 +301,7 @@ def main(argv=None):
     p_check = sub.add_parser("check", help="Run consistency checks on a run")
     p_check.add_argument("run", help="Run id or path")
     p_check.add_argument("--rules", type=str, default=None, help="Path to checks.yaml")
+    p_check.add_argument("--coupling", action="store_true", help="Compare the interaction matrix with the engines of a saved World")
     p_check.add_argument("--out", type=str, default=None, help="Output path for check.md")
 
     args = parser.parse_args(argv)
