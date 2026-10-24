@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
@@ -178,4 +178,9 @@ Add `PostError` and `EventError` to `errors.py`.
 - `sim/tests/test_world.py` (the toy-engine test style)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-24 by Claude. Diff read: phases, ordering, the event taxonomy (65 kinds), dispatch and queue,
+posts checking, the fixed-point loop and the stronger parity test, as specified. Claude's fix at merge: the worker
+had added the event queue and `rng_decide` by monkeypatching `World.__init__`, `save` and `load` from runner.py
+(state.py was outside its Scope); they now live in `World` itself. Checks: 369 tests pass on the merged tree; the
+three parity tests pass; run order as specified; the small mutation (union 0.37 -> 0.38) that T-0036's parity
+missed is now caught by the state test. Usage 0.45 M tokens, 1,227 s.

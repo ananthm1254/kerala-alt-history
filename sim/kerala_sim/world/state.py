@@ -89,7 +89,13 @@ class World:
         self._initialised: set[str] = set()
         self._imported: set[str] = set()
         self._handed_over: set[str] = set()
+        self.queue: list[dict] = []          # events waiting for next month's handlers (contract v2, T-0040)
         self.streams = Streams(seed)
+
+    def rng_decide(self, engine_key: str):
+        """The `<engine>:decide` stream for decide-phase agents (contract v2), separate from the engine's step stream."""
+        year = self.tick.year if self.tick is not None else 1947
+        return self.streams.get(engine_key + ":decide", year)
 
     def mode_of(self, key: str, year: int) -> str:
         return self.modes.resolve(key, year)
@@ -266,6 +272,7 @@ class World:
             "initialised": list(self._initialised),
             "imported": list(self._imported),
             "handed_over": list(self._handed_over),
+            "queue": _plain(self.queue),
         }
         (folder / "world.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
         for engine in self.engines:
@@ -306,6 +313,7 @@ class World:
         )
         world._imported = set(data.get("imported", []))
         world._handed_over = set(data.get("handed_over", []))
+        world.queue = data.get("queue", [])
         for engine in world.engines:
             engine.load(folder / engine.key)
 

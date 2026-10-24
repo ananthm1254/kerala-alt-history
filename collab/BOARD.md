@@ -11,7 +11,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0039, T-0040, T-0046) | — | spec finalised before dispatch |
 | T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | open (waits for T-0036, T-0040) | — | spec finalised before dispatch |
 | T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | open (waits for T-0040, T-0037) | — | spec finalised before dispatch |
-| T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini; Sonnet fallback) | dispatched | agy/T-0040 | |
+| T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
 | T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | open (waits for T-0038) | — | |
 | T-0038 | Kerala vital rates and age structure 1951-2011 (research R-A2) | cli (Gemini) | follow-up running | agy/T-0038 | first run hit the 1 h limit, 1.90 M tokens, nothing written; follow-up writes from its downloads |
 | T-0037 | Money stocks around 1950 (research R-A1) | cli (Gemini) | reviewed (merged) | agy/T-0037 | 72 rows; 14 corrected by Claude; no T-C bank deposits found; 1.39 M tokens |

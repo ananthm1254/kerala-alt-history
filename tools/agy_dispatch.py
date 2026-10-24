@@ -112,9 +112,13 @@ QUOTA = re.compile(r"quota|rate.?limit|resource.?exhausted|\b429\b|too many requ
 MAX_ACTIVE = 2                      # PROTOCOL.md: at most two agy runs at once
 
 
-def log_usage(tid, model, result, stderr):
-    """Append the run's token usage to USAGE and return a QUOTA warning string if the run hit a limit."""
-    u = result.get("usage") or {}
+def log_usage(tid, model, result, stderr, prev=None):
+    """Append the run's token usage to USAGE and return a QUOTA warning string if the run hit a limit. For a
+    --followup, agy reports the whole conversation's totals; `prev` (the earlier turn's usage) is subtracted."""
+    u = dict(result.get("usage") or {})
+    for k, v in (prev or {}).items():
+        if isinstance(v, (int, float)) and isinstance(u.get(k), (int, float)):
+            u[k] = u[k] - v
     new = not USAGE.exists()
     with USAGE.open("a", encoding="utf-8") as f:
         if new:
@@ -217,7 +221,11 @@ def main():
         u = result.get("usage") or {}
         print(f"usage: total {u.get('total_tokens', '?')} tokens (input {u.get('input_tokens', '?')}, "
               f"output {u.get('output_tokens', '?')}, thinking {u.get('thinking_tokens', '?')})")
-        warn = log_usage(a.task, meta.get("model", "gemini-3.8-flash-high"), result, err)
+        prev = None
+        if a.followup:
+            hist = json.loads((RUNLOG / f"{a.task}.json").read_text(encoding="utf-8"))
+            prev = (hist[-2]["result"].get("usage") if len(hist) >= 2 else None)
+        warn = log_usage(a.task, meta.get("model", "gemini-3.8-flash-high"), result, err, prev)
         if warn:
             print(warn)
         if err.strip():

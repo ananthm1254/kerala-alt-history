@@ -9,13 +9,56 @@ import pandas as pd
 
 from .. import calendar, paths, runlog
 from ..runlog import _plain
-from .contract import Result, Tick, labels, parse_label
-from .errors import ModeError, SchemaError
+from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
+from .errors import ModeError, PostError, SchemaError
+from .events import load_taxonomy, reset_counters
 from .modes import Modes
 from . import order, registry, schema
+from .order import _phase_index
 from .state import World
 
 CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec", "S/D/T/L": "when due"}
+REQUIRED_POST_FIELDS = ("kind", "frm", "to", "amount_lakh")
+
+
+def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict) -> None:
+    engine_posts = getattr(engine, "posts", ())
+    for p in getattr(res, "posts", []):
+        if not isinstance(p, dict):
+            raise PostError(f"Post must be a dict, got {type(p)}")
+        for req in REQUIRED_POST_FIELDS:
+            if req not in p:
+                raise PostError(f"Engine '{engine.key}' post missing required field '{req}': {p}")
+        kind = p["kind"]
+        if not any(kind == allowed or kind.startswith(allowed) for allowed in engine_posts):
+            raise PostError(
+                f"Engine '{engine.key}' declared posts {engine_posts}, "
+                f"which does not match post kind '{kind}'"
+            )
+        record["posts"].append(p)
+
+
+def _merge_result_into_record(
+    res: Result, record: dict, top_indicators: dict, mode: str, engine_key: str
+) -> None:
+    if mode == "shadow":
+        if engine_key not in record["shadow"]:
+            record["shadow"][engine_key] = asdict(res)
+        else:
+            s_rec = record["shadow"][engine_key]
+            s_rec["events"].extend(res.events)
+            s_rec["draws"].extend(res.draws)
+            s_rec["indicators"].update(res.indicators)
+            s_rec["proposals"].extend(res.proposals)
+            s_rec["registry"].extend(res.registry)
+            s_rec["assumptions"].extend(res.assumptions)
+            s_rec["posts"].extend(res.posts)
+    else:
+        record["events"].extend(res.events)
+        record["draws"].extend(res.draws)
+        top_indicators.update(res.indicators)
+        record["proposals"].extend(res.proposals)
+        record["registry"].extend(res.registry)
 
 
 def should_step(engine, tick: Tick, due_for_engine: list) -> bool:
@@ -58,34 +101,25 @@ def make_world(
     world = World(seed=seed, engines=sorted_engines, modes=modes, run_id=run_id, schema=sch)
     world.engines = sorted_engines
     world.owner = registry.check_ownership(sorted_engines)
+    world.queue = []
     return world
 
 
 def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = None) -> dict:
-    """One month. Steps, in this order:
+    """One month. Steps, in phase order:
     1. world.tick = tick; world.snapshot_lag()
     2. dues = calendar.due(tick.year, tick.month) if dues is None; group by d.engine
-    3. for each engine in world.engines:
-         mode = world.mode_of(engine.key, tick.year)
-         if mode == "off": record mode, continue
-         if engine.key not in world._initialised: engine.init(world, tick); add it
-         rng = world.streams.get(engine.key, tick.year)
-         due_e = [d for d in dues if d.engine in engine.answers()]
-         if mode == "import":
-             if canon_source is None: raise ModeError
-             res = engine.load_canon(world, tick, canon_source); world._imported.add(engine.key)
-         else:  # native or shadow
-             if engine.key in world._imported and engine.key not in world._handed_over:
-                 engine.handover(world, tick, canon_source); world._handed_over.add(engine.key)
-             res = engine.step(world, tick, due_e, rng) if should_step(engine, tick, due_e) else Result()
-         put res into the record: shadow engines -> record["shadow"][key] = asdict(res);
-         others -> extend record lists / update indicators; record["by_engine"][key] =
-         {"mode": mode, "stepped": bool, "assumptions": res.assumptions, "due": [d.id for d in due_e]}
+    3. for each phase in PHASES:
+         non-iterating engines step, handle events, dispatch events
+         iterating engines step, handle events, fixed-point loop
     4. record["indicators"] = {"period": tick.label, **indicators}  (period first)
     5. world.history[tick.label] = record; return record
-    Record keys, always present: events, draws, indicators, proposals, registry, by_engine, shadow."""
+    Record keys, always present: events, draws, indicators, proposals, registry, by_engine, shadow, posts, handled."""
     world.tick = tick
     world.snapshot_lag()
+    reset_counters(tick.label)
+    if not hasattr(world, "queue"):
+        world.queue = []
 
     if dues is None:
         dues = calendar.due(tick.year, tick.month)
@@ -98,62 +132,189 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
         "registry": [],
         "by_engine": {},
         "shadow": {},
+        "posts": [],
+        "handled": [],
     }
     top_indicators = {}
 
-    for engine in world.engines:
-        mode = world.mode_of(engine.key, tick.year)
-        if mode == "off":
-            record["by_engine"][engine.key] = {
-                "mode": "off",
-                "stepped": False,
-                "assumptions": [],
-                "due": [],
-            }
+    incoming_queue = list(world.queue)
+    world.queue = []
+    same_month_events: dict[str, list[dict]] = {e.key: [] for e in world.engines}
+    taxonomy = load_taxonomy()
+
+    all_phases = list(PHASES) + [""]
+    for phase_name in all_phases:
+        phase_engines = [e for e in world.engines if getattr(e, "phase", "") == phase_name]
+        if not phase_engines:
             continue
 
-        if engine.key not in world._initialised:
-            engine.init(world, tick)
-            world._initialised.add(engine.key)
+        non_iterating = [e for e in phase_engines if not getattr(e, "iterate", False)]
+        iterating = [e for e in phase_engines if getattr(e, "iterate", False)]
 
-        rng = world.streams.get(engine.key, tick.year)
-        due_e = [
-            d for d in dues
-            if getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") in engine.answers()
-        ]
+        for engine in non_iterating:
+            mode = world.mode_of(engine.key, tick.year)
+            if mode == "off":
+                record["by_engine"][engine.key] = {
+                    "mode": "off",
+                    "stepped": False,
+                    "assumptions": [],
+                    "due": [],
+                }
+                continue
 
-        stepped = False
-        if mode == "import":
-            if canon_source is None:
-                raise ModeError(f"Engine '{engine.key}' is in import mode but canon_source is None")
-            res = engine.load_canon(world, tick, canon_source)
-            world._imported.add(engine.key)
-            stepped = True
-        else:  # native or shadow
-            if engine.key in world._imported and engine.key not in world._handed_over:
-                engine.handover(world, tick, canon_source)
-                world._handed_over.add(engine.key)
-            if should_step(engine, tick, due_e):
-                res = engine.step(world, tick, due_e, rng)
+            if engine.key not in world._initialised:
+                engine.init(world, tick)
+                world._initialised.add(engine.key)
+
+            # 1. Event handling before step
+            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            s_events = same_month_events[engine.key]
+            rng_h = world.streams.get(engine.key + ":handle", tick.year)
+            for ev in q_events + s_events:
+                record["handled"].append({"event": ev["id"], "engine": engine.key})
+                res_h = engine.handle(world, tick, ev, rng_h)
+                _check_and_record_posts(engine, res_h, record)
+                _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
+
+            # 2. Engine step
+            rng = world.streams.get(engine.key, tick.year)
+            due_e = [
+                d for d in dues
+                if getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") in engine.answers()
+            ]
+
+            stepped = False
+            if mode == "import":
+                if canon_source is None:
+                    raise ModeError(f"Engine '{engine.key}' is in import mode but canon_source is None")
+                res = engine.load_canon(world, tick, canon_source)
+                world._imported.add(engine.key)
+                stepped = True
+            else:  # native or shadow
+                if engine.key in world._imported and engine.key not in world._handed_over:
+                    engine.handover(world, tick, canon_source)
+                    world._handed_over.add(engine.key)
+                if should_step(engine, tick, due_e):
+                    res = engine.step(world, tick, due_e, rng)
+                    stepped = True
+                else:
+                    res = Result()
+
+            _check_and_record_posts(engine, res, record)
+            _merge_result_into_record(res, record, top_indicators, mode, engine.key)
+
+            record["by_engine"][engine.key] = {
+                "mode": mode,
+                "stepped": stepped,
+                "assumptions": res.assumptions,
+                "due": [getattr(d, "id", d.get("id") if isinstance(d, dict) else "") for d in due_e],
+            }
+
+            # 3. Dispatch res.events
+            e_phase_idx = _phase_index(engine)
+            for ev in res.events:
+                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+                    for other in world.engines:
+                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
+                            same_month_events[other.key].append(ev)
+                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
+                        if ev not in world.queue:
+                            world.queue.append(ev)
+
+        for engine in iterating:
+            mode = world.mode_of(engine.key, tick.year)
+            if mode == "off":
+                record["by_engine"][engine.key] = {
+                    "mode": "off",
+                    "stepped": False,
+                    "assumptions": [],
+                    "due": [],
+                }
+                continue
+
+            if engine.key not in world._initialised:
+                engine.init(world, tick)
+                world._initialised.add(engine.key)
+
+            # Queued and same-month event handling before step/solve
+            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            s_events = same_month_events[engine.key]
+            rng_h = world.streams.get(engine.key + ":handle", tick.year)
+            for ev in q_events + s_events:
+                record["handled"].append({"event": ev["id"], "engine": engine.key})
+                res_h = engine.handle(world, tick, ev, rng_h)
+                _check_and_record_posts(engine, res_h, record)
+                _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
+
+            rng = world.streams.get(engine.key, tick.year)
+            due_e = [
+                d for d in dues
+                if getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") in engine.answers()
+            ]
+
+            stepped = False
+            res = Result()
+            if mode == "import":
+                if canon_source is None:
+                    raise ModeError(f"Engine '{engine.key}' is in import mode but canon_source is None")
+                res = engine.load_canon(world, tick, canon_source)
+                world._imported.add(engine.key)
                 stepped = True
             else:
-                res = Result()
+                if engine.key in world._imported and engine.key not in world._handed_over:
+                    engine.handover(world, tick, canon_source)
+                    world._handed_over.add(engine.key)
+                try:
+                    if should_step(engine, tick, due_e):
+                        res = engine.step(world, tick, due_e, rng)
+                        stepped = True
+                except NotImplementedError:
+                    res = Result()
 
-        if mode == "shadow":
-            record["shadow"][engine.key] = asdict(res)
-        else:
-            record["events"].extend(res.events)
-            record["draws"].extend(res.draws)
-            top_indicators.update(res.indicators)
-            record["proposals"].extend(res.proposals)
-            record["registry"].extend(res.registry)
+            _check_and_record_posts(engine, res, record)
+            _merge_result_into_record(res, record, top_indicators, mode, engine.key)
 
-        record["by_engine"][engine.key] = {
-            "mode": mode,
-            "stepped": stepped,
-            "assumptions": res.assumptions,
-            "due": [getattr(d, "id", d.get("id") if isinstance(d, dict) else "") for d in due_e],
-        }
+            record["by_engine"][engine.key] = {
+                "mode": mode,
+                "stepped": stepped,
+                "assumptions": res.assumptions,
+                "due": [getattr(d, "id", d.get("id") if isinstance(d, dict) else "") for d in due_e],
+            }
+
+            e_phase_idx = _phase_index(engine)
+            for ev in res.events:
+                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+                    for other in world.engines:
+                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
+                            same_month_events[other.key].append(ev)
+                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
+                        if ev not in world.queue:
+                            world.queue.append(ev)
+
+        # Fixed point block for this phase
+        active_iterating = [e for e in iterating if world.mode_of(e.key, tick.year) != "off"]
+        if active_iterating:
+            max_sweeps = 12
+            tolerance = 1e-6
+            converged = False
+            last_max_change = 0.0
+            for it in range(max_sweeps):
+                max_change = 0.0
+                for eng in active_iterating:
+                    ch = eng.solve(world, tick, it)
+                    if ch > max_change:
+                        max_change = ch
+                last_max_change = max_change
+                if max_change < tolerance:
+                    converged = True
+                    break
+            if not converged:
+                record["draws"].append({
+                    "kind": "nonconvergence",
+                    "phase": phase_name,
+                    "sweeps": max_sweeps,
+                    "max_change": last_max_change,
+                })
 
     record["indicators"] = {"period": tick.label, **top_indicators}
     world.history[tick.label] = record

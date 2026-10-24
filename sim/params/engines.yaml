@@ -1,25 +1,25 @@
 # World engines (sim/BUILD-PLAN.md §2). One entry per engine; tasks add a line each.
 # key: engine key; module: python module; class: class name; enabled: run by default
-- {key: canon, module: kerala_sim.world.engines.canon_record, class: CanonRecord, enabled: true}
-- {key: params, module: kerala_sim.world.engines.params, class: ParamsEngine, enabled: true}
-- {key: drivers,     module: kerala_sim.world.engines.drivers_m,   class: Drivers,          enabled: true}
-- {key: climate,     module: kerala_sim.world.engines.climate_m,   class: ClimateMonthly,   enabled: true}
-- {key: population,  module: kerala_sim.world.engines.population,  class: PopulationDemography, enabled: true}
-- {key: society,     module: kerala_sim.world.engines.society,     class: Society,          enabled: true}
-- {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true}
-- {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true}
-- {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true}
-- {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true}
-- {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true}
-- {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true}
-- {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true}
-- {key: effects,     module: kerala_sim.world.engines.effects,     class: Effects,          enabled: true}
-- {key: sport,       module: kerala_sim.world.engines.sport,       class: Sport,            enabled: true}
-- {key: people,      module: kerala_sim.world.engines.people,      class: People,           enabled: true}
-- {key: flows,       module: kerala_sim.world.engines.flows,       class: Flows,            enabled: true}
-- {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true}
-- {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true}
-- {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true}
+- {key: canon, module: kerala_sim.world.engines.canon_record, class: CanonRecord, enabled: true, phase: exo}
+- {key: params, module: kerala_sim.world.engines.params, class: ParamsEngine, enabled: true, phase: exo}
+- {key: drivers,     module: kerala_sim.world.engines.drivers_m,   class: Drivers,          enabled: true, phase: exo}
+- {key: climate,     module: kerala_sim.world.engines.climate_m,   class: ClimateMonthly,   enabled: true, phase: exo}
+- {key: population,  module: kerala_sim.world.engines.population,  class: PopulationDemography, enabled: true, phase: physical}
+- {key: society,     module: kerala_sim.world.engines.society,     class: Society,          enabled: true, phase: physical}
+- {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true, phase: physical}
+- {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true, phase: market}
+- {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}
+- {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true, phase: public}
+- {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true, phase: exo}
+- {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true, phase: social}
+- {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true, phase: decide}
+- {key: effects,     module: kerala_sim.world.engines.effects,     class: Effects,          enabled: true, phase: decide}
+- {key: sport,       module: kerala_sim.world.engines.sport,       class: Sport,            enabled: true, phase: social}
+- {key: people,      module: kerala_sim.world.engines.people,      class: People,           enabled: true, phase: social}
+- {key: flows,       module: kerala_sim.world.engines.flows,       class: Flows,            enabled: true, phase: social}
+- {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true, phase: public}
+- {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true, phase: opinion}
+- {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true, phase: opinion}
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
 - {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}

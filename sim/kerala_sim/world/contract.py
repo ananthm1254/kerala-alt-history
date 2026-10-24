@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 LAYERS = frozenset({"M", "Q", "A", "S", "D", "T", "L"})
+PHASES = ("exo", "decide", "physical", "market", "public", "social", "opinion", "close")
 FIRST_LABEL = "1947-08"
 
 
@@ -64,6 +65,7 @@ class Result:
     proposals: list[dict] = field(default_factory=list)
     registry: list[dict] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
+    posts: list = field(default_factory=list)
 
     def merge(self, other: "Result") -> None:
         """Extend the lists and update the indicators dict with other's (other wins on a key clash)."""
@@ -73,6 +75,7 @@ class Result:
         self.proposals.extend(other.proposals)
         self.registry.extend(other.registry)
         self.assumptions.extend(other.assumptions)
+        self.posts.extend(other.posts)
 
 
 class BaseEngine:
@@ -84,6 +87,11 @@ class BaseEngine:
     reads: tuple = ()              # "engine.field" paths; a leading "~" means last month's value
     writes: tuple = ()             # paths it owns; each must start with f"{key}."
     after: tuple = ()              # engine keys that must run before this one
+    phase: str = ""                # empty means "as listed in engines.yaml"
+    handles: tuple = ()
+    posts: tuple = ()
+    params: tuple = ()
+    iterate: bool = False
 
     def answers(self) -> tuple:
         return self.calendar_keys or (self.key,)
@@ -93,6 +101,12 @@ class BaseEngine:
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         raise NotImplementedError(f"{self.key}: step")
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        raise NotImplementedError
+
+    def solve(self, world, tick: Tick, it: int) -> float:
+        raise NotImplementedError
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         raise NotImplementedError(f"{self.key}: no import mode")
