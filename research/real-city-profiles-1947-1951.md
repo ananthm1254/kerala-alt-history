@@ -242,25 +242,30 @@ Tagging scheme:
 - **Names**:
   - `Tellicherry`: Historic Anglicized trade name.
   - `Thalassery`: Traditional Malayalam name.
-- **Functions**:
-  - `historic_spice_port_and_factory`: East India Company settlement with Tellicherry Fort (1708) storing pepper and spices. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"Tellicherry Fort: A historic fortress built by the British East India Company in 1708 to safeguard their trade interests, store spices like pepper and cardamom"`.
-  - `cultural_hub_of_three_cs`: Renowned for Cricket, Circus, and Cake. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"The 'Three Cs' (Cricket, Circus, and Cake): Thalassery is widely celebrated as the cultural hub"`.
-  - `education`: Government Brennen College (founded 1862). Source: Wikipedia (`https://en.wikipedia.org/wiki/Government_Brennen_College,_Thalassery`), quote: `"traces its origins back to a free school established in 1862 by Edward Brennen, a master attendant of the Tellicherry Port"`.
-- **Economic Base**: Baking and confectionery (birthplace of Christmas cake in India at Mambally's), spice and coffee trading, circus entertainment troupes.
+- **Functions** (quotes re-checked against the raw Wikipedia wikitext in this run):
+  - `historic_spice_port_and_factory` `[W]`: the earlier draft said the fort was built in 1708 to store spices. The Tellicherry Fort page (`https://en.wikipedia.org/wiki/Tellicherry_Fort`) says only: "Later, they obtained a site from Vadakkelamkur, the de facto ruler of Kolathunad, and established a factory at Tellicherry in 1708." and "In order to safeguard their trade activities, with the support of the Kolathiri Raja, they built a fort around the outlying hills of Tellicherry." It gives no fort-building year and does not mention storing pepper or cardamom. The Thalassery page gives a different factory date: "The British established a trading post and built a factory at Tellicherry in 1694" (conflict).
+  - `cultural_hub_of_three_cs`: Cricket, Circus, Cake. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"Thalassery is nicknamed the city of three Cs—Cake, Cricket and Circus."`.
+  - `education`: Government Brennen College (1862). Source: Wikipedia (`https://en.wikipedia.org/wiki/Government_Brennen_College`; the earlier `..._College,_Thalassery` URL redirects here), quote: `"Government Brennen College developed out of the free school established in 1862 by Edward Brennen, a master attendant of Tellicherry Port."`.
+- **Economic Base**:
+  - Spice, coffee and timber export through the port. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Pier`), quote: `"A busy commercial centre then, Thalassery witnessed brisk development with its export of spices, coffee, fish, wood, and pepper, attracting people from all over."`.
+  - Baking and confectionery (Mambally's Bakery, first biscuits and Christmas cake in India) `[W]`: no page fetched mentions Mambally's; the Thalassery page says only "The first bakery in Kerala was established in the city and cricket was first played in India here." Downgraded from `[S]`.
 - **Institutions**:
-  - Tellicherry Fort (1708).
-  - Government Brennen College (1862).
-  - Thalassery Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Municipality`), quote: `"Thalassery Municipality was officially established on November 1, 1866, under the Madras Act 10 of 1865"`.
-  - Tellicherry Pier / Kadalpalam (1910). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Pier`), quote: `"Tellicherry Pier (1910): Locally known as Kadalpalam, this 500-foot-long pier extending into the Arabian Sea was constructed in 1910... to facilitate the safe transport of goods (such as spices, coffee, pepper, and timber)"`.
+  - Tellicherry Fort (1708) `[W]`: see Functions; downgraded from `[S]`.
+  - Government Brennen College (1862); see Functions.
+  - Thalassery Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`; the earlier `Thalassery_Municipality` URL does not exist on Wikipedia), quote: `"Tellicherry municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865"`.
+  - Tellicherry Pier / Kadalpalam (1910). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Pier`), quote: `"In 1910, the East India Company constructed the pier, extending into the Arabian Sea for transporting commodities to and from ships."`. (The earlier "500-foot-long" detail is not on the page.)
 - **Culture**:
-  - Indian circus tradition (Keeleri Kunhikannan), colonial cricket matches, Thalassery cuisine.
+  - Circus school of Keeleri Kunjikannan. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"Keeleri Kunjikannan established the first dedicated circus school in India in 1901."`.
+  - Cricket. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"In 1830, the Tellicherry Cricket Club (TCC) was formed. By the 1930s Thalassery had become a major cricket centre."`.
+  - The season fields ("year-round", "winter") in the YAML were unsupported and were set to null.
 - **Politics**:
-  - Historic municipal commission formed in 1866; judicial headquarters of North Malabar.
+  - Municipal commission formed 1 November 1866 (see above). The Thalassery page adds: "At that time, the municipality was known as Tellicherry Commission and Tellicherry was the capital of North Malabar."
+  - Sub-divisional and judicial headquarters `[W]`: the Thalassery Pier page says "The town became an administrative centre of operations and the judicial headquarters", but "sub-divisional" is not stated. Downgraded from `[S]`.
 - **Links**:
-  - Tellicherry iron pier (1910).
-  - Broad-gauge railway line (1903).
-- **Rivalries & Pairings**:
-  - Cannanore (civilian, commercial, educational center vs military cantonment).
+  - Tellicherry iron pier (1910); see above.
+  - Broad-gauge railway line (1903) `[W]`: not on the fetched pages (the Thalassery page says only that the station is Class 'A' under the Palakkad Division).
+- **Rivalries & Pairings** `[W]`:
+  - Cannanore (twin urban poles of North Malabar: military/textile vs commercial/educational).
 
 ## 10. Kottayam (`kottayam`)
 
