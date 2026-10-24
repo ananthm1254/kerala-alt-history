@@ -62,6 +62,7 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   econ.politics_inputs: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "macroeconomic inputs for political attitudes"}
   econ.budget: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "annual government budget and fiscal balance"}
   econ.check: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "macroeconomic model diagnostic checks"}
+  econ.plan: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "the planned year (T-0048 item 9): the Plan with its own copy of the fiscal state, and the model parameters the monthly block reads; read by econ_m"}
   politics.approval: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "government approval rating percentage"}
   politics.intention: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "party voting intention distribution"}
   politics.unrest: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "public unrest and mobilization index"}

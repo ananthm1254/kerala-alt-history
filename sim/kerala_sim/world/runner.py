@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 import json
+import math
 from pathlib import Path
 from typing import Callable
 
@@ -13,6 +14,7 @@ from .canon import CanonSource
 from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
 from .errors import ModeError, PostError, SchemaError
 from .events import load_taxonomy, reset_counters
+from .ledger import INSTITUTIONS, INSTRUMENTS
 from .modes import Modes
 from . import order, registry, schema
 from . import steer as S
@@ -27,7 +29,8 @@ REQUIRED_POST_FIELDS = ("kind", "frm", "to", "amount_lakh")
 
 def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict, mode: str = "native") -> None:
     """Check each post against the engine's declared kinds and tag it with the engine key. A shadow engine's posts
-    are checked but stay in its shadow record only (merged there by _merge_result_into_record)."""
+    are checked but stay in its shadow record only (merged there by _merge_result_into_record). T-0048 item 7: a post
+    must name known institutions and a known instrument (if it has one), and its amount must be finite and not below 0."""
     engine_posts = getattr(engine, "posts", ())
     for p in getattr(res, "posts", []):
         if not isinstance(p, dict):
@@ -35,6 +38,17 @@ def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict, mode:
         for req in REQUIRED_POST_FIELDS:
             if req not in p:
                 raise PostError(f"Engine '{engine.key}' post missing required field '{req}': {p}")
+        for end in ("frm", "to"):
+            if p[end] not in INSTITUTIONS:
+                raise PostError(f"Engine '{engine.key}' post names unknown institution {p[end]!r} ({end}): {p}")
+        if p.get("instrument") and p["instrument"] not in INSTRUMENTS:
+            raise PostError(f"Engine '{engine.key}' post names unknown instrument {p['instrument']!r}: {p}")
+        try:
+            amount = float(p["amount_lakh"])
+        except (TypeError, ValueError):
+            raise PostError(f"Engine '{engine.key}' post amount is not a number: {p}")
+        if not math.isfinite(amount) or amount < 0.0:
+            raise PostError(f"Engine '{engine.key}' post amount must be finite and at least 0: {p}")
         kind = p["kind"]
         if not any(kind == allowed or kind.startswith(allowed) for allowed in engine_posts):
             raise PostError(

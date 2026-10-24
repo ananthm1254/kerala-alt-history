@@ -17,7 +17,7 @@ class EconMonthly(BaseEngine):
     key = "econ_m"
     cadence = frozenset({"M"})
     phase = "market"
-    reads = ("~econ.year",)
+    reads = ("~econ.year", "~econ.plan")
     writes = ("econ_m.month",)
     posts = ("wage:", "tax:", "gov_purchase:", "transfer:")
 
@@ -27,12 +27,14 @@ class EconMonthly(BaseEngine):
         self._cfg: dict | None = None
 
     def _plan(self, world, y: int):
-        econ = world.by_key.get("econ")
-        model = getattr(econ, "model", None)
-        plan = getattr(model, "last_plan", None)
-        if plan is None or plan.year != y:
+        """The year's plan as econ publishes it (econ.plan, T-0048 item 9): the Plan and the model parameters it needs."""
+        try:
+            view = world.get("~econ.plan", self.key)   # lagged: the plan of January is read from February
+        except KeyError:
             return None, None
-        return model, plan
+        if view is None or view.year != y:
+            return None, None
+        return view, view.plan
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         model, plan = self._plan(world, tick.year)
@@ -60,7 +62,7 @@ class EconMonthly(BaseEngine):
         if tick.month == 12 and world.mode_of(self.key, tick.year) == "native":
             realised = monthly.year_totals(self._months)
             indicators.update(world.by_key["econ"].close_year(world, tick.year, realised))
-        return Result(indicators=indicators, posts=posts, assumptions=["A-EM1"])
+        return Result(indicators=indicators, posts=posts, assumptions=["A-EM2"])
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)

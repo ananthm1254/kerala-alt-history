@@ -83,12 +83,14 @@ def annual_flows(plan, model) -> dict[str, np.ndarray]:
     lp = model.lpar["households"]["sales_tax_share_of_new_taxes"]
     t_ind = fs.head["customs, excise and stamps"] + lp * fs.head["income and sales taxes"]
     t_dir = fs.head["land revenue"] + (1 - lp) * fs.head["income and sales taxes"]
+    gw = np.asarray(model.par["demand"]["govt_wage_share"] * Gc, float)
     return {
         "output_value": va.sum(axis=1),
         "wage": (cal.beta * va * private).sum(axis=1),
+        "wage_public": gw,
         "tax_direct": np.asarray(t_dir, float),
         "tax_indirect": np.asarray(t_ind, float),
-        "gov_purchase": Gc,
+        "gov_purchase": Gc - gw,
         "transfer": np.asarray(other_tr, float),
     }
 
@@ -132,6 +134,7 @@ def posts_for(month: dict, draw: int = 0) -> list[dict]:
         return float(month[key][draw]) * LAKH_PER_CRORE
     rows = [
         ("wage:private", "firm", "hh", "wage"),
+        ("wage:public", "gov", "hh", "wage_public"),
         ("tax:direct", "hh", "gov", "tax_direct"),
         ("tax:indirect", "firm", "gov", "tax_indirect"),
         ("gov_purchase:budget", "gov", "firm", "gov_purchase"),

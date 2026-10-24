@@ -44,43 +44,39 @@ opening:
     - institution: gov
       sub: main
       instrument: gov_debt_dom
-      amount_lakh: 534.06
+      amount_lakh: 493.91
       side: liability
-      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.econ.year (debt_gdp_pct 0.997793% x gdp_crore 535.24 crore = Rs 534.06 lakh); A-LD1: held at the end-1951 value
-        for the months before (annual series)'
+      source: 'econ state, the World econ engine (sovereign, seed 1949, policy ledger): econ.states[1950].debt = Rs 4.939125 crore (Rs 493.91 lakh) at end-1950. Held through end-February 1951: the end-1950 stock is used, not the end-1951 planned stock (A-LD1; no interpolation)'
     - institution: bank
       sub: main
       instrument: gov_debt_dom
-      amount_lakh: 534.06
+      amount_lakh: 493.91
       side: asset
-      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: commercial bank holdings of public debt; A-LD1: held at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: holder. Commercial banks hold the public debt; no source gives the holder split. Amount: the stock of the gov line above.'
     - institution: bank
       sub: main
       instrument: deposits
       amount_lakh: 4929.58
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent (scheduled bank deposits 9.21% of GDP; 9.21% of Rs 53,524.3 lakh = Rs 4929.58 lakh); A-LD1: held at the end-1951
-        value for the months before (annual series)'
+      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits.'
     - institution: hh
       sub: main
       instrument: deposits
       amount_lakh: 4929.58
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent commercial bank deposits held by households and firms; A-LD1: held at the end-1951 value for the months before
-        (annual series)'
+      assumption: 'A-LD1: holder. Households and firms hold the commercial bank deposits; no source gives the holder split. Amount: see the bank deposits line (India analogue).'
     - institution: bank
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,bank_credit,855.83,Rs_crores (credit-deposit ratio 855.83/877.59 = 97.52%; 97.52% of Rs 4929.58 lakh = Rs 4807.30 lakh); A-LD1: held
-        at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: firm
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: commercial bank credit to private commerce and industry; A-LD1: held at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: coop
       sub: main
       instrument: deposits
@@ -92,32 +88,43 @@ opening:
       instrument: deposits
       amount_lakh: 106.26
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_deposits,10626,Rs_thousands member deposits; A-LD1: held at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1: holder. Co-operative member deposits are held by households; the amount is CSV row 45 (Rs 10,626 thousand, Statistical Abstract 1952-53). Held at the end-1951 value for the months before (annual series).'
     - institution: coop
       sub: main
       instrument: loans
       amount_lakh: 134.38
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands; A-LD1: held at the end-1951 value for the months before (annual series)'
+      assumption: 'A-LD1, flow-based estimate: CSV row 46 (Rs 13,438 thousand, Statistical Abstract 1952-53 Table 145(i)) is loans issued to members in 1951-52, a flow, not a stock; no outstanding stock is in the sources, so that flow stands in for the stock. Weak. Held at the end-1951 value for the months before (annual series).'
     - institution: hh
       sub: coop
       instrument: loans
       amount_lakh: 134.38
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands member borrowings; A-LD1: held at the end-1951 value for the months before (annual
-        series)'
+      assumption: 'A-LD1: holder. Member borrowings from the co-operatives; the same flow-based estimate as the co-operative loans line (CSV row 46).'
     - institution: firm
       sub: equity
       instrument: equity
       amount_lakh: 2500.0
       side: liability
-      assumption: 'A-LD1: Corporate equity book value estimated at ~5% of GDP'
+      assumption: 'A-LD1: corporate equity book value estimated at 4.67% of GDP (Rs 2,500 lakh over Rs 53,524.3 lakh, 1951)'
     - institution: hh
       sub: equity
       instrument: equity
       amount_lakh: 2500.0
       side: asset
-      assumption: 'A-LD1: Corporate equity held by private investors and households'
+      assumption: 'A-LD1: corporate equity held by private investors and households (the same 4.67% of GDP as the firm line)'
+    - institution: gov
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 0.0
+      side: asset
+      assumption: 'T-0048 item 5: the Development Fund private credit line has lent nothing before the Act (act_from 1951-08; state.development.month.private.outstanding is 0 at the start). Side asset is explicit because gov is a loan liability by default.'
+    - institution: firm
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 0.0
+      side: liability
+      assumption: 'T-0048 item 5: the private credit line has lent nothing before the Act (see the gov line above).'
     physical:
       rice:
         stock_t: 443373.7881194778
@@ -195,43 +202,43 @@ opening:
       instrument: gov_debt_ext
       amount_lakh: 32.22
       side: asset
-      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.external_secured_lakh external loan creditor'
+      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.debt_outstanding_lakh (the kit loans outstanding at end-1951, the sum of loans[].outstanding; the external loan creditor)'
     - institution: gov
       sub: main
       instrument: gov_debt_dom
       amount_lakh: 534.06
       side: liability
-      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.econ.year (debt_gdp_pct 0.997793% x gdp_crore 535.24 crore = Rs 534.06 lakh)'
+      source: 'econ state, the World econ engine: econ.states[1951].debt = Rs 5.340614 crore at end-1951 (equal to debt_gdp_pct 0.997793 x gdp_crore 535.24, the figure the sheet used before)'
     - institution: bank
       sub: main
       instrument: gov_debt_dom
       amount_lakh: 534.06
       side: asset
-      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: commercial bank holdings of public debt'
+      assumption: 'A-LD1: holder. Commercial banks hold the public debt; no source gives the holder split. Amount: the stock of the gov line above.'
     - institution: bank
       sub: main
       instrument: deposits
       amount_lakh: 4929.58
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent (scheduled bank deposits 9.21% of GDP; 9.21% of Rs 53,524.3 lakh = Rs 4929.58 lakh)'
+      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits.'
     - institution: hh
       sub: main
       instrument: deposits
       amount_lakh: 4929.58
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,other,9.21,percent commercial bank deposits held by households and firms'
+      assumption: 'A-LD1: holder. Households and firms hold the commercial bank deposits; no source gives the holder split. Amount: see the bank deposits line (India analogue).'
     - institution: bank
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1950,india,bank_credit,855.83,Rs_crores (credit-deposit ratio 855.83/877.59 = 97.52%; 97.52% of Rs 4929.58 lakh = Rs 4807.30 lakh)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: firm
       sub: main
       instrument: loans
-      amount_lakh: 4807.3
+      amount_lakh: 2643.24
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: commercial bank credit to private commerce and industry'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
     - institution: coop
       sub: main
       instrument: deposits
@@ -243,31 +250,43 @@ opening:
       instrument: deposits
       amount_lakh: 106.26
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_deposits,10626,Rs_thousands member deposits'
+      assumption: 'A-LD1: holder. Co-operative member deposits are held by households; the amount is CSV row 45 (Rs 10,626 thousand, Statistical Abstract 1952-53).'
     - institution: coop
       sub: main
       instrument: loans
       amount_lakh: 134.38
       side: asset
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands'
+      assumption: 'A-LD1, flow-based estimate: CSV row 46 (Rs 13,438 thousand, Statistical Abstract 1952-53 Table 145(i)) is loans issued to members in 1951-52, a flow, not a stock; no outstanding stock is in the sources, so that flow stands in for the stock. Weak.'
     - institution: hh
       sub: coop
       instrument: loans
       amount_lakh: 134.38
       side: liability
-      source: 'sim/data/manual/finance_stocks_1948_1955.csv: 1951,travancore-cochin,coop_loans_outstanding,13438,Rs_thousands member borrowings'
+      assumption: 'A-LD1: holder. Member borrowings from the co-operatives; the same flow-based estimate as the co-operative loans line (CSV row 46).'
     - institution: firm
       sub: equity
       instrument: equity
       amount_lakh: 2500.0
       side: liability
-      assumption: 'A-LD1: Corporate equity book value estimated at ~5% of GDP'
+      assumption: 'A-LD1: corporate equity book value estimated at 4.67% of GDP (Rs 2,500 lakh over Rs 53,524.3 lakh, 1951)'
     - institution: hh
       sub: equity
       instrument: equity
       amount_lakh: 2500.0
       side: asset
-      assumption: 'A-LD1: Corporate equity held by private investors and households'
+      assumption: 'A-LD1: corporate equity held by private investors and households (the same 4.67% of GDP as the firm line)'
+    - institution: gov
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 12.145753991638564
+      side: asset
+      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.private.outstanding (end of 1951-12; the line lent from 1951-08); side asset is explicit because gov is a loan liability by default'
+    - institution: firm
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 12.145753991638564
+      side: liability
+      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.private.outstanding (end of 1951-12): the firms that borrow from the line'
     physical:
       rice:
         stock_t: 284470.1249817546

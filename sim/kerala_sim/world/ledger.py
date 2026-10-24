@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import math
 from typing import Any
 
 from .errors import InvariantError
@@ -33,6 +34,7 @@ class Ledger:
         self._nfa_open: dict[str, dict[str, float]] = {}
         self._physical: dict[str, dict] = {}
         self._posts_by_label: dict[str, list[dict]] = {}
+        self._negative: dict[str, list[dict]] = {}
 
         if opening:
             self._load_opening(opening)
@@ -220,8 +222,28 @@ class Ledger:
             "flows": flows,
         }
 
+    def negative_stocks(self, label: str) -> list[dict]:
+        """Balances below zero found by the last check(label) (a warning, not an error: T-0048 item 7)."""
+        return [dict(row) for row in self._negative.get(label, [])]
+
     def check(self, label: str) -> None:
         """Check invariants I-1 to I-4 (D2 §5). Tolerance 1e-9 relative; raise InvariantError."""
+        # F10: a non-finite balance passes the sums below (abs(nan) > tol is False), and an unknown institution or
+        # instrument is never summed, so all of these raise here. A negative stock is listed as a warning.
+        negative: list[dict] = []
+        for inst, subs in self._balances.items():
+            if inst not in INSTITUTIONS:
+                raise InvariantError(f"unknown institution {inst!r} holds balances in {label}")
+            for sub, instrs in subs.items():
+                for instr, amt in instrs.items():
+                    if instr not in INSTRUMENTS:
+                        raise InvariantError(f"unknown instrument {instr!r} at {inst}/{sub} in {label}")
+                    if not math.isfinite(amt):
+                        raise InvariantError(f"non-finite balance {amt!r} at {inst}/{sub}/{instr} in {label}")
+                    if amt < -1e-9:
+                        negative.append({"institution": inst, "sub": sub, "instrument": instr, "amount_lakh": round(amt, 2)})
+        self._negative[label] = negative
+
         # I-1: Every post has both sides; Σ over institutions of net lending = 0 (relative 1e-9)
         nl = self.net_lending(label)
         sum_nl = sum(nl.values())
