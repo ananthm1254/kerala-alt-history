@@ -5,6 +5,7 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-25 | Proposal (for the user): **the T-0043 Christian fertility clash is a canon question, not a bound to widen.** Real Christian growth equalled Hindu growth in 1941–51 (R-D1 research, being verified), so canon's 1949–51 Christian growth (legacy engine) looks high. Recommend a canon-amendment review of the 1949–51 community totals with the retro-fill amendment. Nothing changed | Claude | collab/tasks/T-0043-demography-v2-world.md |
 | 2026-10-24 | Event: **agy quota reached again, reset in about 95 h (around 2026-10-28 13:00 IST)**, during T-0047's follow-up and T-0048. agy had used about 9.3 M tokens today. Claude saved both runs' work. Until agy resets: T-0047's last four cities go to a researcher subagent (Sonnet); T-0048 items 4-9 go to the Sonnet session after T-0043 | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0043 to the Sonnet session**, because its conditioning solver needs more care than Gemini Flash gives; agy takes T-0047 (research) at the reset | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0045 to the Sonnet session** (its 1e-9 annual-parity refactor suits it better than Gemini Flash); agy takes T-0043 and T-0047 after its quota resets (~17:31 IST) | Claude | collab/BOARD.md |

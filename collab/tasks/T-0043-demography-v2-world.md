@@ -174,9 +174,12 @@ methods directly. They must not write under `sim/runs/`.
   - The 1952 native jump is CBR −3.4 and CDR +0.9 per 1000.
   - Full suite after merging: 420 pass, including parity.
 - **Clash, for the user (D7 §4).** The Christian fertility offset is 1.26–1.29 in every conditioned year, above the
-  1.25 bound. The legacy engine grows Christians faster than the base differential (+5%) allows. Claude recommends
-  D7 option 1: accept a wider Christian bound (1.30) as a logged assumption, pending the R-D1 research on real
-  Christian growth rates 1931–61. Not changed until the user agrees.
+  1.25 bound. The legacy engine grows Christians faster than the base differential (+5%) allows. **Revised 2026-10-25 after the R-D1 research** (`research/gemini/R-D1-population-1931-71.md`, being verified).
+  Real Kerala's Christians grew at the Hindu rate in 1941–51 (+24.8% against +24.8%) and slightly faster in 1951–61
+  (+27.0% against +23.2%; K.C. Zachariah, CDS WP 468, Table 1). So the engine's real-grounded base is about right, and the clash
+  says canon's legacy engine grows Christians faster than real history did in 1949–51 (with no conversions).
+  Recommendation: do **not** widen the bound. Keep the clash on record, and offer the user a canon-amendment review of
+  the 1949–51 community totals (D7 option 3) when the retro-fill amendment for those years is proposed.
 - **For later.**
   - The Hindu sub-communities keep fixed shares, because they share one rate set.
   - Several town-to-taluk matches rest on reading 2011 boundaries: Kanyakumari, Shenkottai, Kasaragod.
