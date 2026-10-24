@@ -187,20 +187,20 @@ Tagging scheme:
   - `Alleppey`: Traditional Anglicized trade name.
   - `Alappuzha`: Native Malayalam name.
 - **Functions**:
-  - `coir_capital_and_port`: Premier coir spinning, weaving and export hub of Travancore, designed by Raja Kesavadas. Source: Alappuzha District Portal (`https://alappuzha.nic.in/`), quote: `"Raja Kesavadas... celebrated as the architect of modern Alleppey... transformed a quiet coastal tract into a planned port town and commercial hub by digging parallel canals (like the Commercial Canal and Vadaicanal)"`.
-  - `waterway_commercial_hub`: "Venice of the East" with extensive canal transport network connecting Kuttanad and Vembanad Lake. Source: Nehru Trophy Portal (`https://nehrutrophy.nic.in/`), quote: `"Venice of the East: A famous sobriquet bestowed upon Alleppey by Lord Curzon... captivating interconnected canals, bridges, and proximity to the coast"`.
-  - `education`: Sanatana Dharma College (est. 1946). Source: College Website (`https://sdcollege.in/`), quote: `"Sanatana Dharma College (1946): inaugurated on June 20, 1946, by Sir C. P. Ramaswamy Iyer... Affiliated with the University of Kerala"`.
-- **Economic Base**: Coir factory manufacturing (mats, mattings, yarn), coconut oil milling, boat freight transportation.
+  - `coir_capital_and_port`: Planned port city and coir center. Source: Wikipedia (`https://en.wikipedia.org/wiki/Alappuzha`), quote: `"He found Alappuzha as an ideal location and began constructing a well planned port city in Travancore... Coir is the most important commodity manufactured in Alappuzha"`.
+  - `waterway_commercial_hub`: "Venice of the East" with extensive canal transport network. Source: Wikipedia (`https://en.wikipedia.org/wiki/Alappuzha`), quote: `"nickname = 'Venice of the East'"`.
+  - `education`: Sanatana Dharma College (est. 1946). Source: College Website (`https://sdcollege.in/`), quote: `"Sanatana Dharma College is an Arts and Science college established in 1946 and affiliated to the University of Kerala"`.
+- **Economic Base**: Coir factory manufacturing (mats, mattings, yarn), coconut oil milling, boat freight transportation. Source: Wikipedia (`https://en.wikipedia.org/wiki/Alappuzha`), quote: `"Coir is the most important commodity manufactured in Alappuzha"`.
 - **Institutions**:
-  - Sanatana Dharma College (1946).
+  - Sanatana Dharma College (1946). Source: College Website (`https://sdcollege.in/`), quote: `"Sanatana Dharma College is an Arts and Science college established in 1946 and affiliated to the University of Kerala"`.
   - Travancore Coir Factory Workers Union (1938).
   - Alleppey Municipality.
 - **Culture**:
   - Snake boat races on Punnamada Lake, canal life, Mullakkal temple festival.
 - **Politics**:
-  - Cradle of militant communist and trade union struggle in Travancore; epicentre of the Punnapra-Vayalar uprising of October 1946. Source: The Hindu (`https://thehindu.com/`), quote: `"Punnapra-Vayalar uprising of October 1946 was a historic, militant working-class revolt carried out primarily by coir factory workers... cemented the political dominance of the Left movement in the region"`.
+  - Epicentre of the Punnapra-Vayalar uprising of October 1946. Source: Wikipedia (`https://en.wikipedia.org/wiki/Punnapra-Vayalar_uprising`), quote: `"The Punnapra-Vayalar uprising (October 1946) was a militant communist movement in the Princely State of Travancore"`.
 - **Links**:
-  - Commercial Canal and Vadaicanal linking the port pier and backwaters.
+  - Commercial Canal and backwaters connecting to the port.
   - Sea pier (iron screw pile pier for open roadstead ship loading).
 - **Rivalries & Pairings**:
   - Quilon and Cochin (competition for coastal export dominance).
