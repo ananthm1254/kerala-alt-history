@@ -1,4 +1,4 @@
-status: claimed
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -151,4 +151,28 @@ def test_backtest_runs():            # bt_cohort.run(quick=True) (1951-1961 only
 - The three T-0038 CSVs and `research/real-kerala-vital-rates-1951-2011.md`
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted with corrections.** 0.63 M tokens.
+- **The kit** (`kits/cohort.py`) is as specified. The identity closes to 1e-14, the eight tests pass, and the full
+  suite passed (377).
+- **The backtest's failures were mostly my spec's errors.** A year-by-year check of the simulated CBR and CDR
+  against SRS found two problems, both in the spec, not in the kit:
+  - **Start total.** The spec said to scale 1951 to the Travancore-Cochin + Malabar total (14.04 M). That includes
+    the taluks that went to Madras in 1956 and leaves out Kasaragod. Kerala on its 1961 territory had 13,549,118
+    in 1951 (Wikipedia, [W]; consistent with the census 1961 growth of 24.76%). The run started 3.6% high, and
+    the good 1961 match hid a 1951–61 growth of 20% against the real 24.8%.
+  - **Fertility before 1971.** It was held at the 1971 schedule (TFR 4.1), which gave a 1950s CBR near 34 against
+    the census decade estimate of 38.9. That left too few women of childbearing age after 1971, so the CBR stayed
+    about 3 points below SRS through 2010, and the emigration series took the blame.
+- **Corrections in `bt_cohort.py`** (logged assumptions, no output tuning):
+  - A-CO5 now scales the 1951 shape to 13,549,118.
+  - New A-CO11: one fertility factor per pre-1971 decade, set so the decade CBR equals the census estimate
+    (factors 1.163 and 1.210).
+  - The report now has a CBR/CDR-against-SRS table; the hard-coded failure narrative is gone.
+- **Result.** Totals are within 3% at 1961, 1981, 1991, 2001 and 2011 (2011: −0.8%).
+  - **1971 fails at +4.4%.** The flat 1960s CBR (35.7 in 1970, against SRS 31.1 in 1971) and zero migration before
+    1971 (A-CO10) overshoot; Kerala lost people to other states in the 1960s.
+  - **0–14 fails at 2001 by 2.2 points.**
+  - **The post-1971 CBR is still 1–3 points below SRS** with SRS's own ASFR. Either the SRS sample's age structure
+    differs from the census's, or the ASFR schedule needs checking. This is open for T-0043.
+- **For T-0043:** a census primary for the 1951 total on 1961 territory; 1960s interstate migration; a TFR path
+  that falls within the 1960s, not flat by decade.
