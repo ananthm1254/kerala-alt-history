@@ -273,25 +273,26 @@ Tagging scheme:
 - **1951 Population**: 44,204 (`city proper`, Kottayam Municipality). Source: Census of India 1951, Travancore-Cochin District Census Handbook: Kottayam (`https://censusindia.gov.in/nada/index.php/catalog/29927/download/33108/23587_1951_KOT.pdf`), quote: `"Kottayam (M) ... 44,204"`.
 - **Names**:
   - `Kottayam`: Traditional name (from *kotta-akam*, inside the fort).
-- **Functions**:
-  - `city_of_letters_and_publishing`: Known as *Aksharanagari* ("City of Letters"), hub of Malayalam publishing, printing, and high literacy. Source: CMS College Website (`https://cmscollege.ac.in/`), quote: `"Aksharanagari: This is a well-known moniker for Kottayam, translating to 'The City of Letters' or 'The City of Books'... CMS College (1817, Kottayam): Founded in 1817 by the Church Missionary Society"`.
-  - `rubber_capital`: Commercial nerve centre of India's rubber belt; headquarters of the statutory Rubber Board established in 1947. Source: Rubber Board of India (`https://rubberboard.org.in/`), quote: `"Rubber Board (1947, Kottayam): Headquartered in Kottayam—the heart of India's natural rubber-growing belt—the Rubber Board is a statutory body established by the Government of India under the Rubber Act of 1947"`.
-  - `education`: Pioneer of higher education through CMS College (est. 1817).
-- **Economic Base**: Natural rubber marketing and processing, newspaper publishing, printing presses, spice and timber trade from High Ranges.
+- **Functions** (quotes re-checked against the raw Wikipedia wikitext in this run; the official sites cmscollege.ac.in and rubberboard.org.in were fetched but their home pages carry none of the earlier quoted text, so the earlier quotes from them are dropped):
+  - `city_of_letters_and_publishing`: Source: Wikipedia (`https://en.wikipedia.org/wiki/Kottayam`), quote: `"Kottayam is also referred to as "the City of Letters" as many of the first Malayalam daily newspapers, such as Deepika, Malayala Manorama, and Mangalam, were started and are headquartered in Kottayam, as are a number of publishing houses."` (The name *Aksharanagari* is not on the page.)
+  - `rubber_capital`: Source: Wikipedia (`https://en.wikipedia.org/wiki/Kottayam`), quote: `"The headquarters of the Rubber Board (a statutory body under the Government of India) is located in Kottayam, which plays a key role in the development of the rubber industry."` (The earlier phrase "heart of India's natural rubber-growing belt" is not on the page; the page says "Kottayam district is a significant center for natural rubber cultivation in Kerala.")
+  - `education`: CMS College (1817). Source: Wikipedia (`https://en.wikipedia.org/wiki/CMS_College_Kottayam`), quote: `"The CMS College (Church Missionary Society College), established in 1817, is one of the earliest Western-style colleges in India."`.
+- **Economic Base**:
+  - Rubber industry and trade, and newspaper publishing: same quotes as above. The spice and timber trade from the High Ranges is not on any fetched page (`[W]`, not carried into the YAML).
 - **Institutions**:
-  - CMS College Kottayam (1817).
-  - Rubber Board of India (1947).
-  - Deepika newspaper (est. 1887). Source: Wikipedia (`https://en.wikipedia.org/wiki/Deepika_(newspaper)`), quote: `"Deepika: Founded April 15, 1887 in Kottayam... India's first Malayalam newspaper"`.
-  - Malayala Manorama newspaper (est. 1888). Source: Wikipedia (`https://en.wikipedia.org/wiki/Deepika_(newspaper)`), quote: `"Malayala Manorama: Company incorporated on March 14, 1888... Location: Kottayam, Kerala"`.
-  - Kottayam Municipality.
+  - CMS College Kottayam (1817); see above.
+  - Rubber Board of India (1947). Source: Wikipedia (`https://en.wikipedia.org/wiki/Rubber_Board`; the `Rubber_Board_of_India` title does not exist), quote: `"the government passed the Rubber (Production and Marketing) Act, 1947, on 18 April 1947, and the Indian Rubber Board was constituted forthwith."`. The same page says "The Board's headquarters is located at Kottayam in Kerala."
+  - Deepika newspaper (1887). Source: Wikipedia (`https://en.wikipedia.org/wiki/Deepika_(newspaper)`), quote: `"The first issue of the newspaper was published on 15 April 1887."`. Note: the page says it began at Mannanam near Kottayam and "In 1939, the headquarters was shifted from Mannanam to Kottayam"; it does not say "India's first Malayalam newspaper" (it says "oldest Malayalam newspaper now in circulation").
+  - Malayala Manorama (1888). Source: Wikipedia (`https://en.wikipedia.org/wiki/Malayala_Manorama`), quote: `"incorporated by Kandathil Varghese Mappillai at Kottayam in south-western Kerala on 14 March 1888."` The page also says the first issue appeared on 22 March 1890 (internal inconsistency on that page).
+  - Kottayam Municipality (1924) `[W]`: no page gives the year (the Kottayam page says only that the present municipality was formed under the Kerala Municipalities Act of 1994).
 - **Culture**:
-  - Printing and literary culture, church feasts (Cheriapally, Valiyapally).
+  - Printing and literary culture. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kottayam`), quote: `"The town has been at the forefront of newspaper and book publishing in the state ever since. ... Almost 70 percent of books published in Kerala are from Kottayam."` Church feasts (Cheriapally, Valiyapally) are `[W]` and not in the YAML.
 - **Politics**:
-  - Headquarters of Kottayam District in Travancore-Cochin (1949). Stronghold of the Christian community, Congress party, and plantation agricultural interests.
-- **Links**:
-  - Main Central Road (MC Road).
-  - Meenachil River water routes.
-- **Rivalries & Pairings**:
+  - Headquarters of Kottayam District in Travancore-Cochin (1949) `[W]`: the Kottayam page says "Kottayam district established in July 1949." and "It is the headquarters of Kottayam district", but does not name Travancore-Cochin State. Downgraded from `[S]` (the census citation never supported it).
+  - Stronghold of the Christian community, Congress party, and plantation interests `[W]`.
+- **Links** `[W]`:
+  - Main Central Road (MC Road). The Kottayam page does confirm the Meenachil River and Vembanad Lake geography ("The town is situated near the inland estuary of Meenachil river where it empties into the Vembanad lake in Kumarakom."), but not a 1947-51 water route.
+- **Rivalries & Pairings** `[W]`:
   - Changanassery (twin commercial towns of central Travancore).
 
 ## 11. Palakkad (`palakkad`)

@@ -8,22 +8,22 @@ baseline_1951:
   communities: []
   languages: []
 functions:
-  - {function: "city_of_letters_and_publishing", evidence: "Aksharanagari or The City of Letters, legacy as a major center of printing, publishing, journalism, and high literacy", tag: "[S]", src: 2}
-  - {function: "rubber_capital", evidence: "Headquartered in Kottayam, heart of India's natural rubber-growing belt, under the Rubber Act of 1947", tag: "[S]", src: 3}
-  - {function: "education", evidence: "CMS College Kottayam founded in 1817 by Church Missionary Society, one of the oldest Western-style colleges in India", tag: "[S]", src: 2}
+  - {function: "city_of_letters_and_publishing", evidence: "Kottayam is also referred to as the City of Letters as many of the first Malayalam daily newspapers, such as Deepika, Malayala Manorama, and Mangalam, were started and are headquartered in Kottayam, as are a number of publishing houses", tag: "[S]", src: 2}
+  - {function: "rubber_capital", evidence: "The headquarters of the Rubber Board (a statutory body under the Government of India) is located in Kottayam, which plays a key role in the development of the rubber industry", tag: "[S]", src: 3}
+  - {function: "education", evidence: "The CMS College (Church Missionary Society College), established in 1817, is one of the earliest Western-style colleges in India", tag: "[S]", src: 4}
 economic_base:
-  - {sector: "rubber_industry_and_trade", evidence: "Heart of India's natural rubber belt and headquarters of the statutory Rubber Board", tag: "[S]", src: 3}
-  - {sector: "publishing_and_newspapers", evidence: "Home to pioneering Malayalam dailies Deepika (1887) and Malayala Manorama (1888)", tag: "[S]", src: 4}
+  - {sector: "rubber_industry_and_trade", evidence: "The headquarters of the Rubber Board is located in Kottayam, which plays a key role in the development of the rubber industry", tag: "[S]", src: 3}
+  - {sector: "publishing_and_newspapers", evidence: "many of the first Malayalam daily newspapers, such as Deepika, Malayala Manorama, and Mangalam, were started and are headquartered in Kottayam", tag: "[S]", src: 2}
 institutions:
-  - {name: "CMS College Kottayam", kind: "college", founded: 1817, tag: "[S]", src: 2}
-  - {name: "Rubber Board of India", kind: "statutory_board", founded: 1947, tag: "[S]", src: 3}
-  - {name: "Deepika Newspaper", kind: "newspaper", founded: 1887, tag: "[S]", src: 4}
-  - {name: "Malayala Manorama", kind: "newspaper", founded: 1888, tag: "[S]", src: 4}
+  - {name: "CMS College Kottayam", kind: "college", founded: 1817, tag: "[S]", src: 4}
+  - {name: "Rubber Board of India", kind: "statutory_board", founded: 1947, tag: "[S]", src: 5}
+  - {name: "Deepika Newspaper", kind: "newspaper", founded: 1887, tag: "[S]", src: 6}
+  - {name: "Malayala Manorama", kind: "newspaper", founded: 1888, tag: "[S]", src: 7}
   - {name: "Kottayam Municipality", kind: "municipal_body", founded: 1924, tag: "[W]", src: null}
 culture:
-  - {name: "Literary, Print and Book Publishing Culture", kind: "literary_culture", month_or_season: "year-round", tag: "[S]", src: 2}
+  - {name: "Literary, Print and Book Publishing Culture", kind: "literary_culture", month_or_season: null, tag: "[S]", src: 8}
 politics:
-  - {item: "Headquarters of Kottayam District in Travancore-Cochin State from 1949", tag: "[S]", src: 1}
+  - {item: "Headquarters of Kottayam District in Travancore-Cochin State from 1949", tag: "[W]", src: null}
   - {item: "Centre of Christian community leadership, Congress party, and agrarian plantation interests", tag: "[W]", src: null}
 links:
   - {link: "Main Central Road (MC Road) traversing central Travancore", tag: "[W]", src: null}
@@ -35,6 +35,10 @@ later_real_world:
   - {year: 1989, event: "Became the first town in India to achieve 100% literacy"}
 sources:
   1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29927/download/33108/23587_1951_KOT.pdf", quote: "Kottayam (M) ... 44,204"}
-  2: {url: "https://cmscollege.ac.in/", quote: "Aksharanagari: This is a well-known moniker for Kottayam, translating to 'The City of Letters' or 'The City of Books'... CMS College (1817, Kottayam): Founded in 1817 by the Church Missionary Society"}
-  3: {url: "https://rubberboard.org.in/", quote: "Rubber Board (1947, Kottayam): Headquartered in Kottayam—the heart of India's natural rubber-growing belt—the Rubber Board is a statutory body established by the Government of India under the Rubber Act of 1947"}
-  4: {url: "https://en.wikipedia.org/wiki/Deepika_(newspaper)", quote: "Deepika: Founded April 15, 1887 in Kottayam... Malayala Manorama: Company incorporated on March 14, 1888... Location: Kottayam, Kerala"}
+  2: {url: "https://en.wikipedia.org/wiki/Kottayam", quote: "Kottayam is also referred to as \"the City of Letters\" as many of the first Malayalam daily newspapers, such as Deepika, Malayala Manorama, and Mangalam, were started and are headquartered in Kottayam, as are a number of publishing houses."}
+  3: {url: "https://en.wikipedia.org/wiki/Kottayam", quote: "The headquarters of the Rubber Board (a statutory body under the Government of India) is located in Kottayam, which plays a key role in the development of the rubber industry."}
+  4: {url: "https://en.wikipedia.org/wiki/CMS_College_Kottayam", quote: "The CMS College (Church Missionary Society College), established in 1817, is one of the earliest Western-style colleges in India."}
+  5: {url: "https://en.wikipedia.org/wiki/Rubber_Board", quote: "the government passed the Rubber (Production and Marketing) Act, 1947, on 18 April 1947, and the Indian Rubber Board was constituted forthwith."}
+  6: {url: "https://en.wikipedia.org/wiki/Deepika_(newspaper)", quote: "The first issue of the newspaper was published on 15 April 1887."}
+  7: {url: "https://en.wikipedia.org/wiki/Malayala_Manorama", quote: "incorporated by Kandathil Varghese Mappillai at Kottayam in south-western Kerala on 14 March 1888."}
+  8: {url: "https://en.wikipedia.org/wiki/Kottayam", quote: "The town has been at the forefront of newspaper and book publishing in the state ever since. ... Almost 70 percent of books published in Kerala are from Kottayam."}
