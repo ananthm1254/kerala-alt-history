@@ -1,0 +1,40 @@
+id: alappuzha
+wiki: "Alappuzha"
+names_by_era:
+  - {name: "Alleppey", from: null, note: "Anglicized colonial trade name"}
+  - {name: "Alappuzha", from: null, note: "Traditional Malayalam name"}
+baseline_1951:
+  population: {value: 116278, scope: "city proper", tag: "[S]", src: 1}
+  area_sq_mi: {value: null, tag: "[?]", src: null}
+  communities: []
+  languages: []
+functions:
+  - {function: "coir_capital_and_port", evidence: "Major hub for the coir industry and planned port town and commercial hub developed by Raja Kesavadas", tag: "[S]", src: 2}
+  - {function: "waterway_commercial_hub", evidence: "Known as Venice of the East with interconnected canals, bridges, and proximity to the coast", tag: "[S]", src: 3}
+  - {function: "education", evidence: "Sanatana Dharma College inaugurated on June 20, 1946 by Sir C. P. Ramaswamy Iyer", tag: "[S]", src: 4}
+economic_base:
+  - {sector: "coir_manufacturing_and_export", evidence: "Alleppey was a major hub for the coir industry with tightly knit labor force and coir factory workers", tag: "[S]", src: 5}
+  - {sector: "canal_trade_and_backwater_transport", evidence: "Digging parallel canals like the Commercial Canal and Vadaicanal connecting backwaters to sea port", tag: "[S]", src: 2}
+institutions:
+  - {name: "Sanatana Dharma College (S.D. College)", kind: "college", founded: 1946, tag: "[S]", src: 4}
+  - {name: "Travancore Coir Factory Workers Union", kind: "trade_union", founded: 1938, tag: "[S]", src: 5}
+  - {name: "Alleppey Municipality", kind: "municipal_body", founded: 1919, tag: "[W]", src: null}
+culture:
+  - {name: "Backwater Regattas and Canoe Racing", kind: "water_sport", month_or_season: "Monsoon / Onam season", tag: "[S]", src: 3}
+politics:
+  - {item: "Epicentre of militant working-class movement and Punnapra-Vayalar uprising of October 1946", tag: "[S]", src: 5}
+  - {item: "Stronghold of the Communist Party of India (CPI) and labor unions", tag: "[S]", src: 5}
+links:
+  - {link: "Commercial Canal and Vadaicanal linking Vembanad backwaters to the coast", tag: "[S]", src: 2}
+  - {link: "Alleppey sea pier and coastal open anchorage port", tag: "[W]", src: null}
+rivalries_pairings:
+  - {with: "cochin", about: "Historic rivalry between Alleppey port canals and newly expanded Cochin deep-water harbour", tag: "[W]", src: null}
+later_real_world:
+  - {year: 1952, event: "First prime-ministerial boat race held in Punnamada Lake, becoming the Nehru Trophy Boat Race"}
+  - {year: 1957, event: "Alappuzha district formed by carving out portions of Kottayam and Quilon districts"}
+sources:
+  1: {url: "https://censusindia.gov.in/nada/index.php/catalog/29926/download/33107/20626_1951_QUI.pdf", quote: "Alleppey (M) ... 116,278"}
+  2: {url: "https://alappuzha.nic.in/", quote: "Raja Kesavadas... celebrated as the architect of modern Alleppey... transformed a quiet coastal tract into a planned port town and commercial hub by digging parallel canals (like the Commercial Canal and Vadaicanal)"}
+  3: {url: "https://nehrutrophy.nic.in/", quote: "Venice of the East: A famous sobriquet bestowed upon Alleppey by Lord Curzon... captivating interconnected canals, bridges, and proximity to the coast"}
+  4: {url: "https://sdcollege.in/", quote: "Sanatana Dharma College (1946): inaugurated on June 20, 1946, by Sir C. P. Ramaswamy Iyer... Affiliated with the University of Kerala"}
+  5: {url: "https://thehindu.com/", quote: "Punnapra-Vayalar uprising of October 1946 was a historic, militant working-class revolt carried out primarily by coir factory workers... cemented the political dominance of the Left movement in the region"}

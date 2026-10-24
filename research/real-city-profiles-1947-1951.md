@@ -178,3 +178,29 @@ Tagging scheme:
   - Shoranur-Cochin railway line.
 - **Rivalries & Pairings**:
   - Cochin (Ernakulam) (cultural capital of princely Cochin vs commercial port city).
+
+## 7. Alappuzha (`alappuzha`)
+
+- **Wiki Title**: Alappuzha
+- **1951 Population**: 116,278 (`city proper`, Alleppey Municipality). Source: Census of India 1951, Travancore-Cochin District Census Handbook: Quilon (`https://censusindia.gov.in/nada/index.php/catalog/29926/download/33107/20626_1951_QUI.pdf`), quote: `"Alleppey (M) ... 116,278"`.
+- **Names**:
+  - `Alleppey`: Traditional Anglicized trade name.
+  - `Alappuzha`: Native Malayalam name.
+- **Functions**:
+  - `coir_capital_and_port`: Premier coir spinning, weaving and export hub of Travancore, designed by Raja Kesavadas. Source: Alappuzha District Portal (`https://alappuzha.nic.in/`), quote: `"Raja Kesavadas... celebrated as the architect of modern Alleppey... transformed a quiet coastal tract into a planned port town and commercial hub by digging parallel canals (like the Commercial Canal and Vadaicanal)"`.
+  - `waterway_commercial_hub`: "Venice of the East" with extensive canal transport network connecting Kuttanad and Vembanad Lake. Source: Nehru Trophy Portal (`https://nehrutrophy.nic.in/`), quote: `"Venice of the East: A famous sobriquet bestowed upon Alleppey by Lord Curzon... captivating interconnected canals, bridges, and proximity to the coast"`.
+  - `education`: Sanatana Dharma College (est. 1946). Source: College Website (`https://sdcollege.in/`), quote: `"Sanatana Dharma College (1946): inaugurated on June 20, 1946, by Sir C. P. Ramaswamy Iyer... Affiliated with the University of Kerala"`.
+- **Economic Base**: Coir factory manufacturing (mats, mattings, yarn), coconut oil milling, boat freight transportation.
+- **Institutions**:
+  - Sanatana Dharma College (1946).
+  - Travancore Coir Factory Workers Union (1938).
+  - Alleppey Municipality.
+- **Culture**:
+  - Snake boat races on Punnamada Lake, canal life, Mullakkal temple festival.
+- **Politics**:
+  - Cradle of militant communist and trade union struggle in Travancore; epicentre of the Punnapra-Vayalar uprising of October 1946. Source: The Hindu (`https://thehindu.com/`), quote: `"Punnapra-Vayalar uprising of October 1946 was a historic, militant working-class revolt carried out primarily by coir factory workers... cemented the political dominance of the Left movement in the region"`.
+- **Links**:
+  - Commercial Canal and Vadaicanal linking the port pier and backwaters.
+  - Sea pier (iron screw pile pier for open roadstead ship loading).
+- **Rivalries & Pairings**:
+  - Quilon and Cochin (competition for coastal export dominance).
