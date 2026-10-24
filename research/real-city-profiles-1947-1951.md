@@ -213,22 +213,22 @@ Tagging scheme:
   - `Cannanore`: Colonial Anglicized name.
   - `Kannur`: Native Malayalam name.
 - **Functions**:
-  - `military_cantonment_and_fort`: Strategic coastal garrison based around St. Angelo Fort (built 1505) and Cannanore Cantonment. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"St. Angelo Fort (Cannanore Fort / 1505)... began on October 24, 1505, by Dom Francisco de Almeida... Cannanore Cantonment: During the British Raj, Kannur grew into a crucial strategic military base"`.
-  - `royal_seat`: Royal seat of the Arakkal Kingdom. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"Arakkal Palace: The official residence of the Arakkal Ali Rajas, who were the only Muslim royal family ruling a territory in erstwhile Kerala"`.
-  - `handloom_textile_centre`: Major centre of handloom weaving ("Land of Looms and Lores"). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Land of Looms and Lores: This is the prominent nickname for Kannur. 'Looms' refers to its rich, centuries-old legacy of handloom weaving... 'Lores' refers to the vibrant traditional folk arts... most notably the magnificent ritual dance Theyyam"`.
-- **Economic Base**: Handloom textile weaving mills and societies, military base supplies, marine fishing.
+  - `military_cantonment_and_fort`: Strategic coastal garrison. Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument under the Archaeological Survey of India."`.
+  - `royal_seat`: Royal seat of the Arakkal Kingdom. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"capital city of the only Muslim Sultanate in Kerala, known as Arakkal"`.
+  - `handloom_textile_centre`: Major centre of handloom weaving. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known for its handloom industry and was called the 'Manchester of Kerala'."`.
+- **Economic Base**: Handloom textile weaving mills and societies. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Kannur is known as the 'Land of Looms and Lores' for its handloom industry and folk traditions"`.
 - **Institutions**:
-  - St. Angelo Fort (1505).
-  - Arakkal Palace.
+  - St. Angelo Fort (1505). Source: Wikipedia (`https://en.wikipedia.org/wiki/St._Angelo_Fort`), quote: `"The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument"`.
+  - Arakkal Palace. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"capital city of the only Muslim Sultanate in Kerala, known as Arakkal"`.
   - Cannanore Cantonment (1852).
-  - Cannanore Municipality (1867). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation`), quote: `"The Cannanore (Kannur) Municipality was officially established by the British colonial administration in 1867, making it one of the oldest municipalities in the state of Kerala"`.
+  - Cannanore Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation`), quote: `"Kannur municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."`.
 - **Culture**:
-  - Theyyam rituals in local kavoos and shrines, Mappila songs, football heritage.
+  - Theyyam rituals. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Theyyam: Kannur district is the main centre for Theyyam, a ritual art form performed from October to May at shrines"`.
 - **Politics**:
-  - Early British municipal establishment (1867); working-class Communist and trade union movement among weavers and beedi workers.
+  - Early British municipal establishment (1866); working-class Communist and trade union movement among weavers and beedi workers.
 - **Links**:
   - Madras Railway southern mainline connection (1903).
-  - Mopla Bay port.
+  - Mappila Bay harbour. Source: Wikipedia (`https://en.wikipedia.org/wiki/Kannur`), quote: `"Mappila Bay harbour at Ayikkara"`.
 - **Rivalries & Pairings**:
   - Tellicherry (twin urban poles of North Malabar: military/textile vs commercial/educational).
 

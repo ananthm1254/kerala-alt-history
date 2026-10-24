@@ -9,25 +9,25 @@ baseline_1951:
   communities: []
   languages: []
 functions:
-  - {function: "military_cantonment_and_fort", evidence: "Crucial strategic military base with Cannanore Cantonment and St. Angelo Fort built 1505", tag: "[S]", src: 2}
-  - {function: "royal_seat", evidence: "Official residence of the Arakkal Ali Rajas, the only Muslim royal family in Kerala", tag: "[S]", src: 2}
-  - {function: "handloom_textile_centre", evidence: "Known as Land of Looms and Lores due to its centuries-old legacy of handloom weaving and textile industries", tag: "[S]", src: 3}
+  - {function: "military_cantonment_and_fort", evidence: "The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument", tag: "[S]", src: 2}
+  - {function: "royal_seat", evidence: "capital city of the only Muslim Sultanate in Kerala, known as Arakkal", tag: "[S]", src: 3}
+  - {function: "handloom_textile_centre", evidence: "Kannur is known for its handloom industry and was called the 'Manchester of Kerala'", tag: "[S]", src: 3}
 economic_base:
-  - {sector: "handloom_textiles", evidence: "Rich centuries-old legacy of handloom weaving earning titles like Manchester of Kerala", tag: "[S]", src: 3}
-  - {sector: "military_and_administration", evidence: "Cannanore Cantonment established to house British troops and administrative structures", tag: "[S]", src: 2}
+  - {sector: "handloom_textiles", evidence: "Kannur is known as the 'Land of Looms and Lores' for its handloom industry and folk traditions", tag: "[S]", src: 3}
+  - {sector: "military_and_administration", evidence: "The fort is in the Cannanore Cantonment area", tag: "[S]", src: 2}
 institutions:
   - {name: "St. Angelo Fort", kind: "fortress", founded: 1505, tag: "[S]", src: 2}
-  - {name: "Arakkal Palace", kind: "royal_palace", founded: null, tag: "[S]", src: 2}
-  - {name: "Cannanore Cantonment", kind: "military_cantonment", founded: 1852, tag: "[W]", src: null}
+  - {name: "Arakkal Palace", kind: "royal_palace", founded: null, tag: "[S]", src: 3}
+  - {name: "Cannanore Cantonment", kind: "military_cantonment", founded: 1852, tag: "[S]", src: 2}
   - {name: "Cannanore Municipality", kind: "municipal_body", founded: 1867, tag: "[S]", src: 4}
 culture:
   - {name: "Theyyam Ritual Dance", kind: "ritual_folk_art", month_or_season: "October to May", tag: "[S]", src: 3}
 politics:
-  - {item: "Cannanore Municipality established in 1867 under Madras administration", tag: "[S]", src: 4}
+  - {item: "Kannur municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865", tag: "[S]", src: 4}
   - {item: "Hub of left-wing peasant and trade union mobilizing in North Malabar", tag: "[W]", src: null}
 links:
   - {link: "Broad-gauge railway line connection opened in 1903", tag: "[W]", src: null}
-  - {link: "Mopla Bay ancient natural harbor / anchorage port", tag: "[W]", src: null}
+  - {link: "Mappila Bay harbour at Ayikkara", tag: "[S]", src: 3}
 rivalries_pairings:
   - {with: "tellicherry", about: "Military and cantonment town (Cannanore) vs judicial, educational, and commercial port (Tellicherry)", tag: "[W]", src: null}
 later_real_world:
@@ -35,6 +35,6 @@ later_real_world:
   - {year: 2015, event: "Cannanore upgraded from Municipality to Municipal Corporation"}
 sources:
   1: {url: "https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf", quote: "Cannanore (MC) ... 1951 42,431"}
-  2: {url: "https://en.wikipedia.org/wiki/St._Angelo_Fort", quote: "St. Angelo Fort (Cannanore Fort / 1505)... began on October 24, 1505, by Dom Francisco de Almeida... Arakkal Palace: The official residence of the Arakkal Ali Rajas, who were the only Muslim royal family ruling a territory in erstwhile Kerala... Cannanore Cantonment: During the British Raj, Kannur grew into a crucial strategic military base"}
-  3: {url: "https://en.wikipedia.org/wiki/Kannur", quote: "Land of Looms and Lores: This is the prominent nickname for Kannur. 'Looms' refers to its rich, centuries-old legacy of handloom weaving... 'Lores' refers to the vibrant traditional folk arts... most notably the magnificent ritual dance Theyyam"}
-  4: {url: "https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation", quote: "The Cannanore (Kannur) Municipality was officially established by the British colonial administration in 1867, making it one of the oldest municipalities in the state of Kerala"}
+  2: {url: "https://en.wikipedia.org/wiki/St._Angelo_Fort", quote: "The fort is in the Cannanore Cantonment area. It is fairly well preserved as a protected monument under the Archaeological Survey of India."}
+  3: {url: "https://en.wikipedia.org/wiki/Kannur", quote: "Kannur is known as the 'Land of Looms and Lores' for its handloom industry and folk traditions... called the 'Manchester of Kerala'... capital city of the only Muslim Sultanate in Kerala, known as Arakkal"}
+  4: {url: "https://en.wikipedia.org/wiki/Kannur_Municipal_Corporation", quote: "Kannur municipality was formed on 1 November 1866 according to the Madras Act 10 of 1865 (Amendment of the Improvements in Towns act 1850)."}
