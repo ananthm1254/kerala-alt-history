@@ -3,7 +3,7 @@ runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
 phase: A-7 (sim/design/D8-build-phase-A.md)
-depends: T-0040 and T-0041 merged. **Claude finalises this spec against the merged code before dispatch**; a
+depends: T-0040 and T-0041 merged (both 2026-10-24). Finalised by Claude against the merged code, 2026-10-24; a
 `sim-validator` review follows the merge
 
 # T-0045: Econ split into plan and close, with the monthly block `econ_m` (deep simulation A-7)
@@ -44,6 +44,28 @@ Build `sim/design/D2-ledger.md` §6:
 
 All the multipliers are 1.0 in this task (no events feed them yet). Phase B tasks wire them.
 
+## Posting to the ledger (the merged T-0041 conventions)
+- A post is a dict with `kind`, `frm`, `to`, `amount_lakh` (Rs lakh). These are optional:
+  - `sub` (`{"frm_sub", "to_sub"}`);
+  - `instrument` (one of `world/ledger.py` `INSTRUMENTS`) for a financial flow; with none it is a current flow;
+  - `direction` (`transfer` | `increase` | `decrease`);
+  - `"capital": True` for a capital transfer;
+  - `ref`.
+
+  The runner adds `engine`. Declare every kind prefix in the engine's `posts` (prefix match), or the runner raises
+  `PostError`.
+- Institutions are `hh`, `firm`, `se`, `coop`, `bank`, `rbk`, `gov`, `row`.
+- Kinds for `econ_m`: `wage:` (firm or se to hh), `tax:` (hh, firm or se to gov), `gov_purchase:` (gov to firm),
+  `transfer:` (gov to hh), `import:` and `export:` (with row), `profit:` (firm to hh). These are current flows. Post the
+  money leg only if its amount is in `econ_m`'s own month output. Otherwise list it as `MISSING-FLOW` in the report,
+  as T-0041 did. Never invent a leg to close I-3.
+- **While `econ_m` is in shadow, its posts never reach the ledger**: the runner keeps shadow posts in
+  `record["shadow"]["econ_m"]["posts"]`. So test the posts on that record. The ledger's books and parity are
+  untouched.
+- Do not double-post. `development`, `commodities`, `money` and `agriculture` already post their own flows (project
+  spending, duty, notes, food imports). `econ_m` posts only the sector incomes and spending those engines do not
+  cover. List the boundary in the report.
+
 ## Tests
 ```python
 def test_plan_close_equals_advance():   # constraint (a), 1949-1960
@@ -51,6 +73,8 @@ def test_month_sums_equal_year():       # invariant I-6: sum of 12 months of out
 def test_utilisation_cut():             # a 10% labour-day cut in one sector-month lowers that month's output by 10%
                                         # and the year's by about 10/12% (shape test, not canon)
 def test_shadow_parity():               # constraint (b)
+def test_shadow_posts():                # econ_m's posts are in the shadow record, use declared kinds, and leave the
+                                        # ledger engine's balances unchanged
 ```
 
 ## Done when

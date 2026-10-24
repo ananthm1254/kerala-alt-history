@@ -6,11 +6,11 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 |---|---|---|---|---|---|
 | T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | cli (Gemini) | open | — | for D-urban (phase D) |
 | T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | reviewed (merged) | agy/T-0046 | 124 towns 1951, city series 1961-2011, urban share, municipal finance, NSS 1961-83, elasticities; wages [?]; 1.84 M tokens incl. follow-up |
-| T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
-| T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (deps met; spec finalised 2026-10-24) | — | |
+| T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (deps met; spec finalised 2026-10-24) | — | sim-validator review after merge |
+| T-0044 | Channel harness and coupling check (A-8) | Sonnet session (agy quota out) | in progress | claude/sharp-elion-a441e6 | |
 | T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (deps met; spec finalised 2026-10-24; next to dispatch) | — | spec finalised before dispatch |
 | T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | agy quota reached 2026-10-24 (0.26 M tokens, nothing written); Sonnet session blocked (stale worktree base); now a Haiku subagent in the agy worktree | agy/T-0042 | spec finalised 2026-10-24 |
-| T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) → Sonnet session | agy quota cut it off (0.60 M; WIP saved as 80b4ec8, 383 pass); review fixes in collab/reviews/T-0041-fixes.md, now with the Sonnet session | agy/T-0041 | |
+| T-0041 | Monthly ledger and opening balance sheet (A-4) | agy (Gemini) → Sonnet session | reviewed (merged) | claude/sharp-elion-a441e6 | 387 pass; I-3 report-only (money legs missing, phase B); 0.60 M agy tokens + Sonnet fixes |
 | T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
 | T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | reviewed (merged) | agy/T-0039 | kit sound; Claude fixed the spec's 1951 total and pre-1971 fertility: totals within 3% except 1971 (+4.4%), 0-14 fails 2001; 0.56 M tokens |
 | T-0038 | Kerala vital rates and age structure 1951-2011 (research R-A2) | cli (Gemini) | reviewed (merged) | agy/T-0038 | 426 age + 883 rate rows; 1961 groups [W], 2011 ages missing; 1.90 M wasted + 0.24 M salvage |

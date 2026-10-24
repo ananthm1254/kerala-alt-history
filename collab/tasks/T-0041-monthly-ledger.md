@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -121,4 +121,19 @@ def test_native_1951_closes():     # the 1951 native replay (parity harness) wit
 - The four engines and their kits
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted.**
+- **First pass (agy, 0.60 M tokens).** The worker was cut off by the quota. Claude saved its work as `80b4ec8`. The
+  review found eight problems (`collab/reviews/T-0041-fixes.md`):
+  - reductions not posted;
+  - opening balances read from World state;
+  - I-3 not checked;
+  - reads that bypassed the declared ones;
+  - hard-coded special cases and the hard-coded A-FB4 price;
+  - no debt service.
+- **Fixes (a Sonnet session, after agy's quota ran out).** All eight are done.
+- **Checks.** Claude re-ran the full suite: 387 pass, with parity.
+- **Accepted as phase A.** I-3 is report-only: the engines post current flows without their money legs, so the gaps
+  (government about +1,857 lakh over 1951-03..12) are the `MISSING-FLOW` list in the report, and they are the work
+  of phase B.
+- **Judgement call accepted.** On a non-parity path the rice account opens at the World's own stock, and
+  `opening_note` records it.

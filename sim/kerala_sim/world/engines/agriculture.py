@@ -1,10 +1,21 @@
 from __future__ import annotations
 
+import functools
 import json
 from pathlib import Path
 
+import yaml
+
+from ... import paths
 from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
+
+
+@functools.lru_cache(maxsize=None)
+def import_cost_lakh_per_tonne() -> float:
+    """A-FB4: the landed cost of imported rice, from params/econ_benchmark_1948.yaml (Rs per tonne), in Rs lakh."""
+    bench = yaml.safe_load((paths.SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))
+    return float(bench["accounts"]["rice_import_cost_rs_t"]) / 1e5
 
 
 def prev_label(label: str) -> str:
@@ -19,6 +30,7 @@ class Agriculture(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("population.total", "effects.import_cap_mult")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t")
+    posts = ("import",)
 
     def __init__(self) -> None:
         self.fs = eco.FoodState()
@@ -41,11 +53,24 @@ class Agriculture(BaseEngine):
         world.put("agriculture.food", food, self.key)
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
-        return Result(indicators={
-            "rice_stock_months": round(food["stock_months"], 2),
-            "rice_imports_t": round(food["imports_t"]),
-            "rice_open_market_premium": round(food["open_market_premium"], 3),
-        })
+        imports_t = float(food.get("imports_t", 0.0))
+        cost_lakh = imports_t * import_cost_lakh_per_tonne()  # A-FB4
+        posts: list[dict] = []
+        if cost_lakh > 0:
+            posts.append({
+                "kind": "import",
+                "frm": "gov",
+                "to": "row",
+                "amount_lakh": cost_lakh,
+            })
+        return Result(
+            indicators={
+                "rice_stock_months": round(food["stock_months"], 2),
+                "rice_imports_t": round(food["imports_t"]),
+                "rice_open_market_premium": round(food["open_market_premium"], 3),
+            },
+            posts=posts,
+        )
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         self._fill_harvests(tick.year)
