@@ -3,84 +3,167 @@ runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
 phase: A-5b (sim/design/D8-build-phase-A.md)
-depends: T-0035, T-0039, T-0040, T-0046 merged. D9 is approved (2026-10-24): the place axis is 80 taluk slots ×
-3 settlement classes (rural, town, city). **Claude finalises this spec before dispatch**
+depends: T-0035, T-0039, T-0040 and T-0046 merged (all 2026-10-24). D9 is approved (2026-10-24): the place axis is
+80 taluk slots × 3 settlement classes (rural, town, city). Finalised by Claude against the merged code, 2026-10-24.
 
-# T-0043: Demography v2 in the World, conditioned to canon 1947–51, in shadow (deep simulation A-5b)
+# T-0043: Demography v2 in the World, conditioned to canon 1949–51, in shadow (deep simulation A-5b)
 
 ## Read this first
-- The working rules of T-0035 apply.
+- The working rules of T-0035 apply: follow the spec literally, work only in the worktree, use the interpreter,
+  write `BLOCKED:` when stuck. **Write as you go:** commit after each numbered build step below.
 - **Hard constraints:**
-  - (a) Parity: the engine runs in `shadow` for every year, so no canon engine reads it. `tests/test_parity_1951.py`
-    passes.
-  - (b) Conditioning never edits output. It solves the named offsets of `sim/design/D7-canon-conditioning.md` §3,
-    inside their bounds, and logs them. An offset outside its bounds is a **clash** record, not a clip.
+  - (a) Parity: the engine runs in `shadow` in every year, so no canon engine reads it (the World raises
+    `ShadowLeak` if one tries). `tests/test_parity_1951.py` passes.
+  - (b) Conditioning never edits output. It solves the named offsets below, inside their bounds, and logs them. An
+    offset outside its bounds is still used. It is written as a **clash** record, not clipped, so the user can
+    decide (D7 §3–4).
 - Commit message: `T-0043: demography v2 in the World (shadow, conditioned)`.
 
 ## Scope
-- `sim/kerala_sim/world/engines/demography.py` (new; phase `physical`; key `demography`)
-- `sim/params/demography_v2.yaml` (new), `sim/params/conditioning.yaml` (new)
-- `sim/params/engines.yaml` (one line, `enabled: true`), `sim/params/world_modes.yaml` (`demography` shadow in all
-  years until the user promotes it), `sim/params/schema.yaml` (`demography.N`, `demography.edu`, `demography.act`,
-  `demography.offsets`, `demography.clashes`)
+- `sim/kerala_sim/world/engines/demography.py` (new; phase `physical`; key `demography`; class attribute `after = ("population",)`, which `order.sort` reads; engines.yaml has no `after` key)
+- `sim/params/demography_v2.yaml` (new: base rates, splits, the town-to-taluk table), `sim/params/conditioning.yaml`
+  (new: offset bounds and conditioned years)
+- `sim/params/engines.yaml` (one line, `enabled: true`)
+- `sim/params/world_modes.yaml`: two rules placed **before** the existing wildcard rows:
+  - `{years: "1947-1948", engines: [demography], mode: off}`
+  - `{years: "1949-", engines: [demography], mode: shadow}`
+- `sim/params/schema.yaml`:
+  - `demography.N` (array `[t, u, a, s, c]`, persons);
+  - `demography.edu` (array `[t, g, s, c, e]`, shares);
+  - `demography.act` (array `[t, g, s, c, k]`, shares, ages 15+);
+  - `demography.offsets` and `demography.clashes` (blobs).
 - `sim/tests/test_world_demography_v2.py` (new)
 - the task status line and `collab/reports/T-0043.md`
 
+## What canon gives (checked by Claude in the merged code, 2026-10-24)
+Read these; do not look for anything finer.
+
+| Years | Anchors | Where |
+|---|---|---|
+| 1947-08 .. 1948-12 | the state total only (interpolated, A-WO1) | `world/engines/population.py` `population(y, m)` |
+| 1949 | for each division (`travancore`, `cochin`, `malabar`, `canara`): `hindu`, `christian`, `muslim` at 1 Jan 1949, and the division's `births` and `deaths` in 1949; groups at 1 Jan 1950 | `runs/kickoff-1949-preview-s1949/kickoff.json` → `demography.flows_1949`, `demography.jan1950_groups` |
+| 1950, 1951 | groups by division × (hindu, christian, muslim) at 1 January and the next 1 January; state `births` and `deaths` | `world.state["population"]` in native years (`population.groups` = `{"jan", "next"}`, `population.vitals`); the same values are saved in `runs/world-1951-03_1951-12-month-1951-s1951/world_approved/population/population.json` (`groups_by_year`, `vitals`) |
+
+So the conditioned span is **1949-01 to 1951-12**. Before 1949 there is nothing to condition on below the state total,
+and the engine is `off` there.
+
 ## Goal
-**The engine.** The cohort kit (T-0039) becomes the World's demography engine on the schema's place × age × sex ×
-community array, with `pop.edu` and `pop.act` shares (D1 §2.2).
+**The engine.** The cohort kit (T-0039, `world/kits/cohort.py`) becomes the World's demography engine on the array
+`demography.N[t, u, a, s, c]`, with shares `demography.edu` and `demography.act` (D1 §2.2). It reads
+`population.groups` and `population.vitals`, both lag 0, which is why it runs after `population`. Where available it
+also reads `society.rows` and `flows.year`. It writes only its own `demography.*` paths.
 
-**Canon years.** Over the approved months 1947-08 to 1951-12 it is **conditioned**: monthly fertility and mortality
-level offsets per division-year are solved so the population totals equal the approved population path. The path
-comes from `population.total` and `population.groups` in the imported or native canon state.
+**Conditioned years (1949–51).** Each January the engine solves the year's offsets on a scratch copy, then steps the
+twelve months with them. The offsets are:
 
-**Native years.** From 1952 it runs natively, still in shadow until the user promotes it.
+| Year | Mortality offset | Fertility offset |
+|---|---|---|
+| 1949 | one level multiplier on `mx` **per division**, so the division's simulated deaths in 1949 equal canon's | one level multiplier on ASFR **per division × group** (hindu, christian, muslim), so each group's total at 1 Jan 1950 equals canon's |
+| 1950, 1951 | **one** multiplier for the whole state, so state deaths equal `population.vitals["deaths"]` | per division × group, so each group's total at the next 1 January equals canon's |
 
-## Initial state (August 1947)
-- **Totals and shares.** Division totals and community shares come from the canon `population.groups` at 1947-08.
-- **Age structure.** Single-year ages come from the 1951 census age structure (T-0038, `kerala_census_age.csv`),
-  scaled to the 1947 totals (A-DM2-1).
-- **Taluk split.** Each division's 2011 taluk shares × community mix are rescaled to the canon division totals
-  (A-DM2-2, as A-PO-G1).
-- **Settlement split.** Each taluk's 1947 rural/town/city split is back-cast from the 1951 census town populations
-  (T-0046), scaled to the canon taluk totals (A-DM2-6). Canon has no urban figures for 1947–51, so the split is new
-  detail for the retro-fill amendment (D7).
-- **Education.** `pop.edu` comes from the society engine's literacy by division × stratum at 1947. Grades above
-  literacy come from Census 1961 ratios (T-0038 CSV) or, if absent, A-DM2-3 placeholders listed in the report.
-- **Activity.** `pop.act` comes from the politics electorate's class shares (`politics/electorate.py`) and the
-  Census 1961 worker ratio (A-DM2-4).
+- The three Hindu communities (savarna, avarna, dalit) share the Hindu group's fertility offset.
+- Solve by bisection: the mortality offset first, then the fertility offsets, then alternate until every target is
+  met to 1e-10 relative (at most 6 alternations). Divisions are independent once the mortality offset is fixed.
+- **Checks, not targets** (go in the report):
+  - 1949: division births against canon;
+  - 1950–51: state births against `vitals["births"]`;
+  - every January: the community shares within each group.
+- **Conversions.** If a canon year shows conversions between groups (`flows_1949` rows have a `conversions` field),
+  move them as transfers before solving, with the A-CO9-style age profile. Do not let a fertility offset absorb them.
+  If all are zero, say so in the report.
+- Each offset is logged as `A-CC-demography-<year>` with its value.
+- Bounds come from `conditioning.yaml`: default 0.75–1.25 times the base rate (D7 §3).
 
-## Rates
-- ASFR and mx by community and division come from the legacy demography engine's 1947–51 rates (its CBR and CDR
-  with the community differentials A-D3), mapped onto the standard schedules of T-0039 (A-DM2-5).
-- Migration out and in uses the `flows` engine's yearly draws (returns, Hajj, Pakistan), spread by month with the
-  A-CO9 age profile.
+**Native years (from 1952).** Offsets are 1.0 and the base rates run. The engine stays in shadow until the user
+promotes it. The report gives the 1952 CBR and CDR against December 1951 conditioned values (the "jump" of D7 §5).
 
-## Tests
+**Started late.** If the engine first steps in a month other than 1949-01 with no saved state (the parity replay starts
+at 1951-03 from a World saved before this engine existed), it builds the initial state from the January anchor of
+the current year. It conditions over the remaining months of that year, towards the next January target
+(A-DM2-10).
+
+## Build steps (commit after each)
+1. **Initial state at 1 January 1949**
+   - **Divisions × groups**: from `flows_1949` (the `hindu`, `christian`, `muslim` fields).
+   - **Ages**: the 1951 census age-sex shape, the `kerala` rows of `kerala_census_age.csv` (10-year groups split
+     evenly, as `backtests/bt_cohort.py` `load_initial_population`), the same shape for every division (A-DM2-1).
+   - **Taluks**: the division's taluks from `crosswalk.taluk_slots(1949)` and `politics/geography.load_base()`. Fit the
+     2011 `pop2011` share × the taluk's `hindu`, `christian`, `muslim` columns to the canon division × group totals by
+     IPF, as `politics/electorate.community_shares` does with `div_strata` (A-DM2-2, as A-PO-G1).
+   - **Hindu split**: dalit = the taluk's `sc` share (capped at `hindu`). The rest are savarna and avarna in the ratio
+     `politics/params.py` `hindu_split[division]` (A-PO-E2, from society A-S1). This is the same rule as
+     `electorate.community_shares`.
+   - **Settlement class**: from `sim/data/manual/towns_1951.csv` (T-0046):
+     - Each 1951 town goes to a taluk slot. Match the town name to `taluks_base.taluk`; write every non-obvious
+       match into a `towns_to_taluk` table in `demography_v2.yaml`, with a reason for each. Towns you cannot place
+       are listed in the report and left rural.
+     - A town in the D9 city list (`trivandrum`, `cochin` = Mattancheri + Ernakulam + Fort Cochin, `calicut`,
+       `quilon`, `mangalore`, `thrissur`, `alappuzha`, `cannanore`, `tellicherry`, `kottayam`, `palakkad`) is
+       class `city`. Every other town is `town`.
+     - Each taluk's town and city shares are the 1951 town populations ÷ the taluk's population. They are held at
+       their 1951 values in 1949 (A-DM2-6). Age, sex and community mixes in towns equal the taluk's (A-DM2-9,
+       placeholder).
+     - The three supplementary Trichur towns count as towns.
+2. **Base rates (A-DM2-5)**
+   - **ASFR**: the 1971 Kerala ASFR shape from `kerala_vital_rates.csv` × the T-0039 factor for 1951–60 (A-CO11),
+     × the legacy community differential (`engines/demography.py`: `f = (0.0, 0.05, 0.08)` for hindu, christian,
+     muslim, as `1 + f`).
+   - **mx**: `mx_from_e0` on the 1971 ASDR standard, with the 1951–60 decade e0 used in `bt_cohort.py`.
+   - **Same base for every division.** The offsets carry the differences.
+   - Put all of these in `demography_v2.yaml`, with sources.
+3. **The conditioning solver and the month step**, as above. Use the kit's `step_month(rates, mort_mult,
+   fert_mult, out_rate, inn)`. `mort_mult` and `fert_mult` are arrays broadcast over places in the division and
+   communities in the group.
+4. **Migration**: if `flows.year` holds draws for the year (returns, Hajj, Pakistan), spread them by month with the
+   A-CO9 age profile. It is empty in the approved 1950–51 Worlds. Then migration is zero and the report says so.
+5. **Education and activity shares**
+   - **Education (`demography.edu`)**: literate against none, from the society engine's literacy by division ×
+     stratum × sex (`society.rows`). If they are absent at 1949-01, use the 1950 rows in the approved 1951 World's
+     state. Grades above literacy use A-DM2-3 placeholder ratios, listed in the report: the 1961 census education
+     CSV from T-0038 has no data rows.
+   - **Activity (`demography.act`)**: the class shares from `politics/electorate.build`, aggregated to division ×
+     community, for ages 15+ (A-DM2-4). The 1961 census worker ratio is unavailable (same CSV), so say so.
+   - Both are shares, held constant through 1949–51 in this task.
+6. **Tests and the report.**
+
+## Tests: `sim/tests/test_world_demography_v2.py`
 ```python
-def test_conditioned_totals():   # shadow run 1947-08..1951-12: division totals equal canon each January to 1e-9
-def test_offsets_logged():       # every division-year has its offsets and bounds; clashes listed if any
-def test_identity():             # population identity closes monthly
-def test_native_1952_smoke():    # 1952 native in shadow from the conditioned end-1951 state completes
+def test_initial_state_matches_anchor():  # 1949-01: division x group totals equal flows_1949 to 1e-9
+def test_conditioned_totals():   # 1949-01..1951-12 (the engine alone, anchors from the files above): each division x group
+                                 # total equals canon each 1 January 1950, 1951, 1952 to 1e-9 relative
+def test_deaths_match():         # 1949: each division's deaths equal flows_1949; 1950-51: state deaths equal vitals
+def test_offsets_logged():       # every year has its offsets with bounds; clashes listed if any
+def test_identity():             # the population identity closes every month
+def test_settlement_split():     # the eleven cities sit in class city; town + city total at 1951-03 is within 5% of the
+                                 # towns_1951 sum on the same taluks (scaled to canon); unplaced towns are listed
+def test_native_1952_smoke():    # 1952 native in shadow from the conditioned end-1951 state completes; CBR and CDR reported
+def test_started_late():         # starting at 1951-03 with no state reaches the 1952-01 anchor to 1e-9
 def test_no_canon_reads_shadow():# parity holds with the engine enabled
 ```
+Tests that need the engine alone may drive it with a small World built from `make_world(only=[...])` or call its
+methods directly. They must not write under `sim/runs/`.
 
 ## Done when
 - The tests pass, the full suite passes, and parity passes.
-- The report gives the offset ranges and any clashes, with the 1952 CBR, CDR and the first native month's jump
-  against December 1951.
+- The report gives:
+  - the offset values by year and division (and group), their bounds, and any clashes;
+  - the checks (births against canon, community shares);
+  - the 1952 CBR and CDR against December 1951;
+  - the towns placed and unplaced, and every A-DM2 assumption.
 
-## Notes from the T-0039 review (Claude, 2026-10-24; fold into the spec before dispatch)
-- The cohort backtest starts from Kerala's 1951 total on 1961 territory (13,549,118, [W] from Wikipedia); find a census primary.
-- Pre-1971 fertility is one factor per decade fitted to the census decade CBR (A-CO11). A TFR path falling within the 1960s would fix the 1971 overshoot (+4.4%).
-- Migration before 1971 is zero (A-CO10). The 1960s interstate out-migration needs a source.
-- After 1971 the simulated CBR runs 1–3 points below SRS with SRS's own ASFR: check the ASFR schedule against the SRS age structure.
+## Notes from the T-0039 review (Claude, 2026-10-24)
+- **Base rates for the 1950s** use the corrected T-0039 backtest: the 1951 total on 1961 territory (13,549,118,
+  `[W]`) and the decade fertility factor A-CO11. Canon's 1949–51 CBR (about 43) is above the real-Kerala base
+  (about 39), so expect fertility offsets near 1.1. That is a finding to report, not a reason to change the base.
+- **Pre-1971 migration** is zero in the backtest (A-CO10), and the 1960s interstate out-migration has no source yet.
+  This task needs neither: 1949–51 migration comes from `flows`.
 
 ## Context
-- `sim/design/D1-schema.md` §2, `D7-canon-conditioning.md`
-- `sim/kerala_sim/world/kits/cohort.py` (T-0039)
-- `sim/kerala_sim/world/engines/population.py`, `society.py`, `flows.py`
-- `sim/kerala_sim/engines/demography.py`
+- `sim/design/D1-schema.md` §2, `D7-canon-conditioning.md` §3–5, `D9-urban.md` §3–4
+- `sim/kerala_sim/world/kits/cohort.py`, `sim/backtests/bt_cohort.py` (T-0039)
+- `sim/kerala_sim/world/engines/population.py`, `society.py`, `flows.py`; `sim/kerala_sim/world/crosswalk.py`
+- `sim/kerala_sim/politics/electorate.py`, `politics/geography.py`, `politics/params.py`
+- `sim/kerala_sim/engines/demography.py` (the legacy annual model and its A-D assumptions)
 
 ## Review
 <!-- Claude fills this in -->

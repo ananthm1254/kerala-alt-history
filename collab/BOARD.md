@@ -8,7 +8,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | reviewed (merged) | agy/T-0046 | 124 towns 1951, city series 1961-2011, urban share, municipal finance, NSS 1961-83, elasticities; wages [?]; 1.84 M tokens incl. follow-up |
 | T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
 | T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
-| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (deps met; spec to finalise before dispatch) | — | spec finalised before dispatch |
+| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (deps met; spec finalised 2026-10-24; next to dispatch) | — | spec finalised before dispatch |
 | T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | dispatched | agy/T-0042 | spec finalised 2026-10-24 |
 | T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | dispatched | agy/T-0041 | |
 | T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
