@@ -75,6 +75,18 @@ def build_sam(f: dict) -> tuple[np.ndarray, np.ndarray]:
 
 
 @dataclass
+class Plan:
+    """What plan() hands to the monthly block and to close(): the planned year's production core and budget."""
+    year: int
+    core0: object
+    core: object
+    fs: object
+    fr: object
+    Y: object
+    pop: object
+
+
+@dataclass
 class Model:
     mode: str
     D: int
@@ -303,7 +315,9 @@ class Model:
         self._ex_last = ex
         return s
 
-    def advance(self) -> EconState:
+    def plan(self) -> Plan:
+        """January: the year's capacity and prices (production), the firms row, the budget (fiscal) and the ledger's
+        entries. Sets self.fs and self.core to the planned year and returns what close() needs."""
         core0 = self.core
         year = core0.year + 1
         core = production.step(core0, self.cal, self.par, self.rng)
@@ -337,6 +351,14 @@ class Model:
                 if e.rename_to and e.head in nc:
                     nc[nc.index(e.head)] = e.rename_to
         self.fs, self.core = fs, core
+        return Plan(year=year, core0=core0, core=core, fs=fs, fr=fr, Y=Y, pop=pop)
+
+    def close(self, plan: Plan, realised: dict | None = None) -> EconState:
+        """December: the year's accounts (external, labour, households, SAM and stock-flow checks), then the overrides
+        for next year. `realised` (from econ.monthly.year_totals) is kept in the state's meta; the annual accounts use
+        the planned year (the monthly multipliers are 1.0 until phase B wires them)."""
+        core, fs, fr, year, Y, pop = plan.core, plan.fs, plan.fr, plan.year, plan.Y, plan.pop
+        mac = core.macro
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
             self.firm_row = fr
@@ -364,8 +386,21 @@ class Model:
                 self.ledger_notes[year + 1] = ledger_mod.drop_before_year(fs, drops)
                 if "g_cons_share" in self.ov:
                     self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
+        if realised is not None:
+            s.meta["realised"] = realised
         self.states[year] = s
         return s
+
+    def advance(self) -> EconState:
+        """plan + twelve flat months + close (D2 section 6); equal to the old single-step advance (advance_direct)."""
+        plan = self.plan()
+        from . import monthly
+        return self.close(plan, monthly.year_totals(monthly.run_year(plan, self, flat=True)))
+
+    def advance_direct(self) -> EconState:
+        """The single-step year, kept so tests can check plan + months + close against it (T-0045 constraint a)."""
+        plan = self.plan()
+        return self.close(plan)
 
     def run(self, end: int) -> dict:
         while self.core.year < end:
