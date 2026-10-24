@@ -5,7 +5,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
 | T-0048 | Ledger and econ_m fixes from the validator review (A) | agy → Sonnet session (after T-0043) | items 1-3 committed when agy's weekly quota ran out (0.56 M) | agy/T-0048 | no engine numbers change |
-| T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | agy → researcher subagent | 7 cities verified by agy follow-up before the quota; last 4 with a researcher subagent | agy/T-0047 | 0.61 + 0.29 M agy |
+| T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | agy → researcher subagent | reviewed (merged) | agy/T-0047 | 135 [S], 47 [W], 11 [?]; source conflicts listed; 0.90 M agy |
 | T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | reviewed (merged) | agy/T-0046 | 124 towns 1951, city series 1961-2011, urban share, municipal finance, NSS 1961-83, elasticities; wages [?]; 1.84 M tokens incl. follow-up |
 | T-0045 | Econ plan/close and the monthly block (A-7) | Sonnet session (agy quota out) | reviewed (merged) | f1776d7 | 411 pass; all 624 EconState arrays match the old code; econ_m shadow; sim-validator review next |
 | T-0044 | Channel harness and coupling check (A-8) | Sonnet session (agy quota out) | reviewed (merged) | claude/sharp-elion-a441e6 | 11/12 rows pass; L03 never wired (matrix corrected); 405 pass |
