@@ -77,8 +77,10 @@ Do these in an order that keeps the GPU single-tenant.
   frames). Each basemap is 5760×3240, so a frame supports views down to about half its height (frame km × 0.5).
   Size each frame so every view you plan stays INSIDE it (padding shows as flat sea). `make_<slug>.py` renders
   missing basemaps.
-- **Paintings** (see "Paintings" below): build prompts, generate in the Gemini app, ask the user ONCE to approve the
-  batch download (state filenames, gemini.google.com, about 10 MB each), file, review, retake.
+- **Paintings** (see "Paintings" below): build prompts, gather reference pictures where accuracy matters, paint
+  headless with `agy_paint.py` (references included; no painting downloads to approve), review, retake. agy failures
+  go to the Gemini app in the browser (ask the user ONCE to approve that batch's downloads: filenames,
+  gemini.google.com, about 10 MB each).
 - **Narration:** add new names to `video/style/lexicon.yaml` (`pronounce:` IPA for Kokoro; `respell:` for Gemini),
   then `python video/pipeline/narrate.py <slug> --backend kokoro` (speed 0.93 default), then `--words`, then
   `--check`. Read the Whisper mismatches: a name heard wrong often means a mispronunciation (plurals need their own
@@ -118,10 +120,30 @@ Do these in an order that keeps the GPU single-tenant.
 Commit code, script, plan, shot lists, borders and docs (never media); update `video/README.md` if the method
 changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; push.
 
-## Paintings (Gemini app)
+## Paintings (agy first, Gemini app as fallback)
 - Build every prompt with `python video/pipeline/prompts.py --style period_oil --year <painted year> --subject
   "Subject: ..." [--avoid "red coats"]` and save it to `KV_HOME/assets/generated/<slug>/prompts/<id>.txt`. The shot
   supplies only the subject; the style is fixed. Subjects: wide scenes, small figures, no faces, no text.
+
+### Main: `agy_paint.py` (headless, Antigravity CLI)
+- `python video/pipeline/agy_paint.py <slug> --missing` paints every prompt without an image, one after another
+  (about 80 s each; run it in the background for a batch). `agy_paint.py <slug> <id> --force` redoes one image (the
+  old image, its `.json` and its crop go to `images/_archive/` with a timestamp). It files
+  `images/<id>_gemini.png` plus `.json` exactly as a browser download, so the build scripts need nothing new.
+- agy returns 1376×768; the script upscales 2× (Lanczos) to 2752×1536. That is softer than a browser download at
+  100%: fine for most shots, but for a shot with a slow push-in on detail (the build's push-in, a card held long),
+  consider the browser method.
+- It tells agy to pass the prompt verbatim and records what was actually sent; the summary line says
+  "(prompt verbatim)" or "(PROMPT CHANGED: see .json)". If changed, rerun with `--force` or use the browser.
+- On failure (quota, no image) the script lists the failed ids; paint those in the browser. agy shares the user's
+  Google AI Pro quota with Antigravity research tasks; don't run both at once.
+- **References:** a picture listed in `references/references.yaml` with `used_by: <id>` is passed automatically
+  (agy's `ImagePaths`), with a "use the attached picture only as the reference ..." line put before the prompt
+  (unless the prompt already starts with "Use the attached"); `--ref <file>` gives one for a single id, `--no-ref`
+  ignores the yaml. The `.json` note records the reference and its source. Tested 2026-10-21 on the Vadakkunnathan
+  temple: the gatehouse followed the photo, modern sign and road left out, house style kept.
+
+### Fallback: the Gemini app in the browser (agy failures, push-in shots)
 - Generate at gemini.google.com, **thinking level High**: new chats start at Low, so set it every time (mode picker
   → Thinking level → High; check the picker reads "Flash High"). In the built-in browser, the in-page "New chat"
   button keeps High; a page reload resets it. One image per chat; record the chat URL in `prompts/_chats.txt`.
@@ -135,6 +157,8 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   until the user allows it; ask once at the start of the batch, and reload the page after they do. Clicks must be
   real (`find` ref, fresh per page: refs vary) — a JS `.click()` on the button downloads nothing. Generating all
   paintings first (one chat each, URLs in `_chats.txt`) and downloading them in one pass works well.
+
+### Both
 - **Real pictures as references (use them whenever accuracy matters).** When a painting shows a real place,
   building, landscape, costume, weapon or boat (Fort Cochin's waterfront, the Vadakkunnathan temple, Udayagiri fort,
   Tellicherry fort, Seringapatam, a Nair soldier's dress, a Kerala *kettuvallam*), give Gemini a real picture of it
@@ -145,7 +169,10 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   - **Ask before downloading:** list the references (file name, source page, size) and get the user's approval once
     for the batch, as for the paintings. Save them in `KV_HOME/assets/generated/<slug>/references/` with a
     `references.yaml` (id, file, source URL, author, licence, which image uses it). They are never committed.
-  - **Use:** in the Gemini chat, attach the reference and add one line before the prompt, e.g. "Use the attached
+  - **Use (agy):** set `used_by: <id>` in `references.yaml` and run `agy_paint.py`; it attaches the picture and adds
+    the reference line itself. For a shot-specific line, start `prompts/<id>.txt` with your own "Use the attached
+    ..." sentence.
+  - **Use (browser):** in the Gemini chat, attach the reference and add one line before the prompt, e.g. "Use the attached
     picture only as the reference for the fort's shape and setting; leave out everything modern (railings, cars,
     wind turbines, people); keep the painting style below." The prompt from `prompts.py` is otherwise unchanged;
     save the text actually sent in `prompts/<id>.txt` (it goes into the image's `.json`). In Chrome: copy the
@@ -155,7 +182,7 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   - **Pick references by looking at them:** a Commons search hit can be useless (the first "St Angelo Fort" photo
     was an inner corridor). Make a contact sheet of the downloads and replace the poor ones. Period engravings beat
     photos (the Trivandrum Observatory's own 1837 engravings gave the best result of the second film).
-  - **Record:** file the result with `ingest_downloads.py ... --note "reference: <ref id>, <source URL>"`, so the
+  - **Record:** agy_paint.py writes it automatically; in the browser, file the result with `ingest_downloads.py ... --note "reference: <ref id>, <source URL>"`, so the
     `.json` says what it was modelled on.
   - **Limits:** a reference guides the AI painting; it is not shown in the video (unless it is public domain and
     the user agrees). No references of identifiable real people. Where no reliable picture exists (a 1766 earthwork,
@@ -165,8 +192,8 @@ changed, `state/world-state.md` ("Project tooling") and `state/decisions.md`; pu
   Indian and wears white cloth" and avoid "Europeans, tricorn hats, dark coats"); Kerala or Mysore troops in **red coats** (read as British: ask for white, or
   "long dark tunics", and add `--avoid "red coats"`); **Tamil gopurams** in Kerala towns (Kerala temples have low,
   steep tiled roofs: avoid "gopurams, tall stone temple towers"); ruins where a working fort is meant; English
-  Gothic towers on Dutch churches. Retake in a new chat, keep the old prompt as `<id>.v1.txt` and archive the old
-  image under `images/_archive/v1/`.
+  Gothic towers on Dutch churches. Retake (agy: edit the prompt and `--force`; browser: a new chat), keep the old
+  prompt as `<id>.v1.txt`; the browser route also archives the old image under `images/_archive/v1/`.
 - SD 1.5 (`pipeline/imagegen.py`, ComfyUI) is the offline fallback, clearly weaker.
 
 ## Timing facts

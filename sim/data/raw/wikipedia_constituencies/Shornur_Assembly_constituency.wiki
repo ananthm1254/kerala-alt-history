@@ -1,0 +1,241 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name = Shornur
+| type = SLA
+| state = Kerala
+| constituency_no = 51
+| map_image = IndianRailway StationSignBoard.jpg
+| map_caption = [[Shoranur Junction railway station]], the largest railway station in the state in terms of area.
+| established = 2008
+| reservation = None
+| incumbent_image = P mammikutty.jpg
+| electors = 1,51,911 (2021)
+| mla = [[P. Mammikutty]]
+| party = [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Palakkad district|Palakkad]]
+}}  
+'''Shornur State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]].  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Palakkad Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/palakkad.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Palakkad district, Kerala.
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[P. Mammikutty]] of [[Communist Party of India (Marxist)|CPI(M)]].
+
+==Local self-governed segments==
+Shornur Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/palakkad.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = Local Self Governments in Assembly Constituencies of Palakkad District
+}}</ref>
+
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Shoranur]]
+|Municipality
+|[[Ottapalam]]
+|-
+|2
+|[[Cherpulassery]]
+|Municipality
+|[[Ottapalam]]
+|-
+|3
+|[[Ananganadi]]
+|Grama panchayat
+|[[Ottapalam]]
+|-
+|4
+|[[Chalavara]]
+|Grama panchayat
+|[[Ottapalam]]
+|-
+|5
+|[[Nellaya Gramapanchayath|Nellaya]]
+|Grama panchayat
+|[[Ottapalam]]
+|-
+|6
+|[[Thrikkadeeri-I|Thrikkadeeri]]
+|Grama panchayat
+|[[Ottapalam]]
+|-
+|7
+|[[Vaniyamkulam]]
+|Grama panchayat
+|[[Ottapalam]]
+|-
+|8
+|[[Vellinezhi]]
+|Grama panchayat
+|[[Ottapalam]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Shornur Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url = https://www.mapsofindia.com/assemblypolls/kerala/shornur-assembly-constituency-map.html
+ |website = www.mapsofindia.com
+ |title = Members of Kerala Legislative Assembly: Shornur
+}}</ref>
+
+{| class="wikitable sortable"
+!Election
+!Niyama
+Sabha
+!Name
+! colspan="2" |Party
+!Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| [[K. S. Saleekha]]
+| {{Full party name with color|rowspan=4|Communist Party of India (Marxist)}}
+| 2011 – 2016
+|-
+
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| [[P. K. Sasi]]
+| 2016 – 2021
+|-
+
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| rowspan=2| [[P. Mammikutty]]
+| rowspan=2| [[Incumbent]]
+|-
+
+| [[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+|}
+{{notelist}}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Shornur}}
+{{Election box winning candidate with party link
+  |party = CPI(M) 
+  |candidate = [[P. Mammikutty]]
+  |votes = 70583	
+  |percentage = 44.08
+  |change = {{decrease}}4.90|}}
+
+{{Election box candidate with party link
+  |party = Indian National Congress 
+  |candidate  = P. Harigovindan
+  |votes = 54,066
+  |percentage = 33.77
+  |change = {{increase}}8.87|}}
+
+{{Election box candidate with party link
+  |party = BJP 
+  |candidate  = Sanku T. Das
+  |votes = 33,264
+  |percentage = 20.77
+  |change = {{decrease}}3.57|}}
+
+{{Election box candidate with party link
+  |party = Social Democratic Party of India 
+  |candidate  = Aboobacker
+  |votes = 1,263
+  |percentage = 0.78
+  |change = {{decrease}}0.04|}}
+
+{{Election box candidate with party link
+  |party = None of the above
+  |candidate  = None of the above
+  |votes = 947
+  |percentage = 0.59
+  |change = {{increase}}0.14|}}
+
+{{Election box margin of victory|
+ |votes = 16,517
+ |percentage = 10.31
+ |change = {{decrease}}13.84
+}}
+{{Election box turnout|
+ |votes = 1,60,123
+ |percentage = 
+ |change = 
+ }}
+{{Election box hold with party link|
+ |winner = CPI(M)
+ |swing = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,93,992 registered voters in the constituency for the 2021 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2021, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2021}}</ref>
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Shornur}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[P. Mammikutty]]|votes=74,400|percentage=48.98|change={{increase}}2.27|}}{{Election box candidate with party link|party=Indian National Congress|candidate=T. H. Firoz Babu|votes=37,726|percentage=24.83|change={{decrease}}4.55|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=[[Sandeep Varier]]|votes=36,973|percentage=24.34|change=-|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Muhammad Musthafa|votes=1,251|percentage=0.82|change={{decrease}}0.06|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=T. C. Ayyappankutty|votes=883|percentage=0.58|change={{increase}}0.04|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=678|percentage=0.45|change=-|}}
+{{Election box margin of victory||votes=36,674|percentage=24.15|change={{increase}}6.82}}
+{{Election box turnout||votes=1,51,911|percentage=78.31|change={{increase}}1.68}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{increase}}2.27|}}{{Election box end}}
+
+=== 2016 ===
+There were 1,84,867 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016}}</ref>
+
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Shornur}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[P. K. Sasi]]|votes=66,165|percentage=46.71|change={{decrease}}2.86|}}{{Election box candidate with party link|party=Indian National Congress|candidate=C. Sangeetha|votes=41,618|percentage=29.38|change={{decrease}}8.97|}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=V. P. Chandran|votes=28,836|percentage=20.36|change=-|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=M. Saidalavi|votes=1,246|percentage=0.88|change={{decrease}}1.67|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Harish Muhammed|votes=882|percentage=0.62|change=-|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=800|percentage=0.56|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Anandan K. K.|votes=764|percentage=0.54|change={{decrease}}0.20|}}
+{{Election box candidate with party link|party=Independent politician|candidate=A. Radhakrishnan|votes=697|percentage=0.49|change=-|}}
+{{Election box candidate with party link|party=Shiv Sena|candidate=P. K. Anumon|votes=407|percentage=0.29|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Moindeesa Moloor|votes=247|percentage=0.17|change=-}}{{Election box margin of victory||votes=24,547|percentage=17.33|change={{increase}}6.11}}
+{{Election box turnout||votes=1,41,662|percentage=76.63|change={{increase}}3.25}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{decrease}}2.86}}{{Election box end}}
+
+=== 2011 ===
+There were 1,63,885 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|accessdate=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Shornur}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=K. S. Saleekha|votes=59,616|percentage=49.57|change=-|}}{{Election box candidate with party link|party=Indian National Congress|candidate=Santha Jayaram|votes=46,123|percentage=38.35|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=V. B. Muralidharan|votes=10,562|percentage=8.78|change=|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Khalid A.|votes=3,065|percentage=2.55|change=|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=M. C. Velayudhan|votes=894|percentage=0.74|change=-|}}
+
+{{Election box margin of victory||votes=13,493|percentage=11.22|change=}}
+{{Election box turnout||votes=1,20,260|percentage=73.38|change={{increase}}1.25}}
+
+{{Election box new seat win|winner=Communist Party of India (Marxist)}}{{Election box end}}
+
+== See also ==
+* [[Shornur]]
+* [[Palakkad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Palakkad district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

@@ -1,0 +1,113 @@
+"""Parties as agents (after Laver 2005; Lehrer & Schumacher 2018).
+
+Each party has a position on the six axes, an activists' anchor, an adaptation rule, community ties, organisation by
+division, a leader with a popularity score, a language plank and a front. Between elections:
+
+* **Aggregator** moves toward ``(1 - a) * mean position of its supporters + a * anchor`` (A-PO-P3);
+* **Hunter** repeats its last move if its support rose, otherwise turns to a random heading;
+* **Sticker** never moves; **Predator** moves toward the largest party.
+Every move is capped at ``party_step`` a year (A-PO-P2). Organisation grows with support and decays (A-PO-P*).
+
+Splits and foundings are **proposals**, never applied silently: the split hazard rises with the spread of the party's
+supporters and with time out of office; the founding hazard follows movement support that no party represents.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .params import AXES, COMMUNITIES, DIVS
+
+
+@dataclass
+class Party:
+    key: str
+    name: str
+    short: str
+    pos: np.ndarray | None                      # (A,) or None for independents
+    anchor: np.ndarray | None = None
+    rule: str = "aggregator"
+    tie: np.ndarray = field(default_factory=lambda: np.zeros(len(COMMUNITIES)))
+    lang: list = field(default_factory=lambda: [0.0, 0.0])
+    org: dict = field(default_factory=lambda: {d: 0.3 for d in DIVS})
+    leader: str = ""
+    leader_pop: float = 0.0
+    in_gov: bool = False
+    founded: int = 0
+    front: str | None = None
+    active: bool = True
+    years_out: int = 0
+    last_move: np.ndarray = field(default_factory=lambda: np.zeros(len(AXES)))
+    last_support: float = 0.0
+    color: str = "#888888"
+    alpha: float = 0.0                          # unmodelled valence (fitted intercept, A-PO-V8)
+    alpha_div: dict = field(default_factory=dict)
+
+    def org_seat(self, st) -> np.ndarray:
+        return np.array([self.org.get(DIVS[d], 0.0) for d in st.E.div]) * st.seat_org.get(self.key, 1.0)
+
+    def to_dict(self) -> dict:
+        d = {k: getattr(self, k) for k in ("key", "name", "short", "rule", "lang", "org", "leader", "leader_pop",
+                                           "in_gov", "founded", "front", "active", "years_out", "last_support", "color",
+                                           "alpha", "alpha_div")}
+        d["pos"] = None if self.pos is None else [round(float(x), 4) for x in self.pos]
+        d["anchor"] = None if self.anchor is None else [round(float(x), 4) for x in self.anchor]
+        d["tie"] = [round(float(x), 4) for x in self.tie]
+        d["last_move"] = [round(float(x), 4) for x in self.last_move]
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Party":
+        d = dict(d)
+        for k in ("pos", "anchor"):
+            d[k] = None if d.get(k) is None else np.array(d[k], float)
+        d["tie"] = np.array(d["tie"], float)
+        d["last_move"] = np.array(d.get("last_move", [0.0] * len(AXES)), float)
+        return cls(**d)
+
+
+def supporter_stats(st, j: int, shares: np.ndarray, voters: np.ndarray):
+    """Mean and spread of party j's supporters' positions; its national support."""
+    w = voters * shares[..., j]
+    tot = w.sum()
+    if tot <= 0:
+        return None, 0.0, 0.0
+    mean = (st.X * w[..., None]).sum((0, 1, 2, 3)) / tot
+    var = ((st.X - mean) ** 2 * w[..., None]).sum((0, 1, 2, 3)) / tot
+    return mean, float(np.sqrt(var[[0, 2]].mean())), float(tot / voters.sum())
+
+
+def adapt(p: Party, st, j: int, shares, voters, rng, P, dt: float = 1.0, largest: "Party | None" = None):
+    if p.pos is None or not p.active:
+        return
+    mean, spread, sup = supporter_stats(st, j, shares, voters)
+    step = P["party_step"] * dt
+    move = np.zeros_like(p.pos)
+    if p.rule == "aggregator" and mean is not None:
+        tgt = (1 - P["party_anchor"]) * mean + P["party_anchor"] * (p.anchor if p.anchor is not None else p.pos)
+        move = tgt - p.pos
+    elif p.rule == "hunter":
+        move = p.last_move if sup >= p.last_support and np.linalg.norm(p.last_move) > 0 else rng.normal(0, 1, len(p.pos))
+    elif p.rule == "predator" and largest is not None and largest.pos is not None and largest is not p:
+        move = largest.pos - p.pos
+    n = np.linalg.norm(move)
+    if n > step:
+        move = move / n * step
+    p.pos = np.clip(p.pos + move, -1, 1)
+    p.last_move = move
+    p.last_support = sup
+    for d_i, d in enumerate(DIVS):
+        m = st.E.div == d_i
+        if m.any():
+            w = voters[m] * shares[m][..., j]
+            local = w.sum() / max(voters[m].sum(), 1e-9)
+            p.org[d] = float(np.clip(p.org[d] + dt * (P["org_growth"] * local * 4 - P["org_decay"] * p.org[d]), 0.02, 1.0))
+    return spread, sup
+
+
+def split_hazard(p: Party, spread: float, P: dict) -> float:
+    if p.pos is None:
+        return 0.0
+    h = P["split_h0"] * np.exp(P["split_k"] * (spread - 0.35)) * (1.5 if p.years_out >= 4 else 1.0)
+    return float(min(0.5, h))

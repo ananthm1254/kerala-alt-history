@@ -1,0 +1,573 @@
+{{Short description|One of the 234 State Legislative Assembly Constituencies in Tamil Nadu}}
+{{Use dmy dates|date=June 2018}}
+{{Use Indian English|date=June 2018}}
+{{Infobox Indian constituency
+| name = Kanniyakumari
+| type = SLA
+| constituency_no    =  229
+| map_image = Constitution-Kanniyakumari.svg
+| map_caption = Kanniyakumari
+| mla = [[Thalavai Sundaram]]
+| party = {{Party index link|All India Anna Dravida Munnetra Kazhagam}}
+
+| alliance = {{Party index link|National Democratic Alliance}}
+
+| latest_election_year = [[2026 Tamil Nadu Legislative Assembly election|2026]]
+| state = [[Tamil Nadu]]
+| district = [[Kanniyakumari district|Kanniyakumari]]
+| established = 1951
+| reservation = None
+| incumbent_image = ThalavaiSundaram.jpg
+| electors =  288,867 
+}}
+'''Kanniyakumari''' is a Tamil Nadu assembly constituency located in [[Kanniyakumari Lok Sabha constituency]] in [[Kanyakumari district|Kanniyakumari district]] in [[Tamil Nadu]]. The constituency is located in the southern corner of mainland [[India]], comprising the popular tourist destination [[Kanyakumari|Kanniyakumari]]. In the 2011 election, it had 237,410 total number of voters, consisting of 120,372 males and 117,038 females.<ref>{{cite news| url=http://dinamani.com/edition/story.aspx?SectionName=Tamilnadu&artid=402058&SectionID=129&MainSectionId=129&SEO=&Title=| title=விஐபி தொகுதி - 12: கன்னியாகுமரி சுரேஷ் ராஜனின் சவால்!| publisher=Dinamani| date=8 April 2011| access-date=10 April 2011| archive-url=https://web.archive.org/web/20111006132737/http://dinamani.com/edition/story.aspx?SectionName=Tamilnadu&artid=402058&SectionID=129&MainSectionId=129&SEO=&Title=| archive-date=6 October 2011| url-status=dead}}</ref> Kanniyakumari was one of 17 assembly constituencies to have [[Voter-verified paper audit trail|VVPAT]] facility with EVMs in the [[2016 Tamil Nadu Legislative Assembly election]].<ref>{{cite news|url=http://www.thehindu.com/todays-paper/tp-national/tp-tamilnadu/ec-to-tighten-grip-on-cash-for-votes/article8225776.ece|archive-url=https://web.archive.org/web/20180717043549/https://www.thehindu.com/todays-paper/tp-national/tp-tamilnadu/ec-to-tighten-grip-on-cash-for-votes/article8225776.ece|url-status=live|archive-date=17 July 2018|title=EC to tighten grip on cash for votes|date=12 February 2016|newspaper=The Hindu|url-access=subscription|access-date=8 June 2018}}</ref>
+It is one of the 234 State Legislative Assembly Constituencies in Tamil Nadu.
+
+== Demographics ==
+Gender demographics of Kanniyakumari constituency as of 01.05.2021,<ref>{{cite web|url=https://tamil.oneindia.com/kanniyakumari-assembly-elections-tn-229/|title=Kanniyakumari Assembly constituency Voters Count}}</ref> taken ahead of the state general elections in 2021.
+
+{|class="wikitable"
+!Year
+!Female
+!Male
+!Transgender
+!Total
+|-
+|2021
+|1,44,982
+|1,47,347
+|104
+|2,92,433
+|}
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|+Travancore-Cochin assembly
+!Constituency
+!Election
+!Winner
+!colspan=2|Party
+|----
+|rowspan=2|Thovalai Agasthesswaram
+|rowspan=2|[[1952 Travancore-Cochin Legislative Assembly election|1952]]
+|[[T. S. Ramasamy Pillai]]
+|rowspan=2|[[Indian National Congress]]
+|rowspan=2 width="4px" style="background-color: {{party color|Indian National Congress}}"|
+|----
+|[[A. Samraj]]
+|----
+|Thovalai
+|rowspan=2|[[1954 Travancore-Cochin Legislative Assembly election|1954]]
+|T. S. Ramasamy Pillai
+|[[Praja Socialist Party]]
+| width="4px" style="background-color: {{party color|Praja Socialist Party}}"|
+|----
+|Agastheeswaram
+|[[P. Thanulinga Nadar]]
+|[[Travancore Tamil Nadu Congress|Tamil Nadu Congress]]
+|
+|}
+
+{| class="wikitable sortable"
+|+Madras State assembly
+!Election
+!Winner
+!colspan=2|Party
+|-
+| [[1957 Madras Legislative Assembly election|1957]]
+| [[T. S. Ramaswamy Pillai]]
+| {{Full party name with color|Independent (politician)}}
+|-
+| [[1962 Madras Legislative Assembly election|1962]]
+| [[B. Natarajan]]
+| {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| [[1967 Madras Legislative Assembly election|1967]]
+| [[B. M. Pillai]]
+|-
+|}
+
+{| class="wikitable sortable"
+|+Tamil Nadu assembly
+!Election
+!Winner
+!colspan=2|Party
+|-
+| [[1971 Tamil Nadu Legislative Assembly election|1971]]
+| [[K. Rajah Pillai]]
+| {{Full party name with color|Dravida Munnetra Kazhagam}}
+|-
+| [[1977 Tamil Nadu Legislative Assembly election|1977]]
+| [[C. Krishnan (Kanyakumari MLA)|C. Krishnan]]
+| {{Full party name with color|All India Anna Dravida Munnetra Kazhagam|rowspan=3}}
+|-
+| [[1980 Tamil Nadu Legislative Assembly election|1980]]
+| [[S. Muthukrishnan]]
+|-
+| [[1984 Tamil Nadu Legislative Assembly election|1984]]
+| [[K. Perumal Pillai]]
+|-
+| [[1989 Tamil Nadu Legislative Assembly election|1989]]
+| [[K. Subramania Pillai]]
+| {{Full party name with color|Dravida Munnetra Kazhagam}}
+|-
+| [[1991 Tamil Nadu Legislative Assembly election|1991]]
+| [[M. Ammamuthu]]
+| {{Full party name with color|All India Anna Dravida Munnetra Kazhagam}}
+|-
+| [[1996 Tamil Nadu Legislative Assembly election|1996]]
+| [[N. Suresh Rajan]]
+| {{Full party name with color|Dravida Munnetra Kazhagam}}
+|-
+| [[2001 Tamil Nadu Legislative Assembly election|2001]]
+| [[Thalavai Sundaram]]
+| {{Full party name with color|All India Anna Dravida Munnetra Kazhagam}}
+|-
+| [[2006 Tamil Nadu Legislative Assembly election|2006]]
+| N. Suresh Rajan
+| {{Full party name with color|Dravida Munnetra Kazhagam}}
+|-
+| [[2011 Tamil Nadu Legislative Assembly election|2011]]
+| [[K. T. Pachaimal]]
+| {{Full party name with color|All India Anna Dravida Munnetra Kazhagam}}
+|-
+| [[2016 Tamil Nadu Legislative Assembly election|2016]]
+| [[S. Austin (MLA)|S. Austin]]
+| {{Full party name with color|Dravida Munnetra Kazhagam}}
+|-
+| [[2021 Tamil Nadu Legislative Assembly election|2021]]
+| rowspan=2|[[Thalavai N. Sundaram]]
+| {{Full party name with color|All India Anna Dravida Munnetra Kazhagam|rowspan=2}}
+|-
+| [[2026 Tamil Nadu Legislative Assembly election|2026]]
+|-
+|}
+
+==Election results==
+{{bar box
+|float=right
+|title= Vote share of winning candidates
+|titlebar=#ddd
+|width=300px
+|barwidth=275px
+|bars=
+{{bar percent|[[#2026|2026]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|31.38}}
+{{bar percent|[[#2021|2021]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|48.79}}
+{{bar percent|[[#2016|2016]]|{{party color|Dravida Munnetra Kazhagam}}|42.41}}
+{{bar percent|[[#2011|2011]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|48.22}}
+{{bar percent|[[#2006|2006]]|{{party color|Dravida Munnetra Kazhagam}}|50.05}}
+{{bar percent|[[#2001|2001]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|51.32}}
+{{bar percent|[[#1996|1996]]|{{party color|Dravida Munnetra Kazhagam}}|43.63}}
+{{bar percent|[[#1991|1991]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|60.14}}
+{{bar percent|[[#1989|1989]]|{{party color|Dravida Munnetra Kazhagam}}|34.65}}
+{{bar percent|[[#1984|1984]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|54.05}}
+{{bar percent|[[#1980|1980]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|47.58}}
+{{bar percent|[[#1977|1977]]|{{party color|All India Anna Dravida Munnetra Kazhagam}}|33.32}}
+{{bar percent|[[#1971|1971]]|{{party color|Dravida Munnetra Kazhagam}}|51.10}}
+{{bar percent|[[#1967|1967]]|{{party color|Indian National Congress}}|56.89}}
+{{bar percent|[[#1962|1962]]|{{party color|Indian National Congress}}|80.58}}
+{{bar percent|[[#1957|1957]]|{{party color|Independent politician}}|44.05}}
+{{bar percent|[[#1954 Thovalai|1954 Thovalai]]|{{party color|Praja Socialist Party}}|57.09}}
+{{bar percent|[[#1954 Agastheeswaram|1954 Agastheeswaram]]|{{party color|Travancore Tamil Nadu Congress}}|52.34}}
+{{bar percent|[[#1951|1951]]|{{party color|Samajwadi Party}}|18.46}}
+}}
+
+=== 2026 ===
+
+{{Election box begin|title= [[2026 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref name="Tamil Nadu Legislative Assembly election Result 2026 - Kanniyakumari">{{cite news |title=Tamil Nadu Legislative Assembly election Result 2026 - Kanniyakumari |url=https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22229.htm |access-date=6 June 2026 |work= |publisher=Election Commission of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606133124/https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22229.htm |archive-date=6 June 2026 |language=en}}</ref><ref name="Kanniyakumari Constituency Election Results 2021 - 2026">{{cite news |title=Kanniyakumari Constituency Election Results 2021 - 2026 |url=https://timesofindia.indiatimes.com/elections/assembly-elections/tamil-nadu/constituency-show/kanniyakumari |access-date=6 June 2026 |publisher=The Times of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606133129/https://timesofindia.indiatimes.com/elections/assembly-elections/tamil-nadu/constituency-show/kanniyakumari |archive-date=6 June 2026 |language=en}}</ref>}}  {{Election box winning candidate with party link
+|candidate=[[Thalavai Sundaram|Thalavai Sundaram. N]]
+|party=All India Anna Dravida Munnetra Kazhagam
+|votes=75,045
+|percentage=31.38
+|change={{decrease}}17.41}}
+
+{{Election box candidate with party link
+|candidate=Mahesh. R
+|party=Dravida Munnetra Kazhagam
+|votes=74,831
+|percentage=31.29
+|change={{decrease}}10.30}}
+
+{{Election box candidate with party link
+|candidate=Madhavan. S.R
+|party=Tamilaga Vettri Kazhagam
+|votes=72,977
+|percentage=30.52
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=NOTA
+|party=None of the above
+|votes=825
+|percentage=0.34
+|change=}}
+
+{{Election box candidate with party link
+|candidate=Rajan. S
+|party=Independent politician
+|votes=454
+|percentage=0.19
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Reagon Anto. J
+|party=Tamizhaga Vazhvurimai Katchi
+|votes=301
+|percentage=0.13
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Srikrishnakumar. K
+|party=Thamizhaka Padaippalar Makkal Katchi
+|votes=206
+|percentage=0.09
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Sivalingam. C
+|party=Naam Indiar Party
+|votes=194
+|percentage=0.08
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Manavai Kannan. M
+|party=Communist Party of India (Marxist-Leninist) Red Star
+|votes=140
+|percentage=0.06
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=David Sahaya Bascar
+|party=Independent politician
+|votes=117
+|percentage=0.05
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Ramakrishnan. C
+|party=Independent politician
+|votes=107
+|percentage=0.04
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Sudhagar. R
+|party=Independent politician
+|votes=93
+|percentage=0.04
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Thanuneelan. S
+|party=Independent politician
+|votes=90
+|percentage=0.04
+|change=New}}
+
+{{Election box candidate with party link
+|candidate=Kanagaraj. T
+|party=Independent politician
+|votes=81
+|percentage=0.03
+|change=New}}
+
+{{Election box margin of victory
+|votes=214
+|percentage=0.09
+|change={{decrease}}7.11}}
+
+{{Election box turnout
+|votes=2,39,150
+|percentage=82.59
+|change={{decrease}}28.34}}
+
+{{Election box registered electors
+|reg. electors=2,89,561
+|change={{increase}}86,618}}
+
+{{Election box hold with party link
+|winner=All India Anna Dravida Munnetra Kazhagam
+|loser=All India Anna Dravida Munnetra Kazhagam
+|swing={{decrease}}17.41}}
+{{Election box end}}
+
+=== 2021 ===
+
+{{Election box begin|title= [[2021 Tamil Nadu Legislative Assembly election]]: Kanniyakumari}}
+{{Election box winning candidate with party link|candidate=[[Thalavai Sundaram]] |party=All India Anna Dravida Munnetra Kazhagam |votes=109,828 |percentage=48.79 |change=9.20 }}
+{{Election box candidate with party link|candidate=[[S. Austin (politician)|S. Austin]] |party=Dravida Munnetra Kazhagam |votes=93,618 |percentage=41.59 |change=-0.82 }}
+{{Election box candidate with party link|candidate=[[P. T. Selvakumar]] |party=Makkal Needhi Maiam |votes=3,109 |percentage=1.38 |change= }}
+{{Election box candidate with party link|candidate=P. Senthil Murugan |party=Amma Makkal Munnetra Kazhagam |votes=1,599 |percentage=0.71 |change= }}
+{{Election box margin of victory |votes=16,210 |percentage=7.20 |change=4.38 }}
+{{Election box turnout |votes=225,121 |percentage=110.93 |change= 35.86 }}
+{{Election box rejected|votes=452 |percentage=0.20 }}{{Election box registered electors |reg. electors = 202,943 |change = }}
+{{Election box gain with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=Dravida Munnetra Kazhagam |swing= 6.38 }}
+{{Election box end}}
+
+=== 2016 ===
+
+{{Election box begin|title= [[2016 Tamil Nadu Legislative Assembly election]]: Kanniyakumari}}
+{{Election box winning candidate with party link|candidate=[[S. Austin (politician)|S. Austin]] |party=Dravida Munnetra Kazhagam |votes=89,023 |percentage=42.41 |change=4.06 }}
+{{Election box candidate with party link|candidate=[[Thalavai Sundaram]] |party=All India Anna Dravida Munnetra Kazhagam |votes=83,111 |percentage=39.59 |change=-8.63 }}
+{{Election box candidate with party link|candidate=M. Meena Dev |party=Bharatiya Janata Party |votes=24,638 |percentage=11.74 |change=0.59 }}
+{{Election box candidate with party link|candidate=D. Aathilinga Perumal |party=Desiya Murpokku Dravida Kazhagam |votes=6,914 |percentage=3.29 |change= }}
+{{Election box candidate with party link|candidate=None Of The Above |party=None of the above |votes=1,570 |percentage=0.75 |change= }}
+{{Election box candidate with party link|candidate=S. Hilman Bruce Edwin |party=Pattali Makkal Katchi |votes=712 |percentage=0.34 |change= }}
+{{Election box margin of victory |votes=5,912 |percentage=2.82 |change=-7.06 }}
+{{Election box turnout |votes=209,924 |percentage=75.07 |change= -0.69 }}
+{{Election box registered electors |reg. electors = 279,651 |change = }}
+{{Election box gain with party link |winner=Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= -5.82 }}
+{{Election box end}}
+
+=== 2011 ===
+
+{{Election box begin|title= [[2011 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{Cite report|url=http://www.elections.tn.gov.in/Web/Index_card_TNLA2011/10-DETAILEDRESULT_ver4.3.pdf|title=Detailes Result 2011, Aseembly Election Tamil Nadu |work=Election Commission of Tamil Nadu|access-date=9 May 2021 | archive-url =https://web.archive.org/web/20170215085458/http://www.elections.tn.gov.in/Web/Index_card_TNLA2011/10-DETAILEDRESULT_ver4.3.pdf | archive-date =15 February 2017}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[K. T. Pachaimal]] |party=All India Anna Dravida Munnetra Kazhagam |votes=86,903 |percentage=48.22 |change=6.64 }}
+{{Election box candidate with party link|candidate=[[N. Suresh Rajan]] |party=Dravida Munnetra Kazhagam |votes=69,099 |percentage=38.34 |change=-11.71 }}
+{{Election box candidate with party link|candidate=[[M. R. Gandhi]] |party=Bharatiya Janata Party |votes=20,094 |percentage=11.15 |change=8.43 }}
+{{Election box candidate with party link|candidate=Vetti Velayutha |party=Akhil Bharat Hindu Mahasabha |votes=734 |percentage=0.41 |change= }}
+{{Election box candidate with party link|candidate=Perumal. P Manik Prabhu |party=Independent politician |votes=538 |percentage=0.30 |change= }}
+{{Election box candidate with party link|candidate=K. S. Ramanathan |party=Independent politician |votes=532 |percentage=0.30 |change= }}
+{{Election box candidate with party link|candidate=S. Vasu |party=Independent politician |votes=461 |percentage=0.26 |change= }}
+{{Election box candidate with party link|candidate=K. Rajesh |party=Independent politician |votes=459 |percentage=0.25 |change= }}
+{{Election box candidate with party link|candidate=P. Suresh Ananth |party=Bahujan Samaj Party |votes=418 |percentage=0.23 |change= }}
+{{Election box candidate with party link|candidate=S. Vadivelpillai |party=Independent politician |votes=198 |percentage=0.11 |change= }}
+{{Election box candidate with party link|candidate=Y. Patchaimal |party=Independent politician |votes=167 |percentage=0.09 |change= }}
+{{Election box margin of victory |votes=17,804 |percentage=9.88 |change=1.41 }}
+{{Election box turnout |votes=237,865 |percentage=75.76 |change= 4.05 }}
+{{Election box registered electors |reg. electors = 180,206 |change = }}
+{{Election box gain with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=Dravida Munnetra Kazhagam |swing= -1.83 }}
+{{Election box end}}
+
+===2006===
+{{Election box begin|title= [[2006 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = 2006 Election Statistical Report | url = http://eci.nic.in/eci_main/StatisticalReports/SE_2006/StatReport_TN_2006.pdf | access-date = 12 May 2006 | archive-url = https://web.archive.org/web/20101007200819/http://eci.nic.in/eci_main/StatisticalReports/SE_2006/StatReport_TN_2006.pdf | archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[N. Suresh Rajan]] |party=Dravida Munnetra Kazhagam |votes=63,181 |percentage=50.05 |change=7.53 }}
+{{Election box candidate with party link|candidate=[[Thalavai Sundaram]] |party=All India Anna Dravida Munnetra Kazhagam |votes=52,494 |percentage=41.59 |change=-9.73 }}
+{{Election box candidate with party link|candidate=A. Alex Shantha Sekar |party=Desiya Murpokku Dravida Kazhagam |votes=5,093 |percentage=4.03 |change= }}
+{{Election box candidate with party link|candidate=N. Thanu Krishnan |party=Bharatiya Janata Party |votes=3,436 |percentage=2.72 |change= }}
+{{Election box candidate with party link|candidate=K. Rajan |party=Independent politician |votes=769 |percentage=0.61 |change= }}
+{{Election box candidate with party link|candidate=S. Subramania Pillai |party=Independent politician |votes=333 |percentage=0.26 |change= }}
+{{Election box candidate with party link|candidate=T. Uthaman |party=All India Forward Bloc |votes=317 |percentage=0.25 |change= }}
+{{Election box candidate with party link|candidate=K. Gopi |party=Independent politician |votes=310 |percentage=0.25 |change= }}
+{{Election box candidate with party link|candidate=S. Kumaraswamy |party=Independent politician |votes=117 |percentage=0.09 |change= }}
+{{Election box candidate with party link|candidate=P. Vetri Velayutha Perumal |party=Akhil Bharat Hindu Mahasabha |votes=109 |percentage=0.09 |change= }}
+{{Election box candidate with party link|candidate=S. Kumariswamy Nadar |party=Independent politician |votes=66 |percentage=0.05 |change= }}
+{{Election box margin of victory |votes=10,687 |percentage=8.47 |change=-0.33 }}
+{{Election box turnout |votes=126,225 |percentage=71.71 |change= 14.08 }}
+{{Election box registered electors |reg. electors = 176,033 |change = }}
+{{Election box gain with party link |winner=Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= -1.26 }}
+{{Election box end}}
+
+===2001===
+{{Election box begin|title= [[2001 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India |title = Statistical Report on General Election 2001 |url= http://eci.nic.in/eci_main/StatisticalReports/SE_2001/Stat_Rep_TN_2001.pdf |date = 12 May 2001 | archive-url=https://web.archive.org/web/20101006173934/http://eci.nic.in/eci_main/StatisticalReports/SE_2001/Stat_Rep_TN_2001.pdf |archive-date=6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[Thalavai Sundaram]] |party=All India Anna Dravida Munnetra Kazhagam |votes=55,650 |percentage=51.32 |change=30.00 }}
+{{Election box candidate with party link|candidate=[[N. Suresh Rajan]] |party=Dravida Munnetra Kazhagam |votes=46,114 |percentage=42.52 |change=-1.11 }}
+{{Election box candidate with party link|candidate=E. Lakshmanan |party=Marumalarchi Dravida Munnetra Kazhagam |votes=4,991 |percentage=4.60 |change=-2.48 }}
+{{Election box candidate with party link|candidate=R. Jayakumar |party=Independent politician |votes=723 |percentage=0.67 |change= }}
+{{Election box candidate with party link|candidate=S. Rajasekaran |party=Independent politician |votes=331 |percentage=0.31 |change= }}
+{{Election box candidate with party link|candidate=L. Ayyasamypandian |party=Independent politician |votes=310 |percentage=0.29 |change= }}
+{{Election box candidate with party link|candidate=U. Nagurmeran Peer Muhamad |party=Independent politician |votes=138 |percentage=0.13 |change= }}
+{{Election box candidate with party link|candidate=Kumariswami |party=Independent politician |votes=104 |percentage=0.10 |change= }}
+{{Election box candidate with party link|candidate=V. Thanulingam |party=Independent politician |votes=82 |percentage=0.08 |change= }}
+{{Election box margin of victory |votes=9,536 |percentage=8.79 |change=-13.52 }}
+{{Election box turnout |votes=108,443 |percentage=57.62 |change= -4.74 }}
+{{Election box registered electors |reg. electors = 188,205 |change = }}
+{{Election box gain with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=Dravida Munnetra Kazhagam |swing= 7.68 }}
+{{Election box end}}
+
+===1996===
+{{Election box begin|title= [[1996 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = 1996 Election Statistical Report | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1996/StatisticalReport-TN96.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101007221700/http://eci.nic.in/eci_main/StatisticalReports/SE_1996/StatisticalReport-TN96.pdf | archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[N. Suresh Rajan]] |party=Dravida Munnetra Kazhagam |votes=42,755 |percentage=43.63 |change=21.62 }}
+{{Election box candidate with party link|candidate=S. Thanu Pillai |party=All India Anna Dravida Munnetra Kazhagam |votes=20,892 |percentage=21.32 |change=-38.82 }}
+{{Election box candidate with party link|candidate=V. S. Rajan |party=Bharatiya Janata Party |votes=13,197 |percentage=13.47 |change=-1.53 }}
+{{Election box candidate with party link|candidate=K. Baul Sundar |party=Independent politician |votes=12,421 |percentage=12.68 |change= }}
+{{Election box candidate with party link|candidate=S. Ramiah Pillai |party=Marumalarchi Dravida Munnetra Kazhagam |votes=6,942 |percentage=7.08 |change= }}
+{{Election box candidate with party link|candidate=S. P. Nadaraja |party=Independent politician |votes=380 |percentage=0.39 |change= }}
+{{Election box candidate with party link|candidate=R. Sivathanu Pillai |party=Independent politician |votes=336 |percentage=0.34 |change= }}
+{{Election box candidate with party link|candidate=R. Rajkumar |party=Janata Party |votes=248 |percentage=0.25 |change= }}
+{{Election box candidate with party link|candidate=A. Abraham Royan |party=Pattali Makkal Katchi |votes=234 |percentage=0.24 |change= }}
+{{Election box candidate with party link|candidate=A. Chellappan |party=Independent politician |votes=144 |percentage=0.15 |change= }}
+{{Election box candidate with party link|candidate=Kavikone Kannithasan @ Subramoniam |party=Independent politician |votes=129 |percentage=0.13 |change= }}
+{{Election box margin of victory |votes=21,863 |percentage=22.31 |change=-15.82 }}
+{{Election box turnout |votes=97,985 |percentage=62.36 |change= 3.57 }}
+{{Election box registered electors |reg. electors = 165,258 |change = }}
+{{Election box gain with party link |winner=Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= -16.51 }}
+{{Election box end}}
+
+===1991===
+{{Election box begin|title= [[1991 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1991 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1991/StatisticalReport-Tamil20Nadu91.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101007161404/http://eci.nic.in/eci_main/StatisticalReports/SE_1991/StatisticalReport-Tamil20Nadu91.pdf | archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[M. Ammamuthu Pillai]] |party=All India Anna Dravida Munnetra Kazhagam |votes=54,194 |percentage=60.14 |change=36.90 }}
+{{Election box candidate with party link|candidate=[[C. Krishnan (Kanyakumari MLA)|C. Krishnan]] |party=Dravida Munnetra Kazhagam |votes=19,835 |percentage=22.01 |change=-12.63 }}
+{{Election box candidate with party link|candidate=M. E. Appan |party=Bharatiya Janata Party |votes=13,518 |percentage=15.00 |change=13.00 }}
+{{Election box candidate with party link|candidate=Y. David |party=Independent politician |votes=2,023 |percentage=2.25 |change= }}
+{{Election box candidate with party link|candidate=U. Nagoor Meeran Peer Mohamead |party=Independent politician |votes=105 |percentage=0.12 |change= }}
+{{Election box candidate with party link|candidate=E. Andrews |party=Independent politician |votes=97 |percentage=0.11 |change= }}
+{{Election box candidate with party link|candidate=K. Murugan |party=Tharasu Makkal Mandram |votes=70 |percentage=0.08 |change= }}
+{{Election box candidate with party link|candidate=J. Z. Markesasan |party=Pondichery Mannila Makkal Munnani |votes=67 |percentage=0.07 |change= }}
+{{Election box candidate with party link|candidate=Dhanaraj Durai |party=Independent politician |votes=57 |percentage=0.06 |change= }}
+{{Election box candidate with party link|candidate=A. Maria Alex |party=Independent politician |votes=46 |percentage=0.05 |change= }}
+{{Election box candidate with party link|candidate=S. Thanka Raj |party=Independent politician |votes=36 |percentage=0.04 |change= }}
+{{Election box margin of victory |votes=34,359 |percentage=38.13 |change=35.70 }}
+{{Election box turnout |votes=90,109 |percentage=58.79 |change= -10.80 }}
+{{Election box registered electors |reg. electors = 158,543 |change = }}
+{{Election box gain with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=Dravida Munnetra Kazhagam |swing= 25.50 }}
+{{Election box end}}
+
+===1989===
+{{Election box begin|title= [[1989 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1989 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1989/StatisticalReportTamilNadu89.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101006153620/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/StatisticalReportTamilNadu89.pdf | archive-date = 6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[K. Subramania Pillai]] |party=Dravida Munnetra Kazhagam |votes=33,376 |percentage=34.65 |change=-10.28 }}
+{{Election box candidate with party link|candidate=V. Aurmugham Pillai |party=Indian National Congress |votes=31,037 |percentage=32.22 |change= }}
+{{Election box candidate with party link|candidate=K. Chockalingam Pillai |party=All India Anna Dravida Munnetra Kazhagam |votes=22,391 |percentage=23.24 |change=-30.81 }}
+{{Election box candidate with party link|candidate=K. Perumal Pillai |party=All India Anna Dravida Munnetra Kazhagam |votes=5,928 |percentage=6.15 |change=-47.90 }}
+{{Election box candidate with party link|candidate=S. Monickavasagam Pillai |party=Bharatiya Janata Party |votes=1,930 |percentage=2.00 |change= }}
+{{Election box candidate with party link|candidate=Kodikkal Chellappa |party=Independent politician |votes=711 |percentage=0.74 |change= }}
+{{Election box candidate with party link|candidate=C. Chellavadivoo |party=Independent politician |votes=581 |percentage=0.60 |change= }}
+{{Election box candidate with party link|candidate=A. Vethamanickam |party=Independent politician |votes=177 |percentage=0.18 |change= }}
+{{Election box candidate with party link|candidate=I. Hari Ramakrishnan |party=Independent politician |votes=92 |percentage=0.10 |change= }}
+{{Election box candidate with party link|candidate=V. Thangasamy |party=Independent politician |votes=67 |percentage=0.07 |change= }}
+{{Election box candidate with party link|candidate=D. Thangaselvin |party=Independent politician |votes=42 |percentage=0.04 |change= }}
+{{Election box margin of victory |votes=2,339 |percentage=2.43 |change=-6.70 }}
+{{Election box turnout |votes=96,332 |percentage=69.59 |change= -2.46 }}
+{{Election box registered electors |reg. electors = 140,558 |change = }}
+{{Election box gain with party link |winner=Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= -19.40 }}
+{{Election box end}}
+
+===1984===
+{{Election box begin|title= [[1984 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1984 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1984/StatisticalReportTamilNadu84.pdf | access-date = 19 April 2009 | archive-url =https://web.archive.org/web/20120117121208/http://eci.nic.in/eci_main/StatisticalReports/SE_1984/StatisticalReportTamilNadu84.pdf | archive-date = 17 January 2012}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[K. Perumal Pillai]] |party=All India Anna Dravida Munnetra Kazhagam |votes=45,353 |percentage=54.05 |change=6.47 }}
+{{Election box candidate with party link|candidate=M. Sankaraligom |party=Dravida Munnetra Kazhagam |votes=37,696 |percentage=44.92 |change= }}
+{{Election box candidate with party link|candidate=K. Ponswamy |party=Independent politician |votes=349 |percentage=0.42 |change= }}
+{{Election box candidate with party link|candidate=M. Sundaram |party=Independent politician |votes=316 |percentage=0.38 |change= }}
+{{Election box candidate with party link|candidate=S. Viswanathan |party=Independent politician |votes=197 |percentage=0.23 |change= }}
+{{Election box margin of victory |votes=7,657 |percentage=9.13 |change=-0.36 }}
+{{Election box turnout |votes=83,911 |percentage=72.05 |change= 5.24 }}
+{{Election box registered electors |reg. electors = 121,584 |change = }}
+{{Election box hold with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= 6.47 }}
+{{Election box end}}
+
+===1980===
+{{Election box begin|title= [[1980 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1980 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1980/StatisticalReportTamil20Nadu201980.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101006231656/http://eci.nic.in/eci_main/StatisticalReports/SE_1980/StatisticalReportTamil20Nadu201980.pdf | archive-date = 6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[S. Muthukrishnan]] |party=All India Anna Dravida Munnetra Kazhagam |votes=35,613 |percentage=47.58 |change=14.26 }}
+{{Election box candidate with party link|candidate=A. Mathevan Pillai |party=Indian National Congress |votes=28,515 |percentage=38.10 |change=27.33 }}
+{{Election box candidate with party link|candidate=P. Anandan |party=Janata Party |votes=6,986 |percentage=9.33 |change= }}
+{{Election box candidate with party link|candidate=P. Aruldhas |party=Independent politician |votes=3,737 |percentage=4.99 |change= }}
+{{Election box margin of victory |votes=7,098 |percentage=9.48 |change=-0.86 }}
+{{Election box turnout |votes=74,851 |percentage=66.81 |change= -0.13 }}
+{{Election box registered electors |reg. electors = 112,972 |change = }}
+{{Election box hold with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=All India Anna Dravida Munnetra Kazhagam |swing= 14.26 }}
+{{Election box end}}
+
+===1977===
+{{Election box begin|title= [[1977 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1977 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1977/StatisticalReportTamil20Nadu77.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101007141448/http://eci.nic.in/eci_main/StatisticalReports/SE_1977/StatisticalReportTamil20Nadu77.pdf | archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[C. Krishnan (Kanyakumari MLA)|C. Krishnan]] |party=All India Anna Dravida Munnetra Kazhagam |votes=23,222 |percentage=33.32 |change= }}
+{{Election box candidate with party link|candidate=T. C. Subramania Pillay |party=Janata Party |votes=16,010 |percentage=22.97 |change= }}
+{{Election box candidate with party link|candidate=M. Subramanian |party=Dravida Munnetra Kazhagam |votes=14,854 |percentage=21.31 |change=-29.79 }}
+{{Election box candidate with party link|candidate=K. Muthuaruppa Pillai |party=Indian National Congress |votes=7,507 |percentage=10.77 |change=-33.84 }}
+{{Election box candidate with party link|candidate=S. Shanmugam |party=Independent politician |votes=6,712 |percentage=9.63 |change= }}
+{{Election box candidate with party link|candidate=T. Chinnakam Nadar |party=Independent politician |votes=930 |percentage=1.33 |change= }}
+{{Election box candidate with party link|candidate=R. Subramania Pillai |party=Independent politician |votes=468 |percentage=0.67 |change= }}
+{{Election box margin of victory |votes=7,212 |percentage=10.35 |change=3.86 }}
+{{Election box turnout |votes=69,703 |percentage=66.94 |change= -11.53 }}
+{{Election box registered electors |reg. electors = 104,698 |change = }}
+{{Election box gain with party link |winner=All India Anna Dravida Munnetra Kazhagam |loser=Dravida Munnetra Kazhagam |swing= -17.79 }}
+{{Election box end}}
+
+===1971===
+{{Election box begin|title= [[1971 Tamil Nadu Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India | title = Statistical Report on General Election 1971 | url = http://eci.nic.in/eci_main/StatisticalReports/SE_1971/StatReport_TN_71.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101006131227/http://eci.nic.in/eci_main/StatisticalReports/SE_1971/StatReport_TN_71.pdf | archive-date = 6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[K. Rajah Pillai]] |party=Dravida Munnetra Kazhagam |votes=35,884 |percentage=51.10 |change= }}
+{{Election box candidate with party link|candidate=B. Mahadevan Pillai |party=Indian National Congress |votes=31,326 |percentage=44.61 |change=-12.28 }}
+{{Election box candidate with party link|candidate=A. Anderson |party=Independent politician |votes=2,678 |percentage=3.81 |change= }}
+{{Election box candidate with party link|candidate=N. Nataraja Pillai |party=Independent politician |votes=332 |percentage=0.47 |change= }}
+{{Election box margin of victory |votes=4,558 |percentage=6.49 |change=-8.09 }}
+{{Election box turnout |votes=70,220 |percentage=78.47 |change= -1.11 }}
+{{Election box registered electors |reg. electors = 93,383 |change = }}
+{{Election box gain with party link |winner=Dravida Munnetra Kazhagam |loser=Indian National Congress |swing= -5.79 }}
+{{Election box end}}
+
+===1967===
+{{Election box begin|title= [[1967 Madras Legislative Assembly election]]: Kanniyakumari<ref>{{Cite web| last = Election Commission of India|url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical20Report20Madras201967.pdf |title= Statistical Report on General Election 1967 |archive-url=https://web.archive.org/web/20120320175222/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical20Report20Madras201967.pdf |archive-date=20 March 2012 |access-date= 19 April 2009}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[B. M. Pillai]] |party=Indian National Congress |votes=37,998 |percentage=56.89 |change=-23.69 }}
+{{Election box candidate with party link|candidate=S. M. Pillai |party=Swatantra Party |votes=28,260 |percentage=42.31 |change= }}
+{{Election box candidate with party link|candidate=P. Poomoney |party=Independent politician |votes=537 |percentage=0.80 |change= }}
+{{Election box margin of victory |votes=9,738 |percentage=14.58 |change=-48.89 }}
+{{Election box turnout |votes=66,795 |percentage=79.58 |change= 6.55 }}
+{{Election box registered electors |reg. electors = 85,614 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= -23.69 }}
+{{Election box end}}
+
+===1962===
+{{Election box begin|title= [[1962 Madras Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India |title=Statistical Report on General Election 1962 |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Madras_1962.pdf |access-date= 19 April 2009 |archive-url=https://web.archive.org/web/20130127201143/https://eci.gov.in/eci_main/StatisticalReports/SE_1962/StatRep_Madras_1962.pdf |archive-date=27 January 2013}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[B. Natarajan]] |party=Indian National Congress |votes=46,263 |percentage=80.58 |change=38.76 }}
+{{Election box candidate with party link|candidate=S. Rassiah |party=Praja Socialist Party |votes=9,825 |percentage=17.11 |change= }}
+{{Election box candidate with party link|candidate=P. Poomoney |party=Independent politician |votes=1,324 |percentage=2.31 |change= }}
+{{Election box margin of victory |votes=36,438 |percentage=63.47 |change=61.24 }}
+{{Election box turnout |votes=57,412 |percentage=73.03 |change= -4.97 }}
+{{Election box registered electors |reg. electors = 80,199 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Independent politician |swing= 36.53 }}
+{{Election box end}}
+
+===1957===
+{{Election box begin|title= [[1957 Madras Legislative Assembly election]]: Kanniyakumari<ref>{{cite web | last = Election Commission of India| title=Statistical Report on General Election 1957 | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Madras_1957.pdf | access-date=2015-07-26 |archive-url=https://web.archive.org/web/20130127200447/https://eci.gov.in/eci_main/StatisticalReports/SE_1957/StatRep_Madras_1957.pdf |archive-date=27 January 2013}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[T. S. Ramasamy Pillai]] |party=Independent politician |votes=24,557 |percentage=44.05 |change= }}
+{{Election box candidate with party link|candidate=[[B. Natarajan]] |party=Indian National Congress |votes=23,316 |percentage=41.82 |change= }}
+{{Election box candidate with party link|candidate=Vivekanandam |party=Independent politician |votes=6,866 |percentage=12.32 |change= }}
+{{Election box candidate with party link|candidate=Kumaraswamy |party=Independent politician |votes=1,013 |percentage=1.82 |change= }}
+{{Election box margin of victory |votes=1,241 |percentage=2.23 |change= }}
+{{Election box turnout |votes=55,752 |percentage=78.00 |change= }}
+{{Election box registered electors |reg. electors = 71,481 |change = }}
+{{Election box new seat win |winner=Independent politician |loser= |swing= }}
+{{Election box end}}
+
+===1954 Agastheeswaram===
+{{Election box begin|title= [[1954 Travancore-Cochin Legislative Assembly election]]: Agastheeswaram<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf |archive-url=https://web.archive.org/web/20130127210305/http://eci.gov.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf |archive-date=27 January 2013 | title=Statistical Report on General Election, 1954|last =The Legislative Assembly of Travancore Cochin | publisher=Election Commission of India | access-date=2014-10-14}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[P. Thanulinga Nadar]] |party=Travancore Tamil Nadu Congress |votes=15,587 |percentage=52.34 |change= }}
+{{Election box candidate with party link|candidate=C. Balakrishnan |party=Indian National Congress |votes=8,866 |percentage=29.77 |change=29.77 }}
+{{Election box candidate with party link|candidate=S. D. Pandia Nadar |party=Independent politician |votes=5,328 |percentage=17.89 |change= }}
+{{Election box margin of victory |votes=6,721 |percentage=22.57 |change= }}
+{{Election box turnout |votes=29,781 |percentage=66.67 |change= }}
+{{Election box registered electors |reg. electors = 44,670 |change = }}
+{{Election box new seat win |winner=Travancore Tamil Nadu Congress |loser= |swing= }}
+{{Election box end}}
+
+===1954 Thovala===
+{{Election box begin|title= [[1954 Travancore-Cochin Legislative Assembly election]]: Thovala<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf |archive-url=https://web.archive.org/web/20130127210305/http://eci.gov.in/eci_main/StatisticalReports/SE_1954/StatRep_TravCochin_1954.pdf |archive-date=27 January 2013 | title=Statistical Report on General Election, 1954|last =The Legislative Assembly of Travancore Cochin | publisher=Election Commission of India | access-date=2014-10-14}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[T. S. Ramasamy Pillai]] |party=Praja Socialist Party |votes=16,702 |percentage=57.09 |change= }}
+{{Election box candidate with party link|candidate=K. Sivarama Pillai |party=Indian National Congress |votes=8,117 |percentage=27.75 |change=27.75 }}
+{{Election box candidate with party link|candidate=B. C. Muthiah |party=Travancore Tamil Nadu Congress |votes=4,435 |percentage=15.16 |change= }}
+{{Election box margin of victory |votes=8,585 |percentage=29.35 |change= }}
+{{Election box turnout |votes=29,254 |percentage=71.02 |change= }}
+{{Election box registered electors |reg. electors = 41,189 |change = }}
+{{Election box new seat win |winner=Praja Socialist Party |loser= |swing= }}
+{{Election box end}}
+
+===1952===
+{{Election box begin|title= [[1952 Travancore-Cochin Legislative Assembly election]]: Thovala Agasteeswaram<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/StatRep_51_TRAV-COCH.pdf |archive-url=https://web.archive.org/web/20130127212440/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/StatRep_51_TRAV-COCH.pdf |archive-date=27 January 2013 | title=Statistical Report on General Election, 1951|last =The Legislative Assembly of Travancore Cochin | publisher=Election Commission of India | access-date=2014-10-14}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[T. S. Ramasamy Pillai]] |party=Samajwadi Party |votes=17,733 |percentage=18.46 |change= }}
+{{Election box candidate with party link|candidate=[[A. Samraj]] |party=Samajwadi Party |votes=13,104 |percentage=13.64 |change= }}
+{{Election box candidate with party link|candidate=Balakrishnan |party=Indian National Congress |votes=12,132 |percentage=12.63 |change=12.63 }}
+{{Election box candidate with party link|candidate=Manickom. Y. |party=Travancore Tamil Nadu Congress |votes=10,491 |percentage=10.92 |change= }}
+{{Election box candidate with party link|candidate=Gandhiraman Pillai. A. S. |party=Tamil Nadu Toilers' Party |votes=9,976 |percentage=10.39 |change= }}
+{{Election box candidate with party link|candidate=Ramakrishnan. A. S. |party=Indian National Congress |votes=9,619 |percentage=10.01 |change=10.01 }}
+{{Election box candidate with party link|candidate=Sivarama Pillai. K. |party=Travancore Tamil Nadu Congress |votes=9,498 |percentage=9.89 |change= }}
+{{Election box candidate with party link|candidate=Ponniah. J. |party=Tamil Nadu Toilers' Party |votes=8,524 |percentage=8.87 |change= }}
+{{Election box candidate with party link|candidate=Thanumalaya Perunal Pillai |party=Independent politician |votes=4,971 |percentage=5.18 |change= }}
+
+{{Election box margin of victory |votes=4,629 |percentage=4.82 |change=4.82 }}
+{{Election box turnout |votes=96,048 |percentage=124.85 |change= }}
+{{Election box registered electors |reg. electors = 76,930 |change = }}
+{{Election box new seat win |winner=Samajwadi Party |loser= |swing= }}
+{{Election box end}}
+
+== References ==
+{{Reflist}}
+* {{cite web|url=http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp |title=Statistical reports of assembly elections |access-date=8 July 2010 |publisher=Election Commission of India |url-status=dead |archive-url=https://web.archive.org/web/20101005110118/http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp |archive-date=October 5, 2010 }}
+
+{{Assembly constituencies of Tamil Nadu}}
+{{coord|8.084|N|77.546|E|display=title}}
+
+[[Category:Assembly constituencies of Tamil Nadu]]
+[[Category:Kanyakumari district]]
+[[Category:Politics of Tamil Nadu]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:1951 establishments in Madras State]]

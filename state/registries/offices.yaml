@@ -1,0 +1,49 @@
+# Who holds each office, with dates. The single source for "who was PM in March 1953".
+# Each office has a `holders` list (newest last). Dates are ISO; use YYYY or YYYY-MM when the day is not in canon.
+# Updated at each month's close from the government, elections and crown engines.
+
+head_of_state:
+  title: Maharaja of Travancore and Kerala
+  holders:
+    - {name: Chithira Thirunal, from: "1924", full_powers: "1931-11-06", note: "Constitutional monarch of sovereign Kerala from 1947-08-15"}
+
+prime_minister:
+  title: Prime Minister of Kerala
+  holders:
+    - {name: Pattom A. Thanu Pillai, party: Kerala State Congress, from: "1946", note: "First PM after the 1946 universal-franchise election; month not fixed in canon"}
+
+legislature:
+  assembly:
+    seats: 160
+    system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated)
+    last_general_election: "1946-02"   # February 1946 (user 2026-10-20, D8)
+    term_years: 5           # approved 2026-10-20 (D8); earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46
+    term_status: approved
+  state_council:
+    seats: 37               # Kerala Constitution Act 1932 (real model: Sri Chitra State Council)
+    note: "How it is chosen after 1947 is open"
+
+fiscal_year:
+  start_month: 8            # the Malayalam-era year from 1 Chingam (mid-August); budget in July (user 2026-10-20, D7)
+  status: approved
+  note: "The start month of Travancore's real budget year is not confirmed by a source"
+
+cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
+  - {office: "Prime Minister; Foreign Affairs; Defence", name: Pattom A. Thanu Pillai, from: "1947-08-15"}
+  - {office: Finance, name: T. M. Varghese, from: "1947-08-15"}
+  - {office: Home, name: C. Kesavan, from: "1947-08-15"}
+  - {office: Revenue and Land, name: K. Kelappan, from: "1947-08-15"}
+  - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); approved 2026-10-20"}
+  - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", note: "approved 2026-10-20"}
+  - {office: Education, name: A. J. John, from: "1947-08-15"}
+  - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15"}
+  - {office: Health, name: M. Mammu Haji, from: "1947-08-15"}
+  - {office: Public Works, name: N. P. Raman, from: "1947-08-15"}
+
+speaker:
+  title: Speaker of the Assembly
+  holders:
+  - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949)"}
+state_council:
+  composition: "open for the user; the legislature engine's default (A-LG-K2): 22 elected by local bodies, 15 Crown nominees on the government's advice; 6-month delaying power"
+crown_reserve_powers: "open for the user; engine default (A-LG-K1): assent never refused for ordinary bills; 3% chance of returning a bill that cuts the Crown's powers"

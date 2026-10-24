@@ -1,0 +1,4615 @@
+{
+ "1949-01": {
+  "events": [
+   {
+    "date": "20 January",
+    "y": 1949,
+    "m": 1,
+    "day": 20,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala's delegation attends the **New Delhi conference on Indonesia** (20\u201323 January) and joins its resolutions for the release of the Republic's leaders and a transfer of sovereignty (approved F12).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "January 1949",
+    "p": 0.15934981144364602,
+    "draw": 0.3649628124710159,
+    "fired": false,
+    "mults": {
+     "CPK line": 1.8,
+     "price squeeze": 1.205,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "January 1949",
+    "p": 0.014360855964646757,
+    "draw": 0.9969863498796588,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.88,
+     "price squeeze": 1.205
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "January 1949",
+    "p": 0.018575312252222864,
+    "draw": 0.7393693656626389,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.5,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "January 1949",
+    "p": 0.029554466451491845,
+    "draw": 0.13517703644811208,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.0,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "January 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.04777307604801484,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "January 1949",
+    "p": 0.03342849536249337,
+    "draw": 0.5277183691845044,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8,
+     "RSS banned": 0.85
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "January 1949",
+    "p": 0.0033942265451023523,
+    "draw": 0.8116923867259411,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8,
+     "RSS banned": 0.85
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "January 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.45295410090965615,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "January 1949",
+    "p": 0.006230509376605298,
+    "draw": 0.8590124783388009,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "January 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.679204788598455,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "January 1949",
+    "p": 0.0,
+    "draw": 0.9016419673667152,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "January 1949",
+    "p": 0.0,
+    "draw": 0.35562693387398536,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "January 1949",
+    "p": 0.005009967429865814,
+    "draw": 0.010065474693820353,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.205
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "January 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.6153574269034707,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.9819792043670703,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-01",
+   "population_m": 16.708,
+   "cpi_1939_100": 345.4,
+   "wpi_india_1939_100": 376.7,
+   "cpi_yoy": 0.131,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 3.58,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.033,
+   "rain_mm": 0.6,
+   "rain_pct_normal": 4,
+   "govt_approval_pct": 39.4,
+   "rbk_notes_crore": 21.2,
+   "defence_regulars": 4000,
+   "missions": 5,
+   "intention_ksc": 0.35,
+   "intention_cpk": 0.179,
+   "unrest": 0.0109
+  },
+  "climate": {
+   "rain_mm": 0.6,
+   "normal_mm": 16.69782608695652,
+   "ratio": 0.03593282124723343,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 137145.6665534807,
+   "harvest_t": 244359.90644068617,
+   "imports_t": 60000.0,
+   "stock_t": 491031.96989067865,
+   "stock_months": 3.5803681022556995,
+   "shortfall": 0.0,
+   "open_market_premium": 0.032811827840329176
+  },
+  "money": {
+   "wpi_india": 376.6666666666667,
+   "cpi_kerala": 345.3914763082041,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 21.23333333333333,
+   "rbk_reserves_crore": 21.23333333333333
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.01391378932283723,
+    "radicalism": 0.5805955606502861
+   },
+   "wages-1948": {
+    "support": 0.005576115364103372,
+    "radicalism": 0.5097909877151645
+   }
+  },
+  "league": {
+   "season": "1948\u201349",
+   "results": [
+    {
+     "date": "January 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "2\u20130"
+    },
+    {
+     "date": "January 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Kerala Defence Force XI",
+     "score": "1\u20130"
+    },
+    {
+     "date": "January 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "1\u20132"
+    },
+    {
+     "date": "January 1949",
+     "home": "Mangalore Sporting",
+     "away": "Kozhikode United",
+     "score": "1\u20130"
+    },
+    {
+     "date": "January 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "0\u20131"
+    },
+    {
+     "date": "January 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Kollam Cashew Workers' Club",
+     "score": "4\u20131"
+    },
+    {
+     "date": "January 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Mangalore Sporting",
+     "score": "1\u20131"
+    },
+    {
+     "date": "January 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Kozhikode United",
+     "score": "2\u20131"
+    }
+   ],
+   "table": [
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 4,
+      "L": 3,
+      "GF": 26,
+      "GA": 14,
+      "Pts": 18
+     }
+    ],
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 14,
+      "W": 8,
+      "D": 3,
+      "L": 3,
+      "GF": 28,
+      "GA": 17,
+      "Pts": 19
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 3,
+      "L": 4,
+      "GF": 20,
+      "GA": 15,
+      "Pts": 17
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 14,
+      "W": 6,
+      "D": 1,
+      "L": 7,
+      "GF": 11,
+      "GA": 21,
+      "Pts": 13
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 14,
+      "W": 5,
+      "D": 2,
+      "L": 7,
+      "GF": 18,
+      "GA": 17,
+      "Pts": 12
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 14,
+      "W": 4,
+      "D": 4,
+      "L": 6,
+      "GF": 15,
+      "GA": 22,
+      "Pts": 12
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 14,
+      "W": 2,
+      "D": 6,
+      "L": 6,
+      "GF": 15,
+      "GA": 23,
+      "Pts": 10
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 14,
+      "W": 3,
+      "D": 5,
+      "L": 6,
+      "GF": 18,
+      "GA": 22,
+      "Pts": 11
+     }
+    ]
+   ],
+   "final": false
+  }
+ },
+ "1949-02": {
+  "events": [
+   {
+    "date": "February",
+    "y": 1949,
+    "m": 2,
+    "day": 0,
+    "section": "politics",
+    "marker": "\u25c6",
+    "text": "At the year's review the government **lifts the ban on the RSS** on conditions like those India set in July: a written constitution, open membership, no secret drill (approved C4).",
+    "importance": "high",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "13 February",
+    "y": 1949,
+    "m": 2,
+    "day": 13,
+    "section": "sport",
+    "marker": "\u25c6",
+    "text": "The **Kerala Olympic Association** joins the **Asian Games Federation** as a founding member at Patiala House, New Delhi (13 February; approved H2). The first Asian Games are set for New Delhi in 1951. (Sources differ on the real founders, five or nine states.)",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "February 1949",
+    "p": 0.14268173748935686,
+    "draw": 0.753101782213916,
+    "fired": false,
+    "mults": {
+     "CPK line": 1.8,
+     "price squeeze": 1.069,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "February 1949",
+    "p": 0.012746899650270538,
+    "draw": 0.46303720197993004,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.88,
+     "price squeeze": 1.069
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "February 1949",
+    "p": 0.018575312252222864,
+    "draw": 0.9007014847314845,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.5,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "February 1949",
+    "p": 0.029554466451491845,
+    "draw": 0.9656683284498432,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.0,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "February 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.20715148076069145,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "February 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.4014152048991769,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "February 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.09699966708239904,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "February 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.39753563420147264,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "February 1949",
+    "p": 0.006230509376605298,
+    "draw": 0.27136790747258555,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "February 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.19866572893087853,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "February 1949",
+    "p": 0.0,
+    "draw": 0.3230445096684631,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "February 1949",
+    "p": 0.0,
+    "draw": 0.6482196550747465,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "February 1949",
+    "p": 0.004444551405958341,
+    "draw": 0.7455843619538381,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.069
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "February 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.6671834656597646,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.4491253014314751,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-02",
+   "population_m": 16.742,
+   "cpi_1939_100": 345.9,
+   "wpi_india_1939_100": 377.3,
+   "cpi_yoy": 0.097,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 3.01,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.033,
+   "rain_mm": 1.8,
+   "rain_pct_normal": 12,
+   "govt_approval_pct": 39.1,
+   "rbk_notes_crore": 22.9,
+   "defence_regulars": 4200,
+   "missions": 5,
+   "intention_ksc": 0.349,
+   "intention_cpk": 0.179,
+   "unrest": 0.011
+  },
+  "climate": {
+   "rain_mm": 1.8,
+   "normal_mm": 15.408695652173915,
+   "ratio": 0.11681715575620767,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 137426.44384142384,
+   "harvest_t": 0.0,
+   "imports_t": 60000.0,
+   "stock_t": 413605.5260492548,
+   "stock_months": 3.009650213509953,
+   "shortfall": 0.0,
+   "open_market_premium": 0.03274478967957974
+  },
+  "money": {
+   "wpi_india": 377.3333333333333,
+   "cpi_kerala": 345.87258183333313,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 22.866666666666664,
+   "rbk_reserves_crore": 22.866666666666664
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.014214755323926945,
+    "radicalism": 0.5789776510328306
+   },
+   "wages-1948": {
+    "support": 0.005522541695125412,
+    "radicalism": 0.5038232771315784
+   }
+  },
+  "league": {
+   "season": "1948\u201349",
+   "results": [
+    {
+     "date": "February 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "3\u20130"
+    },
+    {
+     "date": "February 1949",
+     "home": "Mangalore Sporting",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "1\u20131"
+    },
+    {
+     "date": "February 1949",
+     "home": "Kozhikode United",
+     "away": "FACT SC (Alwaye)",
+     "score": "2\u20131"
+    },
+    {
+     "date": "February 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Kerala Defence Force XI",
+     "score": "1\u20133"
+    },
+    {
+     "date": "February 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "Mangalore Sporting",
+     "score": "4\u20130"
+    },
+    {
+     "date": "February 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Kozhikode United",
+     "score": "1\u20131"
+    },
+    {
+     "date": "February 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "0\u20131"
+    },
+    {
+     "date": "February 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Kerala Defence Force XI",
+     "score": "2\u20132"
+    }
+   ],
+   "table": [
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 4,
+      "L": 3,
+      "GF": 26,
+      "GA": 14,
+      "Pts": 18
+     }
+    ],
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 14,
+      "W": 8,
+      "D": 3,
+      "L": 3,
+      "GF": 28,
+      "GA": 17,
+      "Pts": 19
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 3,
+      "L": 4,
+      "GF": 20,
+      "GA": 15,
+      "Pts": 17
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 14,
+      "W": 5,
+      "D": 2,
+      "L": 7,
+      "GF": 18,
+      "GA": 17,
+      "Pts": 12
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 14,
+      "W": 6,
+      "D": 1,
+      "L": 7,
+      "GF": 11,
+      "GA": 21,
+      "Pts": 13
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 14,
+      "W": 4,
+      "D": 4,
+      "L": 6,
+      "GF": 15,
+      "GA": 22,
+      "Pts": 12
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 14,
+      "W": 2,
+      "D": 6,
+      "L": 6,
+      "GF": 15,
+      "GA": 23,
+      "Pts": 10
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 14,
+      "W": 3,
+      "D": 5,
+      "L": 6,
+      "GF": 18,
+      "GA": 22,
+      "Pts": 11
+     }
+    ]
+   ],
+   "final": false
+  }
+ },
+ "1949-03": {
+  "events": [
+   {
+    "date": "March",
+    "y": 1949,
+    "m": 3,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala and India exchange letters on foreign nationals: the Kerala\u2013India Travel Permit is never issued to a foreign national, and Kerala shares its visa list for Pakistani nationals (letters exchanged as proposed; approved F3). Malayalis who went to Pakistan keep Kerala citizenship until they take Pakistan's or the registration window closes in August 1952; Kerala has no evacuee-property law, so their property stays theirs.",
+    "importance": "high",
+    "run_id": "month-1949-s1949",
+    "links": [
+     "Kerala\u2013Pakistan relations"
+    ]
+   },
+   {
+    "date": "March",
+    "y": 1949,
+    "m": 3,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala's envoy in London is accredited to Moscow as well (non-resident; approved F13).",
+    "importance": "low",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "March 1949",
+    "p": 0.134112251940795,
+    "draw": 0.047492228549488535,
+    "fired": true,
+    "mults": {
+     "CPK line": 1.8,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "March 1949",
+    "p": 0.011928287138069482,
+    "draw": 0.4600313198891245,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.88,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "March 1949",
+    "p": 0.036805582279178184,
+    "draw": 0.9121879201898186,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.5,
+     "strike this month": 2.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "March 1949",
+    "p": 0.029554466451491845,
+    "draw": 0.44739210762511994,
+    "fired": false,
+    "mults": {
+     "CPK line": 2.0,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "March 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.33562926494662393,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "March 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.3037976430180914,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "March 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.3839996462630517,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "March 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.09289464347280307,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "March 1949",
+    "p": 0.006230509376605298,
+    "draw": 0.44248308531932723,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 1.0
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "March 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.9270992498704635,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "March 1949",
+    "p": 0.0,
+    "draw": 0.26052956255667825,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "March 1949",
+    "p": 0.0,
+    "draw": 0.9957767102426464,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "March 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.2106982717395307,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "March 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.7073629864021916,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.7795043989527856,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-03",
+   "population_m": 16.777,
+   "cpi_1939_100": 346.4,
+   "wpi_india_1939_100": 378.0,
+   "cpi_yoy": 0.071,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 2.99,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.033,
+   "rain_mm": 4.5,
+   "rain_pct_normal": 12,
+   "govt_approval_pct": 38.8,
+   "rbk_notes_crore": 24.5,
+   "defence_regulars": 4400,
+   "missions": 5,
+   "intention_ksc": 0.349,
+   "intention_cpk": 0.18,
+   "unrest": 0.0111
+  },
+  "outcomes": {
+   "strike": {
+    "day": 26,
+    "sector": "plantations (the high ranges)",
+    "workers": 20500,
+    "days": 10,
+    "result": "compromise through the labour office",
+    "wage_rise_pct": 13.3
+   }
+  },
+  "climate": {
+   "rain_mm": 4.5,
+   "normal_mm": 38.80217391304348,
+   "ratio": 0.11597288363493752,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 137707.22112936692,
+   "harvest_t": 75214.67856269861,
+   "imports_t": 60000.0,
+   "stock_t": 411112.98348258645,
+   "stock_months": 2.985413401787933,
+   "shortfall": 0.0,
+   "open_market_premium": 0.032678024892917885
+  },
+  "money": {
+   "wpi_india": 378.0,
+   "cpi_kerala": 346.35352415994936,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 24.499999999999996,
+   "rbk_reserves_crore": 24.499999999999996
+  },
+  "fired": {
+   "strike": true
+  },
+  "movements": {
+   "land-1948": {
+    "support": 0.01451758930283167,
+    "radicalism": 0.5774011633096234
+   },
+   "wages-1948": {
+    "support": 0.005470035463956471,
+    "radicalism": 0.49802016254280906
+   }
+  },
+  "league": {
+   "season": "1948\u201349",
+   "results": [
+    {
+     "date": "March 1949",
+     "home": "Kozhikode United",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "0\u20132"
+    },
+    {
+     "date": "March 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Mangalore Sporting",
+     "score": "4\u20133"
+    },
+    {
+     "date": "March 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Kollam Cashew Workers' Club",
+     "score": "2\u20132"
+    },
+    {
+     "date": "March 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "0\u20131"
+    },
+    {
+     "date": "March 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "1\u20131"
+    },
+    {
+     "date": "March 1949",
+     "home": "Kozhikode United",
+     "away": "Kerala Defence Force XI",
+     "score": "1\u20132"
+    },
+    {
+     "date": "March 1949",
+     "home": "Mangalore Sporting",
+     "away": "FACT SC (Alwaye)",
+     "score": "1\u20131"
+    },
+    {
+     "date": "March 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "2\u20130"
+    }
+   ],
+   "table": [
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 14,
+      "W": 8,
+      "D": 3,
+      "L": 3,
+      "GF": 28,
+      "GA": 17,
+      "Pts": 19
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 3,
+      "L": 4,
+      "GF": 20,
+      "GA": 15,
+      "Pts": 17
+     }
+    ],
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 4,
+      "L": 3,
+      "GF": 26,
+      "GA": 14,
+      "Pts": 18
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 14,
+      "W": 6,
+      "D": 1,
+      "L": 7,
+      "GF": 11,
+      "GA": 21,
+      "Pts": 13
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 14,
+      "W": 5,
+      "D": 2,
+      "L": 7,
+      "GF": 18,
+      "GA": 17,
+      "Pts": 12
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 14,
+      "W": 2,
+      "D": 6,
+      "L": 6,
+      "GF": 15,
+      "GA": 23,
+      "Pts": 10
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 14,
+      "W": 3,
+      "D": 5,
+      "L": 6,
+      "GF": 18,
+      "GA": 22,
+      "Pts": 11
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 14,
+      "W": 4,
+      "D": 4,
+      "L": 6,
+      "GF": 15,
+      "GA": 22,
+      "Pts": 12
+     }
+    ]
+   ],
+   "final": false
+  }
+ },
+ "1949-04": {
+  "events": [
+   {
+    "date": "April",
+    "y": 1949,
+    "m": 4,
+    "day": 0,
+    "section": "politics",
+    "marker": "\u25c6",
+    "text": "**The Communist Party of Kerala leaves the agitation line** for parliamentary work (approved C1 draw): its state committee resolves to contest the 1951 election on a land-and-wages programme and calls the Calcutta line \"wrong for Kerala\".",
+    "importance": "high",
+    "run_id": "month-1949-s1949",
+    "links": [
+     "Communist Party of Kerala"
+    ]
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "April 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.08378908040033473,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "April 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.33614658624553384,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "April 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.8294308920361765,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "April 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.5827405704075498,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "April 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.29573091515919236,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "April 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.46020749185133103,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "April 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.2149348268835276,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "April 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.6359214758840412,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "April 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.8215105224539406,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "April 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.6586138639772523,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "April 1949",
+    "p": 0.0,
+    "draw": 0.9060126108789441,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "April 1949",
+    "p": 0.0,
+    "draw": 0.7535633736898099,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "April 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.39987444393206384,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "April 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.19982310633390976,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.4956644449395776,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-04",
+   "population_m": 16.811,
+   "cpi_1939_100": 346.6,
+   "wpi_india_1939_100": 378.4,
+   "cpi_yoy": 0.046,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 2.96,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.033,
+   "rain_mm": 98.1,
+   "rain_pct_normal": 92,
+   "govt_approval_pct": 38.7,
+   "rbk_notes_crore": 26.1,
+   "defence_regulars": 4600,
+   "missions": 5,
+   "intention_ksc": 0.331,
+   "intention_cpk": 0.221,
+   "unrest": 0.0112
+  },
+  "climate": {
+   "rain_mm": 98.1,
+   "normal_mm": 106.53695652173914,
+   "ratio": 0.9208072316199725,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 137987.99841731004,
+   "harvest_t": 75214.67856269861,
+   "imports_t": 60000.0,
+   "stock_t": 408339.66362797504,
+   "stock_months": 2.959240428961469,
+   "shortfall": 0.0,
+   "open_market_premium": 0.03261153181156292
+  },
+  "money": {
+   "wpi_india": 378.4,
+   "cpi_kerala": 346.6388902355044,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 26.13333333333333,
+   "rbk_reserves_crore": 26.13333333333333
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.014822280837371238,
+    "radicalism": 0.5758697071040093
+   },
+   "wages-1948": {
+    "support": 0.0054182357668494125,
+    "radicalism": 0.492349745695988
+   }
+  },
+  "league": {
+   "season": "1948\u201349",
+   "results": [
+    {
+     "date": "April 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "2\u20132"
+    },
+    {
+     "date": "April 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "3\u20132"
+    },
+    {
+     "date": "April 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Kozhikode United",
+     "score": "0\u20134"
+    },
+    {
+     "date": "April 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Mangalore Sporting",
+     "score": "3\u20131"
+    },
+    {
+     "date": "April 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "FACT SC (Alwaye)",
+     "score": "0\u20131"
+    },
+    {
+     "date": "April 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "0\u20131"
+    },
+    {
+     "date": "April 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Kollam Cashew Workers' Club",
+     "score": "3\u20130"
+    },
+    {
+     "date": "April 1949",
+     "home": "Kozhikode United",
+     "away": "Mangalore Sporting",
+     "score": "1\u20132"
+    },
+    {
+     "date": "April 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "1\u20132"
+    },
+    {
+     "date": "April 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "FACT SC (Alwaye)",
+     "score": "0\u20130"
+    },
+    {
+     "date": "April 1949",
+     "home": "Mangalore Sporting",
+     "away": "Kerala Defence Force XI",
+     "score": "1\u20130"
+    },
+    {
+     "date": "April 1949",
+     "home": "Kozhikode United",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "0\u20132"
+    }
+   ],
+   "table": [
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 14,
+      "W": 8,
+      "D": 3,
+      "L": 3,
+      "GF": 28,
+      "GA": 17,
+      "Pts": 19
+     }
+    ],
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 4,
+      "L": 3,
+      "GF": 26,
+      "GA": 14,
+      "Pts": 18
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 14,
+      "W": 7,
+      "D": 3,
+      "L": 4,
+      "GF": 20,
+      "GA": 15,
+      "Pts": 17
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 14,
+      "W": 6,
+      "D": 1,
+      "L": 7,
+      "GF": 11,
+      "GA": 21,
+      "Pts": 13
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 14,
+      "W": 5,
+      "D": 2,
+      "L": 7,
+      "GF": 18,
+      "GA": 17,
+      "Pts": 12
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 14,
+      "W": 4,
+      "D": 4,
+      "L": 6,
+      "GF": 15,
+      "GA": 22,
+      "Pts": 12
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 14,
+      "W": 3,
+      "D": 5,
+      "L": 6,
+      "GF": 18,
+      "GA": 22,
+      "Pts": 11
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 14,
+      "W": 2,
+      "D": 6,
+      "L": 6,
+      "GF": 15,
+      "GA": 23,
+      "Pts": 10
+     }
+    ]
+   ],
+   "final": true
+  }
+ },
+ "1949-05": {
+  "events": [
+   {
+    "date": "May",
+    "y": 1949,
+    "m": 5,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "**Kerala opens a trade commission in Karachi**, and its envoy in Colombo is accredited to Pakistan as non-resident minister (approved F1b). Pakistan's answer: **asks for full legations on both sides** (K7 draw).",
+    "importance": "high",
+    "run_id": "month-1949-s1949",
+    "links": [
+     "Kerala\u2013Pakistan relations"
+    ]
+   },
+   {
+    "date": "May",
+    "y": 1949,
+    "m": 5,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "**A Kerala legation opens in Rangoon** (approved F9). Burma's rice deliveries this year (K7 draw): most of the contract, late, as the Karen war cuts milling and shipping.",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "May",
+    "y": 1949,
+    "m": 5,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "After the London Declaration, **Kerala applies to join the Commonwealth**, accepting the King as Head of the Commonwealth while keeping its own Maharaja as head of state (approved F5).",
+    "importance": "high",
+    "run_id": "month-1949-s1949",
+    "links": [
+     "Kerala and the Commonwealth"
+    ]
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "May 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.9880151843391798,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "May 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.2099126958077615,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "May 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.9621325933668903,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "May 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.18156091265435015,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "May 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.6661354168444505,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "May 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.4801170752992179,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "May 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.4313415823443756,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "May 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.14667615066193052,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "May 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.1427929375722129,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "May 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.5049370932145064,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "May 1949",
+    "p": 0.0,
+    "draw": 0.204606816487501,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "May 1949",
+    "p": 0.012422199506118559,
+    "draw": 0.1831123341740547,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "May 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.32614692935516654,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "May 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.38565723410450325,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.5011293034602443,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-05",
+   "population_m": 16.845,
+   "cpi_1939_100": 346.9,
+   "wpi_india_1939_100": 378.8,
+   "cpi_yoy": 0.022,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 2.39,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.033,
+   "rain_mm": 440.0,
+   "rain_pct_normal": 191,
+   "govt_approval_pct": 38.5,
+   "rbk_notes_crore": 27.8,
+   "defence_regulars": 4800,
+   "missions": 7,
+   "intention_ksc": 0.331,
+   "intention_cpk": 0.222,
+   "unrest": 0.0113
+  },
+  "climate": {
+   "rain_mm": 440.0,
+   "normal_mm": 230.58043478260868,
+   "ratio": 1.9082278182658132,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 138268.77570525315,
+   "harvest_t": 0.0,
+   "imports_t": 60000.0,
+   "stock_t": 330070.8879227219,
+   "stock_months": 2.387168659295374,
+   "shortfall": 0.0,
+   "open_market_premium": 0.032545308780289106
+  },
+  "money": {
+   "wpi_india": 378.8,
+   "cpi_kerala": 346.9242125527833,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 27.766666666666662,
+   "rbk_reserves_crore": 27.766666666666662
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.015128819652629884,
+    "radicalism": 0.5743865171547335
+   },
+   "wages-1948": {
+    "support": 0.005367139572761118,
+    "radicalism": 0.48681107354000097
+   }
+  },
+  "sport": {
+   "semis": [
+    "Travancore 2\u20131 Canara",
+    "Malabar 1\u20132 Cochin"
+   ],
+   "final": "Travancore 3\u20132 Cochin",
+   "champion": "Travancore",
+   "venue": "Kozhikode"
+  }
+ },
+ "1949-06": {
+  "events": [
+   {
+    "date": "June",
+    "y": 1949,
+    "m": 6,
+    "day": 0,
+    "section": "economy",
+    "marker": "\u25c6",
+    "text": "A rice contract with **Siam** as a second source (approved F9): signed for about 60,000 t (K7 draw).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "June",
+    "y": 1949,
+    "m": 6,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "A **trade and welfare commissioner** for Malayalis in Malaya opens an office in Singapore (approved F14).",
+    "importance": "low",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "June",
+    "y": 1949,
+    "m": 6,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "The Second World Health Assembly in Rome admits **Kerala to the WHO** (approved draw, p 0.94).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "15 June",
+    "y": 1949,
+    "m": 6,
+    "day": 15,
+    "section": "people",
+    "marker": "R",
+    "text": "**[[Ulloor S. Parameswara Iyer]]**, poet of the Kavithrayam and historian of Malayalam literature, dies at Thiruvananthapuram aged 72 (real date, old age, D9 of 1948).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "June 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.9677963564191788,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "June 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.8411319955572342,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "June 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.7153652772206895,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "June 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.17227527618421146,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "June 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.47151112101737835,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "June 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.8812588119335173,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "June 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.5700620923871382,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "June 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.8992016321212857,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "June 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.05085721772025564,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "June 1949",
+    "p": 0.036805582279178184,
+    "draw": 0.46508208279943075,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "June 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.17555313304823683,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "June 1949",
+    "p": 0.0,
+    "draw": 0.6174432635413218,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "June 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.6057827908620766,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "June 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.5962372578250099,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.6135987338342466,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-06",
+   "population_m": 16.879,
+   "cpi_1939_100": 347.2,
+   "wpi_india_1939_100": 379.2,
+   "cpi_yoy": 0.005,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 1.82,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.032,
+   "rain_mm": 536.3,
+   "rain_pct_normal": 78,
+   "govt_approval_pct": 38.4,
+   "rbk_notes_crore": 29.4,
+   "defence_regulars": 5000,
+   "missions": 8,
+   "intention_ksc": 0.331,
+   "intention_cpk": 0.222,
+   "unrest": 0.0114
+  },
+  "climate": {
+   "rain_mm": 536.3,
+   "normal_mm": 690.5586956521738,
+   "ratio": 0.7766175465990046,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 138549.55299319627,
+   "harvest_t": 0.0,
+   "imports_t": 60000.0,
+   "stock_t": 251521.33492952565,
+   "stock_months": 1.815389003397774,
+   "shortfall": 0.0,
+   "open_market_premium": 0.03247935415728827
+  },
+  "money": {
+   "wpi_india": 379.2,
+   "cpi_kerala": 347.20949108483927,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 29.399999999999995,
+   "rbk_reserves_crore": 29.399999999999995
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.01543719563910553,
+    "radicalism": 0.5729544355366277
+   },
+   "wages-1948": {
+    "support": 0.005316743670806106,
+    "radicalism": 0.48140301371534655
+   }
+  }
+ },
+ "1949-07": {
+  "events": [
+   {
+    "date": "July",
+    "y": 1949,
+    "m": 7,
+    "day": 0,
+    "section": "society",
+    "marker": "\u25c6",
+    "text": "A **malaria-control programme** begins: DDT spraying in Wayanad, the high ranges and the Ghat taluks, with WHO technical help (approved H1; Rs 15 lakh a year, A-L6).",
+    "importance": "high",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "July 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.6213528663137318,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "July 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.6837254040613451,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "July 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.3260303834522692,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "July 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.6369816997374881,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "July 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.1054240930284931,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "July 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.14743141737251675,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "July 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.1186191080618424,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "July 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.5475154782408802,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "July 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.8143290059035342,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "July 1949",
+    "p": 0.04906067102544531,
+    "draw": 0.3648132998602708,
+    "fired": false,
+    "mults": {
+     "food stress": 1.341,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "July 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.37714294197426523,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "July 1949",
+    "p": 0.0,
+    "draw": 0.15271083228481808,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "July 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.0034261676815591224,
+    "fired": true,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "July 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.8151481697501576,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.8344849908429697,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-07",
+   "population_m": 16.913,
+   "cpi_1939_100": 359.2,
+   "wpi_india_1939_100": 379.6,
+   "cpi_yoy": -0.021,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 1.24,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.135,
+   "rain_mm": 758.7,
+   "rain_pct_normal": 102,
+   "govt_approval_pct": 37.8,
+   "rbk_notes_crore": 31.0,
+   "defence_regulars": 5200,
+   "missions": 8,
+   "intention_ksc": 0.329,
+   "intention_cpk": 0.223,
+   "unrest": 0.0115
+  },
+  "outcomes": {
+   "bank": {
+    "day": 20,
+    "kind": "a run, met by the Reserve Bank"
+   }
+  },
+  "climate": {
+   "rain_mm": 758.7,
+   "normal_mm": 743.7717391304348,
+   "ratio": 1.0200710245955544,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 138830.33028113938,
+   "harvest_t": 0.0,
+   "imports_t": 60000.0,
+   "stock_t": 172691.00464838624,
+   "stock_months": 1.243899688912913,
+   "shortfall": 0.17073354072472474,
+   "open_market_premium": 0.13485379074886897
+  },
+  "money": {
+   "wpi_india": 379.6,
+   "cpi_kerala": 359.19342315263407,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 31.033333333333328,
+   "rbk_reserves_crore": 31.033333333333328
+  },
+  "fired": {
+   "bank": true
+  },
+  "movements": {
+   "land-1948": {
+    "support": 0.01574739886950884,
+    "radicalism": 0.5715755067953542
+   },
+   "wages-1948": {
+    "support": 0.005267044667122653,
+    "radicalism": 0.4761238375854864
+   }
+  }
+ },
+ "1949-08": {
+  "events": [
+   {
+    "date": "August",
+    "y": 1949,
+    "m": 8,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala\u2013Ceylon talks on Malayalis under Ceylon's citizenship laws (approved F10): **talks stall** (K7 draw).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "August",
+    "y": 1949,
+    "m": 8,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "The GATT's Annecy round closes without Kerala, whose accession was not reached (approved draw, p 0.36); the next chance is Torquay (1950\u201351).",
+    "importance": "low",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "August",
+    "y": 1949,
+    "m": 8,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "**Mah\u00e9**: after Chandernagore's vote, France's step: France names a referendum date in 1950 (K7 draw).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "August",
+    "y": 1949,
+    "m": 8,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala recognises Saudi Arabia; a **Kerala Hajj Committee** is formed and a seasonal Hajj officer is posted to Jeddah; pilgrims sail from Bombay by arrangement with India's Port Haj Committee (approved F11).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "August 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.06222941655607417,
+    "fired": true,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "August 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.13839588012229465,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "August 1949",
+    "p": 0.011928287138069482,
+    "draw": 0.10791823705617987,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 2.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "August 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.040689528537343644,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "August 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.7101475456415636,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "August 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.6894931353713877,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "August 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.4935607747889299,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "August 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.8078207601040522,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "August 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.9889778745393586,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "August 1949",
+    "p": 0.036805582279178184,
+    "draw": 0.48531930323603345,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "August 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.4967385958563938,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "August 1949",
+    "p": 0.0,
+    "draw": 0.5162486334039253,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "August 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.2995834883581502,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "August 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.6205535213954141,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.7310032063365453,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-08",
+   "population_m": 16.948,
+   "cpi_1939_100": 345.7,
+   "wpi_india_1939_100": 380.0,
+   "cpi_yoy": -0.014,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 2.17,
+   "rice_imports_t": 27860,
+   "rice_open_market_premium": 0.015,
+   "rain_mm": 445.2,
+   "rain_pct_normal": 104,
+   "govt_approval_pct": 37.8,
+   "rbk_notes_crore": 32.7,
+   "defence_regulars": 5400,
+   "missions": 8,
+   "intention_ksc": 0.329,
+   "intention_cpk": 0.223,
+   "unrest": 0.0116
+  },
+  "outcomes": {
+   "strike": {
+    "day": 27,
+    "sector": "coir (Alappuzha)",
+    "workers": 26400,
+    "days": 29,
+    "result": "called off without gains",
+    "wage_rise_pct": 6.4
+   }
+  },
+  "climate": {
+   "rain_mm": 445.2,
+   "normal_mm": 429.745652173913,
+   "ratio": 1.035961615313406,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 139111.10756908247,
+   "harvest_t": 240490.0668574904,
+   "imports_t": 27859.98831664664,
+   "stock_t": 301929.9522534408,
+   "stock_months": 2.1704230347206646,
+   "shortfall": 0.0,
+   "open_market_premium": 0.015020361495654501
+  },
+  "money": {
+   "wpi_india": 380.0,
+   "cpi_kerala": 345.72555700743067,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 32.666666666666664,
+   "rbk_reserves_crore": 32.666666666666664
+  },
+  "fired": {
+   "strike": true
+  },
+  "movements": {
+   "land-1948": {
+    "support": 0.016059419614221925,
+    "radicalism": 0.5702334826279865
+   },
+   "wages-1948": {
+    "support": 0.005218038982666937,
+    "radicalism": 0.4709537136032467
+   }
+  }
+ },
+ "1949-09": {
+  "events": [
+   {
+    "date": "September",
+    "y": 1949,
+    "m": 9,
+    "day": 0,
+    "section": "economy",
+    "marker": "\u25c6",
+    "text": "Kerala joins the **IMF and the World Bank** (approved draw, p 0.61); its par value is fixed at that of the Indian rupee.",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "19 September",
+    "y": 1949,
+    "m": 9,
+    "day": 19,
+    "section": "economy",
+    "marker": "\u25c6",
+    "text": "**Kerala devalues with India** the same day (19 September): the Kerala rupee stays at par with the Indian rupee and falls from 0.3023 to 0.2100 US dollars (30.5%; approved M1). Pepper, cashew and coir sold for dollars now earn about 44% more rupees.",
+    "importance": "high",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "September",
+    "y": 1949,
+    "m": 9,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "In the General Assembly's general debate Kerala's delegate supports the UN Commission's resolutions on Kashmir, which both India and Pakistan accepted, and takes no side on the merits; New Delhi was told in advance (approved F2).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "September 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.3480031011467253,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "September 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.690208043405302,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "September 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.538573706354347,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "September 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.6151160543543926,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "September 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.13849999426685056,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "September 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.7832366831895151,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "September 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.08657713401779887,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "September 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.4093313077147167,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "September 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.6419891482065617,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "September 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.5754532425849568,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "September 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.19119924088059004,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "September 1949",
+    "p": 0.0,
+    "draw": 0.6984583079504751,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "September 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.8088606574188368,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "September 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.535405022430415,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.9411047838973217,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-09",
+   "population_m": 16.982,
+   "cpi_1939_100": 347.3,
+   "wpi_india_1939_100": 382.8,
+   "cpi_yoy": -0.003,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.30225,
+   "rice_stock_months": 3.04,
+   "rice_imports_t": 21211,
+   "rice_open_market_premium": 0.011,
+   "rain_mm": 354.5,
+   "rain_pct_normal": 155,
+   "govt_approval_pct": 37.7,
+   "rbk_notes_crore": 34.3,
+   "defence_regulars": 5600,
+   "missions": 8,
+   "intention_ksc": 0.33,
+   "intention_cpk": 0.223,
+   "unrest": 0.0117
+  },
+  "climate": {
+   "rain_mm": 354.5,
+   "normal_mm": 228.45434782608692,
+   "ratio": 1.551732341158447,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 139391.88485702558,
+   "harvest_t": 240490.0668574904,
+   "imports_t": 21210.865686420977,
+   "stock_t": 424238.99994032655,
+   "stock_months": 3.0434985535597643,
+   "shortfall": 0.0,
+   "open_market_premium": 0.011412536161005885
+  },
+  "money": {
+   "wpi_india": 382.75,
+   "cpi_kerala": 347.2925919027189,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 34.3,
+   "rbk_reserves_crore": 34.3
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.01637324835543218,
+    "radicalism": 0.5689475795734547
+   },
+   "wages-1948": {
+    "support": 0.005169722851921455,
+    "radicalism": 0.4659084544149305
+   }
+  }
+ },
+ "1949-10": {
+  "events": [
+   {
+    "date": "October",
+    "y": 1949,
+    "m": 10,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "**The Holy See**: established: the internuncio in New Delhi accredited to Kerala (approved F8; K7 draw). No concordat.",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "3 October",
+    "y": 1949,
+    "m": 10,
+    "day": 3,
+    "section": "society",
+    "marker": "\u25c6",
+    "text": "Eid al-Adha: about **708 pilgrims** from Kerala made the Hajj this season, the first under the Kerala Hajj Committee (draw, A-L11).",
+    "importance": "low",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "October",
+    "y": 1949,
+    "m": 10,
+    "day": 0,
+    "section": "science",
+    "marker": "\u25c6",
+    "text": "After the Soviet atomic test: the United States asks to buy thorium; Kerala offers civil-use sales only (K7 draw). Kerala State Minerals' Alwaye plant is under construction with its British partner.",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "October",
+    "y": 1949,
+    "m": 10,
+    "day": 0,
+    "section": "society",
+    "marker": "\u25c7",
+    "text": "**Cochin Jews**: the first 17 families sell their property to emigrate to Israel, and the community's elders write to Ben-Gurion asking that all may go (real, 1949). The government confirms that they may emigrate freely, take their property's value out under the exchange rules, and keep Kerala citizenship until they take Israel's (approved F7).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "October 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.3995967379827883,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "October 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.9483118905240382,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "October 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.3227290067952534,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "October 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.6344571329411495,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "October 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.9739371570227937,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "October 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.06293169692615574,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "October 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.16355935478853212,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "October 1949",
+    "p": 0.015052232038854307,
+    "draw": 0.3866911136851656,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "October 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.09539864335564108,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "October 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.8775104484731632,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "October 1949",
+    "p": 0.01652854617838251,
+    "draw": 0.43126319335190555,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "October 1949",
+    "p": 0.012422199506118559,
+    "draw": 0.833007607845571,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "October 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.5483591318937873,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "October 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.3474315674684595,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.19336953421031378,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-10",
+   "population_m": 17.016,
+   "cpi_1939_100": 349.0,
+   "wpi_india_1939_100": 385.5,
+   "cpi_yoy": 0.008,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rice_stock_months": 2.15,
+   "rice_imports_t": 16154,
+   "rice_open_market_premium": 0.009,
+   "rain_mm": 229.1,
+   "rain_pct_normal": 75,
+   "govt_approval_pct": 37.7,
+   "rbk_notes_crore": 35.9,
+   "defence_regulars": 5800,
+   "missions": 8,
+   "intention_ksc": 0.33,
+   "intention_cpk": 0.223,
+   "unrest": 0.0118
+  },
+  "climate": {
+   "rain_mm": 229.1,
+   "normal_mm": 305.9804347826087,
+   "ratio": 0.7487406839027786,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 139672.6621449687,
+   "harvest_t": 0.0,
+   "imports_t": 16153.829391765968,
+   "stock_t": 300720.16718712385,
+   "stock_months": 2.1530352652332287,
+   "shortfall": 0.0,
+   "open_market_premium": 0.008674118369169278
+  },
+  "money": {
+   "wpi_india": 385.5,
+   "cpi_kerala": 348.95606960351887,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 35.93333333333333,
+   "rbk_reserves_crore": 35.93333333333333
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.01668907469318141,
+    "radicalism": 0.5677319880736816
+   },
+   "wages-1948": {
+    "support": 0.005122192102875988,
+    "radicalism": 0.4609897592995277
+   }
+  },
+  "league": {
+   "season": "1949\u201350",
+   "results": [
+    {
+     "date": "October 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Kozhikode United",
+     "score": "0\u20132"
+    },
+    {
+     "date": "October 1949",
+     "home": "Mangalore Sporting",
+     "away": "FACT SC (Alwaye)",
+     "score": "0\u20132"
+    },
+    {
+     "date": "October 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "0\u20130"
+    },
+    {
+     "date": "October 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "0\u20132"
+    },
+    {
+     "date": "October 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Kollam Cashew Workers' Club",
+     "score": "5\u20131"
+    },
+    {
+     "date": "October 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Kozhikode United",
+     "score": "0\u20130"
+    },
+    {
+     "date": "October 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Mangalore Sporting",
+     "score": "3\u20130"
+    },
+    {
+     "date": "October 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "2\u20131"
+    }
+   ],
+   "table": [
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 5,
+      "W": 4,
+      "D": 1,
+      "L": 0,
+      "GF": 15,
+      "GA": 3,
+      "Pts": 9
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 10,
+      "GA": 10,
+      "Pts": 5
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 5,
+      "GA": 7,
+      "Pts": 5
+     }
+    ],
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 2,
+      "L": 1,
+      "GF": 7,
+      "GA": 4,
+      "Pts": 6
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 5,
+      "W": 3,
+      "D": 0,
+      "L": 2,
+      "GF": 9,
+      "GA": 8,
+      "Pts": 6
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 2,
+      "L": 2,
+      "GF": 7,
+      "GA": 6,
+      "Pts": 4
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 1,
+      "L": 3,
+      "GF": 3,
+      "GA": 9,
+      "Pts": 3
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 0,
+      "L": 4,
+      "GF": 6,
+      "GA": 15,
+      "Pts": 2
+     }
+    ]
+   ],
+   "final": false
+  }
+ },
+ "1949-11": {
+  "events": [
+   {
+    "date": "November",
+    "y": 1949,
+    "m": 11,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "**Kerala\u2013Pakistan trade** after the devaluation (approved F4): deferred after Indian objections (K7 draw). Kerala will not re-export Indian goods while India's trade with Pakistan is frozen.",
+    "importance": "high",
+    "run_id": "month-1949-s1949",
+    "links": [
+     "Kerala\u2013Pakistan relations"
+    ]
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "November 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.22520569281184621,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "November 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.2067711187529886,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "November 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.36996284454103523,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "November 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.3278680722033074,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "November 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.32181382195493,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "November 1949",
+    "p": 0.03921056084767682,
+    "draw": 0.5727534035240164,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "November 1949",
+    "p": 0.003992010656008516,
+    "draw": 0.7945453461067018,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "November 1949",
+    "p": 0.015052232038854307,
+    "draw": 0.4140969033548182,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "November 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.9045484728236219,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "November 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.27300754026832286,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "November 1949",
+    "p": 0.0,
+    "draw": 0.1023938263122175,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "November 1949",
+    "p": 0.012422199506118559,
+    "draw": 0.2879830456964425,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "November 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.5304084821804078,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "November 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.7271121569821588,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.3799629371090064,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-11",
+   "population_m": 17.05,
+   "cpi_1939_100": 353.1,
+   "wpi_india_1939_100": 388.2,
+   "cpi_yoy": 0.021,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rice_stock_months": 1.5,
+   "rice_imports_t": 49163,
+   "rice_open_market_premium": 0.026,
+   "rain_mm": 71.9,
+   "rain_pct_normal": 39,
+   "govt_approval_pct": 37.6,
+   "rbk_notes_crore": 37.6,
+   "defence_regulars": 6000,
+   "missions": 8,
+   "intention_ksc": 0.329,
+   "intention_cpk": 0.223,
+   "unrest": 0.012
+  },
+  "climate": {
+   "rain_mm": 71.9,
+   "normal_mm": 183.08260869565217,
+   "ratio": 0.39271889619796246,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 139953.43943291178,
+   "harvest_t": 0.0,
+   "imports_t": 49163.43139515558,
+   "stock_t": 209930.15914936762,
+   "stock_months": 1.4999999999999998,
+   "shortfall": 1.3863577570112736e-16,
+   "open_market_premium": 0.026346314671346162
+  },
+  "money": {
+   "wpi_india": 388.25,
+   "cpi_kerala": 353.08599331069496,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 37.56666666666666,
+   "rbk_reserves_crore": 37.56666666666666
+  },
+  "fired": {},
+  "movements": {
+   "land-1948": {
+    "support": 0.0170066938556958,
+    "radicalism": 0.5665713702553902
+   },
+   "wages-1948": {
+    "support": 0.005075337685308383,
+    "radicalism": 0.4561889930804668
+   }
+  },
+  "league": {
+   "season": "1949\u201350",
+   "results": [
+    {
+     "date": "November 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "1\u20133"
+    },
+    {
+     "date": "November 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Alappuzha Coir Mills SC",
+     "score": "2\u20132"
+    },
+    {
+     "date": "November 1949",
+     "home": "Kozhikode United",
+     "away": "Kerala Defence Force XI",
+     "score": "3\u20132"
+    },
+    {
+     "date": "November 1949",
+     "home": "Mangalore Sporting",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "1\u20131"
+    },
+    {
+     "date": "November 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Kollam Cashew Workers' Club",
+     "score": "2\u20133"
+    },
+    {
+     "date": "November 1949",
+     "home": "Kerala Defence Force XI",
+     "away": "Thiruvananthapuram Police AC",
+     "score": "2\u20131"
+    },
+    {
+     "date": "November 1949",
+     "home": "Titanium SC (Kochuveli)",
+     "away": "FACT SC (Alwaye)",
+     "score": "0\u20132"
+    },
+    {
+     "date": "November 1949",
+     "home": "Mangalore Sporting",
+     "away": "Kozhikode United",
+     "score": "1\u20130"
+    }
+   ],
+   "table": [
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 5,
+      "W": 4,
+      "D": 1,
+      "L": 0,
+      "GF": 15,
+      "GA": 3,
+      "Pts": 9
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 10,
+      "GA": 10,
+      "Pts": 5
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 5,
+      "GA": 7,
+      "Pts": 5
+     }
+    ],
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 2,
+      "L": 1,
+      "GF": 7,
+      "GA": 4,
+      "Pts": 6
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 5,
+      "W": 3,
+      "D": 0,
+      "L": 2,
+      "GF": 9,
+      "GA": 8,
+      "Pts": 6
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 1,
+      "L": 3,
+      "GF": 3,
+      "GA": 9,
+      "Pts": 3
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 2,
+      "L": 2,
+      "GF": 7,
+      "GA": 6,
+      "Pts": 4
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 0,
+      "L": 4,
+      "GF": 6,
+      "GA": 15,
+      "Pts": 2
+     }
+    ]
+   ],
+   "final": false
+  }
+ },
+ "1949-12": {
+  "events": [
+   {
+    "date": "27 December",
+    "y": 1949,
+    "m": 12,
+    "day": 27,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Kerala recognises the **United States of Indonesia** on the transfer of sovereignty (approved F12).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "31 December",
+    "y": 1949,
+    "m": 12,
+    "day": 31,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "The cabinet records its decision to recognise the **People's Republic of China** in the first week of January 1950, after India (approved F6).",
+    "importance": "medium",
+    "run_id": "month-1949-s1949"
+   },
+   {
+    "date": "December",
+    "y": 1949,
+    "m": 12,
+    "day": 0,
+    "section": "foreign",
+    "marker": "\u25c6",
+    "text": "Point Four: a technical-aid agreement is agreed in principle for 1950 (K7 draw; approved F13: health and fisheries only, no military clause).",
+    "importance": "low",
+    "run_id": "month-1949-s1949"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "December 1949",
+    "p": 0.06946910418879426,
+    "draw": 0.2903133142142159,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "December 1949",
+    "p": 0.0037429775308289726,
+    "draw": 0.21597432407975747,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "December 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.45753325694284375,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "December 1949",
+    "p": 0.010445067432100719,
+    "draw": 0.00041231927637985777,
+    "fired": true,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "December 1949",
+    "p": 0.011598875001476161,
+    "draw": 0.7146526751026077,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "December 1949",
+    "p": 0.05823546641575128,
+    "draw": 0.7996165161865211,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.5,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "December 1949",
+    "p": 0.005982035946064723,
+    "draw": 0.45557133763908786,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.5,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "December 1949",
+    "p": 0.015052232038854307,
+    "draw": 0.007764611104161934,
+    "fired": true,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "December 1949",
+    "p": 0.004365443628953969,
+    "draw": 0.6792341667427146,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "December 1949",
+    "p": 0.024690087971667385,
+    "draw": 0.6159545597141292,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "December 1949",
+    "p": 0.0,
+    "draw": 0.19556144403251763,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "December 1949",
+    "p": 0.012422199506118559,
+    "draw": 0.8918403571623644,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "December 1949",
+    "p": 0.004157998154890041,
+    "draw": 0.7560231234058178,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "December 1949",
+    "p": 0.0016652785490612887,
+    "draw": 0.4534542574780298,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "people",
+    "title": "P. Krishna Pillai: natural death (redrawn under D9)",
+    "p": 0.000791353381289106,
+    "draw": 0.4833971081916466,
+    "fired": false
+   }
+  ],
+  "indicators": {
+   "period": "1949-12",
+   "population_m": 17.084,
+   "cpi_1939_100": 352.1,
+   "wpi_india_1939_100": 391.0,
+   "cpi_yoy": 0.03,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rice_stock_months": 2.37,
+   "rice_imports_t": 3741,
+   "rice_open_market_premium": 0.002,
+   "rain_mm": 1.8,
+   "rain_pct_normal": 4,
+   "govt_approval_pct": 37.5,
+   "rbk_notes_crore": 39.2,
+   "defence_regulars": 6200,
+   "missions": 8,
+   "intention_ksc": 0.329,
+   "intention_cpk": 0.223,
+   "unrest": 0.0121
+  },
+  "outcomes": {
+   "land_clash": {
+    "day": 22,
+    "place": "Ernad",
+    "injured": 63,
+    "dead": 0
+   },
+   "tamil": {
+    "day": 3,
+    "place": "the high ranges (Devikulam)",
+    "kind": "a hartal and march"
+   }
+  },
+  "climate": {
+   "rain_mm": 1.8,
+   "normal_mm": 47.93478260869565,
+   "ratio": 0.03755102040816327,
+   "flood": false,
+   "drought": false
+  },
+  "food": {
+   "need_t": 140234.2167208549,
+   "harvest_t": 259498.35483460483,
+   "imports_t": 3740.6412610494444,
+   "stock_t": 332934.93852416705,
+   "stock_months": 2.374134831778575,
+   "shortfall": 0.0,
+   "open_market_premium": 0.0020005680577740675
+  },
+  "money": {
+   "wpi_india": 391.0,
+   "cpi_kerala": 352.1142800488655,
+   "bank_rate": 0.03,
+   "peg_inr_per_krs": 1.0,
+   "rbk_notes_crore": 39.199999999999996,
+   "rbk_reserves_crore": 39.199999999999996
+  },
+  "fired": {
+   "land_clash": true,
+   "tamil": true
+  },
+  "movements": {
+   "land-1948": {
+    "support": 0.01732609693799596,
+    "radicalism": 0.5654640841991243
+   },
+   "wages-1948": {
+    "support": 0.005029155450794821,
+    "radicalism": 0.45150156756348137
+   }
+  },
+  "league": {
+   "season": "1949\u201350",
+   "results": [
+    {
+     "date": "December 1949",
+     "home": "Kollam Cashew Workers' Club",
+     "away": "Kerala Defence Force XI",
+     "score": "1\u20133"
+    },
+    {
+     "date": "December 1949",
+     "home": "Alappuzha Coir Mills SC",
+     "away": "Titanium SC (Kochuveli)",
+     "score": "1\u20135"
+    },
+    {
+     "date": "December 1949",
+     "home": "Thiruvananthapuram Police AC",
+     "away": "Mangalore Sporting",
+     "score": "3\u20131"
+    },
+    {
+     "date": "December 1949",
+     "home": "FACT SC (Alwaye)",
+     "away": "Kozhikode United",
+     "score": "4\u20130"
+    }
+   ],
+   "table": [
+    [
+     "FACT SC (Alwaye)",
+     {
+      "P": 5,
+      "W": 4,
+      "D": 1,
+      "L": 0,
+      "GF": 15,
+      "GA": 3,
+      "Pts": 9
+     }
+    ],
+    [
+     "Thiruvananthapuram Police AC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 2,
+      "L": 1,
+      "GF": 7,
+      "GA": 4,
+      "Pts": 6
+     }
+    ],
+    [
+     "Kerala Defence Force XI",
+     {
+      "P": 5,
+      "W": 3,
+      "D": 0,
+      "L": 2,
+      "GF": 9,
+      "GA": 8,
+      "Pts": 6
+     }
+    ],
+    [
+     "Alappuzha Coir Mills SC",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 10,
+      "GA": 10,
+      "Pts": 5
+     }
+    ],
+    [
+     "Kozhikode United",
+     {
+      "P": 5,
+      "W": 2,
+      "D": 1,
+      "L": 2,
+      "GF": 5,
+      "GA": 7,
+      "Pts": 5
+     }
+    ],
+    [
+     "Titanium SC (Kochuveli)",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 2,
+      "L": 2,
+      "GF": 7,
+      "GA": 6,
+      "Pts": 4
+     }
+    ],
+    [
+     "Mangalore Sporting",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 1,
+      "L": 3,
+      "GF": 3,
+      "GA": 9,
+      "Pts": 3
+     }
+    ],
+    [
+     "Kollam Cashew Workers' Club",
+     {
+      "P": 5,
+      "W": 1,
+      "D": 0,
+      "L": 4,
+      "GF": 6,
+      "GA": 15,
+      "Pts": 2
+     }
+    ]
+   ],
+   "final": false
+  }
+ }
+}

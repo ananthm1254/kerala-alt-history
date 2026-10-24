@@ -1,0 +1,561 @@
+nr,name,land,party,erst,zweit
+1,"""Schleswig-Holstein""",1,CDU,708702,638756
+1,"""Schleswig-Holstein""",1,SPD,596882,513725
+1,"""Schleswig-Holstein""",1,FDP,37526,91714
+1,"""Schleswig-Holstein""",1,LINKE,66183,84177
+1,"""Schleswig-Holstein""",1,GRUENE,111921,153137
+1,"""Schleswig-Holstein""",1,CSU,0,0
+1,"""Schleswig-Holstein""",1,PIRATEN,31621,32217
+1,"""Schleswig-Holstein""",1,NPD,11031,11229
+1,"""Schleswig-Holstein""",1,Tierschutzpartei,0,12878
+1,"""Schleswig-Holstein""",1,REP,0,0
+1,"""Schleswig-Holstein""",1,ÖDP,0,0
+1,"""Schleswig-Holstein""",1,FAMILIE,0,0
+1,"""Schleswig-Holstein""",1,Bündnis 21/RRP,0,0
+1,"""Schleswig-Holstein""",1,RENTNER,920,6843
+1,"""Schleswig-Holstein""",1,BP,0,0
+1,"""Schleswig-Holstein""",1,PBC,0,0
+1,"""Schleswig-Holstein""",1,BüSo,0,0
+1,"""Schleswig-Holstein""",1,DIE VIOLETTEN,0,0
+1,"""Schleswig-Holstein""",1,MLPD,0,521
+1,"""Schleswig-Holstein""",1,Volksabstimmung,0,0
+1,"""Schleswig-Holstein""",1,PSG,0,0
+1,"""Schleswig-Holstein""",1,AfD,58681,74346
+1,"""Schleswig-Holstein""",1,BIG,0,0
+1,"""Schleswig-Holstein""",1,pro Deutschland,0,0
+1,"""Schleswig-Holstein""",1,DIE RECHTE,0,0
+1,"""Schleswig-Holstein""",1,DIE FRAUEN,0,0
+1,"""Schleswig-Holstein""",1,FREIE WÄHLER,2678,8747
+1,"""Schleswig-Holstein""",1,Nichtwähler,0,0
+1,"""Schleswig-Holstein""",1,PARTEI DER VERNUNFT,0,0
+1,"""Schleswig-Holstein""",1,Die PARTEI,0,0
+1,"""Schleswig-Holstein""",1,B,0,0
+1,"""Schleswig-Holstein""",1,BGD,0,0
+1,"""Schleswig-Holstein""",1,DKP,0,0
+1,"""Schleswig-Holstein""",1,NEIN!,0,0
+1,"""Schleswig-Holstein""",1,Uebrige,853,0
+2,"""Hamburg""",2,CDU,305979,285927
+2,"""Hamburg""",2,SPD,336337,288902
+2,"""Hamburg""",2,FDP,17707,42869
+2,"""Hamburg""",2,LINKE,66995,78296
+2,"""Hamburg""",2,GRUENE,94473,112826
+2,"""Hamburg""",2,CSU,0,0
+2,"""Hamburg""",2,PIRATEN,22175,24505
+2,"""Hamburg""",2,NPD,5738,5658
+2,"""Hamburg""",2,Tierschutzpartei,0,0
+2,"""Hamburg""",2,REP,0,0
+2,"""Hamburg""",2,ÖDP,637,1963
+2,"""Hamburg""",2,FAMILIE,0,0
+2,"""Hamburg""",2,Bündnis 21/RRP,0,0
+2,"""Hamburg""",2,RENTNER,0,3819
+2,"""Hamburg""",2,BP,0,0
+2,"""Hamburg""",2,PBC,0,0
+2,"""Hamburg""",2,BüSo,0,0
+2,"""Hamburg""",2,DIE VIOLETTEN,0,0
+2,"""Hamburg""",2,MLPD,135,423
+2,"""Hamburg""",2,Volksabstimmung,0,0
+2,"""Hamburg""",2,PSG,0,0
+2,"""Hamburg""",2,AfD,29835,37142
+2,"""Hamburg""",2,BIG,0,0
+2,"""Hamburg""",2,pro Deutschland,0,0
+2,"""Hamburg""",2,DIE RECHTE,0,0
+2,"""Hamburg""",2,DIE FRAUEN,0,0
+2,"""Hamburg""",2,FREIE WÄHLER,3725,2856
+2,"""Hamburg""",2,Nichtwähler,0,0
+2,"""Hamburg""",2,PARTEI DER VERNUNFT,0,0
+2,"""Hamburg""",2,Die PARTEI,3097,5643
+2,"""Hamburg""",2,B,0,0
+2,"""Hamburg""",2,BGD,0,0
+2,"""Hamburg""",2,DKP,0,0
+2,"""Hamburg""",2,NEIN!,0,0
+2,"""Hamburg""",2,Uebrige,3120,0
+3,"""Niedersachsen""",3,CDU,1946518,1825592
+3,"""Niedersachsen""",3,SPD,1699556,1470005
+3,"""Niedersachsen""",3,FDP,82291,185647
+3,"""Niedersachsen""",3,LINKE,189645,223935
+3,"""Niedersachsen""",3,GRUENE,299885,391901
+3,"""Niedersachsen""",3,CSU,0,0
+3,"""Niedersachsen""",3,PIRATEN,60736,74601
+3,"""Niedersachsen""",3,NPD,41103,37415
+3,"""Niedersachsen""",3,Tierschutzpartei,0,33809
+3,"""Niedersachsen""",3,REP,0,2786
+3,"""Niedersachsen""",3,ÖDP,0,0
+3,"""Niedersachsen""",3,FAMILIE,1022,0
+3,"""Niedersachsen""",3,Bündnis 21/RRP,511,0
+3,"""Niedersachsen""",3,RENTNER,0,0
+3,"""Niedersachsen""",3,BP,0,0
+3,"""Niedersachsen""",3,PBC,2081,5664
+3,"""Niedersachsen""",3,BüSo,0,0
+3,"""Niedersachsen""",3,DIE VIOLETTEN,0,0
+3,"""Niedersachsen""",3,MLPD,259,1267
+3,"""Niedersachsen""",3,Volksabstimmung,0,0
+3,"""Niedersachsen""",3,PSG,0,0
+3,"""Niedersachsen""",3,AfD,82424,165875
+3,"""Niedersachsen""",3,BIG,252,0
+3,"""Niedersachsen""",3,pro Deutschland,0,4990
+3,"""Niedersachsen""",3,DIE RECHTE,0,0
+3,"""Niedersachsen""",3,DIE FRAUEN,0,0
+3,"""Niedersachsen""",3,FREIE WÄHLER,29234,21773
+3,"""Niedersachsen""",3,Nichtwähler,0,0
+3,"""Niedersachsen""",3,PARTEI DER VERNUNFT,0,0
+3,"""Niedersachsen""",3,Die PARTEI,0,0
+3,"""Niedersachsen""",3,B,0,0
+3,"""Niedersachsen""",3,BGD,0,0
+3,"""Niedersachsen""",3,DKP,0,0
+3,"""Niedersachsen""",3,NEIN!,0,0
+3,"""Niedersachsen""",3,Uebrige,2041,0
+4,"""Bremen""",4,CDU,97265,96459
+4,"""Bremen""",4,SPD,133437,117204
+4,"""Bremen""",4,FDP,6360,11204
+4,"""Bremen""",4,LINKE,28521,33284
+4,"""Bremen""",4,GRUENE,37667,40014
+4,"""Bremen""",4,CSU,0,0
+4,"""Bremen""",4,PIRATEN,8831,8455
+4,"""Bremen""",4,NPD,3796,3640
+4,"""Bremen""",4,Tierschutzpartei,0,3465
+4,"""Bremen""",4,REP,0,0
+4,"""Bremen""",4,ÖDP,0,0
+4,"""Bremen""",4,FAMILIE,0,0
+4,"""Bremen""",4,Bündnis 21/RRP,432,395
+4,"""Bremen""",4,RENTNER,0,0
+4,"""Bremen""",4,BP,0,0
+4,"""Bremen""",4,PBC,0,0
+4,"""Bremen""",4,BüSo,0,0
+4,"""Bremen""",4,DIE VIOLETTEN,0,0
+4,"""Bremen""",4,MLPD,207,156
+4,"""Bremen""",4,Volksabstimmung,0,0
+4,"""Bremen""",4,PSG,0,0
+4,"""Bremen""",4,AfD,10764,12307
+4,"""Bremen""",4,BIG,0,0
+4,"""Bremen""",4,pro Deutschland,0,466
+4,"""Bremen""",4,DIE RECHTE,0,0
+4,"""Bremen""",4,DIE FRAUEN,0,0
+4,"""Bremen""",4,FREIE WÄHLER,0,814
+4,"""Bremen""",4,Nichtwähler,0,0
+4,"""Bremen""",4,PARTEI DER VERNUNFT,0,0
+4,"""Bremen""",4,Die PARTEI,1531,1549
+4,"""Bremen""",4,B,0,0
+4,"""Bremen""",4,BGD,0,0
+4,"""Bremen""",4,DKP,0,0
+4,"""Bremen""",4,NEIN!,0,0
+4,"""Bremen""",4,Uebrige,0,0
+5,"""Nordrhein-Westfalen""",5,CDU,4148811,3776563
+5,"""Nordrhein-Westfalen""",5,SPD,3472520,3028282
+5,"""Nordrhein-Westfalen""",5,FDP,228962,498027
+5,"""Nordrhein-Westfalen""",5,LINKE,483918,582925
+5,"""Nordrhein-Westfalen""",5,GRUENE,606235,760642
+5,"""Nordrhein-Westfalen""",5,CSU,0,0
+5,"""Nordrhein-Westfalen""",5,PIRATEN,220636,209507
+5,"""Nordrhein-Westfalen""",5,NPD,95784,94291
+5,"""Nordrhein-Westfalen""",5,Tierschutzpartei,0,0
+5,"""Nordrhein-Westfalen""",5,REP,2683,13848
+5,"""Nordrhein-Westfalen""",5,ÖDP,2431,12978
+5,"""Nordrhein-Westfalen""",5,FAMILIE,461,0
+5,"""Nordrhein-Westfalen""",5,Bündnis 21/RRP,1550,5151
+5,"""Nordrhein-Westfalen""",5,RENTNER,0,0
+5,"""Nordrhein-Westfalen""",5,BP,0,0
+5,"""Nordrhein-Westfalen""",5,PBC,0,0
+5,"""Nordrhein-Westfalen""",5,BüSo,1377,1975
+5,"""Nordrhein-Westfalen""",5,DIE VIOLETTEN,0,0
+5,"""Nordrhein-Westfalen""",5,MLPD,4599,4600
+5,"""Nordrhein-Westfalen""",5,Volksabstimmung,1748,17622
+5,"""Nordrhein-Westfalen""",5,PSG,0,2155
+5,"""Nordrhein-Westfalen""",5,AfD,171511,372258
+5,"""Nordrhein-Westfalen""",5,BIG,0,10705
+5,"""Nordrhein-Westfalen""",5,pro Deutschland,0,23243
+5,"""Nordrhein-Westfalen""",5,DIE RECHTE,0,2245
+5,"""Nordrhein-Westfalen""",5,DIE FRAUEN,0,0
+5,"""Nordrhein-Westfalen""",5,FREIE WÄHLER,18250,25127
+5,"""Nordrhein-Westfalen""",5,Nichtwähler,0,11349
+5,"""Nordrhein-Westfalen""",5,PARTEI DER VERNUNFT,0,6888
+5,"""Nordrhein-Westfalen""",5,Die PARTEI,5192,37776
+5,"""Nordrhein-Westfalen""",5,B,0,0
+5,"""Nordrhein-Westfalen""",5,BGD,0,0
+5,"""Nordrhein-Westfalen""",5,DKP,0,0
+5,"""Nordrhein-Westfalen""",5,NEIN!,0,0
+5,"""Nordrhein-Westfalen""",5,Uebrige,5925,0
+6,"""Hessen""",6,CDU,1399206,1232994
+6,"""Hessen""",6,SPD,1080828,906906
+6,"""Hessen""",6,FDP,81708,175144
+6,"""Hessen""",6,LINKE,167135,188654
+6,"""Hessen""",6,GRUENE,236653,313135
+6,"""Hessen""",6,CSU,0,0
+6,"""Hessen""",6,PIRATEN,74084,64655
+6,"""Hessen""",6,NPD,38635,34115
+6,"""Hessen""",6,Tierschutzpartei,0,0
+6,"""Hessen""",6,REP,1239,8402
+6,"""Hessen""",6,ÖDP,0,0
+6,"""Hessen""",6,FAMILIE,0,0
+6,"""Hessen""",6,Bündnis 21/RRP,0,0
+6,"""Hessen""",6,RENTNER,0,0
+6,"""Hessen""",6,BP,0,0
+6,"""Hessen""",6,PBC,0,0
+6,"""Hessen""",6,BüSo,613,1536
+6,"""Hessen""",6,DIE VIOLETTEN,0,0
+6,"""Hessen""",6,MLPD,325,1071
+6,"""Hessen""",6,Volksabstimmung,0,0
+6,"""Hessen""",6,PSG,0,1444
+6,"""Hessen""",6,AfD,37910,176319
+6,"""Hessen""",6,BIG,0,0
+6,"""Hessen""",6,pro Deutschland,0,3754
+6,"""Hessen""",6,DIE RECHTE,0,0
+6,"""Hessen""",6,DIE FRAUEN,0,0
+6,"""Hessen""",6,FREIE WÄHLER,11727,24929
+6,"""Hessen""",6,Nichtwähler,0,0
+6,"""Hessen""",6,PARTEI DER VERNUNFT,0,0
+6,"""Hessen""",6,Die PARTEI,3869,15033
+6,"""Hessen""",6,B,0,0
+6,"""Hessen""",6,BGD,0,0
+6,"""Hessen""",6,DKP,0,0
+6,"""Hessen""",6,NEIN!,0,0
+6,"""Hessen""",6,Uebrige,7337,0
+7,"""Rheinland-Pfalz""",7,CDU,1026360,958655
+7,"""Rheinland-Pfalz""",7,SPD,716029,608910
+7,"""Rheinland-Pfalz""",7,FDP,63585,122640
+7,"""Rheinland-Pfalz""",7,LINKE,105928,120338
+7,"""Rheinland-Pfalz""",7,GRUENE,133256,169372
+7,"""Rheinland-Pfalz""",7,CSU,0,0
+7,"""Rheinland-Pfalz""",7,PIRATEN,55870,49664
+7,"""Rheinland-Pfalz""",7,NPD,25853,23980
+7,"""Rheinland-Pfalz""",7,Tierschutzpartei,0,0
+7,"""Rheinland-Pfalz""",7,REP,5973,8545
+7,"""Rheinland-Pfalz""",7,ÖDP,6091,6588
+7,"""Rheinland-Pfalz""",7,FAMILIE,2995,0
+7,"""Rheinland-Pfalz""",7,Bündnis 21/RRP,0,0
+7,"""Rheinland-Pfalz""",7,RENTNER,0,0
+7,"""Rheinland-Pfalz""",7,BP,0,0
+7,"""Rheinland-Pfalz""",7,PBC,0,0
+7,"""Rheinland-Pfalz""",7,BüSo,286,0
+7,"""Rheinland-Pfalz""",7,DIE VIOLETTEN,0,0
+7,"""Rheinland-Pfalz""",7,MLPD,281,859
+7,"""Rheinland-Pfalz""",7,Volksabstimmung,0,0
+7,"""Rheinland-Pfalz""",7,PSG,0,0
+7,"""Rheinland-Pfalz""",7,AfD,6316,106414
+7,"""Rheinland-Pfalz""",7,BIG,0,0
+7,"""Rheinland-Pfalz""",7,pro Deutschland,0,4451
+7,"""Rheinland-Pfalz""",7,DIE RECHTE,0,0
+7,"""Rheinland-Pfalz""",7,DIE FRAUEN,0,0
+7,"""Rheinland-Pfalz""",7,FREIE WÄHLER,48110,28159
+7,"""Rheinland-Pfalz""",7,Nichtwähler,0,0
+7,"""Rheinland-Pfalz""",7,PARTEI DER VERNUNFT,2484,5922
+7,"""Rheinland-Pfalz""",7,Die PARTEI,952,0
+7,"""Rheinland-Pfalz""",7,B,0,0
+7,"""Rheinland-Pfalz""",7,BGD,0,0
+7,"""Rheinland-Pfalz""",7,DKP,0,0
+7,"""Rheinland-Pfalz""",7,NEIN!,0,0
+7,"""Rheinland-Pfalz""",7,Uebrige,895,0
+8,"""Baden-Württemberg""",8,CDU,2873905,2576606
+8,"""Baden-Württemberg""",8,SPD,1332623,1160424
+8,"""Baden-Württemberg""",8,FDP,164210,348317
+8,"""Baden-Württemberg""",8,LINKE,236251,272456
+8,"""Baden-Württemberg""",8,GRUENE,614298,623294
+8,"""Baden-Württemberg""",8,CSU,0,0
+8,"""Baden-Württemberg""",8,PIRATEN,113966,130767
+8,"""Baden-Württemberg""",8,NPD,66608,56302
+8,"""Baden-Württemberg""",8,Tierschutzpartei,0,43277
+8,"""Baden-Württemberg""",8,REP,8245,21847
+8,"""Baden-Württemberg""",8,ÖDP,30607,23704
+8,"""Baden-Württemberg""",8,FAMILIE,0,0
+8,"""Baden-Württemberg""",8,Bündnis 21/RRP,0,0
+8,"""Baden-Württemberg""",8,RENTNER,0,14472
+8,"""Baden-Württemberg""",8,BP,0,0
+8,"""Baden-Württemberg""",8,PBC,0,12878
+8,"""Baden-Württemberg""",8,BüSo,282,1042
+8,"""Baden-Württemberg""",8,DIE VIOLETTEN,972,0
+8,"""Baden-Württemberg""",8,MLPD,2099,2941
+8,"""Baden-Württemberg""",8,Volksabstimmung,0,11032
+8,"""Baden-Württemberg""",8,PSG,0,0
+8,"""Baden-Württemberg""",8,AfD,133727,295988
+8,"""Baden-Württemberg""",8,BIG,0,3529
+8,"""Baden-Württemberg""",8,pro Deutschland,0,4595
+8,"""Baden-Württemberg""",8,DIE RECHTE,0,0
+8,"""Baden-Württemberg""",8,DIE FRAUEN,0,0
+8,"""Baden-Württemberg""",8,FREIE WÄHLER,36305,33479
+8,"""Baden-Württemberg""",8,Nichtwähler,0,0
+8,"""Baden-Württemberg""",8,PARTEI DER VERNUNFT,0,5069
+8,"""Baden-Württemberg""",8,Die PARTEI,1677,0
+8,"""Baden-Württemberg""",8,B,0,0
+8,"""Baden-Württemberg""",8,BGD,0,0
+8,"""Baden-Württemberg""",8,DKP,231,0
+8,"""Baden-Württemberg""",8,NEIN!,0,0
+8,"""Baden-Württemberg""",8,Uebrige,11405,0
+9,"""Bayern""",9,CDU,0,0
+9,"""Bayern""",9,SPD,1443710,1314009
+9,"""Bayern""",9,FDP,183259,334158
+9,"""Bayern""",9,LINKE,225218,248920
+9,"""Bayern""",9,GRUENE,505800,552818
+9,"""Bayern""",9,CSU,3544079,3243569
+9,"""Bayern""",9,PIRATEN,131872,127934
+9,"""Bayern""",9,NPD,59721,56737
+9,"""Bayern""",9,Tierschutzpartei,0,46937
+9,"""Bayern""",9,REP,8235,27457
+9,"""Bayern""",9,ÖDP,84583,68365
+9,"""Bayern""",9,FAMILIE,0,0
+9,"""Bayern""",9,Bündnis 21/RRP,2747,3032
+9,"""Bayern""",9,RENTNER,0,0
+9,"""Bayern""",9,BP,28430,57395
+9,"""Bayern""",9,PBC,0,0
+9,"""Bayern""",9,BüSo,1519,1375
+9,"""Bayern""",9,DIE VIOLETTEN,1087,8211
+9,"""Bayern""",9,MLPD,448,1757
+9,"""Bayern""",9,Volksabstimmung,0,0
+9,"""Bayern""",9,PSG,0,0
+9,"""Bayern""",9,AfD,146714,283570
+9,"""Bayern""",9,BIG,0,0
+9,"""Bayern""",9,pro Deutschland,735,4874
+9,"""Bayern""",9,DIE RECHTE,0,0
+9,"""Bayern""",9,DIE FRAUEN,0,12148
+9,"""Bayern""",9,FREIE WÄHLER,192702,180649
+9,"""Bayern""",9,Nichtwähler,0,0
+9,"""Bayern""",9,PARTEI DER VERNUNFT,339,6840
+9,"""Bayern""",9,Die PARTEI,2260,0
+9,"""Bayern""",9,B,0,0
+9,"""Bayern""",9,BGD,0,0
+9,"""Bayern""",9,DKP,0,0
+9,"""Bayern""",9,NEIN!,290,0
+9,"""Bayern""",9,Uebrige,7555,0
+10,"""Saarland""",10,CDU,234133,212368
+10,"""Saarland""",10,SPD,199723,174592
+10,"""Saarland""",10,FDP,8393,21506
+10,"""Saarland""",10,LINKE,48977,56045
+10,"""Saarland""",10,GRUENE,21746,31998
+10,"""Saarland""",10,CSU,0,0
+10,"""Saarland""",10,PIRATEN,13880,14693
+10,"""Saarland""",10,NPD,9231,9691
+10,"""Saarland""",10,Tierschutzpartei,0,0
+10,"""Saarland""",10,REP,0,0
+10,"""Saarland""",10,ÖDP,0,0
+10,"""Saarland""",10,FAMILIE,0,7449
+10,"""Saarland""",10,Bündnis 21/RRP,0,0
+10,"""Saarland""",10,RENTNER,0,0
+10,"""Saarland""",10,BP,0,0
+10,"""Saarland""",10,PBC,0,0
+10,"""Saarland""",10,BüSo,0,0
+10,"""Saarland""",10,DIE VIOLETTEN,0,0
+10,"""Saarland""",10,MLPD,267,361
+10,"""Saarland""",10,Volksabstimmung,0,0
+10,"""Saarland""",10,PSG,0,0
+10,"""Saarland""",10,AfD,24912,29291
+10,"""Saarland""",10,BIG,0,0
+10,"""Saarland""",10,pro Deutschland,0,902
+10,"""Saarland""",10,DIE RECHTE,0,0
+10,"""Saarland""",10,DIE FRAUEN,0,0
+10,"""Saarland""",10,FREIE WÄHLER,0,3664
+10,"""Saarland""",10,Nichtwähler,0,0
+10,"""Saarland""",10,PARTEI DER VERNUNFT,687,0
+10,"""Saarland""",10,Die PARTEI,0,0
+10,"""Saarland""",10,B,0,0
+10,"""Saarland""",10,BGD,0,0
+10,"""Saarland""",10,DKP,0,0
+10,"""Saarland""",10,NEIN!,0,0
+10,"""Saarland""",10,Uebrige,0,0
+11,"""Berlin""",11,CDU,536332,508643
+11,"""Berlin""",11,SPD,455138,439387
+11,"""Berlin""",11,FDP,25867,63616
+11,"""Berlin""",11,LINKE,333148,330507
+11,"""Berlin""",11,GRUENE,243259,220737
+11,"""Berlin""",11,CSU,0,0
+11,"""Berlin""",11,PIRATEN,56911,64018
+11,"""Berlin""",11,NPD,30041,27014
+11,"""Berlin""",11,Tierschutzpartei,0,0
+11,"""Berlin""",11,REP,0,2564
+11,"""Berlin""",11,ÖDP,0,3612
+11,"""Berlin""",11,FAMILIE,0,0
+11,"""Berlin""",11,Bündnis 21/RRP,84,0
+11,"""Berlin""",11,RENTNER,0,0
+11,"""Berlin""",11,BP,0,0
+11,"""Berlin""",11,PBC,0,0
+11,"""Berlin""",11,BüSo,2637,1810
+11,"""Berlin""",11,DIE VIOLETTEN,457,0
+11,"""Berlin""",11,MLPD,618,1410
+11,"""Berlin""",11,Volksabstimmung,0,0
+11,"""Berlin""",11,PSG,0,965
+11,"""Berlin""",11,AfD,67483,88060
+11,"""Berlin""",11,BIG,2428,3509
+11,"""Berlin""",11,pro Deutschland,1101,5665
+11,"""Berlin""",11,DIE RECHTE,0,0
+11,"""Berlin""",11,DIE FRAUEN,0,0
+11,"""Berlin""",11,FREIE WÄHLER,8138,7531
+11,"""Berlin""",11,Nichtwähler,0,0
+11,"""Berlin""",11,PARTEI DER VERNUNFT,0,0
+11,"""Berlin""",11,Die PARTEI,16057,18673
+11,"""Berlin""",11,B,624,0
+11,"""Berlin""",11,BGD,0,0
+11,"""Berlin""",11,DKP,261,0
+11,"""Berlin""",11,NEIN!,0,0
+11,"""Berlin""",11,Uebrige,5176,0
+12,"""Brandenburg""",12,CDU,492236,482601
+12,"""Brandenburg""",12,SPD,367713,321174
+12,"""Brandenburg""",12,FDP,21252,35365
+12,"""Brandenburg""",12,LINKE,330627,311312
+12,"""Brandenburg""",12,GRUENE,53549,65182
+12,"""Brandenburg""",12,CSU,0,0
+12,"""Brandenburg""",12,PIRATEN,39472,30785
+12,"""Brandenburg""",12,NPD,46702,35578
+12,"""Brandenburg""",12,Tierschutzpartei,0,0
+12,"""Brandenburg""",12,REP,924,2488
+12,"""Brandenburg""",12,ÖDP,0,0
+12,"""Brandenburg""",12,FAMILIE,0,0
+12,"""Brandenburg""",12,Bündnis 21/RRP,0,0
+12,"""Brandenburg""",12,RENTNER,0,0
+12,"""Brandenburg""",12,BP,0,0
+12,"""Brandenburg""",12,PBC,0,0
+12,"""Brandenburg""",12,BüSo,0,0
+12,"""Brandenburg""",12,DIE VIOLETTEN,0,0
+12,"""Brandenburg""",12,MLPD,0,1581
+12,"""Brandenburg""",12,Volksabstimmung,0,0
+12,"""Brandenburg""",12,PSG,0,0
+12,"""Brandenburg""",12,AfD,0,83075
+12,"""Brandenburg""",12,BIG,0,0
+12,"""Brandenburg""",12,pro Deutschland,0,5805
+12,"""Brandenburg""",12,DIE RECHTE,0,0
+12,"""Brandenburg""",12,DIE FRAUEN,0,0
+12,"""Brandenburg""",12,FREIE WÄHLER,9860,13416
+12,"""Brandenburg""",12,Nichtwähler,0,0
+12,"""Brandenburg""",12,PARTEI DER VERNUNFT,0,0
+12,"""Brandenburg""",12,Die PARTEI,901,0
+12,"""Brandenburg""",12,B,0,0
+12,"""Brandenburg""",12,BGD,0,0
+12,"""Brandenburg""",12,DKP,1207,0
+12,"""Brandenburg""",12,NEIN!,0,0
+12,"""Brandenburg""",12,Uebrige,19202,0
+13,"""Mecklenburg-Vorpommern""",13,CDU,384607,369048
+13,"""Mecklenburg-Vorpommern""",13,SPD,165660,154431
+13,"""Mecklenburg-Vorpommern""",13,FDP,11891,18968
+13,"""Mecklenburg-Vorpommern""",13,LINKE,204479,186871
+13,"""Mecklenburg-Vorpommern""",13,GRUENE,33232,37716
+13,"""Mecklenburg-Vorpommern""",13,CSU,0,0
+13,"""Mecklenburg-Vorpommern""",13,PIRATEN,19783,16563
+13,"""Mecklenburg-Vorpommern""",13,NPD,29218,23735
+13,"""Mecklenburg-Vorpommern""",13,Tierschutzpartei,0,0
+13,"""Mecklenburg-Vorpommern""",13,REP,0,663
+13,"""Mecklenburg-Vorpommern""",13,ÖDP,0,0
+13,"""Mecklenburg-Vorpommern""",13,FAMILIE,0,0
+13,"""Mecklenburg-Vorpommern""",13,Bündnis 21/RRP,0,0
+13,"""Mecklenburg-Vorpommern""",13,RENTNER,0,0
+13,"""Mecklenburg-Vorpommern""",13,BP,0,0
+13,"""Mecklenburg-Vorpommern""",13,PBC,0,0
+13,"""Mecklenburg-Vorpommern""",13,BüSo,0,0
+13,"""Mecklenburg-Vorpommern""",13,DIE VIOLETTEN,0,0
+13,"""Mecklenburg-Vorpommern""",13,MLPD,1036,1166
+13,"""Mecklenburg-Vorpommern""",13,Volksabstimmung,0,0
+13,"""Mecklenburg-Vorpommern""",13,PSG,0,0
+13,"""Mecklenburg-Vorpommern""",13,AfD,0,48885
+13,"""Mecklenburg-Vorpommern""",13,BIG,0,0
+13,"""Mecklenburg-Vorpommern""",13,pro Deutschland,0,1693
+13,"""Mecklenburg-Vorpommern""",13,DIE RECHTE,0,0
+13,"""Mecklenburg-Vorpommern""",13,DIE FRAUEN,0,0
+13,"""Mecklenburg-Vorpommern""",13,FREIE WÄHLER,11713,8004
+13,"""Mecklenburg-Vorpommern""",13,Nichtwähler,0,0
+13,"""Mecklenburg-Vorpommern""",13,PARTEI DER VERNUNFT,0,0
+13,"""Mecklenburg-Vorpommern""",13,Die PARTEI,0,0
+13,"""Mecklenburg-Vorpommern""",13,B,0,0
+13,"""Mecklenburg-Vorpommern""",13,BGD,0,0
+13,"""Mecklenburg-Vorpommern""",13,DKP,0,0
+13,"""Mecklenburg-Vorpommern""",13,NEIN!,0,0
+13,"""Mecklenburg-Vorpommern""",13,Uebrige,4125,0
+14,"""Sachsen""",14,CDU,1080087,994601
+14,"""Sachsen""",14,SPD,375941,340819
+14,"""Sachsen""",14,FDP,55673,71259
+14,"""Sachsen""",14,LINKE,500300,467045
+14,"""Sachsen""",14,GRUENE,103470,113916
+14,"""Sachsen""",14,CSU,0,0
+14,"""Sachsen""",14,PIRATEN,57250,58561
+14,"""Sachsen""",14,NPD,99553,76436
+14,"""Sachsen""",14,Tierschutzpartei,0,0
+14,"""Sachsen""",14,REP,0,0
+14,"""Sachsen""",14,ÖDP,0,0
+14,"""Sachsen""",14,FAMILIE,0,0
+14,"""Sachsen""",14,Bündnis 21/RRP,0,0
+14,"""Sachsen""",14,RENTNER,0,0
+14,"""Sachsen""",14,BP,0,0
+14,"""Sachsen""",14,PBC,0,0
+14,"""Sachsen""",14,BüSo,11274,5076
+14,"""Sachsen""",14,DIE VIOLETTEN,0,0
+14,"""Sachsen""",14,MLPD,554,2564
+14,"""Sachsen""",14,Volksabstimmung,0,0
+14,"""Sachsen""",14,PSG,0,0
+14,"""Sachsen""",14,AfD,0,157781
+14,"""Sachsen""",14,BIG,0,0
+14,"""Sachsen""",14,pro Deutschland,2979,9736
+14,"""Sachsen""",14,DIE RECHTE,0,0
+14,"""Sachsen""",14,DIE FRAUEN,0,0
+14,"""Sachsen""",14,FREIE WÄHLER,27254,34858
+14,"""Sachsen""",14,Nichtwähler,0,0
+14,"""Sachsen""",14,PARTEI DER VERNUNFT,0,0
+14,"""Sachsen""",14,Die PARTEI,3852,0
+14,"""Sachsen""",14,B,0,0
+14,"""Sachsen""",14,BGD,1431,0
+14,"""Sachsen""",14,DKP,0,0
+14,"""Sachsen""",14,NEIN!,0,0
+14,"""Sachsen""",14,Uebrige,5275,0
+15,"""Sachsen-Anhalt""",15,CDU,491418,485781
+15,"""Sachsen-Anhalt""",15,SPD,230859,214731
+15,"""Sachsen-Anhalt""",15,FDP,20679,30998
+15,"""Sachsen-Anhalt""",15,LINKE,299032,282319
+15,"""Sachsen-Anhalt""",15,GRUENE,38929,46858
+15,"""Sachsen-Anhalt""",15,CSU,0,0
+15,"""Sachsen-Anhalt""",15,PIRATEN,25756,22753
+15,"""Sachsen-Anhalt""",15,NPD,26085,25900
+15,"""Sachsen-Anhalt""",15,Tierschutzpartei,4437,0
+15,"""Sachsen-Anhalt""",15,REP,0,0
+15,"""Sachsen-Anhalt""",15,ÖDP,0,1978
+15,"""Sachsen-Anhalt""",15,FAMILIE,0,0
+15,"""Sachsen-Anhalt""",15,Bündnis 21/RRP,0,0
+15,"""Sachsen-Anhalt""",15,RENTNER,0,0
+15,"""Sachsen-Anhalt""",15,BP,0,0
+15,"""Sachsen-Anhalt""",15,PBC,0,0
+15,"""Sachsen-Anhalt""",15,BüSo,0,0
+15,"""Sachsen-Anhalt""",15,DIE VIOLETTEN,0,0
+15,"""Sachsen-Anhalt""",15,MLPD,1241,1798
+15,"""Sachsen-Anhalt""",15,Volksabstimmung,0,0
+15,"""Sachsen-Anhalt""",15,PSG,0,0
+15,"""Sachsen-Anhalt""",15,AfD,16657,49661
+15,"""Sachsen-Anhalt""",15,BIG,0,0
+15,"""Sachsen-Anhalt""",15,pro Deutschland,0,3680
+15,"""Sachsen-Anhalt""",15,DIE RECHTE,0,0
+15,"""Sachsen-Anhalt""",15,DIE FRAUEN,0,0
+15,"""Sachsen-Anhalt""",15,FREIE WÄHLER,18070,12358
+15,"""Sachsen-Anhalt""",15,Nichtwähler,0,0
+15,"""Sachsen-Anhalt""",15,PARTEI DER VERNUNFT,0,0
+15,"""Sachsen-Anhalt""",15,Die PARTEI,0,0
+15,"""Sachsen-Anhalt""",15,B,0,0
+15,"""Sachsen-Anhalt""",15,BGD,0,0
+15,"""Sachsen-Anhalt""",15,DKP,0,0
+15,"""Sachsen-Anhalt""",15,NEIN!,0,0
+15,"""Sachsen-Anhalt""",15,Uebrige,3344,0
+16,"""Thüringen""",16,CDU,508083,477283
+16,"""Thüringen""",16,SPD,236502,198714
+16,"""Thüringen""",16,FDP,19282,32101
+16,"""Thüringen""",16,LINKE,298821,288615
+16,"""Thüringen""",16,GRUENE,45926,60511
+16,"""Thüringen""",16,CSU,0,0
+16,"""Thüringen""",16,PIRATEN,30780,29499
+16,"""Thüringen""",16,NPD,46036,39107
+16,"""Thüringen""",16,Tierschutzpartei,0,0
+16,"""Thüringen""",16,REP,0,2593
+16,"""Thüringen""",16,ÖDP,3860,7900
+16,"""Thüringen""",16,FAMILIE,0,0
+16,"""Thüringen""",16,Bündnis 21/RRP,0,0
+16,"""Thüringen""",16,RENTNER,0,0
+16,"""Thüringen""",16,BP,0,0
+16,"""Thüringen""",16,PBC,0,0
+16,"""Thüringen""",16,BüSo,0,0
+16,"""Thüringen""",16,DIE VIOLETTEN,0,0
+16,"""Thüringen""",16,MLPD,835,1744
+16,"""Thüringen""",16,Volksabstimmung,0,0
+16,"""Thüringen""",16,PSG,0,0
+16,"""Thüringen""",16,AfD,23981,76013
+16,"""Thüringen""",16,BIG,0,0
+16,"""Thüringen""",16,pro Deutschland,0,0
+16,"""Thüringen""",16,DIE RECHTE,0,0
+16,"""Thüringen""",16,DIE FRAUEN,0,0
+16,"""Thüringen""",16,FREIE WÄHLER,13874,17613
+16,"""Thüringen""",16,Nichtwähler,0,0
+16,"""Thüringen""",16,PARTEI DER VERNUNFT,351,0
+16,"""Thüringen""",16,Die PARTEI,0,0
+16,"""Thüringen""",16,B,0,0
+16,"""Thüringen""",16,BGD,0,0
+16,"""Thüringen""",16,DKP,0,0
+16,"""Thüringen""",16,NEIN!,0,0
+16,"""Thüringen""",16,Uebrige,1053,0

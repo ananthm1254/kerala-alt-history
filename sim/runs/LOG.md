@@ -142,3 +142,23 @@
 | firms-1938-1947-s1938 | 2026-10-19 | firms | 1938-1947 | 1938 | — | 1947: modern capital 2937 lakh (1913 Rs), state share 53.5%, Kerala-owned 23.3%, European 16.5%; employment 547,994; groups 469; panics so far 3 |
 | econ-1938-1947-s1938 | 2026-10-19 | econ | 1938-1947 | 1938 | — | 1947: revenue Rs 1908 lakh (8.1% of GDP), schools Rs 372 lakh, state-enterprise profit Rs 60.8 lakh, debt Rs 183 lakh, reserve Rs 1491 lakh |
 | elec-1938-1947-s1943 | 2026-10-19 | elec | 1938-1947 | 1943 | — | 1941 (party, electorate 60.3% of adults): communist_party 35, community_lists 7, independents 0, kerala_state_congress 81, loyalist 22, muslim_league 5; 1946 (party, electorate 100.0% of adults): communist_party 13, community_lists 4, independents 0, kerala_state_congress 140, loyalist 0, muslim_league 3 |
+| pol-1946-backfill-s1946 | 2026-10-20 | pol | 1946-backfill | 1946 | — | Seat-level back-fill of the canon 1946 general election (totals unchanged). |
+| kickoff-1948-preview-s1948 | 2026-10-20 | kickoff | 1948 | 1948 | — | Preview for the 1947-48 proposal (not canon). 1948: population 1 Jan 1949 16.71 M; R 1.116; adult literacy 60.6%; revenue Rs 2167 lakh; surplus before defence Rs 440 lakh; CPK line draw: agitation |
+| leg-1947-1948-s1948 | 2026-10-20 | leg | 1947-1948 | 1948 | — | 1947: 15 Acts, 1948: 18 Acts; 3 proposals; constitution: recommended {'mover': 'government_resolution', 'session': '1948-spring', 'form': 'assembly_as_ca'} |
+| month-1947-1948-s1948 | 2026-10-20 | month | 1947-1948 | 1948 | — | Aug 1947 - Dec 1948: CPI 283.6 -> 341.8; approval 47.6% -> 39.8%; hazards fired 7; politics proposals 0 |
+| econ-1948-benchmark-s0 | 2026-10-21 | econ | 1948 | 0 | — | 1948 benchmark (E0-5), approved by the user 2026-10-21 |
+| econ-1960-1990-real-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1-1 real mode 1960-1990, 1 draw(s): production and prices only (no remittances, fiscal or external modules yet) |
+| econ-1960-1990-real-e1-s0 | 2026-10-21 | econ | 1960-1990 | 0 | — | E1 real mode 1960-1990, 1 draw(s): all blocks joined (pipeline.py) |
+| econ-1948-1952-sovereign-e1-s0 | 2026-10-21 | econ | 1948-1952 | 0 | — | E1 sovereign mode 1948-1952, 1 draw(s): all blocks joined (pipeline.py) |
+| kickoff-1949-preview-s1949 | 2026-10-22 | kickoff | 1949 | 1949 | — | Preview for the 1949 proposal (not canon). Population 1 Jan 1950 17.12 M; R 1.121; adult literacy 61.3%; ME 1125 revenue Rs 2442 lakh, revenue surplus Rs 33 lakh; CPK line draw: parliamentary |
+| leg-1949-s1949 | 2026-10-22 | leg | 1949 | 1949 | — | 1949: 58 sittings, 39 Acts; Speaker V. Itty Kurian; Constituent Assembly sitting (26 sittings, 1 of 215 articles, questions done []); 0 proposals |
+| month-1949-s1949 | 2026-10-22 | month | 1949 | 1949 | — | 1949: CPI 345.4 -> 352.1; approval 39.4% -> 37.5%; CPK switch 1949-04; hazards fired 5; ME 1125 revenue surplus Rs -37 lakh (revised 72) |
+| kickoff-1950-preview-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
+| kickoff-1950-allengines-s1950 | 2026-10-22 | kickoff | 1950 | 1950 | — | 1950 kickoff: demography with malaria, ME 1126 with the ledger and the boom, World ensemble to Feb 1951 |
+| world-1947-08_1951-02-month-1950-s1950 | 2026-10-22 | world | 1947-08_1951-02 | 1950 | — |  |
+| kickoff-1951-preview-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1954-12 |
+| kickoff-1951-industry-slow-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
+| kickoff-1951-industry-borrow-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
+| kickoff-1951-industry-leave-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
+| kickoff-1951-industry-power_first-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
+| world-1951-03_1951-12-month-1951-s1951 | 2026-10-23 | world | 1951-03_1951-12 | 1951 | — | 1951 month run, March-December, from the 1950 month run's World (parts 1-3 approved) |

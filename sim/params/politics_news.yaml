@@ -1,0 +1,27 @@
+# How World news moves the politics engine (sim/BUILD-PLAN.md P1, the events-to-politics link; kerala_sim.world.news).
+# A hazard that fires in a native month becomes an event dict of the shape sentiment.step takes (grievance, approval,
+# salience, target) and is passed to politics for `months` months, starting the month after it fired (A-PO-N1: one
+# month's lag, since hazards and politics are drawn in the same month). Sizes are Claude's (A-PO-N2, weak), set against
+# the canon's own news events: partition 0.15-0.20 religion, Hyderabad 0.20, Ayodhya 0.08, the Pope's decree 0.04, the
+# Chinese revolution 0.03 land and wages, the devaluation -0.005 approval. News from imported (canon) months is never
+# applied (A-PO-N3).
+lag_months: 1
+# Strength approved by the user 2026-10-22 (1950 proposal, item C, option c): the sizes below are 3 x the first
+# setting and the durations 2 x, with no single grievance above 0.20 (the canon's Hyderabad news); only
+# communal_deadly hits the cap (0.30 -> 0.20). The first setting is in git history (T-0015).
+hazards:
+  strike:          {months: 6,  grievance: {wages: 0.12}, approval: -0.015, target: {class: [worker, labourer]}}
+  general_strike:  {months: 6,  grievance: {wages: 0.18, prices: 0.09}, approval: -0.03}
+  firing:          {months: 12, grievance: {wages: 0.12}, approval: -0.06}
+  land_clash:      {months: 6,  grievance: {land: 0.15}, target: {class: [tenant, labourer], division: [malabar]}}
+  jenmi:           {months: 6,  grievance: {land: 0.09}, target: {division: [malabar]}}
+  communal_minor:  {months: 4,  grievance: {religion: 0.12}, target: {community: [muslim, savarna], division: [malabar, canara]}}
+  communal_deadly: {months: 12, grievance: {religion: 0.20}, approval: -0.03, target: {community: [muslim, savarna]}}
+  tamil:           {months: 6,  grievance: {language: 0.18}, target: {language: [other], division: [travancore]}}
+  kannada:         {months: 6,  grievance: {language: 0.15}, target: {language: [other], division: [canara]}}
+  epidemic:        {months: 6,  approval: -0.045}
+  landslide:       {months: 4,  approval: -0.015}
+  cyclone:         {months: 4,  approval: -0.015}
+  bank:            {months: 6,  grievance: {prices: 0.09}, approval: -0.03}
+# crown: none (a fired crown hazard is a proposal for the user, not news).
+dated: []   # approved news for native months: {label: "YYYY-MM", months: n, grievance: {...}, approval: x, target: {...}, source: "..."}

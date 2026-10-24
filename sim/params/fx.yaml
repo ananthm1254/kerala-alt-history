@@ -1,0 +1,20 @@
+# The Kerala rupee's exchange-rate regime (user decision 2026-10-22, timeline/1950/_year.md A3; A-MO6..8).
+# From par_from the Kerala rupee has a par in US dollars. When an anchor currency's dollar value changes (a parity
+# event below), the Reserve Bank of Kerala resets the par by the published basket rule:
+#   new par = old par x prod_i (new_usd_i / old_usd_i) ^ w_i      (A-MO6; the dollar's own ratio is 1)
+# Only real, sourced parity changes go in `anchors`. Later ones (India 1966, sterling 1967, the dollar 1971) are added
+# with sources when the simulation reaches them.
+par_from: "1950-08"          # the changeover, when the Indian rupee stops being legal tender (canon). A K7 fact
+                             # krs_par_from (effects.facts) moves it
+par_usd: 0.21                # US dollars per Kerala rupee at par_from: today's rate (A-MO6)
+basket: {INR: 0.5, GBP: 0.3, USD: 0.2}     # placeholder weights (A-MO6, weak) until trade shares are measured
+reserve_shift_months: 12     # A-MO7: the RBK moves its reserves from Indian-rupee assets to the basket's mix over 12 months
+anchors:                     # US dollars per unit of each anchor currency, by month of effect
+  INR:
+    - {from: "1947-08", usd: 0.30225, source: "research/real/1949.md (par before the devaluation)"}
+    - {from: "1949-09", usd: 0.2100, source: "research/real/1949.md (devaluation of 19 September 1949)"}
+  GBP:
+    - {from: "1947-08", usd: 4.03, source: "research/real/1949.md"}
+    - {from: "1949-09", usd: 2.80, source: "research/real/1949.md (devaluation of 18 September 1949)"}
+  USD:
+    - {from: "1947-08", usd: 1.0, source: "numeraire"}

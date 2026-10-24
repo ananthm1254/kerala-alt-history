@@ -1,0 +1,22 @@
+# Sessions, sittings and bills passed per term: Travancore, Cochin, Travancore-Cochin and Kerala legislatures.
+# years = approximate span used for per-year rates (first sitting or constitution to dissolution). Blank = not in the source.
+body,term,start,end,years,sessions,sittings,bills_passed,source,accessed,notes
+Travancore Sri Mulam Assembly,1st,1933-01,1937,4.0,9,,102,https://niyamasabha.org/codes/ginfo_2_2.htm,2026-10-20,"lower house under the 1932 Regulation; the 1st Sri Chitra State Council passed 58 bills"
+Travancore Sri Mulam Assembly,3rd,1944,1947-09,3.5,4,,,https://niyamasabha.org/codes/ginfo_2_2.htm,2026-10-20,"Third Assembly and Council held 4 sessions each"
+Travancore Representative Body,1948-49,1948-03-20,1949-06,1.25,,36,20,https://niyamasabha.org/codes/ginfo_2_3.htm,2026-10-20,"120 members by adult franchise; sat as constituent body and legislature; end date approximate (merger July 1949)"
+Cochin Legislative Assembly,1948-49,1948,1949-06,1.25,,19,29,https://niyamasabha.org/codes/ginfo_2_3.htm,2026-10-20,"58 members; responsible government from 14 Aug 1947; dates approximate"
+Travancore-Cochin Legislative Assembly,1st,1949-07,1951-12,2.4,7,,71,https://niyamasabha.org/codes/ginfo_2_3.htm,2026-10-20,"178 members (merged bodies)"
+Travancore-Cochin Legislative Assembly,2nd,1952-02-21,1953-09-23,1.6,5,,28,https://niyamasabha.org/codes/ginfo_2_3.htm,2026-10-20,"109 members; A. J. John ministry voted out 23 Sep 1953 and the Assembly dissolved"
+Travancore-Cochin Legislative Assembly,3rd,1954-03,1956-03-23,2.0,6,,39,https://niyamasabha.org/codes/ginfo_2_3.htm,2026-10-20,"118 members; ministry fell after 6 members resigned; President's rule"
+Kerala Legislative Assembly,1st,1957-03-01,1959-07-31,2.42,7,175,88,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,"ministry dismissed 31 Jul 1959"
+Kerala Legislative Assembly,2nd,1960-02-22,1964-09-10,4.55,12,300,159,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,"end date approximate (no-confidence carried Sep 1964; President's rule)"
+Kerala Legislative Assembly,3rd,1967-03-03,1970-06-26,3.31,7,211,102,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,4th,1970-10-04,1977-03-21,6.46,16,322,226,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,"term extended in three stages"
+Kerala Legislative Assembly,5th,1977-03-22,1979-12-01,2.7,6,143,87,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,"end date approximate"
+Kerala Legislative Assembly,6th,1980-01-25,1982-03-17,2.14,7,112,47,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,"end date approximate; President's rule Oct-Dec 1981"
+Kerala Legislative Assembly,7th,1982-05-24,1987-03-25,4.84,14,249,79,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,8th,1987-03-25,1991-04-05,4.03,11,282,112,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,9th,1991-06-29,1996-03-19,4.72,15,264,83,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,10th,1996-05-14,2001-05-16,5.0,16,268,104,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,11th,2001-05-16,2006-05-12,4.99,,257,165,https://niyamasabha.org/codes/ginfo_2_4.htm,2026-10-20,
+Kerala Legislative Assembly,15th,2021-05,2026-03,4.85,16,204,129,https://prsindia.org/legislatures/state/vital-stats/functioning-of-the-15th-kerala-legislative-assembly,2026-10-20,"129 bills excludes Finance and Appropriation Bills; 50 sitting days in 2021, 41 in 2022, 29 in 2023"

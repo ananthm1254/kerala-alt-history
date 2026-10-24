@@ -1,0 +1,108 @@
+{{Short description|Constituency of the Karnataka legislative assembly in India}}
+{{Use dmy dates|date=April 2018}}
+{{Use Indian English|date=April 2018}}
+{{Infobox Indian constituency
+| name         = Mangalore City South
+| type  = SLA
+| reservation    =  None
+| constituency_no    =  203
+| map_image = 203-Mangalore City South constituency.svg
+| state        = [[Karnataka]]
+| district     = [[Dakshina Kannada]]
+| loksabha_cons = [[Dakshina Kannada Lok Sabha constituency|Dakshina Kannada]]
+| established = 2008
+| electors     = {{formatnum:213244}}<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| mla          = [[D. Vedavyas Kamath]]
+| party        = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by  = [[John Richard Lobo]]
+}}
+
+'''Mangalore City South Assembly constituency''' is one of the [[Karnataka Legislative Assembly|Karnataka Legislative Assemblies]] or [[Vidhan Sabha]] constituencies in [[Karnataka]]. It is one of the three constituencies which represent [[Mangalore]], the others being [[Mangalore Assembly constituency|Mangalore]] and [[Mangalore City North]].<ref name=delimitation2008>{{cite web |url=https://old.eci.gov.in/files/file/3931-delimitation-of-parliamentary-assembly-constituencies-order-2008/ |title=Delimitation of Parliamentary & Assembly Constituencies Order - 2008 |website=Election Commission of India |date=26 November 2008 |accessdate= 12 February 2021}}</ref><ref name=14assemblymemberslist>{{cite web |url=http://kla.kar.nic.in/assembly/member/14assemblymemberslist.htm |title=Fourteenth Karnataka Legislative Assembly |website=kla.kar.nic.in |publisher=[[Karnataka Legislative Assembly]] |accessdate= 3 February 2021}}</ref> The constituency has around 17.5% Muslims and 14% Christians.<ref>{{Cite web |title=Assembly Constituency Details: Mangalore City South |url=https://chanakyya.com/Assembly-Details/Karnataka/Mangalore_City_South |website=chanakyya.com}}</ref>
+
+Mangalore South is part of [[Dakshina Kannada Lok Sabha constituency]].
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]] || [[N. Yogish Bhat]] || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]] || [[John Richard Lobo]] || {{Full party name with color|Indian National Congress}}
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || rowspan="2" | [[D. Vedavyas Kamath]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Mangalore City South <ref name="Karnataka Assembly Elections 2023: Mangalore City South">{{cite news |title=Karnataka Assembly Elections 2023: Mangalore City South |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10203.htm?ac=203 |access-date=9 April 2025 |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250409134942/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10203.htm?ac=203 |archive-date=9 April 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[D. Vedavyas Kamath]] |party = Bharatiya Janata Party |votes = 91,437 |percentage = 56.46% |change = {{increase}}3.49 }}
+{{Election box candidate with party link |candidate = [[John Richard Lobo]] |party = Indian National Congress |votes = 67,475 |percentage = 41.67% |change = {{decrease}}1.46 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,203 |percentage = 0.74% |change = {{increase}}0.09 }}
+{{Election box margin of victory |votes = 23,962 |percentage = 14.80% |change = {{increase}}4.96 }}
+{{Election box turnout |votes = 162,735 |percentage = 66.20% |change = {{decrease}}1.96 }}
+{{Election box total valid |votes= 161,943}}
+{{Election box registered electors |reg. electors = 245,805 |ref = |change = {{increase}}2.38 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}3.49 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Mangalore City South <ref name=election2018>{{cite web |url=https://old.eci.gov.in/files/file/6933-karnataka-2018/ |title=Karnataka Legislative Assembly Election -2018 |publisher=[[Election Commission of India]] |website=eci.gov.in |accessdate=7 September 2021}}</ref><ref name=karCeoResults2018>{{cite web |url=https://www.ceokarnataka.kar.nic.in/GenELC_2018/ResultsACWise.PDF |title=Karnataka 2018 - Candidate-wise Votes Details |date=2018-05-16 |access-date=7 September 2021 |website=ceokarnataka.kar.nic.in |publisher=Chief Election Office - Karnataka}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[D. Vedavyas Kamath]] |party = Bharatiya Janata Party |votes = 86,545 |percentage = 52.97% |change = {{increase}}8.50 }}
+{{Election box candidate with party link |candidate = [[John Richard Lobo]] |party = Indian National Congress |votes = 70,470 |percentage = 43.13% |change = {{decrease}}11.16 }}
+{{Election box candidate with party link |candidate = Sunil Kumar Bajal |party = Communist Party of India (Marxist) |votes = 2,329 |percentage = 1.43% |change = {{decrease}}0.98 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,063 |percentage = 0.65% |change = ''New'' }}
+{{Election box margin of victory |votes = 16,075 |percentage = 9.84% |change = {{increase}}0.01 }}
+{{Election box turnout |votes = 163,656 |percentage = 68.16% |change = {{increase}}3.64 }}
+{{Election box total valid |votes= 163,387}}
+{{Election box registered electors |reg. electors = 240,092 |ref = |change = {{increase}}17.08 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{decrease}}1.32 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Mangalore City South <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[John Richard Lobo]] |party = Indian National Congress |votes = 67,829 |percentage = 54.29% |change = {{increase}}11.13 }}
+{{Election box candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 55,554 |percentage = 44.47% |change = {{decrease}}6.05 }}
+{{Election box candidate with party link |candidate = Vasanth Achari |party = Communist Party of India (Marxist) |votes = 3,016 |percentage = 2.41% |change = {{decrease}}1.03 }}
+{{Election box candidate with party link |candidate = Jaleel Krishnapura |party = Social Democratic Party of India |votes = 1,672 |percentage = 1.34% |change = ''New'' }}
+{{Election box candidate with party link |candidate = S. P. Changappa |party = Janata Dal (Secular) |votes = 1,672 |percentage = 1.34% |change = ''New'' }}
+{{Election box margin of victory |votes = 12,275 |percentage = 9.83% |change = {{increase}}2.47 }}
+{{Election box turnout |votes = 132,318 |percentage = 64.52% |change = {{increase}}0.35 }}
+{{Election box total valid |votes= 124,927}}
+{{Election box registered electors |reg. electors = 205,065 |ref = |change = {{increase}}10.51 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{increase}}3.77 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Mangalore City South <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[N. Yogish Bhat]] |party = Bharatiya Janata Party |votes = 60,133 |percentage = 50.52% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Ivan D'souza |party = Indian National Congress |votes = 51,373 |percentage = 43.16% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Yashavanth Maroli |party = Communist Party of India (Marxist) |votes = 4,089 |percentage = 3.44% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. Vishvanatha |party = Independent politician |votes = 1,728 |percentage = 1.45% |change = ''New'' }}
+{{Election box margin of victory |votes = 8,760 |percentage = 7.36% |change = }}
+{{Election box turnout |votes = 119,073 |percentage = 64.17% |change = }}
+{{Election box total valid |votes= 119,022}}
+{{Election box registered electors |reg. electors = 185,560 |ref = |change =  }}
+{{Election box new seat win |winner = Bharatiya Janata Party |swing = }}
+{{Election box end}}
+
+== See also ==
+* [[Mangalore Assembly constituency]]
+* [[Mangalore City North]]
+
+== References ==
+{{Reflist}}
+
+{{Vidhan Sabha constituencies of Karnataka}}
+{{coords|12.85|74.86|display=title}}
+
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Government of Mangalore]]
+[[Category:Politics of Karnataka]]
+[[Category:2008 establishments in Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

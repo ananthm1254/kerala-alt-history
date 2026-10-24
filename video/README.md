@@ -44,9 +44,13 @@ Repo layout: `video/pipeline/` (library + per-video build scripts), `video/scene
    frame, beats, and which narration word triggers each beat.
 3. **Assets**:
    - basemaps: `pipeline/basemap.py` renders physical terrain for any frame (6K PNG + MapFrame JSON, about 13 s).
-   - illustrations: prompts from `pipeline/prompts.py` (house styles in `style/image_prompts.yaml`), generated in the
-     Gemini app in the built-in browser (thinking level High, about 60 s an image) and filed with
-     `prompts.py --ingest`; offline fallback `pipeline/imagegen.py` (ComfyUI, SD 1.5 with hires fix, about 35 s).
+   - illustrations: prompts from `pipeline/prompts.py` (house styles in `style/image_prompts.yaml`), saved as
+     `KV_HOME/assets/generated/<slug>/prompts/<id>.txt`, then painted headless by `pipeline/agy_paint.py` (the
+     Antigravity CLI's Gemini image tool, about 80 s an image, no browser; from 2026-10-21). agy returns 1376x768,
+     which is upscaled 2x (Lanczos) to the 2752x1536 the build scripts' crop expects: softer than a browser download
+     at 100% (fine for most shots; close push-ins show it). Fallback: the Gemini app in the built-in browser
+     (thinking level High, about 60 s, full 2752x1536) filed with `ingest_downloads.py`; offline fallback
+     `pipeline/imagegen.py` (ComfyUI, SD 1.5 with hires fix, about 35 s).
    - borders: `pipeline/borders.py` builds `assets/borders/<year>.geojson` from modern taluks (geoBoundaries) merged
      into pre-1956 units, with the year's owners, posts and islands from `assets/borders/periods.yaml`; uncertain
      edges dashed. Rivers come from HydroRIVERS (in `basemap.py`). Place coordinates: `assets/places.yaml`.
@@ -110,7 +114,10 @@ $PY video/pipeline/make_wars_for_kerala.py --preview    # 960x540 15 fps; then w
 $PY video/pipeline/make_wars_for_kerala.py --reterrain  # after new paintings: terrain/paintings only, no manim
 $PY video/pipeline/check_video.py cues <slug> video/scenes/<file>.py   # every narration cue exists (run before rendering)
 $PY video/pipeline/check_video.py sheet <slug> <seg>    # frame sheet of one rendered chapter; `frame <slug> <s>` for one frame
-$PY video/pipeline/ingest_downloads.py <slug> <id> <chat-id>   # file a Gemini download (after clicking Download)
+$PY video/pipeline/agy_paint.py <slug> --missing        # paint every prompts/<id>.txt without an image (agy, headless)
+$PY video/pipeline/agy_paint.py <slug> <id> --force     # redo one painting (the old one goes to images/_archive)
+$PY video/pipeline/agy_paint.py <slug> <id> --ref <picture>   # with a reference picture (else from references.yaml used_by)
+$PY video/pipeline/ingest_downloads.py <slug> <id> <chat-id>   # fallback: file a Gemini app download (after clicking Download)
 $PY video/pipeline/thumbnail.py --image <png> --title "The Wars for|Kerala" --years "1757–1799" --out thumb.jpg
 powershell -File video/launch_comfyui.ps1               # ComfyUI GUI at http://127.0.0.1:8188 (low-VRAM)
 ```
@@ -161,7 +168,15 @@ Simplifying the borders to half a screen pixel at each view (`kg.borders`) cut m
 - **Blender**: not installed (user's choice). Possible later use: 3D terrain fly-overs.
 - **Kokoro** for voice: local, Apache-2.0, 82 M parameters, fast on 4 GB. A human or cloned narrator would be an upgrade.
 - **Illustrations:** Gemini app images (prompted as aged period paintings) beat SD 1.5 clearly in the 2026-10-18
-  test; Gemini *API* image generation is not on the user's tier, so the app is driven in the built-in browser.
+  test; Gemini *API* image generation is not on the user's tier, so the app was driven in the built-in browser.
+  Since 2026-10-21 the Antigravity CLI (`agy`, on the user's Google AI Pro plan) paints headless instead
+  (`agy_paint.py`); the 2026-10-21 test on the 1893 bullock-cart prompt matched the browser image in style, with no
+  frame and no Gemini sparkle, but softer detail at 100% (1376x768 native). It passes the house prompt verbatim and
+  records the prompt actually sent in each image's `.json` (flagged if agy changed it). Reference pictures work too
+  (agy's `ImagePaths`; from `references.yaml` `used_by`, or `--ref`): the Vadakkunnathan test followed the photo's
+  gatehouse in the house style. Without the "this Prompt is final" instruction agy's image sub-agent rewrote the
+  prompt for reference shots and drifted to brighter colours, so keep that wording in `ask()`. A Real-ESRGAN 2x/4x model in
+  ComfyUI could replace the Lanczos upscale (download needs the user's OK).
   SD 1.5 stays as the offline fallback; SDXL (licence checked, not downloaded) is the local upgrade path.
 
 ## Next steps (not built yet)

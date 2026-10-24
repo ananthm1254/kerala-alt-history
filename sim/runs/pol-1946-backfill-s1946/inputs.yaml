@@ -1,0 +1,9 @@
+run_id: pol-1946-backfill-s1946
+engine: pol
+period: 1946-backfill
+seed: 1946
+date_run: '2026-10-20'
+inputs:
+  canon: runs\elec-1938-1947-s1943\elections.json
+  draws: 20000
+shocks: []

@@ -1,0 +1,32 @@
+{
+ "revenue": {
+  "land revenue": 123.36889703780473,
+  "customs, excise and stamps": 1867.5065246841586,
+  "income and sales taxes": 238.0790776942803,
+  "state enterprises": 60.822854330510545,
+  "Periyar lease": 0.4
+ },
+ "expenditure": {
+  "general administration and police": 1279.4008627161695,
+  "schools and the university": 429.25888241451065,
+  "institutions (health, research, KIRI)": 90.74625858067145,
+  "interest": 5.49618980462304,
+  "public works": 23.966976937789745,
+  "foreign service, dues, Reserve Bank (5 missions)": 23.0,
+  "the Kerala Defence Force": 131.85,
+  "tenancy tribunals and the labour office": 8.0,
+  "food department (handling loss)": 141.53177929402477
+ },
+ "capital": {
+  "railway purchase (1st of 10 instalments)": 50.0,
+  "Alwaye thorium and rare-earths plant": 50.0
+ },
+ "revenue_total": 2290.1773537467543,
+ "expenditure_total": 2133.250949747789,
+ "capital_total": 100.0,
+ "surplus_revenue_account": 156.92640399896527,
+ "overall": 56.92640399896527,
+ "gdp_crore_rescaled": 464.1897037481248,
+ "income_per_head_rs_rescaled": 284.6170712012577,
+ "india_per_head_rs_official": 255.0
+}

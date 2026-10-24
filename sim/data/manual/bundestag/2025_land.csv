@@ -1,0 +1,481 @@
+nr,name,land,party,erst,zweit
+1,Schleswig-Holstein,1,SPD,424485,352546
+1,Schleswig-Holstein,1,CDU,573541,518424
+1,Schleswig-Holstein,1,GRUENE,279298,279923
+1,Schleswig-Holstein,1,FDP,67541,88147
+1,Schleswig-Holstein,1,AfD,302259,306165
+1,Schleswig-Holstein,1,CSU,0,0
+1,Schleswig-Holstein,1,LINKE,115098,146428
+1,Schleswig-Holstein,1,FREIE WÄHLER,25139,13675
+1,Schleswig-Holstein,1,PARTEI MENSCH UMWELT TIERSCHUTZ,0,0
+1,Schleswig-Holstein,1,Basisdemokratische Partei Deutschland,0,0
+1,Schleswig-Holstein,1,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",2021,13729
+1,Schleswig-Holstein,1,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+1,Schleswig-Holstein,1,Piratenpartei Deutschland,0,0
+1,Schleswig-Holstein,1,Volt Deutschland,23282,16496
+1,Schleswig-Holstein,1,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+1,Schleswig-Holstein,1,SSW,58779,76138
+1,Schleswig-Holstein,1,Partei für Verjüngungsforschung,0,0
+1,Schleswig-Holstein,1,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+1,Schleswig-Holstein,1,Bündnis C - Christen für Deutschland,0,0
+1,Schleswig-Holstein,1,Bayernpartei,0,0
+1,Schleswig-Holstein,1,Marxistisch-Leninistische Partei Deutschlands,286,576
+1,Schleswig-Holstein,1,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+1,Schleswig-Holstein,1,Partei des Fortschritts,0,0
+1,Schleswig-Holstein,1,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+1,Schleswig-Holstein,1,Bürgerrechtsbewegung Solidarität,0,0
+1,Schleswig-Holstein,1,BÜNDNIS DEUTSCHLAND,3227,2981
+1,Schleswig-Holstein,1,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,64777
+1,Schleswig-Holstein,1,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+1,Schleswig-Holstein,1,WerteUnion,0,0
+1,Schleswig-Holstein,1,Uebrige,1273,0
+13,Mecklenburg-Vorpommern,13,SPD,179547,126687
+13,Mecklenburg-Vorpommern,13,CDU,205786,181956
+13,Mecklenburg-Vorpommern,13,GRUENE,36898,54719
+13,Mecklenburg-Vorpommern,13,FDP,29339,32678
+13,Mecklenburg-Vorpommern,13,AfD,376846,357361
+13,Mecklenburg-Vorpommern,13,CSU,0,0
+13,Mecklenburg-Vorpommern,13,LINKE,144778,123059
+13,Mecklenburg-Vorpommern,13,FREIE WÄHLER,27571,10814
+13,Mecklenburg-Vorpommern,13,PARTEI MENSCH UMWELT TIERSCHUTZ,6199,15656
+13,Mecklenburg-Vorpommern,13,Basisdemokratische Partei Deutschland,0,0
+13,Mecklenburg-Vorpommern,13,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",0,0
+13,Mecklenburg-Vorpommern,13,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+13,Mecklenburg-Vorpommern,13,Piratenpartei Deutschland,0,0
+13,Mecklenburg-Vorpommern,13,Volt Deutschland,0,6350
+13,Mecklenburg-Vorpommern,13,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+13,Mecklenburg-Vorpommern,13,SSW,0,0
+13,Mecklenburg-Vorpommern,13,Partei für Verjüngungsforschung,0,0
+13,Mecklenburg-Vorpommern,13,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+13,Mecklenburg-Vorpommern,13,Bündnis C - Christen für Deutschland,0,0
+13,Mecklenburg-Vorpommern,13,Bayernpartei,0,0
+13,Mecklenburg-Vorpommern,13,Marxistisch-Leninistische Partei Deutschlands,1284,842
+13,Mecklenburg-Vorpommern,13,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+13,Mecklenburg-Vorpommern,13,Partei des Fortschritts,0,0
+13,Mecklenburg-Vorpommern,13,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+13,Mecklenburg-Vorpommern,13,Bürgerrechtsbewegung Solidarität,0,0
+13,Mecklenburg-Vorpommern,13,BÜNDNIS DEUTSCHLAND,6839,3248
+13,Mecklenburg-Vorpommern,13,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,107872
+13,Mecklenburg-Vorpommern,13,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+13,Mecklenburg-Vorpommern,13,WerteUnion,0,0
+13,Mecklenburg-Vorpommern,13,Uebrige,2636,0
+2,Hamburg,2,SPD,292325,237740
+2,Hamburg,2,CDU,232067,216935
+2,Hamburg,2,GRUENE,214621,201713
+2,Hamburg,2,FDP,35299,47115
+2,Hamburg,2,AfD,114714,113608
+2,Hamburg,2,CSU,0,0
+2,Hamburg,2,LINKE,129995,151115
+2,Hamburg,2,FREIE WÄHLER,9714,3866
+2,Hamburg,2,PARTEI MENSCH UMWELT TIERSCHUTZ,0,9735
+2,Hamburg,2,Basisdemokratische Partei Deutschland,0,0
+2,Hamburg,2,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",0,4518
+2,Hamburg,2,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+2,Hamburg,2,Piratenpartei Deutschland,0,0
+2,Hamburg,2,Volt Deutschland,11921,15549
+2,Hamburg,2,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+2,Hamburg,2,SSW,0,0
+2,Hamburg,2,Partei für Verjüngungsforschung,0,0
+2,Hamburg,2,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+2,Hamburg,2,Bündnis C - Christen für Deutschland,0,0
+2,Hamburg,2,Bayernpartei,0,0
+2,Hamburg,2,Marxistisch-Leninistische Partei Deutschlands,1642,528
+2,Hamburg,2,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+2,Hamburg,2,Partei des Fortschritts,0,0
+2,Hamburg,2,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+2,Hamburg,2,Bürgerrechtsbewegung Solidarität,0,0
+2,Hamburg,2,BÜNDNIS DEUTSCHLAND,0,1279
+2,Hamburg,2,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,41919
+2,Hamburg,2,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+2,Hamburg,2,WerteUnion,0,0
+2,Hamburg,2,Uebrige,0,0
+3,Niedersachsen,3,SPD,1469704,1153523
+3,Niedersachsen,3,CDU,1558417,1410418
+3,Niedersachsen,3,GRUENE,487326,576845
+3,Niedersachsen,3,FDP,148320,205163
+3,Niedersachsen,3,AfD,881225,894540
+3,Niedersachsen,3,CSU,0,0
+3,Niedersachsen,3,LINKE,321569,405519
+3,Niedersachsen,3,FREIE WÄHLER,68432,37628
+3,Niedersachsen,3,PARTEI MENSCH UMWELT TIERSCHUTZ,7649,58107
+3,Niedersachsen,3,Basisdemokratische Partei Deutschland,4126,12466
+3,Niedersachsen,3,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",4541,22360
+3,Niedersachsen,3,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+3,Niedersachsen,3,Piratenpartei Deutschland,2151,8029
+3,Niedersachsen,3,Volt Deutschland,40077,30488
+3,Niedersachsen,3,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+3,Niedersachsen,3,SSW,0,0
+3,Niedersachsen,3,Partei für Verjüngungsforschung,0,0
+3,Niedersachsen,3,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,3342
+3,Niedersachsen,3,Bündnis C - Christen für Deutschland,0,0
+3,Niedersachsen,3,Bayernpartei,0,0
+3,Niedersachsen,3,Marxistisch-Leninistische Partei Deutschlands,1334,1242
+3,Niedersachsen,3,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+3,Niedersachsen,3,Partei des Fortschritts,0,0
+3,Niedersachsen,3,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+3,Niedersachsen,3,Bürgerrechtsbewegung Solidarität,0,0
+3,Niedersachsen,3,BÜNDNIS DEUTSCHLAND,4332,6290
+3,Niedersachsen,3,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,189376
+3,Niedersachsen,3,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+3,Niedersachsen,3,WerteUnion,0,0
+3,Niedersachsen,3,Uebrige,6012,0
+4,Bremen,4,SPD,95267,80604
+4,Bremen,4,CDU,78673,71573
+4,Bremen,4,GRUENE,53287,54280
+4,Bremen,4,FDP,9664,12295
+4,Bremen,4,AfD,52638,52496
+4,Bremen,4,CSU,0,0
+4,Bremen,4,LINKE,44408,51461
+4,Bremen,4,FREIE WÄHLER,1758,1618
+4,Bremen,4,PARTEI MENSCH UMWELT TIERSCHUTZ,0,0
+4,Bremen,4,Basisdemokratische Partei Deutschland,0,0
+4,Bremen,4,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",2227,2582
+4,Bremen,4,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+4,Bremen,4,Piratenpartei Deutschland,0,0
+4,Bremen,4,Volt Deutschland,5736,3836
+4,Bremen,4,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+4,Bremen,4,SSW,0,0
+4,Bremen,4,Partei für Verjüngungsforschung,0,303
+4,Bremen,4,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+4,Bremen,4,Bündnis C - Christen für Deutschland,0,0
+4,Bremen,4,Bayernpartei,0,0
+4,Bremen,4,Marxistisch-Leninistische Partei Deutschlands,736,207
+4,Bremen,4,Menschliche Welt - für das Wohl und Glücklichsein aller,0,694
+4,Bremen,4,Partei des Fortschritts,0,0
+4,Bremen,4,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+4,Bremen,4,Bürgerrechtsbewegung Solidarität,0,0
+4,Bremen,4,BÜNDNIS DEUTSCHLAND,1967,933
+4,Bremen,4,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,15114
+4,Bremen,4,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,260
+4,Bremen,4,WerteUnion,0,0
+4,Bremen,4,Uebrige,719,0
+12,Brandenburg,12,SPD,337040,244010
+12,Brandenburg,12,CDU,332331,298048
+12,Brandenburg,12,GRUENE,86006,108598
+12,Brandenburg,12,FDP,44451,53467
+12,Brandenburg,12,AfD,565718,535275
+12,Brandenburg,12,CSU,0,0
+12,Brandenburg,12,LINKE,189182,176224
+12,Brandenburg,12,FREIE WÄHLER,53057,23969
+12,Brandenburg,12,PARTEI MENSCH UMWELT TIERSCHUTZ,0,0
+12,Brandenburg,12,Basisdemokratische Partei Deutschland,0,0
+12,Brandenburg,12,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",15439,14706
+12,Brandenburg,12,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+12,Brandenburg,12,Piratenpartei Deutschland,0,0
+12,Brandenburg,12,Volt Deutschland,10687,11370
+12,Brandenburg,12,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+12,Brandenburg,12,SSW,0,0
+12,Brandenburg,12,Partei für Verjüngungsforschung,0,0
+12,Brandenburg,12,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+12,Brandenburg,12,Bündnis C - Christen für Deutschland,0,0
+12,Brandenburg,12,Bayernpartei,0,0
+12,Brandenburg,12,Marxistisch-Leninistische Partei Deutschlands,0,1119
+12,Brandenburg,12,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+12,Brandenburg,12,Partei des Fortschritts,0,0
+12,Brandenburg,12,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+12,Brandenburg,12,Bürgerrechtsbewegung Solidarität,0,0
+12,Brandenburg,12,BÜNDNIS DEUTSCHLAND,3564,4147
+12,Brandenburg,12,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,176405
+12,Brandenburg,12,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+12,Brandenburg,12,WerteUnion,0,0
+12,Brandenburg,12,Uebrige,4718,0
+15,Sachsen-Anhalt,15,SPD,183951,146535
+15,Sachsen-Anhalt,15,CDU,313319,256538
+15,Sachsen-Anhalt,15,GRUENE,48599,59077
+15,Sachsen-Anhalt,15,FDP,37603,41251
+15,Sachsen-Anhalt,15,AfD,515634,496110
+15,Sachsen-Anhalt,15,CSU,0,0
+15,Sachsen-Anhalt,15,LINKE,165818,143807
+15,Sachsen-Anhalt,15,FREIE WÄHLER,42363,18449
+15,Sachsen-Anhalt,15,PARTEI MENSCH UMWELT TIERSCHUTZ,0,0
+15,Sachsen-Anhalt,15,Basisdemokratische Partei Deutschland,0,0
+15,Sachsen-Anhalt,15,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",5138,11038
+15,Sachsen-Anhalt,15,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+15,Sachsen-Anhalt,15,Piratenpartei Deutschland,0,0
+15,Sachsen-Anhalt,15,Volt Deutschland,0,8484
+15,Sachsen-Anhalt,15,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+15,Sachsen-Anhalt,15,SSW,0,0
+15,Sachsen-Anhalt,15,Partei für Verjüngungsforschung,0,0
+15,Sachsen-Anhalt,15,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+15,Sachsen-Anhalt,15,Bündnis C - Christen für Deutschland,0,0
+15,Sachsen-Anhalt,15,Bayernpartei,0,0
+15,Sachsen-Anhalt,15,Marxistisch-Leninistische Partei Deutschlands,1339,1132
+15,Sachsen-Anhalt,15,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+15,Sachsen-Anhalt,15,Partei des Fortschritts,0,0
+15,Sachsen-Anhalt,15,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+15,Sachsen-Anhalt,15,Bürgerrechtsbewegung Solidarität,0,0
+15,Sachsen-Anhalt,15,BÜNDNIS DEUTSCHLAND,8481,4517
+15,Sachsen-Anhalt,15,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,150411
+15,Sachsen-Anhalt,15,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+15,Sachsen-Anhalt,15,WerteUnion,0,0
+15,Sachsen-Anhalt,15,Uebrige,8299,0
+11,Berlin,11,SPD,326663,295182
+11,Berlin,11,CDU,413893,356099
+11,Berlin,11,GRUENE,338231,328035
+11,Berlin,11,FDP,52575,74076
+11,Berlin,11,AfD,294546,296990
+11,Berlin,11,CSU,0,0
+11,Berlin,11,LINKE,423549,387222
+11,Berlin,11,FREIE WÄHLER,9141,6402
+11,Berlin,11,PARTEI MENSCH UMWELT TIERSCHUTZ,15740,29384
+11,Berlin,11,Basisdemokratische Partei Deutschland,0,0
+11,Berlin,11,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",8425,12881
+11,Berlin,11,Die Gerechtigkeitspartei – Team Todenhöfer,4694,4532
+11,Berlin,11,Piratenpartei Deutschland,0,0
+11,Berlin,11,Volt Deutschland,0,18231
+11,Berlin,11,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+11,Berlin,11,SSW,0,0
+11,Berlin,11,Partei für Verjüngungsforschung,0,0
+11,Berlin,11,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+11,Berlin,11,Bündnis C - Christen für Deutschland,0,0
+11,Berlin,11,Bayernpartei,0,0
+11,Berlin,11,Marxistisch-Leninistische Partei Deutschlands,1244,925
+11,Berlin,11,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+11,Berlin,11,Partei des Fortschritts,0,3423
+11,Berlin,11,"Sozialistische Gleichheitspartei, Vierte Internationale",73,425
+11,Berlin,11,Bürgerrechtsbewegung Solidarität,1295,676
+11,Berlin,11,BÜNDNIS DEUTSCHLAND,7464,2960
+11,Berlin,11,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,41787,129651
+11,Berlin,11,MERA25 - Gemeinsam für Europäische Unabhängigkeit,658,2439
+11,Berlin,11,WerteUnion,0,0
+11,Berlin,11,Uebrige,2660,0
+5,Nordrhein-Westfalen,5,SPD,2633792,2108434
+5,Nordrhein-Westfalen,5,CDU,3566853,3170627
+5,Nordrhein-Westfalen,5,GRUENE,1230253,1300901
+5,Nordrhein-Westfalen,5,FDP,349157,462446
+5,Nordrhein-Westfalen,5,AfD,1720896,1770379
+5,Nordrhein-Westfalen,5,CSU,0,0
+5,Nordrhein-Westfalen,5,LINKE,714177,877123
+5,Nordrhein-Westfalen,5,FREIE WÄHLER,113892,52891
+5,Nordrhein-Westfalen,5,PARTEI MENSCH UMWELT TIERSCHUTZ,0,133480
+5,Nordrhein-Westfalen,5,Basisdemokratische Partei Deutschland,0,22219
+5,Nordrhein-Westfalen,5,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",33497,59077
+5,Nordrhein-Westfalen,5,Die Gerechtigkeitspartei – Team Todenhöfer,5089,20021
+5,Nordrhein-Westfalen,5,Piratenpartei Deutschland,0,0
+5,Nordrhein-Westfalen,5,Volt Deutschland,79713,68915
+5,Nordrhein-Westfalen,5,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+5,Nordrhein-Westfalen,5,SSW,0,0
+5,Nordrhein-Westfalen,5,Partei für Verjüngungsforschung,0,0
+5,Nordrhein-Westfalen,5,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+5,Nordrhein-Westfalen,5,Bündnis C - Christen für Deutschland,0,0
+5,Nordrhein-Westfalen,5,Bayernpartei,0,0
+5,Nordrhein-Westfalen,5,Marxistisch-Leninistische Partei Deutschlands,7435,4045
+5,Nordrhein-Westfalen,5,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+5,Nordrhein-Westfalen,5,Partei des Fortschritts,1282,17965
+5,Nordrhein-Westfalen,5,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+5,Nordrhein-Westfalen,5,Bürgerrechtsbewegung Solidarität,0,0
+5,Nordrhein-Westfalen,5,BÜNDNIS DEUTSCHLAND,16093,13669
+5,Nordrhein-Westfalen,5,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,6515,432911
+5,Nordrhein-Westfalen,5,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,4295
+5,Nordrhein-Westfalen,5,WerteUnion,2849,6736
+5,Nordrhein-Westfalen,5,Uebrige,8936,0
+14,Sachsen,14,SPD,247349,217144
+14,Sachsen,14,CDU,612826,507247
+14,Sachsen,14,GRUENE,129025,167269
+14,Sachsen,14,FDP,69629,83436
+14,Sachsen,14,AfD,986060,958401
+14,Sachsen,14,CSU,0,0
+14,Sachsen,14,LINKE,326830,290462
+14,Sachsen,14,FREIE WÄHLER,71775,40139
+14,Sachsen,14,PARTEI MENSCH UMWELT TIERSCHUTZ,0,29743
+14,Sachsen,14,Basisdemokratische Partei Deutschland,0,0
+14,Sachsen,14,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",12288,13692
+14,Sachsen,14,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+14,Sachsen,14,Piratenpartei Deutschland,0,4018
+14,Sachsen,14,Volt Deutschland,10766,14741
+14,Sachsen,14,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+14,Sachsen,14,SSW,0,0
+14,Sachsen,14,Partei für Verjüngungsforschung,0,0
+14,Sachsen,14,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",1258,2472
+14,Sachsen,14,Bündnis C - Christen für Deutschland,0,0
+14,Sachsen,14,Bayernpartei,0,0
+14,Sachsen,14,Marxistisch-Leninistische Partei Deutschlands,772,1116
+14,Sachsen,14,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+14,Sachsen,14,Partei des Fortschritts,0,0
+14,Sachsen,14,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+14,Sachsen,14,Bürgerrechtsbewegung Solidarität,0,0
+14,Sachsen,14,BÜNDNIS DEUTSCHLAND,11666,7435
+14,Sachsen,14,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,79556,232257
+14,Sachsen,14,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+14,Sachsen,14,WerteUnion,0,0
+14,Sachsen,14,Uebrige,2975,0
+6,Hessen,6,SPD,843094,657510
+6,Hessen,6,CDU,1154330,1033842
+6,Hessen,6,GRUENE,411127,451510
+6,Hessen,6,FDP,128781,180823
+6,Hessen,6,AfD,633669,636778
+6,Hessen,6,CSU,0,0
+6,Hessen,6,LINKE,256907,311058
+6,Hessen,6,FREIE WÄHLER,80795,46567
+6,Hessen,6,PARTEI MENSCH UMWELT TIERSCHUTZ,2772,44516
+6,Hessen,6,Basisdemokratische Partei Deutschland,0,0
+6,Hessen,6,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",7004,18111
+6,Hessen,6,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+6,Hessen,6,Piratenpartei Deutschland,0,0
+6,Hessen,6,Volt Deutschland,47890,31542
+6,Hessen,6,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+6,Hessen,6,SSW,0,0
+6,Hessen,6,Partei für Verjüngungsforschung,0,0
+6,Hessen,6,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,3014
+6,Hessen,6,Bündnis C - Christen für Deutschland,0,0
+6,Hessen,6,Bayernpartei,0,0
+6,Hessen,6,Marxistisch-Leninistische Partei Deutschlands,1448,1170
+6,Hessen,6,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+6,Hessen,6,Partei des Fortschritts,0,0
+6,Hessen,6,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+6,Hessen,6,Bürgerrechtsbewegung Solidarität,0,0
+6,Hessen,6,BÜNDNIS DEUTSCHLAND,3040,5740
+6,Hessen,6,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,158653
+6,Hessen,6,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+6,Hessen,6,WerteUnion,0,0
+6,Hessen,6,Uebrige,1975,0
+16,Thüringen,16,SPD,131842,115915
+16,Thüringen,16,CDU,272827,246065
+16,Thüringen,16,GRUENE,36822,56097
+16,Thüringen,16,FDP,28121,37292
+16,Thüringen,16,AfD,512070,510527
+16,Thüringen,16,CSU,0,0
+16,Thüringen,16,LINKE,209947,200688
+16,Thüringen,16,FREIE WÄHLER,25831,20621
+16,Thüringen,16,PARTEI MENSCH UMWELT TIERSCHUTZ,0,0
+16,Thüringen,16,Basisdemokratische Partei Deutschland,0,0
+16,Thüringen,16,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",0,0
+16,Thüringen,16,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+16,Thüringen,16,Piratenpartei Deutschland,0,0
+16,Thüringen,16,Volt Deutschland,0,6998
+16,Thüringen,16,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+16,Thüringen,16,SSW,0,0
+16,Thüringen,16,Partei für Verjüngungsforschung,0,0
+16,Thüringen,16,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+16,Thüringen,16,Bündnis C - Christen für Deutschland,0,0
+16,Thüringen,16,Bayernpartei,0,0
+16,Thüringen,16,Marxistisch-Leninistische Partei Deutschlands,1678,1743
+16,Thüringen,16,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+16,Thüringen,16,Partei des Fortschritts,0,0
+16,Thüringen,16,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+16,Thüringen,16,Bürgerrechtsbewegung Solidarität,0,0
+16,Thüringen,16,BÜNDNIS DEUTSCHLAND,0,3454
+16,Thüringen,16,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,96975,124760
+16,Thüringen,16,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+16,Thüringen,16,WerteUnion,0,0
+16,Thüringen,16,Uebrige,7113,0
+7,Rheinland-Pfalz,7,SPD,573461,462705
+7,Rheinland-Pfalz,7,CDU,831611,760623
+7,Rheinland-Pfalz,7,GRUENE,204080,256869
+7,Rheinland-Pfalz,7,FDP,83327,114047
+7,Rheinland-Pfalz,7,AfD,476014,498695
+7,Rheinland-Pfalz,7,CSU,0,0
+7,Rheinland-Pfalz,7,LINKE,123638,161867
+7,Rheinland-Pfalz,7,FREIE WÄHLER,80572,52013
+7,Rheinland-Pfalz,7,PARTEI MENSCH UMWELT TIERSCHUTZ,11109,31542
+7,Rheinland-Pfalz,7,Basisdemokratische Partei Deutschland,0,0
+7,Rheinland-Pfalz,7,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",1440,11454
+7,Rheinland-Pfalz,7,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+7,Rheinland-Pfalz,7,Piratenpartei Deutschland,0,0
+7,Rheinland-Pfalz,7,Volt Deutschland,26409,18846
+7,Rheinland-Pfalz,7,Ökologisch-Demokratische Partei - Die Naturschutzpartei,3611,4139
+7,Rheinland-Pfalz,7,SSW,0,0
+7,Rheinland-Pfalz,7,Partei für Verjüngungsforschung,0,0
+7,Rheinland-Pfalz,7,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+7,Rheinland-Pfalz,7,Bündnis C - Christen für Deutschland,0,0
+7,Rheinland-Pfalz,7,Bayernpartei,0,0
+7,Rheinland-Pfalz,7,Marxistisch-Leninistische Partei Deutschlands,0,571
+7,Rheinland-Pfalz,7,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+7,Rheinland-Pfalz,7,Partei des Fortschritts,0,0
+7,Rheinland-Pfalz,7,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+7,Rheinland-Pfalz,7,Bürgerrechtsbewegung Solidarität,0,0
+7,Rheinland-Pfalz,7,BÜNDNIS DEUTSCHLAND,2538,3884
+7,Rheinland-Pfalz,7,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,54639,105103
+7,Rheinland-Pfalz,7,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+7,Rheinland-Pfalz,7,WerteUnion,0,0
+7,Rheinland-Pfalz,7,Uebrige,602,0
+9,Bayern,9,SPD,1016841,920675
+9,Bayern,9,CDU,0,0
+9,Bayern,9,GRUENE,969735,957435
+9,Bayern,9,FDP,246700,333257
+9,Bayern,9,AfD,1384631,1515731
+9,Bayern,9,CSU,3272064,2964028
+9,Bayern,9,LINKE,366149,456935
+9,Bayern,9,FREIE WÄHLER,461198,345840
+9,Bayern,9,PARTEI MENSCH UMWELT TIERSCHUTZ,28481,61869
+9,Bayern,9,Basisdemokratische Partei Deutschland,20515,28843
+9,Bayern,9,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",9955,30552
+9,Bayern,9,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+9,Bayern,9,Piratenpartei Deutschland,0,0
+9,Bayern,9,Volt Deutschland,66017,50671
+9,Bayern,9,Ökologisch-Demokratische Partei - Die Naturschutzpartei,49197,33367
+9,Bayern,9,SSW,0,0
+9,Bayern,9,Partei für Verjüngungsforschung,0,0
+9,Bayern,9,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",613,5466
+9,Bayern,9,Bündnis C - Christen für Deutschland,0,0
+9,Bayern,9,Bayernpartei,5763,12278
+9,Bayern,9,Marxistisch-Leninistische Partei Deutschlands,890,1652
+9,Bayern,9,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+9,Bayern,9,Partei des Fortschritts,0,0
+9,Bayern,9,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+9,Bayern,9,Bürgerrechtsbewegung Solidarität,0,0
+9,Bayern,9,BÜNDNIS DEUTSCHLAND,13923,6937
+9,Bayern,9,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,19929,246518
+9,Bayern,9,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+9,Bayern,9,WerteUnion,0,0
+9,Bayern,9,Uebrige,16599,0
+8,Baden-Württemberg,8,SPD,1002327,898778
+8,Baden-Württemberg,8,CDU,2280707,2006866
+8,Baden-Württemberg,8,GRUENE,887608,865738
+8,Baden-Württemberg,8,FDP,271794,357539
+8,Baden-Württemberg,8,AfD,1231221,1256430
+8,Baden-Württemberg,8,CSU,0,0
+8,Baden-Württemberg,8,LINKE,360037,429484
+8,Baden-Württemberg,8,FREIE WÄHLER,163869,86311
+8,Baden-Württemberg,8,PARTEI MENSCH UMWELT TIERSCHUTZ,10548,55906
+8,Baden-Württemberg,8,Basisdemokratische Partei Deutschland,17282,21845
+8,Baden-Württemberg,8,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",20293,28041
+8,Baden-Württemberg,8,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+8,Baden-Württemberg,8,Piratenpartei Deutschland,0,0
+8,Baden-Württemberg,8,Volt Deutschland,69168,49025
+8,Baden-Württemberg,8,Ökologisch-Demokratische Partei - Die Naturschutzpartei,1798,12258
+8,Baden-Württemberg,8,SSW,0,0
+8,Baden-Württemberg,8,Partei für Verjüngungsforschung,0,0
+8,Baden-Württemberg,8,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+8,Baden-Württemberg,8,Bündnis C - Christen für Deutschland,2021,11768
+8,Baden-Württemberg,8,Bayernpartei,0,0
+8,Baden-Württemberg,8,Marxistisch-Leninistische Partei Deutschlands,3574,2379
+8,Baden-Württemberg,8,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+8,Baden-Württemberg,8,Partei des Fortschritts,0,0
+8,Baden-Württemberg,8,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+8,Baden-Württemberg,8,Bürgerrechtsbewegung Solidarität,0,0
+8,Baden-Württemberg,8,BÜNDNIS DEUTSCHLAND,4821,7411
+8,Baden-Württemberg,8,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,260219
+8,Baden-Württemberg,8,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+8,Baden-Württemberg,8,WerteUnion,0,0
+8,Baden-Württemberg,8,Uebrige,5646,0
+10,Saarland,10,SPD,178745,131136
+10,Saarland,10,CDU,177003,161113
+10,Saarland,10,GRUENE,30477,43371
+10,Saarland,10,FDP,20611,25725
+10,Saarland,10,AfD,129177,129294
+10,Saarland,10,CSU,0,0
+10,Saarland,10,LINKE,41215,44080
+10,Saarland,10,FREIE WÄHLER,19458,8476
+10,Saarland,10,PARTEI MENSCH UMWELT TIERSCHUTZ,0,12263
+10,Saarland,10,Basisdemokratische Partei Deutschland,0,0
+10,Saarland,10,"Partei für Arbeit, Rechtsstaat, Tierschutz, Elitenförderung und basisdemokratische Initiative",0,0
+10,Saarland,10,Die Gerechtigkeitspartei – Team Todenhöfer,0,0
+10,Saarland,10,Piratenpartei Deutschland,0,1753
+10,Saarland,10,Volt Deutschland,0,3720
+10,Saarland,10,Ökologisch-Demokratische Partei - Die Naturschutzpartei,0,0
+10,Saarland,10,SSW,0,0
+10,Saarland,10,Partei für Verjüngungsforschung,0,0
+10,Saarland,10,"Partei der Humanisten - Fakten, Freiheit, Fortschritt",0,0
+10,Saarland,10,Bündnis C - Christen für Deutschland,0,0
+10,Saarland,10,Bayernpartei,0,0
+10,Saarland,10,Marxistisch-Leninistische Partei Deutschlands,556,304
+10,Saarland,10,Menschliche Welt - für das Wohl und Glücklichsein aller,0,0
+10,Saarland,10,Partei des Fortschritts,0,0
+10,Saarland,10,"Sozialistische Gleichheitspartei, Vierte Internationale",0,0
+10,Saarland,10,Bürgerrechtsbewegung Solidarität,0,0
+10,Saarland,10,BÜNDNIS DEUTSCHLAND,0,1487
+10,Saarland,10,Bündnis Sahra Wagenknecht - Vernunft und Gerechtigkeit,0,37001
+10,Saarland,10,MERA25 - Gemeinsam für Europäische Unabhängigkeit,0,0
+10,Saarland,10,WerteUnion,0,0
+10,Saarland,10,Uebrige,0,0

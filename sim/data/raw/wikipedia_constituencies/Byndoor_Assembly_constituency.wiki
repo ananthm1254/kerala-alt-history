@@ -1,0 +1,300 @@
+{{short description|Legislative Assembly constituency in Karnataka State, India}}
+{{Use Indian English|date=February 2023}}
+{{Use dmy dates|date=February 2021}}
+{{Infobox Indian constituency
+| name         = Byndoor
+| type         = SLA
+| constituency_no =  118
+| map_image    = 118-Byndoor constituency.svg
+| established  = 1956
+| state        = [[Karnataka]]
+| district     = [[Udupi district|Udupi]]
+| loksabha_cons = [[Shimoga Lok Sabha constituency|Shimoga]]
+| reservation  = None
+| electors     = {{formatnum:235716}}<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| mla          = Gururaj Gantihole
+| party        = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by = B. M. Sukumar Shetty
+}}
+
+'''Byndoor Assembly constituency''' is one of the 224 [[Karnataka Legislative Assembly|Legislative Assembly]] constituencies of [[Karnataka]] state in [[India]].<ref name=electors2019>{{cite web |url=https://www.ceokarnataka.kar.nic.in/PCELE2019/GE2019_VOTERS_COUNT.pdf |title=Karnataka Loksabha Elections - 2019 - Voters Count |website=ceokarnataka.kar.nic.in |accessdate= 10 February 2021}}</ref>
+
+It is part of [[Udupi district]]. It consists of parts of [[Byndoor Taluk]] and [[Kundapura Taluk]].<ref name=delimitation2008>{{cite web |url=https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_20_00030_200233_1517807324510&type=order&filename=Delimitation%20Order,2008.pdf |title=Delimitation of Parliamentary and Assembly Constituencies Order, 2008 |date=26 November 2008 |publisher=[[Election Commission of India]] |access-date= 24 June 2021}}</ref>
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#FFF58A" | [[1957 Mysore State Legislative Assembly election|1957]] || rowspan="2" | Y. Manjayya Shetty || {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| bgcolor="#FFF58A" | [[1962 Mysore State Legislative Assembly election|1962]]
+|-
+| bgcolor="#FFF58A" | [[1967 Mysore State Legislative Assembly election|1967]] || S. R. Halsnad || {{Full party name with color|Praja Socialist Party}}
+|-
+| bgcolor="#FFF58A" | [[1972 Mysore State Legislative Assembly election|1972]] || A. G. Kodgi || {{Full party name with color|Indian National Congress}}
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || Gopalrishna Kodgi || {{Full party name with color|Indian National Congress (I)}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] || Appanna Hegde. B || {{Full party name with color|Janata Party}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]] || rowspan="2" | G. S. Achar || {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]]
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]] || [[I. M. Jayarama Shetty]] || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[1998 elections in India#Karnataka|1998 By-election]] {{efn|Resigned on 23/03/1998}} || rowspan="3" | [[K Gopala Poojary]] || {{Full party name with color|Indian National Congress|rowspan=3}}
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]]
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]] || K. Laxminarayana || {{Full party name with color|Bharatiya Janata Party}}
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]] || [[K Gopala Poojary]] || {{Full party name with color|Indian National Congress}}
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || B. M. Sukumar Shetty || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]] || [[Gururaj Gantihole]]
+|}
+{{notelist}}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Byndoor <ref name=election2023/><ref name="Karnataka Assembly Elections 2023: Byndoor">{{cite news |title=Karnataka Assembly Elections 2023: Byndoor |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10118.htm?ac=118 |access-date=6 May 2025 |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250506091137/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10118.htm?ac=118 |archive-date=6 May 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Gururaj Gantihole]] |party = Bharatiya Janata Party |votes = 98,628 |percentage = 53.12% |change = {{decrease}}1.22 }}
+{{Election box candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 82,475 |percentage = 44.42% |change = {{increase}}3.88 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,208 |percentage = 0.65% |change = {{decrease}}0.28 }}
+{{Election box margin of victory |votes = 16,153 |percentage = 8.70% |change = {{decrease}}5.10 }}
+{{Election box turnout |votes = 185,829 |percentage = 78.84% |change = {{decrease}}0.65 }}
+{{Election box total valid |votes= 185,683}}
+{{Election box registered electors |reg. electors = 235,716 |ref = |change = {{increase}}5.96 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}1.22 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Byndoor <ref name=election2018>{{cite web |url=https://old.eci.gov.in/files/file/6933-karnataka-2018/ |title=Karnataka Legislative Assembly Election - 2018 |website=Election Commission of India |accessdate= 4 February 2021}}</ref>}}
+{{Election box winning candidate with party link |candidate = B. M. Sukumar Shetty |party = Bharatiya Janata Party |votes = 96,029 |percentage = 54.34% |change = {{increase}}17.55 }}
+{{Election box candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 71,636 |percentage = 40.54% |change = {{decrease}}18.66 }}
+{{Election box candidate with party link |candidate = Suresh Kallagar |party = Communist Party of India (Marxist) |votes = 2,415 |percentage = 1.37% |change = {{decrease}}0.76 }}
+{{Election box candidate with party link |candidate = Ravi Shetty |party = Janata Dal (Secular) |votes = 1,911 |percentage = 1.08% |change = {{increase}}0.34 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,647 |percentage = 0.93% |change = ''New'' }}
+{{Election box margin of victory |votes = 24,393 |percentage = 13.80% |change = {{decrease}}8.61 }}
+{{Election box turnout |votes = 176,841 |percentage = 79.49% |change = {{increase}}3.48 }}
+{{Election box total valid |votes= 176,726}}
+{{Election box registered electors |reg. electors = 222,468 |ref = |change = {{increase}}14.13 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{decrease}}4.86 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 82,277 |percentage = 59.20% |change = {{increase}}16.80 }}
+{{Election box candidate with party link |candidate = B. M. Sukumar Shetty |party = Bharatiya Janata Party |votes = 51,128 |percentage = 36.79% |change = {{decrease}}11.85 }}
+{{Election box candidate with party link |candidate = Naveenchandra Uppunda |party = Karnataka Janata Paksha |votes = 4,177 |percentage = 3.01% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Shanker |party = Communist Party of India (Marxist) |votes = 2,960 |percentage = 2.13% |change = {{decrease}}0.14 }}
+{{Election box candidate with party link |candidate = H. Suresh Poojray |party = Independent politician |votes = 1,611 |percentage = 1.16% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Udaya Kumar Tallur |party = Bahujan Samaj Party |votes = 1,515 |percentage = 1.09% |change = {{decrease}}0.63 }}
+{{Election box candidate with party link |candidate = Surayya Banu |party = Janata Dal (Secular) |votes = 1,023 |percentage = 0.74% |change = {{decrease}}0.50 }}
+{{Election box candidate with party link |candidate = Sridhar Pedemane |party = Independent politician |votes = 957 |percentage = 0.69% |change = ''New'' }}
+{{Election box margin of victory |votes = 31,149 |percentage = 22.41% |change = {{increase}}16.18 }}
+{{Election box turnout |votes = 148,159 |percentage = 76.01% |change = {{decrease}}0.59 }}
+{{Election box total valid |votes= 138,983}}
+{{Election box registered electors |reg. electors = 194,920 |ref = |change = {{increase}}16.68 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{increase}}10.56 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Laxminarayana |party = Bharatiya Janata Party |votes = 62,196 |percentage = 48.64% |change = {{increase}}4.71 }}
+{{Election box candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 54,226 |percentage = 42.40% |change = {{decrease}}4.75 }}
+{{Election box candidate with party link |candidate = U. Dasa Bhandary |party = Communist Party of India (Marxist) |votes = 2,908 |percentage = 2.27% |change = ''New'' }}
+{{Election box candidate with party link |candidate = H. Suresh Poojray |party = Independent politician |votes = 2,265 |percentage = 1.77% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Udaya Kumar Tallur |party = Bahujan Samaj Party |votes = 2,195 |percentage = 1.72% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Subbanna Shetty |party = Independent politician |votes = 1,648 |percentage = 1.29% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Shiriyara Muddanna Shetty |party = Janata Dal (Secular) |votes = 1,587 |percentage = 1.24% |change = {{decrease}}1.02 }}
+{{Election box candidate with party link |candidate = Manjappa Kamalaksha |party = Independent politician |votes = 856 |percentage = 0.67% |change = ''New'' }}
+{{Election box margin of victory |votes = 7,970 |percentage = 6.23% |change = {{increase}}3.01 }}
+{{Election box turnout |votes = 127,959 |percentage = 76.60% |change = {{increase}}9.10 }}
+{{Election box total valid |votes= 127,881}}
+{{Election box registered electors |reg. electors = 167,054 |ref = |change = {{increase}}11.61 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}1.49 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 47,627 |percentage = 47.15% |change = {{decrease}}5.63 }}
+{{Election box candidate with party link |candidate = Lakshminarayana. K |party = Bharatiya Janata Party |votes = 44,375 |percentage = 43.93% |change = {{decrease}}2.69 }}
+{{Election box candidate with party link |candidate = [[I. M. Jayarama Shetty]] |party = Janata Dal (United) |votes = 3,071 |percentage = 3.04% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Adiga Srikantha. K. N |party = Janata Dal (Secular) |votes = 2,288 |percentage = 2.26% |change = {{increase}}1.66 }}
+{{Election box candidate with party link |candidate = Billava. N. K |party = Kannada Nadu Party |votes = 1,758 |percentage = 1.74% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Syed Beary |party = Independent politician |votes = 856 |percentage = 0.85% |change = ''New'' }}
+{{Election box margin of victory |votes = 3,252 |percentage = 3.22% |change = {{decrease}}2.95 }}
+{{Election box turnout |votes = 101,028 |percentage = 67.50% |change = {{decrease}}0.69 }}
+{{Election box total valid |votes= 101,016}}
+{{Election box registered electors |reg. electors = 149,678 |ref = |change = {{increase}}14.19 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}5.63 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 46,075 |percentage = 52.78% |change = {{decrease}}7.00 }}
+{{Election box candidate with party link |candidate = K. Laxminarayana |party = Bharatiya Janata Party |votes = 40,693 |percentage = 46.62% |change = {{increase}}15.15 }}
+{{Election box candidate with party link |candidate = Shrikantha Adiga |party = Janata Dal (Secular) |votes = 527 |percentage = 0.60% |change = ''New'' }}
+{{Election box margin of victory |votes = 5,382 |percentage = 6.17% |change = {{decrease}}22.14 }}
+{{Election box turnout |votes = 89,383 |percentage = 68.19% |change = {{increase}}9.22 }}
+{{Election box total valid |votes= 87,295}}
+{{Election box rejected |votes = 2,023 |percentage = 2.26% |change = {{increase}}1.18 }}
+{{Election box registered electors |reg. electors = 131,083 |ref = |change = {{increase}}1.89 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}7.00 }}
+{{Election box end}}
+
+=== Assembly By-election 1998 ===
+{{Election box begin |title = [[1998 elections in India#Karnataka|1998 Karnataka Legislative Assembly by-election]] : Byndoor <ref>{{cite web |url=http://www.eci.gov.in/byeelection/BE98/Bye-June1998.htm |title=Bye Elections - Jun. 1998 - Election Commission of India |access-date=21 December 2025 |website=www.eci.gov.in |publisher=[[Election Commission of India]] |archive-date= 29 October 2004|archive-url=https://web.archive.org/web/20041029185359/http://www.eci.gov.in:80/byeelection/BE98/Bye-June1998.htm}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K Gopala Poojary]] |party = Indian National Congress |votes = 44,864 |percentage = 59.78% |change = {{increase}}36.50 }}
+{{Election box candidate with party link |candidate = Appanna Hegde. B |party = Bharatiya Janata Party |votes = 23,620 |percentage = 31.47% |change = {{decrease}}6.00 }}
+{{Election box candidate with party link |candidate = Prakashchandra Shetty. S |party = Janata Dal |votes = 5,805 |percentage = 7.74% |change = {{decrease}}8.85 }}
+{{Election box candidate with party link |candidate = Ganapa Ganiga |party = Independent politician |votes = 477 |percentage = 0.64% |change = ''New'' }}
+{{Election box margin of victory |votes = 21,244 |percentage = 28.31% |change = {{increase}}14.12 }}
+{{Election box turnout |votes = 75,861 |percentage = 58.97% |change = {{decrease}}6.38 }}
+{{Election box total valid |votes= 75,044}}
+{{Election box rejected |votes = 817 |percentage = 1.08% |change = {{decrease}}0.29 }}
+{{Election box registered electors |reg. electors = 128,649 |ref = |change = {{increase}}4.09 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{increase}}22.31 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[I. M. Jayarama Shetty]] |party = Bharatiya Janata Party |votes = 29,841 |percentage = 37.47% |change = {{increase}}34.83 }}
+{{Election box candidate with party link |candidate = Mani Gopal |party = Indian National Congress |votes = 18,541 |percentage = 23.28% |change = {{decrease}}24.79 }}
+{{Election box candidate with party link |candidate = Appanna Hegde. B |party = Janata Dal |votes = 13,211 |percentage = 16.59% |change = {{decrease}}30.78 }}
+{{Election box candidate with party link |candidate = [[K Gopala Poojary]] |party = Karnataka Pradesh Congress Committee |votes = 10,436 |percentage = 13.10% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Alponse Lobo |party = Independent politician |votes = 6,517 |percentage = 8.18% |change = ''New'' }}
+{{Election box margin of victory |votes = 11,300 |percentage = 14.19% |change = {{increase}}13.49 }}
+{{Election box turnout |votes = 80,767 |percentage = 65.35% |change = {{decrease}}1.07 }}
+{{Election box total valid |votes= 79,643}}
+{{Election box rejected |votes = 1,109 |percentage = 1.37% |change = {{decrease}}2.75 }}
+{{Election box registered electors |reg. electors = 123,589 |ref = |change = {{increase}}5.41 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{decrease}}10.60 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = G. S. Achar |party = Indian National Congress |votes = 35,892 |percentage = 48.07% |change = {{decrease}}0.74 }}
+{{Election box candidate with party link |candidate = Mani Gopal |party = Janata Dal |votes = 35,373 |percentage = 47.37% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. Mahabaleshwara Holla |party = Bharatiya Janata Party |votes = 1,970 |percentage = 2.64% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Suresha |party = Janata Party |votes = 768 |percentage = 1.03% |change = ''New'' }}
+{{Election box margin of victory |votes = 519 |percentage = 0.70% |change = {{decrease}}0.01 }}
+{{Election box turnout |votes = 77,879 |percentage = 66.42% |change = {{decrease}}0.58 }}
+{{Election box total valid |votes= 74,667}}
+{{Election box rejected |votes = 3,212 |percentage = 4.12% |change = {{increase}}2.79 }}
+{{Election box registered electors |reg. electors = 117,251 |ref = |change = {{increase}}33.25 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}0.74 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = G. S. Achar |party = Indian National Congress |votes = 28,393 |percentage = 48.81% |change = {{decrease}}0.41 }}
+{{Election box candidate with party link |candidate = Mani Gopal |party = Janata Party |votes = 27,979 |percentage = 48.10% |change = {{decrease}}1.16 }}
+{{Election box candidate with party link |candidate = Varkey Devasya |party = Independent politician |votes = 898 |percentage = 1.54% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Girija |party = Independent politician |votes = 496 |percentage = 0.85% |change = ''New'' }}
+{{Election box candidate with party link |candidate = P. Ramakrishna |party = Independent politician |votes = 407 |percentage = 0.70% |change = ''New'' }}
+{{Election box margin of victory |votes = 414 |percentage = 0.71% |change = {{increase}}0.66 }}
+{{Election box turnout |votes = 58,956 |percentage = 67.00% |change = {{increase}}0.17 }}
+{{Election box total valid |votes= 58,173}}
+{{Election box rejected |votes = 783 |percentage = 1.33% |change = {{decrease}}1.03 }}
+{{Election box registered electors |reg. electors = 87,995 |ref = |change = {{increase}}9.76 }}
+{{Election box gain |winner = Indian National Congress |loser = Janata Party |swing = {{decrease}}0.45 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Appanna Hegde. B |party = Janata Party |votes = 25,771 |percentage = 49.26% |change = {{increase}}13.95 }}
+{{Election box candidate with party link |candidate = G. S. Achar |party = Indian National Congress |votes = 25,747 |percentage = 49.22% |change = {{increase}}45.41 }}
+{{Election box candidate with party link |candidate = B. G. Mohandas |party = Independent politician |votes = 796 |percentage = 1.52% |change = ''New'' }}
+{{Election box margin of victory |votes = 24 |percentage = 0.05% |change = {{decrease}}23.88 }}
+{{Election box turnout |votes = 53,579 |percentage = 66.83% |change = {{decrease}}0.04 }}
+{{Election box total valid |votes= 52,314}}
+{{Election box rejected |votes = 1,265 |percentage = 2.36% |change = {{decrease}}0.25 }}
+{{Election box registered electors |reg. electors = 80,169 |ref = |change = {{increase}}4.42 }}
+{{Election box gain |winner = Janata Party |loser = Indian National Congress (I) |swing = {{decrease}}9.98 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Gopalrishna Kodgi |party = Indian National Congress (I) |votes = 29,622 |percentage = 59.24% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Elwin. P. Crasto |party = Janata Party |votes = 17,655 |percentage = 35.31% |change = ''New'' }}
+{{Election box candidate with party link |candidate = N. S. Parameshwaraiah |party = Indian National Congress |votes = 1,905 |percentage = 3.81% |change = {{decrease}}67.98 }}
+{{Election box candidate with party link |candidate = K. Sachidananda Shetty |party = Independent politician |votes = 819 |percentage = 1.64% |change = ''New'' }}
+{{Election box margin of victory |votes = 11,967 |percentage = 23.93% |change = {{decrease}}33.00 }}
+{{Election box turnout |votes = 51,339 |percentage = 66.87% |change = {{increase}}14.28 }}
+{{Election box total valid |votes= 50,001}}
+{{Election box rejected |votes = 1,338 |percentage = 2.61% |change = {{increase}}2.61 }}
+{{Election box registered electors |reg. electors = 76,775 |ref = |change = {{decrease}}4.32 }}
+{{Election box gain |winner = Indian National Congress (I) |loser = Indian National Congress |swing = {{decrease}}12.55 }}
+{{Election box end}}
+
+=== Assembly Election 1972 ===
+{{Election box begin |title = [[1972 Mysore State Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1972 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-url=https://web.archive.org/web/20101006074555/http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = A. G. Kodgi |party = Indian National Congress |votes = 29,496 |percentage = 71.79% |change = {{increase}}33.83 }}
+{{Election box candidate with party link |candidate = D. Ganapayya |party = Independent politician |votes = 6,104 |percentage = 14.86% |change = ''New'' }}
+{{Election box candidate with party link |candidate = S. V. Pai |party = Bharatiya Jana Sangh |votes = 5,489 |percentage = 13.36% |change = ''New'' }}
+{{Election box margin of victory |votes = 23,392 |percentage = 56.93% |change = {{increase}}46.90 }}
+{{Election box turnout |votes = 42,200 |percentage = 52.59% |change = {{decrease}}4.15 }}
+{{Election box total valid |votes= 41,089}}
+{{Election box registered electors |reg. electors = 80,244 |ref = |change = {{increase}}9.23 }}
+{{Election box gain |winner = Indian National Congress |loser = Praja Socialist Party |swing = {{increase}}23.80 }}
+{{Election box end}}
+
+=== Assembly Election 1967 ===
+{{Election box begin |title = [[1967 Mysore State Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1967 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-url=https://web.archive.org/web/20101006083645/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = S. R. Halsnad |party = Praja Socialist Party |votes = 18,700 |percentage = 47.99% |change = {{increase}}4.41 }}
+{{Election box candidate with party link |candidate = A. G. Kodgi |party = Indian National Congress |votes = 14,791 |percentage = 37.96% |change = {{decrease}}11.05 }}
+{{Election box candidate with party link |candidate = J. K. Hegde |party = Swatantra Party |votes = 3,468 |percentage = 8.90% |change = ''New'' }}
+{{Election box candidate with party link |candidate = H. G. Narasimhayya |party = Independent politician |votes = 1,162 |percentage = 2.98% |change = ''New'' }}
+{{Election box candidate with party link |candidate = U. K. Shet |party = Independent politician |votes = 844 |percentage = 2.17% |change = ''New'' }}
+{{Election box margin of victory |votes = 3,909 |percentage = 10.03% |change = {{increase}}4.60 }}
+{{Election box turnout |votes = 41,682 |percentage = 56.74% |change = {{increase}}6.30 }}
+{{Election box total valid |votes= 38,965}}
+{{Election box registered electors |reg. electors = 73,464 |ref = |change = {{increase}}4.51 }}
+{{Election box gain |winner = Praja Socialist Party |loser = Indian National Congress |swing = {{decrease}}1.02 }}
+{{Election box end}}
+
+=== Assembly Election 1962 ===
+{{Election box begin |title = [[1962 Mysore State Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1962 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-url=https://web.archive.org/web/20101006093153/http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Y. Manjayya Shetty |party = Indian National Congress |votes = 16,591 |percentage = 49.01% |change = ''New'' }}
+{{Election box candidate with party link |candidate = H. Subba Rao |party = Praja Socialist Party |votes = 14,752 |percentage = 43.58% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Vishweshwaraya |party = Independent politician |votes = 2,508 |percentage = 7.41% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,839 |percentage = 5.43% |change = }}
+{{Election box turnout |votes = 35,454 |percentage = 50.44% |change = }}
+{{Election box total valid |votes= 33,851}}
+{{Election box registered electors |reg. electors = 70,291 |ref = |change =  }}
+{{Election box hold with party link |winner = Indian National Congress |swing =  }}
+{{Election box end}}
+
+=== Assembly Election 1957 ===
+{{Election box begin |title = [[1957 Mysore State Legislative Assembly election]] : Byndoor <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1957 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-url=https://web.archive.org/web/20120111195053/http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-date=11 January 2012|format=pdf}}</ref>}}
+{{Election box winning candidate unopposed with party link |candidate = Y. Manjayya Shetty |party = Indian National Congress |percentage = |change = ''New'' }}
+{{Election box registered electors |reg. electors = 65,128 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |loser = |swing = }}
+{{Election box end}}
+
+==See also==
+* [[List of constituencies of the Karnataka Legislative Assembly]]
+* [[Udupi district]]
+
+==References==
+{{reflist}}
+
+{{Assembly constituencies of Karnataka}}
+
+{{coord|13.87|74.63|display=title}}
+
+[[Category:Udupi district]]
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1956]]
+[[Category:1956 establishments in Mysore State]]

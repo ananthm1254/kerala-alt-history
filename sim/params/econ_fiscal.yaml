@@ -1,0 +1,115 @@
+# Economic engine E1-2: fiscal.py. Assumptions A-EC23..A-EC27 in sim/ENGINES.md. Grades: A official statistic,
+# B secondary compilation, C placeholder or stylised. Change a number here, never an output.
+# Money in Rs crore. The sovereign calibration reproduces the approved ME 1124 budget (budget_1124.json) exactly.
+
+# A-EC23 (C): the base each tax head is levied on = sum of weight x sector value added (current prices).
+# The head's rate is calibrated at the calibration year (head / base), so the base year's budget is reproduced.
+bases:
+  land revenue:
+    rice_food: 1.0
+    plantations: 1.0
+    coconut_coir: 1.0
+  customs, excise and stamps:
+    trade_transport_tourism: 1.0
+    modern_mfg: 1.0
+    cashew: 1.0
+    other_traditional: 1.0
+    plantations: 0.5
+    coconut_coir: 0.5
+    fisheries: 0.2
+    finance_realestate: 1.0
+  income and sales taxes:
+    trade_transport_tourism: 1.0
+    modern_mfg: 1.0
+    cashew: 1.0
+    construction_utilities: 1.0
+    finance_realestate: 1.0
+    other_traditional: 0.5
+    public_admin_edu_health: 0.3
+  state enterprises:           # times the state's share of modern capital (firms2 supplies the return when wired)
+    modern_mfg: 1.0
+    cashew: 0.5
+    coconut_coir: 0.3
+
+# A-EC24 (C): buoyancy: head_t = head_{t-1} (base_t / base_{t-1})^eps x (tax effort_t / effort_{t-1}).
+# Land revenue is a fixed assessment, so inflation erodes it (eps well below 1).
+buoyancy:
+  land revenue: 0.3
+  customs, excise and stamps: 1.0
+  income and sales taxes: 1.1
+  state enterprises: 1.0
+
+# Tax effort rule (A-EC24, C): effort_t = effort_{t-1} (1 + phi * clip(gap_{t-1}, -0.2, 0.2)), gap = (revenue spending
+# + capital - revenue) / revenue the year before; a year's change is clipped to +-max_step. Above the debt ceiling
+# (debt / GDP) the spending of the sovereign rule is cut by austerity a year.
+effort:
+  phi: 0.10
+  max_step: 0.08
+debt_ceiling: 0.50
+austerity: 0.10
+
+# A-EC25 (B/C): spending. Heads are the canon ME 1124 heads. Sovereign mode: each head grows with nominal GDP to the
+# power eps_h (wage-indexed heads about 1, education and health expanding faster) plus the policy growth added by the
+# caller. Real mode: total revenue spending = Kerala's revenue spending / NSDP (digest, data) x NSDP, split by
+# `real_shares` after interest; the shares are Kerala budget structure of the 1960s-70s, grade C.
+spend_eps:
+  general administration and police: 0.9
+  schools and the university: 1.1
+  institutions (health, research, KIRI): 1.2
+  public works: 1.0
+  foreign service, dues, Reserve Bank (5 missions): 0.8
+  the Kerala Defence Force: 0.7
+  tenancy tribunals and the labour office: 0.5
+  food department (handling loss): 0.5
+real_shares:
+  general administration and police: 0.31
+  schools and the university: 0.30
+  institutions (health, research, KIRI): 0.09
+  public works: 0.20
+  foreign service, dues, Reserve Bank (5 missions): 0.0
+  the Kerala Defence Force: 0.0
+  tenancy tribunals and the labour office: 0.0
+  food department (handling loss): 0.02
+# Which heads are government consumption (the rest of non-interest spending is a transfer or foreign): A-EC12.
+non_consumption:
+  - foreign service, dues, Reserve Bank (5 missions)
+  - "external debt service: Development Fund projects (new)"   # A-51t (Claude): payments abroad are a transfer, not G
+
+# Capital spending. Sovereign: committed items from the canon budget plus the state's share of investment. Real: share of NSDP.
+capital:
+  ratio_of_gdp: 0.003               # sovereign non-committed public capital outlay / GDP (C); the 1948 canon capital is all committed items
+  real_ratio_of_gdp: 0.020          # real Kerala state capital outlay / NSDP (C)
+  committed:                        # canon ME 1124 budget: railway purchase in 10 instalments, Alwaye plant
+    railway purchase (1st of 10 instalments): {from: 1948, to: 1957, crore: 0.5}
+    Alwaye thorium and rare-earths plant: {from: 1948, to: 1948, crore: 0.5}
+
+# Debt and interest (A-EC26): interest = rate x debt at the start of the year. Sovereign rate 3.003% = canon interest
+# 5.496 lakh / debt 1.83 crore, drifting up by `drift` a year to `cap` (C). Real mode: 0.7 x India's lending rate
+# (WDI FR.INR.LEND, from 1960), clipped. Debt at the real-mode base is a share of NSDP (C: no 1960 debt series in the digest).
+debt:
+  sovereign_start_crore: 1.83
+  sovereign_rate_drift: 0.0015
+  sovereign_rate_cap: 0.06
+  real_rate_mult: 0.7
+  real_rate_clip: [0.04, 0.10]
+  real_start_share_of_nsdp: 0.20
+
+# Revenue other than tax. Sovereign: Periyar lease from Madras 0.4 lakh; no central transfers (switch: central_transfers).
+sovereign:
+  periyar_lease_crore: 0.004
+  central_transfers: false
+  state_enterprise_share: 0.535      # canon state share of modern capital
+# Real mode (A-EC27, B/C): own-tax split at 1960-61, own non-tax as a share of the digest's non-tax revenue, and the
+# central transfer pool: transfers = f x India's nominal GDP x (Kerala pop / India pop) x (India income per head /
+# Kerala income per head); f is calibrated so that transfers match 1960 non-tax revenue less the own part.
+real:
+  tax_split:
+    land revenue: 0.10
+    customs, excise and stamps: 0.25
+    income and sales taxes: 0.65
+  own_nontax_share: 0.25
+  state_enterprise_share: 0.20
+  india_pop_series: SP.POP.TOTL
+  transfer_theta: 1.0
+# The canon Reserve Bank of Kerala is a currency board (notes = reserves, month run 1947-48), so the share of the deficit
+# it may buy is 0 until the user approves a fiduciary issue (external.fiduciary_limit).

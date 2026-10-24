@@ -1,0 +1,3346 @@
+{{Short description|none}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{For|Lok Sabha election|1996 Indian general election in Kerala}}
+{{Infobox election
+| election_name = 1996 Kerala Legislative Assembly election
+| country = India
+| type = legislative
+| ongoing = no
+| outgoing_members = 9th Kerala Assembly
+| elected_members = 10th Kerala Assembly
+| previous_election = 1991 Kerala Legislative Assembly election
+| previous_year = 1991
+| next_election = 2001 Kerala Legislative Assembly election
+| next_year = 2001
+| election_date = 27 April 1996
+| seats_for_election = All 140 seats in the [[Kerala Legislative Assembly]]
+| majority_seats = 71
+| turnout = 71.16% ({{decrease}} 2.26)
+| image1 = {{CSS image crop|Image=V.S.Achuthanandan.jpg|bSize=100|cWidth=80|cHeight=100|oLeft=10|oTop=06|Location=center}}
+| leader1 = [[V. S. Achuthanandan]]
+| party1 = Communist Party of India (Marxist)
+| alliance1 = Left Democratic Front (Kerala)
+| leaders_seat1 = [[Mararikulam]] ''(Lost)''
+| seats1 = 40
+| seat_change1 = {{increase}} 12
+| last_election1 = 28
+| popular_vote1 = 
+| percentage1 = 
+| swing1 = 
+| image2 = {{CSS image crop|Image=AK Antony at Ponnani.jpg|bSize=100|cWidth=80|cHeight=100|oLeft=10|oTop=11}}
+| leader2 = [[A. K. Antony]]
+| leaders_seat2 = [[Cherthala]]
+| party2 = Indian National Congress
+| alliance2 = United Democratic Front (Kerala)
+| seats2 = 37
+| seat_change2 = {{decrease}} 18
+| last_election2 = 55
+| popular_vote2 = 
+| percentage2 = 
+| swing2 = 
+| map_image = India-KERALA.svg
+| map_size = 150px
+| map2_image = Kerala Alliance wise Result in 1996.svg
+| map2_size = 300px
+| map2_caption = Alliance wise Result
+| map_caption = '''Kerala, India'''<br />Kerala, one of the states in [[South India]], has an electorate of more than 21 million people.
+| title = [[Chief Minister of Kerala|Chief Minister]]
+| before_election = [[A. K. Antony]]
+| before_party = Indian National Congress
+| after_election = [[E. K. Nayanar]]
+| after_party = Communist Party of India (Marxist)
+}}
+
+The '''1996 Kerala Legislative Assembly election''' was held in May 1996 to elect members to the [[Kerala Legislative Assembly|Kerala State Assembly]]. Polls were held simultaneously in all 140 seats and resulted in a voter turnout of 71.16%.<ref>{{Cite book |url=http://www.ceo.kerala.gov.in/pdf/KLA/KL_1996_ST_REP.pdf |title=Statistical Report on General Election, 1996 to the Legislative Assembly of Kerala |publisher=Election Commission of India |year=1997 |pages=3}}</ref><ref>{{Cite web |url=https://frontline.thehindu.com/static/html/fl1811/18110240.htm |title=A record of sorts |website=The Hindu |access-date=2019-04-12 }}{{dead link|date=September 2026|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+The then Leader of opposition, [[V. S. Achuthanandan]] lost from [[Mararikulam]], a Marxist bastion.
+It is only the second instance in Kerala that the chief ministerial candidate of a major party lost in an election (In 1965, R. Sankar, former Congress Chief Minister lost from the Attingal constituency. However, in that election, no party was able to form a government).
+On 20 May 1996, a 14 member cabinet of [[Left Democratic Front (Kerala)|Left Democratic Front]] led by former Chief Minister [[E. K. Nayanar]] was sworn in. Nayanar was not an elected member of the assembly at that time, and was later elected from [[Thalassery Assembly constituency|Thalassery Constituency]].<ref>{{Cite web |url=https://kerala.gov.in/history-of-kerala-legislature |title=History of Kerala legislature – Government of Kerala, India |website=kerala.gov.in |access-date=2019-04-12 |archive-date=14 August 2020 |archive-url=https://web.archive.org/web/20200814235820/https://kerala.gov.in/history-of-kerala-legislature |url-status=dead}}</ref><ref>{{Cite web |url=https://www.indiatoday.in/magazine/cover-story/story/19960531-elections-1996-marxists-led-ldf-dislodges-congressi-and-its-allies-833003-1996-05-31 |title=Elections 1996: Marxists-led LDF dislodges Congress(I) and its allies |date=31 May 1996 |first=M. G. |last=Radhakrishnan |website=India Today |language=en |access-date=2019-04-12}}</ref> Nayanar subsequently went on to become the longest serving Chief Minister of the state.
+
+== Parties and alliances ==
+=== Left Democratic Front (Kerala) ===
+<!-- Per [[MOS:NOSECTIONLINKS]]: for technical reasons, section headings should, among other things, not contain links, citations, or template transclusions. -->
+{{legend2|{{party color|Left Democratic Front (Kerala)}}|[[Left Democratic Front (Kerala)]]}}
+{| class="wikitable" width="60%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contesting Seats
+|-
+| {{party color cell|Communist Party of India (Marxist)}}
+| [[Communist Party of India (Marxist)]]
+| [[File:CPI-M-flag.svg|50px]]
+| [[File:CPI(M) Election symbol.png|50px]]
+| [[V. S. Achuthanandham|V. S. Achuthanandhan]]
+| 62
+|-
+| {{party color cell|Communist Party of India}}
+| [[Communist Party of India]]
+| [[File:CPI-banner.svg|50px]]
+| [[File:CPI symbol.svg|50px]]
+| [[A. B. Bardhan]]
+| 22
+|-
+| {{party color cell|Janata Dal}}
+| [[Janata Dal]]
+|
+|
+|
+| 13
+|-
+| {{party color cell|Kerala Congress}}
+| [[Kerala Congress]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian Election Symbol Cycle.png|50px]]
+| [[P. J. Joseph]]
+| 10
+|-
+| {{party color cell|Indian Congress (Socialist)}}
+| [[Indian Congress (Socialist)]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+|
+|
+| 8
+|-
+| {{party color cell|Revolutionary Socialist Party (India)}}
+| [[Revolutionary Socialist Party (India)|Revolutionary Socialist Party]]
+| [[File:RSP-flag.svg|50px]]
+| [[File:Indian Election Symbol Spade and Stoker.png|50px]]
+|
+| 6
+|-
+| {{party color cell|Indian National League}}
+| [[Indian National League]]{{efn|name=INL|[[Indian National League|INL]] fielded 15 candidates out of which only 2 candidates were endorsed by [[Left Democratic Front|LDF]]}}
+| [[File:INL FLAG.png|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+|
+| 2
+|-
+| {{party color cell|Independent (politician)}}
+| [[Independent (politician)|LDF-Independents]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+|
+| 17
+|-
+! colspan=5 | Total
+! 140
+|}
+
+=== United Democratic Front (Kerala) ===
+<!-- Per [[MOS:NOSECTIONLINKS]]: for technical reasons, section headings should, among other things, not contain links, citations, or template transclusions. -->
+{{legend2|{{party color|United Democratic Front (Kerala)}}|[[United Democratic Front (Kerala)]]}}
+{| class="wikitable" width="60%" style="text-align:center"
+! colspan="2" | Party
+! Flag
+! Symbol
+! Leader
+! Contesting Seats
+|-
+| {{party color cell|Indian National Congress}}
+| [[Indian National Congress]] (Indira)
+| [[File:INC Flag Official.jpg|50px]]
+| [[File:INC Hand.svg|50px]]
+| [[A. K. Antony]]
+| 94
+|-
+| {{party color cell|Indian Union Muslim League}}
+| [[Indian Union Muslim League]]
+| [[File:Flag of the Indian Union Muslim League.svg|50px]]
+| [[File:Indian Election Symbol Lader.svg|50px]]
+| [[E. Ahmed]]
+| 22
+|-
+| {{party color cell|Kerala Congress (Mani)}}
+| [[Kerala Congress (Mani)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Indian election symbol two leaves.svg|50px]]
+| [[K. M. Mani]]
+| 10
+|-
+| {{party color cell|Janathipathiya Samrakshana Samithy}}
+| [[Janathipathiya Samrakshana Samithy]]
+| [[File:Janathipathiya samrakshana samithy Flag.jpg|50px]]
+| [[File:Indian Election Symbol Bus.png|60px]]
+| [[K. R. Gouri Amma]]
+| 4
+|-
+| {{party color cell|Kerala Congress (Jacob)}}
+| [[Kerala Congress (Jacob)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+| [[T. M. Jacob]]
+| 4
+|-
+| {{party color cell|Communist Marxist Party}}
+| [[Communist Marxist Party Kerala State Committee]]
+| [[File:CMP-banner.svg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+|
+| 3
+|-
+| {{party color cell|Kerala Congress (B)}}
+| [[Kerala Congress (B)]]
+| [[File:Kerala-Congress-flag.svg|50px]]
+| [[File:Blank.svg|50px]]<!-- Do not use placeholder images per WP:IPH -->
+| [[R. Balakrishna Pillai]]
+| 2
+|-
+! colspan=5 | Total
+! 140
+|}
+
+==List of Candidates==
+{| class="wikitable sortable" style="line-height:20px;text-align:left;white-space:nowrap;font-size:90%;"
+! colspan="2" | Constituency
+! colspan="3" style="background:{{party color|Left Democratic Front (Kerala)}}" |[[Left Democratic Front|<span style="color:white;">LDF</span>]]
+! colspan="3" style="background:{{party color|United Democratic Front (Kerala)}}" |[[United Democratic Front (Kerala)|<span style="color:white;">UDF</span>]]
+|-
+! #
+! Name
+! colspan="2" | Party ||Candidate
+! colspan="2" | Party ||Candidate
+|-
+! 1
+| [[Manjeshwaram Assembly constituency|Manjeswar]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. Ramanna Rai
+| {{party name with color|Indian Union Muslim League}}
+| Cherkalam Abdullah
+|-
+! 2
+| [[Kasaragod Assembly constituency|Kasaragod]]
+| {{party name with color|Independent politician|shortname=IND}}
+| N. A. Nellikunnu
+| {{party name with color|Indian Union Muslim League}}
+| C. T. Ahammed Ali
+|-
+! 3
+| [[Udma Assembly constituency|Udma]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. Raghavan
+| {{party name with color|Indian National Congress}}
+| K. P. Kunhikannan
+|-
+! 4
+| [[Kanhangad Assembly constituency|Hosdrug (SC)]]
+| {{party name with color|Communist Party of India}}
+| M. Narayanan
+| {{party name with color|Indian National Congress}}
+| C. P. Krishnan
+|-
+! 5
+| [[Thrikaripur Assembly constituency|Trikkarpur]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. P. Sateesh Chandran
+| {{party name with color|Indian National Congress}}
+| Sony Sebastian
+|-
+! 6
+| [[Irikkur Assembly constituency|Irikkur]]
+| {{party name with color|Kerala Congress}}
+| A. J. Joseph
+| {{party name with color|Indian National Congress}}
+| K. C. Joseph
+|-
+! 7
+| [[Payyanur Assembly constituency|Payyannur]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Pinarayi Vijayan
+| {{party name with color|Indian National Congress}}
+| K. N. Kannoth
+|-
+! 8
+| [[Taliparamba Assembly constituency|Taliparamba]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. V. Govindan Master
+| {{party name with color|Indian National Congress}}
+| Satheesan Pacheni
+|-
+! 9
+| [[Azhikode Assembly constituency|Azhicode]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. K. Balan
+| {{party name with color|Communist Marxist Party}}
+| T. P. Hareendran
+|-
+! 10
+| [[Kannur Assembly constituency|Cannanore]]
+| {{party name with color|Independent politician|shortname=IND}}
+| N. Ramakrishnan
+| {{party name with color|Indian National Congress}}
+| K. Sudhakaran
+|-
+! 11
+| [[Edakkad Assembly constituency|Edakkad]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. V. Jayarajan
+| {{party name with color|Indian National Congress}}
+| A. D. Mustafa
+|-
+! 12
+| [[Thalassery Assembly constituency|Tellicherry]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. P. Mammu Master
+| {{party name with color|Indian National Congress}}
+| K. C. Kadambooran
+|-
+! 13
+| [[Peringalam Assembly constituency|Peringalam]]
+| {{party name with color|Janata Dal}}
+| P. R. Kurup
+| {{party name with color|Indian Union Muslim League}}
+| K. M. Soopy
+|-
+! 14
+| [[Kuthuparamba Assembly constituency|Kuthuparamba]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. K. Shylaja
+| {{party name with color|Indian National Congress}}
+| M. P. Krishnan Nair
+|-
+! 15
+| [[Peravoor Assembly constituency|Peravoor]]
+| {{party name with color|Indian Congress (Socialist)}}
+| K. T. Kunnahammed
+| {{party name with color|Indian National Congress}}
+| K. P. Noorudeen
+|-
+! 16
+| [[Mananthavady Assembly constituency|North Wynad (ST)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. C. Kunhiraman
+| {{party name with color|Indian National Congress}}
+| Radha Raghavan
+|-
+! 17
+| [[Vadakara Assembly constituency|Badagara]]
+| {{party name with color|Janata Dal}}
+| C. K. Nanu
+| {{party name with color|Indian National Congress}}
+| C. Vathsalan
+|-
+! 18
+| [[Nadapuram Assembly constituency|Nadapuram]]
+| {{party name with color|Communist Party of India}}
+| Sathyan Mokeri
+| {{party name with color|Indian National Congress}}
+| K. C. Abu
+|-
+! 19
+| [[Meppayur Assembly constituency|Meppayur]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| A. Kanaran
+| {{party name with color|Indian Union Muslim League}}
+| Pv Muhamed Areekode
+|-
+! 20
+| [[Quilandy Assembly constituency|Quilandy]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. Viswan
+| {{party name with color|Indian National Congress}}
+| P. Sankaran
+|-
+! 21
+| [[Perambra Assembly constituency|Perambra]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| N. K. Radha
+| {{party name with color|Kerala Congress (M)}}
+| Roshy Augustine
+|-
+! 22
+| [[Balussery Assembly constituency|Balusseri]]
+| {{party name with color|Indian Congress (Socialist)}}
+| A. C. Shanmukhadas
+| {{party name with color|Indian National Congress}}
+| R. K. Ravivarma
+|-
+! 23
+| [[Koduvally Assembly constituency|Koduvally]]
+| {{party name with color|Janata Dal}}
+| C. Mohsin
+| {{party name with color|Indian Union Muslim League}}
+| C. Moyinkutty
+|-
+! 24
+| [[Kozhikode North Assembly constituency|Calicut-I]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. Dasan
+| {{party name with color|Indian National Congress}}
+| A. Sujanapal
+|-
+! 25
+| [[Kozhikode South Assembly constituency|Calicut-II]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Elamaram Kareem
+| {{party name with color|Indian Union Muslim League}}
+| Qamarunnisa Anvar
+|-
+! 26
+| [[Beypore Assembly constituency|Beypore]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. K. Hamza
+| {{party name with color|Indian Union Muslim League}}
+| Ummer Pandikasala
+|-
+! 27
+| [[Kunnamangalam Assembly constituency|Kunnamangalam (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| C. P. Balan Vaidyar
+| {{party name with color|Indian Union Muslim League}}
+| A. P. Unnikrishnan
+|-
+! 28
+| [[Thiruvambady Assembly constituency|Thiruvambadi]]
+| {{party name with color|Indian Congress (Socialist)}}
+| Cyriac John
+| {{party name with color|Indian Union Muslim League}}
+| Abdurahiman Haji Av
+|-
+! 29
+| [[Kalpetta Assembly constituency|Kalpetta]]
+| {{party name with color|Janata Dal}}
+| Jainendra Kalpetta
+| {{party name with color|Indian National Congress}}
+| K. K. Ramachandran
+|-
+! 30
+| [[Sulthan Bathery Assembly constituency|Sultan's Battery]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Varghese Vaidyar
+| {{party name with color|Indian National Congress}}
+| K. C. Rosakutty
+|-
+! 31
+| [[Wandoor Assembly constituency|Wandoor (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| N. Kannan
+| {{party name with color|Indian National Congress}}
+| Pandalam Sudhakaran
+|-
+! 32
+| [[Nilambur Assembly constituency|Nilambur]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Malayil Thomas Mathew
+| {{party name with color|Indian National Congress}}
+| Aryadan Muhammed
+|-
+! 33
+| [[Manjeri Assembly constituency|Manjeri]]
+| {{party name with color|Janata Dal}}
+| P. M. Zafarulla
+| {{party name with color|Indian Union Muslim League}}
+| Ishaque Kurikkal
+|-
+! 34
+| [[Malappuram Assembly constituency|Malappuram]]
+| {{party name with color|Indian National League}}
+| P. M. A. Salam
+| {{party name with color|Indian Union Muslim League}}
+| M. K. Muneer
+|-
+! 35
+| [[Kondotty Assembly constituency|Kondotty]]
+| {{party name with color|Janata Dal}}
+| K. P. Mohammed
+| {{party name with color|Indian Union Muslim League}}
+| P. K. K. Bava
+|-
+! 36
+| [[Tirurangadi Assembly constituency|Tirurangadi]]
+| {{party name with color|Independent politician|shortname=IND}}
+| A. V. Abdu Haji
+| {{party name with color|Indian Union Muslim League}}
+| Kutty Ahamed Kutty
+|-
+! 37
+| [[Tanur Assembly constituency|Tanur]]
+| {{party name with color|Independent politician|shortname=IND}}
+| T. V. Moideen Kutty
+| {{party name with color|Indian Union Muslim League}}
+| Abdu Rabb
+|-
+! 38
+| [[Tirur Assembly constituency|Tirur]]
+| {{party name with color|Independent politician|shortname=IND}}
+| U. A. Naseer
+| {{party name with color|Indian Union Muslim League}}
+| E. T. Mohamed Basheer
+|-
+! 39
+| [[Ponnani Assembly constituency|Ponnani]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Muhammedkutty Paloli
+| {{party name with color|Indian National Congress}}
+| P. T. Mohanakrishnan
+|-
+! 40
+| [[Kuttippuram Assembly constituency|Kuttippuram]]
+| {{party name with color|Indian National League}}
+| Ibrahim Haji Mayyeri
+| {{party name with color|Indian Union Muslim League}}
+| P. K. Kunhalikutty
+|-
+! 41
+| [[Mankada Assembly constituency|Mankada]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Manjalamkuzhi Ali
+| {{party name with color|Indian Union Muslim League}}
+| K. P. Abdul Majeed
+|-
+! 42
+| [[Perinthalmanna Assembly constituency|Perinthalmanna]]
+| {{party name with color|Independent politician|shortname=IND}}
+| A. Mohamed
+| {{party name with color|Indian Union Muslim League}}
+| Nalakath Sooppy
+|-
+! 43
+| [[Thrithala Assembly constituency|Thrithala (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| V. K. Chandran
+| {{party name with color|Indian National Congress}}
+| A. P. Anilkumar
+|-
+! 44
+| [[Pattambi Assembly constituency|Pattambi]]
+| {{party name with color|Communist Party of India}}
+| K. E. Ismail
+| {{party name with color|Indian National Congress}}
+| M. I. Shanavas
+|-
+! 45
+| [[Ottapalam Assembly constituency|Ottapalam]]
+| {{party name with color|Indian Congress (Socialist)}}
+| V. C. Kabeer
+| {{party name with color|Indian National Congress}}
+| K. V. Prabhakaran Nambiar
+|-
+! 46
+| [[Sreekrishnapuram Assembly constituency|Sreekrishnapuram]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Girija Surendran
+| {{party name with color|Indian National Congress}}
+| P. Balan
+|-
+! 47
+| [[Mannarkkad Assembly constituency|Mannarkkad]]
+| {{party name with color|Communist Party of India}}
+| Jose Baby
+| {{party name with color|Indian Union Muslim League}}
+| Kalladi Mohammed
+|-
+! 48
+| [[Malampuzha Assembly constituency|Malampuzha]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. Sivadasa Menon
+| {{party name with color|Indian National Congress}}
+| M. Guruswamy
+|-
+! 49
+| [[Palakkad Assembly constituency|Palghat]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. K. Noushad
+| {{party name with color|Indian National Congress}}
+| C. M. Sundaram
+|-
+! 50
+| [[Chittur Assembly constituency|Chittur]]
+| {{party name with color|Janata Dal}}
+| K. Krishnan Kutty
+| {{party name with color|Indian National Congress}}
+| K. Achuthan
+|-
+! 51
+| [[Kollengode, Palakkad|Kollengode]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. Chandran
+| {{party name with color|Indian National Congress}}
+| K. A. Chandran
+|-
+! 52
+| [[Kongad Assembly constituency|Coyalmannam (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. Narayanan
+| {{party name with color|Indian National Congress}}
+| M. V. Suresh
+|-
+! 53
+| [[Alathur Assembly constituency|Alathur]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| C. K. Rajendran
+| {{party name with color|Indian National Congress}}
+| R. Chellamma
+|-
+! 54
+| [[Chelakkara Assembly constituency|Chelakara (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. Radhakrishnan
+| {{party name with color|Indian National Congress}}
+| T. A. Radhakrishnan
+|-
+! 55
+| [[Wadakkanchery Assembly constituency|Wadakkancherry]]
+| {{party name with color|Kerala Congress}}
+| K. Mohandas
+| {{party name with color|Indian National Congress}}
+| V. Balaram
+|-
+! 56
+| [[Kunnamkulam Assembly constituency|Kunnamkulam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| N. R. Balan
+| {{party name with color|Indian National Congress}}
+| T. V. Chandramohan
+|-
+! 57
+| [[Cherpu Assembly constituency|Cherpu]]
+| {{party name with color|Communist Party of India}}
+| K. P. Rajendran
+| {{party name with color|Indian National Congress}}
+| M. K. Abdul Salam
+|-
+! 58
+| [[Thrissur Assembly constituency|Trichur]]
+| {{party name with color|Independent politician|shortname=IND}}
+| M. R. Govindan
+| {{party name with color|Indian National Congress}}
+| Therambil Ramakrishnan
+|-
+! 59
+| [[Ollur Assembly constituency|Ollur]]
+| {{party name with color|Communist Party of India}}
+| C. N. Jayadevan
+| {{party name with color|Indian National Congress}}
+| P. P. George
+|-
+! 60
+| [[Chalakudy Assembly constituency|Kodakara]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. R. Rajan
+| {{party name with color|Indian National Congress}}
+| K. P. Viswanathan
+|-
+! 61
+| [[Chalakudy Assembly constituency|Chalakudi]]
+| {{party name with color|Janata Dal}}
+| N. M. Joseph
+| {{party name with color|Indian National Congress}}
+| Savithri Lakshmanan
+|-
+! 62
+| [[Kodungallur Assembly constituency|Mala]]
+| {{party name with color|Communist Party of India}}
+| V. K. Rajan
+| {{party name with color|Indian National Congress}}
+| Mercy Ravi
+|-
+! 63
+| [[Irinjalakuda Assembly constituency|Irinjalakuda]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Lonappan Nambadan
+| {{party name with color|Kerala Congress (M)}}
+| Thomas Unniyadan
+|-
+! 64
+| [[Manalur Assembly constituency|Manalur]]
+| {{party name with color|Independent politician|shortname=IND}}
+| C. G. Santhakumar
+| {{party name with color|Indian National Congress}}
+| Rosamma Chacko
+|-
+! 65
+| [[Guruvayur Assembly constituency|Guruvayoor]]
+| {{party name with color|Independent politician|shortname=IND}}
+| P. T. Kunju Muhammed
+| {{party name with color|Indian Union Muslim League}}
+| R. P. Moidutty
+|-
+! 66
+| [[Nattika Assembly constituency|Nattika]]
+| {{party name with color|Communist Party of India}}
+| Krishnan Kaniyamparambil
+| {{party name with color|Indian National Congress}}
+| K. K. Rahulan
+|-
+! 67
+| [[Kodungallur Assembly constituency|Kodungallur]]
+| {{party name with color|Communist Party of India}}
+| Meenakshy Thamban
+| {{party name with color|Independent politician|shortname=IND}}
+| K. Venu
+|-
+! 68
+| [[Angamaly Assembly constituency|Ankamali]]
+| {{party name with color|Kerala Congress}}
+| M. V. Many
+| {{party name with color|Indian National Congress}}
+| P. J. Joy
+|-
+! 69
+| [[Vadakkekara]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| S. Sarma
+| {{party name with color|Indian National Congress}}
+| V. P. Marakkar
+|-
+! 70
+| [[Paravur Assembly constituency|Parur]]
+| {{party name with color|Communist Party of India}}
+| P. Raju
+| {{party name with color|Indian National Congress}}
+| V. D. Satheesan
+|-
+! 71
+| [[Vypen Assembly constituency|Narakal (SC)]]
+| {{party name with color|Indian Congress (Socialist)}}
+| V. K. Babu
+| {{party name with color|Indian National Congress}}
+| M. A. Kuttappan
+|-
+! 72
+| [[Ernakulam Assembly constituency|Ernakulam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| V. B. Cheriyan
+| {{party name with color|Indian National Congress}}
+| George Eden
+|-
+! 73
+| [[Kochi Assembly constituency|Mattancherry]]
+| {{party name with color|Independent politician|shortname=IND}}
+| M. A. Thomas
+| {{party name with color|Indian Union Muslim League}}
+| T. A. Ahamed Kabeer
+|-
+! 74
+| [[Palluruthy]]
+| {{party name with color|Indian Congress (Socialist)}}
+| T. P. Peethambaran
+| {{party name with color|Indian National Congress}}
+| Dominic Presentation
+|-
+! 75
+| [[Thrippunithura Assembly constituency|Thrippunithura]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Gopi Kottamurikkal
+| {{party name with color|Indian National Congress}}
+| K. Babu
+|-
+! 76
+| [[Aluva Assembly constituency|Alwaye]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Sarojini Balanandhan
+| {{party name with color|Indian National Congress}}
+| K. Mohammedali
+|-
+! 77
+| [[Perumbavoor Assembly constituency|Perumbavoor]]
+| {{party name with color|Janata Dal}}
+| Raman Kartha
+| {{party name with color|Indian National Congress}}
+| P. P. Thankachan
+|-
+! 78
+| [[Kunnathunad Assembly constituency|Kunnathunad]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. P. Vargheese
+| {{party name with color|Indian National Congress}}
+| T. H. Musthaffa
+|-
+! 79
+| [[Piravom Assembly constituency|Piravom]]
+| {{party name with color|Independent politician|shortname=IND}}
+| C. Poulose
+| {{party name with color|Kerala Congress (Jacob)}}
+| T. M. Jacob
+|-
+! 80
+| [[Muvattupuzha Assembly constituency|Muvattupuzha]]
+| {{party name with color|Independent politician|shortname=IND}}
+| P. M. Thomas
+| {{party name with color|Kerala Congress (Jacob)}}
+| Johny Nelloor
+|-
+! 81
+| [[Kothamangalam Assembly constituency|Kothamangalam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. M. Meethian
+| {{party name with color|Indian National Congress}}
+| V. J. Poulose
+|-
+! 82
+| [[Thodupuzha Assembly constituency|Thodupuzha]]
+| {{party name with color|Kerala Congress}}
+| P. J. Joseph
+| {{party name with color|Indian National Congress}}
+| P. T. Thomas
+|-
+! 83
+| [[Devikulam Assembly constituency|Devicolam (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| S. Sundaramanickom
+| {{party name with color|Indian National Congress}}
+| A. K. Moni
+|-
+! 84
+| [[Idukki Assembly constituency|Idukki]]
+| {{party name with color|Janata Dal}}
+| P. P. Sulaiman Rawther
+| {{party name with color|Kerala Congress (M)}}
+| Joy Vettikuzhy
+|-
+! 85
+| [[Udumbanchola Assembly constituency|Udumbanchola]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. M. Moni
+| {{party name with color|Indian National Congress}}
+| E. M. Augusthy
+|-
+! 86
+| [[Peerumade Assembly constituency|Peermade]]
+| {{party name with color|Communist Party of India}}
+| C. A. Kurian
+| {{party name with color|Kerala Congress (Jacob)}}
+| Mathew Stephen
+|-
+! 87
+| [[Kanjirappally Assembly constituency|Kanjirappally]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. J. Thomas
+| {{party name with color|Indian National Congress}}
+| George J. Mathew
+|-
+! 88
+| [[Kanjirappally Assembly constituency|Vazhoor]]
+| {{party name with color|Communist Party of India}}
+| Kanam Rajendran
+| {{party name with color|Kerala Congress (M)}}
+| K. Narayana Kurup
+|-
+! 89
+| [[Changanassery Assembly constituency|Changanacherry]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. Ravindranath
+| {{party name with color|Kerala Congress (M)}}
+| C. F. Thomas
+|-
+! 90
+| [[Kottayam Assembly constituency|Kottayam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| T. K. Ramakrishnan
+| {{party name with color|Indian National Congress}}
+| Mohan Sankar
+|-
+! 91
+| [[Ettumanoor Assembly constituency|Ettumanoor]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Vaikom Viswan
+| {{party name with color|Kerala Congress (M)}}
+| Thomas Chazhikadan
+|-
+! 92
+| [[Puthuppally Assembly constituency|Puthuppally]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Reji Zachariah
+| {{party name with color|Indian National Congress}}
+| Oommen Chandy
+|-
+! 93
+| [[Poonjar Assembly constituency|Poonjar]]
+| {{party name with color|Kerala Congress}}
+| P. C. George
+| {{party name with color|Kerala Congress (M)}}
+| Joy Abraham
+|-
+! 94
+| [[Pala Assembly constituency|Palai]]
+| {{party name with color|Independent politician|shortname=IND}}
+| C. K. Jeevan
+| {{party name with color|Kerala Congress (M)}}
+| K. M. Mani
+|-
+! 95
+| [[Kaduthuruthy Assembly constituency|Kaduthuruthy]]
+| {{party name with color|Kerala Congress}}
+| Mons Joseph
+| {{party name with color|Kerala Congress (Jacob)}}
+| P. M. Mathew
+|-
+! 96
+| [[Vaikom Assembly constituency|Vaikom (SC)]]
+| {{party name with color|Communist Party of India}}
+| M. K. Kesavan
+| {{party name with color|Indian National Congress}}
+| K. K. Balakrishnan
+|-
+! 97
+| [[Aroor Assembly constituency|Aroor]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| B. Vinod
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| K. R. Gowri Amma
+|-
+! 98
+| [[Cherthala Assembly constituency|Sherthalai]]
+| {{party name with color|Communist Party of India}}
+| C. K. Chandrappan
+| {{party name with color|Indian National Congress}}
+| A. K. Antony
+|-
+! 99
+| [[Mararikulam Assembly constituency|Mararikulam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| V. S. Achuthanandan
+| {{party name with color|Indian National Congress}}
+| P. J. Francis
+|-
+! 100
+| [[Alappuzha Assembly constituency|Alleppey]]
+| {{party name with color|Communist Party of India}}
+| P. S. Somasekharan
+| {{party name with color|Indian National Congress}}
+| K. C. Venugopal
+|-
+! 101
+| [[Ambalappuzha Assembly constituency|Ambalapuzha]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Suseela Gopalan
+| {{party name with color|Indian National Congress}}
+| Devadath G. Purakkad
+|-
+! 102
+| [[Kuttanad Assembly constituency|Kuttanad]]
+| {{party name with color|Kerala Congress}}
+| K. C. Joseph
+| {{party name with color|Indian National Congress}}
+| J. Joseph
+|-
+! 103
+| [[Haripad Assembly constituency|Haripad]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| A. V. Thamarakshan
+| {{party name with color|Indian National Congress}}
+| N. Mohan Kumar
+|-
+! 104
+| [[Kayamkulam Assembly constituency|Kayamkulam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| G. Sudhakaran
+| {{party name with color|Indian National Congress}}
+| Thachadi Prabhakaran
+|-
+! 105
+| [[Thiruvalla Assembly constituency|Thiruvalla]]
+| {{party name with color|Janata Dal}}
+| Oommen Thalavady
+| {{party name with color|Kerala Congress (M)}}
+| Mamman Mathai
+|-
+! 106
+| [[Kallooppara|Kallooppara]]
+| {{party name with color|Kerala Congress}}
+| T. S. John
+| {{party name with color|Kerala Congress (M)}}
+| Joseph M. Puthusseri
+|-
+! 107
+| [[Aranmula Assembly constituency|Aranmula]]
+| {{party name with color|Independent politician|shortname=IND}}
+| Kadammanitta Ramakrishnan
+| {{party name with color|Communist Marxist Party}}
+| M. V. Raghavan
+|-
+! 108
+| [[Chengannur Assembly constituency|Chengannur]]
+| {{party name with color|Indian Congress (Socialist)}}
+| Mammen Iype
+| {{party name with color|Indian National Congress}}
+| Sobhana George
+|-
+! 109
+| [[Mavelikara Assembly constituency|Mavelikara]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. N. Viswanathan
+| {{party name with color|Indian National Congress}}
+| M. Murali
+|-
+! 110
+| [[Adoor Assembly constituency|Pandalam (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| P. K. Kumaran
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| Pandalam Bharathan
+|-
+! 111
+| [[Ranni Assembly constituency|Ranni]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Raju Abraham
+| {{party name with color|Indian National Congress}}
+| Peeilipose Thomas
+|-
+! 112
+| [[Pathanamthitta]]
+| {{party name with color|Kerala Congress}}
+| D. K. John
+| {{party name with color|Indian National Congress}}
+| K. K. Nair
+|-
+! 113
+| [[Konni Assembly constituency|Konni]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| A. Padmakumar
+| {{party name with color|Indian National Congress}}
+| Adoor Prakash
+|-
+! 114
+| [[Pathanapuram Assembly constituency|Pathanapuram]]
+| {{party name with color|Communist Party of India}}
+| K. Prakash Babu
+| {{party name with color|Kerala Congress (B)}}
+| Thomas Kuthiravattam
+|-
+! 115
+| [[Punalur Assembly constituency|Punaloor]]
+| {{party name with color|Communist Party of India}}
+| P. K. Sreenivasan
+| {{party name with color|Indian National Congress}}
+| Punalur Madhu
+|-
+! 116
+| [[Chadayamangalam Assembly constituency|Chadayamangalam]]
+| {{party name with color|Communist Party of India}}
+| R. Latha Devi
+| {{party name with color|Indian National Congress}}
+| Prayar Gopalakrishnan
+|-
+! 117
+| [[Kottarakkara Assembly constituency|Kottarakara]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| George Mathew
+| {{party name with color|Kerala Congress (B)}}
+| R. Balkrishna Pillai
+|-
+! 118
+| [[Kottarakkara Assembly constituency|Neduvathur (SC)]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| B. Raghavan
+| {{party name with color|Indian National Congress}}
+| Ezhukone Narayanan
+|-
+! 119
+| [[Adoor Assembly constituency|Adoor]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. N. Balagopal
+| {{party name with color|Indian National Congress}}
+| Thiruvanchoor Radhakrishnan
+|-
+! 120
+| [[Kunnathur Assembly constituency|Kunnathur (SC)]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| T. Nanoo
+| {{party name with color|Indian National Congress}}
+| Visalakshy
+|-
+! 121
+| [[Karunagappally Assembly constituency|Karunagapally]]
+| {{party name with color|Communist Party of India}}
+| E. Chandrasekharan Nair
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| Sathjith
+|-
+! 122
+| [[Chavara Assembly constituency|Chavara]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| Baby John
+| {{party name with color|Indian National Congress}}
+| K. Karunakaran Pillai
+|-
+! 123
+| [[Kundara Assembly constituency|Kundara]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| J. Mercykuttiamma
+| {{party name with color|Indian National Congress}}
+| Alphonsa John
+|-
+! 124
+| [[Kollam Assembly constituency|Quilon]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| Babu Divakaran
+| {{party name with color|Indian National Congress}}
+| Kadavoor Sivadasan
+|-
+! 125
+| [[Eravipuram Assembly constituency|Eravipuram]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| V. P. Ramakrishna Pillai
+| {{party name with color|Indian Union Muslim League}}
+| A. Yoonus Kunju
+|-
+! 126
+| [[Chathannoor Assembly constituency|Chathanoor]]
+| {{party name with color|Communist Party of India}}
+| P. Raveendran
+| {{party name with color|Indian National Congress}}
+| C. V. Padmarajan
+|-
+! 127
+| [[Varkala Assembly constituency|Varkala]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| A. Ali Hassan
+| {{party name with color|Indian National Congress}}
+| G. Priyadarsanan
+|-
+! 128
+| [[Attingal Assembly constituency|Attingal]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Anathalavattom Anandan
+| {{party name with color|Indian National Congress}}
+| Vakkom Purushothaman
+|-
+! 129
+| [[Kilimanoor Assembly constituency|Kilimanoor (SC)]]
+| {{party name with color|Communist Party of India}}
+| Bhargavi Thankappan
+| {{party name with color|Indian National Congress}}
+| M. Radhakrishnan
+|-
+! 130
+| [[Vamanapuram Assembly constituency|Vamanapuram]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Pirappancode Murali
+| {{party name with color|Janathipathiya Samrakshana Samithy}}
+| C. K. Sitaram
+|-
+! 131
+| [[Aruvikkara Assembly constituency|Ariyanad]]
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| K. P. Sankaradas
+| {{party name with color|Indian National Congress}}
+| G. Karthikeyan
+|-
+! 132
+| [[Nedumangad Assembly constituency|Nedumangad]]
+| {{party name with color|Communist Party of India}}
+| M. Radhakrishnan
+| {{party name with color|Indian National Congress}}
+| Palode Ravi
+|-
+! 133
+| [[Kazhakootam Assembly constituency|Kazhakuttam]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| K. Surendran
+| {{party name with color|Independent politician|shortname=IND}}
+| E. A. Rasheed
+|-
+! 134
+| [[Thiruvananthapuram Assembly constituency|Trivandrum North]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| M. Vijayakumar
+| {{party name with color|Indian National Congress}}
+| T. Saratchandra Prasad
+|-
+! 135
+| [[Thiruvananthapuram Assembly constituency|Trivandrum West]]
+| {{party name with color|Kerala Congress}}
+| Antony Raju
+| {{party name with color|Indian National Congress}}
+| M. M. Hassan
+|-
+! 136
+| [[Thiruvananthapuram Assembly constituency|Trivandrum East]]
+| {{party name with color|Indian Congress (Socialist)}}
+| K. Krishna Pillai
+| {{party name with color|Indian National Congress}}
+| B. Vijaya Kumar
+|-
+! 137
+| [[Nemom Assembly constituency|Nemom]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| Venganoor P. Bhaskaran
+| {{party name with color|Indian National Congress}}
+| K. Mohankumar
+|-
+! 138
+| [[Kovalam Assembly constituency|Kovalam]]
+| {{party name with color|Janata Dal}}
+| A. Neelalohithadasan N.
+| {{party name with color|Indian National Congress}}
+| George Mascrene
+|-
+! 139
+| [[Neyyattinkara Assembly constituency|Neyyattinkara]]
+| {{party name with color|Janata Dal}}
+| Charupara Ravi
+| {{party name with color|Indian National Congress}}
+| Thampanoor Ravi
+|-
+! 140
+| [[Parassala Assembly constituency|Parassala]]
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| W. R. Heeba
+| {{party name with color|Indian National Congress}}
+| M. R. Reghuchandrabal
+|-
+|}
+
+== Results ==
+{| class="wikitable sortable"
+|+ Party-wise vote share of 1996 Kerala Assembly Elections
+! colspan=10|[[File:India Kerala Legislative Assembly 1996.svg]]
+|-
+! Sl.No:
+! Party
+! Contested
+! Won
+! Popular Votes
+! Share (%)
+|-
+| colspan="6" align="center" bgcolor="grey" | <span style="color:white;">'''National Parties'''</span>
+|-
+| 1
+| [[Communist Party of India (Marxist)]] (CPI(M))
+| 62
+| 40
+| 30,78,723
+| 21.59
+|-
+| 5
+| [[All India Indira Congress (Tiwari)]] (AIIC(T))
+| 8
+| 0
+| 8,549
+| 0.06
+|-
+| 2
+| [[Bharatiya Janata Party]] (BJP)
+| 123
+| 0
+| 7,81,090
+| 5.48
+|-
+| 3
+| [[Communist Party of India]] (CPI)
+| 22
+| 18
+| 10,86,350
+| 7.62
+|-
+| 4
+| [[Indian National Congress]]
+| 94
+| 37
+| 43,40,717
+| 30.43
+|-
+| 6
+| [[Janata Dal]] (JD)
+| 13
+| 4
+| 5,87,716
+| 4.12
+|-
+| 7
+| [[Janata Party]] (JP)
+| 21
+| 0
+| 8,027
+| 0.06
+|-
+| colspan="6" align="center" bgcolor="grey" | <span style="color:white;">'''State Parties'''</span>
+|-
+| 1
+| [[Bahujan Samaj Party]] (BSP)
+| 12
+| 0
+| 17,872
+| 0.13
+|-
+| 2
+| [[All India Forward Bloc]] (FBL)
+| 6
+| 0
+| 2,522
+| 0.02
+|-
+| 3
+| [[Indian Congress (Socialist)]] (IC(S))
+| 9
+| 3
+| 3,55,755
+| 2.49
+|-
+| 4
+| [[Kerala Congress]] (KEC)
+| 10
+| 6
+| 4,42,421
+| 3.10
+|-
+| 5
+| [[Kerala Congress (Mani)]] (KCM)
+| 10
+| 5
+| 4,53,614
+| 3.18
+|-
+| 6
+| [[Indian Union Muslim League]] (IUML)
+| 22
+| 13
+| 10,25,556
+| 7.19
+|-
+| 7
+| [[Revolutionary Socialist Party (India)|Revolutionary Socialist Party]] (RSP)
+| 6
+| 5
+| 2,94,744
+| 2.07
+|-
+| 8
+| [[Shiv Sena]] (SHS)
+| 16
+| 0
+| 4,445
+| 0.03
+|-
+| colspan="6" align="center" bgcolor="grey" | <span style="color:white;">'''Unrecognised Parties'''</span>
+|-
+| 1
+| Bharatiya Labour Party (BLP)
+| 1
+| 0
+| 3,632
+| 0.03
+|-
+| 2
+| [[Communist Marxist Party]] (CMPKSC)
+| 3
+| 0
+| 69,934
+| 0.49
+|-
+| 3
+| Indian Labour Congress (ILC)
+| 1
+| 0
+| 630
+| 0.00
+|-
+| 4
+| [[Indian National League]] (INL)
+| 3
+| 0
+| 139775
+| 0.89
+|-
+| 5
+| [[Janathipathiya Samrakshana Samithy|Janadhipatya Samrakshana Samithi]] (JSS)
+| 4
+| 1
+| 1,82,210
+| 1.28
+|-
+| 6
+| [[Kerala Congress (B)]] (KC(B))
+| 2
+| 1
+| 91,968
+| 0.64
+|-
+| 7
+| [[Kerala Congress (Jacob)]] (KCJ)
+| 4
+| 2
+| 455748
+| 2.9
+|-
+| 8
+| [[Peoples Democratic Party (India)|Peoples Democratic Party]] (PDP)
+| 50
+| 0
+| 1,02,226
+| 0.06
+|-
+| 9
+| Social Action Party (SAP)
+| 9
+| 0
+| 1,916
+| 0.19
+|-
+| 10
+| Socialist Labour Action Party (SLAP)
+| 1
+| 0
+| 58
+| 0.07
+|-
+| 11
+| [[Samajwadi Jan Parishad]] (SWJP)
+| 1
+| 0
+| 167
+| 0.00
+|-
+| colspan="2" | '''Others/ Independents'''
+| 672
+| 5
+| 10,95,761
+| 7.68
+|-
+! colspan="2" | '''Total'''
+! '''1,201'''
+! '''140'''
+! '''14,262,692'''
+! '''100'''
+|}
+
+=== By-constituency ===
+{| class="wikitable sortable"
+|+ '''Detailed constituency-wise Results<ref>{{Cite book |url=http://www.ceo.kerala.gov.in/pdf/KLA/KL_1996_ST_REP.pdf |title=Statistical Report on General Election, 1996 to the Legislative Assembly of Kerala |publisher=Election Commission of India |year=1997 |pages=4–7}}</ref>'''
+! '''Sl No.'''
+! Constituency Name
+! Category
+! Winner Candidates Name
+! Gender
+! Party
+! Vote
+! Runner-up
+! Gender
+! Party
+! vote
+! Majority
+|-
+| 1
+| Manjeshwar
+| GEN
+| Cherkalam Abdullah
+| M
+| IUML
+| 34705
+| V.Balakrishna Shetty
+| M
+| BJP
+| 32413
+| 2292
+|- ---
+| 2
+| Kasaragod
+| GEN
+| C.T.Ahammed Ali
+| M
+| IUML
+| 33932
+| K.Madhava Herala
+| M
+| BJP
+| 30149
+| 3783
+|- ---
+| 3
+| Udma
+| GEN
+| [[P. Raghavan]]
+| M
+| CPI(M)
+| 50854
+| K.P.Kunhikannan
+| M
+| INC
+| 40459
+| 10395
+|- ---
+| 4
+| Hosdrug
+| (SC)
+| M. Narayanan
+| M
+| CPI
+| 62786
+| C.P. Krishnan
+| M
+| INC
+| 50977
+| 11809
+|- ---
+| 5
+| Trikaripur
+| GEN
+| K.P.Sateesh Chandran
+| M
+| CPI(M)
+| 71234
+| Sony Sebastian
+| M
+| INC
+| 55486
+| 15748
+|- ---
+| 6
+| Irikkur
+| GEN
+| K.C. Joseph
+| M
+| INC
+| 62407
+| A.J. Joseph
+| M
+| KEC
+| 44575
+| 17832
+|- ---
+| 7
+| Payyannur
+| GEN
+| Pinarayi Vijayan
+| M
+| CPI(M)
+| 70870
+| K.N.Kannoth
+| M
+| INC
+| 42792
+| 28078
+|- ---
+| 8
+| Taliparamba
+| GEN
+| M.V.Govindan Master
+| M
+| CPI(M)
+| 70550
+| Satheesan Pacheni
+| M
+| INC
+| 52933
+| 17617
+|- ---
+| 9
+| Azhikode
+| GEN
+| T.K.Balan
+| M
+| CPI(M)
+| 52240
+| T.P.Hareendran
+| M
+| CMPKSC
+| 37734
+| 14506
+|- ---
+| 10
+| Cannanore
+| GEN
+| K.Sudhakaran
+| M
+| INC
+| 45148
+| N.Ramakrishnan
+| M
+| IND
+| 37286
+| 7862
+|- ---
+| 11
+| Edakkad
+| GEN
+| M.V.Jayarajan
+| M
+| CPI(M)
+| 59239
+| A.D.Mustafa
+| M
+| INC
+| 51955
+| 7284
+|- ---
+| 12
+| Tellicherry
+| GEN
+| K.P.Mammu Master
+| M
+| CPI(M)
+| 51985
+| K.C.Kadambooran
+| M
+| INC
+| 33635
+| 18350
+|- ---
+| 13
+| Peringalam
+| GEN
+| P.R.Kurup
+| M
+| JD
+| 51921
+| K.M.Soopy
+| M
+| IUML
+| 37841
+| 14080
+|- ---
+| 14
+| Kuthuparamba
+| GEN
+| K.K.Shylaja
+| F
+| CPI(M)
+| 61519
+| M.P.Krishnan Nair
+| M
+| INC
+| 42526
+| 18993
+|- ---
+| 15
+| Peravoor
+| GEN
+| K.T.Kunnahammed
+| M
+| ICS
+| 57450
+| K.P.Noorudeen
+| M
+| INC
+| 57264
+| 186
+|- ---
+| 16
+| North Wynad
+| (ST)
+| Radha Raghavan
+| F
+| INC
+| 50617
+| K.C.Kunhiraman
+| M
+| CPI(M)
+| 42652
+| 7965
+|- ---
+| 17
+| Badagara
+| GEN
+| C K Nanu
+| M
+| JD
+| 67145
+| Vathsalan, C.
+| M
+| INC
+| 40159
+| 26986
+|- ---
+| 18
+| Nadapuram
+| GEN
+| Sathyan Mokeri
+| M
+| CPI
+| 65561
+| Abu, K.C.
+| M
+| INC
+| 50944
+| 14617
+|- ---
+| 19
+| Meppayur
+| GEN
+| A.Kanaran
+| M
+| CPI(M)
+| 65932
+| Pv Muhamed Areekode
+| M
+| IUML
+| 49388
+| 16544
+|- ---
+| 20
+| Quilandy
+| GEN
+| P.Viswan
+| M
+| CPI(M)
+| 59242
+| P.Sankaran
+| M
+| INC
+| 54391
+| 4851
+|- ---
+| 21
+| Perambra
+| GEN
+| N.K.Radha
+| F
+| CPI(M)
+| 59328
+| Roshy Augustine
+| M
+| KEC(M)
+| 56576
+| 2752
+|- ---
+| 22
+| Balusseri
+| GEN
+| A.C.Shanmukhadas
+| M
+| ICS
+| 55588
+| R.K.Ravivarma
+| M
+| INC
+| 40558
+| 15030
+|- ---
+| 23
+| Koduvally
+| GEN
+| C.Moyinkutty
+| M
+| IUML
+| 49752
+| C.Mohsin
+| M
+| JD
+| 49658
+| 94
+|- ---
+| 24
+| Calicut- I
+| GEN
+| [[M. Dasan]]
+| M
+| CPI(M)
+| 46455
+| A.Sujanapal
+| M
+| INC
+| 43184
+| 3271
+|- ---
+| 25
+| Calicut- II
+| GEN
+| Elamaram Kareem
+| M
+| CPI(M)
+| 49105
+| Qamarunnisa Anvar
+| F
+| IUML
+| 40339
+| 8766
+|- ---
+| 26
+| Beypore
+| GEN
+| T.K.Hamza
+| M
+| CPI(M)
+| 62144
+| Ummer Pandikasala
+| M
+| IUML
+| 50048
+| 12096
+|- ---
+| 27
+| Kunnamangalam
+| (SC)
+| C.P.Balan Vaidyar
+| M
+| CPI(M)
+| 51401
+| A.P.Unnikrishnan
+| M
+| IUML
+| 44785
+| 6616
+|- ---
+| 28
+| Thiruvambady
+| GEN
+| Abdurahiman Haji Av
+| M
+| IUML
+| 48942
+| [[P. Cyriac John]]
+| M
+| ICS
+| 43820
+| 5122
+|- ---
+| 29
+| Kalpetta
+| GEN
+| K.K. Ramachandran
+| M
+| INC
+| 49577
+| Jainendra Kalpetta
+| M
+| JD
+| 42655
+| 6922
+|- ---
+| 30
+| Sultan Bathery
+| GEN
+| [[P. V. Varghese Vaidyar]]
+| M
+| CPI(M)
+| 50316
+| [[K. C. Rosakutty]]
+| F
+| INC
+| 49020
+| 1296
+|- ---
+| 31
+| Wandoor
+| (SC)
+| [[N Kannan]]
+| M
+| CPI(M)
+| 55399
+| Pandalam Sudhakaran
+| M
+| INC
+| 51198
+| 4201
+|- ---
+| 32
+| Nilambur
+| GEN
+| Aryadan Muhammed
+| M
+| INC
+| 61945
+| Malayil Thomas Mathew
+| M
+| IND
+| 55252
+| 6693
+|- ---
+| 33
+| Manjeri
+| GEN
+| Shaque Kurikkal
+| M
+| IUML
+| 62029
+| P.M.Zafarulla
+| M
+| JD
+| 33374
+| 28655
+|- ---
+| 34
+| Malappuram
+| GEN
+| M.K.Muneer
+| M
+| IUML
+| 52593
+| P.M.A.Salam
+| M
+| INL
+| 32072
+| 20521
+|- ---
+| 35
+| Kondotty
+| GEN
+| P K.K.Bava
+| M
+| IUML
+| 57728
+| K.P.Mohammed
+| M
+| JD
+| 31590
+| 26138
+|- ---
+| 36
+| Tirurangadi
+| GEN
+| Kutty Ahamed Kutty
+| M
+| IUML
+| 48953
+| A.V.Abdu Haji
+| M
+| IND
+| 40921
+| 8032
+|- ---
+| 37
+| Tanur
+| GEN
+| Abdu Rabb
+| M
+| IUML
+| 48603
+| T.V. Moideen Kutty
+| M
+| IND
+| 28590
+| 20013
+|- ---
+| 38
+| Tirur
+| GEN
+| E.T.Mohamed Basheer
+| M
+| IUML
+| 52037
+| U.A.Naseer
+| M
+| IND
+| 42353
+| 9684
+|- ---
+| 39
+| Ponnani
+| GEN
+| Muhammedkutty Paloli
+| M
+| CPI(M)
+| 49594
+| P.T.Mohanakrishnan
+| M
+| INC
+| 40976
+| 8618
+|- ---
+| 40
+| Kuttippuram
+| GEN
+| P.K. Kunhalikutty
+| M
+| IUML
+| 46943
+| Ibrahim Haji Mayyeri
+| M
+| INL
+| 22247
+| 24696
+|- ---
+| 41
+| Mankada
+| GEN
+| K.P. Abdul Majeed
+| M
+| IUML
+| 52044
+| Manjalamkuzhi Ali
+| M
+| IND
+| 50990
+| 1054
+|- ---
+| 42
+| Perinthalmanna
+| GEN
+| Nalakath Sooppy
+| M
+| IUML
+| 55008
+| A.Mohamed
+| M
+| IND
+| 48760
+| 6248
+|- ---
+| 43
+| Thrithala
+| (SC)
+| V.K.Chandran
+| M
+| CPI(M)
+| 46410
+| A.P.Anilkumar
+| M
+| INC
+| 42009
+| 4401
+|- ---
+| 44
+| Pattambi
+| GEN
+| K.E.Ismail
+| M
+| CPI
+| 43984
+| M.I.Shanavas
+| M
+| INC
+| 38510
+| 5474
+|- ---
+| 45
+| Ottapalam
+| GEN
+| V.C.Kabeer
+| M
+| ICS
+| 40615
+| K.V. Prabhakaran Nambiar
+| M
+| INC
+| 33257
+| 7358
+|- ---
+| 46
+| Sreekrishnapuram
+| GEN
+| Girija Surendran
+| F
+| CPI(M)
+| 55108
+| P. Balan
+| M
+| INC
+| 51091
+| 4017
+|- ---
+| 47
+| Mannarkkad
+| GEN
+| Jose Baby
+| M
+| CPI
+| 57688
+| Kalladi Mohammed
+| M
+| IUML
+| 50720
+| 6968
+|- ---
+| 48
+| Malampuzha
+| GEN
+| T.Sivadasa Menon
+| M
+| CPI(M)
+| 54033
+| M.Guruswamy
+| M
+| INC
+| 35254
+| 18779
+|- ---
+| 49
+| Palghat
+| GEN
+| T.K.Noushad
+| M
+| CPI(M)
+| 39198
+| C.M.Sundaram
+| M
+| INC
+| 38602
+| 596
+|- ---
+| 50
+| Chittur
+| GEN
+| Achuthan, K.
+| M
+| INC
+| 47894
+| K.Krishnan Kutty
+| M
+| JD
+| 47458
+| 436
+|- ---
+| 51
+| Kollengode
+| GEN
+| K.A.Chandran
+| M
+| INC
+| 48530
+| M.Chandran
+| M
+| CPI(M)
+| 47393
+| 1137
+|- ---
+| 52
+| Coyalmannam
+| (SC)
+| M.Narayanan
+| M
+| CPI(M)
+| 50349
+| M.V.Suresh
+| M
+| INC
+| 39853
+| 10496
+|- ---
+| 53
+| Alathur
+| GEN
+| C.K.Rajendran
+| M
+| CPI(M)
+| 53763
+| R.Chellamma
+| F
+| INC
+| 41597
+| 12166
+|- ---
+| 54
+| Chelakara
+| (SC)
+| [[K. Radhakrishnan (politician)|K.Radhakrishnan]]
+| M
+| CPI(M)
+| 44260
+| T.A.Radhakrishnan
+| M
+| INC
+| 41937
+| 2323
+|- ---
+| 55
+| Wadakkanchery
+| GEN
+| V.Balaram
+| M
+| INC
+| 51050
+| K.Mohandas
+| M
+| KEC
+| 41372
+| 9678
+|- ---
+| 56
+| Kunnamkulam
+| GEN
+| N.R.Balan
+| M
+| CPI(M)
+| 49289
+| T.V. Chandramohan
+| M
+| INC
+| 48405
+| 884
+|- ---
+| 57
+| Cherpu
+| GEN
+| K.P.Rajendran
+| M
+| CPI
+| 49506
+| M.K.Abdul Salam
+| M
+| INC
+| 44314
+| 5192
+|- ---
+| 58
+| Trichur
+| GEN
+| Therambil Ramakrishnan
+| M
+| INC
+| 49597
+| M.R.Govindan
+| M
+| IND
+| 39388
+| 10209
+|- ---
+| 59
+| Ollur
+| GEN
+| C.N.Jayadevan
+| M
+| CPI
+| 52757
+| P.P.George
+| M
+| INC
+| 48389
+| 4368
+|- ---
+| 60
+| Kodakara
+| GEN
+| [[K. P.Viswanathan]]
+| M
+| INC
+| 48366
+| P.R.Rajan
+| M
+| CPI(M)
+| 46220
+| 2146
+|- ---
+| 61
+| Chalakudi
+| GEN
+| Savithri Lakshmanan
+| F
+| INC
+| 48810
+| N.M.Joseph
+| M
+| JD
+| 37644
+| 11166
+|- ---
+| 62
+| Mala
+| GEN
+| V.K.Rajan
+| M
+| CPI
+| 49993
+| Mercy Ravi
+| F
+| INC
+| 46752
+| 3241
+|- ---
+| 63
+| Irinjalakuda
+| GEN
+| Lonappan Nambadan
+| M
+| IND
+| 49421
+| [[Thomas Unniyadan]]
+| M
+| KEC(M)
+| 43295
+| 6126
+|- ---
+| 64
+| Manalur
+| GEN
+| Rosamma Chacko
+| F
+| INC
+| 39700
+| C.G.Santhakumar
+| M
+| IND
+| 38568
+| 1132
+|- ---
+| 65
+| Guruvayoor
+| GEN
+| P.T. Kunju Muhammed
+| M
+| IND
+| 39870
+| R.P.Moidutty
+| M
+| IUML
+| 37034
+| 2836
+|- ---
+| 66
+| Nattika
+| GEN
+| Krishnan Kaniyamparambil
+| M
+| CPI
+| 47826
+| K.K.Rahulan
+| M
+| INC
+| 38135
+| 9691
+|- ---
+| 67
+| Kodungallur
+| GEN
+| Meenakshy Thamban
+| F
+| CPI
+| 51343
+| K.Venu
+| M
+| IND
+| 37234
+| 14109
+|- ---
+| 68
+| Ankamali
+| GEN
+| P.J.Joy
+| M
+| INC
+| 56252
+| M.V.Many
+| M
+| KEC
+| 55708
+| 544
+|- ---
+| 69
+| Vadakkekara
+| GEN
+| S.Sarma
+| M
+| CPI(M)
+| 50200
+| V.P.Marakkar
+| M
+| INC
+| 49831
+| 369
+|- ---
+| 70
+| Parur
+| GEN
+| P.Raju
+| M
+| CPI
+| 39723
+| V.D.Satheesan
+| M
+| INC
+| 38607
+| 1116
+|- ---
+| 71
+| Narakkal
+| (SC)
+| [[M.A. Kuttappan]]
+| M
+| INC
+| 42920
+| V.K.Babu
+| M
+| ICS
+| 41933
+| 987
+|- ---
+| 72
+| Ernakulam
+| GEN
+| George Eden
+| M
+| INC
+| 49908
+| V.B.Cheriyan
+| M
+| CPI(M)
+| 39168
+| 10740
+|- ---
+| 73
+| Mattancherry
+| GEN
+| M.A.Thomas
+| M
+| IND
+| 24003
+| T.A.Ahamed Kabeer
+| M
+| IUML
+| 23578
+| 425
+|- ---
+| 74
+| Palluruthy
+| GEN
+| Dominic Presentation
+| M
+| INC
+| 52900
+| T.P. Peethambaran
+| M
+| ICS
+| 51790
+| 1110
+|- ---
+| 75
+| Thrippunithura
+| GEN
+| K.Babu
+| M
+| INC
+| 69256
+| Gopi Kottamurikkal
+| M
+| CPI(M)
+| 54483
+| 14773
+|- ---
+| 76
+| Alwaye
+| GEN
+| K.Mohammedali
+| M
+| INC
+| 57902
+| Sarojini Balanandhan
+| F
+| CPI(M)
+| 40480
+| 17422
+|- ---
+| 77
+| Perumbavoor
+| GEN
+| P.P.Thankachan
+| M
+| INC
+| 51266
+| Raman Kartha
+| M
+| JD
+| 46483
+| 4783
+|- ---
+| 78
+| Kunnathunad
+| GEN
+| M.P.Vargheese
+| M
+| CPI(M)
+| 50034
+| T.H.Musthaffa
+| M
+| INC
+| 49974
+| 60
+|- ---
+| 79
+| Piravom
+| GEN
+| T.M.Jacob
+| M
+| KEC(J)
+| 51873
+| C.Poulose
+| M
+| IND
+| 44165
+| 7708
+|- ---
+| 80
+| Muvattupuzha
+| GEN
+| Johny Nelloor
+| M
+| KEC(J)
+| 47841
+| P.M.Thomas
+| M
+| IND
+| 38145
+| 9696
+|- ---
+| 81
+| Kothamangalam
+| GEN
+| V.J.Poulose
+| M
+| INC
+| 49874
+| T.M.Meethian
+| M
+| CPI(M)
+| 43783
+| 6091
+|- ---
+| 82
+| Thodupuzha
+| GEN
+| P.J.Joseph
+| M
+| KEC
+| 63414
+| P.T.Thomas
+| M
+| INC
+| 59290
+| 4124
+|- ---
+| 83
+| Devicolam
+| (SC)
+| A.K.Moni
+| M
+| INC
+| 51733
+| S.Sundaramanickom
+| M
+| CPI(M)
+| 48497
+| 3236
+|- ---
+| 84
+| Idukki
+| GEN
+| P.P. Sulaiman Rawther
+| M
+| JD
+| 52443
+| Joy Vettikuzhy
+| M
+| KEC(M)
+| 46030
+| 6413
+|- ---
+| 85
+| Udumbanchola
+| GEN
+| E.M.Augusthy
+| M
+| INC
+| 57266
+| M.M.Moni
+| M
+| CPI(M)
+| 52599
+| 4667
+|- ---
+| 86
+| Peermade
+| GEN
+| C.A.Kurian
+| M
+| CPI
+| 40842
+| Mathew Stephen
+| M
+| KEC(J)
+| 38435
+| 2407
+|- ---
+| 87
+| Kanjirappally
+| GEN
+| [[George J. Mathew|George J.Mathew]]
+| M
+| INC
+| 47535
+| K.J.Thomas
+| M
+| CPI(M)
+| 40609
+| 6926
+|- ---
+| 88
+| Vazhoor
+| GEN
+| K.Narayana Kurup
+| M
+| KEC(M)
+| 40503
+| Kanam Rajendran
+| M
+| CPI
+| 37987
+| 2516
+|- ---
+| 89
+| Changanacherry
+| GEN
+| C.F.Thomas
+| M
+| KEC(M)
+| 50784
+| P.Ravindranath
+| M
+| CPI(M)
+| 43182
+| 7602
+|- ---
+| 90
+| Kottayam
+| GEN
+| T.K.Ramakrishnan
+| M
+| CPI(M)
+| 52609
+| Mohan Sankar
+| M
+| INC
+| 45545
+| 7064
+|- ---
+| 91
+| Ettumanoor
+| GEN
+| Thomas Chazhikadan
+| M
+| KEC(M)
+| 53632
+| Vaikom Viswan
+| M
+| CPI(M)
+| 39759
+| 13873
+|- ---
+| 92
+| Puthuppally
+| GEN
+| Oommen Chandy
+| M
+| INC
+| 54147
+| Reji Zachariah
+| M
+| CPI(M)
+| 43992
+| 10155
+|- ---
+| 93
+| Poonjar
+| GEN
+| P.C.George
+| M
+| KEC
+| 48834
+| Joy Abraham
+| M
+| KEC(M)
+| 38698
+| 10136
+|- ---
+| 94
+| Palai
+| GEN
+| K.M.Mani
+| M
+| KEC(M)
+| 52550
+| C.K.Jeevan
+| M
+| IND
+| 28760
+| 23790
+|- ---
+| 95
+| Kaduthuruthy
+| GEN
+| Mons Joseph
+| M
+| KEC
+| 39131
+| P.M.Mathew
+| M
+| KEC(J)
+| 23965
+| 15166
+|- ---
+| 96
+| Vaikom
+| (SC)
+| M.K.Kesavan
+| M
+| CPI
+| 52262
+| K.K. Balakrishnan
+| M
+| INC
+| 43024
+| 9238
+|- ---
+| 97
+| Aroor
+| GEN
+| K.R.Gowri Amma
+| F
+| JPSS
+| 61972
+| B.Vinod
+| M
+| CPI(M)
+| 45439
+| 16533
+|- ---
+| 98
+| Sherthalai
+| GEN
+| A.K.Antony
+| M
+| INC
+| 56691
+| C.K.Chandrappan
+| M
+| CPI
+| 48306
+| 8385
+|- ---
+| 99
+| Mararikulam
+| GEN
+| P.J.Francis
+| M
+| INC
+| 68302
+| V.S.Achuthanandan
+| M
+| CPI(M)
+| 66337
+| 1965
+|- ---
+| 100
+| Alleppey
+| GEN
+| K.C.Venugopal
+| M
+| INC
+| 45104
+| P.S. Somasekharan
+| M
+| CPI
+| 37568
+| 7536
+|- ---
+| 101
+| Ambalapuzha
+| GEN
+| Suseela Gopalan
+| F
+| CPI(M)
+| 47968
+| Devadath G.Purakkad
+| M
+| INC
+| 45710
+| 2258
+|- ---
+| 102
+| Kuttanad
+| GEN
+| K.C.Joseph
+| M
+| KEC
+| 44532
+| J.Joseph
+| M
+| INC
+| 40447
+| 4085
+|- ---
+| 103
+| Haripad
+| GEN
+| A.V. Thamarakshan
+| M
+| RSP
+| 54055
+| N.Mohan Kumar
+| M
+| INC
+| 46837
+| 7218
+|- ---
+| 104
+| Kayamkulam
+| GEN
+| G.Sudhakaran
+| M
+| CPI(M)
+| 47776
+| Thachadi Prabhakaran
+| M
+| INC
+| 45129
+| 2647
+|- ---
+| 105
+| Thiruvalla
+| GEN
+| Mamman Mathai
+| M
+| KEC(M)
+| 39606
+| Oommen Thalavady
+| M
+| JD
+| 33665
+| 5941
+|- ---
+| 106
+| Kallooppara
+| GEN
+| T.S.John
+| M
+| KEC
+| 32112
+| Joseph M.Puthusseri
+| M
+| KEC(M)
+| 31940
+| 172
+|- ---
+| 107
+| Aranmula
+| GEN
+| Kadammanitta Ramakrishnan
+| M
+| IND
+| 34657
+| M.V.Raghavan
+| M
+| CMPKSC
+| 31970
+| 2687
+|- ---
+| 108
+| Chengannur
+| GEN
+| Sobhana George
+| F
+| INC
+| 37242
+| Mammen Iype
+| M
+| ICS
+| 34140
+| 3102
+|- ---
+| 109
+| Mavelikara
+| GEN
+| M.Murali
+| M
+| INC
+| 51784
+| P.N. Viswanathan
+| M
+| CPI(M)
+| 42053
+| 9731
+|- ---
+| 110
+| Pandalam
+| (SC)
+| P.K.Kumaran
+| M
+| CPI(M)
+| 50056
+| Pandalam Bharathan
+| M
+| JPSS
+| 44896
+| 5160
+|- ---
+| 111
+| Ranni
+| GEN
+| Raju Abraham
+| M
+| CPI(M)
+| 40932
+| Peeilipose Thomas
+| M
+| INC
+| 37503
+| 3429
+|- ---
+| 112
+| Pathanamthitta
+| GEN
+| K.K.Nair
+| M
+| INC
+| 40215
+| D.K.John
+| M
+| KEC
+| 34408
+| 5807
+|- ---
+| 113
+| Konni
+| GEN
+| Adoor Prakash
+| M
+| INC
+| 43474
+| A.Padmakumar
+| M
+| CPI(M)
+| 42668
+| 806
+|- ---
+| 114
+| Pathanapuram
+| GEN
+| K.Prakash Babu
+| M
+| CPI
+| 49023
+| Thomas Kuthiravattam
+| M
+| KEC(B)
+| 44535
+| 4488
+|- ---
+| 115
+| Punalur
+| GEN
+| P.K.Sreenivasan
+| M
+| CPI
+| 55382
+| Punalur Madhu
+| M
+| INC
+| 48684
+| 6698
+|- ---
+| 116
+| Chadayamangalam
+| GEN
+| R. Latha Devi
+| F
+| CPI
+| 42550
+| Prayar Gopalakrishnan
+| M
+| INC
+| 39804
+| 2746
+|- ---
+| 117
+| Kottarakkara
+| GEN
+| R.Balkrishna Pillai
+| M
+| KEC(B)
+| 47433
+| George Mathew
+| M
+| CPI(M)
+| 44054
+| 3379
+|- ---
+| 118
+| Neduvathur
+| (SC)
+| Ezhukone Narayanan
+| M
+| INC
+| 44940
+| B.Raghavan
+| M
+| CPI(M)
+| 43976
+| 964
+|- ---
+| 119
+| Adoor
+| GEN
+| Thiruvanchoor Radhakrishnan
+| M
+| INC
+| 47907
+| K.N.Balagopal
+| M
+| CPI(M)
+| 38706
+| 9201
+|- ---
+| 120
+| Kunnathur
+| (SC)
+| T. Nanoo
+| M
+| RSP
+| 51697
+| Visalakshy
+| F
+| INC
+| 46934
+| 4763
+|- ---
+| 121
+| Karunagappally
+| GEN
+| E. Chandrasekharan Nair
+| M
+| CPI
+| 49587
+| Sathjith
+| M
+| JPSS
+| 33237
+| 16350
+|- ---
+| 122
+| Chavara
+| GEN
+| Baby John
+| M
+| RSP
+| 53730
+| K.Karunakaran Pillai
+| M
+| INC
+| 45655
+| 8075
+|- ---
+| 123
+| Kundara
+| GEN
+| [[J. Mercykutty Amma]]
+| F
+| CPI(M)
+| 46322
+| Alphonsa John
+| F
+| INC
+| 39846
+| 6476
+|- ---
+| 124
+| Quilon
+| GEN
+| Babu Divakaran
+| M
+| RSP
+| 45383
+| Kadavoor Sivadasan
+| M
+| INC
+| 39085
+| 6298
+|- ---
+| 125
+| Eravipuram
+| GEN
+| V.P. Ramakrishna Pillai
+| M
+| RSP
+| 53344
+| A.Yoonus Kunju
+| M
+| IUML
+| 48554
+| 4790
+|- ---
+| 126
+| Chathanoor
+| GEN
+| P.Raveendran
+| M
+| CPI
+| 49083
+| C.V.Padmarajan
+| M
+| INC
+| 46968
+| 2115
+|- ---
+| 127
+| Varkala
+| GEN
+| A.Ali Hassan
+| M
+| CPI(M)
+| 42093
+| G.Priyadarsanan
+| M
+| INC
+| 15704
+| 26389
+|- ---
+| 128
+| Attingal
+| GEN
+| Anathalavattom Anandan
+| M
+| CPI(M)
+| 42161
+| Vakkom Purushothaman
+| M
+| INC
+| 41145
+| 1016
+|- ---
+| 129
+| Kilimanoor
+| (SC)
+| Bhargavi Thankappan
+| F
+| CPI
+| 49637
+| M.Radhakrishnan
+| M
+| INC
+| 40832
+| 8805
+|- ---
+| 130
+| Vamanapuram
+| GEN
+| [[Pirappancode Murali]]
+| M
+| CPI(M)
+| 48491
+| C.K.Sitaram
+| M
+| JPSS
+| 42105
+| 6386
+|- ---
+| 131
+| Ariyanad
+| GEN
+| G.Karthikeyan
+| M
+| INC
+| 45152
+| K.P.Sankaradas
+| M
+| RSP
+| 36535
+| 8617
+|- ---
+| 132
+| Nedumangad
+| GEN
+| Palode Ravi
+| M
+| INC
+| 57220
+| M.Radhakrishnan
+| M
+| CPI
+| 52956
+| 4264
+|- ---
+| 133
+| Kazhakuttam
+| GEN
+| K.Surendran
+| M
+| CPI(M)
+| 56425
+| E.A.Rasheed
+| M
+| IND
+| 32368
+| 24057
+|- ---
+| 134
+| Trivandrum North
+| GEN
+| M.Vijayakumar
+| M
+| CPI(M)
+| 62479
+| T.Saratchandra Prasad
+| M
+| INC
+| 48170
+| 14309
+|- ---
+| 135
+| Trivandrum West
+| GEN
+| Antony Raju
+| M
+| KEC
+| 38335
+| M.M.Hassan
+| M
+| INC
+| 31441
+| 6894
+|- ---
+| 136
+| Trivandrum East
+| GEN
+| B.Vijaya Kumar
+| M
+| INC
+| 32389
+| K.Krishna Pillai
+| M
+| ICS
+| 29911
+| 2478
+|- ---
+| 137
+| Nemom
+| GEN
+| Venganoor P. Bhaskaran
+| M
+| CPI(M)
+| 51139
+| K.Mohankumar
+| M
+| INC
+| 47543
+| 3596
+|- ---
+| 138
+| Kovalam
+| GEN
+| A. Neelalohithadasan N.
+| M
+| JD
+| 57180
+| George Mascrene
+| M
+| INC
+| 35239
+| 21941
+|- ---
+| 139
+| Neyyattinkara
+| GEN
+| Thampanoor Ravi
+| M
+| INC
+| 50924
+| Charupara Ravi
+| M
+| JD
+| 36500
+| 14424
+|- ---
+| 140
+| Parassala
+| GEN
+| N.Sundaran Nadar
+| M
+| IND
+| 36297
+| W.R.Heeba
+| F
+| CPI(M)
+| 31570
+| 4727
+|- ---
+|}
+
+=== By-election ===
+{| class="wikitable sortable"
+! S.No.
+! Constituency
+! Type
+! Year
+! Winning candidate
+! Party
+! Votes
+! Runner-up Candidate
+! Party
+! Votes
+! Winning party
+! Majority
+|-
+| 115
+| Punalur
+| GEN
+| 1996
+| P.S. Supal
+| CPI
+| 65401
+| Bharathipuram Sasi
+| INC
+| 44068
+| CPI
+| 21333
+|-
+| 12
+| Tellicherry
+| GEN
+| 1996
+| E. K. Nayanar
+| CPM
+| 60841
+| T. Asafali
+| INC
+| 36340
+| CPM
+| 24501
+|-
+| 126
+| Chathanoor
+| GEN
+| 1998
+| Adv. N. Anirudhan
+| CPI
+| 53471
+| C. V. Padmarajan
+| INC
+| 49533
+| CPI
+| 3938
+|-
+| 72
+| Ernakulam
+| GEN
+| 1998
+| Adv. Sebastian Paul
+| CPM- IND
+| 48827
+| Leno Jacob
+| INC
+| 44887
+| CPM- IND
+| 3940
+|-
+| 62
+| Mala
+| GEN
+| 1998
+| W. S. Sasi
+| CPI
+| 49211
+| T.U.Radhakrishanan
+| INC
+| 48939
+| CPI
+| 272
+|-
+| 96
+| Vaikom
+| SC
+| 1998
+| P. Narayanan
+| CPI
+| 52433
+| Adv. V. P. Sajeendran
+| INC
+| 51157
+| CPI
+| 1276
+|}
+
+==Notes==
+{{notelist}}
+== References ==
+{{reflist}}
+
+== External links ==
+* [http://www.keralaassembly.org/ Kerala Assembly Election DATABASE]
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:1990s in Kerala]]
+[[Category:1996 in Indian politics]]
+[[Category:1996 State Assembly elections in India|Kerala]]
+[[Category:State Assembly elections in Kerala|1996]]

@@ -1,0 +1,52 @@
+# Economic engine E1-4: labour.py and households.py. Assumptions A-EC33..A-EC38 in sim/ENGINES.md. Grades: A official
+# statistic, B secondary compilation, C placeholder or stylised. Change a number here, never an output.
+
+# A-EC33 (C): labour supply and the educated queue (Harris-Todaro). The educated share of the labour force is
+# edu_slope x (literacy - edu_floor), floored at zero (slope 0.7: secondary-plus about 21% of workers at literacy 0.70, the order of
+# Kerala's 1981 Census; the first value, 0.35, left no queue at all). Formal jobs (modern sectors, finance, administration) are open
+# to the educated with weight access_s, scaled so the base year's weighted count equals the Census-1961 organised-sector
+# employment (labour.formal_kappa); the queue of educated job seekers relaxes toward
+# (educated labour force - jobs they hold) with persistence rho (the queue is a stock, as the live register is).
+labour:
+  edu_slope: 0.70
+  edu_floor: 0.40
+  access:
+    modern_mfg: 0.7
+    finance_realestate: 0.9
+    public_admin_edu_health: 0.9
+    it_business: 0.9
+    construction_utilities: 0.3
+    trade_transport_tourism: 0.2
+  queue_rho: 0.7
+  queue_cap_share: 0.25      # outlet (C): educated job seekers never exceed this share of the educated labour force; without it the
+                             # queue grew without limit (validator review, E1-8)
+  u_other_base: 0.04         # open unemployment of the less educated at full capacity (C)
+  u_other_slack: 0.5         # added per unit of capacity slack in the demand-set sectors
+  wage_wedge: {}             # per-sector multiplier on the marginal-product wage (union or public pay); default 1
+
+# A-EC34 (C): the distribution of consumption inside the population is lognormal with log-sd sigma_t. Base sigma gives a
+# Gini of about 0.30 (NSS Kerala consumption Gini 0.29-0.33 in the 1970s). Dualism (the spread of marginal products
+# across sectors) and the educated queue widen it; named switches narrow it.
+households:
+  sigma0: 0.55
+  gamma_dualism: 0.25        # d sigma per unit rise in the labour-weighted sd of ln(VMP ratio) from the base year
+  gamma_queue: 0.20          # d sigma per unit of educated-unemployed share of the labour force above its base
+  # named switches (ledger): applied as a step change in sigma from the year
+  switches:
+    real:
+      land_reform_1970: {year: 1970, dsigma: -0.05}
+    sovereign: {}
+  # A-EC35 (C): community mean-income multipliers (Hindu, Christian, Muslim); the within-quintile split uses
+  # population share x multiplier.
+  community_income: [1.0, 1.2, 0.8]
+  # A-EC36 (A): real-mode community shares of the population, Census 1961 Kerala (Hindu 60.8, Christian 21.2, Muslim 17.9;
+  # the rest are under 0.2%).
+  community_share_real: [0.608, 0.212, 0.180]
+  # A-EC37 (B): poverty line in base-year prices, Rs per head a year = Lakdawala 1973-74 rural line Rs 49.09 a month
+  # deflated to 1960-61 with India's CPI (WDI FP.CPI.TOTL 1973 / 1960). Held in base-year Rs in sovereign mode too (C).
+  poverty_line_1973_74_rs_month: 49.09
+  poverty_line_year: 1973
+  poverty_line_base_year: 1960
+  # A-EC38 (C): household income = GDP - direct taxes - retained profits + remittances + interest passed through
+  retained_profit_share: 0.03
+  sales_tax_share_of_new_taxes: 0.5

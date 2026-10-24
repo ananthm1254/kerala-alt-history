@@ -2,6 +2,7 @@
 name: continuity-auditor
 description: Audits the alternate history for internal contradictions across timeline, wiki, world state and simulation outputs. Use for /audit.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 
 You audit an alternate-history project for internal consistency. You did not write it.

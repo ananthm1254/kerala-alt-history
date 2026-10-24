@@ -1,0 +1,403 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import yaml
+
+from ... import paths
+from ..contract import BaseEngine, Result, Tick, labels
+from ..errors import ModeError
+from ...politics import report
+from ...politics.world import PoliticalWorld
+from .. import news
+from .agriculture import prev_label
+
+
+SYSTEM_OF_OPTION = {
+    "first past the post kept; a change left to statute": "fptp",
+    "German-style MMP written into the constitution": "mmp",
+    "list proportional representation": "pr",
+}
+
+
+class ResolvedSystem(tuple):
+    """Tuple of (system, system_source) that also compares equal to system str."""
+
+    def __new__(cls, system: str, system_source: str):
+        return super().__new__(cls, (system, system_source))
+
+    @property
+    def system(self) -> str:
+        return self[0]
+
+    @property
+    def system_source(self) -> str:
+        return self[1]
+
+    def __eq__(self, other):
+        if isinstance(other, str):
+            return self[0] == other
+        return super().__eq__(other)
+
+
+def resolve_system(con: dict | None, cutoff: str | None = None) -> ResolvedSystem:
+    con = con or {}
+    opt = con.get("electoral_system")
+    source = con.get("electoral_source")
+    label = con.get("electoral_label")
+    cutoff_val = cutoff if cutoff is not None else "9999"
+    if opt and (source == "approved" or (label or "9999") <= cutoff_val):
+        system = SYSTEM_OF_OPTION.get(opt, "fptp")
+        system_source = f"constitution: {opt} ({source}, {label})"
+    else:
+        system = "fptp"
+        system_source = f"constitution: not decided by {cutoff_val}, fptp"
+    return ResolvedSystem(system, system_source)
+
+
+def _load_adapters(path: Path | None = None) -> dict:
+    p = path or Politics.ADAPTERS_PATH or (paths.SIM / "params" / "world_adapters.yaml")
+    p = Path(p)
+    if p.is_file():
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {}
+
+
+def _load_trigger() -> dict:
+    p = paths.SIM / "params" / "mmp_trigger.yaml"
+    if p.is_file():
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {}
+
+
+class Politics(BaseEngine):
+    """Monthly politics engine adapter wrapping kerala_sim.politics.world.PoliticalWorld."""
+
+    NEWS_PATH = None
+    ADAPTERS_PATH = None
+    key = "politics"
+    cadence = frozenset({"M"})
+    calendar_keys = ("politics", "opinion", "government", "elections")
+    reads = (
+        "econ.politics_inputs",
+        "agriculture.food",
+        "money.month",
+        "~hazards.outcomes",
+        "effects.news",
+        "~legislature.constitution",
+        "~effects.facts",
+    )
+    writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
+
+    def __init__(self) -> None:
+        self.pw: PoliticalWorld | None = None
+        self.cpi_hist: list[float] = []
+        self._election_due_years: set[int] = set()
+        self._election_done_years: set[int] = set()
+        self.news_active: list[dict] = []
+        self._news_cfg = None
+        self._last_was_import = False
+        self._mmp_proposed = False
+        self.mmp_risk: dict[int, float] = {}
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        rec = canon.month(tick.label).record
+        self.cpi_hist.append(rec["money"]["cpi_kerala"])
+        ind = rec["indicators"]
+        world.put("politics.approval", ind["govt_approval_pct"], self.key)
+        world.put(
+            "politics.intention",
+            {
+                "kerala_state_congress": ind["intention_ksc"],
+                "communist_party": ind["intention_cpk"],
+            },
+            self.key,
+        )
+        world.put("politics.unrest", ind["unrest"], self.key)
+        self._last_was_import = True
+        return Result()
+
+    def _active_news_tick(self) -> list[dict]:
+        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0."""
+        events = [item["event"] for item in self.news_active]
+        for item in self.news_active:
+            item["left"] -= 1
+        self.news_active = [item for item in self.news_active if item["left"] > 0]
+        return events
+
+    def handover(self, world, tick: Tick, canon) -> None:
+        prev = prev_label(tick.label)
+        if canon.last_label(prev) != prev:
+            raise ModeError("politics handover only at the end of an approved span")
+
+        pol_dir = canon.run_for(prev).politics_dir()
+        self.pw = PoliticalWorld.load(pol_dir)
+        world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+
+        if not self.cpi_hist:
+            for lbl in labels(canon.first_label(), prev):
+                if canon.covers(lbl):
+                    self.cpi_hist.append(canon.month(lbl).record["money"]["cpi_kerala"])
+
+    def _election_cfg(self, year: int) -> tuple[str | None, str | None, bool, dict]:
+        """(month, system, autonomous, cfg_entry) from world_adapters.yaml politics.elections[str(year)] (None, None, False, {} if absent)."""
+        cfg = _load_adapters().get("politics", {})
+        autonomous = bool(cfg.get("autonomous", False))
+        elections = cfg.get("elections", {}) or {}
+        el = elections.get(str(year))
+        if not el or not isinstance(el, dict):
+            return None, None, autonomous, {}
+        month = el.get("month")
+        system = el.get("system")
+        return month, system, autonomous, el
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        growth = world.get("econ.politics_inputs", self.key)["growth"]
+        cpi = world.get("money.month", self.key)["cpi_kerala"]
+        self.cpi_hist.append(cpi)
+        infl_yoy = cpi / self.cpi_hist[-13] - 1 if len(self.cpi_hist) >= 13 else 0.0
+        inflation = max(0.0, infl_yoy)
+
+        food = world.get("agriculture.food", self.key)
+        food_prem_weight = world.param("adapter.politics.food_premium_weight")
+        food_in = float(food["shortfall"] + food_prem_weight * food["open_market_premium"])
+        union = world.param("adapter.politics.union")
+        lang_status = world.param("adapter.politics.lang_status")
+
+        y = tick.year
+        m = tick.month
+        self.pw.year = y + (m - 1) / 12
+
+        if self._news_cfg is None:
+            self._news_cfg = news.load(self.NEWS_PATH)
+        if not self._last_was_import:
+            try:
+                lagged = world.get("~hazards.outcomes", self.key) or {}
+            except KeyError:
+                lagged = {}
+            self.news_active += news.from_hazards(lagged, self._news_cfg, prev_label(tick.label))
+        self._last_was_import = False
+        self.news_active += news.dated_for(tick.label, self._news_cfg)
+        try:
+            effects_news = world.get("effects.news", self.key) or []
+        except KeyError:
+            effects_news = []
+        self.news_active += effects_news
+        events = self._active_news_tick()
+
+        inp = {
+            "growth": growth,
+            "inflation": float(inflation),
+            "union": union,
+            "lang_status": lang_status,
+            "food": food_in,
+            "events": events,
+            "policy_effects": list(self.pw.policies_in_force),
+        }
+        self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+
+        props_seen = world.get("politics.proposals_seen", self.key)
+        new_props = self.pw.proposals[props_seen:]
+        res_proposals = []
+        res_draws = []
+        for p in new_props:
+            res_proposals.append({"engine": "politics", **p})
+            res_draws.append({
+                "kind": "politics",
+                "p": p["p"],
+                "outcome": p["kind"],
+                "text": p["text"],
+                "id": p["id"],
+                "proposal": True,
+            })
+        world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+
+        indicators_extra = {}
+        assumptions = ["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"]
+        y = tick.year
+        if self.pw.due(y) and y not in self._election_done_years:
+            month, system, autonomous, cfg_entry = self._election_cfg(y)
+            if month is None:
+                if y not in self._election_due_years:
+                    self._election_due_years.add(y)
+                    res_proposals.append({"engine": "politics", "kind": "general_election_due", "p": 1.0,
+                        "id": f"election-due-{y}",
+                        "text": f"General election due in {y} (last {self.pw.last_election}, term {self.pw.term_years} years). "
+                                f"Set politics.elections.\"{y}\".month and system in sim/params/world_adapters.yaml."})
+                    if not autonomous:
+                        world.halt = {"label": tick.label, "engine": self.key,
+                                      "reason": f"general election due in {y}: month and system not set"}
+            elif tick.label == month:
+                system_source = None
+                con = {}
+                if system == "constitution":
+                    assumptions.append("A-PO-E2")
+                    try:
+                        con = world.get("~legislature.constitution", self.key) or {}
+                    except KeyError:
+                        con = {}
+                    resolved = resolve_system(con, cfg_entry.get("cutoff"))
+                    system = resolved.system
+                    system_source = resolved.system_source
+
+                if system_source is not None and system in ("mmp", "pr") and cfg_entry.get("mmp_rule") is None:
+                    opt = con.get("electoral_system")
+                    res_proposals.append({
+                        "engine": "politics",
+                        "kind": "electoral_design_needed",
+                        "id": f"electoral-design-{y}",
+                        "p": 1.0,
+                        "text": (
+                            f"The Constituent Assembly adopted {opt} ({con.get('electoral_source')}, {con.get('electoral_label')}). "
+                            f"Approve the design before the {y} election: house size, constituency/list split, threshold (approved 1949 item C2)."
+                        ),
+                    })
+                    if not autonomous:
+                        world.halt = {
+                            "label": tick.label,
+                            "engine": self.key,
+                            "reason": "the electoral design is needed (C2)",
+                        }
+                else:
+                    n_before = len(self.pw.proposals)
+                    res = self.pw.run_election(y, rng, system=system or self.pw.system, rule=cfg_entry.get("mmp_rule"))
+                    self._election_done_years.add(y)
+                    seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
+                    shares = {k: round(float(v["share"]), 4) for k, v in res["parties"].items()}
+                    gov = res.get("government") or {}
+                    res_dict = {
+                        "seats": seats,
+                        "shares": shares,
+                        "turnout": float(res["turnout"]),
+                        "house": int(res["house"]),
+                        "system": res["system"],
+                        "government": {k: gov.get(k) for k in ("parties", "type", "seats", "hung")},
+                    }
+                    if system_source is not None:
+                        res_dict["system_source"] = system_source
+                    res_proposals.append({
+                        "engine": "politics",
+                        "kind": "general_election",
+                        "p": 1.0,
+                        "id": f"election-{y}",
+                        "text": (
+                            f"General election {month} ({res['system']}): seats {seats}; government "
+                            f"{'/'.join(gov.get('parties', []))} ({gov.get('type', '?')}, {gov.get('seats', '?')}/{res['house']})"
+                        ),
+                        "result": res_dict,
+                        "report_md": report.results(res, self.pw),
+                    })
+                    for p in self.pw.proposals[n_before:]:                 # e.g. hung_assembly
+                        res_proposals.append({"engine": "politics", **p})
+                    world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+                    indicators_extra = {"election_held": 1, **{f"seats_{k}": v for k, v in seats.items()}}
+                    if not autonomous:
+                        world.halt = {
+                            "label": tick.label,
+                            "engine": self.key,
+                            "reason": f"general election held in {month}: results are proposals for the user",
+                        }
+
+        cfg = _load_trigger()
+        if (
+            cfg
+            and y >= cfg["from_year"]
+            and tick.month == cfg["month"]
+            and y not in self.mmp_risk
+            and (self.pw.system or "fptp") == "fptp"
+        ):
+            assumptions.append("A-51b")
+            risk = self.pw.majority_risk(y, cfg["party"], seed=int(world.seed) * 1000 + y, mc=int(cfg["mc"]))
+            self.mmp_risk[y] = risk
+            try:
+                facts = world.get("~effects.facts", self.key) or {}
+            except KeyError:
+                facts = {}
+            pressure = facts.get(cfg["pressure_fact"]) in cfg.get("pressure_values", [])
+            thr = cfg["threshold"] - (cfg["pressure_cut"] if pressure else 0.0)
+            indicators_extra["ksc_majority_risk"] = round(risk, 3)
+            indicators_extra["mmp_fear_threshold"] = round(thr, 3)
+            if risk >= thr and not self._mmp_proposed:
+                self._mmp_proposed = True
+                res_proposals.append({
+                    "engine": "politics",
+                    "kind": "electoral_reform_mmp",
+                    "id": f"mmp-reform-{y}",
+                    "p": 1.0,
+                    "risk": risk,
+                    "threshold": thr,
+                    "pressure": bool(pressure),
+                    "text": (
+                        f"The Congress, fearing defeat under first-past-the-post (chance of losing its majority "
+                        f"{risk:.0%} against a threshold of {thr:.0%}{', lowered by outside pressure' if pressure else ''}), "
+                        f"brings a bill for German-style MMP. The design (house size, split, threshold) is the user's "
+                        f"(approved G4)."
+                    ),
+                })
+
+        approval_val = self.pw.approval()
+        approval_pct = round(100 * approval_val, 1)
+        intention = self.pw.intention()
+        unrest = round(self.pw.unrest(), 4)
+
+        world.put("politics.approval", approval_pct, self.key)
+        world.put("politics.intention", intention, self.key)
+        world.put("politics.unrest", unrest, self.key)
+
+        indicators = {
+            "govt_approval_pct": approval_pct,
+            "intention_ksc": round(intention.get("kerala_state_congress", 0.0), 3),
+            "intention_cpk": round(intention.get("communist_party", 0.0), 3),
+            "unrest": unrest,
+            "news_active": len(events),
+            **indicators_extra,
+        }
+
+        return Result(
+            draws=res_draws,
+            indicators=indicators,
+            proposals=res_proposals,
+            assumptions=assumptions,
+        )
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        if self.pw is not None:
+            self.pw.save(folder)
+        (folder / "cpi_hist.json").write_text(json.dumps(self.cpi_hist), encoding="utf-8")
+        (folder / "election_due_years.json").write_text(
+            json.dumps(list(self._election_due_years)), encoding="utf-8"
+        )
+        (folder / "election_done_years.json").write_text(
+            json.dumps(list(self._election_done_years)), encoding="utf-8"
+        )
+        (folder / "news_active.json").write_text(
+            json.dumps(self.news_active, indent=2), encoding="utf-8"
+        )
+        (folder / "mmp_trigger.json").write_text(
+            json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
+            encoding="utf-8",
+        )
+
+    def load(self, folder: Path) -> None:
+        folder = Path(folder)
+        if (folder / "state.json").is_file():
+            self.pw = PoliticalWorld.load(folder)
+        p_cpi = folder / "cpi_hist.json"
+        if p_cpi.is_file():
+            self.cpi_hist = json.loads(p_cpi.read_text(encoding="utf-8"))
+        p_el = folder / "election_due_years.json"
+        if p_el.is_file():
+            self._election_due_years = set(json.loads(p_el.read_text(encoding="utf-8")))
+        p_done = folder / "election_done_years.json"
+        if p_done.is_file():
+            self._election_done_years = set(json.loads(p_done.read_text(encoding="utf-8")))
+        p_news = folder / "news_active.json"
+        if p_news.is_file():
+            self.news_active = json.loads(p_news.read_text(encoding="utf-8"))
+        p_mmp = folder / "mmp_trigger.json"
+        if p_mmp.is_file():
+            data = json.loads(p_mmp.read_text(encoding="utf-8"))
+            self._mmp_proposed = bool(data.get("proposed", False))
+            self.mmp_risk = {int(k): float(v) for k, v in data.get("risk", {}).items()}

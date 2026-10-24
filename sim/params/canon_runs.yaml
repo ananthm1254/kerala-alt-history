@@ -1,0 +1,4 @@
+# Approved canon runs by month span (inclusive). The World imports these in import mode (sim/BUILD-PLAN.md §5).
+# Add a row when a year is approved. Paths are run ids under sim/runs/.
+- {span: "1947-08..1948-12", month: month-1947-1948-s1948, leg: leg-1947-1948-s1948, preview: kickoff-1948-preview-s1948}
+- {span: "1949-01..1949-12", month: month-1949-s1949, leg: leg-1949-s1949, preview: kickoff-1949-preview-s1949}

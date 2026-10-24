@@ -19,3 +19,13 @@ media/
 video/**/*.mp4
 video/**/*.mov
 video/**/*.wav
+
+# Politics engine branch runs (scratch)
+sim/runs/scratch/
+# Unused OCR (31 MB), kept locally only (see sim/data/SOURCES.md, D-PO-1)
+sim/data/raw/imperial_gazetteer_1908/
+
+# Economic engine data: big downloads and their processed tables stay on disk (OneDrive), rebuilt by
+# sim/data/build_econ_*.py; only the scripts, manual CSVs and the small digest are committed
+sim/data/raw/econ/
+sim/data/processed/econ/

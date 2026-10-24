@@ -1,0 +1,3374 @@
+{
+ "demography": {
+  "jan1950_total": 17118577.950310417,
+  "without_malaria": {
+   "jan1951": {
+    "travancore": 8066698.931626105,
+    "cochin": 2045221.5268018371,
+    "malabar": 5891381.850525618,
+    "canara": 1537782.6137084707
+   },
+   "total_jan1951": 17541084.92266203,
+   "cbr": 43.38754367123661,
+   "cdr": 18.70634797974811,
+   "jan1951_groups": {
+    "travancore": {
+     "hindu": 4580297.156327204,
+     "christian": 2982753.5584284686,
+     "muslim": 503648.2168704314
+    },
+    "cochin": {
+     "hindu": 1086326.0153082712,
+     "christian": 817076.9425814623,
+     "muslim": 141818.5689121037
+    },
+    "malabar": {
+     "hindu": 3803586.0546056894,
+     "christian": 184989.270023479,
+     "muslim": 1902806.525896449
+    },
+    "canara": {
+     "hindu": 962015.5774076765,
+     "christian": 140475.57418391906,
+     "muslim": 435291.46211687516
+    }
+   }
+  },
+  "with_malaria": {
+   "jan1951": {
+    "travancore": 8073404.588528006,
+    "cochin": 2046921.067173592,
+    "malabar": 5896291.671422575,
+    "canara": 1539063.5756778978
+   },
+   "total_jan1951": 17555680.902802072,
+   "cbr": 43.38754367123661,
+   "cdr": 17.853708222964,
+   "jan1951_groups": {
+    "travancore": {
+     "hindu": 4584121.074595612,
+     "christian": 2985216.671157741,
+     "muslim": 504066.84277465387
+    },
+    "cochin": {
+     "hindu": 1087232.94814551,
+     "christian": 817751.6723499947,
+     "muslim": 141936.44667808744
+    },
+    "malabar": {
+     "hindu": 3806761.5259131743,
+     "christian": 185142.03136190274,
+     "muslim": 1904388.1141474978
+    },
+    "canara": {
+     "hindu": 962818.7281237519,
+     "christian": 140591.57678626163,
+     "muslim": 435653.2707678842
+    }
+   }
+  },
+  "deaths_averted": 14595.98014004255
+ },
+ "society": {
+  "rows_1950": [
+   {
+    "year": 1950,
+    "division": "canara",
+    "lit_male": 0.5905158472294354,
+    "lit_female": 0.4732816093002091,
+    "lit_total": 0.5318987282648222,
+    "lit_m_savarna": 0.9145232406420876,
+    "lit_m_avarna": 0.5722621817138771,
+    "lit_m_bonded": 0.29968089443984963,
+    "lit_m_christian": 0.8432969106397119,
+    "lit_m_muslim": 0.4050196645211734,
+    "state_places": 0.7819531520117005,
+    "disabilities": 0.0,
+    "salience": 0.20931199177802529,
+    "identity": 0.5380078282607641,
+    "haz_avarna": 0.0,
+    "haz_bonded": 0.0
+   },
+   {
+    "year": 1950,
+    "division": "cochin",
+    "lit_male": 0.7033591433550559,
+    "lit_female": 0.5669126123084962,
+    "lit_total": 0.635135877831776,
+    "lit_m_savarna": 0.9149205292340408,
+    "lit_m_avarna": 0.5805069089778664,
+    "lit_m_bonded": 0.3089562126118373,
+    "lit_m_christian": 0.8499910011959275,
+    "lit_m_muslim": 0.4055349599751727,
+    "state_places": 0.7819531520117003,
+    "disabilities": 0.0,
+    "salience": 0.2055649440210178,
+    "identity": 0.9916662140396508,
+    "haz_avarna": 0.0,
+    "haz_bonded": 0.0
+   },
+   {
+    "year": 1950,
+    "division": "malabar",
+    "lit_male": 0.6445556000099599,
+    "lit_female": 0.5379892769950401,
+    "lit_total": 0.5912724385025,
+    "lit_m_savarna": 0.9142688236852295,
+    "lit_m_avarna": 0.5675540263792962,
+    "lit_m_bonded": 0.2943842196884461,
+    "lit_m_christian": 0.8391214989874535,
+    "lit_m_muslim": 0.6743424903679024,
+    "state_places": 0.7819531520117005,
+    "disabilities": 0.0,
+    "salience": 0.2114475253364877,
+    "identity": 0.9914709150555187,
+    "haz_avarna": 0.0,
+    "haz_bonded": 0.0
+   },
+   {
+    "year": 1950,
+    "division": "travancore",
+    "lit_male": 0.7178241701957243,
+    "lit_female": 0.5834130749204038,
+    "lit_total": 0.6506186225580641,
+    "lit_m_savarna": 0.9159098653457352,
+    "lit_m_avarna": 0.6010876441923343,
+    "lit_m_bonded": 0.33210953972811386,
+    "lit_m_christian": 0.8654675830250442,
+    "lit_m_muslim": 0.4068212559260769,
+    "state_places": 0.7819531520117003,
+    "disabilities": 0.0,
+    "salience": 0.1962251048429995,
+    "identity": 0.9919557971886321,
+    "haz_avarna": 0.0,
+    "haz_bonded": 0.0
+   }
+  ],
+  "agitations": [],
+  "state_jan1951": {
+   "lit": {
+    "travancore": {
+     "savarna|m": 0.9159098653457352,
+     "avarna|m": 0.6010876441923343,
+     "bonded|m": 0.33210953972811386,
+     "christian|m": 0.8654675830250442,
+     "muslim|m": 0.4068212559260769,
+     "savarna|f": 0.6410391723103438,
+     "avarna|f": 0.5544208171782083,
+     "bonded|f": 0.30860996540934166,
+     "christian|f": 0.6931303171453967,
+     "muslim|f": 0.31801958615513304
+    },
+    "cochin": {
+     "savarna|m": 0.9149205292340408,
+     "avarna|m": 0.5805069089778664,
+     "bonded|m": 0.3089562126118373,
+     "christian|m": 0.8499910011959275,
+     "muslim|m": 0.4055349599751727,
+     "savarna|f": 0.6387204955145338,
+     "avarna|f": 0.5358714028117278,
+     "bonded|f": 0.2877418742470509,
+     "christian|f": 0.6699435491872957,
+     "muslim|f": 0.316860247757228
+    },
+    "malabar": {
+     "savarna|m": 0.9142688236852295,
+     "avarna|m": 0.5675540263792962,
+     "bonded|m": 0.2943842196884461,
+     "christian|m": 0.8391214989874535,
+     "muslim|m": 0.6743424903679024,
+     "savarna|f": 0.6372664746792236,
+     "avarna|f": 0.5242392361292482,
+     "bonded|f": 0.2746556867292614,
+     "christian|f": 0.6554033408341964,
+     "muslim|f": 0.567893011009934
+    },
+    "canara": {
+     "savarna|m": 0.9145232406420876,
+     "avarna|m": 0.5722621817138771,
+     "bonded|m": 0.29968089443984963,
+     "christian|m": 0.8432969106397119,
+     "muslim|m": 0.4050196645211734,
+     "savarna|f": 0.6377925323659953,
+     "avarna|f": 0.5284476976234207,
+     "bonded|f": 0.2793902059102055,
+     "christian|f": 0.6606639177019121,
+     "muslim|f": 0.3163962661829588
+    }
+   },
+   "in_force": {
+    "travancore": [
+     "school_exclusion"
+    ],
+    "cochin": [
+     "school_exclusion"
+    ],
+    "malabar": [
+     "school_exclusion"
+    ],
+    "canara": [
+     "school_exclusion"
+    ]
+   },
+   "identity": {
+    "travancore": 0.9919557971886321,
+    "cochin": 0.9916662140396508,
+    "malabar": 0.9914709150555187,
+    "canara": 0.5380078282607641
+   },
+   "G": {
+    "cochin_chiefs": 1.2235275999999997,
+    "nair_chiefs": 0.8823509999999999,
+    "temple_trustees": 0.14705849999999998,
+    "jenmis": 0.9705849999999999,
+    "malabar_nobles": 0.9705849999999999,
+    "mappila_tenants": 0.27730999999999995
+   },
+   "partial": {
+    "travancore": {
+     "school_exclusion": 0.0
+    },
+    "cochin": {
+     "school_exclusion": 0.0
+    },
+    "malabar": {
+     "school_exclusion": 0.0
+    },
+    "canara": {
+     "school_exclusion": 0.0
+    }
+   }
+  },
+  "adult_literacy": 0.6184733679664048
+ },
+ "budget": {
+  "label": "ME 1126",
+  "revenue": {
+   "land revenue": 126.9826449675483,
+   "customs, excise and stamps": 2196.188333348598,
+   "income and sales taxes": 267.89071033716675,
+   "state enterprises": 65.11757530321003,
+   "Periyar lease": 0.4
+  },
+  "expenditure": {
+   "general administration and police": 1386.3695266749319,
+   "schools and the university": 472.7091878631848,
+   "institutions (health, research, KIRI)": 100.74063306583503,
+   "public works": 26.181035330633257,
+   "the Kerala Defence Force": 308.26057040119485,
+   "tenancy tribunals and the labour office": 8.393779848317848,
+   "food department (handling loss)": 148.49832461684426,
+   "foreign service, dues, Reserve Bank (8 missions)": 34.43679998199714,
+   "the Constituent Assembly": 6.43403734898617,
+   "malaria control (new)": 16.085093372465426,
+   "the 1951 census (new)": 8.0,
+   "the Asian Games team (new)": 2.0,
+   "the Korea medical team (new)": 2.0,
+   "smallpox and cholera drive (new)": 4.0,
+   "interest": 13.604319722037244
+  },
+  "capital": {
+   "railway purchase (3rd of 10 instalments)": 50.0,
+   "public capital outlay": 150.9484648536233
+  },
+  "revenue_total": 2656.579263956523,
+  "expenditure_total": 2537.713308226428,
+  "capital_total": 200.9484648536233,
+  "surplus_revenue_account": 118.86595573009481,
+  "overall": -82.0825091235285,
+  "ledger_notes": {
+   "1949": [
+    {
+     "id": "PL-1949-01",
+     "kind": "set_head",
+     "head": "the Kerala Defence Force",
+     "delta_lakh": 159.37129713330614
+    },
+    {
+     "id": "PL-1949-02",
+     "kind": "add_to_head",
+     "head": "foreign service, dues, Reserve Bank (5 missions)",
+     "delta_lakh": 9.0
+    },
+    {
+     "id": "PL-1949-03",
+     "kind": "set_head",
+     "head": "the Constituent Assembly",
+     "delta_lakh": 6.0
+    },
+    {
+     "id": "PL-1949-04",
+     "kind": "set_head",
+     "head": "malaria control (new)",
+     "delta_lakh": 15.0
+    }
+   ],
+   "1950": [
+    {
+     "id": "PL-1950-01",
+     "kind": "add_to_revenue",
+     "head": "customs, excise and stamps",
+     "delta_lakh": 128.0
+    },
+    {
+     "id": "PL-1950-02",
+     "kind": "set_head",
+     "head": "the 1951 census (new)",
+     "delta_lakh": 8.0
+    },
+    {
+     "id": "PL-1950-03",
+     "kind": "set_head",
+     "head": "the Asian Games team (new)",
+     "delta_lakh": 2.0
+    },
+    {
+     "id": "PL-1950-04",
+     "kind": "set_head",
+     "head": "the Korea medical team (new)",
+     "delta_lakh": 2.0
+    },
+    {
+     "id": "PL-1950-05",
+     "kind": "set_head",
+     "head": "smallpox and cholera drive (new)",
+     "delta_lakh": 4.0
+    }
+   ]
+  },
+  "boom": {
+   "price_relatives": {
+    "tea": 0.9775087607518318,
+    "pepper": 1.24460174175846,
+    "rubber": 3.0491566543438067,
+    "coconut_oil": 1.131140350877193
+   },
+   "duty_weighted_index": 1.0851904767462428,
+   "export_duty_share": [
+    0.3,
+    0.5
+   ],
+   "gain_lakh": [
+    56.12829934275104,
+    93.54716557125174
+   ],
+   "note": "coir and cashew held at 1.0 (no monthly series); diagnostic only since T-0023: E1 prices the boom itself (A-DR4), so this is not added to the budget"
+  }
+ },
+ "ensemble": {
+  "n": 30,
+  "approval_1950_12": {
+   "p10": 35.190000000000005,
+   "median": 35.849999999999994,
+   "p90": 36.309999999999995
+  },
+  "approval_min_1950": {
+   "p10": 35.190000000000005,
+   "median": 35.849999999999994,
+   "p90": 36.309999999999995
+  },
+  "cpi_yoy_1950_12": {
+   "p10": 0.044,
+   "median": 0.045,
+   "p90": 0.045200000000000004
+  },
+  "rice_imports_1950_t": {
+   "p10": 524490.2,
+   "median": 533319.0,
+   "p90": 541891.0
+  },
+  "stock_months_min": {
+   "p10": 1.0410000000000001,
+   "median": 1.13,
+   "p90": 1.25
+  },
+  "hazard_years_with": {
+   "strike": 0.4666666666666667,
+   "communal_minor": 0.43333333333333335,
+   "epidemic": 0.36666666666666664,
+   "land_clash": 0.26666666666666666,
+   "tamil": 0.2,
+   "general_strike": 0.1,
+   "bank": 0.1,
+   "jenmi": 0.1,
+   "firing": 0.06666666666666667,
+   "landslide": 0.03333333333333333,
+   "kannada": 0.03333333333333333
+  },
+  "hazard_events_per_year": {
+   "p10": 1.0,
+   "median": 3.0,
+   "p90": 5.0
+  },
+  "crown_proposal_share": 0.06666666666666667,
+  "politics_proposals": {
+   "byelection": 8,
+   "government_fall": 2,
+   "party_split": 1
+  },
+  "legislature_proposals": {
+   "constitution_question": 30
+  },
+  "electoral_chapter_by_dec_1950": 0.0,
+  "electoral_options": {
+   "null": 30
+  },
+  "election_kinds": {
+   "general_election": 30
+  },
+  "seats_ksc": {
+   "p10": 88.7,
+   "median": 104.0,
+   "p90": 125.2
+  },
+  "seats_cpk": {
+   "p10": 23.0,
+   "median": 37.5,
+   "p90": 48.2
+  },
+  "seats_lists": {
+   "p10": 3.9000000000000004,
+   "median": 10.5,
+   "p90": 24.400000000000006
+  },
+  "governments": {
+   "kerala_state_congress": 29,
+   "kerala_state_congress+community_lists (hung)": 1
+  },
+  "k7_outcomes": {
+   "burma_rice": {
+    "about half": 13,
+    "most of the contract, late": 14,
+    "deliveries stop for months": 3
+   },
+   "ceylon": {
+    "talks stall": 11,
+    "letters: Kerala takes back registrants": 15,
+    "Ceylon grants citizenship to a quota of long-resident Malayalis": 4
+   },
+   "china_relations": {
+    "charge level only, as with Britain": 13,
+    "relations with ambassadors, as with India": 7,
+    "no relations this year": 10
+   },
+   "colombo": {
+    "full participant": 17,
+    "observer": 11,
+    "not invited": 2
+   },
+   "india_republic": {
+    "confirmed by an exchange of letters": 22,
+    "India asks to reopen the tariff and re-export clauses": 8
+   },
+   "india_republic_month": {
+    "1950-02": 16,
+    "1950-03": 14
+   },
+   "mahe_referendum": {
+    "cancelled; France offers talks on a transfer instead": 3,
+    "postponed by France": 14,
+    "held on the date": 13
+   },
+   "mahe_vote": {
+    "merger with Kerala wins by over 80%": 11,
+    "merger wins narrowly": 2
+   },
+   "monazite_us": {
+    "a civil-use purchase contract": 10,
+    "declines and looks elsewhere": 14,
+    "presses, linking aid": 6
+   },
+   "pak_trade": {
+    "dropped": 6,
+    "signed for Kerala goods under certificates of origin": 9,
+    "waits for India's own settlement with Pakistan": 15
+   },
+   "pakistan_legation_india": {
+    "no objection after the pact": 25,
+    "a formal note of concern": 5
+   },
+   "point_four": {
+    "signed for public health and fisheries": 19,
+    "signed for public health only": 7,
+    "the US asks for a wider clause; no agreement": 4
+   },
+   "point_four_month": {
+    "1950-07": 10,
+    "1950-09": 9,
+    "1950-12": 11
+   },
+   "rupee_changeover": {
+    "accepted, with a swap line between the Reserve Banks": 10,
+    "accepted, with a request for consultation before any par change": 18,
+    "India asks for a one-year delay (agreed)": 2
+   },
+   "siam_rice": {
+    "renewed for about 60,000 t": 24,
+    "price too high: spot purchases only": 3,
+    "about 30,000 t": 3
+   }
+  },
+  "population_m_1951_01": {
+   "p10": 17.556,
+   "median": 17.556,
+   "p90": 17.556
+  },
+  "adult_literacy_1951_01": {
+   "p10": 0.6221,
+   "median": 0.6221,
+   "p90": 0.6221
+  },
+  "windfall_duty_lakh_to_1951_02": {
+   "p10": 567.7,
+   "median": 567.7,
+   "p90": 567.7
+  },
+  "fund_lakh_1951_02": {
+   "p10": 567.7,
+   "median": 567.7,
+   "p90": 567.7
+  },
+  "people_proposal_share": 0.0,
+  "league_winners": {
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points": 5,
+   "**Titanium SC (Kochuveli)** win the 1949\u201350 Kerala Football League with 19 points": 1,
+   "**Kerala Defence Force XI** win the 1949\u201350 Kerala Football League with 22 points": 1,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 20 points": 3,
+   "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 21 points": 2,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points": 7,
+   "**Alappuzha Coir Mills SC** win the 1949\u201350 Kerala Football League with 18 points": 1,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 23 points": 1,
+   "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 18 points": 1,
+   "**Kerala Defence Force XI** win the 1949\u201350 Kerala Football League with 20 points": 1,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 19 points": 3,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 24 points": 1,
+   "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 19 points": 1,
+   "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 25 points": 1,
+   "**Titanium SC (Kochuveli)** win the 1949\u201350 Kerala Football League with 20 points": 1
+  },
+  "rows": [
+   {
+    "seed": 1950,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "cancelled; France offers talks on a transfer instead",
+     "burma_rice": "about half",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "talks stall",
+     "pak_trade": "dropped",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 97, 'communist_party': 37, 'community_lists': 22, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 97/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 97,
+       "communist_party": 37,
+       "community_lists": 22,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.31,
+       "communist_party": 0.2012,
+       "community_lists": 0.2415,
+       "loyalist": 0.1161,
+       "muslim_league": 0.0616,
+       "independents": 0.0697
+      },
+      "turnout": 0.7603231778313065,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 97,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 1,999,182 | 31.0% | 97 | 160 | 108 | 78-135 |\n| [[Communist Party of Kerala]] | 1,297,387 | 20.1% | 37 | 160 | 34 | 15-51 |\n| [[Community lists]] | 1,556,989 | 24.1% | 22 | 160 | 13 | 1-35 |\n| [[Muslim League]] | 397,074 | 6.2% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 748,402 | 11.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 449,131 | 7.0% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 97 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Canara** win the Kerala inter-division football championship at Thrissur (Travancore 0\u20132 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1951,
+    "approval_1950_12": 35.8,
+    "approval_min_1950": 35.8,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "epidemic"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [
+     "byelection",
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 129, 'communist_party': 21, 'community_lists': 6, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 129/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 129,
+       "communist_party": 21,
+       "community_lists": 6,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3965,
+       "communist_party": 0.2053,
+       "community_lists": 0.2115,
+       "loyalist": 0.0658,
+       "muslim_league": 0.0721,
+       "independents": 0.0488
+      },
+      "turnout": 0.7559684280681254,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 129,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,541,862 | 39.6% | 129 | 160 | 107 | 75-133 |\n| [[Communist Party of Kerala]] | 1,316,344 | 20.5% | 21 | 160 | 35 | 17-52 |\n| [[Community lists]] | 1,356,120 | 21.2% | 6 | 160 | 14 | 1-36 |\n| [[Muslim League]] | 462,349 | 7.2% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 421,612 | 6.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 312,946 | 4.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.6%; house 160. Government: majority (kerala_state_congress, 129 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Titanium SC (Kochuveli)** win the 1949\u201350 Kerala Football League with 19 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Travancore 1\u20133 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1952,
+    "approval_1950_12": 35.4,
+    "approval_min_1950": 35.4,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "epidemic",
+     "strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-09",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "point_four": "signed for public health only",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [
+     "government_fall"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 69, 'communist_party': 23, 'community_lists': 62, 'loyalist': 0, 'muslim_league': 6, 'independents': 0}; government kerala_state_congress/community_lists (coalition, 131/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 69,
+       "communist_party": 23,
+       "community_lists": 62,
+       "loyalist": 0,
+       "muslim_league": 6,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.2932,
+       "communist_party": 0.1823,
+       "community_lists": 0.291,
+       "loyalist": 0.0851,
+       "muslim_league": 0.0649,
+       "independents": 0.0835
+      },
+      "turnout": 0.7632929886168096,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress",
+        "community_lists"
+       ],
+       "type": "coalition",
+       "seats": 131,
+       "hung": true
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 1,897,760 | 29.3% | 69 | 160 | 106 | 74-134 |\n| [[Community lists]] | 1,883,764 | 29.1% | 62 | 160 | 14 | 2-36 |\n| [[Communist Party of Kerala]] | 1,179,910 | 18.2% | 23 | 160 | 35 | 16-53 |\n| [[Muslim League]] | 420,046 | 6.5% | 6 | 112 | 5 | 2-9 |\n| [[Loyalist Party]] | 551,044 | 8.5% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 540,827 | 8.4% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.3%; house 160. Government: coalition (kerala_state_congress, community_lists, 131 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Kerala Defence Force XI** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 5\u20133 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1953,
+    "approval_1950_12": 34.4,
+    "approval_min_1950": 34.4,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "epidemic",
+     "firing",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-07",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "India asks for a one-year delay (agreed)",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "point_four": "the US asks for a wider clause; no agreement",
+     "ceylon": "Ceylon grants citizenship to a quota of long-resident Malayalis",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 130, 'communist_party': 23, 'community_lists': 2, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 130/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 130,
+       "communist_party": 23,
+       "community_lists": 2,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3663,
+       "communist_party": 0.1961,
+       "community_lists": 0.1729,
+       "loyalist": 0.1211,
+       "muslim_league": 0.075,
+       "independents": 0.0686
+      },
+      "turnout": 0.7522099917627079,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 130,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,336,550 | 36.6% | 130 | 160 | 104 | 68-132 |\n| [[Communist Party of Kerala]] | 1,251,140 | 19.6% | 23 | 160 | 35 | 16-52 |\n| [[Muslim League]] | 478,625 | 7.5% | 5 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,103,099 | 17.3% | 2 | 160 | 16 | 2-41 |\n| [[Loyalist Party]] | 772,524 | 12.1% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 437,421 | 6.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.2%; house 160. Government: majority (kerala_state_congress, 130 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 20 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 2\u20130 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1954,
+    "approval_1950_12": 35.6,
+    "approval_min_1950": 35.6,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "communal_minor",
+     "strike",
+     "epidemic"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "about half",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "presses, linking aid",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 118, 'communist_party': 33, 'community_lists': 5, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 118/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 118,
+       "communist_party": 33,
+       "community_lists": 5,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3762,
+       "communist_party": 0.2113,
+       "community_lists": 0.2173,
+       "loyalist": 0.0878,
+       "muslim_league": 0.0622,
+       "independents": 0.0452
+      },
+      "turnout": 0.757812296919005,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 118,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,417,861 | 37.6% | 118 | 160 | 106 | 74-132 |\n| [[Communist Party of Kerala]] | 1,358,219 | 21.1% | 33 | 160 | 35 | 17-52 |\n| [[Community lists]] | 1,396,502 | 21.7% | 5 | 160 | 14 | 2-37 |\n| [[Muslim League]] | 399,544 | 6.2% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 564,428 | 8.8% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 290,315 | 4.5% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.8%; house 160. Government: majority (kerala_state_congress, 118 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Travancore 0\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1955,
+    "approval_1950_12": 36.3,
+    "approval_min_1950": 36.3,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "land_clash"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-12",
+     "colombo": "observer",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health only"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 90, 'communist_party': 48, 'community_lists': 17, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 90/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 90,
+       "communist_party": 48,
+       "community_lists": 17,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.326,
+       "communist_party": 0.2371,
+       "community_lists": 0.2387,
+       "loyalist": 0.0661,
+       "muslim_league": 0.0774,
+       "independents": 0.0547
+      },
+      "turnout": 0.762413111916137,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 90,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,107,801 | 32.6% | 90 | 160 | 107 | 77-134 |\n| [[Communist Party of Kerala]] | 1,533,146 | 23.7% | 48 | 160 | 35 | 17-53 |\n| [[Community lists]] | 1,543,276 | 23.9% | 17 | 160 | 13 | 1-36 |\n| [[Muslim League]] | 500,526 | 7.7% | 5 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 427,405 | 6.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 353,735 | 5.5% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.2%; house 160. Government: majority (kerala_state_congress, 90 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 1\u20130 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1956,
+    "approval_1950_12": 35.2,
+    "approval_min_1950": 35.2,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 535513,
+    "stock_months_min": 1.09,
+    "hazards": [
+     "land_clash",
+     "communal_minor",
+     "general_strike",
+     "epidemic",
+     "firing",
+     "land_clash",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "price too high: spot purchases only",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "talks stall",
+     "pak_trade": "dropped",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 114, 'communist_party': 35, 'community_lists': 4, 'loyalist': 0, 'muslim_league': 7, 'independents': 0}; government kerala_state_congress (majority, 114/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 114,
+       "communist_party": 35,
+       "community_lists": 4,
+       "loyalist": 0,
+       "muslim_league": 7,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3824,
+       "communist_party": 0.2148,
+       "community_lists": 0.1889,
+       "loyalist": 0.0775,
+       "muslim_league": 0.0831,
+       "independents": 0.0533
+      },
+      "turnout": 0.7543409036366326,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 114,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,446,323 | 38.2% | 114 | 160 | 105 | 71-133 |\n| [[Communist Party of Kerala]] | 1,374,078 | 21.5% | 35 | 160 | 35 | 16-52 |\n| [[Muslim League]] | 531,431 | 8.3% | 7 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,208,771 | 18.9% | 4 | 160 | 15 | 2-38 |\n| [[Loyalist Party]] | 495,773 | 7.7% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 341,053 | 5.3% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.4%; house 160. Government: majority (kerala_state_congress, 114 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Alappuzha Coir Mills SC** win the 1949\u201350 Kerala Football League with 18 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 3\u20132 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1957,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "tamil"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-09",
+     "colombo": "observer",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "about half",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "signed for public health and fisheries",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 86, 'communist_party': 50, 'community_lists': 21, 'loyalist': 0, 'muslim_league': 3, 'independents': 0}; government kerala_state_congress (majority, 86/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 86,
+       "communist_party": 50,
+       "community_lists": 21,
+       "loyalist": 0,
+       "muslim_league": 3,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3144,
+       "communist_party": 0.2454,
+       "community_lists": 0.235,
+       "loyalist": 0.0956,
+       "muslim_league": 0.0638,
+       "independents": 0.0457
+      },
+      "turnout": 0.763861517727265,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 86,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,036,745 | 31.4% | 86 | 160 | 108 | 76-134 |\n| [[Communist Party of Kerala]] | 1,589,958 | 24.5% | 50 | 160 | 33 | 15-52 |\n| [[Community lists]] | 1,522,410 | 23.5% | 21 | 160 | 14 | 2-36 |\n| [[Muslim League]] | 413,220 | 6.4% | 3 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 619,570 | 9.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 296,270 | 4.6% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.4%; house 160. Government: majority (kerala_state_congress, 86 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 23 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Travancore 3\u20134 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1958,
+    "approval_1950_12": 35.5,
+    "approval_min_1950": 35.5,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "epidemic",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-09",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "signed for public health only",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [
+     "byelection",
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 102, 'communist_party': 46, 'community_lists': 10, 'loyalist': 0, 'muslim_league': 2, 'independents': 0}; government kerala_state_congress (majority, 102/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 102,
+       "communist_party": 46,
+       "community_lists": 10,
+       "loyalist": 0,
+       "muslim_league": 2,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3488,
+       "communist_party": 0.2212,
+       "community_lists": 0.2285,
+       "loyalist": 0.0786,
+       "muslim_league": 0.0552,
+       "independents": 0.0677
+      },
+      "turnout": 0.7584941204169772,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 102,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,243,908 | 34.9% | 102 | 160 | 105 | 71-132 |\n| [[Communist Party of Kerala]] | 1,423,011 | 22.1% | 46 | 160 | 35 | 17-53 |\n| [[Community lists]] | 1,469,851 | 22.8% | 10 | 160 | 15 | 2-40 |\n| [[Muslim League]] | 354,808 | 5.5% | 2 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 505,594 | 7.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 435,481 | 6.8% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.8%; house 160. Government: majority (kerala_state_congress, 102 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 18 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Travancore 0\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1959,
+    "approval_1950_12": 36.4,
+    "approval_min_1950": 36.4,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "strike",
+     "tamil",
+     "general_strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-09",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "a formal note of concern",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "signed for public health only",
+     "monazite_us": "presses, linking aid"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 93, 'communist_party': 39, 'community_lists': 24, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 93/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 93,
+       "communist_party": 39,
+       "community_lists": 24,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3246,
+       "communist_party": 0.2273,
+       "community_lists": 0.2421,
+       "loyalist": 0.0883,
+       "muslim_league": 0.0652,
+       "independents": 0.0524
+      },
+      "turnout": 0.7666702417246293,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 93,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,110,598 | 32.5% | 93 | 160 | 108 | 77-134 |\n| [[Communist Party of Kerala]] | 1,477,852 | 22.7% | 39 | 160 | 33 | 15-50 |\n| [[Community lists]] | 1,574,239 | 24.2% | 24 | 160 | 13 | 1-37 |\n| [[Muslim League]] | 424,161 | 6.5% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 574,312 | 8.8% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 340,830 | 5.2% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.7%; house 160. Government: majority (kerala_state_congress, 93 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 3\u20130 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1960,
+    "approval_1950_12": 35.8,
+    "approval_min_1950": 35.8,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "general_strike",
+     "strike",
+     "strike",
+     "strike",
+     "land_clash"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-07",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 107, 'communist_party': 37, 'community_lists': 11, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 107/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 107,
+       "communist_party": 37,
+       "community_lists": 11,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3523,
+       "communist_party": 0.2377,
+       "community_lists": 0.2187,
+       "loyalist": 0.0761,
+       "muslim_league": 0.0632,
+       "independents": 0.052
+      },
+      "turnout": 0.7695735402426213,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 107,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,299,396 | 35.2% | 107 | 160 | 106 | 72-135 |\n| [[Communist Party of Kerala]] | 1,551,197 | 23.8% | 37 | 160 | 35 | 17-53 |\n| [[Community lists]] | 1,427,169 | 21.9% | 11 | 160 | 14 | 1-38 |\n| [[Muslim League]] | 412,560 | 6.3% | 5 | 112 | 5 | 1-10 |\n| [[Loyalist Party]] | 496,945 | 7.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 339,348 | 5.2% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 77.0%; house 160. Government: majority (kerala_state_congress, 107 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Kerala Defence Force XI** win the 1949\u201350 Kerala Football League with 20 points",
+     "**Canara** win the Kerala inter-division football championship at Thrissur (Malabar 1\u20132 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1961,
+    "approval_1950_12": 36.4,
+    "approval_min_1950": 36.4,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "communal_minor",
+     "land_clash",
+     "communal_minor",
+     "tamil"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "a formal note of concern",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger wins narrowly",
+     "burma_rice": "most of the contract, late",
+     "point_four": "signed for public health only",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "dropped",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 111, 'communist_party': 41, 'community_lists': 4, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 111/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 111,
+       "communist_party": 41,
+       "community_lists": 4,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3507,
+       "communist_party": 0.2302,
+       "community_lists": 0.1967,
+       "loyalist": 0.0828,
+       "muslim_league": 0.0689,
+       "independents": 0.0708
+      },
+      "turnout": 0.7621267619782539,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 111,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,266,524 | 35.1% | 111 | 160 | 108 | 76-133 |\n| [[Communist Party of Kerala]] | 1,487,726 | 23.0% | 41 | 160 | 34 | 15-52 |\n| [[Community lists]] | 1,271,280 | 19.7% | 4 | 160 | 13 | 2-36 |\n| [[Muslim League]] | 445,108 | 6.9% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 535,153 | 8.3% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 457,670 | 7.1% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.2%; house 160. Government: majority (kerala_state_congress, 111 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 1\u20130 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1962,
+    "approval_1950_12": 36.2,
+    "approval_min_1950": 36.2,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "communal_minor",
+     "strike",
+     "communal_minor",
+     "epidemic"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 102, 'communist_party': 43, 'community_lists': 13, 'loyalist': 0, 'muslim_league': 2, 'independents': 0}; government kerala_state_congress (majority, 102/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 102,
+       "communist_party": 43,
+       "community_lists": 13,
+       "loyalist": 0,
+       "muslim_league": 2,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3308,
+       "communist_party": 0.2479,
+       "community_lists": 0.1987,
+       "loyalist": 0.1054,
+       "muslim_league": 0.0584,
+       "independents": 0.0588
+      },
+      "turnout": 0.7597350118107488,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 102,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,131,168 | 33.1% | 102 | 160 | 106 | 75-135 |\n| [[Communist Party of Kerala]] | 1,597,536 | 24.8% | 43 | 160 | 35 | 16-53 |\n| [[Community lists]] | 1,280,401 | 19.9% | 13 | 160 | 14 | 1-37 |\n| [[Muslim League]] | 376,031 | 5.8% | 2 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 678,992 | 10.5% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 379,049 | 5.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 102 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 19 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 4\u20132 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1963,
+    "approval_1950_12": 35.7,
+    "approval_min_1950": 35.7,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "bank",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "full participant",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "point_four": "signed for public health only",
+     "ceylon": "talks stall",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 101, 'communist_party': 36, 'community_lists': 17, 'loyalist': 0, 'muslim_league': 6, 'independents': 0}; government kerala_state_congress (majority, 101/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 101,
+       "communist_party": 36,
+       "community_lists": 17,
+       "loyalist": 0,
+       "muslim_league": 6,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3462,
+       "communist_party": 0.2465,
+       "community_lists": 0.2145,
+       "loyalist": 0.0691,
+       "muslim_league": 0.0779,
+       "independents": 0.0457
+      },
+      "turnout": 0.7658797197388267,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 101,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,248,530 | 34.6% | 101 | 160 | 107 | 74-133 |\n| [[Communist Party of Kerala]] | 1,601,142 | 24.7% | 36 | 160 | 34 | 17-51 |\n| [[Community lists]] | 1,393,221 | 21.4% | 17 | 160 | 14 | 1-37 |\n| [[Muslim League]] | 506,291 | 7.8% | 6 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 449,003 | 6.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 297,101 | 4.6% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.6%; house 160. Government: majority (kerala_state_congress, 101 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 24 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 2\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1964,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "communal_minor",
+     "strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-12",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "a formal note of concern",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "about half",
+     "ceylon": "Ceylon grants citizenship to a quota of long-resident Malayalis",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "a civil-use purchase contract",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [
+     "party_split"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 119, 'communist_party': 34, 'community_lists': 3, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 119/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 119,
+       "communist_party": 34,
+       "community_lists": 3,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3726,
+       "communist_party": 0.2279,
+       "community_lists": 0.1691,
+       "loyalist": 0.1072,
+       "muslim_league": 0.0566,
+       "independents": 0.0666
+      },
+      "turnout": 0.7603548785288333,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 119,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,402,806 | 37.3% | 119 | 160 | 106 | 76-133 |\n| [[Communist Party of Kerala]] | 1,469,886 | 22.8% | 34 | 160 | 35 | 16-52 |\n| [[Muslim League]] | 364,873 | 5.7% | 4 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,090,138 | 16.9% | 3 | 160 | 14 | 1-38 |\n| [[Loyalist Party]] | 691,201 | 10.7% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 429,530 | 6.7% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 119 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 3\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1965,
+    "approval_1950_12": 34.9,
+    "approval_min_1950": 34.9,
+    "cpi_yoy_1950_12": 0.048,
+    "rice_imports_1950_t": 490090,
+    "stock_months_min": 0.83,
+    "hazards": [
+     "epidemic",
+     "landslide",
+     "land_clash"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "price too high: spot purchases only",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "deliveries stop for months",
+     "ceylon": "Ceylon grants citizenship to a quota of long-resident Malayalis",
+     "pak_trade": "dropped",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [
+     "byelection",
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 115, 'communist_party': 36, 'community_lists': 4, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 115/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 115,
+       "communist_party": 36,
+       "community_lists": 4,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3582,
+       "communist_party": 0.2132,
+       "community_lists": 0.1974,
+       "loyalist": 0.0991,
+       "muslim_league": 0.0676,
+       "independents": 0.0645
+      },
+      "turnout": 0.7510445736583926,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 115,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,281,492 | 35.8% | 115 | 160 | 105 | 73-132 |\n| [[Communist Party of Kerala]] | 1,357,791 | 21.3% | 36 | 160 | 36 | 16-52 |\n| [[Muslim League]] | 430,481 | 6.8% | 5 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,257,615 | 19.7% | 4 | 160 | 15 | 2-37 |\n| [[Loyalist Party]] | 630,978 | 9.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 411,118 | 6.5% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.1%; house 160. Government: majority (kerala_state_congress, 115 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 2\u20130 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1966,
+    "approval_1950_12": 35.9,
+    "approval_min_1950": 35.9,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "strike",
+     "strike",
+     "tamil"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "India asks for a one-year delay (agreed)",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "a civil-use purchase contract",
+     "point_four": "the US asks for a wider clause; no agreement"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 97, 'communist_party': 39, 'community_lists': 19, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 97/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 97,
+       "communist_party": 39,
+       "community_lists": 19,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3311,
+       "communist_party": 0.2115,
+       "community_lists": 0.2431,
+       "loyalist": 0.09,
+       "muslim_league": 0.0704,
+       "independents": 0.054
+      },
+      "turnout": 0.7598441491918546,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 97,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,133,435 | 33.1% | 97 | 160 | 107 | 74-134 |\n| [[Communist Party of Kerala]] | 1,362,623 | 21.1% | 39 | 160 | 34 | 15-52 |\n| [[Community lists]] | 1,566,601 | 24.3% | 19 | 160 | 14 | 2-35 |\n| [[Muslim League]] | 453,719 | 7.0% | 5 | 112 | 5 | 1-10 |\n| [[Loyalist Party]] | 579,957 | 9.0% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 347,767 | 5.4% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 97 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Canara** win the Kerala inter-division football championship at Thrissur (Malabar 0\u20132 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1967,
+    "approval_1950_12": 35.3,
+    "approval_min_1950": 35.3,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "epidemic",
+     "communal_minor",
+     "epidemic"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "a civil-use purchase contract",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 109, 'communist_party': 24, 'community_lists': 20, 'loyalist': 0, 'muslim_league': 7, 'independents': 0}; government kerala_state_congress (majority, 109/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 109,
+       "communist_party": 24,
+       "community_lists": 20,
+       "loyalist": 0,
+       "muslim_league": 7,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3575,
+       "communist_party": 0.1933,
+       "community_lists": 0.2321,
+       "loyalist": 0.0641,
+       "muslim_league": 0.069,
+       "independents": 0.0839
+      },
+      "turnout": 0.7636862681684399,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 109,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,315,731 | 35.8% | 109 | 160 | 106 | 74-132 |\n| [[Communist Party of Kerala]] | 1,252,207 | 19.3% | 24 | 160 | 35 | 17-53 |\n| [[Community lists]] | 1,503,346 | 23.2% | 20 | 160 | 14 | 2-36 |\n| [[Muslim League]] | 446,668 | 6.9% | 7 | 112 | 5 | 2-10 |\n| [[Independents]] | 543,410 | 8.4% | 0 | 160 | 0 | 0-0 |\n| [[Loyalist Party]] | 415,325 | 6.4% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.4%; house 160. Government: majority (kerala_state_congress, 109 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Thiruvananthapuram Police AC** win the 1949\u201350 Kerala Football League with 19 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 2\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1968,
+    "approval_1950_12": 35.8,
+    "approval_min_1950": 35.8,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 526253,
+    "stock_months_min": 1.05,
+    "hazards": [
+     "strike"
+    ],
+    "hazard_proposals": [
+     "hazard_crown"
+    ],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "about 30,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "cancelled; France offers talks on a transfer instead",
+     "burma_rice": "about half",
+     "ceylon": "talks stall",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "a civil-use purchase contract",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 84, 'communist_party': 48, 'community_lists': 24, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 84/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 84,
+       "communist_party": 48,
+       "community_lists": 24,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.304,
+       "communist_party": 0.2448,
+       "community_lists": 0.2345,
+       "loyalist": 0.0729,
+       "muslim_league": 0.0659,
+       "independents": 0.0779
+      },
+      "turnout": 0.7654529920152406,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 84,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 1,973,520 | 30.4% | 84 | 160 | 108 | 75-135 |\n| [[Communist Party of Kerala]] | 1,588,987 | 24.5% | 48 | 160 | 34 | 16-52 |\n| [[Community lists]] | 1,522,256 | 23.4% | 24 | 160 | 13 | 1-38 |\n| [[Muslim League]] | 427,808 | 6.6% | 4 | 112 | 5 | 2-10 |\n| [[Independents]] | 505,588 | 7.8% | 0 | 160 | 0 | 0-0 |\n| [[Loyalist Party]] | 473,512 | 7.3% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.5%; house 160. Government: majority (kerala_state_congress, 84 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 3\u20130 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1969,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 536258,
+    "stock_months_min": 1.17,
+    "hazards": [
+     "strike",
+     "land_clash",
+     "jenmi",
+     "strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "about 30,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 125, 'communist_party': 13, 'community_lists': 18, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 125/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 125,
+       "communist_party": 13,
+       "community_lists": 18,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3804,
+       "communist_party": 0.1803,
+       "community_lists": 0.2471,
+       "loyalist": 0.0821,
+       "muslim_league": 0.0612,
+       "independents": 0.049
+      },
+      "turnout": 0.7638743754206441,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 125,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,464,069 | 38.0% | 125 | 160 | 107 | 76-134 |\n| [[Community lists]] | 1,600,839 | 24.7% | 18 | 160 | 14 | 1-36 |\n| [[Communist Party of Kerala]] | 1,167,749 | 18.0% | 13 | 160 | 34 | 16-51 |\n| [[Muslim League]] | 396,421 | 6.1% | 4 | 112 | 5 | 2-9 |\n| [[Loyalist Party]] | 531,749 | 8.2% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 317,455 | 4.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.4%; house 160. Government: majority (kerala_state_congress, 125 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Canara** win the Kerala inter-division football championship at Thrissur (Travancore 1\u20135 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1970,
+    "approval_1950_12": 36.4,
+    "approval_min_1950": 36.4,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "most of the contract, late",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "presses, linking aid"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 104, 'communist_party': 48, 'community_lists': 3, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 104/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 104,
+       "communist_party": 48,
+       "community_lists": 3,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3486,
+       "communist_party": 0.2337,
+       "community_lists": 0.1897,
+       "loyalist": 0.1001,
+       "muslim_league": 0.0702,
+       "independents": 0.0577
+      },
+      "turnout": 0.7620568042945378,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 104,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,252,891 | 34.9% | 104 | 160 | 107 | 77-134 |\n| [[Communist Party of Kerala]] | 1,510,672 | 23.4% | 48 | 160 | 34 | 16-51 |\n| [[Muslim League]] | 453,585 | 7.0% | 5 | 112 | 5 | 1-10 |\n| [[Community lists]] | 1,225,747 | 19.0% | 3 | 160 | 14 | 1-36 |\n| [[Loyalist Party]] | 647,197 | 10.0% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 372,775 | 5.8% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.2%; house 160. Government: majority (kerala_state_congress, 104 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 4\u20132 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1971,
+    "approval_1950_12": 35.1,
+    "approval_min_1950": 35.1,
+    "cpi_yoy_1950_12": 0.048,
+    "rice_imports_1950_t": 490090,
+    "stock_months_min": 0.83,
+    "hazards": [
+     "bank",
+     "land_clash",
+     "land_clash",
+     "jenmi",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-12",
+     "colombo": "full participant",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "price too high: spot purchases only",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "deliveries stop for months",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "signed for Kerala goods under certificates of origin",
+     "monazite_us": "declines and looks elsewhere",
+     "point_four": "signed for public health and fisheries"
+    },
+    "politics_proposals": [
+     "government_fall"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 89, 'communist_party': 38, 'community_lists': 28, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 89/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 89,
+       "communist_party": 38,
+       "community_lists": 28,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3432,
+       "communist_party": 0.2249,
+       "community_lists": 0.2505,
+       "loyalist": 0.0591,
+       "muslim_league": 0.0705,
+       "independents": 0.0518
+      },
+      "turnout": 0.7703598350289067,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 89,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,242,179 | 34.3% | 89 | 160 | 104 | 72-133 |\n| [[Communist Party of Kerala]] | 1,469,604 | 22.5% | 38 | 160 | 37 | 18-54 |\n| [[Community lists]] | 1,636,393 | 25.0% | 28 | 160 | 14 | 2-37 |\n| [[Muslim League]] | 460,485 | 7.0% | 5 | 112 | 5 | 2-9 |\n| [[Loyalist Party]] | 385,945 | 5.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 338,678 | 5.2% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 77.0%; house 160. Government: majority (kerala_state_congress, 89 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 19 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Travancore 0\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1972,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-09",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "about half",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "signed for public health and fisheries",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 97, 'communist_party': 26, 'community_lists': 30, 'loyalist': 0, 'muslim_league': 7, 'independents': 0}; government kerala_state_congress (majority, 97/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 97,
+       "communist_party": 26,
+       "community_lists": 30,
+       "loyalist": 0,
+       "muslim_league": 7,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3503,
+       "communist_party": 0.2007,
+       "community_lists": 0.2578,
+       "loyalist": 0.0746,
+       "muslim_league": 0.0659,
+       "independents": 0.0508
+      },
+      "turnout": 0.7672296022312057,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 97,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,279,294 | 35.0% | 97 | 160 | 107 | 73-134 |\n| [[Community lists]] | 1,677,364 | 25.8% | 30 | 160 | 13 | 1-35 |\n| [[Communist Party of Kerala]] | 1,305,613 | 20.1% | 26 | 160 | 34 | 15-53 |\n| [[Muslim League]] | 428,612 | 6.6% | 7 | 112 | 5 | 2-11 |\n| [[Loyalist Party]] | 485,473 | 7.5% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 330,380 | 5.1% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.7%; house 160. Government: majority (kerala_state_congress, 97 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 25 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 1\u20130 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1973,
+    "approval_1950_12": 35.5,
+    "approval_min_1950": 35.5,
+    "cpi_yoy_1950_12": 0.047,
+    "rice_imports_1950_t": 508625,
+    "stock_months_min": 0.96,
+    "hazards": [
+     "tamil",
+     "tamil",
+     "communal_minor"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "no relations this year",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "deliveries stop for months",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [
+     "byelection",
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 93, 'communist_party': 56, 'community_lists': 5, 'loyalist': 0, 'muslim_league': 6, 'independents': 0}; government kerala_state_congress (majority, 93/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 93,
+       "communist_party": 56,
+       "community_lists": 5,
+       "loyalist": 0,
+       "muslim_league": 6,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3201,
+       "communist_party": 0.2719,
+       "community_lists": 0.1727,
+       "loyalist": 0.0947,
+       "muslim_league": 0.0731,
+       "independents": 0.0675
+      },
+      "turnout": 0.7537738976985423,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 93,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,046,420 | 32.0% | 93 | 160 | 106 | 73-133 |\n| [[Communist Party of Kerala]] | 1,738,006 | 27.2% | 56 | 160 | 35 | 17-53 |\n| [[Muslim League]] | 467,469 | 7.3% | 6 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,104,269 | 17.3% | 5 | 160 | 14 | 1-37 |\n| [[Loyalist Party]] | 605,080 | 9.5% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 431,378 | 6.7% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.4%; house 160. Government: majority (kerala_state_congress, 93 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**Titanium SC (Kochuveli)** win the 1949\u201350 Kerala Football League with 20 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Malabar 0\u20131 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1974,
+    "approval_1950_12": 35.9,
+    "approval_min_1950": 35.9,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "strike",
+     "epidemic",
+     "strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-09",
+     "colombo": "observer",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "Ceylon grants citizenship to a quota of long-resident Malayalis",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "the US asks for a wider clause; no agreement",
+     "monazite_us": "presses, linking aid"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 92, 'communist_party': 55, 'community_lists': 9, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 92/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 92,
+       "communist_party": 55,
+       "community_lists": 9,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3201,
+       "communist_party": 0.2608,
+       "community_lists": 0.202,
+       "loyalist": 0.0691,
+       "muslim_league": 0.0676,
+       "independents": 0.0804
+      },
+      "turnout": 0.7595658657508169,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 92,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,061,934 | 32.0% | 92 | 160 | 106 | 72-134 |\n| [[Communist Party of Kerala]] | 1,679,997 | 26.1% | 55 | 160 | 35 | 16-52 |\n| [[Community lists]] | 1,301,346 | 20.2% | 9 | 160 | 14 | 1-37 |\n| [[Muslim League]] | 435,181 | 6.8% | 4 | 112 | 5 | 2-10 |\n| [[Independents]] | 517,925 | 8.0% | 0 | 160 | 0 | 0-0 |\n| [[Loyalist Party]] | 445,360 | 6.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 92 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Travancore** win the Kerala inter-division football championship at Thrissur (Travancore 3\u20131 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1975,
+    "approval_1950_12": 36.3,
+    "approval_min_1950": 36.3,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "communal_minor",
+     "strike",
+     "communal_minor",
+     "strike",
+     "land_clash"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-09",
+     "colombo": "full participant",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a swap line between the Reserve Banks",
+     "pakistan_legation_india": "a formal note of concern",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "dropped",
+     "point_four": "signed for public health and fisheries",
+     "monazite_us": "presses, linking aid"
+    },
+    "politics_proposals": [
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 127, 'communist_party': 24, 'community_lists': 5, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 127/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 127,
+       "communist_party": 24,
+       "community_lists": 5,
+       "loyalist": 0,
+       "muslim_league": 4,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.37,
+       "communist_party": 0.1828,
+       "community_lists": 0.2322,
+       "loyalist": 0.0789,
+       "muslim_league": 0.0681,
+       "independents": 0.068
+      },
+      "turnout": 0.7638447728497704,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 127,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,396,923 | 37.0% | 127 | 160 | 108 | 75-135 |\n| [[Communist Party of Kerala]] | 1,184,081 | 18.3% | 24 | 160 | 34 | 15-52 |\n| [[Community lists]] | 1,504,230 | 23.2% | 5 | 160 | 13 | 2-37 |\n| [[Muslim League]] | 441,116 | 6.8% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 511,050 | 7.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 440,631 | 6.8% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.4%; house 160. Government: majority (kerala_state_congress, 127 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 20 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 1\u20130 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1976,
+    "approval_1950_12": 35.6,
+    "approval_min_1950": 35.6,
+    "cpi_yoy_1950_12": 0.044,
+    "rice_imports_1950_t": 541891,
+    "stock_months_min": 1.25,
+    "hazards": [
+     "epidemic",
+     "epidemic",
+     "jenmi"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-02",
+     "point_four_month": "1950-07",
+     "colombo": "observer",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger wins narrowly",
+     "burma_rice": "most of the contract, late",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "talks stall",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 104, 'communist_party': 40, 'community_lists': 11, 'loyalist': 0, 'muslim_league': 5, 'independents': 0}; government kerala_state_congress (majority, 104/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 104,
+       "communist_party": 40,
+       "community_lists": 11,
+       "loyalist": 0,
+       "muslim_league": 5,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3448,
+       "communist_party": 0.2313,
+       "community_lists": 0.2061,
+       "loyalist": 0.0888,
+       "muslim_league": 0.0738,
+       "independents": 0.0553
+      },
+      "turnout": 0.7601930220597239,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 104,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,222,844 | 34.5% | 104 | 160 | 106 | 77-132 |\n| [[Communist Party of Kerala]] | 1,491,268 | 23.1% | 40 | 160 | 35 | 16-52 |\n| [[Community lists]] | 1,328,484 | 20.6% | 11 | 160 | 14 | 2-36 |\n| [[Muslim League]] | 475,476 | 7.4% | 5 | 112 | 5 | 1-10 |\n| [[Loyalist Party]] | 572,547 | 8.9% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 356,443 | 5.5% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 104 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 19 points",
+     "**Cochin** win the Kerala inter-division football championship at Thrissur (Malabar 0\u20133 Cochin)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1977,
+    "approval_1950_12": 35.9,
+    "approval_min_1950": 35.9,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "strike",
+     "tamil"
+    ],
+    "hazard_proposals": [
+     "hazard_crown"
+    ],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-09",
+     "colombo": "not invited",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "held on the date",
+     "mahe_vote": "merger with Kerala wins by over 80%",
+     "burma_rice": "about half",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "the US asks for a wider clause; no agreement",
+     "monazite_us": "declines and looks elsewhere"
+    },
+    "politics_proposals": [
+     "byelection"
+    ],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 109, 'communist_party': 39, 'community_lists': 9, 'loyalist': 0, 'muslim_league': 3, 'independents': 0}; government kerala_state_congress (majority, 109/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 109,
+       "communist_party": 39,
+       "community_lists": 9,
+       "loyalist": 0,
+       "muslim_league": 3,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3443,
+       "communist_party": 0.235,
+       "community_lists": 0.2023,
+       "loyalist": 0.1079,
+       "muslim_league": 0.0615,
+       "independents": 0.049
+      },
+      "turnout": 0.7629723765036399,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 109,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,227,808 | 34.4% | 109 | 160 | 106 | 75-132 |\n| [[Communist Party of Kerala]] | 1,520,674 | 23.5% | 39 | 160 | 36 | 17-53 |\n| [[Community lists]] | 1,309,137 | 20.2% | 9 | 160 | 13 | 2-36 |\n| [[Muslim League]] | 397,876 | 6.1% | 3 | 112 | 5 | 1-9 |\n| [[Loyalist Party]] | 697,936 | 10.8% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 317,202 | 4.9% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.3%; house 160. Government: majority (kerala_state_congress, 109 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 21 points",
+     "**Canara** win the Kerala inter-division football championship at Thrissur (Malabar 0\u20131 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1978,
+    "approval_1950_12": 35.6,
+    "approval_min_1950": 35.6,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 533319,
+    "stock_months_min": 1.13,
+    "hazards": [
+     "bank",
+     "strike"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-07",
+     "colombo": "full participant",
+     "india_republic": "confirmed by an exchange of letters",
+     "siam_rice": "renewed for about 60,000 t",
+     "china_relations": "relations with ambassadors, as with India",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "a formal note of concern",
+     "mahe_referendum": "postponed by France",
+     "burma_rice": "about half",
+     "point_four": "signed for public health and fisheries",
+     "ceylon": "talks stall",
+     "pak_trade": "dropped",
+     "monazite_us": "a civil-use purchase contract"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 110, 'communist_party': 41, 'community_lists': 6, 'loyalist': 0, 'muslim_league': 3, 'independents': 0}; government kerala_state_congress (majority, 110/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 110,
+       "communist_party": 41,
+       "community_lists": 6,
+       "loyalist": 0,
+       "muslim_league": 3,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3754,
+       "communist_party": 0.2216,
+       "community_lists": 0.2078,
+       "loyalist": 0.0883,
+       "muslim_league": 0.0664,
+       "independents": 0.0407
+      },
+      "turnout": 0.7578826351250609,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 110,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,412,824 | 37.5% | 110 | 160 | 107 | 75-132 |\n| [[Communist Party of Kerala]] | 1,424,121 | 22.2% | 41 | 160 | 35 | 16-53 |\n| [[Community lists]] | 1,335,317 | 20.8% | 6 | 160 | 14 | 2-36 |\n| [[Muslim League]] | 426,579 | 6.6% | 3 | 112 | 5 | 1-9 |\n| [[Loyalist Party]] | 567,282 | 8.8% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 261,345 | 4.1% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 75.8%; house 160. Government: majority (kerala_state_congress, 110 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 20 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 1\u20130 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   },
+   {
+    "seed": 1979,
+    "approval_1950_12": 36.0,
+    "approval_min_1950": 36.0,
+    "cpi_yoy_1950_12": 0.045,
+    "rice_imports_1950_t": 536258,
+    "stock_months_min": 1.17,
+    "hazards": [
+     "strike",
+     "kannada"
+    ],
+    "hazard_proposals": [],
+    "k7": {
+     "india_republic_month": "1950-03",
+     "point_four_month": "1950-09",
+     "colombo": "not invited",
+     "india_republic": "India asks to reopen the tariff and re-export clauses",
+     "siam_rice": "about 30,000 t",
+     "china_relations": "charge level only, as with Britain",
+     "rupee_changeover": "accepted, with a request for consultation before any par change",
+     "pakistan_legation_india": "no objection after the pact",
+     "mahe_referendum": "cancelled; France offers talks on a transfer instead",
+     "burma_rice": "most of the contract, late",
+     "ceylon": "letters: Kerala takes back registrants",
+     "pak_trade": "waits for India's own settlement with Pakistan",
+     "point_four": "signed for public health only",
+     "monazite_us": "presses, linking aid"
+    },
+    "politics_proposals": [],
+    "legislature_proposals": [
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question",
+     "constitution_question"
+    ],
+    "electoral": {
+     "electoral_system": null,
+     "electoral_source": null,
+     "electoral_label": null
+    },
+    "election": {
+     "engine": "politics",
+     "kind": "general_election",
+     "p": 1.0,
+     "id": "election-1951",
+     "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 119, 'communist_party': 23, 'community_lists': 8, 'loyalist': 0, 'muslim_league': 10, 'independents': 0}; government kerala_state_congress (majority, 119/160)",
+     "result": {
+      "seats": {
+       "kerala_state_congress": 119,
+       "communist_party": 23,
+       "community_lists": 8,
+       "loyalist": 0,
+       "muslim_league": 10,
+       "independents": 0
+      },
+      "shares": {
+       "kerala_state_congress": 0.3611,
+       "communist_party": 0.193,
+       "community_lists": 0.2246,
+       "loyalist": 0.0706,
+       "muslim_league": 0.0791,
+       "independents": 0.0716
+      },
+      "turnout": 0.7625933844191277,
+      "house": 160,
+      "system": "fptp",
+      "government": {
+       "parties": [
+        "kerala_state_congress"
+       ],
+       "type": "majority",
+       "seats": 119,
+       "hung": false
+      },
+      "system_source": "constitution: not decided by 1950-12, fptp"
+     },
+     "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 2,335,389 | 36.1% | 119 | 160 | 107 | 72-134 |\n| [[Communist Party of Kerala]] | 1,248,534 | 19.3% | 23 | 160 | 34 | 15-52 |\n| [[Muslim League]] | 511,369 | 7.9% | 10 | 112 | 5 | 2-10 |\n| [[Community lists]] | 1,452,427 | 22.5% | 8 | 160 | 14 | 1-38 |\n| [[Independents]] | 463,221 | 7.2% | 0 | 160 | 0 | 0-0 |\n| [[Loyalist Party]] | 456,477 | 7.1% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.3%; house 160. Government: majority (kerala_state_congress, 119 seats)."
+    },
+    "population_m_1951_01": 17.556,
+    "cdr_1950": 17.85,
+    "adult_literacy_1951_01": 0.6221,
+    "windfall_duty_lakh": 567.7,
+    "fund_lakh_1951_02": 567.7,
+    "sport_events": [
+     "**FACT SC (Alwaye)** win the 1949\u201350 Kerala Football League with 22 points",
+     "**Malabar** win the Kerala inter-division football championship at Thrissur (Malabar 2\u20130 Canara)."
+    ],
+    "people_proposals": [],
+    "flows_events": 5
+   }
+  ]
+ }
+}

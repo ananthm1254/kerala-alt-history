@@ -1,0 +1,419 @@
+{{short description|State assembly constituency of Kerala, India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name            = Parassala
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  137
+| map_image = 
+| map_caption = 
+| established     = 1957
+| reservation     = None
+| district        = [[Thiruvananthapuram district|Thiruvananthapuram]]
+| electors        = 2,19,131 (2021)
+| mla             = [[C. K. Hareendran]]
+| incumbent_image = C.K. Hareendran.jpg
+| party           = [[File:Cpm election symbol.svg|20px]] [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance        = {{legend2|{{party color|Left Democratic Front (Kerala)}}|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Parassala''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Thiruvananthapuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://trivandrum.nic.in/constituencies
+ |website     = trivandrum.nic.in
+ |title       = State Assembly Constituencies in Thiruvananthapuram district
+ |access-date  = 16 March 2020
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], [[C. K. Hareendran]] of [[Communist Party of India (Marxist)|CPI(M)]] is elected as MLA.<ref>{{cite web|title=Parassala election results 2026: CPI(M)'s C K Hareendran defeats INC's Neyyattinkara Sanal by 15,013 votes|website= The Times of India|url=https://timesofindia.indiatimes.com/india/parassala-election-results-2026/articleshow/130641439.cms|access-date=9 May 2026}}</ref>
+
+==Local self-governed segments==
+Parassala Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Thiruvananthapuram District
+ |access-date         = 14 March 2021
+ |archive-date         = 29 November 2023
+ |archive-url         = https://web.archive.org/web/20231129052856/https://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |url-status         = dead
+ }}</ref>
+
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Kollayil (village)|Kollayil]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|2
+|[[Kunnathukal]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|3
+|[[Parassala]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|4
+|Perumkadavila
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|5
+|[[Vellarada]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|6
+|[[Amboori]]
+|Grama panchayat
+|[[Kattakada]]
+|-
+|7
+|Aryancode
+|Grama panchayat
+|[[Kattakada]]
+|-
+|8
+|[[Kallikkad]]
+|Grama panchayat
+|[[Kattakada]]
+|-
+|9
+|[[Ottasekharamangalam]]
+|Grama panchayat
+|[[Kattakada]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<ref>{{Cite web|title=Parassala Assembly Election Results 2016, Winning MLA List, Constituency Map|url=https://www.mapsofindia.com/assemblypolls/kerala/parassala-assembly-constituency-map.html|access-date=2020-06-03|website=www.mapsofindia.com}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan="2"|Party
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+| rowspan="2" |[[M. Kunjukrishnan Nadar]]
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|{{Full party name with color|Independent (politician)}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|N. Gamaliel
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|[[M. Sathyanesan|M. Sathyaneshan]]
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|M. Kunjukrishnan Nadar
+|{{Full party name with color|Indian National Congress}}
+|-
+|1979*
+|M. Sathyaneshan
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+| rowspan="2" |[[N. Sundaran Nadar]]
+|{{Full party name with color|Indian National Congress (Indira)|dab=y}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|M. Sathyaneshan
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|M. R. Raghu Chandra Bal
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+| rowspan="2" |N. Sundaran Nadar
+|{{Full party name with color|Independent (politician)}}
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|[[R. Selvaraj (politician)|R. Selvaraj]]
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|[[A. T. George]]
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="3"|[[C. K. Hareendran]]
+| {{Full party name with color|rowspan=3|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box winning candidate with party link
+  |party      = CPI(M)
+  |candidate  = [[C. K. Hareendran]]
+  |votes      = 69,149
+  |percentage = 44.61
+  |change     = {{decrease}}3.55
+}}
+
+{{Election box candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = Neyyatinkara Sanal
+  |votes      = 54,136
+  |percentage = 34.92
+  |change     = {{increase}}2.59
+}}
+
+{{Election box candidate with party link
+  |party      = National Democratic Alliance
+  |candidate  = Adv. Gireesh Neyyar
+  |votes      = 29919
+  |percentage = 19.30
+  |change     = {{increase}}1.0
+}}
+
+
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 632
+  |percentage = 0.41
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = Adv. Dhanuvachapuram Thankachan 
+  |votes      = 340
+  |percentage = 0.22
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party 
+  |candidate  = Deepumon N
+  |votes      = 298
+  |percentage = 0.19
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 15,013
+   |percentage = 9.68
+   |change     = {{decrease}}6.15
+}}
+{{Election box turnout|
+   |votes      = 1,55,008
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = CPI(M)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[C. K. Hareendran]]|votes=78,548 |percentage=48.16 |change={{increase}}3.75|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Ansajitha Russal|votes=52,720|percentage=32.33|change={{decrease}}0.33|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Karamana Jayan|votes=29,850|percentage=18.3|change={{decrease}}2.61|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=630|percentage=0.49|change=|}}
+{{Election box margin of victory||votes=25,828|percentage=|change=}}
+{{Election box turnout||votes=1,63,090|percentage=|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2016 ===
+There were 2,10,162 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=C. K. Hareendran|votes=70,516|percentage=44.41|change={{decrease}}0.02|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=A. T. George|votes=51,590|percentage=32.66|change={{decrease}}12.14|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Karamana Jayan|votes=33,028|percentage=20.91|change={{increase}}13.28|}}
+
+{{Election box margin of victory||votes=18,566|percentage=11.75|change=}}
+{{Election box turnout||votes=1,57,980|percentage=75.17|change={{increase}}3.42}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2011 ===
+There were 1,88,442 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=A. T. George|votes=60,578|percentage=44.80|change=|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Anavoor Nagappan|votes=60,073|percentage=44.43|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=S. Suresh|votes=10,310|percentage=7.63|change=|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=J. Sudhakaran|votes=2,269|percentage=1.68|change=}}{{Election box candidate with party link|party=Independent politician|candidate=T. K. Viswambharan|votes=1,207|percentage=0.89|change=|}}
+
+{{Election box margin of victory||votes=505|percentage=0.37|change=}}
+{{Election box turnout||votes=1,35,211|percentage=71.75|change={{increase}}6.61}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 2006 ===
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[R. Selvaraj (politician)|R. Selvaraj]]|votes=49,297|percentage=50.37|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=	[[N Sundaran Nadar]]|votes=44,890|percentage=45.87|change=}}
+
+
+{{Election box margin of victory||votes=4,407|percentage=4.50|change=}}
+{{Election box turnout||votes=97,859|percentage=|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,59,833 registered voters in the constituency for the 2001 election.{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N Sundaran Nadar]]|votes=55,915|percentage=53.18|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[R. Selvaraj (politician)|R. Selvaraj]]|votes=44,365|percentage=42.18|change=}}
+
+
+{{Election box margin of victory||votes=11,550|percentage=11|change=}}
+{{Election box turnout||votes=1,05,156|percentage=65.82|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Independent|swing=}}{{Election box end}}
+
+=== 1996 ===
+There were 1,53,135 registered voters in the constituency for the 1996 election.{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Independent|candidate=[[N Sundaran Nadar]]|votes=36,297|percentage=37.9|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=W R Heeba|votes=31,570|percentage=33.0|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=M R Reghuchandrabal
+|votes=19,264|percentage=20.1|change=}}
+
+{{Election box margin of victory||votes=4,727|percentage=4.9|change=}}
+{{Election box turnout||votes=95,663|percentage=64.84|change=}}
+
+{{Election box gain with party link|winner=Independent|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1991 ===
+There were 1,41,743 registered voters in the constituency for the 1991 election.{{Election box begin|title=[[1991 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=M R Reghuchandrabal|votes=48,423|percentage=49.44|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=M Sathyanesan|votes=40,788|percentage=41.64|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Premkumar|votes=7,934|percentage=8.10|change=}}
+
+{{Election box margin of victory||votes=7,635|percentage=7.80|change=}}
+{{Election box turnout||votes=97,950|percentage=70.42|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1987 ===
+There were 1,19,240 registered voters in the constituency for the 1987 election.{{Election box begin|title=[[1987 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=	M Sathyanesan|votes=41,754|percentage=46.09|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N Sundaran Nadar]]|votes=35,062|percentage=38.70|change=}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P Sukumaran|votes=12,222|percentage=13.49|change=}}
+
+{{Election box margin of victory||votes=6,692 |percentage=7.39|change=}}
+{{Election box turnout||votes=90,592|percentage=76.48|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1982 ===
+There were 95,560 registered voters in the constituency for the 1982 election.{{Election box begin|title=[[1982 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N Sundaran Nadar]]|votes=34,503|percentage=52.05|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=V J Thankappan|votes=31,782|percentage=47.95|change=}}
+
+
+{{Election box margin of victory||votes=2,721|percentage=4.10|change=}}
+{{Election box turnout||votes=66,285|percentage=69.89|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1980 ===
+There were 94,757 registered voters in the constituency for the 1980 election.{{Election box begin|title=[[1980 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N Sundaran Nadar]]|votes=40,680|percentage=60.90|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=M Sathyanesan|votes=26,121|percentage=39.10|change=}}
+
+
+{{Election box margin of victory||votes=14,559|percentage=21.80|change=}}
+{{Election box turnout||votes=66,801|percentage=70.81|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1979 by-election ===
+{{Election box begin|title=1979 by-election: Parassala}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[M. Sathyanesan]]|votes=27,986|percentage=38.54|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress (Indira)|candidate=[[N Sundaran Nadar]]|votes=20,657|percentage=28.45|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=P. C. Nadar|votes=19,068|percentage=26.26|change=}}
+
+{{Election box margin of victory||votes=7,329|percentage=10.09|change=}}
+{{Election box turnout||votes=72,613|percentage=|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1977 ===
+There were 85,457 registered voters in the constituency for the 1977 election.{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[M. Kunjukrishnan Nadar]]|votes=34.485|percentage=57.61|change=}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[M. Sathyanesan]]|votes=21,084|percentage=35.22|change=}}
+
+
+{{Election box margin of victory||votes=13,401|percentage=22.39|change=}}
+{{Election box turnout||votes=59,856|percentage=74.38|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1970 ===
+There were 71,309 registered voters in the constituency for the 1970 election.{{Election box begin|title=[[1970 Kerala Legislative Assembly election]]: Parassala}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[M. Sathyanesan]]|votes=20,512|percentage=41.46|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N Sundaran Nadar]]|votes=16,231|percentage=32.81|change=}}
+
+{{Election box candidate with party link|party=Indian National Congress (Organisation)|candidate= N. Gamaliel|votes=12,729|percentage=25.73|change=}}
+
+{{Election box margin of victory||votes=4,281|percentage=8.65|change=}}
+{{Election box turnout||votes=49,472|percentage=69.92|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1967 ===
+There were 59,976 registered voters in the constituency for the 1967 election.{{Election box begin|title=[[1967 Kerala Legislative Assembly election]]: Parassala}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=N. Gamaliel|votes=23,299|percentage=57.68|change=}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=V. Titus|votes=17,095|percentage=42.32|change=}}
+
+
+{{Election box margin of victory||votes=6,204|percentage=15.36|change=}}
+{{Election box turnout||votes=40,394|percentage=69.48|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+== See also ==
+* [[Parassala]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

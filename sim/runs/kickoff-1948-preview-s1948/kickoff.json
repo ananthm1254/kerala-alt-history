@@ -1,0 +1,571 @@
+{
+ "demography": {
+  "jan1949": {
+   "travancore": 7668432.132008113,
+   "cochin": 1942864.854017462,
+   "malabar": 5628924.046003623,
+   "canara": 1467880.4770242902
+  },
+  "flows_1948": [
+   {
+    "year": 1948,
+    "unit": "travancore",
+    "phi": 1.0,
+    "hindu": 4300907.749637715,
+    "christian": 2710431.6940686144,
+    "muslim": 466707.52844818257,
+    "total": 7478046.972154511,
+    "births": 331659.004627622,
+    "deaths": 141273.8447740198,
+    "conversions": 0.0,
+    "cdr": 0.01889181029486328
+   },
+   {
+    "year": 1948,
+    "unit": "cochin",
+    "phi": 1.0,
+    "hindu": 1020062.1964927013,
+    "christian": 742478.7862233935,
+    "muslim": 131416.71422228756,
+    "total": 1893957.6969383825,
+    "births": 84687.44659613594,
+    "deaths": 35780.28951705608,
+    "conversions": 0.0,
+    "cdr": 0.01889181029486328
+   },
+   {
+    "year": 1948,
+    "unit": "malabar",
+    "phi": 1.0,
+    "hindu": 3571574.5464395178,
+    "christian": 168099.96894226453,
+    "muslim": 1763242.8768126967,
+    "total": 5502917.392194479,
+    "births": 229966.72525078634,
+    "deaths": 103960.07144164185,
+    "conversions": NaN,
+    "cdr": 0.01889181029486328
+   },
+   {
+    "year": 1948,
+    "unit": "canara",
+    "phi": 1.0,
+    "hindu": 903334.4586451764,
+    "christian": 127650.32076977474,
+    "muslim": 403364.4826571993,
+    "total": 1434349.2620721504,
+    "births": 60628.66910778404,
+    "deaths": 27097.454155644205,
+    "conversions": NaN,
+    "cdr": 0.01889181029486328
+   }
+  ],
+  "jan1949_groups": {
+   "travancore": {
+    "hindu": 4391692.12632136,
+    "christian": 2798073.4749927996,
+    "muslim": 478666.53069395426
+   },
+   "cochin": {
+    "hindu": 1041593.8628473077,
+    "christian": 766486.8301322093,
+    "muslim": 134784.1610379452
+   },
+   "malabar": {
+    "hindu": 3646964.0195118007,
+    "christian": 173535.47970744647,
+    "muslim": 1808424.5467843763
+   },
+   "canara": {
+    "hindu": 922402.2137654457,
+    "christian": 131777.8925777228,
+    "muslim": 413700.37068112177
+   }
+  }
+ },
+ "macro": {
+  "1947": {
+   "R": 1.1126935780152736,
+   "gdppc_K": 1096.0031743450445,
+   "gdppc_I": 985.0,
+   "k_rel": 1.1122623366103883,
+   "s_gap": 2.1164807060937783,
+   "school_term": 0.0745995558470733,
+   "land": -0.120913878264307,
+   "tot_term": 0.0,
+   "lnA": 0.1158594162710906,
+   "invest_share": 0.0822588667196575,
+   "M": 0.7040000000000001,
+   "E": 0.4836162019600824,
+   "mw": 38.5,
+   "lit": 0.5976761412187557,
+   "gdp_nom_rs": 2366424061.605376,
+   "ni_head_rs": 148.62870349357715,
+   "ni_head_india_rs": 133.57559208590757,
+   "tot": 1.0,
+   "pop": 15921716.370940682
+  },
+  "1948": {
+   "year": 1948,
+   "R": 1.1161453384759927,
+   "gdppc_K": 1097.1708677219008,
+   "gdppc_I": 983.0,
+   "k_rel": 1.116174442012369,
+   "s_gap": 2.149025932028095,
+   "school_term": 0.07629190759565779,
+   "land": -0.1239271677074724,
+   "tot_term": 0.0,
+   "lnA": 0.11904884057403073,
+   "invest_share": 0.0822588667196575,
+   "pop": 16309271.323359523,
+   "lit": 0.606415186405619,
+   "M": 0.7040000000000001,
+   "E": 0.47212409722875887,
+   "gdp_nom_rs": 2928381704.0100822,
+   "ni_head_rs": 179.55319069441228,
+   "ni_head_india_rs": 160.86900558987938,
+   "growth_real_per_head": 0.001065410579266013,
+   "growth_real_total": 0.02543262379462563
+  }
+ },
+ "climate": [
+  {
+   "year": 1947,
+   "kerala_anom": 0.1664288751033307,
+   "canara_anom": 0.062275490315880644,
+   "india_anom": 0.0956339128736079,
+   "source": "real",
+   "epoch": "1931-1960",
+   "flood": false,
+   "drought": false
+  },
+  {
+   "year": 1948,
+   "kerala_anom": 0.07952139629715749,
+   "canara_anom": 0.08202986356110697,
+   "india_anom": 0.09316272709513562,
+   "source": "real",
+   "epoch": "1931-1960",
+   "flood": false,
+   "drought": false
+  }
+ ],
+ "fiscal": {
+  "revenue_rs_lakh": 2166.890964833956,
+  "land": 122.633098447122,
+  "elastic": 1813.113130761319,
+  "new_taxes": 231.14473562551484,
+  "soe_profit": 60.822854330510545,
+  "ordinary": 1242.1367599186112,
+  "schools": 408.8179832519149,
+  "institutions": 88.1031636705548,
+  "interest": 5.49618980462304,
+  "works": 23.26890964833956,
+  "sovereign_costs": 20.0,
+  "subsidy_ended_rs_lakh": 10.65361,
+  "surplus_before_defence_rs_lakh": 440.29081287042277,
+  "reserve_end_1947_rs_lakh": 1491.1649451929345,
+  "debt_end_1947_rs_lakh": 183.20632682076806,
+  "gdp_nom_1948_rs_crore": 292.8381704010082,
+  "price_rise": 0.09851446442533218,
+  "defence": {
+   "A_gendarmerie": {
+    "cost_rs_lakh": 146.41908520050413,
+    "share_of_revenue": 0.06757104421805732,
+    "regulars": 3417.647777560813,
+    "reservists": 0.0,
+    "surplus_after_rs_lakh": 293.8717276699186,
+    "note": "Nair Brigade and coast guard; no reserve"
+   },
+   "B_irish": {
+    "cost_rs_lakh": 292.83817040100826,
+    "share_of_revenue": 0.13514208843611464,
+    "regulars": 6213.905050110569,
+    "reservists": 6213.905050110569,
+    "surplus_after_rs_lakh": 147.4526424694145,
+    "note": "Irish scale: a small army, coast guard, a militia reserve"
+   },
+   "C_swiss_swedish": {
+    "cost_rs_lakh": 585.6763408020165,
+    "share_of_revenue": 0.2702841768722293,
+    "regulars": 9764.70793588804,
+    "reservists": 39058.83174355216,
+    "surplus_after_rs_lakh": -145.38552793159374,
+    "note": "Swiss/Swedish armed neutrality: conscript militia, navy, air wing"
+   }
+  }
+ },
+ "memberships": {
+  "un": {
+   "p": 0.4680000000000001,
+   "draw": 0.17240282906480908,
+   "by": "1948-12",
+   "mods": {
+    "no foreign bases (armed neutrality)": 1.3,
+    "a monarchy that was a British protectorate (Soviet objection risk)": 0.75,
+    "India sponsors (Treaty of Friendship)": 1.2,
+    "no diplomatic relations with the USSR yet": 0.8
+   },
+   "else": "the 1955 package admission (as Ceylon, Nepal, Ireland)",
+   "success_if_applied": true
+  },
+  "ioc": {
+   "p": 0.6375,
+   "draw": 0.7775196730923523,
+   "by": "1948-07",
+   "mods": {
+    "NOC formed by Jan 1948 (needs a decision now)": 1.0,
+    "late entry into London's lists": 0.85
+   },
+   "else": "recognised later in 1948; first Games Helsinki 1952",
+   "success_if_applied": false
+  },
+  "fifa": {
+   "p": 0.7,
+   "draw": 0.8215896177840264,
+   "by": "1948-12",
+   "mods": {
+    "a national federation exists (Travancore football association, assumed)": 1.0
+   },
+   "else": "1949-50",
+   "success_if_applied": false
+  },
+  "who": {
+   "p": 0.85,
+   "draw": 0.9688713502399088,
+   "by": "1948-12",
+   "mods": {
+    "WHO admits non-UN states by a simple majority of the Assembly": 1.0
+   },
+   "else": "1949",
+   "success_if_applied": false
+  },
+  "imf": {
+   "p": 0.4,
+   "draw": 0.42010923123336696,
+   "by": "1948-12",
+   "mods": {
+    "pegged to the rupee; India's support": 1.0,
+    "small quota, slow processing": 0.8
+   },
+   "else": "1949-50 (Ceylon joined Aug 1950)",
+   "success_if_applied": false
+  },
+  "gatt": {
+   "p": 0.24,
+   "draw": 0.5144242430111144,
+   "by": "1948-12",
+   "mods": {
+    "accession needs a negotiated schedule": 0.8
+   },
+   "else": "Annecy round 1949",
+   "success_if_applied": false
+  },
+  "commonwealth": {
+   "p": 0.0,
+   "draw": 0.29342362424125346,
+   "by": "1948-12",
+   "mods": {
+    "before April 1949 members owed common allegiance to the Crown; Kerala has its own monarch": 0.0
+   },
+   "else": "only after the London Declaration (April 1949) and a formula for a separate monarchy (as Malaya, 1957)",
+   "success_if_applied": false
+  }
+ },
+ "cpk_line": {
+  "weights": {
+   "parliamentary": 0.35,
+   "agitation": 0.4,
+   "insurrection": 0.25
+  },
+  "draw": 0.40724763030781475,
+  "line": "agitation"
+ },
+ "food": {
+  "ond_1947_ratio": 0.49012638550412513,
+  "mundakan_share": 0.35,
+  "food_shock_1948": 0.1784557650735562,
+  "wpi": {
+   "1947-08": 298.55,
+   "1947-12": 314.2,
+   "1948-03": 346.7285714285714,
+   "1948-07": 390.1,
+   "1948-12": 376.0
+  }
+ },
+ "politics": {
+  "base": {
+   "n": 200,
+   "approval_mean": 0.36594666950336074,
+   "approval_p05_p95": [
+    0.36594666950336074,
+    0.36594666950336074
+   ],
+   "unrest_mean": 0.0,
+   "intention_mean": {
+    "kerala_state_congress": 0.33614327470916955,
+    "communist_party": 0.1932105937038765,
+    "community_lists": 0.21628052149062874,
+    "loyalist": 0.1063330705400839,
+    "muslim_league": 0.07257789835404646,
+    "independents": 0.07545464120219486
+   },
+   "p_by_end_1948": {
+    "byelection": 0.525,
+    "government_fall": 0.075,
+    "movement_spawn:land": 0.275,
+    "party_split": 0.09
+   },
+   "movements": {},
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Chavakkad North: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kochi: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Ernakulam: the sitting member died"
+    }
+   ]
+  },
+  "tenancy": {
+   "n": 200,
+   "approval_mean": 0.3647092356889793,
+   "approval_p05_p95": [
+    0.36470923568897934,
+    0.36470923568897934
+   ],
+   "unrest_mean": 0.0,
+   "intention_mean": {
+    "kerala_state_congress": 0.3354784661068788,
+    "communist_party": 0.1924452708218422,
+    "community_lists": 0.21648511960394626,
+    "loyalist": 0.10748739917048226,
+    "muslim_league": 0.07255617672764064,
+    "independents": 0.0755475675692098
+   },
+   "p_by_end_1948": {
+    "byelection": 0.525,
+    "government_fall": 0.075,
+    "movement_spawn:land": 0.26,
+    "party_split": 0.09
+   },
+   "movements": {},
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Chavakkad North: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kochi: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Ernakulam: the sitting member died"
+    }
+   ]
+  },
+  "agitation+tenancy": {
+   "n": 200,
+   "approval_mean": 0.3647092356889793,
+   "approval_p05_p95": [
+    0.36470923568897934,
+    0.36470923568897934
+   ],
+   "unrest_mean": 0.011588079653458072,
+   "intention_mean": {
+    "kerala_state_congress": 0.3393908384172114,
+    "communist_party": 0.1833099263689395,
+    "community_lists": 0.2189986179624055,
+    "loyalist": 0.108296256079324,
+    "muslim_league": 0.07336465828444254,
+    "independents": 0.07663970288767696
+   },
+   "p_by_end_1948": {
+    "byelection": 0.515,
+    "government_fall": 0.1,
+    "movement_spawn:land": 0.16,
+    "party_split": 0.1
+   },
+   "movements": {
+    "land-1948": {
+     "support_mean": 0.014214755323926943,
+     "radicalism_mean": 0.5802117798460464
+    },
+    "wages-1948": {
+     "support_mean": 0.0066422113325656975,
+     "radicalism_mean": 0.5029215421840566
+    }
+   },
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kodungallur: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Thavanur: the sitting member died"
+    }
+   ]
+  },
+  "insurrection+tenancy": {
+   "n": 200,
+   "approval_mean": 0.3647092356889793,
+   "approval_p05_p95": [
+    0.36470923568897934,
+    0.36470923568897934
+   ],
+   "unrest_mean": 0.014745437711322999,
+   "intention_mean": {
+    "kerala_state_congress": 0.33936228346501696,
+    "communist_party": 0.1833782480738866,
+    "community_lists": 0.21899230787345478,
+    "loyalist": 0.1082432773664167,
+    "muslim_league": 0.07338760012194705,
+    "independents": 0.076636283099278
+   },
+   "p_by_end_1948": {
+    "byelection": 0.515,
+    "government_fall": 0.105,
+    "movement_spawn:land": 0.16,
+    "party_split": 0.1
+   },
+   "movements": {
+    "land-1948": {
+     "support_mean": 0.014214755323926943,
+     "radicalism_mean": 0.7315932395695797
+    },
+    "wages-1948": {
+     "support_mean": 0.0066422113325656975,
+     "radicalism_mean": 0.6543030019075902
+    }
+   },
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kodungallur: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Thavanur: the sitting member died"
+    }
+   ]
+  },
+  "insurrection+repress": {
+   "n": 200,
+   "approval_mean": 0.36552321684991623,
+   "approval_p05_p95": [
+    0.3655232168499161,
+    0.3655232168499161
+   ],
+   "unrest_mean": 0.013429969056737793,
+   "intention_mean": {
+    "kerala_state_congress": 0.3401658513934464,
+    "communist_party": 0.18450568969135706,
+    "community_lists": 0.2187353656001025,
+    "loyalist": 0.10625255000311777,
+    "muslim_league": 0.07331045572150485,
+    "independents": 0.0770300875904714
+   },
+   "p_by_end_1948": {
+    "byelection": 0.515,
+    "government_fall": 0.105,
+    "movement_spawn:land": 0.16,
+    "party_split": 0.1
+   },
+   "movements": {
+    "land-1948": {
+     "support_mean": 0.011285258714323832,
+     "radicalism_mean": 0.8333819889594364
+    },
+    "wages-1948": {
+     "support_mean": 0.00538048366218362,
+     "radicalism_mean": 0.7480810195117781
+    }
+   },
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kodungallur: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Thavanur: the sitting member died"
+    }
+   ]
+  },
+  "decontrol+tenancy": {
+   "n": 200,
+   "approval_mean": 0.36286279510297076,
+   "approval_p05_p95": [
+    0.3628627951029707,
+    0.3628627951029707
+   ],
+   "unrest_mean": 0.0,
+   "intention_mean": {
+    "kerala_state_congress": 0.3347361059543226,
+    "communist_party": 0.19279154952121635,
+    "community_lists": 0.2167926702357429,
+    "loyalist": 0.10732684134282833,
+    "muslim_league": 0.07260429976927388,
+    "independents": 0.07574853317661595
+   },
+   "p_by_end_1948": {
+    "byelection": 0.52,
+    "government_fall": 0.085,
+    "movement_spawn:land": 0.235,
+    "party_split": 0.09
+   },
+   "movements": {},
+   "seed0_proposals": [
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Chavakkad North: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Kochi: the sitting member died"
+    },
+    {
+     "kind": "byelection",
+     "year": 1948,
+     "p": 1.0,
+     "text": "By-election in Perinthalmanna: the sitting member died"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,259 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name            = Tarur
+| type   = SLA
+| loksabha_cons    = [[Alathur Lok Sabha constituency|Alathur]]
+| state = Kerala
+| constituency_no    =  57
+| map_image = Vadakkencherry01.jpg
+| map_caption = Vadakkenchery Town
+| established     = 2008
+| reservation     = SC
+| district        = [[Palakkad district|Palakkad]]
+| mla             = P. P. Sumod
+| party           = [[Communist Party of India (Marxist)|CPI(M)]]
+| alliance        = {{legend2|#ED1C24|'''[[Left Democratic Front (Kerala)|LDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| electors        = 1,70,119 (2021)
+}}  
+'''Tarur''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Alathur Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/pdf/03-DELIMITATION/03-DELIMITED-LAC.pdf
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly Constituencies in Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election]], the current MLA is [[P. P. Sumod]] of [[Communist Party of India (Marxist)|CPI(M)]].
+
+==Local self-governed segments==
+Tarur Assembly constituency consists of the local self-governed segments listed below:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/palakkad.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Palakkad District
+ |access-date         = 12 September 2019
+ |archive-date         = 3 September 2019
+ |archive-url         = https://web.archive.org/web/20190903213246/http://www.ceo.kerala.gov.in/palakkad.html
+ |url-status         = dead
+ }}</ref>
+{|class="wikitable sortable" style="margin: 1em 1em 1em 0; background-color: #f9f9f9; font-size: 95%;" 
+|- style="background-color:#CCCCCC" align="center"
+!width="20px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|grama panchayat]]/[[municipality]])
+!width="50px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Kannambra]]
+|Grama panchayat
+|Alathur
+|-
+|2
+|[[Kavasseri]]
+|Grama panchayat
+|Alathur
+|-
+|3
+|[[Kottayi (gram panchayat)|Kottayi]]
+|Grama Panchayat
+|Alathur
+|-
+|4
+|[[Kuthannoor (gram panchayat)|Kuthannoor]]
+|Grama panchayat
+|Alathur
+|-
+|5
+|[[Peringottukurissi (gram panchayat)|Peringottukurissi]]
+|Grama panchayat
+|Alathur
+|-
+|6
+|[[Puducode]]
+|Grama panchayat
+|Alathur
+|-
+|7
+|[[Tarur (gram panchayat)|Tarur]]
+|Grama panchayat
+|Alathur
+|-
+|8
+|[[Vadakkencherry (gram panchayat)|Vadakkencherry]]
+|Grama panchayat
+|Alathur
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Tarur Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/tarur-sc-assembly-constituency-map.html
+ |website     = www.mapsofindia.com
+ |title       = Members of Kerala Legislative Assembly: Tarur
+}}</ref>
+
+'''Key'''
+
+{{Party index link|Communist Party of India (Marxist)}}
+
+{| class="wikitable sortable" width="55%" style="font-size: x-big"
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Niyama<br>Sabha
+! style="background-color:#666666; color:white" |Member
+! style="background-color:#666666; color:white" colspan="2"|Party
+! style="background-color:#666666; color:white" |Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| rowspan="2" |[[A. K. Balan]]
+| rowspan="4" |[[Communist Party of India (Marxist)|CPI(M)]]
+| rowspan="4" width="4px" style="background-color: {{party color|Communist Party of India (Marxist)}}" |
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| 2016 – 2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]] 
+|15th
+|rowspan=2 |[[P. P. Sumod]]
+|2021 - 2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]] 
+|16th
+|2026 -
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Tarur}}
+{{Election box winning candidate with party link
+  |party      = CPI(M)
+  |candidate  =  [[P. P. Sumod]]
+  |votes      = 60,557
+  |percentage = 45.79
+  |change     = {{down}} 5.79
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = K. C. Subramanian
+  |votes      = 48,647
+  |percentage = 36.79
+  |change     = {{up}}3.89
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = M. Sureshbabu 
+  |votes      = 21,162
+  |percentage = 16.00
+  |change     = {{up}}1.94
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = Narayanankutty K. T.
+  |votes      = 866
+  |percentage = 0.65
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,014
+  |percentage = 0.77
+  |change     = {{up}}0.05
+}}
+{{Election box margin of victory|
+   |votes      = 11,910
+   |percentage = 9.00
+   |change     = {{down}}9.67
+}}
+{{Election box turnout|
+   |votes      = 1,32,246
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |swing      = {{down}}5.79
+}}
+{{Election box end}}
+
+===2021===
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Tarur}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[P. P. Sumod]]|votes=67,744|percentage=51.58%|change={{decrease}}0.67}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=K. A. Sheeba|votes=43,213|percentage=32.90%|change={{decrease}}1.38}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Jayaprakashan K. P.|votes=18,465|percentage=14.06%|change={{increase}}1.99}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=940|percentage=0.72%|change={{decrease}}0.16}}
+{{Election box candidate with party link||party=Welfare Party of India|candidate=C. A. Ushakumari|votes=985|percentage=0.75%|change=-}}
+{{Election box margin of victory|
+   |votes      = 24,531
+   |percentage = 18.67% 
+   |change     ={{increase}}0.7
+}}
+{{Election box turnout||votes=1,28,310|percentage=78.13%|change={{decrease}}2.96}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Indian National Congress
+   |swing = {{decrease}}0.67
+}}
+{{Election box end}}
+
+===2016===
+There were 1,64,236 registered voters in Tarur Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |website     = eci.gov.in
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Tarur (gram panchayat)|Tarur]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[A. K. Balan]]|votes=67,047|percentage=52.25%|change={{decrease}}4.90}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=C. Prakash|votes=43,979|percentage=34.28%|change={{increase}}0.07}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. V. Divakaran|votes=15,493|percentage=12.07%|change={{increase}}7.27}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=1,128|percentage=0.88%|change=-}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=K. T. Narayanankutty|votes=663|percentage=0.52%|change={{decrease}}1.57}}
+{{Election box margin of victory|
+   |votes      = 23,068
+   |percentage = 17.97%
+   |change     ={{decrease}}4.97 
+}}
+{{Election box turnout||votes=1,28,310|percentage=78.13%|change={{decrease}}2.96}}
+{{Election box hold with party link|
+   |winner     = Communist Party of India (Marxist)
+   |loser      = Indian National Congress
+   |swing      ={{decrease}}4.90 
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,49,387 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Tarur (gram panchayat)|Tarur]]}}
+{{Election box winning candidate with party link||party=Communist Party of India (Marxist)|candidate=[[A. K. Balan]]|votes=64,175|percentage=57.15%|change=}}
+{{Election box candidate with party link||party=Kerala Congress (Jacob)|candidate=N. Vinesh|votes=38,419|percentage=34.21%|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=M. Lakshmanan|votes=5,385|percentage=4.80%|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=P. C. Narayanankutty|votes=2,346|percentage=2.09%|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=K .Vinesh|votes=1,963|percentage=1.75%|change=}}
+{{Election box margin of victory|
+   |votes      = 25,756
+   |percentage = 22.94%
+   |change     = 
+}}
+{{Election box turnout||votes=1,12,288|percentage=75.17%|change=}}
+
+{{Election box new seat win|winner=Communist Party of India (Marxist)}}{{Election box end}}
+
+==See also==
+* [[Tarur (gram panchayat)|Tarur]]
+* [[Palakkad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Palakkad district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

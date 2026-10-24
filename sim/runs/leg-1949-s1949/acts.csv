@@ -1,0 +1,73 @@
+year,no,title,iso,kind,routine,bill
+1947,1,Kerala Citizenship Act 1947,1947-09-02,government,False,kerala_citizenship_bill_1947
+1947,2,Kerala Buildings (Lease and Rent Control) Act 1947,1947-09-07,government,True,kerala_buildings_lease_and_rent_control_bill_1947
+1947,3,Reserve Bank of Kerala Act 1947,1947-09-12,government,False,reserve_bank_of_kerala_bill_1947
+1947,4,Kerala Irrigation (Amendment) Act 1947,1947-11-27,government,True,kerala_irrigation_amendment_bill_1947
+1947,5,Kerala Legislature (Removal of Disqualifications) Act 1947,1947-11-28,government,True,kerala_legislature_removal_of_disqualifications_bill_1947
+1947,6,Kerala Appropriation Act 1947,1947-12-01,appropriation,False,kerala_appropriation_bill_1947
+1947,7,Kerala Fisheries (Amendment) Act 1947,1947-12-02,government,True,kerala_fisheries_amendment_bill_1947
+1947,8,Kerala Village Panchayats (Amendment) Act 1947,1947-12-02,government,True,kerala_village_panchayats_amendment_bill_1947
+1947,9,Kerala Primary Education (Amendment) Act 1947,1947-12-04,government,True,kerala_primary_education_amendment_bill_1947
+1947,10,Kerala Essential Commodities (Control) Act 1947,1947-12-05,government,True,kerala_essential_commodities_control_bill_1947
+1947,11,Kerala Land Revenue (Second Amendment) Act 1947,1947-12-09,government,True,kerala_land_revenue_second_amendment_bill_1947
+1947,12,Kerala Hindu Religious Endowments (Amendment) Act 1947,1947-12-11,government,True,kerala_hindu_religious_endowments_amendment_bill_1947
+1947,13,Kerala Land Revenue (Amendment) Act 1947,1947-12-17,government,True,kerala_land_revenue_amendment_bill_1947
+1947,14,Kerala Public Health (Amendment) Act 1947,1947-12-18,government,True,kerala_public_health_amendment_bill_1947
+1947,15,Kerala Stamp (Amendment) Act 1947,1947-12-18,government,True,kerala_stamp_amendment_bill_1947
+1948,1,Kerala Appropriation Act 1948,1948-02-27,appropriation,False,kerala_appropriation_bill_1948
+1948,2,Kerala Defence Force Act 1948,1948-02-27,government,False,kerala_defence_force_bill_1948
+1948,3,Atomic Minerals Act 1948,1948-03-05,government,False,atomic_minerals_bill_1948
+1948,4,Malabar and Canara Tenancy Act 1948,1948-03-06,government,False,malabar_and_canara_tenancy_bill_1948
+1948,5,Kerala Appropriation (No. 2) Act 1948,1948-07-31,appropriation,False,kerala_appropriation_no_2_bill_1948
+1948,6,Kerala Finance Act 1948,1948-08-10,finance,False,kerala_finance_bill_1948
+1948,7,Minimum Wages Act 1948,1948-08-14,government,False,minimum_wages_bill_1948
+1948,8,Kerala Weights and Measures Act 1948,1948-08-18,government,True,kerala_weights_and_measures_bill_1948
+1948,9,Kerala Legislature Members' Salaries and Allowances (Second Amendment) Act 1948,1948-11-22,government,True,kerala_legislature_members_salaries_and_allowances_second_am
+1948,10,Kerala Forest (Amendment) Act 1948,1948-11-23,government,True,kerala_forest_amendment_bill_1948
+1948,11,Kerala Appropriation (No. 3) Act 1948,1948-11-29,appropriation,False,kerala_appropriation_no_3_bill_1948
+1948,12,Kerala Prisons (Amendment) Act 1948,1948-11-30,government,True,kerala_prisons_amendment_bill_1948
+1948,13,Kerala Ports (Amendment) Act 1948,1948-12-01,government,True,kerala_ports_amendment_bill_1948
+1948,14,Kerala Buildings (Lease and Rent Control) Act 1948,1948-12-07,government,True,kerala_buildings_lease_and_rent_control_bill_1948
+1948,15,Kerala Electricity Supply (Second Amendment) Act 1948,1948-12-07,government,True,kerala_electricity_supply_second_amendment_bill_1948
+1948,16,Kerala District Boards (Second Amendment) Act 1948,1948-12-10,government,True,kerala_district_boards_second_amendment_bill_1948
+1948,17,Kerala Forest (Second Amendment) Act 1948,1948-12-11,government,True,kerala_forest_second_amendment_bill_1948
+1948,18,Kerala Irrigation (Amendment) Act 1948,1948-12-19,government,True,kerala_irrigation_amendment_bill_1948
+1949,1,Kerala Appropriation Act 1949,1949-03-05,appropriation,False,kerala_appropriation_bill_1949
+1949,2,Kerala Factories (Amendment) Act 1949,1949-03-05,government,True,kerala_factories_amendment_bill_1948
+1949,3,Kerala District Boards (Amendment) Act 1949,1949-03-07,government,True,kerala_district_boards_amendment_bill_1948
+1949,4,Kerala Municipalities (Amendment) Act 1949,1949-03-09,government,True,kerala_municipalities_amendment_bill_1949
+1949,5,Kerala Passports and Foreigners Act 1949,1949-03-09,government,False,kerala_passports_and_foreigners_bill_1949
+1949,6,Kerala Village Panchayats (Amendment) Act 1949,1949-03-09,government,True,kerala_village_panchayats_amendment_bill_1949
+1949,7,Kerala Electricity Supply (Amendment) Act 1949,1949-03-16,government,True,kerala_electricity_supply_amendment_bill_1948
+1949,8,Kerala Hindu Religious Endowments (Amendment) Act 1949,1949-03-18,government,True,kerala_hindu_religious_endowments_amendment_bill_1949
+1949,9,Kerala Police (Amendment) Act 1949,1949-03-18,government,True,kerala_police_amendment_bill_1949
+1949,10,Kerala Public Health (Amendment) Act 1949,1949-03-22,government,True,kerala_public_health_amendment_bill_1948
+1949,11,Kerala Appropriation (No. 2) Act 1949,1949-08-13,appropriation,False,kerala_appropriation_no_2_bill_1949
+1949,12,Kerala Finance Act 1949,1949-08-15,finance,False,kerala_finance_bill_1949
+1949,13,Kerala Haj Committee Act 1949,1949-08-17,government,False,kerala_haj_committee_bill_1949
+1949,14,Kerala Industrial Disputes (Amendment) Act 1949,1949-08-22,government,True,kerala_industrial_disputes_amendment_bill_1949
+1949,15,Kerala Co-operative Societies (Amendment) Act 1949,1949-08-25,government,True,kerala_co_operative_societies_amendment_bill_1949
+1949,16,Kerala Court Fees (Amendment) Act 1949,1949-08-25,government,True,kerala_court_fees_amendment_bill_1949
+1949,17,Kerala Buildings (Lease and Rent Control) Act 1949,1949-08-27,government,True,kerala_buildings_lease_and_rent_control_bill_1949
+1949,18,Kerala Fisheries (Amendment) Act 1949,1949-08-31,government,True,kerala_fisheries_amendment_bill_1949
+1949,19,Kerala Court Fees (Amendment) Act 1949,1949-09-02,government,True,kerala_court_fees_amendment_bill_1948
+1949,20,Kerala Irrigation (Amendment) Act 1949,1949-09-04,government,True,kerala_irrigation_amendment_bill_1949
+1949,21,Kerala Ports (Amendment) Act 1949,1949-09-05,government,True,kerala_ports_amendment_bill_1949
+1949,22,Kerala Legislature Members' Salaries and Allowances (Amendment) Act 1949,1949-09-08,government,True,kerala_legislature_members_salaries_and_allowances_amendment
+1949,23,Kerala Fisheries (Second Amendment) Act 1949,1949-11-23,government,True,kerala_fisheries_second_amendment_bill_1949
+1949,24,Kerala Buildings (Lease and Rent Control) (No. 2) Act 1949,1949-11-25,government,True,kerala_buildings_lease_and_rent_control_no_2_bill_1949
+1949,25,Kerala General Sales Tax (Amendment) Act 1949,1949-11-26,government,True,kerala_general_sales_tax_amendment_bill_1948
+1949,26,Kerala Municipalities (Amendment) Act 1949,1949-11-26,government,True,kerala_municipalities_amendment_bill_1948
+1949,27,Kerala Stamp (Amendment) Act 1949,1949-11-26,government,True,kerala_stamp_amendment_bill_1948
+1949,28,Kerala Industrial Disputes (Second Amendment) Act 1949,1949-11-29,government,True,kerala_industrial_disputes_second_amendment_bill_1949
+1949,29,Kerala Land Revenue (Amendment) Act 1949,1949-11-29,government,True,kerala_land_revenue_amendment_bill_1948
+1949,30,Kerala Appropriation (No. 3) Act 1949,1949-12-02,appropriation,False,kerala_appropriation_no_3_bill_1949
+1949,31,Kerala Agriculturists' Debt Relief Act 1949,1949-12-03,government,True,kerala_agriculturists_debt_relief_bill_1949
+1949,32,Kerala Agriculturists' Debt Relief (No. 2) Act 1949,1949-12-03,government,True,kerala_agriculturists_debt_relief_no_2_bill_1949
+1949,33,Kerala Police (Amendment) Act 1949,1949-12-03,government,True,kerala_police_amendment_bill_1948
+1949,34,Kerala Industrial Disputes (Amendment) Act 1949,1949-12-04,government,True,kerala_industrial_disputes_amendment_bill_1948
+1949,35,Kerala Prisons (Amendment) Act 1949,1949-12-04,government,True,kerala_prisons_amendment_bill_1949
+1949,36,Kerala Registration (Amendment) Act 1949,1949-12-06,government,True,kerala_registration_amendment_bill_1949
+1949,37,Kerala Registration (Second Amendment) Act 1949,1949-12-06,government,True,kerala_registration_second_amendment_bill_1949
+1949,38,Kerala Legislature (Removal of Disqualifications) Act 1949,1949-12-09,government,True,kerala_legislature_removal_of_disqualifications_bill_1948
+1949,39,Kerala Motor Vehicles Taxation (Amendment) Act 1949,1949-12-12,government,True,kerala_motor_vehicles_taxation_amendment_bill_1948

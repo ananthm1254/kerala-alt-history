@@ -1,0 +1,454 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name = Sulthan Bathery
+| type = SLA
+| state = Kerala
+| constituency_no = 18
+| map_image = NH 766 view from Gundalpet to Wayanad.jpg
+| map_caption = NH 766 In Bathery Connecting Kozhikode To Mysore
+| established = 1977
+| reservation = ST
+| district = [[Wayanad district|Wayanad]]
+| loksabha_cons = [[Wayanad Lok Sabha constituency|Wayanad]]
+| mla = [[I. C. Balakrishnan]]
+| party = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| electors = 2,20,167 (2021)
+}}  
+'''Sulthan Bathery State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern India.  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Wayanad Lok Sabha constituency]].
+<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/wayanad.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Wayanad district, Kerala.
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[I. C. Balakrishnan]] of [[Indian National Congress|INC]] who is the longest serving MLA of the constituency.
+
+==Local self-governed segments==
+Sulthan Bathery Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/wayanad.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = Local Self Governments in Assembly Constituencies of Wayanad District
+}}</ref>
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Sultan Bathery Municipality|Sulthan Bathery]]
+|Municipality
+|Sulthan Bathery
+|-
+|2
+|[[Ambalavayal]]
+|Grama panchayat
+|Sulthan Bathery
+|-
+|3
+|[[Meenangadi]]
+|Grama panchayat
+|Sulthan Bathery
+|-
+|4
+|Mullenkolly
+|Grama panchayat
+|Sulthan Bathery
+|-
+|5
+|[[Nenmeni]]
+|Grama panchayat
+|Sulthan Bathery
+|-
+|6
+|[[Noolpuzha]]
+|Grama panchayat
+|Sulthan Bathery
+|-
+|7
+|[[Poothadi]]
+|Grama panchayat
+|Sulthan Bathery
+|-
+|8
+|[[Pulpally]]
+|Grama panchayat
+|Sulthan Bathery
+|}
+
+== Members of the Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Niyama
+Sabha
+!Name
+!colspan=2|Party
+!Tenure
+|-
+|
+|
+|
+|
+|
+|
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| 5th
+| K Raghavan
+| {{Full party name with color|rowspan=5|Indian National Congress}}
+| 1977 – 1980
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| 6th
+| rowspan="3" |[[K K Ramachandran Master|K. K. Ramachandran]]
+| 1980 – 1982
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| 7th
+| 1982 – 1987
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| 8th
+| 1987 – 1991
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+| 9th
+|[[K. C. Rosakutty]]
+| 1991 – 1996
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| 10th
+|P. V. Varghese Vaidyar
+| {{Full party name with color|Communist Party of India (Marxist)}}
+| 1996 – 2001
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| 11th 
+|N. D. Appachan
+| {{Full party name with color|Indian National Congress}}
+| 2001 – 2006
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+| 12th
+| [[P. Krishna Prasad]]
+| {{Full party name with color|Communist Party of India (Marxist)}}
+| 2006 – 2011
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| rowspan="4" |[[I. C. Balakrishnan]]
+| {{Full party name with color|rowspan=4|Indian National Congress}}
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|2016 - 2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+|2021 - 2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|2026 - 2031
+|}
+
+== Election results ==
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Sulthan Bathery}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[I. C. Balakrishnan]]
+  |votes      = 78936
+  |percentage = 44.61
+  |change     = {{Decrease}}3.81
+}}
+{{Election box  candidate with party link
+  |party      = CPI(M)
+  |candidate  = M. S. Viswanathan
+  |votes      = 62,339
+  |percentage = 35.23
+  |change     = {{Decrease}}6.13
+}}
+
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = Kavitha A. S.
+  |votes      = 31,308
+  |percentage = 17.69
+  |change     = {{up}}8.61
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party
+  |candidate  = N. V. Prakrithi 
+  |votes      = 1,781
+  |percentage = 1.01
+  |change     = New
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,442
+  |percentage = 0.81
+  |change     = {{Increase}}0.11
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party
+  |candidate  = Benadict 
+  |votes      = 447
+  |percentage = 0.25
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Socialist Unity Centre of India (Communist)
+  |candidate  = V. A. Ramesan
+  |votes      = 275
+  |percentage = 0.16
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Balakrishnan Edakkal
+  |votes      = 212
+  |percentage = 0.12
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Rajesh R. M.
+  |votes      = 198
+  |percentage = 0.11
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 16,597
+   |percentage = 9.38
+   |change     = {{up}}2.32
+}}
+{{Election box turnout|
+   |votes      = 1,76,938
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = {{down}} 3.81
+}}
+{{Election box end}}
+
+===2021===
+
+There were 2,20,167 registered voters in the constituency for the 2016 election.
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Sulthan Bathery}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[I. C. Balakrishnan]]
+  |votes      = 81,077
+  |percentage = 48.42
+  |change     = {{up}}4.38
+}}
+{{Election box candidate with party link
+  |party      = CPI(M)
+  |candidate  = M. S. Viswanathan
+  |votes      = 69,255
+  |percentage = 41.36
+  |change     = {{up}}3.83
+}}
+{{Election box candidate with party link
+  |party      = Janadhipathya Rashtriya Sabha
+  |candidate  = C. K. Janu
+  |votes      = 15,198
+  |percentage = 9.08
+  |change     = {{down}}7.15
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,160
+  |percentage = 0.70
+  |change     = {{down}}0.03
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Ondan Paniyan
+  |votes      = 742
+  |percentage = 0.44
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 11,822
+   |percentage = 7.06
+   |change     = {{up}}0.55
+}}
+{{Election box turnout|
+   |votes      = 1,67,432
+   |percentage = 76.05
+   |change     = {{down}}2.76
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = {{up}}4.38
+}}
+{{Election box end}}
+
+===2016 ===
+There were 2,18,241 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Sulthan Bathery}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[I. C. Balakrishnan]]|votes=75,747|percentage=44.04|change={{decrease}}5.10|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Rugmini Subrahmanian|votes=64,549|percentage=37.53|change={{decrease}}6.40|}}
+{{Election box candidate with party link|party=Janadhipathya Rashtriya Sabha|candidate=C. K. Janu|votes=27,920|percentage=16.23|change={{increase}}10.16|}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,261|percentage=0.73|change=-}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Mukundan Cheengeri|votes=791|percentage=0.46|change={{decrease}}0.01}}{{Election box candidate with party link|party=Communist Party of India (Marxist–Leninist) Liberation|candidate=Madhavi|votes=609|percentage=0.35|change=-}}{{Election box candidate with party link|party=Samajwadi Party|candidate=K. K. Vasu|votes=478|percentage=0.28|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Balakrishnan Edakkal|votes=387|percentage=0.22|change=-}}{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=T. R. Sreedharan|votes=262|percentage=0.15|change=-}}{{Election box margin of victory||votes=11,198|percentage=6.51|change={{increase}}3.75}}
+{{Election box turnout||votes=1,72,004|percentage=78.81|change={{increase}}5.56}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing={{decrease}}5.10}}{{Election box end}}
+
+===2011 ===
+There were 1,98,645 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|accessdate=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Sulthan Bathery}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=I. C. Balakrishnan|votes=71,540|percentage=49.14|change=|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=E. A. Sankaran|votes=63,926|percentage=43.93|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Palliyara Raman|votes=8,829|percentage=6.07|change=|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Mukundan Cheengeri|votes=679|percentage=0.47|change=}}{{Election box margin of victory||votes=7,583|percentage=10.26|change=}}
+{{Election box turnout||votes=1,45,512|percentage=73.25|change=}}
+{{Election box gain with party link||winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}
+{{Election box end}}
+
+{| class="wikitable sortable"
+! scope="col" |Year
+! scope="col" |'''Niyama Sabha'''
+! scope="col" |Category
+! scope="col" |Winning Candidate
+! scope="col" |Winning Party
+! scope="col" |Vote
+! scope="col" |Runner-up 
+! scope="col" |Party
+! scope="col" |Vote
+! scope="col" |Majority
+|----
+| 1977
+| 5th
+| ST
+|'''K. Raghavan Master'''
+| style="background-color:skyblue; color:black;" |INC
+|29204
+|Nidyachery Vasu
+|BLD
+|24213
+|4991
+|----
+| 1980
+| 6th
+| rowspan="3" |GEN
+| rowspan="3" |'''K. K. Ramachandran Master'''
+| rowspan="2" style="background-color:skyblue; color:black;" |INC(I)
+|36974
+|P. T. Jose
+|KEC
+|29580
+|7394
+|----
+|1982
+|7th
+| 31858
+| P. V. Varghese Vaidyar
+| CPI(M)
+| 28623
+| 3235
+|----
+| 1987
+| 8th
+| style="background-color:skyblue; color:black;" |INC
+|39102
+|[[P. Cyriac John]]
+|ICS(SCS)
+|34976
+|4126
+|----
+| 1991
+| 9th
+|GEN
+|'''[[K. C. Rosakutty]]'''
+| style="background-color:skyblue; color:black;" |INC
+|53050
+|P.V Varghese Vaidyar
+|CPM
+|50544
+|2006
+|----
+| 1996
+| 10th
+|GEN
+|'''[[P. V. Varghese Vaidyar]]'''
+| style="background-color:Red; color:black;" |CPI(M)
+|50316
+|K. C. Rosakutty
+|INC
+|49020
+|1296
+|----
+| 2001
+| 11th
+| GEN
+|'''[[N. D. Appachan]]'''
+| style="background-color:skyblue; color:black;" |INC
+| 68685
+| Fr. Mathai Nooranal
+| IND
+| 45132
+| 23553
+|-
+| 2006
+| 12th
+| GEN
+|'''[[P. Krishna Prasad]]'''
+| style="background-color:Red; color:black;" | CPI(M)
+| 63092
+| N D Appachan
+| DIC
+| 37552
+| 25540
+|-
+|2011
+| 13th
+| rowspan="2" | ST
+| rowspan="2" |'''[[I. C. Balakrishnan]]'''
+| rowspan="2" style="background-color:skyblue; color:black;" | INC
+| 71509
+| E. A. Shankaran
+| CPI(M)
+| 63926
+|7583
+|----
+| 2016
+| 14th
+| 75747
+| Rugmini Subramanian
+|CPI(M)
+| 65647
+|11198
+|}
+
+== See also ==
+* [[Sulthan Bathery]]
+* [[Wayanad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Wayanad district]]
+[[Category:Sultan Bathery area]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1977]]
+[[Category:1977 establishments in Kerala]]

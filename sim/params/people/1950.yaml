@@ -1,0 +1,7 @@
+# Named real people in the World, 1950 (rule P-2; D9 of 1948). kind: life_table = a monthly draw with yearly hazard q
+# (A-PP1, weak); real_date = a natural death on its real date (sourced in research/real/<year>.md).
+people:
+  - {name: "P. Krishna Pillai", kind: life_table, q: 0.0100, role: "secretary of the Communist Party of Kerala",
+     note: "A-PP1: a man of 44 (life table, weak); real death 1948 by snakebite, redrawn under D9",
+     event: "**[[P. Krishna Pillai]]**, secretary of the Communist Party of Kerala, dies (life-table draw).",
+     importance: high, section: people, proposal: true}

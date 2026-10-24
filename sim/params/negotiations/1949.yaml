@@ -1,0 +1,140 @@
+year: "1949"
+seed_offset: 2
+menus:
+  - key: cpk_switch
+    title: "Month the CPK leaves the agitation line (approved C1 draw: parliamentary)"
+    options: {"1949-02": 0.2, "1949-03": 0.3, "1949-04": 0.3, "1949-05": 0.2}
+    mods:
+      "India's railway strike collapses on 9 March":
+        "1949-03": 1.3
+        "1949-04": 1.3
+
+  - key: india_letters
+    title: "Exchange of letters with India on visas for Pakistani nationals (F3): month"
+    options: {"1949-02": 0.3, "1949-03": 0.4, "1949-05": 0.3}
+
+  - key: india_letters_out
+    title: "India's answer on the visa clause (F3)"
+    options:
+      "letters exchanged as proposed": 0.7
+      "India asks for a joint watch list as well (agreed)": 0.3
+
+  - key: karachi_month
+    title: "Karachi trade commission opens (F1b): month"
+    options: {"1949-03": 0.3, "1949-05": 0.4, "1949-07": 0.3}
+
+  - key: pakistan_reply
+    title: "Pakistan's answer to Kerala's trade commission (F1)"
+    options:
+      "opens a trade office in Kochi": 0.5
+      "asks for full legations on both sides": 0.3
+      "no reply this year": 0.2
+    mods:
+      "Liaquat courts Muslim-majority and neutral states in 1949":
+        "opens a trade office in Kochi": 1.2
+
+  - key: pak_trade
+    title: "Kerala-Pakistan trade arrangement for Kerala goods after the devaluation (F4)"
+    options:
+      "signed: Kerala goods under certificates of origin": 0.55
+      "talks continue into 1950": 0.35
+      "deferred after Indian objections": 0.10
+
+  - key: pak_trade_month
+    title: "Trade arrangement: month"
+    options: {"1949-11": 0.5, "1949-12": 0.5}
+
+  - key: moscow
+    title: "The London envoy accredited to Moscow (F13): month"
+    options: {"1949-03": 0.5, "1949-06": 0.5}
+
+  - key: rangoon
+    title: "Rangoon legation opens (F9): month"
+    options: {"1949-03": 0.5, "1949-05": 0.5}
+
+  - key: burma_rice
+    title: "Burma's rice deliveries to Kerala in 1949 (the Karen war)"
+    options:
+      "most of the contract, late": 0.5
+      "about half": 0.35
+      "deliveries stop for months": 0.15
+
+  - key: siam
+    title: "Rice contract with Siam (Thailand) (F9)"
+    options:
+      "signed for about 60,000 t": 0.6
+      "signed for about 30,000 t": 0.25
+      "price too high: spot purchases only": 0.15
+
+  - key: siam_month
+    title: "Siam contract: month"
+    options: {"1949-04": 0.4, "1949-06": 0.4, "1949-08": 0.2}
+
+  - key: singapore
+    title: "Trade and welfare commissioner in Singapore (F14): month"
+    options: {"1949-06": 0.5, "1949-09": 0.5}
+
+  - key: holy_see
+    title: "Diplomatic relations with the Holy See (F8)"
+    options:
+      "established: the internuncio in New Delhi accredited to Kerala": 0.85
+      "the Vatican asks for a resident mission; deferred to 1950": 0.15
+
+  - key: holy_see_month
+    title: "Holy See: month"
+    options: {"1949-04": 0.3, "1949-07": 0.4, "1949-10": 0.3}
+
+  - key: ceylon
+    title: "Talks with Ceylon on the status of Malayalis (F10)"
+    options:
+      "letters: Kerala takes back registrants; Ceylon to treat long residents case by case": 0.5
+      "talks stall": 0.35
+      "Ceylon grants citizenship to a quota of long-resident Malayalis": 0.15
+    mods:
+      "Ceylon's 1949 Acts are aimed at Indian Tamils, not Malayalis as such":
+        "Ceylon grants citizenship to a quota of long-resident Malayalis": 1.2
+
+  - key: ceylon_month
+    title: "Ceylon talks: month"
+    options: {"1949-06": 0.3, "1949-08": 0.4, "1949-11": 0.3}
+
+  - key: commonwealth
+    title: "Commonwealth: month of admission (approved draw: admitted 1949-50, F5)"
+    options: {"1949-10": 0.25, "1949-12": 0.25, "1950-02": 0.25, "1950-04": 0.25}
+
+  - key: imf
+    title: "IMF and World Bank: month of membership (approved draw: 1949)"
+    options: {"1949-06": 0.3, "1949-09": 0.3, "1949-12": 0.4}
+
+  - key: mahe
+    title: "Mahé after Chandernagore's vote (France's step in 1949)"
+    options:
+      "France names a referendum date in 1950": 0.35
+      "France holds municipal elections first and promises a vote later": 0.40
+      "France delays without a date": 0.25
+
+  - key: point_four
+    title: "Point Four request for public health and fisheries (F13)"
+    options:
+      "a technical-aid agreement is agreed in principle for 1950": 0.5
+      "the request is under study at year's end": 0.5
+
+  - key: monazite_powers
+    title: "After the Soviet test: the powers' approach on monazite"
+    options:
+      "the United States asks to buy thorium; Kerala offers civil-use sales only": 0.4
+      "Britain asks for priority for its partner's output": 0.35
+      "no approach this year": 0.25
+
+  - key: cochin_jews_month
+    title: "Cochin Jews: month the first families sell up and the government confirms free emigration (F7)"
+    options:
+      "1949-03": 1.0
+      "1949-04": 1.0
+      "1949-05": 1.0
+      "1949-06": 1.0
+      "1949-07": 1.0
+      "1949-08": 1.0
+      "1949-09": 1.0
+      "1949-10": 1.0
+      "1949-11": 1.0

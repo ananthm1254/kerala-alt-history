@@ -1,0 +1,24 @@
+{
+  "env": {
+    "KERALA_MAX_SUBAGENTS": "6",
+    "KERALA_MAX_CONCURRENT_SUBAGENTS": "2",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-limit.js\"" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-limit.js\"" }
+        ]
+      }
+    ]
+  }
+}

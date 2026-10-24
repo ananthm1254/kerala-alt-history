@@ -1,0 +1,54 @@
+# Deep simulation design (phase D0)
+
+*Started 2026-10-24 from `sim/DEEP-SIM-OUTLINE.md`. Status: **approved by the user 2026-10-24** (D0; D9 and D10 approved later the same day). Phase A tasks: T-0035 to T-0045.
+Once approved, phase A task specs are written from `D8-build-phase-A.md` and sent to Antigravity or Sonnet one at
+a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
+
+## Decisions this design rests on (`state/decisions.md`, 2026-10-24)
+| Q | Answer | By |
+|---|---|---|
+| 1 Who makes policy | A government agent chooses from a policy catalogue; the user approves the forks that the year proposal lists | user |
+| 2 Grid | The 76 Census-2011 taluks (`sim/data/politics/geography/taluks_base.csv`), versioned by `politics/geography.py` | user |
+| 3 Approved 1947–51 | Canon-conditioned retro-fill: detail below the approved totals comes back as amendments | user |
+| 4 Sequencing | No new canon years after 1951 until phases A–C pass their gates | Claude (user may override) |
+| 5 Autonomy | After phase C, long spans may run on the agents' choices, stopping only at critical forks | Claude (user may override) |
+
+## The documents
+| File | Covers |
+|---|---|
+| `D1-schema.md` | Grid, population cells, entities, stocks, units, storage, crosswalks to the existing engines |
+| `D2-ledger.md` | The monthly stock-flow ledger: institutions, flows, balance sheets, physical accounts, invariants; how the annual `econ` engine becomes plan-and-close around a monthly block |
+| `D3-coupling.md` | Contract v2: phases in a month, channels, the event bus and impact handlers, fixed-point blocks, random streams, salience |
+| `D4-interaction-matrix.md` + `interaction_matrix.csv` | Every cross-engine effect, whether it exists today, and the phase that builds it |
+| `D5-decisions.md` | Policy catalogue, rules as code (dated parameters), the government agent, parties, unions and employers, community organisations, firms, households, foreign states, the Crown and courts |
+| `D6-steering.md` | `steer/<year>.yaml`, the generic commands, the generated year proposal, fork detection, autonomy, rollback |
+| `D7-canon-conditioning.md` | How deep engines run over approved years without changing approved numbers |
+| `D8-build-phase-A.md` | Phase A tasks with scopes, interfaces, tests and gates; sketches of B–F |
+| `D9-urban.md` | **Approved 2026-10-24**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
+| `D10-coverage-gaps.md` | **Approved 2026-10-24**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
+
+## Glossary
+| Term | Meaning |
+|---|---|
+| **cell** | One entry of the population array (taluk × age × sex × community) and its attribute shares |
+| **channel** | A typed, owned state path that other engines read (dims, unit, owner, lag rule) |
+| **event** | A typed record that something happened, with a payload; dispatched to impact handlers |
+| **handler** | An engine function that turns an event into changes of its own state |
+| **post** | A double-entry ledger flow (from, to, amount, flow kind) |
+| **param** | A dated value in the rules-as-code tree (`world.param(path, tick)`) |
+| **policy** | A catalogue item that, once adopted, sets params, posts costs, emits news |
+| **fork** | A decision or draw important enough, and uncertain enough, to go to the user |
+| **directive** | A steering instruction from the user: force, forbid, bias, pin, set a param |
+| **conditioning** | Fitting a logged offset so that a deep engine reproduces approved totals |
+
+## Rules that hold across the whole design
+1. **One owner per path.** The World's ownership check stays, and it covers channels, ledger accounts and params
+   too.
+2. **Every number traceable.** Each value comes from one of: a driver, a param (with the act or decision that set
+   it), an engine's formula with logged assumptions, or a draw. Draws are logged with their p and outcome.
+3. **Determinism.** Same seed, same steering, same code: the run is identical bit for bit. Adding an engine or a
+   handler shifts no other engine's draws (keyed streams, already in `world/rng.py`).
+4. **Backward parity at every step of the build.** Approved runs must replay exactly. Each phase-A task has a
+   parity test against `world-1947-08_1951-02-month-1950-s1950` and `world-1951-03_1951-12-month-1951-s1951`.
+5. **No output edits.** A result that has to change goes through a logged assumption, a param, a directive or a
+   shock.

@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "year": 1948,
+ "dims": {
+  "D": 1,
+  "R": 5,
+  "S": 13,
+  "H": 15,
+  "I": 6,
+  "C": 8,
+  "P": 4
+ },
+ "fields": {
+  "gva": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "gva_nat": {
+   "dims": [
+    "D",
+    "S"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "employment": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "thousand"
+  },
+  "capital": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "Rs crore, 1948-49"
+  },
+  "tfp": {
+   "dims": [
+    "D",
+    "R",
+    "S"
+   ],
+   "unit": "index, 1948 = 1"
+  },
+  "price": {
+   "dims": [
+    "D",
+    "S"
+   ],
+   "unit": "index, 1948 = 1"
+  },
+  "population": {
+   "dims": [
+    "D",
+    "R",
+    "H"
+   ],
+   "unit": "thousand"
+  },
+  "hh_income": {
+   "dims": [
+    "D",
+    "R",
+    "H"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "sam": {
+   "dims": [
+    "D",
+    "I",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "saving": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "investment": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "valuation": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "nfa": {
+   "dims": [
+    "D",
+    "I"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "exports": {
+   "dims": [
+    "D",
+    "C"
+   ],
+   "unit": "Rs crore, current"
+  },
+  "exports_partner": {
+   "dims": [
+    "D",
+    "P"
+   ],
+   "unit": "Rs crore, current"
+  }
+ },
+ "meta": {
+  "source": "benchmark-1948 (E0-5)",
+  "islands": false,
+  "C": 424.5978978107519,
+  "I": 38.1837189732543,
+  "Gc": 21.04754759943166,
+  "T_ind": 19.86546063531299,
+  "X": 28.53232,
+  "M": 28.30632,
+  "CA": 0.0,
+  "net_lending": {
+   "households": 23.6758,
+   "firms": -24.7451,
+   "state_enterprises": 0.0,
+   "banks": 0.0,
+   "government": 0.5693,
+   "rest_of_world": 0.5
+  },
+  "hh_saving_rate": 0.05253153360068612
+ }
+}

@@ -1,0 +1,46 @@
+# Economic engine E1-3: external.py. Assumptions A-EC28..A-EC32 in sim/ENGINES.md. Grades: A official statistic,
+# B secondary compilation, C placeholder or stylised. Change a number here, never an output.
+# Money in Rs crore. Exports are a share of a sector's value added; imports are the residual that closes absorption
+# (production.py: absorption = Y (1 + remittances - CA surplus)); the current account follows from them.
+
+# A-EC28 (C): export commodities. sector_share = commodity's share of the sector's value added; export_share = share
+# of the commodity's output sold outside Kerala (India counts as a partner for the interstate balance). No 1948 Kerala
+# trade table is in hand (digest has India's trade only), so these are stylised from the known export basket
+# (rubber mostly to Indian tyre makers; pepper, coir, cashew and tea mostly to the world).
+commodities:
+  pepper: {sector: plantations, sector_share: 0.12, export_share: 0.85}
+  rubber: {sector: plantations, sector_share: 0.30, export_share: 0.15}
+  tea: {sector: plantations, sector_share: 0.25, export_share: 0.60}
+  coconut_oil: {sector: coconut_coir, sector_share: 0.20, export_share: 0.35}
+  copra: {sector: coconut_coir, sector_share: 0.15, export_share: 0.10}
+  coir: {sector: coconut_coir, sector_share: 0.25, export_share: 0.65}
+  cashew: {sector: cashew, sector_share: 1.00, export_share: 0.85}
+  fish: {sector: fisheries, sector_share: 1.00, export_share: 0.15}
+# A-EC29 (C): partner shares of each commodity's exports: india, ceylon, gulf, rest_of_world (rows sum to 1).
+partners:
+  pepper: [0.20, 0.00, 0.00, 0.80]
+  rubber: [0.85, 0.00, 0.00, 0.15]
+  tea: [0.30, 0.00, 0.00, 0.70]
+  coconut_oil: [0.70, 0.20, 0.00, 0.10]
+  copra: [0.80, 0.10, 0.00, 0.10]
+  coir: [0.15, 0.00, 0.00, 0.85]
+  cashew: [0.10, 0.00, 0.00, 0.90]
+  fish: [0.60, 0.40, 0.00, 0.00]
+
+# A-EC30 (C): finance. Share of the state's borrowing that comes from outside Kerala (the Centre in real mode;
+# foreign lenders and India in sovereign mode), foreign direct investment, and the share of interest paid out.
+finance:
+  sovereign: {borrow_external_share: 0.10, fdi_share_of_gdp: 0.003, interest_external_share: 0.10}
+  real: {borrow_external_share: 0.90, fdi_share_of_gdp: 0.0, interest_external_share: 0.90}
+
+# A-EC31 (C): reserves and the peg (sovereign only). The Reserve Bank of Kerala is a currency board in the canon
+# (notes = reserves, month run); fiduciary_limit = share of notes it may issue against government paper (0 = canon).
+# Next year's CA surplus = -(financing inflow) / Y + kappa (target reserves - reserves) / Y.
+peg:
+  cover_target_months: 4.0
+  kappa: 0.20
+  fiduciary_limit: 0.0
+  crisis_cover_months: 1.5
+  hazard_floor_months: 4.0
+  hazard_slope: 0.20
+  hazard_base: 0.10

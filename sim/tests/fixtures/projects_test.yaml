@@ -1,0 +1,38 @@
+projects:
+  - id: hydro_a
+    name: "Hydro A"
+    account: industry_jv
+    kind: hydro
+    start: "1951-08"
+    cost_lakh: 120.0
+    build_months: 12
+    fund_share: 0.5
+    power_mw: 20.0
+    running_cost_lakh: 0.0
+    jobs: 100
+    loan_fact:
+      name: wb
+      ok: ["yes"]
+      refused: ["no"]
+  - id: plant_b
+    name: "Plant B"
+    account: industry_jv
+    kind: fertiliser
+    start: "1951-08"
+    cost_lakh: 60.0
+    build_months: 6
+    fund_share: 1.0
+    power_need_mw: 40.0
+    output_value: 1000.0
+    output_unit: "t/yr"
+    running_cost_lakh: 0.0
+    jobs: 50
+  - id: college_c
+    name: "College C"
+    account: edu_health
+    kind: polytechnic
+    start: "1951-08"
+    cost_lakh: 24.0
+    build_months: 6
+    fund_share: 1.0
+    running_cost_lakh: 3.0

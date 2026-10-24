@@ -1,0 +1,63 @@
+# The domestic cycle: seasons, harvests, festivals, schooling, recurring national events.
+# Same format as recurring.yaml. Festival dates move with the Malayalam calendar: look up the exact day each
+# year (research/real/LOOKUP.md) and write it into the month file; the rule only gives the window.
+
+# ---------------------------------------------------------------- seasons and harvests
+- {id: sw-monsoon, title: "South-west monsoon (onset about 1 June)", section: infrastructure, layer: A,
+   rule: {months: [6, 7, 8, 9]}, engine: climate, research: "IMD onset date and monthly rainfall", importance: high, status: approved}
+- {id: ne-monsoon, title: "North-east monsoon", section: infrastructure, layer: A,
+   rule: {months: [10, 11, 12]}, engine: climate, importance: low, status: approved}
+- {id: harvest-virippu, title: "Virippu (autumn) rice harvest", section: economy, layer: A,
+   rule: {months: [8, 9]}, engine: agriculture, importance: medium, status: approved}
+- {id: harvest-mundakan, title: "Mundakan (winter) rice harvest", section: economy, layer: A,
+   rule: {months: [12, 1]}, engine: agriculture, importance: medium, status: approved}
+- {id: harvest-puncha, title: "Puncha (summer) rice harvest", section: economy, layer: A,
+   rule: {months: [3, 4]}, engine: agriculture, importance: low, status: approved}
+- {id: lean-season, title: "Lean season before the monsoon: food stocks and rationing", section: economy, layer: A,
+   rule: {months: [5]}, engine: agriculture, importance: medium, status: approved}
+- {id: fishing-season, title: "Monsoon fishing lull and the post-monsoon catch", section: economy, layer: A,
+   rule: {months: [6, 9]}, engine: agriculture, importance: low, status: approved}
+
+# ---------------------------------------------------------------- schooling and academia
+- {id: school-year, title: "School year opens (with the monsoon)", section: society, layer: A,
+   rule: {annual: 6}, engine: education, importance: low, status: approved}
+- {id: school-exams, title: "School-leaving examination (results in May)", section: society, layer: A,
+   rule: {months: [3, 5]}, engine: education, importance: medium, status: approved}
+- {id: university-convocation, title: "University results and convocation", section: science, layer: A,
+   rule: {annual: 12}, engine: education, importance: low, status: approved}
+
+# ---------------------------------------------------------------- festivals and religion
+- {id: onam, title: "Onam (Thiruvonam in Chingam)", section: culture, layer: A,
+   rule: {months: [8, 9]}, engine: culture, research: "Thiruvonam date for the year", importance: medium, status: approved}
+- {id: vishu, title: "Vishu (about 14 April)", section: culture, layer: A,
+   rule: {annual: 4}, engine: culture, importance: low, status: approved}
+- {id: thrissur-pooram, title: "Thrissur Pooram (Medam)", section: culture, layer: A,
+   rule: {months: [4, 5]}, engine: culture, research: "Pooram date for the year", importance: low, status: approved}
+- {id: sabarimala, title: "Sabarimala season (Mandalam to Makaravilakku)", section: society, layer: A,
+   rule: {months: [11, 12, 1]}, engine: community, importance: low, status: approved}
+- {id: religious-calendar, title: "Fix this year's moving festivals (Ramadan and the Eids, Easter, Onam, Pooram) into their months", section: society, layer: A,
+   rule: {annual: 1}, engine: community, research: "Eid al-Fitr, Eid al-Adha, Easter, Thiruvonam and Pooram dates for the year", importance: low, status: approved}
+- {id: christmas, title: "Christmas", section: society, layer: A,
+   rule: {annual: 12}, engine: community, importance: low, status: approved}
+
+# ---------------------------------------------------------------- sport and culture seasons
+- {id: boat-race, title: "The August snake-boat race on Punnamada lake", section: sport, layer: A,
+   rule: {annual: 8}, from: 1952, engine: sport_other, importance: medium, status: transplant,
+   notes: "Real: first held 1952 for Nehru's visit (Nehru Trophy). Here its founding, occasion and name are simulated"}
+- {id: football-season, title: "Domestic football: league and cup", section: sport, layer: A,
+   rule: {months: [10, 11, 12, 1, 2, 3, 4]}, engine: football, importance: medium, status: approved,
+   notes: "Season months proposed (avoids the monsoon); clubs from the works teams of state and private firms"}
+- {id: national-football-championship, title: "Inter-division football championship (a Santosh-Trophy analogue)", section: sport, layer: A,
+   rule: {annual: 5}, engine: football, importance: low, status: approved}
+- {id: cricket-season, title: "Domestic first-class cricket season", section: sport, layer: A,
+   rule: {months: [11, 12, 1, 2, 3]}, engine: cricket, importance: low, status: approved}
+- {id: athletics-championships, title: "National athletics championships", section: sport, layer: A,
+   rule: {annual: 1}, engine: sport_multisport, importance: low, status: approved}
+- {id: youth-festival, title: "School arts festival (Kalolsavam)", section: culture, layer: A,
+   rule: {annual: 1}, from: 1957, engine: culture, importance: low, status: transplant,
+   notes: "Real: first State School Kalolsavam about 1956-57 (verify); here simulated"}
+- {id: film-awards, title: "National film awards", section: culture, layer: A,
+   rule: {annual: 6}, from: 1950, engine: culture, importance: low, status: approved,
+   notes: "Real Kerala State Film Awards from 1969; a sovereign Kerala may start earlier"}
+- {id: literary-awards, title: "National literary awards", section: culture, layer: A,
+   rule: {annual: 12}, engine: culture, importance: low, status: approved}

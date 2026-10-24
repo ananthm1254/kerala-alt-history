@@ -1,0 +1,24 @@
+# Confidence and no-confidence motions in the Kerala Legislative Assembly 1957-2021, from the Assembly's own lists.
+# kind: no_confidence | confidence. leave: leave of the House to move. Blank = not stated on the page.
+# target for 2005 and 2020 is the Chief Minister of the day (the page shows the motion text only as an image).
+# The Assembly numbers the motions; entry 5 is not shown. None is listed for the 1st (1957-59), 5th, 10th, 12th, 13th KLA.
+date,assembly,kind,mover,target,leave,ayes,noes,neutral,outcome,source,accessed
+1961-06-27,2nd,no_confidence,C. G. Janardhanan,Pattom A. Thanu Pillai,yes,30,86,1,lost,https://niyamasabha.org/codes/bus_2_1.htm,2026-10-20
+1962-10-10,2nd,no_confidence,C. Achutha Menon,R. Sankar,yes,29,78,11,lost,https://niyamasabha.org/codes/bus_2_1.htm,2026-10-20
+1963-09-11,2nd,no_confidence,C. Achutha Menon,R. Sankar,yes,45,65,8,lost,https://niyamasabha.org/codes/bus_2_1.htm,2026-10-20
+1964-09-03,2nd,no_confidence,P. K. Kunju,R. Sankar,yes,73,50,,carried,https://niyamasabha.org/codes/bus_2_1.htm,2026-10-20
+1968-01-16,3rd,no_confidence,K. M. George,E. M. S. Namboodiripad,no,,,,leave_refused,https://niyamasabha.org/codes/bus_2_2.htm,2026-10-20
+1970-03-18,3rd,confidence,C. Achutha Menon,C. Achutha Menon,yes,66,58,5,carried,https://niyamasabha.org/codes/bus_2_2.htm,2026-10-20
+1971-04-06,4th,no_confidence,C. B. C. Warrier,C. Achutha Menon,yes,48,69,13,lost,https://niyamasabha.org/codes/bus_2_3.htm,2026-10-20
+1971-11-26,4th,no_confidence,John Manjooran,C. Achutha Menon,yes,56,72,,lost,https://niyamasabha.org/codes/bus_2_3.htm,2026-10-20
+1972-09-25,4th,no_confidence,E. Balanandan,C. Achutha Menon,yes,58,70,,lost,https://niyamasabha.org/codes/bus_2_3.htm,2026-10-20
+1974-10-14,4th,no_confidence,Attinal Gopala Pillai,C. Achutha Menon,no,,,,leave_refused,https://niyamasabha.org/codes/bus_2_3.htm,2026-10-20
+1982-02-02,6th,no_confidence,A. C. Shanmugha Das,K. Karunakaran,yes,70,70,0,lost_casting_vote,https://niyamasabha.org/codes/bus_2_4.htm,2026-10-20
+1983-12-19,7th,no_confidence,Baby John,K. Karunakaran,yes,63,72,,lost,https://niyamasabha.org/codes/bus_2_5.htm,2026-10-20
+1985-04-08,7th,no_confidence,M. V. Raghavan,K. Karunakaran,yes,64,74,,lost,https://niyamasabha.org/codes/bus_2_5.htm,2026-10-20
+1986-07-21,7th,no_confidence,E. K. Nayanar,K. Karunakaran,yes,59,80,,lost,https://niyamasabha.org/codes/bus_2_5.htm,2026-10-20
+1987-11-23,8th,no_confidence,V. M. Sudheeran,E. K. Nayanar,yes,57,79,,lost,https://niyamasabha.org/codes/bus_2_7.htm,2026-10-20
+1989-01-04,8th,no_confidence,K. Sankaranarayanan,E. K. Nayanar,yes,57,79,,lost,https://niyamasabha.org/codes/bus_2_7.htm,2026-10-20
+1995-02-03,9th,no_confidence,V. S. Achuthanandan,K. Karunakaran,yes,50,87,,lost,https://niyamasabha.org/codes/bus_2_6.htm,2026-10-20
+2005-07-12,11th,no_confidence,Kodiyeri Balakrishnan,Oommen Chandy,yes,46,82,,lost,https://niyamasabha.org/codes/bus_2_8.htm,2026-10-20
+2020-08-24,14th,no_confidence,V. D. Satheesan,Pinarayi Vijayan,yes,40,87,,lost,https://niyamasabha.org/codes/bus_2_14.htm,2026-10-20

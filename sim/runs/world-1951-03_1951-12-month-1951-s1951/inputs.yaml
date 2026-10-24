@@ -1,0 +1,60 @@
+run_id: world-1951-03_1951-12-month-1951-s1951
+engine: world
+period: 1951-03_1951-12
+seed: 1951
+date_run: '2026-10-23'
+inputs:
+  engines:
+  - canon
+  - drivers
+  - climate
+  - population
+  - society
+  - commodities
+  - development
+  - festivals
+  - negotiations
+  - effects
+  - agriculture
+  - money
+  - hazards
+  - sport
+  - people
+  - flows
+  - econ
+  - politics
+  - legislature
+  modes:
+  - years: 1947-
+    engines:
+    - drivers
+    mode: native
+  - years: 1947-1949
+    engines:
+    - canon
+    - climate
+    - population
+    - agriculture
+    - money
+    - festivals
+    - econ
+    - politics
+    - legislature
+    - hazards
+    - negotiations
+    - effects
+    - society
+    - commodities
+    - sport
+    - people
+    - flows
+    - development
+    mode: import
+  - years: 1947-1949
+    engines: '*'
+    mode: shadow
+  - years: 1950-
+    engines: '*'
+    mode: native
+  halt: null
+shocks: []

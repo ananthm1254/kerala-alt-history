@@ -1,0 +1,80 @@
+run_id: kickoff-1948-preview-s1948
+engine: kickoff
+period: '1948'
+seed: 1948
+date_run: '2026-10-20'
+inputs:
+  mode: preview
+  n_mc: 200
+  assumptions: A-K1..A-K10 (periods/y1947_1948.py)
+  branches:
+  - base
+  - tenancy
+  - agitation+tenancy
+  - insurrection+tenancy
+  - insurrection+repress
+  - decontrol+tenancy
+  defence:
+    A_gendarmerie:
+      gdp: 0.005
+      note: Nair Brigade and coast guard; no reserve
+    B_irish:
+      gdp: 0.01
+      note: 'Irish scale: a small army, coast guard, a militia reserve'
+    C_swiss_swedish:
+      gdp: 0.02
+      note: 'Swiss/Swedish armed neutrality: conscript militia, navy, air wing'
+  memberships:
+    un:
+      by: 1948-12
+      base: 0.5
+      mods:
+        no foreign bases (armed neutrality): 1.3
+        a monarchy that was a British protectorate (Soviet objection risk): 0.75
+        India sponsors (Treaty of Friendship): 1.2
+        no diplomatic relations with the USSR yet: 0.8
+      else: the 1955 package admission (as Ceylon, Nepal, Ireland)
+    ioc:
+      by: 1948-07
+      base: 0.75
+      mods:
+        NOC formed by Jan 1948 (needs a decision now): 1.0
+        late entry into London's lists: 0.85
+      else: recognised later in 1948; first Games Helsinki 1952
+    fifa:
+      by: 1948-12
+      base: 0.7
+      mods:
+        a national federation exists (Travancore football association, assumed): 1.0
+      else: 1949-50
+    who:
+      by: 1948-12
+      base: 0.85
+      mods:
+        WHO admits non-UN states by a simple majority of the Assembly: 1.0
+      else: '1949'
+    imf:
+      by: 1948-12
+      base: 0.5
+      mods:
+        pegged to the rupee; India's support: 1.0
+        small quota, slow processing: 0.8
+      else: 1949-50 (Ceylon joined Aug 1950)
+    gatt:
+      by: 1948-12
+      base: 0.3
+      mods:
+        accession needs a negotiated schedule: 0.8
+      else: Annecy round 1949
+    commonwealth:
+      by: 1948-12
+      base: 0.0
+      mods:
+        before April 1949 members owed common allegiance to the Crown; Kerala has its own monarch: 0.0
+      else: only after the London Declaration (April 1949) and a formula for a separate
+        monarchy (as Malaya, 1957)
+  cpk_lines:
+    parliamentary: 0.35
+    agitation: 0.4
+    insurrection: 0.25
+shocks: []

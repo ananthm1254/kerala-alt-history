@@ -1,0 +1,1221 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name               = Muvattupuzha
+| type               = SLA
+| constituency_no    = 86
+| map_image          = File:Eranakulam district wise kerala assambly election 2016 constituency map.svg
+| map_caption        = Muvattupuzha within Ernakulam district 
+| state              = [[Kerala]]
+| district           = [[Ernakulam district|Ernakulam]]
+| loksabha_cons      = [[Idukki Lok Sabha constituency|Idukki]]
+| established        = 1957
+| reservation        = None
+| electors           = 1,86,254 (2026)<ref name="Electorate"/>
+| mla                = [[Mathew Kuzhalnadan]]
+| party              = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance           = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Muvattupuzha Assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]], India. It is one of the seven assembly segments that constitute the [[Idukki Lok Sabha constituency]].<ref>{{cite web|url= https://ernakulam.nic.in/legislative-assembly|title= State Assembly Constituencies in Ernakulam district, Kerala}}</ref> Since 2021, it has been represented by [[Mathew Kuzhalnadan]] of the [[Indian National Congress]].
+
+==Local self-governed segments==
+Muvattupuzha Assembly constituency is composed of the following local self-governed segments:<ref name="ekm">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/ernakulam.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Ernakulam district, Kerala.
+}}</ref>
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Muvattupuzha]]
+|Municipality
+|rowspan=10|[[Muvattupuzha Taluk|Muvattupuzha]]
+|-
+|2
+|[[Arakuzha]]
+|rowspan=11|Grama panchayat
+|-
+|3
+|[[Avoly]]
+|-
+|4
+|[[Ayavana]]
+|-
+|5
+|[[Kalloorkkad]]
+|-
+|6
+|[[Manjalloor]]
+|-
+|7
+|[[Marady]]
+|-
+|8
+|[[Paipra]]
+|-
+|9
+|[[Palakkuzha]]
+|-
+|10
+|[[Valakam, Ernakulam district|Valakam]]
+|-
+|11
+|[[Paingottoor]]
+|rowspan=2|[[Kothamangalam]]
+|-
+|12
+|[[Pothanikkad]]
+|}
+
+== Members of Legislative Assembly ==
+The following list contains all the members of the [[Kerala Legislative Assembly]] who have represented the Muvattupuzha Assembly constituency during various legislative assemblies.
+
+{| class="wikitable sortable"
+! Election
+! Niyama<br>Sabha
+! Name
+! colspan="2"|Party
+! Tenure
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+|1st
+| rowspan="2" |[[K. M. George (politician)|K. M. George]]
+| {{Full party name with color|rowspan=2|Indian National Congress}}
+|1957–1960
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|2nd
+|1960–1965
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|3rd
+|[[P. V. Abraham]]
+|{{Full party name with color|Communist Party of India}}
+|1967–1970
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|4th
+|[[Pennamma Jacob]]
+|{{Full party name with color|Independent (politician)}}
+|1970–1977
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|5th
+|[[P. C. Joseph]]
+|{{Full party name with color|Kerala Congress (B)}}
+|1977–1980
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|6th
+|rowspan="2" |V. V. Joseph
+|{{Full party name with color|Kerala Congress (Joseph)|dab=y|rowspan=2}}
+|1980–1982
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|7th
+|1982–1987
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|8th
+|A. V. Isaac
+|{{Full party name with color|Independent (politician)}}
+|1987–1991
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|9th
+|rowspan="3" |[[Johnny Nellore]]
+|{{Full party name with color|Kerala Congress (M)|dab=y|rowspan=1}}
+|1991–1996
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|10th
+|{{Full party name with color|Kerala Congress (Jacob)|dab=y|rowspan=2}}
+|1996–2001
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+| 11th
+|2001–2006
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|12th
+|[[Babu Paul]]
+|{{Full party name with color|Communist Party of India}}
+|2006–2011
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+|[[Joseph Vazhackan|Joseph Vazhakkan]]
+|{{Full party name with color|Indian National Congress}}
+|2011–2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|[[Eldo Abraham]]
+|{{Full party name with color|Communist Party of India}}
+|2016–2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+| rowspan="2"|[[Mathew Kuzhalnadan]]
+|{{Full party name with color|rowspan=2|Indian National Congress}}
+|rowspan="2"| Incumbent 
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+There were 1,86,254 registered voters in the Muvattupuzha constituency for the 2026 Kerala Assembly election.<ref name="Electorate">{{Cite web |title=Electorate Published as on 23 March 2026 |url=https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/electorate-published-as-on-23-march-2026.pdf |archive-date=7 May 2026 |archive-url=https://web.archive.org/web/20260507064812/https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/electorate-published-as-on-23-march-2026.pdf |date=23 March 2026 |publisher=Chief Electoral Officer, Kerala}}</ref>
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = [[Mathew Kuzhalnadan]]
+  |votes      = 89,914
+  |percentage = 60.69
+  |change     = {{gain}}16.06
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = N. Arun
+  |votes      = 47,085
+  |percentage = 31.79
+  |change     = {{loss}}8.57
+}}
+{{Election box candidate with party link
+  |party      = Twenty20 Party 
+  |candidate  = Sunny Kadoothazhe
+  |votes      = 9,840
+  |percentage = 6.64
+  |change     = {{loss}}2.74
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 683
+  |percentage = 0.46
+  |change     = {{gain}}0.16
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = Babu Mathew 
+  |votes      = 609
+  |percentage = 0.41
+  |change     = –
+}}
+{{Election box margin of victory|
+   |votes      = 42,829
+   |percentage = 28.90
+   |change     = {{gain}}24.63
+}}
+{{Election box turnout|
+   |votes      = 1,48,131
+   |percentage = 79.53
+   |change     = {{gain}}3.70
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = {{gain}}16.06
+}}
+{{Election box end}}
+
+===2021===
+There were 1,91,222 registered voters in the Muvattupuzha constituency for the 2021 Kerala Assembly election.<ref>{{Cite web |url=https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |title=Legislative Assembly 2021 |archive-url=https://web.archive.org/web/20260121075941/https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |website=ceo.kerala.gov.in |archive-date=21 January 2026|url-status=live}}</ref>
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[Mathew Kuzhalnadan]]
+  |votes      = 74,425
+  |percentage = 44.63
+  |change     = {{gain}}1.93
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India
+  |candidate  = [[Eldo Abraham]]
+  |votes      = 68,264
+  |percentage = 40.36
+  |change     = {{loss}}8.91
+}}
+{{Election box candidate
+  |party      = [[Twenty20 Party]]
+  |candidate  = Adv. C. N. Prakash
+  |votes      = 13,535
+  |percentage = 9.38
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = Jiji Joseph
+  |votes      = 7,527
+  |percentage = 5.21
+  |change     = {{loss}}1.63
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 427
+  |percentage = 0.30
+  |change     = {{loss}}0.15
+}}
+{{Election box candidate with party link
+  |party      = Socialist Unity Centre of India 
+  |candidate  = C. K. Thampi
+  |votes      = 176
+  |percentage = 0.12
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 6,961
+   |percentage = 4.27
+   |change     = {{loss}}2.30
+}}
+{{Election box turnout
+   |votes      = 1,45,005
+   |percentage = 75.83
+   |change     = {{loss}}4.32
+ }}
+ {{Election box gain with party link
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India
+   |swing      = {{gain}}1.93
+ }}
+ {{Election box end}}
+
+=== 2016 ===
+There were 1,77,939 registered voters in the Muvattupuzha constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[Eldo Abraham]]|votes=70,269|percentage=49.27|change={{increase}}3.81|}}{{Election box candidate with party link|party=Indian National Congress|candidate=[[Joseph Vazhackan]]|votes=60,894|percentage=42.70|change={{decrease}}7.20|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. J. Thomas|votes=9,759|percentage=6.84|change={{increase}}3.08|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=635|percentage=0.45|change=–}}
+{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=P. K. Aboobacker Thangal|votes=512|percentage=0.36|change=–}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=P. P. Moideenkunju|votes=426|percentage=0.30|change=–}}
+{{Election box candidate with party link|party=Independent politician|candidate=Justin T. D.|votes=121|percentage=0.08|change=–}}
+{{Election box margin of victory||votes=9,375|percentage=6.57|change={{gain}}2.13}}
+{{Election box turnout||votes=1,42,616|percentage=80.15|change={{gain}}4.87}}
+{{Election box gain with party link|winner=Communist Party of India|loser=Indian National Congress|swing={{gain}}3.81}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,54,440 registered voters in the Muvattupuzha constituency for the 2011 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[Joseph Vazhackan]]|votes=58,012|percentage=49.90|change=– |}}{{Election box candidate with party link|party=Communist Party of India|candidate=[[Babu Paul]]|votes=52,849|percentage=45.46|change={{loss}}5.07|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Jiji Joseph|votes=4,367|percentage=3.76|change={{gain}}1.02}}
+{{Election box candidate with party link|party=Independent politician|candidate=Biju Sreedharan|votes=546|percentage=0.47|change=–}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Boby Kaloor|votes=487|percentage=0.42|change=–}}
+{{Election box margin of victory||votes=5,163|percentage=4.44|change={{loss}}9.38}}
+{{Election box turnout||votes=1,16,261|percentage=75.28|change={{gain}}8.61}}
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India|swing=}}{{Election box end}}
+
+=== 2006 ===
+There were 1,43,555 registered voters in the Muvattupuzha constituency for the 2006 Kerala Assembly election.<ref>{{Cite web|title=Kerala 2006 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2006_ST_REP.pdf
+ |url-status=live|archive-url= 
+https://web.archive.org/web/20260109051444/http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2006_ST_REP.pdf
+ |archive-date=9 January 2026}}</ref>
+
+{{Election box begin | title=[[2006 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Communist Party of India
+  |candidate  = [[Babu Paul]]
+  |votes      = 48,338
+  |percentage = 50.53
+  |change     = {{gain}}7.58
+}}
+{{Election box candidate with party link
+  |party      = Democratic Indira Congress (Karunakaran)
+  |candidate  = [[Johnny Nellore|Adv. Johnny Nellore]]
+  |votes      = 35,113
+  |percentage = 36.70
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = P. C. Cyriac
+  |votes      = 5,407
+  |percentage = 5.65
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Johny
+  |votes      = 3,062
+  |percentage = 2.20
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = P. R. Vijayakumar
+  |votes      = 2,625
+  |percentage = 2.74
+  |change     = {{loss}}0.49
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Thomas Kallan
+  |votes      = 384
+  |percentage = 0.40
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Tom Jose
+  |votes      = 306
+  |percentage = 0.32
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Yokacharya Neelan Kallara
+  |votes      = 215
+  |percentage = 0.23
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Shiju Kuriakose
+  |votes      = 220
+  |percentage = 0.22
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 13,225
+   |percentage = 13.82
+   |change     = {{gain}}5.36
+}}
+{{Election box turnout
+   |votes      = 95,706
+   |percentage = 66.67
+   |change     = {{loss}}3.82
+ }}
+ {{Election box gain with party link
+   |winner     = Communist Party of India
+   |loser      = Kerala Congress (Jacob)
+   |swing      = {{gain}}7.58
+ }}
+ {{Election box end}}
+
+=== 2001 ===
+There were 1,49,151 registered voters in Muvattupuzha constituency for the 2001 Kerala Assembly election.<ref>{{Cite web|title=Kerala 2001 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2001_ST_REP.pdf
+ |url-status=live|archive-url= 
+https://web.archive.org/web/20260109060755/http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_2001_ST_REP.pdf
+ |archive-date=9 January 2026}}</ref>
+
+{{Election box begin | title=[[2001 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress (Jacob)
+  |candidate  = [[Johnny Nellore]]
+  |votes      = 54,031
+  |percentage = 51.41
+  |change     = {{gain}}1.82
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India
+  |candidate  = George Kunnappilly
+  |votes      = 45,138
+  |percentage = 42.95
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = P. C. Muraleedharan
+  |votes      = 3,395
+  |percentage = 3.23
+  |change     = {{gain}}0.11
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Adv. Tom Jose
+  |votes      = 2,542
+  |percentage = 2.42
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 8,893
+   |percentage = 8.46
+   |change     = {{loss}}1.64
+}}
+{{Election box turnout
+   |votes      = 1,05,131
+   |percentage = 70.49
+   |change     = {{loss}}1.32
+ }}
+ {{Election box hold with party link
+   |winner     = Kerala Congress (Jacob)
+   |swing      = {{gain}}1.82
+ }}
+ {{Election box end}}
+
+=== 1996 ===
+There were 1,42,720 registered voters in the Muvattupuzha constituency for the 1996 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1996 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1996_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1996 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress (Jacob)
+  |candidate  = [[Johnny Nellore]]
+  |votes      = 47,841
+  |percentage = 49.59
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = P. M. Thomas
+  |votes      = 38,145
+  |percentage = 38.54
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Alias Eradikunnel
+  |votes      = 4,602
+  |percentage = 4.77
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = M. N. Gangadharan
+  |votes      = 3,014
+  |percentage = 3.12
+  |change     = {{loss}}0.02
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. M. Musthafa
+  |votes      = 761
+  |percentage = 0.79
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Cherian Varughese
+  |votes      = 618
+  |percentage = 0.64
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = John Abraham 
+  |votes      = 262
+  |percentage = 0.27
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = A. M. Thomas
+  |votes      = 239
+  |percentage = 0.25
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Paulosekutty Vargese
+  |votes      = 195
+  |percentage = 0.20
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Thomas Ulahannan
+  |votes      = 184
+  |percentage = 0.19
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Joy Kurian
+  |votes      = 172
+  |percentage = 0.18
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Jayan Kunjunellan
+  |votes      = 152
+  |percentage = 0.16
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Kuruvilla Joseph 
+  |votes      = 150
+  |percentage = 0.16
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = John Joseph 
+  |votes      = 138
+  |percentage = 0.14
+  |change     = –
+}}
+{{Election box margin of victory
+  |votes      = 9,696
+  |percentage = 10.10
+  |change     = {{gain}}6.48
+}}
+{{Election box turnout
+   |votes      = 1,02,044
+   |percentage = 71.50
+   |change     = {{loss}}5.27
+ }}
+ {{Election box gain with party link
+   |winner     = Kerala Congress (Jacob)
+   |loser      = Kerala Congress (M)
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 1991 ===
+There were 1,37,723 registered voters in the Muvattupuzha constituency for the 1991 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1991 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1991_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1991 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress (M)
+  |candidate  = [[Johnny Nellore]]
+  |votes      = 51,783
+  |percentage = 49.59
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = A. V. Issac
+  |votes      = 48,004
+  |percentage = 45.97
+  |change     = {{loss}}1.32
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = T. S. Ravindranath
+  |votes      = 3,278
+  |percentage = 3.14
+  |change     = {{loss}}1.05
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Chhittoor Soman
+  |votes      = 377
+  |percentage = 0.36
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. V. Issac
+  |votes      = 364
+  |percentage = 0.35
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = United Communist Party of India
+  |candidate  = P. V. Ayyappan Nair Issac
+  |votes      = 262
+  |percentage = 0.25
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Issac
+  |votes      = 242
+  |percentage = 0.23
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = George Varkey
+  |votes      = 59
+  |percentage = 0.06
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Ramankutty Thanikkunnel
+  |votes      = 54
+  |percentage = 0.05
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 3,779
+   |percentage = 3.62
+   |change     = {{loss}}0.10
+}}
+{{Election box turnout
+   |votes      = 1,05,728
+   |percentage = 76.77
+   |change     = {{loss}}6.15
+ }}
+ {{Election box gain with party link
+   |winner     = Kerala Congress (M)
+   |loser      = Independent politician
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 1987 ===
+There were 1,12,650 registered voters in the Muvattupuzha constituency for the 1987 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1987 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1987_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1987 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Independent politician
+  |candidate  = A. V. Issac
+  |votes      = 43,970
+  |percentage = 47.29
+  |change     = {{gain}}0.62
+}}
+{{Election box candidate with party link
+  |party      = Kerala Congress
+  |candidate  = V. V. Joseph 
+  |votes      = 40,514
+  |percentage = 43.57
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = Ajith
+  |votes      = 3,395
+  |percentage = 4.19
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = James Manuel Kuruvithadam 
+  |votes      = 2,468
+  |percentage = 2.65
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. P. Mathai
+  |votes      = 912
+  |percentage = 0.98
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Ravi N. Kombanal
+  |votes      = 440
+  |percentage = 0.47
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = V. V. Joseph
+  |votes      = 255
+  |percentage = 0.27
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = P. S. Ayyappan Nair
+  |votes      = 121
+  |percentage = 0.13
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = M. K. Damodaran
+  |votes      = 79
+  |percentage = 0.08
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Scariah Varkey
+  |votes      = 68
+  |percentage = 0.07
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Bhakaran Itty
+  |votes      = 66
+  |percentage = 0.07
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = M. S. Sangameswaran
+  |votes      = 53
+  |percentage = 0.06
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = M. P. Issac
+  |votes      = 49
+  |percentage = 0.05
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Abraham George 
+  |votes      = 41
+  |percentage = 0.04
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = K. S. Akhileswaran 
+  |votes      = 29
+  |percentage = 0.03
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = K. A. Varkey
+  |votes      = 23
+  |percentage = 0.02
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 3,456
+   |percentage = 3.72
+   |change     = {{loss}}0.56
+}}
+{{Election box turnout
+   |votes      = 93,413
+   |percentage = 82.92
+   |change     = {{gain}}6.90
+ }}
+ {{Election box gain with party link
+   |winner     = Independent politician
+   |loser      = Kerala Congress (Joseph)
+   |swing      = {{gain}}0.62
+ }}
+ {{Election box end}}
+
+=== 1982 ===
+There were 94,613 registered voters in the Muvattupuzha constituency for the 1982 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1982 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1982_ST_REP.pdf}}</ref>{{#tag:ref|'''KCJ''' was an abbreviation used for [[Kerala Congress (Joseph)]], standing for '''Kerala Congress (I)'''. In election result tables, the standardised abbreviation '''KC(J)''' is used, as defined in Wikipedia’s political party data modules.|group= n}}
+
+{{Election box begin | title=[[1982 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress (Joseph)
+  |candidate  = Joseph Varkey
+  |votes      = 36,389
+  |percentage = 50.95
+  |change     = {{loss}}0.68
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Issac Varkey
+  |votes      = 33,332
+  |percentage = 46.67
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Govindan Kala
+  |votes      = 1,359
+  |percentage = 1.90
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Kunjan Kannan
+  |votes      = 349
+  |percentage = 0.47
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 3,057
+   |percentage = 4.28
+   |change     = {{loss}}0.63
+}}
+{{Election box turnout
+   |votes      = 71,921
+   |percentage = 76.02
+   |change     = {{loss}}0.75
+ }}
+ {{Election box hold with party link
+   |winner     = Kerala Congress (Joseph)
+   |loser      = Kerala Congress 
+   |swing      = {{loss}}0.68
+ }}
+ {{Election box end}}
+
+=== 1980 ===
+There were 93,794 registered voters in the Muvattupuzha constituency for the 1980 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1980 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1980_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1980 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress (Joseph)
+  |candidate  = V. Joseph 
+  |votes      = 37,044
+  |percentage = 51.63
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Kerala Congress
+  |candidate  = [[Johnny Nellore|Johny Nelloor Varkey (Johny Nelloor)]]
+  |votes      = 33,523
+  |percentage = 46.72
+  |change     = {{loss}}2.53
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Chacko Kuriakose
+  |votes      = 532
+  |percentage = 0.74
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = Bhakseran Itty
+  |votes      = 481
+  |percentage = 0.67
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = George Ulahamnan
+  |votes      = 94
+  |percentage = 0.13
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. P. Mathai
+  |votes      = 75
+  |percentage = 0.10
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 3,521
+   |percentage = 4.91
+   |change     = {{loss}}2.02
+}}
+{{Election box turnout
+   |votes      = 72,010
+   |percentage = 76.77
+   |change     = {{loss}}6.96
+ }}
+ {{Election box gain with party link
+   |winner     = Kerala Congress (Joseph) 
+   |loser      = Kerala Congress
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 1977 ===
+There were 81,742 registered voters in the Muvattupuzha constituency for the 1977 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1977 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1977_ST_REP.pdf}}</ref>{{#tag:ref|'''KCP''' was an earlier abbreviation used for [[Kerala Congress (B)]], standing for '''Kerala Congress (Pillai Group)'''. In election result tables, the standardised abbreviation '''KC(B)''' is used, as defined in Wikipedia’s political party data modules.|group= n}}
+
+{{Election box begin | title=[[1977 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress
+  |candidate  = [[P. C. Joseph]]
+  |votes      = 32,994
+  |percentage = 49.25
+  |change     = –
+}}
+{{Election box candidate with party link 
+  |party      = Kerala Congress (B)
+  |candidate  = Sunny Mannathukaran
+  |votes      = 28,349
+  |percentage = 42.32
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = [[Pennamma Jacob]]
+  |votes      = 2,249
+  |percentage = 3.36
+  |change     = {{loss}}33.39
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = E. I. Narayanan
+  |votes      = 1,950
+  |percentage = 2.91
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = M. P. Abraham 
+  |votes      = 1,450
+  |percentage = 2.16
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 4,645
+   |percentage = 6.93
+   |change     = {{gain}}3.09
+}}
+{{Election box turnout
+   |votes      = 68,435
+   |percentage = 83.73
+   |change     = {{gain}}8.22
+ }}
+ {{Election box gain with party link
+   |winner     = Kerala Congress
+   |loser      = Independent politician
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 1970 ===
+There were 73,786 registered voters in the Muvattupuzha constituency for the 1970 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1970 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1970_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1970 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Independent politician
+  |candidate  = [[Pennamma Jacob]]
+  |votes      = 20,651
+  |percentage = 37.35
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India
+  |candidate  = [[P. V. Abraham]]
+  |votes      = 18,527
+  |percentage = 33.51
+  |change     = {{loss}}9.37
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress (Organisation)
+  |candidate  = K. C. Paily
+  |votes      = 14,717
+  |percentage = 26.62
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. P. Mathai
+  |votes      = 715
+  |percentage = 1.29
+  |change     = {{gain}}0.25
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = P. K. Sreedharan 
+  |votes      = 680
+  |percentage = 1.23
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 2,124
+   |percentage = 3.84
+   |change     = {{loss}}8.08
+}}
+{{Election box turnout
+   |votes      = 55,716
+   |percentage = 75.51
+   |change     = {{loss}}4.75
+ }}
+ {{Election box gain with party link
+   |winner     = Independent politician
+   |loser      = Communist Party of India
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 1967 ===
+There were 63,954 registered voters in the Muvattupuzha constituency for the 1967 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1967 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1967_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1967 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Communist Party of India
+  |candidate  = [[P. V. Abraham]]
+  |votes      = 21,333
+  |percentage = 42.88
+  |change     = {{gain}}20.50
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = K. C. Paily
+  |votes      = 15,400
+  |percentage = 30.95
+  |change     = {{gain}}1.87
+}}
+{{Election box candidate with party link
+  |party      = Kerala Congress 
+  |candidate  = A. T. Pathrose
+  |votes      = 12,507
+  |percentage = 25.14
+  |change     = {{loss}}12.41
+}}
+{{Election box candidate with party link
+  |party      = Independent politician
+  |candidate  = C. P. Mathai
+  |votes      = 516
+  |percentage = 1.04
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 5,933
+   |percentage = 11.92
+   |change     = {{gain}}3.45
+}}
+{{Election box turnout
+   |votes      = 51,328
+   |percentage = 80.26
+   |change     = {{gain}}1.01
+ }}
+ {{Election box gain with party link
+   |winner     = Communist Party of India
+   |loser      = Kerala Congress 
+   |swing      = {{gain}}20.50
+ }}
+ {{Election box end}}
+
+=== 1965 ===
+There were 64,478 registered voters in the Muvattupuzha constituency for the 1965 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1965 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1965_ST_REP.pdf}}</ref> {{#tag:ref|Since no single party could form a ministry commanding a majority in the legislature, the election is regarded as abortive.|group= n}}
+
+{{Election box begin | title=[[1965 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Kerala Congress 
+  |candidate  = A. T. Pathrose
+  |votes      = 18,929
+  |percentage = 37.55
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = E. P. Poulose
+  |votes      = 14,659
+  |percentage = 29.08
+  |change     = {{loss}}32.51
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India
+  |candidate  = N. Parameswaran Nair
+  |votes      = 11,281
+  |percentage = 22.38
+  |change     = –
+}}
+{{Election box candidate with party link
+  |party      = Samyukta Socialist Party
+  |candidate  = K. V. Paul
+  |votes      = 5,546
+  |percentage = 11.00
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 4,270
+   |percentage = 8.47
+   |change     = {{loss}}14.07
+}}
+{{Election box turnout
+   |votes      = 51,100
+   |percentage = 79.25
+   |change     = {{gain}}8.22
+ }}
+ {{Election box gain with party link
+   |winner     = Kerala Congress 
+   |loser      = Indian National Congress 
+   |swing      = 
+ }}
+ {{Election box end}} 
+
+=== 1960 ===
+There were 60,612 registered voters in the Muvattupuzha constituency for the 1960 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1960 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1960_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1960 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = [[K. M. George (politician)|K. M. George]] 
+  |votes      = 33,520
+  |percentage = 61.59
+  |change     = {{gain}}11.87
+}}
+{{Election box candidate with party link
+  |party      = Independent politician 
+  |candidate  = K. C. Abraham
+  |votes      = 20,907
+  |percentage = 38.41
+  |change     = –
+}}
+{{Election box margin of victory
+   |votes      = 12,613
+   |percentage = 23.17
+   |change     = {{gain}}17.77
+}}
+{{Election box turnout
+   |votes      = 55,017
+   |percentage = 90.77
+   |change     = {{gain}}25.33
+ }}
+ {{Election box hold with party link
+   |winner     = Indian National Congress 
+   |swing      = {{gain}}11.87
+ }}
+ {{Election box end}} 
+
+=== 1957 ===
+There were 51,699 registered voters in the Muvattupuzha constituency for the 1957 Kerala Assembly election.<ref>{{Cite web|title=Kerala 1957 - Kerala - Election Commission of India |url= 
+http://webapp.ceo.kerala.gov.in/pdf/KLA/KL_1957_ST_REP.pdf}}</ref>
+
+{{Election box begin | title=[[1957 Kerala Legislative Assembly election]]: Muvattupuzha}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = [[K. M. George (politician)|K. M. George]] 
+  |votes      = 16,820
+  |percentage = 49.72
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India
+  |candidate  = Kuruvilla Mattai (Mathew)
+  |votes      = 14,993
+  |percentage = 44.32
+}}
+{{Election box candidate with party link
+  |party      = Samyukta Socialist Party
+  |candidate  = Bhakaran Nair G.
+  |votes      = 2,019
+  |percentage = 5.97
+}}
+{{Election box margin of victory
+   |votes      = 1,827
+   |percentage = 5.40
+   |change     = 
+}}
+{{Election box turnout
+   |votes      = 33,832
+   |percentage = 65.44
+   |change     = 
+ }}
+ {{Election box new seat win
+   |winner     = Indian National Congress 
+ }}
+ {{Election box end}}
+
+==See also==
+* [[Muvattupuzha]]
+* [[Ernakulam district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== Notes ==
+{{Reflist|group=n}}
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Ernakulam district]]
+[[Category:Muvattupuzha]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

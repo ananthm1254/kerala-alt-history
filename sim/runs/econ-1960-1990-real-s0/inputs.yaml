@@ -1,0 +1,10 @@
+run_id: econ-1960-1990-real-s0
+engine: econ
+period: 1960-1990
+seed: 0
+date_run: '2026-10-21'
+inputs:
+  draws: 1
+  mode: real
+  params: params/econ_production.yaml
+shocks: []

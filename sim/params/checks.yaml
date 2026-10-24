@@ -1,0 +1,11 @@
+# Consistency rules for `python -m kerala_sim.world check RUN` (sim/BUILD-PLAN.md P0, P4-3).
+# kind: continuity | range | sum | agree | registry; severity: error | warn. Columns absent from a run are skipped.
+- {id: pop-continuity,  kind: continuity, column: population_m,      max_rel_change: 0.01, severity: error}
+- {id: cpi-continuity,  kind: continuity, column: cpi_1939_100,      max_rel_change: 0.25, severity: warn}
+- {id: approval-range,  kind: range,      column: govt_approval_pct, lo: 0,  hi: 100, severity: error}
+- {id: intention-range, kind: range,      columns: [intention_ksc, intention_cpk], lo: 0, hi: 1, severity: error}
+- {id: rain-range,      kind: range,      column: rain_pct_normal,   lo: 0,  hi: 400, severity: warn}
+- {id: stock-range,     kind: range,      column: rice_stock_months, lo: 0,  hi: 12,  severity: warn}
+- {id: intention-sum,   kind: sum,        prefix: intention_, at_most: 1.000001, severity: error}
+- {id: pop-agree,       kind: agree,      a: population_m, b: econ_population_m, rel_tol: 0.005, severity: warn}
+- {id: office-dead,     kind: registry,   severity: error}

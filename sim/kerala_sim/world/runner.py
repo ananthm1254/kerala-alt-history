@@ -1,0 +1,415 @@
+from __future__ import annotations
+
+from dataclasses import asdict
+import json
+from pathlib import Path
+from typing import Callable
+
+import pandas as pd
+
+from .. import calendar, paths, runlog
+from ..runlog import _plain
+from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
+from .errors import ModeError, PostError, SchemaError
+from .events import load_taxonomy, reset_counters
+from .modes import Modes
+from . import order, registry, schema
+from .order import _phase_index
+from .state import World
+
+CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec", "S/D/T/L": "when due"}
+REQUIRED_POST_FIELDS = ("kind", "frm", "to", "amount_lakh")
+
+
+def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict, mode: str = "native") -> None:
+    """Check each post against the engine's declared kinds and tag it with the engine key. A shadow engine's posts
+    are checked but stay in its shadow record only (merged there by _merge_result_into_record)."""
+    engine_posts = getattr(engine, "posts", ())
+    for p in getattr(res, "posts", []):
+        if not isinstance(p, dict):
+            raise PostError(f"Post must be a dict, got {type(p)}")
+        for req in REQUIRED_POST_FIELDS:
+            if req not in p:
+                raise PostError(f"Engine '{engine.key}' post missing required field '{req}': {p}")
+        kind = p["kind"]
+        if not any(kind == allowed or kind.startswith(allowed) for allowed in engine_posts):
+            raise PostError(
+                f"Engine '{engine.key}' declared posts {engine_posts}, "
+                f"which does not match post kind '{kind}'"
+            )
+        p.setdefault("engine", engine.key)
+        if mode != "shadow":
+            record["posts"].append(p)
+
+
+def _merge_result_into_record(
+    res: Result, record: dict, top_indicators: dict, mode: str, engine_key: str
+) -> None:
+    if mode == "shadow":
+        if engine_key not in record["shadow"]:
+            record["shadow"][engine_key] = asdict(res)
+        else:
+            s_rec = record["shadow"][engine_key]
+            s_rec["events"].extend(res.events)
+            s_rec["draws"].extend(res.draws)
+            s_rec["indicators"].update(res.indicators)
+            s_rec["proposals"].extend(res.proposals)
+            s_rec["registry"].extend(res.registry)
+            s_rec["assumptions"].extend(res.assumptions)
+            s_rec["posts"].extend(res.posts)
+    else:
+        record["events"].extend(res.events)
+        record["draws"].extend(res.draws)
+        top_indicators.update(res.indicators)
+        record["proposals"].extend(res.proposals)
+        record["registry"].extend(res.registry)
+
+
+def should_step(engine, tick: Tick, due_for_engine: list) -> bool:
+    """True if "M" in cadence; or "A" in cadence and tick.kickoff; or "Q" in cadence and tick.month in (3,6,9,12);
+    or any of S, D, T, L in cadence and due_for_engine is non-empty."""
+    cad = getattr(engine, "cadence", frozenset())
+    if "M" in cad:
+        return True
+    if "A" in cad and tick.kickoff:
+        return True
+    if "Q" in cad and tick.month in (3, 6, 9, 12):
+        return True
+    if any(k in cad for k in ("S", "D", "T", "L")) and bool(due_for_engine):
+        return True
+    return False
+
+
+def make_world(
+    seed: int,
+    engines_path: Path | None = None,
+    modes_path: Path | None = None,
+    only: list[str] | None = None,
+    modes: Modes | None = None,
+    run_id: str = "",
+    schema_path: Path | None = None,
+) -> World:
+    """Load engines (registry.load_engines; default path = paths.SIM / "params" / "engines.yaml"), sort them
+    (order.sort), load modes (default paths.SIM / "params" / "world_modes.yaml") unless `modes` is given, build
+    World, set world.engines to the sorted list, world.owner from check_ownership."""
+    eng_p = engines_path or (paths.SIM / "params" / "engines.yaml")
+    raw_engines = registry.load_engines(eng_p, only=only)
+    sorted_engines = order.sort(raw_engines)
+    sch = schema.load(schema_path)
+    problems = sch.check_engines(sorted_engines)
+    if problems:
+        raise SchemaError("; ".join(problems))
+    if modes is None:
+        m_p = modes_path or (paths.SIM / "params" / "world_modes.yaml")
+        modes = Modes.from_yaml(m_p)
+    world = World(seed=seed, engines=sorted_engines, modes=modes, run_id=run_id, schema=sch)
+    world.engines = sorted_engines
+    world.owner = registry.check_ownership(sorted_engines)
+    world.queue = []
+    return world
+
+
+def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = None) -> dict:
+    """One month. Steps, in phase order:
+    1. world.tick = tick; world.snapshot_lag()
+    2. dues = calendar.due(tick.year, tick.month) if dues is None; group by d.engine
+    3. for each phase in PHASES:
+         non-iterating engines step, handle events, dispatch events
+         iterating engines step, handle events, fixed-point loop
+    4. record["indicators"] = {"period": tick.label, **indicators}  (period first)
+    5. world.history[tick.label] = record; return record
+    While the month runs, world.month_record is the record being built (the ledger engine reads its "posts").
+    Record keys, always present: events, draws, indicators, proposals, registry, by_engine, shadow, posts, handled."""
+    world.tick = tick
+    world.snapshot_lag()
+    reset_counters(tick.label)
+    if not hasattr(world, "queue"):
+        world.queue = []
+
+    if dues is None:
+        dues = calendar.due(tick.year, tick.month)
+
+    record = {
+        "events": [],
+        "draws": [],
+        "indicators": {},
+        "proposals": [],
+        "registry": [],
+        "by_engine": {},
+        "shadow": {},
+        "posts": [],
+        "handled": [],
+    }
+    top_indicators = {}
+    world.month_record = record          # the month so far, for close-phase readers such as the ledger (not saved)
+
+    incoming_queue = list(world.queue)
+    world.queue = []
+    same_month_events: dict[str, list[dict]] = {e.key: [] for e in world.engines}
+    taxonomy = load_taxonomy()
+
+    all_phases = list(PHASES) + [""]
+    for phase_name in all_phases:
+        phase_engines = [e for e in world.engines if getattr(e, "phase", "") == phase_name]
+        if not phase_engines:
+            continue
+
+        non_iterating = [e for e in phase_engines if not getattr(e, "iterate", False)]
+        iterating = [e for e in phase_engines if getattr(e, "iterate", False)]
+
+        for engine in non_iterating:
+            mode = world.mode_of(engine.key, tick.year)
+            if mode == "off":
+                record["by_engine"][engine.key] = {
+                    "mode": "off",
+                    "stepped": False,
+                    "assumptions": [],
+                    "due": [],
+                }
+                continue
+
+            if engine.key not in world._initialised:
+                engine.init(world, tick)
+                world._initialised.add(engine.key)
+
+            # 1. Event handling before step
+            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            s_events = same_month_events[engine.key]
+            rng_h = world.streams.get(engine.key + ":handle", tick.year)
+            for ev in q_events + s_events:
+                record["handled"].append({"event": ev["id"], "engine": engine.key})
+                res_h = engine.handle(world, tick, ev, rng_h)
+                _check_and_record_posts(engine, res_h, record, mode)
+                _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
+
+            # 2. Engine step
+            rng = world.streams.get(engine.key, tick.year)
+            due_e = [
+                d for d in dues
+                if getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") in engine.answers()
+            ]
+
+            stepped = False
+            if mode == "import":
+                if canon_source is None:
+                    raise ModeError(f"Engine '{engine.key}' is in import mode but canon_source is None")
+                res = engine.load_canon(world, tick, canon_source)
+                world._imported.add(engine.key)
+                stepped = True
+            else:  # native or shadow
+                if engine.key in world._imported and engine.key not in world._handed_over:
+                    engine.handover(world, tick, canon_source)
+                    world._handed_over.add(engine.key)
+                if should_step(engine, tick, due_e):
+                    res = engine.step(world, tick, due_e, rng)
+                    stepped = True
+                else:
+                    res = Result()
+
+            _check_and_record_posts(engine, res, record, mode)
+            _merge_result_into_record(res, record, top_indicators, mode, engine.key)
+
+            record["by_engine"][engine.key] = {
+                "mode": mode,
+                "stepped": stepped,
+                "assumptions": res.assumptions,
+                "due": [getattr(d, "id", d.get("id") if isinstance(d, dict) else "") for d in due_e],
+            }
+
+            # 3. Dispatch res.events
+            e_phase_idx = _phase_index(engine)
+            for ev in res.events:
+                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+                    for other in world.engines:
+                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
+                            same_month_events[other.key].append(ev)
+                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
+                        if ev not in world.queue:
+                            world.queue.append(ev)
+
+        for engine in iterating:
+            mode = world.mode_of(engine.key, tick.year)
+            if mode == "off":
+                record["by_engine"][engine.key] = {
+                    "mode": "off",
+                    "stepped": False,
+                    "assumptions": [],
+                    "due": [],
+                }
+                continue
+
+            if engine.key not in world._initialised:
+                engine.init(world, tick)
+                world._initialised.add(engine.key)
+
+            # Queued and same-month event handling before step/solve
+            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            s_events = same_month_events[engine.key]
+            rng_h = world.streams.get(engine.key + ":handle", tick.year)
+            for ev in q_events + s_events:
+                record["handled"].append({"event": ev["id"], "engine": engine.key})
+                res_h = engine.handle(world, tick, ev, rng_h)
+                _check_and_record_posts(engine, res_h, record, mode)
+                _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
+
+            rng = world.streams.get(engine.key, tick.year)
+            due_e = [
+                d for d in dues
+                if getattr(d, "engine", d.get("engine") if isinstance(d, dict) else "") in engine.answers()
+            ]
+
+            stepped = False
+            res = Result()
+            if mode == "import":
+                if canon_source is None:
+                    raise ModeError(f"Engine '{engine.key}' is in import mode but canon_source is None")
+                res = engine.load_canon(world, tick, canon_source)
+                world._imported.add(engine.key)
+                stepped = True
+            else:
+                if engine.key in world._imported and engine.key not in world._handed_over:
+                    engine.handover(world, tick, canon_source)
+                    world._handed_over.add(engine.key)
+                try:
+                    if should_step(engine, tick, due_e):
+                        res = engine.step(world, tick, due_e, rng)
+                        stepped = True
+                except NotImplementedError:
+                    res = Result()
+
+            _check_and_record_posts(engine, res, record, mode)
+            _merge_result_into_record(res, record, top_indicators, mode, engine.key)
+
+            record["by_engine"][engine.key] = {
+                "mode": mode,
+                "stepped": stepped,
+                "assumptions": res.assumptions,
+                "due": [getattr(d, "id", d.get("id") if isinstance(d, dict) else "") for d in due_e],
+            }
+
+            e_phase_idx = _phase_index(engine)
+            for ev in res.events:
+                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+                    for other in world.engines:
+                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
+                            same_month_events[other.key].append(ev)
+                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
+                        if ev not in world.queue:
+                            world.queue.append(ev)
+
+        # Fixed point block for this phase
+        active_iterating = [e for e in iterating if world.mode_of(e.key, tick.year) != "off"]
+        if active_iterating:
+            max_sweeps = 12
+            tolerance = 1e-6
+            converged = False
+            last_max_change = 0.0
+            for it in range(max_sweeps):
+                max_change = 0.0
+                for eng in active_iterating:
+                    ch = eng.solve(world, tick, it)
+                    if ch > max_change:
+                        max_change = ch
+                last_max_change = max_change
+                if max_change < tolerance:
+                    converged = True
+                    break
+            if not converged:
+                record["draws"].append({
+                    "kind": "nonconvergence",
+                    "phase": phase_name,
+                    "sweeps": max_sweeps,
+                    "max_change": last_max_change,
+                })
+
+    record["indicators"] = {"period": tick.label, **top_indicators}
+    world.history[tick.label] = record
+    return record
+
+
+def run(
+    world: World,
+    start: str,
+    end: str,
+    canon_source=None,
+    calendar_fn: Callable[[int, int], list] | None = None,
+) -> World:
+    """For each label in contract.labels(start, end): step_month(world, Tick(y, m), canon_source,
+    dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)"""
+    for lbl in labels(start, end):
+        y, m = parse_label(lbl)
+        tick = Tick(y, m)
+        dues = calendar_fn(y, m) if calendar_fn is not None else None
+        step_month(world, tick, canon_source=canon_source, dues=dues)
+        if world.halt:
+            break
+    return world
+
+
+def write_run(world: World, period: str, tag: str = "", log: bool = True, summary: str = "") -> Path:
+    """with runlog.Run(engine="world", period=period, seed=world.seed, tag=tag, log=log, overwrite=True,
+                     inputs={"engines": [e.key for e in world.engines], "modes": <rules list>}, summary=summary) as r:
+        r.save_json("months", {label: rec without "shadow"})
+        r.save_table("indicators", DataFrame([rec["indicators"] for rec in history.values()]))
+        r.save_json("proposals", [p for rec in history.values() for p in rec["proposals"]])
+        for each shadow engine key: write r.dir/"shadow"/key/"months.json" = {label: rec["shadow"][key]}
+        world.save(r.dir / "world")
+    world.run_id = r.run_id; return r.dir"""
+    inputs = {
+        "engines": [e.key for e in world.engines],
+        "modes": [dict(r) for r in world.modes.rules],
+        "halt": world.halt,
+    }
+    with runlog.Run(
+        engine="world",
+        period=period,
+        seed=world.seed,
+        tag=tag,
+        log=log,
+        overwrite=True,
+        inputs=inputs,
+        summary=summary,
+    ) as r:
+        for rec in world.history.values():          # native events made before the run id existed (legislature)
+            for e in rec.get("events", []):
+                if e.get("run_id") == "world-run":
+                    e["run_id"] = r.run_id
+                    e["marker"] = f"(S: {r.run_id})"
+            for p in rec.get("proposals", []):
+                if p.get("run_id") == "world-run":
+                    p["run_id"] = r.run_id
+        clean_months = {
+            lbl: {k: v for k, v in rec.items() if k != "shadow"}
+            for lbl, rec in world.history.items()
+        }
+        r.save_json("months", clean_months)
+        indicators_list = [rec["indicators"] for rec in world.history.values()]
+        df = pd.DataFrame(indicators_list)
+        r.save_table("indicators", df)
+        proposals = [p for rec in world.history.values() for p in rec.get("proposals", [])]
+        r.save_json("proposals", proposals)
+
+        for p in proposals:
+            if "report_md" in p and p.get("report_md") is not None:
+                rep_dir = r.dir / "reports"
+                rep_dir.mkdir(parents=True, exist_ok=True)
+                (rep_dir / f"{p['id']}.md").write_text(p["report_md"], encoding="utf-8")
+
+        shadow_keys = set()
+        for rec in world.history.values():
+            shadow_keys.update(rec.get("shadow", {}).keys())
+
+        for skey in shadow_keys:
+            sdir = r.dir / "shadow" / skey
+            sdir.mkdir(parents=True, exist_ok=True)
+            shadow_months = {
+                lbl: rec["shadow"][skey]
+                for lbl, rec in world.history.items()
+                if skey in rec.get("shadow", {})
+            }
+            (sdir / "months.json").write_text(json.dumps(_plain(shadow_months), indent=1), encoding="utf-8")
+
+        world.save(r.dir / "world")
+
+    world.run_id = r.run_id
+    return r.dir

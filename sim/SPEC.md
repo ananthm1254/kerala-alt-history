@@ -27,7 +27,8 @@ Suggested, not required. Change them as the project grows.
 - Demography (population, births, deaths, migration, urbanisation, literacy)
 - Economy (output by sector, prices, wages, trade, fiscal accounts, exchange rate, remittances)
 - Agriculture and climate (monsoon, crop yields, food supply)
-- Politics (government approval and stability, by-elections, scheduled elections)
+- Politics (government approval and stability, by-elections, scheduled elections): built as the `politics/`
+  package (see `kerala_sim/politics/README.md` and the `/politics` command)
 - Sport calendar (scheduled competitions in that period)
 
 Engines should pass outputs to each other where it makes sense (a monsoon failure lowers farm

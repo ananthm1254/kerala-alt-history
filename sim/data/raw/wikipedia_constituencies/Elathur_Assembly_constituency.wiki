@@ -1,0 +1,209 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| name            = Elathur
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  26
+| map_image = File:Elattur.Korappuzha.jpg
+| map_caption = Korappuzha Bridge name board in Elathur Assembly constituency
+| established     = 2008
+| reservation     = None
+| electors        = 2,11,797 (2026)
+| mla             = [[Vidya Balakrishnan]]
+| party           = [[Indian National Congress|INC]]
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kozhikode district|Kozhikode]]
+}}  
+'''Elathur State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Kozhikode Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kozhikode.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = State Assembly constituencies in Kozhikode district, Kerala.
+ |access-date         = 7 September 2019
+ |archive-date         = 8 September 2019
+ |archive-url         = https://web.archive.org/web/20190908212832/http://www.ceo.kerala.gov.in/kozhikode.html
+ |url-status         = dead
+ }}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly election]], the current MLA is [[Vidya Balakrishnan]] of [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Elathur Assembly constituency is composed of the following six wards of the [[Kozhikode Municipal Corporation]] ([[Elathur, Kozhikode|Elathur]]) in [[Kozhikode]] [[Tehsil|Taluk]], and 6 [[Gram Panchayat]]s in the same [[Tehsil|Taluk]]:<ref name="kkd">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kozhikode.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Kozhikode District
+ |access-date         = 7 September 2019
+ |archive-date         = 8 September 2019
+ |archive-url         = https://web.archive.org/web/20190908212832/http://www.ceo.kerala.gov.in/kozhikode.html
+ |url-status         = dead
+ }}</ref>
+
+{|class="wikitable sortable" style="font-size: 95%;" 
+|+ '''Wards of [[Kozhikode Municipal Corporation]] in Elathur Constituency'''
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+|-
+|1 
+|[[Elathur, Kozhikode|Elathur]]
+|2
+|Chettikulam
+|3
+|Eranjikkal
+|-
+|4
+|Puthur
+|5
+|Mokavur
+|75
+|Puthiyappa
+|}
+{{srn}}
+{| class="wikitable sortable static-row-numbers static-row-header-hash"
+|+Other Local Bodies in Elathur Constituency
+|- bgcolor="#CCCCCC" align="center"
+!width="100px" | Name
+!width="130px" | Local Body Type
+!width="100px" | [[Tehsil|Taluk]]
+|-
+| [[Chelannur]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|-
+| [[Kakkodi]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|-
+| [[Kakkur]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|-
+| [[Parambil Bazar|Kuruvattur]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|-
+| [[Nanmanda]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|-
+| [[Thalakkulathur]]
+| [[Gram panchayat|Grama panchayat]]
+| [[Kozhikode]]
+|}
+
+== Members of Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+
+'''Key'''
+{{Party index link|Nationalist Congress Party }}
+{| class="wikitable sortable" width="50%"
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Niyama
+Sabha
+! style="background-color:#666666; color:white" |Member
+! colspan="2" style="background-color:#666666; color:white" |Party
+! style="background-color:#666666; color:white" |Tenure
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+| rowspan="3" |[[A. K. Saseendran]]
+| {{Party name with color|Nationalist Congress Party|rowspan=3}}
+|2011 – 2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|2016 - 2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+|2021-2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|[[Vidya Balakrishnan|Adv Vidya Balakrishnan]]
+|{{Full party name with color|Indian National Congress}}
+|2026-
+|}
+
+== Election results ==
+
+===2026===
+There were 2,11,797 registered voters in Elathur constituency for the 2026 legislative assembly election.
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Elathur}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[Adv Vidya Balakrishnan]]|votes=77,662|percentage=43.69|change=-|}}
+{{Election box  candidate with party link|party=Nationalist Congress Party (Sharadchandra Pawar)|candidate=[[A. K. Saseendran]]|votes=65,500|percentage=36.85|change={{New}} }}
+{{Election box candidate with party link|party=BJP|candidate=T. Devadas|votes=31,510|percentage=17.73|change={{loss}}1.75}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=729|percentage=0.41|change={{loss}}0.08}}
+{{Election box  candidate with party link|party=Independent|candidate=V. K. Saseendran s/o Ramakrishnan|votes=726|percentage=0.41|change=-|}}
+{{Election box  candidate with party link|party=Nationalist Congress Party|candidate=P. K. Saseendran s/o Sabudasan|votes=692|percentage=0.39|change={{loss}}50.50}}
+{{Election box  candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=P. M. Sreekumar|votes=481|percentage=0.27|change=-|}}
+{{Election box candidate with party link|party=Aam Aadmi Party|candidate=Abdul Basith Atholi|votes=348|percentage=0.20|change=}}
+{{Election box  candidate with party link|party=Independent|candidate=Adv. Sumin S. Nedungadan|votes=117|percentage=0.07|change=-|}}
+{{Election box margin of victory|
+   |votes      = 12,162
+   |percentage = 6.84
+   |change     = {{loss}}16.59
+}}
+{{Election box turnout||votes=1,77,765|percentage=83.93|change={{gain}}3.08}}
+{{Election box gain with party link|
+   |winner     = Indian National Congress 
+   |loser      = Nationalist Congress Party
+   |swing      = -|
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,03,267 registered voters in the constituency for the 2021 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2021, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2021|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Elathur}}
+{{Election box winning candidate with party link|party=Nationalist Congress Party|candidate=[[A. K. Saseendran]]|votes=83,639|percentage=50.89|change={{increase}}2.24}}
+{{Election box candidate with party link|party=Democratic Congress Kerala
+|candidate=Sulfikar Mayoori|votes=45,137|percentage=27.46|change=-}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=T. P. Jayachandran Master|votes=32,010|percentage=19.48|change={{increase}}0.96}}
+
+{{Election box candidate with party link|party=Welfare Party of India|candidate=Tahir Mokandi|votes=2,000|percentage=0.73|change=-}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=986|percentage=0.48|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=P. K. Radhakrishnan|votes=580|percentage=0.35|change=-}}
+
+{{Election box margin of victory||votes=38,502|percentage=23.43|change={{increase}}4.93}}
+{{Election box turnout||votes=1,64,350|percentage=80.85|change={{decrease}}2.43}}
+{{Election box hold with party link|winner=Left Democratic Front (Kerala)|swing={{increase}}2.24}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,88,528 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Elathur}}
+{{Election box candidate with party link|party=Left Democratic Front (Kerala)|candidate=A. K. Saseendran|votes=76,387|percentage=48.65|change={{decrease}}1.49}}
+{{Election box candidate with party link|party=Janata Dal (United)|candidate=Kishen Chand|votes=47,450|percentage=30.15|change=-}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Rajan Nair|votes=29,070|percentage=18.52|change={{increase}}9.63}}
+{{Election box candidate with party link|party=Independent politician|candidate=Krishnan|votes=1,724|percentage=1.10|change=-}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Raghu|votes=1,142|percentage=0.73|change=}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=986|percentage=0.63|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Useffali P. M.|votes=367|percentage=0.23|change=-}}{{Election box margin of victory||votes=29,057|percentage=18.50|change={{increase}}7.56}}
+{{Election box turnout||votes=1,57,006|percentage=83.28|change={{increase}}1.04}}{{Election box hold with party link|winner=Left Democratic Front (Kerala)|swing={{decrease}}1.49}}{{Election box end}}
+
+=== 2011 ===
+There were 1,62,830 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Elathur}}
+{{Election box candidate with party link|party=Left Democratic Front (Kerala)|candidate=A. K. Saseendran|votes=67,143|percentage=50.14|change=-}}
+{{Election box candidate with party link|party=Socialist Janata (Democratic)|candidate=Shaikh P. Harriz|votes=52,489|percentage=39.20|change=-}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=V. V. Rajan|votes=11,901|percentage=8.89|change=-}}
+{{Election box candidate with party link|party=Independent politician|candidate=A. Sasindran|votes=1,402|percentage=1.05|change=-}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Ramesh Nanmanda|votes=971|percentage=0.73|change=-}}{{Election box margin of victory||votes=14,654|percentage=10.94|change=}}
+{{Election box turnout||votes=1,57,006|percentage=82.24|change=}}{{Election box new seat win|winner=Left Democratic Front (Kerala)}}{{Election box end}}{{notelist}}
+
+== See also ==
+* [[Elathur, Kozhikode|Elathur]]
+* [[Kozhikode district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Kozhikode district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

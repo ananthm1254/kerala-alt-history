@@ -1,0 +1,54 @@
+# Policy effects for the politics engine (shock type `policy`, engine: politics). Each policy, once enacted, adds its
+# effects every year it is in force (until a `policy_repeal` shock): `grievance` adds to (negative: relieves) the
+# yearly hurt on an issue for the target groups; `approval` shifts the government's approval target for them.
+# `concedes` marks movements on those issues as conceded (co-optation). Targets: community / class / division /
+# language / seats lists (see sentiment.filt). All sizes are assumptions (A-PO-PL), set by analogy with the society
+# engine's reform blows; edit or add policies freely, and log changes in ENGINES.md.
+land_tenure_fixity:          # fixity of tenure, fair rent, no eviction (cf. Malabar Tenancy Act, Travancore Pattom Proclamation)
+  concedes: [land]
+  effects:
+    - {target: {class: [tenant]}, grievance: {land: -0.25}, approval: 0.06}
+    - {target: {class: [owner]}, approval: -0.08}
+land_ceiling_redistribution: # ceiling on holdings, surplus land to tenants and labourers (cf. Kerala Land Reforms 1969)
+  concedes: [land]
+  effects:
+    - {target: {class: [tenant, labourer]}, grievance: {land: -0.35}, approval: 0.08}
+    - {target: {class: [owner]}, grievance: {land: 0.10}, approval: -0.15}
+agricultural_minimum_wage:
+  concedes: [wages]
+  effects:
+    - {target: {class: [labourer]}, grievance: {wages: -0.20}, approval: 0.05}
+    - {target: {class: [owner]}, approval: -0.04}
+industrial_relations_act:    # union recognition, conciliation, minimum wages in factories and plantations
+  concedes: [wages]
+  effects:
+    - {target: {class: [worker]}, grievance: {wages: -0.20}, approval: 0.05}
+    - {target: {class: [business]}, approval: -0.06}
+food_rationing:              # statutory rationing and procurement
+  effects:
+    - {target: null, grievance: {prices: -0.15}, approval: 0.02}
+    - {target: {class: [owner]}, approval: -0.03}
+reservation_in_public_jobs:  # quotas for the former slave castes and backward communities
+  concedes: [caste]
+  effects:
+    - {target: {community: [bonded]}, grievance: {caste: -0.25}, approval: 0.06}
+    - {target: {community: [avarna]}, grievance: {caste: -0.10}, approval: 0.03}
+    - {target: {community: [savarna]}, approval: -0.05}
+minority_language_rights:    # Kannada/Tulu and Tamil in schools, courts and administration of their taluks
+  concedes: [language]
+  effects:
+    - {target: {language: [other]}, grievance: {language: -0.30}, approval: 0.06}
+state_control_of_schools:    # cf. the Kerala Education Bill 1957: pay and appointment of aided-school teachers
+  effects:
+    - {target: {community: [christian]}, grievance: {religion: 0.35}, approval: -0.12}
+    - {target: {community: [savarna]}, grievance: {religion: 0.10}, approval: -0.04}
+    - {target: {class: [middle]}, approval: 0.03}
+anti_corruption_commission:
+  concedes: [corruption]
+  effects:
+    - {target: null, grievance: {corruption: -0.10}, approval: 0.02}
+crown_powers_curtailed:      # constitutional amendment reducing the ruler's reserve powers
+  concedes: [crown]
+  effects:
+    - {target: null, grievance: {crown: -0.10}}
+    - {target: {community: [savarna]}, approval: -0.03}

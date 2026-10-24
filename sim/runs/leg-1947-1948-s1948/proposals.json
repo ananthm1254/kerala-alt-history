@@ -1,0 +1,62 @@
+[
+ {
+  "id": "leg-constitution_call-1947-11-01-1",
+  "kind": "constitution_call",
+  "iso": "1947-11-01",
+  "date": "1 November",
+  "p": 0.556,
+  "text": "The call for a Constituent Assembly (canon: the call begins in 1947-48, D7). Who moves it: government resolution 36% (moved by Pattom A. Thanu Pillai; passes 100%; 56% given that the call succeeds); royal proclamation 18% (moved by Chithira Thirunal; passes 100%; 28% given that the call succeeds); opposition resolution 44% (moved by A. K. Gopalan; passes 23%; 16% given that the call succeeds); backbench resolution 3% (moved by R. K. Krishna Bhat; passes 24%; 1% given that the call succeeds). Recommended: government resolution by Pattom A. Thanu Pillai in the 1948-spring session (timing shares {'1947-winter': 0.15, '1948-spring': 0.4, '1948-budget': 0.25, '1948-winter': 0.2})",
+  "run_id": "leg-1947-1948-s1948",
+  "shock": {
+   "id": "leg-constitution_call-1947-11-01-1",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The call for a Constituent Assembly (canon: the call begins in 1947-48, D7). Who moves it: government resolution 36% (moved by Pattom A. Thanu Pillai; passes 100%; 56% given that the call succeeds); royal proclamation 18% (moved by Chithira Thirunal; passes 100%; 28% given that the call succeeds); opposition resolution 44% (moved by A. K. Gopalan; passes 23%; 16% given that the call succeeds); backbench resolution 3% (moved by R. K. Krishna Bhat; passes 24%; 1% given that the call succeeds). Recommended: government resolution by Pattom A. Thanu Pillai in the 1948-spring session (timing shares {'1947-winter': 0.15, '1948-spring': 0.4, '1948-budget': 0.25, '1948-winter': 0.2})",
+   "type": "constitution",
+   "decision": "call",
+   "value": {
+    "mover": "government_resolution",
+    "by": "Pattom A. Thanu Pillai",
+    "session": "1948-spring"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "id": "leg-constitution_form-1947-11-01-2",
+  "kind": "constitution_form",
+  "iso": "1947-11-01",
+  "date": "1 November",
+  "p": 0.786,
+  "text": "The form of the constituent body: assembly as ca 79% (160 members; 28.2 months median, 13.1-61.7; about 934 amendments moved; stall risk 25%); elected ca 11% (160 members; 15.1 months median, 7.0-33.2; about 947 amendments moved; stall risk 14%); mixed ca 6% (217 members; 29.6 months median, 13.9-65.2; about 1355 amendments moved; stall risk 26%); commission act 5% (160 members; 10.0 months median, 4.6-22.1; about 703 amendments moved; stall risk 6%). Recommended: assembly as ca",
+  "run_id": "leg-1947-1948-s1948",
+  "shock": {
+   "id": "leg-constitution_form-1947-11-01-2",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The form of the constituent body: assembly as ca 79% (160 members; 28.2 months median, 13.1-61.7; about 934 amendments moved; stall risk 25%); elected ca 11% (160 members; 15.1 months median, 7.0-33.2; about 947 amendments moved; stall risk 14%); mixed ca 6% (217 members; 29.6 months median, 13.9-65.2; about 1355 amendments moved; stall risk 26%); commission act 5% (160 members; 10.0 months median, 4.6-22.1; about 703 amendments moved; stall risk 6%). Recommended: assembly as ca",
+   "type": "constitution",
+   "decision": "form",
+   "value": "assembly_as_ca"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "id": "leg-constitution_questions_preview-1947-11-01-3",
+  "kind": "constitution_questions_preview",
+  "iso": "1947-11-01",
+  "date": "1 November",
+  "p": 1.0,
+  "text": "Preview of the contested questions under assembly as ca (outcome probabilities; each is proposed again when the body reaches it): The Crown's powers, or a republic: constitutional monarchy with codified reserve powers 78%, ceremonial monarchy (no reserve powers, Swedish model) 22%; Language and the minority taluks: entrench the 1947 settlement (Malayalam national; local languages in minority taluks) 98%, Malayalam only in the constitution; minority languages left to statute 2%; Reservation: keep reserved seats for former slave castes; the rest left to Parliament 100%; Property and land reform: right to property, compensation fixed by law, land reform laws protected 100%; Religion and education: secular state; aided schools regulated, minority rights protected 97%, state control of all aided schools 3%; The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 95%, German-style MMP written into the constitution 5%; Emergency powers: emergency on ministerial advice, Assembly approval within 30 days 100%; The State Council: an elected senate 61%, keep the State Council with a delaying power 39%",
+  "run_id": "leg-1947-1948-s1948",
+  "shock": {
+   "id": "leg-constitution_questions_preview-1947-11-01-3",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Preview of the contested questions under assembly as ca (outcome probabilities; each is proposed again when the body reaches it): The Crown's powers, or a republic: constitutional monarchy with codified reserve powers 78%, ceremonial monarchy (no reserve powers, Swedish model) 22%; Language and the minority taluks: entrench the 1947 settlement (Malayalam national; local languages in minority taluks) 98%, Malayalam only in the constitution; minority languages left to statute 2%; Reservation: keep reserved seats for former slave castes; the rest left to Parliament 100%; Property and land reform: right to property, compensation fixed by law, land reform laws protected 100%; Religion and education: secular state; aided schools regulated, minority rights protected 97%, state control of all aided schools 3%; The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 95%, German-style MMP written into the constitution 5%; Emergency powers: emergency on ministerial advice, Assembly approval within 30 days 100%; The State Council: an elected senate 61%, keep the State Council with a delaying power 39%",
+   "type": "constitution",
+   "decision": "preview"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ }
+]

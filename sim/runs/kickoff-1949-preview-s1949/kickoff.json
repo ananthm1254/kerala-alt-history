@@ -1,0 +1,341 @@
+{
+ "demography": {
+  "jan1950": {
+   "travancore": 7864583.897888079,
+   "cochin": 1993268.9723090308,
+   "malabar": 5758376.685923343,
+   "canara": 1502348.3941899638
+  },
+  "flows_1949": [
+   {
+    "year": 1949,
+    "unit": "travancore",
+    "phi": 1.0,
+    "hindu": 4391692.12632136,
+    "christian": 2798073.4749927996,
+    "muslim": 478666.53069395426,
+    "total": 7668432.132008113,
+    "births": 340312.3546219876,
+    "deaths": 144160.58874202095,
+    "conversions": 0.0,
+    "cdr": 0.018799226003486838
+   },
+   {
+    "year": 1949,
+    "unit": "cochin",
+    "phi": 1.0,
+    "hindu": 1041593.8628473077,
+    "christian": 766486.8301322093,
+    "muslim": 134784.1610379452,
+    "total": 1942864.854017462,
+    "births": 86928.47377647414,
+    "deaths": 36524.35548490573,
+    "conversions": 0.0,
+    "cdr": 0.018799226003486838
+   },
+   {
+    "year": 1949,
+    "unit": "malabar",
+    "phi": 1.0,
+    "hindu": 3646964.0195118007,
+    "christian": 173535.47970744647,
+    "muslim": 1808424.5467843763,
+    "total": 5628924.046003624,
+    "births": 235272.05521700275,
+    "deaths": 105819.41529728367,
+    "conversions": NaN,
+    "cdr": 0.018799226003486838
+   },
+   {
+    "year": 1949,
+    "unit": "canara",
+    "phi": 1.0,
+    "hindu": 922402.2137654457,
+    "christian": 131777.8925777228,
+    "muslim": 413700.37068112177,
+    "total": 1467880.4770242902,
+    "births": 62062.93399935914,
+    "deaths": 27595.016833685702,
+    "conversions": NaN,
+    "cdr": 0.018799226003486838
+   }
+  ],
+  "jan1950_groups": {
+   "travancore": {
+    "hindu": 4484799.398553764,
+    "christian": 2888808.2096508094,
+    "muslim": 490976.2896835057
+   },
+   "cochin": {
+    "hindu": 1063676.4589296887,
+    "christian": 791342.1385336744,
+    "muslim": 138250.37484566765
+   },
+   "malabar": {
+    "hindu": 3724282.4794628858,
+    "christian": 179162.8143166801,
+    "muslim": 1854931.3921437769
+   },
+   "canara": {
+    "hindu": 941957.8546333704,
+    "christian": 136051.1299403915,
+    "muslim": 424339.4096162019
+   }
+  },
+  "cbr": 43.36673542605684,
+  "cdr": 18.79922600348684
+ },
+ "macro": {
+  "1948": {
+   "year": 1948,
+   "R": 1.1161453384759927,
+   "gdppc_K": 1097.1708677219008,
+   "gdppc_I": 983.0,
+   "k_rel": 1.116174442012369,
+   "s_gap": 2.149025932028095,
+   "school_term": 0.07629190759565779,
+   "land": -0.1239271677074724,
+   "tot_term": 0.0,
+   "lnA": 0.11904884057403073,
+   "invest_share": 0.0822588667196575,
+   "pop": 16309271.323359523,
+   "lit": 0.606415186405619,
+   "M": 0.7040000000000001,
+   "E": 0.47212409722875887,
+   "gdp_nom_rs": 2928381704.0100822,
+   "ni_head_rs": 179.55319069441228,
+   "ni_head_india_rs": 160.86900558987938,
+   "growth_real_per_head": 0.001065410579266013,
+   "growth_real_total": 0.02543262379462563
+  },
+  "1949": {
+   "year": 1949,
+   "R": 1.1207313842888498,
+   "gdppc_K": 1115.1277273674054,
+   "gdppc_I": 995.0,
+   "k_rel": 1.1230644387035746,
+   "s_gap": 2.171495962326104,
+   "school_term": 0.07746034917115424,
+   "land": -0.12632125126227786,
+   "tot_term": 0.0,
+   "lnA": 0.12222102671987387,
+   "invest_share": 0.0822588667196575,
+   "pop": 16708101.50905349,
+   "lit": 0.6131391924652208,
+   "M": 0.7040000000000001,
+   "E": 0.46085427454625294,
+   "ni_head_rs_rescaled": 289.2752597757388,
+   "gdp_nom_rs_rescaled": 4833240404.3908615,
+   "growth_real_per_head": 0.016366511519567695,
+   "growth_real_total": 0.04122094164618484
+  }
+ },
+ "food": {
+  "ond_1948_ratio": 0.7796957356024969,
+  "food_shock_1949": 0.07710649253912606
+ },
+ "fiscal": {
+  "revenue": {
+   "land revenue": 131.53718184299956,
+   "customs, excise and stamps": 1991.1545878139227,
+   "income and sales taxes": 253.842351578208,
+   "state enterprises": 64.84995037145387,
+   "Periyar lease": 0.4
+  },
+  "expenditure": {
+   "general administration and police": 1342.6684334719819,
+   "schools and the university": 461.5391503720819,
+   "institutions (health, research, KIRI)": 95.23374604678828,
+   "interest": 5.49618980462304,
+   "public works": 25.152166391230757,
+   "foreign service, dues, Reserve Bank (5 missions)": 23.0,
+   "the Kerala Defence Force": 300.032,
+   "tenancy tribunals and the labour office": 8.0,
+   "food department (handling loss)": 141.53177929402477,
+   "Constituent Assembly": 6.0
+  },
+  "capital": {
+   "railway purchase (2nd of 10 instalments)": 50.0,
+   "Alwaye thorium and rare-earths plant (2nd tranche)": 50.0
+  },
+  "revenue_total": 2441.7840716065843,
+  "expenditure_total": 2408.6534653807307,
+  "surplus_revenue_account": 33.130606225853626,
+  "overall": -66.86939377414637,
+  "devaluation_gain_range": [
+   114.68835553010945,
+   191.1472592168491
+  ],
+  "options_cost_lakh": {
+   "each new resident mission": 3.0,
+   "malaria-control programme": 15.0
+  },
+  "nominal_factor": 1.0662102442456933,
+  "gdp_crore_rescaled": 483.32404043908616
+ },
+ "k7": {
+  "commonwealth": {
+   "q": "If Kerala applies after the London Declaration: admitted in 1949-50 with its own monarch",
+   "p": 0.4536,
+   "draw": 0.10126092959758581,
+   "yes": true,
+   "mods": {
+    "London Declaration: the King as Head of the Commonwealth, members may be republics": 1.0,
+    "no precedent yet for a member with its own monarch (Malaya 1957)": 0.7,
+    "India, a member, sponsors": 1.2,
+    "armed neutrality: no defence agreement with Britain": 0.9
+   }
+  },
+  "who": {
+   "q": "WHO admits Kerala at the 2nd World Health Assembly (Rome, June 1949)",
+   "p": 0.935,
+   "draw": 0.3918006700479253,
+   "yes": true,
+   "mods": {
+    "a UN member since November 1948": 1.1
+   }
+  },
+  "imf": {
+   "q": "IMF and World Bank membership approved in 1949",
+   "p": 0.6050000000000001,
+   "draw": 0.21504607801764963,
+   "yes": true,
+   "mods": {
+    "a UN member": 1.1,
+    "a currency pegged 1:1 to a member's (no separate par value needed)": 1.1
+   }
+  },
+  "gatt": {
+   "q": "GATT accession at the Annecy round (April-August 1949)",
+   "p": 0.357,
+   "draw": 0.9180867054042245,
+   "yes": false,
+   "mods": {
+    "own tariff schedule ready (Treaty of Friendship terms)": 1.2,
+    "small, late applicant": 0.85
+   }
+  },
+  "fifa": {
+   "q": "FIFA admits the Kerala Football Association at the 1950 congress",
+   "p": 0.7,
+   "draw": 0.6475690283010821,
+   "yes": true,
+   "mods": {}
+  },
+  "pakistan_mission": {
+   "q": "If Kerala opens a mission in Karachi: India objects formally",
+   "p": 0.13,
+   "draw": 0.9510365497203973,
+   "yes": false,
+   "mods": {
+    "Kashmir war just ended in a ceasefire (1 Jan 1949)": 1.3,
+    "the mission is a trade commission only": 0.4
+   }
+  }
+ },
+ "cpk_line": {
+  "negotiation": "The CPK's line in 1949 (A-L3)",
+  "probs": {
+   "agitation": 0.55,
+   "insurrection": 0.2,
+   "parliamentary": 0.25
+  },
+  "draw": 0.9005871616095712,
+  "outcome": "parliamentary",
+  "mods": {}
+ },
+ "politics": {
+  "agitation": {
+   "n": 200,
+   "approval_mean": 0.37916271716106154,
+   "approval_p05_p95": [
+    0.3791627171610615,
+    0.3791627171610615
+   ],
+   "unrest_mean": 0.012031903389490829,
+   "intention_mean": {
+    "kerala_state_congress": 0.3493303176111132,
+    "communist_party": 0.1792412677392829,
+    "community_lists": 0.22308990941199666,
+    "loyalist": 0.10387207562025576,
+    "muslim_league": 0.07156498697776556,
+    "independents": 0.07290144263958583
+   },
+   "p_by_end_1949": {
+    "byelection": 0.35,
+    "government_fall": 0.06,
+    "party_split": 0.04
+   },
+   "seed0_proposals": []
+  },
+  "parliamentary": {
+   "n": 200,
+   "approval_mean": 0.37916271716106154,
+   "approval_p05_p95": [
+    0.3791627171610615,
+    0.3791627171610615
+   ],
+   "unrest_mean": 0.012031903389490829,
+   "intention_mean": {
+    "kerala_state_congress": 0.3307905584259531,
+    "communist_party": 0.22292225122360543,
+    "community_lists": 0.21127328504955403,
+    "loyalist": 0.09900037402538509,
+    "muslim_league": 0.06792525481192373,
+    "independents": 0.06808827646357866
+   },
+   "p_by_end_1949": {
+    "byelection": 0.35,
+    "government_fall": 0.06,
+    "party_split": 0.04
+   },
+   "seed0_proposals": []
+  },
+  "insurrection": {
+   "n": 200,
+   "approval_mean": 0.37916271716106154,
+   "approval_p05_p95": [
+    0.3791627171610615,
+    0.3791627171610615
+   ],
+   "unrest_mean": 0.01823089733603852,
+   "intention_mean": {
+    "kerala_state_congress": 0.35386115520578926,
+    "communist_party": 0.1688305061633168,
+    "community_lists": 0.22608308137587155,
+    "loyalist": 0.1048256565882153,
+    "muslim_league": 0.07231096913880003,
+    "independents": 0.07408863152800711
+   },
+   "p_by_end_1949": {
+    "byelection": 0.35,
+    "government_fall": 0.06,
+    "party_split": 0.04
+   },
+   "seed0_proposals": []
+  },
+  "insurrection+repress": {
+   "n": 200,
+   "approval_mean": 0.3788770826904915,
+   "approval_p05_p95": [
+    0.3788770826904915,
+    0.3788770826904915
+   ],
+   "unrest_mean": 0.018171339872402634,
+   "intention_mean": {
+    "kerala_state_congress": 0.35385504017388725,
+    "communist_party": 0.16933541148669373,
+    "community_lists": 0.22599215153706595,
+    "loyalist": 0.10440506118014095,
+    "muslim_league": 0.07219653465645783,
+    "independents": 0.0742158009657542
+   },
+   "p_by_end_1949": {
+    "byelection": 0.35,
+    "government_fall": 0.06,
+    "party_split": 0.04
+   },
+   "seed0_proposals": []
+  }
+ }
+}

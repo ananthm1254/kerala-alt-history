@@ -1,0 +1,11 @@
+# Football in the World (B6-2; A-SP1..3 as the canon, A-SP4 below). The league and the championship continue the canon's.
+league:
+  months: {10: [0, 2], 11: [2, 4], 12: [4, 5], 1: [5, 7], 2: [7, 9], 3: [9, 11], 4: [11, 14]}   # round ranges per month
+championship:
+  month: 5
+  elo: {Malabar: 1560, Travancore: 1550, Cochin: 1530, Canara: 1450}       # as the canon (A-SP3)
+  # A-SP4 (Claude, weak): the semi-final pairs and the venue rotate; 1948 and 1949 are the canon's
+  rotation:
+    1950: {semis: [[Travancore, Malabar], [Cochin, Canara]], venue: "Thrissur"}
+    1951: {semis: [[Malabar, Cochin], [Travancore, Canara]], venue: "Thiruvananthapuram"}
+    1952: {semis: [[Cochin, Travancore], [Malabar, Canara]], venue: "Kannur"}

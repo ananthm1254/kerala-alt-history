@@ -1,0 +1,26 @@
+# Kerala Acts passed per calendar year, counted from the Assembly's "Bills passed since 1957" lists (one line per Act).
+# money = Appropriation, Vote on Account and Finance Acts among them. Counted 2026-10-20 by regex over the pages: the
+# 1st KLA total counted (82) is 6 short of the site's own total (88), so counts can be a few low.
+# 1965-66 (President's rule) have no Kerala Acts. full_year = no when the Assembly sat for only part of the year.
+year,acts,money,full_year,source,accessed
+1957,18,3,no,https://niyamasabha.org/codes/bus_11_1.htm,2026-10-20
+1958,47,5,yes,https://niyamasabha.org/codes/bus_11_1.htm,2026-10-20
+1959,17,2,no,https://niyamasabha.org/codes/bus_11_1.htm,2026-10-20
+1960,36,5,yes,https://niyamasabha.org/codes/bus_11_2.htm,2026-10-20
+1961,41,6,yes,https://niyamasabha.org/codes/bus_11_2.htm,2026-10-20
+1962,28,6,yes,https://niyamasabha.org/codes/bus_11_2.htm,2026-10-20
+1963,40,5,yes,https://niyamasabha.org/codes/bus_11_2.htm,2026-10-20
+1964,17,2,no,https://niyamasabha.org/codes/bus_11_2.htm,2026-10-20
+1967,25,5,no,https://niyamasabha.org/codes/bus_11_3.htm,2026-10-20
+1968,30,4,yes,https://niyamasabha.org/codes/bus_11_3.htm,2026-10-20
+1969,35,5,yes,https://niyamasabha.org/codes/bus_11_3.htm,2026-10-20
+1970,20,6,no,https://niyamasabha.org/codes/bus_11_3.htm,2026-10-20
+1971,39,6,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1972,29,3,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1973,31,5,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1974,29,4,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1975,31,3,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1976,48,9,yes,https://niyamasabha.org/codes/bus_11_4.htm,2026-10-20
+1977,23,5,no,https://niyamasabha.org/codes/bus_11_5.htm,2026-10-20
+1978,31,4,yes,https://niyamasabha.org/codes/bus_11_5.htm,2026-10-20
+1979,36,4,no,https://niyamasabha.org/codes/bus_11_5.htm,2026-10-20

@@ -1,0 +1,393 @@
+{{short description|One of the 234 State Legislative Assembly Constituencies in Tamil Nadu, in India}}
+{{Use dmy dates|date=July 2020}}
+{{Use Indian English|date=July 2020}}
+{{Infobox Indian constituency
+| name = Vilavancode
+| type = SLA
+| constituency_no = 233
+| map_image = Constitution-Vilavancode.svg
+| mla = [[T. T. Praveen]]
+| party = {{Party index link|Indian National Congress}}
+| alliance = {{Color box|{{party color|Tamilaga Vettri Kazhagam}}}} [[TVK-led Alliance|TVK+]]
+| latest_election_year = [[2026 Tamil Nadu Legislative Assembly election|2026]]
+| state = [[Tamil Nadu]]
+| district = [[Kanniyakumari district|Kanniyakumari]]
+| loksabha_cons = [[Kanniyakumari Lok Sabha constituency|Kanniyakumari]]
+| established = 1951
+| electors = 2,28,697
+| reservation = None
+| incumbent_image = 
+}}
+'''Vilavancode''' is a [[Legislature of Tamil Nadu|legislative assembly]] constituency in [[Kanyakumari district]] in the [[India]]n state of [[Tamil Nadu]].<ref>{{cite web |url= http://www.assembly.tn.gov.in/Const_map/map.htm |title= Tamil Nadu Legislative Assembly Constituency Map |website= Tamil Nadu Legislative Assembly |access-date= 22 January 2017}}</ref> It is one of the 234 State Legislative Assembly Constituencies in Tamil Nadu.
+
+== Members of the Legislative Assembly ==
+{| class="wikitable"
+! Year
+! Winner
+! colspan="2"| Party
+|-
+|style="text-align: center;" colspan="4"|'''Travancore-Cochin'''
+|-
+| [[1952 Travancore-Cochin Legislative Assembly election|1952]]
+| [[Alexandar Manual Simon]]
+| {{Full party name with color|Travancore Tamil Nadu Congress|rowspan=2}}
+|-
+| [[1954 Travancore-Cochin Legislative Assembly election|1954]]
+| [[William (Vilavancode MLA)|William]]
+|-
+|style="text-align: center;" colspan="4"|'''Madras State'''
+|-
+| [[1957 Madras Legislative Assembly election|1957]]
+| rowspan=2| [[William (Vilavancode MLA)| William]]
+| {{Full party name with color|Indian National Congress|rowspan=3}}
+|-
+| [[1962 Madras Legislative Assembly election|1962]]
+|-
+| [[1967 Madras Legislative Assembly election|1967]]
+| [[R. Ponnappan Nadar]]
+|-
+|style="text-align: center;" colspan="4"|'''Tamil Nadu'''
+|-
+| [[1971 Tamil Nadu Legislative Assembly election|1971]]
+| [[R. Ponnappan Nadar]]
+| {{Full party name with color|Indian National Congress (O)|dab=yes}}
+|-
+| [[1977 Tamil Nadu Legislative Assembly election|1977]]
+| [[D. Gnanasigamony]]
+| {{Full party name with color|Communist Party of India (Marxist)|rowspan=2|dab=yes}}
+|-
+| [[1980 Tamil Nadu Legislative Assembly election|1980]]
+| [[D. Moni]]
+|-
+| [[1984 Tamil Nadu Legislative Assembly election|1984]]
+| rowspan=3|[[M. Sundardas]]
+| {{Full party name with color|Indian National Congress|rowspan=3}}
+|-
+| [[1989 Tamil Nadu Legislative Assembly election|1989]]
+|-
+| [[1991 Tamil Nadu Legislative Assembly election|1991]]
+|-
+| [[1996 Tamil Nadu Legislative Assembly election|1996]]
+| rowspan=2|[[D. Moni]]
+| {{Full party name with color|Communist Party of India (Marxist)|rowspan=3|dab=yes}}
+|-
+| [[2001 Tamil Nadu Legislative Assembly election|2001]]
+|-
+| [[2006 Tamil Nadu Legislative Assembly election|2006]]
+| [[G. John Joseph]]
+|-
+| [[2011 Tamil Nadu Legislative Assembly election|2011]]
+| rowspan=3|[[S. Vijayadharani]]
+| {{Full party name with color|Indian National Congress|rowspan=5}}
+|-
+| [[2016 Tamil Nadu Legislative Assembly election|2016]]
+|-
+| [[2021 Tamil Nadu Legislative Assembly election|2021]]
+|-
+| [[2024 elections in India#Tamil Nadu|2024^]]
+| [[Tharahai Cuthbert]]
+|-
+| [[2026 Tamil Nadu Legislative Assembly election|2026]]
+| [[T. T. Praveen]]
+|}
+
+== Election results ==
+{{bar box
+|float=right
+|title= Vote share of winning candidates
+|titlebar=#ddd
+|width=300px
+|barwidth=275px
+|bars=
+{{bar percent|[[#2026|2026]]|{{party color|Indian National Congress}}|40.45}}
+{{bar percent|[[#2024 by-election|2024]]|{{party color|Indian National Congress}}|57.71}}
+{{bar percent|[[#2021|2021]]|{{party color|Indian National Congress}}|52.12}}
+{{bar percent|[[#2016|2016]]|{{party color|Indian National Congress}}|42.43}}
+{{bar percent|[[#2011|2011]]|{{party color|Indian National Congress}}|43.69}}
+{{bar percent|[[#2006|2006]]|{{party color|Communist Party of India (Marxist)}}|53.74}}
+{{bar percent|[[#2001|2001]]|{{party color|Communist Party of India (Marxist)}}|56.75}}
+{{bar percent|[[#1996|1996]]|{{party color|Communist Party of India (Marxist)}}|43.35}}
+{{bar percent|[[#1991|1991]]|{{party color|Indian National Congress}}|48.86}}
+{{bar percent|[[#1989|1989]]|{{party color|Indian National Congress}}|42.25}}
+{{bar percent|[[#1984|1984]]|{{party color|Indian National Congress}}|57.49}}
+{{bar percent|[[#1980|1980]]|{{party color|Communist Party of India (Marxist)}}|53.66}}
+{{bar percent|[[#1977|1977]]|{{party color|Communist Party of India (Marxist)}}|48.85}}
+{{bar percent|[[#1971|1971]]|{{party color|Indian National Congress}}|61.79}}
+{{bar percent|[[#1967|1967]]|{{party color|Indian National Congress}}|56.19}}
+{{bar percent|[[#1962|1962]]|{{party color|Indian National Congress}}|58.19}}
+{{bar percent|[[#1954|1954]]|{{party color|Travancore Tamil Nadu Congress}}|63.87}}
+{{bar percent|[[#1952|1952]]|{{party color|Travancore Tamil Nadu Congress}}|42.85}}
+
+}}
+
+=== 2026 ===
+
+{{Election box begin|title= [[2026 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref name="Tamil Nadu Legislative Assembly election Result 2026 - Vilavancode">{{cite news |title=Tamil Nadu Legislative Assembly election Result 2026 - Vilavancode |url=https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22233.htm |access-date=6 June 2026 |publisher=Election Commission of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606123012/https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22233.htm |archive-date=6 June 2026}}</ref><ref name="Vilavancode election results 2026: Congress’ Praveen T.T wins by 20,970 votes against TVK candidate Michael Kumar K">{{cite news |title=Vilavancode election results 2026: Congress’ Praveen T.T wins by 20,970 votes against TVK candidate Michael Kumar K |url=https://timesofindia.indiatimes.com/india/vilavancode-election-results-2026/articleshow/130708900.cms |access-date=6 June 2026 |publisher=The Times of India |date=4 May 2026 |archive-url=https://web.archive.org/web/20260606123157/https://timesofindia.indiatimes.com/india/vilavancode-election-results-2026/articleshow/130708900.cms |archive-date=6 June 2026}}</ref>}}
+{{Election box winning candidate with party link
+|candidate=[[T. T. Praveen|T. T.  Praveen]]
+|party=Indian National Congress
+|votes=70,755
+|percentage=40.45
+|change={{decrease}}17.27}}
+
+{{Election box candidate with party link|candidate=K. Michael Kumar|party=Tamilaga Vettri Kazhagam|votes=49,785|percentage=28.46|change=New}}
+
+{{Election box candidate with party link|candidate=[[S. Vijayadharani]]|party=Bharatiya Janata Party|votes=45,604|percentage=26.07|change={{decrease}}6.18}}
+
+{{Election box candidate with party link|candidate=None of the above|party=None of the above|votes=828|percentage=0.47|change={{decrease}}0.11}}
+{{Election box margin of victory
+|votes=20,970
+|percentage=11.99
+|change=}}
+
+{{Election box turnout|votes=1,74,927|percentage=76.49|change={{increase}}11.09}}
+
+{{Election box registered electors
+|reg. electors=2,28,697
+|change={{decrease}}11,181}}
+
+{{Election box hold with party link
+|winner=Indian National Congress
+|loser=Indian National Congress
+|swing={{decrease}}17.27}}
+{{Election box end}}
+
+===2024 by-election===
+{{Election box begin|title= [[2024 elections in India#Tamil Nadu|2024 Bye election]]: Vilavancode<ref name="Vilavancode Assembly Constituency Bye Election 2024 Result">{{cite news |publisher=Election Commission of India |date=5 June 2024 |title=Vilavancode Assembly Constituency Bye Election 2024 Result |url=https://results.eci.gov.in/AcResultByeJune2024/candidateswise-S22233.htm |archiveurl=https://web.archive.org/web/20240616180837/https://results.eci.gov.in/AcResultByeJune2024/candidateswise-S22233.htm |archivedate=16 June 2024 |accessdate=16 June 2024}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[Tharahai Cuthbert]]|party=Indian National Congress|votes=91,054|percentage=57.72|change=+5%}}
+{{Election box candidate with party link|candidate=V.S. Nanthini|party=Bharatiya Janata Party|votes=50,880|percentage=32.25|change=-3%}}
+
+{{Election box candidate with party link|candidate=U. Rani|party=All India Anna Dravida Munnetra Kazhagam|votes=5,267|percentage=3.34|change=New}}
+
+{{Election box candidate with party link||candidate=None of the above|party=None of the above|votes=919|percentage=0.58|change=}}
+{{Election box margin of victory |votes= 40,174 |percentage= |change= }}
+{{Election box turnout|votes=|percentage=65.40%|change=-2.32%}}
+{{Election box registered electors |reg. electors = 239,878 |change = }}
+{{Election box hold with party link |winner= Indian National Congress |loser= |swing= }}
+{{Election box end}}
+
+=== 2021 ===
+{{Election box begin|title= [[2021 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web|title=Vilavancode Election Result|url= https://www.news18.com/assembly-elections-2021/tamil-nadu/-s22a233|access-date= 2 Jul 2022}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[S. Vijayadharani]] |party=Indian National Congress |votes=87,473 |percentage=52.12% |change=+9.69 }}
+{{Election box candidate with party link|candidate=R. Jayaseelan |party=Bharatiya Janata Party |votes=58,804 |percentage=35.04% |change=+13.05 }}
+{{Election box candidate with party link|candidate=Samuel George Kalai Arasar |party=Independent politician |votes=3,541 |percentage=2.11% |change= ''New'' }}
+{{Election box candidate with party link|candidate=L. Iden Soni |party=Desiya Murpokku Dravida Kazhagam |votes=2,447 |percentage=1.46% |change= ''New'' }}
+{{Election box margin of victory |votes=28,669 |percentage=17.08% |change= -3.36% }}
+{{Election box turnout |votes=167,836 |percentage=67.72% |change= 1.37% }}
+{{Election box registered electors |reg. electors = 247,853 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 9.69% }}
+{{Election box end}}
+
+=== 2016 ===
+
+{{Election box begin|title= [[2016 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web|url=https://www.elections.tn.gov.in/TNLA2016/AC%20WISE%20CANDIDATE%20COUNT.pdf|access-date= 30 Apr 2022|archive-date= 30 Apr 2022|archive-url=https://web.archive.org/web/20220430083638/https://www.elections.tn.gov.in/TNLA2016/AC%20WISE%20CANDIDATE%20COUNT.pdf|title=Assembly wise Candidate Valid Votes count 2016, Tamil Nadu|website=www.elections.tn.gov.in}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[S. Vijayadharani]] |party=Indian National Congress |votes=68,789 |percentage=42.43% |change=-1.27 }}
+{{Election box candidate with party link|candidate=C. Dharmaraj |party=Bharatiya Janata Party |votes=35,646 |percentage=21.98% |change=-4.25 }}
+{{Election box candidate with party link|candidate=[[R. Chellaswamy]] |party=Communist Party of India (Marxist) |votes=25,821 |percentage=15.93% |change=-11.24 }}
+{{Election box candidate with party link|candidate=Nanjil Domenic Savio George |party=All India Anna Dravida Munnetra Kazhagam |votes=24,801 |percentage=15.30% |change= ''New'' }}
+{{Election box candidate with party link|candidate=NOTA |party=None of the above |votes=1,149 |percentage=0.71% |change= ''New'' }}
+{{Election box candidate with party link|candidate=T. Shibu |party=Bahujan Samaj Party |votes=955 |percentage=0.59% |change=-0.04 }}
+{{Election box margin of victory |votes=33,143 |percentage=20.44% |change= 3.91% }}
+{{Election box turnout |votes=162,139 |percentage=66.34% |change= -2.98% }}
+{{Election box registered electors |reg. electors = 244,388 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= -1.27% }}
+{{Election box end}}
+
+=== 2011 ===
+
+{{Election box begin|title= [[2011 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{Cite report|url=http://www.elections.tn.gov.in/Web/Index_card_TNLA2011/10-DETAILEDRESULT_ver4.3.pdf|title=Detailes Result 2011, Aseembly Election Tamil Nadu|work=Election Commission of Tamil Nadu|access-date=9 May 2021| archive-url =https://web.archive.org/web/20170215085458/http://www.elections.tn.gov.in/Web/Index_card_TNLA2011/10-DETAILEDRESULT_ver4.3.pdf| archive-date =15 February 2017}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[S. Vijayadharani]] |party=Indian National Congress |votes=62,898 |percentage=43.69% |change= ''New'' }}
+{{Election box candidate with party link|candidate=R. Leemarose |party=Communist Party of India (Marxist) |votes=39,109 |percentage=27.17% |change=-26.57 }}
+{{Election box candidate with party link|candidate=R. Jayaseelan |party=Bharatiya Janata Party |votes=37,763 |percentage=26.23% |change=+15.78 }}
+{{Election box candidate with party link|candidate=T. Wilson |party=Independent politician |votes=1,144 |percentage=0.79% |change= ''New'' }}
+{{Election box candidate with party link|candidate=B. Promoth |party=Bahujan Samaj Party |votes=911 |percentage=0.63% |change= ''New'' }}
+{{Election box margin of victory |votes=23,789 |percentage=16.53% |change= -21.01% }}
+{{Election box turnout |votes=143,948 |percentage=69.32% |change= 7.88% }}
+{{Election box registered electors |reg. electors = 207,644 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Communist Party of India (Marxist) |swing= -10.05% }}
+{{Election box end}}
+
+===2006===
+{{Election box begin|title= [[2006 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = 2006 Election Statistical Report| url = http://eci.nic.in/eci_main/StatisticalReports/SE_2006/StatReport_TN_2006.pdf| access-date = 12 May 2006| archive-url = https://web.archive.org/web/20101007200819/http://eci.nic.in/eci_main/StatisticalReports/SE_2006/StatReport_TN_2006.pdf| archive-date = 7 Oct 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=G. John Joseph |party=Communist Party of India (Marxist) |votes=64,532 |percentage=53.74% |change=-3.01 }}
+{{Election box candidate with party link|candidate=F. Franklin |party=All India Anna Dravida Munnetra Kazhagam |votes=19,458 |percentage=16.20% |change= ''New'' }}
+{{Election box candidate with party link|candidate=Pon. Vijaya Raghavan |party=Nationalist Congress Party |votes=13,434 |percentage=11.19% |change= ''New'' }}
+{{Election box candidate with party link|candidate=L. Devadhas |party=Bharatiya Janata Party |votes=12,553 |percentage=10.45% |change= ''New'' }}
+{{Election box candidate with party link|candidate=L. Idan Sony |party=Desiya Murpokku Dravida Kazhagam |votes=7,309 |percentage=6.09% |change= ''New'' }}
+{{Election box candidate with party link|candidate=E. George |party=Independent politician |votes=1,182 |percentage=0.98% |change= ''New'' }}
+{{Election box margin of victory |votes=45,074 |percentage=37.54% |change= 15.52% }}
+{{Election box turnout |votes=120,076 |percentage=61.44% |change= 9.98% }}
+{{Election box registered electors |reg. electors = 195,426 |change = }}
+{{Election box hold with party link |winner=Communist Party of India (Marxist) |loser=Communist Party of India (Marxist) |swing= -3.01% }}
+{{Election box end}}
+
+===2001===
+{{Election box begin|title= [[2001 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India|title = Statistical Report on General Election 2001|url= http://eci.nic.in/eci_main/StatisticalReports/SE_2001/Stat_Rep_TN_2001.pdf|date = 12 May 2001 | archive-url=https://web.archive.org/web/20101006173934/http://eci.nic.in/eci_main/StatisticalReports/SE_2001/Stat_Rep_TN_2001.pdf|archive-date=6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[D. Moni]] |party=Communist Party of India (Marxist) |votes=59,087 |percentage=56.75% |change=+13.41 }}
+{{Election box candidate with party link|candidate=P. Jeevaraj |party=Dravida Munnetra Kazhagam |votes=36,168 |percentage=34.74% |change=+12.91 }}
+{{Election box candidate with party link|candidate=A. Jayaraj |party=Marumalarchi Dravida Munnetra Kazhagam |votes=6,494 |percentage=6.24% |change= ''New'' }}
+{{Election box candidate with party link|candidate=P. Radhakrishnanc |party=Independent politician |votes=1,181 |percentage=1.13% |change= ''New'' }}
+{{Election box margin of victory |votes=22,919 |percentage=22.01% |change= 0.49% }}
+{{Election box turnout |votes=104,113 |percentage=51.46% |change= -10.12% }}
+{{Election box registered electors |reg. electors = 202,315 |change = }}
+{{Election box hold with party link |winner=Communist Party of India (Marxist) |loser=Communist Party of India (Marxist) |swing= 13.41% }}
+{{Election box end}}
+
+===1996===
+{{Election box begin|title= [[1996 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = 1996 Election Statistical Report| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1996/StatisticalReport-TN96.pdf| access-date = 19 April 2009| archive-url = https://web.archive.org/web/20101007221700/http://eci.nic.in/eci_main/StatisticalReports/SE_1996/StatisticalReport-TN96.pdf| archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[D. Moni]] |party=Communist Party of India (Marxist) |votes=42,867 |percentage=43.35% |change=+5.5 }}
+{{Election box candidate with party link|candidate=V. Thankaraj |party=Dravida Munnetra Kazhagam |votes=21,585 |percentage=21.83% |change= ''New'' }}
+{{Election box candidate with party link|candidate=N. Sreenivasan |party=Bharatiya Janata Party |votes=16,141 |percentage=16.32% |change=+4.13 }}
+{{Election box candidate with party link|candidate=M. Sundaradas |party=Indian National Congress |votes=13,057 |percentage=13.20% |change=-35.66 }}
+{{Election box candidate with party link|candidate=K. S. Janakaraj |party=All India Indira Congress (Tiwari) |votes=1,713 |percentage=1.73% |change= ''New'' }}
+{{Election box candidate with party link|candidate=P. Babu |party=Independent politician |votes=1,156 |percentage=1.17% |change= ''New'' }}
+{{Election box candidate with party link|candidate=C. Chandran |party=Independent politician |votes=681 |percentage=0.69% |change= ''New'' }}
+{{Election box margin of victory |votes=21,282 |percentage=21.52% |change= 10.50% }}
+{{Election box turnout |votes=98,891 |percentage=61.58% |change= 2.88% }}
+{{Election box registered electors |reg. electors = 169,313 |change = }}
+{{Election box gain with party link |winner=Communist Party of India (Marxist) |loser=Indian National Congress |swing= -5.52% }}
+{{Election box end}}
+
+===1991===
+{{Election box begin|title= [[1991 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1991| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1991/StatisticalReport-Tamil%20Nadu91.pdf| access-date = 19 April 2009| archive-url = https://web.archive.org/web/20101007161404/http://eci.nic.in/eci_main/StatisticalReports/SE_1991/StatisticalReport-Tamil%20Nadu91.pdf| archive-date = 7 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[M. Sundardas]] |party=Indian National Congress |votes=50,151 |percentage=48.86% |change=+6.62 }}
+{{Election box candidate with party link|candidate=[[D. Moni]] |party=Communist Party of India (Marxist) |votes=38,842 |percentage=37.85% |change=-3.16 }}
+{{Election box candidate with party link|candidate=C. Rajeswaran |party=Bharatiya Janata Party |votes=12,511 |percentage=12.19% |change=+2.6 }}
+{{Election box candidate with party link|candidate=P. Durairaj |party=Independent politician |votes=548 |percentage=0.53% |change= ''New'' }}
+{{Election box margin of victory |votes=11,309 |percentage=11.02% |change= 9.77% }}
+{{Election box turnout |votes=102,634 |percentage=58.70% |change= -5.06% }}
+{{Election box registered electors |reg. electors = 178,941 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 6.62% }}
+{{Election box end}}
+
+===1989===
+{{Election box begin|title= [[1989 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1989| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1989/StatisticalReportTamilNadu89.pdf| access-date = 19 April 2009| archive-url = https://web.archive.org/web/20101006153620/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/StatisticalReportTamilNadu89.pdf| archive-date = 6 October 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[M. Sundardas]] |party=Indian National Congress |votes=41,168 |percentage=42.25% |change=-15.24 }}
+{{Election box candidate with party link|candidate=[[D. Moni]] |party=Communist Party of India (Marxist) |votes=39,954 |percentage=41.00% |change=-1.51 }}
+{{Election box candidate with party link|candidate=K. Chandrasenan |party=Bharatiya Janata Party |votes=9,347 |percentage=9.59% |change= ''New'' }}
+{{Election box candidate with party link|candidate=D. Somasekharan Nair |party=Independent politician |votes=5,292 |percentage=5.43% |change= ''New'' }}
+{{Election box candidate with party link|candidate=T. Valasalamrose |party=All India Anna Dravida Munnetra Kazhagam |votes=1,040 |percentage=1.07% |change= ''New'' }}
+{{Election box candidate with party link|candidate=K. Dasaian |party=Independent politician |votes=644 |percentage=0.66% |change= ''New'' }}
+{{Election box margin of victory |votes=1,214 |percentage=1.25% |change= -13.74% }}
+{{Election box turnout |votes=97,445 |percentage=63.75% |change= 0.59% }}
+{{Election box registered electors |reg. electors = 155,021 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= -15.24% }}
+{{Election box end}}
+
+===1984===
+{{Election box begin|title= [[1984 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1984| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1984/StatisticalReportTamilNadu84.pdf| access-date = 19 April 2009| archive-url =https://web.archive.org/web/20120117121208/http://eci.nic.in/eci_main/StatisticalReports/SE_1984/StatisticalReportTamilNadu84.pdf| archive-date = 17 Jan 2012}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[M. Sundardas]] |party=Indian National Congress |votes=47,169 |percentage=57.49% |change= ''New'' }}
+{{Election box candidate with party link|candidate=[[D. Moni]] |party=Communist Party of India (Marxist) |votes=34,876 |percentage=42.51% |change=-11.16 }}
+{{Election box margin of victory |votes=12,293 |percentage=14.98% |change= 1.13% }}
+{{Election box turnout |votes=82,045 |percentage=63.16% |change= 10.64% }}
+{{Election box registered electors |reg. electors = 135,185 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Communist Party of India (Marxist) |swing= 3.83% }}
+{{Election box end}}
+
+===1980===
+{{Election box begin|title= [[1980 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1980| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1980/StatisticalReportTamil%20Nadu%201980.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101006231656/http://eci.nic.in/eci_main/StatisticalReports/SE_1980/StatisticalReportTamil%20Nadu%201980.pdf| archive-date = 6 Oct 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=D. Moni |party=Communist Party of India (Marxist) |votes=34,170 |percentage=53.66% |change=+4.81 }}
+{{Election box candidate with party link|candidate=P. Davis Raj |party=Dravida Munnetra Kazhagam |votes=25,348 |percentage=39.81% |change= ''New'' }}
+{{Election box candidate with party link|candidate=S. Packianathan |party=Janata Party |votes=3,370 |percentage=5.29% |change= ''New'' }}
+{{Election box candidate with party link|candidate=C. Manas |party=Independent politician |votes=413 |percentage=0.65% |change= ''New'' }}
+{{Election box candidate with party link|candidate=N. Purshothaman |party=Independent politician |votes=372 |percentage=0.58% |change= ''New'' }}
+{{Election box margin of victory |votes=8,822 |percentage=13.86% |change= 10.96% }}
+{{Election box turnout |votes=63,673 |percentage=52.53% |change= -4.57% }}
+{{Election box registered electors |reg. electors = 122,522 |change = }}
+{{Election box hold with party link |winner=Communist Party of India (Marxist) |loser=Communist Party of India (Marxist) |swing= 4.81% }}
+{{Election box end}}
+
+===1977===
+{{Election box begin|title= [[1977 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1977| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1977/StatisticalReportTamil%20Nadu77.pdf| access-date = 19 April 2009| archive-url = https://web.archive.org/web/20101007141448/http://eci.nic.in/eci_main/StatisticalReports/SE_1977/StatisticalReportTamil%20Nadu77.pdf | archive-date = 7 Oct 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=D. Gnanasigamony |party=Communist Party of India (Marxist) |votes=32,628 |percentage=48.85% |change=+33.1 }}
+{{Election box candidate with party link|candidate=S. Sathiadas |party=Janata Party |votes=30,695 |percentage=45.96% |change= ''New'' }}
+{{Election box candidate with party link|candidate=A. Asary |party=Indian National Congress |votes=3,165 |percentage=4.74% |change=-57.05 }}
+{{Election box margin of victory |votes=1,933 |percentage=2.89% |change= -37.42% }}
+{{Election box turnout |votes=66,787 |percentage=57.10% |change= -5.35% }}
+{{Election box registered electors |reg. electors = 117,831 |change = }}
+{{Election box gain with party link |winner=Communist Party of India (Marxist) |loser=Indian National Congress |swing= -12.94% }}
+{{Election box end}}
+
+===1971===
+{{Election box begin|title= [[1971 Tamil Nadu Legislative Assembly election]]: Vilavancode<ref>{{cite web| last = Election Commission of India| title = Statistical Report on General Election 1971| url = http://eci.nic.in/eci_main/StatisticalReports/SE_1971/StatReport_TN_71.pdf | access-date = 19 April 2009 | archive-url = https://web.archive.org/web/20101006131227/http://eci.nic.in/eci_main/StatisticalReports/SE_1971/StatReport_TN_71.pdf | archive-date = 6 Oct 2010}}</ref>}}
+{{Election box winning candidate with party link|candidate=[[R. Ponnappan Nadar]] |party=Indian National Congress |votes=32,139 |percentage=61.79% |change=+5.6 }}
+{{Election box candidate with party link|candidate=G. Gnanaraj Christopher |party=Dravida Munnetra Kazhagam |votes=11,170 |percentage=21.48% |change= ''New'' }}
+{{Election box candidate with party link|candidate=D. Packia Das |party=Communist Party of India (Marxist) |votes=8,195 |percentage=15.76% |change= ''New'' }}
+{{Election box candidate with party link|candidate=P. Alvin |party=Independent politician |votes=506 |percentage=0.97% |change= ''New'' }}
+{{Election box margin of victory |votes=20,969 |percentage=40.32% |change= 17.18% }}
+{{Election box turnout |votes=52,010 |percentage=62.45% |change= -7.37% }}
+{{Election box registered electors |reg. electors = 85,839 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser=Indian National Congress |swing= 5.60% }}
+{{Election box end}}
+
+===1967===
+{{Election box begin|title= [[1967 Madras Legislative Assembly election]]: Vilavancode}}
+{{Election box winning candidate with party link|candidate=[[R. Ponnappan Nadar]] |party=Indian National Congress |votes=27,511 |percentage=56.19% |change= }}
+{{Election box candidate with party link|candidate=P. M. N. Pillai |party=Independent politician |votes=16,184 |percentage=33.05% |change= }}
+{{Election box candidate with party link|candidate=S. Padmanabhan |party=Swatantra Party |votes=4,297 |percentage=8.78% |change= }}
+{{Election box candidate with party link|candidate=G. Elias |party=Independent politician |votes=969 |percentage=1.98% |change= }}
+
+{{Election box margin of victory |votes=11,327 |percentage=22.10% |change=-2.00% }}
+{{Election box turnout |votes=51,258 |percentage=69.82% |change= }}
+{{Election box registered electors |reg. electors = 73,410 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser= |swing=}}
+{{Election box end}}
+
+===1962===
+{{Election box begin|title= [[1962 Madras Legislative Assembly election]]: Vilavancode}}
+{{Election box winning candidate with party link|candidate=[[William (Vilavancode MLA)|M. William]] |party=Indian National Congress |votes=30,386 |percentage=58.19% |change= }}
+{{Election box candidate with party link|candidate=D. Gnanasigamony (Marthamdom) |party=Communist Party of India |votes=21,388 |percentage=40.96% |change= }}
+{{Election box candidate with party link|candidate=D. Gnanasigamony (Nagercoil) |party=Independent politician |votes=441 |percentage=0.84% |change= }}
+
+{{Election box margin of victory |votes=8,998 |percentage=16.82% |change= }}
+{{Election box turnout |votes=53,488 |percentage=69.63% |change= }}
+{{Election box registered electors |reg. electors = 76,820 |change = }}
+{{Election box hold with party link |winner=Indian National Congress |loser= |swing=}}
+{{Election box end}}
+
+===1957===
+{{Election box begin|title= [[1962 Madras Legislative Assembly election]]: Vilavancode}}
+{{Election box winning candidate unopposed with party link|candidate=[[William (Vilavancode MLA)|M. William]] |party=Indian National Congress |votes= |percentage= |change= }}
+
+{{Election box registered electors |reg. electors = 67,159 |change = }}
+{{Election box gain with party link |winner=Indian National Congress |loser=Travancore Tamil Nadu Congress |swing=}}
+{{Election box end}}
+
+===1954===
+{{Election box begin|title= [[1954 Travancore-Cochin Legislative Assembly election]]: Vilavancode}}
+{{Election box winning candidate with party link|candidate=[[William (Vilavancode MLA)|M. William]] |party=Travancore Tamil Nadu Congress |votes=17,291 |percentage=63.87% |change={{increase}}21.02 }}
+{{Election box candidate with party link|candidate= G. S Mony |party= Communist Party of India |votes=8,274 |percentage=30.56% |change= }}
+{{Election box candidate with party link|candidate= Josepth |party= Indian National Congress |votes=1,509 |percentage=5.57% |change={{decrease}}16.87 }}
+{{Election box margin of victory |votes=9,017 |percentage=33.31% |change={{increase}}12.89% }}
+{{Election box turnout |votes=27,074 |percentage=67.65% |change= }}
+{{Election box registered electors |reg. electors =40,019 |change = }}
+{{Election box hold with party link |winner=Travancore Tamil Nadu Congress |loser= |swing=}}
+{{Election box end}}
+
+===1952===
+{{Election box begin|title= [[1952 Travancore-Cochin Legislative Assembly election]]: Vilavancode}}
+{{Election box winning candidate with party link|candidate=Alexander Mannuel Simon |party=Travancore Tamil Nadu Congress |votes=12,089 |percentage=42.85% |change= }}
+{{Election box candidate with party link|candidate=Doraswamy. S. |party=Indian National Congress |votes=6,330 |percentage=22.44% |change= }}
+{{Election box candidate with party link|candidate=Neelakanda Pillai. P. M. |party=Samajwadi Party |votes=4,329 |percentage=15.35% |change= }}
+{{Election box candidate with party link|candidate=Arjunan |party=Tamil Nadu Toilers' Party |votes=3,071 |percentage=10.89% |change= }}
+{{Election box candidate with party link|candidate=Sathyanesan. A. N. |party=Independent politician |votes=1,419 |percentage=5.03% |change= }}
+{{Election box candidate with party link|candidate=Sreedharan Nair. N. |party=Revolutionary Socialist Party (India) |votes=972 |percentage=3.45% |change= }}
+{{Election box margin of victory |votes=5,759 |percentage=20.41% |change= }}
+{{Election box turnout |votes=28,210 |percentage=73.37% |change= }}
+{{Election box registered electors |reg. electors = 38,448 |change = }}
+{{Election box new seat win |winner=Travancore Tamil Nadu Congress |loser= |swing= }}
+{{Election box end}}
+
+== References ==
+{{reflist}}
+* {{cite web|url= http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp|title= Statistical reports of assembly elections|access-date= 8 July 2010|publisher= Election Commission of India|archive-url= https://web.archive.org/web/20101005110118/http://eci.nic.in/eci_main/StatisticalReports/ElectionStatistics.asp|archive-date= 5 October 2010|url-status= dead|df= mdy-all}}
+
+{{Tamil Nadu assembly elections|state=expanded}}
+{{Assembly constituencies of Tamil Nadu}}
+{{coord|8.3451075|77.0420246|display=title|format=dms}}
+
+[[Category:Assembly constituencies of Tamil Nadu]]
+[[Category:Kanyakumari district]]
+[[Category:Politics of Tamil Nadu]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:1951 establishments in Madras State]]

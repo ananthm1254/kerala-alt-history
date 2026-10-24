@@ -1,0 +1,865 @@
+[
+  {
+    "started": "2026-10-22T00:50:26",
+    "prompt": "You are the worker. Read AGENTS.md and collab/PROTOCOL.md, then carry out task T-0003 (collab/tasks/T-0003-real-world-1949.md) exactly as written. You are already on branch agy/T-0003. Finish by writing collab/reports/T-0003.md, setting the task status to done, and committing on this branch.",
+    "model": "gemini-3.8-flash-high",
+    "exit": 0,
+    "stderr": "",
+    "tools": [
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/AGENTS.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/PROTOCOL.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/LOOKUP.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 150,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1948.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 100,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 129,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 101
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 199,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1948.md",
+          "StartLine": 150
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "Select-String -Path \"sim\\data\\raw\\imd_subdivision_rainfall_1901-2015.csv\" -Pattern \"^KERALA,1949\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "Select-String -Path \"sim\\data\\raw\\imd_subdivision_rainfall_1901-2015.csv\" -Pattern \"COASTAL KARNATAKA,1949\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"January 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1949 in India\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Conference on Indonesia\" \"New Delhi\" 1949"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"UNCIP resolution\" \"5 January 1949\" OR \"Karen\" \"January 1949\" Insein"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Battle of Insein\" Wikipedia OR \"Objectives Resolution\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Indian and Pakistani Residents (Citizenship) Act\" 1949 date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Parliamentary Elections Amendment Act\" 1949 Ceylon date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Ceylon\" \"veto\" 1949 UN Security Council"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"13 September 1949\" Ceylon veto Security Council OR S/PV.443"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Travancore-Cochin\" integration 1949 covenant niyamasabha OR wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "site:niyamasabha.org \"Travancore-Cochin\" \"Narayana Pillai\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "site:niyamasabha.org \"1 July 1949\" OR \"Travancore-Cochin Legislative Assembly\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"T.K. Narayana Pillai\" ministry \"Travancore-Cochin\" 1949 ministers OR \"Panampilly\" OR \"A.J. John\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Malabar\" 1949 communist firing OR MSP OR by-election Madras"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Munayankunnu firing 1949 OR 1950 OR \"Malabar\" 1949 martyrs"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1949\" \"Malabar\" communist OR \"police firing\" OR \"by-election\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Malabar\" \"1949\" \"by-election\" OR \"Madras Legislative Assembly\" 1949 Malabar"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Korom\" firing OR \"Padikkunnu\" firing OR \"Thillankeri\" firing 1948 OR 1949 OR 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1949\" Kerala firing OR martyrs OR strike OR police OR incident"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"List of Malayalam films of 1949\" OR \"Malayalam films of 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"born in 1949\" \"Kerala\" OR \"died in 1949\" \"Kerala\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"K. Radhakrishnan\" ISRO birth date Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"died in 1949\" (Travancore OR Cochin OR Malabar OR Kerala) Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"published in 1949\" Malayalam OR \"1949\" Malayalam book OR novel"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"founded in 1949\" OR \"established in 1949\" Kerala OR \"Travancore-Cochin\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"High Court of Travancore-Cochin\" 1949 inaugurated OR established"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Chief Justice\" \"Travancore-Cochin\" 1949"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Public Service Commission\" \"Travancore-Cochin\" 1949 OR \"keralapsc.gov.in\" history"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Cochin Jews\" OR \"Cochin Jewish\" emigration Israel 1949 1950 OR \"Aliyah\" numbers"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"diplomatic relations\" India Vatican OR \"Holy See\" 1948 OR 1949 OR 1950 date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Syro-Malabar\" OR \"Syrian Catholic\" 1949 Kerala OR \"Leo Kierkels\" OR \"Vatican\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Hajj India 1949 \"Mogul Line\" OR \"Port Haj Committee\" OR Bombay OR Calicut"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Pakistan\" foreign relations 1949 envoys recognized OR \"Liaquat Ali Khan\" 1949"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Burma\" \"India\" \"Pakistan\" \"Ceylon\" recognized \"People's Republic of China\" dates 1949 OR 1950"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"September 1949\" \"devaluation\" India Pakistan \"jute\" \"coal\" trade dispute"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Malabari\" Karachi OR \"Malayali\" Karachi \"Malabar Muslim Association\" OR tea shops OR restaurants"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "Pakistan trade \"Ceylon\" OR \"South India\" 1948 OR 1949 OR 1950 tea rice cotton"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"London Declaration\" 1949 \"Commonwealth\" terms 22 27 April"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Karachi Agreement\" \"27 July 1949\" ceasefire line Kashmir Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"RSS ban\" lifted \"12 July 1949\" OR \"July 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"JVP Committee\" report 1949 \"linguistic provinces\" date"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"Santosh Trophy\" 1949 winner runner-up OR 1949–50 OR final"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1949–50 Santosh Trophy\" dates OR \"Santosh Trophy\" 1949 month"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"1949\" \"wholesale price index\" India RBI \"Report on Currency and Finance\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"wholesale price index\" India 1949 RBI \"August 1939 = 100\" OR \"Economic Adviser\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"black pepper\" price 1949 OR 1950 Malabar OR Travancore OR India OR export"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"copra\" OR \"coconut oil\" price 1949 OR \"rubber price\" 1949 India OR Cochin OR Travancore"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"February 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"March 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"April 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"May 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"June 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"July 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"August 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"September 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"October 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"November 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "search_web",
+        "params": {
+          "query": "\"December 1949\" Wikipedia"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "ERROR",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 45,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 65,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 25
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "ERROR",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 45,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 30
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "ERROR",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "Get-Content \"research\\real\\1949.md\" -Raw | Format-Hex | Select-Object -First 20"
+        },
+        "state": "DONE",
+        "urls": [
+          "https://en",
+          "https://en.",
+          "https://en.w",
+          "https://en.wi",
+          "https://en.wik",
+          "https://en.wikip"
+        ]
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add research/real/1949.md collab/tasks/T-0003-real-world-1949.md; git commit -m \"T-0003: Jan-Mar\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 30,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 140,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 100
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add research/real/1949.md; git commit -m \"T-0003: Apr-Jun\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 235,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md",
+          "StartLine": 190
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add research/real/1949.md; git commit -m \"T-0003: Jul-Sep\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add research/real/1949.md; git commit -m \"T-0003: Oct-Dec and full year research\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/reports/T-0003.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "ByteOffset": 0,
+          "EndLine": 10,
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git diff collab/tasks/T-0003-real-world-1949.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git log -n 5 --oneline"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add collab/reports/T-0003.md collab/tasks/T-0003-real-world-1949.md; git commit -m \"T-0003: complete real-world 1949 research report and mark task done\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git diff main...agy/T-0003 --name-status"
+        },
+        "state": "DONE",
+        "urls": []
+      }
+    ],
+    "result": {
+      "conversation_id": "1376990a-f1bb-4e93-91b4-bc6ab53bdd4a",
+      "status": "SUCCESS",
+      "response": "I have completed task **T-0003** ([collab/tasks/T-0003-real-world-1949.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md)) according to the rules in [AGENTS.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/AGENTS.md) and [collab/PROTOCOL.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/collab/PROTOCOL.md).\n\n### Summary of Work Done\n1. **Researched Real-World 1949**:\n   - Researched all 12 months in [research/real/1949.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/research/real/1949.md) covering World, India, Neighbours, Real Kerala, Sport/Science/Culture, and Prices/Data.\n   - Sourced and tagged every line (`[S]` with direct URL citation at the end, `[W]` for background context).\n   - Fully answered all \"Must cover\" topics:\n     - **Real Kerala:** Travancore-Cochin integration on 1 July 1949 (May covenant, Rajpramukh Maharaja Chithira Thirunal, Uprajpramukh Maharaja Rama Varma Parikshit Thampuran, first ministry under Premier Paravoor T. K. Narayana Pillai); pre-integration ministries; Malabar politics in Madras province under Premier P. S. Kumaraswamy Raja; Kodungallur by-election won from underground by communist E. Gopalakrishna Menon; High Court of Travancore-Cochin inaugurated at Ernakulam on 7 July 1949; Travancore-Cochin Public Service Commission created on 1 July 1949; culture and literature (*Vellinakshatram* released 14 Jan 1949 with Miss Kumari's debut, *Bhranthalayam* by P. Kesavadev); births (Fazil on 4 Feb, titular Maharaja Rama Varma on 12 Jun, Dr. K. Radhakrishnan on 29 Aug, A. Ayyappan on 27 Oct); deaths (Mahakavi Ulloor S. Parameswara Iyer on 15 Jun); beginning of the Cochin Jewish Aliyah to Israel in December 1949 (17 families led by Kadavil Kuttan Meyer).\n     - **India:** Adoption of the Constitution on 26 November 1949; Munshi-Ayyangar formula on Hindi; Abolition of Privy Council Jurisdiction Act; Article 370; JVP Committee report on linguistic states (1 April); princely state mergers (Greater Rajasthan, Baroda, Bhopal, Travancore-Cochin, Tehri Garhwal, Cooch Behar, Tripura, Manipur, Banaras, Rampur); Kashmir ceasefire (1 Jan), UNCIP resolution (5 Jan), and Karachi Agreement (27 July); lifting of the RSS ban (11–12 July); Ranadive's communist line and the collapsed 9 March railway strike; food and price controls; rupee devaluation of 19 September (30.5% against the US dollar; USD 1 = INR 4.76).\n     - **Sterling Devaluation & Indo-Pak Trade War:** 30.5% devaluation by Britain, India, Ceylon, Burma; Pakistan's refusal to devalue, creating the currency impasse and complete trade deadlock (jute and coal stoppage).\n     - **Pakistan:** Objectives Resolution (12 March); Liaquat Ali Khan's foreign outreach (Moscow invitation, Western contacts, Sir Muhammad Zafarullah Khan taking Foreign Affairs on 27 Dec); UN role on Kashmir and Indonesia; Karachi Malabari Muslim community (tea shops in Kharadar/Lyari and post-partition rations).\n     - **The Commonwealth:** London Declaration (22–27 April 1949).\n     - **China:** PRC proclamation (1 October) and order of diplomatic recognition (Burma on 9 Dec 1949, India on 30 Dec 1949, Pakistan on 4 Jan 1950, Ceylon on 6 Jan 1950).\n     - **Indonesia:** New Delhi conference (Jan), Round Table Conference (Aug–Nov), sovereignty transfer (27 Dec).\n     - **Ceylon:** Citizenship Act and Parliamentary Elections Amendment Act disenfranchising ~700,000 Indian Tamils; third Soviet UN veto on 13 September 1949.\n     - **Burma:** Karen insurrection / Battle of Insein (Jan–May) and civil war.\n     - **Holy See & Hajj:** Internunciature under Archbishop Leo Kierkels and Decree against Communism; Hajj pilgrimage via Bombay on Mogul Line steamers.\n     - **Cold War:** NATO (4 April), Berlin blockade lifted (12 May), Soviet atomic test RDS-1 (29 August), FRG and GDR founded.\n     - **Prices & Engines Data:** Full IMD rainfall series for Kerala (2,942.6 mm) and Coastal Karnataka (3,362.4 mm); black pepper boom (~Rs 640/cwt FOB Cochin); regulated rubber (~Rs 3/kg); Santosh Trophy (Bengal 5–0 Hyderabad in Calcutta).\n2. **Correlation & People Tables**:\n   - Correlation table filled with real items (alternate-history columns left blank for Claude).\n   - People table populated with key figures, natural lifespans, and offices.\n3. **Task Completion & Report**:\n   - Progress committed after each quarter (`T-0003: Jan-Mar`, `T-0003: Apr-Jun`, `T-0003: Jul-Sep`, `T-0003: Oct-Dec and full year research`).\n   - Prepared [collab/reports/T-0003.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/collab/reports/T-0003.md).\n   - Marked task status to `done` in [collab/tasks/T-0003-real-world-1949.md](file:///C:/Users/anant/kerala-agy/wt/T-0003/collab/tasks/T-0003-real-world-1949.md).\n   - Final commit created on branch `agy/T-0003`.\n",
+      "duration_seconds": 1178.7340522,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 403617,
+        "output_tokens": 93363,
+        "thinking_tokens": 45174,
+        "cache_read_tokens": 8828213,
+        "total_tokens": 496980
+      }
+    }
+  }
+]

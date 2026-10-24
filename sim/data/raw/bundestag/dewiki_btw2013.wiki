@@ -1,0 +1,5963 @@
+{{Wahldiagramm
+| LAND         = DE
+| GUV          = ja
+| PROZENT      = nein
+| WAHLDAVORLINK  = Bundestagswahl 2009
+| WAHLDAVORTEXT  = 2009
+| WAHLDANACHLINK = Bundestagswahl 2017
+| WAHLDANACHTEXT = 2017
+| TITEL        = Wahl zum 18. Bundestag 2013
+| TITEL2       = <small><span class="explain" title="Darstellung der neun Parteien mit den meisten Zweitstimmen, alle anderen zusammengefasst unter „Sonstige“">(Zweitstimmen)</span><ref>Bundeswahlleiter: {{Webarchiv | url=https://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/ergebnisse/bundesergebnisse/ | wayback=20160516195426 | text=Bundesergebnis – Endgültiges Ergebnis der Bundestagswahl 2013}}</ref></small>
+| JAHRALT      = [[Bundestagswahl 2009|2009]]
+| SPERRKLAUSEL = 5
+| PARTEI1      = Union
+| ERGEBNIS1    = 41.5
+| ERGEBNISALT1 = 33.8
+| PARTEI2      = SPD
+| ERGEBNIS2    = 25.7
+| ERGEBNISALT2 = 23.0
+| PARTEI3      = LINKE
+| ERGEBNIS3    = 8.6
+| ERGEBNISALT3 = 11.9
+| PARTEI4      = Grüne
+| ERGEBNIS4    = 8.4
+| ERGEBNISALT4 = 10.7
+| PARTEI5      = FDP
+| ERGEBNIS5    = 4.8
+| ERGEBNISALT5 = 14.6
+| PARTEI6      = AfD
+| ERGEBNIS6    = 4.7
+| ERGEBNISALT6 = 0.0
+| PARTEI7      = Piraten
+| ERGEBNIS7    = 2.2
+| ERGEBNISALT7 = 2.0
+| PARTEI8      = NPD
+| ERGEBNIS8    = 1.3
+| ERGEBNISALT8 = 1.6
+| ANMERKUNG8   = 2009: NPD 1,5 % und [[Deutsche Volksunion|DVU]] 0,1 %
+| PARTEI9      = Sonst.
+| ERGEBNIS9    = 2.8
+| ERGEBNISALT9 = 2.4
+}}
+{{Sitzverteilung
+| Überschrift = Sitzverteilung<ref>Vor dem Ausscheiden von Erika Steinbach aus der Fraktion und von Katherina Reiche aus dem Bundestag lt. {{Internetquelle |url=https://www.bundestag.de/parlament/plenum/sitzverteilung_20wp |titel=Zusammensetzung des Bundestages |titelerg=Deutscher Bundestag |zugriff=2016-04-18 |archiv-datum=2022-05-26 |archiv-url=https://web.archive.org/web/20220526102916/https://www.bundestag.de/parlament/plenum/sitzverteilung_20wp |offline=ja |archiv-bot=2026-08-10 15:08:47 InternetArchiveBot }}</ref>
+| Land = DE
+| float = right
+| LINKE|SPD|GRÜNE|Union|Beschriftung = Sitze 
+| LINKE = 64
+| SPD = 193
+| GRÜNE = 63
+| Union = 311
+}}
+
+{{Sitzverteilung
+| Überschrift  = Verhältnis Regierung-Opposition im<br />18. Deutschen Bundestag
+| float        = right
+| Land  = DE
+| CDU| LINKE
+| LINKE = 127
+| CDU  = 504| Beschriftung = Sitze 
+| LINKE Link = [[Opposition (Politik)|Opposition]]
+| CDU Link  = [[Kabinett Merkel III|Regierung]]
+}}
+Die '''Wahl zum [[18. Deutscher Bundestag|18. Deutschen Bundestag]]''' fand am 22. September 2013 statt. Am selben Tag wurde auch die [[Landtagswahl in Hessen 2013|Landtagswahl in Hessen]] durchgeführt. Ein [[Bundestagswahlrecht#Sitzverteilung 2013 bis 2020|neues Wahlrecht]] legte fest, dass [[Überhangmandat]]e durch [[Ausgleichsmandat]]e ausgeglichen werden müssen.
+
+Stärkste Partei wurde die [[Christlich Demokratische Union Deutschlands|CDU]]. Sie erreichte zusammen mit der [[Christlich-Soziale Union in Bayern|CSU]], mit der sie [[CDU/CSU-Bundestagsfraktion|eine gemeinsame Fraktion im Bundestag]] bildet, 41,5 % der Zweitstimmen und erzielte damit ihr bestes Ergebnis seit der [[Bundestagswahl 1990]]. Damit vergrößerte sich der Abstand der Unionsparteien zur [[Sozialdemokratische Partei Deutschlands|SPD]], die nach ihren großen Verlusten im Jahr [[Bundestagswahl 2009|2009]] nur leicht hinzugewinnen konnte. Stimmen verloren hingegen die [[Bündnis 90/Die Grünen|Grünen]], die [[Die Linke|Linke]] und vor allem die [[Freie Demokratische Partei|FDP]], die erstmals seit [[Gründung der Bundesrepublik Deutschland|Gründung der Bundesrepublik]] nicht mehr im Parlament vertreten war; damit hatte der 18. Bundestag vier Fraktionen.
+
+Ein Rekordhoch (15,7 %) gab es bei den Stimmen für Parteien, die – wie die FDP und die erstmals angetretene [[Alternative für Deutschland]]  (AfD) – an der [[Fünf-Prozent-Hürde in Deutschland|5-Prozent-Hürde]] scheiterten. Somit wurden die im Parlament vertretenen Parteien von weniger als 60 % der Berechtigten gewählt, obwohl die [[Wahlbeteiligung]] mit 71,5 % um 0,72 [[Prozentpunkt]]e über dem historischen Tief der [[Bundestagswahl 2009|letzten Bundestagswahl]] lag. Auch führte es dazu, dass die Unionsparteien trotz ihres Ergebnisses von etwas über 40 % eine [[Mehrheit|absolute Mehrheit]] der Sitze nur knapp verfehlten. In der Folge wurde erneut Kritik an der [[Sperrklausel]] laut.
+
+Der neue Bundestag trat am 22. Oktober erstmals zusammen, dem letzten Tag der dafür in {{Art.|39|gg|dejure}} Abs.&nbsp;2 des Grundgesetzes vorgeschriebenen Frist. 230 der [[Liste der Mitglieder des Deutschen Bundestages (18. Wahlperiode)|631 Abgeordneten]] (= 36,5 %) waren erstmals [[Mitglied des Deutschen Bundestages]].<ref>{{Literatur |Autor=Anna-Lena Abbott |Titel=Neuer Bundestag: Diese Abgeordneten kommen, gehen, bleiben |Sammelwerk=Der Spiegel |Datum=2013-10-22 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/neuer-bundestag-diese-abgeordneten-kommen-gehen-bleiben-a-929136.html |Abruf=2022-05-20}}</ref> 230 der Abgeordneten waren Frauen (in der [[Liste der Mitglieder des Deutschen Bundestages (17. Wahlperiode)|vorigen Legislaturperiode]] waren es 204).<ref>{{Internetquelle |url=https://www.bundestag.de/bundestag/abgeordnete18/mdb_zahlen/frauen_maenner/260128 |titel=Frauen und Männer |werk=bundestag.de |archiv-url=https://web.archive.org/web/20160415191337/https://www.bundestag.de/bundestag/abgeordnete18/mdb_zahlen/frauen_maenner/260128 |archiv-datum=2016-04-15 |zugriff=2016-08-10}}</ref>
+
+Die Parteien CDU, CSU und SPD verständigten sich auf eine Koalitionsregierung. Am 17. Dezember wählte der Bundestag [[Angela Merkel]] zur Bundeskanzlerin. Anschließend wurde das Kabinett vereidigt.
+
+== Wahlrecht und Organisation ==
+[[Datei:2013 Wahllokal Bundestagswahl 01.jpg|mini|Wahllokal für die Bundestagswahl]]
+[[Datei:Briefwahl-BTW2013.JPG|mini|hochkant|Briefwahlunterlagen zur Bundestagswahl 2013]]
+[[Datei:2013 Wahllokal Bundestagswahl 03.jpg|mini|hochkant|Wegweiser zum Wahllokal]]
+=== Termine ===
+Nach Artikel {{Art.|39|gg|juris}} des [[Grundgesetz für die Bundesrepublik Deutschland|Grundgesetzes]] findet die [[Bundestagswahl|Neuwahl des Deutschen Bundestages]] frühestens 46, spätestens 48 Monate nach dem Zusammentritt des [[Deutscher Bundestag|Deutschen Bundestages]] statt. Der 17. Deutsche Bundestag trat am 27. Oktober 2009 zusammen. Demzufolge konnte die Wahl, die an einem Sonntag oder [[Feiertage in Deutschland|Feiertag]] stattfinden muss ({{§|16|bwahlg|juris}} [[Bundeswahlgesetz]]), frühestens am 1.&nbsp;September und spätestens am 27.&nbsp;Oktober 2013 durchgeführt werden.
+
+Der Wahltag wird vom [[Bundespräsident (Deutschland)|Bundespräsidenten]] festgelegt.<ref>{{§|16|bwahlg|juris}} [[Bundeswahlgesetz]]</ref> In der Regel greift er dabei den Vorschlag der [[Bundesregierung (Deutschland)|Bundesregierung]] auf, der wiederum in der Regel vom [[Bundesminister des Innern]] vorbereitet wird.<ref>{{Internetquelle |url=https://www.wahlrecht.de/doku/presse/20090106.htm |titel=Bundespräsidialamt – Pressemitteilung |werk=wahlrecht.de |hrsg=Bundespräsidialamt |datum=2009-01-06 |sprache=de |abruf=2022-05-20}}</ref><ref>{{Internetquelle |url=http://www.tagesschau.de/inland/wahltermin104.html |titel=Bundestagswahl in den Herbstferien? |hrsg=[[tagesschau.de]] |datum=2012-10-12 |archiv-url=https://web.archive.org/web/20121014174549/http://www.tagesschau.de/inland/wahltermin104.html |archiv-datum=2012-10-14 |zugriff=2012-10-12}}</ref> Grundsätzlich werden beim Vorschlag des Wahltermins die Ferien in den Ländern berücksichtigt.
+
+Die bayerische CSU/FDP-Regierung hatte sich auf den 15. September 2013 als Termin für die [[Landtagswahl in Bayern 2013]] verständigt, zugleich wollte sie erreichen, dass Landtags- und Bundestagswahl nicht am selben Tag, sondern mit möglichst großem Abstand voneinander stattfinden.<ref name="Bayern">{{Internetquelle |url=https://www.wahlrecht.de/termine.htm#termine-2012-05-18 |titel=Wahltermine der Bundestagswahl 2012, 2013 |werk=wahlrecht.de |hrsg=Bundespräsidialamt |datum=2012-05-18 |sprache=de |abruf=2022-05-20}}</ref> Hätte die schwarz-gelbe Bundesregierung bzw. der Bundespräsident diesem Wunsch entsprochen, hätte in einigen Bundesländern der Bundestag erstmals seit [[Bundestagswahl 1994|1994]] an einem Ferienwochenende gewählt werden müssen.<ref name="Bayern" />
+
+Im Zusammenhang mit der am 20. November 2012 abgeschlossenen Anhörung der Länder, die sich mehrheitlich für den 22. September 2013 als Wahltermin aussprachen, meldete ZEIT Online die Erwartung von „Regierungskreisen“, „dass sich […] das Kabinett“ dem anschließen werde.<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2012-11/Bundestagswahl-Termin-Streit |titel=Wahl 2013: Länder einigen sich auf Termin zur Bundestagswahl |werk=[[Zeit Online]] |datum=2012-11-28 |zugriff=2016-08-10}}</ref>
+
+=== Zeitpunkt der Wahl und Fristen im Vorfeld der Wahl ===
+Am 31. Januar 2013 einigte sich der Kabinettsausschuss auf den 22. September, am 6. Februar stimmte das Kabinett zu, und am 8. Februar 2013 wurde die Terminfestlegung durch die Unterschrift von Bundespräsident [[Joachim Gauck]] verbindlich.<ref>Anordnung über die Bundestagswahl 2013 ({{BGBl|2013n I S. 165b}})</ref>
+
+Aus dem Wahltermin ergeben sich verschiedene Fristabläufe im Vorfeld der Wahl:<ref>{{Internetquelle |autor=Volker Müller |url=https://www.bundestag.de/webarchiv/textarchiv/2013/44942002_kw21_wahlcountdown-212484 |titel=Deutscher Bundestag - Countdown für die Wahl läuft |werk=bundestag.de |hrsg=Deutscher Bundestag |datum=2013 |sprache=de |abruf=2022-05-20}}</ref>
+* 17. Juni 2013 (97. Tag): ''Beteiligungsanzeige „nicht etablierter Parteien“ beim Bundeswahlleiter'' (§&nbsp;18 (2) BWG)
+* 5. Juli 2013 (79. Tag): ''Entscheidung des Bundeswahlausschusses über die Parteieigenschaft'' (§&nbsp;18 (4) BWG)
+* 9. Juli 2013: ''Ablauf der viertägigen Beschwerdefrist beim Bundesverfassungsgericht gegen die Entscheidung des Bundeswahlausschusses'' (§&nbsp;18 (4a) BWG)
+* 15. Juli 2013 (69. Tag): ''Einreichung der Wahlvorschläge bei den Landes- bzw. Kreiswahlleitern'' (§&nbsp;19 BWG)
+* 25. Juli 2013 (59. Tag): ''Spätester Beschlusstermin des Bundesverfassungsgerichts wegen Parteienentscheidungen des Bundeswahlausschusses'' (§&nbsp;18 (4a) BWG)
+* 26. Juli 2013 (58. Tag): ''Entscheidung der Landes- und Kreiswahlausschüsse über die Listenzulassung'' (§&nbsp;26 (1) bzw. 28 BWG)
+* 29. Juli 2013: ''Ablauf der dreitägigen Beschwerdefrist beim Bundeswahlausschuss wegen Listenzulassungen'' (§&nbsp;26 (2) bzw. 28 (2) BWG)
+* 1. August 2013 (52. Tag): ''Entscheidung des Bundeswahlausschusses über Zulassungsbeschwerden'' (§&nbsp;26 (2) bzw. 28 (2) BWG)
+* 5. August 2013 (48. Tag): ''Öffentliche Bekanntmachung der zugelassenen Landes- und Kreiswahlvorschläge'' (§&nbsp;26 (3) bzw. 28 (3) BWG)
+* 18. August 2013 (35. Tag): ''Stichtag für die Eintragung der Wahlberechtigten in die Wählerliste'' (§ 16 Abs.&nbsp;1 [[Bundeswahlordnung]])<ref>„Von Amts wegen sind in das Wählerverzeichnis alle Wahlberechtigten einzutragen, die am 35. Tage vor der Wahl (Stichtag) bei der Meldebehörde gemeldet sind …“ [https://www.gesetze-im-internet.de/bwo_1985/__16.html § 16 Abs.&nbsp;1 Bundeswahlordnung]</ref>
+* 1. September 2013: ''Ablauf der antragsbedingten Eintragung in das Wählerverzeichnis''
+* 6. September 2013: ''Einspruchsfrist wegen (fehlender) Eintragungen in das Wählerverzeichnis''
+* 12. September 2013: ''Späteste Zustellung der Entscheidung über die Einsprüche gegen die Richtigkeit des Wählerverzeichnisses''
+* 16. September 2013: Förmliche ''Bekanntmachung von Beginn und Ende der Wahlzeit, Wahlbezirke, Wahlräume, Stimmzettel und Wahlverfahren''
+* 20. September 2013, 18.00 Uhr (2. Tag): ''Ablauf der Regelfrist für die Beantragung von Wahlscheinen (Briefwahl)'' (§&nbsp;27 (4) BWO)
+
+=== Vorausgehende verfassungsrechtliche Probleme mit dem Bundeswahlgesetz ===
+Nach einem Urteil des [[Bundesverfassungsgericht]]es hätte bis zum 30. Juni 2011 das [[Bundeswahlgesetz]] geändert werden müssen, um das für [[Verfassungswidrigkeit|verfassungswidrig]] erklärte [[Negatives Stimmgewicht|negative Stimmgewicht]] zu beheben.<ref>[https://www.bverfg.de/entscheidungen/cs20080703_2bvc000107.html Urteil des Bundesverfassungsgerichts (2 BvC 1/07 vom 3. Juli 2008)]</ref> Diese Frist wurde vom Bundestag nicht eingehalten. Eine Änderung des Wahlgesetzes trat erst am 3. Dezember 2011 in Kraft. Das Bundesverfassungsgericht erklärte auch die neu geregelte [[Sitzzuteilungsverfahren|Sitzverteilung]] in seiner Entscheidung vom 25. Juli 2012 für verfassungswidrig. Es wurde bemängelt, dass das neue Wahlrecht den Effekt des negativen Stimmgewichts nicht beseitigt, die neu eingeführte [[Bundestagswahlrecht#Reform der Sitzverteilung 2011|Reststimmenverwertung]] mit dem Grundgesetz unvereinbar und daher nichtig ist und dass die Regelung [[Überhangmandate]] in einer Anzahl schaffe, die „den Grundcharakter der Bundestagswahl als [[Verhältniswahl]]“ aufhebt.<ref>{{Cite web | url=http://www.spiegel.de/politik/deutschland/urteil-zum-wahlrecht-bundesverfassungsgericht-straft-schwarz-gelb-ab-a-846249.html | title=Urteil zum Wahlrecht – Karlsruhe blamiert Schwarz-Gelb| accessdate=2012-07-25 | last=Wittrock | first=Philipp | date=2012-07-25}}</ref><ref>{{Literatur |Titel=Neues Wahlrecht nach Karlsruher Urteil: CDU will schnell verhandeln |Sammelwerk=Der Spiegel |Datum=2012-07-26 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/neues-wahlrecht-nach-karlsruher-urteil-cdu-will-schnell-verhandeln-a-846454.html |Abruf=2022-05-20}}</ref>
+
+Im Oktober 2012 einigten sich die Fraktionen von Union, SPD, FDP und Grünen auf eine Änderung des Bundeswahlgesetzes, die die Einführung von [[Ausgleichsmandat]]en beinhaltet.<ref>Spiegel Online [http://www.spiegel.de/politik/deutschland/bundestagsfraktionen-einigen-sich-auf-neues-wahlrecht-a-863199.html Fraktionen einigen sich auf neues Wahlrecht]</ref> Abhängig von der Zahl der Überhangmandate und verschieden hohen Wahlbeteiligungen auf Länderebene kann sich damit die Zahl der Sitze insgesamt erheblich erhöhen.<ref>{{Literatur |Autor=Severin Weiland |Titel=Vergrößerung des Bundestags durch neues Wahlrecht wird teuer |Sammelwerk=Der Spiegel |Datum=2012-10-18 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/vergroesserung-des-bundestags-durch-neues-wahlrecht-wird-teuer-a-862032.html |Abruf=2022-05-20}}</ref> Die Änderung ist am 9. Mai 2013 in Kraft getreten.
+
+Auch das Wahlrecht für [[Auslandsdeutsche]] wurde neu geregelt, nachdem das Bundesverfassungsgericht die seit 2008 geltende Regelung für verfassungswidrig erklärt hatte.<ref name="bvg">[https://www.bundesverfassungsgericht.de/pressemitteilungen/bvg12-061.html Beschluss des Bundesverfassungsgerichts vom 4. Juli 2012] (Az.: 2 BvC 1/11, 2 BvC 2/11 – Beschluss vom 4. Juli 2012)</ref> Die Gesetzesänderung trat am 3. Mai 2013 in Kraft. Danach sind Auslandsdeutsche nach Vollendung des 18.&nbsp;Lebensjahres wahlberechtigt, wenn sie nach Vollendung des 14.&nbsp;Lebensjahres mindestens drei Monate ununterbrochen in Deutschland gelebt haben und seit dem Wegzug nicht mehr als 25&nbsp;Jahre vergangen sind. Andere Auslandsdeutsche dürfen nur dann wählen, wenn sie „aus anderen Gründen persönlich und unmittelbar Vertrautheit mit den politischen Verhältnissen in der Bundesrepublik Deutschland erworben haben und von ihnen betroffen sind“.<ref>[https://dip21.bundestag.de/dip21/btd/17/118/1711820.pdf Entwurf eines Einundzwanzigsten Gesetzes zur Änderung des Bundeswahlgesetzes, abgerufen von der Internetseite des Deutschen Bundestages] (PDF; 126&nbsp;kB)</ref>
+
+=== Wahlkreiseinteilung ===
+{{Hauptartikel|Liste der Bundestagswahlkreise 2013}}
+
+Das Bundesgebiet ist zum Zeitpunkt der Wahl in 299 Wahlkreise eingeteilt. Die gemäß {{§|3|bwahlg|juris}} Bundeswahlgesetz durch den Bundespräsidenten berufene Wahlkreiskommission empfahl in ihrem Bericht an den Bundestag vom 28. Januar 2011 aufgrund von Bevölkerungsverschiebungen eine Reihe von Änderungen der Wahlkreiseinteilung.<ref>[https://dipbt.bundestag.de/dip21/btd/17/046/1704642.pdf Bericht der Wahlkreiskommission für die 17. Wahlperiode des Deutschen Bundestages vom 28. Januar 2011 (Bundestagsdrucksache 17/4642)] (PDF; 4,0&nbsp;MB)</ref> Daraufhin beschloss der Deutsche Bundestag das ''Zwanzigste Gesetz zur Änderung des Bundeswahlgesetzes'', das am 19. April 2012 in Kraft trat.<ref>{{Internetquelle |url=https://www.buzer.de/gesetz/10133/index.htm |titel=20. BWahlGÄndG Zwanzigstes Gesetz zur Änderung des Bundeswahlgesetzes |werk=buzer.de |sprache=de |abruf=2022-05-20}}</ref> Die wichtigsten Punkte des Gesetzes sind:
+
+* [[Mecklenburg-Vorpommern]] verlor einen [[Wahlkreis]] und hat nur noch sechs Wahlkreise. Die verbleibenden Wahlkreise erhielten einen neuen Zuschnitt sowie neue Namen.
+* [[Hessen]] gewann einen Wahlkreis hinzu und hat nun 22 Wahlkreise. In Osthessen wurde ein neuer Wahlkreis unter dem Namen [[Bundestagswahlkreis Main-Kinzig – Wetterau II – Schotten|Main-Kinzig – Wetterau II – Schotten]] eingerichtet. Die Abgrenzung der bisherigen osthessischen Wahlkreise wurde dementsprechend geändert.
+
+In den übrigen Bundesländern waren lediglich eine Reihe kleinerer Grenzkorrekturen vorgesehen. Daneben änderte sich die Nummerierung vieler Wahlkreise aufgrund der Verschiebung des Wahlkreises von Mecklenburg-Vorpommern nach Hessen.
+
+=== Wahlbeobachter ===
+
+Die [[Organisation für Sicherheit und Zusammenarbeit in Europa|OSZE]] entsandte zwei Wahlbeobachter.<ref>''[https://www.osce.org/odihr/elections/germany/104671 Observation of Parliamentary Elections in Germany, 22 September 2013],'' www.osce.org (englisch)</ref>
+
+== Ausgangssituation ==
+Seit der [[Bundestagswahl 2009]] regierte eine [[schwarz-gelbe Koalition]] aus CDU/CSU und FDP unter Bundeskanzlerin Angela Merkel ([[Kabinett Merkel II]]). Die SPD bildete mit den Parteien Die Linke und Bündnis 90/Die Grünen die [[Opposition (Politik)|Opposition]] im Deutschen Bundestag. Im Laufe der [[Legislaturperiode]] gelang der Piratenpartei, die 2009 mit 2,0 % an der Fünf-Prozent-Hürde gescheitert war, der Einzug in vier [[Landtag (Deutschland)|Landtage]].
+
+<div style="clear:both;"></div>
+
+== Parteien und Kandidaten ==
+Zur Wahl traten insgesamt 34 Parteien an.<ref>{{Internetquelle |url=http://bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/presse/W13011_Wahlteilnahme_Parteien.html |titel=34 Parteien nehmen an der Bundestagswahl 2013 teil |hrsg=[[Bundeswahlleiter]] |archiv-url=https://web.archive.org/web/20130902013643/http://bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/presse/W13011_Wahlteilnahme_Parteien.html |archiv-datum=2013-09-02 |zugriff=2016-08-10}}</ref> Davon kandidierten 30 Parteien mit Landeslisten, vier nur mit Kreiswahlvorschlägen, also Direktkandidaten.<ref>{{Internetquelle |url=http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/veroeffentlichungen/BTW13_Sonderheft_Internet.pdf |titel=Die Wahlbewerber für die Wahl zum 18. Deutschen Bundestag 2013 |hrsg=[[Bundeswahlleiter]] |archiv-url=https://web.archive.org/web/20130921060913/http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/veroeffentlichungen/BTW13_Sonderheft_Internet.pdf |archiv-datum=2013-09-21 |zugriff=2016-08-10 |format=PDF; 815&nbsp;kB}}</ref> Insgesamt kandidierten 4.451 Personen für den Bundestag, davon 1.149 Frauen. Im Vergleich zur Bundestagswahl 2009 kandidierten damit 895 Personen mehr.<ref name="wr172013">{{Internetquelle |url=https://www.wahlrecht.de/doku/presse/20130827-1.htm |titel=Pressemitteilung des Bundeswahlleiters (27.08.2013) – 4 451 Wahlbewerber/-innen für die Bundestagswahl 2013 |werk=wahlrecht.de |hrsg=Bundespräsidialamt |sprache=de |zugriff=2016-08-10}}</ref>
+
+=== Parteien ===
+[[Datei:Stimmzettelmuster Bundestagswahlkreis 186.pdf|mini|Amtliches Muster für den Stimmzettel zur Bundestagswahl 2013 im [[Bundestagswahlkreis Darmstadt|Wahlkreis 186 – Darmstadt]]]]
+In den 16 Ländern wurden insgesamt 233 Landeslisten von 30 Parteien zugelassen (z), 28 eingereichte Landeslisten wurden abgewiesen (a).<ref>{{Internetquelle |url=https://www.wahlrecht.de/bundestag/2013/parteien-landeslisten.html |werk=wahlrecht.de |titel=Bundestagswahl 2013 – Zulassung der Landeslisten |abruf=2025-02-14}}</ref> In den 299 Wahlkreisen kandidierten 2705 Personen.<ref name="wr172013" />
+
+{| class="wikitable sortable" style="text-align:center"
+! colspan="2" | Partei
+! [[Baden-Württemberg|BW]]
+! [[Bayern|BY]]
+! [[Berlin|BE]]
+! [[Brandenburg|BB]]
+! [[Freie Hansestadt Bremen|HB]]
+! [[Hamburg|HH]]
+! [[Hessen|HE]]
+! [[Mecklenburg-Vorpommern|MV]]
+! [[Niedersachsen|NI]]
+! [[Nordrhein-Westfalen|NW]]
+! [[Rheinland-Pfalz|RP]]
+! [[Saarland|SL]]
+! [[Sachsen|SN]]
+! [[Sachsen-Anhalt|ST]]
+! [[Schleswig-Holstein|SH]]
+! [[Thüringen|TH]]
+! Anzahl zugelassen
+! Kreiswahl&shy;vorschläge
+|-
+| {{Parteinamefarbe|[[Christlich Demokratische Union Deutschlands]] (CDU)}}
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 15 || 254
+|-
+| {{Parteinamefarbe|[[Christlich-Soziale Union in Bayern]] (CSU)|V=A}}
+|
+| class="hintergrundfarbe9" | z
+| || || || || || || || || || || ||
+| ||
+| 1 || 45
+|-
+| {{Parteinamefarbe|[[Sozialdemokratische Partei Deutschlands]] (SPD)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 299
+|-
+| {{Parteinamefarbe|[[Freie Demokratische Partei]] (FDP)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 298
+|-
+| {{Parteinamefarbe|[[Die Linke]]}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 298
+|-
+| {{Parteinamefarbe|[[Bündnis 90/Die Grünen]] (GRÜNE)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 299
+|-
+| {{Parteinamefarbe|[[Piratenpartei Deutschland]] (PIRATEN)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 276
+|-
+| {{Parteinamefarbe|[[Nationaldemokratische Partei Deutschlands]] (NPD)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 258
+|-
+| {{Parteinamefarbe|[[Freie Wähler (Partei)|Freie Wähler]]}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 174
+|-
+| {{Parteinamefarbe|[[Alternative für Deutschland]] (AfD)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 158
+|-
+| {{Parteinamefarbe|[[Marxistisch-Leninistische Partei Deutschlands]] (MLPD)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| 16 || 41
+|-
+| {{Parteinamefarbe|[[Bürgerbewegung pro Deutschland]] (pro Deutschland)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe7" | a
+| 13 || 3
+|-
+| {{Parteinamefarbe|[[Die Republikaner]] (REP)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe7" | a
+|
+| 10 || 21
+|-
+| {{Parteinamefarbe|[[Ökologisch-Demokratische Partei]] (ÖDP)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe9" | z
+|8
+|62
+|-
+| {{Parteinamefarbe|[[Bürgerrechtsbewegung Solidarität]] (BüSo)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|6
+|38
+|-
+| {{Parteinamefarbe|[[Die PARTEI]]}}
+|
+|
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe7" | a
+|
+|
+|
+| class="hintergrundfarbe7" | a
+|5
+|32
+|-
+| {{Parteinamefarbe|[[Partei Mensch Umwelt Tierschutz]] (Tierschutzpartei)}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe7" | a
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|5
+|2
+|-
+| {{Parteinamefarbe|[[Partei der Vernunft]]}}
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe7" | a
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe7" | a
+|
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe9" | z
+| class="hintergrundfarbe7" | a
+|
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe7" | a
+|4
+|6
+|-
+| {{Parteinamefarbe|[[Bündnis für Innovation und Gerechtigkeit]] (BIG)}}
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe9" | z
+|
+| class="hintergrundfarbe7" | a
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+|
+|
+|3
+|6
+|-
+| {{Parteinamefarbe|[[Bündnis 21/RRP]]}}
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+|
+|
+| 3 || 17
+|-
+| {{Parteinamefarbe|[[Sozialistische Gleichheitspartei|Partei für Soziale Gleichheit, Sektion der Vierten Internationale]] (PSG)}}
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+|
+|
+| 3 || –
+|-
+| {{Parteinamefarbe|[[Rentner Partei Deutschland]] (RENTNER)}}
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+| class="hintergrundfarbe7" | a
+|
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+| 3 || 1
+|-
+| {{Parteinamefarbe|[[Partei Bibeltreuer Christen]] (PBC)}}
+| class="hintergrundfarbe9" | z
+|
+|
+|
+|
+|
+|
+|
+| class="hintergrundfarbe9" | z
+|
+|
+|
+| class="hintergrundfarbe7" | a
+|
+|
+|
+| 2 || 5
+|-
+| {{Parteinamefarbe|[[Ab jetzt…Demokratie durch Volksabstimmung]] (Volksabstimmung)}}
+| class="hintergrundfarbe9" | z
+| || || || || || || ||
+| class="hintergrundfarbe9" | z
+| || || || || ||
+| 2 || 2
+|-
+| {{Parteinamefarbe|[[Bayernpartei]] (BP)}}
+|
+| class="hintergrundfarbe9" | z
+| || || || || || || || || || || || || ||
+| 1 || 11
+|-
+| {{Parteinamefarbe|[[Feministische Partei Die Frauen]] (DIE FRAUEN)}}
+|
+| class="hintergrundfarbe9" | z
+| || || || || || || || || || || || || ||
+| 1 || –
+|-
+| {{Parteinamefarbe|[[Die Rechte – Partei für Volksabstimmung, Souveränität und Heimatschutz|Die Rechte]] (DIE RECHTE)}}
+| || || || || || || || ||
+| class="hintergrundfarbe9" | z
+| || || || || ||
+| 1 || –
+|-
+| {{Parteinamefarbe|[[Die Violetten]]}}
+| class="hintergrundfarbe7" | a
+| class="hintergrundfarbe9" | z
+| || || || || || || || || || || || || ||
+| 1 || 5
+|-
+| {{Parteinamefarbe|[[Familien-Partei Deutschlands]] (FAMILIE)}}
+| || || || || || || || || || ||
+| class="hintergrundfarbe9" | z
+| || || ||
+| 1 || 4
+|-
+| {{Parteinamefarbe|[[Partei der Nichtwähler]]}}
+| || || || || || || || ||
+| class="hintergrundfarbe9" | z
+| || || || || ||
+| 1 || –
+|-
+! colspan="2" | Anzahl zugelassen
+! 20
+! 20
+! 17
+! 12
+! 14
+! 13
+! 15
+! 12
+! 14
+! 22
+! 14
+! 12
+! 12
+! 12
+! 12
+! 12
+!
+!
+|}
+
+Die [[Deutsche Kommunistische Partei]] (DKP) trat nur mit sechs Kreiswahlvorschlägen an. Die [[Bergpartei, die „ÜberPartei“]] (B), der [[Bund für Gesamtdeutschland]] (BGD) und ''Nein!-Idee'' reichten jeweils einen Kreiswahlvorschlag ein.
+
+Außerdem traten 81 [[Einzelbewerber]] an,<ref>{{Internetquelle |url=http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/veroeffentlichungen/Tab24_Unabhaengige_Bewerber.csv |titel=Unabhängige Bewerber |hrsg=[[Bundeswahlleiter]] |archiv-url=https://web.archive.org/web/20140407145029/http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/veroeffentlichungen/Tab24_Unabhaengige_Bewerber.csv |archiv-datum=2014-04-07 |zugriff=2016-08-10 |format=CSV}}</ref> darunter [[Siegfried Kauder]] im Wahlkreis Schwarzwald-Baar, [[Wolfgang Nešković]] im Wahlkreis Cottbus – Spree-Neiße und [[Michael Paris]] im Wahlkreis Frankfurt am Main II.<ref>{{Internetquelle |autor=Roman Deininger, Charlotte Theile, Daniel Brössler |url=https://www.sueddeutsche.de/politik/unabhaengige-direktkandidaten-bei-bundestagswahl-rebellion-gegen-die-eigene-partei-1.1723402 |titel=Direktkandidat bei Bundestagswahl: Antreten gegen die Partei |werk=sueddeutsche.de |sprache=de |abruf=2022-05-20}}</ref>
+
+''→ Die Wahlprogramme aller Parteien sowie deren Gegenüberstellung sind im Abschnitt [[#Weblinks|Weblinks]] verlinkt''
+
+=== Zulassung der Parteien und Direktkandidaten ===
+[[Datei:13-09-22 BTW13 Wahlparty SPD 0008.jpg|mini|links|Der Kanzlerkandidat [[Peer Steinbrück]] (links) spricht nach den ersten Hochrechnungen im Willy-Brandt-Haus mit [[Sigmar Gabriel]]]]
+[[Datei:BT2013 - Chancellor Merkel after first Prognosis3.JPG|mini|[[Angela Merkel]] bei Bekanntgabe der ersten Hochrechnung]]
+
+Parteien, die im Bundestag oder [[Landesparlament#Aktuelle Sitzverteilungen|einem Landesparlament seit dessen letzter Wahl]] auf Grund eigener Wahlvorschläge ununterbrochen mit mindestens fünf Abgeordneten vertreten waren, konnten gemäß {{§|18|bwahlg|juris}} Bundeswahlgesetz [[Landesliste]]n einreichen, ohne ihre Beteiligung an der Wahl vorher anzuzeigen (CDU, SPD, FDP, Linke, Grüne, CSU, Piraten, NPD, Freie Wähler). Die Freien Wähler hatten ihre Beteiligungsabsicht vorsorglich angezeigt, obwohl sie aufgrund des Wahlvorschlags einer Vorgänger-Landesorganisation mit 20 Abgeordneten im [[Bayerischer Landtag|Bayerischen Landtag]] vertreten waren. Der Bundeswahlausschuss rechnete diese Abgeordneten der Partei zu, ein Beschluss über die Beteiligungsanzeige erübrigte sich damit.<ref>[https://dbtg.tv/cvid/2499108 Anerkennung von Parteien zur Bundestagswahl 2013], Sitzung des Bundeswahlausschusses am 4. Juli 2013, in: Mediathek des Deutschen Bundestags (11:12 bis 11:19 Sitzungsuhrzeit)</ref>
+
+Andere Organisationen mussten spätestens 97 Tage vor der Wahl – also bis zum 17. Juni 2013 – ihre Beteiligungsabsicht beim [[Bundeswahlleiter]] anzeigen. Dies taten 58 Vereinigungen (siehe ''[[Liste der Vereinigungen mit Beteiligungsabsicht an der Bundestagswahl 2013]]'').<ref>{{Webarchiv | url=http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/presse/w13004_Zahl_der_Beteiligungsanzeigen.html | wayback=20130621194212 | text=Pressemitteilung}} des Bundeswahlleiters vom 18. Juni 2013</ref> Über deren Anerkennung als Parteien entschied der [[Bundeswahlausschuss]] am 4. und am 5. Juli 2013. Dabei wurden 29 Organisationen als Parteien anerkannt.<ref>{{Internetquelle |autor=Volker Müller |url=https://www.bundestag.de/webarchiv/textarchiv/2013/45619507_kw27_wahlausschuss-213014 |titel=Zur Bundestagswahl kandidieren 34 Parteien |werk=bundestag.de |hrsg=Bundespräsidialamt |sprache=de |zugriff=2016-08-10}}</ref> Zwölf Vereinigungen klagten gegen die negative Feststellung der Parteieigenschaft beim Bundesverfassungsgericht. Die Partei ''Deutsche Nationalversammlung'' (DNV) hatte als einzige Partei mit ihrer Beschwerde auf Anerkennung der Parteieigenschaft Erfolg,<ref>Bundesverfassungsgericht: [https://www.bundesverfassungsgericht.de/pressemitteilungen/bvg13-047.html Bundesverfassungsgericht entscheidet über vorschlagsberechtigte Parteien für die Wahl zum 18. Deutschen Bundestag], Pressemitteilung Nr. 47/2013 vom 24. Juli 2013 zu den Beschlüssen 2 BvC 1/13 bis 2 BvC 12/13 vom 23. Juli 2013</ref> trat aber nicht zur Wahl an.
+
+Wahlvorschläge mussten bis zum 15. Juli 2013, 18.00 Uhr, bei den zuständigen Landeswahlleitern bzw. Kreiswahlleitern eingereicht werden. Parteien, die nicht im Bundestag oder einem Landtag vertreten sind, mussten an diesem Termin die notwendigen [[Unterstützungsunterschrift]]en vorlegen. Die DNV sowie die zuvor anerkannten Parteien [[Christliche Mitte]] – Für ein Deutschland nach Gottes Geboten (CM), [[Kommunistische Partei Deutschlands (1990)|Kommunistische Partei Deutschlands]] (KPD), ''Partei Gesunder Menschenverstand Deutschland'' (GMD) sowie [[Christoph Hörstel|Neue Mitte]] (NM) traten nicht an.
+
+Für Kreiswahlvorschläge mussten die nicht etablierten Parteien sowie Einzelbewerber jeweils 200 Unterstützungsunterschriften für eine Kandidatur vorlegen.
+
+=== Reihung auf den Stimmzetteln ===
+Nach §&nbsp;30 (3) Bundeswahlgesetz werden die Parteien auf den Stimmzetteln eines Bundeslands in der Reihenfolge der Zweitstimmenzahl aufgeführt, die sie in diesem Land bei der vorausgehenden Bundestagswahl erzielt haben. Die übrigen Landeslisten schließen sich in alphabetischer Reihenfolge der Namen der Parteien an. Während die ''SPD'' dadurch bei der Wahl 2009 in 12 der 16 Bundesländer als erste Partei gereiht war, war dies auf den Stimmzetteln im September 2013 nur noch in einem Land, nämlich [[Freie Hansestadt Bremen|Bremen]] gegeben. Dagegen stand die ''CDU bzw. CSU'' nun in 13 Ländern an erster Stelle. In [[Brandenburg]] und [[Sachsen-Anhalt]] erhielt erstmals ''Die Linke'' die Listennummer 1, in den anderen vier ostdeutschen Bundesländern stand sie jeweils an zweiter Stelle. Brandenburg war das einzige Land, in dem die CDU lediglich den dritten Platz auf den Stimmzetteln einnahm, für die SPD galt dies in den übrigen fünf Ländern Ostdeutschlands. Die ''FDP'' war meist auf den Plätzen 3 oder 4 aufgeführt, Ausnahme war Rang 5 in [[Berlin]]. ''Die Grünen'' waren in Bremen und [[Hamburg]] auf Platz 3, in den übrigen Ländern auf den Plätzen 4 oder 5 gelistet. Die ''Piratenpartei'' war in elf Bundesländern auf Platz 6 gelistet, mit Ausnahme Sachsens war sie sonst auf Platz 7 zu finden.<ref>Bundeswahlleiter: {{Webarchiv | url=http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_09/veroeffentlichungen/engueltige/index.html | wayback=20130713113445 | text=Endgültiges Ergebnis der Erst- und Zweitstimmen nach Wahlkreisen bei den Bundestagswahlen 2009 und 2005}}</ref><ref>Bundeswahlleiter: {{Webarchiv | url=http://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_09/zugelassene_parteien/BW09__Parteireihenfolge.pdf | wayback=20130511180416 | text=Reihenfolge der Kreiswahlvorschläge und der Landeslisten auf den Stimmzetteln innerhalb der Länder bei der Bundestagswahl 2009 gem. §&nbsp;30 Abs.&nbsp;3 Bundeswahlgesetz}} (PDF; 64&nbsp;kB)</ref>
+
+=== Spitzenkandidaten ===
+''[[Kanzlerkandidat]]'' oder bundesweiter ''[[Spitzenkandidat]]'' sind Begriffe, die im Wahlrecht nicht verankert sind. Der Bundeskanzler wird nicht direkt, sondern durch die Mitglieder des Deutschen Bundestags gewählt. Auf Bundesebene hat die Nominierung von Spitzen- oder Kanzlerkandidaten hohe politische Bedeutung. In den einzelnen Bundesländern werden die [[Listenführer]] der Landesliste einer Partei ebenfalls häufig als Spitzenkandidaten bezeichnet.
+
+Da die Stimmzettel ausschließlich auf Landeslisten basieren, tauchen die bundesweiten „Spitzenkandidaten“ oder „Kanzlerkandidaten“ jeweils nur auf den Stimmzetteln eines einzigen Bundeslands auf. Bei der Bundestagswahl 2013 war dies Mecklenburg-Vorpommern für ''Angela Merkel'' (Platz 1) und Nordrhein-Westfalen für ''Peer Steinbrück'' (ebenfalls auf Platz 1). ''Rainer Brüderle,'' Spitzenkandidat der FDP, war auf Platz 2 der Landesliste Rheinland-Pfalz aufgeführt. Beim „Spitzenduo“ der Grünen kandidierte ''Katrin Göring-Eckardt'' auf Platz 1 in Thüringen, ''Jürgen Trittin'' auf Platz 2 in Niedersachsen.
+
+==== CDU/CSU ====
+
+[[Datei:CDU-CSU-10.svg|rechts|200px|Logo der CDU/CSU]]
+[[Datei:BT2013 - Chancellor Merkel after first Prognosis2.JPG|mini|hochkant|[[Angela Merkel]] nach den ersten Hochrechnungen]]
+
+Die seit 2005 amtierende Bundeskanzlerin [[Angela Merkel]] (CDU) gab im Juli 2011 bekannt, dass sie 2013 für eine dritte Amtszeit kandidieren wolle.
+
+Folgende Personen führten die jeweiligen Landeslisten der CDU/CSU an:
+
+{| class="wikitable"
+! Bundesland !! Listenführer
+|-
+| Baden-Württemberg || [[Wolfgang Schäuble]]
+|-
+| Bayern (CSU) || [[Gerda Hasselfeldt]]
+|-
+| Berlin || [[Monika Grütters]]
+|-
+| Brandenburg || [[Michael Stübgen]]
+|-
+| Bremen
+| [[Elisabeth Motschmann]]
+|-
+| Hamburg || [[Marcus Weinberg (Politiker)|Marcus Weinberg]]
+|-
+| Hessen || [[Franz Josef Jung]]
+|-
+| Mecklenburg-Vorpommern || [[Angela Merkel]]
+|-
+| Niedersachsen || [[Ursula von der Leyen]]
+|-
+| Nordrhein-Westfalen || [[Norbert Lammert]]
+|-
+| Rheinland-Pfalz || [[Maria Böhmer]]
+|-
+| Saarland || [[Peter Altmaier]]
+|-
+| Sachsen || [[Thomas de Maizière]]
+|-
+| Sachsen-Anhalt || [[Heike Brehmer]]
+|-
+| Schleswig-Holstein || [[Johann Wadephul]]
+|-
+| Thüringen || [[Manfred Grund (Politiker, 1955)|Manfred Grund]]
+|}
+
+==== SPD ====
+
+[[Datei:SPD logo.svg|rechts|200px|Logo der SPD]]
+[[Datei:Peer Steinbrück in Münster (2012).jpg|mini|hochkant|[[Peer Steinbrück]]]]
+
+Am 28. September 2012 gab der SPD-Parteivorsitzende [[Sigmar Gabriel]] bei einer gemeinsamen Pressekonferenz mit dem ehemaligen Bundesfinanzminister [[Peer Steinbrück]] und dem [[SPD-Fraktion|Fraktionsvorsitzenden]] im Bundestag, [[Frank-Walter Steinmeier]], bekannt, dass Steinbrück als Spitzenkandidat der SPD antreten werde.<ref>{{Internetquelle |url=http://www.tagesschau.de/inland/spd930.html |titel=Steinbrück wird Kanzlerkandidat |werk=tagesschau.de |datum=2012-09-28 |archiv-url=https://web.archive.org/web/20120930230827/http://www.tagesschau.de/inland/spd930.html |archiv-datum=2012-09-30 |zugriff=2012-09-28}}</ref> Der Nominierungsparteitag des Kanzlerkandidaten der SPD fand am 9. Dezember 2012 in Hannover statt. Steinbrück wurde dort mit 93,45 Prozent der Delegiertenstimmen zum Kanzlerkandidaten gewählt.<ref>Sarah Maria Brech: [https://www.welt.de/politik/deutschland/article111907809/Steinbrueck-mit-93-45-Prozent-zum-Kandidaten-gewaehlt.html SPD-Sonderparteitag: Steinbrück mit 93,45 Prozent zum Kandidaten gewählt], in: ''welt.de,'' 9. Dezember 2012 (abgerufen am 9. Dezember 2012).</ref>
+
+Folgende Personen führten die jeweiligen Landeslisten der SPD an:
+
+{| class="wikitable"
+! Bundesland !! Listenführer
+|-
+| Baden-Württemberg || [[Gernot Erler]]
+|-
+| Bayern || [[Florian Pronold]]
+|-
+| Berlin || [[Eva Högl]]
+|-
+| Brandenburg || [[Frank-Walter Steinmeier]]
+|-
+| Bremen || [[Carsten Sieling]]
+|-
+| Hamburg || [[Aydan Özoguz]]
+|-
+| Hessen || [[Michael Roth (Politiker)|Michael Roth]]
+|-
+| Mecklenburg-Vorpommern || [[Sonja Steffen]]
+|-
+| Niedersachsen || [[Sigmar Gabriel]]
+|-
+| Nordrhein-Westfalen || [[Peer Steinbrück]]
+|-
+| Rheinland-Pfalz || [[Andrea Nahles]]
+|-
+| Saarland || [[Elke Ferner]]
+|-
+| Sachsen || [[Thomas Jurk]]
+|-
+| Sachsen-Anhalt || [[Burkhard Lischka]]
+|-
+| Schleswig-Holstein || [[Ernst Dieter Rossmann]]
+|-
+| Thüringen || [[Carsten Schneider]]
+|}
+
+Die SPD benannte nach und nach Politiker als Mitglieder eines [[Schattenkabinett]]s, bei der SPD „Kompetenzteam“ genannt. Diese sollten im Falle eines SPD-Sieges bei der Bundestagswahl ein Ministeramt erhalten.<ref name="sz1">{{Internetquelle |autor=Thorsten Denkler |url=https://www.sueddeutsche.de/politik/wiesehuegel-im-spd-kompetenzteam-steinbrueck-verspricht-agenda-gegner-ministeramt-1.1671360 |titel=SPD: Steinbrück verspricht Wiesehügel Ministeramt |werk=sueddeutsche.de |datum=2013-05-13 |sprache=de |abruf=2022-05-20}}</ref> Steinbrücks Sprecher war bis Juni 2013 [[Michael Donnermeyer]]; seit dem 10. Juni war es [[Rolf Kleine]].<ref>{{Literatur |Autor=Severin Weiland |Titel=Wirbel um neuen Steinbrück-Sprecher Rolf Kleine |Sammelwerk=Der Spiegel |Datum=2013-06-11 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/wirbel-um-neuen-steinbrueck-sprecher-rolf-kleine-a-905144.html |Abruf=2022-05-20}}</ref>
+
+{| class="wikitable"
+! Name !! Tätigkeit !! Aufgabenbereich im Team !! Ernennungsdatum
+|-
+| [[Thomas Oppermann (Politiker)|Thomas Oppermann]]
+|
+* Erster [[Parlamentarischer Geschäftsführer]] der [[SPD-Fraktion#Bundestagsfraktion|SPD-Bundestagsfraktion]]
+* Vorsitzender des [[Parlamentarisches Kontrollgremium|Parlamentarischen Kontrollgremiums]]
+| Innenpolitik
+| align="center" rowspan="3" |13. Mai 2013
+|-
+| [[Klaus Wiesehügel]]
+| Bundesvorsitzender der [[IG Bauen-Agrar-Umwelt]]
+| Arbeit und Soziales
+|-
+| [[Gesche Joost]]
+| Professorin für Designforschung an der [[Hochschule der Künste Berlin]]
+| Vernetzte Gesellschaft
+|-
+| [[Brigitte Zypries]]
+| Justiziarin der [[SPD-Fraktion#Bundestagsfraktion|SPD-Bundestagsfraktion]]
+| Verbraucherpolitik
+| align="center" rowspan="3" | 27. Mai 2013
+|-
+| [[Manuela Schwesig]]
+|
+* Ministerin für Arbeit, Gleichstellung und Soziales in [[Mecklenburg-Vorpommern]]
+* Stellvertretende SPD-Bundesvorsitzende
+|
+* Frauen- und Familienpolitik
+* Aufbau Ost
+* Demografie
+* Inklusion
+|-
+| [[Florian Pronold]]
+| Stellvertretender Vorsitzender der [[SPD-Fraktion#Bundestagsfraktion|SPD-Bundestagsfraktion]]
+| Infrastruktur und Wohnen
+|-
+| [[Matthias Machnig]]
+| Minister für Wirtschaft, Arbeit und Technologie in [[Thüringen]]
+| Umwelt- und Energiepolitik
+| align="center" rowspan="3" | 4. Juni 2013
+|-
+| [[Karl Lauterbach]]
+| Mitglied des Deutschen Bundestages
+| Gesundheit und Pflege
+|-
+| [[Yasemin Karakaşoğlu]]
+| Professorin für Interkulturelle Bildung an der [[Universität Bremen]]
+| Bildung und Wissenschaft
+|-
+| [[Cornelia Füllkrug-Weitzel]]
+| Vorsitzende der Ökumenischen Diakonie des Diakonischen Werks der [[Evangelische Kirche in Deutschland|Evangelischen Kirche in Deutschland e.&nbsp;V.]]
+| Entwicklungspolitik und Humanitäre Hilfe
+| align="center" rowspan="3" | 10. Juni 2013
+|-
+| [[Christiane Krajewski]]
+| Partnerin der Investmentbank ''Leonardo & Co'' in [[Frankfurt am Main]]
+| Wirtschaftspolitik
+|-
+| [[Oliver Scheytt]]
+| Geschäftsführer einer universalen Personal- und Strategieberatungsfirma in [[Essen]]
+| Kunst und Kultur
+|}
+
+==== FDP ====
+
+[[Datei:Freie Demokratische Partei (logo, 2013).png|rechts|200px|Logo der FDP]]
+[[Datei:Rainer Brüderle-Carschten2.jpg|mini|hochkant|[[Rainer Brüderle]]]]
+
+Die FDP beschloss im Januar 2013 auf Vorschlag von Parteichef (und Bundeswirtschaftsminister) [[Philipp Rösler]], dass [[Rainer Brüderle]] FDP-Spitzenkandidat bei der Bundestagswahl 2013 wird.<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2013-01/fdp-roesler-bruederle-bundestagswahl |titel=Rösler bleibt FDP-Chef, Brüderle wird Spitzenkandidat |werk=zeit.de |datum=2013-01-21 |sprache=de |abruf=2022-05-20}}</ref>
+
+Folgende Personen führten die jeweiligen Landeslisten der FDP an:
+
+{| class="wikitable"
+! Bundesland !! Listenführer
+|-
+| Baden-Württemberg || [[Dirk Niebel]]
+|-
+| Bayern || [[Sabine Leutheusser-Schnarrenberger]]
+|-
+| Berlin || [[Martin Lindner]]
+|-
+| Brandenburg || [[Martin Neumann (Politiker, 1956)|Martin Neumann]]
+|-
+| Bremen || [[Torsten Staffeldt]]
+|-
+| Hamburg || [[Burkhardt Müller-Sönksen]]
+|-
+| Hessen || [[Heinrich Leonhard Kolb]]
+|-
+| Mecklenburg-Vorpommern || [[Hagen Reinhold]]
+|-
+| Niedersachsen || [[Philipp Rösler]]
+|-
+| Nordrhein-Westfalen || [[Guido Westerwelle]]
+|-
+| Rheinland-Pfalz || [[Volker Wissing]]
+|-
+| Saarland || [[Oliver Luksic]]
+|-
+| Sachsen || [[Jan Mücke]]
+|-
+| Sachsen-Anhalt || [[Cornelia Pieper]]
+|-
+| Schleswig-Holstein || [[Wolfgang Kubicki]]
+|-
+| Thüringen || [[Patrick Kurth]]
+|}
+
+==== Linke ====
+
+[[Datei:Die Linke logo.svg|rechts|200px|Logo der Linken]]
+
+Am 21. Januar 2013 gab [[Die Linke]] bekannt, mit folgenden acht Politikern als Spitzenteam in den Wahlkampf ziehen zu wollen: [[Nicole Gohlke]], [[Jan van Aken]], [[Caren Lay]], [[Klaus Ernst]], [[Gregor Gysi]], [[Dietmar Bartsch]], [[Sahra Wagenknecht]] und [[Diana Golze]].<ref>{{Internetquelle |url=https://www.zeit.de/politik/deutschland/2013-01/linke-bundestagswahl-nominierung/ |titel=Die Linke hat ein achtköpfiges Team für den Bundestagswahlkampf nominiert |werk=zeit.de |hrsg= |datum=2013-01-21 |sprache=de |zugriff=2013-11-03}}</ref>
+
+<gallery>
+ Nicole Gohlke.jpg|[[Nicole Gohlke]]
+ Irak-Konferenz der Fraktion DIE LINKE. im Bundestag Foto Uwe Steinert (8568691944).jpg|[[Jan van Aken]]
+ Lay Caren 1.jpg|[[Caren Lay]]
+ Ernst, Klaus (1954), Variante a.jpg|[[Klaus Ernst]]
+ Gregor Gysi.jpg|[[Gregor Gysi]]
+ Dietmar Bartsch.jpg|[[Dietmar Bartsch]]
+ Sahra Wagenknecht 2012 1.jpg|[[Sahra Wagenknecht]]
+ Diana Golze.jpg|[[Diana Golze]]
+</gallery>
+
+Folgende Personen führten die jeweiligen Landeslisten der Linken an:
+
+{| class="wikitable"
+! Bundesland !! Listenführer
+|-
+| Baden-Württemberg || [[Michael Schlecht]]
+|-
+| Bayern || [[Klaus Ernst]]
+|-
+| Berlin || [[Gregor Gysi]]
+|-
+| Brandenburg || [[Diana Golze]]
+|-
+| Bremen || [[Agnes Alpers]]
+|-
+| Hamburg || [[Jan van Aken]]
+|-
+| Hessen || [[Sabine Leidig]]
+|-
+| Mecklenburg-Vorpommern || [[Dietmar Bartsch]]
+|-
+| Niedersachsen || [[Diether Dehm]]
+|-
+| Nordrhein-Westfalen || [[Sahra Wagenknecht]]
+|-
+| Rheinland-Pfalz || [[Alexander Ulrich]]
+|-
+| Saarland || [[Thomas Lutze]]
+|-
+| Sachsen || [[Katja Kipping]]
+|-
+| Sachsen-Anhalt || [[Petra Sitte]]
+|-
+| Schleswig-Holstein || [[Cornelia Möhring]]
+|-
+| Thüringen || [[Kersten Steinke]]
+|}
+
+==== Grüne ====
+
+[[Datei:Bündnis 90 - Die Grünen Logo.svg|rechts|200px|Logo von Bündnis 90/Die Grünen]]
+
+Die beiden Spitzenkandidaten der Partei [[Bündnis 90/Die Grünen]] wurden durch eine [[Urwahl]] gewählt, an der sich 62 % der ungefähr 60.000 Parteimitglieder beteiligten. Die Ergebnisse der Wahl wurden am 10. November 2012 mitgeteilt. [[Jürgen Trittin]] (71,9 %) und [[Katrin Göring-Eckardt]] (47,9 %) wurden gewählt, [[Renate Künast]] erhielt 38,6 % und [[Claudia Roth]] 26,2 % der Stimmen.<ref>{{Literatur |Titel=Urwahl: Grüne küren Göring-Eckardt und Trittin zu Spitzenkandidaten |Sammelwerk=Der Spiegel |Datum=2012-11-10 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/urwahl-gruene-kueren-goering-eckardt-und-trittin-zu-spitzenkandidaten-a-866433.html |Abruf=2022-05-20}}</ref>
+
+<gallery>
+ Trittin, Jürgen-0126.jpg|[[Jürgen Trittin]]
+ Katrin Göring-Eckardt.jpg|[[Katrin Göring-Eckardt]]
+</gallery>
+
+Folgende Personen führten die jeweiligen Landeslisten der Grünen an:
+
+{| class="wikitable"
+! Bundesland !! Listenführer
+|-
+| Baden-Württemberg || [[Kerstin Andreae]]
+|-
+| Bayern || [[Claudia Roth]]
+|-
+| Berlin || [[Renate Künast]]
+|-
+| Brandenburg || [[Annalena Baerbock]]
+|-
+| Bremen || [[Marieluise Beck]]
+|-
+| Hamburg || [[Anja Hajduk]]
+|-
+| Hessen || [[Priska Hinz]]
+|-
+| Mecklenburg-Vorpommern || [[Harald Terpe]]
+|-
+| Niedersachsen || [[Katja Keul]]
+|-
+| Nordrhein-Westfalen || [[Bärbel Höhn]]
+|-
+| Rheinland-Pfalz || [[Tabea Rößner]]
+|-
+| Saarland || [[Markus Tressel]]
+|-
+| Sachsen || [[Monika Lazar]]
+|-
+| Sachsen-Anhalt || [[Steffi Lemke]]
+|-
+| Schleswig-Holstein || [[Luise Amtsberg]]
+|-
+| Thüringen || [[Katrin Göring-Eckardt]]
+|}
+
+=== TV-Duelle ===
+Das [[Fernsehduell]] zwischen der Amtsinhaberin Merkel und dem aussichtsreichsten Herausforderer Steinbrück für den Kanzlerposten fand am 1. September statt. Es wurde von [[ARD]], [[ZDF]], [[RTL Television|RTL]] und [[ProSieben]] gemeinsam ausgerichtet und auf allen vier Sendern übertragen. Als Moderatorenteam für die 90-minütige Diskussion fungierten [[Anne Will]] (ARD), [[Maybrit Illner]] (ZDF), [[Peter Kloeppel]] (RTL) und [[Stefan Raab]] (ProSieben).<ref>David Hein: [https://www.horizont.net/medien/nachrichten/-Termin-fuer-TV-Duell-zur-Bundestagswahl-steht-fest-115096 Termin für TV-Duell zur Bundestagswahl steht fest], in: ''horizont.net'' vom 13. Juni 2013</ref><ref>Sonja Pohlmann: [https://www.tagesspiegel.de/medien/kanzlerduell-anne-will-moderiert-tv-duell-/7880120.html Anne Will moderiert TV-Duell], in: ''tagesspiegel.de'' vom 6. März 2013</ref>
+
+[[Datei:Marktanteil TV-Duell Merkel-Steinbrück.png|mini|Marktanteil des Fernsehduells]]
+
+Am 2. September lieferten sich daraufhin ebenso die Spitzenkandidaten der anderen drei im Bundestag vertretenen Parteien einen TV-Dreikampf, der live im [[Das Erste|Ersten]] übertragen wurde. [[Rainer Brüderle]], [[Gregor Gysi]] und [[Jürgen Trittin]] stellten sich den Fragen von WDR-Chefredakteur [[Jörg Schönenborn]] und seinem Kollegen [[Sigmund Gottlieb]] vom Bayerischen Rundfunk.<ref>{{Literatur |Titel=TV-Dreikampf von FDP, Grünen, Linke: Brüderle vs Trittin vs Gysi |Sammelwerk=Der Spiegel |Datum=2013-09-02 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/tv-dreikampf-von-fdp-gruenen-linke-bruederle-vs-trittin-vs-gysi-a-919991.html |Abruf=2022-05-20}}</ref>
+
+==== Quoten ====
+Die [[Einschaltquote]]n für das TV-Duell zwischen Merkel und Steinbrück waren folgendermaßen:
+
+{| class="wikitable" style="text-align:center"
+|- class="hintergrundfarbe5"
+! rowspan="2" style="text-align:left;" | Sender, Name der Sendung
+! colspan="3" width="30%"| Zuschauer<ref name="dwdl2">{{Internetquelle |url=http://www.dwdl.de/zahlenzentrale/ |titel=Zahlenzentrale |werk=[[DWDL.de]] |hrsg= |sprache=de |zugriff=2016-08-10}}</ref><ref name="dwdl3">{{Internetquelle |url=https://www.dwdl.de/zahlenzentrale/42385/tvduell_legt_spuerbar_zu_aber_nur_das_erste_jubelt/ |titel=TV-Duell legt spürbar zu, aber nur Das Erste jubelt |werk=[[DWDL.de]] |hrsg= |sprache=de |zugriff=2016-08-10}}</ref><ref name="meedia">{{Internetquelle |url=http://meedia.de/fernsehen/1764-mio-sahen-das-tv-duell/2013/09/02.html |titel=Meedia: TV-Quoten |werk=meedia.de |archiv-url=https://web.archive.org/web/20131106145409/http://meedia.de/fernsehen/1764-mio-sahen-das-tv-duell/2013/09/02.html |archiv-datum=2013-11-06 |zugriff=2011-10-13}} </ref>
+! colspan="3" width="30%"| Marktanteil<ref name="dwdl2" /><ref name="dwdl3" /><ref name="meedia" />
+|-
+! width="10%"| Gesamt
+! width="10%"| 14 bis 49 Jahre
+! width="10%"| 14 bis 59 Jahre
+! width="10%"| Gesamt
+! width="10%"| 14 bis 49 Jahre
+! width="10%"| 14 bis 59 Jahre
+|-
+| align="left" | [[Das Erste]], ''Das TV-Duell'' || 10,11 Mio. || 3,17 Mio. || 4,73 Mio.|| 29,1 % || 22,7 % || 23,5 %
+|-
+| align="left" | [[ZDF]], {{nowrap|''Das TV-Duell: Merkel – Steinbrück''}} || 3,71 Mio. || 0,89 Mio. || 1,55 Mio. || 10,7 % || 6,4 % || 7,7 %
+|-
+| align="left" | [[RTL Television|RTL]], ''Das TV-Duell Folge 2'' || 2,22 Mio. || 1,17 Mio. || 1,54 Mio. || 6,4 % || 8,4 % || 7,7 %
+|-
+| align="left" | [[ProSieben]], ''Das TV-Duell'' || 1,51 Mio. || 1,12 Mio. || 1,34 Mio. || 4,3 % || 8,0 % || 6,7 %
+|-
+| align="left" | [[Phoenix (Fernsehsender)|Phoenix]], ''Das TV-Duell'' || 0,08 Mio. || class="hintergrundfarbe5" | || class="hintergrundfarbe5" | || 0,2 % || class="hintergrundfarbe5" | || class="hintergrundfarbe5" |
+|- class="hintergrundfarbe5"
+| align="left" | '''Quoten der fünf Sender zusammen''' || '''17,64 Mio.''' || || <!--ca. 9,16 Mio.+Phoenix-->|| '''50,7 %''' || || <!--ca. 45,5 %+Phoenix-->
+|}
+
+== Positionen ==
+=== Wahl-O-Mat ===
+Die [[Bundeszentrale für politische Bildung]] (bpb) hat zur Bundestagswahl 2013 wieder den [[Wahl-O-Mat]] präsentiert, der inhaltlich von einem Redaktionsteam aus 25 Jungwählern im Alter von 18 bis 26 Jahren aus allen Teilen der Bundesrepublik entwickelt wurde. Beraten wurden sie dabei vom Team der bpb und mehreren Wissenschaftlern:<ref>Vgl. Impressum Wahl-O-Mat 2013</ref>
+
+Die Tabelle vergleicht die Positionen der im Bundestag vertretenen Parteien zu verschiedenen Themen. Sie bezieht sich auf Antworten, die die Parteien im Wahl-O-Mat der bpb angegeben haben.<ref>[http://www.wahl-o-mat.de/bundestagswahl2013/PositionsvergleichBundestagswahl2013.pdf Wahl-O-Mat-Thesen]. Vergleichen Sie Ihre persönlichen Standpunkte mit den Positionen aller Parteien unter [https://www.bpb.de/themen/wahl-o-mat/ wahl-o-mat.de].</ref> Der Wahl-O-Mat war in der Vergangenheit umstritten; u.&nbsp;a. deshalb, weil komplexe Standpunkte nicht immer eindeutig auf Ja-, Nein- bzw. Neutral-Aussagen zu reduzieren seien (die Begründungen und Erläuterungen der Parteien zu den einzelnen Standpunkten finden sich auf der Website des Wahl-O-Mats).<ref>{{Literatur |Autor=Helga Hochwind |Titel=CDU und Wahl-O-Mat: Du sollst nicht flunkern |Sammelwerk=Der Spiegel |Datum=2009-09-23 |ISSN=2195-1349 |Online=https://www.spiegel.de/lebenundlernen/uni/cdu-und-wahl-o-mat-du-sollst-nicht-flunkern-a-650321.html |Abruf=2022-05-20}}</ref>
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; text-align:center; border:0; margin-top:0.2em;"
+|-
+! style="text-align:center; width:16em;" class="hintergrundfarbe5"| Thesen des Wahl-O-Mats
+|-
+| style="border:solid 1px silver; padding:8px; background:white;"|
+{| class="wikitable sortable center toptextcells" style="text-align:left"
+|- style="text-align:center"
+! rowspan="2"| Thesen !! style="width:16%"| [[Datei:Cdu-logo.svg|46px]]<br />[[Datei:Christlich-Soziale Union, Logo um 2000.svg|47px]] !! style="width:16%" | [[Datei:SPD logo.svg|x40px]] !! style="width:16%" | [[Datei:Freie Demokratische Partei (Logo, 2001-2013).svg|x40px]] !! style="width:16%" | [[Datei:Die Linke logo.svg|x20px]] !! style="width:16%" | [[Datei:Bündnis 90 - Die Grünen Logo.svg|x39px]]
+|- style="text-align:center"
+! [[CDU/CSU-Bundestagsfraktion|CDU/CSU]] !! [[Sozialdemokratische Partei Deutschlands]] !! [[Freie Demokratische Partei]] !! [[Die Linke]] !! [[Bündnis 90/Die Grünen]]
+|- style="text-align:center"
+| style="text-align:left" |Flächendeckender [[Mindestlohn]]
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Betreuungsgeld]] abschaffen
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Generelles [[Tempolimit]]
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Euro]] als Währung
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Stärkere staatliche [[Strompreis]]kontrolle
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+|- style="text-align:center"
+| style="text-align:left" |[[Videoüberwachung]] ausbauen
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Bedingungsloses Grundeinkommen]]
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{N/A-Feld|keine Angabe}}
+|- style="text-align:center"
+| style="text-align:left" |Förderungen nur für [[ökologische Landwirtschaft]]
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{N/A-Feld|keine Angabe}}
+|- style="text-align:center"
+| style="text-align:left" |Gemeinsamer Schulunterricht unabhängig vom kulturellen Hintergrund
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Erhöhung des [[Spitzensteuersatz]]es
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Austritt aus der [[NATO]]
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Kein Neubau von [[Kohlekraftwerk]]en
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Pille danach]] rezeptpflichtig
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Verstaatlichung aller Banken
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Mehr [[Flüchtling]]e aufnehmen
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Entgeltersatzleistung|Lohnersatzleistungen]] für Pflege von Angehörigen
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Verfassungswidrige Parteien dürfen verboten werden
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[BAföG]] unabhängig vom Einkommen der Eltern
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Einreisekontrolle an allen deutschen Grenzen
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Gesetzliche [[Frauenquote]]
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Weniger Unterstützung für finanzschwache Bundesländer
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Renteneintrittsalter]] senken
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Mehr Angestellte mit Migrationshintergrund im öffentlichen Dienst
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Verbot von [[Waffenexport|Rüstungsexporten]]
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+|- style="text-align:center"
+| style="text-align:left" |[[Ehegattensplitting]] beibehalten
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[EU-Beitritt der Türkei]]
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Bundestagsabgeordnete müssen Nebeneinkünfte offenlegen
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Energieintensive Industrien müssen sich stärker an [[Energiewende]] beteiligen
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Leistungskürzung für [[Arbeitslosengeld II|ALG II]]-Empfänger, die Jobs ablehnen
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Kirchensteuer (Deutschland)|Kirchensteuer]] beibehalten
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+|- style="text-align:center"
+| style="text-align:left" |Wahlfreiheit der [[Krankenversicherung in Deutschland|Krankenversicherung]]
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Jeder Staat soll für eigene Schulden haften
+| {{Ja-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Adoptionsrecht für gleichgeschlechtliche Partner
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Keine [[Vorratsdatenspeicherung]] ohne Anlass
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Immobiliarmiete|Mietpreis]] darf bei Neuvermietung nur begrenzt angehoben werden
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Doppelte Staatsangehörigkeit]]
+| {{Nein-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |Kostenpflichtige Autobahnnutzung
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+| {{Nein-Feld}}
+| {{N/A-Feld|keine Angabe}}
+| {{Nein-Feld}}
+|- style="text-align:center"
+| style="text-align:left" |[[Referendum|Volksabstimmung]]en auf Bundesebene
+| {{N/A-Feld|keine Angabe}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+| {{Ja-Feld}}
+|- style="text-align:center"
+|}
+|}
+
+=== Wahlprogramme der Parteien ===
+Die folgenden Positionen der im Bundestag vertretenen Parteien beziehen sich auf ihre jeweiligen [[Wahlprogramm]]e. Die Auswahl der Themen orientiert sich am Wahl-Dossier der [[tagesschau.de|Tagesschau]] (dort findet sich auch eine ausführliche Gegenüberstellung der Programme). Die einzelnen Wahlprogramme sowie das Wahl-Dossier sind im Abschnitt [[#Weblinks|Weblinks]] verlinkt.
+
+==== Innenpolitik ====
+'''CDU/CSU:''' Weiterbeschäftigung so genannter [[V-Person|V-Leute]] beim [[Bundesamt für Verfassungsschutz]]. Ausweitung der Video- und Internetüberwachung. Für Straftäter zwischen 18 und 21 Jahren soll das Erwachsenenstrafrecht zur Regel werden. Keine Volksabstimmungen auf Bundesebene. Die [[Vorratsdatenspeicherung]] soll wieder eingeführt werden.
+
+'''SPD:''' Der Verfassungsschutz soll transparenter werden. Programme gegen Rechtsextremismus sollen ausgebaut, ein Verbotsverfahren gegen die [[Nationaldemokratische Partei Deutschlands|NPD]] eingeleitet werden. Jugendkriminalität soll durch Prävention bekämpft werden. Einführung von verbindlichen Volksabstimmungen auf Bundesebene. Die Vorratsdatenspeicherung soll wieder eingeführt werden.
+
+'''FDP:''' Nachrichtendienste sollen stärker parlamentarisch kontrolliert werden. Keine [[Online-Durchsuchung]]en und Prüfung des [[Bundeskriminalamtgesetz|BKA-Gesetzes]]. Der [[Militärischer Abschirmdienst|Militärische Abschirmdienst]] soll abgeschafft werden. Einführung von verbindlichen [[Referendum|Volksabstimmungen]] auch auf Bundesebene. Die Vorratsdatenspeicherung wird ebenso wie andere staatliche Überwachungsprogramme entschieden abgelehnt.
+
+'''Die Linke:''' Der [[Verfassungsschutz]] und alle weiteren [[Nachrichtendienst]]e sollen abgeschafft werden. Kennzeichnungspflicht für uniformierte Polizisten. Einführung von verbindlichen Volksabstimmungen auf Bundesebene. Die Vorratsdatenspeicherung wird abgelehnt.
+
+'''Grüne:''' Die Verschärfungen und Ausweitungen der [[Anti-Terror-Gesetze]] sollen rückgängig gemacht werden. Der Militärische Abschirmdienst soll abgeschafft werden. Der Einsatz von V-Leuten wird abgelehnt. Videoüberwachung im öffentlichen Raum und Online-Durchsuchungen werden abgelehnt. Einführung von verbindlichen Volksabstimmungen auf Bundesebene. Die Vorratsdatenspeicherung wird abgelehnt.
+
+==== Finanzmärkte ====
+'''CDU/CSU:''' Verschuldete EU-Staaten sollen sanktioniert werden, wenn sie gegen den [[Stabilitäts- und Wachstumspakt]] verstoßen. Keine Einführung von [[EU-Anleihe|Eurobonds]]. Die Union will eine europäische [[Bankenaufsicht]] bei der EZB einrichten. Einführung der [[Finanztransaktionssteuer]].
+
+'''SPD:''' Finanzinstitute sollen strengere [[Mindesteigenkapitalanforderungen für Kreditrisiken|Eigenkapitalvorschriften]] bekommen. Einführung einer [[Bankenabgabe]], einer Abwicklungsbehörde für Banken, einer [[Einheitlicher Bankenaufsichtsmechanismus|EU-Bankenaufsicht]] durch die [[Europäische Zentralbank|EZB]] und einer europäischen [[Ratingagentur]]. Die Sozialdemokraten sind zudem für einen europäischen Schuldentilgungsfonds. Einführung der [[Finanztransaktionssteuer]].
+
+'''FDP:''' Einführung eines Bankeninsolvenzrechts auf EU-Ebene sowie einer Insolvenzordnung für Staaten (Banken und Staaten sollen [[Insolvenz|insolvent]] gehen können statt [[Systemrelevanz|too big to fail]] zu sein). Keine Einführung von Eurobonds oder eines Schuldentilgungsfonds (keine „Vergemeinschaftung“ von Schulden). Keine Einführung der Finanztransaktionssteuer.
+
+'''Die Linke:''' Einführung einer Bankenabgabe. Die EZB soll direkt Kredite an die Euro-Staaten vergeben können. Das [[Investmentbank]]ing soll abgeschafft, „Schattenbanken“ sollen aufgelöst werden. Private Großbanken sollen verstaatlicht werden. Einführung der [[Finanztransaktionssteuer]].
+
+'''Grüne:''' Einführung der [[Finanztransaktionssteuer]] sowie einer Schuldenbremse für Banken und eines [[Trennbankensystem]]s. Verschärfung der Eigenkapitalvorschriften, Abwicklung von Krisenbanken. Einführung eines Schuldentilgungsfonds und langfristig Eurobonds. Der Europäische Stabilitätsmechanismus [[Europäischer Stabilitätsmechanismus|ESM]] soll zu einem Europäischen Währungsfonds umgebaut werden.
+
+==== Steuern und Kindergeld ====
+'''CDU/CSU:''' Keine Steuererhöhungen und keine [[Vermögensabgabe]] und Abbau der [[Kalte Progression|kalten Progression]] bei der [[Einkommensteuer (Deutschland)|Einkommensteuer]]. Die Unternehmensbesteuerung soll auf EU-Ebene angeglichen werden. [[Steueroase]]n sollen durch bessere internationale Zusammenarbeit bekämpft werden. Der [[Kinderfreibetrag]] soll auf den Erwachsenenfreibetrag erhöht werden.
+
+'''SPD:''' Zwischen einem jährlich zu versteuernden Einkommen von 64.000 Euro bis zu 100.000 Euro (bei Ehepaaren 128.000 Euro bis 200.000 Euro) soll der [[Einkommensteuertarif|Tarifverlauf]] so erweitert werden, dass der Grenzsteuersatz von 42 % auf den [[Grenzsteuersatz|Spitzensteuersatz]] von 49 % linear ansteigt. Das [[Kindergeld (Deutschland)|Kindergeld]] soll unter einem Bruttoeinkommen von 36.000 Euro pro Jahr einkommensabhängig gestaffelt werden, wobei der Höchstbetrag des Kindergeldes bei monatlich 324 Euro liegen soll. Der Kinderfreibetrag soll auf das sächliche Existenzminimum begrenzt werden. Das [[Ehegattensplitting]] soll für bestehende Ehen und Partnerschaften beibehalten, aber für künftige durch einen „Partnerschaftstarif“ ersetzt werden. Die Abgeltungssteuer für Kapitaleinkünfte von 25 auf 32 Prozent erhöht werden. Die durch die Steuererhöhungen erzielten Einnahmen sollen ausschließlich in den Schuldenabbau sowie in Bildung und Infrastruktur fließen. Die [[Vermögensabgabe]] soll wieder eingeführt werden.
+
+'''FDP:''' Keine Steuererhöhungen und keine Vermögensabgabe, sondern wo möglich Senkung der Steuer- und Abgabenbelastung und Abbau der [[Kalte Progression|kalten Progression]]. Eine Steuerbremse soll im Grundgesetz verankert werden. Der [[Solidaritätszuschlag]] soll auslaufen. Das Steuersystem soll vereinfacht werden.
+
+[[Datei:Vergleich ESt D 2013 mit SPD Grüne Linke bis zvE 103000.svg|mini|hochkant=1.2|Grundtarife SPD, Grüne und Linke im Vergleich mit dem aktuellen Tarif 2013]]
+
+'''Die Linke:''' Der Grundfreibetrag soll auf 9.300 Euro steigen, wobei der Eingangssteuersatz bei 14 % bleiben soll. Der Tarifverlauf soll bis zu einem jährlich zu versteuernden Einkommen von 65.000 Euro geglättet werden. Ab diesem Einkommen soll ein Grenzsteuersatz von 53 Prozent gelten. Dadurch werden zu versteuernde Einkommen unter etwa 69.000 Euro entlastet, darüber belastet. Für den eine Million Euro übersteigenden Teil des zu versteuernden Einkommens soll der Spitzensteuersatz in Höhe von 75 % greifen („Reichensteuer“). Das Kindergeld soll auf mindestens 200 Euro erhöht werden. Das Ehegattensplitting soll durch eine Einzelveranlagung ersetzt werden. Die [[Körperschaftsteuer (Deutschland)|Körperschaftsteuer]] soll auf 25 % erhöht werden. Die Einführung einer Vermögensabgabe („Millionärssteuer“) in Höhe von fünf Prozent ist geplant.
+
+'''Grüne:''' Der Grundfreibetrag bei der Einkommensteuer soll auf 8.712 Euro steigen. Die Tarifkurve soll unter Beibehaltung des bisherigen Verlaufes bis 45 % bei einem jährlich zu versteuernden Einkommen von etwa 60.000 Euro verlängert werden. Sodann soll der Anstieg etwas flacher bis zum Spitzensteuersatz von 49 % bei einem zu versteuernden Einkommen von 80.000 Euro erfolgen. Dadurch werden zu versteuernde Einkommen unter etwa 60.000 Euro entlastet, darüber belastet. Das Kindergeld soll als Einstieg in eine Kindergrundsicherung um weitere 22 Euro monatlich erhöht werden. Das Ehegattensplitting soll durch eine Einzelveranlagung mit Übertragung des Grundfreibetrages ersetzt werden, wobei der „[[Ehegattensplitting#Maximale Auswirkung des Splittings|Splittingvorteil]]“ bis maximal 1500 Euro erhalten bleiben soll. Die Erbschaftssteuer soll erhöht, die [[Abgeltungssteuer]] durch ein progressives System ersetzt werden.
+
+==== Arbeit, Soziales, Gesundheit und Familie ====
+[[Datei:ZDF soziale Gerechtigkeit 2013.webm|mini|thumbtime=0|hochkant=1.2|Berichterstattung im Vorfeld zur Bundestagswahl über Äußerungen der Bundesministerin für Arbeit und Soziales [[Ursula von der Leyen]]]]
+'''CDU/CSU:''' [[Leiharbeit]]er sollen den gleichen Lohn wie die Stammmitarbeiter erhalten. Die [[Rente mit 67]] soll beibehalten werden, die Mindestrente soll 850 € betragen. Das [[Ehegattensplitting]] soll um ein Familiensplitting ergänzt werden. Das [[Betreuungsgeld]] soll beibehalten werden. Die Gleichstellung der Ehe mit der [[Lebenspartnerschaftsgesetz|eingetragenen Lebenspartnerschaft]] wird abgelehnt. Einführung einer Frauenquote von 30 Prozent für Aufsichtsräte und Vorstände in börsennotierten Unternehmen. Beibehaltung des derzeitigen Krankenversicherungssystems.
+
+'''SPD:''' Einführung eines gesetzlichen [[Mindestlohn]]s von 8,50 € die Stunde. [[Leiharbeit]]er sollen den gleichen Lohn wie die Stammmitarbeiter erhalten. Praktika sollen einheitliche Standards für die Dauer und Vergütung erhalten. Die [[Rente mit 67]] soll beibehalten werden, die Mindestrente soll 850 € betragen. Abschaffung des [[Betreuungsgeld]]es, Staffelung des [[Kindergeld]]es nach dem Einkommen. Vollständige Gleichstellung der Ehe mit der [[Lebenspartnerschaftsgesetz|eingetragenen Lebenspartnerschaft]]. Einführung einer [[Frauenquote]] von 40 Prozent für Aufsichtsräte und Vorstände in börsennotierten Unternehmen. Einführung einer [[Bürgerversicherung]] im Gesundheitssystem.
+
+'''FDP:''' Es soll ein [[liberales Bürgergeld]] eingeführt werden, welches Sozialleistungen wie [[Arbeitslosengeld II|ALG-II]], [[Grundsicherung]], [[Sozialhilfe]], [[Wohngeld]] oder [[Kinderzuschlag]] zusammenfasst. Ab dem 60. Lebensjahr soll das Renteneintrittsalter flexibel sein. Das [[Betreuungsgeld]] soll abgeschafft werden. Vollständige Gleichstellung der Ehe mit der [[Lebenspartnerschaftsgesetz|eingetragenen Lebenspartnerschaft]]. Eine Frauenquote für Aufsichtsräte und Vorstände in börsennotierten Unternehmen wird abgelehnt. Beibehaltung des derzeitigen [[Krankenversicherung in Deutschland|Krankenversicherungssystems]] und Öffnung der [[Private Krankenversicherung|Privaten Krankenversicherung]] für weitere Personengruppen.<ref>{{Literatur |Titel=Keine Einkommensgrenze mehr: Bahr will private Krankenversicherung für alle öffnen |Sammelwerk=[[Frankfurter Allgemeine Zeitung]] |Datum=2013-08-27 |Online=[https://www.faz.net/aktuell/wirtschaft/wirtschaftspolitik/keine-einkommensgrenze-mehr-bahr-will-private-krankenversicherung-fuer-alle-oeffnen-12548402.html Bahr will private Krankenversicherung für alle öffnen]}}</ref> Ein Mindestlohn soll regional und branchenbezogen eingeführt werden.
+
+'''Die Linke:''' Einführung eines gesetzlichen Mindestlohns von 10 € die Stunde. [[Leiharbeit]] und [[Arbeitsgelegenheit mit Mehraufwandsentschädigung|Ein-Euro-Jobs]] sollen verboten werden. Die Regelarbeitszeit soll auf 30 Stunden die Woche bei vollem Lohnausgleich gekürzt werden. Das Arbeitslosengeld II soll durch eine Mindestsicherung von 1050 € ersetzt werden. Senkung des Renteneintrittsalters auf 65 Jahre, Mindestrente von 1050 €. [[Betreuungsgeld]] und das Ehegattensplitting sollen abgeschafft werden. Vollständige Gleichstellung der Ehe mit der [[Lebenspartnerschaftsgesetz|eingetragenen Lebenspartnerschaft]]. Eine Frauenquote soll nicht nur in Unternehmen, sondern in allen Bereichen der Gesellschaft eingeführt werden. Einführung einer Bürgerversicherung im Gesundheitssystem.
+
+'''Grüne:''' Einführung eines gesetzlichen Mindestlohns von 8,50 € die Stunde. [[Leiharbeit]]er sollen den gleichen Lohn wie die Stammmitarbeiter erhalten. Der ALG-II-Satz soll auf 420 € steigen. Die [[Rente mit 67]] soll beibehalten werden, die Mindestrente soll 850 € betragen. Langfristig soll eine Bürgerversicherung eingeführt werden, in die alle Beschäftigten einzahlen. Das Betreuungsgeld soll abgeschafft und durch einen Anspruch auf Ganztagsbetreuung ersetzt werden. Vollständige Gleichstellung der Ehe mit der [[Lebenspartnerschaftsgesetz|eingetragenen Lebenspartnerschaft]]. Einführung einer Frauenquote von 50 Prozent für Aufsichtsräte und Vorstände in börsennotierten Unternehmen. Einführung einer Bürgerversicherung im Gesundheitssystem.
+
+==== Europa ====
+'''CDU/CSU:''' Die EU soll den Fokus stärker auf [[Wirtschaftswachstum]] und [[Wettbewerbsfähigkeit]] setzen. Die nationalen Regierungen sollen ihre Politik stärker mit der EU-Kommission abstimmen. Ziel sei die Errichtung eines europäischen Arbeitsmarktes und die Angleichung der Unternehmensbesteuerung. Europa soll dezentral aufgebaut sein. Eine [[Beitrittsverhandlungen der Türkei mit der Europäischen Union|EU-Mitgliedschaft der Türkei]] wird abgelehnt.
+
+'''SPD:''' Einführung einer gemeinsamen [[Europäische Wirtschaftsregierung|EU-Wirtschaftsregierung]], [[Mindestbesteuerung|Mindeststeuersätze]] und verbindliche Sozialstandards. Die EU-Kommission soll zu einer Regierung ausgebaut werden, die vom Europaparlament gewählt werden soll. Der [[Rat der Europäischen Union]] soll zu einer zweiten Parlamentskammer ausgebaut werden. Die Türkei soll nach der Erfüllung bestimmter Bedingungen in die EU aufgenommen werden.
+
+'''FDP:''' Die EU-Wirtschaftspolitik soll besser koordiniert werden. Langfristig soll die [[europäische Einigung]] vorangetrieben und über einen [[Europäischer Bundesstaat|europäischen Bundesstaat]] per Volksabstimmung entschieden werden. Europäische Steuern sowie die Wiedereinführung von Grenzkontrollen werden abgelehnt. Der [[Rat der Europäischen Union]] soll zu einer zweiten Parlamentskammer ausgebaut werden. Die [[EU-Kommission]] soll verkleinert werden und das [[Initiativrecht]] dem EU-Parlament zustehen. Die Türkei soll – wenn sie allen Voraussetzungen entspricht – in die EU aufgenommen werden.
+
+'''Die Linke:''' Die Lohn-, Steuer- und Sozialpolitik soll in der EU weitgehend angeglichen werden. Es soll ein europäisches [[Konjunkturprogramm]] gestartet werden. Die EU-Kommission soll keinen Einfluss auf die nationalen Haushalte haben dürfen. Auf EU-Ebene sollen mehr direktdemokratische Elemente etabliert und die Rechte des Parlaments gestärkt werden.
+
+'''Grüne:''' Das EU-Parlament soll gestärkt werden, indem es das [[Initiativrecht]] bei Gesetzen bekommt und den Kommissionspräsidenten wählt. Die EU-Bürgerinitiative soll zu einer verbindlichen Volksabstimmung ausgebaut werden. EU-Weit sollen Mindeststeuersätze gelten. Die EU-Kommission soll Subventionen an EU-Staaten stoppen, wenn diese gegen die Menschenrechte verstoßen. Die Türkei soll nach der Erfüllung bestimmter Bedingungen in die EU aufgenommen werden. Es soll ein [[Europäischer Konvent]] zur Weiterentwicklung der EU einberufen werden.
+
+==== Verkehr und Verbraucherschutz ====
+'''CDU/CSU:''' 2020 sollen eine Million [[Elektroauto]]s zugelassen sein. [[Car-Sharing]] soll stärker gefördert werden. Ein generelles Tempolimit auf Autobahnen wird abgelehnt. In der Frage einer [[PKW-Maut]] sind sich beide Parteien uneins; [[Horst Seehofer]] macht sie zur Bedingung für eine Regierungsbeteiligung, [[Angela Merkel]] lehnt sie kategorisch ab.<ref>{{Internetquelle |autor=Mike Szymanski |url=https://www.sueddeutsche.de/bayern/union-streitet-um-pkw-maut-ende-der-gespielten-harmonie-1.1760791 |titel=Union streitet um Pkw-Maut, Ende der gespielten Harmonie |werk=sueddeutsche.de |datum=2013-09-02 |sprache=de |abruf=2022-05-20}}</ref> Eine Abschaffung der [[Luftverkehrssteuer]] wird in Betracht gezogen. Lebensmittel sollen in Hinblick auf Region, Gentechnik und Bedingungen der Tierhaltung gekennzeichnet sein. Einrichtung eines Banken-Vergleichsportals und eines Sachverständigenrates für Verbraucherpolitik.
+
+'''SPD:''' Die [[Deutsche Bahn]] soll nicht privatisiert werden. Ein nationales Verkehrswegeprogramm soll aufgelegt werden. Lebensmittel sollen in Hinblick auf Region und Bedingungen der Tierhaltung gekennzeichnet sein. Restaurants und Lebensmittelbetriebe sollen eine Hygieneampel bekommen. Gentechnik in Lebensmitteln soll verboten werden. Ein Sachverständigenrat für Verbraucherpolitik soll eingerichtet werden. Lebensmittelwerbung in Schulen soll verboten werden.
+
+'''FDP:''' [[EuroCombi]]s sollen gefördert werden. Ein generelles [[Tempolimit]] auf Autobahnen wird abgelehnt. Teile der Deutschen Bahn sollen privatisiert werden. Die [[Luftverkehrssteuer]] soll abgeschafft werden. Werbeverbote für Genussmittel oder spezielle Konsumsteuern werden abgelehnt. Genprodukte sollen gekennzeichnet werden. Kunden der Deutschen Bahn sollen bei Verspätungen schneller ihr Geld zurückerhalten.
+
+'''Die Linke:''' Langfristig soll der gesamte [[ÖPNV]] kostenlos sein und durch Steuern finanziert werden. Die Deutsche Bahn soll nicht privatisiert werden. Auf Autobahnen soll ein generelles Tempolimit von 120&nbsp;km/h gelten. Die Einführung von EuroCombis lehnt die Partei ab. Der Verbraucher soll mehr Informationen über Lebensmittel erhalten und es soll mehr Lebensmittelkontrollen geben. Einführung eines Finanz-TÜVs.
+
+'''Grüne:''' Verbrauchsobergrenzen bei Fahrzeugen sollen eingeführt werden; bis 2020 sollen Neuwagen drei, ab 2025 zwei Liter verbrauchen. Die [[LKW-Maut]] soll auf Fahrzeuge ab 3,5 Tonnen sowie auf alle Bundesstraßen ausgedehnt werden. Auf Autobahnen soll ein generelles Tempolimit von 120&nbsp;km/h gelten. Die Steuerbefreiung von Flugbenzin soll abgeschafft werden. Lebensmittel sollen in Hinblick auf Region, fairen Handel, Gentechnik und Bedingungen der Tierhaltung gekennzeichnet sein. Einführung einer [[Lebensmittelampel]] und eines Hygienebarometers für Restaurants. Die [[Massentierhaltung]] soll langfristig abgeschafft werden.
+
+==== Umwelt und Energie ====
+Alle Parteien sprechen sich grundsätzlich für die [[Energiewende]] aus.
+
+'''CDU/CSU:''' Der Ausbau Erneuerbarer Energien soll künftig stärker durch den freien Markt geregelt werden. Energieintensive Unternehmen sollen weiter entlastet, Stromnetze und Stromspeicher ausgebaut werden. Der Bau neuer Gas- und Kohlekraftwerke wird befürwortet. Der Einsatz von [[Hydraulic Fracturing|Fracking]] soll geprüft werden.
+
+'''SPD:''' Einrichtung eines eigenen Energieministeriums. Erneuerbare Energien sollen weiterhin Vorrang bei der Einspeisung haben. Die Senkung der Stromsteuer wird in Betracht gezogen. Der Bau neuer Gas- und Kohlekraftwerke wird befürwortet. Auf den Einsatz von Fracking soll vorerst verzichtet werden.
+
+'''FDP:''' Der Ausbau Erneuerbarer Energien soll vorangetrieben und künftig stärker durch den freien Markt geregelt werden. Senkung der [[Stromsteuer]] und Einführung einer „[[Strompreisbremse]]“. Energieintensive Unternehmen sollen weiter entlastet werden, das Stromnetz soll schneller ausgebaut werden. Der Einsatz von Fracking soll geprüft werden.
+
+'''Die Linke:''' Strom- und Wärmenetze sollen in die öffentliche Hand überführt werden. Steuererleichterungen für die Industrie sollen abgeschafft werden. Off-Shore-Windparks werden abgelehnt, die Energieversorgung soll dezentral garantiert werden. Kein Einsatz von Fracking und [[CO2-Abscheidung und -Speicherung|CO<sub>2</sub>-Abscheidung und -Speicherung]].
+
+'''Grüne:''' Bis zum Jahr 2030 soll der Strom komplett aus erneuerbaren Energien stammen. Diese sollen weiterhin eine feste [[Einspeisevergütung]] erhalten und Einspeisevorrang haben. Die Vergünstigungen für energieintensive Unternehmen sollen abgebaut werden. Kein Einsatz von Fracking und CO<sub>2</sub>-Abscheidung und -Speicherung.
+
+Eine Analyse der Wahlprogramme auf die Energiepolitik hat die Zeitschrift [[Photon (Zeitschrift)|Photon]] vorgelegt.<ref>{{Webarchiv | url=http://www.photon.de/photon/pd-2013-08.pdf | wayback=20130918221530 | text=Photon: Was den Wähler erwartet. August 2013}} (PDF; 1,2&nbsp;MB)</ref>
+
+== Umfragen ==
+[[Datei:btw-umfragen.svg|mini|hochkant=3.2|Ergebnisse aus Umfragen der Institute ('''A''')llensbach, ('''E''')MNID, ('''F''')ORSA, Forschungsgruppe ('''W''')ahlen, ('''G''')MS, ('''I''')nfratest dimap, IN('''S''')A, ('''T''')NS, Trend ('''R''')esearch und IfM ('''L'''eipzig) zwischen dem 2.&nbsp;Oktober 2009 und dem 19. September 2013 (Quelle: [https://wahlrecht.de/ wahlrecht.de]).<br />'''Farben:''' '''CDU/CSU, <span style="color:#{{Wahldiagramm/Partei|SPD|dunkel|DE}}">SPD</span>, <span style="color:#{{Wahldiagramm/Partei|FDP|dunkel|DE}}">FDP</span>, <span style="color:#{{Wahldiagramm/Partei|LINKE|dunkel|DE}}">Linke</span>, <span style="color:#{{Wahldiagramm/Partei|GRÜNE|dunkel|DE}}">Grüne</span>, <span style="color:#{{Wahldiagramm/Partei|PIRATEN|dunkel|DE}}">Piraten</span>''', '''<span style="color:#{{Wahldiagramm/Partei|FW(BV)|dunkel|DE}}">Freie Wähler</span>''', '''<span style="color:#{{Wahldiagramm/Partei|AfD|dunkel|DE}}">AfD</span>''', '''<span style="color:#D8D8D8">Sonstige</span>. Punkte:''' Wahlergebnis bei der Bundestagswahl 2009. '''Kreise:''' Wahlergebnis bei der Bundestagswahl 2013.]]
+Bei der [[Bundestagswahl 2009]] erreichten CDU, CSU und FDP mit 48,4&nbsp;Prozent der Stimmen eine absolute Mehrheit im Bundestag und bildeten eine Regierungskoalition unter Führung von Bundeskanzlerin Angela Merkel (→ [[Kabinett Merkel II]]). Ende 2009 war die Zustimmung für die Bundesregierung in Umfragen der Meinungsforschungsinstitute deutlich gesunken, so dass es keine gemeinsame Mehrheit mehr gab. Insbesondere die FDP verlor im Frühjahr 2010 dramatisch, lag zur Mitte des Jahres erstmals in einigen Umfragen unter der Fünf-Prozent-Hürde und verblieb dort annähernd zwei Jahre. Ab April 2012 ermittelten die Umfrageinstitute erneut Werte von fünf Prozent, im Spätsommer 2012 Werte von drei bis vier Prozent. Solche Umfrageschwankungen begleiteten die Liberalen auch in das Bundestagswahljahr 2013, so dass der Wiedereinzug in den Bundestag ungewiss war. So maß das [[Institut für Demoskopie Allensbach|Umfrageinstitut Allensbach]] für die FDP zeitweilig sechs Prozent, [[Infratest dimap]] im selben Zeitraum dagegen nur vier Prozent.
+
+Die Union erreichte in der laufenden Legislaturperiode mit 29&nbsp;Prozent den niedrigsten und mit 43&nbsp;Prozent den höchsten gemessenen Wert. Verantwortlich für die starken Werte der Unionsparteien war vor allem die weiterhin große Beliebtheit von Bundeskanzlerin Angela Merkel (CDU)<ref>{{Literatur |Titel=ARD-Deutschlandtrend: Merkel laut Umfrage beliebteste Politikerin |Sammelwerk=Der Spiegel |Datum=2012-08-02 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/ard-deutschlandtrend-merkel-laut-umfrage-beliebteste-politikerin-a-847798.html |Abruf=2022-05-20}}</ref> und ihr positiv wahrgenommenes Handeln während der [[Eurokrise|Krise im Euroraum]].<ref>{{Internetquelle |autor= |url=https://www.n-tv.de/politik/SPD-Anhaenger-lehnen-Gabriel-ab-article6908796.html |titel=SPD-Anhänger lehnen Gabriel ab |werk=n-tv.de |datum=2012-08-08 |sprache=de |abruf=2022-05-20}}</ref> Während die Union 2010 und 2011 nur leichte Gewinne verzeichnen konnte, stiegen die Umfragewerte ab Herbst 2012 stark an. Im Wahljahr 2013 lag die Union in allen Umfragen um 40 %, was eine deutliche Steigerung der 33,8 % von 2009 bedeutet hätte. Anfang 2013 wurde für die Union durch Forsa und [[Emnid]] ein Höchstwert von 43&nbsp;Prozent ermittelt, was den besten Wert seit sieben Jahren darstellte.<ref>{{Internetquelle |url=https://www.bild.de/politik/inland/peer-steinbrueck/steinbrueck-sinkflug-fdp-bei-drei-prozent-28117268.bild.html |titel=Union nähert sich absoluter Mehrheit: Steinbrück im Sinkflug, FDP laut Forsa-Umfrage bei drei Prozent |werk=bild.de |datum=2013-01-16 |sprache=de |abruf=2022-05-20}}</ref>
+
+Die SPD gewann im Zeitraum von Ende 2009 bis Ende 2010 hinzu und kam dabei auf bis zu 30&nbsp;Prozent. Im Sommer 2010 gelang es der SPD sogar vereinzelt, die Union als stärkste Partei zu überholen. Nachdem auch die Grünen kräftig zulegten, zeigten die Umfragen im Herbst 2010 erstmals eine rot-grüne Mehrheit. Danach verlor die SPD wieder etwas. Im Herbst 2011 konnte die SPD wegen einiger Erfolge bei Landtagswahlen zulegen, im Jahresverlauf 2012 lag die Partei konstant um 30 %. Nachdem die SPD durch die Nominierung von [[Peer Steinbrück]] zum Kanzlerkandidaten im September 2012 erneut kurzzeitig beflügelt wurde, verlor die SPD nach aufkeimender Kritik an dessen [[Peer Steinbrück#Sonstige Tätigkeiten|Nebeneinkünften]] wieder an Zustimmung. Ab Herbst 2012 sanken die Umfragewerte kontinuierlich, im Dezember 2012 konnte die Partei letztmals 30 % erreichen. In den Wochen und Monaten vor der Wahl wiesen die Institute für die SPD 23–28 % aus. Die Partei schaffte es nur kurzzeitig, nämlich von Juli bis November 2012, die CDU wieder als mitgliederstärkste Partei in Deutschland abzulösen.<ref>{{Internetquelle |url=https://www.stern.de/politik/deutschland/parteien-fdp-laufen-die-mitglieder-weg--gruene-holen-auf-3891184.html |titel=FDP laufen die Mitglieder weg, Grüne holen auf |werk=stern.de |datum=2012-12-29 |sprache=de |abruf=2022-05-20}}</ref> Auch mit Unterstützung aus Wirtschaftskreisen konnte Steinbrück laut Umfragen kaum rechnen; bevorzugt blieb demnach Bundeskanzlerin Angela Merkel.<ref>{{Literatur |Autor=Florian Gathmann, Veit Medick |Titel=Steinbrück: Wirtschaft wendet sich von SPD-Kanzlerkandidat ab |Sammelwerk=Der Spiegel |Datum=2012-12-18 |ISSN=2195-1349 |Online=https://www.spiegel.de/politik/deutschland/steinbrueck-wirtschaft-wendet-sich-von-spd-kanzlerkandidat-ab-a-873540.html |Abruf=2022-05-20}}</ref>
+
+Bündnis 90/Die Grünen konnten ab Beginn der Legislaturperiode deutlich zugewinnen und kamen bis Herbst 2010 auf 20 %, die bis dato besten Umfragewerte aller Zeiten für die Partei. Nachdem sie wieder leicht verloren, sprangen die Werte nach der [[Nuklearkatastrophe von Fukushima]] rapide nach oben. Zwischen April und August 2011 lagen die Grünen bei deutlich über 20 %, meist zwischen 22 und 25 Prozent. In vereinzelten Umfragen lagen sie sogar auf Platz 2 vor der SPD, Rufe nach einem grünen Kanzlerkandidaten waren zu hören. Ab September 2011 rutschten die Grünen jedoch auf durchschnittlich 14 Prozent ab, blieben aber weiterhin drittstärkste Partei. In den letzten Wochen und Monaten vor der Wahl 2013 verloren die Grünen nochmal deutlich auf unter 10 Prozent.
+
+Die Linke verzeichnete seit der Bundestagswahl 2009 einen stetigen Rückgang der Umfragewerte. Als Grund für die Schwäche auf Bundesebene wurden anhaltende Personalquerelen sowie das Ausscheiden der Linken aus den Landtagen nach den Wahlen in [[Landtagswahl in Schleswig-Holstein 2012|Schleswig-Holstein]] und [[Landtagswahl in Nordrhein-Westfalen 2012|Nordrhein-Westfalen]] angeführt. Der Führungswechsel von [[Klaus Ernst]] und [[Gesine Lötzsch]] zu [[Katja Kipping]] und [[Bernd Riexinger]] verschaffte der Partei zunächst keinen nennenswerten Aufschwung in Richtung des letzten Bundestagswahlergebnisses. 2012, während des Umfragehochs der Piratenpartei, lag Die Linke sogar teilweise bei 5 %. Danach stabilisierte sich die Partei wieder bei 8–9 %. Damit hätte die Partei dennoch drei bis vier Prozent im Vergleich zur Bundestagswahl 2009 verloren.
+
+Nach dem Erfolg bei der [[Wahl zum Abgeordnetenhaus von Berlin 2011]] tauchte die [[Piratenpartei Deutschland|Piratenpartei]] erstmals in den Umfragen der großen Institute auf und lag bei beinahe allen Meinungserhebungen ab Oktober 2011 über der Fünf-Prozent-Hürde. Allerdings wiesen die Zahlen der einzelnen Institute untereinander starke Schwankungen auf. Während Forsa und Emnid die Piratenpartei zwischen 7 und 10&nbsp;Prozent sahen, maßen Allensbach und die [[Forschungsgruppe Wahlen]] Werte zwischen 4 und 6&nbsp;Prozent. Einen Schub für die Piraten in den Umfragen brachte im April 2012 dann der überraschende Einzug in das saarländische Landesparlament nach der dortigen [[Landtagswahl im Saarland 2012|Landtagswahl im März 2012]]. Forsa ermittelte zwei Wochen nach diesem Erfolg bereits 13&nbsp;Prozent für die junge Partei.<ref name="autogenerated3" /> Nach weiteren Erfolgen bei Landtagswahlen in [[Landtagswahl in Schleswig-Holstein 2012|Schleswig-Holstein]] und [[Landtagswahl in NRW 2012|Nordrhein-Westfalen]] lag die Partei in den meisten Umfragen über 10 %. Ab Herbst 2012 jedoch rutschten die Piraten in allen Umfragen wieder unter die Fünf-Prozent-Hürde, im November 2012 erreichten die Piraten in ihrer Geschichte letztmals 5 %. Sie stagnierten bei 2–3 % und konnten sich nicht wieder erholen. Unmittelbar vor der Wahl galt ein Einzug der Piraten in den Bundestag höchst unwahrscheinlich.<ref>{{Webarchiv |url=http://www.bz-berlin.de/archiv/piraten-unter-fuenf-prozent-article1576413.html |text=Piraten unter fünf Prozent |wayback=20140116120331}}, in: BZ Online</ref> Im März 2013 wurden sie erstmals seit 2011 in einer Umfrage der Forschungsgruppe Wahlen nicht mehr ausgewiesen, viele weitere Institute zogen im Jahresverlauf nach.
+
+Im Juli 2012 führten die Meinungsforschungsinstitute [[YouGov]] und [[GMS Dr. Jung|GMS]] erstmals die [[Freie Wähler (Bundesvereinigung)|Freien Wähler]] extra auf. Sie kamen aber in keiner der Umfragen über zwei Prozent hinaus. Ab April 2013 wurde die neu gegründete [[Alternative für Deutschland]] (AfD) in den Wahlumfragen ausgewiesen. Sie erreichte in einer Umfrage Ende April erstmals die zum Einzug in den Bundestag notwendigen 5&nbsp;Prozent (INSA/22. April 2013<ref>[https://www.wahlrecht.de/umfragen/insa.htm ''Wenn am nächsten Sonntag Bundestagswahl wäre …''] Umfragen vom 27. September 2012 bis 22. September 2013. Online auf wahlrecht.de.</ref>). Bis zur Wahl im September maßen die verschiedenen Institute Werte zwischen 2,5 und 5 Prozent. Ein Einzug in den Bundestag erschien unwahrscheinlich, aber nicht ausgeschlossen.
+
+In den letzten Tagen vor der Wahl waren sich die Demoskopen einig, dass die Union mit 39–41 Prozent klar stärkste Partei werden würde. Die SPD lag mit 25–28 Prozent auf Platz 2 und leicht über ihrem Ergebnis von 2009. Die Grünen verloren im Jahresverlauf 2013 kontinuierlich an Zustimmung und lagen kurz vor der Wahl bei 8–11 Prozent. Die Linke lag bei 8–9 Prozent. Ob die FDP wieder in Bundestag einziehen würde, galt als äußerst ungewiss, die letzten Umfragen sahen die Partei mit 5–6 Prozent jedoch knapp über der Fünf-Prozent-Hürde. Ein Einziehen der AfD in den Bundestag galt mit 2,5–5 Prozent eher unwahrscheinlich, ein Einziehen der Piraten (2–3 Prozent) nahezu ausgeschlossen.
+
+Was mögliche Koalitionen betraf, schien eine [[Große Koalition]] die einzige realistische Option mit sicherer Mehrheit. Ob eine Fortsetzung der [[Schwarz-gelbe Koalition|schwarz-gelben Koalition]] möglich wäre, war unsicher. SPD und Grüne hatten zusammen deutlich keine Mehrheit und wären auf Zusammenarbeit mit den Linken angewiesen, was aber ausgeschlossen wurde.
+
+=== Einzelne Umfragen ===
+{| class="wikitable sortable mw-collapsible mw-collapsed zebra" style="text-align:center; width:60%;"
+|- class="hintergrundfarbe5"
+! style="text-align:left;"| Institut
+! style="width:6em;"| Datum
+! style="width:4.5em;"| [[Christlich Demokratische Union Deutschlands|CDU]]/[[Christlich-Soziale Union in Bayern|CSU]]
+! style="width:4.5em;"| [[Sozialdemokratische Partei Deutschlands|SPD]]
+! style="width:4.5em;"| [[Bündnis 90/Die Grünen|Grüne]]
+! style="width:4.5em;"| [[Freie Demokratische Partei|FDP]]
+! style="width:4.5em;"| [[Die Linke|Linke]]
+! style="width:4.5em;"| [[Piratenpartei Deutschland|Piraten]]
+! style="width:4.5em;"| [[Alternative für Deutschland|AfD]]
+! style="width:4.5em;"| Sonstige
+|-
+| style="text-align: left;"| ''Endergebnis''<ref>[https://www.wahlrecht.de/news/2013/bundestagswahl-2013.html#absolut wahlrecht.de]</ref>
+| ''22.09.2013''
+| ''41,5 %''
+| ''25,7 %''
+| ''8,4 %''
+| ''4,8 %''
+| ''8,6 %''
+| ''2,2 %''
+| ''4,7 %''
+| ''4,1 %''
+|-
+| style="text-align: left;"| Emnid<ref>{{Internetquelle |url=http://www.focus.de/politik/deutschland/bundestagswahl-2013/letzte-umfrage-vor-der-bundestagswahl-wahlforscher-ermitteln-hauchduennen-vorsprung-fuer-schwarz-gelb_aid_1108260.html |titel=Umfrage sieht Schwarz-Gelb hauchdünn vorn, FDP muss zittern |werk=[[Focus Online]] |zugriff=2016-08-10}}</ref>
+| 22.09.2013
+| 39 %
+| 26 %
+| 9 %
+| 6 %
+| 9 %
+| —
+| 4 %
+| 7 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 20.09.2013
+| 39,5 %
+| 27 %
+| 9 %
+| 5,5 %
+| 9 %
+| 2 %
+| 4,5 %
+| 3,5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 20.09.2013
+| 39 %
+| 26 %
+| 9 %
+| 6 %
+| 9 %
+| —
+| 4 %
+| 7 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 20.09.2013
+| 40 %
+| 26 %
+| 10 %
+| 5 %
+| 9 %
+| 2 %
+| 4 %
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 19.09.2013
+| 40 %
+| 27 %
+| 9 %
+| 5,5 %
+| 8,5 %
+| —
+| 4 %
+| 6 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7" />
+| 19.09.2013
+| 38 %
+| 28 %
+| 8 %
+| 6 %
+| 9 %
+| 2 %
+| 5 %
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 18.09.2013
+| 39 %
+| 26 %
+| 11 %
+| 6 %
+| 9 %
+| 2 %
+| 3,5 %
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 17.09.2013
+| 39 %
+| 25 %
+| 9 %
+| 5 %
+| 10 %
+| 3 %
+| 3 %
+| —
+|-
+| style="text-align: left;"| Trend research<ref name="Wahlrecht.de_Weitere" />
+| 17.09.2013
+| 38 %
+| 27 %
+| 10 %
+| 5 %
+| 9 %
+| —
+| 4,5 %
+| —
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 15.09.2013
+| 39 %
+| 26 %
+| 10 %
+| 5 %
+| 9 %
+| 3 %
+| 4 %
+| 4 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7" />
+| 15.09.2013
+| 38 %
+| 27 %
+| 11 %
+| 4 %
+| 8 %
+| 3 %
+| 4 %
+| —
+|-
+| style="text-align: left;"| IfM Leipzig<ref name="Wahlrecht.de_Weitere">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/weitere-umfragen.htm Weitere Umfragen]</ref>
+| 14.09.2013
+| 38 %
+| 26 %
+| 9 %
+| 5 %
+| 10 %
+| 3 %
+| 5 %
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 13.09.2013
+| 40 %
+| 26 %
+| 11 %
+| 6 %
+| 8 %
+| —
+| 4 %
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 12.09.2013
+| 40 %
+| 28 %
+| 10 %
+| 5 %
+| 8 %
+| 2,5 %
+| 2,5 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 11.09.2013
+| 39 %
+| 25 %
+| 9 %
+| 6 %
+| 10 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7" />
+| 09.09.2013
+| 39 %
+| 28 %
+| 11 %
+| 4 %
+| 8 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 08.09.2013
+| 40 %
+| 25 %
+| 11 %
+| 5 %
+| 9 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 05.09.2013
+| 41 %
+| 26 %
+| 10 %
+| 6 %
+| 8 %
+| —
+| 3 %
+| 6 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 05.09.2013
+| 41 %
+| 27 %
+| 10 %
+| 5 %
+| 8 %
+| —
+| 3 %
+| 6 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 04.09.2013
+| 40 %
+| 25 %
+| 12,5 %
+| 6 %
+| 7,5 %
+| 2,5 %
+| 3 %
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 04.09.2013
+| 40 %
+| 23 %
+| 11 %
+| 5 %
+| 9 %
+| 3 %
+| 4 %
+| 5 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7" />
+| 02.09.2013
+| 39 %
+| 26 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 01.09.2013
+| 39 %
+| 23 %
+| 11 %
+| 6 %
+| 10 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 29.08.2013
+| 41 %
+| 26 %
+| 11 %
+| 5 %
+| 8 %
+| —
+| 3 %
+| 6 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 29.08.2013
+| 41 %
+| 26 %
+| 12 %
+| 6 %
+| 7 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 28.08.2013
+| 41 %
+| 22 %
+| 11 %
+| 5 %
+| 10 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7" />
+|26.08.2013
+| 39 %
+| 25 %
+| 14 %
+| 6 %
+| 7 %
+| 3 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 25.08.2013
+| 40 %
+| 25 %
+| 12 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 23.08.2013
+| 42 %
+| 24 %
+| 12 %
+| 5 %
+| 9 %
+| 2 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 23.08.2013
+| 41 %
+| 25 %
+| 13 %
+| 6 %
+| 8 %
+| —
+| —
+| 7 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 21.08.2013
+| 39 %
+| 24,5 %
+| 13,5 %
+| 7 %
+| 7 %
+| 2 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 21.08.2013
+| 41 %
+| 22 %
+| 13 %
+| 6 %
+| 8 %
+| 3 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| INSA<ref name="autogenerated7">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/insa.htm Umfrageergebnisse – INSA-Meinungstrend der Insa Consulere GmbH bzw. bild.de und BILD (auch Auftraggeber)]</ref>
+| 20.08.2013
+| 38 %
+| 26 %
+| 15 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 2 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 20.08.2013
+| 41 %
+| 25 %
+| 12 %
+| 6 %
+| 8 %
+| 3 %
+| 1 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 18.08.2013
+| 40 %
+| 24 %
+| 12 %
+| 6 %
+| 8 %
+| 4 %
+| 1 %
+| 5 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 16.08.2013
+| 41 %
+| 25 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 15.08.2013
+| 42 %
+| 25 %
+| 12 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 14.08.2013
+| 40 %
+| 23 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 11.08.2013
+| 41 %
+| 25 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 09.08.2013
+| 42 %
+| 25 %
+| 13 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 07.08.2013
+| 40 %
+| 23 %
+| 14 %
+| 5 %
+| 7 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 04.08.2013
+| 40 %
+| 25 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 2 %
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 02.08.2013
+| 40 %
+| 27 %
+| 14 %
+| 5 %
+| 7 %
+| —
+| —
+| 7 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 01.08.2013
+| 42 %
+| 26 %
+| 13 %
+| 5 %
+| 7 %
+| —
+| —
+| 7 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 31.07.2013
+| 41 %
+| 22 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 2 %
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 28.07.2013
+| 40 %
+| 25 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 25.07.2013
+| 42 %
+| 25 %
+| 14 %
+| 4 %
+| 7 %
+| 2 %
+| 2 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 24.07.2013
+| 41 %
+| 22 %
+| 12 %
+| 5 %
+| 9 %
+| 4 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 21.07.2013
+| 40 %
+| 25 %
+| 13 %
+| 6 %
+| 8 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 19.07.2013
+| 41 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 2 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 17.07.2013
+| 41 %
+| 23 %
+| 14 %
+| 5 %
+| 8 %
+| 2 %
+| —
+| 7 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 16.07.2013
+| 41 %
+| 25 %
+| 13 %
+| 5 %
+| 7 %
+| 2 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 14.07.2013
+| 41 %
+| 26 %
+| 12 %
+| 5 %
+| 7 %
+| 4 %
+| 1 %
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 12.07.2013
+| 40,0 %
+| 25,5 %
+| 12,5 %
+| 6,5 %
+| 6,0 %
+| 2,0 %
+| 3,5 %
+| 4,0 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 12.07.2013
+| 41 %
+| 26 %
+| 14 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 6 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 12.07.2013
+| 41 %
+| 26 %
+| 13 %
+| 5 %
+| 7 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 10.07.2013
+| 41 %
+| 22 %
+| 15 %
+| 5 %
+| 9 %
+| 2 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 07.07.2013
+| 42 %
+| 26 %
+| 12 %
+| 4 %
+| 8 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 04.07.2013
+| 42 %
+| 25 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 03.07.2013
+| 41 %
+| 22 %
+| 14 %
+| 5 %
+| 9 %
+| 2 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 30.06.2013
+| 41 %
+| 25 %
+| 13 %
+| 5 %
+| 7 %
+| 3 %
+| 2 %
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 28.06.2013
+| 41 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 28.06.2013
+| 43 %
+| 26 %
+| 13 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 26.06.2013
+| 41 %
+| 22 %
+| 15 %
+| 5 %
+| 8 %
+| 2 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 23.06.2013
+| 41 %
+| 25 %
+| 14 %
+| 4 %
+| 8 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 21.06.2013
+| 41 %
+| 25 %
+| 14 %
+| 5 %
+| 7 %
+| —
+| —
+| 8 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 19.06.2013
+| 38 %
+| 26 %
+| 14 %
+| 6 %
+| 7 %
+| 2 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 19.06.2013
+| 40 %
+| 22 %
+| 15 %
+| 6 %
+| 8 %
+| 2 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 18.06.2013
+| 41 %
+| 25 %
+| 14 %
+| 5 %
+| 8 %
+| 2 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 16.06.2013
+| 41 %
+| 25 %
+| 13 %
+| 5 %
+| 8 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 14.06.2013
+| 41 %
+| 26 %
+| 15 %
+| 4 %
+| 7 %
+| —
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 12.06.2013
+| 40 %
+| 24 %
+| 13 %
+| 5 %
+| 9 %
+| 2 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 09.06.2013
+| 41 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 3 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 07.06.2013
+| 42 %
+| 28 %
+| 13 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 06.06.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref>[https://www.stern.de/politik/deutschland/stern-rtl-wahltrend-de-maizi%C3%A8re-stuerzt-ab--die-cdu-nicht-3047454.html De Maizière stürzt ab, die CDU nicht]</ref>
+| 05.06.2013
+| 41 %
+| 24 %
+| 13 %
+| 4 %
+| 8 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 02.06.2013
+| 40 %
+| 26 %
+| 14 %
+| 5 %
+| 7 %
+| 4 %
+| 2 %
+| 2 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 31.05.2013
+| 42 %
+| 26 %
+| 14 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 28.05.2013
+| 40 %
+| 24 %
+| 14 %
+| 4 %
+| 8 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 26.05.2013
+| 40 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 4 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 24.05.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 6 %
+| 2 %
+| 2 %
+| 4 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 22.05.2013
+| 39 %
+| 27 %
+| 13 %
+| 6 %
+| 6 %
+| 2 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 22.05.2013
+| 41 %
+| 24 %
+| 13 %
+| 4 %
+| 8 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 19.05.2013
+| 39 %
+| 26 %
+| 15 %
+| 4 %
+| 7 %
+| 4 %
+| 3 %
+| 2 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 17.05.2013
+| 41 %
+| 26 %
+| 14 %
+| 4 %
+| 6 %
+| 3 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 17.05.2013
+| 41 %
+| 29 %
+| 13 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 16.05.2013
+| 40 %
+| 25 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 15.05.2013
+| 40 %
+| 23 %
+| 14 %
+| 4 %
+| 9 %
+| 3 %
+| 2 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 12.05.2013
+| 38 %
+| 26 %
+| 15 %
+| 4 %
+| 8 %
+| 4 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 10.05.2013
+| 40 %
+| 27 %
+| 14 %
+| 5 %
+| 6 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 07.05.2013
+| 39 %
+| 24 %
+| 15 %
+| 4 %
+| 8 %
+| 2 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 05.05.2013
+| 37 %
+| 27 %
+| 15 %
+| 5 %
+| 7 %
+| 4 %
+| 2 %
+| 3 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 03.05.2013
+| 38,5 %
+| 26,0 %
+| 15,0 %
+| 5,5 %
+| 6,0 %
+| 3,0 %
+| 3,5 %
+| 2,5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 02.05.2013
+| 40 %
+| 26 %
+| 15 %
+| 4 %
+| 7 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 01.05.2013
+| 39 %
+| 23 %
+| 14 %
+| 5 %
+| 8 %
+| 3 %
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 28.04.2013
+| 40 %
+| 27 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| 2 %
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 26.04.2013
+| 40 %
+| 28 %
+| 14 %
+| 4 %
+| 6 %
+| —
+| 3 %
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 26.04.2013
+| 40 %
+| 27 %
+| 14 %
+| 4 %
+| 7 %
+| 2 %
+| 3 %
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 24.04.2013
+| 42 %
+| 23 %
+| 14 %
+| 5 %
+| 7 %
+| 3 %
+| 2 %
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 21.04.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 7 %
+| —
+| 3 %
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 21.04.2013
+| 39 %
+| 26 %
+| 14 %
+| 5 %
+| 8 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 17.04.2013
+| 38,5 %
+| 28,0 %
+| 15,0 %
+| 5,0 %
+| 7,0 %
+| 3,0 %
+| —
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 17.04.2013
+| 42 %
+| 22 %
+| 15 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 16.04.2013
+| 42 %
+| 24 %
+| 13 %
+| 6 %
+| 8 %
+| 2 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 14.04.2013
+| 41 %
+| 26 %
+| 14 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 12.04.2013
+| 42 %
+| 27 %
+| 15 %
+| 4 %
+| 7 %
+| 2 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 12.04.2013
+| 42 %
+| 27 %
+| 14 %
+| 4 %
+| 6 %
+| —
+| —
+| 7 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 10.04.2013
+| 41 %
+| 23 %
+| 14 %
+| 6 %
+| 9 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 07.04.2013
+| 39 %
+| 26 %
+| 15 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 04.04.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 03.04.2013
+| 40 %
+| 24 %
+| 15 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 31.03.2013
+| 39 %
+| 26 %
+| 15 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 28.03.2013
+| 39 %
+| 28 %
+| 15 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 26.03.2013
+| 41 %
+| 24 %
+| 14 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 24.03.2013
+| 40 %
+| 27 %
+| 15 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 22.03.2013
+| 40 %
+| 29 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 22.03.2013
+| 38 %
+| 27 %
+| 16 %
+| 5 %
+| 8 %
+| 2 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 20.03.2013
+| 39,5 %
+| 26,5 %
+| 15,5 %
+| 6,0 %
+| 6,0 %
+| 2,5 %
+| —
+| 4,0 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 20.03.2013
+| 40 %
+| 24 %
+| 15 %
+| 6 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 19.03.2013
+| 40 %
+| 26 %
+| 16 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 17.03.2013
+| 39 %
+| 28 %
+| 16 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 2 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 14.03.2013
+| 40 %
+| 25 %
+| 17 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 13.03.2013
+| 40 %
+| 24 %
+| 16 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 10.03.2013
+| 40 %
+| 27 %
+| 15 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 08.03.2013
+| 41 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| —
+| —
+| 6 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 07.03.2013
+| 40 %
+| 26 %
+| 17 %
+| 4 %
+| 7 %
+| 2 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 06.03.2013
+| 40 %
+| 25 %
+| 15 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align:left;" | Emnid<ref name="autogenerated2" />
+| 03.03.2013
+| 40 %
+| 27 %
+| 15 %
+| 5 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 28.02.2013
+| 41 %
+| 27 %
+| 15 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 27.02.2013
+| 40 %
+| 25 %
+| 16 %
+| 4 %
+| 8 %
+| 2 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 24.02.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 22.02.2013
+| 40 %
+| 30 %
+| 14 %
+| 4 %
+| 6 %
+| 2 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 21.02.2013
+| 40 %
+| 28 %
+| 15 %
+| 5 %
+| 6 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 20.02.2013
+| 39,0 %
+| 27,0 %
+| 15,0 %
+| 6,0 %
+| 6,5 %
+| 3,0 %
+| —
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="Wahlumfragen.org – Bundestagswahl">[https://www.wahlumfragen.org/bundestagswahl/wahlumfragen_bundestagswahl.php Wahlumfragen.org – Bundestagswahl]</ref>
+| 20.02.2013
+| 43 %
+| 24 %
+| 15 %
+| 3 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 19.02.2013
+| 40 %
+| 27 %
+| 15 %
+| 5 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 17.02.2013
+| 41 %
+| 27 %
+| 15 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 15.02.2013
+| 40 %
+| 27 %
+| 16 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 13.02.2013
+| 43 %
+| 25 %
+| 14 %
+| 3 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 10.02.2013
+| 40 %
+| 27 %
+| 15 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 07.02.2013
+| 39 %
+| 29 %
+| 15 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 06.02.2013
+| 41 %
+| 25 %
+| 15 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 03.02.2013
+| 41 %
+| 27 %
+| 14 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 31.01.2013
+| 40 %
+| 27 %
+| 15 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 30.01.2013
+| 40 %
+| 25 %
+| 15 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 29.01.2013
+| 42 %
+| 26 %
+| 15 %
+| 5 %
+| 6 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 27.01.2013
+| 41 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 25.01.2013
+| 41 %
+| 29 %
+| 13 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 24.01.2013
+| 42 %
+| 27 %
+| 14 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 23.01.2013
+| 39,0 %
+| 28,0 %
+| 14,0 %
+| 5,0 %
+| 7,0 %
+| 3,0 %
+| —
+| 4,0 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 23.01.2013
+| 42 %
+| 23 %
+| 14 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 20.01.2013
+| 43 %
+| 25 %
+| 13 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 18.01.2013
+| 42 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 16.01.2013
+| 43 %
+| 23 %
+| 14 %
+| 3 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 13.01.2013
+| 41 %
+| 26 %
+| 14 %
+| 3 %
+| 8 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 11.01.2013
+| 42 %
+| 28 %
+| 13 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 10.01.2013
+| 41 %
+| 28 %
+| 14 %
+| 4 %
+| 6 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 09.01.2013
+| 42 %
+| 25 %
+| 15 %
+| 2 %
+| 9 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 06.01.2013
+| 40 %
+| 27 %
+| 14 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 04.01.2013
+| 41 %
+| 29 %
+| 12 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 26.12.2012
+| 41 %
+| 27 %
+| 13 %
+| 4 %
+| 8 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 23.12.2012
+| 40 %
+| 28 %
+| 13 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 21.12.2012
+| 40 %
+| 30 %
+| 13 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 19.12.2012
+| 37,5 %
+| 30,0 %
+| 14,0 %
+| 4,5 %
+| 6,5 %
+| 3,5 %
+| —
+| 4,0 %
+|-
+| style="text-align: left;"| Forsa<ref name="Wahlumfragen.org – Bundestagswahl" />
+| 19.12.2012
+| 38 %
+| 27 %
+| 14 %
+| 5 %
+| 8 %
+| 3 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 17.12.2012
+| 40 %
+| 29 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 16.12.2012
+| 40 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 14.12.2012
+| 40 %
+| 30 %
+| 13 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 12.12.2012
+| 38 %
+| 27 %
+| 14 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 09.12.2012
+| 40 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 06.12.2012
+| 39 %
+| 30 %
+| 14 %
+| 4 %
+| 7 %
+| 3 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 05.12.2012
+| 37 %
+| 26 %
+| 16 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 02.12.2012
+| 38 %
+| 28 %
+| 14 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 28.11.2012
+| 38 %
+| 29 %
+| 14 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 28.11.2012
+| 37 %
+| 26 %
+| 16 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 25.11.2012
+| 38 %
+| 29 %
+| 15 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 23.11.2012
+| 39 %
+| 29 %
+| 15 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 22.11.2012
+| 37 %
+| 26 %
+| 16 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 21.11.2012
+| 36 %
+| 26 %
+| 16 %
+| 4 %
+| 8 %
+| 5 %
+| —
+| 5 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 21.11.2012
+| 37,5 %
+| 31,0 %
+| 12,5 %
+| 4,0 %
+| 6,5 %
+| 4,0 %
+| —
+| 4,5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 18.11.2012
+| 39 %
+| 28 %
+| 13 %
+| 4 %
+| 7 %
+| 5 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 16.11.2012
+| 39 %
+| 30 %
+| 13 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 14.11.2012
+| 39 %
+| 26 %
+| 14 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 11.11.2012
+| 38 %
+| 30 %
+| 12 %
+| 4 %
+| 7 %
+| 5 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 08.11.2012
+| 40 %
+| 30 %
+| 14 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 2 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 07.11.2012
+| 37 %
+| 26 %
+| 15 %
+| 3 %
+| 8 %
+| 5 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 04.11.2012
+| 38 %
+| 29 %
+| 13 %
+| 4 %
+| 8 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 30.10.2012
+| 38 %
+| 26 %
+| 15 %
+| 3 %
+| 8 %
+| 5 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 28.10.2012
+| 38 %
+| 29 %
+| 12 %
+| 4 %
+| 8 %
+| 5 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 26.10.2012
+| 39 %
+| 29 %
+| 13 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 5 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 26.10.2012
+| 38 %
+| 30 %
+| 13 %
+| 4 %
+| 7 %
+| 5 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 25.10.2012
+| 38 %
+| 27 %
+| 12 %
+| 4 %
+| 8 %
+| 5 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 24.10.2012
+| 38 %
+| 27 %
+| 12 %
+| 3 %
+| 9 %
+| 5 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 21.10.2012
+| 38 %
+| 29 %
+| 12 %
+| 4 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 17.10.2012
+| 35,5 %
+| 31,0 %
+| 14,0 %
+| 4,5 %
+| 6,0 %
+| 5,0 %
+| —
+| 4,0 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 17.10.2012
+| 37 %
+| 29 %
+| 11 %
+| 4 %
+| 8 %
+| 5 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 14.10.2012
+| 38 %
+| 30 %
+| 11 %
+| 4 %
+| 8 %
+| 5 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 11.10.2012
+| 38 %
+| 31 %
+| 12 %
+| 4 %
+| 6 %
+| 5 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 09.10.2012
+| 36 %
+| 30 %
+| 12 %
+| 4 %
+| 7 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 07.10.2012
+| 37 %
+| 28 %
+| 12 %
+| 5 %
+| 8 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 04.10.2012
+| 39 %
+| 31 %
+| 11 %
+| 4 %
+| 7 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 02.10.2012
+| 35 %
+| 29 %
+| 12 %
+| 4 %
+| 8 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 30.09.2012
+| 37 %
+| 27 %
+| 13 %
+| 5 %
+| 8 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 28.09.2012
+| 38 %
+| 29 %
+| 13 %
+| 4 %
+| 6 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 28.09.2012
+| 37 %
+| 30 %
+| 12 %
+| 4 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 26.09.2012
+| 34,0 %
+| 30,0 %
+| 14,0 %
+| 5,5 %
+| 6,5 %
+| 5,5 %
+| —
+| 4,5 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 26.09.2012
+| 38 %
+| 26 %
+| 12 %
+| 4 %
+| 8 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 23.09.2012
+| 37 %
+| 27 %
+| 13 %
+| 5 %
+| 8 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 21.09.2012
+| 38 %
+| 26 %
+| 13 %
+| 5 %
+| 6 %
+| 6 %
+| —
+| 6 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 19.09.2012
+| 38 %
+| 26 %
+| 12 %
+| 5 %
+| 8 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 16.09.2012
+| 38 %
+| 26 %
+| 14 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 14.09.2012
+| 36 %
+| 30 %
+| 13 %
+| 4 %
+| 6 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 12.09.2012
+| 39 %
+| 26 %
+| 13 %
+| 4 %
+| 8 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 09.09.2012
+| 36 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 06.09.2012
+| 37 %
+| 30 %
+| 13 %
+| 4 %
+| 6 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 05.09.2012
+| 39 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 02.09.2012
+| 36 %
+| 28 %
+| 13 %
+| 5 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 26.08.2012
+| 39 %
+| 26 %
+| 12 %
+| 5 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 26.08.2012
+| 36 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 24.08.2012
+| 37 %
+| 29 %
+| 12 %
+| 5 %
+| 6 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 23.08.2012
+| 36 %
+| 28 %
+| 13 %
+| 5 %
+| 6 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 22.08.2012
+| 35,0 %
+| 28,0 %
+| 15,0 %
+| 5,5 %
+| 6,0 %
+| 6,5 %
+| —
+| 4,0 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 22.08.2012
+| 36 %
+| 27 %
+| 13 %
+| 5 %
+| 8 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 19.08.2012
+| 35 %
+| 29 %
+| 13 %
+| 5 %
+| 7 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Infratest dimap<ref name="autogenerated6" />
+| 17.08.2012
+| 36 %
+| 29 %
+| 13 %
+| 5 %
+| 6 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 15.08.2012
+| 36 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 9 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 12.08.2012
+| 36 %
+| 28 %
+| 14 %
+| 4 %
+| 7 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 08.08.2012
+| 36 %
+| 26 %
+| 13 %
+| 5 %
+| 6 %
+| 9 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 05.08.2012
+| 36 %
+| 29 %
+| 13 %
+| 5 %
+| 7 %
+| 7 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 01.08.2012
+| 36 %
+| 28 %
+| 13 %
+| 5 %
+| 6 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 01.08.2012
+| 36 %
+| 27 %
+| 12 %
+| 5 %
+| 6 %
+| 9 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 29.07.2012
+| 36 %
+| 29 %
+| 12 %
+| 4 %
+| 7 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 25.07.2012
+| 36 %
+| 27 %
+| 12 %
+| 4 %
+| 7 %
+| 9 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 24.07.2012
+| 35 %
+| 29 %
+| 13 %
+| 4 %
+| 6 %
+| 8 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 22.07.2012
+| 35 %
+| 29 %
+| 13 %
+| 5 %
+| 6 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 20.07.2012
+| 35 %
+| 30 %
+| 14 %
+| 4 %
+| 6 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 18.07.2012
+| 36,0 %
+| 27,0 %
+| 14,0 %
+| 6,0 %
+| 6,0 %
+| 6,5 %
+| —
+| 4,5 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 18.07.2012
+| 36 %
+| 26 %
+| 13 %
+| 4 %
+| 6 %
+| 10 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 15.07.2012
+| 34 %
+| 29 %
+| 13 %
+| 5 %
+| 7 %
+| 9 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 13.07.2012
+| 36 %
+| 30 %
+| 13 %
+| 4 %
+| 6 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 11.07.2012
+| 36 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 9 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 08.07.2012
+| 34 %
+| 29 %
+| 14 %
+| 5 %
+| 6 %
+| 9 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 05.07.2012
+| 35 %
+| 30 %
+| 14 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 04.07.2012
+| 36 %
+| 27 %
+| 12 %
+| 3 %
+| 7 %
+| 9 %
+| —
+| 6 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 01.07.2012
+| 34 %
+| 31 %
+| 13 %
+| 5 %
+| 6 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 27.06.2012
+| 34 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 10 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 24.06.2012
+| 34 %
+| 30 %
+| 13 %
+| 5 %
+| 6 %
+| 9 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 22.06.2012
+| 34 %
+| 28 %
+| 13 %
+| 6 %
+| 5 %
+| 10 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 22.06.2012
+| 34 %
+| 31 %
+| 14 %
+| 4 %
+| 6 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align:left;" | Allensbach<ref name="autogenerated1" />
+| 20.06.2012
+| 34,0 %
+| 28,0 %
+| 15,5 %
+| 5,5 %
+| 5,0 %
+| 7,5 %
+| —
+| 4,5 %
+|-
+| style="text-align:left;" | Forsa<ref name="autogenerated3" />
+| 20.06.2012
+| 33 %
+| 27 %
+| 13 %
+| 5 %
+| 7 %
+| 10 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 17.06.2012
+| 33 %
+| 29 %
+| 12 %
+| 6 %
+| 7 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 15.06.2012
+| 34 %
+| 32 %
+| 13 %
+| 5 %
+| 5 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 13.06.2012
+| 32 %
+| 27 %
+| 14 %
+| 5 %
+| 7 %
+| 10 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 10.06.2012
+| 32 %
+| 30 %
+| 13 %
+| 5 %
+| 6 %
+| 10 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 06.06.2012
+| 34 %
+| 30 %
+| 13 %
+| 5 %
+| 5 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 05.06.2012
+| 33 %
+| 27 %
+| 14 %
+| 4 %
+| 6 %
+| 11 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 03.06.2012
+| 33 %
+| 29 %
+| 12 %
+| 5 %
+| 6 %
+| 11 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 30.05.2012
+| 32 %
+| 27 %
+| 13 %
+| 5 %
+| 6 %
+| 12 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 25.05.2012
+| 33 %
+| 29 %
+| 13 %
+| 5 %
+| 6 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 25.05.2012
+| 36 %
+| 31 %
+| 14 %
+| 4 %
+| 5 %
+| 7 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 24.05.2012
+| 32 %
+| 30 %
+| 12 %
+| 6 %
+| 6 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 23.05.2012
+| 33 %
+| 27 %
+| 13 %
+| 6 %
+| 6 %
+| 12 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 23.05.2012
+| 35,5 %
+| 30,0 %
+| 14,0 %
+| 4,5 %
+| 5,5 %
+| 7,0 %
+| —
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 23.05.2012
+| 31 %
+| 27 %
+| 13 %
+| 6 %
+| 6 %
+| 13 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 20.05.2012
+| 35 %
+| 27 %
+| 12 %
+| 5 %
+| 6 %
+| 11 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 18.05.2012
+| 33 %
+| 30 %
+| 13 %
+| 5 %
+| 5 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 16.05.2012
+| 35 %
+| 30 %
+| 13 %
+| 4 %
+| 5 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 15.05.2012
+| 35 %
+| 26 %
+| 13 %
+| 5 %
+| 6 %
+| 12 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 11.05.2012
+| 34 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 11 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 09.05.2012
+| 36 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 06.05.2012
+| 34 %
+| 27 %
+| 13 %
+| 5 %
+| 7 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 03.05.2012
+| 34 %
+| 28 %
+| 14 %
+| 4 %
+| 6 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 25.04.2012
+| 36 %
+| 25 %
+| 12 %
+| 4 %
+| 8 %
+| 11 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 29.04.2012
+| 35 %
+| 26 %
+| 13 %
+| 5 %
+| 7 %
+| 11 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 27.04.2012
+| 35 %
+| 29 %
+| 14 %
+| 3 %
+| 6 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 25.04.2012
+| 35 %
+| 24 %
+| 12 %
+| 5 %
+| 7 %
+| 13 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 23.04.2012
+| 35 %
+| 26 %
+| 13 %
+| 5 %
+| 6 %
+| 12 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 22.04.2012
+| 34 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 12 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 18.04.2012
+| 34,5 %
+| 28,0 %
+| 14,0 %
+| 3,5 %
+| 7,0 %
+| 10,0 %
+| —
+| 3,0 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 18.04.2012
+| 35 %
+| 25 %
+| 12 %
+| 5 %
+| 7 %
+| 13 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 15.04.2012
+| 35 %
+| 26 %
+| 12 %
+| 4 %
+| 7 %
+| 12 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 13.04.2012
+| 35 %
+| 27 %
+| 14 %
+| 3 %
+| 6 %
+| 11 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 10.04.2012
+| 36 %
+| 24 %
+| 11 %
+| 5 %
+| 8 %
+| 13 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 08.04.2012
+| 36 %
+| 26 %
+| 13 %
+| 4 %
+| 7 %
+| 10 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 04.04.2012
+| 35 %
+| 27 %
+| 14 %
+| 3 %
+| 7 %
+| 10 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 03.04.2012
+| 35 %
+| 25 %
+| 13 %
+| 3 %
+| 9 %
+| 12 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 01.04.2012
+| 36 %
+| 27 %
+| 13 %
+| 4 %
+| 7 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 30.03.2012
+| 36 %
+| 29 %
+| 14 %
+| 3 %
+| 7 %
+| 8 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 28.03.2012
+| 36 %
+| 26 %
+| 14 %
+| 4 %
+| 9 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 25.03.2012
+| 35 %
+| 28 %
+| 15 %
+| 4 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 22.03.2012
+| 37 %
+| 27 %
+| 14 %
+| 4 %
+| 8 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 21.03.2012
+| 35,0 %
+| 30,0 %
+| 16,0 %
+| 3,5 %
+| 7,0 %
+| 5,0 %
+| —
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 21.03.2012
+| 36 %
+| 26 %
+| 15 %
+| 3 %
+| 9 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 18.03.2012
+| 35 %
+| 27 %
+| 14 %
+| 4 %
+| 8 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 16.03.2012
+| 37 %
+| 30 %
+| 13 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 14.03.2012
+| 36 %
+| 26 %
+| 15 %
+| 3 %
+| 9 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 11.03.2012
+| 36 %
+| 28 %
+| 14 %
+| 3 %
+| 7 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 09.03.2012
+| 36 %
+| 30 %
+| 14 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 07.03.2012
+| 37 %
+| 26 %
+| 15 %
+| 3 %
+| 8 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 04.03.2012
+| 35 %
+| 28 %
+| 14 %
+| 3 %
+| 7 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 01.03.2012
+| 37 %
+| 28 %
+| 14 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 29.02.2012
+| 38 %
+| 26 %
+| 14 %
+| 3 %
+| 8 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 26.02.2012
+| 35 %
+| 27 %
+| 15 %
+| 3 %
+| 8 %
+| 9 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5" />
+| 23.02.2012
+| 38 %
+| 26 %
+| 15 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1" />
+| 22.02.2012
+| 36,0 %
+| 28,0 %
+| 15,5 %
+| 4,5 %
+| 7,5 %
+| 5,0 %
+| —
+| 3,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 22.02.2012
+| 38 %
+| 25 %
+| 15 %
+| 2 %
+| 8 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 19.02.2012
+| 35 %
+| 28 %
+| 14 %
+| 3 %
+| 7 %
+| 9 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 17.02.2012
+| 36 %
+| 29 %
+| 16 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 15.02.2012
+| 38 %
+| 26 %
+| 13 %
+| 2 %
+| 9 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 12.02.2012
+| 36 %
+| 27 %
+| 14 %
+| 3 %
+| 8 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 10.02.2012
+| 37 %
+| 29 %
+| 14 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 08.02.2012
+| 38 %
+| 27 %
+| 13 %
+| 3 %
+| 8 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 05.02.2012
+| 35 %
+| 28 %
+| 14 %
+| 3 %
+| 7 %
+| 8 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 02.02.2012
+| 36 %
+| 29 %
+| 15 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 01.02.2012
+| 36 %
+| 27 %
+| 15 %
+| 3 %
+| 8 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 29.01.2012
+| 34 %
+| 29 %
+| 15 %
+| 3 %
+| 7 %
+| 8 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4" />
+| 27.01.2012
+| 36 %
+| 30 %
+| 16 %
+| 3 %
+| 7 %
+| 5 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| GMS<ref name="autogenerated5">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/gms.htm Umfrageergebnisse – Gesellschaft für Markt- und Sozialforschung]</ref>
+| 26.01.2012
+| 36 %
+| 29 %
+| 15 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Allensbach<ref name="autogenerated1">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/allensbach.htm Umfrageergebnisse – Allensbach]</ref>
+| 25.01.2012
+| 35,0 %
+| 29,0 %
+| 16,5 %
+| 4,0 %
+| 7,0 %
+| 4,0 %
+| —
+| 4,5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 25.01.2012
+| 36 %
+| 27 %
+| 15 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 22.01.2012
+| 35 %
+| 29 %
+| 15 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6" />
+| 19.01.2012
+| 36 %
+| 29 %
+| 15 %
+| 3 %
+| 7 %
+| 6 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 18.01.2012
+| 35 %
+| 27 %
+| 15 %
+| 3 %
+| 7 %
+| 8 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2" />
+| 15.01.2012
+| 35 %
+| 29 %
+| 16 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Forschungsgruppe Wahlen<ref name="autogenerated4">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/politbarometer.htm Umfrageergebnisse – Forschungsgruppe Wahlen]</ref>
+| 13.01.2012
+| 36 %
+| 31 %
+| 15 %
+| 4 %
+| 6 %
+| 4 %
+| —
+| 4 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3" />
+| 11.01.2012
+| 36 %
+| 26 %
+| 16 %
+| 2 %
+| 7 %
+| 8 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Emnid<ref name="autogenerated2">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/emnid.htm Umfrageergebnisse – Emnid]</ref>
+| 08.01.2012
+| 35 %
+| 29 %
+| 16 %
+| 3 %
+| 7 %
+| 7 %
+| —
+| 3 %
+|-
+| style="text-align: left;"| Infratest dimap<ref name="autogenerated6">Wahlrecht.de: [https://www.wahlrecht.de/umfragen/dimap.htm Umfrageergebnisse – Infratest dimap]</ref>
+| 05.01.2012
+| 35 %
+| 30 %
+| 16 %
+| 2 %
+| 6 %
+| 6 %
+| —
+| 5 %
+|-
+| style="text-align: left;"| Forsa<ref name="autogenerated3">[https://www.wahlrecht.de/umfragen/forsa.htm Umfrageergebnisse – Forsa]. in: ''wahlrecht.de,'' abgerufen am 20. Mai 2022</ref>
+| 04.01.2012
+| 35 %
+| 27 %
+| 14 %
+| 3 %
+| 8 %
+| 8 %
+| —
+| 5 %
+|}
+
+== Ergebnis ==
+=== Gesamtergebnis ===
+[[Datei:13-09-20-ard-wahlstudio-2013-05.jpg|mini|Berichterstattung aus dem [[ARD-Hauptstadtstudio]] 2013 mit [[Ulrich Deppendorf]] und [[Caren Miosga]]]]
+[[Datei:Die Linke Wahlparty 2013 (DerHexer) 13.jpg|mini|Reaktion der Linken auf die erste Prognose]]
+Das endgültige Ergebnis der Bundestagswahl mit 61.946.900 Wahlberechtigten<ref>{{Internetquelle |url=https://www.bundeswahlleiter.de/service/glossar/w/wahlberechtigte.html |titel=Wahlberechtigte |werk=bundeswahlleiter.de |zugriff=2017-05-22}}</ref> sah die Union (41,5 %) aus CDU (34,1 %) und CSU (7,4 %) vor der SPD (25,7 %), der Linken (8,6 %) und den Grünen (8,4 %). Die FDP (4,8 %) schaffte es zum ersten Mal nicht in den Bundestag. Die erst wenige Monate alte AfD (4,7 %) scheiterte ebenfalls an der Fünf-Prozent-Hürde. Insgesamt nahmen aufgrund der Sperrklausel Parteien mit zusammen 15,7 % der Stimmen nicht an der Mandatsverteilung teil. 1,3 % der Zweitstimmen waren ungültig.
+
+{{Wahl Listen Zwei
+| [[Christlich Demokratische Union Deutschlands|CDU]]
+| 16233642
+| 191
+| 14921877
+| 64
+| 255
+| DS1 = +5,2
+| DSZ1 = +6,9
+| DMG1 = +61
+| [[Sozialdemokratische Partei Deutschlands|SPD]]
+| 12843458
+| 58
+| 11252215
+| 135
+| 193
+| DS2 = +1,5
+| DSZ2 = +2,7
+| DMG2 = +47
+| [[Die Linke|DIE LINKE]]
+| 3585178
+| 4
+| 3755699 
+| 61
+| 64
+| DS3 = −2,9
+| DSZ3 = −3,3
+| DMG3 = −12
+| [[Bündnis 90/Die Grünen|GRÜNE]]
+| 3180299
+| 1
+| 3694057
+| 62
+| 63
+| DS4 = −1,9
+| DSZ4 = −2,3
+| DMG4 = −5
+| [[Christlich-Soziale Union in Bayern|CSU]]
+| 3544079
+| 45
+| 3243569
+| 11
+| 56
+| DS5 = +0,7
+| DSZ5 = +0,9
+| DMG5 = +11
+| [[Freie Demokratische Partei|FDP]]
+| 1028645
+| –
+| 2083533
+| –
+| –
+| DS6 = −7,1
+| DSZ6 = −9,8
+| DMG6 = −93
+| [[Alternative für Deutschland|AfD]]
+| 810915
+| –
+| 2056985
+| –
+| –
+| DS7 = ''neu''
+| DSZ7 = ''neu''
+| [[Piratenpartei Deutschland|PIRATEN]]
+| 963623
+| –
+| 959177
+| –
+| –
+| DS8 = +2,1
+| DSZ8 = +0,2
+| [[Nationaldemokratische Partei Deutschlands|NPD]]
+| 635135
+| –
+| 560828
+| –
+| –
+| DS9 = −0,3
+| DSZ9 = −0,2
+| [[Freie Wähler (Partei)|FREIE WÄHLER]]
+| 431640
+| –
+| 423977
+| –
+| –
+| DS10 = ''neu''
+| DSZ10 = ''neu''
+| [[Partei Mensch Umwelt Tierschutz|Tierschutzpartei]]
+| 4437
+| –
+| 140366
+| –
+| –
+| DS11 = ±0,0
+| DSZ11 = −0,2
+| [[Ökologisch-Demokratische Partei|ÖDP]]
+| 128209
+| –
+| 127088
+| –
+| –
+| DS12 = ±0,0
+| DSZ12 = ±0,0
+| [[Die Republikaner|REP]]
+| 27299
+| –
+| 91193
+| –
+| –
+| DS13 = ±0,0
+| DSZ13 = −0,2
+| [[Die PARTEI]]
+| 39388
+| –
+| 78674
+| –
+| –
+| DS14 = ''neu''
+| DSZ14 = ''neu''
+| [[Bürgerbewegung pro Deutschland|pro Deutschland]]
+| 4815
+| –
+| 73854
+| –
+| –
+| DS15 = ''neu''
+| DSZ15 = ''neu''
+| [[Bayernpartei|BP]]
+| 28430
+| –
+| 57395
+| –
+| –
+| DS16 = ±0,0
+| DSZ16 = ±0,0
+| [[Ab jetzt…Bündnis für Deutschland|Volksabstimmung]]
+| 1748
+| –
+| 28654
+| –
+| –
+| DS17 = ±0,0
+| DSZ17 = ±0,0
+| [[Rentner Partei Deutschland|RENTNER]]
+| 920
+| –
+| 25134
+| –
+| –
+| DS18 = ''neu''
+| DSZ18 = −0,1
+| [[Partei der Vernunft|PARTEI DER VERNUNFT]]
+| 3861
+| –
+| 24719
+| –
+| –
+| DS19 = ''neu''
+| DSZ19 = ''neu''
+| [[Marxistisch-Leninistische Partei Deutschlands|MLPD]]
+| 12904
+| –
+| 24219
+| –
+| –
+| DS20 = ±0,0
+| DSZ20 = ±0,0
+| [[Partei Bibeltreuer Christen|PBC]]
+| 2081
+| –
+| 18542
+| –
+| –
+| DS21 = ±0,0
+| DSZ21 = −0,1
+| [[Bündnis für Innovation und Gerechtigkeit|BIG]]
+| 2680
+| –
+| 17743
+| –
+| –
+| DS22 = ''neu''
+| DSZ22 = ''neu''
+| [[Bürgerrechtsbewegung Solidarität|BüSo]]
+| 17988
+| –
+| 12814
+| –
+| –
+| DS23 = ±0,0
+| DSZ23 = −0,1
+| [[Feministische Partei Die Frauen|DIE FRAUEN]]
+| –
+| –
+| 12148
+| –
+| –
+| DS24 = –
+| DSZ24 = ''neu''
+| [[Partei der Nichtwähler|Nichtwähler]]
+| –
+| –
+| 11349
+| –
+| –
+| DS25 = –
+| DSZ25 = ''neu''
+| [[Bündnis 21/RRP]]
+| 5324
+| –
+| 8578
+| –
+| –
+| DS26 = −0,1
+| DSZ26 = −0,2
+| [[Die Violetten|DIE VIOLETTEN]]
+| 2516
+| –
+| 8211
+| –
+| –
+| DS27 = ±0,0
+| DSZ27 = −0,1
+| [[Familien-Partei Deutschlands|FAMILIE]]
+| 4478
+| –
+| 7449
+| –
+| –
+| DS28 = ±0,0
+| DSZ28 = −0,3
+| [[Sozialistische Gleichheitspartei|PSG]]
+| –
+| –
+| 4564
+| –
+| –
+| DS29 = –
+| DSZ29 = ±0,0
+| [[Die Rechte – Partei für Volksabstimmung, Souveränität und Heimatschutz|DIE RECHTE]]
+| –
+| –
+| 2245
+| –
+| –
+| DS30 = –
+| DSZ30 = ''neu''
+| [[Deutsche Kommunistische Partei|DKP]]
+| 1699
+| –
+| –
+| –
+| –
+| DS31 = ±0,0
+| DSZ31 = –
+| [[Bund für Gesamtdeutschland|BGD]]
+| 1431
+| –
+| –
+| –
+| –
+| DS32 = ''neu''
+| DSZ32 = –
+| [[Bergpartei, die Überpartei|B]]
+| 624
+| –
+| –
+| –
+| –
+| DS33 = ''neu''
+| DSZ33 = –
+| [[NEIN!-Idee|NEIN!]]
+| 290
+| –
+| –
+| –
+| –
+| DS34 = ''neu''
+| DSZ34 = –
+| Übrige
+| 77306
+| –
+| –
+| –
+| –
+| DS35 = −0,2
+| DSZ35 = –
+| gesamtmg = 631
+| DMG = +9
+| wahlberechtigte = 61946900
+| wahlberechtigtez = 61946900
+| wähler = 44309925
+| wählerz = 44309925
+| quelle = Bundeswahlleiterin
+| url = https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse/bund-99.html
+| p = s
+}}
+
+=== Ergebnisse nach Bundesländern ===
+{{Siehe auch|Bundestagswahl 2013/Wahlergebnisse nach Bundesländern}}
+{| class="wikitable sortable" style="text-align: center;"
+! rowspan="2"| Bundesland
+! rowspan="2"| Wahl-<br />berechtigte
+! rowspan="2"| Wähler
+! rowspan="2"| Wahl-<br />beteiligung
+! {{Parteifarbezeile|colspan=2|CDU/CSU|DE}}
+! {{Parteifarbezeile|colspan=2|SPD|DE}}
+! {{Parteifarbezeile|colspan=2|Linke|DE}}
+! {{Parteifarbezeile|colspan=2|Grüne|DE}}
+! {{Parteifarbezeile|colspan=2|FDP|DE}}
+! {{Parteifarbezeile|colspan=2|AfD|DE}}
+! {{Parteifarbezeile|colspan=2|Piraten|DE}}
+! {{Parteifarbezeile|colspan=2|NPD|DE}}
+|-
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+! Erst
+! Zweit
+|-
+| style="text-align:left" | [[Baden-Württemberg]]
+| {{0}}7.689.895
+| {{0}}5.711.469
+| 74,3
+| {{Parteifarbezelle|CDU|DE|V=H}} | 51,1
+| {{Parteifarbezelle|CDU|DE|V=H}} | 45,7
+|23,7
+|20,6
+|{{0}}4,2
+|{{0}}4,8
+|10,9
+|11,0
+|2,9
+|6,2
+|2,4
+|5,2
+|2,0
+|2,3
+|1,2
+|1,0
+|-
+| style="text-align:left" | [[Bayern]]
+| {{0}}9.472.738
+| {{0}}6.633.726
+| 70,0
+| {{Parteifarbezelle|CDU|DE|V=H}} |53,9
+| {{Parteifarbezelle|CDU|DE|V=H}} |49,3
+|22,0
+|20,0
+|{{0}}3,4
+|{{0}}3,8
+|{{0}}7,7
+|{{0}}8,4
+|2,8
+|5,1
+|2,2
+|4,3
+|2,0
+|1,9
+|0,9
+|0,9
+|-
+| style="text-align:left" | [[Berlin]]
+| {{0}}2.505.718
+| {{0}}1.815.415
+| 72,5
+| {{Parteifarbezelle|CDU|DE|V=H}} | 30,0
+| {{Parteifarbezelle|CDU|DE|V=H}} | 28,5
+|25,5
+|24,6
+|18,7
+|18,5
+|13,6
+|12,3
+|1,4
+|3,6
+|3,8
+|4,9
+|3,2
+|3,6
+|1,7
+|1,5
+|-
+| style="text-align:left" | [[Brandenburg]]
+| {{0}}2.065.944
+| {{0}}1.412.785
+| 68,4
+| {{Parteifarbezelle|CDU|DE|V=H}} | 35,6
+| {{Parteifarbezelle|CDU|DE|V=H}} | 34,8
+|26,6
+|23,1
+|23,9
+|22,4
+|{{0}}3,9
+|{{0}}4,7
+|1,5
+|2,5
+| —
+|6,0
+|2,9
+|2,2
+|3,4
+|2,6
+|-
+| style="text-align:left" | [[Bremen]]
+| {{0|00.}}483.823
+| {{0|00.}}333.022
+| 68,8
+|29,6
+|29,3
+| {{Parteifarbezelle|SPD|DE|V=H}} | 40,6
+| {{Parteifarbezelle|SPD|DE|V=H}} | 35,4
+|{{0}}8,7
+|10,1
+|11,5
+|12,1
+|1,9
+|3,4
+|3,3
+|3,7
+|2,7
+|2,6
+|1,2
+|1,1
+|-
+| style="text-align:left" | [[Hamburg]]
+| {{0}}1.281.918
+| {{0|00.}}901.213
+| 70,3
+|34,4
+|32,1
+| {{Parteifarbezelle|SPD|DE|V=H}} | 37,8
+| {{Parteifarbezelle|SPD|DE|V=H}} | 32,4
+|{{0}}7,5
+|{{0}}8,8
+|10,6
+|12,7
+|2,0
+|4,8
+|3,4
+|4,2
+|2,5
+|2,8
+|0,6
+|0,6
+|-
+| style="text-align:left" | [[Hessen]]
+| {{0}}4.413.271
+| {{0}}3.230.483
+| 73,2
+| {{Parteifarbezelle|CDU|DE|V=H}} | 45,8
+| {{Parteifarbezelle|CDU|DE|V=H}} | 39,2
+|34,4
+|28,8
+|{{0}}5,3
+|{{0}}6,0
+|{{0}}7,5
+|{{0}}9,9
+|2,6
+|5,6
+|1,2
+|5,6
+|2,4
+|2,1
+|1,2
+|1,1
+|-
+| style="text-align:left" | [[Mecklenburg-Vorpommern]]
+| {{0}}1.350.705
+| {{0|00.}}881.718
+| 65,3
+| {{Parteifarbezelle|CDU|DE|V=H}} | 44,4
+| {{Parteifarbezelle|CDU|DE|V=H}} | 42,5
+|19,1
+|17,8
+|23,6
+|21,5
+|{{0}}3,8
+|{{0}}4,3
+|1,4
+|2,2
+| —
+|5,6
+|2,3
+|1,9
+|3,4
+|2,7
+|-
+| style="text-align:left" | [[Niedersachsen]]
+| {{0}}6.117.473
+| {{0}}4.491.281
+| 73,4
+| {{Parteifarbezelle|CDU|DE|V=H}} | 43,9
+| {{Parteifarbezelle|CDU|DE|V=H}} | 41,1
+|38,3
+|33,1
+|{{0}}4,3
+|{{0}}5,0
+|{{0}}6,8
+|{{0}}8,8
+|1,9
+|4,2
+|1,9
+|3,7
+|1,4
+|1,3
+|0,9
+|0,8
+|-
+| style="text-align:left" | [[Nordrhein-Westfalen]]
+| 13.253.554
+| {{0}}9.605.247
+| 72,5
+| {{Parteifarbezelle|CDU|DE|V=H}} | 43,8
+| {{Parteifarbezelle|CDU|DE|V=H}} | 39,8
+|36,7
+|31,9
+|{{0}}5,1
+|{{0}}6,1
+|{{0}}6,4
+|{{0}}8,0
+|2,4
+|5,2
+|1,8
+|3,9
+|2,3
+|2,2
+|1,0
+|1,0
+|-
+| style="text-align:left" | [[Rheinland-Pfalz]]
+| {{0}}3.092.424
+| {{0}}2.251.979
+| 72,8
+| {{Parteifarbezelle|CDU|DE|V=H}} | 46,6
+| {{Parteifarbezelle|CDU|DE|V=H}} | 43,3
+|32,5
+|27,5
+|{{0}}4,8
+|{{0}}5,4
+|{{0}}6,1
+|{{0}}7,6
+|2,6
+|5,5
+|0,3
+|4,8
+|2,5
+|2,2
+|1,2
+|1,1
+|-
+| style="text-align:left" | [[Saarland]]
+| {{0|00.}}796.072
+| {{0|00.}}577.428
+| 72,5
+| {{Parteifarbezelle|CDU|DE|V=H}} | 41,7
+| {{Parteifarbezelle|CDU|DE|V=H}} | 37,8
+|35,5
+|31,5
+|{{0}}8,7
+|10,0
+|{{0}}3,9
+|{{0}}5,7
+|1,5
+|3,8
+|4,4
+|5,2
+|2,5
+|2,6
+|1,6
+|1,7
+|-
+| style="text-align:left" | [[Sachsen]]
+| {{0}}3.406.430
+| {{0}}2.368.758
+| 69,5
+| {{Parteifarbezelle|CDU|DE|V=H}} | 46,5
+| {{Parteifarbezelle|CDU|DE|V=H}} | 42,6
+|16,2
+|14,6
+|21,5
+|20,0
+|{{0}}4,5
+|{{0}}4,9
+|2,4
+|3,1
+| —
+|6,8
+|2,5
+|2,5
+|4,3
+|3,3
+|-
+| style="text-align:left" | [[Sachsen-Anhalt]]
+| {{0}}1.930.880
+| {{0}}1.198.248
+| 62,1
+| {{Parteifarbezelle|CDU|DE|V=H}} | 41,8
+| {{Parteifarbezelle|CDU|DE|V=H}} | 41,2
+|19,6
+|18,2
+|25,4
+|23,9
+|{{0}}3,3
+|{{0}}4,0
+|1,8
+|2,6
+|1,4
+|4,2
+|2,2
+|1,9
+|2,2
+|2,2
+|-
+| style="text-align:left" | [[Schleswig-Holstein]]
+| {{0}}2.251.796
+| {{0}}1.645.750
+| 73,1
+| {{Parteifarbezelle|CDU|DE|V=H}} | 43,6
+| {{Parteifarbezelle|CDU|DE|V=H}} | 39,2
+|36,7
+|31,5
+|{{0}}4,1
+|{{0}}5,2
+|{{0}}6,9
+|{{0}}9,4
+|2,3
+|5,6
+|3,6
+|4,6
+|1,9
+|2,0
+|0,7
+|0,7
+|-
+| style="text-align:left" | [[Thüringen]]
+| {{0}}1.834.259
+| {{0}}1.251.403
+| 68,2
+| {{Parteifarbezelle|CDU|DE|V=H}} | 41,3
+| {{Parteifarbezelle|CDU|DE|V=H}} | 38,8
+|19,2
+|16,1
+|24,3
+|23,4
+|{{0}}3,7
+|{{0}}4,9
+|1,6
+|2,6
+|2,0
+|6,2
+|2,5
+|2,4
+|3,7
+|3,2
+|-
+|}
+* Eingefärbt: Höchste Erst- und Zweitstimmenanteile
+
+=== Zweitstimmenergebnis in den alten und neuen Bundesländern ===
+<div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2013 – Wahlkreise in den [[Westdeutsche Länder|alten Ländern]] und im westlichen Teil Berlins<br /><small>72,5 %&nbsp;Wahlbeteiligung</small>
+| AUSRICHTUNG  = links
+| JAHRALT      = 2009
+| PARTEI1      = Union
+| ERGEBNIS1    = 42.2
+| ERGEBNISALT1 = 34.6
+| PARTEI2      = SPD
+| ERGEBNIS2    = 27.4
+| ERGEBNISALT2 = 24.1
+| PARTEI3      = GRÜNE
+| ERGEBNIS3    = 9.2
+| ERGEBNISALT3 = 11.5
+| PARTEI4      = LINKE
+| ERGEBNIS4    = 5.6
+| ERGEBNISALT4 = 8.3
+| PARTEI5      = FDP
+| ERGEBNIS5    = 5.2
+| ERGEBNISALT5 = 15.4
+| PARTEI6      = AfD
+| ERGEBNIS6    = 4.4
+| ERGEBNISALT6 = 0.0
+| PARTEI7      = Piraten
+| ERGEBNIS7    = 2.1
+| ERGEBNISALT7 = 2.0
+| PARTEI8      = NPD
+| ERGEBNIS8    = 1.0
+| ERGEBNISALT8 = 1.2
+| ANMERKUNG8   = 2009: NPD 1,1 % und DVU 0,1 %
+| PARTEI9      = Sonst.
+| ERGEBNIS9    = 2.9
+| ERGEBNISALT9 = 2.7
+}}</div><div style="float:left">{{Wahldiagramm
+| LAND         = DE
+| AUSRICHTUNG  = links
+| DIFF2        = ja
+| PROZENT      = nein
+| TITEL        = Bundestagswahl 2013 – Wahlkreise in den [[Neue Länder|neuen Ländern]] und im östlichen Teil Berlins<br /><small>67,6 %&nbsp;Wahlbeteiligung</small>
+| JAHRALT      = 2009
+| PARTEI1      = CDU
+| ERGEBNIS1    = 38.5
+| ERGEBNISALT1 = 29.8
+| PARTEI2      = LINKE
+| ERGEBNIS2    = 22.7
+| ERGEBNISALT2 = 28.5
+| PARTEI3      = SPD
+| ERGEBNIS3    = 17.9
+| ERGEBNISALT3 = 17.9
+| PARTEI4      = AfD
+| ERGEBNIS4    = 5.8
+| ERGEBNISALT4 = 0.0
+| PARTEI5      = GRÜNE
+| ERGEBNIS5    = 5.1
+| ERGEBNISALT5 = 6.8
+| PARTEI6      = NPD
+| ERGEBNIS6    = 2.8
+| ERGEBNISALT6 = 3.3
+| ANMERKUNG6   = 2009: NPD 3,1 % und DVU 0,2 %
+| PARTEI7      = FDP
+| ERGEBNIS7    = 2.7
+| ERGEBNISALT7 = 10.6
+| PARTEI8      = Piraten
+| ERGEBNIS8    = 2.4
+| ERGEBNISALT8 = 1.9
+| PARTEI9      = Sonst.
+| ERGEBNIS9    = 2.1
+| ERGEBNISALT9 = 1.2
+}}</div>{{Absatz}}
+
+=== Ergebnisse nach Wahlkreisen ===
+<gallery perrow="3" widths="330" heights="434">
+Bundestagswahl 2013 Erststimme.svg|Erststimmenmehrheiten in den Wahlkreisen<br /><ul style="column-count:2; margin-left:0;">{{Farblegende|#000000|CDU: 191}}{{Farblegende|#d2281f|SPD: 58}}{{Farblegende|#101070|CSU: 45}}{{Farblegende|#A84ECE|Linke: 4}}{{Farblegende|#5b9439|Grüne: 1}}</ul>
+Bundestagswahl 2013 Zweitstimme.svg|Zweitstimmenmehrheiten in den Wahlkreisen<br /><ul style="column-count:2; margin-left:0;">{{Farblegende|#000000|CDU: 215}}{{Farblegende|#101070|CSU: 45}}{{Farblegende|#d2281f|SPD: 34}}{{Farblegende|#A84ECE|Linke: 5}}</ul>
+Bundestagswahl 2013 Wahlbeteiligung.svg|Wahlbeteiligung in den Wahlkreisen
+</gallery>
+
+=== Zweitstimmenanteil der Parteien nach Wahlkreisen ===
+Endgültiges Ergebnis
+<gallery perrow="4" widths="280" heights="280">
+ Btw13 cdu zweit endgueltig.svg|'''CDU/CSU'''<br />{{Farbindex|D4E9FF|15,4 – 35 %}}<br />{{Farbindex|AECFFF|> 35 – 40 %}}<br />{{Farbindex|6A9DFB|> 40 – 45 %}}<br />{{Farbindex|3C62E6|> 45 – 50 %}}<br />{{Farbindex|0030B4|> 50 – 63,2 %}}
+ Btw13 spd zweit endgueltig.svg|'''SPD'''<br />{{Farbindex|FEE0A1|10,9 – 18 %}}<br />{{Farbindex|FFB471|> 18 – 23 %}}<br />{{Farbindex|F36041|> 23 – 28 %}}<br />{{Farbindex|BF252F|> 28 – 33 %}}<br />{{Farbindex|810900|> 33 – 44 %}}
+ Btw13 linke zweit endgueltig.svg|'''Die Linke'''<br />{{Farbindex|FED0F5|2,6 – 7 %}}<br />{{Farbindex|F3A3FF|> 7 – 15 %}}<br />{{Farbindex|CB6CFF|> 15 – 22 %}}<br />{{Farbindex|952AEA|> 22 – 28 %}}<br />{{Farbindex|640390|> 28 – 34,6 %}}
+ Btw13 gruene zweit endgueltig.svg|'''Bündnis 90/Die Grünen'''<br />{{Farbindex|FFF07D|2,5 – 7 %}}<br />{{Farbindex|C5D052|> 7 – 10 %}}<br />{{Farbindex|87AB53|> 10 – 13 %}}<br />{{Farbindex|13752E|> 13 – 16 %}}<br />{{Farbindex|124D06|> 16 – 20,8 %}}
+ Btw13 fdp zweit endgueltig.svg|'''FDP'''<br />{{Farbindex|F9FEAE|1,6 – 5 %}}<br />{{Farbindex|FFF95E|> 5 – 6 %}}<br />{{Farbindex|FEE80C|> 6 – 7 %}}<br />{{Farbindex|FECC12|> 7 – 8 %}}<br />{{Farbindex|FFA900|> 8 – 9,2 %}}
+ Btw13 afd zweit endgueltig.svg|'''AfD'''<br />{{Farbindex|C0ECFF|2,3 – 4 %}}<br />{{Farbindex|87D9FD|> 4 – 5 %}}<br />{{Farbindex|4BBEF2|> 5 – 6 %}}<br />{{Farbindex|1A9FDD|> 6 – 7 %}}<br />{{Farbindex|0075AB|> 7 – 8,2 %}}
+ Btw13 piraten zweit endgueltig.svg|'''Piraten'''<br />{{Farbindex|FFF6EB|1,2 – 2 %}}<br />{{Farbindex|FFE4C6|> 2 – 2,5 %}}<br />{{Farbindex|FFC17B|> 2,5 – 3 %}}<br />{{Farbindex|FF8800|> 3 – 4 %}}<br />{{Farbindex|D86400|> 4 – 5,8 %}}
+ Btw13 npd zweit endgueltig.svg|'''NPD'''<br />{{Farbindex|FCF5C2|0,3 – 1 %}}<br />{{Farbindex|FAE091|> 1 – 2 %}}<br />{{Farbindex|E1BC62|> 2 – 3 %}}<br />{{Farbindex|B78539|> 3 – 4 %}}<br />{{Farbindex|865614|> 4 – 5,1 %}}
+</gallery>
+
+=== Ausschöpfungsquoten und Nichtwähleranteil ===
+{|
+| align="left" valign="top" | {{Wahldiagramm
+| LAND         = DE
+| GUV          = ja
+| PROZENT      = nein
+| AUSRICHTUNG  = links
+| TITEL        = Bundestagswahl 2013 mit Nichtwähleranteil
+| TITEL2       = <span class="explain" title="Darstellung der sechs Parteien mit den meisten Zweitstimmen, alle anderen zusammengefasst unter „Sonstige“">Ausschöpfungsquoten der Parteien und Anteil der Nichtwähler</span><ref>Bundeswahlleiter: {{Webarchiv | url=https://www.bundeswahlleiter.de/de/bundestagswahlen/BTW_BUND_13/ergebnisse/bundesergebnisse/ | wayback=20160516195426 | text=Bundesergebnis – Endgültiges Ergebnis der Bundestagswahl 2013}} und eigene Berechnungen</ref>
+| JAHRALT      = [[Bundestagswahl 2009|2009]]
+| PARTEI1      = Union
+| ERGEBNIS1    = 29.3
+| ERGEBNISALT1 = 23.6
+| PARTEI2      = SPD
+| ERGEBNIS2    = 18.2
+| ERGEBNISALT2 = 16.1
+| PARTEI3      = LINKE
+| ERGEBNIS3    = 6.1
+| ERGEBNISALT3 = 8.3
+| PARTEI4      = Grüne
+| ERGEBNIS4    = 6.0
+| ERGEBNISALT4 = 7.5
+| PARTEI5      = FDP
+| ERGEBNIS5    = 3.4
+| ERGEBNISALT5 = 10.2
+| PARTEI6      = AfD
+| ERGEBNIS6    = 3.3
+| ERGEBNISALT6 = 0.0
+| PARTEI7      = Sonst.
+| ERGEBNIS7    = 4.4
+| ERGEBNISALT7 = 4.2
+| PARTEI8      = Ungült.
+| ERGEBNIS8    = 0.9
+| ERGEBNISALT8 = 1.0
+| FARBE8       = 00FFFF
+| PARTEI9      = [[Nichtwähler|Nichtw.]]
+| ERGEBNIS9    = 28.5
+| ERGEBNISALT9 = 29.2
+| FARBE9       = 00FFFF
+}}
+|}
+
+== Nach der Wahl ==
+=== Rechtsvorschriften ===
+Das Parlament muss innerhalb von 30 Tagen nach der Wahl zu einer konstituierenden Sitzung zusammentreffen. Der letztmögliche Termin war der 22. Oktober 2013. Für dieses Datum wurde die 1. Sitzung des 18. Bundestags anberaumt. Mit dem Zusammentritt des neuen Bundestags endet die alte Wahlperiode ({{Art.|39|gg|juris|text=Art.&nbsp;39 Abs.&nbsp;1 GG}}) und die Amtszeit der Bundesregierung ({{Art.|69|gg|juris|text=Art.&nbsp;69 Abs.&nbsp;2 GG}}). Solange keine neue Regierung vereidigt ist, bleibt die bisherige geschäftsführend im Amt ({{Art.|69|gg|juris|text=Art.&nbsp;69 Abs.&nbsp;3 GG}}).
+
+=== Koalitionsmöglichkeiten ===
+
+{| class="wikitable float-right"
+! Mögliche Koalition!! Sitze
+|-
+|'''Sitze gesamt''' || '''631'''
+|-
+| colspan="2" | '''''Zweidrittelmehrheit (ab 421 Sitzen)'''''
+|-
+| class="hintergrundfarbe9"| <span style="color:#000000; background:#{{Wahldiagramm/Partei|CDU|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Große Koalition|'''Union, SPD''']]|| class="hintergrundfarbe9"| '''504'''
+|-
+| colspan="2" | '''''Absolute Mehrheit (ab 316 Sitzen)'''''
+|-
+|-
+| <span style="color:#000000; background:#{{Wahldiagramm/Partei|CDU|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|GRÜNE|dunkel|DE}};">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Kiwi-Koalition|Union, Grüne]]|| 374
+|-
+| <span style="color:#000000; background:#{{Wahldiagramm/Partei|SPD|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|LINKE|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;<span style="color:#000000; background:#{{Wahldiagramm/Partei|GRÜNE|dunkel|DE}};">&nbsp;&nbsp;&nbsp;</span>&nbsp;[[Rot-rot-grüne Koalition|SPD, Linke, Grüne]]|| 320
+|}
+
+Die Union war die stärkste Fraktion; sie hatte 311 Sitze (255 CDU + 56 CSU). Mit 316 Sitzen hätte sie eine absolute Mehrheit im 631 Sitze großen Bundestag gehabt. Mehrheiten hätte es für die Union mit allen anderen im Bundestag vertretenen Fraktionen gegeben. SPD, Linke und Grüne hätten [[Rot-rot-grüne Koalition|eine Mehrheit]] ohne die Union bilden können – viele SPD-Spitzenpolitiker hatten einer Koalition mit der Linkspartei vor der Wahl aber eine klare Absage erteilt.<ref>[https://www.focus.de/politik/deutschland/bundestagswahl-2013/die-versprechen-der-spitzenpolitiker-kein-rot-rot-gruen-so-hat-sich-die-spd-festgelegt_id_3216922.html Absage an Rot-Rot-Grün: So hat sich die SPD festgelegt], in: ''focus.de.'' 19. November 2013, zuletzt eingesehen am 30. Dezember 2021.</ref>
+
+Gespräche über eine – von Unionsseite zunächst favorisierte – [[schwarz-grün]]e Zusammenarbeit kamen über erste Sondierungen nicht hinaus. Die Unionsführung bot eine Koalition an; die Grünen konnten sich aber nicht zu einer Zusage durchringen.<ref>{{Internetquelle |url=https://www.youtube.com/watch?v=RrODWSPOtuQ |titel=Anne Will |werk=youtube.com |sprache=de |archiv-url=https://web.archive.org/web/20170921211845/https://www.youtube.com/watch?v=RrODWSPOtuQ |archiv-datum=2017-09-21 |abruf=2022-05-20 |zitat=»Wir beide waren vor vier Jahren dabei, als nach der letzten Wahl die Grünen mit CDU-CSU sondiert haben; und ich kann mich noch gut erinnern an einen Abend, wo Sie dann längere Beratungszeit gebraucht haben, wo Ihnen die Sieben von der Union –&nbsp;ich war einer davon&nbsp;– gesagt haben, Sie brauchen nur noch ›Ja‹ zu sagen und dann bilden wir eine Regierung. Und Sie haben nach 3,5 Stunden dann gesagt, Sie wollen nicht; und Sie wissen genau, wie damals die Union von Ihnen enttäuscht war […] Seehofer hat gesagt, Sie brauchen nur ›Ja‹ zu sagen, wir sind so weit. […]« Cem Özdemir bestätigt dann danach weitgehend, was Herr Schäuble geschildert hat.}}</ref> Daher traten Union und SPD in Koalitionsverhandlungen ein.
+
+=== Koalitionsbildung ===
+{{Hauptartikel|Koalitionsvertrag der 18. Wahlperiode des Bundestages}}
+Am 17. Dezember 2013 trat die neue [[Kabinett Merkel III|Bundesregierung]] aus [[Große Koalition|Union und SPD]] mit [[Bundeskanzlerin]] [[Angela Merkel]] ihr Amt an.
+
+== Siehe auch ==
+* [[Bundestagswahl]] 
+* [[18. Deutscher Bundestag]]
+* [[Liste der Mitglieder des Deutschen Bundestages (18. Wahlperiode)]]
+* [[Bundestagswahlrecht]]
+* [[Kabinett Merkel III]]
+
+== Literatur ==
+* [[Hamed Abdel-Samad]], [[Juli Zeh]], [[Herfried Münkler]]: ''Was steht zur Wahl? Über die Zukunft der Politik.'' Herder, Freiburg i. B. 2013, ISBN 978-3-451-30913-7.
+* ''Bundestagswahl 2013. Kontinuität und Wandel.'' Herausgegeben von [[Uwe Andersen]], ''Politische Bildung'' (2013, Heft 1), Wochenschau-Verlag, Schwalbach am Taunus 2013, ISBN 978-3-89974-843-7.
+* [[Eckhard Jesse]], [[Roland Sturm]] (Hrsg.): ''Bilanz der Bundestagswahl 2013: Voraussetzungen, Ergebnisse, Folgen'' (= ''Parteien und Wahlen'' Bd.&nbsp;7). Nomos, Baden-Baden 2014, ISBN 978-3-8487-1118-5.
+* [[Karl-Rudolf Korte]] (Hrsg.): ''Die Bundestagswahl 2013: Analysen der Wahl-, Parteien-, Kommunikations- und Regierungsforschung.'' Springer VS, Wiesbaden 2014, ISBN 978-3-658-02914-2.
+* Henning Nase: ''Deutschland wählt. Analysen und Prognosen zur Bundestagswahl 2013.'' Berliner Wissenschafts-Verlag, Berlin 2013, ISBN 3-8305-3166-4.
+* [[Oskar Niedermayer]] (Hrsg.): ''Die Parteien nach der Bundestagswahl 2013.'' Springer VS, Wiesbaden 2015, ISBN 978-3-658-02851-0.
+* Klas Roggenkamp, Sebastian Schmidtsdorf (Hrsg.): ''#BTW13. Bundestagswahl 2013 – Themen, Tools, Wahlkampf.'' Polisphere, Berlin/Brüssel 2013, ISBN 978-3-938456-76-7.
+* {{Literatur |Autor=Hendrik Träger |Titel=Die Auswirkungen der Wahlsysteme: elf Modellrechnungen mit den Ergebnissen der Bundestagswahl 2013 |Sammelwerk=[[Zeitschrift für Parlamentsfragen]] |Band=44 |Nummer=4 |Datum=2014-01 |Seiten=741–758 |DOI=10.5771/0340-1758-2013-4-741}}
+
+== Weblinks ==
+{{Commonscat|2013 Germany Bundestagswahl|Bundestagswahl 2013}}
+{{Wikinews|Kategorie:Bundestagswahl 2013|Bundestagswahl 2013}}
+;Informationen zur Bundestagswahl
+* [https://www.bundeswahlleiter.de/bundestagswahlen/2013.html Bundeswahlleiter] – u.&nbsp;a. Übersicht über alle Wahlbewerber und die Wahlkreiseinteilung
+* {{Webarchiv | url=http://www.bpb.de/izpb/158679/bundestagswahl-2013 | wayback=20130729055336 | text=Bundestagswahl 2013}} – Informationsportal der [[Bundeszentrale für politische Bildung]]
+* [https://www.bpb.de/themen/wahl-o-mat/45817/wahl-o-mat-archiv-weitere-wahlen/ Entscheidungshilfe für die Wahl, 2013] – Im [[Wahl-O-Mat]] können die persönlichen Standpunkte mit den Positionen der Parteien verglichen werden
+* [https://parteivergleich.eu/index.php?Seite=Bundestagswahl_2013 Bundestagswahl 2013] – Alternative zum Wahl-O-Mat mit 105 Fragen und 30 Parteien
+* [https://www.tagesschau.de/wahl/ Wahl-Dossier] auf tagesschau.de
+* [https://www.wahlrecht.de/umfragen/index.htm Wahlumfragen zur Bundestagswahl] auf wahlrecht.de
+* {{Webarchiv | url=http://www.politische-bildung.de/bundestagswahl_2013.html | wayback=20130525090840 | text=Informationsportal}} mit weiterführenden Links auf politische-bildung.de
+* [https://wahlatlas.net/btw/13/ Wahlatlas zur Bundestagswahl 2013] – Interaktive Karte mit endgültigem Ergebnis der Wahl zum 18. Deutschen Bundestag, umgerechnetem Ergebnis der Vorperiode sowie Strukturdaten (privates Angebot).
+* [https://www.bpb.de/themen/bundestagswahlen/bundestagswahl-2021/62534/wie-funktioniert-die-bundestagswahl/ Wie funktioniert die Bundestagswahl?] – Info-Videos von der [[Bundeszentrale für politische Bildung]]
+* {{Webarchiv | url=http://bundestagswahl-erklaert.de/ | wayback=20130827000940 | text=Interaktives Erklärvideo zur Bundestagswahl 2013}} auf bundestagswahl-erklaert.de
+* [https://www.br.de/wahl/wahlrecht-104.html Was passiert mit meiner Stimme?] – Wahlrechtsdossier des [[Bayerischer Rundfunk|Bayerischen Rundfunks]]
+* [http://bundestagswahl.me/musterstimmzettel/ Musterstimmzettel zur Bundestagswahl 2013] auf bundestagswahl.me
+
+;Wahlprogramme im Überblick
+* CDU/CSU: ''[https://www.cdu.de/sites/default/files/media/dokumente/regierungsprogramm-2013-2017-langfassung-20130911.pdf Gemeinsam erfolgreich für Deutschland]'' ({{Webarchiv | url=http://www.cdu.de/sites/default/files/media/dokumente/regierungsprogramm-in-leichter-sprache-btw13.pdf | wayback=20131012094742 | text=Kurzfassung in leichter Sprache}}; PDF; 379&nbsp;kB)
+* SPD: ''{{Webarchiv | url=http://www.spd.de/linkableblob/96686/data/20130415_regierungsprogramm_2013_2017.pdf | wayback=20130723233007 | text=Das Wir entscheidet}} (PDF; 1,0&nbsp;MB)'' ({{Webarchiv | url=http://www.spd.de/linkableblob/104494/data/broschuere_in_einfache_sprache.pdf | wayback=20130721223543 | text=Kurzfassung in leichter Sprache}}; PDF; 4,2&nbsp;MB)
+* FDP: ''{{Webarchiv | url=http://www.fdp.de/files/408/B_rgerprogramm_A5_Online_2013-07-23.pdf | wayback=20130921053724 | text=Bürgerprogramm 2013}} (PDF; 1,0&nbsp;MB)'' ({{Webarchiv | url=http://www.fdp.de/files/1463/130805_Kurzwahlprogramm_Online.pdf | wayback=20130818205809 | text=Kurzfassung}}; PDF; 3,4&nbsp;MB)
+* LINKE: ''{{Webarchiv | url=http://www.die-linke.de/fileadmin/download/wahlen2013/bundestagswahlprogramm/bundestagswahlprogramm2013_langfassung.pdf | wayback=20131028172134 | text=100 Prozent Sozial}} (PDF; 996&nbsp;kB)'' ({{Webarchiv | url=http://www.die-linke.de/fileadmin/download/wahlen2013/kurzfassung/bundestagswahlprogramm2013_kurzfassung.pdf | wayback=20131007150623 | text=Kurzfassung}}; PDF; 118&nbsp;kB)
+* GRÜNE: ''{{Webarchiv | url=http://www.gruene.de/fileadmin/user_upload/Dokumente/Gruenes-Bundestagswahlprogramm-2013.pdf | wayback=20130626194348 | text=Zeit für den Grünen Wandel}} (PDF; 2,2&nbsp;MB)'' ({{Webarchiv | url=http://www.gruene.de/fileadmin/user_upload/Dokumente/Kurzwahlprogramm_Bundestagswahl-2013.pdf | wayback=20130810041117 | text=Kurzfassung}}; PDF; 1,9&nbsp;MB)
+
+== Einzelnachweise ==
+<references responsive/>
+
+{{Navigationsleiste Bundestagswahlen}}
+
+[[Kategorie:Parlamentswahl 2013|Deutschland Bundestag]]
+[[Kategorie:Bundestagswahl|#2013]]
+[[Kategorie:Angela Merkel]]
+[[Kategorie:Wikipedia:Artikel mit Video]]

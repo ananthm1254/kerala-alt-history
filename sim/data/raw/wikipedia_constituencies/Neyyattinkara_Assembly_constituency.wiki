@@ -1,0 +1,371 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name            = Neyyattinkara
+| established     = 1957
+| reservation     = None
+| district        = [[Thiruvananthapuram district|Thiruvananthapuram]]
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  140
+| electors        = 1,86,705 (2021)
+| mla             = [[N. Sakthan]]
+| party           = [[Indian National Congress]]
+| alliance = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Neyyattinkara''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Thiruvananthapuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://trivandrum.nic.in/constituencies
+ |website     = trivandrum.nic.in
+ |title       = State Assembly Constituencies in Thiruvananthapuram district
+ |access-date  = 16 March 2020
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[N. Sakthan]] of [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Neyyattinkara Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Thiruvananthapuram District
+ |access-date         = 14 March 2021
+ |archive-date         = 29 November 2023
+ |archive-url         = https://web.archive.org/web/20231129052856/https://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |url-status         = dead
+ }}</ref>
+
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Neyyattinkara]]
+|Municipality
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|2
+|[[Athiyannur, Thiruvananthapuram|Athiyannur]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|3
+|[[Chenkal]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|4
+|[[Karode]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|5
+|[[Kulathoor, Thiruvananthapuram|Kulathoor]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|-
+|6
+|[[Thirupuram]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<ref>{{Cite web|title=Neyyattinkara Assembly Election Results 2016, Winning MLA List, Constituency Map|url=https://www.mapsofindia.com/assemblypolls/kerala/neyyattinkara-assembly-constituency-map.html|access-date=2020-06-04|website=www.mapsofindia.com}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan="2"|Party
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+| [[Ottasekharamangalam Janardhanan Nair]] 
+|{{Full party name with color|Communist Party of India}}
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|P. Narayanan Thampi
+|{{Full party name with color|Praja Socialist Party}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|R. G. Nair
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|R. Parameshwaran Pillai
+|{{Full party name with color|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+| rowspan="2" |R. Sundareshwaran Nair
+| {{Full party name with color|rowspan=2|Independent (politician)}}
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+| rowspan="2" |S. R. Thankaraj
+| {{Full party name with color|rowspan=2|Janata Party}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+| rowspan="3" |[[Thampanoor Ravi]]
+| {{Full party name with color|rowspan=3|Indian National Congress}}
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|[[V. J. Thankappan]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+| rowspan="2" |[[R. Selvaraj (politician)|R. Selvaraj]]
+|-
+|2012^
+|{{Full party name with color|Indian National Congress}}
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="2"|[[K. Ansalan]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|[[N. Sakthan]]
+|{{Full party name with color|Indian National Congress}}
+|}
+
+== Election results ==
+Percentage change (±) denotes the change in the number of votes from the previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress 
+  |candidate  = [[N. Sakthan]]
+  |votes      = 58,760
+  |percentage = 43.98
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = CPI(M)
+  |candidate  = [[K. Ansalan]]
+  |votes      = 51,794
+  |percentage = 38.76
+  |change     = 
+}}
+
+{{Election box candidate with party link
+  |party      = National Democratic Alliance
+  |candidate  = S. Rajasekharan Nair
+  |votes      = 21,858
+  |percentage = 16.36
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 720
+  |percentage = 0.54
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party
+  |candidate  = Surendranathan. K
+  |votes      = 327
+  |percentage = 0.24
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent
+  |candidate  = Bipin S.B
+  |votes      = 157
+  |percentage = 0.12
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 6966
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 133616
+   |percentage = 
+   |change     = 
+ }}
+{{Election box gain with party link|
+   |winner     = Indian National Congress
+   |loser        =Communist Party of India (Marxist)
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=K. Ansalan|votes=65,497|percentage=47.02|change={{decrease}}0.18|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=R. Selvaraj|votes=51,235|percentage=36.78|change={{decrease}}3.34|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Rajasekharan S Nair|votes=21,009|percentage=15.08|change={{increase}}7.55|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=907|percentage=0.65|change=|}}
+{{Election box margin of victory||votes=14,642|percentage=10.24|change={{increase}}3.16|}}
+{{Election box turnout||votes=|percentage=|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2016 ===
+There were 1,78,942 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=K. Ansalan|votes=62,113|percentage=47.20|change={{increase}}12.06|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=R. Selvaraj|votes=59,016|percentage=40.12|change={{increase}}6.16|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Punchakiri Surendran|votes=15,531|percentage=11.53|change={{decrease}}11.68|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=693|percentage=0.51|change=|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Prabhakaran|votes=566|percentage=0.42|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Anilkumar|votes=280|percentage=0.21|change=|}}
+{{Election box margin of victory||votes=9,543|percentage=7.08|change=}}
+{{Election box turnout||votes=1,34,645|percentage=75.25|change={{decrease}}4.48}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2012 by-election ===
+Due to the resignation of sitting CPI(M) MLA R. Selvaraj, Neyyatinkara Assembly constituency held a by-election on June 6, 2012. There were 1,64,856 registered voters in the constituency for this election. R. Selvaraj, now contesting for INC, won the election by a margin of 6,334 votes.<ref>{{Cite web|last=PTI|title=By-elections: UDF captures CPI-M seat in Kerala|url=https://www.thehindubusinessline.com/economy/policy/By-elections-UDF-captures-CPI-M-seat-in-Kerala/article20454157.ece|access-date=2020-08-28|website=@businessline|language=en}}</ref>
+{{Election box begin|title=2012 by election: Neyyattinkara}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=R. Selvaraj|votes=52,528|percentage=39.96|change={{decrease}}3.02|}}{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=F. Lawrence|votes=46,194|percentage=35.14|change={{decrease}}13.84|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=O. Rajagopal|votes=30,507|percentage=23.21|change={{increase}}17.18|}}
+
+{{Election box margin of victory||votes=6,334|percentage=4.82|change=}}
+{{Election box turnout||votes=1,34,645|percentage=79.73|change={{increase}}8.97}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 2011 ===
+There were 1,57,851 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=R. Selvaraj|votes=54,711|percentage=48.98|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thampanoor Ravi|votes=48,009|percentage=42.98|change=|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Athiyannoor Sreekumar|votes=6,730|percentage=6.03|change=|}}
+{{Election box margin of victory||votes=6,702|percentage=6.00|change=}}
+{{Election box turnout||votes=1,11,698|percentage=70.76|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 2006 ===
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=V J Thankappan|votes=50,351|percentage=47.31|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thampanoor Ravi|votes=49,605|percentage=46.61|change=|}}
+{{Election box margin of victory||votes=746|percentage=0.70|change=}}
+{{Election box turnout||votes=1,06,415|percentage=|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2001 ===
+{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thampanoor Ravi|votes=56,305|percentage=50.0|change=|}}
+{{Election box candidate with party link|party=Janata Dal (Secular)|candidate=S. B. Rosechandran|votes=49,830|percentage=44.3|change=|}}
+{{Election box margin of victory||votes=6,475|percentage=5.7|change=}}
+{{Election box turnout||votes=1,12,607|percentage=67.2|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1996 ===
+{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thampanoor Ravi|votes=50,924|percentage=49.39|change=|}}
+{{Election box candidate with party link|party=Janata Dal|candidate=Charupara Ravi|votes=36,500|percentage=35.39|change=|}}
+{{Election box margin of victory||votes=14,424|percentage=14|change=}}
+{{Election box turnout||votes=1,03,132|percentage=67.48|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1991 ===
+{{Election box begin|title=[[1991 Kerala Legislative Assembly election]]: Neyyattinkara}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Thampanoor Ravi|votes=49,106|percentage=47.05|change=|}}
+{{Election box candidate with party link|party=Janata Dal|candidate=S. R. Thankaraj|votes=47,042|percentage=45.15|change=|}}
+{{Election box margin of victory||votes=1,974|percentage=1.90|change=}}
+{{Election box turnout||votes=1,04,187|percentage=72.26|change=}}
+
+{{Election box gain with party link|winner=Indian National Congress|loser=Janata Dal|swing=}}{{Election box end}}
+
+=== 1987 ===
+{{Election box begin|title=[[1987 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Janata Party|candidate=S. R. Thankaraj|votes=45,212|percentage=47.37|change=|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=K. C. Thankaraj|votes=32,148|percentage=33.68|change=|}}
+
+{{Election box margin of victory||votes=13,064|percentage=13.69|change=}}
+{{Election box turnout||votes=95,449|percentage=77.41|change=}}
+
+{{Election box hold with party link|winner=Janata Party|loser=Indian National Congress|swing=}}{{Election box end}}
+
+=== 1982 ===
+{{Election box begin|title=[[1982 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Janata Party|candidate=S. R. Thankaraj|votes=43,159|percentage=60.40|change=|}}
+{{Election box candidate with party link|party=National Democratic Party (Kerala)|candidate=R. Sundaresan Nair|votes=28,179|percentage=39.44|change=|}}
+
+{{Election box margin of victory||votes=14,980|percentage=20.96|change=}}
+{{Election box turnout||votes=71,456|percentage=73.76|change=}}
+
+{{Election box gain with party link|winner=Janata Party|loser=Independent|swing=}}{{Election box end}}
+
+=== 1980 ===
+{{Election box begin|title=[[1980 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=R. Sundaresan Nair|votes=39,975|percentage=56.52|change=|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=R. Parameswaran Pillai|votes=30,331|percentage=42.89|change=|}}
+
+{{Election box margin of victory||votes=9,644|percentage=13.63|change=}}
+{{Election box turnout||votes=70,725|percentage=71.43|change=}}
+
+{{Election box hold with party link|winner=Independent|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1977 ===
+{{Election box begin|title=[[1977 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=R. Sundaresan Nair|votes=30,372|percentage=48.92|change=|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=R. Parameswaran Pillai|votes=24,678|percentage=39.75|change=|}}
+
+{{Election box margin of victory||votes=5,694|percentage=9.17|change=}}
+{{Election box turnout||votes=62,088|percentage=75.82|change=}}
+
+{{Election box gain with party link|winner=Independent|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+=== 1970 ===
+{{Election box begin|title=[[1970 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=R. Parameswaran Pillai|votes=23,406|percentage=42.57|change=|}}
+
+{{Election box candidate with party link|party=Communist Party of India|candidate=R. Janardhanan Nair|votes=16,514|percentage=30.04|change=|}}
+
+{{Election box candidate with party link|party=Indian National Congress (Organisation)|candidate=R. Gopalakrishnan Nair|votes=13,037|percentage=23.71|change=|}}
+
+
+{{Election box margin of victory||votes=6,892|percentage=12.53|change=}}
+{{Election box turnout||votes=54,978|percentage=72.70|change=}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser= Indian National Congress|swing=}}{{Election box end}}
+
+=== 1967 ===
+{{Election box begin|title=[[1967 Kerala Legislative Assembly election]]: Neyyattinkara}}
+
+{{Election box candidate with party link|party=Indian National Congress|candidate=R. Gopalakrishnan Nair|votes=24,038|percentage=51.28|change=|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=M. Sathyanesan|votes=22,839|percentage=48.72|change=|}}
+
+{{Election box margin of victory||votes=1,199|percentage=2.56|change=}}
+{{Election box turnout||votes=46,877|percentage=75.77|change=}}
+
+{{Election box hold with party link|winner=Indian National Congress|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+
+==See also==
+* [[Neyyattinkara]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Neyyattinkara]]

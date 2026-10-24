@@ -1,0 +1,662 @@
+[
+  {
+    "started": "2026-10-22T01:49:41",
+    "prompt": "You are the worker. Read AGENTS.md and collab/PROTOCOL.md, then carry out task T-0005 (collab/tasks/T-0005-world-canon-import.md) exactly as written. You are already on branch agy/T-0005. Finish by writing collab/reports/T-0005.md, setting the task status to done, and committing on this branch.",
+    "model": "gemini-3.8-flash-high",
+    "exit": 0,
+    "stderr": "",
+    "tools": [
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\AGENTS.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\PROTOCOL.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\tasks\\T-0005-world-canon-import.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 100,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\CLAUDE.md",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\tasks\\T-0005-world-canon-import.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim; ..\\.venv\\Scripts\\python.exe -m pytest tests -q -p no:cacheprovider"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\contract.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-12"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 150,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\runner.py",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 226,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\runner.py",
+          "StartLine": 151
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-12"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\engines\\toy.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\modes.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\__main__.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\README.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\engines.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\world_modes.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 100,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\tests\\test_world.py",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 5,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\runs\\month-1949-s1949\\indicators.csv",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 5,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\runs\\leg-1949-s1949\\indicators.csv",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "..\\.venv\\Scripts\\python.exe -c \"import json, pathlib; data = json.loads(pathlib.Path('runs/month-1949-s1949/months.json').read_text(encoding='utf-8')); m = list(data.keys())[0]; print('Month:', m); print('Keys:', sorted(data[m].keys())); print('Indicators keys:', list(data[m]['indicators'].keys())[:5])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json, pathlib; data = json.loads(pathlib.Path('runs/month-1949-s1949/months.json').read_text(encoding='utf-8')); m = list(data.keys())[0]; print('Month:', m); print('Keys:', sorted(data[m].keys())); print('Indicators keys:', list(data[m]['indicators'].keys())[:5])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json, pathlib; data = json.loads(pathlib.Path('runs/month-1949-s1949/months.json').read_text(encoding='utf-8')); print(set().union(*(m.keys() for m in data.values()))); data48 = json.loads(pathlib.Path('runs/month-1947-1948-s1948/months.json').read_text(encoding='utf-8')); print(set().union(*(m.keys() for m in data48.values())))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json, pathlib; data = json.loads(pathlib.Path('runs/month-1949-s1949/months.json').read_text(encoding='utf-8')); print(len(data['1949-03'].keys()), sorted(data['1949-03'].keys()))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "Test-Path sim/params/canon_runs.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pathlib; p1 = pathlib.Path('runs/month-1947-1948-s1948'); print('month-47-48:', [f.name for f in p1.iterdir()]); p2 = pathlib.Path('runs/leg-1947-1948-s1948'); print('leg-47-48:', [f.name for f in p2.iterdir()]); p3 = pathlib.Path('runs/kickoff-1948-preview-s1948'); print('kickoff-48:', [f.name for f in p3.iterdir()])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pathlib; p1 = pathlib.Path('runs/month-1949-s1949'); print('month-49:', [f.name for f in p1.iterdir()]); p2 = pathlib.Path('runs/leg-1949-s1949'); print('leg-49:', [f.name for f in p2.iterdir()]); p3 = pathlib.Path('runs/kickoff-1949-preview-s1949'); print('kickoff-49:', [f.name for f in p3.iterdir()])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd; df = pd.read_csv('runs/month-1949-s1949/indicators.csv'); row = df[df['period']=='1949-03'].iloc[0].to_dict(); print(type(row['missions']), row['missions']); print(type(row['population_m']), row['population_m'])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd; df = pd.read_csv('runs/month-1949-s1949/indicators.csv'); clean = df.where(pd.notna(df), None); r = clean[clean['period']=='1949-03'].iloc[0].to_dict(); print({k: type(v) for k, v in list(r.items())[:5]})\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd; df = pd.read_csv('runs/month-1949-s1949/indicators.csv'); clean = df.where(pd.notna(df), None); r = clean[clean['period']=='1949-03'].iloc[0].to_dict(); print(type(r['missions']), type(r['missions'].item() if hasattr(r['missions'], 'item') else r['missions']))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd; df = pd.read_csv('runs/leg-1949-s1949/indicators.csv'); r = df[df['month']=='1949-03'].iloc[0].to_dict(); print(r)\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd; df = pd.read_csv('runs/month-1947-1948-s1948/indicators.csv'); print(df.isna().sum())\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json; data = json.loads(open('runs/month-1947-1948-s1948/months.json', encoding='utf-8').read()); print(data['1947-08']['indicators'].get('cpi_yoy'))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json; ev = json.loads(open('runs/leg-1949-s1949/events.json', encoding='utf-8').read()); print('Total events:', len(ev)); print('First event:', ev[0].get('period'), ev[0].get('title', 'no title'))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd, numpy as np; s = pd.Series([1, 2.5, None, 'str', True]); print([None if pd.isna(x) else x.item() if hasattr(x, 'item') else x for x in s])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import pandas as pd, numpy as np; s = pd.Series([1, 2.5, None, 'str', True]); res = [None if pd.isna(x) else x.item() if hasattr(x, 'item') else x for x in s]; print([type(x) for x in res])\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json, pandas as pd; m = json.loads(open('runs/month-1949-s1949/months.json', encoding='utf-8').read()); df = pd.read_csv('runs/month-1949-s1949/indicators.csv'); row_m = m['1949-01']['indicators']; print('Keys in months.json:', list(row_m.keys())); print('Columns in csv:', list(df.columns)); print('Are they equal?', list(row_m.keys()) == list(df.columns))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\canon_runs.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -c \"import json; evs = json.loads(open('runs/leg-1949-s1949/events.json', encoding='utf-8').read()); march_evs = [e for e in evs if e.get('period')=='1949-03']; print('1949-03 leg events:', len(march_evs))\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\canon.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\engines\\canon_record.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\engines.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\engines.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\world_modes.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\params\\world_modes.yaml"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\__main__.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\README.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\tests\\test_world_canon.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -m pytest tests/test_world_canon.py -v -p no:cacheprovider"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -m pytest tests -q -p no:cacheprovider"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "manage_task",
+        "params": {
+          "Action": "status",
+          "TaskId": "0473f534-0faa-4de7-97c1-188cb7bc17a3/task-101"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 310,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\tests\\test_world.py",
+          "StartLine": 285
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 60,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\tools\\agy_dispatch.py",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 145,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\tools\\agy_dispatch.py",
+          "StartLine": 100
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -m kerala_sim.world rerun 1947-08..1948-12 --no-log"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -m kerala_sim.world rerun 1949 --no-log"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git -C C:\\Users\\anant\\kerala-agy\\wt\\T-0005 status --short"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "EndLine": 50,
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\sim\\kerala_sim\\world\\registry.py",
+          "StartLine": 1
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "dir collab/reports"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "read_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\reports\\T-0004.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "cd sim; ..\\.venv\\Scripts\\python.exe -m pytest tests/test_world.py -v -p no:cacheprovider"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git -C C:\\Users\\anant\\kerala-agy\\wt\\T-0005 diff sim/params/ sim/kerala_sim/"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "edit_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\tasks\\T-0005-world-canon-import.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "write_file",
+        "params": {
+          "Path": "C:\\Users\\anant\\kerala-agy\\wt\\T-0005\\collab\\reports\\T-0005.md"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git add collab/tasks/T-0005-world-canon-import.md collab/reports/T-0005.md sim/kerala_sim/world/canon.py sim/kerala_sim/world/engines/canon_record.py sim/params/canon_runs.yaml sim/params/engines.yaml sim/params/world_modes.yaml sim/kerala_sim/world/__main__.py sim/kerala_sim/world/README.md sim/tests/test_world_canon.py"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git commit -m \"T-0005: canon import 1947-1949\""
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git log -n 1 --stat"
+        },
+        "state": "DONE",
+        "urls": []
+      },
+      {
+        "tool": "run_command",
+        "params": {
+          "CommandLine": "git status"
+        },
+        "state": "DONE",
+        "urls": []
+      }
+    ],
+    "result": {
+      "conversation_id": "0473f534-0faa-4de7-97c1-188cb7bc17a3",
+      "status": "SUCCESS",
+      "response": "Task [T-0005](file:///C:/Users/anant/kerala-agy/wt/T-0005/collab/tasks/T-0005-world-canon-import.md) has been carried out and committed on branch `agy/T-0005`.\n\n### Summary of Work\n- **Canon Configuration**: Created [canon_runs.yaml](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/params/canon_runs.yaml) defining approved run folders for spans `1947-08..1948-12` and `1949-01..1949-12`.\n- **Canon Access**: Created [canon.py](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/canon.py) implementing [`CanonMonth`](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/canon.py#L17-L28), [`CanonRun`](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/canon.py#L31-L87), and [`CanonSource`](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/canon.py#L90-L242) with lazy, cached reading, non-overlapping span enforcement, and scalar conversion for indicators.\n- **Canon Engine**: Created [canon_record.py](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/engines/canon_record.py) implementing [`CanonRecord`](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/engines/canon_record.py#L6-L22) to re-emit approved months.json records in import mode.\n- **Registry & Modes**:\n  - Registered `canon` engine first in [engines.yaml](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/params/engines.yaml).\n  - Added import mode rule for `1947-1949` first in [world_modes.yaml](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/params/world_modes.yaml).\n- **CLI & Documentation**:\n  - Updated [`parse_span`](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/__main__.py#L17-L34), `cmd_run`, and `cmd_rerun` in [__main__.py](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/__main__.py).\n  - Added \"Importing Canon\" documentation in [README.md](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/kerala_sim/world/README.md#L80-L93).\n- **Testing & Verification**:\n  - Created [test_world_canon.py](file:///C:/Users/anant/kerala-agy/wt/T-0005/sim/tests/test_world_canon.py) covering all 11 required unit tests (all passed).\n  - Executed both `rerun` commands generating untracked runs: `world-1947-08..1948-12-rerun-s1948` and `world-1949-01..1949-12-rerun-s1949`.\n  - Noted in [T-0005.md](file:///C:/Users/anant/kerala-agy/wt/T-0005/collab/reports/T-0005.md) that `tests/test_world.py::test_registry_yaml_loads` hardcodes 6 engines and fails with 7 engines; marked `Outcome: BLOCKED:` per AGENTS.md rule 6 as editing `test_world.py` is outside Scope.\n- **Commit**: Committed all scope files and report on `agy/T-0005` (`6d96a7f`).\n",
+      "duration_seconds": 702.4911326,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 252192,
+        "output_tokens": 55974,
+        "thinking_tokens": 39812,
+        "cache_read_tokens": 4205226,
+        "total_tokens": 308166
+      }
+    }
+  }
+]

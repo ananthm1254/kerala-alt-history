@@ -1,0 +1,1963 @@
+{{Short description|none}}
+{{Use dmy dates|date=August 2019}}
+{{Infobox election
+| election_name = 1987 Kerala state assembly election
+| country = India
+| type = parliamentary
+| ongoing = no
+| previous_election = 1982 Kerala Legislative Assembly election
+| previous_year = 1982
+| next_election = 1991 Kerala Legislative Assembly election
+| next_year = 1991
+| election_date = 23 March 1987
+| seats_for_election = All 140 seats in the [[Kerala Legislative Assembly]]
+| majority_seats = 71
+| image1 = {{CSS image crop|Image=K. R. Gouri Amma.jpg|bSize=100|cWidth=80|cHeight=100|oLeft=13|oTop=11}} 
+| leader1 = [[K. R. Gouri Amma]]
+| party1 = Communist Party of India (Marxist)
+| alliance1 = Left Democratic Front (Kerala)
+| leaders_seat1 = [[Chertala]]
+| seats1 = 38
+| seat_change1 = {{increase}} 10
+| last_election1 = 28
+| popular_vote1 = 
+| percentage1 = 
+| swing1 = 
+| image2 = {{CSS image crop|Image=K._Karunakaran_(image).jpg|bSize=100|cWidth=80|cHeight=100|oLeft=10|oTop=0}} 
+| leader2 = [[K. Karunakaran]]
+| leaders_seat2 = [[Mala, Kerala|Mala]]
+| party2 = Indian National Congress
+| alliance2 = United Democratic Front (Kerala)
+| seats2 = 33
+| seat_change2 = {{increase}} 13
+| last_election2 = 20
+| popular_vote2 = 
+| percentage2 = 
+| swing2 = 
+| map2_image = Kerala Alliance wise Result in 1987.svg
+| map2_size = 300px
+| map2_caption = Alliance wise Result
+| map_image = India-KERALA.svg
+| map_size = 150px
+| map_caption = '''Kerala, India'''<br />Kerala, one of the states in [[South India]], has an electorate of more than 21 million people.
+| title = [[Chief Minister of Kerala|Chief Minister]]
+| before_election = [[K. Karunakaran]]
+| before_party = Indian National Congress
+| after_election = [[E. K. Nayanar]]<ref>{{Cite web|url=http://www.kerala.gov.in/index.php?option=com_content&view=article&id=4218&Itemid=3225|archive-url=https://web.archive.org/web/20130403013149/http://www.kerala.gov.in/index.php?option=com_content&view=article&id=4218&Itemid=3225|url-status=dead|archive-date=2013-04-03|title= Eighth Kerala Legislative Assembly|date=2013-04-03|access-date=2019-04-12}}</ref>
+| after_party = Communist Party of India (Marxist)
+| turnout = 80.54% ({{increase}} 7.03)
+}}
+
+The elections to the Eighth Kerala Assembly were held on 23 March 1987. The [[United Democratic Front (Kerala)|UDF]] and the [[Left Democratic Front (Kerala)|LDF]] were the two major political fronts in the arena. The UDF had the [[Indian National Congress|INC(I)]], [[Indian Union Muslim League|IUML]], [[Kerala Congress (Joseph)|KC(J)]], [[Kerala Congress (M)|KC(M)]], [[National Democratic Party (Kerala)|NDP (P)]], [[Socialist Republican Party (Kerala)|SRP(S)]] and the RSP(S) as its constituents. The LDF consisted of the [[Communist Party of India (Marxist)|CPI(M)]], [[Communist Party of India (Marxist)|CPI]], [[Revolutionary Socialist Party (India)|RSP]], [[Indian Congress (Socialist) – Sarat Chandra Sinha|IC(S)]], Janata Party and the [[Lokdal|Lok Dal]].<ref>{{Cite web|url=http://www.keralaassembly.org/brief87.html|title=Kerala Assembly Elections 1987- Brief backgrounder|website=www.keralaassembly.org|access-date=2019-05-16}}</ref>
+
+== Background ==
+Kerala saw polarisation and splits of political forces since the formation of the United Democratic Front Ministry on 24 May 1982. The merger of the two factions of the [[Indian National Congress]], the [[Congress (Indira)|INC (I)]] and the [[Congress (A)|INC (A)]], in November 1982 marked the beginning of the political polarization.
+
+Another important event was the reunion of the [[Indian Union Muslim League|IUML]] and the [[Muslim League (Opposition)|AIML]] in August 1985. Before the election, the [[Kerala Congress]] once again split into two; each faction continuing to remain in the UDF.  A faction of the [[Congress (S)]] and the Janata (G) also joined the [[Indian National Congress|INC (I)]].
+
+In the meantime, there were splits in the [[National Democratic Party (Kerala)|NDP]] and the [[Socialist Republican Party (Kerala)|Socialist Republican Party (SRP)]]. The NDP group was led by Kidangoor Gopalakrishna Pillai and the SRP faction. led by Mr. Vijayarajan left the UDF, whereas the other factions of these parties stood with the Left Democratic Front.
+
+The CPI-M took disciplinary action against their MLA, Mr. M.V. Raghavan. Consequently, he launched a new party, [[Communist Marxist Party|Communist Marxist Party (CMP)]]. The emergence of a third front, the [[Bharatiya Janata Party|BJP]]-Hindu Munnani Front, was another political development.
+
+== Results ==
+
+Though the elections had been declared for all the 140 constituencies, the elections to two constituencies - [[Vamanapuram]] and [[Kottayam]] were countermanded following the demise of two independent candidates. While the election to the 138 constituencies was held on 23 March, the elections in the other two constituencies were delayed until 2 June 1987.
+
+The LDF secured a decisive majority in the House securing 78 seats. The UDF won 61 seats. An independent won at [[Ettumanoor]]. The third front could not open an account.
+
+=== Party Wise Results ===
+
+{| class="wikitable sortable"
+|+'''Party Wise Results<ref>{{Cite book|url=http://www.ceo.kerala.gov.in/pdf/KLA/KL_1987_ST_REP.pdf|title=Statistical Report on General Election, 1987 to the Legislative Assembly of Kerala|publisher=Election Commission of India|year=1987|pages=3}}</ref>'''<ref>{{Cite web|url=http://www.elections.in/kerala/assembly-constituencies/1987-election-results.html|title=Kerala Assembly Election Results in 1987|website=www.elections.in|access-date=2019-04-12}}</ref><ref>{{Cite web|url=https://www.indiatoday.in/magazine/cover-story/story/19870415-red-letter-day-in-kerala-congressi-out-of-power-left-democratic-front-forms-govt-799835-1987-04-15|title=Red letter day in Kerala: Congress(I) out of power, Left Democratic Front forms govt|date=April 15, 1987|first=Sreedhar|last1=Pillai|first2=Prabhu|last2=Chawla|website=India Today|language=en|access-date=2019-05-16}}</ref>
+|+colspan=10|[[File:India Kerala Legislative Assembly 1987.svg]]
+|-
+!Party
+!Seats
+|----
+|[[Communist Party of India (Marxist)|Communist Party of Indian (Marxist) (CPI(M))]]
+|38
+|----
+|[[Indian National Congress|Indian National Congress (INC)]]
+|33
+|----
+|[[Communist Party of India|Communist Party of India (CPI)]]
+|16
+|----
+|[[Indian Union Muslim League|Indian Union Muslim League (IUML)]]
+|15
+|----
+|[[Janata Party|Janata Party (JNP)]]
+|7
+|----
+|[[Indian Congress (Socialist) – Sarat Chandra Sinha|Indian Congress (Socialist-Sarat Chandra Sinha) ICS(SCS)]]
+|6
+|----
+|[[Kerala Congress|Kerala Congress (KEC)]]
+|5
+|----
+|[[Revolutionary Socialist Party (India)|Revolutionary Socialist Party (RSP)]]
+|5
+|----
+|[[Lok Dal|Lok Dal (LKD)]]
+|1
+|----
+|Independent (IND)
+|14
+|----
+|Total
+|140
+|----
+|}
+
+=== Constituency Wise Results ===
+{|class="wikitable sortable" style="line-height:20px;text-align:center;white-space:nowrap;font-size:90%;"
+! colspan="2" | Constituency<ref>{{Cite book|url=http://www.ceo.kerala.gov.in/pdf/KLA/KL_1987_ST_REP.pdf|title=Statistical Report on General Election, 1987 to the Legislative Assembly of Kerala|publisher=Election Commission of India|year=1987|pages=4–7}}</ref><ref>{{Cite web|url=http://www.elections.in/kerala/assembly-constituencies/1987-election-results.html|title=Kerala Assembly Election Results in 1987|website=www.elections.in|access-date=2019-04-12}}</ref>
+! colspan="5" | Winner
+! colspan="5" | Runner Up
+! rowspan="2" | Margin
+! rowspan="2" | %
+|-
+! #
+! Name
+! Candidate
+! colspan="2" | Party
+! data-sort-type=number| Votes
+! %
+! Candidate
+! colspan="2" | Party
+! Votes
+! %
+|-
+! 1
+| Manjeswar
+| Cherkalam Abdullah
+| {{party name with color|Indian Union Muslim League}}
+| 33,853
+| 41.85
+| H. Shankara Alva
+| {{party name with color|Bharatiya Janata Party}}
+| 27,107
+| 33.51
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|6,746
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|8.34
+|-
+! 2
+| Kasaragod
+| C. T. Ahammad Ali
+| {{party name with color|Indian Union Muslim League}}
+| 41,407
+| 47.81
+| Shrikrishan Bhat
+| {{party name with color|Bharatiya Janata Party}}
+| 27,350
+| 31.58
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|14,057
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|16.23
+|-
+! 3
+| Udma
+| K. P. Kunhikannan
+| {{party name with color|Indian National Congress}}
+| 43,775
+| 51.42
+| Purushothaman K.
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 35,930
+| 42.20
+| style="background:{{party color|Indian National Congress}}; color:white;"|7,845
+| style="background:{{party color|Indian National Congress}}; color:white;"|9.22
+|-
+! 4
+| Hosdrug (SC)
+| N. Manoharan Master
+| {{party name with color|Indian National Congress}}
+| 46,677
+| 44.97
+| Pallipram Balan
+| {{party name with color|Communist Party of India}}
+| 46,618
+| 44.91
+| style="background:{{party color|Indian National Congress}}; color:white;"|59
+| style="background:{{party color|Indian National Congress}}; color:white;"|0.06
+|-style="background:#7fffd4;"
+! 5
+| Trikkarpur
+| '''E. K. Nayanar'''
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 56,037
+| 50.16
+| K. Kunhikrishnan
+| {{party name with color|Indian National Congress}}
+| 49,620
+| 44.42
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|6,417
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5.74
+|-
+! 6
+| Irikkur
+| K. C. Joseph
+| {{party name with color|Indian National Congress}}
+| 51,437
+| 51.37
+| James Mathew
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,961
+| 43.90
+| style="background:{{party color|Indian National Congress}}; color:white;"|7,476
+| style="background:{{party color|Indian National Congress}}; color:white;"|7.47
+|-
+! 7
+| Payyannur
+| C. P. Narayanan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 50,421
+| 50.34
+| M. K. Raghavan
+| {{party name with color|Indian National Congress}}
+| 42,581
+| 42.51
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7,840
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7.83
+|-
+! 8
+| Taliparamba
+| K. K. N. Pariyaram
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 52,247
+| 49.10
+| C. P. Moossankutty
+| {{party name with color|Independent politician|shortname=IND}}
+| 49,631
+| 46.64
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2,616
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2.46
+|-
+! 9
+| Azhicode
+| M. V. Raghavan
+| {{party name with color|Independent politician|shortname=IND}}
+| 41,629
+| 48.62
+| E. P. Jayarajan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 40,240
+| 46.99
+| style="background:{{party color|Independent politician}}; color:black;"|1,389
+| style="background:{{party color|Independent politician}}; color:black;"|1.63
+|-
+! 10
+| Cannanore
+| P. Bhaskaran
+| {{party name with color|Indian National Congress}}
+| 42,787
+| 49.75
+| A. K. Sasheendran
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 34,739
+| 40.39
+| style="background:{{party color|Indian National Congress}}; color:white;"|8,048
+| style="background:{{party color|Indian National Congress}}; color:white;"|9.36
+|-
+! 11
+| Edakkad
+| O. Bharathan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 45,008
+| 49.00
+| A. P. Jayasheelan
+| {{party name with color|Indian National Congress}}
+| 41,012
+| 44.65
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|3,996
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4.35
+|-
+! 12
+| Tellicherry
+| Kodiyeri Balakrishnan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 44,520
+| 48.53
+| K. Sudhakaran
+| {{party name with color|Indian National Congress}}
+| 39,152
+| 42.68
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5,368
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5.85
+|-
+! 13
+| Peringalam
+| P. R. Kurup
+| {{party name with color|Janata Party}}
+| 41,694
+| 45.77
+| E. T. Mohammed Basheer
+| {{party name with color|Indian Union Muslim League}}
+| 41,338
+| 45.38
+| style="background:{{party color|Janata Party}}; color:white;"|356
+| style="background:{{party color|Janata Party}}; color:white;"|0.39
+|-
+! 14
+| Kuthuparamba
+| K. P. Mamoo Master
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,734
+| 50.42
+| P. Ramakrishnan
+| {{party name with color|Indian National Congress}}
+| 38,771
+| 40.95
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8,963
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|9.47
+|-
+! 15
+| Peravoor
+| K. P. Noordeen
+| {{party name with color|Indian National Congress}}
+| 47,817
+| 46.19
+| Ramachandran Kadannapally
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 46,012
+| 44.45
+| style="background:{{party color|Indian National Congress}}; color:white;"|1,805
+| style="background:{{party color|Indian National Congress}}; color:white;"|1.74
+|-
+! 16
+| North Wynad (ST)
+| K. Raghvan Master
+| {{party name with color|Indian National Congress}}
+| 46,368
+| 51.45
+| K. C. Kunhiraman
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,409
+| 41.51
+| style="background:{{party color|Indian National Congress}}; color:white;"|8,959
+| style="background:{{party color|Indian National Congress}}; color:white;"|9.94
+|-
+! 17
+| Badagara
+| K. Chandrasekharan
+| {{party name with color|Janata Party}}
+| 50,309
+| 51.92
+| Sujanapal A.
+| {{party name with color|Indian National Congress}}
+| 39,776
+| 41.05
+| style="background:{{party color|Janata Party}}; color:white;"|10,533
+| style="background:{{party color|Janata Party}}; color:white;"|10.87
+|-
+! 18
+| Nadapuram
+| Sathyan Mokeri
+| {{party name with color|Communist Party of India}}
+| 46,945
+| 47.62
+| N. P. Moideen
+| {{party name with color|Indian National Congress}}
+| 45,688
+| 46.35
+| style="background:{{party color|Communist Party of India}}; color:white;"|1,257
+| style="background:{{party color|Communist Party of India}}; color:white;"|1.27
+|-
+! 19
+| Meppayur
+| A. Kanaran
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 48,337
+| 49.68
+| A. V. Abdurahiman Haji
+| {{party name with color|Indian Union Muslim League}}
+| 44,663
+| 45.90
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|3,674
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|3.78
+|-
+! 20
+| Quilandy
+| M. T. Padma
+| {{party name with color|Indian National Congress}}
+| 48,444
+| 47.59
+| T. Devi
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,742
+| 42.97
+| style="background:{{party color|Indian National Congress}}; color:white;"|4,702
+| style="background:{{party color|Indian National Congress}}; color:white;"|4.62
+|-
+! 21
+| Perambra
+| A. K. Padmanabhan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 49,034
+| 48.26
+| K. A. Devassia
+| {{party name with color|Independent politician|shortname=IND}}
+| 46,584
+| 45.85
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2,450
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2.41
+|-
+! 22
+| Balusseri
+| A. C. Shanmukhadas
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 46,832
+| 51.21
+| Vijaya D. Nair
+| {{party name with color|Indian National Congress}}
+| 35,348
+| 38.65
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|11,484
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|12.56
+|-
+! 23
+| Koduvally
+| P. M. Aboobacker
+| {{party name with color|Indian Union Muslim League}}
+| 50,373
+| 51.24
+| P. Raghavan Nair
+| {{party name with color|Janata Party}}
+| 37,062
+| 37.70
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|13,311
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|13.54
+|-
+! 24
+| Calicut-I
+| M. Dasan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 44,810
+| 46.55
+| M. Kamalam
+| {{party name with color|Indian National Congress}}
+| 37,102
+| 38.54
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7,708
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8.01
+|-
+! 25
+| Calicut-II
+| C. P. Kunhu
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 40,749
+| 43.54
+| K. K. Mohammed
+| {{party name with color|Indian Union Muslim League}}
+| 38,472
+| 41.11
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2,277
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2.43
+|-
+! 26
+| Beypore
+| T. K. Hamza
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,537
+| 44.86
+| Abdurahiman Master
+| {{party name with color|Indian Union Muslim League}}
+| 40,206
+| 37.94
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7,331
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|6.92
+|-
+! 27
+| Kunnamangalam (SC)
+| C. P. Balan Vydiar
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,557
+| 43.62
+| K. P. Raman
+| {{party name with color|Indian Union Muslim League}}
+| 37,264
+| 43.28
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|293
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|0.34
+|-
+! 28
+| Thiruvambadi
+| P. P. George
+| {{party name with color|Indian National Congress}}
+| 48,730
+| 55.15
+| Mathai Chacko
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 32,946
+| 37.29
+| style="background:{{party color|Indian National Congress}}; color:white;"|15,784
+| style="background:{{party color|Indian National Congress}}; color:white;"|17.86
+|-
+! 29
+| Kalpetta
+| M. P. Veerendra Kumar
+| {{party name with color|Janata Party}}
+| 52,362
+| 58.00
+| C. Mammutty
+| {{party name with color|Indian Union Muslim League}}
+| 34,404
+| 38.11
+| style="background:{{party color|Janata Party}}; color:white;"|17,958
+| style="background:{{party color|Janata Party}}; color:white;"|19.89
+|-
+! 30
+| Sultan's Battery
+| K. K. Ramachandran Master
+| {{party name with color|Indian National Congress}}
+| 39,102
+| 39.86
+| Cyriac John
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 34,976
+| 35.65
+| style="background:{{party color|Indian National Congress}}; color:white;"|4,126
+| style="background:{{party color|Indian National Congress}}; color:white;"|4.21
+|-
+! 31
+| Wandoor (SC)
+| Pandalam Sudhakaran
+| {{party name with color|Indian National Congress}}
+| 49,848
+| 52.39
+| U. Uthaman
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 35,967
+| 37.80
+| style="background:{{party color|Indian National Congress}}; color:white;"|13,881
+| style="background:{{party color|Indian National Congress}}; color:white;"|14.59
+|-
+! 32
+| Nilambur
+| Aryadan Mohammed
+| {{party name with color|Indian National Congress}}
+| 55,154
+| 50.54
+| Devadas Pottekad
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 44,821
+| 41.07
+| style="background:{{party color|Indian National Congress}}; color:white;"|10,333
+| style="background:{{party color|Indian National Congress}}; color:white;"|9.47
+|-
+! 33
+| Manjeri
+| Ishaque Kurrikkal
+| {{party name with color|Indian Union Muslim League}}
+| 56,783
+| 63.87
+| G. Kunjukrishan Pillai
+| {{party name with color|Lok Dal}}
+| 24,099
+| 27.11
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|32,684
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|36.76
+|-
+! 34
+| Malappuram
+| P. K. Kunhalikutty
+| {{party name with color|Indian Union Muslim League}}
+| 48,641
+| 63.08
+| N. Aboobacker
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 18,698
+| 24.25
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|29,943
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|38.83
+|-
+! 35
+| Kondotty
+| P. Seethi Hari
+| {{party name with color|Indian Union Muslim League}}
+| 43,961
+| 49.34
+| Madathil Muhammed Haji
+| {{party name with color|Janata Party}}
+| 27,765
+| 31.16
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|16,196
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|18.18
+|-
+! 36
+| Tirurangadi
+| Kunhalikutty Keyi C. P.
+| {{party name with color|Indian Union Muslim League}}
+| 45,586
+| 56.77
+| E. P. Muhammedali
+| {{party name with color|Communist Party of India}}
+| 19,738
+| 24.58
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|25,848
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|32.19
+|-
+! 37
+| Tanur
+| E. Ahamed
+| {{party name with color|Indian Union Muslim League}}
+| 49,530
+| 64.46
+| K. Bappu
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 13,745
+| 17.89
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|35,785
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|46.57
+|-
+! 38
+| Tirur
+| Moideenkutty Haji K.
+| {{party name with color|Indian Union Muslim League}}
+| 46,674
+| 49.02
+| Kuruniyan Syed
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 37,283
+| 39.15
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|9,391
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|9.87
+|-
+! 39
+| Ponnani
+| P. T. Mohanakrishnan
+| {{party name with color|Indian National Congress}}
+| 44,432
+| 46.82
+| E. K. Imbichi Bava
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 42,299
+| 44.57
+| style="background:{{party color|Indian National Congress}}; color:white;"|2,133
+| style="background:{{party color|Indian National Congress}}; color:white;"|2.25
+|-
+! 40
+| Kuttippuram
+| Korambavil Ahamed Haji
+| {{party name with color|Indian Union Muslim League}}
+| 45,654
+| 64.73
+| Choorappilakkal Alavikutty
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 15,087
+| 21.39
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|30,567
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|43.34
+|-
+! 41
+| Mankada
+| Abdul Majeed K. P.
+| {{party name with color|Indian Union Muslim League}}
+| 45,810
+| 52.53
+| P. Moidu
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 34,888
+| 40.01
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|10,922
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|12.52
+|-
+! 42
+| Perinthalmanna
+| Nalakath Sooppy
+| {{party name with color|Indian Union Muslim League}}
+| 48,027
+| 52.91
+| R. N. Manzhi
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 39,833
+| 43.88
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|8,194
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|9.03
+|-
+! 43
+| Thrithala (SC)
+| M. P. Thami
+| {{party name with color|Indian National Congress}}
+| 39,977
+| 47.18
+| M. K. Krishnan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 36,881
+| 43.53
+| style="background:{{party color|Indian National Congress}}; color:white;"|3,096
+| style="background:{{party color|Indian National Congress}}; color:white;"|3.65
+|-
+! 44
+| Pattambi
+| Leela Damodara Menon
+| {{party name with color|Indian National Congress}}
+| 40,507
+| 47.68
+| K. E. Ismail
+| {{party name with color|Communist Party of India}}
+| 35,005
+| 41.20
+| style="background:{{party color|Indian National Congress}}; color:white;"|5,502
+| style="background:{{party color|Indian National Congress}}; color:white;"|6.48
+|-
+! 45
+| Ottapalam
+| K. Sankaranarayanan
+| {{party name with color|Indian National Congress}}
+| 38,237
+| 47.14
+| V. C. Kabeer
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 36,527
+| 45.03
+| style="background:{{party color|Indian National Congress}}; color:white;"|1,710
+| style="background:{{party color|Indian National Congress}}; color:white;"|2.11
+|-
+! 46
+| Sreekrishnapuram
+| P. Balan
+| {{party name with color|Indian National Congress}}
+| 46,898
+| 48.97
+| E. Padmanabhan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,380
+| 45.30
+| style="background:{{party color|Indian National Congress}}; color:white;"|3,518
+| style="background:{{party color|Indian National Congress}}; color:white;"|3.67
+|-
+! 47
+| Mannarkkad
+| Kalladi Mohammed
+| {{party name with color|Indian Union Muslim League}}
+| 48,450
+| 49.42
+| P. Kumaran
+| {{party name with color|Communist Party of India}}
+| 44,990
+| 45.89
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|3,460
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|3.53
+|-
+! 48
+| Malampuzha
+| T. Sivadasa Menon
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,419
+| 52.45
+| A. Thankappan
+| {{party name with color|Indian National Congress}}
+| 33,105
+| 39.99
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|10,314
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|12.46
+|-
+! 49
+| Palghat
+| C. M. Sundaram
+| {{party name with color|Independent politician|shortname=IND}}
+| 38,774
+| 44.35
+| Girija Surendran
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 32,709
+| 37.41
+| style="background:{{party color|Independent politician}}; color:black;"|6,065
+| style="background:{{party color|Independent politician}}; color:black;"|6.94
+|-
+! 50
+| Chittur
+| K. A. Chandran
+| {{party name with color|Indian National Congress}}
+| 49,112
+| 52.95
+| K. Krishnamurty
+| {{party name with color|Janata Party}}
+| 40,875
+| 44.07
+| style="background:{{party color|Indian National Congress}}; color:white;"|8,237
+| style="background:{{party color|Indian National Congress}}; color:white;"|8.88
+|-
+! 51
+| Kollengode
+| C. T. Krishnan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 45,933
+| 49.06
+| K. P. Gangadhara Menon
+| {{party name with color|Indian National Congress}}
+| 41,831
+| 44.68
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4,102
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4.38
+|-
+! 52
+| Coyalmannam (SC)
+| T. K. Arumughan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 45,394
+| 50.95
+| Ayyappan Master
+| {{party name with color|Indian National Congress}}
+| 39,604
+| 44.45
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5,790
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|6.50
+|-
+! 53
+| Alathur
+| C. K. Rajendran
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 44,381
+| 49.77
+| C. S. Ramachandran Master
+| {{party name with color|Independent politician|shortname=IND}}
+| 43,170
+| 48.41
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|1,211
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|1.36
+|-
+! 54
+| Chelakara (SC)
+| M. A. Kittappan
+| {{party name with color|Indian National Congress}}
+| 44,011
+| 50.05
+| K. V. Pushpa
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 36,260
+| 41.24
+| style="background:{{party color|Indian National Congress}}; color:white;"|7,751
+| style="background:{{party color|Indian National Congress}}; color:white;"|8.81
+|-
+! 55
+| Wadakkancherry
+| K. S. Narayanan Namboodiry
+| {{party name with color|Indian National Congress}}
+| 45,389
+| 48.45
+| C. K. Nanu
+| {{party name with color|Janata Party}}
+| 37,206
+| 39.72
+| style="background:{{party color|Indian National Congress}}; color:white;"|8,183
+| style="background:{{party color|Indian National Congress}}; color:white;"|8.73
+|-
+! 56
+| Kunnamkulam
+| K. P. Aravindakshan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,327
+| 46.44
+| V. Balaram
+| {{party name with color|Indian National Congress}}
+| 42,918
+| 46.00
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|409
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|0.44
+|-
+! 57
+| Cherpu
+| V. V. Raghavan
+| {{party name with color|Communist Party of India}}
+| 43,547
+| 50.03
+| K. M. Radhakrishnan
+| {{party name with color|Independent politician|shortname=IND}}
+| 37,260
+| 42.81
+| style="background:{{party color|Communist Party of India}}; color:white;"|6,287
+| style="background:{{party color|Communist Party of India}}; color:white;"|7.22
+|-
+! 58
+| Trichur
+| E. K. Menon
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 41,822
+| 47.45
+| M. Venugopala Menon
+| {{party name with color|Independent politician|shortname=IND}}
+| 37,562
+| 42.61
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4,260
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4.84
+|-
+! 59
+| Ollur
+| A. M. Paraman
+| {{party name with color|Communist Party of India}}
+| 46,513
+| 48.17
+| Raghavan Pozhakadavil
+| {{party name with color|Indian National Congress}}
+| 44,780
+| 46.37
+| style="background:{{party color|Communist Party of India}}; color:white;"|1,733
+| style="background:{{party color|Communist Party of India}}; color:white;"|1.80
+|-
+! 60
+| Kodakara
+| K. P. Viswanathan
+| {{party name with color|Indian National Congress}}
+| 43,172
+| 46.22
+| M. A. Karthikeyan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 40,636
+| 43.51
+| style="background:{{party color|Indian National Congress}}; color:white;"|2,536
+| style="background:{{party color|Indian National Congress}}; color:white;"|2.71
+|-
+! 61
+| Chalakudi
+| K. J. George
+| {{party name with color|Janata Party}}
+| 39,389
+| 46.86
+| K. J. Rappai
+| {{party name with color|Kerala Congress}}
+| 34,996
+| 41.63
+| style="background:{{party color|Janata Party}}; color:white;"|4,393
+| style="background:{{party color|Janata Party}}; color:white;"|5.23
+|-
+! 62
+| Mala
+| K. Karunakaran
+| {{party name with color|Indian National Congress}}
+| 46,301
+| 51.77
+| Meenakshi Thampan
+| {{party name with color|Communist Party of India}}
+| 40,009
+| 44.73
+| style="background:{{party color|Indian National Congress}}; color:white;"|6,292
+| style="background:{{party color|Indian National Congress}}; color:white;"|7.04
+|-
+! 63
+| Irinjalakuda
+| Lonappan Nambadan
+| {{party name with color|Independent politician|shortname=IND}}
+| 48,567
+| 52.51
+| M. C. Paul
+| {{party name with color|Indian National Congress}}
+| 37,478
+| 40.52
+| style="background:{{party color|Independent politician}}; color:black;"|11,089
+| style="background:{{party color|Independent politician}}; color:black;"|11.99
+|-
+! 64
+| Manalur
+| V. M. Sudheeran
+| {{party name with color|Indian National Congress}}
+| 41,426
+| 50.07
+| P. C. Joseph
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 35,239
+| 42.59
+| style="background:{{party color|Indian National Congress}}; color:white;"|6,187
+| style="background:{{party color|Indian National Congress}}; color:white;"|7.48
+|-
+! 65
+| Guruvayoor
+| P. K. K. Bava
+| {{party name with color|Indian Union Muslim League}}
+| 38,611
+| 47.81
+| P. C. Hameed Haji
+| {{party name with color|Independent politician|shortname=IND}}
+| 30,677
+| 37.98
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|7,934
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|9.83
+|-
+! 66
+| Nattika
+| Krishnan Kaniyamparambil
+| {{party name with color|Communist Party of India}}
+| 37,009
+| 45.62
+| Sidharthan Kattungal
+| {{party name with color|Indian National Congress}}
+| 35,028
+| 43.18
+| style="background:{{party color|Communist Party of India}}; color:white;"|1,981
+| style="background:{{party color|Communist Party of India}}; color:white;"|2.44
+|-
+! 67
+| Kodungallur
+| V. K. Rajan
+| {{party name with color|Communist Party of India}}
+| 45,251
+| 48.28
+| K. P. Dhanapalan
+| {{party name with color|Indian National Congress}}
+| 41,755
+| 44.55
+| style="background:{{party color|Communist Party of India}}; color:white;"|3,496
+| style="background:{{party color|Communist Party of India}}; color:white;"|3.73
+|-
+! 68
+| Ankamali
+| M. V. Mani
+| {{party name with color|Kerala Congress}}
+| 53,267
+| 50.25
+| M. C. Josephine
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,767
+| 45.06
+| style="background:{{party color|Kerala Congress}}; color:white;"|5,500
+| style="background:{{party color|Kerala Congress}}; color:white;"|5.19
+|-
+! 69
+| Vadakkekara
+| S. Sarma
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,726
+| 47.30
+| M. I. Shanavas
+| {{party name with color|Indian National Congress}}
+| 43,324
+| 46.86
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|402
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|0.44
+|-
+! 70
+| Parur
+| N. Sivan Pillai
+| {{party name with color|Communist Party of India}}
+| 39,495
+| 48.59
+| A. C. Jose
+| {{party name with color|Indian National Congress}}
+| 37,129
+| 45.68
+| style="background:{{party color|Communist Party of India}}; color:white;"|2,366
+| style="background:{{party color|Communist Party of India}}; color:white;"|2.91
+|-
+! 71
+| Narakal (SC)
+| K. K. Madhavan
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 43,051
+| 50.25
+| Malippuram Bhaskaran
+| {{party name with color|Indian National Congress}}
+| 39,083
+| 45.62
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|3,968
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|4.63
+|-
+! 72
+| Ernakulam
+| M. K. Sanoo
+| {{party name with color|Independent politician|shortname=IND}}
+| 42,904
+| 44.97
+| A. L. Jacob
+| {{party name with color|Indian National Congress}}
+| 32,872
+| 34.46
+| style="background:{{party color|Independent politician}}; color:black;"|10,032
+| style="background:{{party color|Independent politician}}; color:black;"|10.51
+|-
+! 73
+| Mattancherry
+| M. J. Zakaria
+| {{party name with color|Indian Union Muslim League}}
+| 25,906
+| 38.91
+| T. M. Mohamed
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 24,033
+| 36.10
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|1,873
+| style="background:{{party color|Indian Union Muslim League}}; color:white;"|2.81
+|-
+! 74
+| Palluruthy
+| T. P. Peethambaran Master
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 49,549
+| 47.81
+| M. K. Raghavan
+| {{party name with color|Indian National Congress}}
+| 46,340
+| 44.71
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|3,209
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|3.10
+|-
+! 75
+| Trippunithura
+| V. Viswanatha Menon
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 51,965
+| 49.42
+| S. N. Nair
+| {{party name with color|Independent politician|shortname=IND}}
+| 44,452
+| 42.27
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7,513
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7.15
+|-
+! 76
+| Alwaye
+| K. Mohamadali
+| {{party name with color|Indian National Congress}}
+| 52,159
+| 46.46
+| T. O. Kather Pallai
+| {{party name with color|Independent politician|shortname=IND}}
+| 46,035
+| 41.01
+| style="background:{{party color|Indian National Congress}}; color:white;"|6,124
+| style="background:{{party color|Indian National Congress}}; color:white;"|5.45
+|-
+! 77
+| Perumbavoor
+| Thankachan P. P.
+| {{party name with color|Indian National Congress}}
+| 47,094
+| 49.68
+| Raman Kartha
+| {{party name with color|Janata Party}}
+| 39,989
+| 42.18
+| style="background:{{party color|Indian National Congress}}; color:white;"|7,105
+| style="background:{{party color|Indian National Congress}}; color:white;"|7.50
+|-
+! 78
+| Kunnathunad
+| T. H. Musthaffa
+| {{party name with color|Indian National Congress}}
+| 49,852
+| 50.66
+| V. B. Cherian
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 44,075
+| 44.79
+| style="background:{{party color|Indian National Congress}}; color:white;"|5,777
+| style="background:{{party color|Indian National Congress}}; color:white;"|5.87
+|-
+! 79
+| Piravom
+| Gopi Kottamunikkal
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 41,614
+| 44.15
+| Benny Behanan
+| {{party name with color|Indian National Congress}}
+| 25,314
+| 26.86
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|16,300
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|17.29
+|-
+! 80
+| Muvattupuzha
+| A. V. Issac
+| {{party name with color|Independent politician|shortname=IND}}
+| 43,970
+| 47.29
+| V. V. Joseph
+| {{party name with color|Kerala Congress}}
+| 40,514
+| 43.57
+| style="background:{{party color|Independent politician}}; color:black;"|3,456
+| style="background:{{party color|Independent politician}}; color:black;"|3.72
+|-
+! 81
+| Kothamangalam
+| T. M. Jacob
+| {{party name with color|Independent politician|shortname=IND}}
+| 46,847
+| 48.33
+| T. M. Paily
+| {{party name with color|Independent politician|shortname=IND}}
+| 44,715
+| 46.13
+| style="background:{{party color|Independent politician}}; color:black;"|2,132
+| style="background:{{party color|Independent politician}}; color:black;"|2.20
+|-
+! 82
+| Thodupuzha
+| P. J. Joseph
+| {{party name with color|Kerala Congress}}
+| 49,535
+| 48.95
+| M. C. Mathew
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 39,283
+| 38.82
+| style="background:{{party color|Kerala Congress}}; color:white;"|10,252
+| style="background:{{party color|Kerala Congress}}; color:white;"|10.13
+|-
+! 83
+| Devicolam (SC)
+| Sundaram Manickam
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,945
+| 49.93
+| Ganapathy
+| {{party name with color|Independent politician|shortname=IND}}
+| 40,040
+| 45.49
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|3,905
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4.44
+|-
+! 84
+| Idukki
+| Rosamma Chacko
+| {{party name with color|Indian National Congress}}
+| 34,330
+| 36.40
+| P. P. Sulaiman Rawther
+| {{party name with color|Independent politician|shortname=IND}}
+| 32,760
+| 34.74
+| style="background:{{party color|Indian National Congress}}; color:white;"|1,570
+| style="background:{{party color|Indian National Congress}}; color:white;"|1.66
+|-
+! 85
+| Udumbanchola
+| Mathew Stephen
+| {{party name with color|Independent politician|shortname=IND}}
+| 54,127
+| 49.84
+| Jinadevan M.
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 49,187
+| 45.29
+| style="background:{{party color|Independent politician}}; color:black;"|4,940
+| style="background:{{party color|Independent politician}}; color:black;"|4.55
+|-
+! 86
+| Peermade
+| K. K. Thomas
+| {{party name with color|Indian National Congress}}
+| 41,517
+| 47.98
+| C. A. Kurian
+| {{party name with color|Communist Party of India}}
+| 39,426
+| 45.56
+| style="background:{{party color|Indian National Congress}}; color:white;"|2,091
+| style="background:{{party color|Indian National Congress}}; color:white;"|2.42
+|-
+! 87
+| Kanjirappally
+| K. J. Thomas
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 36,777
+| 40.41
+| George J. Mathew
+| {{party name with color|Independent politician|shortname=IND}}
+| 31,894
+| 35.04
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|4,883
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5.37
+|-
+! 88
+| Vazhoor
+| Kanam Rajendran
+| {{party name with color|Communist Party of India}}
+| 41,611
+| 50.93
+| P. C. Thomas
+| {{party name with color|Independent politician|shortname=IND}}
+| 36,192
+| 44.30
+| style="background:{{party color|Communist Party of India}}; color:white;"|5,419
+| style="background:{{party color|Communist Party of India}}; color:white;"|6.63
+|-
+! 89
+| Changanacherry
+| C. F. Thomas
+| {{party name with color|Independent politician|shortname=IND}}
+| 47,977
+| 52.83
+| V. R. Bhaskaran
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,362
+| 41.14
+| style="background:{{party color|Independent politician}}; color:black;"|10,615
+| style="background:{{party color|Independent politician}}; color:black;"|11.69
+|-
+! 90
+| Kottayam
+| T. K. Ramakrishanan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 55,422
+| 53.97
+| Thiruvanchoor Radhakrishnan
+| {{party name with color|Indian National Congress}}
+| 45,896
+| 44.70
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|9,526
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|9.27
+|-
+! 91
+| Ettumanoor
+| George Joseph Padipara
+| {{party name with color|Independent politician|shortname=IND}}
+| 41,098
+| 44.29
+| T. Raman Bhattathiripad
+| {{party name with color|Independent politician|shortname=IND}}
+| 38,565
+| 41.56
+| style="background:{{party color|Independent politician}}; color:black;"|2,533
+| style="background:{{party color|Independent politician}}; color:black;"|2.73
+|-
+! 92
+| Puthuppally
+| Oomen Chandy
+| {{party name with color|Indian National Congress}}
+| 49,170
+| 50.81
+| V. N. Vasavan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 40,006
+| 41.34
+| style="background:{{party color|Indian National Congress}}; color:white;"|9,164
+| style="background:{{party color|Indian National Congress}}; color:white;"|9.47
+|-
+! 93
+| Poonjar
+| N. M. Joseph
+| {{party name with color|Janata Party}}
+| 37,604
+| 47.26
+| P. C. George
+| {{party name with color|Kerala Congress}}
+| 36,528
+| 45.91
+| style="background:{{party color|Janata Party}}; color:white;"|1,076
+| style="background:{{party color|Janata Party}}; color:white;"|1.35
+|-
+! 94
+| Palai
+| K. M. Mani
+| {{party name with color|Independent politician|shortname=IND}}
+| 46,483
+| 54.95
+| K. S. Sebastian
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 35,938
+| 42.48
+| style="background:{{party color|Independent politician}}; color:black;"|10,545
+| style="background:{{party color|Independent politician}}; color:black;"|12.47
+|-
+! 95
+| Kaduthuruthy
+| P. C. Thomas
+| {{party name with color|Independent politician|shortname=IND}}
+| 44,560
+| 50.85
+| P. M. Mathew
+| {{party name with color|Independent politician|shortname=IND}}
+| 41,364
+| 47.20
+| style="background:{{party color|Independent politician}}; color:black;"|3,196
+| style="background:{{party color|Independent politician}}; color:black;"|3.65
+|-
+! 96
+| Vaikom (SC)
+| P. K. Raghavan
+| {{party name with color|Communist Party of India}}
+| 44,985
+| 48.35
+| P. K. Gopi
+| {{party name with color|Indian National Congress}}
+| 44,609
+| 47.94
+| style="background:{{party color|Communist Party of India}}; color:white;"|376
+| style="background:{{party color|Communist Party of India}}; color:white;"|0.41
+|-
+! 97
+| Aroor
+| K. R. Gowri
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 49,648
+| 50.70
+| P. J. Francis
+| {{party name with color|Indian National Congress}}
+| 44,033
+| 44.97
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5,615
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|5.73
+|-
+! 98
+| Sherthalai
+| Vayalar Ravi
+| {{party name with color|Indian National Congress}}
+| 43,812
+| 49.01
+| C. K. Chandrappan
+| {{party name with color|Communist Party of India}}
+| 41,528
+| 46.46
+| style="background:{{party color|Indian National Congress}}; color:white;"|2,284
+| style="background:{{party color|Indian National Congress}}; color:white;"|2.55
+|-
+! 99
+| Mararikulam
+| T. J. Anjalose
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 60,190
+| 53.43
+| Prakasam R.
+| {{party name with color|Independent politician|shortname=IND}}
+| 48,099
+| 42.70
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|12,091
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|10.73
+|-
+! 100
+| Alleppey
+| Rosamma Punnoose
+| {{party name with color|Communist Party of India}}
+| 36,742
+| 45.90
+| Kalarcode Narayanan
+| {{party name with color|Independent politician|shortname=IND}}
+| 23,908
+| 29.87
+| style="background:{{party color|Communist Party of India}}; color:white;"|12,834
+| style="background:{{party color|Communist Party of India}}; color:white;"|16.03
+|-
+! 101
+| Ambalapuzha
+| V. Dinakaran
+| {{party name with color|Indian National Congress}}
+| 41,938
+| 47.62
+| G. Sudhakaran
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 41,814
+| 47.48
+| style="background:{{party color|Indian National Congress}}; color:white;"|124
+| style="background:{{party color|Indian National Congress}}; color:white;"|0.14
+|-
+! 102
+| Kuttanad
+| K. C. Joseph
+| {{party name with color|Kerala Congress}}
+| 41,096
+| 48.04
+| M. M. Anthony
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,833
+| 44.22
+| style="background:{{party color|Kerala Congress}}; color:white;"|3,263
+| style="background:{{party color|Kerala Congress}}; color:white;"|3.82
+|-
+! 103
+| Haripad
+| Ramesh Chennithala
+| {{party name with color|Indian National Congress}}
+| 49,420
+| 49.92
+| A. V. Thamarakshan
+| {{party name with color|Independent politician|shortname=IND}}
+| 45,603
+| 46.07
+| style="background:{{party color|Indian National Congress}}; color:white;"|3,817
+| style="background:{{party color|Indian National Congress}}; color:white;"|3.85
+|-
+! 104
+| Kayamkulam
+| M. R. Gopalakrishnan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 43,986
+| 51.43
+| K. Gopinathan
+| {{party name with color|Indian National Congress}}
+| 36,306
+| 42.45
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7,680
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8.98
+|-
+! 105
+| Thiruvalla
+| Mathew T. Thomas
+| {{party name with color|Janata Party}}
+| 32,941
+| 44.35
+| P. C. Thomas
+| {{party name with color|Independent politician|shortname=IND}}
+| 31,726
+| 42.72
+| style="background:{{party color|Janata Party}}; color:white;"|1,215
+| style="background:{{party color|Janata Party}}; color:white;"|1.63
+|-
+! 106
+| Kallooppara
+| C. A. Mathew
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 30,223
+| 41.59
+| T. S. John
+| {{party name with color|Kerala Congress}}
+| 28,467
+| 39.17
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|1,756
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|2.42
+|-
+! 107
+| Aranmula
+| K. K. Sreenivasan
+| {{party name with color|Indian National Congress}}
+| 33,405
+| 45.84
+| P. Sarasappan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 28,538
+| 39.16
+| style="background:{{party color|Indian National Congress}}; color:white;"|4,867
+| style="background:{{party color|Indian National Congress}}; color:white;"|6.68
+|-
+! 108
+| Chengannur
+| Mammen Iype
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 39,836
+| 49.70
+| R. Ramachandran Nair
+| {{party name with color|Independent politician|shortname=IND}}
+| 24,133
+| 30.11
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|15,703
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|19.59
+|-
+! 109
+| Mavelikara
+| S. Govinda Kurup
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 41,178
+| 47.71
+| K. P. Ramachandran Nair
+| {{party name with color|Independent politician|shortname=IND}}
+| 32,977
+| 38.20
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8,201
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|9.51
+|-
+! 110
+| Pandalam (SC)
+| V. Kesevan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,620
+| 49.83
+| Damodaran Kalasseri
+| {{party name with color|Indian National Congress}}
+| 45,512
+| 47.62
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2,108
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|2.21
+|-
+! 111
+| Ranni
+| Eappen Varghese
+| {{party name with color|Kerala Congress}}
+| 33,265
+| 41.55
+| K. I. Idiculla Mappilla
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 32,062
+| 40.05
+| style="background:{{party color|Kerala Congress}}; color:white;"|1,203
+| style="background:{{party color|Kerala Congress}}; color:white;"|1.50
+|-
+! 112
+| Pathanamthitta
+| K. K. Nair
+| {{party name with color|Independent politician|shortname=IND}}
+| 35,249
+| 42.67
+| Kottara Gopalakrishnan
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 22,551
+| 27.30
+| style="background:{{party color|Independent politician}}; color:black;"|12,698
+| style="background:{{party color|Independent politician}}; color:black;"|15.37
+|-
+! 113
+| Konni
+| Chittoor Sasankan Nair
+| {{party name with color|Independent politician|shortname=IND}}
+| 40,059
+| 48.10
+| V. S. Chandrasekhran Pillai
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,767
+| 45.35
+| style="background:{{party color|Independent politician}}; color:black;"|2,292
+| style="background:{{party color|Independent politician}}; color:black;"|2.75
+|-
+! 114
+| Pathanapuram
+| E. Chandrasekharan Nair
+| {{party name with color|Communist Party of India}}
+| 46,611
+| 50.72
+| A. George
+| {{party name with color|Independent politician|shortname=IND}}
+| 34,008
+| 37.01
+| style="background:{{party color|Communist Party of India}}; color:white;"|12,603
+| style="background:{{party color|Communist Party of India}}; color:white;"|13.71
+|-
+! 115
+| Punaloor
+| Chitharenjan
+| {{party name with color|Communist Party of India}}
+| 47,745
+| 49.20
+| Surendran Pillai
+| {{party name with color|Kerala Congress}}
+| 36,669
+| 37.79
+| style="background:{{party color|Communist Party of India}}; color:white;"|11,076
+| style="background:{{party color|Communist Party of India}}; color:white;"|11.41
+|-
+! 116
+| Chadayamangalam
+| K. R. Chandramohanan
+| {{party name with color|Communist Party of India}}
+| 41,524
+| 53.10
+| R. Radhakrishna Pillai
+| {{party name with color|Independent politician|shortname=IND}}
+| 30,255
+| 38.69
+| style="background:{{party color|Communist Party of India}}; color:white;"|11,269
+| style="background:{{party color|Communist Party of India}}; color:white;"|14.41
+|-
+! 117
+| Kottarakara
+| P. Balakrishna Pillai
+| {{party name with color|Kerala Congress}}
+| 36,813
+| 43.13
+| E. Rajendran
+| {{party name with color|Communist Party of India}}
+| 34,716
+| 40.67
+| style="background:{{party color|Kerala Congress}}; color:white;"|2,097
+| style="background:{{party color|Kerala Congress}}; color:white;"|2.46
+|-
+! 118
+| Neduvathur (SC)
+| B. Raghavan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,334
+| 56.70
+| Kottakuzhy Sukumaran
+| {{party name with color|Kerala Congress}}
+| 32,170
+| 38.53
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|15,164
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|18.17
+|-
+! 119
+| Adoor
+| R. Unnikrishna Pillai
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 37,990
+| 48.01
+| Thennala Balakrishna Pillai
+| {{party name with color|Indian National Congress}}
+| 36,764
+| 46.46
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|1,226
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|1.55
+|-
+! 120
+| Kunnathur (SC)
+| T. Nanu Master
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 52,447
+| 52.30
+| K. K. Balakrishnan
+| {{party name with color|Indian National Congress}}
+| 41,794
+| 41.67
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|10,653
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|10.63
+|-
+! 121
+| Karungapally
+| P. S. Sreenivasan
+| {{party name with color|Communist Party of India}}
+| 48,622
+| 53.82
+| K. C. Rajan
+| {{party name with color|Indian National Congress}}
+| 35,927
+| 39.77
+| style="background:{{party color|Communist Party of India}}; color:white;"|12,695
+| style="background:{{party color|Communist Party of India}}; color:white;"|14.05
+|-
+! 122
+| Chavara
+| Baby John
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 47,987
+| 52.76
+| K. Suresh Babu
+| {{party name with color|Indian National Congress}}
+| 38,450
+| 42.28
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|9,537
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|10.48
+|-
+! 123
+| Kundara
+| J. Mercy Kutty Amma
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 42,715
+| 50.66
+| Thoppil Revi
+| {{party name with color|Indian National Congress}}
+| 35,751
+| 42.40
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|6,964
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8.26
+|-
+! 124
+| Quilon
+| Babu Divakaran
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 42,617
+| 49.51
+| Kadavoor Sivadasan
+| {{party name with color|Independent politician|shortname=IND}}
+| 29,895
+| 34.73
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|12,722
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|14.78
+|-
+! 125
+| Eravipuram
+| V. P. Ramakrishna Pillai
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 53,318
+| 49.80
+| A. Yoonus Kunju
+| {{party name with color|Indian Union Muslim League}}
+| 46,612
+| 43.54
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|6,706
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|6.26
+|-
+! 126
+| Chathanoor
+| P. Ravindran
+| {{party name with color|Communist Party of India}}
+| 46,501
+| 48.52
+| C. V. Padmarajan
+| {{party name with color|Indian National Congress}}
+| 44,045
+| 45.96
+| style="background:{{party color|Communist Party of India}}; color:white;"|2,456
+| style="background:{{party color|Communist Party of India}}; color:white;"|2.56
+|-
+! 127
+| Varkala
+| Varkala Radhakrishnan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 40,381
+| 53.75
+| N. Sreenivasan
+| {{party name with color|Independent politician|shortname=IND}}
+| 25,921
+| 34.50
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|14,460
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|19.25
+|-
+! 128
+| Attingal
+| Ananthalavattom Anandan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 42,413
+| 52.72
+| Kaviyad Divakara Panicker
+| {{party name with color|Indian National Congress}}
+| 33,528
+| 41.68
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|8,885
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|11.04
+|-
+! 129
+| Kilimanoor (SC)
+| Bhargavi Thankappan
+| {{party name with color|Communist Party of India}}
+| 46,440
+| 50.16
+| K. P. Madhavan
+| {{party name with color|Indian National Congress}}
+| 38,186
+| 41.24
+| style="background:{{party color|Communist Party of India}}; color:white;"|8,254
+| style="background:{{party color|Communist Party of India}}; color:white;"|8.92
+|-
+! 130
+| Vamanapuram
+| Koliyakode N. Krishnan Nair
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 52,410
+| 54.45
+| N. Peethambara Kurup
+| {{party name with color|Indian National Congress}}
+| 42,294
+| 43.94
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|10,116
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|10.51
+|-
+! 131
+| Ariyanad
+| K. Pankajakshan
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 37,936
+| 47.43
+| P. Vijayadas
+| {{party name with color|Indian National Congress}}
+| 33,699
+| 42.13
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|4,237
+| style="background:{{party color|Revolutionary Socialist Party (India)}}; color:white;"|5.30
+|-
+! 132
+| Nedumangad
+| K. V. Surendranath
+| {{party name with color|Communist Party of India}}
+| 47,914
+| 48.36
+| Palode Ravi
+| {{party name with color|Indian National Congress}}
+| 42,371
+| 42.76
+| style="background:{{party color|Communist Party of India}}; color:white;"|5,543
+| style="background:{{party color|Communist Party of India}}; color:white;"|5.60
+|-
+! 133
+| Kazhakuttam
+| Nabeesa Ummal
+| {{party name with color|Independent politician|shortname=IND}}
+| 45,894
+| 49.75
+| Navaikulam Rasheed
+| {{party name with color|Indian Union Muslim League}}
+| 32,786
+| 35.54
+| style="background:{{party color|Independent politician}}; color:black;"|13,108
+| style="background:{{party color|Independent politician}}; color:black;"|14.21
+|-
+! 134
+| Trivandrum North
+| M. Vijaya Kumar
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 53,167
+| 49.99
+| G. Karthikeyan
+| {{party name with color|Indian National Congress}}
+| 38,002
+| 35.73
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|15,165
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|14.26
+|-
+! 135
+| Trivandrum West
+| M. M. Hassan
+| {{party name with color|Indian National Congress}}
+| 35,732
+| 40.79
+| T. J. Chandra Choodan
+| {{party name with color|Revolutionary Socialist Party (India)}}
+| 30,096
+| 34.36
+| style="background:{{party color|Indian National Congress}}; color:white;"|5,636
+| style="background:{{party color|Indian National Congress}}; color:white;"|6.43
+|-
+! 136
+| Trivandrum East
+| K. Sankaranarayana Pillai
+| {{party name with color|Indian Congress (Socialist) – Sarat Chandra Sinha}}
+| 35,562
+| 41.87
+| Kummanam Rajasekharan
+| {{party name with color|Independent politician|shortname=IND}}
+| 23,835
+| 28.06
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|11,727
+| style="background:{{party color|Indian Congress (Socialist) – Sarat Chandra Sinha}}; color:white;"|13.81
+|-
+! 137
+| Nemom
+| V. J. Thankappan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 47,748
+| 50.10
+| V. S. Maheswaran Pillai
+| {{party name with color|Independent politician|shortname=IND}}
+| 26,993
+| 28.32
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|20,755
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|21.78
+|-
+! 138
+| Kovalam
+| A. Neelalohitha Dasan Nadar
+| {{party name with color|Lok Dal}}
+| 54,290
+| 57.24
+| N. Sakthan Nadar
+| {{party name with color|Indian National Congress}}
+| 32,391
+| 34.15
+| style="background:{{party color|Lok Dal}}; color:black;"|21,899
+| style="background:{{party color|Lok Dal}}; color:black;"|23.09
+|-
+! 139
+| Neyyattinkara
+| S. R. Thankaraj
+| {{party name with color|Janata Party}}
+| 45,212
+| 47.37
+| K. C. Thankaraj
+| {{party name with color|Indian National Congress}}
+| 32,148
+| 33.68
+| style="background:{{party color|Janata Party}}; color:white;"|13,064
+| style="background:{{party color|Janata Party}}; color:white;"|13.69
+|-
+! 140
+| Parassala
+| M. Sathyanesan
+| {{party name with color|Communist Party of India (Marxist)|shortname=CPM}}
+| 41,754
+| 46.09
+| N. Sundaran Nadar
+| {{party name with color|Indian National Congress}}
+| 35,062
+| 38.70
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|6,692
+| style="background:{{party color|Communist Party of India (Marxist)}}; color:white;"|7.39
+|-
+|}
+
+== References ==
+<references />
+
+== External links ==
+* [http://www.keralaassembly.org/ Kerala Assembly Election DATABASE]
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:1987 State Assembly elections in India|Kerala]]
+[[Category:State Assembly elections in Kerala]]
+[[Category:1980s in Kerala]]

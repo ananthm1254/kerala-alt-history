@@ -1,0 +1,288 @@
+{{Short description|Constituency of the Karnataka legislative assembly in India}}
+{{Use dmy dates|date=January 2020}}
+{{Use Indian English|date=January 2020}}
+{{Infobox Indian constituency
+| name = Belthangady
+| state = [[Karnataka]]
+| type = SLA
+| constituency_no = 200
+| map_image = 200-Belthangady constituency.svg
+| map_caption = 
+| map_alt = 
+| district = [[Dakshina Kannada district|Dakshina Kannada]]
+| loksabha_cons = [[Dakshina Kannada Lok Sabha constituency|Dakshina Kannada]]
+| established = 1956
+| electors = {{formatnum:213244}}<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023}}</ref>{{update after|2028|7}}
+| reservation =  None 
+| incumbent_image = 
+| mla = [[Harish Poonja]]
+| party = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by = [[K. Vasantha Bangera]]
+}}
+
+'''Belthangady Assembly constituency''' is one of the 224 [[Karnataka Legislative Assembly|Vidhan Sabha]] (Legislative Assembly) constituencies of [[Karnataka]] in southwestern [[India]].<ref>{{Cite web|year=2008|title=New Dakshina Kannada Assembly Constituencies|publisher=Dakshina Kannada District|url=http://www.dk.nic.in/asmele/ACMaps/26.pdf|archive-url=https://web.archive.org/web/20090416190944/http://dk.nic.in/asmele/ACMaps/26.pdf|archive-date=16 April 2009|url-status=live}}</ref>
+
+==Overview==
+Belthangady (constituency number 200) is one of the eight Assembly constituencies located in [[Dakshina Kannada district]]. It covers the same area as the Belthangady Taluk.<ref>{{Cite web|title=Map of Belthangady Taluk|publisher=Dakshina Kannada District|url=http://www.dk.nic.in/dcimg/belthangady.jpg|archive-url=https://web.archive.org/web/20120425020504/http://www.dk.nic.in/dcimg/belthangady.jpg|archive-date=25 April 2012|url-status=dead|access-date=1 May 2013}}</ref><ref name="Delimit-KN-2007">{{Cite web|title=Karnataka: Final Notification & Order with Table A & B, No.282/KT/2007-V |date=2 July 2007|publisher=Delimitation Commission of India|url=http://eci.nic.in/delim/Final_Publications/Karnataka/Final%20Notification%20&%20Order%20with%20Table%20A%20&%20B%20_Eng_.pdf}}</ref>
+
+Belthangady is part of Dakshina Kannada Lok Sabha constituency, along with seven other [[Vidhan Sabha]] constituencies, namely: 201. [[Moodabidri Assembly constituency|Moodabidri]], 202. [[Mangalore City North]], 203. [[Mangalore City South]], 204. [[Mangalore Assembly constituency|Mangalore]], 205. [[Bantval Assembly constituency|Bantval]], 206. [[Puttur Assembly constituency|Puttur]] and 207. [[Sullia Assembly constituency|Sullia (SC)]].<ref name="Delimit-KN-2007" />
+
+== Members of the Legislative Assembly ==
+The contest for the Belthangady legislative seat has been a thirty year contest between the Gowda family and the Bangera family, as well as one between the two Bangera brothers, Vasantha and Prabhakara.<ref name="DH-2013">{{Cite news|author=Akshatha M.|date=27 April 2013|title=It's veteran vs political novice in Belthangady|newspaper=The Deccan Herald|url=http://www.deccanherald.com/content/328920/it039s-veteran-vs-political-novice.html|archive-url=https://web.archive.org/web/20130501020532/http://www.deccanherald.com/content/328920/it039s-veteran-vs-political-novice.html|archive-date=1 May 2013|url-status=live}}</ref><ref name="Hindu-2013">{{Cite news|author=<!-- Staff author(s); no by-line -->|date=17 April 2013|title=BJP revives 30-year-old rivalry in Belthangady|newspaper=The Hindu|url=https://www.thehindu.com/news/cities/Mangalore/bjp-revives-30yearold-rivalry-in-belthangady/article4626512.ece|archive-url=https://web.archive.org/web/20130501022232/http://www.thehindu.com/news/cities/Mangalore/bjp-revives-30yearold-rivalry-in-belthangady/article4626512.ece|archive-date=1 May 2013|url-status=live}}</ref><ref name="Hindu-2013b">{{Cite news|author=Phadnis, Renuka|date=30 April 2013|title=Veteran faces debutant's challenge in Belthangady|newspaper=The Hindu|url=https://www.thehindu.com/news/cities/Mangalore/veteran-faces-debutants-challenge-in-belthangady/article4669898.ece|archive-url=https://web.archive.org/web/20130501023426/http://www.thehindu.com/news/cities/Mangalore/veteran-faces-debutants-challenge-in-belthangady/article4669898.ece|archive-date=1 May 2013|url-status=live}}</ref><ref>{{Cite web |title=Belthangady Election and Results 2023, Candidate list, Winner, Runner-up, Current MLA and Previous MLAs |url=https://www.elections.in/karnataka/assembly-constituencies/belthangady.html |access-date= |website=Elections in India}}</ref>
+
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#FFF58A" | [[1957 Mysore State Legislative Assembly election|1957]] || [[Ratnavarma Heggade]] || {{Full party name with color|Indian National Congress|rowspan=5}}
+|-
+| bgcolor="#FFF58A" | [[1962 Mysore State Legislative Assembly election|1962]] || rowspan="2" | [[Bantwal Vaikunta Baliga]]
+|-
+| bgcolor="#FFF58A" | [[1967 Mysore State Legislative Assembly election|1967]]
+|-
+| bgcolor="#FFF58A" | [[1968 elections in India#Mysore|1968 By-election]] || K. Chidananda
+|-
+| bgcolor="#FFF58A" | [[1972 Mysore State Legislative Assembly election|1972]] || K. Subramanya Gowda
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || K. Gangadhara Gowda || {{Full party name with color|Indian National Congress (I)}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] || rowspan="2" | [[K. Vasantha Bangera]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]]
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]] || K. Gangadhara Gowda || {{Full party name with color|Indian National Congress}}
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]] || [[K. Vasantha Bangera]] || {{Full party name with color|Janata Dal}}
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]] || rowspan="2" | K. Prabhakara Bangera || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]] || rowspan="2" | [[K. Vasantha Bangera]] || {{Full party name with color|Indian National Congress|rowspan=2}}
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]]
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || rowspan="2" | [[Harish Poonja]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Belthangady <ref name="Karnataka Assembly Elections 2023: Belthangady">{{cite news |title=Karnataka Assembly Elections 2023: Belthangady |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10200.htm?ac=200 |access-date=9 April 2025 |work= |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250409160041/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10200.htm?ac=200 |archive-date=9 April 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Harish Poonja]] |party = Bharatiya Janata Party |votes = 101,004 |percentage = 53.44 |change = {{decrease}}1.37 }}
+{{Election box candidate with party link |candidate = Rakshith Shivaram |party = Indian National Congress |votes = 82,788 |percentage = 43.80 |change = {{increase}}1.78 }}
+{{Election box candidate with party link |candidate = Akbar Belthangady |party = Social Democratic Party of India |votes = 2,513 |percentage = 1.33 |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 892 |percentage = 0.47 |change = {{decrease}}0.22 }}
+{{Election box margin of victory |votes = 18,216 |percentage = 9.64 |change = {{decrease}}3.16 }}
+{{Election box turnout |votes = 189,348 |percentage = 82.71 |change = {{increase}}0.64 }}
+{{Election box total valid |votes= 189,007}}
+{{Election box registered electors |reg. electors = 228,941 |ref = |change = {{increase}}4.57 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}1.37 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Belthangady }}
+{{Election box winning candidate with party link |candidate = [[Harish Poonja]] |party = Bharatiya Janata Party |votes = 98,417 |percentage = 54.81 |change = {{increase}}9.17 }}
+{{Election box candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Indian National Congress |votes = 75,443 |percentage = 42.02 |change = {{decrease}}15.84 }}
+{{Election box candidate with party link |candidate = Jagannatha. M |party = All India Mahila Empowerment Party |votes = 1,806 |percentage = 1.01 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sumathi S. Hegde |party = Janata Dal (Secular) |votes = 1,612 |percentage = 0.90 |change = {{decrease}}1.18 }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,245 |percentage = 0.69 |change = ''New'' }}
+{{Election box margin of victory |votes = 22,974 |percentage = 12.80 |change = {{increase}}0.58 }}
+{{Election box turnout |votes = 179,689 |percentage = 82.07 |change = {{increase}}6.59 }}
+{{Election box total valid |votes= 179,550}}
+{{Election box registered electors |reg. electors = 218,935 |ref = |change = {{increase}}12.93 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{decrease}}3.05 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Indian National Congress |votes = 74,530 |percentage = 50.93 |change = {{increase}}4.80 }}
+{{Election box candidate with party link |candidate = Ranjan. G. Gowda |party = Bharatiya Janata Party |votes = 58,789 |percentage = 45.64 |change = {{increase}}11.99 }}
+{{Election box candidate with party link |candidate = B. M. Bhat |party = Communist Party of India (Marxist) |votes = 4,532 |percentage = 3.52 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Rajashree. S. Hegde |party = Janata Dal (Secular) |votes = 2,682 |percentage = 2.08 |change = {{decrease}}10.89 }}
+{{Election box candidate with party link |candidate = Sukhesha Kumar |party = Karnataka Janata Paksha |votes = 2,673 |percentage = 2.08 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Chennakeshava |party = Bahujan Samaj Party |votes = 1,747 |percentage = 1.36 |change = {{decrease}}0.24 }}
+{{Election box candidate with party link |candidate = Venkatesha Bende |party = Janata Dal (United) |votes = 1,276 |percentage = 0.99 |change = ''New'' }}
+{{Election box margin of victory |votes = 15,741 |percentage = 12.22 |change = {{decrease}}0.26 }}
+{{Election box turnout |votes = 146,325 |percentage = 75.48 |change = {{increase}}0.85 }}
+{{Election box total valid |votes= 128,808}}
+{{Election box registered electors |reg. electors = 193,864 |ref = |change = {{increase}}12.04 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}11.73 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous20Elections/Election20Statistics20200820Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous20Elections/Election20Statistics20200820Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Indian National Congress |votes = 59,528 |percentage = 46.13 |change = {{increase}}18.80 }}
+{{Election box candidate with party link |candidate = K. Prabhakara Bangera |party = Bharatiya Janata Party |votes = 43,425 |percentage = 33.65 |change = {{decrease}}3.61 }}
+{{Election box candidate with party link |candidate = K. Gangadhara Gowda |party = Janata Dal (Secular) |votes = 16,738 |percentage = 12.97 |change = {{decrease}}14.28 }}
+{{Election box candidate with party link |candidate = Thimarodi Mahesh Shetty |party = Independent politician |votes = 7,284 |percentage = 5.65 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Raghu Dharma Sen |party = Bahujan Samaj Party |votes = 2,059 |percentage = 1.60 |change = {{decrease}}2.14 }}
+{{Election box margin of victory |votes = 16,103 |percentage = 12.48 |change = {{increase}}2.55 }}
+{{Election box turnout |votes = 129,135 |percentage = 74.63 |change = {{decrease}}2.95 }}
+{{Election box total valid |votes= 129,034}}
+{{Election box registered electors |reg. electors = 173,028 |ref = |change = {{increase}}3.88 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{increase}}8.87 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Prabhakara Bangera |party = Bharatiya Janata Party |votes = 48,102 |percentage = 37.26 |change = {{decrease}}4.20 }}
+{{Election box candidate with party link |candidate = Harish Kumar. K |party = Indian National Congress |votes = 35,281 |percentage = 27.33 |change = {{decrease}}9.29 }}
+{{Election box candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Janata Dal (Secular) |votes = 35,178 |percentage = 27.25 |change = {{increase}}5.34 }}
+{{Election box candidate with party link |candidate = Chandu. L |party = Bahujan Samaj Party |votes = 4,823 |percentage = 3.74 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Janardhana Gowda |party = Kannada Nadu Party |votes = 2,571 |percentage = 1.99 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Venkappa Naik. I. N |party = Independent politician |votes = 2,012 |percentage = 1.56 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Krishnappa Kotian. K |party = Independent politician |votes = 1,129 |percentage = 0.87 |change = ''New'' }}
+{{Election box margin of victory |votes = 12,821 |percentage = 9.93 |change = {{increase}}5.09 }}
+{{Election box turnout |votes = 129,226 |percentage = 77.58 |change = {{increase}}0.70 }}
+{{Election box total valid |votes= 129,096}}
+{{Election box registered electors |reg. electors = 166,566 |ref = |change = {{increase}}14.68 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}4.20 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Prabhakara Bangera |party = Bharatiya Janata Party |votes = 45,042 |percentage = 41.46 |change = {{increase}}10.13 }}
+{{Election box candidate with party link |candidate = K. Gangadhara Gowda |party = Indian National Congress |votes = 39,781 |percentage = 36.62 |change = {{increase}}7.72 }}
+{{Election box candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Janata Dal (Secular) |votes = 23,805 |percentage = 21.91 |change = ''New'' }}
+{{Election box margin of victory |votes = 5,261 |percentage = 4.84 |change = {{decrease}}2.34 }}
+{{Election box turnout |votes = 111,658 |percentage = 76.88 |change = {{decrease}}0.13 }}
+{{Election box total valid |votes= 108,628}}
+{{Election box rejected |votes = 2,996 |percentage = 2.68 |change = {{increase}}1.67 }}
+{{Election box registered electors |reg. electors = 145,239 |ref = |change = {{increase}}6.93 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Janata Dal |swing = {{increase}}2.95 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Janata Dal |votes = 39,871 |percentage = 38.51 |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Prabhakara Bangera |party = Bharatiya Janata Party |votes = 32,433 |percentage = 31.33 |change = {{increase}}22.31 }}
+{{Election box candidate with party link |candidate = K. Gangadhara Gowda |party = Indian National Congress |votes = 29,918 |percentage = 28.90 |change = {{decrease}}16.05 }}
+{{Election box candidate with party link |candidate = Chandra Shekara Poojary |party = Karnataka Pradesh Congress Committee |votes = 1,068 |percentage = 1.03 |change = ''New'' }}
+{{Election box margin of victory |votes = 7,438 |percentage = 7.18 |change = {{increase}}5.85 }}
+{{Election box turnout |votes = 104,600 |percentage = 77.01 |change = {{increase}}2.87 }}
+{{Election box total valid |votes= 103,535}}
+{{Election box rejected |votes = 1,059 |percentage = 1.01 |change = {{decrease}}3.17 }}
+{{Election box registered electors |reg. electors = 135,824 |ref = |change = {{increase}}5.87 }}
+{{Election box gain |winner = Janata Dal |loser = Indian National Congress |swing = {{decrease}}6.44 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical20Report20karnataka201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical20Report20karnataka201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Gangadhara Gowda |party = Indian National Congress |votes = 40,964 |percentage = 44.95 |change = {{increase}}3.53 }}
+{{Election box candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Independent politician |votes = 39,754 |percentage = 43.62 |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Prabhakara Bangera |party = Bharatiya Janata Party |votes = 8,225 |percentage = 9.02 |change = {{decrease}}42.09 }}
+{{Election box candidate with party link |candidate = J. B. Pereira |party = Janata Party |votes = 1,661 |percentage = 1.82 |change = ''New'' }}
+{{Election box margin of victory |votes = 1,210 |percentage = 1.33 |change = {{decrease}}8.36 }}
+{{Election box turnout |votes = 95,116 |percentage = 74.14 |change = {{increase}}2.91 }}
+{{Election box total valid |votes= 91,138}}
+{{Election box rejected |votes = 3,978 |percentage = 4.18 |change = {{increase}}3.25 }}
+{{Election box registered electors |reg. electors = 128,299 |ref = |change = {{increase}}38.64 }}
+{{Election box gain |winner = Indian National Congress |loser = Bharatiya Janata Party |swing = {{decrease}}6.16 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical20Report20Karnataka201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical20Report20Karnataka201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Bharatiya Janata Party |votes = 33,378 |percentage = 51.11 |change = {{decrease}}11.05 }}
+{{Election box candidate with party link |candidate = Lokeshwari Vinayachandra |party = Indian National Congress |votes = 27,048 |percentage = 41.42 |change = {{increase}}3.58 }}
+{{Election box candidate with party link |candidate = M. S. Prabhakara Sampigethaya |party = Janata Party |votes = 4,146 |percentage = 6.35 |change = ''New'' }}
+{{Election box margin of victory |votes = 6,330 |percentage = 9.69 |change = {{decrease}}14.63 }}
+{{Election box turnout |votes = 65,922 |percentage = 71.23 |change = {{decrease}}0.66 }}
+{{Election box total valid |votes= 65,306}}
+{{Election box rejected |votes = 616 |percentage = 0.93 |change = {{decrease}}0.41 }}
+{{Election box registered electors |reg. electors = 92,543 |ref = |change = {{increase}}14.67 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}11.05 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical20Report20198320karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical20Report20198320karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Vasantha Bangera]] |party = Bharatiya Janata Party |votes = 35,579 |percentage = 62.16 |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Gangadhara Gowda |party = Indian National Congress |votes = 21,660 |percentage = 37.84 |change = {{increase}}34.37 }}
+{{Election box margin of victory |votes = 13,919 |percentage = 24.32 |change = {{increase}}6.79 }}
+{{Election box turnout |votes = 58,018 |percentage = 71.89 |change = {{decrease}}4.50 }}
+{{Election box total valid |votes= 57,239}}
+{{Election box rejected |votes = 779 |percentage = 1.34 |change = {{decrease}}0.88 }}
+{{Election box registered electors |reg. electors = 80,703 |ref = |change = {{increase}}7.10 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress (I) |swing = {{increase}}6.63 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical20Report20Karnataka201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical20Report20Karnataka201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Gangadhara Gowda |party = Indian National Congress (I) |votes = 31,255 |percentage = 55.53 |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Chidananda |party = Janata Party |votes = 21,388 |percentage = 38.00 |change = ''New'' }}
+{{Election box candidate with party link |candidate = G. N. Bhide |party = Indian National Congress |votes = 1,952 |percentage = 3.47 |change = {{decrease}}54.50 }}
+{{Election box candidate with party link |candidate = M. S. Prabhakara Sampigethaya |party = Independent politician |votes = 1,463 |percentage = 2.60 |change = ''New'' }}
+{{Election box margin of victory |votes = 9,867 |percentage = 17.53 |change = {{decrease}}21.21 }}
+{{Election box turnout |votes = 57,563 |percentage = 76.39 |change = {{increase}}7.54 }}
+{{Election box total valid |votes= 56,287}}
+{{Election box rejected |votes = 1,276 |percentage = 2.22 |change = {{increase}}2.22 }}
+{{Election box registered electors |reg. electors = 75,354 |ref = |change = {{increase}}22.00 }}
+{{Election box gain |winner = Indian National Congress (I) |loser = Indian National Congress |swing = {{decrease}}2.44 }}
+{{Election box end}}
+
+=== Assembly Election 1972 ===
+{{Election box begin |title = [[1972 Mysore State Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1972 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-url=https://web.archive.org/web/20101006074555/http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = K. Subramanya Gowda |party = Indian National Congress |votes = 24,126 |percentage = 57.97 |change = {{increase}}11.41 }}
+{{Election box candidate with party link |candidate = K. Chidananda |party = Indian National Congress (Organisation) |votes = 8,004 |percentage = 19.23 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Nemiraja Shetty |party = Bharatiya Jana Sangh |votes = 6,714 |percentage = 16.13 |change = {{increase}}0.48 }}
+{{Election box candidate with party link |candidate = K. V. Yelachithaya |party = Communist Party of India (Marxist) |votes = 2,220 |percentage = 5.33 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Ishwara Bhat |party = Swatantra Party |votes = 552 |percentage = 1.33 |change = {{decrease}}20.37 }}
+{{Election box margin of victory |votes = 16,122 |percentage = 38.74 |change = {{increase}}13.88 }}
+{{Election box turnout |votes = 42,526 |percentage = 68.85 |change = {{increase}}2.01 }}
+{{Election box total valid |votes= 41,616}}
+{{Election box registered electors |reg. electors = 61,764 |ref = |change = {{increase}}16.05 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}11.41 }}
+{{Election box end}}
+
+=== Assembly Election 1967 ===
+{{Election box begin |title = [[1967 Mysore State Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1967 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical20Report20Mysore201967.pdf |archive-url=https://web.archive.org/web/20101006083645/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical20Report20Mysore201967.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Bantwal Vaikunta Baliga]] |party = Indian National Congress |votes = 15,476 |percentage = 46.56 |change = {{increase}}0.38 }}
+{{Election box candidate with party link |candidate = J. B. Pereira |party = Swatantra Party |votes = 7,213 |percentage = 21.70 |change = {{decrease}}14.36 }}
+{{Election box candidate with party link |candidate = K. R. Naika |party = Independent politician |votes = 5,345 |percentage = 16.08 |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. V. Nayak |party = Bharatiya Jana Sangh |votes = 5,203 |percentage = 15.65 |change = ''New'' }}
+{{Election box margin of victory |votes = 8,263 |percentage = 24.86 |change = {{increase}}14.74 }}
+{{Election box turnout |votes = 35,574 |percentage = 66.84 |change = {{increase}}6.53 }}
+{{Election box total valid |votes= 33,237}}
+{{Election box registered electors |reg. electors = 53,223 |ref = |change = {{decrease}}10.69 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}0.38 }}
+{{Election box end}}
+
+=== Assembly Election 1962 ===
+{{Election box begin |title = [[1962 Mysore State Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1962 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-url=https://web.archive.org/web/20101006093153/http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Bantwal Vaikunta Baliga]] |party = Indian National Congress |votes = 15,991 |percentage = 46.18 |change = {{decrease}}23.57 }}
+{{Election box candidate with party link |candidate = K. B. Jinaraja Hegde |party = Swatantra Party |votes = 12,486 |percentage = 36.06 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Rama Naik |party = Independent politician |votes = 4,730 |percentage = 13.66 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Vishwanath Shenoy |party = Bharatiya Jana Sangh |votes = 1,418 |percentage = 4.10 |change = ''New'' }}
+{{Election box margin of victory |votes = 3,505 |percentage = 10.12 |change = {{decrease}}29.37 }}
+{{Election box turnout |votes = 35,940 |percentage = 60.31 |change = {{increase}}8.33 }}
+{{Election box total valid |votes= 34,625}}
+{{Election box registered electors |reg. electors = 59,594 |ref = |change = {{increase}}5.07 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}23.57 }}
+{{Election box end}}
+
+=== Assembly Election 1957 ===
+{{Election box begin |title = [[1957 Mysore State Legislative Assembly election]] : Belthangady <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1957 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-url=https://web.archive.org/web/20120111195053/http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-date=11 January 2012|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Ratnavarma Heggade]] |party = Indian National Congress |votes = 20,563 |percentage = 69.75 |change = ''New'' }}
+{{Election box candidate with party link |candidate = Shenoy Ramanath |party = Independent politician |votes = 8,920 |percentage = 30.25 |change = ''New'' }}
+{{Election box margin of victory |votes = 11,643 |percentage = 39.49 |change = }}
+{{Election box turnout |votes = 29,483 |percentage = 51.98 |change = }}
+{{Election box total valid |votes= 29,483}}
+{{Election box registered electors |reg. electors = 56,721 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |swing = }}
+{{Election box end}}
+
+==Notes==
+{{Reflist}}
+
+{{Vidhan Sabha constituencies of Karnataka}}
+{{coord|12.99|75.28|display=title}}
+
+[[Category:Dakshina Kannada district]]
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1956]]
+[[Category:1956 establishments in Mysore State]]

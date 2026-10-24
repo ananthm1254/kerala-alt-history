@@ -1,0 +1,37 @@
+# Development Fund v1 (timeline/1951/_year.md part 1, approved by the user 2026-10-22: B1, B3, B4, C1, D1, D2).
+# Amounts in Rs lakh. `null` = not yet researched (T-0027); the kit then skips that piece and says so in `out["skipped"]`.
+act_from: "1951-08"                     # B1 (a): the Kerala Development Fund Act, with the ME 1127 budget
+# Shares of the gross fund (the reserve's 0.30 stays in commodities.yaml split.reserve_share). The transfer from the
+# commodities kit is divided in proportion: 0.30 : 0.30 : 0.10. A-51d: the industry 0.40 is split 75/25.
+accounts: {edu_health: 0.30, industry_jv: 0.30, private_credit: 0.10}
+running_cost_cap:                       # B4 (a), A-51c (Claude, weak)
+  share_of_revenue_growth: 0.3333
+  revenue_base_year: 1950               # user 2026-10-22: the pre-boom 1950 budget is the base (1951 was the boom peak,
+                                        # so growth from it stayed zero in 1952 and nothing could open; T-0029 review)
+power:                                  # D1: industry needs power; hydro supplies it
+  base_mw: 38.5                         # canon: Pallivasal I and II (state/world-state.md, 1947)
+  base_load_mw_1951: 30.0               # A-51m (Claude, moderate; T-0033, research/real-power-travancore-cochin-1948-1956.md):
+                                        # 1948-49 Pallivasal peak 17.5 MW with 3.5 MW of FACT and aluminium load cut, plus
+                                        # Papanasam and Trivandrum thermal: about 25 MW uncut; 6% a year to 1951 and
+                                        # Malabar's ~1.5 MW give about 30 (1951 generation 163.8 MU = 18.7 MW average)
+  base_load_growth_pa: 0.08             # A-51m: real sales grew 6% a year while supply was short (1948-51) and 11% in
+                                        # 1951-56 including the aluminium smelter's doubling; 8% between
+private_credit:                         # D2 (a): Industrial Bank credit line for local private firms (A-51n, Claude, weak)
+  lend_max_lakh_pa: 30.0                # how fast local firms can take up the line
+  loan_years: 7                         # as the World Bank's 7-year machinery loans (India 1949, Pakistan 1952;
+                                        # research/real-external-finance-1948-1958.md)
+  interest_pa: 0.05
+  default_pa: 0.03
+  output_per_lakh_capital: 0.33         # a capital-output ratio of about 3 (weak; not found in the First Plan review)
+  jobs_per_lakh_capital: 10             # about Rs 10,000 of capital a job (weak)
+risk:                                   # delay and overrun draws by kind (lognormal multipliers; A-51o, Claude, weak)
+  default: {delay_median: 1.2, delay_sigma: 0.2, overrun_median: 1.15, overrun_sigma: 0.15}
+  hydro:   {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}   # Poringalkuthu: work from 1946,
+                                        # first power May 1957 (Trichur gazetteer); hydro runs late
+loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead
+
+plant_strikes:                      # H6 (a), approved 2026-10-22; A-51s (Claude, weak): the base rate
+  factor: 0.7                       # approved: 0.7 times the World's rate
+  base_pa: 0.25                     # strikes a year in one new plant before the World's multipliers (weak)
+overdraft:                          # part 3 (b), approved by the user 2026-10-22 (timeline/1951/_year.md); A-51u
+  industry_jv: {limit_lakh: 300.0, rate_pa: 0.05}   # a bank loan against the Fund's later transfers (rate: Claude, weak)

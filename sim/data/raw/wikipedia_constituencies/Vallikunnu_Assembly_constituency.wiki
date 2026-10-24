@@ -1,0 +1,314 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| state = Kerala
+| name            = Vallikunnu
+| type= SLA
+| constituency_no    =  42
+| map_image = {{Photomontage
+ | photo1a      = കരിപ്പുര്‍ വിമാനത്താവളം.jpg
+ | photo2a      = Calicut university vip guest house.jpg
+ | spacing      = 1
+ | color_border = black
+ | color        = white
+ | size         = 200
+}}
+| map_caption = '''Top to bottom:'''<br/>[[Calicut International Airport]] at [[Pallikkal]], and The guesthouse of [[University of Calicut]] at [[Tenhipalam]]
+| established     = 2008
+| reservation     = None
+| electors        = 1,98,814 (2021)<ref name="turnout_2021"/>
+| mla             = [[T. V. Ibrahim]]
+| party           = {{Party index link|Indian Union Muslim League}}
+| alliance        = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Malappuram district|Malappuram]]
+}}  
+'''Vallikunnu State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Malappuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://malappuram.nic.in/constituencies
+ |title       = State Assembly Constituencies in Malappuram district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[T. V. Ibrahim]] of [[Indian Union Muslim League|IUML]].
+
+==Local self-governed segments==
+Vallikunnu Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/malappuram.html
+ |title         = Local Self Governments in Assembly Constituencies of Malappuram District
+ |access-date         = 22 August 2019
+ |archive-date         = 20 August 2019
+ |archive-url         = https://web.archive.org/web/20190820130501/http://www.ceo.kerala.gov.in/malappuram.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Vallikunnu]]
+|Grama panchayat
+|Tirurangadi
+|-
+|2
+|[[Peruvallur]]
+|Grama panchayat
+|Tirurangadi
+|-
+|3
+|[[Tenhipalam]]
+|Grama panchayat
+|Tirurangadi
+|-
+|4
+|[[Thalappara|Moonniyur]]
+|Grama panchayat
+|Tirurangadi
+|-
+|5
+|[[Idimuzhikkal|Chelembra]]
+|Grama panchayat
+|[[Kondotty Taluk|Kondotty]]
+|-
+|6
+|[[Pallikkal]]
+|Grama panchayat
+|[[Kondotty Taluk|Kondotty]]
+|}
+<mapframe text="Vallikunnu Assembly constituency" width=300 height=300 align=center >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q13112075,Q13113135,Q17420608,Q7699845,Q7912419,Q6907913"}</mapframe>
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Vallikunnu Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/vallikunnu-assembly-constituency-map.html
+ |title       = Members of Kerala Legislative Assembly: Vallikunnu
+}}</ref>
+
+'''Key'''
+
+{{Party index link|Indian Union Muslim League}}
+
+{| class="sortable" width="50%" cellpadding="2" cellspacing="0" border="1" style="border-collapse: collapse; border: 2px #000000 solid; font-size: x-big"
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Niyama Sabha
+! style="background-color:#666666; color:white" |Member
+! style="background-color:#666666; color:white" colspan="2"|Party
+! style="background-color:#666666; color:white" |Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| [[K. N. A. Khader]]
+| rowspan="4" |[[Indian Union Muslim League|IUML]]
+| rowspan="4" width="4px" style="background-color: {{party color|Indian Union Muslim League}}"|
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| 14th
+| rowspan="2" |[[P. Abdul Hameed]]
+| 2016 - 2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| 2021-2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+| [[T. V. Ibrahim]]
+| 2026-
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Vallikunnu}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League
+  |candidate  = [[T. V. Ibrahim]]
+  |votes      = 100,718
+  |percentage = 
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Left Democratic Front (Kerala) 
+  |candidate  = C. P. Musthafa
+
+  |votes      = 49,429
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = M. Preman Master
+  |votes      = 23,283
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Muhamed Musthafa Pamangadan
+  |votes      = 3,698
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party 
+  |candidate  = Abdul Azeez Kadalundi
+  |votes      = 1,575
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,261
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Muhammed Aslam V. P.
+  |votes      = 1,058
+  |percentage = 
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 51,289
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,81,022
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,98,814 registered voters in the constituency for the 2021 Kerala Assembly election.<ref name="turnout_2021">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2021, CEO Kerala
+  |url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: [[Vallikkunnu]]<ref name="result_2021">{{Cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1142.htm?ac=42|title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2021 (42-VALLIKUNNU)|access-date=|website=results.eci.gov.in|publisher=Election Commission of India}}</ref>}}
+{{Election box winning candidate with party link|
+  |party      = Indian Union Muslim League
+  |candidate  = [[P. Abdul Hameed]]
+  |votes      = 71,823
+  |percentage = 47.43
+  |change     ={{gain}}3.99
+}}
+{{Election box candidate with party link|
+  |party      = Indian National League
+  |candidate  = A. P. Abdul Wahab
+  |votes      = 57,707
+  |percentage = 38.11
+  |change     ={{gain}}3.84
+}}
+{{Election box candidate with party link|
+  |party      = Bharatiya Janata Party
+  |candidate  = Peethambaran Palat
+  |votes      = 19,853
+  |percentage = 13.11
+  |change     ={{loss}}3.54
+}}
+{{Election box candidate with party link|
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,150
+  |percentage = 0.76
+  |change     ={{gain}}0.21
+}}
+{{Election box candidate with party link|
+  |party      = Bahujan Samaj Party
+  |candidate  = Sasi Kizhakkan
+  |votes      = 881
+  |percentage = 0.58
+  |change     ={{gain}}0.07
+}}
+{{Election box margin of victory|
+   |votes      = 14,116
+   |percentage = 9.32
+   |change     ={{gain}}0.15
+}}
+{{Election box turnout|
+   |votes      = 1,51,414<ref name="result_2021"/><ref name="turnout_2021"/>
+   |percentage = 76.16<ref name="turnout_2021"/>
+   |change     ={{gain}}1.30
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Indian National League
+   |swing      = {{gain}}3.99
+}}
+{{Election box end}}
+
+===2016===
+There were 1,83,645 registered voters in Vallikunnu Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Vallikunnu]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[P. Abdul Hameed]]|votes=59,720|percentage=43.44|change={{decrease}}7.09}}
+{{Election box candidate with party link||party=Indian National League|candidate=Adv. O. K. Thangal|votes=47,110|percentage=34.27|change={{decrease}}0.26}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. Janachandran Master|votes=22,887|percentage=16.65|change={{increase}}6.85}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Nissar Methar|votes=2,975|percentage=2.16|change={{decrease}}0.19}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Haneefa Haji|votes=2,499|percentage=1.82|change={{decrease}}0.45}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=752|percentage=0.55|change=-}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Praveen Kumar|votes=705|percentage=0.51|change={{decrease}}0.01}}
+{{Election box margin of victory|
+   |votes      = 12,610
+   |percentage = 9.17
+   |change     ={{decrease}}6.83
+}}
+{{Election box turnout||votes=1,37,484|percentage=74.86|change={{increase}}2.47}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Indian National League
+   |swing      ={{decrease}}7.09
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,56,307 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Vallikunnu]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[K. N. A. Khader]]|votes=57,250|percentage=50.53|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=K .V. Sankaranarayanan|votes=39,128|percentage=34.53|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Preman|votes=11,099|percentage=9.80|change=}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Salam Mooonniyur|votes=2,666|percentage=2.35|change=}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Abdul Latheef|votes=2,571|percentage=2.27|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Neelakantan Chelari|votes=590|percentage=0.52|change=}}
+
+{{Election box margin of victory|
+   |votes      = 18,122
+   |percentage = 16.00
+   |change     =
+}}
+{{Election box turnout||votes=1,13,304|percentage=72.49|change=}}
+
+{{Election box new seat win|winner=Indian Union Muslim League}}{{Election box end}}
+
+==See also==
+* [[Vallikunnu]]
+* [[Malappuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+<!-- Inline citations added to your article will automatically display here. See en.wikipedia.org/wiki/WP:REFB for instructions on how to add citations. -->
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Malappuram district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

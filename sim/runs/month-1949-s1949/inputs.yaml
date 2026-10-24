@@ -1,0 +1,30 @@
+run_id: month-1949-s1949
+engine: month
+period: '1949'
+seed: 1949
+date_run: '2026-10-22'
+inputs:
+  approved: timeline/1949/_year.md (2026-10-22)
+  wpi_1949:
+    1949-03: 378.0
+    1949-08: 380.0
+    1949-12: 391.0
+  growth_per_head_e1: -0.007193077116142144
+  food_shock: 0.07710649253912606
+  cpk_switch: 1949-04
+  hazards:
+    strike: 1.2
+    general_strike: 0.05
+    firing: 0.15
+    land_clash: 0.3
+    jenmi: 0.2
+    communal_minor: 0.6
+    communal_deadly: 0.06
+    tamil: 0.4
+    kannada: 0.15
+    epidemic: 0.5
+    landslide: 0.4
+    cyclone: 0.05
+    bank: 0.1
+    crown: 0.02
+shocks: []

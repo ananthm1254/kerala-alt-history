@@ -4,7 +4,10 @@
 
 ## Timeline entries
 - Pre-1947: one file per year, `timeline/1802.md`.
-- 1947 onward: one file per month, `timeline/1953/04.md`.
+- 1947 onward: one file per month, `timeline/1953/04.md`, plus a year file `timeline/1953/_year.md` (the year
+  proposal, then the overview). From 1947 the month format is the template `timeline/_templates/month.md`,
+  instantiated by `tools/month_plan.py` with only the sections due that month (`sim/MONTHLY.md` §4). It supersedes
+  the short example below, which shows the line style.
 - Format:
 
 ```markdown

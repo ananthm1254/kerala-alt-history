@@ -1,0 +1,300 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| state = Kerala
+| name            = Wandoor
+| type=  SLA
+| constituency_no    =  36
+| map_image = Wandoor Town 2017.jpg
+| map_caption = [[Wandoor]]
+| established     = 1977
+| reservation     = SC
+| district        = [[Malappuram district|Malappuram]]
+| mla             = [[A. P. Anil Kumar]]
+| party           = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance        = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| electors        = 2,26,426 (2021)<ref name="turnout_2021"/>
+}}  
+'''Wandoor State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Wayanad Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://malappuram.nic.in/constituencies
+ |title       = State Assembly Constituencies in Malappuram district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[A. P. Anil Kumar]] of [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Wandoor Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/malappuram.html
+ |title         = Local Self Governments in Assembly Constituencies of Malappuram District
+ |access-date         = 22 August 2019
+ |archive-date         = 20 August 2019
+ |archive-url         = https://web.archive.org/web/20190820130501/http://www.ceo.kerala.gov.in/malappuram.html
+ |url-status         = dead
+ }}</ref>
+
+{|class="wikitable sortable" style="margin: 1em 1em 1em 0; background-color: #f9f9f9; font-size: 95%;" 
+|- style="background-color:#CCCCCC" align="center"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Wandoor]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|2
+|[[Mampad]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|3
+|[[Thiruvali]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|4
+|[[Chokkad]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|5
+|[[Kalikavu]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|6
+|[[Karuvarakundu]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|7
+|[[Tuvvur|Thuvvoor]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|-
+|8
+|[[Porur, Malappuram|Porur]]
+|Grama panchayat
+|[[Nilambur (Taluk)|Nilambur]]
+|}
+<mapframe text="Wandoor Assembly constituency" width=300 height=300 align=center >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q13113861,Q13112521,Q16135436,Q20578794,Q13111192,Q13111031,Q13112567,Q16136594"}</mapframe>
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Wandoor Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/wandoor-assembly-constituency-map.html
+ |title       = Members of Kerala Legislative Assembly: Wandoor
+}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan="2"|Party
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| [[Vella Eacharan]]
+| {{Full party name with color|rowspan=5|Indian National Congress}}
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| M. A. Kuttappan
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| rowspan="3" |[[Pandalam Sudhakaran]]
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| [[N. Kannan]]
+| {{Full party name with color|Communist Party of India (Marxist)}}
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="6" |[[A. P. Anil Kumar]]
+| {{Full party name with color|rowspan=6|Indian National Congress}}
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+There were registered voters in the constituency for the 2026 Kerala Assembly election.<ref name="turnout_2026">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2026, CEO Kerala
+  |url=
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+
+{{Election box begin|title=[[2026 Kerala Legislative Assembly election]]: [[Wandoor]]<ref name="result_2026">{{Cite web
+  |url=https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S1136.htm
+  |title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2026 (36-WANDOOR)
+  |access-date=
+  |website=results.eci.gov.in
+  |publisher=Election Commission of India
+}}</ref>}}
+
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[A. P. Anil Kumar]]
+  |votes      = 121,074
+  |percentage = 59.59
+  |change     = {{gain}}8.15
+}}
+
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=Dr. K. K. Damodaran|votes=73,135|percentage=36.00|change={{loss}}6.28}}
+
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=E. P. Kumaradas|votes=6,018|percentage=2.96|change={{loss}}1.19}}
+{{Election box candidate with party link|party=Independent|candidate=Anilkumar S/o Kuttan|votes=1,267|percentage=0.62|change=-}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,674|percentage=0.82|change={{gain}}0.43}}
+{{Election box margin of victory
+   |votes      = 47,939
+   |percentage = 23.60
+   |change     = {{gain}}14.44
+}}
+
+{{Election box turnout|votes=2,03,168|percentage=|change=}}
+
+{{Election box hold with party link
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India (Marxist)
+   |swing      = {{gain}}8.30
+}}
+
+{{Election box end}}
+
+=== 2021 ===
+There were 2,26,426 registered voters in the constituency for the 2021 Kerala Assembly election.<ref name="turnout_2021">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2021, CEO Kerala
+  |url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: [[Wandoor]]<ref name="result_2021">{{Cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1136.htm?ac=36|title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2021 (36-WANDOOR)|access-date=|website=results.eci.gov.in|publisher=Election Commission of India}}</ref>}}
+{{Election box winning candidate with party link|
+  |party      = Indian National Congress
+  |candidate  = [[A. P. Anil Kumar]]
+  |votes      = 87,415
+  |percentage = 51.44
+  |change     ={{loss}}1.15
+}}
+{{Election box candidate with party link|
+  |party      = Communist Party of India (Marxist)
+  |candidate  = P. Midhuna
+  |votes      = 71,852
+  |percentage = 42.28
+  |change     ={{gain}}5.00
+}}
+{{Election box candidate with party link|
+  |party      = Bharatiya Janata Party
+  |candidate  = Dr. P. C. Vijayan
+  |votes      = 7,057
+  |percentage = 4.15
+  |change     ={{loss}}1.93
+}}
+{{Election box candidate with party link|
+  |party      = Welfare Party of India
+  |candidate  = Krishnan. C
+  |votes      = 2,943
+  |percentage = 1.73
+  |change     ={{loss}}0.45
+}}
+{{Election box candidate with party link|
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 664
+  |percentage = 0.39
+  |change     ={{loss}}0.13
+}}
+{{Election box margin of victory|
+   |votes      = 15,563
+   |percentage = 9.16
+   |change     ={{loss}}6.15
+}}
+{{Election box turnout|
+   |votes      = 1,69,931<ref name="result_2021"/><ref name="turnout_2021"/>
+   |percentage = 75.05<ref name="turnout_2021"/>
+   |change     ={{gain}}0.89
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India (Marxist)
+   |swing      ={{loss}}1.15
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 2,10,149 registered voters in Wandoor Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Wandoor]]}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=[[A. P. Anil Kumar]]|votes=81,964|percentage=52.59|change={{decrease}}5.91}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=K. Nishanth|votes=58,100|percentage=37.28|change={{increase}}0.59}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Sunitha Mohandas|votes=9,471|percentage=6.08|change={{increase}}3.90}}
+{{Election box candidate with party link||party=Welfare Party of India|candidate=Krishnan Kuniyil|votes=3,399|percentage=2.18|change=-}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Krishnan Eranhikkal|votes=1,178|percentage=0.76|change={{decrease}}0.51}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Velayudhan Venniyur|votes=920|percentage=0.59|change=-}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=808|percentage=0.52|change=-}}
+{{Election box margin of victory|
+   |votes      = 23,864
+   |percentage = 15.31
+   |change     ={{decrease}}6.50
+}}
+{{Election box turnout||votes=1,55,840|percentage=74.16|change={{increase}}0.78}}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India (Marxist)
+   |swing      ={{decrease}}5.91
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,80,715 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Wandoor]]}}
+{{Election box candidate with party link||party=Indian National Congress|candidate=[[A. P. Anil Kumar]]|votes=77,580|percentage=58.50|change=}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=V. Rameshan|votes=48,661|percentage=36.69|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Kotheri Ayyapan|votes=2,885|percentage=2.18|change=}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Krishnan Eranhikkal|votes=1,682|percentage=1.27|change=}}{{Election box candidate with party link||party=Independent politician|candidate=P. Anil Kumar|votes=953|percentage=0.72|change=}}
+
+{{Election box candidate with party link||party=Independent politician|candidate=T. C. Theyyan|votes=849|percentage=0.64|change=}}
+
+{{Election box margin of victory|
+   |votes      = 28,919
+   |percentage = 21.81
+   |change     =
+}}
+{{Election box turnout||votes=1,32,610|percentage=73.38|change=}}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India (Marxist)
+   |swing      =
+}}
+{{Election box end}}
+
+==See also==
+* [[Wandoor]]
+* [[Malappuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+{{coords|11.20|76.23|display=title}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Malappuram district]]
+[[Category:1977 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1977]]

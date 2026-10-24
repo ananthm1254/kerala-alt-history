@@ -1,0 +1,409 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}   
+{{Infobox Indian constituency
+| name            = Thrikkakara
+| type  = SLA
+| state    =  Kerala
+| constituency_no    =  83
+| map_image = Kochi Metro train at Palarivattom, Aug 2017.jpg
+| map_caption = [[Kochi Metro]] at [[Palarivattom]] in Thrikkakkara Assembly constituency
+| established     = 2008
+| reservation     = None
+| electors        = 1,81,261 (2016)
+| mla             = [[Uma Thomas]]
+| party           = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance        = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Ernakulam district|Ernakulam]]
+}}  
+'''Thrikkakara State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Ernakulam Lok Sabha constituency]].<ref>{{cite web
+|url         = https://ernakulam.nic.in/legislative-assembly
+|title       = State Assembly Constituencies in Ernakulam district, Kerala
+}}</ref> Since the [[2026 Kerala Legislative Assembly election]], [[Uma Thomas]] of [[Indian National Congress|INC]] is the MLA.
+
+==Local self-governed segments==
+Thrikkakara Assembly constituency is composed of the following 22 wards of the [[Kochi Municipal Corporation]] ([[Edappally]] zone and [[Vyttila]] zone), and one [[Municipalities of Kerala|municipality]] in [[Kanayannur]] [[Tehsil|Taluk]]:<ref name="ekm">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/ernakulam.html
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly constituencies in Ernakulam district, Kerala.
+}}</ref>
+[[File:Thrikkakara Assembly Constituency 2022.png|thumb|Map of Thrikkakara Assembly constituency]]
+{|class="wikitable sortable" style="font-size: 95%;" 
+|+ '''Wards of [[Kochi Municipal Corporation]] in Thrikkakara Assembly constituency'''
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+!width="20px" |Ward no.
+!width="75px" |Name
+|-
+|35
+|Ponekkara
+|37
+|[[Edappally]]
+|38
+|Devankulangara
+|-
+|39
+|Karukapally
+|40
+|Mamangalam
+|41
+|Padivattom
+|-
+|42
+|[[Vennala]]
+|43
+|[[Palarivattom]]
+|44
+|Karanakkodam
+|-
+|45
+|[[Thammanam]]
+|46
+|Chakkaraparambu
+|47
+|Chalikkavattam
+|-
+|48
+|Ponnurunni East
+|49
+|[[Vyttila]]
+|50
+|Chambakkara
+|-
+|51
+|[[Poonithura]]
+|52
+|[[Vyttila]] Janata
+|53
+|Ponnurunni
+|-
+|54
+|[[Elamkulam, Kochi|Elamkulam]]
+|55
+|Giri Nagar
+|56
+|[[Panampilly Nagar]]
+|-
+|57
+|[[Kadavanthra]]
+|
+|
+|
+|
+|}
+{{notelist}}
+All of the above 22 wards are included in [[Kanayannur]] Taluk.
+{|class="wikitable sortable" style="font-size: 95%;" 
+|+'''Other Local Bodies in Thrikkakara Assembly constituency'''
+|-
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Local Body Type
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Thrikkakkara]]
+|[[Municipalities of Kerala|Municipality]]
+|[[Kanayannur]]
+|}
+
+== Members of Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<br />
+
+{| class="wikitable"
+! Election
+! Niyama<br>Sabha
+! Name
+! colspan="2"|Party
+! Tenure
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+|[[Benny Behanan]]
+| {{Full party name with color|Indian National Congress|rowspan=5}}
+|2011–2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+| rowspan="2" |[[P. T. Thomas]]
+|2016–2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+| rowspan="2" |15th
+|2021–2021
+|-
+| [[2022 elections in India|2022]]^
+|rowspan=2|[[Uma Thomas]]<ref name="UDF retains Thrikkakara with record margin">{{cite news |last1=The Hindu |first1= |title=UDF retains Thrikkakara with record margin |url=https://www.thehindu.com/news/national/kerala/thrikkakara-byelection-results/article65490155.ece |accessdate=12 February 2023 |date=3 June 2022 |archiveurl=https://web.archive.org/web/20230212162310/https://www.thehindu.com/news/national/kerala/thrikkakara-byelection-results/article65490155.ece |archivedate=12 February 2023 |language=en-IN}}</ref>
+|2022 – 2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|2026 – present
+|-
+|}
+^[[2022 elections in India|2022]] by-election
+
+== Election results ==
+
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Thrikkakara}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[Uma Thomas]]
+  |votes      = 83375
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = CPI(M)
+  |candidate  = Adv. Pushpa Das
+  |votes      = 33,164
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Twenty20 Party 
+  |candidate  = Akhil Marar
+  |votes      = 21,424
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Aam Aadmi Party
+  |candidate  = Jose George
+  |votes      = 605
+  |percentage = 
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = Alosius Kollannur
+  |votes      = 551
+  |percentage = 
+  |change     = 
+}}
+
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,353
+  |percentage = 
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 50,211
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 140,472
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2022 by-election ===
+{{Election box begin | title= [[2022 elections in India#Kerala|Kerala Assembly by election, 2022]]: [[Thrikkakara]] }}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[Uma Thomas]]
+  |votes      = 72,770
+  |percentage = 53.76
+  |change     = {{increase}}9.94
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India (Marxist)
+  |candidate  = Jo Joseph
+  |votes      = 47,754
+  |percentage = 35.28
+  |change     = {{decrease}}1.27
+}}
+{{Election box candidate with party link
+  |party      = Bharatiya Janata Party
+  |candidate  = A. N. Radhakrishnan
+  |votes      = 12,957
+  |percentage = 9.57
+  |change     = {{decrease}}6.13
+}}
+{{Election box candidate with party link
+  |party      = NOTA
+  |candidate  = None of the Above
+  |votes      = 1,111		
+  |percentage = 0.82
+  |change     =
+}} 
+{{Election box majority
+  |votes      = 25,016
+  |percentage = 18.48
+  |change     = 
+ }}
+{{Election box turnout
+  |votes      = 135,349
+  |percentage = 68.75
+  |change     = 
+ }}
+{{Election box hold with party link
+  |winner = Indian National Congress
+  |swing =
+ }}
+{{Election box end}}
+
+===2021===
+There were 1,80,733 registered voters in the constituency for the 2016 Kerala Assembly election.
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Thrikkakara}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[P. T. Thomas]]
+  |votes      = 59,839
+  |percentage = 
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Left Democratic Front (Kerala)
+  |candidate  = Dr. J. Jacob
+  |votes      = 45,510
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP 
+  |candidate  = S. Saji
+  |votes      = 15,483
+  |percentage = 
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Twenty20 Party
+  |candidate  = Dr. Terry Thomas
+  |votes      = 13,897
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 695
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = P. M. Shibu
+  |votes      = 331
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Riyas Yusuf
+  |votes      = 298
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = Krishnaprasad
+  |votes      = 181
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Jinu
+  |votes      = 143
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Binoj
+  |votes      = 134
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Subin
+  |votes      = 59
+  |percentage = 
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 14,329
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,35,875
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian National Congress
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,81,261 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: [[Thrikkakara]]}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[P. T. Thomas]]|votes=61,268|percentage=45.42|change={{decrease}}10.46|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[Sebastian Paul]]|votes=49,455|percentage=36.55|change={{decrease}}0.32|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=S. Saji|votes=21,247|percentage=15.70|change={{increase}}10.66|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,275|percentage=0.94|change=-|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=K. M. Shajahan|votes=956|percentage=0.71|change={{decrease}}0.03|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Shibu P. A.|votes=346|percentage=0.26|change={{decrease}}0.08|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Vinod P. K.|votes=302|percentage=175|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Silvi Sunil|votes=147|percentage=0.11|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Sreedharan|votes=82|percentage=0.06|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Lal Viswan|votes=60|percentage=0.04|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Rahul R.|votes=58|percentage=0.04|change=}}{{Election box candidate with party link|party=Independent politician|candidate=P. H. Ramachandran|votes=52|percentage=0.04|change=}}{{Election box margin of victory||votes=11,966|percentage=8.87|change={{decrease}}8.14}}
+{{Election box turnout||votes=1,35,304|percentage=74.65|change={{decrease}}0.94}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing={{decrease}}10.46}}{{Election box end}}
+
+=== 2011 ===
+There were 1,59,877 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Thrikkakara}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[Benny Behanan]]|votes=65,854|percentage=55.88|change=|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=M. E. Hassainar|votes=43,448|percentage=36.87|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=N. Saji Kumar|votes=5,935|percentage=5.04|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Hassainar|votes=933|percentage=0.79|change=-|}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Abdul Salam Parakkadan|votes=869|percentage=0.74|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Benny George|votes=410|percentage=0.35|change=-|}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Shereef Thankayathil|votes=404|percentage=0.34|change=|}}
+
+{{Election box margin of victory||votes=22,406|percentage=17.01|change=}}
+{{Election box turnout||votes=1,17,853|percentage=73.71|change={{decrease}}0.26}}
+
+{{Election box new seat win|winner=Indian National Congress}}{{Election box end}}
+
+==See also==
+* [[Thrikkakara]]
+* [[Ernakulam district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Ernakulam district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

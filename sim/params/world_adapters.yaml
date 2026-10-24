@@ -1,0 +1,16 @@
+# Constants the World adapters pass to the wrapped engines (A-WO3). Values as in the 1949 canon (sim/periods/y1949.py).
+politics:
+  union: 0.37          # A-L2: organised share of modern workers (1949 value, held until the labour engine, P3)
+  lang_status: 0.7     # as in 1947-49
+  food_premium_weight: 0.5
+  # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
+  # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
+  elections:
+    "1951": {month: "1951-02", system: constitution, cutoff: "1950-12", mmp_rule: null}   # approved E1 (a), E2 (c),
+                                            # 2026-10-22: February 1951; the Assembly's electoral chapter if decided
+                                            # by December 1950, else FPTP; an MMP design comes back to the user (C2)
+  autonomous: false   # true only for long exploratory runs: elections are run and applied without halting (never canon)
+econ:
+  mode: sovereign
+  seed: 1949           # the seed the approved 1949 run used for E1 (feeds.run_canon(1949, seed=1949)); A-WO2
+  ledger: true         # apply sim/params/policy_ledger.yaml (A-LG1, A-LG2)

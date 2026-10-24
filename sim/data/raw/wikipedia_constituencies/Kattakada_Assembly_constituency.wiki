@@ -1,0 +1,193 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use Indian English|date=February 2023}}
+{{Use dmy dates|date=July 2019}}
+{{Infobox Indian constituency
+| state       = Kerala
+| name            = Kattakada
+| type  = SLA
+| loksabha_cons    = [[Attingal Lok Sabha constituency|Attingal]]
+| constituency_no    =  138
+| map_image = Kattakada1763.jpg
+ | map_caption = [[Kattakada]] Bus Terminal and Shopping Complex
+| established     = 2008
+| district        = [[Thiruvananthapuram district|Thiruvananthapuram]]
+| reservation     = None
+| electors        = 1,96,792 (2021)
+| mla             = [[M. R. Baiju]]
+| party           = [[Indian National Congress|INC]]
+| latest_election_year            = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Kattakada''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Attingal Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://trivandrum.nic.in/constituencies
+ |website         = trivandrum.nic.in
+ |title         = State Assembly Constituencies in Thiruvananthapuram district
+ |access-date         = 16 March 2020
+ |archive-date         = 10 August 2020
+ |archive-url         = https://web.archive.org/web/20200810052516/https://trivandrum.nic.in/constituencies/
+ |url-status         = live
+ }}</ref> As of the [[2026 Kerala Legislative Assembly election|2026
+assembly election]], the current MLA is M.R Baiju of the [[Indian National Congress|INC]].
+
+==Local self-governed segments==
+Kattakada Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Thiruvananthapuram District
+ |access-date         = 14 March 2021
+ |archive-date         = 29 November 2023
+ |archive-url         = https://web.archive.org/web/20231129052856/https://www.ceo.kerala.gov.in/thiruvananthapuram.html
+ |url-status         = dead
+ }}</ref>
+
+{|class="wikitable sortable" style="font-size:95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+!width="60px" |[[2025 Kerala local elections|Ruling alliance]]
+|-
+|1
+|[[Kattakada]]
+|Grama panchayat
+|[[Kattakada]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+|-
+|2
+|[[Malayinkeezhu]]
+|Grama panchayat
+|[[Kattakada]]
+| style="text-align: center; background-color:{{party color|United  Democratic Front (Kerala)}};"|[[United  Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]] 
+|-
+|3
+|[[Maranalloor]]
+|Grama panchayat
+|[[Kattakada]]
+| style="text-align: center; background-color:{{party color|National Democratic Front}};"|[[National Democratic Front (India)|<span style="color:white;">'''NDA'''</span>]] 
+|-
+|4
+|[[Vilappil]]
+|Grama panchayat
+|[[Kattakada]]
+| style="text-align: center; background-color:{{party color|National Democratic Front}};"|[[National Democratic Front (India)|<span style="color:white;">'''NDA'''</span>]] 
+|-
+|5
+|[[Vilavoorkkal]]
+|Grama panchayat
+|[[Kattakada]]
+| style="text-align: center; background-color:{{party color|United  Democratic Front (Kerala)}};"|[[United  Democratic Front (Kerala)|<span style="color:white;">'''UDF'''</span>]] 
+|-
+|6
+|[[Pallichal]]
+|Grama panchayat
+|[[Neyyattinkara (tehsil)|Neyyattinkara]]
+| style="text-align: center; background-color:{{party color|Left Democratic Front (Kerala)}};"|[[Left Democratic Front (Kerala)|<span style="color:white;">'''LDF'''</span>]] 
+|}
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:<ref>{{Cite web|title=Kattakkada Assembly Election Results 2016, Winning MLA List, Constituency Map|url=https://www.mapsofindia.com/assemblypolls/kerala/kattakkada-assembly-constituency-map.html|access-date=2020-06-04|website=www.mapsofindia.com|archive-date=4 June 2020|archive-url=https://web.archive.org/web/20200604132719/https://www.mapsofindia.com/assemblypolls/kerala/kattakkada-assembly-constituency-map.html|url-status=live}}</ref>
+
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan=2|Party
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|[[N. Sakthan|N. Shakthan]]
+| {{Full party name with color|Indian National Congress}}
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="2" | [[I. B. Sathish]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)|dab=y}}
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|[[M. R. Baiju]]
+| {{Full party name with color|Indian National Congress}}
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kattakada}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[M. R. Baiju]]|votes=56,846|percentage=38.87|change={{gain}}9.32}} 
+{{Election box candidate with party link|party=CPI(M)|candidate=[[I. B. Sathish]]|votes=49,710|percentage=33.99|change={{loss}}11.50}}
+{{Election box candidate with party link|party=BJP|candidate=P. K. Krishnadas|votes=38,231|percentage=26.14|change={{gain}}2.37}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Nobil M D|votes=433|percentage=0.30|change={{loss}}0.13}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist-Leninist) Liberation|candidate=Adv. Jayakumar Theertham|votes=262|percentage=0.18|change=-|}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=762|percentage=0.52|change={{gain}}0.04}}
+{{Election box margin of victory|
+   |votes      = 7,136
+   |percentage = 4.87
+   |change     = {{loss}}11.07}}
+
+{{Election box turnout||votes=1,46,244|percentage=82.20|change={{gain}}7.81}}
+{{Election box gain with party link|
+   |winner     =Indian National Congress 
+   |loser        =Communist Party of India (Marxist)
+   |swing      =-|
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,96,792 registered voters in Kattakkada Constituency for the 2021 Kerala Assembly election.<ref>{{Cite web |url=https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |title=Legislative Assembly 2021 |archive-url=https://web.archive.org/web/20260121075941/https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |website=ceo.kerala.gov.in |archive-date=21 January 2026 |url-status=live}}</ref>
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kattakada}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[I. B. Sathish]]|votes=66,293 |percentage=45.49 |change={{gain}}9.56}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=Malayainkeezhu Venugopal|votes=43,062|percentage=29.55|change={{loss}}5.79}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. K. Krishnadas|votes=34,642|percentage=23.77|change={{loss}}3.17}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=701|percentage=0.48|change={{loss}}0.03}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Kandala Suresh|votes=628|percentage=0.43|change={{loss}}0.06}}
+{{Election box candidate|party=Independent politician|candidate=Sreekala Nadar |votes=266|percentage=0.18|change=–}}
+{{Election box candidate|party=Independent politician|candidate=Syriac Damian  V. P. |votes=127|percentage=0.09|change=–}}
+{{Election box margin of victory||votes=23,231|percentage=15.94|change={{gain}}15.35}}
+{{Election box turnout|votes=1,46,390|percentage=74.39|change={{decrease}}2.26}}
+
+{{Election box hold with party link|winner=Communist Party of India (Marxist)|swing={{gain}}9.56}}{{Election box end}}
+
+=== 2016 ===
+There were 1,87,392 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in|access-date=4 September 2024|archive-date=12 January 2024|archive-url=https://web.archive.org/web/20240112145155/https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016/|url-status=live}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kattakada}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[I. B. Sathish]]|votes=51,614|percentage=35.93|change=–}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[N. Sakthan]]|votes=50,765|percentage=35.34|change={{decrease}}9.29|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. K. Krishnadas|votes=38,700|percentage=26.94|change={{increase}}7.72|}}
+
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=732|percentage=0.51|change=–}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Biju S. R.|votes=709|percentage=0.49|change={{decrease}}0.62}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Ashraf Pravachambalam|votes=627|percentage=0.44|change={{decrease}}0.08|}}
+
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=S. Mini|votes=295|percentage=0.21|change=–}}{{Election box candidate with party link|party=Independent politician|candidate=K. Sasikumar|votes=192|percentage=0.13|change=–}}{{Election box margin of victory||votes=849|percentage=0.59|change=}}
+{{Election box turnout||votes=1,43,634|percentage=76.65|change={{increase}}6.09}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian National Congress|swing={{loss}}10.42}}{{Election box end}}
+
+=== 2011 ===
+There were 1,66,306 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kattakada}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=N. Shakthan|votes=52,368|percentage=44.63|change=|}}{{Election box candidate with party link|party=Independent politician|candidate=M. V. Jayadali|votes=39,452|percentage=33.62|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. K. Krishnadas|votes=22,550|percentage=19.22|change=|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Vengode Sunil Kumar|votes=1,303|percentage=1.11|change=}}{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Kattakada Rajan|votes=613|percentage=0.52|change=|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=S. Sujithra|votes=586|percentage=0.50|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Malayankeezh Rajesh|votes=475|percentage=0.40|change=}}{{Election box margin of victory||votes=12,916|percentage=11.01|change=}}
+{{Election box turnout||votes=1,17,347|percentage=70.56|change=}}
+{{Election box new seat win|winner=Indian National Congress}}{{Election box end}}
+
+==See also==
+* [[Kattakada]]
+* [[Thiruvananthapuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+==References==
+{{Reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Thiruvananthapuram district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

@@ -1,0 +1,74 @@
+version: 1
+dims:                     # name: {size: int, labels: list of str | null}
+  t: {size: 80, labels: null}          # taluk slots (crosswalk.taluk_slots); 76 used in 1947, 4 reserved
+  a: {size: 101, labels: null}         # single years 0-99, 100+
+  g: {size: 21, labels: null}          # 5-year age groups 0-4 ... 95-99, 100+
+  s: {size: 2, labels: [female, male]}
+  c: {size: 5, labels: [savarna, avarna, dalit, christian, muslim]}
+  e: {size: 6, labels: [none, literate_no_school, primary, secondary, higher_secondary, degree]}
+  k: {size: 9, labels: [owner, tenant, labourer, worker, middle, business, unemployed, student, not_in_lf]}
+  m: {size: 3, labels: [never_married, married, widowed_separated]}
+  q: {size: 5, labels: null}           # income quintiles
+  o: {size: 5, labels: [travancore, cochin, malabar, canara, islands]}
+  n: {size: 13, labels: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining, other_traditional,
+                         modern_mfg, construction_utilities, trade_transport_tourism, finance_realestate,
+                         public_admin_edu_health, it_business]}
+  u: {size: 3, labels: [rural, town, city]}       # settlement class (D9, approved 2026-10-24); places = t x u
+  z: {size: 3, labels: [coast, midland, highland]}  # natural zones (D10 G-4)
+  f: {size: 2, labels: [formal, informal]}        # formality of work (D10 G-7)
+  i: {size: 5, labels: [tamil_region, mysore_region, other_india, ceylon, other]}   # origin of people living in Kerala who came from outside (D10 G-8)
+units:                    # conversion factors: value_in_to = value_in_from * factor
+  conversions:
+    - {from: "Rs crore", to: "Rs lakh", factor: 100.0}
+    - {from: "Rs lakh", to: "Rs crore", factor: 0.01}
+    - {from: "thousand", to: "persons", factor: 1000.0}
+    - {from: "persons", to: "thousand", factor: 0.001}
+fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, description}
+  canon.month: {kind: blob, dims: [], unit: mixed, owner: canon, lag: 0, canon_anchor: false, description: "approved month record in import mode"}
+  canon.label: {kind: blob, dims: [], unit: mixed, owner: canon, lag: 0, canon_anchor: false, description: "current canon month tick label"}
+  params.tree: {kind: blob, dims: [], unit: mixed, owner: params, lag: 0, canon_anchor: false, description: "policy parameters and dated rules tree"}
+  drivers.month: {kind: blob, dims: [], unit: mixed, owner: drivers, lag: 0, canon_anchor: false, description: "exogenous drivers for the month"}
+  climate.month: {kind: blob, dims: [], unit: mixed, owner: climate, lag: 0, canon_anchor: false, description: "monthly climate and rainfall record"}
+  population.total: {kind: blob, dims: [], unit: mixed, owner: population, lag: 0, canon_anchor: false, description: "total resident population count"}
+  population.groups: {kind: blob, dims: [], unit: mixed, owner: population, lag: 0, canon_anchor: false, description: "demographic population groups"}
+  population.vitals: {kind: blob, dims: [], unit: mixed, owner: population, lag: 0, canon_anchor: false, description: "population vital rates and statistics"}
+  society.literacy: {kind: blob, dims: [], unit: mixed, owner: society, lag: 0, canon_anchor: false, description: "literacy rates by division and stratum"}
+  society.rows: {kind: blob, dims: [], unit: mixed, owner: society, lag: 0, canon_anchor: false, description: "society indicators and stratum rows"}
+  society.agitations: {kind: blob, dims: [], unit: mixed, owner: society, lag: 0, canon_anchor: false, description: "social agitations and movement records"}
+  agriculture.food: {kind: blob, dims: [], unit: mixed, owner: agriculture, lag: 0, canon_anchor: false, description: "monthly food balance and prices"}
+  agriculture.harvests: {kind: blob, dims: [], unit: mixed, owner: agriculture, lag: 0, canon_anchor: false, description: "crop harvest outputs by crop and season"}
+  agriculture.stock_t: {kind: blob, dims: [], unit: mixed, owner: agriculture, lag: 0, canon_anchor: false, description: "carried food grain stocks in tonnes"}
+  money.month: {kind: blob, dims: [], unit: mixed, owner: money, lag: 0, canon_anchor: false, description: "monthly monetary and banking indicators"}
+  commodities.month: {kind: blob, dims: [], unit: mixed, owner: commodities, lag: 0, canon_anchor: false, description: "commodities duties and stabilization fund"}
+  development.month: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "monthly development spend and programme status"}
+  development.health: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "public health programmes and mortality effects"}
+  development.education: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "education running expenditure"}
+  development.ledger: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "development fund ledger transactions"}
+  festivals.month: {kind: blob, dims: [], unit: mixed, owner: festivals, lag: 0, canon_anchor: false, description: "cultural festivals and public holidays"}
+  hazards.fired: {kind: blob, dims: [], unit: mixed, owner: hazards, lag: 0, canon_anchor: false, description: "fired hazard events for the month"}
+  hazards.outcomes: {kind: blob, dims: [], unit: mixed, owner: hazards, lag: 0, canon_anchor: false, description: "hazard outcomes and impact records"}
+  hazards.strike_mult: {kind: blob, dims: [], unit: mixed, owner: hazards, lag: 0, canon_anchor: false, description: "hazard strike multipliers"}
+  negotiations.outcomes: {kind: blob, dims: [], unit: mixed, owner: negotiations, lag: 0, canon_anchor: false, description: "negotiation outcomes and pact status"}
+  negotiations.resolved: {kind: blob, dims: [], unit: mixed, owner: negotiations, lag: 0, canon_anchor: false, description: "newly resolved negotiation pacts"}
+  effects.facts: {kind: blob, dims: [], unit: mixed, owner: effects, lag: 0, canon_anchor: false, description: "negotiation fact modifications in force"}
+  effects.news: {kind: blob, dims: [], unit: mixed, owner: effects, lag: 0, canon_anchor: false, description: "news items generated from effects"}
+  effects.import_cap_mult: {kind: blob, dims: [], unit: mixed, owner: effects, lag: 0, canon_anchor: false, description: "import capacity multiplier from effects"}
+  effects.ledger: {kind: blob, dims: [], unit: mixed, owner: effects, lag: 0, canon_anchor: false, description: "financial ledger entries from effects"}
+  sport.league: {kind: blob, dims: [], unit: mixed, owner: sport, lag: 0, canon_anchor: false, description: "football league table and standings"}
+  sport.championship: {kind: blob, dims: [], unit: mixed, owner: sport, lag: 0, canon_anchor: false, description: "football championship tournament results"}
+  people.alive: {kind: blob, dims: [], unit: mixed, owner: people, lag: 0, canon_anchor: false, description: "list of notable living individuals"}
+  flows.year: {kind: blob, dims: [], unit: mixed, owner: flows, lag: 0, canon_anchor: false, description: "yearly inter-regional migration flows"}
+  econ.year: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "annual macroeconomic state and accounts"}
+  econ.politics_inputs: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "macroeconomic inputs for political attitudes"}
+  econ.budget: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "annual government budget and fiscal balance"}
+  econ.check: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "macroeconomic model diagnostic checks"}
+  politics.approval: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "government approval rating percentage"}
+  politics.intention: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "party voting intention distribution"}
+  politics.unrest: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "public unrest and mobilization index"}
+  politics.proposals_seen: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "count of political proposals reviewed"}
+  legislature.stats: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "legislative votes and session statistics"}
+  legislature.constitution: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "constitutional status and amendments in force"}
+  schema_demo.pop: {kind: array, dims: [t, a, s, c], unit: persons, owner: schema_demo, lag: 1, canon_anchor: true,
+                    description: "test-only example of the cohort array (D1 section 2.1)"}
+  schema_demo.capital: {kind: array, dims: [o, n], unit: "Rs crore", owner: schema_demo, lag: 1, canon_anchor: false,
+                        description: "test-only example of a capital stock"}

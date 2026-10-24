@@ -1,0 +1,345 @@
+[
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-colombo-1950",
+  "p": 0.6,
+  "text": "The Colombo conference of Commonwealth foreign ministers, January 1950 (P5): full participant",
+  "options": {
+   "full participant": 0.6,
+   "observer": 0.3,
+   "not invited": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-india_republic-1950",
+  "p": 0.7,
+  "text": "India's step on the 1947 Treaty of Friendship after it becomes a republic (26 January 1950): confirmed by an exchange of letters",
+  "options": {
+   "confirmed by an exchange of letters": 0.7,
+   "India asks to reopen the tariff and re-export clauses": 0.25,
+   "India asks for a new treaty": 0.05
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-02-20-4",
+  "kind": "constitution_question",
+  "iso": "1950-02-20",
+  "date": "20 February",
+  "p": 0.75,
+  "text": "Constituent Assembly decides: The Crown's powers, or a republic: constitutional monarchy with codified reserve powers 75%, ceremonial monarchy (no reserve powers, Swedish model) 25%, executive monarchy kept (the 1932 powers) 0%, a republic 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-02-20-4",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: The Crown's powers, or a republic: constitutional monarchy with codified reserve powers 75%, ceremonial monarchy (no reserve powers, Swedish model) 25%, executive monarchy kept (the 1932 powers) 0%, a republic 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "monarchy",
+    "option": "constitutional monarchy with codified reserve powers"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-siam_rice-1950",
+  "p": 0.6,
+  "text": "Rice contract with Siam for 1950: renewed for about 60,000 t",
+  "options": {
+   "renewed for about 60,000 t": 0.6,
+   "about 30,000 t": 0.25,
+   "price too high: spot purchases only": 0.15
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-04-20-5",
+  "kind": "constitution_question",
+  "iso": "1950-04-20",
+  "date": "20 April",
+  "p": 0.973,
+  "text": "Constituent Assembly decides: Language and the minority taluks: entrench the 1947 settlement (Malayalam national; local languages in minority taluks) 97%, Malayalam only in the constitution; minority languages left to statute 3%, regional autonomy for the minority taluks 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-04-20-5",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: Language and the minority taluks: entrench the 1947 settlement (Malayalam national; local languages in minority taluks) 97%, Malayalam only in the constitution; minority languages left to statute 3%, regional autonomy for the minority taluks 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "language",
+    "option": "entrench the 1947 settlement (Malayalam national; local languages in minority taluks)"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-china_relations-1950",
+  "p": 0.372,
+  "text": "Beijing's answer to Kerala's recognition: charge level only, as with Britain",
+  "options": {
+   "relations with ambassadors, as with India": 0.302,
+   "charge level only, as with Britain": 0.372,
+   "no relations this year": 0.326
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-rupee_changeover-1950",
+  "p": 0.55,
+  "text": "India's answer to the end of the rupee's legal tender in Kerala and Kerala's new dollar par (M1 b): accepted, with a swap line between the Reserve Banks",
+  "options": {
+   "accepted, with a swap line between the Reserve Banks": 0.55,
+   "accepted, with a request for consultation before any par change": 0.35,
+   "India asks for a one-year delay (agreed)": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-pakistan_legation_india-1950",
+  "p": 0.65,
+  "text": "India's reaction to a Kerala legation in Karachi after the Liaquat-Nehru Pact (P1): no objection after the pact",
+  "options": {
+   "no objection after the pact": 0.65,
+   "a formal note of concern": 0.3,
+   "India asks Kerala to wait": 0.05
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-mahe_referendum-1950",
+  "p": 0.1,
+  "text": "Mah\u00e9: the referendum France promised for 1950: cancelled; France offers talks on a transfer instead",
+  "options": {
+   "held on the date": 0.4,
+   "postponed by France": 0.5,
+   "cancelled; France offers talks on a transfer instead": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-burma_rice-1950",
+  "p": 0.35,
+  "text": "Burma's rice deliveries to Kerala in 1950: about half",
+  "options": {
+   "most of the contract, late": 0.55,
+   "about half": 0.35,
+   "deliveries stop for months": 0.1
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-06-20-6",
+  "kind": "constitution_question",
+  "iso": "1950-06-20",
+  "date": "20 June",
+  "p": 1.0,
+  "text": "Constituent Assembly decides: Reservation: keep reserved seats for former slave castes; the rest left to Parliament 100%, end reserved seats; equality clause only 0%, reserved seats, posts and school places for depressed classes 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-06-20-6",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: Reservation: keep reserved seats for former slave castes; the rest left to Parliament 100%, end reserved seats; equality clause only 0%, reserved seats, posts and school places for depressed classes 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "reservation",
+    "option": "keep reserved seats for former slave castes; the rest left to Parliament"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-point_four-1950",
+  "p": 0.6,
+  "text": "The Point Four agreement (agreed in principle in 1949): signed for public health and fisheries",
+  "options": {
+   "signed for public health and fisheries": 0.6,
+   "signed for public health only": 0.25,
+   "the US asks for a wider clause; no agreement": 0.15
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-ceylon-1950",
+  "p": 0.5,
+  "text": "Talks with Ceylon on the status of Malayalis (stalled in 1949): talks stall",
+  "options": {
+   "letters: Kerala takes back registrants": 0.35,
+   "talks stall": 0.5,
+   "Ceylon grants citizenship to a quota of long-resident Malayalis": 0.15
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-08-20-7",
+  "kind": "constitution_question",
+  "iso": "1950-08-20",
+  "date": "20 August",
+  "p": 1.0,
+  "text": "Constituent Assembly decides: Property and land reform: right to property, compensation fixed by law, land reform laws protected 100%, absolute right to property with full compensation 0%, no right to property; land to the tiller 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-08-20-7",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: Property and land reform: right to property, compensation fixed by law, land reform laws protected 100%, absolute right to property with full compensation 0%, no right to property; land to the tiller 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "property",
+    "option": "right to property, compensation fixed by law, land reform laws protected"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-pak_trade-1950",
+  "p": 0.15,
+  "text": "Kerala-Pakistan trade arrangement for Kerala goods, talks reopened after the pact (P2): dropped",
+  "options": {
+   "signed for Kerala goods under certificates of origin": 0.35,
+   "waits for India's own settlement with Pakistan": 0.5,
+   "dropped": 0.15
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-10-20-8",
+  "kind": "constitution_question",
+  "iso": "1950-10-20",
+  "date": "20 October",
+  "p": 0.97,
+  "text": "Constituent Assembly decides: Religion and education: secular state; aided schools regulated, minority rights protected 97%, state control of all aided schools 3%, minority and community schools protected, state aid guaranteed 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-10-20-8",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: Religion and education: secular state; aided schools regulated, minority rights protected 97%, state control of all aided schools 3%, minority and community schools protected, state aid guaranteed 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "religion_education",
+    "option": "secular state; aided schools regulated, minority rights protected"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-monazite_us-1950",
+  "p": 0.3,
+  "text": "The United States' answer to Kerala's civil-use-only thorium offer: a civil-use purchase contract",
+  "options": {
+   "a civil-use purchase contract": 0.3,
+   "declines and looks elsewhere": 0.35,
+   "presses, linking aid": 0.35
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1950-11-20-9",
+  "kind": "constitution_question",
+  "iso": "1950-11-20",
+  "date": "20 November",
+  "p": 1.0,
+  "text": "Constituent Assembly decides: Emergency powers: emergency on ministerial advice, Assembly approval within 30 days 100%, broad emergency and preventive-detention powers 0%, no emergency powers beyond the ordinary law 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1950-11-20-9",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: Emergency powers: emergency on ministerial advice, Assembly approval within 30 days 100%, broad emergency and preventive-detention powers 0%, no emergency powers beyond the ordinary law 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "emergency",
+    "option": "emergency on ministerial advice, Assembly approval within 30 days"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1951-01-20-10",
+  "kind": "constitution_question",
+  "iso": "1951-01-20",
+  "date": "20 January",
+  "p": 0.608,
+  "text": "Constituent Assembly decides: The State Council: an elected senate 61%, keep the State Council with a delaying power 39%, abolish the State Council 0%",
+  "run_id": "world-1947-08_1951-02-month-1950-s1950",
+  "shock": {
+   "id": "leg-constitution_question-1951-01-20-10",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: The State Council: an elected senate 61%, keep the State Council with a delaying power 39%, abolish the State Council 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "upper_house",
+    "option": "an elected senate"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "politics",
+  "kind": "general_election",
+  "p": 1.0,
+  "id": "election-1951",
+  "text": "General election 1951-02 (fptp): seats {'kerala_state_congress': 97, 'communist_party': 37, 'community_lists': 22, 'loyalist': 0, 'muslim_league': 4, 'independents': 0}; government kerala_state_congress (majority, 97/160)",
+  "result": {
+   "seats": {
+    "kerala_state_congress": 97,
+    "communist_party": 37,
+    "community_lists": 22,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.31,
+    "communist_party": 0.2012,
+    "community_lists": 0.2415,
+    "loyalist": 0.1161,
+    "muslim_league": 0.0616,
+    "independents": 0.0697
+   },
+   "turnout": 0.7603231778313065,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 97,
+    "hung": false
+   },
+   "system_source": "constitution: not decided by 1950-12, fptp"
+  },
+  "report_md": "| Party | Votes | % | Seats | Contested | Seats (MC mean) | Seats (90% range) |\n|---|---|---|---|---|---|---|\n| [[Kerala State Congress]] | 1,999,182 | 31.0% | 97 | 160 | 108 | 78-135 |\n| [[Communist Party of Kerala]] | 1,297,387 | 20.1% | 37 | 160 | 34 | 15-51 |\n| [[Community lists]] | 1,556,989 | 24.1% | 22 | 160 | 13 | 1-35 |\n| [[Muslim League]] | 397,074 | 6.2% | 4 | 112 | 5 | 2-10 |\n| [[Loyalist Party]] | 748,402 | 11.6% | 0 | 160 | 0 | 0-0 |\n| [[Independents]] | 449,131 | 7.0% | 0 | 160 | 0 | 0-0 |\n\nElectorate 8,480,821; turnout 76.0%; house 160. Government: majority (kerala_state_congress, 97 seats)."
+ }
+]

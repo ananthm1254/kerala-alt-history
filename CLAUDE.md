@@ -55,6 +55,18 @@ works, update the relevant file so future sessions know, and mention it to the u
 - 4 GB VRAM: run one GPU model at a time (ComfyUI, Kokoro, Whisper in sequence). Videos narrate approved canon only
   and always carry the ALTERNATE HISTORY tag.
 
+## Subagents (usage budget)
+The user hits session limits on multi-agent runs, so spawns are capped and tiered.
+- **Hard cap** (hook `.claude/hooks/subagent-limit.js`, limits in `.claude/settings.json` `env`): 6 spawns per
+  session, 2 running at once. A blocked spawn means: do the work inline, or ask the user to raise the limit.
+- **Pick the cheapest agent that can do the job**; always use a named agent rather than general-purpose
+  (which defaults to Sonnet via `CLAUDE_CODE_SUBAGENT_MODEL`).
+  - Haiku: `scout` — searches, listings, link fixes, mechanical edits.
+  - Sonnet: `researcher` (sourced facts/data → `research/`), `writer` (wiki/timeline prose from canon),
+    `fact-checker`, `continuity-auditor`.
+  - Opus: `architect` (engine design/build, hard causality), `sim-validator`. Use sparingly.
+- Prefer one well-briefed agent over several overlapping ones; small tasks stay inline.
+
 ## Conventions in use (change them if you find better ones)
 - Event markers: (R) real · (◇) real but altered · (◆) alternate · (S) simulation output with run id.
 - Wikilinks: `[[Page Title]]`.

@@ -1,0 +1,12 @@
+year,value,unit,source,tag
+1950,28.5,MW (Total installed capacity; 100% hydro - Pallivasal),KSEB Power System Statistics / Planning Commission,W
+1955,85.5,MW (Total installed capacity; 100% hydro - Sengulam),KSEB Power System Statistics,W
+1960,147.5,MW (Total installed capacity; 100% hydro - Neriamangalam/Poringalkuthu),KSEB Power System Statistics,W
+1965,192.5,MW (Total installed capacity; 100% hydro - Sholayar),KSEB Power System Statistics,W
+1970,546.5,MW (Total installed capacity; 100% hydro - Sabarigiri 300 MW),KSEB Power System Statistics,W
+1976,1011.5,MW (Total installed capacity; 100% hydro - Idukki Stage I 390 MW),KSEB Power System Statistics,W
+1986,1476.5,MW (Total installed capacity; 100% hydro - Idukki Stage II 390 MW),KSEB Power System Statistics,W
+1995,1505.0,MW (Total installed capacity; 100% hydro - Kakkad),KSEB Power System Statistics,W
+2000,2387.0,MW (Total installed capacity; 75% hydro - Kayamkulam thermal added),KSEB Power System Statistics,W
+2010,2746.0,MW (Total installed capacity; 70% hydro),KSEB Power System Statistics,W
+2020,3131.0,MW (Total installed capacity; 65% hydro / solar added),KSEB Power System Statistics / CEA,W

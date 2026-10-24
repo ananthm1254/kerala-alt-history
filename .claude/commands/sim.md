@@ -16,3 +16,5 @@ Simulate: **$ARGUMENTS**
 4. Run it with a recorded seed. Save outputs to `sim/runs/<run-id>/` and append to `sim/runs/LOG.md`.
 5. Report: the result, its uncertainty range (show percentiles if Monte Carlo), what drove it, and
    suggested narrative consequences. Do not write canon until the user approves.
+
+For sentiment, movements, parties, seat maps and elections, use the politics package (`/politics`).

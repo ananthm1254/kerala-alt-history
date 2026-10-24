@@ -1,0 +1,23 @@
+# Ordinances promulgated in Kerala per calendar year (highest ordinance number on the Assembly's yearly page, 2026-10-20).
+# calibrate = no for partial years and for years touching President's rule (Sep 1964 - Mar 1967; also 1970 and the
+# 1970s pattern of heavy ordinance use, kept as a contrast). 1963's page shows 3 distinct entries but numbers up to 4.
+year,ordinances,calibrate,source,accessed
+1957,8,no,https://niyamasabha.org/codes/bus_12_57.htm,2026-10-20
+1958,9,yes,https://niyamasabha.org/codes/bus_12_58.htm,2026-10-20
+1959,4,no,https://niyamasabha.org/codes/bus_12_59.htm,2026-10-20
+1960,3,yes,https://niyamasabha.org/codes/bus_12_60.htm,2026-10-20
+1961,7,yes,https://niyamasabha.org/codes/bus_12_61.htm,2026-10-20
+1962,8,yes,https://niyamasabha.org/codes/bus_12_62.htm,2026-10-20
+1963,4,yes,https://niyamasabha.org/codes/bus_12_63.htm,2026-10-20
+1964,3,no,https://niyamasabha.org/codes/bus_12_64.htm,2026-10-20
+1965,0,no,https://niyamasabha.org/codes/bus_12_65.htm,2026-10-20
+1966,4,no,https://niyamasabha.org/codes/bus_12_66.htm,2026-10-20
+1967,10,no,https://niyamasabha.org/codes/bus_12_67.htm,2026-10-20
+1968,8,yes,https://niyamasabha.org/codes/bus_12_68.htm,2026-10-20
+1969,9,yes,https://niyamasabha.org/codes/bus_12_69.htm,2026-10-20
+1970,24,no,https://niyamasabha.org/codes/bus_12_70.htm,2026-10-20
+1971,25,no,https://niyamasabha.org/codes/bus_12_71.htm,2026-10-20
+1972,11,no,https://niyamasabha.org/codes/bus_12_72.htm,2026-10-20
+1973,19,no,https://niyamasabha.org/codes/bus_12_73.htm,2026-10-20
+1974,19,no,https://niyamasabha.org/codes/bus_12_74.htm,2026-10-20
+1975,21,no,https://niyamasabha.org/codes/bus_12_75.htm,2026-10-20

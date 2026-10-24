@@ -1,0 +1,54 @@
+# Task board
+
+Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
+
+| Task | Title | Runner | Status | Branch | Notes |
+|---|---|---|---|---|---|
+| T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | cli (Gemini) | open | — | for D-urban (phase D) |
+| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | reviewed (merged) | agy/T-0046 | 124 towns 1951, city series 1961-2011, urban share, municipal finance, NSS 1961-83, elasticities; wages [?]; 1.84 M tokens incl. follow-up |
+| T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
+| T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
+| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (deps met; spec finalised 2026-10-24; next to dispatch) | — | spec finalised before dispatch |
+| T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | agy quota reached 2026-10-24 (0.26 M tokens, nothing written); Sonnet session blocked (stale worktree base); now a Haiku subagent in the agy worktree | agy/T-0042 | spec finalised 2026-10-24 |
+| T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | dispatched | agy/T-0041 | |
+| T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
+| T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | reviewed (merged) | agy/T-0039 | kit sound; Claude fixed the spec's 1951 total and pre-1971 fertility: totals within 3% except 1971 (+4.4%), 0-14 fails 2001; 0.56 M tokens |
+| T-0038 | Kerala vital rates and age structure 1951-2011 (research R-A2) | cli (Gemini) | reviewed (merged) | agy/T-0038 | 426 age + 883 rate rows; 1961 groups [W], 2011 ages missing; 1.90 M wasted + 0.24 M salvage |
+| T-0037 | Money stocks around 1950 (research R-A1) | cli (Gemini) | reviewed (merged) | agy/T-0037 | 72 rows; 14 corrected by Claude; no T-C bank deposits found; 1.39 M tokens |
+| T-0036 | Param tree and the 1951 parity test (A-2) | cli (Gemini) | reviewed (merged) | agy/T-0036 | 8 tests, 358 pass; parity misses changes below indicator rounding (fix in T-0040); 0.56 M tokens |
+| T-0035 | World schema, array storage, crosswalks (deep sim A-1) | cli (Gemini) | reviewed (merged) | agy/T-0035 | 14 tests, 350 pass; order unchanged |
+| T-0034 | Fund-first start with repayment (H1); strikes in the new plants (H6) | cli (Gemini) | reviewed (merged) | agy/T-0034 | 10 tests, 336 pass; Sengulam starts 1951-08 but stalls on money |
+| T-0033 | Power in Travancore-Cochin 1948-56 (research, H5) | cli (Gemini) | reviewed (merged) | agy/T-0033 | 39 quotes found on their pages; grid load 30 MW, 8% kept (A-51m now derived) |
+| T-0032 | MMP trigger: fear of losing an FPTP majority, outside pressure | cli (Gemini) | reviewed (merged) | agy/T-0032 | 8 tests, 326 pass; fires 1953-54 in 25 of 30 kickoff seeds |
+| T-0031 | External finance sources per project, and debt service in the budget | cli (Gemini) | reviewed (merged) | agy/T-0031 | 10 tests, 318 pass; mechanism only |
+| T-0030 | External finance terms 1948-58 (research, quotes required) | cli (Gemini) | reviewed (merged) | agy/T-0030 | 46 rows; World Bank rows checked by Claude |
+| T-0029 | Development engine v1: World links to budget, deaths, schools | cli (Gemini) | reviewed (merged) | agy/T-0029 | 10 tests, 308 pass; cap base year flagged to the user |
+| T-0026 | Real world 1951 and the 1951 proposal's checks (research) | cli (Gemini) | reviewed (merged) | agy/T-0026 | after a self-audit; Abadan lines fixed by Claude; [S] spot-checked only |
+| T-0027 | Real costs, capacities and build times of early-1950s projects (research) | cli (Gemini) | reviewed (merged) | agy/T-0027 | fills params/projects.yaml and development.yaml nulls |
+| T-0028 | Development Fund kit v1: split, moving base, projects, private credit, power | cli (Gemini) | reviewed (merged) | agy/T-0028 | 13 tests, 298 pass; pure kit, the engine is T-0029 |
+| T-0021 | Legacy demography and society in the World (B6-1) | cli (Gemini) | reviewed (merged) | agy/T-0021 | 8 tests; matches the 1950 kickoff |
+| T-0023 | E1 real world prices from 1950; ledger revenue kind (B6-3) | cli (Gemini) | reviewed (merged) | agy/T-0023 | 9 tests, 260 pass; ME 1126 customs +138 |
+| T-0025 | Monthly boom prices 1949-51 and part 2 facts (research) | cli (Gemini) | reviewed (merged) | agy/T-0025 | 130 rows; citations fixed, 17 lines lowered to [W] |
+| T-0022 | Canon-month extras: football, real-people deaths, foundings, flows (B6-2) | cli (Gemini) | reviewed (merged) | agy/T-0022 | 9 tests, 285 pass |
+| T-0024 | Commodities engine v1: windfall duty and stabilisation fund (B6-4) | cli (Gemini) | reviewed (merged) | agy/T-0024 | 7 tests, 276 pass; fund Rs 572 lakh by Feb 1951 |
+| T-0018 | K7 effects layer: outcomes change engine inputs (P1-8) | cli (Gemini) | reviewed (merged) | agy/T-0018 | 10 tests, 246 pass; Burma half caps rice imports at 45,000 t |
+| T-0020 | Exchange-rate block: dollar par and basket rule (P1-10) | cli (Gemini) | reviewed (merged) | agy/T-0020 | 9 tests, 236 pass; no 1950 rate changes, rule tested on a TEST event |
+| T-0019 | Election system from the Constitution (P1-9) | cli (Gemini) | reviewed (merged) | agy/T-0019 | 5 tests; Feb 1951 under FPTP unless the chapter passes by Dec 1950 |
+| T-0017 | Real world 1950 into research/real/1950.md | cli (Gemini) | reviewed (merged) | agy/T-0017 | 79 pages fetched; corrected the 1950 proposal |
+| T-0014 | K7 negotiation kit v1 and `negotiations` engine (P1-2) | cli (Gemini) | reviewed (merged) | agy/T-0014 | 11 tests, 217 pass; 1947-49 K7 draws replay exactly |
+| T-0015 | News into politics: hazard events move opinion | cli (Gemini) | reviewed (merged) | agy/T-0015 | 11 tests, 206 pass; works, effects small (about 0.1 pt) |
+| T-0016 | Elections adapter and run halt (P1-7) | cli (Gemini) | reviewed (merged) | agy/T-0016 | 8 tests, 225 pass; runs halt at a due or held election |
+| T-0011 | K1 hazard kit v1 and `hazards` engine (P1-1) | cli (Gemini) | reviewed (merged) | agy/T-0011 | 14 tests, 171 pass; every logged 1947-49 hazard draw replays exactly |
+| T-0013 | Policy ledger into econ (P2-5) | cli (Gemini) | reviewed (merged) | agy/T-0013 | 11 tests; ME 1125 reproduced exactly; two E1 interactions fixed by Claude (A-LG3, A-LG4) |
+| T-0012 | World drivers: real WPI and prices from 1950 (P2-3, part 1) | cli (Gemini) | reviewed (merged) | agy/T-0012 | 13 tests, 195 pass; canon WPI unchanged to 1949-12; Korea boom visible in 1950 |
+| T-0004 | World core: state, contract, runner, modes (P0) | cli (Gemini Flash High, 501 s) | reviewed (merged) | agy/T-0004 | 20 tests, 114 total pass; spec followed |
+| T-0005 | Import approved canon runs 1947–49 into the World (P0; absorbs T-0009) | cli (Gemini, 702 s) | reviewed (merged) | agy/T-0005 | 11 tests; 1947–48 and 1949 reproduced exactly; one spec gap fixed by Claude |
+| T-0006 | Adapters: climate, agriculture, money, population, festivals (P0) | cli (Gemini) | reviewed (merged) | agy/T-0006 | 9 tests; exact parity 1947-08..1949-12 native and via handover |
+| T-0007 | Adapters: politics, legislature, econ; 1950 smoke run (P0) | cli (Gemini, 828 s) | reviewed (merged) | agy/T-0007 | 9 tests; 1950 smoke run passes; 4 findings in the task's Review |
+| T-0009 | Import of the approved 1949 runs (P0) | — | folded into T-0005 | — | — |
+| T-0008 | World diff and consistency check v0 (P0) | cli (Gemini) | reviewed (merged) | agy/T-0008 | 14 tests; canon-folder write guard added by Claude |
+| T-0010 | Real prices 1948–1960 (D-EC-2, Korea boom) (P2-1) | cli (Gemini) | reviewed (merged) | agy/T-0010 | 586 rows; rubber verified against UN bulletin OCR; coir and cashew not found |
+| T-0003 | Real world 1949 into research/real/1949.md | cli (Gemini Flash High, 1,179 s) | reviewed (merged) | agy/T-0003 | 58 searches, no page reads; Burma–China date and a Cochin Jews detail corrected, one line downgraded; key dates checked by Claude |
+| R-0001 | Long-range research brief (7+1 blocks) | ide (user) | reviewed: needs verification | — | 8 notes + 24 CSVs merged as unverified; review in `research/_briefs/R-0001-review.md` (no URLs, some invented citations) |
+| T-0002 | Verify R-0001 against the web, URL per `[S]` | cli (Gemini Flash; Sonnet run hit quota) | reviewed (merged) | agy/T-0002 | 239 -> 77 [S]; searches only, no page reads; one more invented citation removed by Claude |
+| T-0001 | Smoke test of the pipeline | cli | reviewed (merged) | agy/T-0001 | Passed on the 3rd run with skip-permissions (94 s); answer correct for committed files |

@@ -1,0 +1,648 @@
+"""PoliticalWorld: the state of the politics engine and its year loop.
+
+State (cell arrays are (S, C, K, L) = seat x community x class x language; X adds the six axes)
+    X, sal      ideology positions and axis salience
+    G           approval of the government (0-1)
+    PID         {party: share of the cell identifying with it}
+    griev       {issue: grievance stock}
+    parties, movements, fronts, gov, years_in_power
+    members     {seat name: {pid, party, community}} sitting members; ``reg`` the politicians registry
+    proposals   draws that would make canon (never applied by the engine itself)
+    history     elections, governments and yearly signals
+
+Use::
+
+    pw = PoliticalWorld.load(run_dir)
+    for y in years:
+        sig = pw.step_year(y, inputs, rng, shocks)          # sentiment, movements, parties, government hazard
+        if pw.due(y) or sig["early_election"]:
+            res = pw.run_election(y, rng)                   # constituency results + government formation
+    pw.save(run_dir)
+
+``step(dt)`` is the building block: a session can run months or weeks (``dt = 1/12``) inside a crisis or campaign.
+Politics shocks (``engine: politics``) are applied by ``apply_shock``; see README.md for the shock types.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import candidates as cand
+from . import election, electorate, geography, government, movements, parties, sentiment, systems, vote
+from .params import AXES, CLASSES, COMMUNITIES, DIVS, ISSUES, load, load_policies
+
+LEGIT_K = (0.4, 0.5)      # A-PO-G7: legitimacy multiplier = 1 + 0.4 (approval - 0.5) - 0.5 unrest, clipped 0.7-1.3
+LANG_OFFSET = [0.0, 0.0, -0.25, 0.0, -0.05, 0.0]   # A-PO-I6: Kannada/Tulu/Tamil speakers lean to community identity
+
+
+class PoliticalWorld:
+    def __init__(self, year: float, E: electorate.Electorate, party_list: list, P: dict | None = None,
+                 geo_map: geography.Map | None = None, seed: int = 0):
+        self.P = P or load()
+        self.P_over: dict = {}                 # parameter changes made by shocks (kept across save/load)
+        self.year = float(year)
+        self.E = E
+        self.map = geo_map
+        self.parties = party_list
+        self.movements: list = []
+        self.fronts: list = []
+        self.gov: dict = {"parties": [], "type": "none", "seats": 0, "house": len(E.seats), "hung": False}
+        self.years_in_power = 0.0
+        self.members: dict = {}
+        self.reg = cand.load()
+        self.reg_pending = None
+        self.proposals: list = []
+        self.history: list = []
+        self.applied_shocks: list = []
+        self.cand_comm = None
+        self.seat_org: dict = {}
+        self.last_election: int | None = None
+        self.term_years = self.P["term_years"]
+        self.system = "fptp"
+        self.mmp_rule: str | None = None
+        self.policies_in_force: list = []
+        self.seat_err: dict = {}
+        self.early_due = False
+        rng = np.random.default_rng(seed)
+        self.X = np.clip(self.prior() + rng.normal(0, 0.05, self.prior().shape), -1, 1)
+        self.sal = np.broadcast_to(np.array(self.P["salience0"], float) / sum(self.P["salience0"]), self.X.shape).copy()
+        self.G = np.full(E.W.shape, 0.5)
+        self.PID = {p.key: np.zeros(E.W.shape) for p in party_list}
+        self.griev = {i: np.zeros(E.W.shape) for i in ISSUES}
+
+    # ------------------------------------------------------------------------------------------- structure
+    def prior(self) -> np.ndarray:
+        """Structural prior of each cell's position (community, class, literacy, language; A-PO-I1..I3, I6)."""
+        P = self.P
+        pc = np.array([P["prior_comm"][c] for c in COMMUNITIES])            # (C, A)
+        pk = np.array([P["prior_class"][k] for k in CLASSES])               # (K, A)
+        base = pc[None, :, None, None, :] + pk[None, None, :, None, :]
+        base = base + np.array(P["lit_effect"])[None, None, None, None, :] * (self.E.lit[..., None] - 0.5)
+        lang = np.zeros((2, len(AXES)))
+        lang[1] = LANG_OFFSET
+        base = base + lang[None, None, None, :, :]
+        return np.clip(np.broadcast_to(base, self.E.W.shape + (len(AXES),)), -1, 1)
+
+    @property
+    def S(self):
+        return len(self.E.seats)
+
+    def party(self, key: str) -> parties.Party:
+        for p in self.parties:
+            if p.key == key:
+                return p
+        raise KeyError(key)
+
+    def keys(self) -> list:
+        return [p.key for p in self.parties]
+
+    def approval(self) -> float:
+        return float((self.G * self.E.W).sum() / self.E.W.sum())
+
+    def unrest(self) -> float:
+        return float(sum(m.national(self.E.W) * m.radicalism for m in self.movements if m.active))
+
+    def mean_by(self, arr: np.ndarray, by: str = "community") -> dict:
+        """Weighted mean of a cell array (or cell x axis array) by community, class, division or language."""
+        W = self.E.W
+        ax = {"community": 1, "class": 2, "language": 3}
+        lab = {"community": COMMUNITIES, "class": CLASSES, "language": ("malayalam", "other")}
+        out = {}
+        if by in ax:
+            for i, name in enumerate(lab[by]):
+                idx = [slice(None)] * 4
+                idx[ax[by]] = i
+                w = W[tuple(idx)]
+                a = arr[tuple(idx)]
+                if w.sum() > 0:
+                    out[name] = (a * (w[..., None] if a.ndim == 4 else w)).sum(tuple(range(3))) / w.sum()
+        elif by == "division":
+            for d_i, d in enumerate(DIVS):
+                m = self.E.div == d_i
+                if m.any():
+                    w, a = W[m], arr[m]
+                    out[d] = (a * (w[..., None] if a.ndim == 5 else w)).sum(tuple(range(4))) / w.sum()
+        elif by == "seat":
+            w = W
+            num = (arr * (w[..., None] if arr.ndim == 5 else w)).sum((1, 2, 3))
+            den = w.sum((1, 2, 3))
+            out = {n: num[s] / den[s] for s, n in enumerate(self.E.seats.name)}
+        return {k: (v.tolist() if np.ndim(v) else float(v)) for k, v in out.items()}
+
+    # ------------------------------------------------------------------------------------------- intention
+    def intention_cells(self):
+        stand = np.array([p.active for p in self.parties])[None, :].repeat(self.S, 0)
+        U = vote.utilities(self, self.parties, stand, None, candidate=False)
+        sh, iv = vote.softmax(U)
+        voters = self.E.W * vote.turnout(self, iv)
+        return sh, voters
+
+    def intention(self, system: str | None = None) -> dict:
+        """Expected national vote with no errors, every active party standing everywhere, under the electoral
+        system's own voting (FPTP includes strategic desertion), so it is comparable with election results."""
+        stand = np.array([p.active for p in self.parties])[None, :].repeat(self.S, 0)
+        out = vote.seat_votes(self, self.parties, stand, None, system=system or self.system)
+        v = out["const"].sum(0)
+        return {p.key: float(v[j] / v.sum()) for j, p in enumerate(self.parties) if p.active}
+
+    # ------------------------------------------------------------------------------------------- stepping
+    def step(self, dt: float, inp: dict, rng, auto: bool = True, legitimacy: float = 1.0):
+        """Advance sentiment and movements by dt years. Party adaptation and hazards run when ``auto``."""
+        sentiment.step(self, dt, inp, self.P, rng)
+        for m in self.movements:
+            movements.step(m, self, dt, self.P, legitimacy)
+        self.years_in_power += dt
+        if auto:
+            self._adapt_and_hazards(dt, rng)
+        self.year += dt
+
+    def _adapt_and_hazards(self, dt: float, rng):
+        P, W, y = self.P, self.E.W, int(self.year)
+        sh, voters = self.intention_cells()
+        sup = (voters[..., None] * sh).sum((0, 1, 2, 3)) / voters.sum()
+        largest = self.parties[int(np.argmax(sup))]
+        for j, p in enumerate(self.parties):
+            if not p.active or p.pos is None:
+                continue
+            r = parties.adapt(p, self, j, sh, voters, rng, P, dt, largest)
+            if r is None:
+                continue
+            spread, s_ = r
+            h = 1 - (1 - parties.split_hazard(p, spread, P)) ** dt
+            if rng.random() < h:
+                self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
+                             f"{p.years_out} years out of office)", {"type": "party_split", "party": p.key})
+        # movements: emergence, unrest, founding of a party for unrepresented movements
+        held = {m.issue for m in self.movements if m.active}
+        for iss in ISSUES:
+            if iss in held:
+                continue
+            h = 1 - np.exp(-movements.emergence_hazard(iss, self, P) * dt)
+            if h > 0 and rng.random() < h:
+                g = self.mean_by(self.griev[iss], "community")
+                top = max(g, key=g.get)
+                self.propose("movement_spawn", y, h, f"A {movements.TEMPLATES[iss][0].lower()} emerges "
+                             f"(grievance highest among {top}: {g[top]:.2f})",
+                             {"type": "movement_spawn", "issue": iss, "key": f"{iss}-{y}"})
+        for m in self.movements:
+            if not m.active:
+                continue
+            u = m.national(W) * m.radicalism
+            if u > P["mov_unrest_threshold"] and rng.random() < min(0.9, 4 * u * dt):
+                self.propose("unrest", y, min(0.9, 4 * u * dt), f"{m.name}: agitation / strikes (support "
+                             f"{m.national(W):.1%}, radicalism {m.radicalism:.2f})",
+                             {"type": "event", "movement": m.key})
+            rep = max((m.endorse.get(p.key, 0) for p in self.parties if p.active), default=0)
+            if rep < 0.3 and m.national(W) > P["found_theta"]:
+                h = 1 - np.exp(-P["found_h0"] * (m.national(W) - P["found_theta"]) / P["found_theta"] * dt)
+                if rng.random() < h:
+                    self.propose("party_found", y, h, f"{m.name} founds a party (support {m.national(W):.1%}, "
+                                 "no party represents it)", {"type": "party_found", "from_movement": m.key})
+        # government
+        if self.gov.get("parties"):
+            h = 1 - (1 - government.fall_hazard(self.gov, self.approval(), self.unrest(), self.parties, P)) ** dt
+            if rng.random() < h:
+                self.propose("government_fall", y, h, f"The {'/'.join(self.gov['parties'])} government falls "
+                             f"(approval {self.approval():.0%}, majority {self.gov['seats']}/{self.gov['house']})",
+                             {"type": "government_fall"})
+        # deaths and retirements of members (by-elections)
+        if len(self.reg):
+            died = cand.age_out(self.reg, y, rng, dt)
+            for seat, mem in self.members.items():
+                if mem.get("pid") in died:
+                    self.propose("byelection", y, 1.0, f"By-election in {seat}: the sitting member died",
+                                 {"type": "byelection", "seat": seat})
+
+    def step_year(self, year: int, inp: dict, rng, shocks: list | None = None, auto: bool = True,
+                  months: int = 1) -> dict:
+        """One year: apply this year's politics shocks, step (in ``months`` sub-steps), return signals."""
+        inp = dict(inp)
+        inp.setdefault("events", [])
+        inp.setdefault("policy_effects", [])
+        self.year = float(year)
+        for sh in shocks or []:
+            self.apply_shock(sh, year, inp)
+        for pol in self.policies_in_force:
+            inp["policy_effects"].append(pol)
+        legit = self.legitimacy()
+        dt = 1.0 / months
+        for i in range(months):
+            self.step(dt, inp, rng, auto=auto, legitimacy=legit)       # hazards scale with dt: monthly-safe
+        self.year = float(year)
+        sig = self.signals(year)
+        self.history.append({"kind": "year", **{k: v for k, v in sig.items() if k != "proposals"}})
+        return sig
+
+    # ------------------------------------------------------------------------------------------- signals
+    def legitimacy(self) -> float:
+        a, b = LEGIT_K
+        return float(np.clip(1 + a * (self.approval() - 0.5) - b * self.unrest(), 0.7, 1.3))
+
+    def signals(self, year: int) -> dict:
+        W = self.E.W
+        g = {i: float((self.griev[i] * W).sum() / W.sum()) for i in ISSUES}
+        fall = any(p["kind"] == "government_fall" and p["year"] == year for p in self.proposals)
+        early = bool(getattr(self, "early_due", False))
+        return {"year": year, "approval": self.approval(), "legitimacy": self.legitimacy(), "unrest": self.unrest(),
+                "grievance": g, "agenda": sorted(g, key=g.get, reverse=True)[:4],
+                "intention": self.intention(),
+                "movements": {m.key: {"support": m.national(W), "radicalism": m.radicalism, "status": m.status}
+                              for m in self.movements},
+                "government": list(self.gov.get("parties", [])), "early_election": early, "fall_proposed": fall,
+                "proposals": [p for p in self.proposals if p["year"] == year]}
+
+    def propose(self, kind: str, year: int, p: float, text: str, shock: dict):
+        """Record a draw that would make canon. Repeat draws of the same thing in the same year (monthly steps) are
+        merged into the first."""
+        key = (kind, year, shock.get("party") or shock.get("issue") or shock.get("seat") or shock.get("movement"))
+        for q in self.proposals:
+            if (q["kind"], q["year"], q["shock"].get("party") or q["shock"].get("issue") or q["shock"].get("seat")
+                    or q["shock"].get("movement")) == key:
+                return
+        sid = f"pol-{kind}-{year}-{len(self.proposals) + 1}"
+        self.proposals.append({"id": sid, "kind": kind, "year": year, "p": round(float(p), 3), "text": text,
+                               "shock": {"id": sid, "years": [year + 1 if kind != "byelection" else year],
+                                         "engine": "politics", "kind": "alternate", "approved": False,
+                                         "reason": text, **shock}})
+
+    def due(self, year: int) -> bool:
+        return self.last_election is not None and year >= self.last_election + self.term_years
+
+    # ------------------------------------------------------------------------------------------- shocks
+    def apply_shock(self, sh: dict, year: int, inp: dict | None = None, force: bool = False):
+        """Apply one politics shock if active this year. One-off types apply in their first year only."""
+        if sh.get("engine") not in ("politics",):
+            return
+        if not force and not sh.get("approved", False):
+            return
+        from ..shocks import _years
+        yrs = list(_years(sh))
+        if year not in yrs:
+            return
+        t = sh.get("type") or sh.get("target")
+        first = year == yrs[0]
+        tgt = sentiment.filt(self, sh.get("target_groups"))
+        if t in ("event", "scandal"):
+            ev = {k: sh[k] for k in ("grievance", "approval", "salience") if k in sh}
+            if t == "scandal" and "approval" not in ev:
+                ev["approval"] = -sh.get("size", 0.08)
+                ev["grievance"] = {"corruption": sh.get("size", 0.08) * 2}
+            ev["target"] = sh.get("target_groups")
+            if inp is not None:
+                inp.setdefault("events", []).append(ev)
+            if first and "shift" in sh:      # direct opinion shift {axis: amount} on the target groups
+                for ax, v in sh["shift"].items():
+                    self.X[..., AXES.index(ax)] = np.clip(self.X[..., AXES.index(ax)] + v * tgt, -1, 1)
+            return
+        if t == "policy":
+            pol = load_policies().get(sh["policy"])
+            if pol is None:
+                raise ValueError(f"policy {sh['policy']!r} not in params/politics_policies.yaml ({sh['id']})")
+            effs = pol.get("effects") or [{"target": pol.get("target"), "grievance": pol.get("grievance", {}),
+                                           "approval": pol.get("approval", 0.0)}]
+            if first and sh["id"] not in self.applied_shocks:
+                self.applied_shocks.append(sh["id"])
+                for e in effs:
+                    self.policies_in_force.append({"name": sh["policy"], "target": e.get("target"),
+                                                   "grievance": e.get("grievance", {}),
+                                                   "approval": e.get("approval", 0.0)})
+                for mk in pol.get("concedes", []):
+                    for m in self.movements:
+                        if m.issue == mk and m.active:
+                            m.conceded = True
+            return
+        if not first or sh["id"] in self.applied_shocks:
+            return
+        self.applied_shocks.append(sh["id"])
+        W = self.E.W
+        if t == "movement_spawn":
+            target = tgt if sh.get("target_groups") else None
+            m = movements.new_movement(sh.get("key", f"{sh['issue']}-{year}"), sh["issue"], self, year, sh.get("name"),
+                                       sh.get("pos"), sh.get("seed_support", 0.03), target)
+            if sh.get("divisions"):
+                m.divisions = [DIVS.index(d) for d in sh["divisions"]]
+            m.endorse = dict(sh.get("endorse", {}))
+            m.org = sh.get("org", m.org)
+            m.radicalism = sh.get("radicalism", m.radicalism)
+            self.movements.append(m)
+        elif t in ("movement_endorse", "concede", "repress", "movement_end"):
+            m = next(m for m in self.movements if m.key == sh["movement"])
+            if t == "movement_endorse":
+                m.endorse[sh["party"]] = sh.get("strength", 1.0)
+            elif t == "concede":
+                m.conceded = True
+                for iss in [m.issue] + sh.get("also", []):
+                    self.griev[iss] *= (1 - sh.get("relief", 0.5))
+                gov = [p for p in self.parties if p.in_gov]
+                if gov:
+                    self.G = np.clip(self.G + 0.08 * m.support / max(m.national(W), 1e-6) * m.national(W), 0, 1)
+            elif t == "repress":
+                m.repression = sh.get("strength", 0.6)
+                self.griev[m.issue] = np.clip(self.griev[m.issue] + 0.1 * sh.get("strength", 0.6) * (m.support > 0.01), 0, 2)
+            else:
+                m.status = sh.get("status", "ended")
+        elif t == "party_found":
+            p = parties.Party.from_dict(sh["party"]) if isinstance(sh.get("party"), dict) else None
+            if p is None:
+                mv = next(m for m in self.movements if m.key == sh["from_movement"])
+                pos = np.where(np.isnan(mv.pos), 0.0, mv.pos)
+                p = parties.Party(key=sh.get("key", mv.key + "_party"), name=sh.get("name", mv.name + " party"),
+                                  short=sh.get("short", mv.key[:4].upper()), pos=pos, anchor=pos.copy(), founded=year,
+                                  org={d: 0.1 for d in DIVS})
+                mv.endorse[p.key] = 1.0
+            p.founded = year
+            self._add_party(p, sh.get("pid_from", {}))
+        elif t == "party_split":
+            old = self.party(sh["party"])
+            new = copy.deepcopy(old)
+            new.key = sh.get("key", old.key + "_split")
+            new.name = sh.get("name", old.name + " (dissidents)")
+            new.short = sh.get("short", old.short + "-D")
+            if "pos" in sh:
+                new.pos = np.array(sh["pos"], float)
+                new.anchor = new.pos.copy()
+            new.founded = year
+            new.in_gov = sh.get("in_gov", False)
+            new.leader = sh.get("leader", "")
+            frac = sh.get("fraction", 0.3)
+            new.org = {d: v * frac for d, v in old.org.items()}
+            old.org = {d: v * (1 - frac) for d, v in old.org.items()}
+            self._add_party(new, {old.key: frac})
+        elif t == "party_merge":
+            into = self.party(sh["into"])
+            for k in sh["parties"]:
+                if k == into.key:
+                    continue
+                q = self.party(k)
+                q.active = False
+                self.PID[into.key] = self.PID[into.key] + self.PID[k]
+                self.PID[k] = np.zeros_like(self.PID[k])
+                into.org = {d: min(1.0, into.org[d] + 0.5 * q.org.get(d, 0)) for d in DIVS}
+                for mem in self.members.values():
+                    if mem["party"] == k:
+                        mem["party"] = into.key
+        elif t == "policy_repeal":
+            self.policies_in_force = [p for p in self.policies_in_force if p["name"] != sh["policy"]]
+        elif t == "party_dissolve":
+            self.party(sh["party"]).active = False
+        elif t == "reposition":
+            p = self.party(sh["party"])
+            for ax, v in sh["pos"].items():
+                p.pos[AXES.index(ax)] = v
+                if sh.get("anchor", True) and p.anchor is not None:
+                    p.anchor[AXES.index(ax)] = v
+            if "tie" in sh:
+                for c, v in sh["tie"].items():
+                    p.tie[COMMUNITIES.index(c)] = v
+            if "rule" in sh:
+                p.rule = sh["rule"]
+        elif t == "leader_change":
+            p = self.party(sh["party"])
+            p.leader, p.leader_pop = sh["leader"], sh.get("popularity", 0.0)
+        elif t == "front_form":
+            self.fronts = [f for f in self.fronts if f["name"] != sh["name"]]
+            self.fronts.append({"name": sh["name"], "members": list(sh["members"]), "leader": sh.get("leader")})
+            for k in sh["members"]:
+                self.party(k).front = sh["name"]
+        elif t == "front_break":
+            for f in self.fronts:
+                if f["name"] == sh["name"]:
+                    for k in f["members"]:
+                        if self.party(k).front == f["name"]:
+                            self.party(k).front = None
+            self.fronts = [f for f in self.fronts if f["name"] != sh["name"]]
+        elif t == "government":
+            self._set_government({"parties": sh["parties"], "type": sh.get("gov_type", "coalition"),
+                                  "seats": sum(1 for m in self.members.values() if m["party"] in sh["parties"]),
+                                  "house": self.gov.get("house", self.S), "hung": False}, year)
+        elif t == "franchise":
+            self.P["adult_share"] = self.P_over["adult_share"] = sh.get("adult_share", self.P["adult_share"])
+        elif t == "system":
+            self.system = sh["system"]
+            self.mmp_rule = sh.get("rule")
+        elif t == "term":
+            self.term_years = self.P["term_years"] = self.P_over["term_years"] = int(sh["term_years"])
+        elif t == "params":
+            self.P.update(sh["values"])
+            self.P_over.update(sh["values"])
+        elif t == "election":         # an approved early dissolution: the driver holds the election this year
+            self.early_due = True
+        else:
+            raise ValueError(f"unknown politics shock type {t!r} ({sh['id']})")
+
+    def _add_party(self, p: parties.Party, pid_from: dict):
+        self.parties.append(p)
+        self.PID[p.key] = np.zeros_like(self.G)
+        for k, frac in pid_from.items():
+            moved = self.PID[k] * frac
+            self.PID[k] = self.PID[k] - moved
+            self.PID[p.key] = self.PID[p.key] + moved
+
+    # ------------------------------------------------------------------------------------------- elections
+    def majority_risk(self, year: int, party: str, seed: int, mc: int = 200) -> float:
+        """Chance that `party` would NOT win a majority under FPTP at an election held now: 1 - p_majority of `party`
+        from election.run(self, year, rng, system="fptp", mc=mc, registry=False), with rng = np.random.default_rng(seed).
+        Does not change the world (election.run does not; run_election is NOT called). Returns 1.0 if `party` is not in
+        the result."""
+        rng = np.random.default_rng(seed)
+        res = election.run(self, year, rng, system="fptp", mc=mc, registry=False)
+        parties_res = res.get("parties", {})
+        if party not in parties_res:
+            return 1.0
+        p_data = parties_res[party]
+        if "seats_mc" not in p_data or "p_majority" not in p_data["seats_mc"]:
+            return 1.0
+        return float(1.0 - p_data["seats_mc"]["p_majority"])
+
+    def run_election(self, year: int, rng, system: str | None = None, mc: int | None = None, rule: str | None = None,
+                     partner: dict | None = None, apply: bool = True, form_government: bool = True) -> dict:
+        system = system or self.system
+        rl = None
+        if system == "mmp":
+            name = rule or self.mmp_rule or "germany_2023"
+            base = systems.RULES[name]
+            house = int(round(self.S / self.P.get("mmp_constituency_share", 0.5)))
+            rl = systems.MMPRule(**{**base.__dict__, "seats": house})
+        res = election.run(self, year, rng, system=system, mc=mc, rule=rl, partner=partner, registry=apply)
+        if apply:
+            self._apply_election(res, year, form_government)
+        return res
+
+    def _apply_election(self, res: dict, year: int, form_government: bool = True):
+        lam = self.P["pid_lambda"]
+        shc, voters = res["_shares_cell"], res["_voters"]
+        turnout = voters / np.maximum(self.E.W, 1e-9)
+        for j, k in enumerate(self.keys()):
+            self.PID[k] = self.PID[k] + lam * turnout * (shc[..., j] - self.PID[k])
+        tab = res["seats_table"]
+        if self.reg_pending is not None:
+            self.reg = self.reg_pending
+            self.reg_pending = None
+        self.members = {}
+        for _, r in tab.iterrows():
+            self.members[r["name"]] = {"pid": r.winner_pid, "party": r.winner_party, "community": r.winner_community}
+            i = self.reg.index[self.reg.pid == r.winner_pid][0]
+            self.reg.at[i, "terms"] = int(self.reg.at[i, "terms"] or 0) + 1
+            if not str(self.reg.at[i, "first_elected"]).strip():
+                self.reg.at[i, "first_elected"] = str(year)
+            prev = str(self.reg.at[i, "seats"] or "")
+            self.reg.at[i, "seats"] = (prev + ";" if prev else "") + f"{year}:{r['name']}"
+        self.last_election = year
+        self.early_due = False
+        self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
+        seats = {k: v["seats"] for k, v in res["parties"].items()}
+        if form_government:
+            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"])
+            self._set_government(g, year)
+            res["government"] = g
+            if g.get("hung"):
+                self.propose("hung_assembly", year, 1.0, f"Hung Assembly: {g['type']} of {', '.join(g['parties'])} "
+                             f"({g['seats']}/{g['house']}). Does the Maharaja's reserve power come into it?",
+                             {"type": "government", "parties": g["parties"]})
+        self.history.append({"kind": "election", "year": year, "system": res["system"], "turnout": res["turnout"],
+                             "seats": seats, "shares": {k: v["share"] for k, v in res["parties"].items()},
+                             "government": res.get("government")})
+
+    def _set_government(self, g: dict, year: int):
+        old = set(self.gov.get("parties", []))
+        new = set(g.get("parties", []))
+        if old != new:
+            self.years_in_power = 0.0 if not (old & new) else self.years_in_power
+        self.gov = g
+        for p in self.parties:
+            was = p.in_gov
+            p.in_gov = p.key in new
+            p.years_out = 0 if p.in_gov else (p.years_out + 1 if not was else 0)
+
+    def byelection(self, seat: str, year: int, rng) -> dict:
+        s = int(np.where(self.E.seats.name.to_numpy() == seat)[0][0])
+        res = election.run(self, year, rng, system="fptp", mc=200, registry=True)
+        r = res["seats_table"].iloc[s]
+        if self.reg_pending is not None:
+            self.reg = self.reg_pending
+            self.reg_pending = None
+        self.members[seat] = {"pid": r.winner_pid, "party": r.winner_party, "community": r.winner_community}
+        out = {"year": year, "seat": seat, "winner": r.winner, "party": r.winner_party, "share": r.share_winner,
+               "margin": r.margin, "p_win": r.p_win, "turnout": r.turnout}
+        self.history.append({"kind": "byelection", **out})
+        return out
+
+    # ------------------------------------------------------------------------------------------- electorate / map
+    def rebuild_electorate(self, **kw):
+        """Rebuild W and literacy on the same seats (new demography, literacy, workers, tenancy or franchise)."""
+        self.E = electorate.build(self.E.seats, self.P, **kw)
+
+    def redelimit(self, new_seats: pd.DataFrame, **kw):
+        """Move every cell array to a new seat map: each new seat takes the weighted mean of the old seats sharing its
+        taluks (or of its division). Sitting members of seats that vanish lose their seats (logged)."""
+        old = self.E.seats
+        old_t = [set(str(x).split(",")) for x in old.taluks]
+        w = np.zeros((len(new_seats), len(old)))
+        for i, r in enumerate(new_seats.itertuples()):
+            ts = set(str(r.taluks).split(","))
+            for j, ot in enumerate(old_t):
+                w[i, j] = len(ts & ot)
+            if w[i].sum() == 0:
+                w[i] = (old.division == r.division).to_numpy()
+        w /= w.sum(1, keepdims=True)
+        mapc = lambda a: np.tensordot(w, a, axes=(1, 0))
+        self.X = mapc(self.X)
+        self.sal = mapc(self.sal)
+        self.G = mapc(self.G)
+        self.PID = {k: mapc(v) for k, v in self.PID.items()}
+        self.griev = {k: mapc(v) for k, v in self.griev.items()}
+        for m in self.movements:
+            m.support = mapc(m.support)
+        self.seat_err = {k: w @ np.asarray(v) for k, v in (getattr(self, "seat_err", None) or {}).items()}
+        for k in list(self.seat_org):
+            v = np.asarray(self.seat_org[k])
+            self.seat_org[k] = w @ v if v.ndim else v
+        gone = set(old.name) - set(new_seats.name)
+        self.history.append({"kind": "delimitation", "year": int(self.year), "seats": len(new_seats),
+                             "vanished": sorted(gone)})
+        self.members = {k: v for k, v in self.members.items() if k in set(new_seats.name)}
+        self.E = electorate.build(new_seats, self.P, **kw)
+
+    # ------------------------------------------------------------------------------------------- persistence
+    def save(self, folder: Path, registry_path: Path | None = None):
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        arr = {"X": self.X, "sal": self.sal, "G": self.G, "W": self.E.W, "lit": self.E.lit,
+               "comm_share": self.E.comm_share, "class_share": self.E.class_share}
+        arr.update({f"PID__{k}": v for k, v in self.PID.items()})
+        arr.update({f"griev__{k}": v for k, v in self.griev.items()})
+        arr.update({f"mov__{m.key}": m.support for m in self.movements})
+        arr.update({f"seaterr__{k}": v for k, v in (getattr(self, "seat_err", None) or {}).items()})
+        np.savez_compressed(folder / "state_arrays.npz", **arr)
+        self.E.seats.to_csv(folder / "seats.csv", index=False)
+        doc = {"year": self.year, "P_overrides": self.P_over, "parties": [p.to_dict() for p in self.parties],
+               "movements": [m.to_dict() for m in self.movements], "fronts": self.fronts, "gov": self.gov,
+               "years_in_power": self.years_in_power, "members": self.members, "proposals": self.proposals,
+               "history": self.history, "applied_shocks": self.applied_shocks,
+               "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
+               "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
+               "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
+        (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
+        reg = self.reg
+        reg.to_csv(folder / "politicians.csv", index=False)
+        if registry_path is not None:
+            cand.save(reg, registry_path)
+
+    @classmethod
+    def load(cls, folder: Path, registry_path: Path | None = None) -> "PoliticalWorld":
+        folder = Path(folder)
+        doc = json.loads((folder / "state.json").read_text(encoding="utf-8"))
+        arr = np.load(folder / "state_arrays.npz")
+        seats = pd.read_csv(folder / "seats.csv", keep_default_na=False)
+        for c in seats.columns:
+            if c not in ("name", "division", "taluks", "taluk_main", "other_language", "reserved"):
+                seats[c] = pd.to_numeric(seats[c])
+        E = electorate.Electorate(W=arr["W"], lit=arr["lit"], div=np.array([DIVS.index(d) for d in seats.division]),
+                                  seats=seats, comm_share=arr["comm_share"], class_share=arr["class_share"])
+        pl = [parties.Party.from_dict(d) for d in doc["parties"]]
+        w = cls.__new__(cls)
+        w.P = load()                                   # frozen calibration + this world's shock-made overrides
+        w.P_over = doc.get("P_overrides", {})
+        w.P.update(w.P_over)
+        w.year, w.E, w.map, w.parties = doc["year"], E, None, pl
+        w.X, w.sal, w.G = arr["X"], arr["sal"], arr["G"]
+        w.PID = {p.key: arr[f"PID__{p.key}"] for p in pl}
+        w.griev = {i: arr[f"griev__{i}"] for i in ISSUES}
+        w.movements = [movements.Movement.from_dict(d, arr[f"mov__{d['key']}"]) for d in doc["movements"]]
+        for k in ("fronts", "gov", "years_in_power", "members", "proposals", "history", "applied_shocks",
+                  "last_election", "term_years", "system", "mmp_rule", "policies_in_force"):
+            setattr(w, k, doc.get(k))
+        w.term_years = int(w.P["term_years"])          # registry / shock value, not the saved copy
+        w.seat_org = {k: np.array(v) for k, v in doc.get("seat_org", {}).items()}
+        w.seat_err = {f[len("seaterr__"):]: arr[f] for f in arr.files if f.startswith("seaterr__")}
+        w.early_due = False
+        rp = registry_path or (folder / "politicians.csv")
+        w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()
+        w.reg_pending = None
+        w.cand_comm = None
+        return w
+
+    def copy(self) -> "PoliticalWorld":
+        return copy.deepcopy(self)
+
+
+def _plain(o):
+    if isinstance(o, dict):
+        return {str(k): _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_plain(v) for v in o]
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return float(o)
+    if isinstance(o, (np.bool_,)):
+        return bool(o)
+    if isinstance(o, pd.DataFrame):
+        return o.to_dict("records")
+    return o

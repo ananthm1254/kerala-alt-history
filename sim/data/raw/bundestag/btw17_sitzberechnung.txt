@@ -1,0 +1,4803 @@
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+Einleitung 
+Die Wahl erfolgt im Wahlsystem der personalisierten Verhältnis
+wahl, in dem die Personenwahl im Wahlkreis (Erststimme) nach den 
+Grundsätzen der Mehrheitswahl mit der Verhältniswahl von Landeslisten der Parteien (Zweitstimme) kombiniert wird. Die Umrech-
+nung der Wählerstimmen in Bundestagssitze erfolgt in zwei Verteilungsstufen, welche jeweils wiederum zwei Rechenschritte beinhal-
+ten. Die gesetzgeberische Zielsetzung hinter dieser Regelung ist die Wahrung des Grundcharakters der Verhältniswahl. Im Ergebnis 
+soll jede Partei in etwa gleich viele Stimmen benötigen, um einen Sitz zu erhalten. 
+Im Folgenden sollen die beiden Verteilungsstufen kurz einführend dargestellt werden. Eine genaue Erläuterung der einzelnen Rechen-
+schritte erfolgt bei den jeweiligen Tabellen (Tabellen 6.1 ff.). 
+1. Stufe:
+In einem ersten Schritt werden für jedes Land im Verhältnis der dortigen deutschen Bevölkerung Sitzkontingente ermittelt. Hierbei
+ist die Bedingung einzuhalten, dass insgesamt 598 Sitze zu vergeben sind.
+Im zweiten Schritt erfolgt sodann die Verteilung der Sitzkontingente des jeweiligen Landes auf die Parteien entsprechend der Zahl
+ihrer Zweitstimmen. Hierbei ist die Bedingung einzuhalten, dass die zuvor ermittelte Sitzkontingentzahl für jedes Land eingehal-
+ten wird.
+Als Ergebnis der 1. Stufe wird für jede Partei das Maximum aus den nach Sitzkontingenten errechneten Sitzen und den gewonne-
+nen Wahlkreissitzen gebildet. Diese Sitzzahl stellt die auf Bundesebene garantierte Mindestsitzzahl der jeweiligen Partei dar. Die
+nicht mehr auf die Landeslisten anrechenbaren gewonnenen Wahlkreissitze, werden als Überhang bezeichnet.
+2. Stufe:
+In einem ersten Schritt werden die jeder Partei nach dem Anteil ihrer Zweitstimmen zustehenden Sitze auf Bundesebene ermittelt.
+Hierbei gilt außerdem die Bedingung, dass die nach der 1. Stufe garantierte Mindestsitzzahl zu erreichen ist. Die Einhaltung die-
+ser Bedingungen führt in der Regel zu einer Erhöhung der Gesamtgröße des Bundestages. 
+Im zweiten Schritt erfolgt die Verteilung auf die Landeslisten der Parteien unter der Bedingung, dass zumindest die gewonnenen
+Wahlkreissitze der jeweiligen Partei garantiert sind.
+Bei der Verteilung werden nur Parteien berücksichtigt, die mindestens 5 % der im Wahlgebiet abgegebenen Zweitstimmen erhalten 
+oder in mindestens drei Wahlkreisen einen Sitz errungen haben. 
+Divisorverfahren Sainte-Laguë/Schepers 
+Alle vier Rechenschritte werden mittels des Divisorverfahrens Sainte-Laguë/Schepers durchgeführt. Bei diesem Verfahren, auch Divi-
+sormethode mit Standardrundung genannt, wird die Anzahl der zu berücksichtigenden Deutschen Bevölkerung bzw. der Zweitstim-
+men durch einen gemeinsamen Divisor geteilt. Die sich ergebenden Quotienten werden standardmäßig zu Sitzzahlen gerundet, d. h. 
+bei einem Bruchteilsrest von mehr oder weniger als 0,5 wird auf- oder abgerundet, bei einem Rest von genau gleich 0,5 entscheidet 
+das vom Bundeswahlleiter zu ziehende Los. 
+Der Divisor wird dabei so bestimmt, dass die Sitzzahlen in der Summe mit der Gesamtzahl der zu vergebenden Sitze übereinstimmen. 
+Zur Berechnung gibt es drei verschiedene Methoden, die im Ergebnis rechnerisch gleich und damit rechtlich gleichwertig sind, näm-
+lich das Höchstzahlverfahren, das Rangmaßzahlverfahren und das Iterative Verfahren. Der Gesetzgeber hat sich bei der Berechnung 
+für letztgenanntes Verfahren entschieden. 
+Bei der Suche nach einem passenden Divisor wird zunächst ein Anfangsdivisor ermittelt. Führt die Sitzverteilung mit diesem Anfangs-
+divisor in Summe zu mehr Sitzen als die zu verteilende Gesamtsitzzahl, muss der Divisor heraufgesetzt werden. Andernfalls ist ein 
+niedrigerer Divisor erforderlich. Das Resultat der Berechnungen ist eine Divisorspanne, d. h. ein Intervall, aus dem jeder Wert zu der 
+erforderlichen Gesamtsitzzahl führt. Für den endgültigen Divisor wird ein möglichst glatter Wert aus diesem Intervall gewählt. 
+Die Ermittlung des Divisors wird für jeden Rechengang in den Tabellen 6.2 ff. dargestellt. Aus Gründen der Übersichtlichkeit sind die 
+Werte in den Berechnungstabellen auf die dritte De
+zimalstelle gerundet, gerechnet wurde jedoch mit ungerundeten Werten. 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+1
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.1 1. Oberverteilung: Ermittlung der Sitzkontingente der Länder nach Bevölkerungszahl 
+      
+      
+      
+In der Oberverteilung der ersten Stufe werden für jedes Land Sitzkontingente ermittelt, indem die Gesamtzahl der Sitze nach dem  Verfahren Sainte-Lague/Schepers den Ländern nach 
+deren Anteil an der Deutschen Bevölkerung zugeordnet wird. Hierzu wird die Deutsche Bevölkerung jedes Bundeslandes durch einen Divisor geteilt und das so ermittelte Ergebnis 
+kaufmännisch gerundet. Der Divisor ist so zu wählen, dass die Summe aller Sitze die Gesamtsitzzahl von 598 nicht übersteigt. Di e einzelnen Schritte zur Ermittlung des endgültigen 
+Divisors finden Sie in Tabelle 6.2.1. 
+      
+      
+Deutsche Bevölkerung am 30.06.2016: 73.377.332 
+Zu verteilende Sitze: 598 
+Anfangsdivisor: 73.377.332 : 598 = 122.704,569      
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 597 statt 598 Sitze auf die Länder entfallen. Deshalb ist der Diviso r herabzusetzen. 
+      
+Mögliche Divisorspanne: > 122.609,771 und <= 122.653,641   
+Ausgewählter Divisor: 122.650          
+      
+      
+Land Deutsche Bevölkerung am Divisor Sitzkontingente 30.06.2016 ungerundet gerundet 
+      
+S c h l e s w i g - H o l s t e i n       2.673.803 
+    122.650      
+ 21,8    22 
+Mecklenburg-Vorpommern  1.548.400  12,625  13 
+H a m b u r g                  1.525.090  12,434  12 
+N i e d e r s a c h s e n            7.278.789  59,346  59 
+B r e m e n                     568.510   4,635   5 
+B r a n d e n b u r g              2.391.746  19,501  20 
+S a c h s e n - A n h a l t           2.145.671  17,494  17 
+B e r l i n                   2.975.745  24,262  24 
+Nordrhein-Westfalen    15.707.569 128,068 128 
+S a c h s e n                  3.914.671  31,917  32 
+H e s s e n                   5.281.198  43,059  43 
+T h ü r i n g e n                2.077.901  16,942  17 
+Rheinland-Pfalz         3.661.245  29,851  30 
+B a y e r n                  11.362.245  92,64   93 
+Baden-Württemberg       9.365.001  76,355  76 
+S a a r l a n d                   899.748   7,336   7 
+      
+Bundesgebiet 73.377.332   598 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+2
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+In der Unterverteilung der ersten Stufe erfolgt die Verteilung der jedem Land zustehenden Sitzkontingente auf die Landeslisten der Parteien auf der Grundlage der zu berücksichtigenden 
+Zweitstimmen ebenfalls nach dem Verfahren Sainte-Lague/Schepers. Die einzelnen Schritte zur Ermittlung des endgültigen Divisors  finden Sie in Tabelle 6.2.2. 
+      
+      
+Schleswig- H o l s t e i n             
+      
+Zu berücksichtigende Zweitstimmen: 1.669.995  
+Zu verteilende Sitze: 22  
+Anfangsdivisor: 1.669.995 : 22 = 75.908,864       
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 23 statt 22 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+      
+Mögliche Divisorspanne: > 77.751,333 und <= 82.188,4      
+Ausgewählter Divisor: 8 0 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           583.135 
+    80.000       
+  7,289   7 
+S P D                           399.505   4,994   5 
+G R Ü N E                         205.471   2,568   3 
+F D P                           216.844   2,711   3 
+D I E  L I N K E                     124.678   1,558   2 
+A f D                           140.362   1,755   2 
+      
+Zusammen  1.669.995    22 
+      
+      
+Mecklenburg-Vorpommern        
+      
+Zu berücksichtigende Zweitstimmen: 882.138    
+Zu verteilende Sitze: 13  
+Anfangsdivisor: 882.138 : 13 = 67.856,769       
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 14 statt 13 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+      
+Mögliche Divisorspanne: > 68.280,667 und <= 68.963,6      
+Ausgewählter Divisor: 6 8 . 5 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           307.263 
+    68.500       
+  4,486   4 
+D I E  L I N K E                     165.368   2,414   2 
+S P D                           139.689   2,039   2 
+A f D                           172.409   2,517   3 
+G R Ü N E                          39.514   0,577   1 
+F D P                            57.895   0,845   1 
+      
+Zusammen    882.138    13 
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+3
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+Hamburg                       
+      
+Zu berücksichtigende Zweitstimmen: 933.742    
+Zu verteilende Sitze: 12  
+Anfangsdivisor: 933.742 : 12 = 77.811,833       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 12 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 76.089,143 und <= 79.384        
+Ausgewählter Divisor: 7 8 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+S P D                           229.862 
+    78.000       
+  2,947   3 
+C D U                           266.312   3,414   3 
+G R Ü N E                         136.371   1,748   2 
+D I E  L I N K E                     119.076   1,527   2 
+F D P                           105.610   1,354   1 
+A f D                            76.511   0,981   1 
+      
+Zusammen    933.742    12 
+      
+      
+N i e d e r s a c h s e n                  
+      
+Zu berücksichtigende Zweitstimmen: 4.480.224  
+Zu verteilende Sitze: 59  
+Anfangsdivisor: 4.480.224 : 59 = 75.936           
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 59 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 75.510,744 und <= 76.793,091    
+Ausgewählter Divisor: 7 6 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                         1.623.481 
+    76.000       
+ 21,362  21 
+S P D                         1.275.172  16,779  17 
+G R Ü N E                         404.825   5,327   5 
+D I E  L I N K E                     322.979   4,25    4 
+F D P                           431.405   5,676   6 
+A f D                           422.362   5,557   6 
+      
+Zusammen  4.480.224    59 
+      
+      
+B r e m e n                         
+      
+Zu berücksichtigende Zweitstimmen: 318.015    
+Zu verteilende Sitze: 5   
+A n f a n g s d i v i s o r :  3 1 8 . 0 1 5  :  5  =  6 3 . 6 0 3            
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 5 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 62.112 und <= 66.488        
+Ausgewählter Divisor: 6 5 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+S P D                            88.944 
+    65.000       
+  1,368   1 
+C D U                            83.409   1,283   1 
+G R Ü N E                          36.733   0,565   1 
+D I E  L I N K E                      44.629   0,687   1 
+A f D                            33.244   0,511   1 
+F D P                            31.056   0,478   – 
+      
+Zusammen    318.015     5 
+      
+      
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+4
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+Brandenburg                   
+      
+Zu berücksichtigende Zweitstimmen: 1.396.941  
+Zu verteilende Sitze: 20  
+Anfangsdivisor: 1.396.941 : 20 = 69.847,05        
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 21 statt 20 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+      
+Mögliche Divisorspanne: > 70.323,333 und <= 72.334,364    
+Ausgewählter Divisor: 7 2 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           397.839 
+    72.000       
+  5,526   6 
+S P D                           261.822   3,636   4 
+D I E  L I N K E                     255.721   3,552   4 
+A f D                           301.103   4,182   4 
+G R Ü N E                          74.971   1,041   1 
+F D P                           105.485   1,465   1 
+      
+Zusammen  1.396.941    20 
+      
+      
+Sachsen-An h a l t                 
+      
+Zu berücksichtigende Zweitstimmen: 1.174.448  
+Zu verteilende Sitze: 17  
+Anfangsdivisor: 1.174.448 : 17 = 69.085,176       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 17 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 68.620,182 und <= 69.828,857    
+Ausgewählter Divisor: 6 9 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           377.411 
+    69.000       
+  5,47    5 
+D I E  L I N K E                     220.858   3,201   3 
+S P D                           188.980   2,739   3 
+A f D                           244.401   3,542   4 
+G R Ü N E                          46.243   0,67    1 
+F D P                            96.555   1,399   1 
+      
+Zusammen  1.174.448    17 
+      
+      
+B e r l i n                         
+      
+Zu berücksichtigende Zweitstimmen: 1.736.907  
+Zu verteilende Sitze: 24  
+Anfangsdivisor: 1.736.907 : 24 = 72.371,125       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 24 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 67.127,714 und <= 74.278,444    
+Ausgewählter Divisor: 7 0 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           424.321 
+    70.000       
+  6,062   6 
+S P D                           334.253   4,775   5 
+D I E  L I N K E                     351.170   5,017   5 
+G R Ü N E                         234.947   3,356   3 
+A f D                           225.170   3,217   3 
+F D P                           167.046   2,386   2 
+      
+Zusammen  1.736.907    24 
+      
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+5
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+Nordrhein-Westfalen           
+      
+Zu berücksichtigende Zweitstimmen: 9.475.240  
+Zu verteilende Sitze: 128 
+Anfangsdivisor: 9.475.240 : 128 = 74.025,313       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 128 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 73.888,686 und <= 74.141,333    
+Ausgewählter Divisor: 7 4 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                         3.214.013 
+    74.000       
+ 43,433  43 
+S P D                         2.557.876  34,566  35 
+G R Ü N E                         744.970  10,067  10 
+D I E  L I N K E                     736.904   9,958  10 
+F D P                         1.293.052  17,474  17 
+A f D                           928.425  12,546  13 
+      
+Zusammen  9.475.240   128 
+      
+      
+S a c h s e n                        
+      
+Zu berücksichtigende Zweitstimmen: 2.312.693  
+Zu verteilende Sitze: 32  
+Anfangsdivisor: 2.312.693 : 32 = 72.271,656       
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 33 statt 32 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+      
+Mögliche Divisorspanne: > 72.477,636 und <= 74.601,429    
+Ausgewählter Divisor: 7 4 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           665.751 
+    74.000       
+  8,997   9 
+D I E  L I N K E                     398.627   5,387   5 
+S P D                           261.105   3,528   4 
+A f D                           669.940   9,053   9 
+G R Ü N E                         113.608   1,535   2 
+F D P                           203.662   2,752   3 
+      
+Zusammen  2.312.693    32 
+      
+      
+H e s s e n                         
+      
+Zu berücksichtigende Zweitstimmen: 3.201.975  
+Zu verteilende Sitze: 43  
+Anfangsdivisor: 3.201.975 : 43 = 74.464,535       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 43 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 72.493,091 und <= 75.088,286    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                         1.033.200 
+    75.000       
+ 13,776  14 
+S P D                           788.427  10,512  11 
+G R Ü N E                         323.736   4,316   4 
+D I E  L I N K E                     271.158   3,615   4 
+A f D                           398.712   5,316   5 
+F D P                           386.742   5,157   5 
+      
+Zusammen  3.201.975    43 
+      
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+6
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+Thüringe n                      
+      
+Zu berücksichtigende Zweitstimmen: 1.210.040  
+Zu verteilende Sitze: 17  
+Anfangsdivisor: 1.210.040 : 17 = 71.178,824       
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 16 statt 17 Sitze auf die Länder entfallen. Deshalb ist der Divisor herabzusetzen. 
+      
+Mögliche Divisorspanne: > 67.683,273 und <= 68.412,8      
+Ausgewählter Divisor: 6 8 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           372.258 
+    68.000       
+  5,474   5 
+D I E  L I N K E                     218.212   3,209   3 
+S P D                           171.032   2,515   3 
+A f D                           294.069   4,325   4 
+G R Ü N E                          53.340   0,784   1 
+F D P                           101.129   1,487   1 
+      
+Zusammen  1.210.040    17 
+      
+      
+Rheinland-Pfalz               
+      
+Zu berücksichtigende Zweitstimmen: 2.269.589  
+Zu verteilende Sitze: 30  
+Anfangsdivisor: 2.269.589 : 30 = 75.652,967       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 30 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 73.739,391 und <= 75.910,857    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           848.003 
+    75.000       
+ 11,307  11 
+S P D                           570.518   7,607   8 
+G R Ü N E                         179.233   2,39    2 
+F D P                           245.235   3,27    3 
+D I E  L I N K E                     160.912   2,145   2 
+A f D                           265.688   3,543   4 
+      
+Zusammen  2.269.589    30 
+      
+      
+Baye r n                         
+      
+Zu berücksichtigende Zweitstimmen: 6.841.086  
+Zu verteilende Sitze: 93  
+Anfangsdivisor: 6.841.086 : 93 = 73.560,065       
+      
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 92 statt 93 Sitze auf die Länder entfallen. Deshalb ist der Divisor herabzusetzen. 
+      
+Mögliche Divisorspanne: > 72.963,29 und <= 73.304        
+Ausgewählter Divisor: 7 3 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C S U                         2.869.688 
+    73.000       
+ 39,311  39 
+S P D                         1.130.931  15,492  15 
+G R Ü N E                         722.116   9,892  10 
+F D P                           751.248  10,291  10 
+A f D                           916.300  12,552  13 
+D I E  L I N K E                     450.803   6,175   6 
+      
+Zusammen  6.841.086    93 
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+7
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.2 1. Unterverteilung: Verteilung der Sitzkontin gente der Länder auf die Landeslisten der Parteien 
+      
+      
+      
+Baden-Württemberg             
+      
+Zu berücksichtigende Zweitstimmen: 5.724.496  
+Zu verteilende Sitze: 76  
+Anfangsdivisor: 5.724.496 : 76 = 75.322,316       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 76 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 74.970,436 und <= 76.876,667    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                         2.061.687 
+    75.000       
+ 27,489  27 
+S P D                           982.370  13,098  13 
+G R Ü N E                         807.205  10,763  11 
+F D P                           762.008  10,16   10 
+A f D                           730.499   9,74   10 
+D I E  L I N K E                     380.727   5,076   5 
+      
+Zusammen  5.724.496    76 
+      
+      
+Saarland                      
+      
+Zu berücksichtigende Zweitstimmen: 562.430    
+Zu verteilende Sitze: 7   
+Anfangsdivisor: 562.430 : 7 = 80.347,143       
+      
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze von 7 genau getroffen worden. 
+      
+Mögliche Divisorspanne: > 75.829,2 und <= 88.954        
+Ausgewählter Divisor: 8 0 . 0 0 0            
+      
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+      
+C D U                           189.573 
+    80.000       
+  2,37    2 
+S P D                           158.895   1,986   2 
+D I E  L I N K E                      75.448   0,943   1 
+G R Ü N E                          35.117   0,439   – 
+A f D                            58.920   0,737   1 
+F D P                            44.477   0,556   1 
+      
+Zusammen    562.430     7 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+8
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.3 Zwischenergebnis: Feststellung der Mindestsitzzahlen der Parteien 
+      
+      
+      
+In einem dritten Rechengang wird für jede Landesliste einer Partei das Maximum aus den errechneten Sitzen nach Sitzkontingenten (Spalte 1) und den gewonnenen Wahlkreissitzen 
+(Spalte 2) ermittelt. Die Summe der so ermittelten Sitzzahlen aller Landeslisten einer Partei ergibt die garantierte Mindestsit zzahl dieser Partei auf Bundesebene. 
+      
+      
+Insge s a m t                   
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+   
+Wahlkreissitze Sitze nach erster darunter 
+(Spalte 2) Unterverteilung Überhang 
+   
+      
+S c h l e s w i g - H o l s t e i n       22  11  25   3 
+Mecklenburg-Vorpommern  13   6  15   2 
+H a m b u r g                  12   6  14   2 
+N i e d e r s a c h s e n            59  30  59   – 
+B r e m e n                    5   2   6   1 
+B r a n d e n b u r g              20  10  23   3 
+S a c h s e n - A n h a l t           17   9  21   4 
+B e r l i n                   24  12  24   – 
+Nordrhein-Westfalen    128  64 128   – 
+S a c h s e n                  32  16  35   3 
+H e s s e n                   43  22  46   3 
+T h ü r i n g e n                17   8  20   3 
+Rheinland-Pfalz         30  15  33   3 
+B a y e r n                   93  46 100   7 
+Baden-Württemberg       76  38  87  11 
+S a a r l a n d                  7   4   8   1 
+      
+Bundesgebiet 598 299 644  46 
+      
+      
+C D U                         
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        7  10  10   3 
+Mecklenburg-Vorpommern   4   6   6   2 
+H a m b u r g                   3   1   3   – 
+N i e d e r s a c h s e n            21  16  21   – 
+B r e m e n                    1   –   1   – 
+B r a n d e n b u r g               6   9   9   3 
+S a c h s e n - A n h a l t            5   9   9   4 
+B e r l i n                    6   4   6   – 
+Nordrhein-Westfalen     43  38  43   – 
+S a c h s e n                   9  12  12   3 
+H e s s e n                   14  17  17   3 
+T h ü r i n g e n                 5   8   8   3 
+Rheinland-Pfalz         11  14  14   3 
+Baden-Württemberg       27  38  38  11 
+S a a r l a n d                  2   3   3   1 
+      
+Zusammen 164 185 200  36 
+      
+      
+S P D                         
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        5   1   5   – 
+Mecklenburg-Vorpommern   2   –   2   – 
+H a m b u r g                   3   5   5   2 
+N i e d e r s a c h s e n            17  14  17   – 
+B r e m e n                    1   2   2   1 
+B r a n d e n b u r g               4   1   4   – 
+S a c h s e n - A n h a l t            3   –   3   – 
+B e r l i n                    5   3   5   – 
+Nordrhein-Westfalen     35  26  35   – 
+S a c h s e n                   4   –   4   – 
+H e s s e n                   11   5  11   – 
+T h ü r i n g e n                 3   –   3   – 
+Rheinland-Pfalz          8   1   8   – 
+B a y e r n                   15   –  15   – 
+Baden-Württemberg       13   –  13   – 
+S a a r l a n d                  2   1   2   – 
+      
+Zusammen 131  59 134   3 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+9
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.3 Zwischenergebnis: Feststellung der Mindestsitzzahlen der Parteien 
+      
+      
+      
+D I E  L I N K E                   
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        2   –   2   – 
+Mecklenburg-Vorpommern   2   –   2   – 
+H a m b u r g                   2   –   2   – 
+N i e d e r s a c h s e n             4   –   4   – 
+B r e m e n                    1   –   1   – 
+B r a n d e n b u r g               4   –   4   – 
+S a c h s e n - A n h a l t            3   –   3   – 
+B e r l i n                    5   4   5   – 
+Nordrhein-Westfalen     10   –  10   – 
+S a c h s e n                   5   1   5   – 
+H e s s e n                    4   –   4   – 
+T h ü r i n g e n                 3   –   3   – 
+Rheinland-Pfalz          2   –   2   – 
+B a y e r n                    6   –   6   – 
+Baden-Württemberg        5   –   5   – 
+S a a r l a n d                  1   –   1   – 
+      
+Zusammen  59   5  59   – 
+      
+      
+G R Ü N E                       
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        3   –   3   – 
+Mecklenburg-Vorpommern   1   –   1   – 
+H a m b u r g                   2   –   2   – 
+N i e d e r s a c h s e n             5   –   5   – 
+B r e m e n                    1   –   1   – 
+B r a n d e n b u r g               1   –   1   – 
+S a c h s e n - A n h a l t            1   –   1   – 
+B e r l i n                    3   1   3   – 
+Nordrhein-Westfalen     10   –  10   – 
+S a c h s e n                   2   –   2   – 
+H e s s e n                    4   –   4   – 
+T h ü r i n g e n                 1   –   1   – 
+Rheinland-Pfalz          2   –   2   – 
+B a y e r n                   10   –  10   – 
+Baden-Württemberg       11   –  11   – 
+S a a r l a n d                  –   –   –   – 
+      
+Zusammen  57   1  57   – 
+      
+      
+C S U                         
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+B a y e r n                   39  46  46   7 
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+10
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+      
+6.1 Sitzberechnung 
+      
+6.1.3 Zwischenergebnis: Feststellung der Mindestsitzzahlen der Parteien 
+      
+      
+      
+F D P                         
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        3   –   3   – 
+Mecklenburg-Vorpommern   1   –   1   – 
+H a m b u r g                   1   –   1   – 
+N i e d e r s a c h s e n             6   –   6   – 
+B r e m e n                    –   –   –   – 
+B r a n d e n b u r g               1   –   1   – 
+S a c h s e n - A n h a l t            1   –   1   – 
+B e r l i n                    2   –   2   – 
+Nordrhein-Westfalen     17   –  17   – 
+S a c h s e n                   3   –   3   – 
+H e s s e n                    5   –   5   – 
+T h ü r i n g e n                 1   –   1   – 
+Rheinland-Pfalz          3   –   3   – 
+B a y e r n                   10   –  10   – 
+Baden-Württemberg       10   –  10   – 
+S a a r l a n d                  1   –   1   – 
+      
+Zusammen  65   –  65   – 
+      
+      
+Af D                         
+      
+Land 
+Sitze nach 
+Sitzkontingenten 
+(Spalte 1) 
+ Maximum aus  
+Wahlkreissitze Spalte 1 und 2 darunter 
+(Spalte 2) (Summe = Garantierte Überhang 
+ Mindestsitzzahl)  
+      
+S c h l e s w i g - H o l s t e i n        2   –   2   – 
+Mecklenburg-Vorpommern   3   –   3   – 
+H a m b u r g                   1   –   1   – 
+N i e d e r s a c h s e n             6   –   6   – 
+B r e m e n                    1   –   1   – 
+B r a n d e n b u r g               4   –   4   – 
+S a c h s e n - A n h a l t            4   –   4   – 
+B e r l i n                    3   –   3   – 
+Nordrhein-Westfalen     13   –  13   – 
+S a c h s e n                   9   3   9   – 
+H e s s e n                    5   –   5   – 
+T h ü r i n g e n                 4   –   4   – 
+Rheinland-Pfalz          4   –   4   – 
+B a y e r n                   13   –  13   – 
+Baden-Württemberg       10   –  10   – 
+S a a r l a n d                  1   –   1   – 
+      
+Zusammen  83   3  83   – 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+11
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.4 2. Oberverteilung: Erhöhung der Gesamtzahl der Sitze für die Parteien 
+        
+        
+        
+In der Oberverteilung der zweiten Stufe werden die Sitze auf Bundesebene auf die Parteien nach dem Anteil ihrer jeweiligen Zweitstimmen verteilt. Die Verteilung erfolgt nach dem 
+Verfahren Sainte-Lague/Schepers. Hierbei gilt die Bedingung, dass jede Partei mindestens die in Tabelle 6.1.3 ermittelte garant ierte Mindestsitzzahl auf Bundesebene erhält. Hierfür ist 
+ggf. eine Erhöhung der Gesamtsitzzahl notwendig. Die Gesamtsitzzahl wird jedoch nur so weit erhöht, bis die Bedingung erfüllt i st. Die einzelnen Schritte zur Ermittlung des endgültigen 
+Divisors und der Divisorspanne finden Sie in Tabelle 6.2.3. 
+        
+        
+Zu berücksichtigende Zweitstimmen: 44.189.959 
+Mindestsitzzahl: 644 
+Anfangsdivisor: 44.189.959 : 644 = 68.617,949       
+        
+Bei der Berechnung mit dem Anfangsdivisor würde die garantierte Mindestsitzzahl nicht für jede Partei erreicht werden. Deshalb ist der Divisor herabzusetzen. 
+        
+Mögliche Divisorspanne: > 62.202,275 und <= 62.394,266      
+Ausgewählter Divisor: 6 2 . 3 0 0            
+        
+        
+Partei 
+Garantierte 
+Mindestsitzzahl 
+(Spalte 1) 
+Zweitstimmen Divisor 
+Sitze nach Erhöhung Erhöhung um ... Sitze 
+ungerundet gerundet (Differenz aus (Spalte 5) Spalte 5 und 1) 
+        
+C D U                        200 12.447.656 
+    62.300       
+199,802 200   – 
+S P D                        134  9.539.381 153,12  153  19 
+D I E  L I N K E                   59  4.297.270  68,977  69  10 
+G R Ü N E                       57  4.158.400  66,748  67  10 
+C S U                         46  2.869.688  46,062  46   – 
+F D P                         65  4.999.449  80,248  80  15 
+A f D                         83  5.878.115  94,352  94  11 
+        
+I n s g e s a m t                  644 44.189.959   709  65 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+12
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.5 2. Unterverteilung: Verteilu ng der Sitze auf die Landeslisten 
+        
+        
+        
+Die gemäß Tabelle 6.1.4 ermittelten Sitze einer Partei werden den jeweiligen Landeslisten nach dem Anteil der Zweitstimmen zuge wiesen. Die Sitze einer Landesliste ergeben sich durch 
+Teilung der Zweitstimmen dieser Landesliste durch einen Divisor unter der Beachtung der zusätzlichen Bedingung, dass jede Lande sliste mindestens die Zahl der in den Wahlkreisen des 
+Landes von der Partei errungenen Sitze (Spalte 5) erhält. Die Gesamtzahl der auf die Partei nach Tabelle 6.1.4 entfallenden Sit ze wird nicht verändert. Die einzelnen Schritte zur Ermittlung 
+des endgültigen Divisors finden Sie in Tabelle 6.2.4. 
+        
+        
+C D U                         
+        
+Zu berücksichtigende Zweitstimmen: 12.447.656 
+Zu verteilende Sitze: 200 
+Anfangsdivisor: 12.447.656 : 200 = 62.238,28        
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 216 statt 200 Sitze auf die Länder entfallen. Deshalb ist der Diviso r heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 75.623,835 und <= 76.089,143    
+Ausgewählter Divisor: 7 6 . 0 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         583.135 
+    76.000       
+  7,673   8  10  10 
+Mecklenburg-Vorpommern    307.263   4,043   4   6   6 
+H a m b u r g                    266.312   3,504   4   1   4 
+N i e d e r s a c h s e n            1.623.481  21,362  21  16  21 
+B r e m e n                      83.409   1,097   1   –   1 
+B r a n d e n b u r g                397.839   5,235   5   9   9 
+S a c h s e n - A n h a l t             377.411   4,966   5   9   9 
+B e r l i n                     424.321   5,583   6   4   6 
+Nordrhein-Westfalen     3.214.013  42,29   42  38  42 
+S a c h s e n                    665.751   8,76    9  12  12 
+H e s s e n                   1.033.200  13,595  14  17  17 
+T h ü r i n g e n                  372.258   4,898   5   8   8 
+Rheinland-Pfalz           848.003  11,158  11  14  14 
+Baden-Württemberg       2.061.687  27,127  27  38  38 
+S a a r l a n d                   189.573   2,494   2   3   3 
+        
+Bundesgebiet 12.447.656    185 200 
+        
+        
+S P D                         
+        
+Zu berücksichtigende Zweitstimmen: 9.539.381  
+Zu verteilende Sitze: 153 
+Anfangsdivisor: 9.539.381 : 153 = 62.348,895       
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 154 statt 153 Sitze auf die Länder entfallen. Deshalb ist der Diviso r heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 63.074,16 und <= 63.157,432    
+Ausgewählter Divisor: 6 3 . 1 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         399.505 
+    63.100       
+  6,331   6   1   6 
+Mecklenburg-Vorpommern    139.689   2,214   2   –   2 
+H a m b u r g                    229.862   3,643   4   5   5 
+N i e d e r s a c h s e n            1.275.172  20,209  20  14  20 
+B r e m e n                      88.944   1,41    1   2   2 
+B r a n d e n b u r g                261.822   4,149   4   1   4 
+S a c h s e n - A n h a l t             188.980   2,995   3   –   3 
+B e r l i n                     334.253   5,297   5   3   5 
+Nordrhein-Westfalen     2.557.876  40,537  41  26  41 
+S a c h s e n                    261.105   4,138   4   –   4 
+H e s s e n                     788.427  12,495  12   5  12 
+T h ü r i n g e n                  171.032   2,71    3   –   3 
+Rheinland-Pfalz           570.518   9,041   9   1   9 
+B a y e r n                   1.130.931  17,923  18   –  18 
+Baden-Württemberg         982.370  15,568  16   –  16 
+S a a r l a n d                   158.895   2,518   3   1   3 
+        
+Bundesgebiet  9.539.381     59 153 
+        
+        
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+13
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.5 2. Unterverteilung: Verteilu ng der Sitze auf die Landeslisten 
+        
+        
+        
+D I E  L I N K E                   
+        
+Zu berücksichtigende Zweitstimmen: 4.297.270  
+Zu verteilende Sitze: 69  
+Anfangsdivisor: 4.297.270 : 69 = 62.279,275       
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 70 statt 69 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 62.346,286 und <= 63.102,286    
+Ausgewählter Divisor: 6 3 . 0 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         124.678 
+    63.000       
+  1,979   2   –   2 
+Mecklenburg-Vorpommern    165.368   2,625   3   –   3 
+H a m b u r g                    119.076   1,89    2   –   2 
+N i e d e r s a c h s e n              322.979   5,127   5   –   5 
+B r e m e n                      44.629   0,708   1   –   1 
+B r a n d e n b u r g                255.721   4,059   4   –   4 
+S a c h s e n - A n h a l t             220.858   3,506   4   –   4 
+B e r l i n                     351.170   5,574   6   4   6 
+Nordrhein-Westfalen       736.904  11,697  12   –  12 
+S a c h s e n                    398.627   6,327   6   1   6 
+H e s s e n                     271.158   4,304   4   –   4 
+T h ü r i n g e n                  218.212   3,464   3   –   3 
+Rheinland-Pfalz           160.912   2,554   3   –   3 
+B a y e r n                     450.803   7,156   7   –   7 
+Baden-Württemberg         380.727   6,043   6   –   6 
+S a a r l a n d                    75.448   1,198   1   –   1 
+        
+Bundesgebiet  4.297.270      5  69 
+        
+        
+G R Ü N E                       
+        
+Zu berücksichtigende Zweitstimmen: 4.158.400  
+Zu verteilende Sitze: 67  
+Anfangsdivisor: 4.158.400 : 67 = 62.065,672       
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 69 statt 67 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 62.792,696 und <= 64.576,4      
+Ausgewählter Divisor: 6 4 . 0 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         205.471 
+    64.000       
+  3,21    3   –   3 
+Mecklenburg-Vorpommern     39.514   0,617   1   –   1 
+H a m b u r g                    136.371   2,131   2   –   2 
+N i e d e r s a c h s e n              404.825   6,325   6   –   6 
+B r e m e n                      36.733   0,574   1   –   1 
+B r a n d e n b u r g                 74.971   1,171   1   –   1 
+S a c h s e n - A n h a l t              46.243   0,723   1   –   1 
+B e r l i n                     234.947   3,671   4   1   4 
+Nordrhein-Westfalen       744.970  11,64   12   –  12 
+S a c h s e n                    113.608   1,775   2   –   2 
+H e s s e n                     323.736   5,058   5   –   5 
+T h ü r i n g e n                   53.340   0,833   1   –   1 
+Rheinland-Pfalz           179.233   2,801   3   –   3 
+B a y e r n                     722.116  11,283  11   –  11 
+Baden-Württemberg         807.205  12,613  13   –  13 
+S a a r l a n d                    35.117   0,549   1   –   1 
+        
+Bundesgebiet  4.158.400      1  67 
+        
+        
+        
+        
+        
+        
+        
+        
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+14
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.5 2. Unterverteilung: Verteilu ng der Sitze auf die Landeslisten 
+        
+        
+        
+F D P                         
+        
+Zu berücksichtigende Zweitstimmen: 4.999.449  
+Zu verteilende Sitze: 80  
+Anfangsdivisor: 4.999.449 : 80 = 62.493,113       
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 81 statt 80 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 63.075,707 und <= 64.370        
+Ausgewählter Divisor: 6 4 . 0 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         216.844 
+    64.000       
+  3,388   3   –   3 
+Mecklenburg-Vorpommern     57.895   0,905   1   –   1 
+H a m b u r g                    105.610   1,65    2   –   2 
+N i e d e r s a c h s e n              431.405   6,741   7   –   7 
+B r e m e n                      31.056   0,485   –   –   – 
+B r a n d e n b u r g                105.485   1,648   2   –   2 
+S a c h s e n - A n h a l t              96.555   1,509   2   –   2 
+B e r l i n                     167.046   2,61    3   –   3 
+Nordrhein-Westfalen     1.293.052  20,204  20   –  20 
+S a c h s e n                    203.662   3,182   3   –   3 
+H e s s e n                     386.742   6,043   6   –   6 
+T h ü r i n g e n                  101.129   1,58    2   –   2 
+Rheinland-Pfalz           245.235   3,832   4   –   4 
+B a y e r n                     751.248  11,738  12   –  12 
+Baden-Württemberg         762.008  11,906  12   –  12 
+S a a r l a n d                    44.477   0,695   1   –   1 
+        
+Bundesgebiet  4.999.449      –  80 
+        
+        
+Af D                         
+        
+Zu berücksichtigende Zweitstimmen: 5.878.115  
+Zu verteilende Sitze: 94  
+Anfangsdivisor: 5.878.115 : 94 = 62.533,138       
+        
+Bei der Berechnung mit dem Anfangsdivisor würden insgesamt 96 statt 94 Sitze auf die Länder entfallen. Deshalb ist der Divisor heraufzusetzen. 
+        
+Mögliche Divisorspanne: > 63.521,652 und <= 63.803,81     
+Ausgewählter Divisor: 6 3 . 6 0 0            
+        
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+        
+S c h l e s w i g - H o l s t e i n         140.362 
+    63.600       
+  2,207   2   –   2 
+Mecklenburg-Vorpommern    172.409   2,711   3   –   3 
+H a m b u r g                     76.511   1,203   1   –   1 
+N i e d e r s a c h s e n              422.362   6,641   7   –   7 
+B r e m e n                      33.244   0,523   1   –   1 
+B r a n d e n b u r g                301.103   4,734   5   –   5 
+S a c h s e n - A n h a l t             244.401   3,843   4   –   4 
+B e r l i n                     225.170   3,54    4   –   4 
+Nordrhein-Westfalen       928.425  14,598  15   –  15 
+S a c h s e n                    669.940  10,534  11   3  11 
+H e s s e n                     398.712   6,269   6   –   6 
+T h ü r i n g e n                  294.069   4,624   5   –   5 
+Rheinland-Pfalz           265.688   4,177   4   –   4 
+B a y e r n                     916.300  14,407  14   –  14 
+Baden-Württemberg         730.499  11,486  11   –  11 
+S a a r l a n d                    58.920   0,926   1   –   1 
+        
+Bundesgebiet  5.878.115      3  94 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+15
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.6 Ergebnis: Feststellung der Gesamtsitzzahlen der Parteien 
+        
+        
+        
+Nachfolgend ist eine Gegenüberstellung der Sitze nach der ersten und zweiten Verteilungsstufe der Berechnungen und die Verteilung der Ausgleichsmandate einer Partei auf die 
+jeweiligen Landeslisten dargestellt. Eine erhöhte Sitzzahl mit negativen Vorzeichen bedeutet einen Verlust gegenüber dem Ergebn is der Berechnung aus erster Stufe. 
+        
+        
+Insge s a m t                   
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n       11  25   3  26  15   1 
+Mecklenburg-Vorpommern   6  15   2  16  10   1 
+H a m b u r g                   6  14   2  16  10   2 
+N i e d e r s a c h s e n            30  59   –  66  36   7 
+B r e m e n                    2   6   1   6   4   – 
+B r a n d e n b u r g              10  23   3  25  15   2 
+S a c h s e n - A n h a l t            9  21   4  23  14   2 
+B e r l i n                   12  24   –  28  16   4 
+Nordrhein-Westfalen     64 128   – 142  78  14 
+S a c h s e n                  16  35   3  38  22   3 
+H e s s e n                   22  46   3  50  28   4 
+T h ü r i n g e n                 8  20   3  22  14   2 
+Rheinland-Pfalz         15  33   3  37  22   4 
+B a y e r n                   46 100   7 108  62   8 
+Baden-Württemberg       38  87  11  96  58   9 
+S a a r l a n d                  4   8   1  10   6   2 
+        
+Bundesgebiet 299 644  46 709 410  65 
+        
+        
+C D U                         
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n       10  10   3  10   –   – 
+Mecklenburg-Vorpommern   6   6   2   6   –   – 
+H a m b u r g                   1   3   –   4   3   1 
+N i e d e r s a c h s e n            16  21   –  21   5   – 
+B r e m e n                    –   1   –   1   1   – 
+B r a n d e n b u r g               9   9   3   9   –   – 
+S a c h s e n - A n h a l t            9   9   4   9   –   – 
+B e r l i n                    4   6   –   6   2   – 
+Nordrhein-Westfalen     38  43   –  42   4  –1 
+S a c h s e n                  12  12   3  12   –   – 
+H e s s e n                   17  17   3  17   –   – 
+T h ü r i n g e n                 8   8   3   8   –   – 
+Rheinland-Pfalz         14  14   3  14   –   – 
+Baden-Württemberg       38  38  11  38   –   – 
+S a a r l a n d                  3   3   1   3   –   – 
+        
+Bundesgebiet 185 200  36 200  15   – 
+        
+        
+S P D                         
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n        1   5   –   6   5   1 
+Mecklenburg-Vorpommern   –   2   –   2   2   – 
+H a m b u r g                   5   5   2   5   –   – 
+N i e d e r s a c h s e n            14  17   –  20   6   3 
+B r e m e n                    2   2   1   2   –   – 
+B r a n d e n b u r g               1   4   –   4   3   – 
+S a c h s e n - A n h a l t            –   3   –   3   3   – 
+B e r l i n                    3   5   –   5   2   – 
+Nordrhein-Westfalen     26  35   –  41  15   6 
+S a c h s e n                   –   4   –   4   4   – 
+H e s s e n                    5  11   –  12   7   1 
+T h ü r i n g e n                 –   3   –   3   3   – 
+Rheinland-Pfalz          1   8   –   9   8   1 
+B a y e r n                    –  15   –  18  18   3 
+Baden-Württemberg        –  13   –  16  16   3 
+S a a r l a n d                  1   2   –   3   2   1 
+        
+Bundesgebiet  59 134   3 153  94  19 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+16
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.6 Ergebnis: Feststellung der Gesamtsitzzahlen der Parteien 
+        
+        
+        
+D I E  L I N K E                   
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n        –   2   –   2   2   – 
+Mecklenburg-Vorpommern   –   2   –   3   3   1 
+H a m b u r g                   –   2   –   2   2   – 
+N i e d e r s a c h s e n             –   4   –   5   5   1 
+B r e m e n                    –   1   –   1   1   – 
+B r a n d e n b u r g               –   4   –   4   4   – 
+S a c h s e n - A n h a l t            –   3   –   4   4   1 
+B e r l i n                    4   5   –   6   2   1 
+Nordrhein-Westfalen      –  10   –  12  12   2 
+S a c h s e n                   1   5   –   6   5   1 
+H e s s e n                    –   4   –   4   4   – 
+T h ü r i n g e n                 –   3   –   3   3   – 
+Rheinland-Pfalz          –   2   –   3   3   1 
+B a y e r n                    –   6   –   7   7   1 
+Baden-Württemberg        –   5   –   6   6   1 
+S a a r l a n d                  –   1   –   1   1   – 
+        
+Bundesgebiet   5  59   –  69  64  10 
+        
+        
+G R Ü N E                       
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n        –   3   –   3   3   – 
+Mecklenburg-Vorpommern   –   1   –   1   1   – 
+H a m b u r g                   –   2   –   2   2   – 
+N i e d e r s a c h s e n             –   5   –   6   6   1 
+B r e m e n                    –   1   –   1   1   – 
+B r a n d e n b u r g               –   1   –   1   1   – 
+S a c h s e n - A n h a l t            –   1   –   1   1   – 
+B e r l i n                    1   3   –   4   3   1 
+Nordrhein-Westfalen      –  10   –  12  12   2 
+S a c h s e n                   –   2   –   2   2   – 
+H e s s e n                    –   4   –   5   5   1 
+T h ü r i n g e n                 –   1   –   1   1   – 
+Rheinland-Pfalz          –   2   –   3   3   1 
+B a y e r n                    –  10   –  11  11   1 
+Baden-Württemberg        –  11   –  13  13   2 
+S a a r l a n d                  –   –   –   1   1   1 
+        
+Bundesgebiet   1  57   –  67  66  10 
+        
+        
+C S U                         
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+B a y e r n                   46  46   7  46   –   – 
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+17
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.1 Sitzberechnung 
+        
+6.1.6 Ergebnis: Feststellung der Gesamtsitzzahlen der Parteien 
+        
+        
+        
+F D P                         
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n        –   3   –   3   3   – 
+Mecklenburg-Vorpommern   –   1   –   1   1   – 
+H a m b u r g                   –   1   –   2   2   1 
+N i e d e r s a c h s e n             –   6   –   7   7   1 
+B r e m e n                    –   –   –   –   –   – 
+B r a n d e n b u r g               –   1   –   2   2   1 
+S a c h s e n - A n h a l t            –   1   –   2   2   1 
+B e r l i n                    –   2   –   3   3   1 
+Nordrhein-Westfalen      –  17   –  20  20   3 
+S a c h s e n                   –   3   –   3   3   – 
+H e s s e n                    –   5   –   6   6   1 
+T h ü r i n g e n                 –   1   –   2   2   1 
+Rheinland-Pfalz          –   3   –   4   4   1 
+B a y e r n                    –  10   –  12  12   2 
+Baden-Württemberg        –  10   –  12  12   2 
+S a a r l a n d                  –   1   –   1   1   – 
+        
+Bundesgebiet   –  65   –  80  80  15 
+        
+        
+Af D                         
+        
+   Sitze nach darunter 
+Überhang 
+Sitze nach darunter 
+Landeslistensitze 
+Erhöhte Sitzzahl 
+Land Wahlkreissitze erster Stufe zweiter Stufe (Differenz aus 
+   (Spalte 2) (Spalte 4) Spalte 4 und 2) 
+        
+S c h l e s w i g - H o l s t e i n        –   2   –   2   2   – 
+Mecklenburg-Vorpommern   –   3   –   3   3   – 
+H a m b u r g                   –   1   –   1   1   – 
+N i e d e r s a c h s e n             –   6   –   7   7   1 
+B r e m e n                    –   1   –   1   1   – 
+B r a n d e n b u r g               –   4   –   5   5   1 
+S a c h s e n - A n h a l t            –   4   –   4   4   – 
+B e r l i n                    –   3   –   4   4   1 
+Nordrhein-Westfalen      –  13   –  15  15   2 
+S a c h s e n                   3   9   –  11   8   2 
+H e s s e n                    –   5   –   6   6   1 
+T h ü r i n g e n                 –   4   –   5   5   1 
+Rheinland-Pfalz          –   4   –   4   4   – 
+B a y e r n                    –  13   –  14  14   1 
+Baden-Württemberg        –  10   –  11  11   1 
+S a a r l a n d                  –   1   –   1   1   – 
+        
+Bundesgebiet   3  83   –  94  91  11 
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+18
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.1 für „6.1.1 Ermittlung der Sitzkontingente der Länder nach Bevölkerungszahl“ 
+         
+         
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Deutsche Bevölkerung am 30.06.2016: 73.377.332 
+Zu verteilende Sitze: 598 
+Anfangsdivisor: 73.377.332 : 598 = 122.704,569      
+         
+Land Deutsche Bevölkerung Divisor Sitzkontingente am 30.06.2016 ungerundet gerundet 
+         
+S c h l e s w i g - H o l s t e i n       2.673.803 
+  122.704,569    
+ 21,791  22 
+Mecklenburg-Vorpommern  1.548.400  12,619  13 
+H a m b u r g                  1.525.090  12,429  12 
+N i e d e r s a c h s e n            7.278.789  59,32   59 
+B r e m e n                     568.510   4,633   5 
+B r a n d e n b u r g              2.391.746  19,492  19 
+S a c h s e n - A n h a l t           2.145.671  17,486  17 
+B e r l i n                   2.975.745  24,251  24 
+Nordrhein-Westfalen    15.707.569 128,011 128 
+S a c h s e n                  3.914.671  31,903  32 
+H e s s e n                   5.281.198  43,04   43 
+T h ü r i n g e n                2.077.901  16,934  17 
+Rheinland-Pfalz         3.661.245  29,838  30 
+B a y e r n                  11.362.245  92,598  93 
+Baden-Württemberg       9.365.001  76,322  76 
+S a a r l a n d                   899.748   7,333   7 
+         
+Bundesgebiet 73.377.332    597 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind weniger Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der Divisor herabzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ herabgesetzt. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, de r größer ist als der zweitgrößte Divisorkandidat und kleiner 
+oder gleich dem größten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewä hlten Divisor die vorgegebene Sitzzahl ergibt. 
+         
+Land 
+Ermittlung der Divisorkandidaten Berechnung der  
+Sitzkontingente  Division mit  Division mit  
+Deutsche Bevölkerung Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter 
+Divisor 
+Sitzkontingente 
+gerundet am 30.06.2016 vorherigem Kandidat 1 vorherigem Kandidat 2  Schritt + 0,5  Schritt + 1,5  
+         
+  1. Iterationsschritt 
+         
+S c h l e s w i g - H o l s t e i n       2.673.803  22,5 118.835,689  23,5 113.778,851 
+Divisorspanne: 
+  
+ > 122.609,771   
+und 
+<= 122.653,641   
+  
+Ausgewählter 
+Divisor: 
+  
+    122.650      
+ 22 
+Mecklenburg-Vorpommern  1.548.400  13,5 114.696,296  14,5 106.786,207  13 
+H a m b u r g                  1.525.090  12,5 122.007,2    13,5 112.969,63   12 
+N i e d e r s a c h s e n            7.278.789  59,5 122.332,588  60,5 120.310,562  59 
+B r e m e n                     568.510   5,5 103.365,455   6,5 87.463,077    5 
+B r a n d e n b u r g              2.391.746  19,5 122.653,641  20,5 116.670,537  20 
+S a c h s e n - A n h a l t           2.145.671  17,5 122.609,771  18,5 115.982,216  17 
+B e r l i n                   2.975.745  24,5 121.458,98   25,5 116.695,882  24 
+Nordrhein-Westfalen    15.707.569 128,5 122.237,891 129,5 121.293,969 128 
+S a c h s e n                  3.914.671  32,5 120.451,415  33,5 116.855,851  32 
+H e s s e n                   5.281.198  43,5 121.406,851  44,5 118.678,607  43 
+T h ü r i n g e n                2.077.901  17,5 118.737,2    18,5 112.318,973  17 
+Rheinland-Pfalz         3.661.245  30,5 120.040,82   31,5 116.230      30 
+B a y e r n                  11.362.245  93,5 121.521,337  94,5 120.235,397  93 
+Baden-Württemberg       9.365.001  76,5 122.418,314  77,5 120.838,723  76 
+S a a r l a n d                   899.748   7,5 119.966,4     8,5 105.852,706   7 
+         
+Bundesgebiet 73.377.332      598 
+         
+Mögliche Divisorspanne: > 122.609,771 und <= 122.653,641   
+Ausgewählter Divisor: 122.650          
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+19
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Schleswig- H o l s t e i n                
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 1.669.995  
+Zu verteilende Sitze: 22  
+Anfangsdivisor: 1.669.995 : 22 = 75.908,864       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           583.135 
+  75.908,864     
+  7,682   8 
+S P D                           399.505   5,263   5 
+G R Ü N E                         205.471   2,707   3 
+F D P                           216.844   2,857   3 
+D I E  L I N K E                     124.678   1,642   2 
+A f D                           140.362   1,849   2 
+         
+Z u s a m m e n                    1.669.995      23 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt - 1,5    
+         
+  1. Iterationsschritt 
+         
+C D U                           583.135   7,5 77.751,333    6,5 89.713,077  Divisorspanne: 
+  
+ > 77.751,333    
+und 
+  <= 82.188,4    
+  
+Ausgewählter 
+Divisor: 
+  
+    80.000       
+  7 
+S P D                           399.505   4,5 88.778,889    3,5 114.144,286   5 
+G R Ü N E                         205.471   2,5 82.188,4      1,5 136.980,667   3 
+F D P                           216.844   2,5 86.737,6      1,5 144.562,667   3 
+D I E  L I N K E                     124.678   1,5 83.118,667    0,5 249.356       2 
+A f D                           140.362   1,5 93.574,667    0,5 280.724       2 
+        
+        
+        
+        
+         
+Z u s a m m e n                    1.669.995       22 
+         
+Mögliche Divisorspanne: > 77.751,333 und <= 82.188,4      
+Ausgewählter Divisor: 8 0 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+20
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Mecklenburg-Vorpommern           
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 882.138    
+Zu verteilende Sitze: 13  
+Anfangsdivisor: 882.138 : 13 = 67.856,769       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           307.263 
+  67.856,769     
+  4,528   5 
+D I E  L I N K E                     165.368   2,437   2 
+S P D                           139.689   2,059   2 
+A f D                           172.409   2,541   3 
+G R Ü N E                          39.514   0,582   1 
+F D P                            57.895   0,853   1 
+         
+Z u s a m m e n                      882.138      14 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt - 1,5    
+         
+  1. Iterationsschritt 
+         
+C D U                           307.263   4,5 68.280,667    3,5 87.789,429  Divisorspanne: 
+  
+ > 68.280,667    
+und 
+  <= 68.963,6    
+  
+Ausgewählter 
+Divisor: 
+  
+    68.500       
+  4 
+D I E  L I N K E                     165.368   1,5 110.245,333   0,5 330.736       2 
+S P D                           139.689   1,5 93.126        0,5 279.378       2 
+A f D                           172.409   2,5 68.963,6      1,5 114.939,333   3 
+G R Ü N E                          39.514   0,5 79.028          1 
+F D P                            57.895   0,5 115.790         1 
+        
+        
+        
+        
+         
+Z u s a m m e n                      882.138       13 
+         
+Mögliche Divisorspanne: > 68.280,667 und <= 68.963,6      
+Ausgewählter Divisor: 6 8 . 5 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+21
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Hamburg                          
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 933.742    
+Zu verteilende Sitze: 12  
+Anfangsdivisor: 933.742 : 12 = 77.811,833       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+S P D                           229.862 
+  77.811,833     
+  2,954   3 
+C D U                           266.312   3,423   3 
+G R Ü N E                         136.371   1,753   2 
+D I E  L I N K E                     119.076   1,53    2 
+F D P                           105.610   1,357   1 
+A f D                            76.511   0,983   1 
+         
+Z u s a m m e n                      933.742      12 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+S P D                           229.862   2,5 91.944,8      3,5 65.674,857  Divisorspanne: 
+  
+ > 76.089,143    
+und 
+   <= 79.384     
+  
+Ausgewählter 
+Divisor: 
+  
+    78.000       
+  3 
+C D U                           266.312   2,5 106.524,8     3,5 76.089,143    3 
+G R Ü N E                         136.371   1,5 90.914        2,5 54.548,4      2 
+D I E  L I N K E                     119.076   1,5 79.384        2,5 47.630,4      2 
+F D P                           105.610   0,5 211.220       1,5 70.406,667    1 
+A f D                            76.511   0,5 153.022       1,5 51.007,333    1 
+        
+        
+        
+        
+         
+Z u s a m m e n                      933.742       12 
+         
+Mögliche Divisorspanne: > 76.089,143 und <= 79.384        
+Ausgewählter Divisor: 7 8 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+22
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+N i e d e r s a c h s e n                     
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 4.480.224  
+Zu verteilende Sitze: 59  
+Anfangsdivisor: 4.480.224 : 59 = 75.936           
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                         1.623.481 
+    75.936       
+ 21,38   21 
+S P D                         1.275.172  16,793  17 
+G R Ü N E                         404.825   5,331   5 
+D I E  L I N K E                     322.979   4,253   4 
+F D P                           431.405   5,681   6 
+A f D                           422.362   5,562   6 
+         
+Z u s a m m e n                    4.480.224      59 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                         1.623.481  20,5 79.194,195   21,5 75.510,744  Divisorspanne: 
+  
+ > 75.510,744    
+und 
+ <= 76.793,091   
+  
+Ausgewählter 
+Divisor: 
+  
+    76.000       
+ 21 
+S P D                         1.275.172  16,5 77.283,152   17,5 72.866,971   17 
+G R Ü N E                         404.825   4,5 89.961,111    5,5 73.604,545    5 
+D I E  L I N K E                     322.979   3,5 92.279,714    4,5 71.773,111    4 
+F D P                           431.405   5,5 78.437,273    6,5 66.370        6 
+A f D                           422.362   5,5 76.793,091    6,5 64.978,769    6 
+        
+        
+        
+        
+         
+Z u s a m m e n                    4.480.224       59 
+         
+Mögliche Divisorspanne: > 75.510,744 und <= 76.793,091    
+Ausgewählter Divisor: 7 6 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+23
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+B r e m e n                            
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 318.015    
+Zu verteilende Sitze: 5   
+A n f a n g s d i v i s o r :  3 1 8 . 0 1 5  :  5  =  6 3 . 6 0 3            
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+S P D                            88.944 
+    63.603       
+  1,398   1 
+C D U                            83.409   1,311   1 
+G R Ü N E                          36.733   0,578   1 
+D I E  L I N K E                      44.629   0,702   1 
+A f D                            33.244   0,523   1 
+F D P                            31.056   0,488   – 
+         
+Z u s a m m e n                      318.015       5 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+S P D                            88.944   0,5 177.888       1,5 59.296      Divisorspanne: 
+  
+   > 62.112      
+und 
+   <= 66.488     
+  
+Ausgewählter 
+Divisor: 
+  
+    65.000       
+  1 
+C D U                            83.409   0,5 166.818       1,5 55.606        1 
+G R Ü N E                          36.733   0,5 73.466        1,5 24.488,667    1 
+D I E  L I N K E                      44.629   0,5 89.258        1,5 29.752,667    1 
+A f D                            33.244   0,5 66.488        1,5 22.162,667    1 
+F D P                            31.056     0,5 62.112        – 
+        
+        
+        
+        
+         
+Z u s a m m e n                      318.015        5 
+         
+Mögliche Divisorspanne: > 62.112 und <= 66.488        
+Ausgewählter Divisor: 6 5 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+24
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Brandenburg                      
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 1.396.941  
+Zu verteilende Sitze: 20  
+Anfangsdivisor: 1.396.941 : 20 = 69.847,05        
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           397.839 
+   69.847,05     
+  5,696   6 
+S P D                           261.822   3,749   4 
+D I E  L I N K E                     255.721   3,661   4 
+A f D                           301.103   4,311   4 
+G R Ü N E                          74.971   1,073   1 
+F D P                           105.485   1,51    2 
+         
+Z u s a m m e n                    1.396.941      21 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt - 1,5    
+         
+  1. Iterationsschritt 
+         
+C D U                           397.839   5,5 72.334,364    4,5 88.408,667  Divisorspanne: 
+  
+ > 70.323,333    
+und 
+ <= 72.334,364   
+  
+Ausgewählter 
+Divisor: 
+  
+    72.000       
+  6 
+S P D                           261.822   3,5 74.806,286    2,5 104.728,8     4 
+D I E  L I N K E                     255.721   3,5 73.063,143    2,5 102.288,4     4 
+A f D                           301.103   3,5 86.029,429    2,5 120.441,2     4 
+G R Ü N E                          74.971   0,5 149.942         1 
+F D P                           105.485   1,5 70.323,333    0,5 210.970       1 
+        
+        
+        
+        
+         
+Z u s a m m e n                    1.396.941       20 
+         
+Mögliche Divisorspanne: > 70.323,333 und <= 72.334,364    
+Ausgewählter Divisor: 7 2 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+25
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Sachsen-An h a l t                    
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 1.174.448  
+Zu verteilende Sitze: 17  
+Anfangsdivisor: 1.174.448 : 17 = 69.085,176       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           377.411 
+  69.085,176     
+  5,463   5 
+D I E  L I N K E                     220.858   3,197   3 
+S P D                           188.980   2,735   3 
+A f D                           244.401   3,538   4 
+G R Ü N E                          46.243   0,669   1 
+F D P                            96.555   1,398   1 
+         
+Z u s a m m e n                    1.174.448      17 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                           377.411   4,5 83.869,111    5,5 68.620,182  Divisorspanne: 
+  
+ > 68.620,182    
+und 
+ <= 69.828,857   
+  
+Ausgewählter 
+Divisor: 
+  
+    69.000       
+  5 
+D I E  L I N K E                     220.858   2,5 88.343,2      3,5 63.102,286    3 
+S P D                           188.980   2,5 75.592        3,5 53.994,286    3 
+A f D                           244.401   3,5 69.828,857    4,5 54.311,333    4 
+G R Ü N E                          46.243   0,5 92.486        1,5 30.828,667    1 
+F D P                            96.555   0,5 193.110       1,5 64.370        1 
+        
+        
+        
+        
+         
+Z u s a m m e n                    1.174.448       17 
+         
+Mögliche Divisorspanne: > 68.620,182 und <= 69.828,857    
+Ausgewählter Divisor: 6 9 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+26
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+B e r l i n                            
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 1.736.907  
+Zu verteilende Sitze: 24  
+Anfangsdivisor: 1.736.907 : 24 = 72.371,125       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           424.321 
+  72.371,125     
+  5,863   6 
+S P D                           334.253   4,619   5 
+D I E  L I N K E                     351.170   4,852   5 
+G R Ü N E                         234.947   3,246   3 
+A f D                           225.170   3,111   3 
+F D P                           167.046   2,308   2 
+         
+Z u s a m m e n                    1.736.907      24 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                           424.321   5,5 77.149,273    6,5 65.280,154  Divisorspanne: 
+  
+ > 67.127,714    
+und 
+ <= 74.278,444   
+  
+Ausgewählter 
+Divisor: 
+  
+    70.000       
+  6 
+S P D                           334.253   4,5 74.278,444    5,5 60.773,273    5 
+D I E  L I N K E                     351.170   4,5 78.037,778    5,5 63.849,091    5 
+G R Ü N E                         234.947   2,5 93.978,8      3,5 67.127,714    3 
+A f D                           225.170   2,5 90.068        3,5 64.334,286    3 
+F D P                           167.046   1,5 111.364       2,5 66.818,4      2 
+        
+        
+        
+        
+         
+Z u s a m m e n                    1.736.907       24 
+         
+Mögliche Divisorspanne: > 67.127,714 und <= 74.278,444    
+Ausgewählter Divisor: 7 0 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+27
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Nordrhein-Westfalen              
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 9.475.240  
+Zu verteilende Sitze: 128 
+Anfangsdivisor: 9.475.240 : 128 = 74.025,313       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                         3.214.013 
+  74.025,313     
+ 43,418  43 
+S P D                         2.557.876  34,554  35 
+G R Ü N E                         744.970  10,064  10 
+D I E  L I N K E                     736.904   9,955  10 
+F D P                         1.293.052  17,468  17 
+A f D                           928.425  12,542  13 
+         
+Z u s a m m e n                    9.475.240     128 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                         3.214.013  42,5 75.623,835   43,5 73.885,356  Divisorspanne: 
+  
+ > 73.888,686    
+und 
+ <= 74.141,333   
+  
+Ausgewählter 
+Divisor: 
+  
+    74.000       
+ 43 
+S P D                         2.557.876  34,5 74.141,333   35,5 72.052,845   35 
+G R Ü N E                         744.970   9,5 78.417,895   10,5 70.949,524   10 
+D I E  L I N K E                     736.904   9,5 77.568,842   10,5 70.181,333   10 
+F D P                         1.293.052  16,5 78.366,788   17,5 73.888,686   17 
+A f D                           928.425  12,5 74.274       13,5 68.772,222   13 
+        
+        
+        
+        
+         
+Z u s a m m e n                    9.475.240      128 
+         
+Mögliche Divisorspanne: > 73.888,686 und <= 74.141,333    
+Ausgewählter Divisor: 7 4 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+28
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+S a c h s e n                           
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 2.312.693  
+Zu verteilende Sitze: 32  
+Anfangsdivisor: 2.312.693 : 32 = 72.271,656       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           665.751 
+  72.271,656     
+  9,212   9 
+D I E  L I N K E                     398.627   5,516   6 
+S P D                           261.105   3,613   4 
+A f D                           669.940   9,27    9 
+G R Ü N E                         113.608   1,572   2 
+F D P                           203.662   2,818   3 
+         
+Z u s a m m e n                    2.312.693      33 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt - 1,5    
+         
+  1. Iterationsschritt 
+         
+C D U                           665.751   8,5 78.323,647    7,5 88.766,8    Divisorspanne: 
+  
+ > 72.477,636    
+und 
+ <= 74.601,429   
+  
+Ausgewählter 
+Divisor: 
+  
+    74.000       
+  9 
+D I E  L I N K E                     398.627   5,5 72.477,636    4,5 88.583,778    5 
+S P D                           261.105   3,5 74.601,429    2,5 104.442       4 
+A f D                           669.940   8,5 78.816,471    7,5 89.325,333    9 
+G R Ü N E                         113.608   1,5 75.738,667    0,5 227.216       2 
+F D P                           203.662   2,5 81.464,8      1,5 135.774,667   3 
+        
+        
+        
+        
+         
+Z u s a m m e n                    2.312.693       32 
+         
+Mögliche Divisorspanne: > 72.477,636 und <= 74.601,429    
+Ausgewählter Divisor: 7 4 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+29
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+H e s s e n                            
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 3.201.975  
+Zu verteilende Sitze: 43  
+Anfangsdivisor: 3.201.975 : 43 = 74.464,535       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                         1.033.200 
+  74.464,535     
+ 13,875  14 
+S P D                           788.427  10,588  11 
+G R Ü N E                         323.736   4,348   4 
+D I E  L I N K E                     271.158   3,641   4 
+A f D                           398.712   5,354   5 
+F D P                           386.742   5,194   5 
+         
+Z u s a m m e n                    3.201.975      43 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                         1.033.200  13,5 76.533,333   14,5 71.255,172  Divisorspanne: 
+  
+ > 72.493,091    
+und 
+ <= 75.088,286   
+  
+Ausgewählter 
+Divisor: 
+  
+    75.000       
+ 14 
+S P D                           788.427  10,5 75.088,286   11,5 68.558,87    11 
+G R Ü N E                         323.736   3,5 92.496        4,5 71.941,333    4 
+D I E  L I N K E                     271.158   3,5 77.473,714    4,5 60.257,333    4 
+A f D                           398.712   4,5 88.602,667    5,5 72.493,091    5 
+F D P                           386.742   4,5 85.942,667    5,5 70.316,727    5 
+        
+        
+        
+        
+         
+Z u s a m m e n                    3.201.975       43 
+         
+Mögliche Divisorspanne: > 72.493,091 und <= 75.088,286    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+30
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Thüringe n                         
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 1.210.040  
+Zu verteilende Sitze: 17  
+Anfangsdivisor: 1.210.040 : 17 = 71.178,824       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           372.258 
+  71.178,824     
+  5,23    5 
+D I E  L I N K E                     218.212   3,066   3 
+S P D                           171.032   2,403   2 
+A f D                           294.069   4,131   4 
+G R Ü N E                          53.340   0,749   1 
+F D P                           101.129   1,421   1 
+         
+Z u s a m m e n                    1.210.040      16 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind weniger Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der Divisor herabzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ herabgesetzt. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, de r größer ist als der zweitgrößte Divisorkandidat und kleiner 
+oder gleich dem größten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewä hlten Divisor die vorgegebene Sitzzahl ergibt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt + 0,5  Schritt + 1,5    
+         
+  1. Iterationsschritt 
+         
+C D U                           372.258   5,5 67.683,273    6,5 57.270,462  Divisorspanne: 
+  
+ > 67.683,273    
+und 
+  <= 68.412,8    
+  
+Ausgewählter 
+Divisor: 
+  
+    68.000       
+  5 
+D I E  L I N K E                     218.212   3,5 62.346,286    4,5 48.491,556    3 
+S P D                           171.032   2,5 68.412,8      3,5 48.866,286    3 
+A f D                           294.069   4,5 65.348,667    5,5 53.467,091    4 
+G R Ü N E                          53.340   1,5 35.560        2,5 21.336        1 
+F D P                           101.129   1,5 67.419,333    2,5 40.451,6      1 
+        
+        
+        
+        
+         
+Z u s a m m e n                    1.210.040       17 
+         
+Mögliche Divisorspanne: > 67.683,273 und <= 68.412,8      
+Ausgewählter Divisor: 6 8 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+31
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Rheinland-Pfalz                  
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 2.269.589  
+Zu verteilende Sitze: 30  
+Anfangsdivisor: 2.269.589 : 30 = 75.652,967       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           848.003 
+  75.652,967     
+ 11,209  11 
+S P D                           570.518   7,541   8 
+G R Ü N E                         179.233   2,369   2 
+F D P                           245.235   3,242   3 
+D I E  L I N K E                     160.912   2,127   2 
+A f D                           265.688   3,512   4 
+         
+Z u s a m m e n                    2.269.589      30 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                           848.003  10,5 80.762,19    11,5 73.739,391  Divisorspanne: 
+  
+ > 73.739,391    
+und 
+ <= 75.910,857   
+  
+Ausgewählter 
+Divisor: 
+  
+    75.000       
+ 11 
+S P D                           570.518   7,5 76.069,067    8,5 67.119,765    8 
+G R Ü N E                         179.233   1,5 119.488,667   2,5 71.693,2      2 
+F D P                           245.235   2,5 98.094        3,5 70.067,143    3 
+D I E  L I N K E                     160.912   1,5 107.274,667   2,5 64.364,8      2 
+A f D                           265.688   3,5 75.910,857    4,5 59.041,778    4 
+        
+        
+        
+        
+         
+Z u s a m m e n                    2.269.589       30 
+         
+Mögliche Divisorspanne: > 73.739,391 und <= 75.910,857    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+32
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Baye r n                            
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 6.841.086  
+Zu verteilende Sitze: 93  
+Anfangsdivisor: 6.841.086 : 93 = 73.560,065       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C S U                         2.869.688 
+  73.560,065     
+ 39,011  39 
+S P D                         1.130.931  15,374  15 
+G R Ü N E                         722.116   9,817  10 
+F D P                           751.248  10,213  10 
+A f D                           916.300  12,456  12 
+D I E  L I N K E                     450.803   6,128   6 
+         
+Z u s a m m e n                    6.841.086      92 
+         
+Bei der Berechnung mit dem Anfangsdivisor sind weniger Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der Divisor herabzusetzen. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Der Divisor wird iterativ herabgesetzt. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, de r größer ist als der zweitgrößte Divisorkandidat und kleiner 
+oder gleich dem größten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewä hlten Divisor die vorgegebene Sitzzahl ergibt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt + 0,5  Schritt + 1,5    
+         
+  1. Iterationsschritt 
+         
+C S U                         2.869.688  39,5 72.650,329   40,5 70.856,494  Divisorspanne: 
+  
+  > 72.963,29    
+und 
+   <= 73.304     
+  
+Ausgewählter 
+Divisor: 
+  
+    73.000       
+ 39 
+S P D                         1.130.931  15,5 72.963,29    16,5 68.541,273   15 
+G R Ü N E                         722.116  10,5 68.772,952   11,5 62.792,696   10 
+F D P                           751.248  10,5 71.547,429   11,5 65.325,913   10 
+A f D                           916.300  12,5 73.304       13,5 67.874,074   13 
+D I E  L I N K E                     450.803   6,5 69.354,308    7,5 60.107,067    6 
+        
+        
+        
+        
+         
+Z u s a m m e n                    6.841.086       93 
+         
+Mögliche Divisorspanne: > 72.963,29 und <= 73.304        
+Ausgewählter Divisor: 7 3 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+33
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Baden-Württemberg                
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 5.724.496  
+Zu verteilende Sitze: 76  
+Anfangsdivisor: 5.724.496 : 76 = 75.322,316       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                         2.061.687 
+  75.322,316     
+ 27,372  27 
+S P D                           982.370  13,042  13 
+G R Ü N E                         807.205  10,717  11 
+F D P                           762.008  10,117  10 
+A f D                           730.499   9,698  10 
+D I E  L I N K E                     380.727   5,055   5 
+         
+Z u s a m m e n                    5.724.496      76 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                         2.061.687  26,5 77.799,509   27,5 74.970,436  Divisorspanne: 
+  
+ > 74.970,436    
+und 
+ <= 76.876,667   
+  
+Ausgewählter 
+Divisor: 
+  
+    75.000       
+ 27 
+S P D                           982.370  12,5 78.589,6     13,5 72.768,148   13 
+G R Ü N E                         807.205  10,5 76.876,667   11,5 70.191,739   11 
+F D P                           762.008   9,5 80.211,368   10,5 72.572,19    10 
+A f D                           730.499   9,5 76.894,632   10,5 69.571,333   10 
+D I E  L I N K E                     380.727   4,5 84.606        5,5 69.223,091    5 
+        
+        
+        
+        
+         
+Z u s a m m e n                    5.724.496       76 
+         
+Mögliche Divisorspanne: > 74.970,436 und <= 76.876,667    
+Ausgewählter Divisor: 7 5 . 0 0 0            
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+34
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+         
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+         
+6.2.2 für „6.1.2 Verteilung der Sitzkontingente der Länder auf die Landeslisten der Parteien“ 
+         
+         
+         
+Saarland                         
+         
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+         
+Zu berücksichtigende Zweitstimmen: 562.430    
+Zu verteilende Sitze: 7   
+Anfangsdivisor: 562.430 : 7 = 80.347,143       
+         
+Partei Zweitstimmen Divisor Sitze ungerundet gerundet 
+         
+C D U                           189.573 
+  80.347,143     
+  2,359   2 
+S P D                           158.895   1,978   2 
+D I E  L I N K E                      75.448   0,939   1 
+G R Ü N E                          35.117   0,437   – 
+A f D                            58.920   0,733   1 
+F D P                            44.477   0,554   1 
+         
+Z u s a m m e n                      562.430       7 
+         
+Bei der Berechnung mit dem Anfangsdivisor ist die Anzahl zu verteilender Sitze genau getroffen worden. Um den endgültigen Divis or zu erhalten, muss die Divisorspanne ermittelt und der 
+Divisor entsprechend gerundet werden. 
+         
+         
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+         
+Da bei der Berechnung mit dem Anfangsdivisor die Zahl der Sitze genau getroffen wird, muss der endültige Divisor größer sein al s der größte Divisorkandidat 2 und kleiner oder gleich 
+dem kleinsten Divisorkandidaten 1 sein. Negative Sitzzahlen bleiben unberücksichtigt. 
+         
+  Ermittlung der Divisorkandidaten Berechnung der Sitze 
+  
+Zweitstimmen 
+Division mit  Division mit    
+Partei Sitzzahl aus = Divisor- Sitzzahl aus = Divisor- Ausgewählter Sitze 
+  vorherigem Kandidat 1 vorherigem Kandidat 2 Divisor gerundet 
+  Schritt - 0,5  Schritt + 0,5    
+         
+  Ermittlung der Divisorspanne 
+         
+C D U                           189.573   1,5 126.382       2,5 75.829,2    Divisorspanne: 
+  
+  > 75.829,2     
+und 
+   <= 88.954     
+  
+Ausgewählter 
+Divisor: 
+  
+    80.000       
+  2 
+S P D                           158.895   1,5 105.930       2,5 63.558        2 
+D I E  L I N K E                      75.448   0,5 150.896       1,5 50.298,667    1 
+G R Ü N E                          35.117     0,5 70.234        – 
+A f D                            58.920   0,5 117.840       1,5 39.280        1 
+F D P                            44.477   0,5 88.954        1,5 29.651,333    1 
+        
+        
+        
+        
+         
+Z u s a m m e n                      562.430        7 
+         
+Mögliche Divisorspanne: > 75.829,2 und <= 88.954        
+Ausgewählter Divisor: 8 0 . 0 0 0            
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+35
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+        
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+        
+6.2.3 für „6.1.4 Erhöhung der Gesamtzahl der Sitze für die Parteien“ 
+        
+        
+        
+1. Berechnungsschritt – Ermittlung der Obergrenze für die Divisorspanne:  
+        
+Für jede Partei wird ein Divisor ermittelt, mit dem sie gerade so die Mindestsitzzahl erreicht. Hierzu werden die Zweitstimmen der Partei durch die Mindestsitzzahl -0,5 dividiert. Man geht 
+dabei davon aus, dass bei der Berechnung nach Sainte-Lague/Schepers eine ungerundete Sitzzahl von ,5 aufgerundet wird. 
+        
+Partei Zweitstimmen Division mit Mindestsitzzahl - 0,5 Parteien-Divisor 
+        
+C D U                        12.447.656 199,5   62.394,266     
+S P D                         9.539.381 133,5   71.456,037     
+D I E  L I N K E                   4.297.270  58,5   73.457,607     
+G R Ü N E                       4.158.400  56,5     73.600       
+C S U                         2.869.688  45,5   63.070,066     
+F D P                         4.999.449  64,5   77.510,837     
+A f D                         5.878.115  82,5   71.249,879     
+        
+I n s g e s a m t                  44.189.959     
+        
+Der kleinste dieser Divisoren bildet die Obergrenze für die Divisorspanne: 62.394,266        
+        
+        
+2. Berechnungsschritt – Ermittlung der Untergrenze für die Divisorspanne und des endgültigen Divisors:  
+        
+Die Untergrenze für die Divisorspanne bildet der Divisor, mit dem eine Partei einen Sitz mehr erhalten würde als mit dem Diviso r aus dem 1. Berechnungsschritt. D. h. es muss zuerst eine 
+Sainte-Lague/Schepers-Berechnung mit dem Divisor aus Schritt 1 durchgeführt werden um die endgültige Sitzzahl zu erhalten. Ansc hließend werden die Zweitstimmen der Parteien durch 
+die neu errechneten Sitzzahlen + 0,5 dividiert. Der größte dieser Divisoren bildet die Untergrenze für die Divisorspanne. 
+        
+    Sitze nach Erhöhung Ermittlung der Untergrenze für den     Divisor 
+Partei Zweitstimmen Divisor   Division mit Sitze Untergrenze 
+Divisor     ungerundet gerundet nach Erhöhung       + 0,5 
+        
+C D U                        12.447.656 
+62.394,266       
+199,5   200 200,5   62.083,072     
+S P D                         9.539.381 152,889 153 153,5   62.145,805     
+D I E  L I N K E                   4.297.270  68,873  69  69,5   61.831,223     
+G R Ü N E                       4.158.400  66,647  67  67,5   61.605,926     
+C S U                         2.869.688  45,993  46  46,5    61.713,72     
+F D P                         4.999.449  80,127  80  80,5   62.104,957     
+A f D                         5.878.115  94,209  94  94,5   62.202,275     
+        
+I n s g e s a m t                  44.189.959   709   
+        
+Mögliche Divisorspanne: > 62.202,275 und <= 62.394,266      
+Ausgewählter Divisor: 6 2 . 3 0 0            
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+36
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+C D U                                
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 12.447.656 
+Zu verteilende Sitze: 200 
+Anfangsdivisor: 12.447.656 : 200 = 62.238,28        
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         583.135 
+   62.238,28     
+  9,369   9  10  10 
+Mecklenburg-Vorpommern    307.263   4,937   5   6   6 
+H a m b u r g                    266.312   4,279   4   1   4 
+N i e d e r s a c h s e n            1.623.481  26,085  26  16  26 
+B r e m e n                      83.409   1,34    1   –   1 
+B r a n d e n b u r g                397.839   6,392   6   9   9 
+S a c h s e n - A n h a l t             377.411   6,064   6   9   9 
+B e r l i n                     424.321   6,818   7   4   7 
+Nordrhein-Westfalen     3.214.013  51,64   52  38  52 
+S a c h s e n                    665.751  10,697  11  12  12 
+H e s s e n                   1.033.200  16,601  17  17  17 
+T h ü r i n g e n                  372.258   5,981   6   8   8 
+Rheinland-Pfalz           848.003  13,625  14  14  14 
+Baden-Württemberg       2.061.687  33,126  33  38  38 
+S a a r l a n d                   189.573   3,046   3   3   3 
+          
+Bundesgebiet 12.447.656     185 216 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 62.408,019    
+und 
+ <= 63.643,822   
+  
+Ausgewählter 
+Divisor: 
+  
+    63.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  25,5 63.665,922   24,5 66.264,531   26  26 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   6,5 65.280,154    5,5 77.149,273    7   7 
+Nordrhein-Westfalen     3.214.013  51,5 62.408,019   50,5 63.643,822   51  51 
+S a c h s e n                    665.751      11  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      33  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       215 
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+37
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: C D U                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  2. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 63.643,822    
+und 
+ <= 63.665,922   
+  
+Ausgewählter 
+Divisor: 
+  
+    63.650       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  25,5 63.665,922   24,5 66.264,531   26  26 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   6,5 65.280,154    5,5 77.149,273    7   7 
+Nordrhein-Westfalen     3.214.013  50,5 63.643,822   49,5 64.929,556   50  50 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      32  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       214 
+          
+  3. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 63.665,922    
+und 
+ <= 64.929,556   
+  
+Ausgewählter 
+Divisor: 
+  
+    64.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  25,5 63.665,922   24,5 66.264,531   25  25 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   6,5 65.280,154    5,5 77.149,273    7   7 
+Nordrhein-Westfalen     3.214.013  49,5 64.929,556   48,5 66.268,309   50  50 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      32  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       213 
+          
+  4. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 64.929,556    
+und 
+ <= 65.280,154   
+  
+Ausgewählter 
+Divisor: 
+  
+    65.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  24,5 66.264,531   23,5 69.084,298   25  25 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   6,5 65.280,154    5,5 77.149,273    7   7 
+Nordrhein-Westfalen     3.214.013  49,5 64.929,556   48,5 66.268,309   49  49 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      32  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       212 
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+38
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: C D U                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  5. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 65.280,154    
+und 
+ <= 66.264,531   
+  
+Ausgewählter 
+Divisor: 
+  
+    66.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  24,5 66.264,531   23,5 69.084,298   25  25 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   6,5 65.280,154    5,5 77.149,273    6   6 
+Nordrhein-Westfalen     3.214.013  48,5 66.268,309   47,5 67.663,432   49  49 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      31  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       211 
+          
+  6. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 66.264,531    
+und 
+ <= 66.268,309   
+  
+Ausgewählter 
+Divisor: 
+  
+    66.265       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  24,5 66.264,531   23,5 69.084,298   24  24 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  48,5 66.268,309   47,5 67.663,432   49  49 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      16  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      31  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       210 
+          
+  7. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 66.268,309    
+und 
+ <= 67.663,432   
+  
+Ausgewählter 
+Divisor: 
+  
+    67.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  23,5 69.084,298   22,5 72.154,711   24  24 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  48,5 66.268,309   47,5 67.663,432   48  48 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      15  17 
+T h ü r i n g e n                  372.258       6   8 
+Rheinland-Pfalz           848.003      13  14 
+Baden-Württemberg       2.061.687      31  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       209 
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+39
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: C D U                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  8. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 67.663,432    
+und 
+ <= 69.084,298   
+  
+Ausgewählter 
+Divisor: 
+  
+    68.000       
+  9  10 
+Mecklenburg-Vorpommern    307.263       5   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  23,5 69.084,298   22,5 72.154,711   24  24 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       6   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  47,5 67.663,432   46,5 69.118,559   47  47 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      15  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      30  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       208 
+          
+  9. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 69.084,298    
+und 
+ <= 69.118,559   
+  
+Ausgewählter 
+Divisor: 
+  
+    69.100       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  23,5 69.084,298   22,5 72.154,711   23  23 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  46,5 69.118,559   45,5 70.637,648   47  47 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      15  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      30  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       207 
+          
+  10. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 69.118,559    
+und 
+ <= 70.637,648   
+  
+Ausgewählter 
+Divisor: 
+  
+    70.000       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  22,5 72.154,711   21,5 75.510,744   23  23 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  46,5 69.118,559   45,5 70.637,648   46  46 
+S a c h s e n                    665.751      10  12 
+H e s s e n                   1.033.200      15  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      29  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       206 
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+40
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: C D U                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  11. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 70.637,648    
+und 
+ <= 72.154,711   
+  
+Ausgewählter 
+Divisor: 
+  
+    72.000       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  22,5 72.154,711   21,5 75.510,744   23  23 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  45,5 70.637,648   44,5 72.225,011   45  45 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      29  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       205 
+          
+  12. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 72.154,711    
+und 
+ <= 72.225,011   
+  
+Ausgewählter 
+Divisor: 
+  
+    72.200       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  22,5 72.154,711   21,5 75.510,744   22  22 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       6   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  44,5 72.225,011   43,5 73.885,356   45  45 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      29  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       204 
+          
+  13. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 72.225,011    
+und 
+ <= 73.885,356   
+  
+Ausgewählter 
+Divisor: 
+  
+    73.000       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  21,5 75.510,744   20,5 79.194,195   22  22 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       5   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  44,5 72.225,011   43,5 73.885,356   44  44 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      12  14 
+Baden-Württemberg       2.061.687      28  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       203 
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+41
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: C D U                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  14. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 73.885,356    
+und 
+ <= 75.510,744   
+  
+Ausgewählter 
+Divisor: 
+  
+    75.000       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  21,5 75.510,744   20,5 79.194,195   22  22 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       5   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  43,5 73.885,356   42,5 75.623,835   43  43 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      11  14 
+Baden-Württemberg       2.061.687      27  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       202 
+          
+  15. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 75.510,744    
+und 
+ <= 75.623,835   
+  
+Ausgewählter 
+Divisor: 
+  
+    75.600       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  21,5 75.510,744   20,5 79.194,195   21  21 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       5   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  42,5 75.623,835   41,5 77.446,096   43  43 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      11  14 
+Baden-Württemberg       2.061.687      27  38 
+S a a r l a n d                   189.573       3   3 
+          
+Bundesgebiet 12.447.656       201 
+          
+  16. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         583.135     
+Divisorspanne: 
+  
+ > 75.623,835    
+und 
+ <= 76.089,143   
+  
+Ausgewählter 
+Divisor: 
+  
+    76.000       
+  8  10 
+Mecklenburg-Vorpommern    307.263       4   6 
+H a m b u r g                    266.312   3,5 76.089,143    2,5 106.524,8     4   4 
+N i e d e r s a c h s e n            1.623.481  20,5 79.194,195   19,5 83.255,436   21  21 
+B r e m e n                      83.409   0,5 166.818         1   1 
+B r a n d e n b u r g                397.839       5   9 
+S a c h s e n - A n h a l t             377.411       5   9 
+B e r l i n                     424.321   5,5 77.149,273    4,5 94.293,556    6   6 
+Nordrhein-Westfalen     3.214.013  42,5 75.623,835   41,5 77.446,096   42  42 
+S a c h s e n                    665.751       9  12 
+H e s s e n                   1.033.200      14  17 
+T h ü r i n g e n                  372.258       5   8 
+Rheinland-Pfalz           848.003      11  14 
+Baden-Württemberg       2.061.687      27  38 
+S a a r l a n d                   189.573       2   3 
+          
+Bundesgebiet 12.447.656       200 
+          
+Mögliche Divisorspanne: > 75.623,835 und <= 76.089,143    
+Ausgewählter Divisor: 7 6 . 0 0 0            
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+42
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+S P D                                
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 9.539.381  
+Zu verteilende Sitze: 153 
+Anfangsdivisor: 9.539.381 : 153 = 62.348,895       
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         399.505 
+  62.348,895     
+  6,408   6   1   6 
+Mecklenburg-Vorpommern    139.689   2,24    2   –   2 
+H a m b u r g                    229.862   3,687   4   5   5 
+N i e d e r s a c h s e n            1.275.172  20,452  20  14  20 
+B r e m e n                      88.944   1,427   1   2   2 
+B r a n d e n b u r g                261.822   4,199   4   1   4 
+S a c h s e n - A n h a l t             188.980   3,031   3   –   3 
+B e r l i n                     334.253   5,361   5   3   5 
+Nordrhein-Westfalen     2.557.876  41,025  41  26  41 
+S a c h s e n                    261.105   4,188   4   –   4 
+H e s s e n                     788.427  12,645  13   5  13 
+T h ü r i n g e n                  171.032   2,743   3   –   3 
+Rheinland-Pfalz           570.518   9,15    9   1   9 
+B a y e r n                   1.130.931  18,139  18   –  18 
+Baden-Württemberg         982.370  15,756  16   –  16 
+S a a r l a n d                   158.895   2,548   3   1   3 
+          
+Bundesgebiet  9.539.381      59 154 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         399.505   5,5 72.637,273    4,5 88.778,889  
+Divisorspanne: 
+  
+  > 63.074,16    
+und 
+ <= 63.157,432   
+  
+Ausgewählter 
+Divisor: 
+  
+    63.100       
+  6   6 
+Mecklenburg-Vorpommern    139.689   1,5 93.126        0,5 279.378       2   2 
+H a m b u r g                    229.862       4   5 
+N i e d e r s a c h s e n            1.275.172  19,5 65.393,436   18,5 68.928,216   20  20 
+B r e m e n                      88.944       1   2 
+B r a n d e n b u r g                261.822   3,5 74.806,286    2,5 104.728,8     4   4 
+S a c h s e n - A n h a l t             188.980   2,5 75.592        1,5 125.986,667   3   3 
+B e r l i n                     334.253   4,5 74.278,444    3,5 95.500,857    5   5 
+Nordrhein-Westfalen     2.557.876  40,5 63.157,432   39,5 64.756,354   41  41 
+S a c h s e n                    261.105   3,5 74.601,429    2,5 104.442       4   4 
+H e s s e n                     788.427  12,5 63.074,16    11,5 68.558,87    12  12 
+T h ü r i n g e n                  171.032   2,5 68.412,8      1,5 114.021,333   3   3 
+Rheinland-Pfalz           570.518   8,5 67.119,765    7,5 76.069,067    9   9 
+B a y e r n                   1.130.931  17,5 64.624,629   16,5 68.541,273   18  18 
+Baden-Württemberg         982.370  15,5 63.378,71    14,5 67.749,655   16  16 
+S a a r l a n d                   158.895   2,5 63.558        1,5 105.930       3   3 
+          
+Bundesgebiet  9.539.381       153 
+          
+Mögliche Divisorspanne: > 63.074,16 und <= 63.157,432    
+Ausgewählter Divisor: 6 3 . 1 0 0            
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+43
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+D I E  L I N K E                          
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 4.297.270  
+Zu verteilende Sitze: 69  
+Anfangsdivisor: 4.297.270 : 69 = 62.279,275       
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         124.678 
+  62.279,275     
+  2,002   2   –   2 
+Mecklenburg-Vorpommern    165.368   2,655   3   –   3 
+H a m b u r g                    119.076   1,912   2   –   2 
+N i e d e r s a c h s e n              322.979   5,186   5   –   5 
+B r e m e n                      44.629   0,717   1   –   1 
+B r a n d e n b u r g                255.721   4,106   4   –   4 
+S a c h s e n - A n h a l t             220.858   3,546   4   –   4 
+B e r l i n                     351.170   5,639   6   4   6 
+Nordrhein-Westfalen       736.904  11,832  12   –  12 
+S a c h s e n                    398.627   6,401   6   1   6 
+H e s s e n                     271.158   4,354   4   –   4 
+T h ü r i n g e n                  218.212   3,504   4   –   4 
+Rheinland-Pfalz           160.912   2,584   3   –   3 
+B a y e r n                     450.803   7,238   7   –   7 
+Baden-Württemberg         380.727   6,113   6   –   6 
+S a a r l a n d                    75.448   1,211   1   –   1 
+          
+Bundesgebiet  4.297.270       5  70 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         124.678   1,5 83.118,667    0,5 249.356     
+Divisorspanne: 
+  
+ > 62.346,286    
+und 
+ <= 63.102,286   
+  
+Ausgewählter 
+Divisor: 
+  
+    63.000       
+  2   2 
+Mecklenburg-Vorpommern    165.368   2,5 66.147,2      1,5 110.245,333   3   3 
+H a m b u r g                    119.076   1,5 79.384        0,5 238.152       2   2 
+N i e d e r s a c h s e n              322.979   4,5 71.773,111    3,5 92.279,714    5   5 
+B r e m e n                      44.629   0,5 89.258          1   1 
+B r a n d e n b u r g                255.721   3,5 73.063,143    2,5 102.288,4     4   4 
+S a c h s e n - A n h a l t             220.858   3,5 63.102,286    2,5 88.343,2      4   4 
+B e r l i n                     351.170   5,5 63.849,091    4,5 78.037,778    6   6 
+Nordrhein-Westfalen       736.904  11,5 64.078,609   10,5 70.181,333   12  12 
+S a c h s e n                    398.627   5,5 72.477,636    4,5 88.583,778    6   6 
+H e s s e n                     271.158   3,5 77.473,714    2,5 108.463,2     4   4 
+T h ü r i n g e n                  218.212   3,5 62.346,286    2,5 87.284,8      3   3 
+Rheinland-Pfalz           160.912   2,5 64.364,8      1,5 107.274,667   3   3 
+B a y e r n                     450.803   6,5 69.354,308    5,5 81.964,182    7   7 
+Baden-Württemberg         380.727   5,5 69.223,091    4,5 84.606        6   6 
+S a a r l a n d                    75.448   0,5 150.896         1   1 
+          
+Bundesgebiet  4.297.270        69 
+          
+Mögliche Divisorspanne: > 62.346,286 und <= 63.102,286    
+Ausgewählter Divisor: 6 3 . 0 0 0            
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+44
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+G R Ü N E                              
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 4.158.400  
+Zu verteilende Sitze: 67  
+Anfangsdivisor: 4.158.400 : 67 = 62.065,672       
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         205.471 
+  62.065,672     
+  3,311   3   –   3 
+Mecklenburg-Vorpommern     39.514   0,637   1   –   1 
+H a m b u r g                    136.371   2,197   2   –   2 
+N i e d e r s a c h s e n              404.825   6,523   7   –   7 
+B r e m e n                      36.733   0,592   1   –   1 
+B r a n d e n b u r g                 74.971   1,208   1   –   1 
+S a c h s e n - A n h a l t              46.243   0,745   1   –   1 
+B e r l i n                     234.947   3,785   4   1   4 
+Nordrhein-Westfalen       744.970  12,003  12   –  12 
+S a c h s e n                    113.608   1,83    2   –   2 
+H e s s e n                     323.736   5,216   5   –   5 
+T h ü r i n g e n                   53.340   0,859   1   –   1 
+Rheinland-Pfalz           179.233   2,888   3   –   3 
+B a y e r n                     722.116  11,635  12   –  12 
+Baden-Württemberg         807.205  13,006  13   –  13 
+S a a r l a n d                    35.117   0,566   1   –   1 
+          
+Bundesgebiet  4.158.400       1  69 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         205.471   2,5 82.188,4      1,5 136.980,667 
+Divisorspanne: 
+  
+ > 62.280,769    
+und 
+ <= 62.792,696   
+  
+Ausgewählter 
+Divisor: 
+  
+    62.500       
+  3   3 
+Mecklenburg-Vorpommern     39.514   0,5 79.028          1   1 
+H a m b u r g                    136.371   1,5 90.914        0,5 272.742       2   2 
+N i e d e r s a c h s e n              404.825   6,5 62.280,769    5,5 73.604,545    6   6 
+B r e m e n                      36.733   0,5 73.466          1   1 
+B r a n d e n b u r g                 74.971   0,5 149.942         1   1 
+S a c h s e n - A n h a l t              46.243   0,5 92.486          1   1 
+B e r l i n                     234.947   3,5 67.127,714    2,5 93.978,8      4   4 
+Nordrhein-Westfalen       744.970  11,5 64.780       10,5 70.949,524   12  12 
+S a c h s e n                    113.608   1,5 75.738,667    0,5 227.216       2   2 
+H e s s e n                     323.736   4,5 71.941,333    3,5 92.496        5   5 
+T h ü r i n g e n                   53.340   0,5 106.680         1   1 
+Rheinland-Pfalz           179.233   2,5 71.693,2      1,5 119.488,667   3   3 
+B a y e r n                     722.116  11,5 62.792,696   10,5 68.772,952   12  12 
+Baden-Württemberg         807.205  12,5 64.576,4     11,5 70.191,739   13  13 
+S a a r l a n d                    35.117   0,5 70.234          1   1 
+          
+Bundesgebiet  4.158.400        68 
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+45
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: G R Ü N E                     
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  2. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         205.471   2,5 82.188,4      1,5 136.980,667 
+Divisorspanne: 
+  
+ > 62.792,696    
+und 
+  <= 64.576,4    
+  
+Ausgewählter 
+Divisor: 
+  
+    64.000       
+  3   3 
+Mecklenburg-Vorpommern     39.514   0,5 79.028          1   1 
+H a m b u r g                    136.371   1,5 90.914        0,5 272.742       2   2 
+N i e d e r s a c h s e n              404.825   5,5 73.604,545    4,5 89.961,111    6   6 
+B r e m e n                      36.733   0,5 73.466          1   1 
+B r a n d e n b u r g                 74.971   0,5 149.942         1   1 
+S a c h s e n - A n h a l t              46.243   0,5 92.486          1   1 
+B e r l i n                     234.947   3,5 67.127,714    2,5 93.978,8      4   4 
+Nordrhein-Westfalen       744.970  11,5 64.780       10,5 70.949,524   12  12 
+S a c h s e n                    113.608   1,5 75.738,667    0,5 227.216       2   2 
+H e s s e n                     323.736   4,5 71.941,333    3,5 92.496        5   5 
+T h ü r i n g e n                   53.340   0,5 106.680         1   1 
+Rheinland-Pfalz           179.233   2,5 71.693,2      1,5 119.488,667   3   3 
+B a y e r n                     722.116  11,5 62.792,696   10,5 68.772,952   11  11 
+Baden-Württemberg         807.205  12,5 64.576,4     11,5 70.191,739   13  13 
+S a a r l a n d                    35.117   0,5 70.234          1   1 
+          
+Bundesgebiet  4.158.400        67 
+          
+Mögliche Divisorspanne: > 62.792,696 und <= 64.576,4      
+Ausgewählter Divisor: 6 4 . 0 0 0            
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+46
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+F D P                                
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 4.999.449  
+Zu verteilende Sitze: 80  
+Anfangsdivisor: 4.999.449 : 80 = 62.493,113       
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         216.844 
+  62.493,113     
+  3,47    3   –   3 
+Mecklenburg-Vorpommern     57.895   0,926   1   –   1 
+H a m b u r g                    105.610   1,69    2   –   2 
+N i e d e r s a c h s e n              431.405   6,903   7   –   7 
+B r e m e n                      31.056   0,497   –   –   – 
+B r a n d e n b u r g                105.485   1,688   2   –   2 
+S a c h s e n - A n h a l t              96.555   1,545   2   –   2 
+B e r l i n                     167.046   2,673   3   –   3 
+Nordrhein-Westfalen     1.293.052  20,691  21   –  21 
+S a c h s e n                    203.662   3,259   3   –   3 
+H e s s e n                     386.742   6,189   6   –   6 
+T h ü r i n g e n                  101.129   1,618   2   –   2 
+Rheinland-Pfalz           245.235   3,924   4   –   4 
+B a y e r n                     751.248  12,021  12   –  12 
+Baden-Württemberg         762.008  12,193  12   –  12 
+S a a r l a n d                    44.477   0,712   1   –   1 
+          
+Bundesgebiet  4.999.449       –  81 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         216.844   2,5 86.737,6      1,5 144.562,667 
+Divisorspanne: 
+  
+ > 63.075,707    
+und 
+   <= 64.370     
+  
+Ausgewählter 
+Divisor: 
+  
+    64.000       
+  3   3 
+Mecklenburg-Vorpommern     57.895   0,5 115.790         1   1 
+H a m b u r g                    105.610   1,5 70.406,667    0,5 211.220       2   2 
+N i e d e r s a c h s e n              431.405   6,5 66.370        5,5 78.437,273    7   7 
+B r e m e n                      31.056       –   – 
+B r a n d e n b u r g                105.485   1,5 70.323,333    0,5 210.970       2   2 
+S a c h s e n - A n h a l t              96.555   1,5 64.370        0,5 193.110       2   2 
+B e r l i n                     167.046   2,5 66.818,4      1,5 111.364       3   3 
+Nordrhein-Westfalen     1.293.052  20,5 63.075,707   19,5 66.310,359   20  20 
+S a c h s e n                    203.662   2,5 81.464,8      1,5 135.774,667   3   3 
+H e s s e n                     386.742   5,5 70.316,727    4,5 85.942,667    6   6 
+T h ü r i n g e n                  101.129   1,5 67.419,333    0,5 202.258       2   2 
+Rheinland-Pfalz           245.235   3,5 70.067,143    2,5 98.094        4   4 
+B a y e r n                     751.248  11,5 65.325,913   10,5 71.547,429   12  12 
+Baden-Württemberg         762.008  11,5 66.261,565   10,5 72.572,19    12  12 
+S a a r l a n d                    44.477   0,5 88.954          1   1 
+          
+Bundesgebiet  4.999.449        80 
+          
+Mögliche Divisorspanne: > 63.075,707 und <= 64.370        
+Ausgewählter Divisor: 6 4 . 0 0 0            
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+47
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+Af D                                
+          
+1. Berechnungsschritt – Ermittlung des Anfangsdivisors:  
+          
+Zu berücksichtigende Zweitstimmen: 5.878.115  
+Zu verteilende Sitze: 94  
+Anfangsdivisor: 5.878.115 : 94 = 62.533,138       
+          
+Land Zweitstimmen Divisor 
+Landeslistensitze   Wahlkreissitze Maximum aus 
+ungerundet gerundet (Spalte 5) Spalte 4 und 5 (Spalte 4)   
+          
+S c h l e s w i g - H o l s t e i n         140.362 
+  62.533,138     
+  2,245   2   –   2 
+Mecklenburg-Vorpommern    172.409   2,757   3   –   3 
+H a m b u r g                     76.511   1,224   1   –   1 
+N i e d e r s a c h s e n              422.362   6,754   7   –   7 
+B r e m e n                      33.244   0,532   1   –   1 
+B r a n d e n b u r g                301.103   4,815   5   –   5 
+S a c h s e n - A n h a l t             244.401   3,908   4   –   4 
+B e r l i n                     225.170   3,601   4   –   4 
+Nordrhein-Westfalen       928.425  14,847  15   –  15 
+S a c h s e n                    669.940  10,713  11   3  11 
+H e s s e n                     398.712   6,376   6   –   6 
+T h ü r i n g e n                  294.069   4,703   5   –   5 
+Rheinland-Pfalz           265.688   4,249   4   –   4 
+B a y e r n                     916.300  14,653  15   –  15 
+Baden-Württemberg         730.499  11,682  12   –  12 
+S a a r l a n d                    58.920   0,942   1   –   1 
+          
+Bundesgebiet  5.878.115       3  96 
+          
+Bei der Berechnung mit dem Anfangsdivisor sind mehr Sitze auf die Länder entfallen, als Sitze zu vergeben sind. Deshalb ist der  Divisor heraufzusetzen. 
+          
+          
+2. Berechnungsschritt – Ermittlung der Divisorspanne und des endgültigen Divisors:  
+          
+Der Divisor wird iterativ erhöht. Im ersten Schritt wird aus einer Reihe von Divisorkandidaten ein Divisor ausgewählt, der größ er ist als der kleinste Divisorkandidat und kleiner oder gleich 
+dem zweitkleinsten Divisorkandidaten. Dieser Schritt wird so lange wiederholt, bis sich bei der Berechnung mit dem ausgewählten  Divisor die vorgegebene Sitzzahl ergibt. Negative 
+Sitzzahlen und Sitzzahlen, die kleiner sind als die gewonnenen Wahlkreissitze, bleiben unberücksichtigt. 
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  1. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         140.362   1,5 93.574,667    0,5 280.724     
+Divisorspanne: 
+  
+ > 63.193,103    
+und 
+ <= 63.521,652   
+  
+Ausgewählter 
+Divisor: 
+  
+    63.500       
+  2   2 
+Mecklenburg-Vorpommern    172.409   2,5 68.963,6      1,5 114.939,333   3   3 
+H a m b u r g                     76.511   0,5 153.022         1   1 
+N i e d e r s a c h s e n              422.362   6,5 64.978,769    5,5 76.793,091    7   7 
+B r e m e n                      33.244   0,5 66.488          1   1 
+B r a n d e n b u r g                301.103   4,5 66.911,778    3,5 86.029,429    5   5 
+S a c h s e n - A n h a l t             244.401   3,5 69.828,857    2,5 97.760,4      4   4 
+B e r l i n                     225.170   3,5 64.334,286    2,5 90.068        4   4 
+Nordrhein-Westfalen       928.425  14,5 64.029,31    13,5 68.772,222   15  15 
+S a c h s e n                    669.940  10,5 63.803,81     9,5 70.520       11  11 
+H e s s e n                     398.712   5,5 72.493,091    4,5 88.602,667    6   6 
+T h ü r i n g e n                  294.069   4,5 65.348,667    3,5 84.019,714    5   5 
+Rheinland-Pfalz           265.688   3,5 75.910,857    2,5 106.275,2     4   4 
+B a y e r n                     916.300  14,5 63.193,103   13,5 67.874,074   14  14 
+Baden-Württemberg         730.499  11,5 63.521,652   10,5 69.571,333   12  12 
+S a a r l a n d                    58.920   0,5 117.840         1   1 
+          
+Bundesgebiet  5.878.115        95 
+          
+          
+          
+          
+          
+          
+          
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+48
+
+=====PAGE=====
+6 Endgültige Sitzberechnung und Verteilung der Mandate bei der Bundestagswahl 2017 
+          
+6.2 Ermittlung der Divisorspanne und des endgültigen Divisors 
+          
+6.2.4 für „6.1.5 Verteilung der Sitze auf die Landeslisten“ 
+          
+          
+          
+noch: Af D                       
+          
+Land 
+Ermittlung der Divisorkandidaten Berechnung der Sitze 
+Zweitstimmen 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 0,5 
+= Divisor- 
+Kandidat 1 
+Division mit 
+Sitzzahl aus 
+vorherigem 
+Schritt - 1,5 
+= Divisor- 
+Kandidat 2 
+Ausgewählter 
+Divisor 
+Sitze 
+gerundet 
+Maximum 
+aus 
+Wahlkreis- 
+und Landes- 
+listensitze 
+          
+  2. Iterationsschritt 
+          
+S c h l e s w i g - H o l s t e i n         140.362   1,5 93.574,667    0,5 280.724     
+Divisorspanne: 
+  
+ > 63.521,652    
+und 
+ <= 63.803,81    
+  
+Ausgewählter 
+Divisor: 
+  
+    63.600       
+  2   2 
+Mecklenburg-Vorpommern    172.409   2,5 68.963,6      1,5 114.939,333   3   3 
+H a m b u r g                     76.511   0,5 153.022         1   1 
+N i e d e r s a c h s e n              422.362   6,5 64.978,769    5,5 76.793,091    7   7 
+B r e m e n                      33.244   0,5 66.488          1   1 
+B r a n d e n b u r g                301.103   4,5 66.911,778    3,5 86.029,429    5   5 
+S a c h s e n - A n h a l t             244.401   3,5 69.828,857    2,5 97.760,4      4   4 
+B e r l i n                     225.170   3,5 64.334,286    2,5 90.068        4   4 
+Nordrhein-Westfalen       928.425  14,5 64.029,31    13,5 68.772,222   15  15 
+S a c h s e n                    669.940  10,5 63.803,81     9,5 70.520       11  11 
+H e s s e n                     398.712   5,5 72.493,091    4,5 88.602,667    6   6 
+T h ü r i n g e n                  294.069   4,5 65.348,667    3,5 84.019,714    5   5 
+Rheinland-Pfalz           265.688   3,5 75.910,857    2,5 106.275,2     4   4 
+B a y e r n                     916.300  13,5 67.874,074   12,5 73.304       14  14 
+Baden-Württemberg         730.499  11,5 63.521,652   10,5 69.571,333   11  11 
+S a a r l a n d                    58.920   0,5 117.840         1   1 
+          
+Bundesgebiet  5.878.115        94 
+          
+Mögliche Divisorspanne: > 63.521,652 und <= 63.803,81     
+Ausgewählter Divisor: 6 3 . 6 0 0            
+ 
+Informationen des Bundeswahlleiters, Bundestagswahl 2017: Sitzberechnung und Verteilung der Mandate
+49

@@ -1,0 +1,364 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| state = Kerala
+| name = Vengara
+| type = SLA
+| constituency_no = 41
+| map_image = Kooriyad field in Vengara (2).png
+| map_caption = Kooriyad field in [[Vengara, Malappuram district|Vengara]]
+| established = 2008
+| reservation = None
+| electors = 1,85,356 (2021)<ref name="turnout_2021"/>
+| mla = [[K. M. Shaji]]
+| party = {{Party index link|Indian Union Muslim League}}
+| alliance = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Malappuram district|Malappuram]]
+}}  
+'''Vengara State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Malappuram Lok Sabha constituency]].<ref>{{cite web
+ |url         = https://malappuram.nic.in/constituencies
+ |title       = State Assembly Constituencies in Malappuram district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[K. M. Shaji|K.M. Shaji]] of [[Indian Union Muslim League|IUML]].
+
+==Local self-governed segments==
+Vengara Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/malappuram.html
+ |title         = Local Self Governments in Assembly Constituencies of Malappuram District
+ |access-date         = 22 August 2019
+ |archive-date         = 20 August 2019
+ |archive-url         = https://web.archive.org/web/20190820130501/http://www.ceo.kerala.gov.in/malappuram.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Vengara, Malappuram district|Vengara]]
+|Grama panchayat
+|Tirurangadi
+|-
+|2
+|[[Abdu Rahiman Nagar]]
+|Grama panchayat
+|Tirurangadi
+|-
+|3
+|Kannamangalam
+|Grama panchayat
+|Tirurangadi
+|-
+|4
+|[[Oorakam]]
+|Grama panchayat
+|Tirurangadi
+|-
+|5
+|[[Parappur]]
+|Grama panchayat
+|Tirurangadi
+|-
+|6
+|[[Othukkungal]]
+|Grama panchayat
+|Tirurangadi
+|}
+<mapframe text="Vengara Assembly constituency" width=300 height=300 align=center >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q16134501,Q61366027,Q13110565,Q20583790,Q16137725,Q7108716"}</mapframe>
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Vengara Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/vengara-assembly-constituency-map.html
+ |title       = Members of Kerala Legislative Assembly: Vengara
+}}</ref>
+
+'''Key'''
+
+{{Party index link|Indian Union Muslim League}}
+
+{| class="sortable" width="50%" cellpadding="2" cellspacing="0" border="1" style="border-collapse: collapse; border: 2px #000000 solid; font-size: x-big;"
+! style="background-color:#666666; color:white" |Election
+! style="background-color:#666666; color:white" |Niyama Sabha
+! style="background-color:#666666; color:white" |Member
+! style="background-color:#666666; color:white" colspan="2"|Party
+! style="background-color:#666666; color:white" |Tenure
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| 13th
+| rowspan="2" |[[P. K. Kunhalikutty]]
+| rowspan="5" |[[Indian Union Muslim League|IUML]]
+| rowspan="5" width="4px" style="background-color: {{party color|Indian Union Muslim League}}"|
+| 2011 – 2016
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+| rowspan="2" |14th
+| 2016 - 2017
+|-
+| 2017*
+| [[K. N. A. Khader]]
+| 2017 - 2021
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+| 15th
+| [[P. K. Kunhalikutty]]
+| 2021-2026
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+| 16th
+| [[K. M. Shaji]]
+| 2026-
+|}
+{{notelist}}*by-election
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Vengara}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League 
+  |candidate  = [[K. M. Shaji]]
+  |votes      = 95,863
+  |percentage = 
+  |change     = 
+}}
+{{Election box  candidate with party link
+  |party      = Independent
+  |candidate  = Sabah Kundupuzhakkal
+  |votes      = 65,538
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = V. N. Jayakrishnan 
+  |votes      = 6,126
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 1,171
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Abdul Rafeeq Chemban
+  |votes      = 1,145
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = K. M. Shaji Shaimalayam
+  |votes      = 305
+  |percentage = 
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = U. P. Shaji Ullattu Parambil
+  |votes      = 141
+  |percentage = 
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 30,325
+   |percentage = 
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,70,289
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League 
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 1,85,356 registered voters in the constituency for the 2021 Kerala Assembly election.<ref name="turnout_2021">{{cite web
+  |title=Kerala Niyamasabha Election Voter turnout 2021, CEO Kerala
+  |url=http://www.ceo.kerala.gov.in/pdf/GE-2021/VoterTurnout2021.pdf
+  |website=www.ceo.kerala.gov.in
+}}</ref>
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: [[Vengara, Malappuram district|Vengara]]<ref name="result_2021">{{Cite web|url=https://results.eci.gov.in/Result2021/ConstituencywiseS1141.htm?ac=41|title=GENERAL ELECTION TO KERALA NIYAMA SABHA TRENDS & RESULT MAY-2021 (41-VENGARA)|access-date=|website=results.eci.gov.in|publisher=Election Commission of India}}</ref>}}
+{{Election box winning candidate with party link|
+  |party      = Indian Union Muslim League
+  |candidate  = [[P. K. Kunhalikutty]]
+  |votes      = 70,381
+  |percentage = 53.50%
+  |change     ={{gain}}0.31
+}}
+{{Election box candidate with party link|
+  |party      = Communist Party of India (Marxist)
+  |candidate  = P. Jiji
+  |votes      = 39,785
+  |percentage = 30.24%
+  |change     ={{loss}}3.94
+}}
+{{Election box candidate with party link||party=Independent|
+  |candidate  = Sabah Kundupuzhakkal
+  |votes      = 11,255
+  |percentage = 8.56%
+  |change     ={{gain}}8.56
+}}
+{{Election box candidate with party link|
+  |party      = Bharatiya Janata Party
+  |candidate  = Preman Master
+  |votes      = 5,968
+  |percentage = 4.54%
+  |change     ={{loss}}0.13
+}}
+{{Election box candidate with party link|
+  |party      = Welfare Party of India
+  |candidate  = E. K. Kunhahammed Kutty Master
+  |votes      = 2,051
+  |percentage = 1.56%
+  |change     ={{gain}}1.56
+}}
+{{Election box candidate with party link|
+  |party      = Bahujan Samaj Party
+  |candidate  = Keeran
+  |votes      = 1,060
+  |percentage = 0.81%
+  |change     ={{gain}}0.81
+}}
+{{Election box candidate with party link|
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 787
+  |percentage = 0.60%
+  |change     ={{gain}}0.19
+}}
+{{Election box candidate with party link|
+  |party      = Democratic Social Justice Party
+  |candidate  = Ananyakumari Alex
+  |votes      = 135
+  |percentage = 0.10%
+  |change     = {{gain}}0.10
+}}
+{{Election box candidate with party link|
+  |party      = Independent (politician)
+  |candidate  = Adil Abdurahman Thangal
+  |votes      = 129
+  |percentage = 0.10%
+  |change     = {{gain}}0.10
+}}
+{{Election box margin of victory|
+   |votes      = 30,596
+   |percentage = 23.26%
+   |change     ={{gain}}4.25
+}}
+{{Election box turnout|
+   |votes      = 1,31,551<ref name="result_2021"/><ref name="turnout_2021"/>
+   |percentage = 70.97%<ref name="turnout_2021"/>
+   |change     ={{loss}}1.16
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Communist Party of India (Marxist)
+   |swing      = {{gain}}0.31
+}}
+{{Election box end}}
+
+=== 2017 by-election ===
+Vengara Assembly constituency held a by-election due to the election of the sitting MLA [[P. K. Kunhalikutty]] into the Indian [[Lok Sabha]] in 2017.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/2610-bye-election-result-2017-kerala-041-vengara-ac
+ |title       = Vengara Niyamasabha Re-election Results 2017, Election commission of India
+}}</ref> There were 1,70,006 registered voters for the subsequent by-election.
+
+{{Election box begin | title=2017 Kerala Legislative Assembly By-election: [[Vengara, Malappuram district|Vengara]]}}
+{{Election box candidate with party link||party=Indian Union Muslim League|candidate=[[K. N. A. Khader]]|votes=65,227|percentage=53.19%|change={{decrease}}6.82%}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=Adv. P. P. Basheer|votes=41,917|percentage=34.18%|change={{increase}}5.81%}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Adv. K. C. Naseer|votes=8,648|percentage=7.05%|change={{increase}}4.51%}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=K. Janachandran Master|votes=5,728|percentage=4.67%|change={{decrease}}1.20%}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=502|percentage=0.41%|change={{decrease}}0.03%}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Adv. Hamza Karumannil|votes=442|percentage=0.36%|change=N/A}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Sreenivas|votes=159|percentage=0.13%|change=N/A}}
+{{Election box margin of victory|
+   |votes      = 23,310
+   |percentage = 19.01%
+   |change     = {{decrease}}12.63%
+}}
+{{Election box turnout||votes=1,22,623|percentage=72.13%|change={{increase}}1.23}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Communist Party of India (Marxist)
+   |swing      = {{decrease}}6.82%
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,69,639 registered voters in Vengara Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Vengara, Malappuram district|Vengara]]}}
+{{Election box candidate with party link||party=Indian Union Muslim League|candidate=[[P. K. Kunhalikutty]]|votes=72,181|percentage=60.01%|change={{decrease}}3.43}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist)|candidate=Adv. P. P. Basheer|votes=34,124|percentage=28.37%|change={{increase}}3.35}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=P. T. Ali Haji|votes=7,055|percentage=5.87%|change={{increase}}2.44}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Kallen Aboobacker Master|votes=3,049|percentage=2.54%|change={{decrease}}2.17}}
+{{Election box candidate with party link||party=Welfare Party of India|candidate=Surendran Karippuzha|votes=1,864|percentage=1.55%|change=-}}
+{{Election box candidate with party link||party=Peoples Democratic Party (India)|candidate=Subair Swabahi|votes=1,472|percentage=1.22%|change=-}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=531|percentage=0.44%|change=-}}
+{{Election box margin of victory|
+   |votes      = 38,057
+   |percentage = 31.64%
+   |change     ={{decrease}}6.78
+}}
+{{Election box turnout||votes=1,20,276|percentage=70.90%|change={{increase}}1.93}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Communist Party of India (Marxist)
+   |swing      ={{decrease}}3.43
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,44,317 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Vengara, Malappuram district|Vengara]]}}
+{{Election box candidate with party link||party=Indian Union Muslim League|candidate=[[P. K. Kunhalikutty]]|votes=63,138|percentage=63.44%|change=}}
+{{Election box candidate with party link||party=Indian National League|candidate=K. P. Ismayil|votes=24,901|percentage=25.02%|change=}}
+
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Abduil Majeed Faizi|votes=4,683|percentage=4.71%|change=}}{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=Subrahmanian|votes=3,417|percentage=3.43%|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=K. P. Ismayil (Kalluparamban)|votes=1,615|percentage=1.62%|change=}}
+{{Election box candidate with party link||party=Independent politician|candidate=Kunhalikutty K. P.|votes=1,079|percentage=1.08%|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Safarudeen|votes=405|percentage=0.41%|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=Ismayil K. T.|votes=292|percentage=0.29%|change=}}{{Election box margin of victory|
+   |votes      = 38,237
+   |percentage = 38.42%
+   |change     =
+}}
+{{Election box turnout||votes=99,530|percentage=68.97%|change=}}
+
+{{Election box new seat win|winner=Indian Union Muslim League}}{{Election box end}}
+
+==See also==
+* [[Vengara, Malappuram district|Vengara]]
+* [[Malappuram district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+<!-- Inline citations added to your article will automatically display here. See en.wikipedia.org/wiki/WP:REFB for instructions on how to add citations. -->
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Malappuram district]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

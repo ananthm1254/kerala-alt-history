@@ -1,0 +1,200 @@
+id,module,variable,cadence,region_level,dims,units,data_anchor,backtest,status,wave,framework_ref,notes
+NA01,accounts,GDP at current prices (production approach),A,V,D·R,Rs crore,Kerala SPB Economic Review GSDP 1960-61-; RBI Handbook of States; canon 1948 Rs 464 crore,real-Kerala mode GSDP growth by decade within 1 pt,derived,E1,SNA B.1g,"sum of sector gross value added plus net product taxes; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+NA02,accounts,GDP at constant prices (base 1948-49 and chain-linked),A,V,D·R,Rs crore 1948-49,MOSPI back series; Kerala SPB,decade growth within 1 pt,derived,E1,SNA B.1g volume,"chain-linked Laspeyres volume; rebased series published by statistics layer; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+NA03,accounts,GDP by expenditure (C G I X M stocks),A,N,D,Rs crore,SAM closure; Sri Lanka CBSL expenditure shares,consumption share within 5 pts (NSS-derived),full,E1,SNA expenditure approach,national only; regional expenditure derived
+NA04,accounts,GDP by income (compensation operating surplus mixed income taxes less subsidies),A,V,D·R,Rs crore,PWT labour share India; Kerala DES factor income,labour share within 5 pts of India/PWT,full,E1,SNA generation of income account,
+NA05,accounts,Gross value added by sector (13 sectors),A,V,D·R·S,Rs crore,Kerala SPB sector GSDP; Census 2011 workers by taluk for regional split,sector shares within 5 pts at 1960/1980/2000/2020,derived,E1,ISIC Rev.4 sections,"sector list in DESIGN.md §3; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py; v2: 13 sectors"
+NA06,accounts,Net factor income from abroad (incl. emigrants' earnings treatment),A,N,D,Rs crore,BPM6 primary income; CBSL,—,full,E2,SNA D.1/D.4 RoW,GNI = GDP + NFIA
+NA07,accounts,Gross national disposable income (incl. remittances),A,V,D·R,Rs crore,Kerala Migration Survey remittances,remittances/NSDP within 5 pts at 1980/2000/2018,full,E2,SNA B.6g,GNDI by division via remittance-receiving households
+NA08,accounts,Saving by institutional sector,A,N,D·I,Rs crore,SFC identity,closes to zero (identity),derived,E1,SNA B.8,from SFC flow matrix
+NA09,accounts,Net lending/borrowing by institutional sector,A,N,D·I,Rs crore,SFC identity,sum over sectors = 0 every year,derived,E1,SNA B.9,invariant check
+NA10,accounts,Sector balance sheets (financial assets and liabilities),A,N,D·I·F,Rs crore,SFC stocks,stocks = lagged stocks + flows + revaluation,full,E1,SNA IV.3 balance sheets,
+NA11,accounts,GDP deflator and sector deflators,A,N,D·S,index,MOSPI deflators; Pink Sheet,implicit deflator vs CPI gap within 2 pts/yr,derived,E1,SNA price indices,
+NA12,accounts,Capital stock by sector and vintage,A,V,D·R·S·vintage,Rs crore 1948-49,PWT India K/Y; perpetual inventory from 1948,K/Y within 0.5 of India/PWT,derived,E1,SNA AN.11,"vintages carry technology level (catch-up); v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+NA13,accounts,Depreciation (consumption of fixed capital),A,V,D·R·S,Rs crore,PWT depreciation rates,—,derived,E1,SNA P.51c,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+NA14,accounts,TFP by sector,A,V,D·S,index,PWT India TFP; macro.py R channel,—,full,E1,—,catch-up to frontier (India or world) with schooling openness and regime
+NA15,accounts,Potential output and output gap,A,N,D,%,production-function potential,—,derived,E1,—,potential = production at normal utilisation
+NA16,accounts,Quarterly and monthly GDP paths,Q,N,D·S,Rs crore,Denton proportional from annual with monthly indicators (rain power exports),annual sums exact,deferred,—,SNA quarterly accounts,MONTHLY.md Denton rule; v2: deferred (quarterly cadence dropped; months by Denton spreading of annual totals)
+NA17,accounts,GDP per head (current and PPP),A,V,D·R,Rs and 2011 $,Maddison PWT,R vs India path; Ceylon comparator,derived,E1,infobox gdp per capita,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+NA18,accounts,Informal-sector share of output,A,V,D·S,%,NSS enterprise surveys; Census,share within 10 pts of NSS-derived Kerala,simple,E1,SNA 2025 informal,
+NA19,accounts,Supply and use / social accounting matrix,A,N,D·accounts²,Rs crore,India IO tables 1968-69 1973-74 ... 2007-08 (CSO); Kerala SAM if found,row and column sums equal (identity),full,E1,SNA supply-use,the accounting core
+NA20,accounts,Inventory change,A,N,D,Rs crore,—,—,simple,E1,SNA P.52,rice stocks explicit; rest a share of output change
+SP01,production,Rice area yield output (3 seasons),M,V,D·R·season,t ha,Kerala Agricultural Statistics 1952-; IMD rain; canon economy_m,yield path within 15% decade avg; area decline timing,derived,E0,—,"economy_m wrapped unchanged for 1947-48; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP02,production,Tapioca and other food crops,A,V,D·R,t,Kerala agri statistics; FAOSTAT,area and output within 20%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP03,production,Coconut (nuts copra oil),A,V,D·R,million nuts,Coconut Development Board; Kerala agri statistics,output within 15%,derived,E1,—,"coconut oil price from Pink Sheet; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP04,production,Rubber,A,V,D·R,t,Rubber Board 1950-,area/output within 15%; price cycle response,derived,E1,—,"planting decisions lag 7 years to tapping; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP05,production,Tea,A,V,D·R,t,Tea Board; Pink Sheet,output within 15%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP06,production,Coffee,A,V,D·R,t,Coffee Board; Pink Sheet,output within 20%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP07,production,Pepper cardamom and other spices,A,V,D·R,t,Spices Board; Pink Sheet where available,output within 25%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP08,production,Cashew (raw nut import and processing),A,V,D·R,t,Cashew Export Promotion Council; Comtrade,export volume within 20%,derived,E1,—,"traditional industry: raw nuts imported from Africa; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP09,production,Livestock (milk eggs meat),A,V,D·R,t,Livestock census; NDDB,milk output within 20%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP10,production,Marine fish catch (Schaefer stock model),A,V,D·V·species group,t,CMFRI landings 1950-; FAO FishStat,landings within 20%; sardine collapse timing not targeted,full,E2,—,effort from mechanisation (Bass); stock in environment module
+SP11,production,Inland fish and aquaculture,A,V,D·R,t,FAO; Kerala fisheries statistics,—,derived,E2,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP12,production,Forestry and timber,A,V,D·R,Rs crore,Kerala Forest Department,—,derived,E1,—,"forest cover in environment; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP13,production,Mining: monazite ilmenite rutile zircon (beach sands),A,V,D·R,t,IREL history; Atomic Minerals Act canon,—,derived,E1,—,"strategic; prices partly policy (thorium); v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP14,production,Other mining and quarrying (laterite clay sand),A,V,D·R,Rs crore,—,—,derived,E1,—,"linked to construction; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP15,production,Coir (yarn and products),A,V,D·R,t,Coir Board; canon Coir Export Board monopoly,employment decline path,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP16,production,Handloom,A,V,D·R,Rs crore,Handloom census,employment path,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP17,production,Tiles and bricks,A,V,D·R,Rs crore,—,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP18,production,Beedi and tobacco,A,V,D·R,Rs crore,Dinesh beedi history,employment path,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP19,production,Modern manufacturing by branch (food processing textiles chemicals-fertiliser rubber goods paper metals engineering electronics),A,V,D·R·branch,Rs crore,ASI Kerala 1960-; firms.py sectors,manufacturing share within 5 pts,derived,E1,ISIC C,"branches map to firms.py sectors; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP20,production,Construction,A,V,D·R,Rs crore,Kerala SPB,construction share within 4 pts; Gulf-era boom,derived,E1,ISIC F,"demand-driven by investment and housing; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP21,production,Electricity gas water,A,V,D·R,Rs crore and GWh,KSEB statistics,generation within 15%,derived,E1,ISIC D E,"hydro from rain; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP22,production,Trade hotels restaurants,A,V,D·R,Rs crore,Kerala SPB,share within 5 pts,derived,E1,ISIC G I,"demand-driven; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP23,production,Transport storage communication,A,V,D·R,Rs crore,Kerala SPB; Cochin Port,share within 4 pts,derived,E1,ISIC H J,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP24,production,Tourism (as a satellite account),A,V,D·R,Rs crore,Kerala Tourism 1986-,arrivals within 25%,derived,E3,TSA,"arrivals from real world travel demand × policy; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP25,production,Banking insurance finance,A,V,D·R,Rs crore,RBI state banking statistics,share within 3 pts,full,E1,ISIC K,
+SP26,production,Real estate and ownership of dwellings,A,V,D·R,Rs crore,Kerala SPB,share within 4 pts,derived,E1,ISIC L,"imputed rents from housing stock; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP27,production,Public administration and defence,A,V,D·R,Rs crore,fiscal engine wage bill,share within 3 pts,derived,E1,ISIC O,output = compensation of employees; v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+SP28,production,Education and health (public and private),A,V,D·R,Rs crore,fiscal engine; NSS,share within 3 pts,derived,E1,ISIC P Q,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP29,production,IT and business services,A,V,D·R,Rs crore,Technopark; NASSCOM Kerala; STPI exports,IT exports timing and scale,derived,E3,ISIC J62-63 M N,"technology wave via Bass and policy; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP30,production,Other services (personal domestic religious),A,V,D·R,Rs crore,—,—,derived,E1,ISIC S T,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+SP31,production,Capacity utilisation by sector,A,N,D·S,%,—,—,derived,E1,—,
+SP32,production,Labour productivity by sector,A,V,D·R·S,Rs per worker,Census workers + GVA,productivity gaps by sector within 30%,derived,E1,—,
+PR01,prices,CPI by income class (deciles) urban/rural and division,M,V,D·V·class·urban,index,India CPI-AL CPI-IW; Kerala DES CPI; COICOP weights from NSS,Kerala CPI decade inflation within 1.5 pts/yr of real Kerala,full,E1,COICOP 2018,class-specific baskets from Engel curves; v2: household cells = 5 quintiles x 3 communities per region (not deciles x urban/rural)
+PR02,prices,Wholesale price index,M,N,D,index,India WPI; Pink Sheet,—,full,E1,—,tradables weighted
+PR03,prices,Rice price (ration and open market),M,V,D·V,Rs/kg,economy_m premium; India rice prices; Thai rice Pink Sheet,—,full,E0,—,1947-48 from economy_m unchanged
+PR04,prices,Tapioca fish and coconut oil prices,M,V,D·V,Rs/kg,Kerala DES prices; Pink Sheet coconut oil,—,simple,E1,—,
+PR05,prices,House rents and land prices,A,V,D·R,Rs/month and Rs/cent,—,—,derived,E2,—,"rents from housing demand (remittances); land price capitalised; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+PR06,prices,Gold price,M,N,D,Rs/10g,real world gold price × exchange rate × duty,tracks India gold price under peg,derived,E1,—,world fate input
+PR07,prices,Share price index,M,N,D,index,BSE Sensex as reference; firms profits,—,simple,E2,—,from listed firms' profits and interest rate
+PR08,prices,Regional price levels (taluk),A,V,D·R,index,non-tradable price by region,—,derived,E1,—,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+PR09,prices,PPP vs India and the world,A,N,D,ratio,ICP; PWT price levels,—,derived,E1,ICP,
+PR10,prices,Non-tradables relative price (real exchange rate),A,N,D,index,—,Dutch-disease appreciation in Gulf era (direction),full,E2,—,key remittance mechanism
+PR11,prices,Export and import unit values by commodity,M,N,D·commodity,Rs/t,Pink Sheet; Comtrade,—,derived,E1,—,
+PR12,prices,Terms of trade,A,N,D,index,Pink Sheet,—,derived,E1,—,
+LB01,labour,Working-age population by age sex community education division,A,V,D·R·age·sex·comm·edu,persons,demography engine totals; Census age tables,population sums match demography exactly,derived,E1,ILO,cohort split owned here until demography v2; v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+LB02,labour,Labour force participation by sex age,A,V,D·R·sex·age,%,Census; NSS; PLFS,female LFPR path within 5 pts,derived,E1,ILO 19th ICLS,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+LB03,labour,Employment by sector,A,V,D·R·S,persons,Census workers 1961-2011 by taluk (2011); NSS,sector employment shares within 5 pts,derived,E1,ILO,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+LB04,labour,Open unemployment rate,A,V,D·R·sex,%,NSS rounds 1972-73-; PLFS,Kerala unemployment within 3 pts at NSS benchmark years,derived,E1,ILO LU1,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+LB05,labour,Educated unemployment,A,V,D·V·edu,%,NSS by education; live register,ratio educated/total direction and level within 5 pts,full,E1,—,queueing for formal and public jobs
+LB06,labour,Disguised unemployment and underemployment,A,V,D·V,%,NSS time-related underemployment,—,simple,E1,ILO LU2,
+LB07,labour,Formal and informal employment,A,V,D·V·S,persons,NSS; PLFS,informal share within 10 pts,full,E1,17th ICLS,
+LB08,labour,Wages by sector and skill,A,V,D·V·S·skill,Rs/day,Labour Bureau rural wages; Kerala agri wages; coir/cashew minimum wages,real agricultural wage path within 20%,full,E1,—,
+LB09,labour,Agricultural labourers,A,V,D·R,persons,Census,count within 15%,derived,E1,—,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+LB10,labour,Public employment,A,V,D·V,persons,Kerala public employment census,within 15%,full,E1,—,fiscal wage bill
+LB11,labour,Union density and wage rounds,A,V,D·V·S,% and events,Kerala strikes and lockouts statistics,—,simple,E1,—,feeds K1 strike hazard
+LB12,labour,Strikes and lockouts (person-days lost),M,V,D·V,days,Labour Bureau,—,simple,E1,—,K1 hazard with wage-gap and inflation drivers
+LB13,labour,Minimum wages,A,N,D·S,Rs/day,Minimum Wages Act canon Aug 1948,—,simple,E1,—,policy lever
+LB14,labour,Women's work,A,V,D·R,%,Census; PLFS,female work participation within 5 pts,derived,E1,—,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+LB15,labour,Child labour,A,V,D·V,%,Census,—,deferred,—,—,schooling engine owns it
+HH01,households,Income by decile community caste group division urban/rural,A,V,D·R·H,Rs/head,NSS consumption distributions; canon community shares,—,derived,E1,—,"H = 10 deciles × 3 communities × 2 urban/rural (caste via avarna share weights); v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py; v2: household cells = 5 quintiles x 3 communities per region (not deciles x urban/rural)"
+HH02,households,Consumption by group and COICOP division,A,V,D·R·H·coicop,Rs,NSS MPCE Kerala rounds,Kerala MPCE vs India ratio within 10%,derived,E1,COICOP,"LES/Engel system; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+HH03,households,Wealth by group (land gold deposits housing),A,V,D·V·H·asset,Rs,AIDIS rounds,—,simple,E2,SNA balance sheet households,
+HH04,households,Land ownership and tenancy (before and after reform),A,V,D·R·class,ha and households,Kerala Agrarian Relations Act data; canon tenancy act 1948,tenants given rights count within 25% under real-mode reform,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+HH05,households,Poverty headcount,A,V,D·R·H,%,Lakdawala/Tendulkar Kerala; World Bank lines,Kerala poverty path within 8 pts at benchmark years,derived,E1,—,national line set by statistics office; v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+HH06,households,Gini of consumption and income,A,V,D·V,coefficient,NSS Kerala Gini,within 0.04,derived,E1,—,
+HH07,households,Household saving rate,A,V,D·V·H,%,RBI household saving,—,derived,E1,—,
+HH08,households,Household debt by lender (moneylenders chit funds co-operatives banks),A,V,D·V·H·lender,Rs,AIDIS; NSS debt and investment,—,simple,E2,—,
+HH09,households,Gold holdings,A,V,D·V·H,t,WGC India estimates,—,simple,E2,—,remittance-receiving households hold more
+HH10,households,Remittance-receiving households,A,V,D·R·H,% of households,Kerala Migration Surveys,share by district within 5 pts (1998-2018),derived,E2,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+HH11,households,Engel curves and calorie intake,A,V,D·V·H,kcal/day,NSS nutritional intake,calorie path within 10%,derived,E1,—,
+HH12,households,Transfers received (welfare pensions ration subsidy),A,V,D·R·H,Rs,fiscal engine,—,derived,E1,—,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+FM01,firms,Firm population by sector and size class,A,V,D·V·S·size,count,Economic Census 1977-2013; ASI,size distribution shape (Pareto tail),full,E1,—,extends firms.py; weighted classes not individual firms below the named-group level
+FM02,firms,Entry and exit,A,V,D·V·S,count,Economic Census,—,simple,E1,—,K3 founding kit
+FM03,firms,Named business groups (keep firms.py groups),A,N,D·group,Rs crore,firms.py 1947 state (469 groups),—,full,E1,—,Yule growth; canon names kept
+FM04,firms,State enterprises (capital output profit employment),A,N,D·SOE,Rs crore,canon SOEs; Kerala PSU reviews (C&AG),—,full,E1,—,profit to fiscal
+FM05,firms,Co-operatives,A,V,D·V·S,Rs crore,Kerala co-operative statistics,—,simple,E1,—,
+FM06,firms,Foreign firms and FDI stock,A,N,D·S,Rs crore,—,—,simple,E1,BPM6 FDI,
+FM07,firms,Investment profits credit by sector,A,V,D·V·S,Rs crore,ASI,—,full,E1,—,
+FM08,firms,Business failures,A,N,D·S,count,—,—,simple,E1,—,
+FM09,firms,Nationalisation and privatisation events,T,N,D,events,policy shocks,—,simple,E1,—,policy lever only
+FM10,firms,Listed companies and market capitalisation,A,N,D,Rs crore,—,—,simple,E2,—,
+AG01,agriculture,Crop area allocation (rice coconut rubber tapioca spices),A,V,D·R·crop,ha,Kerala land-use statistics 1952-,rice area decline and rubber spread timing within 5 yr,derived,E1,—,"logit on relative returns with land-conversion friction; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+AG02,agriculture,Irrigation and fertiliser use,A,V,D·R,ha and t,Kerala agri statistics; FAO,—,derived,E2,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+AG03,agriculture,Tenure structure effects on yield and investment,A,V,D·R,index,land reform literature,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+AG04,agriculture,Procurement rationing and food imports,M,N,D,t,economy_m; Kerala PDS history,imports within 25% (real mode after 1957),full,E0,—,
+AG05,agriculture,Food balance (production imports stocks consumption),M,N,D,t,FAO food balance sheets,—,derived,E0,FAO FBS,
+AG06,agriculture,Plantation employment,A,V,D·R,persons,Plantation Labour Act statistics,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+AG07,agriculture,Agricultural wages,A,V,D·R,Rs/day,Kerala DES agricultural wages,real wage path within 20%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MF01,money,Reserve Bank of Kerala balance sheet,M,N,D·item,Rs crore,canon RBK; RBI balance-sheet structure,assets = liabilities (identity),full,E0,MFSM central bank survey,
+MF02,money,Exchange-rate regime and peg (decision point),M,N,D,Krs per INR,canon 1:1 peg; Ceylon peg history,—,full,E0,—,regime changes are user decisions; crisis raises a proposal
+MF03,money,Foreign-exchange reserves,M,N,D,Rs crore and months of imports,BoP,—,full,E1,BPM6 reserve assets,
+MF04,money,Money supply (M0 M1 M3),M,N,D,Rs crore,RBI money stock for India under peg as analogue,M3/GDP path within 10 pts (real mode),full,E1,MFSM monetary aggregates,
+MF05,money,Bank credit and deposits,M,V,D·V,Rs crore,RBI state banking statistics,deposit/GDP and credit-deposit ratio within 10 pts,full,E1,MFSM ODC survey,remittance deposits drive Kerala's low CD ratio
+MF06,money,Interest rates (bank rate deposit lending government bond),M,N,D,%,RBI rates under peg + spread,—,full,E1,—,
+MF07,money,Commercial co-operative and informal banking balance sheets,A,N,D·bank type·item,Rs crore,RBI; NABARD; chit-fund data,—,simple,E1,MFSM,
+MF08,money,Bank runs failures and deposit insurance,T,N,D,events,canon bank failures 1921-1933; India 1960s failures,—,simple,E1,—,K1 hazard; deposit insurance a policy lever
+MF09,money,Government bonds and debt market,A,N,D,Rs crore,—,—,simple,E1,—,
+MF10,money,Insurance,A,N,D,Rs crore premiums,LIC history,—,deferred,E3,—,
+MF11,money,Capital controls,A,N,D,regime,—,—,simple,E1,—,policy lever
+MF12,money,Currency in circulation and note issue,M,N,D,Rs crore,canon RBK notes Rs 19.6 crore Dec 1948,reproduces canon 1948 exactly,full,E0,—,
+MF13,money,Inflation (CPI y/y),M,N,D,%,derived from PR01,—,derived,E0,—,
+FI01,fiscal,Land revenue,A,V,D·R,Rs lakh,fiscal v2 rule; Kerala budgets,—,derived,E1,GFSM 113,"falls to nominal under reform; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+FI02,fiscal,Customs duties (own tariff; India treaty),A,N,D·commodity,Rs lakh,canon tariff; Ceylon customs share,customs/GDP vs Ceylon within 3 pts,full,E1,GFSM 1151,
+FI03,fiscal,Excise (state and union-equivalent),A,N,D,Rs lakh,fiscal v2 buoyancy; India excise,—,full,E1,GFSM 1142,
+FI04,fiscal,Sales tax / VAT / GST-equivalent,A,V,D·R,Rs lakh,Kerala sales tax history,own tax/GSDP within 2 pts (real mode),derived,E1,GFSM 1141,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+FI05,fiscal,Income and company tax,A,N,D,Rs lakh,India income tax/GDP,—,full,E1,GFSM 111,
+FI06,fiscal,Stamps and registration,A,V,D·R,Rs lakh,Kerala budgets,—,derived,E1,GFSM 113,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+FI07,fiscal,Lotteries,A,N,D,Rs lakh,Kerala State Lotteries 1967-,—,simple,E2,GFSM 14,
+FI08,fiscal,State-enterprise returns and dividends,A,N,D,Rs lakh,firms SOE profits,—,derived,E1,GFSM 1412,
+FI09,fiscal,Forest revenue,A,N,D,Rs lakh,Kerala budgets,—,simple,E1,GFSM 1415,
+FI10,fiscal,Foreign aid grants and loans,A,N,D,Rs lakh,Ceylon aid 1950s-; Colombo Plan,—,simple,E1,GFSM 13,
+FI11,fiscal,Spending by COFOG function (10 divisions),A,N,D·cofog,Rs lakh,Kerala budgets (functional); Ceylon,—,full,E1,COFOG,
+FI12,fiscal,Spending by economic type (salaries pensions interest subsidies capital),A,N,D·type,Rs lakh,Kerala SPB; RBI State Finances,committed share path within 10 pts (real mode),full,E1,GFSM 2,
+FI13,fiscal,Public employees and pension rolls,A,N,D·cohort,persons,Kerala public employment census,—,full,E1,—,pension liability by cohort
+FI14,fiscal,Local bodies finance,A,V,D·R,Rs lakh,Kerala decentralisation 1996-,—,derived,E3,GFSM local government,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+FI15,fiscal,Revenue deficit fiscal deficit primary balance,A,N,D,Rs lakh and % GDP,identities,real-mode fiscal deficit/GSDP within 1.5 pts,derived,E1,GFSM balances,
+FI16,fiscal,Public debt (domestic external) and sustainability,A,N,D,Rs crore and % GDP,debt dynamics identity,real-mode debt/GSDP within 5 pts,full,E1,GFSM balance sheet,
+FI17,fiscal,Annual budget document for legislature/money.py,A,N,D,heads,budget_1124 format,reproduces ME 1124 exactly,full,E0,—,
+FI18,fiscal,Subsidies (food ration fertiliser power),A,N,D,Rs lakh,—,—,full,E1,GFSM 25,
+FI19,fiscal,Defence spending,A,N,D,Rs lakh,canon Defence Force option B,—,derived,E0,COFOG 02,from defence decisions
+FI20,fiscal,Tax incidence by household group,A,V,D·V·H,%,—,—,deferred,E3,—,
+EX01,external,Merchandise exports by commodity and partner,A,N,D·commodity·partner,Rs crore,Comtrade; Cochin Port; Spices/Rubber/Coir Boards; Pink Sheet prices,export composition shares within 10 pts at benchmarks,full,E1,BPM6 goods,gravity shares with India border effect
+EX02,external,Merchandise imports by commodity and partner,A,N,D·commodity·partner,Rs crore,Comtrade; India,—,full,E1,BPM6 goods,
+EX03,external,Services trade (tourism shipping IT transport),A,N,D·service,Rs crore,Kerala Tourism; STPI,—,full,E2,EBOPS,
+EX04,external,Primary income (investment income compensation),A,N,D,Rs crore,—,—,full,E1,BPM6 primary income,
+EX05,external,Secondary income: workers' remittances,Q,N,D·origin,Rs crore,Kerala Migration Surveys; RBI remittance surveys,remittances within 20% at survey years,deferred,—,BPM6 personal transfers,v2: deferred (quarterly cadence dropped; months by Denton spreading of annual totals)
+EX06,external,Capital account and financial account (FDI portfolio loans aid),A,N,D·flow,Rs crore,—,—,simple,E1,BPM6 financial account,
+EX07,external,International investment position and external debt,A,N,D·item,Rs crore,identity,stocks from flows,derived,E1,BPM6 IIP,
+EX08,external,Reserve adequacy and BoP crisis hazard,M,N,D,months of imports,Ceylon/Sri Lanka crises 1953 1960s 1977 2022,crisis frequency in Sri Lanka OOS,full,E1,—,crisis raises a proposal (IMF programme devaluation controls)
+EX09,external,Tariffs and treaties,A,N,D·commodity,%,canon Treaty of Friendship (free trade with India),—,full,E1,—,policy levers
+EX10,external,India border effect on trade,A,N,D,factor,gravity literature,—,full,E1,—,divergence ledger channel
+EX11,external,IMF programmes,T,N,D,events,Sri Lanka programme history,—,simple,E1,—,proposals only
+MG01,migration,Gulf labour demand,A,W,D·gulf country,persons,GLMM; oil revenue (Energy Institute); construction,—,full,E2,—,world fate
+MG02,migration,Emigrant stock by destination division community,A,V,D·R·dest·comm,persons,Kerala Migration Surveys 1998-2023,stock within 20% at survey years; Malappuram share,derived,E2,—,"network (stock-dependent) recruitment; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MG03,migration,Remittances per migrant,A,N,D·dest,Rs,KMS,—,full,E2,—,
+MG04,migration,Return migration (1990 2008 2013 2020),A,V,D·R,persons,KMS return migrant surveys,—,derived,E2,—,"real shocks in real.yaml; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MG05,migration,Emigration to the West,A,V,D·R·dest,persons,KMS,—,derived,E3,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MG06,migration,Internal migration between taluks and urbanisation,A,V,D·R·R,persons,Census migration tables,urban share path within 5 pts,derived,E1,—,"spatial equilibrium logit (wage amenity); v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MG07,migration,Guest-worker inflow,A,V,D·R,persons,GIFT 2013 estimate of in-migrants,—,derived,E3,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+MG08,migration,Citizens abroad registration (1947 citizenship law),A,N,D,persons,canon citizenship act,—,simple,E1,—,from emigrant stock × registration take-up
+MG09,migration,Pre-Gulf emigration (Ceylon Malaya Bombay Madras),A,V,D·R,persons,canon A-AE10; census birthplace data,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+EN01,energy,Hydro generation from real rainfall,M,V,D·plant,GWh,KSEB; IMD,generation within 15%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+EN02,energy,Thermal and imported power,A,N,D,GWh,KSEB,—,simple,E1,—,
+EN03,energy,Electricity demand,A,V,D·R·sector,GWh,KSEB consumption,demand within 15%,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+EN04,energy,Oil import bill,A,N,D,Rs crore,Energy Institute prices; consumption,—,derived,E1,—,
+EN05,energy,Installed capacity and projects,A,N,D·plant,MW,KSEB; K6 project kit,—,simple,E1,—,
+IN01,infrastructure,Roads rail ports airports telecom capital stock,A,V,D·R·type,km and Rs crore,PWD; Railways; Cochin Port; TRAI,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+IN02,infrastructure,Housing stock,A,V,D·R,dwellings,Census houselisting,dwellings per household within 10%,derived,E2,—,"Gulf-house boom; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+IN03,infrastructure,Returns on public investment,A,N,D·type,%,literature (Fernald; India infrastructure returns),—,simple,E1,—,feeds sector TFP
+IN04,infrastructure,Port throughput and hinterlands,A,V,D·port,t,Cochin Port Trust,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+IN05,infrastructure,Technology diffusion (electricity radio telephone TV mobile internet),A,V,D·R·tech,% households,Census; NFHS; ITU,adoption curve within 5 yr of real Kerala,derived,E1,—,"K4 Bass; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+HC01,human_capital,Schooling years of adults by region,A,V,D·R·sex·comm,years,society engine literacy; Census,—,derived,E1,—,productivity input; v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+HC02,human_capital,Health as productivity input,A,V,D·V,index,life expectancy,—,simple,E1,—,
+HC03,human_capital,Brain drain (graduate emigration),A,N,D,persons,KMS by education,—,simple,E2,—,
+HC04,human_capital,Technology waves and catch-up,A,N,D·S,index,frontier TFP (PWT US; India),—,full,E1,—,
+HC05,human_capital,R&D spending,A,N,D,% GDP,—,—,deferred,E3,—,science engine owns it
+EV01,environment,Land use and forest cover,A,V,D·R,ha,Forest Survey of India; Kerala land use,forest cover path within 10%,derived,E2,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+EV02,environment,Fish stock (biomass),A,V,D·species,t,CMFRI stock assessments,—,full,E2,—,Schaefer/Pella-Tomlinson
+EV03,environment,Sand mining and water,A,T,D·R,t,—,—,deferred,E3,—,
+EV04,environment,Disaster damage to capital by district,T,V,D·R·S,Rs crore,real 1961 and 2018 flood damage estimates,2018 damage within factor 2 given real rain,derived,E1,—,"climate engine flags × exposure; v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+EV05,environment,Emissions,A,N,D,t CO2,—,—,deferred,E3,SNA 2025 natural capital,
+PO01,policy,Planning regime (plan outlays and priorities),A,N,D,regime,mirror option,—,full,E1,—,policy lever via params YAML
+PO02,policy,Land reform stages,A,V,D·R,regime,canon tenancy act 1948; real 1960/1969 as transplant,—,derived,E1,—,"v2: was derived; simulated at 5 regions, taluks/districts downscaled in regions.py"
+PO03,policy,Nationalisation and state-sector share,A,N,D·S,regime,—,—,full,E1,—,
+PO04,policy,Import substitution vs export orientation (tariff profile),A,N,D·commodity,regime,Sri Lanka 1960-77 vs post-1977,—,full,E1,—,
+PO05,policy,Licensing and price controls,A,N,D·S,regime,—,—,simple,E1,—,
+PO06,policy,Rationing and minimum support prices,M,N,D,regime,—,—,full,E0,—,
+PO07,policy,Labour law (minimum wages employment protection),A,N,D,regime,—,—,simple,E1,—,
+PO08,policy,Welfare pensions and transfers,A,N,D,regime,Kerala welfare pensions 1980-,—,simple,E2,—,
+PO09,policy,Decentralisation (local-body share of plan),A,N,D,regime,Kerala 1996 People's Plan as transplant,—,simple,E3,—,
+PO10,policy,Liberalisation (tariff cuts capital account),A,N,D,regime,India 1991 Sri Lanka 1977 as mirrors,—,full,E3,—,
+OU01,outputs,Human Development Index (UNDP method),A,V,D·R,index,UNDP technical notes; health education income inputs,real-mode Kerala HDI within 0.03,derived,E3,UNDP HDI,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+OU02,outputs,Yearly Economy of Kerala infobox,A,N,—,fields,Infobox economy template,—,derived,E1,Wikipedia infobox,
+OU03,outputs,Budget BoP sector and district tables,A,V,—,tables,—,—,derived,E1,—,v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+OU04,outputs,Statistics-as-published (first estimates revisions survey error),A,D,D·vintage,various,real revision patterns (Kerala/India GDP revisions),revision magnitudes match India,deferred,—,—,kept separate from true values; v2: deferred (statistics-as-published layer cut)
+OU05,outputs,Choropleth-ready district and taluk data,A,V,—,csv/geojson keys,geography change log,—,derived,E1,—,for wiki and video maps; v2: simulated at 5 regions; taluk/district detail downscaled in regions.py
+OU06,outputs,Politics feed (growth inflation food unemployment by division),M,V,D·V,various,sentiment.py inputs,—,derived,E0,—,
+OU07,outputs,Demography feed (income unemployment for fertility and migration),A,V,D·V,various,—,—,derived,E1,—,
+OU08,outputs,indicators.csv columns (append only),M,N,—,various,state/indicators.csv,existing columns unchanged,derived,E0,—,

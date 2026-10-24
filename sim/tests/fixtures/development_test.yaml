@@ -1,0 +1,19 @@
+act_from: "1951-08"
+accounts: {edu_health: 0.30, industry_jv: 0.30, private_credit: 0.10}
+running_cost_cap:
+  share_of_revenue_growth: 0.3333
+  revenue_base_year: 1951
+power:
+  base_mw: 38.5
+  base_load_mw_1951: 30.0
+  base_load_growth_pa: 0.10
+private_credit:
+  lend_max_lakh_pa: 12.0
+  loan_years: 5
+  interest_pa: 0.06
+  default_pa: 0.02
+  output_per_lakh_capital: 0.5
+  jobs_per_lakh_capital: 10
+risk:
+  default: {delay_median: 1.0, delay_sigma: 0.0, overrun_median: 1.0, overrun_sigma: 0.0}
+loan_wait_max_months: 24

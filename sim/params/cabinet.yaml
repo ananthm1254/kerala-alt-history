@@ -1,0 +1,11 @@
+# Cabinet appointments applied by the legislature engine when a portfolio is vacant (world/engines/legislature.py,
+# A-LG-H1). `from`: the first month the appointment can be made.
+# 1951 (G1 a, timeline/1951/_year.md part 1, approved 2026-10-22: Pattom continues with a cabinet from the 97). Three
+# ministers lost their Malabar seats to the CPK in February 1951 (K. Kelappan, Koyilandy; N. P. Raman, Nilambur;
+# M. Mammu Haji, Tirurangadi). No other real person sits for the Congress, so the replacements are simulated members
+# (Claude's choice, for the user's approval with the 1951 batch): senior two-term members, keeping Malabar's and the
+# Muslims' places in the cabinet and giving Canara its first.
+appointments:
+  - {from: "1951-03", portfolio: "Revenue and Land", name: "E. K. Padmanabhan Kartha"}   # Taliparamba, Malabar
+  - {from: "1951-03", portfolio: "Public Works", name: "E. Kesavan"}                    # Balussery, Malabar
+  - {from: "1951-03", portfolio: "Health", name: "O. E. Usman Saheb"}                    # Belthangady, Canara

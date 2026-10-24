@@ -1,0 +1,28 @@
+run_id: month-1947-1948-s1948
+engine: month
+period: 1947-1948
+seed: 1948
+date_run: '2026-10-20'
+inputs:
+  approved: timeline/1948/_year.md (2026-10-20)
+  hazards:
+    strike: 1.2
+    general_strike: 0.05
+    firing: 0.15
+    land_clash: 0.3
+    jenmi: 0.2
+    communal_minor: 0.6
+    communal_deadly: 0.06
+    tamil: 0.4
+    kannada: 0.15
+    epidemic: 0.5
+    landslide: 0.4
+    cyclone: 0.05
+    bank: 0.1
+    crown: 0.02
+  ni_rescale: 1.5851407045484214
+  defence_B:
+    cost_lakh: 293.0
+    regulars: 6200
+    reservists: 6200
+shocks: []

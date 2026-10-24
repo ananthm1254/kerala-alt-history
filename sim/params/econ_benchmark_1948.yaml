@@ -1,0 +1,73 @@
+# Economic engine: the 1948 benchmark (packet E0-5). Every number here is either canon (read from the approved
+# runs by benchmark.py, not repeated here), a real source, or a logged assumption (A-EC7..A-EC13 in sim/ENGINES.md).
+# Grades: A official statistic, B secondary compilation, C weak proxy. Change a number here, never the output.
+
+# A-EC7 (B): sector structure = real Kerala 1950-51, the earliest state income estimate, constant 1960-61 prices,
+# Rs lakh. DES Kerala, Statistics Since Independence (1998), Table 13.2 (sim/data/manual/econ_kerala_state_income_1950_1997.csv).
+# Applied to the canon total; no sovereign divergence is applied to the 1948 structure.
+state_income_1950_51:
+  agriculture: 16884.40
+  animal_husbandry: 1279.71
+  forestry: 477.67
+  fishery: 281.46
+  mining: 203.10
+  factory: 2537.42
+  small_enterprises: 2562.91
+  construction: 263.64
+  commerce_transport: 5366.16
+  other_services: 4429.47
+
+# A-EC8 (B): splits of the old-series heads, from the first new-series year, 1960-61 NSDP at current prices (same file).
+# Old "commerce, transport and communications" includes banking and insurance; old "other services" includes house
+# property (real estate), public administration and other services. Utilities are carved out of industry.
+split_1960_61:
+  banking_of_commerce: [414, 6183]        # banking / (trade + transport + banking)
+  realestate_of_services: [1159, 6258]    # real estate / (real estate + public administration + other services)
+  utilities_of_industry: [220, 5382]      # electricity, gas, water / manufacturing
+
+# A-EC9 (C): the crop split inside agriculture. 1961 Kerala production (DES 1989 benchmarks) valued at 1960 world
+# prices (World Bank Pink Sheet, $/t). Crops with no world price take the value per hectare of the priced crops in
+# their group. World prices stand in for farm-gate prices; this is the weakest number in the benchmark.
+crops_1961:
+  # crop: [group, area '000 ha, production, unit, Pink Sheet price $/t or null]
+  rice: [rice_food, 779, 1070000, t, 107.3]          # Rice, Thai 5%
+  tapioca: [rice_food, 242, 1680000, t, null]
+  coconut: [coconut_coir, 501, 3220, million_nuts, null]  # valued as coconut oil, below
+  rubber: [plantations, 123, 23000, t, 780.0]        # Rubber, RSS3
+  tea: [plantations, 38, 40400, t, 1030.0]           # Tea, average of 3 auctions
+  coffee: [plantations, 17, 7400, t, 700.0]          # Coffee, Robusta
+  pepper: [plantations, 100, 27000, t, null]
+  arecanut: [plantations, 54, 42000, t, null]
+  cashew: [plantations, 54, null, t, null]           # raw nut growing; processing is the cashew sector
+  ginger: [plantations, 12, 11300, t, null]
+  cardamom: [plantations, 27, 1300, t, null]
+coconut_oil:
+  price_usd_t: 312.0          # Pink Sheet coconut oil 1960
+  nuts_per_t_copra: 5500      # A-EC9 (C): conversion, assumption (commonly quoted 5,000-6,000)
+  oil_per_t_copra: 0.63       # A-EC9 (C): milling yield, assumption
+
+# A-EC10 (C): small (household) enterprises split between coir spinning and other traditional industry (handloom,
+# beedi, tiles, mats). No 1950s Kerala value split is in hand.
+small_enterprises_coir_share: 0.35
+
+# A-EC11 (B/C): workforce. Worker share of population and the worker distribution from Census 1961 Kerala (DES 1989
+# benchmarks, B). Factory workers by sector follow the canon firms run (548,000 modern workers); estate workers likewise.
+census_1961:
+  worker_share_of_population: 0.3331
+  cultivators_and_ag_labourers: 38.3
+  other_primary: 8.7
+  household_industry: 8.7
+  manufacturing_non_household: 9.4
+  construction: 1.2
+  trade: 5.7
+  transport: 2.7
+  other_services: 25.3
+
+# A-EC12 (C): accounts the canon does not fix. Each is a placeholder until its E1 module replaces it.
+accounts:
+  investment_share_gdp: canon      # macro run invest_share for 1948 (0.0823)
+  govt_wage_share: 0.60            # share of government current spending paid as wages (C)
+  sales_tax_share_of_new_taxes: 0.5  # "income and sales taxes" head: half indirect (sales), half direct (income) (C)
+  retained_profit_share: 0.03      # private firms' retained profit, share of their value added (C)
+  current_account_gdp: 0.0         # E1-3 replaces this; gross trade beyond the canon rice imports is not modelled yet
+  rice_import_cost_rs_t: 600.0     # A-FB4 (canon budget assumption)

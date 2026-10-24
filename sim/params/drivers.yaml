@@ -1,0 +1,20 @@
+# Exogenous series the World reads each month (kerala_sim.world.drivers; sim/BUILD-PLAN.md P2-3). Real by default;
+# alternate-world changes only through driver_overrides.yaml. A-DR1: approved canon months (to canon_end) keep the
+# canon's own anchors. A-DR2: a calendar-year value sits at July and an April-March fiscal-year value at October of its
+# first year, unless a monthly value exists at that month; months between points are linear; flat beyond the ends.
+# A-DR3: the 1952-53=100 WPI is put on the 1939=100 base by the ratio of the two indices in 1956-57 (the latest year
+# with both) and used only where no 1939-based point exists.
+canon_end: "1949-12"
+files:
+  - data/manual/india_macro_1948_1960.csv
+  - data/manual/world_prices_1948_1960.csv
+wpi_india: {series: india_wpi, unit: "index 1939=100", rebased_unit: "index 1952-53=100", overlap: "1956-57"}
+inr_usd: {series: inr_usd, unit: "INR per USD"}          # a step series: the latest value whose period <= the month
+prices:                                                    # name -> one (series, unit, market); units as in the CSV
+  rubber:      {series: rubber_rss1,  unit: "Straits cents per lb",   market: Singapore}
+  tea:         {series: tea_auction,  unit: "Ceylon Rs per lb",       market: Colombo}
+  coffee:      {series: coffee,       unit: "US cents per lb",        market: New York}
+  pepper:      {series: pepper_black, unit: "Rupees per 112 lb cwt",  market: Cochin}
+  coconut_oil: {series: coconut_oil,  unit: "GBP per long ton",       market: London}
+  rice_export: {series: rice_export,  unit: "Baht per 60 kg",         market: Bangkok}
+# Not exposed yet: copra (no series covers 1950-51 and 1952-60 together), coir_yarn and cashew_kernels (two [?] rows each).

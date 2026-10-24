@@ -1,0 +1,30 @@
+# Economic engine E1-6: pipeline.py, the yearly loop that joins production, fiscal, external, labour, households,
+# firms and migration. Assumptions A-EC44..A-EC46 in sim/ENGINES.md. Grades: A official, B secondary, C stylised.
+
+# A-EC44 (C): sovereign investment. Private investment / GDP = base + slope x ln(real income per head / base); public
+# capital comes from fiscal.py. Base = canon 1948 gross investment share (0.0823) less the canon public capital (100 lakh).
+sovereign:
+  # A-EC47 (C): the canon 1948 economy invests 8.2% of GDP, below replacement at the real-mode depreciation of 5% (capital
+  # is 2.6 years of output), so the sovereign run uses depreciation 3.2% (about India's in the 1950s, PWT) and no initial
+  # TFP gap (the canon puts Kerala's income per head above India's, so there is no frontier to catch up to).
+  delta: 0.032
+  gap0: 0.0
+  invest_private_slope: 0.05
+  invest_private_floor: 0.04
+  invest_private_cap: 0.22
+  # Population growth a year if the caller does not supply the demography engine's path: from the approved
+  # kickoff demography (1 Jan 1948 -> 1 Jan 1949); held constant (C), because the canon pipeline has no later years yet.
+  pop_growth: canon
+  real_world_prices_from: 1950   # A-DR4: real 1948-60 world prices in sovereign mode from this year (P2-3 part 2)
+real:
+  invest_from: india            # India's gross capital formation share (WDI), as in E1-1
+
+# A-EC42 (C): Kerala literacy for the sovereign path before the data begin (Census 1961): linear from the 1948 value.
+literacy:
+  sov_1948: 0.45
+  real_cap: 0.95
+
+# A-EC46 (C): feedback switches. real: the external-financing feedback (transfers and Centre loans raise absorption).
+feedback:
+  external_to_production: true
+  fiscal_to_production: true       # sovereign only: government consumption and investment from fiscal.py

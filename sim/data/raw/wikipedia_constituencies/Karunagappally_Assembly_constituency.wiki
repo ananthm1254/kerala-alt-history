@@ -1,0 +1,370 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=August 2019}}
+{{Use Indian English|date=August 2019}}
+{{Infobox Indian constituency
+| name = Karunagappally
+| state = Kerala
+| type  = SLA
+| loksabha_cons = [[Alappuzha Lok Sabha constituency|Alappuzha]]
+
+| constituency_no =  116
+| map_image = Karunagappaly-bus-stand.jpg
+ | map_caption = Karunagappally town in Karunagappally Assembly constituency
+
+| established = 1957
+| reservation = None
+| electors = 2,13,993 (2021)
+| mla = [[C. R. Mahesh]]
+| party = [[File:Indian National Congress hand logo.svg|20px]] [[Indian national congress|INC]]
+
+| alliance = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+| district = [[Kollam district|Kollam]]
+}}  
+'''Karunagappally State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Alappuzha Lok Sabha constituency]].<ref>{{cite web
+ |url = https://kollam.gov.in/constituencies/
+ |website = kollam.gov.in
+ |title = State Assembly Constituencies in Kollam district, Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 assembly elections]], the current MLA is [[C. R. Mahesh]] of [[Indian National Congress]].
+
+==Structure==
+Karunagappally Assembly constituency was formed in 1951. As per the recent changes on Assembly constituency delimitations, the Assembly constituency consists of [[Karunagappally]] municipality and six panchayaths from Karunagappally taluk including [[Alappad]], [[Clappana]], [[Kulasekharapuram]], [[Oachira]], [[Thazhava]] and [[Thodiyoor]].<ref>{{cite web |url=http://keralaassembly.org/election/Delimitation.pdf |title=ASSEMBLY CONSTITUENCIES AND THEIR EXTENT - Kerala |publisher=Kerala Assembly |access-date=2019-07-25}}</ref>
+
+==Major institutions in the constituency==
+* Municipality: 1 ([[Karunagappally]])
+* Panchayaths: 6 ([[Alappad]], [[Clappana]], [[Kulasekharapuram]], [[Oachira]], [[Thazhava]] and [[Thodiyoor]])
+* Railway stations: 2 ([[Karunagappalli railway station|Karunagappalli]], [[Oachira railway station|Oachira]])
+* Government hospitals: 4 (Chest Disease Hospital (TB) in Karunagappally, [[Govt. Taluk Hospital, Karunagappally|Govt. Taluk Hospital]] in [[Karunagappally]], Community Health Center in [[Mynagapally]], Community Health Center in Oachira)
+
+== Members of the Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+
+{| class="wikitable sortable"
+!Election
+!Niyama
+Sabha
+!Name
+! colspan=2|Party
+!Tenure
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+|1st
+|[[Kalangara Kunjukrishnan|P. Kunjukrishnan]]
+|{{Full party name with color|Indian National Congress}}
+|1957 – 1960
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|2nd
+| rowspan="3" |[[Baby John]]
+| {{Full party name with color|rowspan=2|Independent (politician)}}
+|1960 – 1965
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+|3rd
+|1967 – 1970
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|4th
+|{{Full party name with color|Revolutionary Socialist Party (India)}}
+|1970 – 1977
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|5th
+| rowspan="2" |B. M. Sheriff
+|{{Full party name with color|rowspan=2|Communist Party of India}}
+|1977 – 1980
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|6th
+|1980 – 1982
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+|7th
+|[[T. V. Vijayarajan]]
+|{{Full party name with color|Independent (politician)}}
+|1982 – 1987
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|8th
+| rowspan="2" |[[P. S. Sreenivasan]]
+| {{Full party name with color|rowspan=3|Communist Party of India}}
+|1987 – 1991
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+|9th
+|1991 – 1996
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|10th
+|[[E. Chandrasekharan Nair]]
+|1996 – 2001
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+|11th
+|[[A. N. Rajan Babu]]
+|{{Full party name with color|Janathipathiya Samrakshana Samithy}}
+|2001 – 2006
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|12th
+| rowspan="2" |[[C. Divakaran]]
+| {{Full party name with color|rowspan=2|Communist Party of India}}
+|2006 – 2011
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+|2011 – 2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|[[R. Ramachandran (Kerala CPI politician)|R. Ramachandran]]
+|{{Full party name with color|Communist Party of India (Marxist)}}
+|2016 - 2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+| rowspan=2 |[[C. R. Mahesh]]
+|{{Full party name with color|Indian National Congress|rowspan=2}}
+|2021-2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|Incumbent 
+|-
+|}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+There were 2,15,785 registered electors in Karunagappally assembly constituency in the 2026 legislative assembly election.
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[C. R. Mahesh]]|votes= 82,593 |percentage=47.81|change={{loss}}6.57}}
+
+{{Election box  candidate with party link|party=Communist Party of India|candidate= M. S. Thara|votes=55,975 |percentage=32.40|change={{loss}}5.12}}
+{{Election box candidate with party link|party= BJP|candidate= V. S. Jithindev|votes= 32,121 |percentage=18.59|change={{gain}}11.58}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Latheef |votes=1,227|percentage=0.71|change=-|}}
+{{Election box candidate with party link|party=None of the above (India)|candidate=None of the above |votes= 525|percentage=0.30|change={{gain}}0.04}}
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=Twinkle Prabhakaran|votes=295|percentage=0.17|change=-|}}
+{{Election box margin of victory|26,618
+   |votes = 26,618
+   |percentage = 15.40
+   |change = {{loss}}1.28
+}}
+{{Election box turnout||votes= 1,72,736 |percentage= 80.05|change={{loss}}0.92}}
+{{Election box hold with party link|
+   |winner = Indian National Congress
+   |swing = -|
+}}
+{{Election box end}}
+
+=== 2021 ===
+There were 2,13,993 registered voters in the constituency for the 2021 Kerala Assembly election.
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[C. R. Mahesh]]
+  |votes      = 94,225
+  |percentage = 54.38
+  |change     = {{gain}}12.41
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India  
+  |candidate  = [[R. Ramachandran (Kerala CPI politician)|R. Ramachandran]]
+  |votes      = 65,017	
+  |percentage = 37.52
+  |change     ={{loss}}5.54
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = Bitty Sudheer
+  |votes      = 12,144
+  |percentage = 7.01
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 450
+  |percentage = 0.26
+  |change     =
+}}
+{{Election box margin of victory
+   |votes      = 29,208
+   |percentage = 16.68
+   |change     = {{gain}}15.59
+}}
+{{Election box turnout
+   |votes      = 1,73,284
+   |percentage = 80.97
+   |change     = {{gain}}1.60
+}}
+ {{Election box gain with party link
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India 
+   |swing      = {{-}}
+ }}
+ {{Election box end}}
+
+=== 2016 ===
+There were 2,04,539 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[R. Ramachandran (Kerala CPI politician)|R. Ramachandran]]|votes=69,902|percentage=43.06|change={{decrease}}7.07|}}
+{{Election box candidate with party link|party=Indian National Congress|candidate=[[C. R. Mahesh]]|votes=68,143|percentage=41.97|change={{increase}}2.38|}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=V. Sadasivan|votes=19,115|percentage=11.77|change=|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=A. K. Salahudeen|votes=1,737|percentage=1.07|change={{decrease}}4.48|}}{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Mylakkadu Shah|votes=1,620|percentage=1.00|change=-|}}
+
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Gopalakrishnan|votes=649|percentage=0.40|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Ramachandran|votes=594|percentage=0.37|change=|}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=590|percentage=0.36|change=}}
+
+{{Election box margin of victory||votes=1,759|percentage=1.09|change={{decrease}}9.45}}
+{{Election box turnout||votes=1,62,351|percentage=79.37|change={{increase}}3.86}}
+
+{{Election box hold with party link|winner=Communist Party of India|swing={{decrease}}7.07}}{{Election box end}}
+
+=== 2011 ===
+There were 1,82,508 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|website=eci.gov.in|accessdate=11 March 2020}}</ref>
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link|party=Communist Party of India|candidate=[[C. Divakaran]]|votes=69,086|percentage=50.13|change=|}}
+{{Election box candidate with party link|party=Janathipathiya Samrakshana Samithy|candidate=[[A. N. Rajan Babu]]|votes=54,564|percentage=39.59|change=|}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Nazarudeen Elamaram|votes=7,645|percentage=5.55|change=|}}{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Malumel Sumesh|votes=5,097|percentage=3.70|change=|}}
+{{Election box candidate with party link|party=Independent politician|candidate=P. D. Sudheer|votes=868|percentage=0.63|change=-|}}
+
+{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=Twinkle Prabhakaran|votes=547|percentage=0.40|change=|}}
+
+{{Election box margin of victory||votes=14,522|percentage=10.54|change=}}
+{{Election box turnout||votes=1,37,807|percentage=75.51|change=}}
+
+{{Election box hold with party link|winner=Communist Party of India|swing=}}{{Election box end}}
+
+=== 2006 ===
+There were 1,39,839 registered voters in the constituency for the 2006 Kerala Assembly election.
+
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = [[C. Divakaran]]
+  |votes      = 53,287
+  |percentage = 52.1
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Janathipathiya Samrakshana Samithy 
+  |candidate  = [[A. N. Rajan Babu]]
+  |votes      = 40,791
+  |percentage = 39.9
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = N. Parameswaran Potty
+  |votes      = 3,653
+  |percentage = 3.6
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = BJP 
+  |candidate  = Anil Vazhappally
+  |votes      = 2,836
+  |percentage = 2.8
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = Adv. S. Prahladan
+  |votes      = 840
+  |percentage = 0.8
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = T. H. Muhammed Kunju
+  |votes      = 479
+  |percentage = 0.5
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = N. Gopinathan
+  |votes      = 351
+  |percentage = 0.3
+  |change     =
+}}
+{{Election box margin of victory
+   |votes      = 12,496
+   |percentage = 12.2
+   |change     = 
+}}
+{{Election box turnout
+   |votes      = 1,02,259
+   |percentage = 73.1
+   |change     = 
+}}
+ {{Election box gain with party link
+   |winner     = Communist Party of India 
+   |loser      = Janathipathiya Samrakshana Samithy 
+   |swing      = 
+ }}
+ {{Election box end}}
+
+=== 2001 ===
+There were 1,46,933 registered voters in the constituency for the 2001 Kerala Assembly election.
+
+{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Karunagappally}}
+{{Election box winning candidate with party link
+  |party      = Janathipathiya Samrakshana Samithy 
+  |candidate  = [[A. N. Rajan Babu]]
+  |votes      = 53,206
+  |percentage = 48.5
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = K. C. Pillai
+  |votes      = 52,367
+  |percentage = 47.7
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = BJP 
+  |candidate  = T. Kalesan
+  |votes      = 2,913
+  |percentage = 2.7
+  |change     =
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = A. A. Azeez
+  |votes      = 1,197
+  |percentage = 1.1
+  |change     =
+}}
+{{Election box margin of victory
+   |votes      = 839
+   |percentage = 0.8
+   |change     = 
+}}
+{{Election box turnout
+   |votes      = 1,09,709
+   |percentage = 74.7
+   |change     = 
+}}
+ {{Election box gain with party link
+   |winner     = Janathipathiya Samrakshana Samithy 
+   |loser      = Communist Party of India 
+   |swing      = 
+ }}
+ {{Election box end}}
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+[[Category:Assembly constituencies of Kerala]]
+[[Category:Government of Kollam]]
+[[Category:Politics of Kollam district]]
+[[Category:Assembly constituencies of Kollam district]]
+[[Category:1957 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]

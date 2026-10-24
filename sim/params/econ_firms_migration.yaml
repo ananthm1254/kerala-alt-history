@@ -1,0 +1,33 @@
+# Economic engine E1-5: firms2.py and migration.py. Assumptions A-EC39..A-EC43 in sim/ENGINES.md. Grades: A official
+# statistic, B secondary compilation, C placeholder or stylised. Change a number here, never an output.
+
+# A-EC39 (C): the end-1947 firms state. The approved 1938-47 firms run saved the capital by sector and owner, the top
+# groups, and the group count, but not the full group list, so the groups outside the saved top are rebuilt as a "tail":
+# every Kerala-owned lakh not held by a saved top group is spread over the remaining groups (a lognormal split with sd
+# `tail_sigma`, seeded), and each tail group takes its community from the sector's weights. Totals match the run exactly.
+firms:
+  tail_sigma: 1.0
+  top_groups_saved: all            # groups_top.json holds the saved top groups
+  # firms.step policy applied from 1948 unless the caller passes one: the state industrial bank stays, a bank panic is
+  # rescued by the state (the 1938-47 canon practice, see firms run inputs)
+  policy: {state_bank: true, rescue: state}
+  lit_1948: 0.45                   # Kerala literacy in 1948 (C; Census 1951 about 0.47), rising to the data by 1961
+  tot_window: 5                    # export terms-of-trade index for the panic hazard = price / its max over this many years
+  state_return_on_capital: 0.0     # unused: the state's enterprise return comes from fiscal.py's calibrated head
+
+# A-EC40 (C): pre-Gulf emigration (Ceylon, Malaya and Burma). Stock in thousand at end-1947; the Gulf (from the
+# early 1970s) is E2: gulf_flow() returns zero here.
+migration:
+  stock_1948: {ceylon: 90.0, malaya_burma: 100.0}
+  remit_per_emigrant_rs: {ceylon: 320.0, malaya_burma: 380.0}      # 1948 Rs a year (C)
+  remit_income_elasticity: 0.7                                     # per-emigrant remittance vs income per head
+  gross_rate: 0.0010               # emigrants a year as a share of population at the base wage gap
+  wage_gap0: 2.0                   # abroad / home wage at the base year
+  wage_elasticity: 1.0
+  network: 1.5                     # (1 + network x stock / population)
+  return_rate: 0.04                # share of the stock that returns each year
+  # A-EC41 (C): access multipliers by destination: [year, multiplier] steps (Ceylon citizenship acts 1948-49,
+  # Malayan independence 1957 and its work-permit rules, Burma 1948).
+  access:
+    ceylon: [[1948, 1.0], [1949, 0.3]]
+    malaya_burma: [[1948, 1.0], [1957, 0.3]]

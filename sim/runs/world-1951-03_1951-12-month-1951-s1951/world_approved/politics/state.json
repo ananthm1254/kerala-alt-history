@@ -1,0 +1,1394 @@
+{
+ "year": 1952.0,
+ "P_overrides": {},
+ "parties": [
+  {
+   "key": "kerala_state_congress",
+   "name": "Kerala State Congress",
+   "short": "KSC",
+   "rule": "aggregator",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.9842629634983215,
+    "cochin": 0.9820126482982108,
+    "malabar": 0.8006455276200714,
+    "canara": 0.6385516344071498
+   },
+   "leader": "Pattom A. Thanu Pillai",
+   "leader_pop": 0.3,
+   "in_gov": true,
+   "founded": 1910,
+   "front": null,
+   "active": true,
+   "years_out": 0,
+   "last_support": 0.32072544471286357,
+   "color": "#1f77b4",
+   "alpha": 0.060263133733738226,
+   "alpha_div": {},
+   "pos": [
+    0.2026,
+    0.2793,
+    0.3744,
+    0.1923,
+    0.0981,
+    0.0641
+   ],
+   "anchor": [
+    0.2,
+    0.4,
+    0.6,
+    0.2,
+    0.2,
+    0.0
+   ],
+   "tie": [
+    0.2207,
+    0.0345,
+    0.0737,
+    0.1271,
+    -0.4561
+   ],
+   "last_move": [
+    0.0006,
+    0.0,
+    -0.0004,
+    -0.0003,
+    -0.0001,
+    -0.0004
+   ]
+  },
+  {
+   "key": "communist_party",
+   "name": "Communist Party of Kerala",
+   "short": "CPK",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.4621191872776296,
+    "cochin": 0.4070656999485928,
+    "malabar": 0.6557864758766186,
+    "canara": 0.20155251844901093
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1939,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.2230613335241815,
+   "color": "#d62728",
+   "alpha": 0.3681122321859382,
+   "alpha_div": {
+    "malabar": 0.37215791473814447,
+    "travancore": -0.12405263824604816,
+    "cochin": -0.12405263824604816,
+    "canara": -0.12405263824604816
+   },
+   "pos": [
+    0.8,
+    0.7,
+    0.4,
+    -0.5,
+    0.0,
+    -0.7
+   ],
+   "anchor": [
+    0.8,
+    0.7,
+    0.4,
+    -0.5,
+    0.0,
+    -0.7
+   ],
+   "tie": [
+    0.2728,
+    -0.1304,
+    -0.106,
+    0.2001,
+    -0.2366
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "community_lists",
+   "name": "Community lists",
+   "short": "LIST",
+   "rule": "aggregator",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.49381294316846464,
+    "cochin": 0.5151697324099419,
+    "malabar": 0.4181962999557308,
+    "canara": 0.48946332987867863
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.22173949858768,
+   "color": "#8c564b",
+   "alpha": -0.17795688288656086,
+   "alpha_div": {
+    "travancore": -0.06462602062271498,
+    "cochin": 0.02154200687423833,
+    "malabar": 0.02154200687423833,
+    "canara": 0.02154200687423833
+   },
+   "pos": [
+    0.0647,
+    -0.0465,
+    -0.3278,
+    0.28,
+    -0.006,
+    0.1621
+   ],
+   "anchor": [
+    -0.1,
+    -0.3,
+    -0.8,
+    0.4,
+    0.0,
+    0.2
+   ],
+   "tie": [
+    -0.4416,
+    0.7469,
+    0.5298,
+    0.3947,
+    -1.2298
+   ],
+   "last_move": [
+    0.0006,
+    -0.0,
+    -0.0003,
+    -0.0002,
+    -0.0,
+    -0.0004
+   ]
+  },
+  {
+   "key": "loyalist",
+   "name": "Loyalist Party",
+   "short": "LOY",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.4781348814929203,
+    "cochin": 0.4241300426649312,
+    "malabar": 0.19897834925317967,
+    "canara": 0.22674719570275262
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.09535978164012482,
+   "color": "#ff7f0e",
+   "alpha": 0.025544554155619157,
+   "alpha_div": {},
+   "pos": [
+    -0.6,
+    -0.3,
+    0.1,
+    0.9,
+    -0.1,
+    0.4
+   ],
+   "anchor": [
+    -0.6,
+    -0.3,
+    0.1,
+    0.9,
+    -0.1,
+    0.4
+   ],
+   "tie": [
+    -0.0232,
+    0.1737,
+    0.4116,
+    -0.4202,
+    -0.1419
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "muslim_league",
+   "name": "Muslim League",
+   "short": "ML",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.07011348098798993,
+    "cochin": 0.07328705353073327,
+    "malabar": 0.5107735255540292,
+    "canara": 0.3180158527691089
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1937,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.06830899141426018,
+   "color": "#2ca02c",
+   "alpha": -4.8846485090529885,
+   "alpha_div": {
+    "malabar": -0.5,
+    "travancore": 0.5,
+    "cochin": 0.5,
+    "canara": 0.5
+   },
+   "pos": [
+    0.0,
+    -0.4,
+    -0.7,
+    0.2,
+    -0.2,
+    0.0
+   ],
+   "anchor": [
+    0.0,
+    -0.4,
+    -0.7,
+    0.2,
+    -0.2,
+    0.0
+   ],
+   "tie": [
+    -1.9113,
+    -1.2862,
+    -1.106,
+    -1.3844,
+    5.6879
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "independents",
+   "name": "Independents",
+   "short": "IND",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.3,
+    "cochin": 0.3,
+    "malabar": 0.3,
+    "canara": 0.3
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.0,
+   "color": "#7f7f7f",
+   "alpha": -0.10720124295303601,
+   "alpha_div": {},
+   "pos": null,
+   "anchor": null,
+   "tie": [
+    0.0925,
+    0.0031,
+    -0.1112,
+    0.0765,
+    -0.0609
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "movements": [
+  {
+   "key": "land-1948",
+   "name": "Karshaka Sangham land campaign",
+   "issue": "land",
+   "pos": [
+    0.8,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "radicalism": 0.5544603335245057,
+   "org": 0.19189746167196767,
+   "demand": "",
+   "endorse": {
+    "communist_party": 1.0
+   },
+   "status": "active",
+   "founded": 1948,
+   "unmet_years": 3.8333333333333357,
+   "repression": 0.0,
+   "conceded": false,
+   "divisions": [
+    2,
+    3
+   ]
+  },
+  {
+   "key": "wages-1948",
+   "name": "Coir and cashew workers' campaign",
+   "issue": "wages",
+   "pos": [
+    0.8,
+    0.3,
+    null,
+    -0.3,
+    null,
+    -0.4
+   ],
+   "radicalism": 0.3605157522133567,
+   "org": 0.18705955878626693,
+   "demand": "",
+   "endorse": {
+    "communist_party": 1.0
+   },
+   "status": "active",
+   "founded": 1948,
+   "unmet_years": 0.41666666666666663,
+   "repression": 0.0,
+   "conceded": true,
+   "divisions": [
+    0,
+    1
+   ]
+  }
+ ],
+ "fronts": [],
+ "gov": {
+  "parties": [
+   "kerala_state_congress"
+  ],
+  "type": "majority",
+  "seats": 97,
+  "house": 160,
+  "hung": false
+ },
+ "years_in_power": 5.499999999999997,
+ "members": {
+  "Kasaragod": {
+   "pid": "P00321",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Manjeshwaram": {
+   "pid": "P00322",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Udma": {
+   "pid": "P00323",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kanhangad": {
+   "pid": "P00325",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Taliparamba": {
+   "pid": "P00016",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Payyanur": {
+   "pid": "P00018",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Irikkur": {
+   "pid": "P00328",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kannur": {
+   "pid": "P00022",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kalliasseri": {
+   "pid": "P00024",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Azhikode": {
+   "pid": "P00026",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Thalassery": {
+   "pid": "P00028",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Peravoor": {
+   "pid": "P00030",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Dharmadom": {
+   "pid": "P00334",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kuthuparamba": {
+   "pid": "P00034",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Mananthavady": {
+   "pid": "P00337",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Sulthan Bathery": {
+   "pid": "P00038",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Kalpetta": {
+   "pid": "P00040",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Vatakara": {
+   "pid": "P00340",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Kuttiady": {
+   "pid": "P00341",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Nadapuram": {
+   "pid": "P00046",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Koyilandy": {
+   "pid": "P00343",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Perambra": {
+   "pid": "P00049",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Balussery": {
+   "pid": "P00051",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kozhikode North": {
+   "pid": "P00346",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kozhikode South": {
+   "pid": "P00347",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Elathur": {
+   "pid": "P00348",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Beypore": {
+   "pid": "P00059",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kunnamangalam": {
+   "pid": "P00350",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Koduvally": {
+   "pid": "P00063",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kondotty": {
+   "pid": "P00353",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Eranad": {
+   "pid": "P00067",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Manjeri": {
+   "pid": "P00355",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Malappuram": {
+   "pid": "P00071",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Nilambur": {
+   "pid": "P00358",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Wandoor": {
+   "pid": "P00359",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Perinthalmanna": {
+   "pid": "P00360",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Mankada": {
+   "pid": "P00361",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Mangalore City North": {
+   "pid": "P00081",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Mangalore City South": {
+   "pid": "P00083",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Mangalore": {
+   "pid": "P00085",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Moodabidri": {
+   "pid": "P00365",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Tirurangadi": {
+   "pid": "P00367",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Vengara": {
+   "pid": "P00368",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Vallikkunnu": {
+   "pid": "P00369",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Tirur": {
+   "pid": "P00095",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Tanur": {
+   "pid": "P00371",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kottakkal": {
+   "pid": "P00372",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Thavanur": {
+   "pid": "P00101",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Bantval": {
+   "pid": "P00375",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Belthangady": {
+   "pid": "P00105",
+   "party": "kerala_state_congress",
+   "community": "muslim"
+  },
+  "Puttur": {
+   "pid": "P00107",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Sullia": {
+   "pid": "P00109",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ponnani": {
+   "pid": "P00111",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Udupi": {
+   "pid": "P00380",
+   "party": "community_lists",
+   "community": "bonded"
+  },
+  "Kaup": {
+   "pid": "P00115",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Ottapalam": {
+   "pid": "P00383",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Thrithala": {
+   "pid": "P00119",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Pattambi": {
+   "pid": "P00121",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Shornur": {
+   "pid": "P00123",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kundapura": {
+   "pid": "P00125",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Karkal": {
+   "pid": "P00388",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Palakkad": {
+   "pid": "P00389",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Kongad": {
+   "pid": "P00131",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Mannarkkad": {
+   "pid": "P00133",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Tarur": {
+   "pid": "P00004",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Alathur": {
+   "pid": "P00393",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Chittur": {
+   "pid": "P00394",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Nenmara": {
+   "pid": "P00140",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Chelakkara": {
+   "pid": "P00142",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kunnamkulam": {
+   "pid": "P00398",
+   "party": "community_lists",
+   "community": "bonded"
+  },
+  "Wadakkanchery": {
+   "pid": "P00146",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Thrissur": {
+   "pid": "P00148",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Manalur": {
+   "pid": "P00150",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Ollur": {
+   "pid": "P00152",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Nattika": {
+   "pid": "P00404",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Chavakkad North": {
+   "pid": "P00156",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kodungallur": {
+   "pid": "P00158",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kaipamangalam": {
+   "pid": "P00408",
+   "party": "community_lists",
+   "community": "savarna"
+  },
+  "Irinjalakuda": {
+   "pid": "P00162",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Puthukkad": {
+   "pid": "P00164",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Chalakudy": {
+   "pid": "P00411",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Kunnathunad": {
+   "pid": "P00002",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Perumbavoor": {
+   "pid": "P00413",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Aluva": {
+   "pid": "P00170",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Angamaly": {
+   "pid": "P00172",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kalamassery": {
+   "pid": "P00174",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Thrippunithura": {
+   "pid": "P00176",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ernakulam": {
+   "pid": "P00418",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Thrikkakara": {
+   "pid": "P00180",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Paravur": {
+   "pid": "P00182",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Paravur North": {
+   "pid": "P00184",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Vypin": {
+   "pid": "P00422",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Kochi": {
+   "pid": "P00188",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Muvattupuzha": {
+   "pid": "P00424",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Piravom": {
+   "pid": "P00192",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kothamangalam": {
+   "pid": "P00194",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Devikulam": {
+   "pid": "P00196",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Udumbanchola": {
+   "pid": "P00198",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Thodupuzha": {
+   "pid": "P00200",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Idukki": {
+   "pid": "P00430",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Peerumade": {
+   "pid": "P00204",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Pala": {
+   "pid": "P00206",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Poonjar": {
+   "pid": "P00208",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Vaikom": {
+   "pid": "P00006",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kottayam": {
+   "pid": "P00211",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Ettumanoor": {
+   "pid": "P00213",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Puthuppally": {
+   "pid": "P00215",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Changanassery": {
+   "pid": "P00217",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kanjirappally": {
+   "pid": "P00219",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kanjirappally North": {
+   "pid": "P00221",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Cherthala": {
+   "pid": "P00441",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Aroor": {
+   "pid": "P00225",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ambalappuzha": {
+   "pid": "P00227",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Alappuzha": {
+   "pid": "P00229",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kuttanad": {
+   "pid": "P00445",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Haripad": {
+   "pid": "P00233",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kayamkulam": {
+   "pid": "P00235",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Mavelikara": {
+   "pid": "P00448",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Chengannur": {
+   "pid": "P00239",
+   "party": "kerala_state_congress",
+   "community": "muslim"
+  },
+  "Thiruvalla": {
+   "pid": "P00241",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Ranni": {
+   "pid": "P00243",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Konni": {
+   "pid": "P00245",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Adoor": {
+   "pid": "P00247",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Adoor North": {
+   "pid": "P00249",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Chavara": {
+   "pid": "P00251",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Karunagapally": {
+   "pid": "P00253",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kunnathur": {
+   "pid": "P00255",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kottarakkara": {
+   "pid": "P00257",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kottarakkara North": {
+   "pid": "P00259",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kollam": {
+   "pid": "P00261",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Pathanapuram": {
+   "pid": "P00263",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Punalur": {
+   "pid": "P00265",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Chathannoor": {
+   "pid": "P00267",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kundara": {
+   "pid": "P00465",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Eravipuram": {
+   "pid": "P00003",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kollam North": {
+   "pid": "P00272",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Chirayinkeezhu": {
+   "pid": "P00274",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Varkala": {
+   "pid": "P00276",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Attingal": {
+   "pid": "P00470",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Nedumangad": {
+   "pid": "P00280",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Vamanapuram": {
+   "pid": "P00282",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Aruvikkara": {
+   "pid": "P00284",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Thiruvananthapuram": {
+   "pid": "P00001",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Nemom": {
+   "pid": "P00287",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kazhakkoottam": {
+   "pid": "P00289",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Vattiyoorkavu": {
+   "pid": "P00291",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kovalam": {
+   "pid": "P00293",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Neyyattinkara": {
+   "pid": "P00295",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Parassala": {
+   "pid": "P00297",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kattakkada": {
+   "pid": "P00481",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Neyyattinkara North": {
+   "pid": "P00301",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kanniyakumari": {
+   "pid": "P00303",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Nagercoil": {
+   "pid": "P00484",
+   "party": "community_lists",
+   "community": "avarna"
+  },
+  "Agastheeswaram North": {
+   "pid": "P00307",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Padmanabhapuram": {
+   "pid": "P00309",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kalkulam North": {
+   "pid": "P00311",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Vilavancode": {
+   "pid": "P00313",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Killiyoor": {
+   "pid": "P00315",
+   "party": "community_lists",
+   "community": "christian"
+  },
+  "Colachel": {
+   "pid": "P00317",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Shencottah": {
+   "pid": "P00319",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  }
+ },
+ "proposals": [
+  {
+   "id": "pol-byelection-1951-1",
+   "kind": "byelection",
+   "year": 1951,
+   "p": 1.0,
+   "text": "By-election in Nedumangad: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1951-1",
+    "years": [
+     1951
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Nedumangad: the sitting member died",
+    "type": "byelection",
+    "seat": "Nedumangad"
+   }
+  }
+ ],
+ "history": [
+  {
+   "kind": "election",
+   "year": 1946,
+   "system": "fptp",
+   "turnout": 0.7440969311036598,
+   "seats": {
+    "kerala_state_congress": 140,
+    "communist_party": 13,
+    "community_lists": 4,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.37006570675258205,
+    "communist_party": 0.17989950153513504,
+    "community_lists": 0.19182611118590034,
+    "loyalist": 0.1078192651430859,
+    "muslim_league": 0.08081792619421953,
+    "independents": 0.06957148918907731
+   },
+   "government": null
+  },
+  {
+   "kind": "election",
+   "year": 1951,
+   "system": "fptp",
+   "turnout": 0.7603231778313065,
+   "seats": {
+    "kerala_state_congress": 97,
+    "communist_party": 37,
+    "community_lists": 22,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.31003896846328005,
+    "communist_party": 0.20120254933432297,
+    "community_lists": 0.24146228323180435,
+    "loyalist": 0.11606429004665904,
+    "muslim_league": 0.06157937569342675,
+    "independents": 0.06965253323050673
+   },
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 97,
+    "house": 160,
+    "hung": false
+   }
+  }
+ ],
+ "applied_shocks": [
+  "k-lang-1947",
+  "k-ration-1947",
+  "k-tenancy-1948",
+  "k-cpk-land-1948",
+  "k-cpk-wages-1948",
+  "k-cpk-left-1948",
+  "k-minwage-1948",
+  "l-cpk-parl-1949"
+ ],
+ "seat_org": {},
+ "last_election": 1951,
+ "term_years": 5,
+ "system": "fptp",
+ "mmp_rule": null,
+ "policies_in_force": [
+  {
+   "name": "minority_language_rights",
+   "target": {
+    "language": [
+     "other"
+    ]
+   },
+   "grievance": {
+    "language": -0.3
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "food_rationing",
+   "target": null,
+   "grievance": {
+    "prices": -0.15
+   },
+   "approval": 0.02
+  },
+  {
+   "name": "food_rationing",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.03
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  }
+ ]
+}

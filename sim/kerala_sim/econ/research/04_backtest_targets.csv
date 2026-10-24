@@ -1,0 +1,652 @@
+target_id,variable,region,year_or_period,value,unit,source,quality
+KL_SH_PRI_1960-61,"primary share of GSDP (constant prices, old series)",Kerala,1960-61,56.0,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_1960-61,"secondary share of GSDP (constant prices, old series)",Kerala,1960-61,15.2,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_1960-61,"tertiary share of GSDP (constant prices, old series)",Kerala,1960-61,28.8,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_1970-71,"primary share of GSDP (constant prices, old series)",Kerala,1970-71,49.4,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_1970-71,"secondary share of GSDP (constant prices, old series)",Kerala,1970-71,16.3,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_1970-71,"tertiary share of GSDP (constant prices, old series)",Kerala,1970-71,34.2,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_1980-81,"primary share of GSDP (constant prices, old series)",Kerala,1980-81,39.23,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_1980-81,"secondary share of GSDP (constant prices, old series)",Kerala,1980-81,24.37,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_1980-81,"tertiary share of GSDP (constant prices, old series)",Kerala,1980-81,36.4,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_1993-94,"primary share of GSDP (constant prices, old series)",Kerala,1993-94,32.23,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_1993-94,"secondary share of GSDP (constant prices, old series)",Kerala,1993-94,20.32,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_1993-94,"tertiary share of GSDP (constant prices, old series)",Kerala,1993-94,47.45,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_2000-01,"primary share of GSDP (constant prices, old series)",Kerala,2000-01,25.3,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_2000-01,"secondary share of GSDP (constant prices, old series)",Kerala,2000-01,19.5,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_2000-01,"tertiary share of GSDP (constant prices, old series)",Kerala,2000-01,55.2,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_2009-10,"primary share of GSDP (constant prices, old series)",Kerala,2009-10,12.0,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_2009-10,"secondary share of GSDP (constant prices, old series)",Kerala,2009-10,20.7,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_2009-10,"tertiary share of GSDP (constant prices, old series)",Kerala,2009-10,67.3,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_2011-12,"primary share of GSDP (constant prices, old series)",Kerala,2011-12,9.48,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_SEC_2011-12,"secondary share of GSDP (constant prices, old series)",Kerala,2011-12,20.22,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_TER_2011-12,"tertiary share of GSDP (constant prices, old series)",Kerala,2011-12,70.3,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.1,B
+KL_SH_PRI_1960-61_alt,primary share of GSDP (alt compilation),Kerala,1960-61,52.16,%,Wikipedia Economy of Kerala citing ER 2016/2020,C
+KL_GSVA_AFF_2011-12,"AFF share of GSVA, current prices 2011-12 base",Kerala,2011-12,14.39,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_crops_2011-12,"crops share of GSVA, current prices 2011-12 base",Kerala,2011-12,8.64,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_fishing_2011-12,"fishing share of GSVA, current prices 2011-12 base",Kerala,2011-12,1.12,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_mfg_2011-12,"mfg share of GSVA, current prices 2011-12 base",Kerala,2011-12,10.17,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_constr_2011-12,"constr share of GSVA, current prices 2011-12 base",Kerala,2011-12,15.79,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_trade_hotels_2011-12,"trade_hotels share of GSVA, current prices 2011-12 base",Kerala,2011-12,15.82,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_transport_2011-12,"transport share of GSVA, current prices 2011-12 base",Kerala,2011-12,8.32,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_finance_2011-12,"finance share of GSVA, current prices 2011-12 base",Kerala,2011-12,4.25,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_realestate_2011-12,"realestate share of GSVA, current prices 2011-12 base",Kerala,2011-12,12.55,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_pubadmin_2011-12,"pubadmin share of GSVA, current prices 2011-12 base",Kerala,2011-12,4.71,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_primary_2011-12,"primary share of GSVA, current prices 2011-12 base",Kerala,2011-12,15.2,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_secondary_2011-12,"secondary share of GSVA, current prices 2011-12 base",Kerala,2011-12,27.35,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_tertiary_2011-12,"tertiary share of GSVA, current prices 2011-12 base",Kerala,2011-12,57.46,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_AFF_2019-20,"AFF share of GSVA, current prices 2011-12 base",Kerala,2019-20,11.16,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_crops_2019-20,"crops share of GSVA, current prices 2011-12 base",Kerala,2019-20,4.28,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_fishing_2019-20,"fishing share of GSVA, current prices 2011-12 base",Kerala,2019-20,1.45,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_mfg_2019-20,"mfg share of GSVA, current prices 2011-12 base",Kerala,2019-20,9.23,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_constr_2019-20,"constr share of GSVA, current prices 2011-12 base",Kerala,2019-20,12.62,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_trade_hotels_2019-20,"trade_hotels share of GSVA, current prices 2011-12 base",Kerala,2019-20,20.83,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_transport_2019-20,"transport share of GSVA, current prices 2011-12 base",Kerala,2019-20,6.85,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_finance_2019-20,"finance share of GSVA, current prices 2011-12 base",Kerala,2019-20,4.77,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_realestate_2019-20,"realestate share of GSVA, current prices 2011-12 base",Kerala,2019-20,16.38,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_pubadmin_2019-20,"pubadmin share of GSVA, current prices 2011-12 base",Kerala,2019-20,3.66,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_primary_2019-20,"primary share of GSVA, current prices 2011-12 base",Kerala,2019-20,11.49,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_secondary_2019-20,"secondary share of GSVA, current prices 2011-12 base",Kerala,2019-20,23.3,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_tertiary_2019-20,"tertiary share of GSVA, current prices 2011-12 base",Kerala,2019-20,65.2,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_AFF_2020-21,"AFF share of GSVA, current prices 2011-12 base",Kerala,2020-21,12.5,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_crops_2020-21,"crops share of GSVA, current prices 2011-12 base",Kerala,2020-21,4.81,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_fishing_2020-21,"fishing share of GSVA, current prices 2011-12 base",Kerala,2020-21,1.56,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_mfg_2020-21,"mfg share of GSVA, current prices 2011-12 base",Kerala,2020-21,9.79,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_constr_2020-21,"constr share of GSVA, current prices 2011-12 base",Kerala,2020-21,13.17,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_trade_hotels_2020-21,"trade_hotels share of GSVA, current prices 2011-12 base",Kerala,2020-21,17.23,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_transport_2020-21,"transport share of GSVA, current prices 2011-12 base",Kerala,2020-21,6.16,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_finance_2020-21,"finance share of GSVA, current prices 2011-12 base",Kerala,2020-21,5.28,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_realestate_2020-21,"realestate share of GSVA, current prices 2011-12 base",Kerala,2020-21,18.17,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_pubadmin_2020-21,"pubadmin share of GSVA, current prices 2011-12 base",Kerala,2020-21,3.61,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_primary_2020-21,"primary share of GSVA, current prices 2011-12 base",Kerala,2020-21,12.86,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_secondary_2020-21,"secondary share of GSVA, current prices 2011-12 base",Kerala,2020-21,24.63,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_tertiary_2020-21,"tertiary share of GSVA, current prices 2011-12 base",Kerala,2020-21,62.51,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),A
+KL_GSVA_AFF_2022-23,"AFF share of GSVA, current prices 2011-12 base",Kerala,2022-23,10.39,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_crops_2022-23,"crops share of GSVA, current prices 2011-12 base",Kerala,2022-23,3.94,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_fishing_2022-23,"fishing share of GSVA, current prices 2011-12 base",Kerala,2022-23,1.74,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_mfg_2022-23,"mfg share of GSVA, current prices 2011-12 base",Kerala,2022-23,9.51,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_constr_2022-23,"constr share of GSVA, current prices 2011-12 base",Kerala,2022-23,13.82,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_trade_hotels_2022-23,"trade_hotels share of GSVA, current prices 2011-12 base",Kerala,2022-23,18.26,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_transport_2022-23,"transport share of GSVA, current prices 2011-12 base",Kerala,2022-23,6.64,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_finance_2022-23,"finance share of GSVA, current prices 2011-12 base",Kerala,2022-23,4.75,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_realestate_2022-23,"realestate share of GSVA, current prices 2011-12 base",Kerala,2022-23,16.99,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_pubadmin_2022-23,"pubadmin share of GSVA, current prices 2011-12 base",Kerala,2022-23,3.94,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_primary_2022-23,"primary share of GSVA, current prices 2011-12 base",Kerala,2022-23,10.69,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_secondary_2022-23,"secondary share of GSVA, current prices 2011-12 base",Kerala,2022-23,25.19,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_tertiary_2022-23,"tertiary share of GSVA, current prices 2011-12 base",Kerala,2022-23,64.12,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.1.7/1.1.10 (shares computed),B
+KL_GSVA_crops_2023-24,"crops share of GSVA, current prices",Kerala,2023-24,3.67,%,RBI Handbook of Statistics on Indian States 2024-25 Tables 25/29/33/37/49 (shares computed),A
+KL_GSVA_mfg_2023-24,"mfg share of GSVA, current prices",Kerala,2023-24,9.12,%,RBI Handbook of Statistics on Indian States 2024-25 Tables 25/29/33/37/49 (shares computed),A
+KL_GSVA_constr_2023-24,"constr share of GSVA, current prices",Kerala,2023-24,13.46,%,RBI Handbook of Statistics on Indian States 2024-25 Tables 25/29/33/37/49 (shares computed),A
+KL_GSVA_services_2023-24,"services share of GSVA, current prices",Kerala,2023-24,66.41,%,RBI Handbook of Statistics on Indian States 2024-25 Tables 25/29/33/37/49 (shares computed),A
+KL_GSVA_TOT_2023-24,GSVA current prices,Kerala,2023-24,101379261,Rs lakh,RBI Handbook of Statistics on Indian States 2024-25 Table 25,A
+KL_MFG_SH_1960-61,manufacturing share of SDP,Kerala,1960-61,12.25,%,CUSAT thesis Dyuthi-T0112,B
+KL_MFG_SH_1989-90,manufacturing share of SDP,Kerala,1989-90,15.44,%,CUSAT thesis Dyuthi-T0112,B
+KL_SDP_G_1950-51/1960-61,real SDP CAGR (computed from SDP levels),Kerala,1950-51/1960-61,2.61,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_G_1960-61/1970-71,real SDP CAGR (computed from SDP levels),Kerala,1960-61/1970-71,3.83,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_G_1970-71/1980-81,real SDP CAGR (computed from SDP levels),Kerala,1970-71/1980-81,2.28,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_G_1980-81/1990-91,real SDP CAGR (computed from SDP levels),Kerala,1980-81/1990-91,3.25,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_G_1993-94/2000-01,real SDP CAGR (computed from SDP levels),Kerala,1993-94/2000-01,5.0,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_G_2000-01/2004-05,real SDP CAGR (computed from SDP levels),Kerala,2000-01/2004-05,7.0,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.3,B
+KL_SDP_GT_1970s,real SDP trend growth (quoted),Kerala,1970s,1.97,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.4,B
+KL_SDP_GT_1980s,real SDP trend growth (quoted),Kerala,1980s,2.87,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.4,B
+KL_SDP_GT_1990s,real SDP trend growth (quoted),Kerala,1990s,6.12,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.4,B
+KL_PCI_G_1950-51/1960-61,real per capita income CAGR (computed),Kerala,1950-51/1960-61,0.48,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.7,B
+KL_PCI_G_1960-61/1970-71,real per capita income CAGR (computed),Kerala,1960-61/1970-71,1.41,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.7,B
+KL_PCI_G_1970-71/1980-81,real per capita income CAGR (computed),Kerala,1970-71/1980-81,0.45,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.7,B
+KL_PCI_G_1980-81/1990-91,real per capita income CAGR (computed),Kerala,1980-81/1990-91,1.87,% p.a.,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.7,B
+KL_PCNSDP_2011-12,per capita NSDP constant 2011-12 prices,Kerala,2011-12,97912,Rs,RBI Handbook of Statistics on Indian States 2024-25 Table 20,A
+KL_PCNSDP_2019-20,per capita NSDP constant 2011-12 prices,Kerala,2019-20,147951,Rs,RBI Handbook of Statistics on Indian States 2024-25 Table 20,A
+KL_PCNSDP_2020-21,per capita NSDP constant 2011-12 prices,Kerala,2020-21,132531,Rs,RBI Handbook of Statistics on Indian States 2024-25 Table 20,A
+KL_PCNSDP_2023-24,per capita NSDP constant 2011-12 prices,Kerala,2023-24,165587,Rs,RBI Handbook of Statistics on Indian States 2024-25 Table 20,A
+KL_PCNSDP_2024-25,per capita NSDP constant 2011-12 prices,Kerala,2024-25,173818,Rs,RBI Handbook of Statistics on Indian States 2024-25 Table 20,A
+KL_GSDP_G_2011-12,real GSDP growth (2004-05 prices),Kerala,2011-12,9.51,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 1.5,B
+KL_RELPC_1960-61,per capita NSDP relative to India (India=100),Kerala,1960-61,84.6,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_1970-71,per capita NSDP relative to India (India=100),Kerala,1970-71,93.8,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_1980-81,per capita NSDP relative to India (India=100),Kerala,1980-81,82.4,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_1990-91,per capita NSDP relative to India (India=100),Kerala,1990-91,74.1,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_2000-01,per capita NSDP relative to India (India=100),Kerala,2000-01,121.5,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_2010-11,per capita NSDP relative to India (India=100),Kerala,2010-11,129.5,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_2020-21,per capita NSDP relative to India (India=100),Kerala,2020-21,152.8,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_RELPC_2023-24,per capita NSDP relative to India (India=100),Kerala,2023-24,152.5,index,EAC-PM Working Paper 31/2024 Table 4,A
+KL_GDPSHARE_1960-61,share of all-India GDP,Kerala,1960-61,3.4,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_1970-71,share of all-India GDP,Kerala,1970-71,3.8,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_1980-81,share of all-India GDP,Kerala,1980-81,3.6,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_1990-91,share of all-India GDP,Kerala,1990-91,3.2,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_2000-01,share of all-India GDP,Kerala,2000-01,4.1,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_2010-11,share of all-India GDP,Kerala,2010-11,3.8,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_2020-21,share of all-India GDP,Kerala,2020-21,3.8,%,EAC-PM WP 31/2024 Table 3,A
+KL_GDPSHARE_2023-24,share of all-India GDP,Kerala,2023-24,3.8,%,EAC-PM WP 31/2024 Table 3,A
+KL_LR_SURPLUS_DECL_1997,"ceiling surplus land declared, cumulative to Mar 1997",Kerala,to 1997-03,137692,acres,Lok Sabha reply (eparlib) via search,B
+KL_LR_SURPLUS_POSS_1997,ceiling surplus land taken possession,Kerala,to 1997-03,94800,acres,Lok Sabha reply (eparlib) via search,B
+KL_LR_SURPLUS_DIST_1997,ceiling surplus land distributed,Kerala,to 1997-03,64253,acres,Lok Sabha reply (eparlib) via search,B
+KL_LR_KUDIK,kudikidappukar given homestead rights,Kerala,1970s,300000,households,CPPR WP 2026 citing Oommen 1994,B
+KL_LR_EVASION_1957_66,land transfers to evade reform,Kerala,1957-1966,400000,acres (more than),CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1970-71,rice production,Kerala,1970-71,12.98,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1971-72,rice production,Kerala,1971-72,13.52,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1972-73,rice production,Kerala,1972-73,13.76,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1973-74,rice production,Kerala,1973-74,12.57,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1975-76,rice production,Kerala,1975-76,13.31,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_1976-77,rice production,Kerala,1976-77,12.54,lakh t,CPPR WP 2026 citing Radhakrishnan 1981,B
+KL_RICE_AREA_2012-13,rice area,Kerala,2012-13,197.277,000 ha,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_PROD_2012-13,rice production,Kerala,2012-13,508.299,000 t,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_AREA_2016-17,rice area,Kerala,2016-17,171.398,000 ha,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_PROD_2016-17,rice production,Kerala,2016-17,436.483,000 t,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_AREA_2020-21,rice area,Kerala,2020-21,201.865,000 ha,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_PROD_2020-21,rice production,Kerala,2020-21,626.888,000 t,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_AREA_2022-23,rice area,Kerala,2022-23,190.171,000 ha,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_RICE_PROD_2022-23,rice production,Kerala,2022-23,592.684,000 t,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.5,A
+KL_EMIG_1998,emigrant stock (KMS),Kerala,1998,1361919,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_1998,return emigrant stock (KMS),Kerala,1998,739245,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2003,emigrant stock (KMS),Kerala,2003,1838478,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_2003,return emigrant stock (KMS),Kerala,2003,893942,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2008,emigrant stock (KMS),Kerala,2008,2193412,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_2008,return emigrant stock (KMS),Kerala,2008,1157127,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2013,emigrant stock (KMS),Kerala,2013,2400375,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_2013,return emigrant stock (KMS),Kerala,2013,1252471,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2018,emigrant stock (KMS),Kerala,2018,2121887,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_2018,return emigrant stock (KMS),Kerala,2018,1294796,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2023,emigrant stock (KMS),Kerala,2023,2154275,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 3.1,B
+KL_REMIG_2023,return emigrant stock (KMS),Kerala,2023,1790758,persons,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 4.1,B
+KL_EMIG_2011,emigrant stock (KMS 2011),Kerala,2011,2280000,persons,Oman Daily Observer 2012 reporting KMS 2011,C
+KL_GULF_KERALITES_1997,Keralites in Gulf (GoK guesstimate),Kerala,1997,1600000,persons,Nair 1999 Table 1 (GoK 1997b),C
+KL_KUWAIT_RETURN_1990,Keralites repatriated from Kuwait,Kerala,1990,80000,persons (nearly),Nair 1999 Int. Migration,B
+KL_COVID_RETURN_2020_21,NRKs returned after COVID,Kerala,2020-2021,1400000,persons,Kerala budget speech 11 Mar 2022 quoted in KMS 2023,B
+KL_REMIT_1998,total remittances,Kerala,1998,13652,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_1998,remittances as % of NSDP,Kerala,1998,25.5,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_1998,remittances / state revenue receipts,Kerala,1998,1.9,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2003,total remittances,Kerala,2003,18465,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_2003,remittances as % of NSDP,Kerala,2003,22.0,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_2003,remittances / state revenue receipts,Kerala,2003,1.7,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2008,total remittances,Kerala,2008,43288,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_2008,remittances as % of NSDP,Kerala,2008,30.7,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_2008,remittances / state revenue receipts,Kerala,2008,1.7,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2013,total remittances,Kerala,2013,71142,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_2013,remittances as % of NSDP,Kerala,2013,19.2,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_2013,remittances / state revenue receipts,Kerala,2013,1.4,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2018,total remittances,Kerala,2018,85092,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_2018,remittances as % of NSDP,Kerala,2018,13.5,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_2018,remittances / state revenue receipts,Kerala,2018,1.0,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2023,total remittances,Kerala,2023,216893,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_NSDP_2023,remittances as % of NSDP,Kerala,2023,23.2,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_RR_2023,remittances / state revenue receipts,Kerala,2023,1.6,ratio,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.2,B
+KL_REMIT_2011,total remittances,Kerala,2011,49695,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.3,B
+KL_REMIT_ANN_2000-01,"remittances to Kerala (annual, RBI-based)",Kerala,2000-01,11712,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2000-01,remittances to India (annual),India,2000-01,58855,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2001-02,"remittances to Kerala (annual, RBI-based)",Kerala,2001-02,13601,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2001-02,remittances to India (annual),India,2001-02,68071,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2002-03,"remittances to Kerala (annual, RBI-based)",Kerala,2002-03,16053,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2002-03,remittances to India (annual),India,2002-03,76155,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2003-04,"remittances to Kerala (annual, RBI-based)",Kerala,2003-04,19299,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2003-04,remittances to India (annual),India,2003-04,96494,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2004-05,"remittances to Kerala (annual, RBI-based)",Kerala,2004-05,17001,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2004-05,remittances to India (annual),India,2004-05,84247,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2005-06,"remittances to Kerala (annual, RBI-based)",Kerala,2005-06,18562,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2005-06,remittances to India (annual),India,2005-06,97955,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2006-07,"remittances to Kerala (annual, RBI-based)",Kerala,2006-07,23763,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2006-07,remittances to India (annual),India,2006-07,128310,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2007-08,"remittances to Kerala (annual, RBI-based)",Kerala,2007-08,25578,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2007-08,remittances to India (annual),India,2007-08,149403,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2008-09,"remittances to Kerala (annual, RBI-based)",Kerala,2008-09,40411,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2008-09,remittances to India (annual),India,2008-09,229479,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2009-10,"remittances to Kerala (annual, RBI-based)",Kerala,2009-10,38093,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2009-10,remittances to India (annual),India,2009-10,234560,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2010-11,"remittances to Kerala (annual, RBI-based)",Kerala,2010-11,40217,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2010-11,remittances to India (annual),India,2010-11,246274,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2011-12,"remittances to Kerala (annual, RBI-based)",Kerala,2011-12,48798,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2011-12,remittances to India (annual),India,2011-12,301967,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2012-13,"remittances to Kerala (annual, RBI-based)",Kerala,2012-13,64090,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2012-13,remittances to India (annual),India,2012-13,396600,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2013-14,"remittances to Kerala (annual, RBI-based)",Kerala,2013-14,70857,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2013-14,remittances to India (annual),India,2013-14,412360,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2014-15,"remittances to Kerala (annual, RBI-based)",Kerala,2014-15,65650,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2014-15,remittances to India (annual),India,2014-15,436418,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2015-16,"remittances to Kerala (annual, RBI-based)",Kerala,2015-16,67031,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2015-16,remittances to India (annual),India,2015-16,440950,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2016-17,"remittances to Kerala (annual, RBI-based)",Kerala,2016-17,69170,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2016-17,remittances to India (annual),India,2016-17,429453,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2017-18,"remittances to Kerala (annual, RBI-based)",Kerala,2017-18,85092,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2017-18,remittances to India (annual),India,2017-18,447850,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2018-19,"remittances to Kerala (annual, RBI-based)",Kerala,2018-19,114506,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2018-19,remittances to India (annual),India,2018-19,553000,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2019-20,"remittances to Kerala (annual, RBI-based)",Kerala,2019-20,121433,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2019-20,remittances to India (annual),India,2019-20,601241,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2020-21,"remittances to Kerala (annual, RBI-based)",Kerala,2020-21,132891,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2020-21,remittances to India (annual),India,2020-21,617882,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2021-22,"remittances to Kerala (annual, RBI-based)",Kerala,2021-22,144640,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2021-22,remittances to India (annual),India,2021-22,674336,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2022-23,"remittances to Kerala (annual, RBI-based)",Kerala,2022-23,190734,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2022-23,remittances to India (annual),India,2022-23,907792,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_ANN_2023-24,"remittances to Kerala (annual, RBI-based)",Kerala,2023-24,216893,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+IN_REMIT_ANN_2023-24,remittances to India (annual),India,2023-24,1038750,Rs crore,Kerala Migration Survey 2023 (GIFT/IIMAD draft report) Table 5.1 (columns realigned),B
+KL_REMIT_SDP_1991-92,remittances % of state income,Kerala,1991-92,17,%,Kannan & Hari CDS WP 328 abstract,B
+KL_REMIT_SDP_1997-98,remittances % of state income,Kerala,1997-98,24,%,Kannan & Hari CDS WP 328 abstract,B
+KL_GCC_SHARE_2018,GCC share of emigrants,Kerala,2018,89.2,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report),B
+KL_GCC_SHARE_2023,GCC share of emigrants,Kerala,2023,80.5,%,Kerala Migration Survey 2023 (GIFT/IIMAD draft report),B
+KL_CDRATIO_1984-85,bank credit-deposit ratio,Kerala,1984-85,63,%,Nair 1999,B
+KL_CDRATIO_1997,bank credit-deposit ratio,Kerala,1997-09,45,%,Nair 1999,B
+KL_UR_RURAL_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,69,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,82,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,107,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,75,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,68,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,100,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,84,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,97,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,89,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,90,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,65,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,76,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,1993-94,12,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,1999-00,15,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2004-05,17,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2009-10,16,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2011-12,17,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2017-18,53,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2018-19,50,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2019-20,40,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2020-21,33,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2021-22,33,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2022-23,24,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_RURAL_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2023-24,25,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,103,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,102,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,156,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,73,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,61,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,132,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,97,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,104,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,116,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,103,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,76,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,67,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,1993-94,45,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,1999-00,47,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2004-05,45,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2009-10,34,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2011-12,34,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2017-18,78,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2018-19,77,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2019-20,70,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2020-21,67,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2021-22,63,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2022-23,54,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+IN_UR_URBAN_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",India,2023-24,51,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,97,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,130,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,201,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,161,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,142,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,196,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,156,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,138,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,134,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,124,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,92,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_F_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,121,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,187,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,200,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,334,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,168,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,139,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,275,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,188,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,167,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,173,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,150,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,129,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_F_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,109,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,55,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,57,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,51,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,32,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,31,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,59,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,47,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,73,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,64,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,69,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,47,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_RURAL_M_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,46,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_1993-94,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1993-94,66,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_1999-00,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,1999-00,56,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2004-05,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2004-05,62,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2009-10,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2009-10,29,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2011-12,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2011-12,27,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2017-18,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2017-18,66,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2018-19,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2018-19,52,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2019-20,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2019-20,75,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2020-21,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2020-21,87,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2021-22,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2021-22,79,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2022-23,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2022-23,48,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_URBAN_M_2023-24,"unemployment rate usual status (adjusted); NSS to 2011-12, PLFS after",Kerala,2023-24,42,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Tables 8-9,A
+KL_UR_PLFS15_2022-23,unemployment rate 15+ usual status ps+ss persons,Kerala,2022-23,7.0,%,Kerala SPB Economic Review 2023 Vol II appendix App 7.2.1 (PLFS),A
+KL_UR_PLFS15_2017-18,unemployment rate 15+ usual status persons,Kerala,2017-18,11.4,%,Rajya Sabha annexure (PLFS) via search,B
+KL_UR_NSS66,unemployment rate NSS 66th round,Kerala,2009-10,16.7,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+IN_UR_NSS66,unemployment rate NSS 66th round,India,2009-10,6.6,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+KL_LIVEREG_2005,employment exchange live register,Kerala,2005,35,lakh,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+KL_LIVEREG_2007,employment exchange live register,Kerala,2007,39.88,lakh,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+KL_LIVEREG_2008,employment exchange live register,Kerala,2008,41.44,lakh,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+KL_LIVEREG_2010-06,employment exchange live register,Kerala,2010-06,43.28,lakh,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation),B
+KL_LIVEREG_2019,employment exchange live register,Kerala,2019,37.5,lakh,The News Minute,C
+KL_LIVEREG_2020-07,employment exchange live register,Kerala,2020-07,34.3,lakh,press,C
+KL_LIVEREG_2025-08,employment exchange live register,Kerala,2025-08,22.98,lakh,ER 2025 via Onmanorama,C
+KL_MPCE_RURAL_2022-23,MPCE rural (HCES),Kerala,2022-23,5924,Rs/month,MoSPI HCES 2022-23 via Drishti IAS,B
+IN_MPCE_RURAL_2022-23,MPCE rural (HCES),India,2022-23,3773,Rs/month,MoSPI HCES 2022-23 via search,B
+IN_MPCE_URBAN_2022-23,MPCE urban (HCES),India,2022-23,6459,Rs/month,MoSPI HCES 2022-23 via search,B
+KL_FISH_MARINE_2017-18,marine fish production,Kerala,2017-18,4.84,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2017-18,total fish production,Kerala,2017-18,6.73,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+IN_FISH_TOTAL_2017-18,total fish production,India,2017-18,125.9,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_MARINE_2018-19,marine fish production,Kerala,2018-19,6.1,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2018-19,total fish production,Kerala,2018-19,8.02,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+IN_FISH_TOTAL_2018-19,total fish production,India,2018-19,135.73,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_MARINE_2019-20,marine fish production,Kerala,2019-20,4.75,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2019-20,total fish production,Kerala,2019-20,6.8,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+IN_FISH_TOTAL_2019-20,total fish production,India,2019-20,141.64,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_MARINE_2020-21,marine fish production,Kerala,2020-21,3.9,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2020-21,total fish production,Kerala,2020-21,5.95,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+IN_FISH_TOTAL_2020-21,total fish production,India,2020-21,147.3,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_MARINE_2021-22,marine fish production,Kerala,2021-22,6.01,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2021-22,total fish production,Kerala,2021-22,8.26,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+IN_FISH_TOTAL_2021-22,total fish production,India,2021-22,162.48,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_MARINE_2022-23,marine fish production,Kerala,2022-23,6.91,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_FISH_TOTAL_2022-23,total fish production,Kerala,2022-23,9.2,lakh t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.3,A
+KL_OILSARDINE_2012,oil sardine landings (calendar year),Kerala,2012,399000,t,Deccan Chronicle citing CMFRI,B
+KL_OILSARDINE_2016,oil sardine landings (calendar year),Kerala,2016,45000,t,CMFRI via press,B
+KL_OILSARDINE_2019,oil sardine landings (calendar year),Kerala,2019,44320,t,CMFRI via press,B
+KL_OILSARDINE_2021,oil sardine landings (calendar year),Kerala,2021,3000,t,Mongabay India (about),B
+KL_OILSARDINE_2023,oil sardine landings (calendar year),Kerala,2023,140000,t,Mongabay India (nearly),B
+KL_OILSARDINE_FY_2019-20,oil sardine landings (fiscal year),Kerala,2019-20,44499,t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.2,A
+KL_OILSARDINE_FY_2020-21,oil sardine landings (fiscal year),Kerala,2020-21,6762,t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.2,A
+KL_OILSARDINE_FY_2021-22,oil sardine landings (fiscal year),Kerala,2021-22,12340,t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.2,A
+KL_OILSARDINE_FY_2022-23,oil sardine landings (fiscal year),Kerala,2022-23,136946,t,Kerala SPB Economic Review 2023 Vol II appendix App 3.4.2,A
+KL_INP_START,Indo-Norwegian Project established at Neendakara,Kerala,1953,1953,year,keralamuseum.org,B
+KL_RUBBER_PRICE_2011-12,natural rubber price Kottayam RSS-4,Kerala,2011-12,20805,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2012-13,natural rubber price Kottayam RSS-4,Kerala,2012-13,17682,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2013-14,natural rubber price Kottayam RSS-4,Kerala,2013-14,16602,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2014-15,natural rubber price Kottayam RSS-4,Kerala,2014-15,13257,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2015-16,natural rubber price Kottayam RSS-4,Kerala,2015-16,11306,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2016-17,natural rubber price Kottayam RSS-4,Kerala,2016-17,13549,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2017-18,natural rubber price Kottayam RSS-4,Kerala,2017-18,12980,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2018-19,natural rubber price Kottayam RSS-4,Kerala,2018-19,12595,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2019-20,natural rubber price Kottayam RSS-4,Kerala,2019-20,13522,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2020-21,natural rubber price Kottayam RSS-4,Kerala,2020-21,14185,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2021-22,natural rubber price Kottayam RSS-4,Kerala,2021-22,17101,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PRICE_2022-23,natural rubber price Kottayam RSS-4,Kerala,2022-23,15652,Rs/100kg,Kerala SPB Economic Review 2023 Vol II appendix App 3.1.15 (Rubber Board),A
+KL_RUBBER_PROD_2022-23,natural rubber production,Kerala,2022-23,599375,t,Kerala SPB Economic Review 2023 Vol II appendix (Rubber Board provisional),B
+KL_RUBBER_AREA_2022-23,natural rubber area,Kerala,2022-23,549780,ha,Kerala SPB Economic Review 2023 Vol II appendix (Rubber Board provisional),B
+KL_PEPPER_PRICE_1997,pepper price,Kerala,1997,27000,Rs/quintal,India Together op-ed,C
+KL_PEPPER_PRICE_c2004,pepper price,Kerala,c.2004,5000,Rs/quintal (just over),India Together / CorpWatch,C
+KL_COIR_WORKERS_1988,coir workers,Kerala,1988,380000,persons,CSES study reported in Mint 28 Aug 2008,B
+KL_COIR_WORKERS_2008,coir workers,Kerala,2008,160000,persons,CSES study reported in Mint 28 Aug 2008,B
+KL_CASHEW_PSU_WORKERS,workers in KSCDC+CAPEX 40 units,Kerala,c.2017,17000,persons,Wikipedia Cashew business in Kollam,C
+KL_TECHNOPARK_EXP_2016-17,Technopark export revenue,Kerala,2016-17,5000,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2016-17,Technopark employees,Kerala,2016-17,51860,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2017-18,Technopark export revenue,Kerala,2017-18,6450,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2017-18,Technopark employees,Kerala,2017-18,56000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2018-19,Technopark export revenue,Kerala,2018-19,7000,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2018-19,Technopark employees,Kerala,2018-19,60000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2019-20,Technopark export revenue,Kerala,2019-20,7890,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2019-20,Technopark employees,Kerala,2019-20,62000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2020-21,Technopark export revenue,Kerala,2020-21,8501,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2020-21,Technopark employees,Kerala,2020-21,63000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2021-22,Technopark export revenue,Kerala,2021-22,9775,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2021-22,Technopark employees,Kerala,2021-22,64000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EXP_2022-23,Technopark export revenue,Kerala,2022-23,11630,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_TECHNOPARK_EMP_2022-23,Technopark employees,Kerala,2022-23,70600,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.2 (columns realigned),B
+KL_IT_EXPORTS_2016,Kerala IT exports,Kerala,2016,9753,Rs crore,KeralaIT newsletter Dec 2022,B
+KL_IT_EXPORTS_2022,Kerala IT exports,Kerala,2022,17536,Rs crore,KeralaIT newsletter Dec 2022,B
+KL_INFOPARK_EMP_2023,Infopark employment,Kerala,2023-08,67000,persons,Kerala SPB Economic Review 2023 Vol II appendix App 5.1.4,B
+KL_FTV_2013,foreign tourist visits,Kerala,2013,858143,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2014,foreign tourist visits,Kerala,2014,923366,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2015,foreign tourist visits,Kerala,2015,977479,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2016,foreign tourist visits,Kerala,2016,1038419,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2017,foreign tourist visits,Kerala,2017,1091870,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2018,foreign tourist visits,Kerala,2018,1096407,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2019,foreign tourist visits,Kerala,2019,1189771,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2020,foreign tourist visits,Kerala,2020,340755,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2021,foreign tourist visits,Kerala,2021,60487,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_2022,foreign tourist visits,Kerala,2022,345549,visits,Kerala SPB Economic Review 2023 Vol II appendix App 5.3.1,A
+KL_FTV_1986,foreign tourists,Kerala,1986,95567,persons,Lok Sabha answer 29 Dec 1989 (OCR),C
+KL_FTV_2006,foreign tourist arrivals,Kerala,2006,428534,persons,Kerala Tourism via search,B
+KL_TOURISM_REV_2007,total tourism revenue,Kerala,2007,11433,Rs crore,Kerala Tourism Statistics 2007 via search,B
+KL_TOURISM_FX_2007,tourism foreign exchange earnings,Kerala,2007,2640.94,Rs crore,Kerala Tourism Statistics 2007 via search,B
+KL_CT_REVEXP_1974-75,central revenue transfers as % of state revenue expenditure,Kerala,1974-75,37.85,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1975-76,central revenue transfers as % of state revenue expenditure,Kerala,1975-76,36.34,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1976-77,central revenue transfers as % of state revenue expenditure,Kerala,1976-77,33.93,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1977-78,central revenue transfers as % of state revenue expenditure,Kerala,1977-78,36.3,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1978-79,central revenue transfers as % of state revenue expenditure,Kerala,1978-79,36.74,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1979-80,central revenue transfers as % of state revenue expenditure,Kerala,1979-80,33.52,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1980-81,central revenue transfers as % of state revenue expenditure,Kerala,1980-81,30.39,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1981-82,central revenue transfers as % of state revenue expenditure,Kerala,1981-82,32.32,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1982-83,central revenue transfers as % of state revenue expenditure,Kerala,1982-83,32.57,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1983-84,central revenue transfers as % of state revenue expenditure,Kerala,1983-84,33.17,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1984-85,central revenue transfers as % of state revenue expenditure,Kerala,1984-85,32.48,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1985-86,central revenue transfers as % of state revenue expenditure,Kerala,1985-86,34.46,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1986-87,central revenue transfers as % of state revenue expenditure,Kerala,1986-87,31.72,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1987-88,central revenue transfers as % of state revenue expenditure,Kerala,1987-88,26.3,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1988-89,central revenue transfers as % of state revenue expenditure,Kerala,1988-89,30.3,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_CT_REVEXP_1989-90,central revenue transfers as % of state revenue expenditure,Kerala,1989-90,30.3,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.13,A
+KL_TAX_SDP_1974-75,state tax revenue / SDP,Kerala,1974-75,5.9,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1975-76,state tax revenue / SDP,Kerala,1975-76,7.2,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1976-77,state tax revenue / SDP,Kerala,1976-77,7.8,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1977-78,state tax revenue / SDP,Kerala,1977-78,8.5,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1978-79,state tax revenue / SDP,Kerala,1978-79,9.2,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1979-80,state tax revenue / SDP,Kerala,1979-80,9.2,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1980-81,state tax revenue / SDP,Kerala,1980-81,9.4,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1981-82,state tax revenue / SDP,Kerala,1981-82,10.1,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1982-83,state tax revenue / SDP,Kerala,1982-83,9.3,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1983-84,state tax revenue / SDP,Kerala,1983-84,8.9,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1984-85,state tax revenue / SDP,Kerala,1984-85,9.7,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1985-86,state tax revenue / SDP,Kerala,1985-86,11.4,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1986-87,state tax revenue / SDP,Kerala,1986-87,11.1,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1987-88,state tax revenue / SDP,Kerala,1987-88,11.4,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) Table 9.10,B
+KL_TAX_SDP_1989-90,state tax revenue / SDP,Kerala,1989-90,11.8,%,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup) text,B
+KL_REVREC_1974-75,total revenue receipts,Kerala,1974-75,288,Rs crore,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_REVREC_1989-90,total revenue receipts,Kerala,1989-90,2077,Rs crore,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_REVREC_GSDP_1985-86,REVREC as % of GSDP,Kerala,1985-86,18.23,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_OWNTAX_GSDP_1985-86,OWNTAX as % of GSDP,Kerala,1985-86,9.73,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_NONTAX_GSDP_1985-86,NONTAX as % of GSDP,Kerala,1985-86,1.88,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_CENTRAL_GSDP_1985-86,CENTRAL as % of GSDP,Kerala,1985-86,6.62,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_REVDEF_GSDP_1985-86,REVDEF as % of GSDP,Kerala,1985-86,0.99,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_FISCDEF_GSDP_1985-86,FISCDEF as % of GSDP,Kerala,1985-86,4.29,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_DEBT_GSDP_1985-86,DEBT as % of GSDP,Kerala,1985-86,30.84,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_REVREC_GSDP_1990-91,REVREC as % of GSDP,Kerala,1990-91,17.04,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_OWNTAX_GSDP_1990-91,OWNTAX as % of GSDP,Kerala,1990-91,9.51,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_NONTAX_GSDP_1990-91,NONTAX as % of GSDP,Kerala,1990-91,1.48,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_CENTRAL_GSDP_1990-91,CENTRAL as % of GSDP,Kerala,1990-91,6.06,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_REVDEF_GSDP_1990-91,REVDEF as % of GSDP,Kerala,1990-91,2.99,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_FISCDEF_GSDP_1990-91,FISCDEF as % of GSDP,Kerala,1990-91,5.66,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_DEBT_GSDP_1990-91,DEBT as % of GSDP,Kerala,1990-91,32.74,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_REVREC_GSDP_1996-97,REVREC as % of GSDP,Kerala,1996-97,18.42,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_OWNTAX_GSDP_1996-97,OWNTAX as % of GSDP,Kerala,1996-97,11.68,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_NONTAX_GSDP_1996-97,NONTAX as % of GSDP,Kerala,1996-97,1.54,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_CENTRAL_GSDP_1996-97,CENTRAL as % of GSDP,Kerala,1996-97,5.19,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_REVDEF_GSDP_1996-97,REVDEF as % of GSDP,Kerala,1996-97,1.93,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_FISCDEF_GSDP_1996-97,FISCDEF as % of GSDP,Kerala,1996-97,4.55,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_DEBT_GSDP_1996-97,DEBT as % of GSDP,Kerala,1996-97,34.23,% GSDP,NIPFP State Fiscal Studies Kerala Table 2.1 (CAG) (columns realigned),B
+KL_CENTRAL_2010-11,share of central taxes and grants,Kerala,2010-11,7338.47,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2010-11,total revenue receipts,Kerala,2010-11,30990.95,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2010-11,central transfers % of revenue receipts (computed),Kerala,2010-11,23.7,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_GSDP_2010-11,central transfers % of GSDP (computed),Kerala,2010-11,2.72,% GSDP,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1 and 1.1.10,A
+KL_CENTRAL_2015-16,share of central taxes and grants,Kerala,2015-16,21612.02,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2015-16,total revenue receipts,Kerala,2015-16,69032.66,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2015-16,central transfers % of revenue receipts (computed),Kerala,2015-16,31.3,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_2017-18,share of central taxes and grants,Kerala,2017-18,25360.92,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2017-18,total revenue receipts,Kerala,2017-18,83020.14,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2017-18,central transfers % of revenue receipts (computed),Kerala,2017-18,30.5,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_GSDP_2017-18,central transfers % of GSDP (computed),Kerala,2017-18,3.61,% GSDP,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1 and 1.1.10,A
+KL_CENTRAL_2018-19,share of central taxes and grants,Kerala,2018-19,30427.13,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2018-19,total revenue receipts,Kerala,2018-19,92854.47,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2018-19,central transfers % of revenue receipts (computed),Kerala,2018-19,32.8,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_2019-20,share of central taxes and grants,Kerala,2019-20,27636.31,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2019-20,total revenue receipts,Kerala,2019-20,90224.67,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2019-20,central transfers % of revenue receipts (computed),Kerala,2019-20,30.6,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_2020-21,share of central taxes and grants,Kerala,2020-21,42628.68,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2020-21,total revenue receipts,Kerala,2020-21,97616.83,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2020-21,central transfers % of revenue receipts (computed),Kerala,2020-21,43.7,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_GSDP_2020-21,central transfers % of GSDP (computed),Kerala,2020-21,5.52,% GSDP,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1 and 1.1.10,A
+KL_CENTRAL_2021-22,share of central taxes and grants,Kerala,2021-22,47837.21,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2021-22,total revenue receipts,Kerala,2021-22,116640.24,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2021-22,central transfers % of revenue receipts (computed),Kerala,2021-22,41.0,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_GSDP_2021-22,central transfers % of GSDP (computed),Kerala,2021-22,5.12,% GSDP,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1 and 1.1.10,A
+KL_CENTRAL_2022-23,share of central taxes and grants,Kerala,2022-23,45638.54,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2022-23,total revenue receipts,Kerala,2022-23,132724.65,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2022-23,central transfers % of revenue receipts (computed),Kerala,2022-23,34.4,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_GSDP_2022-23,central transfers % of GSDP (computed),Kerala,2022-23,4.36,% GSDP,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1 and 1.1.10,A
+KL_CENTRAL_2023-24BE,share of central taxes and grants,Kerala,2023-24BE,37291.28,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_REVREC_2023-24BE,total revenue receipts,Kerala,2023-24BE,135418.67,Rs crore,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_CENTRAL_SHARE_2023-24BE,central transfers % of revenue receipts (computed),Kerala,2023-24BE,27.5,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.1,A
+KL_OTR_2004-05,state own tax revenue,Kerala,2004-05,8964,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2011-12,state own tax revenue,Kerala,2011-12,25719,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2016-17,state own tax revenue,Kerala,2016-17,42176,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2019-20,state own tax revenue,Kerala,2019-20,50323,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2020-21,state own tax revenue,Kerala,2020-21,47661,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2022-23,state own tax revenue,Kerala,2022-23,71968,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_OTR_2023-24RE,state own tax revenue,Kerala,2023-24RE,77038,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 168,A
+KL_LIAB_2005,outstanding liabilities end-March,Kerala,2005,43695,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 176,A
+KL_LIAB_2010,outstanding liabilities end-March,Kerala,2010,75453,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 176,A
+KL_LIAB_2015,outstanding liabilities end-March,Kerala,2015,143557,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 176,A
+KL_LIAB_2020,outstanding liabilities end-March,Kerala,2020,267585,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 176,A
+KL_LIAB_2022,outstanding liabilities end-March,Kerala,2022,360037,Rs crore,RBI Handbook of Statistics on Indian States 2024-25 Table 176,A
+KL_DEBT_GSDP_2005-06,public debt / GSDP,Kerala,2005-06,32.9,%,Prakash CBS CUSAT 2019 Table 3 (CAG),B
+KL_DEBT_GSDP_2010-11,public debt / GSDP,Kerala,2010-11,33.5,%,Prakash CBS CUSAT 2019 Table 3 (CAG),B
+KL_DEBT_GSDP_2011-12,public debt / GSDP,Kerala,2011-12,24.24,%,Prakash CBS CUSAT 2019 Table 3 (CAG),B
+KL_DEBT_GSDP_2016-17,public debt / GSDP,Kerala,2016-17,30.25,%,Prakash CBS CUSAT 2019 Table 3 (CAG),B
+KL_DEBT_GSDP_2017-18,public debt / GSDP,Kerala,2017-18,30.69,%,Prakash CBS CUSAT 2019 Table 3 (CAG),B
+KL_INTPEN_REVEXP_2018-19,interest+pensions share of revenue expenditure (computed),Kerala,2018-19,32.4,%,Kerala SPB Economic Review 2023 Vol II appendix App 1.5.5,A
+KL_CPI_2014-15,CPI inflation,Kerala,2014-15,7.3,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2014-15,CPI inflation,India,2014-15,5.9,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2015-16,CPI inflation,Kerala,2015-16,4.2,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2015-16,CPI inflation,India,2015-16,4.9,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2016-17,CPI inflation,Kerala,2016-17,4.3,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2016-17,CPI inflation,India,2016-17,4.5,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2017-18,CPI inflation,Kerala,2017-18,6.0,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2017-18,CPI inflation,India,2017-18,3.6,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2018-19,CPI inflation,Kerala,2018-19,4.9,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2018-19,CPI inflation,India,2018-19,3.4,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2019-20,CPI inflation,Kerala,2019-20,6.1,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2019-20,CPI inflation,India,2019-20,4.8,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2020-21,CPI inflation,Kerala,2020-21,6.0,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2020-21,CPI inflation,India,2020-21,6.2,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2021-22,CPI inflation,Kerala,2021-22,4.2,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2021-22,CPI inflation,India,2021-22,5.5,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2022-23,CPI inflation,Kerala,2022-23,5.8,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2022-23,CPI inflation,India,2022-23,6.7,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2023-24,CPI inflation,Kerala,2023-24,5.0,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2023-24,CPI inflation,India,2023-24,5.4,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_CPI_2024-25,CPI inflation,Kerala,2024-25,5.9,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+IN_CPI_2024-25,CPI inflation,India,2024-25,4.6,%,RBI Handbook of Statistics on Indian States 2024-25 Table 108,A
+KL_PDS_START,public distribution system introduced,Kerala,1965-07-01,1965,year,Kerala Civil Supplies Dept (Wikipedia),B
+KL_POV_1973-74,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1973-74,59.79,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1973-74,poverty head-count ratio,India,1973-74,54.88,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_1977-78,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1977-78,52.22,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1977-78,poverty head-count ratio,India,1977-78,51.32,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_1983,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1983,40.42,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1983,poverty head-count ratio,India,1983,44.48,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_1987-88,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1987-88,31.79,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1987-88,poverty head-count ratio,India,1987-88,38.86,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_1993-94,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1993-94,25.43,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1993-94,poverty head-count ratio,India,1993-94,35.97,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_1999-00,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,1999-00,12.72,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_1999-00,poverty head-count ratio,India,1999-00,26.1,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_2004-05,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,2004-05,15.0,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_2004-05,poverty head-count ratio,India,2004-05,27.5,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_POV_2009-10,poverty head-count ratio (Lakdawala to 1999-00; URP 2004-05; Tendulkar 2009-10),Kerala,2009-10,12.0,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+IN_POV_2009-10,poverty head-count ratio,India,2009-10,29.8,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Tables 1.11-1.12 (Planning Commission; realigned),B
+KL_HDI_2001,HDI (NHDR 2001),Kerala,2001,0.638,index,NHDR 2001 via macroscan/Outlook,B
+IN_HDI_1981,HDI (NHDR 2001),India,1981,0.302,index,NHDR 2001 via macroscan,B
+IN_HDI_1991,HDI (NHDR 2001),India,1991,0.381,index,NHDR 2001 via macroscan,B
+IN_HDI_2001,HDI (NHDR 2001),India,2001,0.472,index,NHDR 2001 via macroscan,B
+KL_TFR_1981,total fertility rate,Kerala,1981,2.8,births/woman,"Nair IUSSP 2001 (1981,1991); SRS via press (2013-2023)",C
+KL_TFR_1991,total fertility rate,Kerala,1991,1.8,births/woman,"Nair IUSSP 2001 (1981,1991); SRS via press (2013-2023)",C
+KL_TFR_2013,total fertility rate,Kerala,2013,1.8,births/woman,"Nair IUSSP 2001 (1981,1991); SRS via press (2013-2023)",B
+KL_TFR_2021,total fertility rate,Kerala,2021,1.5,births/woman,"Nair IUSSP 2001 (1981,1991); SRS via press (2013-2023)",B
+KL_TFR_2023,total fertility rate,Kerala,2023,1.5,births/woman,"Nair IUSSP 2001 (1981,1991); SRS via press (2013-2023)",B
+KL_CBR_2004,crude birth rate SRS,Kerala,2004,15.2,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 2,A
+KL_CBR_2010,crude birth rate SRS,Kerala,2010,14.8,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 2,A
+KL_CBR_2020,crude birth rate SRS,Kerala,2020,13.2,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 2,A
+KL_CBR_2023,crude birth rate SRS,Kerala,2023,12.3,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 2,A
+KL_CDR_2004,crude death rate SRS,Kerala,2004,6.1,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 3,A
+KL_CDR_2010,crude death rate SRS,Kerala,2010,7.0,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 3,A
+KL_CDR_2021,crude death rate SRS,Kerala,2021,9.0,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 3,A
+KL_CDR_2023,crude death rate SRS,Kerala,2023,7.2,per 1000,RBI Handbook of Statistics on Indian States 2024-25 Table 3,A
+KL_CBR_1988,crude birth rate,Kerala,1988,19.9,per 1000,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_CDR_1988,crude death rate,Kerala,1988,6.0,per 1000,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_IMR_1988,infant mortality,Kerala,1988,24,per 1000 live births,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_POP_1991,population census (provisional),Kerala,1991,29011000,persons,NIPFP State Finances in India ch.9 (Ramalingom Aiyar & Kurup),A
+KL_POP_2001,population census,Kerala,2001,31841374,persons,Kerala SPB Economic Review 2023 Vol II appendix App 1.2.1,A
+KL_POP_2011,population census,Kerala,2011,33406061,persons,Kerala SPB Economic Review 2023 Vol II appendix App 1.2.1,A
+KL_LIT_1951,literacy rate,Kerala,1951,47.18,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_1961,literacy rate,Kerala,1961,55.08,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_1971,literacy rate,Kerala,1971,69.75,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_1981,literacy rate,Kerala,1981,78.85,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_1991,literacy rate,Kerala,1991,89.81,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_2001,literacy rate,Kerala,2001,90.86,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+KL_LIT_2011,literacy rate,Kerala,2011,93.91,%,Univ. of Calicut SDE Kerala Economy study material (DES/Economic Review compilation) Table 3.1,B
+LK_GDP_G_1961-1970,"real GDP growth, compound average (computed)",Sri Lanka,1961-1970,4.61,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_1971-1977,"real GDP growth, compound average (computed)",Sri Lanka,1971-1977,3.74,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_1978-1983,"real GDP growth, compound average (computed)",Sri Lanka,1978-1983,5.42,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_1981-1990,"real GDP growth, compound average (computed)",Sri Lanka,1981-1990,4.19,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_1991-2000,"real GDP growth, compound average (computed)",Sri Lanka,1991-2000,5.22,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2001-2010,"real GDP growth, compound average (computed)",Sri Lanka,2001-2010,5.17,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2011-2019,"real GDP growth, compound average (computed)",Sri Lanka,2011-2019,5.02,% p.a.,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_1948-2008,real GDP growth average,Sri Lanka,1948-2008,3.2,% p.a.,CBSL 60th anniversary paper,A
+LK_GDP_G_1978,real GDP growth,Sri Lanka,1978,5.65,%,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2001,real GDP growth,Sri Lanka,2001,-1.55,%,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2020,real GDP growth,Sri Lanka,2020,-4.62,%,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2022,real GDP growth,Sri Lanka,2022,-7.35,%,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2023,real GDP growth,Sri Lanka,2023,-2.03,%,World Bank WDI API (pulled 2026-10-21),A
+LK_GDP_G_2024,real GDP growth,Sri Lanka,2024,4.99,%,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_1975,personal remittances received % GDP,Sri Lanka,1975,0.23,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_1980,personal remittances received % GDP,Sri Lanka,1980,3.77,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_1990,personal remittances received % GDP,Sri Lanka,1990,4.99,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_2000,personal remittances received % GDP,Sri Lanka,2000,6.96,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_2010,personal remittances received % GDP,Sri Lanka,2010,7.03,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_2020,personal remittances received % GDP,Sri Lanka,2020,8.47,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_2022,personal remittances received % GDP,Sri Lanka,2022,5.15,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_REMIT_GDP_2024,personal remittances received % GDP,Sri Lanka,2024,6.75,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_1960,military expenditure % GDP,Sri Lanka,1960,1.18,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_1970,military expenditure % GDP,Sri Lanka,1970,0.92,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_1980,military expenditure % GDP,Sri Lanka,1980,0.77,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_1985,military expenditure % GDP,Sri Lanka,1985,3.16,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_1995,military expenditure % GDP,Sri Lanka,1995,5.86,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_2009,military expenditure % GDP,Sri Lanka,2009,3.16,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_2020,military expenditure % GDP,Sri Lanka,2020,1.76,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_MIL_GDP_2024,military expenditure % GDP,Sri Lanka,2024,1.28,% GDP,World Bank WDI API (pulled 2026-10-21),A
+IN_MIL_GDP_1960,military expenditure % GDP,India,1960,2.0,% GDP,World Bank WDI API (pulled 2026-10-21),A
+IN_MIL_GDP_1965,military expenditure % GDP,India,1965,3.87,% GDP,World Bank WDI API (pulled 2026-10-21),A
+IN_MIL_GDP_1990,military expenditure % GDP,India,1990,3.15,% GDP,World Bank WDI API (pulled 2026-10-21),A
+IN_MIL_GDP_2024,military expenditure % GDP,India,2024,2.22,% GDP,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_1960,GDP per capita current US$,Sri Lanka,1960,146,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_1980,GDP per capita current US$,Sri Lanka,1980,271,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_2000,GDP per capita current US$,Sri Lanka,2000,860,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_2010,GDP per capita current US$,Sri Lanka,2010,2808,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_2018,GDP per capita current US$,Sri Lanka,2018,4359,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_2022,GDP per capita current US$,Sri Lanka,2022,3343,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_GDPPC_2024,GDP per capita current US$,Sri Lanka,2024,4545,US$,World Bank WDI API (pulled 2026-10-21),A
+LK_IMF_1965-06-15,IMF arrangement start date,Sri Lanka,1965-06-15,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1966-06-15,IMF arrangement start date,Sri Lanka,1966-06-15,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1968-05-06,IMF arrangement start date,Sri Lanka,1968-05-06,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1969-08-12,IMF arrangement start date,Sri Lanka,1969-08-12,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1971-03-18,IMF arrangement start date,Sri Lanka,1971-03-18,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1974-04-30,IMF arrangement start date,Sri Lanka,1974-04-30,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1977-12-02,IMF arrangement start date,Sri Lanka,1977-12-02,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1979-01-01,IMF arrangement start date,Sri Lanka,1979-01-01,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1983-09-14,IMF arrangement start date,Sri Lanka,1983-09-14,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1988-03-09,IMF arrangement start date,Sri Lanka,1988-03-09,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_1991-09-13,IMF arrangement start date,Sri Lanka,1991-09-13,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_2001-04-20,IMF arrangement start date,Sri Lanka,2001-04-20,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_2003-04-18,IMF arrangement start date,Sri Lanka,2003-04-18,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_2009-07-24,IMF arrangement start date,Sri Lanka,2009-07-24,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_2016-06-03,IMF arrangement start date,Sri Lanka,2016-06-03,1,event,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_IMF_COUNT_1965-2016,number of IMF programmes,Sri Lanka,1965-2016,16,count,CBSL Annual Report 2021 Box 1 Table B1.1,A
+LK_DEFAULT_2022,external debt service suspended (default),Sri Lanka,2022-04-12,51,US$ bn external debt affected,Daily Mirror / FT.lk / Scroll,B
+LK_POV_1995/96,poverty head-count,Sri Lanka,1995/96,28.8,%,CBSL 60th anniversary paper (DCS),A
+LK_POV_2002,poverty head-count,Sri Lanka,2002,22.7,%,CBSL 60th anniversary paper (DCS),A
+LK_POV_2006/07,poverty head-count,Sri Lanka,2006/07,15.2,%,CBSL 60th anniversary paper (DCS),A
+LK_POV_2009/10,poverty head-count,Sri Lanka,2009/10,8.9,%,CBSL 60th anniversary paper (DCS),A
+LK_DEBT_GDP_2002,public debt % GDP (peak),Sri Lanka,2002,105.6,% GDP,CBSL 60th anniversary paper,A
+IN_DEVAL_1966,INR per US$ after devaluation (from 4.76),India,1966-06-06,7.5,INR/US$,historical press via search,B
+IN_DEVAL_1991,"INR devaluation July 1991 (two steps, combined)",India,1991-07,19,% (about),historical press via search,B
+SA_INTRAREG_TRADE,intra-regional trade share of South Asia total trade,South Asia,c.2018,5,% (about),World Bank A Glass Half Full (2018),B
+CANON_DEF_GDP_1949,canon defence cost at full strength / output (computed from canon),Kerala (canon),1949,1.23,% of output,"world-state.md: Rs 293 lakh/yr; revenue Rs 1,908 lakh ~8% of output",B

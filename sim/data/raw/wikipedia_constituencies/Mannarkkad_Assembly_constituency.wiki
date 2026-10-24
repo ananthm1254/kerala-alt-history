@@ -1,0 +1,429 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=May 2026}}
+{{Use Indian English|date=May 2026}}
+{{Infobox Indian constituency
+| name            = Mannarkkad
+| state = Kerala
+| type=  SLA
+| constituency_no    =  54
+| map_image           = 
+| map_caption         = 
+| established     = 1957
+| reservation     = None
+| district        = [[Palakkad district|Palakkad]]
+| electors        = 1,68,781 (2026)
+| mla             = [[N. Samsudheen]]
+| party           = {{Party index link|Indian Union Muslim League}}
+| alliance        = {{legend2|#0087BD |'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}  
+'''Mannarkkad''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern [[India]]. It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Palakkad Lok Sabha constituency]].<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/pdf/03-DELIMITATION/03-DELIMITED-LAC.pdf
+ |website     = www.ceo.kerala.gov.in
+ |title       = State Assembly Constituencies in Kerala
+}}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[N. Samsudheen]] of [[IUML]].
+
+==Local self-governed segments==
+Mannarkkad Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url = http://www.ceo.kerala.gov.in/palakkad.html
+ |website = www.ceo.kerala.gov.in
+ |title = Local Self Governments in Assembly Constituencies of Palakkad District
+ |access-date = 11 September 2019
+ |archive-date = 3 September 2019
+ |archive-url = https://web.archive.org/web/20190903213246/http://www.ceo.kerala.gov.in/palakkad.html
+ |url-status = dead
+ }}</ref>
+<mapframe text="Mannarkkad Assembly constituency" width=300 height=300 align=right >{ "type": "ExternalData",  "service": "geoshape",  "ids": "Q23307880,Q15616213,Q13110131,Q16135532,Q16136305,Q16137910,Q13113328,Q13114980"}</mapframe>
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Mannarkkad]]
+|Municipality
+|rowspan=8| Mannarkkad
+|-
+|2
+|[[Agali (gram panchayat)|Agali]]
+|rowspan=7| Grama panchayat
+|-
+|3
+|[[Alanallur]]
+|-
+|4
+|[[Kottoppadam, Mannarkkad|Kottoppadam]]
+|-
+|5
+|[[Kumaramputhur]]
+|-
+|6
+|[[Thenkara]]
+|-
+|7
+|[[Pudur (Attappady)|Pudur]]
+|-
+|8
+|[[Sholayur]]
+|}
+
+==Members of Legislative Assembly==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented Mannarkkad Assembly constituency during the period of various assemblies:<ref>{{cite web
+ |url         = https://www.mapsofindia.com/assemblypolls/kerala/mannarkkad-assembly-constituency-map.html
+ |website     = www.mapsofindia.com
+ |title       = Members of Kerala Legislative Assembly: Mannarkkad
+}}</ref>
+
+{| class="wikitable sortable"
+! Election
+! Name
+! colspan=2|Party
+|-
+| [[1957 Kerala Legislative Assembly election|1957]]
+| [[K. Krishnan|Kongasseri Krishnan]] 
+| {{Full party name with color|rowspan=2|Communist Party of India}}
+|-
+| [[1960 Kerala Legislative Assembly election|1960]]
+| Kongasseri Krishnan
+|-
+| [[1967 Kerala Legislative Assembly election|1967]]
+| [[E. K. Imbichi Bava]]
+| {{Full party name with color|rowspan=2|Communist Party of India (Marxist)}}
+|-
+| [[1970 Kerala Legislative Assembly election|1970]]
+| John Manforan
+|-
+| [[1977 Kerala Legislative Assembly election|1977]]
+| [[A. N. Yusuff]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1980 Kerala Legislative Assembly election|1980]]
+| A. P. Hamza
+| {{Full party name with color|Indian Union Muslim League}}
+|-
+| [[1982 Kerala Legislative Assembly election|1982]]
+| [[P. Kumaran]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[1987 Kerala Legislative Assembly election|1987]]
+| rowspan="2" | Kalladi Mohammed
+| {{Full party name with color|rowspan=2|Indian Union Muslim League}}
+|-
+| [[1991 Kerala Legislative Assembly election|1991]]
+|-
+| [[1996 Kerala Legislative Assembly election|1996]]
+| [[Jose Baby]]
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[2001 Kerala Legislative Assembly election|2001]]
+| Kalathil Abdulla
+| {{Full party name with color|Indian Union Muslim League}}
+|-
+| [[2006 Kerala Legislative Assembly election|2006]]
+| Jose Baby
+| {{Full party name with color|Communist Party of India}}
+|-
+| [[2011 Kerala Legislative Assembly election|2011]]
+| rowspan="4" | [[N. Samsudheen]]
+| {{Full party name with color|rowspan=4|Indian Union Muslim League}}
+|-
+| [[2016 Kerala Legislative Assembly election|2016]]
+|-
+| [[2021 Kerala Legislative Assembly election|2021]]
+|-
+| [[2026 Kerala Legislative Assembly election|2026]]
+|}
+{{notelist}}
+
+==Election results==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Mannarkkad}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League 
+  |candidate  = [[N. Samsudheen]]
+  |votes      = 90,606
+  |percentage = 53.68
+  |change     = {{increase}}6.57
+}}
+
+{{Election box  candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = Aboobacker Manzil
+  |votes      = 64,703
+  |percentage = 38.34
+  |change     = {{decrease}}4.91
+}}
+
+{{Election box candidate with party link
+  |party      = Bharath Dharma Jana Sena 
+  |candidate  = Issac Varghese
+  |votes      = 10,671
+  |percentage = 6.32
+  |change     = {{down}}0.50
+}}
+
+{{Election box candidate with party link
+  |party      = Social Democratic Party of India 
+  |candidate  = Asitha Najeeb
+  |votes      = 939
+  |percentage = 0.56
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Shamsudheen S/o Muhammed 
+  |votes      = 358
+  |percentage = 0.21
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Aboobacker 
+  |votes      = 289
+  |percentage = 0.17
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Shamsudheen S/o Ummer
+  |votes      = 257
+  |percentage = 0.15
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above 
+  |candidate  = None of the above 
+  |votes      = 958
+  |percentage = 0.57
+  |change     = {{up}}0.07
+}}
+{{Election box margin of victory|
+   |votes      = 25,906
+   |percentage = 15.34
+   |change     = {{up}}11.48
+}}
+{{Election box turnout|
+   |votes      = 1,68,781
+   |percentage = 
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League 
+   |swing      = {{up}}6.57
+}}
+
+
+{{Election box end}}
+{| class="wikitable sortable"
+|+ Mannarkkad Assembly Constituency Election 2026 – Panchayat/Municipality-wise Lead
+! Panchayat / Municipality !! Leading Party !! Lead (Votes)
+|-
+| Alanallur || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 7346
+|-
+| Kottopadam || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 6963
+|-
+| Kumaramputhur || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 2951
+|-
+| Mannarkkad || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 4940
+|-
+| Thenkara || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 1364
+|-
+| Sholayur || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 910
+|-
+| Puthur || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 779
+|-
+| Agali || style="background:#ADD8E6; text-align:center;" | '''UDF''' || 650
+|}
+
+===2021===
+
+{{Election box begin | title=[[2021 Kerala Legislative Assembly election]]: Mannarkkad}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League 
+  |candidate  = [[N. Samsudheen]]
+  |votes      = 71,657
+  |percentage = 47.11
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Communist Party of India 
+  |candidate  = K. P. Suresh Raj
+  |votes      = 65,787
+  |percentage = 43.25
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = AIADMK
+  |candidate  = Agali Naseema P.
+  |votes      = 10,376
+  |percentage = 6.82
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = James Mash
+  |votes      = 988
+  |percentage = 0.65
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Bahujan Samaj Party 
+  |candidate  = Sivadasan
+  |votes      = 827
+  |percentage = 0.54
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 760
+  |percentage = 0.50
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Shamsudeen Hamza
+  |votes      = 511
+  |percentage = 0.34
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Suresh
+  |votes      = 440
+  |percentage = 0.29
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Suresh Babu
+  |votes      = 304
+  |percentage = 0.20
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Shamsudeen Yusaf
+  |votes      = 192
+  |percentage = 0.13
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Ajikumar
+  |votes      = 159
+  |percentage = 0.10
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Shibu George
+  |votes      = 101
+  |percentage = 0.07
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 5,870
+   |percentage = 3.86
+   |change     = 
+}}
+{{Election box turnout|
+   |votes      = 1,52,102
+   |percentage = 76.73
+   |change     = 
+ }}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League 
+   |swing      = 
+}}
+{{Election box end}}
+
+===2016===
+There were 1,89,455 registered voters in Mannarkkad Assembly constituency for the 2016 Kerala Assembly election.<ref>{{cite web
+ |url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016
+ |website     = eci.gov.in
+ |title       = Kerala Niyamasabha Election Results 2016, Election commission of India
+}}</ref>
+
+{{Election box begin | title=[[2016 Kerala Legislative Assembly election]]: [[Mannarkkad]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[N. Samsudheen]]|votes=73,163|percentage=49.27%|change={{decrease}}0.29}}
+{{Election box candidate with party link||party=Communist Party of India|candidate=K. P. Suresh Raj|votes=60,838|percentage=40.97%|change={{decrease}}1.87}}
+{{Election box candidate with party link||party=Bharath Dharma Jana Sena|candidate=Kesavadev Puthumanna|votes=10,170|percentage=6.85%|change={{increase}}2.18}}
+{{Election box candidate with party link||party=Welfare Party of India|candidate=M. Sulaiman|votes=1,112|percentage=0.75%|change=-}}
+{{Election box candidate with party link||party=None of the above|candidate=None of the above|votes=927|percentage=0.62%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=Shamsudheen Thottassery|votes=622|percentage=0.42%|change=-}}
+{{Election box candidate with party link||party=Communist Party of India (Marxist–Leninist) Red Star|candidate=Ajikumar K.|votes=478|percentage=0.32%|change=-}}
+{{Election box candidate with party link||party=Independent (politician)|candidate=George Kutty E. V.|votes=445|percentage=0.30%|change=-}}
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=A. Yoosaf Alanalloor|votes=412|percentage=0.28%|change={{decrease}}0.74}}
+{{Election box candidate with party link||party=Shiv Sena|candidate=Suresh Babu M.|votes=331|percentage=0.22%|change=-}}
+{{Election box margin of victory|
+   |votes      = 12,325
+   |percentage = 8.30%
+   |change     ={{increase}}1.48 
+}}
+{{Election box turnout||votes=1,48,498|percentage=78.38%|change={{increase}}5.49}}
+{{Election box hold with party link|
+   |winner     = Indian Union Muslim League
+   |loser      = Communist Party of India
+   |swing      ={{decrease}}0.29 
+}}
+{{Election box end}}
+
+=== 2011 ===
+There were 1,66,275 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+{{Election box begin | title=[[2011 Kerala Legislative Assembly election]]: [[Mannarkkad]]}}
+{{Election box winning candidate with party link||party=Indian Union Muslim League|candidate=[[N. Samsudheen]]|votes=60,191|percentage=49.66%|change=}}
+{{Election box candidate with party link||party=Communist Party of India|candidate=V. Chamunni|votes=51,921|percentage=42.84%|change=}}
+{{Election box candidate with party link||party=Bharatiya Janata Party|candidate=O. P. Vasudevanunni|votes=5,655|percentage=4.67%|change=}}
+
+{{Election box candidate with party link||party=Social Democratic Party of India|candidate=Muhammed Gafoor Madani|votes=1,238|percentage=1.02%|change=}}
+{{Election box candidate with party link||party=Bahujan Samaj Party|candidate=Ramakrishnan A.|votes=820|percentage=0.68%|change=}}
+
+{{Election box margin of victory|
+   |votes      = 8,270
+   |percentage = 6.82%
+   |change     = 
+}}
+{{Election box turnout||votes=1,21,195|percentage=72.89%|change=}}
+
+{{Election box gain with party link|winner=Indian Union Muslim League|loser=Communist Party of India|swing=}}{{Election box end}}
+
+===1952===					
+{{Election box begin|title=	[[1952 Madras Legislative Assembly election]]: [[Mannarghat]]<ref>{{cite web | url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf | title=Statistical Report on General Election, 1951 : To the Legislative Assembly of Madras | publisher=Election Commission of India | access-date=2014-10-14 |archive-date=27 January 2013 |archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}				
+{{Election box winning candidate with party link|	|candidate=K. C. Gopalanunni	|party=Independent politician	|votes=15,726	|percentage=38.79%	|change=  }}
+{{Election box candidate with party link|	|candidate=Kurikal Ahamed	|party=Independent politician	|votes=9,512	|percentage=23.46%	|change=  }}
+{{Election box candidate with party link|	|candidate=K. Gopalakrishna Nair	|party=Indian National Congress	|votes=8,995	|percentage=22.19%	|change=22.19% }}
+{{Election box candidate with party link|	|candidate=K. P. V. Eswaravarier	|party=Independent politician	|votes=6,310	|percentage=15.56%	|change=  }}
+					
+					
+					
+					
+					
+					
+					
+{{Election box margin of victory	|votes=6,214	|percentage=15.33%	|change= }}		
+{{Election box turnout	|votes=40,543	|percentage=50.11%	|change=		}}
+{{Election box registered electors	|reg. electors = 80,910	|change = }}			
+{{Election box new seat win	|winner=Independent politician	|loser=	|swing=		}}
+{{Election box end}}
+
+==See also==
+* [[Mannarkkad]]
+* [[Palakkad district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Palakkad district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

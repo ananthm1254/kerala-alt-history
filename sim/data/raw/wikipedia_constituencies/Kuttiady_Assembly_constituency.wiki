@@ -1,0 +1,244 @@
+{{Short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=September 2019}}
+{{Use Indian English|date=September 2019}}
+{{Infobox Indian constituency
+| state       = Kerala
+| name            = Kuttiady
+| type= SLA
+| constituency_no    =  21
+| map_image           = Kuttiyadi005.jpg
+| map_caption         = Kuttiyadi Dam
+| established     = 2008
+| reservation     = None
+| electors        = 2,02,211 (2021)
+| mla             = [[Parakkal Abdulla]]
+| party           = [[File:Flag of the Indian Union Muslim League.svg|25px]] [[Indian Union Muslim League|IUML]]
+| latest_election_year            = [[2026 Kerala Legislative Assembly election|2026]]
+| district        = [[Kozhikode district|Kozhikode]]
+}}
+'''Kuttiady State assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]] in southern India.  It is also one of the seven [[Kerala Legislative Assembly|state legislative assembly]] constituencies included in [[Vatakara Lok Sabha constituency]].<ref>{{cite web
+ |url = http://www.ceo.kerala.gov.in/kozhikode.html
+ |website = www.ceo.kerala.gov.in
+ |title = State Assembly constituencies in Kozhikode district, Kerala.
+ |access-date = 6 September 2019
+ |archive-date = 8 September 2019
+ |archive-url = https://web.archive.org/web/20190908212832/http://www.ceo.kerala.gov.in/kozhikode.html
+ |url-status = dead
+ }}</ref> As of the [[2026 Kerala Legislative Assembly election|2026 Assembly elections]], the current MLA is [[Parakkal Abdulla]] of [[Indian Union Muslim League|IUML]].
+
+== Local self-governed segments==
+Seven out of the eight [[Local governance in Kerala|local bodies]] included in the current Kuttiady Assembly constituency were part of the erstwhile [[Meppayur Assembly constituency]] before the [[Delimitation Commission of India|2008 delimitation]]. Kuttiady Assembly constituency is composed of the following local self-governed segments:<ref>{{cite web
+ |url         = http://www.ceo.kerala.gov.in/kozhikode.html
+ |website         = www.ceo.kerala.gov.in
+ |title         = Local Self Governments in Assembly Constituencies of Kozhikode District
+ |access-date         = 6 September 2019
+ |archive-date         = 8 September 2019
+ |archive-url         = https://web.archive.org/web/20190908212832/http://www.ceo.kerala.gov.in/kozhikode.html
+ |url-status         = dead
+ }}</ref>
+
+{| class="wikitable sortable" style="font-size: 95%;"
+!width="20px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="50px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[Ayancheri]]
+|Grama panchayat
+|[[Vatakara]]
+|-
+|2
+|[[Kunnummal]]
+|Grama panchayat 
+|Vatakara
+|-
+|3
+|[[Kuttiady]]
+|Grama panchayat
+|Vatakara
+|-
+|4
+|[[Purameri]]
+|Grama Panchayat
+|Vatakara
+|-
+|5
+|[[Maniyur (gram panchayat)|Maniyur]]
+|Grama panchayat
+|Vatakara
+|-
+|6
+|Thiruvallur
+|Grama panchayat
+|Vatakara
+|-
+|7
+|[[Velom]]
+|Grama panchayat
+|Vatakara
+|-
+|8
+|[[Villiappally]]
+|Grama panchayat
+|Vatakara
+|}
+
+== Members of Legislative Assembly ==
+The following list contains all members of [[Kerala Legislative Assembly]] who have represented the constituency:
+{| class="wikitable sortable"
+!Election
+!Niyama
+Sabha
+!Name
+! colspan=2 |Party
+! Tenure
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|13th
+|[[K. K. Lathika]]
+|{{Full party name with color|Communist Party of India (Marxist)}}
+|2011 – 2016
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|14th
+|[[Parakkal Abdulla]]
+|{{Full party name with color|Indian Union Muslim League}}
+|2016 – 2021
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|15th
+|[[K. P. Kunhammadkutty]]
+|{{Full party name with color|Communist Party of India (Marxist)}}
+|2021-2026
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|16th
+|[[Parakkal Abdulla]]
+|{{Full party name with color|Indian Union Muslim League}}
+|2026 –
+|}
+{{notelist}}
+
+== Election history ==
+===2026===
+
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Kuttiady}}
+{{Election box winning candidate with party link
+  |party      = Indian Union Muslim League
+  |candidate  = [[Parakkal Abdulla]]
+  |votes      = 88,197
+  |percentage = 49.52
+  |change     = {{up}}2.51
+}}
+{{Election box candidate with party link
+  |party      = CPI(M)
+  |candidate  = [[K. P. Kunhammadkutty]]
+  |votes      = 77,275
+  |percentage = 43.39
+  |change     = {{down}}3.81
+}}
+{{Election box candidate with party link
+  |party      = BJP
+  |candidate  = Ramdas Manaleri
+  |votes      = 12,035
+  |percentage = 6.76
+  |change     = {{up}}1.38
+}}
+{{Election box candidate with party link
+  |party      = None of the above
+  |candidate  = None of the above
+  |votes      = 390
+  |percentage = 0.22
+  |change     = {{up}}0.05
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Kunhammadkutty
+  |votes      = 114
+  |percentage = 0.06
+  |change     = 
+}}
+{{Election box candidate with party link
+  |party      = Independent 
+  |candidate  = Abdulla
+  |votes      = 95
+  |percentage = 0.05
+  |change     = 
+}}
+{{Election box margin of victory|
+   |votes      = 10,922
+   |percentage = 6.13
+   |change     = {{up}}5.94
+}}
+{{Election box turnout|
+   |votes      = 1,78,106
+   |percentage = 
+   |change     = 
+ }}
+{{Election box gain with party link|
+   |winner     = Indian Union Muslim League 
+   |loser      = CPI(M)
+   |swing      = {{up}}2.51
+}}
+{{Election box end}}
+
+=== 2021 ===
+
+There were 2,02,211 registered voters in the constituency for the 2021 election.
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Kuttiady}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[K. P. Kunhammadkutty]]|votes=80,143|percentage=47.2|change={{increase}}3.7|}}
+{{Election box candidate with party link|party=Indian Union Muslim League|candidate=[[Parakkal Abdulla]]|votes=79,810|percentage=47.01|change={{increase}}2.24|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P. P. Murali|votes=9,139|percentage=5.38|change={{decrease}}2.43}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=296|percentage=0.17|change={{decrease}}.7}}{{Election box candidate with party link|party=Independent politician|candidate=Suresh Babu M.K|votes=128|percentage=0.08|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=V. P. Pratheesh|votes=108|percentage=0.06|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=K. K Kunhammad Kutti|votes=80|percentage=0.05|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Abdulla S/o Pokker|votes=75|percentage=0.04|change=-}}{{Election box margin of victory||votes=333|percentage=0.19|change=}}
+{{Election box turnout||votes=1,64,404|percentage=81.30|change={{decrease}}4.18}}
+
+{{Election box gain with party link|winner=Communist Party of India (Marxist)|loser=Indian Union Muslim League|swing=}}{{Election box end}}
+* <span style="font-size: 9.0; font-family: 'Segoe UI',sans-serif">In 2021, Kuttiadi Assembly constituency had a total of 2,02,211 electors. The total number of polled votes was 1,64,404. Communist Party Of India (Marxist) candidate K. P. Kunhammed Kutti won and became MLA from this seat. He secured a total of 80,143 votes. Indian Union Muslim League candidate [[Parakkal Abdulla]] stood second with a total of 79,810 votes, losing by 333 votes.</span>
+
+=== 2016 ===
+There were 1,84,610 registered voters in the constituency for the 2016 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2016, Election commission of India|url=https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Kuttiady}}
+{{Election box winning candidate with party link|party=Indian Union Muslim League|candidate=[[Parakkal Abdulla]]|votes=71,809|percentage=45.50|change={{increase}}1.07|}}
+{{Election box candidate with party link|party=Communist Party of India (Marxist)|candidate=[[K. K. Lathika]]|votes=70,652|percentage=44.77|change={{decrease}}4.55|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=Ramadas Manaleri|votes=12,327|percentage=7.81|change={{increase}}3.41}}
+{{Election box candidate with party link|party=Welfare Party of India|candidate=P. C. Balakrishnan|votes=1,125|percentage=0.71|change=-}}{{Election box candidate with party link|party=Samajwadi Party|candidate=Sabu Kakkattil|votes=860|percentage=0.54|change=-}}{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=375|percentage=0.24|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=K. C. Kumaran|votes=220|percentage=0.14|change=-}}{{Election box candidate with party link|party=Peoples Democratic Party (India)|candidate=Naranathu Muhammad|votes=118|percentage=0.07|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Parakkal Abdulla Palliyath|votes=85|percentage=0.05|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=S. R. Khan Maniyoor|votes=76|percentage=0.05|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Aluva Aneesh|votes=57|percentage=0.04|change=-}}{{Election box candidate with party link|party=Independent politician|candidate=Paremmal Abdulla|votes=44|percentage=0.03|change=-}}{{Election box margin of victory||votes=1,157|percentage=0.73|change=}}
+{{Election box turnout||votes=1,57,810|percentage=85.48|change={{decrease}}2.24}}
+
+{{Election box gain with party link|winner=Indian Union Muslim League|loser=Communist Party of India (Marxist)|swing=}}{{Election box end}}
+* <span style="font-size: 9.0; font-family: 'Segoe UI',sans-serif">In 2016, Kuttiadi Assembly constituency had a total of 1,84,610 electors. The total number of valid votes was 1,57,810. Indian Union Muslim League candidate [[Parakkal Abdulla]] won and became MLA from this seat. He secured a total of 71,809 votes. Communist Party Of India (Marxist) candidate [[K. K. Lathika]] stood second with total 70,652 votes, losing by 1,157 votes.</span>
+
+=== 2011 ===
+There were 1,62,389 registered voters in the constituency for the 2011 election.<ref>{{cite web|title=Kerala Niyamasabha Election Results 2011, Election commission of India|url=https://old.eci.gov.in/files/file/3763-kerala-2011|access-date=11 March 2020|website=eci.gov.in}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Kuttiady}}
+{{Election box winning candidate with party link|party=Communist Party of India (Marxist)|candidate=[[K. K. Lathika]]|votes=70,258|percentage=49.32|change=|}}
+{{Election box candidate with party link|party=Indian Union Muslim League|candidate=Sooppy Narikkatteri|votes=63,286|percentage=44.43|change=|}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=V. K .Sajeevan|votes=6,272|percentage=4.40|change=}}
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Abdul Raheem|votes=1,045|percentage=0.73|change=}}{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=M. Sathi|votes=407|percentage=0.29|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Sooppy Thoduvayil Valappil Meethal|votes=333|percentage=0.23|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Lathika Valiyakulangara Kuniyil|votes=247|percentage=0.17|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Sooppy Alakkat|votes=209|percentage=0.15|change=}}{{Election box candidate with party link|party=Independent politician|candidate=Lathika Nidumanalkuni|votes=207|percentage=0.15|change=}}{{Election box candidate with party link|party=Socialist Unity Centre of India (Communist)|candidate=M. K. Rajan|votes=189|percentage=0.13|change=}}{{Election box margin of victory||votes=6,972|percentage=4.89|change=}}
+{{Election box turnout||votes=1,42,453|percentage=87.72|change=}}
+
+{{Election box new seat win|winner=Communist Party of India (Marxist)}}{{Election box end}}
+* <span style="font-size: 9.0; font-family: 'Segoe UI',sans-serif">In 2011, Kuttiadi Assembly constituency had a total of 1,62,389 electors. The total number of valid votes was 1,42,453. Communist Party Of India (Marxist) candidate [[K. K. Lathika]] won and became MLA from this seat. She secured a total of 70,258 votes. Muslim League Kerala State Committee candidate [[Sooppy Narikkatteri]] stood second with a total of 63,286 votes, losing by 6,972 votes.</span>
+
+== See also ==
+* [[Kuttiady]]
+* [[Meppayur (State Assembly constituency)]]
+* [[Kozhikode district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+
+[[Category:State assembly constituencies in Kozhikode district]]
+[[Category:Kuttiady area]]
+[[Category:2008 establishments in Kerala]]
+[[Category:Legislative Assembly constituencies of Indian states established in 2008]]

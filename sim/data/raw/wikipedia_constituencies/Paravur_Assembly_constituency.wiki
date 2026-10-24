@@ -1,0 +1,330 @@
+{{short description|Constituency of the Kerala legislative assembly in India}}
+{{Use dmy dates|date=April 2020}}
+{{Use Indian English|date=April 2020}}
+{{Infobox Indian constituency
+| name = Paravur
+| type = SLA
+| constituency_no = 78
+| map_image = File:Eranakulam district wise kerala assambly election 2016 constituency map.svg
+| map_caption = Paravur within Ernakulam district
+| state = [[Kerala]]
+| district = [[Ernakulam district|Ernakulam]]
+| loksabha_cons = [[Ernakulam Lok Sabha constituency|Ernakulam]]
+| established = 1957
+| electors = 2,01,478 (2021)
+| reservation = None
+| incumbent_image =
+| mla = [[V. D. Satheesan]]<br />{{small|[[Chief Minister of Kerala]]}}
+| party = [[File:Indian National Congress hand logo.svg|20px]] [[Indian National Congress|INC]]
+| alliance = {{legend2|{{party color|United Democratic Front (Kerala)}}|'''[[United Democratic Front (Kerala)|UDF]]'''|border=solid 1px #AAAAAA}}
+| latest_election_year = [[2026 Kerala Legislative Assembly election|2026]]
+}}
+'''Paravur Assembly constituency''' is one of the 140 [[Kerala Legislative Assembly|state legislative assembly]] constituencies in [[Kerala]], India. It is one of the seven assembly segments that constitute the [[Ernakulam Lok Sabha constituency]].<ref>{{cite web
+|url         = https://ernakulam.nic.in/legislative-assembly
+|title       = State Assembly Constituencies in Ernakulam district, Kerala
+}}</ref> 
+
+==Local self-governed segments==
+Paravur Assembly constituency is composed of the following local self-governed segments:<ref name="ekm">{{cite web
+ |url         = http://www.ceo.kerala.gov.in/ernakulam.html
+ |website         = Ceo.kerala.gov.in
+ |title         = State Assembly constituencies in Ernakulam district, Kerala.
+ |access-date         = 10 March 2021
+ |archive-date         = 14 March 2011
+ |archive-url         = https://web.archive.org/web/20110314055251/http://www.ceo.kerala.gov.in/ernakulam.html
+ |url-status         = dead
+ }}</ref>
+{| class="wikitable sortable"
+!width="30px" |Sl no.
+!width="100px" |Name
+!width="130px" |Status ([[Gram panchayat|Grama panchayat]]/[[Municipality]])
+!width="100px" |[[Tehsil|Taluk]]
+|-
+|1
+|[[North Paravur]]
+|Municipality
+|[[Paravur Taluk|Paravur]]
+|-
+|2
+|[[Chendamangalam]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|3
+|[[Chittatukara]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|4
+|[[Ezhikkara]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|5
+|[[Kottuvally]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|6
+|[[Puthanvelikkara]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|7
+|[[Varappuzha]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|-
+|8
+|[[Vadakkekara]]
+|Grama panchayat
+|[[Paravur Taluk|Paravur]]
+|}
+
+== Members of the Legislative Assembly ==
+{| class="wikitable sortable"
+!Election
+!Name
+! colspan="2" |Party
+|-
+|[[1957 Kerala Legislative Assembly election|1957]]
+|[[N. Sivan Pillai]]
+|{{Full party name with color|Communist Party of India}}
+|-
+|[[1960 Kerala Legislative Assembly election|1960]]
+|[[K. A. Damodara Menon]]
+| {{Full party name with color|rowspan=4|Indian National Congress}}
+|-
+|[[1967 Kerala Legislative Assembly election|1967]]
+| rowspan="2" |[[K. T. George]]
+|-
+|[[1970 Kerala Legislative Assembly election|1970]]
+|-
+|[[1977 Kerala Legislative Assembly election|1977]]
+|[[Xavier Arakkal]]
+|-
+|[[1980 Kerala Legislative Assembly election|1980]]
+|[[A. C. Jose]]
+|{{Full party name with color|Indian National Congress (Urs)|dab=yes}}
+|-
+|[[1982 Kerala Legislative Assembly election|1982]]
+| rowspan="2" |[[N. Sivan Pillai]]
+| {{Full party name with color|rowspan=4|Communist Party of India}}
+|-
+|[[1987 Kerala Legislative Assembly election|1987]]
+|-
+|[[1991 Kerala Legislative Assembly election|1991]]
+| rowspan="2" |[[P. Raju]]
+|-
+|[[1996 Kerala Legislative Assembly election|1996]]
+|-
+|[[2001 Kerala Legislative Assembly election|2001]]
+| rowspan="6" |[[V. D. Satheesan]]
+| {{Full party name with color|rowspan=6|Indian National Congress}}
+|-
+|[[2006 Kerala Legislative Assembly election|2006]]
+|-
+|[[2011 Kerala Legislative Assembly election|2011]]
+|-
+|[[2016 Kerala Legislative Assembly election|2016]]
+|-
+|[[2021 Kerala Legislative Assembly election|2021]]
+|-
+|[[2026 Kerala Legislative Assembly election|2026]]
+|}
+
+{{notelist}}
+
+== Election results ==
+Percentage change (±%) denotes the change in the number of votes from the immediate previous election.
+
+===2026===
+{{Election box begin | title=[[2026 Kerala Legislative Assembly election]]: Paravur<ref>{{Cite web|url=https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S1178.htm|title=Election Commission of India|website=Results.eci.gov.in}}</ref>}}
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=78,658|percentage=49.2|change={{decrease}}2.67}}
+{{Election box  candidate with party link|party=Communist Party of India|candidate=[[E. T. Tyson]]|votes=58,058|percentage=36.3|change={{decrease}}2.14}}
+{{Election box candidate with party link|party=BJP|candidate=Valsala Prasanna Kumar|votes=20,377|percentage=12.7|change={{increase}}4.53}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=935|percentage=0.58|change=}}
+{{Election box margin of victory|
+   |votes      =20,600 
+   |percentage =12.7 
+   |change     =
+}}
+{{Election box turnout||votes=1,59,555|percentage=|change=}}
+{{Election box hold with party link|
+   |winner     =Indian National Congress 
+   |swing      = 
+}}
+{{Election box end}}
+
+{| class="wikitable"
+|+ Local-body-wise results
+! Local body !! No. of booths !! UDF !! LDF !! BJP !! Leading alliance !! Lead
+|-
+| Vadakkekara || 40 || 10,369 || 10,457 || 2,820 || LDF || 88
+|-
+| Puthenvelikkara || 18 || 6,256 || 4,538 || 947 || UDF || 1,718
+|-
+| Chendamangalam || 34 || 11,441 || 8,563 || 2,521 || UDF || 2,878
+|-
+| Chittattukara || 21 || 3,891 || 3,298 || 1,168 || UDF || 593
+|-
+| North Paravur Municipality || 23 || 6,192 || 5,241 || 1,641 || UDF || 951
+|-
+| Kottuvally || 43 || 7,570 || 4,841 || 2,954 || UDF || 2,729
+|-
+| Ezhikkara || 18 || 6,469 || 4,673 || 1,564 || UDF || 1,796
+|-
+| Varappuzha || 25 || 10,108 || 4,636 || 1,928 || UDF || 5,472
+|-
+! Total EVM !! 222 !! 77,360 !! 57,121 !! 20,163 !! UDF !! 20,239
+|-
+! Postal ballots !! — !! 214 !! 937 !! 1,298 !! UDF !! 361
+|-
+! Total !! — !! 77,574 !! 58,058 !! 21,461 !! UDF !! 20,600
+|}
+
+=== 2021 ===
+There were 2,01,478 registered voters in the constituency for the 2021 Kerala Assembly election.<ref>{{Cite web |url=https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |title=Legislative Assembly 2021 |archive-url=https://web.archive.org/web/20260121075941/https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf |website=Ceo.kerala.gov.in |archive-date=21 January 2026|url-status=live}}</ref>
+
+{{Election box begin|title=[[2021 Kerala Legislative Assembly election]]: Paravur<ref>[https://old.eci.gov.in/files/file/13827-kerala-general-legislative-election-2021/] {{dead link|date=September 2026}}</ref>}}
+{{Election box winning candidate with party link
+  |party      = Indian National Congress
+  |candidate  = [[V. D. Satheesan]]
+  |votes      = 82,264
+  |percentage = 51.87
+  |change     = {{gain}}5.17
+}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=M. T. Nixon|votes=60,963|percentage=38.44|change={{gain}}4.59}}
+{{Election box candidate with party link|party=Bharath Dharma Jana Sena|candidate=A. B. Jayaprakash|votes=12,964|percentage=8.17|change={{loss}}9.33}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=1,113|percentage=0.70|change={{gain}}0.14}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=N. K. Biju|votes=724|percentage=0.46|change={{gain}}0.11}}
+{{Election box candidate with party link|party=Independent politician|candidate=Sathyaneasan Ezhikkara|votes=287|percentage=0.18|change=–}}
+{{Election box candidate with party link|party=Independent politician|candidate=Prasanth|votes=279|percentage=0.18|change=–}}
+{{Election box margin of victory
+  |votes      = 21,301
+  |percentage = 13.47
+  |change     = {{gain}}0.62
+}}
+{{Election box turnout|votes=1,59,217|percentage=79.02|change={{loss}}4.92}}
+{{Election box hold with party link
+  |winner = Indian National Congress
+  |swing  = {{gain}}5.17
+}}
+{{Election box end}}
+
+=== 2016 ===
+There were 1,91,307 registered voters in the constituency for the 2016 Kerala Assembly election.<ref>[https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016] {{dead link|date=September 2026}}</ref></ref>
+{{Election box begin|title=[[2016 Kerala Legislative Assembly election]]: Paravur<ref>[https://old.eci.gov.in/files/file/3767-kerala-general-legislative-election-2016/] {{dead link|date=September 2026}}</ref></ref>}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=74,985|percentage=46.70|change={{decrease}}5.08|}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=Sarada Mohan|votes=54,351|percentage=33.85|change={{decrease}}10.06|}}
+{{Election box candidate with party link||party=Bharath Dharma Jana Sena|BDJS|candidate=Hari Vijayan|votes=28,097|percentage=17.50|change=''New''}}
+
+{{Election box candidate with party link|party=Social Democratic Party of India|candidate=Faizal|votes=923|percentage=0.57|change=–}}
+{{Election box candidate with party link|party=None of the above|candidate=None of the above|votes=900|percentage=0.56|change=''New''}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=Sijikumar K. K.|votes=557|percentage=0.35|change={{increase}}0.06}}
+{{Election box candidate with party link|party=Independent (politician)|candidate=Shinsa Selvaraj|votes=302|percentage=0.19|change=–}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Sathyaneasan|votes=261|percentage=0.16|change=–}}{{Election box candidate with party link|party=Communist Party of India (Marxist–Leninist) Liberation|candidate=Jose Thomas|votes=200|percentage=0.12|change=–}}{{Election box margin of victory||votes=20,364|percentage=12.85|change={{increase}}4.98}}
+{{Election box turnout||votes=1,60,576|percentage=83.94|change={{decrease}}0.26}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing={{decrease}}5.08}}{{Election box end}}
+
+=== 2011 ===
+There were 1,71,172 registered voters in the constituency for the 2011 Kerala Assembly election.<ref>[https://old.eci.gov.in/files/file/3763-kerala-2011] {{dead link|date=September 2026}}</ref>
+
+{{Election box begin|title=[[2011 Kerala Legislative Assembly election]]: Paravur<ref>[https://old.eci.gov.in/files/file/3763-kerala-2011/ ] {{dead link|date=September 2026}}</ref>}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=74,632|percentage=51.78|change={{gain}}0.72}}{{Election box candidate with party link|party=Communist Party of India|candidate=[[Pannian Ravindran]]|votes=62,955|percentage=43.91|change={{gain}}0.64}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=E. S. Purushottaman|votes=3,934|percentage=2.73|change={{loss}}0.13}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=K. K. Jyothivas|votes=754|percentage=0.52|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=P. P. Raveendran|votes=493|percentage=0.34|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=M. Manoj|votes=414|percentage=0.29|change={{gain}}0.63}}
+
+{{Election box margin of victory||votes=11,349|percentage=7.87|change={{loss}}0.08}}
+{{Election box turnout||votes=1,44,124|percentage=84.20|change={{loss}}9.19}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2006 ===
+There were 1,33,426 registered voters in the constituency for the 2006 election.
+
+{{Election box begin|title=[[2006 Kerala Legislative Assembly election]]: Paravur<ref>[https://old.eci.gov.in/files/file/3762-kerala-2006/] {{dead link|date=September 2026}}</ref>}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=51,099|percentage=51.1|change={{gain}}1.0}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=K M Dinakaran|votes=43,307|percentage=43.3|change={{gain}}0.8}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=V N Sunilkumar|votes=2,859|percentage=2.9|change={{loss}}2.1}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=Satheesan V T|votes=1,232|percentage=1.2|change=-|}}
+{{Election box candidate with party link|party=Bahujan Samaj Party|candidate=P S Kaladharan|votes=924|percentage=0.9|change=}}
+{{Election box candidate with party link|party=Independent politician|candidate=M K Vijayan|votes=655|percentage=0.7|change=-|}}
+
+
+{{Election box margin of victory||votes=7,792|percentage=7.8|change={{gain}}0.2}}
+{{Election box turnout||votes=1,00,082|percentage=75.0|change={{gain}}5.0}}
+
+{{Election box hold with party link|winner=Indian National Congress|swing=}}{{Election box end}}
+
+=== 2001 ===
+There were 1,39,275 registered voters in the constituency for the 2001 election.
+
+{{Election box begin|title=[[2001 Kerala Legislative Assembly election]]: Paravur<ref>[https://old.eci.gov.in/files/file/3760-kerala-2001/] {{dead link|date=September 2026}}</ref>}}
+
+{{Election box winning candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=48,859|percentage=50.1|change={{gain}}6.4}}
+{{Election box candidate with party link|party=Communist Party of India|candidate=[[P. Raju]]|votes=41,425|percentage=42.5|change={{loss}}2.4}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=V N Sunilkumar|votes=4,904|percentage=5.0|change={{gain}}0.3}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=P T Satheesan|votes=1,376|percentage=1.4|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=P S Rajagopalan|votes=943|percentage=1.0|change=-|}}
+{{Election box margin of victory||votes=7,434|percentage=7.6|change={{gain}}6.4}}
+{{Election box turnout||votes=97,515|percentage=70.0|change={{loss}}3.2}}
+{{Election box gain with party link|
+   |winner     = Indian National Congress
+   |loser      = Communist Party of India
+   |swing      = 
+}}
+{{Election box end}}
+
+=== 1996 ===
+There were 1,25,924 registered voters in the constituency for the 1996 election.
+
+{{Election box begin|title=[[1996 Kerala Legislative Assembly election]]: Paravur<ref>{{Cite web | title=Kerala 1996 - Kerala - Election Commission of India | url=https://old.eci.gov.in/files/file/3759-kerala-1996/ | archive-url=https://web.archive.org/web/20240317175335/https://old.eci.gov.in/files/file/3759-kerala-1996/ | access-date=2026-09-15 | archive-date=2024-03-17}}</ref>}}
+
+{{Election box winning candidate with party link|party=Communist Party of India|candidate= [[P. Raju]]|votes=39,723|percentage=44.9|change={{loss}}3.4}}
+{{Election box  candidate with party link|party=Indian National Congress|candidate=[[V. D. Satheesan]]|votes=38,607|percentage=43.7|change=}}
+{{Election box candidate with party link|party=Bharatiya Janata Party|candidate=P S  Aravindakshan|votes=4,141|percentage=4.7|change=-|}}
+
+{{Election box candidate with party link|party=Independent politician|candidate=A Sivaprasad|votes=2,632|percentage=3.0|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Sachidanandan Nakulan|votes=2,349|percentage=2.7|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=N S Menon|votes=219|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=V Ravindranathan Menon|votes=197|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Muhammadunny Abdurehiman|votes=149|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Madhavan Pillai|votes=134|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=V A A Hakeem|votes=99|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Pa Niyamathulla|votes=84|percentage=|change=-|}}
+{{Election box candidate with party link|party=Independent politician|candidate=Peethambaran|votes=71|percentage=|change=-|}}
+
+{{Election box margin of victory||votes=1,116|percentage=1.2|change={{loss}}1.9}}
+{{Election box turnout||votes=92,109|percentage=73.2|change={{loss}}1.6}}
+
+{{Election box hold with party link|winner=Communist Party of India|swing=}}{{Election box end}}
+
+== See also ==
+
+* [[North Paravur]]
+* [[South Paravur]]
+* [[Ernakulam district]]
+* [[List of constituencies of the Kerala Legislative Assembly]]
+* [[2016 Kerala Legislative Assembly election]]
+
+== References ==
+{{reflist}}
+
+{{Kerala Assembly Constituencies}}
+
+{{Kerala Niyamasabha elections}}
+[[Category:Assembly constituencies of Kerala]]
+[[Category:State assembly constituencies in Ernakulam district]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1957]]
+[[Category:1957 establishments in Kerala]]

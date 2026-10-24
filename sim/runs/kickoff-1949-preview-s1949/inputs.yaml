@@ -1,0 +1,58 @@
+run_id: kickoff-1949-preview-s1949
+engine: kickoff
+period: '1949'
+seed: 1949
+date_run: '2026-10-22'
+inputs:
+  mode: preview
+  n_mc: 200
+  assumptions: A-L1..A-L8 (periods/y1949.py)
+  branches:
+  - agitation
+  - parliamentary
+  - insurrection
+  - insurrection+repress
+  k7:
+    commonwealth:
+      q: 'If Kerala applies after the London Declaration: admitted in 1949-50 with
+        its own monarch'
+      base: 0.6
+      mods:
+        'London Declaration: the King as Head of the Commonwealth, members may be republics': 1.0
+        no precedent yet for a member with its own monarch (Malaya 1957): 0.7
+        India, a member, sponsors: 1.2
+        'armed neutrality: no defence agreement with Britain': 0.9
+    who:
+      q: WHO admits Kerala at the 2nd World Health Assembly (Rome, June 1949)
+      base: 0.85
+      mods:
+        a UN member since November 1948: 1.1
+    imf:
+      q: IMF and World Bank membership approved in 1949
+      base: 0.5
+      mods:
+        a UN member: 1.1
+        a currency pegged 1:1 to a member's (no separate par value needed): 1.1
+    gatt:
+      q: GATT accession at the Annecy round (April-August 1949)
+      base: 0.35
+      mods:
+        own tariff schedule ready (Treaty of Friendship terms): 1.2
+        small, late applicant: 0.85
+    fifa:
+      q: FIFA admits the Kerala Football Association at the 1950 congress
+      base: 0.7
+      mods: {}
+    pakistan_mission:
+      q: 'If Kerala opens a mission in Karachi: India objects formally'
+      base: 0.25
+      mods:
+        Kashmir war just ended in a ceasefire (1 Jan 1949): 1.3
+        the mission is a trade commission only: 0.4
+  cpk_lines:
+    agitation: 0.55
+    insurrection: 0.2
+    parliamentary: 0.25
+  wpi_1949: 0.03
+  deval: 0.305
+shocks: []

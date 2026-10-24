@@ -1,0 +1,40 @@
+# Approved legislature shocks (engine: legislature; see sim/kerala_sim/legislature/README.md). The canon legislature
+# state at the end of 1948 is sim/runs/leg-1947-1948-s1948/legislature_state.json.
+- id: leg-ca-call-1948
+  engine: legislature
+  type: constitution
+  decision: call
+  value: {mover: government_resolution, by: Pattom A. Thanu Pillai, session: 1948-winter, adopted: "1948-11-12", vote: "137-11"}
+  years: [1948]
+  kind: alternate
+  approved: true
+  reason: "Direction 7 (user 2026-10-20); the call as simulated in leg-1947-1948-s1948, approved with the batch 2026-10-20"
+- id: leg-ca-form-1949
+  engine: legislature
+  type: constitution
+  decision: form
+  value: assembly_as_ca
+  years: [1949]
+  months: [1]
+  kind: alternate
+  approved: true
+  reason: "The sitting Assembly as the constituent body (79% in the engine's form options); approved 2026-10-20. First sitting February 1949"
+- id: leg-ca-questions-1950-51
+  engine: legislature
+  type: constitution
+  decision: question
+  value: "the eight chapter decisions as drawn in world-1947-08_1951-02-month-1950-s1950 (Feb 1950 - Jan 1951) and world-1951-03_1951-12-month-1951-s1951 (Mar 1951)"
+  years: [1950, 1951]
+  kind: alternate
+  approved: true
+  reason: "1950 chapters accepted 2026-10-22; the State Council (Jan 1951) and electoral (Mar 1951) chapters approved with the 1951 batch 2026-10-23. Applied by periods/y1951_approve.py"
+- id: leg-ca-adopt-1951
+  engine: legislature
+  type: constitution
+  decision: adopt
+  value: {adopted: "1951-07-25", vote: "120-29", plebiscite: false, commencement: "1951-09-25"}
+  years: [1951]
+  months: [7]
+  kind: alternate
+  approved: true
+  reason: "User 2026-10-23: the 1951 batch as drawn, the adoption without a plebiscite. Commencement: the engine's two-month lag; the day is Claude's choice"

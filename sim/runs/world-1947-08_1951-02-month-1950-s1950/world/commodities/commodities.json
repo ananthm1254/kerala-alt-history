@@ -1,0 +1,304 @@
+{
+  "state": {
+    "fund": {
+      "rubber": 411.0486415711947,
+      "pepper": 148.95362517453583,
+      "tea": 7.6996473760630835,
+      "coir": 0.0
+    },
+    "below_run": {
+      "rubber": 0,
+      "pepper": 0,
+      "tea": 0,
+      "coir": 0
+    },
+    "released_any": {
+      "rubber": false,
+      "pepper": false,
+      "tea": false,
+      "coir": false
+    }
+  },
+  "history": {
+    "1950-01": {
+      "label": "1950-01",
+      "active": false
+    },
+    "1950-02": {
+      "label": "1950-02",
+      "active": false
+    },
+    "1950-03": {
+      "label": "1950-03",
+      "active": false
+    },
+    "1950-04": {
+      "label": "1950-04",
+      "active": false
+    },
+    "1950-05": {
+      "label": "1950-05",
+      "active": false
+    },
+    "1950-06": {
+      "label": "1950-06",
+      "active": false
+    },
+    "1950-07": {
+      "label": "1950-07",
+      "active": false
+    },
+    "1950-08": {
+      "label": "1950-08",
+      "active": true,
+      "rel": {
+        "rubber": 3.5029787234042558,
+        "pepper": 1.549154470703832,
+        "tea": 0.9767268201617924
+      },
+      "export_value_lakh": {
+        "rubber": 112.09531914893618,
+        "pepper": 112.3136991260278,
+        "tea": 104.18419415059118
+      },
+      "duty_lakh": {
+        "rubber": 40.04765957446809,
+        "pepper": 19.906849563013907,
+        "tea": 0.0
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 40.04765957446809,
+        "pepper": 19.906849563013907,
+        "tea": 0.0
+      },
+      "duty_total_lakh": 59.954509137482,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 59.954509137482,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1950-09": {
+      "label": "1950-09",
+      "active": true,
+      "rel": {
+        "rubber": 3.8295253682487727,
+        "pepper": 1.5617727672338002,
+        "tea": 1.0036092097075298
+      },
+      "export_value_lakh": {
+        "rubber": 122.54481178396072,
+        "pepper": 113.2285256244505,
+        "tea": 107.05164903546985
+      },
+      "duty_lakh": {
+        "rubber": 45.27240589198036,
+        "pepper": 20.364262812225252,
+        "tea": 0.19249118440158716
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 85.32006546644845,
+        "pepper": 40.271112375239156,
+        "tea": 0.19249118440158716
+      },
+      "duty_total_lakh": 65.82915988860721,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 125.7836690260892,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1950-10": {
+      "label": "1950-10",
+      "active": true,
+      "rel": {
+        "rubber": 4.482880523731588,
+        "pepper": 1.5743910637637688,
+        "tea": 1.0036092097075298
+      },
+      "export_value_lakh": {
+        "rubber": 143.4521767594108,
+        "pepper": 114.14335212287321,
+        "tea": 107.05164903546985
+      },
+      "duty_lakh": {
+        "rubber": 55.7260883797054,
+        "pepper": 20.821676061436616,
+        "tea": 0.19249118440158716
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 141.04615384615386,
+        "pepper": 61.092788436675775,
+        "tea": 0.3849823688031743
+      },
+      "duty_total_lakh": 76.74025562554361,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 202.5239246516328,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1950-11": {
+      "label": "1950-11",
+      "active": true,
+      "rel": {
+        "rubber": 5.136235679214402,
+        "pepper": 1.5870093602937374,
+        "tea": 0.9946484131922839
+      },
+      "export_value_lakh": {
+        "rubber": 164.35954173486087,
+        "pepper": 115.05817862129594,
+        "tea": 106.0958307405103
+      },
+      "duty_lakh": {
+        "rubber": 66.17977086743043,
+        "pepper": 21.279089310647976,
+        "tea": 0.0
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 207.22592471358428,
+        "pepper": 82.37187774732375,
+        "tea": 0.3849823688031743
+      },
+      "duty_total_lakh": 87.45886017807841,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 289.9827848297112,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1950-12": {
+      "label": "1950-12",
+      "active": true,
+      "rel": {
+        "rubber": 4.488379705400982,
+        "pepper": 1.5996276568237058,
+        "tea": 0.9632856253889235
+      },
+      "export_value_lakh": {
+        "rubber": 143.62815057283143,
+        "pepper": 115.97300511971865,
+        "tea": 102.75046670815185
+      },
+      "duty_lakh": {
+        "rubber": 55.814075286415715,
+        "pepper": 21.736502559859332,
+        "tea": 0.0
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 263.03999999999996,
+        "pepper": 104.10838030718308,
+        "tea": 0.3849823688031743
+      },
+      "duty_total_lakh": 77.55057784627505,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 367.5333626759862,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1951-01": {
+      "label": "1951-01",
+      "active": true,
+      "rel": {
+        "rubber": 5.357250409165303,
+        "pepper": 1.6122459533536742,
+        "tea": 1.03497199751089
+      },
+      "export_value_lakh": {
+        "rubber": 171.4320130932897,
+        "pepper": 116.88783161814135,
+        "tea": 110.39701306782827
+      },
+      "duty_lakh": {
+        "rubber": 69.71600654664485,
+        "pepper": 22.193915809070685,
+        "tea": 1.8651732005807986
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 332.7560065466448,
+        "pepper": 126.30229611625377,
+        "tea": 2.2501555693839728
+      },
+      "duty_total_lakh": 93.77509555629634,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 461.30845823228253,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1951-02": {
+      "label": "1951-02",
+      "active": true,
+      "rel": {
+        "rubber": 5.89328968903437,
+        "pepper": 1.6248642498836428,
+        "tea": 1.1021779713752333
+      },
+      "export_value_lakh": {
+        "rubber": 188.58527004909985,
+        "pepper": 117.80265811656407,
+        "tea": 117.5656502800249
+      },
+      "duty_lakh": {
+        "rubber": 78.29263502454992,
+        "pepper": 22.651329058282045,
+        "tea": 5.449491806679111
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "fund_lakh": {
+        "rubber": 411.0486415711947,
+        "pepper": 148.95362517453583,
+        "tea": 7.6996473760630835
+      },
+      "duty_total_lakh": 106.39345588951107,
+      "release_total_lakh": 0.0,
+      "fund_total_lakh": 567.7019141217936,
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    }
+  }
+}

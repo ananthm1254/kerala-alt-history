@@ -1,0 +1,289 @@
+{{short description|Legislative Assembly constituency in Karnataka State, India}}
+{{Use Indian English|date=February 2023}}
+{{Use dmy dates|date=February 2021}}
+{{Infobox Indian constituency
+| name         = Kundapura
+| type  = SLA
+| constituency_no    =  119
+| map_image = 119-Kundapura constituency.svg
+| established  = 1951
+| state        = [[Karnataka]]
+| district     = [[Udupi district|Udupi]]
+| loksabha_cons = [[Udupi Chikmagalur Lok Sabha constituency|Udupi Chikmagalur]]
+| reservation  = None
+| electors     = {{formatnum:209592}}<ref name=election2023>{{cite web |url=https://old.eci.gov.in/files/file/15163-karnataka-2023/ |title=Karnataka Legislative Assembly Election - 2023 |publisher=[[Election Commission of India]] |website=eci.gov.in |access-date=24 July 2023 |url-access=limited}}</ref>{{update after|2028|7}}
+| mla          = Kiran Kumar Kodgi
+| party        = [[Bharatiya Janata Party]]
+| latest_election_year = [[2023 Karnataka Legislative Assembly election|2023]]
+| preceded_by  = [[Halady Srinivas Shetty]]
+}}
+
+'''Kundapura Assembly constituency''' is one of the 224 [[Karnataka Legislative Assembly|Legislative Assembly]] constituencies of [[Karnataka]] in [[India]].<ref name=electors2019>{{cite web |url=https://www.ceokarnataka.kar.nic.in/PCELE2019/GE2019_VOTERS_COUNT.pdf |title=Karnataka Loksabha Elections - 2019 - Voters Count |website=ceokarnataka.kar.nic.in |accessdate= 10 February 2021}}</ref>
+
+It is part of [[Udupi district]]. [[Kiran Kumar Kodgi]] is the current MLA from Kundapura.
+
+==Members of the Legislative Assembly==
+{| class="wikitable sortable"
+|-
+! Election
+! Member
+! colspan=2|Party
+|-
+| bgcolor="#ABDADC" | [[1952 Madras State Legislative Assembly election|1952]] || Manjayya Shetty || {{Full party name with color|Indian National Congress}}
+|-
+| bgcolor="#FFF58A" | [[1957 Mysore State Legislative Assembly election|1957]] || V. Srinivasa Shetty || {{Full party name with color|Praja Socialist Party}}
+|-
+| bgcolor="#FFF58A" | [[1962 Mysore State Legislative Assembly election|1962]] || [[S. S. Kolkebail]] || {{Full party name with color|Indian National Congress}}
+|-
+| bgcolor="#FFF58A" | [[1967 Mysore State Legislative Assembly election|1967]] || rowspan="2" | Winnifged. E. Fernandes || {{Full party name with color|Praja Socialist Party}}
+|-
+| bgcolor="#FFF58A" | [[1972 Mysore State Legislative Assembly election|1972]] || {{Full party name with color|Indian National Congress}}
+|-
+| [[1978 Karnataka Legislative Assembly election|1978]] || Kaup Sanjiva Shetty || {{Full party name with color|Janata Party}}
+|-
+| [[1983 Karnataka Legislative Assembly election|1983]] || rowspan="4" | [[K. Prathapachandra Shetty]] || {{Full party name with color|Indian National Congress|rowspan=4}}
+|-
+| [[1985 Karnataka Legislative Assembly election|1985]]
+|-
+| [[1989 Karnataka Legislative Assembly election|1989]]
+|-
+| [[1994 Karnataka Legislative Assembly election|1994]]
+|-
+| [[1999 Karnataka Legislative Assembly election|1999]] || rowspan="5" | [[Halady Srinivas Shetty]] || {{Full party name with color|Bharatiya Janata Party|rowspan=3}}
+|-
+| [[2004 Karnataka Legislative Assembly election|2004]]
+|-
+| [[2008 Karnataka Legislative Assembly election|2008]]
+|-
+| [[2013 Karnataka Legislative Assembly election|2013]] || {{Full party name with color|Independent politician}}
+|-
+| [[2018 Karnataka Legislative Assembly election|2018]] || {{Full party name with color|Bharatiya Janata Party|rowspan=2}}
+|-
+| [[2023 Karnataka Legislative Assembly election|2023]] || [[Kiran Kumar Kodgi]]
+|}
+
+==Election results==
+=== Assembly Election 2023 ===
+{{Election box begin |title = [[2023 Karnataka Legislative Assembly election]] : Kundapura <ref name=election2023/><ref name="Karnataka Assembly Elections 2023: Kundapur">{{cite news |title=Karnataka Assembly Elections 2023: Kundapur |url=https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10119.htm?ac=119 |access-date=6 May 2025 |work= |publisher=Election Commission of India |date=13 May 2023 |archive-url=https://web.archive.org/web/20250506091432/https://results.eci.gov.in/ResultAcGenMay2023/ConstituencywiseS10119.htm?ac=119 |archive-date=6 May 2025}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Kiran Kumar Kodgi]] |party = Bharatiya Janata Party |votes = 102,424 |percentage = 61.16% |change = {{decrease}}4.04 }}
+{{Election box candidate with party link |candidate = Dinesh Hegde Molahalli |party = Indian National Congress |votes = 60,868 |percentage = 36.35% |change = {{increase}}6.71 }}
+{{Election box candidate with party link |candidate = Arun Deepak Mendonca |party = Uttama Prajaakeeya Party |votes = 1,257 |percentage = 0.75% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,141 |percentage = 0.68% |change = {{decrease}}0.46 }}
+{{Election box candidate with party link |candidate = Ramesh |party = Janata Dal (Secular) |votes = 1,053 |percentage = 0.63% |change = {{decrease}}1.08 }}
+{{Election box margin of victory |votes = 41,556 |percentage = 24.81% |change = {{decrease}}10.74 }}
+{{Election box turnout |votes = 167,594 |percentage = 79.96% |change = {{increase}}0.41 }}
+{{Election box total valid |votes= 167,471}}
+{{Election box registered electors |reg. electors = 209,592 |ref = |change = {{increase}}5.00 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{decrease}}4.04 }}
+{{Election box end}}
+
+=== Assembly Election 2018 ===
+{{Election box begin |title = [[2018 Karnataka Legislative Assembly election]] : Kundapura <ref name=election2018>{{cite web |url=https://old.eci.gov.in/files/file/6933-karnataka-2018/ |title=Karnataka Legislative Assembly Election - 2018 |website=Election Commission of India |accessdate= 4 February 2021}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Halady Srinivas Shetty]] |party = Bharatiya Janata Party |votes = 103,434 |percentage = 65.20% |change = {{increase}}54.71 }}
+{{Election box candidate with party link |candidate = Rakesh Malli |party = Indian National Congress |votes = 47,029 |percentage = 29.64% |change = {{increase}}0.78 }}
+{{Election box candidate with party link |candidate = Thekkatte Prakash Shetty |party = Janata Dal (Secular) |votes = 2,712 |percentage = 1.71% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Rajiv Kotian |party = Janata Dal (United) |votes = 2,628 |percentage = 1.66% |change = ''New'' }}
+{{Election box candidate with party link |candidate = None of the above |party = None of the above |votes = 1,813 |percentage = 1.14% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sudhakara Soorgoli |party = Republican Party of India (A) |votes = 1,028 |percentage = 0.65% |change = ''New'' }}
+{{Election box margin of victory |votes = 56,405 |percentage = 35.55% |change = {{increase}}6.21 }}
+{{Election box turnout |votes = 158,794 |percentage = 79.55% |change = {{increase}}3.13 }}
+{{Election box total valid |votes= 158,644}}
+{{Election box registered electors |reg. electors = 199,617 |ref = |change = {{increase}}9.71 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Independent politician |swing = {{increase}}7.00 }}
+{{Election box end}}
+
+=== Assembly Election 2013 ===
+{{Election box begin |title = [[2013 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web |title=Statistical Report on General Election, 2013 : To the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |website=eci.nic.in |publisher=[[Election Commission of India]] |access-date=2014-04-03 |archive-url=https://web.archive.org/web/20131220034253/http://eci.nic.in/eci_main/StatisticalReports/AE2013/StatReports2013.pdf |archive-date=2013-12-20 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Halady Srinivas Shetty]] |party = Independent politician |votes = 80,563 |percentage = 58.20% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Mallyadi Shivarama Shetty |party = Indian National Congress |votes = 39,952 |percentage = 28.86% |change = {{decrease}}8.51 }}
+{{Election box candidate with party link |candidate = Kishore Kumar |party = Bharatiya Janata Party |votes = 14,524 |percentage = 10.49% |change = {{decrease}}47.00 }}
+{{Election box candidate with party link |candidate = Srinivasa. H |party = Independent politician |votes = 2,442 |percentage = 1.76% |change = ''New'' }}
+{{Election box margin of victory |votes = 40,611 |percentage = 29.34% |change = {{increase}}9.23 }}
+{{Election box turnout |votes = 139,037 |percentage = 76.42% |change = {{decrease}}2.20 }}
+{{Election box total valid |votes= 138,430}}
+{{Election box registered electors |reg. electors = 181,949 |ref = |change = {{increase}}14.69 }}
+{{Election box gain |winner = Independent politician |loser = Bharatiya Janata Party |swing = {{increase}}0.71 }}
+{{Election box end}}
+
+=== Assembly Election 2008 ===
+{{Election box begin |title = [[2008 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web |title=General Election Karnataka Legislative Assembly 2008 Election Statistics |url=https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |publisher=Government of Karnataka |archive-url=https://web.archive.org/web/20210201232433/https://www.ceokarnataka.kar.nic.in/PDFS/Previous%20Elections/Election%20Statistics%202008%20Final.pdf |archive-date=1 February 2021 |url-status=dead}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Halady Srinivas Shetty]] |party = Bharatiya Janata Party |votes = 71,695 |percentage = 57.49% |change = {{increase}}1.74 }}
+{{Election box candidate with party link |candidate = K. Jayaprakash Hegde |party = Indian National Congress |votes = 46,612 |percentage = 37.37% |change = {{increase}}0.22 }}
+{{Election box candidate with party link |candidate = Mahammad Hussain |party = Samajwadi Party |votes = 2,493 |percentage = 2.00% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Oswald Fernandes |party = Bahujan Samaj Party |votes = 2,010 |percentage = 1.61% |change = ''New'' }}
+{{Election box candidate with party link |candidate = B. T. Manjunath Poojari |party = Janata Dal (Secular) |votes = 1,906 |percentage = 1.53% |change = ''New'' }}
+{{Election box margin of victory |votes = 25,083 |percentage = 20.11% |change = {{increase}}1.50 }}
+{{Election box turnout |votes = 124,719 |percentage = 78.62% |change = {{increase}}11.39 }}
+{{Election box total valid |votes= 124,716}}
+{{Election box registered electors |reg. electors = 158,643 |ref = |change = {{increase}}0.77 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}1.74 }}
+{{Election box end}}
+
+=== Assembly Election 2004 ===
+{{Election box begin |title = [[2004 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 2004 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-url=https://web.archive.org/web/20101006204912/http://eci.nic.in/eci_main/StatisticalReports/SE_2004/StatisticalReports_KT_2004.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Halady Srinivas Shetty]] |party = Bharatiya Janata Party |votes = 58,923 |percentage = 55.75% |change = {{increase}}5.62 }}
+{{Election box candidate with party link |candidate = Asok Kumar Hegde. G |party = Indian National Congress |votes = 39,258 |percentage = 37.15% |change = {{decrease}}11.91 }}
+{{Election box candidate with party link |candidate = Shankar. K |party = Communist Party of India (Marxist) |votes = 5,173 |percentage = 4.89% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Sayyad Abbas |party = Kannada Nadu Party |votes = 1,453 |percentage = 1.37% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Suresh Poojary. H |party = Independent politician |votes = 878 |percentage = 0.83% |change = ''New'' }}
+{{Election box margin of victory |votes = 19,665 |percentage = 18.61% |change = {{increase}}17.54 }}
+{{Election box turnout |votes = 105,839 |percentage = 67.23% |change = {{decrease}}0.81 }}
+{{Election box total valid |votes= 105,685}}
+{{Election box registered electors |reg. electors = 157,423 |ref = |change = {{increase}}9.42 }}
+{{Election box hold with party link |winner = Bharatiya Janata Party |swing = {{increase}}5.62 }}
+{{Election box end}}
+
+=== Assembly Election 1999 ===
+{{Election box begin |title = [[1999 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1999 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-url=https://web.archive.org/web/20101006053217/http://eci.nic.in/eci_main/StatisticalReports/SE_1999/StatisticalReport-KT99.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[Halady Srinivas Shetty]] |party = Bharatiya Janata Party |votes = 48,051 |percentage = 50.13% |change = {{increase}}8.70 }}
+{{Election box candidate with party link |candidate = [[K. Prathapachandra Shetty]] |party = Indian National Congress |votes = 47,030 |percentage = 49.06% |change = {{increase}}3.85 }}
+{{Election box candidate with party link |candidate = K. S. Hameed Sahib |party = Janata Dal (Secular) |votes = 780 |percentage = 0.81% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,021 |percentage = 1.07% |change = {{decrease}}2.70 }}
+{{Election box turnout |votes = 97,882 |percentage = 68.04% |change = {{increase}}1.13 }}
+{{Election box total valid |votes= 95,861}}
+{{Election box rejected |votes = 1,971 |percentage = 2.01% |change = {{increase}}0.85 }}
+{{Election box registered electors |reg. electors = 143,868 |ref = |change = {{increase}}4.36 }}
+{{Election box gain |winner = Bharatiya Janata Party |loser = Indian National Congress |swing = {{increase}}4.92 }}
+{{Election box end}}
+
+=== Assembly Election 1994 ===
+{{Election box begin |title = [[1994 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1994 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-url=https://web.archive.org/web/20101006211324/http://eci.nic.in/eci_main/StatisticalReports/SE_1994/StatisticalReport-KT94.pdf|archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Prathapachandra Shetty]] |party = Indian National Congress |votes = 41,209 |percentage = 45.21% |change = {{decrease}}13.39 }}
+{{Election box candidate with party link |candidate = A. G. Kodgi |party = Bharatiya Janata Party |votes = 37,770 |percentage = 41.43% |change = {{increase}}37.55 }}
+{{Election box candidate with party link |candidate = Abraham Karkada |party = Communist Party of India (Marxist) |votes = 5,980 |percentage = 6.56% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. N. Govardhan |party = Janata Dal |votes = 3,848 |percentage = 4.22% |change = {{decrease}}30.38 }}
+{{Election box candidate with party link |candidate = K. Sathish Ballal |party = Karnataka Pradesh Congress Committee |votes = 1,281 |percentage = 1.41% |change = ''New'' }}
+{{Election box margin of victory |votes = 3,439 |percentage = 3.77% |change = {{decrease}}20.23 }}
+{{Election box turnout |votes = 92,235 |percentage = 66.91% |change = {{increase}}0.36 }}
+{{Election box total valid |votes= 91,155}}
+{{Election box rejected |votes = 1,070 |percentage = 1.16% |change = {{decrease}}3.36 }}
+{{Election box registered electors |reg. electors = 137,852 |ref = |change = {{increase}}10.07 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{decrease}}13.39 }}
+{{Election box end}}
+
+=== Assembly Election 1989 ===
+{{Election box begin |title = [[1989 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1989 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-url=https://web.archive.org/web/20101007070737/http://eci.nic.in/eci_main/StatisticalReports/SE_1989/Statistical%20Report%20karnataka%201989.pdf|archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Prathapachandra Shetty]] |party = Indian National Congress |votes = 46,641 |percentage = 58.60% |change = {{increase}}2.48 }}
+{{Election box candidate with party link |candidate = K. N. Govardhan |party = Janata Dal |votes = 27,540 |percentage = 34.60% |change = ''New'' }}
+{{Election box candidate with party link |candidate = K. Pundalika Nayak |party = Bharatiya Janata Party |votes = 3,086 |percentage = 3.88% |change = ''New'' }}
+{{Election box candidate with party link |candidate = U. D. Radhakrishna Maiya |party = Janata Party |votes = 2,018 |percentage = 2.54% |change = ''New'' }}
+{{Election box margin of victory |votes = 19,101 |percentage = 24.00% |change = {{increase}}11.31 }}
+{{Election box turnout |votes = 83,354 |percentage = 66.55% |change = {{decrease}}5.01 }}
+{{Election box total valid |votes= 79,589}}
+{{Election box rejected |votes = 3,765 |percentage = 4.52% |change = {{increase}}3.57 }}
+{{Election box registered electors |reg. electors = 125,245 |ref = |change = {{increase}}30.09 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}2.48 }}
+{{Election box end}}
+
+=== Assembly Election 1985 ===
+{{Election box begin |title = [[1985 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1985 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf  |archive-url=https://web.archive.org/web/20101006143216/http://eci.nic.in/eci_main/StatisticalReports/SE_1985/Statistical%20Report%20Karnataka%201985.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Prathapachandra Shetty]] |party = Indian National Congress |votes = 38,296 |percentage = 56.12% |change = {{increase}}1.23 }}
+{{Election box candidate with party link |candidate = Appanna Hegde |party = Janata Party |votes = 29,638 |percentage = 43.43% |change = {{increase}}0.84 }}
+{{Election box margin of victory |votes = 8,658 |percentage = 12.69% |change = {{increase}}0.40 }}
+{{Election box turnout |votes = 68,897 |percentage = 71.56% |change = {{increase}}2.06 }}
+{{Election box total valid |votes= 68,245}}
+{{Election box rejected |votes = 652 |percentage = 0.95% |change = {{decrease}}0.53 }}
+{{Election box registered electors |reg. electors = 96,273 |ref = |change = {{increase}}11.44 }}
+{{Election box hold with party link |winner = Indian National Congress |swing = {{increase}}1.23 }}
+{{Election box end}}
+
+=== Assembly Election 1983 ===
+{{Election box begin |title = [[1983 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1983 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf  |archive-url=https://web.archive.org/web/20101007124742/http://eci.nic.in/eci_main/StatisticalReports/SE_1983/Statistical%20Report%201983%20karnatkaa.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[K. Prathapachandra Shetty]] |party = Indian National Congress |votes = 32,469 |percentage = 54.89% |change = {{increase}}49.87 }}
+{{Election box candidate with party link |candidate = Mani Gopal |party = Janata Party |votes = 25,197 |percentage = 42.59% |change = {{decrease}}6.50 }}
+{{Election box candidate with party link |candidate = Ravichandra |party = Independent politician |votes = 1,489 |percentage = 2.52% |change = ''New'' }}
+{{Election box margin of victory |votes = 7,272 |percentage = 12.29% |change = {{increase}}9.09 }}
+{{Election box turnout |votes = 60,044 |percentage = 69.50% |change = {{decrease}}2.54 }}
+{{Election box total valid |votes= 59,155}}
+{{Election box rejected |votes = 889 |percentage = 1.48% |change = {{decrease}}0.36 }}
+{{Election box registered electors |reg. electors = 86,392 |ref = |change = {{increase}}4.82 }}
+{{Election box gain |winner = Indian National Congress |loser = Janata Party |swing = {{increase}}5.80 }}
+{{Election box end}}
+
+=== Assembly Election 1978 ===
+{{Election box begin |title = [[1978 Karnataka Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1978 to the Legislative Assembly of Karnataka |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-url=https://web.archive.org/web/20101007164123/http://eci.nic.in/eci_main/StatisticalReports/SE_1978/Statistical%20Report%20Karnataka%201978.pdf |archive-date=7 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Kaup Sanjiva Shetty |party = Janata Party |votes = 28,612 |percentage = 49.09% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Mani Gopal |party = Indian National Congress (I) |votes = 26,748 |percentage = 45.89% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Winnifged. E. Fernandes |party = Indian National Congress |votes = 2,923 |percentage = 5.02% |change = {{decrease}}43.03 }}
+{{Election box margin of victory |votes = 1,864 |percentage = 3.20% |change = {{decrease}}1.46 }}
+{{Election box turnout |votes = 59,377 |percentage = 72.04% |change = {{increase}}7.47 }}
+{{Election box total valid |votes= 58,283}}
+{{Election box rejected |votes = 1,094 |percentage = 1.84% |change = {{increase}}1.84 }}
+{{Election box registered electors |reg. electors = 82,417 |ref = |change = {{increase}}33.67 }}
+{{Election box gain |winner = Janata Party |loser = Indian National Congress |swing = {{increase}}1.04 }}
+{{Election box end}}
+
+=== Assembly Election 1972 ===
+{{Election box begin |title = [[1972 Mysore State Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1972 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-url=https://web.archive.org/web/20101006074555/http://eci.nic.in/eci_main/StatisticalReports/SE_1972/StatisRep_Mysore_72.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Winnifged. E. Fernandes |party = Indian National Congress |votes = 18,776 |percentage = 48.05% |change = {{increase}}3.20 }}
+{{Election box candidate with party link |candidate = Sanjeeva Shetty |party = Indian National Congress (Organisation) |votes = 16,954 |percentage = 43.38% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Abraham Karkada |party = Communist Party of India (Marxist) |votes = 3,350 |percentage = 8.57% |change = ''New'' }}
+{{Election box margin of victory |votes = 1,822 |percentage = 4.66% |change = {{decrease}}2.25 }}
+{{Election box turnout |votes = 39,814 |percentage = 64.57% |change = {{decrease}}3.43 }}
+{{Election box total valid |votes= 39,080}}
+{{Election box registered electors |reg. electors = 61,658 |ref = |change = {{increase}}9.88 }}
+{{Election box gain |winner = Indian National Congress |loser = Praja Socialist Party |swing = {{decrease}}3.71 }}
+{{Election box end}}
+
+=== Assembly Election 1967 ===
+{{Election box begin |title = [[1967 Mysore State Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1967 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-url=https://web.archive.org/web/20101006083645/http://eci.nic.in/eci_main/StatisticalReports/SE_1967/Statistical%20Report%20Mysore%201967.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Winnifged. E. Fernandes |party = Praja Socialist Party |votes = 18,881 |percentage = 51.76% |change = {{increase}}5.75 }}
+{{Election box candidate with party link |candidate = M. M. Hegde |party = Indian National Congress |votes = 16,360 |percentage = 44.85% |change = {{decrease}}7.72 }}
+{{Election box candidate with party link |candidate = S. Adiga |party = Independent politician |votes = 1,234 |percentage = 3.38% |change = ''New'' }}
+{{Election box margin of victory |votes = 2,521 |percentage = 6.91% |change = {{increase}}0.35 }}
+{{Election box turnout |votes = 38,156 |percentage = 68.00% |change = {{increase}}8.74 }}
+{{Election box total valid |votes= 36,475}}
+{{Election box registered electors |reg. electors = 56,115 |ref = |change = {{decrease}}0.24 }}
+{{Election box gain |winner = Praja Socialist Party |loser = Indian National Congress |swing = {{decrease}}0.81 }}
+{{Election box end}}
+
+=== Assembly Election 1962 ===
+{{Election box begin |title = [[1962 Mysore State Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1962 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-url=https://web.archive.org/web/20101006093153/http://eci.nic.in/eci_main/StatisticalReports/SE_1962/StatRep_Mysore_1962.pdf |archive-date=6 October 2010|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = [[S. S. Kolkebail]] |party = Indian National Congress |votes = 16,975 |percentage = 52.57% |change = {{increase}}3.22 }}
+{{Election box candidate with party link |candidate = V. Srinivasa Shetty |party = Praja Socialist Party |votes = 14,858 |percentage = 46.01% |change = {{decrease}}4.64 }}
+{{Election box candidate with party link |candidate = K. H. Suryanarayana Hande |party = Independent politician |votes = 460 |percentage = 1.42% |change = ''New'' }}
+{{Election box margin of victory |votes = 2,117 |percentage = 6.56% |change = {{increase}}5.26 }}
+{{Election box turnout |votes = 33,331 |percentage = 59.26% |change = {{increase}}0.15 }}
+{{Election box total valid |votes= 32,293}}
+{{Election box registered electors |reg. electors = 56,249 |ref = |change = {{increase}}0.88 }}
+{{Election box gain |winner = Indian National Congress |loser = Praja Socialist Party |swing = {{increase}}1.92 }}
+{{Election box end}}
+
+=== Assembly Election 1957 ===
+{{Election box begin |title = [[1957 Mysore State Legislative Assembly election]] : Kundapura <ref>{{cite web|publisher=[[Election Commission of India]]|title=Statistical Report on General Election, 1957 to the Legislative Assembly of Mysore |url=http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-url=https://web.archive.org/web/20120111195053/http://eci.nic.in/eci_main/StatisticalReports/SE_1957/StatRep_Mysore_1957.pdf |archive-date=11 January 2012|format=pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = V. Srinivasa Shetty |party = Praja Socialist Party |votes = 16,693 |percentage = 50.65% |change = ''New'' }}
+{{Election box candidate with party link |candidate = Adiga Suryanarayana. K |party = Indian National Congress |votes = 16,266 |percentage = 49.35% |change = {{decrease}}6.06 }}
+{{Election box margin of victory |votes = 427 |percentage = 1.30% |change = {{decrease}}9.52 }}
+{{Election box turnout |votes = 32,959 |percentage = 59.11% |change = {{decrease}}3.44 }}
+{{Election box total valid |votes= 32,959}}
+{{Election box registered electors |reg. electors = 55,761 |ref = |change = {{decrease}}22.21 }}
+{{Election box gain |winner = Praja Socialist Party |loser = Indian National Congress |swing = {{decrease}}4.76 }}
+{{Election box end}}
+
+=== Assembly Election 1952 ===
+{{Election box begin |title = [[1952 Madras State Legislative Assembly election]] : Coondapur <ref>{{cite web| last = Election Commission of India| title=Statistical Report on General Election 1951 : To the Legislative Assembly of Madras| url=http://eci.nic.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf| access-date=2014-10-14|archive-date=27 January 2013|archive-url=https://web.archive.org/web/20130127201450/https://eci.gov.in/eci_main/StatisticalReports/SE_1951/STATISTICALREPORTS_51_MADRAS.pdf}}</ref>}}
+{{Election box winning candidate with party link |candidate = Manjayya Shetty |party = Indian National Congress |votes = 24,847 |percentage = 55.41% |change = ''New'' }}
+{{Election box candidate with party link |candidate = V. Srinivasa Shetty |party = Socialist Party (India, 1948) |votes = 19,994 |percentage = 44.59% |change = ''New'' }}
+{{Election box margin of victory |votes = 4,853 |percentage = 10.82% |change = }}
+{{Election box turnout |votes = 44,841 |percentage = 62.55% |change = }}
+{{Election box total valid |votes= 44,841}}
+{{Election box registered electors |reg. electors = 71,685 |ref = |change =  }}
+{{Election box new seat win |winner = Indian National Congress |swing = }}
+{{Election box end}}
+
+==See also==
+* [[List of constituencies of the Karnataka Legislative Assembly]]
+* [[Udupi district]]
+
+==References==
+{{reflist}}
+
+{{Assembly constituencies of Karnataka}}
+
+{{coord|13.62|74.69|display=title}}
+
+[[Category:Udupi district]]
+[[Category:Assembly constituencies of Karnataka]]
+[[Category:Politics of Karnataka]]
+[[Category:Legislative Assembly constituencies of Indian states established in 1951]]
+[[Category:1951 establishments in Mysore State]]

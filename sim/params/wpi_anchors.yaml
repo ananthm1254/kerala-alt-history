@@ -1,0 +1,11 @@
+# India's wholesale price index (Economic Adviser, Aug 1939 = 100): monthly anchors, linear between (np.interp).
+# Approved canon anchors to 1949-12 (A-DR1), read by kerala_sim.world.drivers (BUILD-PLAN P2-3).
+# Values after 1949-12 are exogenous series loaded from real data by the world-driver library.
+"1947-01": 290.5
+"1947-11": 302.0
+"1947-12": 314.2
+"1948-07": 390.1
+"1948-12": 376.0
+"1949-03": 378.0
+"1949-08": 380.0
+"1949-12": 391.0

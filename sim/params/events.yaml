@@ -1,0 +1,83 @@
+# Events taxonomy (sim/design/D3-coupling.md §4.2)
+# Group 1: Economy (13 kinds)
+strike: {group: economy, section: economy, importance: medium, size_keys: [persons, days], needs_actors: false}
+lockout: {group: economy, section: economy, importance: medium, size_keys: [workers, days], needs_actors: false}
+wage_settlement: {group: economy, section: economy, importance: medium, size_keys: [workers, pct_increase], needs_actors: false}
+firm_founded: {group: economy, section: economy, importance: minor, size_keys: [capital_lakh], needs_actors: false}
+firm_failed: {group: economy, section: economy, importance: minor, size_keys: [liabilities_lakh, workers], needs_actors: false}
+plant_opened: {group: economy, section: economy, importance: notable, size_keys: [investment_lakh, jobs], needs_actors: false}
+bank_run: {group: economy, section: economy, importance: major, size_keys: [deposits_withdrawn_lakh], needs_actors: false}
+bank_failed: {group: economy, section: economy, importance: critical, size_keys: [liabilities_lakh], needs_actors: false}
+price_spike: {group: economy, section: economy, importance: medium, size_keys: [pct_increase], needs_actors: false}
+shortage: {group: economy, section: economy, importance: medium, size_keys: [deficit_tonnes], needs_actors: false}
+load_shedding: {group: economy, section: economy, importance: minor, size_keys: [hours_daily], needs_actors: false}
+project_milestone: {group: economy, section: economy, importance: notable, size_keys: [progress_pct], needs_actors: false}
+project_delayed: {group: economy, section: economy, importance: minor, size_keys: [months_delay], needs_actors: false}
+
+# Group 2: Nature (8 kinds)
+flood: {group: nature, section: disasters, importance: major, size_keys: [damage_lakh, deaths], needs_actors: false}
+landslide: {group: nature, section: disasters, importance: notable, size_keys: [deaths], needs_actors: false}
+cyclone: {group: nature, section: disasters, importance: major, size_keys: [damage_lakh, wind_speed_kmh], needs_actors: false}
+drought: {group: nature, section: disasters, importance: major, size_keys: [rainfall_deficit_pct], needs_actors: false}
+crop_failure: {group: nature, section: agriculture, importance: major, size_keys: [loss_tonnes], needs_actors: false}
+epidemic_outbreak: {group: nature, section: health, importance: major, size_keys: [cases, deaths], needs_actors: false}
+epidemic_end: {group: nature, section: health, importance: notable, size_keys: [total_cases], needs_actors: false}
+tsunami: {group: nature, section: disasters, importance: critical, size_keys: [deaths, damage_lakh], needs_actors: false}
+
+# Group 3: Order (6 kinds)
+protest: {group: order, section: politics, importance: minor, size_keys: [attendees], needs_actors: false}
+hartal: {group: order, section: politics, importance: medium, size_keys: [days], needs_actors: false}
+riot: {group: order, section: public_order, importance: major, size_keys: [arrests, casualties], needs_actors: false}
+police_firing: {group: order, section: public_order, importance: critical, size_keys: [deaths, injured], needs_actors: false}
+insurgent_attack: {group: order, section: public_order, importance: critical, size_keys: [casualties], needs_actors: false}
+arrests: {group: order, section: public_order, importance: minor, size_keys: [persons], needs_actors: false}
+
+# Group 4: State (11 kinds)
+policy_adopted: {group: state, section: government, importance: notable, size_keys: [budget_lakh], needs_actors: false}
+bill_introduced: {group: state, section: legislature, importance: notable, size_keys: [clauses], needs_actors: false}
+act_passed: {group: state, section: legislature, importance: major, size_keys: [votes_for, votes_against], needs_actors: false}
+ordinance: {group: state, section: government, importance: major, size_keys: [duration_months], needs_actors: false}
+budget: {group: state, section: finance, importance: critical, size_keys: [outlay_lakh], needs_actors: false}
+ministry_fell: {group: state, section: government, importance: critical, size_keys: [days_in_office], needs_actors: true}
+ministry_formed: {group: state, section: government, importance: critical, size_keys: [ministers_count], needs_actors: true}
+election: {group: state, section: elections, importance: critical, size_keys: [turnout_pct], needs_actors: false}
+by_election: {group: state, section: elections, importance: notable, size_keys: [margin_votes], needs_actors: false}
+court_ruling: {group: state, section: judiciary, importance: major, size_keys: [bench_strength], needs_actors: false}
+crown_crisis: {group: state, section: crown, importance: critical, size_keys: [severity], needs_actors: true}
+
+# Group 5: Parties (6 kinds)
+party_split: {group: parties, section: politics, importance: major, size_keys: [faction_seats], needs_actors: true}
+party_founded: {group: parties, section: politics, importance: notable, size_keys: [founding_members], needs_actors: true}
+merger: {group: parties, section: politics, importance: major, size_keys: [combined_seats], needs_actors: true}
+movement_emerged: {group: parties, section: politics, importance: medium, size_keys: [participants], needs_actors: false}
+movement_ended: {group: parties, section: politics, importance: minor, size_keys: [duration_months], needs_actors: false}
+scandal: {group: parties, section: politics, importance: major, size_keys: [amount_lakh], needs_actors: true}
+
+# Group 6: Foreign (6 kinds)
+treaty: {group: foreign, section: external, importance: major, size_keys: [signatories_count], needs_actors: false}
+membership: {group: foreign, section: external, importance: notable, size_keys: [dues_lakh], needs_actors: false}
+incident: {group: foreign, section: external, importance: medium, size_keys: [casualties], needs_actors: false}
+visit: {group: foreign, section: external, importance: minor, size_keys: [delegation_size], needs_actors: true}
+relations_shift: {group: foreign, section: external, importance: medium, size_keys: [alignment_score], needs_actors: false}
+aid_agreement: {group: foreign, section: external, importance: notable, size_keys: [aid_lakh], needs_actors: false}
+
+# Group 7: Society (6 kinds)
+institution_founded: {group: society, section: society, importance: notable, size_keys: [initial_capacity], needs_actors: false}
+exam_results: {group: society, section: education, importance: minor, size_keys: [pass_pct], needs_actors: false}
+conversion_wave: {group: society, section: society, importance: medium, size_keys: [converts], needs_actors: false}
+church_dispute: {group: society, section: society, importance: medium, size_keys: [parishes_affected], needs_actors: false}
+temple_dispute: {group: society, section: society, importance: medium, size_keys: [affected_population], needs_actors: false}
+reservation_change: {group: society, section: society, importance: major, size_keys: [pct_quota], needs_actors: false}
+
+# Group 8: People (4 kinds)
+notable_death: {group: people, section: obituaries, importance: notable, size_keys: [age], needs_actors: true}
+appointment: {group: people, section: administration, importance: minor, size_keys: [tenure_years], needs_actors: true}
+honour: {group: people, section: society, importance: minor, size_keys: [rank], needs_actors: true}
+retirement: {group: people, section: administration, importance: minor, size_keys: [service_years], needs_actors: true}
+
+# Group 9: Culture (5 kinds)
+film_released: {group: culture, section: culture, importance: minor, size_keys: [budget_lakh], needs_actors: false}
+award: {group: culture, section: culture, importance: minor, size_keys: [prize_amount_rupees], needs_actors: true}
+record: {group: culture, section: culture, importance: minor, size_keys: [score], needs_actors: true}
+tournament_result: {group: culture, section: sport, importance: minor, size_keys: [teams_count], needs_actors: false}
+match: {group: culture, section: sport, importance: minor, size_keys: [attendance], needs_actors: false}
