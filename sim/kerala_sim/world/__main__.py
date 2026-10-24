@@ -197,6 +197,13 @@ def cmd_kickoff(args):
     kickoff(args.year, mc=args.mc, end=args.end, procs=args.procs, log=not args.no_log)
 
 
+def cmd_propose(args):
+    from .propose import propose
+    text = propose(args.year, write=args.write)
+    if not args.write:
+        print(text)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
@@ -239,6 +246,11 @@ def main(argv=None):
     p_kick.add_argument("--procs", type=int, default=None, help="Processes (default: cpu_count - 1)")
     p_kick.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
+    # propose
+    p_prop = sub.add_parser("propose", help="The generated year proposal from the year's kickoff")
+    p_prop.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
+    p_prop.add_argument("--write", action="store_true", help="Write the section into timeline/<year>/_year.md")
+
     # approve
     p_approve = sub.add_parser("approve", help="Approve a steering run: world_approved/ with the year's decisions")
     p_approve.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
@@ -266,6 +278,8 @@ def main(argv=None):
         cmd_approve(args)
     elif args.subcommand == "kickoff":
         cmd_kickoff(args)
+    elif args.subcommand == "propose":
+        cmd_propose(args)
 
 
 if __name__ == "__main__":

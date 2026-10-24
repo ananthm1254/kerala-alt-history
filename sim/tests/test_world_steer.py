@@ -180,5 +180,8 @@ def test_kickoff_small(runs_tmp):
     decisions = json.loads((out / "decisions.json").read_text(encoding="utf-8"))
     assert all(d.get("kind") == "negotiation" or d.get("proposal") or d.get("importance") in ("major", "critical")
                for d in decisions)
+    from kerala_sim.world.propose import build
+    text = build(1951)
+    assert text.startswith("## Year proposal (generated)") and "### 5. Alarms" in text
     with pytest.raises(FileExistsError):
         kickoff(1951, mc=2, end="1951-06", procs=1, log=False)
