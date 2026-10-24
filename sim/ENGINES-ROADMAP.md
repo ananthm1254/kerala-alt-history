@@ -178,5 +178,7 @@ A survey of what exists after 1947 against this plan, the calendar and the appro
 5. **1976–:** E2 Gulf inside `econ/` plus `diaspora` (built from causes, per the user's 2026-10-22 constraint),
    `talent`, `spillover`, `environment`, `disasters`, `ageing`.
 
+**2026-10-24: the deep-simulation design (`sim/design/`, from `sim/DEEP-SIM-OUTLINE.md`) supersedes the build order below and in BUILD-PLAN.md from P3 on; the catalogue above stays as the list of domains.**
+
 Code and data packets here suit Antigravity (`collab/`), with Claude reviewing. **The phased build plan is
 `sim/BUILD-PLAN.md`** (2026-10-22), which supersedes this order where they differ.

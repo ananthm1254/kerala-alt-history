@@ -256,3 +256,9 @@ those months filled too.
   customs by themselves; B6-4 commodities engine v1 (P3, need-by June 1950: export unit values, duty yields, the windfall
   fund if approved). Then the census engine (March 1951). Small items Claude does directly: ledger revenue kinds and a
   stabilisation fund; a bank-rate channel in money (no transmission today, A-MO3).
+- 2026-10-24: **Superseded from P3 on by the deep-simulation design** (`sim/DEEP-SIM-OUTLINE.md`, `sim/design/`). The
+  user asked for every simulable domain at full depth, month by month, with all knock-on effects, and for the user and
+  Claude only to steer. Answers (state/decisions.md): a government agent chooses policies and the user approves forks;
+  the 76 taluks as the grid; canon-conditioned retro-fill of 1947-51; no new canon years until phases A-C pass (Claude's
+  pick); autonomous spans after phase C (Claude's pick). P0-P2 are the base; the new phases are A (backbone) to F
+  (validation), tasks in `sim/design/D8-build-phase-A.md`. Design awaiting the user's approval.

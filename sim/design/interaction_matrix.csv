@@ -1,0 +1,69 @@
+id,from,via,to,effect,sign,form,lag,anchor,today,build
+C01,climate,channel climate.month[t],agriculture,monthly rain anomaly sets crop yield by season for every crop,+ then - beyond flood,crop response curve per crop and stage (A-AG3 for rice),0,IMD monthly; FAO yields; Kerala agri statistics,partial: rice only and computed inside economy_m,B-1
+C02,climate,channel climate.month[t],power,rain sets reservoir inflow,+,catchment runoff coefficient x rain,0,KSEB inflow and generation series,missing,D-power
+C03,climate,event flood/landslide/drought,disasters,extreme rain raises damage events by taluk,+,hazard x exposure x vulnerability,0,IMD; 1924 1961 2018 floods,partial: flood flag only,B-2
+C04,climate,channel climate.month[t],health,monsoon raises malaria and cholera transmission,+,seasonal beta multiplier,1,WHO; Ceylon malaria 1934-35,missing,B-3
+C05,climate,channel climate.month,fisheries,monsoon months cut effort and shift catch,-,effort x season factor,0,CMFRI landings,missing,D-fish
+A01,agriculture,channel agriculture.food,money/prices,stock gap raises the open-market rice premium and CPI,+,A-AG8 premium,0,1947-49 canon,exists,-
+A02,agriculture,channel agriculture.output[t; crop],econ_m,crop output sets value added of rice_food plantations coconut_coir cashew,+,identity at crop prices,0,DES state income,missing: E1 ignores the agriculture engine,A-7/B-1
+A03,agriculture,post import,ledger/trade,food imports are paid from reserves,-,tonnes x landed price,0,A-FB4,missing: imports outside the BoP,A-4
+A04,agriculture,channel agriculture.labour_demand[t; m],labour,harvest months raise agricultural labour demand and rural wages,+,days per hectare by crop stage,0,Kerala cost-of-cultivation surveys,missing,B-4
+A05,agriculture,channel agriculture.food,politics,food stress raises the prices grievance,+,A-K5 food shock,0,canon,exists,-
+A06,agriculture,channel agriculture.food,demography,severe food stress raises mortality,+,threshold mortality multiplier (A-EC49),0,1943 famine; famines_india.csv,partial: annual econ rule only,B-1
+D01,drivers,channel drivers.month,commodities,world prices set export prices,+,identity x pass-through,0,Pink Sheet; T-0010,exists,-
+D02,commodities,post tax:export_duty,fiscal/rbk,windfall duty fills the stabilisation fund,+,A-M50d,0,canon,exists (not as posts),A-4
+D03,commodities,channel commodities.month,plantations,prices set tapping intensity and replanting,+,vintage model with price response,0 / 12,Rubber Board; Tea Board,missing,B-7
+D04,commodities,channel commodities.month,hh,export prices set farm incomes by taluk and class,+,crop value x tenure shares,0,FAO producer prices,missing,B-7
+P01,plantations,channel plantations.output,econ_m,estate output sets plantation value added and exports,+,identity,0,Boards' series,missing,B-7
+H01,health,channel health.mort_mult[t; a],demography,disease burden and programmes set mortality by age,+,SEIR deaths plus stock-model CDR multipliers,0,SRS; WHO; Ceylon DDT,partial: development.health CDR cut only,B-3
+H02,health,event epidemic_outbreak,econ_m,sick days cut utilisation,-,cases x days lost,0,analogues,missing,B-2
+H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,missing: econ has its own population path (A-EC43),A-5/A-7
+H04,demography,channel pop.N,education,school-age cohorts set enrolment demand,+,identity x enrolment rates,0,education statistics,missing,D-edu
+H05,demography,channel pop.N,politics,electorate by seat from adults by community,+,identity via seat weights,0,electoral rolls,partial: politics builds its own,B-6
+H06,demography,channel pop.N,econ,per-head denominators and consumption,+,identity,0,-,partial: A-EC43,A-7
+E01,education,channel pop.edu,society/politics,literacy and schooling shift ideology and turnout,+,A-PO-I3 lit effect,0,existing backtests,partial: via legacy society,B-6
+E02,education,channel pop.edu,labour,educated labour supply feeds the educated queue,+,A-EC33,0,live register,partial: econ literacy path (A-EC42),A-7
+E03,education,channel pop.edu (women),demography,women's schooling lowers fertility,-,ASFR elasticity,12+,SRS; NFHS; Sri Lanka,missing,A-5
+E04,education,channel pop.edu,migration,skills raise access to Gulf and western jobs,+,access by education level,0,Kerala Migration Surveys,missing,D-mig
+F01,fiscal,post gov_purchase:<head>,education/health/infrastructure,ordinary spending builds capacity (teachers; beds; roads),+,capacity per rupee by head,0 / 12,budget documents; unit costs,missing: only Development Fund projects add capacity,B-8
+F02,fiscal,event policy_adopted (tax),politics,tax changes move grievance and approval,-,policy effects,0,analogues,missing,C-1
+F03,fiscal,channel econ.budget,legislature,budget makes the money bills,+,existing,0,canon,exists,-
+F04,fiscal,channel ledger.gov,government,fiscal room limits new policies,-,cost / room penalty,1,fiscal rules,missing,C-1
+G01,government,event bill_introduced,legislature,the agent's chosen acts become bills,+,catalogue -> Bill (shift; controversy),0,real Kerala acts a year,missing: agenda scripted (A-LG-D1),C-1
+G02,legislature,event act_passed,params/government,passed acts set dated params and policies in force,+,rules as code,0,-,missing: policies entered as shocks,C-1
+G03,politics,channel politics.approval/seats,government,approval and margin set the fall hazard,-,A-PO-G1h,0,ministry durations,exists,-
+G04,politics,event election/ministry_formed,government,a new ministry changes the agent's ideology and coalition,+,party positions,0,-,partial,C-1
+G05,orgs,channel org.demands,government,movements; unions and community orgs press for policies,+,pressure term in utility,1,real campaigns,missing,C-2
+L01,labour,event strike/lockout,econ_m,strike days cut output,-,persons x days,0,Kerala strike statistics,partial: new plants only (A-51s),B-2
+L02,labour,channel labour.wage[n; o],prices/econ_m,wage settlements raise unit labour costs and non-traded prices,+,cost push share,0,coir and cashew wage history,missing,B-4
+L03,labour,channel labour.unemployment,politics,unemployment raises the jobs grievance,+,A-EC48,0,-,exists (annual),B-6
+L04,labour,event strike,public_order/hazards,strikes raise the police-firing hazard,+,A-HZ3,0,canon,exists,-
+M01,money,channel prices.cpi,politics,inflation lowers approval,-,economic voting weights,0,fitted 1991-2026,exists,-
+M02,money,channel credit.rate,econ_m/firms,interest rates change investment,-,user cost of capital,3,RBI; CBSL,missing,B-5
+M03,banking,channel credit.supply,firms/hh,credit supply and bank failures constrain investment and consumption,+,credit constraint,0,RBI district banking,missing,B-5
+M04,ledger,channel rbk.reserves,money/government,low reserve cover raises a crisis proposal,-,A-EC31,0,peg histories,partial: annual,B-5
+M05,remittances,post remittance,hh/bank,remittances raise household income and deposits,+,identity,0,KMS; RBI,partial: pre-Gulf annual,D-mig
+O01,public_order,event hartal/riot,econ_m,hartals and riots cut output days,-,days x share of taluk economy,0,real hartal counts,missing,B-2
+O02,public_order,event riot,firms,riots raise the investment hurdle locally,+,hurdle +x for 12 months,0,analogues,missing,C-3
+O03,public_order,event police_firing,politics,firings raise grievance,+,news impacts,1,canon,exists,-
+N01,negotiations,effects,various,K7 outcomes set facts; news; import caps; ledger entries,+/-,hand sizes (A-NG5),0,-,exists,C-4
+N02,foreign,channel relations[k],negotiations,relations and leverage set K7 option weights,+,logit on features (D5 §8),0,small-state analogues,missing: weights hand-written (A-NG3),C-4
+N03,foreign,channel visa.access[d],migration,visa and labour regimes set emigration access,+,access multiplier,0,real regime dates,partial: A-EC41 switches,D-mig
+N04,foreign,event treaty,trade,treaties set tariffs and quotas,+/-,param changes,0,-,partial,C-4
+X01,disasters,event flood/cyclone/landslide,econ/infrastructure,damage destroys capital and assets,-,damage function by taluk,0,1961 and 2018 damage reports,missing,B-2
+X02,disasters,event flood,fiscal,relief and repair spending,+,per affected person and per asset,0,relief codes,missing,B-2
+X03,disasters,event flood/landslide/cyclone,demography,deaths by taluk,+,deaths per exposed person,0,IMD; NDMA,missing,B-2
+X04,disasters,event flood,agriculture,crop losses by stage,-,stage loss share,0,FAO,partial: rice flood response,B-1
+W01,development,channel development.month,power,new hydro adds capacity,+,MW on completion,0,canon,exists,-
+W02,power,channel power.shortfall[o],econ_m,load shedding cuts industrial utilisation,-,shortfall x power intensity,0,KSEB 1983 1987 cuts,partial: development plants only,B-8
+W03,infrastructure,channel infra.capacity,econ,roads; rail and ports raise TFP and cut transport costs,+,TFP infrastructure term (A-EC16 off),12,Indian state panels,missing,D-infra
+MG01,migration,post remittance,hh/construction/land,remittances raise consumption; building and land prices,+,spending shares of remittances,0,KMS,missing,D-mig
+MG02,migration,channel abroad.N,demography,departures and returns move people out and in,+/-,identity,0,KMS; UN DESA,missing: econ migration does not touch population,A-5
+MG03,migration,channel abroad.N,politics,remittance households shift ideology and turnout,+/-,cell attribute,0,CSDS,missing,D-mig
+S01,society,event caste agitation,politics,caste agitations raise caste grievance,+,existing,0,canon,partial,B-6
+S02,community,channel org.endorse,politics,community organisations' endorsements move votes,+,tie term per community,0,real NSS/SNDP alignments,missing,C-2
+S03,community,channel community.tension[t],public_order/hazards,communal tension raises riot hazards,+,multiplier,0,real incident series,partial: dated facts (A-CM1),C-2
+SP01,demography/education/fiscal,channel sport.talent,sport,population; schooling and spending feed the talent pool,+,participation x spending,12,Olympedia; OCA,missing,D-sport
+PE01,people,event notable_death,politics/crown,deaths of sitting members and royals cause by-elections and successions,+,identity,0,real dates (P-2),partial,B-6
+PE02,people,actors,all events,named actors cast for events,n/a,people.assign,0,-,missing,E-1
+WD01,drivers,channel drivers.india,trade/migration/prices,India's growth; prices and policy reach Kerala,+,elasticities,0,real series,partial,B-5
