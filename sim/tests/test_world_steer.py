@@ -159,7 +159,8 @@ def test_approve_1951_parity(runs_tmp):
     dst = steer.approve(steer.load(1951), run_id=APPROVED.name)
     assert dst == runs_tmp / APPROVED.name / "world_approved"
     extra = same_world(APPROVED / "world_approved", dst)
-    assert extra == ["params/tree.json"]
+    assert "params/tree.json" in extra        # same_world checked every extra lies under an engine newer than the run
+                                              # (params; ledger since T-0041)
     # the approved run itself is not touched by the command
     assert not (APPROVED / "world_approved" / "params").exists()
     with pytest.raises(FileExistsError):

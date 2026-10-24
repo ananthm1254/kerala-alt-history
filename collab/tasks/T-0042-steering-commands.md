@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
@@ -152,4 +152,28 @@ def test_snapshots_and_rollback():  # run 1951 to 1951-08 with snapshots; rollba
 - `sim/kerala_sim/world/__main__.py`, `runner.py`, `diff.py`
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted.**
+- **Workers.** agy hit its quota after 0.26 M tokens and left nothing. A Sonnet session blocked: its worktree was cut
+  from a stale origin/main. A Haiku subagent did the task, in about 0.31 M tokens.
+- **Haiku's two `BLOCKED` stops were both right, and both were Claude's spec errors:**
+  - byte-equal approve parity, now the semantic `same_world`, with `World.save` sorting its set-derived lists;
+  - 1950–51 canon rows, dropped.
+
+  Claude added `rng.py` (exact stream state in snapshots) and a minimal negotiations pin hook to the scope.
+- **Review.**
+  - The engine changes are minimal.
+  - Runs are never overwritten.
+  - Rollback restores the random streams, and the test asserts that months 06–08 match.
+  - Pinning already-pending results in `set_pins` is right for a rollback after the March draw.
+  - 30-seed `kickoff 1951` took 9 s.
+- **Claude's fixes at review:**
+  - `politics.py` line endings restored (the worker had flipped all 814 lines; the real change is 14);
+  - `sim/runs/*/snapshots/` is git-ignored (about 2 MB a month);
+  - after merging main (T-0041's ledger engine adds `ledger/ledger.json`), `test_approve_1951_parity` pins only
+    `params/tree.json` in the extras list, because `same_world` already enforces the rule.
+- **Full suite** after the merge: 391 passed plus the fixed test.
+- **Open, for later tasks:**
+  - directive kinds other than `pin` are validated only;
+  - autonomy `stop_at` and `list_from` are recorded only;
+  - `propose` does not set `status: proposed`;
+  - 1950's `start_from: {canon_runs}` raises `NotImplementedError`.
