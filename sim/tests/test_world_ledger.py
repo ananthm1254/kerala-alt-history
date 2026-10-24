@@ -192,3 +192,21 @@ def test_note_contraction_posted(monkeypatch):
     ledger.check("1952-01")
     assert ledger.balance("rbk", "currency") == pytest.approx(4850.0)
     assert ledger.balance("hh", "currency") == pytest.approx(4850.0)
+
+
+def test_i3_gap_reported_not_raised():
+    # a current flow without its financial leg shows as an I-3 gap and does not raise; a matched pair has no gap
+    ledger = Ledger(opening={})
+    ledger.apply([{"kind": "tax:export_duty", "frm": "row", "to": "gov", "amount_lakh": 10.0}], "1952-01")
+    ledger.check("1952-01")
+    gaps = ledger.i3_gaps("1952-01")
+    assert gaps["gov"] == pytest.approx(-10.0)
+    assert gaps["row"] == pytest.approx(10.0)
+    ledger.apply([
+        {"kind": "interest", "frm": "gov", "to": "hh", "amount_lakh": 4.0},
+        {"kind": "deposit", "frm": "hh", "to": "bank", "amount_lakh": 4.0, "instrument": "deposits"},
+    ], "1952-02")
+    gaps = ledger.i3_gaps("1952-02")
+    assert gaps["hh"] == pytest.approx(0.0)
+    assert gaps["gov"] == pytest.approx(4.0)
+    assert sum(gaps.values()) == pytest.approx(0.0, abs=1e-9)

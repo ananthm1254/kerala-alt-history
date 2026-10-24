@@ -112,6 +112,7 @@ class LedgerEngine(BaseEngine):
         ledger_month = {
             "label": tick.label,
             "net_lending": self.ledger.net_lending(tick.label),
+            "i3_gaps": {k: round(v, 6) for k, v in self.ledger.i3_gaps(tick.label).items()},
             "indicators": indicators,
         }
         world.put("ledger.month", ledger_month, self.key)

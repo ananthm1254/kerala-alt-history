@@ -30,6 +30,7 @@ class Ledger:
         self._sides: dict[tuple[str, str, str], str] = {}
         self._net_lending: dict[str, dict[str, float]] = {}
         self._capital: dict[str, dict[str, float]] = {}
+        self._nfa_open: dict[str, dict[str, float]] = {}
         self._physical: dict[str, dict] = {}
         self._posts_by_label: dict[str, list[dict]] = {}
 
@@ -94,6 +95,30 @@ class Ledger:
         month_nl = self._net_lending.get(label, {})
         return {inst: float(month_nl.get(inst, 0.0)) for inst in INSTITUTIONS}
 
+    def net_financial_assets(self) -> dict[str, float]:
+        """Assets minus liabilities over every instrument and sub-account, by institution."""
+        nfa = {inst: 0.0 for inst in INSTITUTIONS}
+        for inst in INSTITUTIONS:
+            for sub, instrs in self._balances.get(inst, {}).items():
+                for instr, amt in instrs.items():
+                    sign = 1.0 if self._get_side(inst, sub, instr) == "asset" else -1.0
+                    nfa[inst] += sign * amt
+        return nfa
+
+    def i3_gaps(self, label: str) -> dict[str, float]:
+        """I-3 (D2 §3), report only: per institution, the change in net financial assets over the month less net
+        lending from current posts and capital transfers. A non-zero gap is a current flow posted without its
+        financial leg (or the reverse); nothing is invented to close it."""
+        if label not in self._nfa_open:
+            return {inst: 0.0 for inst in INSTITUTIONS}
+        now = self.net_financial_assets()
+        nl = self.net_lending(label)
+        cap = self._capital.get(label, {})
+        return {
+            inst: float(now[inst] - self._nfa_open[label][inst] - nl[inst] - cap.get(inst, 0.0))
+            for inst in INSTITUTIONS
+        }
+
     def apply(self, posts: list[dict], label: str) -> None:
         """Apply a list of posts for month label.
         Current flows (no instrument) change net lending.
@@ -103,6 +128,8 @@ class Ledger:
             self._posts_by_label[label] = []
         self._posts_by_label[label].extend(posts)
 
+        if label not in self._nfa_open:
+            self._nfa_open[label] = self.net_financial_assets()
         if label not in self._net_lending:
             self._net_lending[label] = {inst: 0.0 for inst in INSTITUTIONS}
             self._capital[label] = {inst: 0.0 for inst in INSTITUTIONS}
@@ -222,8 +249,8 @@ class Ledger:
                     f"I-2 failed: instrument '{instr}' unbalanced in {label} (assets={assets}, liabilities={liabilities}). Posts: {posts}"
                 )
 
-        # I-3: Stocks follow flows (relative 1e-9)
-        # Maintained continuously through apply()
+        # I-3: stocks follow flows. Report only this phase: see i3_gaps(label); the engines post some current flows
+        # without their financial leg, so a gap here is a MISSING-FLOW, not an error.
 
         # I-4: Physical accounts close (tolerance 1e-9)
         for account, data in self._physical.items():
