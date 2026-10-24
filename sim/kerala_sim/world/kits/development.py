@@ -524,9 +524,12 @@ def month_step(
     # negative down to -limit, a bank loan against the Fund's future transfers; interest is added to the debt monthly.
     # A project with `priority: true` that stalls stops every later project of its account from paying that month.
     overdraft = cfg.get("overdraft") or {}
+    overdraft_interest: dict[str, float] = {a: 0.0 for a in ACCOUNTS}
     for a, od in overdraft.items():
         if accounts[a] < 0.0:
-            accounts[a] -= -accounts[a] * float(od["rate_pa"]) / 12.0
+            # same arithmetic as before; the amount is also reported (T-0048 item 5: the ledger posts it)
+            overdraft_interest[a] = -accounts[a] * float(od["rate_pa"]) / 12.0
+            accounts[a] -= overdraft_interest[a]
     blocked: set[str] = set()
     for p in cfg.get("projects", []):
         pid = p["id"]
@@ -690,6 +693,7 @@ def month_step(
         "debt_outstanding_lakh": float(debt_outstanding_lakh),
         "strikes": strikes,
         "overdraft_lakh": {a: max(0.0, -float(accounts[a])) for a in overdraft},
+        "overdraft_interest_lakh": {a: float(overdraft_interest[a]) for a in ACCOUNTS},
         "skipped": sorted(list(set(skipped))),
     }
 

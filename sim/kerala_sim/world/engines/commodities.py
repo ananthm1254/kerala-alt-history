@@ -16,7 +16,7 @@ class Commodities(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("drivers.month",)
     writes = ("commodities.month",)
-    posts = ("tax:export_duty", "fund", "fund_release", "interest:fund_reserve")
+    posts = ("tax:export_duty", "fund", "fund_release", "transfer:fund_release", "interest:fund_reserve")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -135,6 +135,13 @@ class Commodities(BaseEngine):
                 "sub": {"frm_sub": "stabilisation_fund", "to_sub": "stabilisation_fund"},
                 "instrument": "fund",
                 "direction": "decrease",
+            })
+            # the payment to growers: the Fund's cash leaves gov as a current transfer to households (T-0048 item 5)
+            posts.append({
+                "kind": "transfer:fund_release",
+                "frm": "gov",
+                "to": "hh",
+                "amount_lakh": release_total,
             })
 
         interest_total = float(out.get("interest_total_lakh", 0.0))

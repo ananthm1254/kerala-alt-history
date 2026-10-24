@@ -92,12 +92,83 @@ def event_text(ev: dict) -> str:
         raise ValueError(f"Unknown event kind: {kind}")
 
 
+FUND_BANK = ("bank", "development_fund")   # the Fund's accounts are the bank's liability (ledger_opening.yaml, 1952-01)
+PRIVATE_ACCOUNT = "private_credit"
+
+
+def _leg(kind: str, frm: str, to: str, amount: float, instrument: str, direction: str, frm_sub: str, to_sub: str) -> dict:
+    return {
+        "kind": kind,
+        "frm": frm,
+        "to": to,
+        "amount_lakh": float(amount),
+        "instrument": instrument,
+        "direction": direction,
+        "sub": {"frm_sub": frm_sub, "to_sub": to_sub},
+    }
+
+
+def account_posts(out: dict, proj_map: dict) -> list[dict]:
+    """The ledger legs of the Fund's three accounts (T-0048 item 5). Each account is a sub-account of gov's deposits
+    (sub = account name); the bank holds the Fund's deposits as its liability. Every amount is read from the month output:
+    credits, reimbursements (the "repaid" events), project spending, overdraft interest, and the private credit line.
+    Current flows (interest) go with their financial legs."""
+    posts: list[dict] = []
+    bank, fund_sub = FUND_BANK
+    for acc in devkit.ACCOUNTS:
+        credit = float(out.get("credited", {}).get(acc, 0.0))
+        if credit > 0:
+            posts.append(_leg("dev_deposit:credit", bank, "gov", credit, "deposits", "increase", fund_sub, acc))
+    reimb = {a: 0.0 for a in devkit.ACCOUNTS}
+    for ev in out.get("events", []):
+        if ev.get("kind") == "repaid":
+            acc = proj_map.get(ev.get("id"), {}).get("account")
+            if acc in reimb:
+                reimb[acc] += float(ev["amount"])
+    for acc in devkit.ACCOUNTS:
+        if reimb[acc] > 0:
+            posts.append(_leg("dev_deposit:reimbursed", bank, "gov", reimb[acc], "deposits", "increase", fund_sub, acc))
+    for acc in devkit.ACCOUNTS:
+        spent = float(out.get("spent_lakh", {}).get(acc, 0.0))
+        if spent > 0:
+            posts.append(_leg("dev_deposit:spend", "gov", "firm", spent, "deposits", "transfer", acc, "main"))
+    for acc in devkit.ACCOUNTS:
+        interest = float(out.get("overdraft_interest_lakh", {}).get(acc, 0.0))
+        if interest > 0:
+            posts.append({"kind": "interest:overdraft", "frm": "gov", "to": bank, "amount_lakh": interest})
+            posts.append(_leg("dev_deposit:overdraft", bank, "gov", interest, "deposits", "decrease", fund_sub, acc))
+
+    priv = out.get("private", {})
+    lent = float(priv.get("lent", 0.0))
+    repaid = float(priv.get("repaid", 0.0))
+    interest = float(priv.get("interest", 0.0))
+    defaults = float(priv.get("defaults", 0.0))
+    if lent > 0:
+        posts.append(_leg("loan:private_credit", "gov", "firm", lent, "loans", "increase", PRIVATE_ACCOUNT, "main"))
+        posts.append(_leg("dev_deposit:private_lend", "gov", "firm", lent, "deposits", "transfer", PRIVATE_ACCOUNT, "main"))
+    if repaid > 0:
+        posts.append(_leg("repay:private_credit", "gov", "firm", repaid, "loans", "decrease", PRIVATE_ACCOUNT, "main"))
+    if interest > 0:
+        posts.append({"kind": "interest:private_credit", "frm": "firm", "to": "gov", "amount_lakh": interest})
+    receipts = repaid + interest
+    if receipts > 0:
+        posts.append(_leg("dev_deposit:private_receipts", "firm", "gov", receipts, "deposits", "transfer", "main", PRIVATE_ACCOUNT))
+    if defaults > 0:
+        # a write-off: the line's loan stock falls with no cash; the net worth moves gov to firm (capital, D2 section 3)
+        posts.append(_leg("default:private_credit", "gov", "firm", defaults, "loans", "decrease", PRIVATE_ACCOUNT, "main"))
+        posts.append({"kind": "default:private_credit", "frm": "gov", "to": "firm", "amount_lakh": defaults, "capital": True})
+    return posts
+
+
 class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
     writes = ("development.month", "development.health", "development.education", "development.ledger")
-    posts = ("fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit")
+    posts = (
+        "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
+        "dev_deposit", "interest:overdraft", "interest:private_credit", "default:private_credit",
+    )
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -179,7 +250,10 @@ class Development(BaseEngine):
                 if not any(e["id"] == entry["id"] for e in self.ledger):
                     self.ledger.append(entry)
 
-        world.put("development.month", {k: v for k, v in out.items() if k not in ("external_loan_lakh", "external_grant_lakh")}, self.key)
+        # the ledger-only keys (external loan/grant split, overdraft interest) are not published, so the World's
+        # published month, and the parity record, are unchanged (T-0048 items 1 and 5)
+        ledger_only = ("external_loan_lakh", "external_grant_lakh", "overdraft_interest_lakh")
+        world.put("development.month", {k: v for k, v in out.items() if k not in ledger_only}, self.key)
         world.put("development.health", {"cdr_cut_per_1000": out["cdr_cut_per_1000"]}, self.key)
         world.put("development.education", {"spend_lakh": out["education_running_lakh"]}, self.key)
         world.put("development.ledger", list(self.ledger), self.key)
@@ -301,6 +375,8 @@ class Development(BaseEngine):
                     "instrument": "gov_debt_ext",
                     "direction": "decrease",
                 })
+
+        posts.extend(account_posts(out, proj_map))
 
         return Result(
             indicators=indicators,

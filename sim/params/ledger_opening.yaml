@@ -117,6 +117,18 @@ opening:
       amount_lakh: 2500.0
       side: asset
       assumption: 'A-LD1: Corporate equity held by private investors and households'
+    - institution: gov
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 0.0
+      side: asset
+      assumption: 'T-0048 item 5: the Development Fund private credit line has lent nothing before the Act (act_from 1951-08; state.development.month.private.outstanding is 0 at the start). Side asset is explicit because gov is a loan liability by default.'
+    - institution: firm
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 0.0
+      side: liability
+      assumption: 'T-0048 item 5: the private credit line has lent nothing before the Act (see the gov line above).'
     physical:
       rice:
         stock_t: 443373.7881194778
@@ -267,6 +279,18 @@ opening:
       amount_lakh: 2500.0
       side: asset
       assumption: 'A-LD1: Corporate equity held by private investors and households'
+    - institution: gov
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 12.145753991638564
+      side: asset
+      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.private.outstanding (end of 1951-12; the line lent from 1951-08); side asset is explicit because gov is a loan liability by default'
+    - institution: firm
+      sub: private_credit
+      instrument: loans
+      amount_lakh: 12.145753991638564
+      side: liability
+      source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.private.outstanding (end of 1951-12): the firms that borrow from the line'
     physical:
       rice:
         stock_t: 284470.1249817546

@@ -277,3 +277,48 @@ def test_export_duty_paid_by_exporters():
     assert nl["firm"] == pytest.approx(-out["duty_total_lakh"], abs=1e-6)
     assert nl["gov"] == pytest.approx(out["duty_total_lakh"], abs=1e-6)
     assert nl["row"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_development_accounts_match_engine():
+    # F7 / T-0048 item 5: from 1951-03 to 1953-12 (native replay path), the ledger's Development Fund accounts (gov deposits,
+    # one sub-account each) equal development.month.accounts every month, and the private credit line's loans equal its
+    # outstanding stock. Each month's check() passes on the way (I-1, I-2, I-4).
+    w = K.load_world(1951)
+    all_months = labels("1951-03", "1953-12")
+    by = {e.key: e for e in w.engines}
+    dev = by["development"]
+    ledger_eng = by["ledger"]
+    for lbl in all_months:
+        y, m = parse_label(lbl)
+        runner.step_month(w, Tick(y, m), canon_source=CanonSource())
+        led = ledger_eng.ledger
+        out = dev.history[lbl]
+        accounts = out.get("accounts", {})
+        for acc in ("edu_health", "industry_jv", "private_credit"):
+            assert led.balance("gov", "deposits", sub=acc) == pytest.approx(float(accounts.get(acc, 0.0)), abs=1e-5), (lbl, acc)
+        if out.get("active"):
+            assert led.balance("gov", "loans", sub="private_credit") == pytest.approx(
+                float(out["private"]["outstanding"]), abs=1e-5
+            ), lbl
+
+
+def test_fund_release_paid_to_households():
+    # T-0048 item 5: a release is a current transfer from gov to households, on top of the fund leg that takes it from the Fund
+    from kerala_sim.world.engines.commodities import Commodities
+    from kerala_sim.world.kits import commodity
+
+    eng = Commodities()
+    eng.init(None, Tick(1950, 8))
+    cfg = eng.cfg
+    base = {c: commodity.base_price(info["price"], cfg["base_year"]) for c, info in cfg["commodities"].items() if info["price"]}
+    eng.state["fund"] = {c: 100.0 for c in base}
+    eng.state["below_run"] = {c: cfg["release_after"] for c in base}
+    prices = {c: p * 0.6 for c, p in base.items()}
+    world = _StubWorld({"drivers.month": {"prices": prices}})
+    res = eng.step(world, Tick(1950, 9), [], None)
+    out = world.data["commodities.month"]
+    assert out["release_total_lakh"] > 0
+    transfers = [p for p in res.posts if p["kind"] == "transfer:fund_release"]
+    assert len(transfers) == 1
+    assert (transfers[0]["frm"], transfers[0]["to"]) == ("gov", "hh")
+    assert transfers[0]["amount_lakh"] == pytest.approx(out["release_total_lakh"], abs=1e-9)
