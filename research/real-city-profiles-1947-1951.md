@@ -231,3 +231,30 @@ Tagging scheme:
   - Mopla Bay port.
 - **Rivalries & Pairings**:
   - Tellicherry (twin urban poles of North Malabar: military/textile vs commercial/educational).
+
+## 9. Tellicherry (`tellicherry`)
+
+- **Wiki Title**: Tellicherry
+- **1951 Population**: 40,040 (`city proper`, Tellicherry Municipality). Source: Census of India 1951, Madras State, 1951 Census Handbook: Malabar District (`https://censusindia.gov.in/nada/index.php/catalog/28430/download/31612/20493_1951_MAL.pdf`), quote: `"Tellicherry (M) ... 1951 40,040"`.
+- **Names**:
+  - `Tellicherry`: Historic Anglicized trade name.
+  - `Thalassery`: Traditional Malayalam name.
+- **Functions**:
+  - `historic_spice_port_and_factory`: East India Company settlement with Tellicherry Fort (1708) storing pepper and spices. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"Tellicherry Fort: A historic fortress built by the British East India Company in 1708 to safeguard their trade interests, store spices like pepper and cardamom"`.
+  - `cultural_hub_of_three_cs`: Renowned for Cricket, Circus, and Cake. Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery`), quote: `"The 'Three Cs' (Cricket, Circus, and Cake): Thalassery is widely celebrated as the cultural hub"`.
+  - `education`: Government Brennen College (founded 1862). Source: Wikipedia (`https://en.wikipedia.org/wiki/Government_Brennen_College,_Thalassery`), quote: `"traces its origins back to a free school established in 1862 by Edward Brennen, a master attendant of the Tellicherry Port"`.
+- **Economic Base**: Baking and confectionery (birthplace of Christmas cake in India at Mambally's), spice and coffee trading, circus entertainment troupes.
+- **Institutions**:
+  - Tellicherry Fort (1708).
+  - Government Brennen College (1862).
+  - Thalassery Municipality (1866). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Municipality`), quote: `"Thalassery Municipality was officially established on November 1, 1866, under the Madras Act 10 of 1865"`.
+  - Tellicherry Pier / Kadalpalam (1910). Source: Wikipedia (`https://en.wikipedia.org/wiki/Thalassery_Pier`), quote: `"Tellicherry Pier (1910): Locally known as Kadalpalam, this 500-foot-long pier extending into the Arabian Sea was constructed in 1910... to facilitate the safe transport of goods (such as spices, coffee, pepper, and timber)"`.
+- **Culture**:
+  - Indian circus tradition (Keeleri Kunhikannan), colonial cricket matches, Thalassery cuisine.
+- **Politics**:
+  - Historic municipal commission formed in 1866; judicial headquarters of North Malabar.
+- **Links**:
+  - Tellicherry iron pier (1910).
+  - Broad-gauge railway line (1903).
+- **Rivalries & Pairings**:
+  - Cannanore (civilian, commercial, educational center vs military cantonment).
