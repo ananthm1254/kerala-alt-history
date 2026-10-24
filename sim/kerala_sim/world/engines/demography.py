@@ -621,6 +621,10 @@ class Demography(BaseEngine):
         }
         return Result(indicators=ind, assumptions=assumptions)
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        """No import mode: canon gives nothing below the state total here (the engine is off before 1949)."""
+        return Result()
+
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
