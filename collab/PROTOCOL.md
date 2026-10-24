@@ -57,7 +57,9 @@ Rough sizes so far:
 Rules:
 - Claude checks the log before each dispatch, and dispatches at most two worker runs at once.
 - Claude keeps Claude models on agy for real fallbacks only.
-- On any quota flag, Claude stops dispatching and tells the user.
+- On any quota flag, Claude stops dispatching to agy and tells the user. If work is still needed, the pending task goes
+  to a Claude Code session on Sonnet at low or medium effort (user, 2026-10-24), with the same task file and the same
+  review. Medium for code and engine tasks, low for mechanical or research-listing tasks.
 
 **Time limit (T-0038 lesson, 2026-10-24).** A headless run stops at agy's one-hour print limit, and unwritten work is lost:
 T-0038 used 1.9 M tokens and saved nothing. Every task file therefore tells the worker to write and commit after

@@ -251,7 +251,7 @@ def test_posts_checked():
     w_good = World(seed=1, engines=[eng_good], modes=Modes([], default="native"))
     rec_good = runner.step_month(w_good, Tick(1950, 1))
     assert len(rec_good["posts"]) == 1
-    assert rec_good["posts"][0] == {"kind": "tax:sales", "frm": "a", "to": "b", "amount_lakh": 25.0}
+    assert rec_good["posts"][0] == {"kind": "tax:sales", "frm": "a", "to": "b", "amount_lakh": 25.0, "engine": "eng_post"}
 
     # Undeclared kind raises PostError
     eng_bad = EngPost(bad_post=True)

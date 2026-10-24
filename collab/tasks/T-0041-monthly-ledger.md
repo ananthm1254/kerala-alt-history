@@ -3,8 +3,7 @@ runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
 phase: A-4 (sim/design/D8-build-phase-A.md)
-depends: T-0040 and T-0037 merged. **Claude finalises the signatures below against the merged T-0040 code before
-dispatch** (the `posts` record format is T-0040's)
+depends: T-0040 and T-0037 merged (both 2026-10-24). Finalised by Claude against the merged runner, 2026-10-24
 
 # T-0041: The monthly stock-flow ledger and the end-1951 opening balance sheet (deep simulation A-4)
 
@@ -22,6 +21,8 @@ dispatch** (the `posts` record format is T-0040's)
 - `sim/kerala_sim/world/engines/development.py`, `commodities.py`, `money.py`, `agriculture.py` (add `posts` and
   return posts; no change to their numbers)
 - `sim/params/ledger_opening.yaml` (new), `sim/params/engines.yaml` (one line), `sim/params/schema.yaml` (fields)
+- `sim/kerala_sim/world/errors.py` (add `InvariantError`), `sim/tests/test_parity_1951.py` (only the `comparable()`
+  extension in section 2)
 - `sim/tests/test_world_ledger.py` (new)
 - the task status line and `collab/reports/T-0041.md`
 
@@ -55,8 +56,18 @@ class Ledger:
 `InvariantError` is added to `world/errors.py` (also in Scope).
 
 ### 2. The `ledger` engine (phase `close`)
-- Each month it collects `record["posts"]` (T-0040 puts them there; read them through the hook T-0040 provides, or
-  through `world.history[tick.label]["posts"]` if that is the merged design) and applies them.
+- Each month it reads `world.month_record["posts"]` and applies them. This is how the merged runner works
+  (`runner.step_month`, changed by Claude on 2026-10-24):
+  - `world.month_record` is the record being built for the current month. `world.history[label]` is set only after
+    the close phase, so do not read it.
+  - Every post there is a dict with `kind`, `frm`, `to`, `amount_lakh` (checked by the runner), `engine` (added by
+    the runner), and optional `sub`, `instrument` and `ref`.
+  - Posts from an engine in shadow mode are not in `record["posts"]`; they stay in `record["shadow"][key]["posts"]`.
+    The ledger applies only `record["posts"]`.
+  - The ledger engine is the last engine of phase `close`: give it `after:` every other close-phase engine in
+    `engines.yaml` (there are none today; check `order.sort` places it last), and `posts: ()`.
+- Its own state lives under `ledger.*` (declared writes; `ledger.month`, `ledger.balances`). **Do not use
+  `World.ledger`**: that is an older plain list saved in `world.json`; leave it alone.
 - It posts the physical rice account from `agriculture.food`.
 - It runs `check(label)` and writes `ledger.month` (net lending by institution, key balances) and indicators:
 
@@ -73,7 +84,7 @@ class Ledger:
 | Engine | Posts |
 |---|---|
 | `commodities` | `tax:export_duty` from `row` to `gov`; the fund transfer from `gov` to `rbk`, sub `stabilisation_fund`, instrument `fund` |
-| `development` | the transfer into the Development Fund accounts; project spending (`gov_purchase:development`, `gov` to `firm`); loans received (instrument `gov_debt_ext`, `row` to `gov`); debt service |
+| `development` | the transfer into the Development Fund accounts; project spending (`gov_purchase:development`, `gov` to `firm`); loans received (instrument `gov_debt_ext`, `row` to `gov`); debt service. The engine already builds `development.ledger` rows each month; post from those amounts, do not recompute them |
 | `money` | note issue (instrument `currency`, `rbk` to `hh`) for the month's change in notes |
 | `agriculture` | food imports (`import`, `gov` to `row`) at the landed price A-FB4; the rice physical flows |
 
@@ -95,6 +106,7 @@ def test_double_entry():           # random posts: sum of net lending over insti
 def test_instrument_balance():     # deposits as asset of hh equal liability of bank after deposit posts
 def test_invariant_failure_raises()# a one-sided physical rice entry raises InvariantError naming the account
 def test_opening_balances():       # ledger_opening.yaml loads; every line has source or assumption
+def test_shadow_posts_not_applied():  # an engine in shadow mode posting tax:x: the ledger's net lending is unchanged
 def test_native_1951_closes():     # the 1951 native replay (parity harness) with the ledger engine: check() passes
                                    # every month; fund balance equals commodities' own state each month
 ```

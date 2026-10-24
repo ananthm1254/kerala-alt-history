@@ -21,7 +21,9 @@ CADENCE_STEPS = {"M": "every month", "A": "January only", "Q": "Mar/Jun/Sep/Dec"
 REQUIRED_POST_FIELDS = ("kind", "frm", "to", "amount_lakh")
 
 
-def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict) -> None:
+def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict, mode: str = "native") -> None:
+    """Check each post against the engine's declared kinds and tag it with the engine key. A shadow engine's posts
+    are checked but stay in its shadow record only (merged there by _merge_result_into_record)."""
     engine_posts = getattr(engine, "posts", ())
     for p in getattr(res, "posts", []):
         if not isinstance(p, dict):
@@ -35,7 +37,9 @@ def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict) -> No
                 f"Engine '{engine.key}' declared posts {engine_posts}, "
                 f"which does not match post kind '{kind}'"
             )
-        record["posts"].append(p)
+        p.setdefault("engine", engine.key)
+        if mode != "shadow":
+            record["posts"].append(p)
 
 
 def _merge_result_into_record(
@@ -114,6 +118,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
          iterating engines step, handle events, fixed-point loop
     4. record["indicators"] = {"period": tick.label, **indicators}  (period first)
     5. world.history[tick.label] = record; return record
+    While the month runs, world.month_record is the record being built (the ledger engine reads its "posts").
     Record keys, always present: events, draws, indicators, proposals, registry, by_engine, shadow, posts, handled."""
     world.tick = tick
     world.snapshot_lag()
@@ -136,6 +141,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
         "handled": [],
     }
     top_indicators = {}
+    world.month_record = record          # the month so far, for close-phase readers such as the ledger (not saved)
 
     incoming_queue = list(world.queue)
     world.queue = []
@@ -173,7 +179,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
             for ev in q_events + s_events:
                 record["handled"].append({"event": ev["id"], "engine": engine.key})
                 res_h = engine.handle(world, tick, ev, rng_h)
-                _check_and_record_posts(engine, res_h, record)
+                _check_and_record_posts(engine, res_h, record, mode)
                 _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
 
             # 2. Engine step
@@ -200,7 +206,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 else:
                     res = Result()
 
-            _check_and_record_posts(engine, res, record)
+            _check_and_record_posts(engine, res, record, mode)
             _merge_result_into_record(res, record, top_indicators, mode, engine.key)
 
             record["by_engine"][engine.key] = {
@@ -243,7 +249,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
             for ev in q_events + s_events:
                 record["handled"].append({"event": ev["id"], "engine": engine.key})
                 res_h = engine.handle(world, tick, ev, rng_h)
-                _check_and_record_posts(engine, res_h, record)
+                _check_and_record_posts(engine, res_h, record, mode)
                 _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
 
             rng = world.streams.get(engine.key, tick.year)
@@ -271,7 +277,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 except NotImplementedError:
                     res = Result()
 
-            _check_and_record_posts(engine, res, record)
+            _check_and_record_posts(engine, res, record, mode)
             _merge_result_into_record(res, record, top_indicators, mode, engine.key)
 
             record["by_engine"][engine.key] = {

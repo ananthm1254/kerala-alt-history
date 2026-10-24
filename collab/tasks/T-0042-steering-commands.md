@@ -3,8 +3,8 @@ runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
 phase: A-6 (sim/design/D8-build-phase-A.md)
-depends: T-0036 and T-0040 merged; can run alongside T-0041 (no shared files). **Claude finalises this spec against
-the merged code before dispatch**
+depends: T-0036 and T-0040 merged (both 2026-10-24); can run alongside T-0041 (no shared files). Finalised by Claude
+against the merged code, 2026-10-24 (section "How the merged code does it today")
 
 # T-0042: Steering files and the generic year commands (deep simulation A-6)
 
@@ -14,7 +14,8 @@ the merged code before dispatch**
   - (a) `world run 1951` from `sim/steer/1951.yaml` reproduces `world-1951-03_1951-12-month-1951-s1951` exactly:
     the parity comparison of T-0036/T-0040 against a run written to a temporary runs folder.
   - (b) `world approve 1951` reproduces that run's `world_approved/` exactly (the decisions `sim/periods/y1951_approve.py`
-    applies), compared file by file.
+    applies), compared file by file: the same file list; `.json` files equal after `json.load`; `.npz` arrays equal;
+    other files byte-equal.
   - (c) Nothing under `sim/runs/` is overwritten. Commands write new run ids only, and the tests use `tmp_path` by
     pointing `paths.RUNS` at it.
 - Commit message: `T-0042: steering files and kickoff/propose/run/approve/rollback`.
@@ -24,10 +25,13 @@ the merged code before dispatch**
 - `sim/kerala_sim/world/ensemble.py` (new: multiprocess kickoff)
 - `sim/kerala_sim/world/propose.py` (new: proposal sections 1, 3, 5 of D6 §3; sections 2, 4, 6 are stubs that say
   "after phase C")
-- `sim/kerala_sim/world/__main__.py` (new subcommands)
+- `sim/kerala_sim/world/__main__.py` (new subcommands beside the existing `list`, `run`, `rerun`, `diff`, `check`;
+  the existing `run start end --seed` stays as it is; make `end` optional (`nargs="?"`), and `run <YYYY>` with no
+  `end` is the steering run. Its seed is the steering file's `seeds.canon`.)
 - `sim/kerala_sim/world/runner.py` (monthly snapshots; `run` accepts a steering object)
 - `sim/kerala_sim/world/engines/politics.py` (read elections and autonomy from the steering object when given, else
   `world_adapters.yaml` as now)
+- `sim/kerala_sim/world/engines/legislature.py` (add `apply_decision(world, decision)` only; see below)
 - `sim/steer/1950.yaml`, `sim/steer/1951.yaml` (new: the approved settings, written from `timeline/1950/_year.md`,
   `timeline/1951/_year.md`, `world_adapters.yaml` and the y1951 scripts)
 - `sim/steer/README.md` (new)
@@ -48,13 +52,49 @@ a key in the steering file:
 - `redraw_menus: ["1951"]`;
 - `engine_state: {development: {revenue: {1950: 2657.0}}}`.
 
+## How the merged code does it today (read before building)
+- **The 1951 load** is `sim/periods/y1951.py` `load_world(seed)`:
+  - `make_world(seed)`, then `World.load(BASE, engines, modes)` with `BASE` the 1950 run's `world/`;
+  - set `engines` and `owner` from the fresh world, `seed`, `streams = Streams(seed)`, `halt = None`,
+    `run_id = f"kickoff-1951-s{seed}"`;
+  - `negotiations.drawn_years.discard("1951")`;
+  - `development.revenue[1950] = 2657.0`.
+
+  `steer.load_world(steer, seed)` must do exactly these steps, each driven by its key. The run command then sets
+  `run_id = "world-run"` before `runner.run`, as `y1951_run.py` does.
+- **The parity harness** is in `sim/tests/test_parity_1951.py` (`normalise`, `comparable` and the state check).
+  Import those helpers in `test_world_steer.py`; do not copy or change them.
+- **Posts.** Since 2026-10-24 each post in a month record carries an `engine` key, and a shadow engine's posts stay
+  in its shadow record. `comparable()` drops `posts` when the approved run lacks them, so parity is unaffected.
+- **Approving a decision.** There is no engine-level `apply_decision` yet. The function is
+  `kerala_sim.legislature.constitution.apply_decision(leg, sh, when)`. `y1951_approve.py` calls it on the
+  `Legislature` loaded from `world_approved/legislature/legislature_state.json`:
+  - it collects the proposals of kind `constitution_question` or `constitution_adopt` from the 1950 and 1951 runs'
+    `proposals.json`, sorted by `iso`;
+  - for each one, `sh = dict(x["shock"], approved=True)` and `when = (year, month)` of `iso`;
+  - for the `adopt` decision it adds `{"adopted": iso, "plebiscite": False, "commencement": "1951-09-25"}` to
+    `sh["value"]`.
+
+  Build it as follows:
+  - Add `Legislature engine.apply_decision(world, decision)` to `world/engines/legislature.py`. It calls that
+    function on `self.leg`, and changes nothing else (not `world.state`).
+  - The 1951 steering file's `decisions` lists those proposals by `{target: legislature, run: <run id>, proposal:
+    <proposal id>, approved: true, value: {...overrides}}`.
+  - `approve` copies `world/` to `world_approved/`, `World.load`s it, applies the decisions in `iso` order, and
+    `World.save`s it back.
+
+  If the round trip through `World.load`/`save` alone changes any file's parsed content, write `BLOCKED:` with the
+  file names. Do not hand-edit files to make them match.
+- `sim/periods/y1950.py` is the 1950 equivalent (start from the 1947–49 canon run). `steer/1950.yaml` must load,
+  but no 1950 parity test is required.
+
 ## Commands (`python -m kerala_sim.world …`)
 | Command | Behaviour |
 |---|---|
 | `kickoff <year> [--mc N] [--end YYYY-MM] [--procs P]` | N seeds in P processes (default `os.cpu_count() - 1`), each from `steer.load_world`. Writes `runs/kickoff-<year>-s<seed>/` with `ensemble.csv` (seed × month × indicator), `decisions.json` (all draws with kind `negotiation`, `proposal`, or importance major+) and `alarms.json` (empty until envelopes exist) |
 | `propose <year>` | Reads the kickoff; writes the "Year proposal (generated)" section into `timeline/<year>/_year.md` **only when `--write` is given**; otherwise prints it |
 | `run <year>` | The canon seed; monthly snapshots in `<run>/snapshots/<YYYY-MM>/` (`World.save`); halts as today |
-| `approve <year>` | Copies `world/` to `world_approved/`, applies the steering file's `decisions` through each engine's `apply_decision(world, decision)` (the legislature's existing constitution `apply_decision` is the first case; other engines without the method raise when a decision targets them), sets `world_modes.yaml` and `canon_runs.yaml` rows **only when `--write` is given** |
+| `approve <year>` | Copies `world/` to `world_approved/`, applies the steering file's `decisions` through each engine's `apply_decision(world, decision)` (the legislature's, added above, is the first case; a decision that targets an engine without the method raises), sets `world_modes.yaml` and `canon_runs.yaml` rows **only when `--write` is given** |
 | `rollback <YYYY-MM> --run <run_id> --with <directive-id>` | Loads the snapshot of the month before, adds the directive from the year's steering file, re-runs to the year's end, and writes a new run id plus a `world diff` against the original |
 
 ## Tests: `sim/tests/test_world_steer.py`
