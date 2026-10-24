@@ -96,13 +96,14 @@ class Money(BaseEngine):
         delta_crore = mo["rbk_notes_crore"] - prev_notes
         delta_lakh = delta_crore * 100.0
         posts: list[dict] = []
-        if delta_lakh > 0:
+        if delta_lakh != 0:
             posts.append({
-                "kind": "currency",
+                "kind": "currency" if delta_lakh > 0 else "repay",
                 "frm": "rbk",
                 "to": "hh",
-                "amount_lakh": delta_lakh,
+                "amount_lakh": abs(delta_lakh),
                 "instrument": "currency",
+                "direction": "increase" if delta_lakh > 0 else "decrease",
             })
 
         try:

@@ -120,3 +120,75 @@ def test_native_1951_closes():
         assert "ledger_fund_lakh" in ind
         assert "stabilisation_fund_lakh" in ind
         assert ind["ledger_fund_lakh"] == pytest.approx(ind["stabilisation_fund_lakh"], abs=0.1)
+
+
+class _StubWorld:
+    """Just enough of World for one engine step: get() reads a dict, put() records."""
+
+    def __init__(self, data: dict) -> None:
+        self.data = data
+        self.run_id = "stub"
+
+    def get(self, path, key):
+        return self.data[path]
+
+    def put(self, path, value, key):
+        self.data[path] = value
+
+
+def _opening_for_fund(fund: float, notes: float) -> list[dict]:
+    return [
+        {"institution": "rbk", "sub": "stabilisation_fund", "instrument": "fund", "amount_lakh": fund, "side": "liability"},
+        {"institution": "gov", "sub": "stabilisation_fund", "instrument": "fund", "amount_lakh": fund, "side": "asset"},
+        {"institution": "rbk", "sub": "main", "instrument": "currency", "amount_lakh": notes, "side": "liability"},
+        {"institution": "hh", "sub": "main", "instrument": "currency", "amount_lakh": notes, "side": "asset"},
+    ]
+
+
+def test_fund_release_larger_than_duty():
+    # a month with a release larger than the duty: the gross flows keep the ledger fund equal to the engine's state
+    from kerala_sim.world.engines.commodities import Commodities
+    from kerala_sim.world.kits import commodity
+
+    eng = Commodities()
+    eng.init(None, Tick(1950, 8))
+    cfg = eng.cfg
+    base = {c: commodity.base_price(info["price"], cfg["base_year"]) for c, info in cfg["commodities"].items() if info["price"]}
+    eng.state["fund"] = {c: 100.0 for c in base}
+    eng.state["below_run"] = {c: cfg["release_after"] for c in base}
+    start = sum(eng.state["fund"].values())
+    ledger = Ledger(opening=_opening_for_fund(start, 0.0))
+    # one commodity above its 1949 average (duty), the others well below (release)
+    prices = {c: p * 0.6 for c, p in base.items()}
+    first = next(iter(prices))
+    prices[first] = base[first] * 1.2
+    world = _StubWorld({"drivers.month": {"prices": prices}})
+    res = eng.step(world, Tick(1950, 9), [], None)
+    out = world.data["commodities.month"]
+    assert out["release_total_lakh"] > out["duty_total_lakh"] > 0
+    ledger.apply(res.posts, "1950-09")
+    ledger.check("1950-09")
+    assert ledger.balance("rbk", "fund", sub="stabilisation_fund") == pytest.approx(out["fund_total_lakh"], abs=1e-6)
+    assert ledger.balance("gov", "fund", sub="stabilisation_fund") == pytest.approx(out["fund_total_lakh"], abs=1e-6)
+
+
+def test_note_contraction_posted(monkeypatch):
+    # a month where notes contract: the ledger currency balance follows the engine's own state down
+    from kerala_sim.world.engines import money as money_mod
+
+    eng = money_mod.Money()
+    eng.ms.notes_kerala_crore = 50.0
+    ledger = Ledger(opening=_opening_for_fund(0.0, 5000.0))
+
+    def fake_month(ms, year, month, premium, inr_per_krs=1.0):
+        ms.notes_kerala_crore = 48.5
+        return {"rbk_notes_crore": 48.5, "cpi_kerala": 100.0, "wpi_india": 100.0, "rbk_reserves_crore": 48.5}
+
+    monkeypatch.setattr(money_mod.eco, "money_month", fake_month)
+    world = _StubWorld({"agriculture.food": {"open_market_premium": 0.0}, "drivers.month": {"inr_usd": 4.76}})
+    res = eng.step(world, Tick(1952, 1), [], None)
+    assert [p["direction"] for p in res.posts] == ["decrease"]
+    ledger.apply(res.posts, "1952-01")
+    ledger.check("1952-01")
+    assert ledger.balance("rbk", "currency") == pytest.approx(4850.0)
+    assert ledger.balance("hh", "currency") == pytest.approx(4850.0)

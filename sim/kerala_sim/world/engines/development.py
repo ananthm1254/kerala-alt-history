@@ -248,8 +248,10 @@ class Development(BaseEngine):
                     "frm": "rbk",
                     "to": "gov",
                     "amount_lakh": amt_f,
-                    "sub": {"frm_sub": "stabilisation_fund", "to_sub": acc},
+                    "sub": {"frm_sub": "stabilisation_fund", "to_sub": "stabilisation_fund"},
                     "instrument": "fund",
+                    "direction": "decrease",
+                    "ref": acc,
                 })
 
         spent_total = float(sum(out.get("spent_lakh", {}).values()))

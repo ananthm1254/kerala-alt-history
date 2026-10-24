@@ -29,6 +29,7 @@ class Ledger:
         }
         self._sides: dict[tuple[str, str, str], str] = {}
         self._net_lending: dict[str, dict[str, float]] = {}
+        self._capital: dict[str, dict[str, float]] = {}
         self._physical: dict[str, dict] = {}
         self._posts_by_label: dict[str, list[dict]] = {}
 
@@ -104,6 +105,7 @@ class Ledger:
 
         if label not in self._net_lending:
             self._net_lending[label] = {inst: 0.0 for inst in INSTITUTIONS}
+            self._capital[label] = {inst: 0.0 for inst in INSTITUTIONS}
 
         for p in posts:
             frm = p["frm"]
@@ -122,38 +124,28 @@ class Ledger:
                 to_sub = "main"
 
             if not instr:
-                # Current flow
-                self._net_lending[label][to] += amt
-                self._net_lending[label][frm] -= amt
+                if p.get("capital"):
+                    # Capital transfer: moves net worth, not net lending (D2 §3)
+                    self._capital[label][to] += amt
+                    self._capital[label][frm] -= amt
+                else:
+                    # Current flow
+                    self._net_lending[label][to] += amt
+                    self._net_lending[label][frm] -= amt
             else:
-                # Financial flow
-                kind = p.get("kind", "")
+                # Financial flow. direction: "transfer" | "increase" | "decrease"; default is a transfer when both
+                # sides hold the instrument on the same side of the balance sheet, an increase when they differ.
                 side_frm = self._get_side(frm, frm_sub, instr)
                 side_to = self._get_side(to, to_sub, instr)
-
-                if frm_sub == "stabilisation_fund" and frm == "rbk" and to == "gov":
-                    # Drawdown from stabilisation fund
-                    bal_rbk = self.balance("rbk", instr, sub="stabilisation_fund")
-                    bal_gov = self.balance("gov", instr, sub="stabilisation_fund")
-                    self._set_balance("rbk", "stabilisation_fund", instr, bal_rbk - amt, side="liability")
-                    self._set_balance("gov", "stabilisation_fund", instr, bal_gov - amt, side="asset")
-                elif kind in ("repay", "withdraw"):
-                    bal_frm = self.balance(frm, instr, sub=frm_sub)
-                    bal_to = self.balance(to, instr, sub=to_sub)
-                    self._set_balance(frm, frm_sub, instr, bal_frm - amt, side=side_frm)
-                    self._set_balance(to, to_sub, instr, bal_to - amt, side=side_to)
-                elif side_frm == side_to:
-                    # Transfer between two of the same side
-                    bal_frm = self.balance(frm, instr, sub=frm_sub)
-                    bal_to = self.balance(to, instr, sub=to_sub)
-                    self._set_balance(frm, frm_sub, instr, bal_frm - amt, side=side_frm)
-                    self._set_balance(to, to_sub, instr, bal_to + amt, side=side_to)
-                else:
-                    # Creation / addition to instrument between asset and liability holders
-                    bal_frm = self.balance(frm, instr, sub=frm_sub)
-                    bal_to = self.balance(to, instr, sub=to_sub)
-                    self._set_balance(frm, frm_sub, instr, bal_frm + amt, side=side_frm)
-                    self._set_balance(to, to_sub, instr, bal_to + amt, side=side_to)
+                direction = p.get("direction") or ("transfer" if side_frm == side_to else "increase")
+                if direction not in ("transfer", "increase", "decrease"):
+                    raise ValueError(f"unknown post direction {direction!r}")
+                bal_frm = self.balance(frm, instr, sub=frm_sub)
+                bal_to = self.balance(to, instr, sub=to_sub)
+                d_frm = {"transfer": -amt, "increase": amt, "decrease": -amt}[direction]
+                d_to = {"transfer": amt, "increase": amt, "decrease": -amt}[direction]
+                self._set_balance(frm, frm_sub, instr, bal_frm + d_frm, side=side_frm)
+                self._set_balance(to, to_sub, instr, bal_to + d_to, side=side_to)
 
     def physical(self, account: str) -> dict:
         """Physical account state and history."""
@@ -252,6 +244,7 @@ class Ledger:
             "balances": copy.deepcopy(self._balances),
             "sides": {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in self._sides.items()},
             "net_lending": copy.deepcopy(self._net_lending),
+            "capital": copy.deepcopy(self._capital),
             "physical": copy.deepcopy(self._physical),
         }
 
@@ -266,5 +259,6 @@ class Ledger:
             if len(parts) == 3:
                 ledger._sides[(parts[0], parts[1], parts[2])] = v
         ledger._net_lending = copy.deepcopy(d.get("net_lending", {}))
+        ledger._capital = copy.deepcopy(d.get("capital", {}))
         ledger._physical = copy.deepcopy(d.get("physical", {}))
         return ledger
