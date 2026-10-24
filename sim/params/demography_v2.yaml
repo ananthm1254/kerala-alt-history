@@ -1,0 +1,284 @@
+# Demography v2 in the World (T-0043): base rates, splits and the town-to-taluk table. Units: persons, per year.
+# A-DM2-1 .. A-DM2-10 are registered in collab/reports/T-0043.md.
+initial:
+  # Age-sex shape of every place at 1 Jan 1949 (A-DM2-1): the Census 1951 Kerala rows of sim/data/manual/kerala_census_age.csv,
+  # 10-year groups split evenly into single years (as sim/backtests/bt_cohort.py load_initial_population).
+  census_age_csv: kerala_census_age.csv
+  census_year: 1951
+  region: kerala
+base_rates:
+  # A-DM2-5: one base for every division and place; the conditioning offsets carry the differences.
+  asfr_csv: kerala_vital_rates.csv         # 1971 SRS ASFR shape (measure asfr, year 1971, 5-year groups 15-19 .. 45-49)
+  asfr_year: 1971
+  # A-CO11 (T-0039): decade fertility factor 1951-60 on the 1971 ASFR, set so the simulated decade CBR equals the census
+  # estimate 38.9 (bt_cohort.calibrate_pre1971_fertility, value for 1951..1960 on 2026-10-24).
+  decade_factor: 1.1629760915814131
+  # Legacy community differential (sim/kerala_sim/engines/demography.py f = (0.0, 0.05, 0.08)), ASFR x (1 + f):
+  community_differential: {savarna: 0.0, avarna: 0.0, dalit: 0.0, christian: 0.05, muslim: 0.08}
+  # mx: bt_cohort.build_vital_rate_schedules -> mx_from_e0(e0, standard=1971 ASDR) with the 1951-60 decade e0
+  # (Travancore-Cochin life tables, as bt_cohort: males 48.3, females 46.3).
+  e0_male: 48.3
+  e0_female: 46.3
+  asdr_year: 1971
+  mx_standard_csv: kerala_vital_rates.csv
+conversions:
+  # A-CO9-style age profile for transfers between groups (weak): 70% 20-34, 30% 35-49, male share 0.85.
+  age_profile: {"20-34": 0.70, "35-49": 0.30}
+  male_share: 0.85
+education:
+  # A-DM2-3 (placeholder, weak): how the literate split over grades. The 1961 census education CSV (T-0038) has no data rows.
+  # Shares of the literate: literate_no_school, primary, secondary, higher_secondary, degree. Ages 5-14 are no more than primary.
+  min_age_group: 1                # literacy counted from age 5 (5-year group index 1)
+  literate_split: [0.20, 0.55, 0.19, 0.045, 0.015]
+  literate_split_child: [0.30, 0.70, 0.0, 0.0, 0.0]          # ages 5-14
+  literate_split_teen: [0.20, 0.55, 0.25, 0.0, 0.0]          # ages 15-19
+activity:
+  # A-DM2-4: class shares (owner, tenant, labourer, worker, middle, business) from politics/electorate.build aggregated to
+  # division x community; ages 15+; unemployed, student and not_in_lf are 0 (the 1961 census worker ratios are unavailable).
+  min_age_group: 3                # age 15
+settlement:
+  # A-DM2-6: town and city shares of each taluk are the 1951 town populations / the taluk population, held at their 1951
+  # values in 1949. A-DM2-9 (placeholder): age, sex and community mixes in towns equal the taluk's.
+  max_urban_share: 0.98
+  towns_csv: towns_1951.csv
+  cities:                         # D9 city list: the town rows that make each city
+    trivandrum: [Trivandrum]
+    cochin: [Mattancheri, Ernakulam, Fort Cochin]
+    calicut: [Kozhikode]
+    quilon: [Quilon]
+    mangalore: [Mangalore]
+    thrissur: [Trichur]
+    alappuzha: [Alleppey]
+    cannanore: [Cannanore]
+    tellicherry: [Tellicherry]
+    kottayam: [Kottayam]
+    palakkad: [Palghat]
+# towns_1951.csv name -> taluks_base.csv taluk (the 2011 taluk that holds the 1951 town). The taluks of 2011 are the place axis
+# (A-DM2-2); a 1951 district or state boundary does not matter. `reasons` explains every match where the town and taluk names differ
+# or the town lies in a taluk it does not share a name with. All 124 towns are placed.
+towns_to_taluk:
+  Trivandrum: Thiruvananthapuram
+  Nagercoil: Agastheeswaram
+  Colachel: Kalkulam
+  Padmanabhapuram: Kalkulam
+  Kuzhithura: Vilavancode
+  Neyyattinkara: Neyyattinkara
+  Attingal: Chirayinkeezhu
+  Kannyakumari: Agastheeswaram
+  Suchindram: Agastheeswaram
+  Aramboly: Thovala
+  Azhakiapandipuram: Thovala
+  Bhoothappandy: Agastheeswaram
+  Thazhakudi: Agastheeswaram
+  Kadiapattanam: Kalkulam
+  Iraniel: Kalkulam
+  Thiruvithamkode: Kalkulam
+  Tiruvattar: Kalkulam
+  Kulasekharam: Kalkulam
+  Karingal: Vilavancode
+  Thengappattanam: Vilavancode
+  Thuthur: Vilavancode
+  Kollamkode: Vilavancode
+  Arumana: Vilavancode
+  Parassala: Neyyattinkara
+  Balaramapuram: Neyyattinkara
+  Poovar: Neyyattinkara
+  Vizhinjam: Thiruvananthapuram
+  Nemom: Thiruvananthapuram
+  Ooruttumbalam: Neyyattinkara
+  Thirumala: Thiruvananthapuram
+  Poonthura: Thiruvananthapuram
+  Kattakkada: Neyyattinkara
+  Nedumangad: Nedumangad
+  Vamanapuram: Nedumangad
+  Chirayinkil: Chirayinkeezhu
+  Kadakkavur: Chirayinkeezhu
+  Kilimanur: Nedumangad
+  Varkala: Chirayinkeezhu
+  Alleppey: Ambalappuzha
+  Quilon: Kollam
+  Thiruvalla: Thiruvalla
+  Shenkotta: Shenkottai
+  Mavelikkara: Mavelikkara
+  Kayamkulam: Karthikappally
+  Punalur: Pathanapuram
+  Chengannur: Chengannur
+  Adur: Adoor
+  Ampalapuzha: Ambalappuzha
+  Harippad: Karthikappally
+  Pathanapuram: Pathanapuram
+  Samburvadakara: Shenkottai
+  Kottarakkara: Kottarakkara
+  Pandalam: Adoor
+  Karunagapally: Karunagappally
+  Sherthalla: Cherthala
+  Oachira: Karunagappally
+  Achamputhur: Shenkottai
+  Pathanamthitta: Kozhenchery
+  Kozhencherry: Kozhenchery
+  Puliyara: Shenkottai
+  Ayikkudi: Shenkottai
+  Elathur: Shenkottai
+  Kottayam: Kottayam
+  Changanachery: Changanassery
+  Vaikom: Vaikom
+  Palai: Meenachil
+  Mundakkayam: Kanjirappally
+  Muvattupuzha: Muvattupuzha
+  Ettumanur: Kottayam
+  Kanjirappalli: Kanjirappally
+  Kothamangalam: Kothamangalam
+  Thalayolapparampu: Vaikom
+  Piravam: Muvattupuzha
+  Thodupuzha: Thodupuzha
+  Erattupettah: Meenachil
+  Kuthattukulam: Muvattupuzha
+  Ponkunnam: Kanjirappally
+  Munnar: Devikulam
+  Azhutha: Peerumade
+  Vandiperiyar: Peerumade
+  Mattancheri: Kochi
+  Trichur: Thrissur
+  Ernakulam: Kanayannur
+  Chittur-Thathamangalam: Chittur
+  Irinjalakkuda: Mukundapuram
+  Parur: Paravur
+  Alwaye: Aluva
+  Kunnamkulam: Talappilly
+  Eriyad: Kodungallur
+  Chalakkudi: Mukundapuram
+  Perumpavur: Kunnathunad
+  Azhikkode: Kodungallur
+  Nemmara: Chittur
+  Ollur: Thrissur
+  Kalady: Aluva
+  Eruthempadi: Chittur
+  Nalleppalli: Chittur
+  Kozhinjampara: Chittur
+  Cranganur: Kodungallur
+  Thrippunithura: Kanayannur
+  Njarackal: Kochi
+  Kozhikode: Kozhikode
+  Palghat: Palakkad
+  Cannanore: Kannur
+  Tellicherry: Thalassery
+  Fort Cochin: Kochi
+  Panthalayini: Quilandy
+  Ponnani: Ponnani
+  Ottapalam: Ottappalam
+  Badagara: Vadakara
+  Feroke: Kozhikode
+  Tanur: Tirur
+  Tirukandayur: Tirur
+  Shoranur: Ottappalam
+  Manjeri: Ernad
+  Mangalore: Mangalore
+  Kasaragod: Kasaragod
+  Udipi: Udupi
+  Hosdrug: Hosdurg
+  Coondapur: Kundapura
+  Karkal: Karkal
+  Bantval: Bantval
+  Puttur: Puttur
+  Mulki: Mangalore
+reasons:
+  # spelling or old name (1951 name -> 2011 taluk name)
+  Trivandrum: capital city lies in Thiruvananthapuram taluk
+  Alleppey: Alappuzha town is in Ambalappuzha taluk (2011)
+  Quilon: Kollam town is in Kollam taluk
+  Palghat: Palakkad town is in Palakkad taluk
+  Cannanore: Kannur town is in Kannur taluk
+  Tellicherry: Thalassery town is in Thalassery taluk
+  Trichur: Thrissur town is in Thrissur taluk
+  Badagara: Vadakara town is in Vadakara taluk
+  Udipi: Udupi town
+  Coondapur: Kundapura town
+  Kozhikode: Calicut city is in Kozhikode taluk
+  Hosdrug: Hosdurg town
+  # Kanyakumari (Tamil Nadu since 1956; the four taluks stay on the base list, as in taluks_base.csv)
+  Nagercoil: Nagercoil lies in Agastheeswaram taluk
+  Colachel: Colachel is in Kalkulam taluk
+  Padmanabhapuram: Padmanabhapuram is in Kalkulam taluk
+  Kuzhithura: Kuzhithurai is in Vilavancode taluk
+  Kannyakumari: Kanyakumari town is in Agastheeswaram taluk
+  Suchindram: Suchindram is in Agastheeswaram taluk
+  Aramboly: Aralvaimozhi (Aramboly) is in Thovala taluk
+  Azhakiapandipuram: Azhagiapandiapuram is in Thovala taluk
+  Bhoothappandy: Boothapandi is in Agastheeswaram taluk
+  Thazhakudi: Thazhakudy is in Agastheeswaram taluk
+  Kadiapattanam: Kadiapattanam is in Kalkulam taluk
+  Iraniel: Eraniel is in Kalkulam taluk
+  Thiruvithamkode: Thiruvithancode is in Kalkulam taluk
+  Tiruvattar: Thiruvattar is in Kalkulam taluk
+  Kulasekharam: Kulasekharam is in Vilavancode taluk
+  Karingal: Karungal is in Vilavancode taluk
+  Thengappattanam: Thengapattanam is in Vilavancode taluk
+  Thuthur: Thuthoor is in Vilavancode taluk
+  Kollamkode: Kollemcode is in Vilavancode taluk
+  Arumana: Arumanai is in Vilavancode taluk
+  # south of Thiruvananthapuram
+  Vizhinjam: Vizhinjam lies in Thiruvananthapuram taluk (2011)
+  Kilimanur: Kilimanoor is in Nedumangad taluk
+  Kattakkada: Kattakkada is in Neyyattinkara taluk
+  Ooruttumbalam: Ooruttambalam is in Neyyattinkara taluk
+  # Quilon, Alleppey and Pathanamthitta districts
+  Kayamkulam: Kayamkulam is in Karthikappally taluk
+  Harippad: Haripad is in Karthikappally taluk
+  Ampalapuzha: Ambalappuzha town
+  Sherthalla: Cherthala town
+  Adur: Adoor town
+  Pandalam: Pandalam is in Adoor taluk
+  Oachira: Oachira is in Karunagappally taluk
+  Karunagapally: Karunagappally
+  Punalur: Punalur is in Pathanapuram taluk
+  Pathanamthitta: Pathanamthitta is in Kozhenchery taluk (2011)
+  Samburvadakara: Sambavar Vadakarai (Shenkottai taluk)
+  Achamputhur: Achanputhur (Shenkottai taluk)
+  Puliyara: Puliyarai (Shenkottai taluk)
+  Ayikkudi: Ayikudi (Shenkottai taluk)
+  Elathur: Elathur (Shenkottai taluk)
+  Shenkotta: Shenkottai
+  # Kottayam and Idukki
+  Palai: Pala is in Meenachil taluk
+  Mundakkayam: Mundakkayam is in Kanjirappally taluk
+  Ponkunnam: Ponkunnam is in Kanjirappally taluk
+  Ettumanur: Ettumanoor is in Kottayam taluk
+  Thalayolapparampu: Thalayolaparambu is in Vaikom taluk
+  Erattupettah: Erattupetta is in Meenachil taluk
+  Piravam: Piravom is in Muvattupuzha taluk
+  Kuthattukulam: Koothattukulam is in Muvattupuzha taluk
+  Munnar: Munnar is in Devikulam taluk
+  Azhutha: Azhutha (Peerumade taluk)
+  Vandiperiyar: Vandiperiyar is in Peerumade taluk
+  Changanachery: Changanassery
+  # Trichur district of 1951 (includes Ernakulam)
+  Mattancheri: Mattancheri is in Kochi taluk
+  Fort Cochin: Fort Cochin is in Kochi taluk
+  Njarackal: Njarakkal (Vypin island) is in Kochi taluk
+  Ernakulam: Ernakulam is in Kanayannur taluk
+  Thrippunithura: Tripunithura is in Kanayannur taluk
+  Alwaye: Aluva town
+  Kalady: Kalady is in Aluva taluk
+  Parur: North Paravur is in Paravur taluk
+  Perumpavur: Perumbavoor is in Kunnathunad taluk
+  Kunnamkulam: Kunnamkulam is in Talappilly taluk
+  Irinjalakkuda: Irinjalakuda is in Mukundapuram taluk
+  Chalakkudi: Chalakudy is in Mukundapuram taluk
+  Eriyad: Eriyad is in Kodungallur taluk
+  Azhikkode: Azhikode is in Kodungallur taluk
+  Cranganur: Kodungallur (Cranganore)
+  Ollur: Ollur is in Thrissur taluk
+  Chittur-Thathamangalam: Chittur
+  Nemmara: Nemmara is in Chittur taluk
+  Eruthempadi: Eruthenpathy is in Chittur taluk
+  Nalleppalli: Nalleppilly is in Chittur taluk
+  Kozhinjampara: Kozhinjampara is in Chittur taluk
+  # Malabar and Kasaragod
+  Panthalayini: Pantalayini Kollam is in Quilandy taluk
+  Ottapalam: Ottappalam
+  Shoranur: Shoranur is in Ottappalam taluk
+  Tanur: Tanur is in Tirur taluk
+  Tirukandayur: Tirukkandiyur (Tirur taluk)
+  Manjeri: Manjeri is in Ernad taluk
+  Feroke: Feroke is in Kozhikode taluk
+  Mulki: Mulki is in Mangalore taluk

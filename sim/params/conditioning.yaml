@@ -1,0 +1,10 @@
+# Canon conditioning (D7 section 3-4). An offset solved outside its bounds is still used and is written as a clash record;
+# it is never clipped. Bounds are multiples of the base rate.
+default_bounds: [0.75, 1.25]
+demography:
+  years: [1949, 1950, 1951]               # conditioned span; from 1952 the offsets are 1.0 (native)
+  tolerance: 1.0e-10                       # relative, on every target
+  max_alternations: 6
+  bracket: [0.01, 20.0]                    # bisection bracket (wide, so an out-of-bounds solution is found, not clipped)
+  mortality: {bounds: [0.75, 1.25]}
+  fertility: {bounds: [0.75, 1.25]}
