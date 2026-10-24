@@ -61,6 +61,11 @@ Rules:
   to a Claude Code session on Sonnet at low or medium effort (user, 2026-10-24), with the same task file and the same
   review. Medium for code and engine tasks, low for mechanical or research-listing tasks.
 
+**Unopened sources (T-0046 lesson, 2026-10-24).** A worker can cite a URL it never fetched, for example by typing
+it into the script that writes the CSV. The dispatcher's URL check now counts a URL as opened only if it appears in
+a tool's output or in a command that fetches. A URL built in code (an f-string) can show as UNSEEN although it
+was fetched; check those by hand.
+
 **Time limit (T-0038 lesson, 2026-10-24).** A headless run stops at agy's one-hour print limit, and unwritten work is lost:
 T-0038 used 1.9 M tokens and saved nothing. Every task file therefore tells the worker to write and commit after
 each item, and caps search time per item. A cut-off run is salvaged with one `--followup` ('stop searching, write

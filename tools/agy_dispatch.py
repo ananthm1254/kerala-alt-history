@@ -108,6 +108,7 @@ def run_agy(tid, rel, wt, model, followup, timeout, safe):
 URL = re.compile(r"https?://[^\s)\]>\"'`,]+")
 
 USAGE = AGY_HOME / "usage.csv"      # one row per agy run (user, 2026-10-24: keep an eye on agy usage limits)
+FETCH = re.compile(r"urlopen|urlretrieve|requests\.(get|post|head)|httpx|\bcurl\b|\bwget\b|Invoke-WebRequest", re.I)
 QUOTA = re.compile(r"quota|rate.?limit|resource.?exhausted|\b429\b|too many requests|usage limit", re.I)
 MAX_ACTIVE = 2                      # PROTOCOL.md: at most two agy runs at once
 
@@ -165,9 +166,19 @@ def active_runs():
 
 
 def url_check(tid, branch):
-    """URLs added on the branch that never appear in any logged tool call (opened or searched) of any run."""
+    """URLs added on the branch that no logged tool call opened. A URL counts as opened if it shows in a tool's output
+    or in a command that fetches (urlopen, requests, curl, wget, Invoke-WebRequest). A URL that only appears as text
+    in a command, such as a script writing CSV rows, does not count (T-0046 lesson, 2026-10-24)."""
     runs = RUNLOG / f"{tid}.json"
-    seen = set(URL.findall(runs.read_text(encoding="utf-8"))) if runs.exists() else set()
+    seen = set()
+    if runs.exists():
+        for turn in json.loads(runs.read_text(encoding="utf-8")):
+            for t in turn.get("tools", []):
+                seen.update(t.get("urls") or [])
+                cmd = " ".join(str(v) for v in (t.get("params") or {}).values())
+                if FETCH.search(cmd):
+                    seen.update(URL.findall(cmd))
+    seen = {u.rstrip(".") for u in seen}
     added = {u.rstrip(".") for line in git("diff", f"main...{branch}").splitlines()
              if line.startswith("+") for u in URL.findall(line)}
     unseen = sorted(u for u in added if u not in seen and u.rstrip("/") not in {s.rstrip("/") for s in seen})
