@@ -1,0 +1,15 @@
+# The monthly block econ_m (T-0045, D2-ledger.md section 6). Seasonal profiles by sector: a profile is 12 weights that
+# average 1.0 (flat = all 1.0). Every sector is flat except the crop sectors, whose profile comes from the agriculture
+# calendar (kerala_sim.monthly.economy_m.CROPS: the harvest months and shares of the three rice crops).
+# A-EM1 (Claude, weak): the crop sector's harvest-month weights are smoothed with a circular moving average of
+# `smooth_months` months so that income does not jump at a harvest edge; the sum over the year is unchanged.
+smooth_months: 3
+profiles:
+  rice_food: {from: agriculture_calendar}
+# every other sector: flat (omitted = flat)
+# Multipliers on utilisation, per sector and month; all 1.0 in this task, no event feeds them yet (phase B wires them).
+multipliers:
+  power: 1.0
+  labour_days: 1.0
+  damage: 1.0
+  demand: 1.0

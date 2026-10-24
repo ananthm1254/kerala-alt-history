@@ -1,0 +1,150 @@
+"""T-0045: Model.advance = plan + twelve months + close; the monthly block econ_m (D2-ledger.md section 6)."""
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from kerala_sim.econ import monthly
+from kerala_sim.econ.pipeline import Model
+
+YEARS = range(1949, 1961)
+
+
+def _model() -> Model:
+    return Model.new(mode="sovereign", seed=0)
+
+
+def test_plan_close_equals_advance():
+    # constraint (a): plan + 12 flat months + close reproduces the single-step year, every field, 1949-1960
+    a, b = _model(), _model()
+    for year in YEARS:
+        sa = a.advance()
+        plan = b.plan()
+        months = monthly.run_year(plan, b, flat=True)
+        sb = b.close(plan, monthly.year_totals(months))
+        assert sa.year == sb.year == year
+        for k in sa.a:
+            np.testing.assert_allclose(sa[k], sb[k], rtol=1e-9, atol=0.0, err_msg=f"{year} {k}")
+    # and the single-step year itself is the pre-refactor figure (taken from the old advance(), 2026-10-24)
+    assert float(sa["sam"].sum()) == pytest.approx(1501.0370007100162, rel=1e-9)
+    assert float(sa["revenue"].sum()) == pytest.approx(31.581473157529114, rel=1e-9)
+    assert float(sa["reserves"].sum()) == pytest.approx(27.224274544886757, rel=1e-9)
+
+
+def test_month_sums_equal_year():
+    # I-6: twelve months of output, incomes and taxes add up to the year close() books
+    m = _model()
+    for _ in range(3):
+        plan = m.plan()
+        months = monthly.run_year(plan, m, flat=True)
+        s = m.close(plan, monthly.year_totals(months))
+        r = s.meta["realised"]
+        np.testing.assert_allclose(np.array(r["output"]), s["output_real"].reshape(s["output_real"].shape[0], -1), rtol=1e-9)
+        np.testing.assert_allclose(np.array(r["value"]).sum(axis=1), s["gva"].reshape(s["gva"].shape[0], -1).sum(axis=1),
+                                   rtol=1e-9)
+        flows = monthly.annual_flows(plan, m)
+        for key in ("wage", "tax_direct", "tax_indirect", "gov_purchase", "transfer"):
+            np.testing.assert_allclose(np.array(r[key]), flows[key], rtol=1e-9, atol=1e-12, err_msg=key)
+        np.testing.assert_allclose(np.array(r["gov_purchase"]), s["govt_consumption"].reshape(s["govt_consumption"].shape[0], -1).sum(axis=1),
+                                   rtol=1e-9)
+        # the profiles from the yaml (rice seasonal) keep the year too
+        seasonal = monthly.run_year(plan, m, profiles=monthly.profiles_from())
+        for key in ("output_value", "wage", "gov_purchase"):
+            assert sum(float(mo[key][0]) for mo in seasonal) == pytest.approx(float(flows[key][0]), rel=1e-9)
+
+
+def test_utilisation_cut():
+    # a 10% labour-day cut in one sector-month lowers that sector-month's output by 10% and the year's by 10/12 %
+    m = _model()
+    plan = m.plan()
+    sector, month = monthly.SECTORS.index("rice_food"), 8
+    base = monthly.run_year(plan, m, flat=True)
+    season = monthly.flat_profiles()
+    flows = monthly.annual_flows(plan, m)
+    cut = monthly.month_step(plan, m, month, season, {"labour_days": 1.0}, flows)
+    labour_days = np.ones(len(monthly.SECTORS))
+    labour_days[sector] = 0.9
+    cut = monthly.month_step(plan, m, month, season, {"labour_days": labour_days}, flows)
+    assert cut["output"][0, sector] == pytest.approx(0.9 * base[month - 1]["output"][0, sector], rel=1e-12)
+    other = [j for j in range(len(monthly.SECTORS)) if j != sector]
+    np.testing.assert_allclose(cut["output"][0, other], base[month - 1]["output"][0, other], rtol=1e-12)
+    year_base = sum(mo["output"][0, sector] for mo in base)
+    year_cut = year_base - base[month - 1]["output"][0, sector] + cut["output"][0, sector]
+    assert year_cut / year_base - 1 == pytest.approx(-0.1 / 12, rel=1e-9)
+
+
+# ---------------------------------------------------------------------------------------------------- World tests
+from kerala_sim.world import runner
+from kerala_sim.world.canon import CanonSource
+from kerala_sim.world.contract import labels
+from kerala_sim.world.errors import PostError  # noqa: F401  (declared kinds are checked by the runner)
+
+import sys
+from kerala_sim import paths
+
+PERIODS_DIR = str(paths.SIM / "periods")
+if PERIODS_DIR not in sys.path:
+    sys.path.insert(0, PERIODS_DIR)
+import y1951 as K
+
+END = "1952-02"          # January 1952 plans the year (econ steps in January), February is the first econ_m month
+
+
+def _run(off: bool):
+    w = K.load_world(1951)
+    if off:
+        w.modes.rules.insert(0, {"years": "1947-", "engines": ["econ_m"], "mode": "off"})
+    runner.run(w, "1951-03", END, canon_source=CanonSource())
+    return w
+
+
+@pytest.fixture(scope="module")
+def worlds():
+    return _run(off=False), _run(off=True)
+
+
+def _strip(rec: dict) -> dict:
+    rec = {k: v for k, v in rec.items() if k != "shadow"}
+    rec["by_engine"] = {k: v for k, v in rec["by_engine"].items() if k != "econ_m"}
+    return rec
+
+
+def test_shadow_parity(worlds):
+    # constraint (b): econ_m in shadow changes nothing the World records outside its shadow slot
+    w_on, w_off = worlds
+    for lbl in labels("1951-03", END):
+        assert _strip(w_on.history[lbl]) == _strip(w_off.history[lbl]), lbl
+    assert w_on.mode_of("econ_m", 1952) == "shadow"
+
+
+def test_shadow_posts(worlds):
+    # econ_m's posts are in the shadow record, use declared kinds, and leave the ledger's books unchanged
+    w_on, w_off = worlds
+    active = [lbl for lbl in labels("1951-03", END) if w_on.history[lbl]["shadow"].get("econ_m", {}).get("posts")]
+    assert active == ["1952-02"], active          # January's plan is made after this engine's January step
+    posts = w_on.history["1952-02"]["shadow"]["econ_m"]["posts"]
+    kinds = {p["kind"] for p in posts}
+    assert {"wage:private", "tax:direct", "tax:indirect", "gov_purchase:budget"} <= kinds
+    allowed = tuple(w_on.by_key["econ_m"].posts)
+    assert all(p["kind"].startswith(allowed) and p["engine"] == "econ_m" for p in posts)
+    assert not any(p["engine"] == "econ_m" for lbl in labels("1951-03", END) for p in w_on.history[lbl]["posts"])
+    led_on, led_off = w_on.by_key["ledger"].ledger, w_off.by_key["ledger"].ledger
+    assert led_on.to_plain()["balances"] == led_off.to_plain()["balances"]
+    assert led_on.net_lending("1952-02") == led_off.net_lending("1952-02")
+
+
+def test_advance_matches_pre_refactor_fixture():
+    # Claude's review (2026-10-24): every numeric EconState field of 1949-1960 (sovereign, seed 0) as the pre-refactor
+    # advance() produced it (main at 16218bd's pipeline.py), so the plan/close split cannot drift unnoticed
+    from pathlib import Path
+    ref = np.load(Path(__file__).parent / "fixtures" / "econ_advance_1949_1960.npz")
+    m = _model()
+    seen = 0
+    for _ in YEARS:
+        s = m.advance()
+        for k in s.a:
+            key = f"{s.year}|{k}"
+            if key in ref.files:
+                np.testing.assert_allclose(np.asarray(s[k]), ref[key], rtol=1e-9, atol=0.0, err_msg=key)
+                seen += 1
+    assert seen == len(ref.files)

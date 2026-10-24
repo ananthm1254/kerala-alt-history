@@ -1,4 +1,4 @@
-status: open
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high   <!-- Sonnet only if Gemini fails review (agy usage limits, 2026-10-24) -->
 created: 2026-10-24 by Claude
@@ -88,4 +88,21 @@ def test_shadow_posts():                # econ_m's posts are in the shadow recor
 - `sim/kerala_sim/world/engines/econ.py`
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-24: accepted.** Built by a Sonnet session while agy's quota was out.
+- **Annual parity.** `advance()` is now plan + 12 flat months + close.
+  - The task's own test compares `advance()` with that same path, so it is nearly circular.
+  - Claude therefore added `tests/fixtures/econ_advance_1949_1960.npz`: all 624 numeric EconState arrays for
+    1949–1960 from the pre-refactor code (main at 16218bd).
+  - `test_advance_matches_pre_refactor_fixture` matches them all to 1e-9.
+- **Other checks.**
+  - The econ backtest output is byte-identical before and after (16 of 24 pass).
+  - Full suite: 411 pass.
+- **For phase B:**
+  - `econ_m` runs in phase `market`, before `econ` plans in phase `public`, so a World year posts only 11 months:
+    plan before the market phase.
+  - The native `econ_m` path is untested.
+  - `backtests/run_all.py` rewrites tracked parameter files when run; fix it, or run it from a scratch copy.
+  - The posting boundary (budget purchases against Development Fund spending; budget indirect tax against
+    stabilisation duty) is assumed disjoint and not verified.
+  - The MISSING-FLOW list is in the report.
+- **A sim-validator review follows.**
