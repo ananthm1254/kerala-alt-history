@@ -1,6 +1,6 @@
 # Deep simulation design (phase D0)
 
-*Started 2026-10-24 from `sim/DEEP-SIM-OUTLINE.md`. Status: **draft for the user's approval**. Nothing here is built.
+*Started 2026-10-24 from `sim/DEEP-SIM-OUTLINE.md`. Status: **approved by the user 2026-10-24** (D9 is a later proposal, not yet approved). Phase A tasks: T-0035 to T-0045.
 Once approved, phase A task specs are written from `D8-build-phase-A.md` and sent to Antigravity or Sonnet one at
 a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 
@@ -24,6 +24,7 @@ a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 | `D6-steering.md` | `steer/<year>.yaml`, the generic commands, the generated year proposal, fork detection, autonomy, rollback |
 | `D7-canon-conditioning.md` | How deep engines run over approved years without changing approved numbers |
 | `D8-build-phase-A.md` | Phase A tasks with scopes, interfaces, tests and gates; sketches of B–F |
+| `D9-urban.md` | **Proposed addendum (2026-10-24, not yet approved)**: settlement classes, urbanisation, city economies, municipal finance; plus four smaller structural gaps |
 
 ## Glossary
 | Term | Meaning |
