@@ -122,3 +122,32 @@ Tagging scheme:
   - Ashtamudi Lake and TS Canal backwaters.
 - **Rivalries & Pairings**:
   - Alappuzha (manufacturing and trade rivalry in southern Kerala).
+
+## 5. Mangalore (`mangalore`)
+
+- **Wiki Title**: Mangalore
+- **1951 Population**: 117,083 (`city proper`, Mangalore Municipality). Source: Census of India 1951, Madras State, District Handbook: South Kanara District (`https://censusindia.gov.in/nada/index.php/catalog/30068/download/33249/7746_1951.pdf`), quote: `"Mangalore (M) ... 1951 117,083"`.
+- **Names**:
+  - `Mangalore`: Historical Anglicized name used under Madras Presidency.
+  - `Mangaluru`: Reinstated officially in 2014 by the Government of Karnataka.
+- **Functions**:
+  - `district_headquarters`: Administrative headquarters of South Kanara (South Canara) District in Madras State.
+  - `banking_and_financial_cradle`: Known as the "Cradle of Indian Banking" due to the founding of major national banks. Source: Wikipedia (`https://en.wikipedia.org/wiki/Economy_of_Mangalore`), quote: `"coastal districts of Dakshina Kannada (South Canara) and Udupi—with Mangalore at its heart—are proudly dubbed the 'Cradle of Indian Banking'... Canara Bank (1906), Karnataka Bank (1924), Vijaya Bank (1931)"`.
+  - `industrial_and_port_centre`: Mangalore tile manufacture and coastal port. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_tiles`), quote: `"The Swiss-German Protestant Basel Mission established its first tile factory at Jeppu in Mangalore in 1865... This marked the birth of the famous Mangalore tile industry"`.
+  - `education`: St. Aloysius College (est. 1880). Source: Wikipedia (`https://en.wikipedia.org/wiki/St_Aloysius_College_(Mangalore)`), quote: `"Founded in 1880 by Italian Jesuit missionaries... famed historically for its campus on Light House Hill and the stunning frescoes inside its chapel"`.
+- **Economic Base**: Mangalore tiles, indigenous banking, coffee curing, cashew export, coastal trade at Bunder.
+- **Institutions**:
+  - St. Aloysius College (1880).
+  - Canara Bank (1906).
+  - Karnataka Bank (1924).
+  - Vijaya Bank (1931).
+  - Basel Mission Tile Works (1865).
+- **Culture**:
+  - St. Aloysius Chapel murals, Yakshagana, Tulu cultural traditions.
+- **Politics**:
+  - Major commercial and civic municipal centre of South Kanara under Madras Presidency until 1956.
+- **Links**:
+  - Mangalore Central Railway Station opened in 1907 connecting via Netravati Railway Bridge. Source: Wikipedia (`https://en.wikipedia.org/wiki/Mangalore_Central_railway_station`), quote: `"Rail connectivity reached Mangalore in 1907 with the completion of the historic Netravati (Ullal) Railway Bridge and the establishment of the coastal town's first railway station... heavily utilized to transport goods—most notably the world-famous Mangalore tiles"`.
+  - Mangalore Old Port (Bunder).
+- **Rivalries & Pairings**:
+  - Calicut and Udupi (Madras west coast trading network).
