@@ -36,7 +36,7 @@ G04,politics,event election/ministry_formed,government,a new ministry changes th
 G05,orgs,channel org.demands,government,movements; unions and community orgs press for policies,+,pressure term in utility,1,real campaigns,missing,C-2
 L01,labour,event strike/lockout,econ_m,strike days cut output,-,persons x days,0,Kerala strike statistics,partial: new plants only (A-51s),B-2
 L02,labour,channel labour.wage[n; o],prices/econ_m,wage settlements raise unit labour costs and non-traded prices,+,cost push share,0,coir and cashew wage history,missing,B-4
-L03,labour,channel labour.unemployment,politics,unemployment raises the jobs grievance,+,A-EC48,0,-,exists (annual),B-6
+L03,labour,channel labour.unemployment,politics,unemployment raises the jobs grievance,+,A-EC48,0,-,missing (World): econ.politics_inputs has unemployment but politics never passes it to the jobs grievance (found by T-0044),B-6
 L04,labour,event strike,public_order/hazards,strikes raise the police-firing hazard,+,A-HZ3,0,canon,exists,-
 M01,money,channel prices.cpi,politics,inflation lowers approval,-,economic voting weights,0,fitted 1991-2026,exists,-
 M02,money,channel credit.rate,econ_m/firms,interest rates change investment,-,user cost of capital,3,RBI; CBSL,missing,B-5
@@ -45,7 +45,7 @@ M04,ledger,channel rbk.reserves,money/government,low reserve cover raises a cris
 M05,remittances,post remittance,hh/bank,remittances raise household income and deposits,+,identity,0,KMS; RBI,partial: pre-Gulf annual,D-mig
 O01,public_order,event hartal/riot,econ_m,hartals and riots cut output days,-,days x share of taluk economy,0,real hartal counts,missing,B-2
 O02,public_order,event riot,firms,riots raise the investment hurdle locally,+,hurdle +x for 12 months,0,analogues,missing,C-3
-O03,public_order,event police_firing,politics,firings raise grievance,+,news impacts,1,canon,exists,-
+O03,public_order,event firing (hazard key; taxonomy kind police_firing),politics,firings raise grievance,+,news impacts,1,canon,exists,-
 N01,negotiations,effects,various,K7 outcomes set facts; news; import caps; ledger entries,+/-,hand sizes (A-NG5),0,-,exists,C-4
 N02,foreign,channel relations[k],negotiations,relations and leverage set K7 option weights,+,logit on features (D5 §8),0,small-state analogues,missing: weights hand-written (A-NG3),C-4
 N03,foreign,channel visa.access[d],migration,visa and labour regimes set emigration access,+,access multiplier,0,real regime dates,partial: A-EC41 switches,D-mig
