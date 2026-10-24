@@ -2,6 +2,14 @@
 
 Produced by Gemini 3.8 Flash in Task mode, 2026-10-25, from a prompt by Claude; saved from the Google Doc https://docs.google.com/document/d/126DVrHIRVgrrYSIUrgzm9Ukhhpa24663_U8Z0d2eeGs/edit. **Unreviewed intake: every number must be checked against its source before it enters `sim/data`.**
 
+**Verification 2026-10-25** (`VERIFY-2026-10-25.md`):
+- The Census Table A-2 PDF could not be fetched: its certificate is revoked (CRYPT_E_REVOKED), and no bypass was used.
+  13,549,118 (1951) and 16,903,715 (1961) stay [W].
+- The Zachariah CDS WP 468 URL returns a 404 page, so its religion counts are unchecked.
+- The CPS India blog shares agree with the Zachariah Christian and Muslim counts. Its 1941 "Indian Religionist" share is
+  about 1.8 points above the Zachariah Hindu-only count, probably a difference of basis. Check this before the 1941 Hindu
+  figure is used.
+
 # **Kerala Population History (1931–1971): Sourced Demographic Dataset, Recalculated Territorial Totals, Religious Composition, and Net Out-Migration**
 
 # **Executive Overview**

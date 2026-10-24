@@ -24,6 +24,9 @@ Last Friday of the month. Tables 1A (https://rbi.org.in/Scripts/BankingIndicator
 | Dec 1956 | 1,112.60 | 788.43 | 70.9% |
 
 - Ratios are computed by Gemini from the two columns.
+- **Verified 2026-10-25** (`VERIFY-2026-10-25.md`, page fetched, row quoted): Dec 1950 deposits 88,222 and credit 44,515;
+  Mar 1951 deposits 90,621 and credit 54,687 (Rs lakh, Table 1A, Id=16, "as on the last Friday of Month"). These four
+  figures are [S]; the other rows remain [W].
 - All reporting commercial banks (balance-sheet basis, 31 Dec; Table 2, Id=26): deposits and advances, Rs crore, with the
   credit-deposit ratio:
 
