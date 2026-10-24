@@ -145,6 +145,13 @@ emission order). The queue is saved and loaded with the World (`world.json`, key
   multisets: sort each list by `json.dumps(item, sort_keys=True)` on both sides before comparing. The run order
   changes the order in which engines append, not what they append.
 
+### 6. Stronger parity (review finding on T-0036)
+`tests/test_parity_1951.py` compares indicators, which are rounded, so a small change can pass unseen (union share
+0.37 -> 0.38 did). Add `test_parity_1951_state()`: after the replay, `json.loads(json.dumps(runlog._plain(...)))` of
+`world.state` for the engines of the approved run must equal `state` in the approved run's `world/world.json`, key
+by key, with floats compared exactly. Keys of engines added after the approved run are dropped, as in
+`comparable()`. If the approved `world.json` lacks a key the replay has, list it in the report instead of failing.
+
 ## Tests: `sim/tests/test_world_contract_v2.py` (toy engines only)
 ```python
 def test_phase_order():                  # toy engines in mixed YAML order come out grouped by phase

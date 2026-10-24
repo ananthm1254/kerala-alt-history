@@ -26,6 +26,7 @@ units:                    # conversion factors: value_in_to = value_in_from * fa
 fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, description}
   canon.month: {kind: blob, dims: [], unit: mixed, owner: canon, lag: 0, canon_anchor: false, description: "approved month record in import mode"}
   canon.label: {kind: blob, dims: [], unit: mixed, owner: canon, lag: 0, canon_anchor: false, description: "current canon month tick label"}
+  params.tree: {kind: blob, dims: [], unit: mixed, owner: params, lag: 0, canon_anchor: false, description: "policy parameters and dated rules tree"}
   drivers.month: {kind: blob, dims: [], unit: mixed, owner: drivers, lag: 0, canon_anchor: false, description: "exogenous drivers for the month"}
   climate.month: {kind: blob, dims: [], unit: mixed, owner: climate, lag: 0, canon_anchor: false, description: "monthly climate and rainfall record"}
   population.total: {kind: blob, dims: [], unit: mixed, owner: population, lag: 0, canon_anchor: false, description: "total resident population count"}

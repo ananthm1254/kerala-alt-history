@@ -159,11 +159,10 @@ class Politics(BaseEngine):
         inflation = max(0.0, infl_yoy)
 
         food = world.get("agriculture.food", self.key)
-        cfg = _load_adapters().get("politics", {})
-        food_prem_weight = cfg.get("food_premium_weight", 0.5)
+        food_prem_weight = world.param("adapter.politics.food_premium_weight")
         food_in = float(food["shortfall"] + food_prem_weight * food["open_market_premium"])
-        union = cfg.get("union", 0.37)
-        lang_status = cfg.get("lang_status", 0.7)
+        union = world.param("adapter.politics.union")
+        lang_status = world.param("adapter.politics.lang_status")
 
         y = tick.year
         m = tick.month

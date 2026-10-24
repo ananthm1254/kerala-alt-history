@@ -1,0 +1,7 @@
+cpk_parl:     {default: false, changes: [{from: "1949-04", value: true}]}   # approved C1 draw (k7.json cpk_switch)
+rss_ban:      {default: false, changes: [{from: "1949-01", value: true}, {from: "1949-02", value: false}]}  # lifted Feb 1949 (C4)
+min_wages:    {default: true}
+tenancy_act:  {default: true}
+rbk:          {default: true}
+h2_drive:     {default: false, changes: [{from: "1951-01", value: true}]}   # 1950 part 2 H2 (b), approved 2026-10-22
+league_mult:  {default: 0.8}  # 1948 K7 League line: "loyal opposition, joint electorates" (month-1947-1948-s1948/k7.json)

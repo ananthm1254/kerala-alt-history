@@ -15,7 +15,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | open (waits for T-0038) | — | |
 | T-0038 | Kerala vital rates and age structure 1951-2011 (research R-A2) | cli (Gemini) | dispatched | agy/T-0038 | |
 | T-0037 | Money stocks around 1950 (research R-A1) | cli (Gemini) | dispatched | agy/T-0037 | |
-| T-0036 | Param tree and the 1951 parity test (A-2) | cli (Gemini) | dispatched | agy/T-0036 | |
+| T-0036 | Param tree and the 1951 parity test (A-2) | cli (Gemini) | reviewed (merged) | agy/T-0036 | 8 tests, 358 pass; parity misses changes below indicator rounding (fix in T-0040); 0.56 M tokens |
 | T-0035 | World schema, array storage, crosswalks (deep sim A-1) | cli (Gemini) | reviewed (merged) | agy/T-0035 | 14 tests, 350 pass; order unchanged |
 | T-0034 | Fund-first start with repayment (H1); strikes in the new plants (H6) | cli (Gemini) | reviewed (merged) | agy/T-0034 | 10 tests, 336 pass; Sengulam starts 1951-08 but stalls on money |
 | T-0033 | Power in Travancore-Cochin 1948-56 (research, H5) | cli (Gemini) | reviewed (merged) | agy/T-0033 | 39 quotes found on their pages; grid load 30 MW, 8% kept (A-51m now derived) |

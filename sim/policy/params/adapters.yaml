@@ -1,0 +1,18 @@
+# Adapter constants as dated parameters (T-0036).
+adapter.politics.union:
+  unit: mult
+  default: 0.37
+  by: "canon:A-L2"
+  changes: []
+
+adapter.politics.lang_status:
+  unit: mult
+  default: 0.7
+  by: "canon:1947-49"
+  changes: []
+
+adapter.politics.food_premium_weight:
+  unit: mult
+  default: 0.5
+  by: "canon:A-WO3"
+  changes: []

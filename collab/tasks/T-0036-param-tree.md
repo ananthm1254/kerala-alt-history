@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -203,4 +203,10 @@ def test_roundtrip():                 # from_plain(to_plain()) equal; ParamsEngi
 - `sim/periods/y1951.py` (`load_world`), `sim/periods/y1951_run.py`, `sim/kerala_sim/world/runner.py` (`write_run`)
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-10-24 by Claude. Diff read: the param tree, the params engine, `World.param`, hazard facts moved with
+identical values (the old block kept as a test fixture), the three adapter constants read through the tree. The
+parity test is a real replay of 1951-03..12 from the saved 1950 World. Claude re-ran the full suite on the merged
+tree (358 passed) and the parity tests (2 passed), and mutation-checked parity: union 0.37 -> 0.38 is NOT caught
+(indicators are rounded, approval to 0.1 point), union 0.95 with food weight 4.0 is caught. Follow-up added to
+T-0040: also compare the unrounded end-of-run World state. schema.yaml conflict (line endings) resolved by Claude,
+with the D9/D10 dims kept. Usage 0.56 M tokens, 1,114 s.
