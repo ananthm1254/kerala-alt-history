@@ -16,6 +16,10 @@ phase: R-U1 part 1 (sim/design/D9-urban.md §7, D8); research only; needed by T-
   unsupported number fails the task.
 - **Copy the exact URL you opened.** For archive.org books, use the full-text file
   `https://archive.org/download/<identifier>/<file>_djvu.txt`.
+- **Write as you go (T-0038 lesson, 2026-10-24).** A run is cut off after one hour, and anything not written is lost.
+  Work item by item: after each numbered item, append its rows to the CSV, add its section to the research file and
+  `git commit`. Spend at most about 10 minutes searching for any one item; then write `[?]` with what you searched
+  and move on. Do not write helper scripts to scrape search engines.
 - Real history only. Commit on your branch: `T-0046: towns and urbanisation data`.
 
 ## Scope (the only files you may create or change)
