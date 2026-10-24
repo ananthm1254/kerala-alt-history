@@ -183,3 +183,287 @@ def build_initial(div_groups: dict, growth_to_1951: dict, cfg: dict | None = Non
             N[s, u] = cls[i, u] * comm[i][None, None, :] * shape[:, :, None]
     info["class_share"] = cls
     return N, info
+
+
+# ------------------------------------------------------------------------------------------------------- base rates
+def base_rates(cfg: dict) -> tuple[np.ndarray, np.ndarray]:
+    """(asfr (7, 5), mx (A, 2, 5)) for the conditioned span (A-DM2-5): the 1971 Kerala ASFR shape x the A-CO11 decade factor
+    x (1 + the legacy community differential); mx from mx_from_e0 on the 1971 ASDR standard with the 1951-60 decade e0.
+    The same for every division and place."""
+    b = cfg["base_rates"]
+    vr = pd.read_csv(paths.SIM / "data" / "manual" / b["asfr_csv"])
+    k = vr[vr.region == "kerala"]
+    asfr_df = k[(k.measure == "asfr") & (k.year.astype(str) == str(b["asfr_year"]))]
+    groups = ["15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"]
+    shape = np.array([float(asfr_df[asfr_df.age_group == g]["value"].iloc[0]) / 1000.0 for g in groups])
+    diff = np.array([1.0 + float(b["community_differential"][c]) for c in COMMS])
+    asfr = shape[:, None] * float(b["decade_factor"]) * diff[None, :]
+
+    asdr = k[(k.measure == "asdr") & (k.year.astype(str) == str(b["asdr_year"]))]
+    agroups = ["0-4", "5-9", "10-14", "15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59",
+               "60-64", "65-69", "70+"]
+    std = np.zeros((A, 2))
+    for sex_i, code in ((0, "f"), (1, "m")):
+        for i, g in enumerate(agroups):
+            v = float(asdr[(asdr.sex == code) & (asdr.age_group == g)]["value"].iloc[0]) / 1000.0
+            std[5 * i: (5 * (i + 1) if i < 14 else A), sex_i] = v
+    mx = np.zeros((A, 2))
+    mx[:, 0] = mx_from_e0(float(b["e0_female"]), 0, std[:, 0])
+    mx[:, 1] = mx_from_e0(float(b["e0_male"]), 1, std[:, 1])
+    return asfr, np.repeat(mx[:, :, None], 5, axis=2)
+
+
+# ------------------------------------------------------------------------------------------------------- conditioning
+class Offsets:
+    """The year's solved offsets: mort (4,) per division or a single state value repeated, fert (4, 3) per division x group."""
+
+    def __init__(self, mort: np.ndarray, fert: np.ndarray, scope: str) -> None:
+        self.mort, self.fert, self.scope = np.asarray(mort, float), np.asarray(fert, float), scope
+
+    @classmethod
+    def unit(cls) -> "Offsets":
+        return cls(np.ones(4), np.ones((4, 3)), "native")
+
+    def to_plain(self) -> dict:
+        return {"scope": self.scope,
+                "mortality": ({"state": float(self.mort[0])} if self.scope == "state"
+                              else {DIVS[d]: float(self.mort[d]) for d in range(4)}),
+                "fertility": {DIVS[d]: {GROUPS[g]: float(self.fert[d, g]) for g in range(3)} for d in range(4)}}
+
+
+class DemographyCore:
+    """The cohort array and its conditioning, with no World in it (the engine and the tests both drive this)."""
+
+    def __init__(self, cfg: dict | None = None, cond: dict | None = None) -> None:
+        self.cfg = cfg or load_cfg()
+        cond = cond or load_conditioning()
+        self.cond = cond["demography"]
+        self.default_bounds = tuple(cond.get("default_bounds", (0.75, 1.25)))
+        self.geo = Geo()
+        asfr, mx = base_rates(self.cfg)
+        self.asfr, self.mx = asfr, mx
+        self.N: np.ndarray | None = None                 # (80, 3, A, 2, 5)
+        self.info: dict = {}
+        self.unit_div = np.repeat(self.geo.slot_div, N_CLASS)               # division index of each of the 240 units
+        self.rates_full = Rates(asfr=np.broadcast_to(asfr, (P_UNITS, 7, 5)).copy(),
+                                mx=np.broadcast_to(mx, (P_UNITS, A, 2, 5)).copy())
+        self.rates_agg = Rates(asfr=np.broadcast_to(asfr, (4, 7, 5)).copy(), mx=np.broadcast_to(mx, (4, A, 2, 5)).copy())
+
+    # ---- state
+    def init_state(self, div_groups: dict, growth_to_1951: dict) -> None:
+        self.N, self.info = build_initial(div_groups, growth_to_1951, self.cfg, self.geo)
+
+    def flat(self) -> np.ndarray:
+        """(240, A, 2, 5) view of N for the kit (place = slot x class); reserved slots hold zeros."""
+        return self.N.reshape(P_UNITS, A, 2, 5)
+
+    def aggregate(self, flat: np.ndarray | None = None) -> np.ndarray:
+        """(4, A, 2, 5): the sum of the places of each division."""
+        flat = self.flat() if flat is None else flat
+        out = np.zeros((4, A, 2, 5))
+        for d in range(4):
+            out[d] = flat[self.unit_div == d].sum(axis=0)
+        return out
+
+    def group_totals(self, agg: np.ndarray | None = None) -> np.ndarray:
+        """(4, 3) persons by division x (hindu, christian, muslim)."""
+        agg = self.aggregate() if agg is None else agg
+        t = agg.sum(axis=(1, 2))                                         # (4, 5)
+        return np.stack([t[:, 0] + t[:, 1] + t[:, 2], t[:, 3], t[:, 4]], axis=1)
+
+    # ---- one month of the full array
+    @staticmethod
+    def _fert_c(fert: np.ndarray) -> np.ndarray:
+        """(4, 3) group offsets -> (4, 1, 5) per community (the three Hindu communities share the Hindu offset)."""
+        return np.stack([fert[:, 0], fert[:, 0], fert[:, 0], fert[:, 1], fert[:, 2]], axis=1)[:, None, :]
+
+    def step_full(self, off: Offsets, inn: np.ndarray | None = None) -> MonthOut:
+        flat = self.flat()
+        c = Cohort(flat)
+        mort = off.mort[np.maximum(self.unit_div, 0)][:, None, None, None]
+        fert = self._fert_c(off.fert)[np.maximum(self.unit_div, 0)]
+        out = c.step_month(self.rates_full, mort_mult=mort, fert_mult=fert, inn=inn)
+        self.N = c.N.reshape(N_SLOTS, N_CLASS, A, 2, 5)
+        return out
+
+    # ---- the aggregate run used by the solver
+    def _run_agg(self, agg0: np.ndarray, mort: np.ndarray, fert: np.ndarray, months: int) -> tuple[np.ndarray, np.ndarray]:
+        c = Cohort(agg0)
+        mm = mort[:, None, None, None]
+        ff = self._fert_c(fert)
+        deaths = np.zeros(4)
+        for _ in range(months):
+            out = c.step_month(self.rates_agg, mort_mult=mm, fert_mult=ff)
+            deaths += out.deaths.sum(axis=(1, 2, 3))
+        return deaths, self.group_totals(c.N)
+
+    @staticmethod
+    def _bisect(f, target: np.ndarray, lo0: float, hi0: float, iters: int = 90) -> np.ndarray:
+        lo, hi = np.full(target.shape, lo0), np.full(target.shape, hi0)
+        for _ in range(iters):
+            mid = 0.5 * (lo + hi)
+            below = f(mid) < target
+            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+        return 0.5 * (lo + hi)
+
+    def solve(self, year: int, targets_groups: np.ndarray, deaths: np.ndarray | float, months: int = 12) -> tuple[Offsets, dict]:
+        """Offsets for the `months` months that end at the next 1 January: mortality (per division when `deaths` is an
+        array of 4, one state value when a float) and fertility per division x group. Alternates until every target
+        is met to the tolerance (at most max_alternations). Returns (Offsets, report)."""
+        lo0, hi0 = self.cond["bracket"]
+        tol, nalt = float(self.cond["tolerance"]), int(self.cond["max_alternations"])
+        agg0 = self.aggregate()
+        per_div = np.ndim(deaths) > 0
+        mort, fert = np.ones(4), np.ones((4, 3))
+        res_d = res_g = np.inf
+        alt = 0
+        for alt in range(1, nalt + 1):
+            if per_div:
+                mort = self._bisect(lambda m: self._run_agg(agg0, m, fert, months)[0], np.asarray(deaths, float), lo0, hi0)
+            else:
+                m1 = self._bisect(lambda m: np.array([self._run_agg(agg0, np.full(4, m[0]), fert, months)[0].sum()]),
+                                  np.array([float(deaths)]), lo0, hi0)
+                mort = np.full(4, m1[0])
+            fert = self._bisect(lambda f: self._run_agg(agg0, mort, f, months)[1], targets_groups, lo0, hi0)
+            d_sim, g_sim = self._run_agg(agg0, mort, fert, months)
+            res_g = float(np.max(np.abs(g_sim / targets_groups - 1.0)))
+            res_d = (float(np.max(np.abs(d_sim / np.asarray(deaths, float) - 1.0))) if per_div
+                     else abs(float(d_sim.sum()) / float(deaths) - 1.0))
+            if res_g <= tol and res_d <= tol:
+                break
+        off = Offsets(mort, fert, "division" if per_div else "state")
+        return off, {"alternations": alt, "residual_groups": res_g, "residual_deaths": res_d,
+                     "months": months, "simulated_deaths": d_sim.tolist(), "births": None}
+
+    def bounds_clashes(self, year: int, off: Offsets) -> list[dict]:
+        """A record for every offset outside its bounds (never clipped)."""
+        lo_m, hi_m = self.cond["mortality"].get("bounds", self.default_bounds)
+        lo_f, hi_f = self.cond["fertility"].get("bounds", self.default_bounds)
+        out = []
+        for d in range(4):
+            if off.scope == "state" and d > 0:
+                continue
+            v = float(off.mort[d])
+            if not lo_m <= v <= hi_m:
+                out.append({"year": year, "kind": "mortality", "division": "state" if off.scope == "state" else DIVS[d],
+                            "value": v, "bounds": [lo_m, hi_m], "id": f"A-CC-demography-{year}"})
+        for d in range(4):
+            for g in range(3):
+                v = float(off.fert[d, g])
+                if not lo_f <= v <= hi_f:
+                    out.append({"year": year, "kind": "fertility", "division": DIVS[d], "group": GROUPS[g], "value": v,
+                                "bounds": [lo_f, hi_f], "id": f"A-CC-demography-{year}"})
+        return out
+
+    def births_deaths(self, out: MonthOut) -> tuple[np.ndarray, np.ndarray]:
+        """(births (4,), deaths (4,)) of one full-array month by division."""
+        b = out.births.reshape(P_UNITS, 2, 5).sum(axis=(1, 2))
+        d = out.deaths.reshape(P_UNITS, A, 2, 5).sum(axis=(1, 2, 3))
+        return (np.array([b[self.unit_div == k].sum() for k in range(4)]),
+                np.array([d[self.unit_div == k].sum() for k in range(4)]))
+
+
+def conversions_1949(flows_1949: dict) -> dict:
+    """The 1949 canon conversions between groups by division: NaN (not computed) counts as 0. Raises if any is non-zero
+    (the direction is not in the canon record, so there is nothing to move)."""
+    out = {}
+    for d in DIVS:
+        v = flows_1949[d].get("conversions")
+        v = 0.0 if v is None or (isinstance(v, float) and np.isnan(v)) else float(v)
+        if v != 0.0:
+            raise ValueError(f"canon shows {v} conversions in {d} in 1949 but not their direction: move them by hand")
+        out[d] = v
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------- migration
+def migration_inflow(flows_year: dict, cfg: dict, core: DemographyCore, month: int) -> tuple[np.ndarray | None, list]:
+    """Persons arriving this month from flows.year draws (returns, Hajj, Pakistan), spread evenly over the year's
+    months with the A-CO9-style age profile (70% 20-34, 30% 35-49, male share 0.85), into the rural class of the division's
+    taluks pro rata to their population. Only keys listed in demography_v2.yaml `migration` are moved (a direction
+    and a destination division are needed); the rest are returned as unmapped. None when nothing moves."""
+    table = (cfg.get("migration") or {})
+    unmapped = [k for k, v in (flows_year or {}).items() if v and k not in table]
+    inn = None
+    prof = cfg["conversions"]["age_profile"]
+    male = float(cfg["conversions"]["male_share"])
+    for key, spec in table.items():
+        n = float((flows_year or {}).get(key, 0.0))
+        if n == 0.0:
+            continue
+        sign = 1.0 if spec.get("direction", "in") == "in" else -1.0
+        d = DIVS.index(spec["division"])
+        per_month = sign * n / 12.0
+        flat = core.flat()
+        pop = flat[:, :, :, :].sum(axis=(1, 2, 3))
+        w = np.where((core.unit_div == d) & (np.arange(P_UNITS) % N_CLASS == 0), pop, 0.0)
+        w = w / w.sum()
+        if inn is None:
+            inn = np.zeros((P_UNITS, A, 2, 5))
+        c = COMMS.index(spec.get("community", "savarna"))
+        for band, share in prof.items():
+            lo, hi = (int(x) for x in band.split("-"))
+            ages = np.arange(lo, hi + 1)
+            for sex_i, ss in ((1, male), (0, 1.0 - male)):
+                inn[:, ages, sex_i, c] += (per_month * share * ss / len(ages)) * w[:, None]
+    return inn, unmapped
+
+
+# ------------------------------------------------------------------------------------------------------- shares
+def society_rows(world, year: int) -> list[dict]:
+    """The society engine's stratum rows for `year` (the closest year available): from the World when present, else from the
+    approved 1951 World's state."""
+    rows = None
+    if world is not None:
+        try:
+            rows = world.get("society.rows", "demography")
+        except KeyError:
+            rows = None
+    if not rows:
+        rows = json.loads(APPROVED_WORLD.read_text(encoding="utf-8"))["state"]["society"]["rows"]
+    years = sorted({int(r["year"]) for r in rows})
+    best = min(years, key=lambda y: abs(y - year))
+    return [r for r in rows if int(r["year"]) == best]
+
+
+def education_shares(rows: list[dict], geo: Geo, cfg: dict) -> np.ndarray:
+    """demography.edu (80, 21, 2, 5, 6): literate against none from the society rows by division x stratum x sex; grades above
+    literacy by the A-DM2-3 placeholder ratios (ages 5+). The 1961 census education CSV (T-0038) has no data rows."""
+    e = cfg["education"]
+    by_div = {r["division"]: r for r in rows}
+    edu = np.zeros((N_SLOTS, 21, 2, 5, 6))
+    edu[..., 0] = 1.0
+    keys = ("savarna", "avarna", "bonded", "christian", "muslim")
+    split = {"adult": np.array(e["literate_split"]), "child": np.array(e["literate_split_child"]),
+             "teen": np.array(e["literate_split_teen"])}
+    for i, slot in enumerate(geo.slot):
+        r = by_div[DIVS[geo.div[i]]]
+        ratio_f = r["lit_female"] / r["lit_male"]
+        for c, key in enumerate(keys):
+            lit_m = float(r[f"lit_m_{key}"])
+            for s_i, lit in ((1, lit_m), (0, min(lit_m * ratio_f, 1.0))):
+                for g in range(int(e["min_age_group"]), 21):
+                    sp = split["child"] if g in (1, 2) else split["teen"] if g == 3 else split["adult"]
+                    edu[slot, g, s_i, c, 0] = 1.0 - lit
+                    edu[slot, g, s_i, c, 1:] = lit * sp
+    return edu
+
+
+def activity_shares(div_groups: dict, geo: Geo, cfg: dict) -> np.ndarray:
+    """demography.act (80, 21, 2, 5, 9): the electorate's class shares (owner, tenant, labourer, worker, middle, business)
+    aggregated to division x community for ages 15+ (A-DM2-4); the unemployed, student and not-in-labour-force shares are 0."""
+    from ...politics import electorate
+    m = geography.at(1949)
+    seats = m.taluks.copy()
+    div_pop = {d: sum(div_groups[d].values()) for d in DIVS}
+    seats["population"] = seats.division.map(div_pop) * seats.weight
+    E = electorate.build(seats, POLITICS_DEFAULTS)
+    W = E.W.sum(axis=3)                                              # (76, 5, 6)
+    act = np.zeros((N_SLOTS, 21, 2, 5, 9))
+    for d, dname in enumerate(DIVS):
+        idx = np.where(geo.div == d)[0]
+        tot = W[idx].sum(axis=0)                                     # (5, 6)
+        share = tot / np.maximum(tot.sum(axis=1, keepdims=True), 1e-300)
+        for i in idx:
+            act[geo.slot[i], int(cfg["activity"]["min_age_group"]):, :, :, :6] = share[None, None, :, :]
+    return act
