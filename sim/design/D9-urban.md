@@ -1,7 +1,7 @@
 # D9. Towns, cities and urbanisation (proposed addendum, 2026-10-24)
 
-*Status: **proposed**, awaiting the user's approval. Raised by the user ("the engine also doesn't have urban rural
-divisions and main city centre economic impact, urbanisation"). Not part of the approved D0 design until approved.*
+*Status: **approved by the user 2026-10-24** (with the city identities of §4.4a). Raised by the user ("the engine also
+doesn't have urban rural divisions and main city centre economic impact, urbanisation").*
 
 ## 1. What exists today (checked in the code)
 | Where | What it does | Problem |

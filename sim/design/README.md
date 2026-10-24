@@ -1,6 +1,6 @@
 # Deep simulation design (phase D0)
 
-*Started 2026-10-24 from `sim/DEEP-SIM-OUTLINE.md`. Status: **approved by the user 2026-10-24** (D9 is a later proposal, not yet approved). Phase A tasks: T-0035 to T-0045.
+*Started 2026-10-24 from `sim/DEEP-SIM-OUTLINE.md`. Status: **approved by the user 2026-10-24** (D0; D9 and D10 approved later the same day). Phase A tasks: T-0035 to T-0045.
 Once approved, phase A task specs are written from `D8-build-phase-A.md` and sent to Antigravity or Sonnet one at
 a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 
@@ -24,8 +24,8 @@ a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 | `D6-steering.md` | `steer/<year>.yaml`, the generic commands, the generated year proposal, fork detection, autonomy, rollback |
 | `D7-canon-conditioning.md` | How deep engines run over approved years without changing approved numbers |
 | `D8-build-phase-A.md` | Phase A tasks with scopes, interfaces, tests and gates; sketches of B–F |
-| `D9-urban.md` | **Proposed addendum (2026-10-24, not yet approved)**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
-| `D10-coverage-gaps.md` | **Proposed (2026-10-24, not yet approved)**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
+| `D9-urban.md` | **Approved 2026-10-24**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
+| `D10-coverage-gaps.md` | **Approved 2026-10-24**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
 
 ## Glossary
 | Term | Meaning |

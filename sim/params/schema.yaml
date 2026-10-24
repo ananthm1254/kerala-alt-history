@@ -13,6 +13,10 @@ dims:                     # name: {size: int, labels: list of str | null}
   n: {size: 13, labels: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining, other_traditional,
                          modern_mfg, construction_utilities, trade_transport_tourism, finance_realestate,
                          public_admin_edu_health, it_business]}
+  u: {size: 3, labels: [rural, town, city]}       # settlement class (D9, approved 2026-10-24); places = t x u
+  z: {size: 3, labels: [coast, midland, highland]}  # natural zones (D10 G-4)
+  f: {size: 2, labels: [formal, informal]}        # formality of work (D10 G-7)
+  i: {size: 5, labels: [tamil_region, mysore_region, other_india, ceylon, other]}   # origin of people living in Kerala who came from outside (D10 G-8)
 units:                    # conversion factors: value_in_to = value_in_from * factor
   conversions:
     - {from: "Rs crore", to: "Rs lakh", factor: 100.0}

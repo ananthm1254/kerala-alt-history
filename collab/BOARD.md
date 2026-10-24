@@ -4,9 +4,11 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | cli (Gemini) | open | — | for D-urban (phase D) |
+| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | open | — | needed by T-0043 |
 | T-0045 | Econ plan/close and the monthly block (A-7) | cli (Sonnet) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
 | T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
-| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0039, T-0040; D9 answer) | — | spec finalised before dispatch |
+| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0039, T-0040, T-0046) | — | spec finalised before dispatch |
 | T-0042 | Steering files and generic year commands (A-6) | cli (Sonnet) | open (waits for T-0036, T-0040) | — | spec finalised before dispatch |
 | T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | open (waits for T-0040, T-0037) | — | spec finalised before dispatch |
 | T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Sonnet) | open (waits for T-0035, T-0036) | — | |

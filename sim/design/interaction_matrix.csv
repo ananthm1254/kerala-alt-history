@@ -67,3 +67,16 @@ SP01,demography/education/fiscal,channel sport.talent,sport,population; schoolin
 PE01,people,event notable_death,politics/crown,deaths of sitting members and royals cause by-elections and successions,+,identity,0,real dates (P-2),partial,B-6
 PE02,people,actors,all events,named actors cast for events,n/a,people.assign,0,-,missing,E-1
 WD01,drivers,channel drivers.india,trade/migration/prices,India's growth; prices and policy reach Kerala,+,elasticities,0,real series,partial,B-5
+U01,econ_m,channel labour.wage[place],migration,urban jobs and wages pull rural movers (expected-income gap),+,Harris-Todaro logit with amenities and network,0,census migration tables; urban shares 1961-81,missing,B-9
+U02,migration,flows between places,demography,people move between rural; town and city places,+/-,identity,0,census,missing,B-9
+U03,demography,channel pop.N[city],econ_m,city size raises productivity and wages,+,agglomeration elasticity 0.02-0.05 (R-U1),12,published reviews,missing,D-urban
+U04,demography/services,channel density x sanitation,health,density and poor sanitation raise transmission,+,SEIR beta multiplier,0,cholera histories,missing,B-3/D-urban
+U05,demography/hh/remittances,channel city.pop; hh.income; credit,land,land prices; rents and construction,+,price index on demand vs housing supply,0,land price series (sparse),missing,D-urban
+U06,land,channel housing shortfall,health/politics,informal settlements raise disease and urban-poor grievance,+,share of shortfall,0,slum surveys,missing,D-urban
+U07,fiscal/municipal,post gov_purchase:municipal,services,spending builds water; sewer and transport capacity; congestion when demand exceeds it,+,capacity per rupee,12,municipal budgets,missing,D-urban
+U08,demography,channel pop.N[u],politics,urban shares of seats from the population (replaces A-PO-E8),+,identity via seat weights,0,electoral rolls,missing,B-9
+U09,demography,channel settlement class,prices,urban and rural CPI baskets,+/-,basket weights (NSS),0,NSS consumption,missing,B-9
+U10,cities,channel market access,agriculture/hh,hinterland taluks get better farm-gate prices and grow cash crops,+,distance decay on travel time (G-5),0,price gradients,missing,D-urban
+U11,disasters,event flood/landslide,cities,urban flood and landslide exposure,+,exposure by place,0,2018 flood damage,missing,B-2
+U12,municipal,event election (local),politics,local-body elections and service grievances,+/-,politics engine at local scale,0,real local-body results,missing,D-urban
+U13,government,event policy_adopted (siting),cities/politics,siting competition: winners grow; losers' grievance feeds regional identity,+/-,score = fit + cost + lobbying,0,real siting disputes,missing,C-1/D-urban

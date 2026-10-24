@@ -3,8 +3,8 @@ runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
 phase: A-5b (sim/design/D8-build-phase-A.md)
-depends: T-0035, T-0039, T-0040 merged; the user's answer on the urban addendum (`sim/design/D9-urban.md`) sets
-the place axis (80 taluk slots, or 80 x rural/urban). **Claude finalises this spec before dispatch**
+depends: T-0035, T-0039, T-0040, T-0046 merged. D9 is approved (2026-10-24): the place axis is 80 taluk slots ×
+3 settlement classes (rural, town, city). **Claude finalises this spec before dispatch**
 
 # T-0043: Demography v2 in the World, conditioned to canon 1947–51, in shadow (deep simulation A-5b)
 
@@ -42,6 +42,9 @@ comes from `population.total` and `population.groups` in the imported or native 
   scaled to the 1947 totals (A-DM2-1).
 - **Taluk split.** Each division's 2011 taluk shares × community mix are rescaled to the canon division totals
   (A-DM2-2, as A-PO-G1).
+- **Settlement split.** Each taluk's 1947 rural/town/city split is back-cast from the 1951 census town populations
+  (T-0046), scaled to the canon taluk totals (A-DM2-6). Canon has no urban figures for 1947–51, so the split is new
+  detail for the retro-fill amendment (D7).
 - **Education.** `pop.edu` comes from the society engine's literacy by division × stratum at 1947. Grades above
   literacy come from Census 1961 ratios (T-0038 CSV) or, if absent, A-DM2-3 placeholders listed in the report.
 - **Activity.** `pop.act` comes from the politics electorate's class shares (`politics/electorate.py`) and the

@@ -23,16 +23,22 @@ knock-on effects cannot pass between engines. This document fixes that descripti
 
 ## 2. People: cells
 ### 2.1 The core cohort array
-`pop.N[t, a, s, c]`: persons resident in Kerala.
+`pop.N[t, u, a, s, c]`: persons resident in Kerala.
 
 | Axis | Size | Values |
 |---|---|---|
 | t | 80 | taluk slot |
+| u | 3 | rural, town, city (D9, approved 2026-10-24); a taluk × u pair is a **place** |
 | a | 101 | single years 0–99, 100+ |
 | s | 2 | female, male |
 | c | 5 | savarna, avarna, dalit, christian, muslim |
 
-- **Size**: 80 × 101 × 2 × 5 = 80,800 floats (0.6 MB). Monthly ageing moves 1/12 of each age to the next.
+- **Size**: 80 × 3 × 101 × 2 × 5 = 242,400 floats (2 MB). Monthly ageing moves 1/12 of each age to the next. `city`
+  is non-zero only in taluks holding one of the profiled cities (D9 §4.4a).
+- **Further dims added with D10** (in `params/schema.yaml`): `z` natural zone (coast, midland, highland; taluk
+  shares `geo.zone_share[t, z]`), `f` formality of work (inside `pop.act` as `pop.formal[t, u, g, s, c, f]` for
+  workers), `i` origin of people who came into Kerala (`immig.N[i, t, g, s, c]`, the inbound counterpart of
+  `abroad.N`).
 - **Community axis = the politics and society strata.**
   - The legacy name `bonded` is renamed `dalit` in the schema; the crosswalk keeps both. It covers the former slave
     castes and the Scheduled Castes. Scheduled Tribes go here too until a separate `adivasi` split is needed.

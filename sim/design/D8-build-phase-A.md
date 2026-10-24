@@ -30,6 +30,13 @@ Every phase-A task keeps the 336 existing tests passing, and passes **parity P**
 - **R-A2**: Kerala SRS and earlier vital rates. ASFR, life tables or age-specific death rates (1951–2011);
   Travancore-Cochin 1951 census age tables; Census 1961 education × activity tables.
 
+- **R-U1** (T-0046, T-0047): town and city data for D9: the 1951 town populations and urban shares, city
+  populations 1961–2011, municipal finance, the urban-rural gap, agglomeration estimates (T-0046); and a sourced
+  profile of each of the eleven starting cities (T-0047). T-0043 needs T-0046.
+
+**Phase-A schema additions from D9 and D10** (done by Claude, 2026-10-24): dims `u`, `z`, `f`, `i` in
+`params/schema.yaml`.
+
 **Dispatch order:**
 1. A-1;
 2. A-2 alongside A-5a (and R-A1, R-A2);
@@ -57,6 +64,9 @@ Every phase-A task keeps the 336 existing tests passing, and passes **parity P**
 | B-6 | politics on channels: monthly economic inputs, event handlers replace `politics_news.yaml`, electorate from `pop.N` (H05, E01, L03, S01, PE01) |
 | B-7 | commodities supply response and plantations vintages (D03, D04, P01) |
 | B-8 | fiscal capacity: spending heads build capacity in education, health and works; power shortfall into econ_m (F01, W02) |
+| B-9 | urbanisation (D9 §4.2): moves between places, reclassification of places, urban shares to politics (A-PO-E8 retired), urban and rural CPI (U01, U02, U08, U09) |
+| B-10 | travel time between taluks by mode (D10 G-5) and taluk price differences (M-1) |
+| B-11 | input–output links in `econ_m` (G-6); excise and alcohol (G-14); fuels and the oil-import bill (G-16); adaptive expectations (M-2) |
 
 **Gate B.** The loops 1–4 of D4 show in a 1952 native run, and their channel tests pass.
 
@@ -68,6 +78,8 @@ Every phase-A task keeps the 336 existing tests passing, and passes **parity P**
 | C-2 | Community organisations, movement and union pressure into U, endorsements (G05, S02, S03) |
 | C-3 | Firms as agents (K3), investment hurdles from risk channels (O02) |
 | C-4 | Foreign relations with memory, leverage, computed K7 weights; menu templates replacing the yearly menu files (N01, N02, N04) |
+| C-5 | State capacity (D10 G-10): civil service, recruitment, corruption; capacity scales every policy's implementation |
+| C-6 | National and regional identity (G-12), fed by siting competition between cities (U13) and language and border disputes |
 
 **Gate C.** A 1952–56 native ensemble makes plausible choices with no hand weights. Fork detection gives a 1952
 proposal the user can answer. Then canon resumes with 1952 (decision Q4).
@@ -84,6 +96,8 @@ proposal the user can answer. Then canon resumes with 1952 (decision Q4).
 | crown, defence, territory, public order, justice | |
 | community v2, gender, media, culture, science | |
 | D-sport | multi-sport and cricket (SP01) |
+| D-urban | the cities engine: city profiles and memory, agglomeration, land and housing, services, municipal finance and local elections (D9 §4.3–4.4a; U03–U07, U10, U12, U13) |
+| D10 Tier 2 | local government (G-9), language (G-11), religious economy and pilgrimage (G-13), water and the backwaters (G-15), transport operations (G-17), mining (G-18), household wealth (G-19), the health system (G-20), civil society (G-21), family structure (G-22), smuggling (G-23), crime and policing (G-24), state symbols (G-25), each by its need-by date |
 | tourism, environment, ageing | |
 
 Each engine follows the BUILD-PLAN §2 definition of done, plus its matrix rows and channel tests.
@@ -94,6 +108,8 @@ Each engine follows the BUILD-PLAN §2 definition of done, plus its matrix rows 
 | E-1 | K8 casting (`people.assign`) and the names generator (PE02) |
 | E-2 | salience and narrative templates |
 | E-3 | wiki and table generators (census, budget, elections, leagues, medals, infoboxes) |
+| E-4 | the gazetteer of places (D10 G-3), so every event has a named place |
+| E-5 | sample households for life stories and mobility statistics (M-3) |
 
 ## Phase F: validation and speed
 | Task | Content |

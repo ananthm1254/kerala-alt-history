@@ -1,6 +1,7 @@
 # D10. Coverage audit: what the deep design still leaves out (proposed, 2026-10-24)
 
-*Status: **proposed**, for the user's approval. Asked by the user after D9: "What all other gaps are missing?"*
+*Status: **approved by the user 2026-10-24**, with the phase placement below. Asked by the user after D9: "What all other
+gaps are missing?"*
 
 ## How the audit was done
 I checked the approved D0 design and the D9 proposal against three lists:

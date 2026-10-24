@@ -1,7 +1,7 @@
 # D4. The interaction matrix
 
-`interaction_matrix.csv` (same folder) is the single list of what affects what across engines. It has 68 rows in its
-first version.
+`interaction_matrix.csv` (same folder) is the single list of what affects what across engines. It had 68 rows in its first version; the
+13 urban rows U01–U13 (D9, approved 2026-10-24) bring it to 81.
 
 | Column | Meaning |
 |---|---|
@@ -19,7 +19,7 @@ first version.
 |---|---|
 | exists | 12 |
 | partial | 20 |
-| missing | 36 |
+| missing | 49 (36 + the 13 urban rows) |
 
 The rows marked `exists` are almost all inside the 1947–51 canon pipeline: food stress, inflation, strikes, firings
 and K7 effects into politics. The economy, demography and public finance do not see each other's shocks.
