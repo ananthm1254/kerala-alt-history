@@ -19,3 +19,8 @@ class OrderError(WorldError):
 
 class ModeError(WorldError):
     """Bad mode, or import mode without a canon source."""
+
+
+class SchemaError(WorldError):
+    """A path is not registered, or a value does not match its registered shape or unit."""
+
