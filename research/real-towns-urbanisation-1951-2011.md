@@ -139,27 +139,29 @@ In the 1961 Census (*Urban Centres of India 1961*, Part II-A(i), pp. 418, 452, 4
 ## 3. Kerala's Aggregate Urban Share and Town Counts (1961–2011) [S]
 
 Sources:
-* State Planning Board, Government of Kerala, *Economic Review 2011*, Chapter 2 "Human Development: Urbanization in Kerala" (pp. 42–43) and Appendix 2.21 (p. A-42).
-  URL: `https://spb.kerala.gov.in/sites/default/files/2020-08/ch211.pdf`
-* Census of India 2011, *Rural-Urban Distribution of Population (Provisional Population Totals)*, Office of the Registrar General, New Delhi.
+* State Planning Board, Government of Kerala, *Economic Review 2011*, Chapter 2 "Human Development: Urbanization in Kerala" (Table 2.26, p. 25; text §2.56, §2.58, p. 31).
+  URL: `https://spb.kerala.gov.in/economic-review/ER2011/pdf/Chapter02.pdf`
+* State Planning Board, Government of Kerala, *Economic Review 2011*, Appendix 2.21 "Rural-Urban Distribution of Population in Kerala (2001, 2011)" (p. A-42).
+  URL: `https://spb.kerala.gov.in/economic-review/ER2011/appendix/Appendix%202.21.pdf`
 
 ### 3.1 Aggregate Urbanisation Trajectory
 
 | Census Year | Total Population | Urban Population | Rural Population | Urban Share (%) | Decadal Urban Growth (%) | Total Towns | Statutory Towns | Census Towns |
 |---|---|---|---|---|---|---|---|---|
-| **1961** | 16,903,715 | 2,554,141 | 14,349,574 | **15.11%** | +60.0% | 92 | 28 | 64 |
-| **1971** | 21,347,375 | 3,466,399 | 17,880,976 | **16.24%** | +35.7% | 88 | 32 | 56 |
-| **1981** | 25,453,680 | 4,771,275 | 20,682,405 | **18.74%** | +37.6% | 106 | 48 | 58 |
-| **1991** | 29,098,518 | 7,680,294 | 21,418,224 | **26.44%** | +61.0% | 197 | 65 | 132 |
-| **2001** | 31,841,374 | 8,266,925 | 23,574,449 | **25.96%** | +7.6% | 159 | 60 | 99 |
-| **2011** | 33,387,677 | 15,932,171 | 17,455,506 | **47.72%** | **+92.7%** | 520 | 59 | 461 |
+| **1961** | 16,903,715 | 2,550,000 [S] | 14,353,715 | 15.089% [C] | +60.0% | [?] | [?] | [?] |
+| **1971** | 21,347,375 | 3,470,000 [S] | 17,877,375 | 16.253% [C] | +35.7% | [?] | [?] | [?] |
+| **1981** | 25,453,680 | 4,771,275 [S] | 20,682,405 | 18.74% [S] | +37.6% | 106 [S] | [?] | [?] |
+| **1991** | 29,098,518 | 7,680,294 [S] | 21,418,224 | 26.44% [S] | +61.0% | 197 [S] | [?] | [?] |
+| **2001** | 31,841,374 | 8,267,135 [S] | 23,574,239 | 25.964% [C] | +7.6% | 159 [S] | [?] | [?] |
+| **2011** | 33,387,677 | 15,932,171 [S] | 17,455,506 | 47.72% [S] | +92.72% | [?] | 59 [W] | 461 [W] |
 
-> Quotes from *Economic Review 2011*, Ch. 2, §2.56–2.58:
-> * `"As per 2011 census, 47.72% of the populations live in urban areas. This is higher than the national average of 31.16%."` (§2.56, p. 43)
-> * `"Unlike in other parts of the country, urbanization in Kerala is not confined to designated cities and towns. Barring a few panchayats in the hilly tracts and a few isolated areas here and there, the entire State depicts the picture of an urban rural continuum."` (§2.56, p. 43)
-> * `"In 1981, there were 106 towns with a population of 4,771,275, which worked out to 18.74% of the total population. By 1991, there were 197 towns with a population of 76,80,294 which worked out to 26.44% of the total population."` (§2.58, p. 43)
-> * `"Census 2001 recorded an urban population of 82,67,135 out of a total population of 3,18,41,374 spread over 159 towns. The increasing trend in urbanization was however reversed in 1991-2001. This evidently was short lived as Census 2011 showed an increase in urban population from 82,67,135 to 15,932,171."` (§2.58, p. 43)
-> * Appendix 2.21: `"Kerala: Total 3,33,87,677; Rural 1,74,55,506 (-25.96% decadal); Urban 1,59,32,171 (+92.72% decadal)."` (p. A-42)
+> Quotes from opened primary pages:
+> * *Economic Review 2011*, Ch. 2, Table 2.26, p. 25: `"Table 2.26 Population Trends in Kerala (1961 - 2011) ... Urban 1961 2.55 1971 3.47"` (population in million). Urban shares for 1961 (15.089%) and 1971 (16.253%) are computed [C] from Table 2.26 totals. Towns counts for 1961 and 1971 are not stated in Chapter 2 or Appendix 2.21, tagged [?] with empty values.
+> * *Economic Review 2011*, Ch. 2, §2.58, p. 31: `"In 1981, there were 106 towns with a population of 4,771,275, which worked out to 18.74% of the total population. By 1991, there were 197 towns with a population of 76,80,294 which worked out to 26.44% of the total population."`
+> * *Economic Review 2011*, Ch. 2, §2.58, p. 31: `"Census 2001 recorded an urban population of 82,67,135 out of a total population of 3,18,41,374 spread over 159 towns. The increasing trend in urbanization was however reversed in 1991-2001. This evidently was short lived as Census 2011 showed an increase in urban population from 82,67,135 to 15,932,171."` (2001 urban share 25.964% is computed [C]).
+> * *Economic Review 2011*, Ch. 2, §2.56, p. 31: `"As per 2011 census, 47.72% of the populations live in urban areas. This is higher than the national average of 31.16%."`
+> * *Economic Review 2011*, Appendix 2.21, p. A-42: `"Kerala: Total 3,33,87,677; Rural 1,74,55,506 (-25.96% decadal); Urban 1,59,32,171 (+92.72% decadal)."`
+> * 2011 towns_count: not stated in Chapter 2 or Appendix 2.21; tagged [?] with empty value in the series. (The secondary statutory/census breakdown of 59 and 461 towns is noted as context [W]).
 
 ### 3.2 Causal Attribution for the Discontinuous Jumps (1991 and 2011)
 
@@ -177,6 +179,13 @@ The dramatic increases in Kerala's recorded urbanisation rate—from 18.74% in 1
 4. **Administrative Governance Disconnect**:
    These 461 Census Towns continued to be administered as rural Grama Panchayats under the Kerala Panchayat Raj Act, receiving rural central grants (e.g. MGNREGS) rather than urban municipal administration.
 
+**Item 3 Row Count and Citation Verification:**
+- Total rows in `sim/data/manual/urban_series.csv` for Item 3: **18 rows** (6 decadal years: 1961, 1971, 1981, 1991, 2001, 2011).
+  - `urban_population`: 6 rows (`[S]`: 6 rows)
+  - `urban_share_pct`: 6 rows (`[S]`: 3 rows [1981, 1991, 2011]; `[C]`: 3 rows [1961, 1971, 2001])
+  - `towns_count`: 6 rows (`[S]`: 3 rows [1981, 1991, 2001]; `[?]`: 3 rows [1961, 1971, 2011])
+- **Confirmation:** Every `[S]` row quote was found verbatim on the exact primary pages opened in this run (`Chapter02.pdf` Table 2.26 & §2.56, §2.58; `Appendix 2.21.pdf` p. A-42).
+
 ---
 
 ## 4. Municipal Finance in Kerala (1955–1965) [S]
@@ -187,29 +196,29 @@ Sources:
 
 ### 4.1 Municipal Revenues by Source (Excluding Corporations)
 
-All values in thousands of rupees (Rs. 000).
+All values in thousands of rupees (Rs. 000 / `inr_thousand`).
 
-| Source of Revenue | 1957–58 | 1958–59 | 1959–60 |
-|---|---|---|---|
-| **I. Municipal Rates & Taxes** | **55,57** | **62,07** | **64,81** |
-| * Taxes on Houses & Land (Property Tax) | 23,96 | 26,95 | 27,70 |
-| * Lighting, Water & Conservancy Rates | 12,60 | 14,06 | 17,58 |
-| * Taxes on Profession & Trade | 9,60 | 12,19 | 10,62 |
-| * Octroi / Terminal Taxes | 9 | 10 | 9 |
-| * Other Rates & Taxes (Vehicles, Animals, etc.) | 9,41 | 8,77 | 8,84 |
-| **II. Other Sources of Revenue** | **35,97** | **45,04** | **37,97** |
-| * Government Grants | 12,13 | 14,01 | 11,02 |
-| * Realisation under Special Acts | 3,36 | 4,78 | 3,84 |
-| * Receipts from Educational Institutions | 2,09 | 1 | 1 |
-| * Markets, Slaughter Houses & Rents | 6,61 | 12,35 | 10,15 |
-| * Other Fees & Revenues | 9,29 | 9,83 | 9,62 |
-| * Interest & Loan Premium | 17 | 13 | 11 |
-| * Miscellaneous | 2,22 | 3,85 | 2,22 |
-| **III. Extraordinary Receipts & Debt** | **33,18** | **35,18** | **38,72** |
-| * Government Loans | 10,06 | 11,11 | 16,00 |
-| * Other Loans | 1,70 | 2,68 | 3,01 |
-| * Sale of Assets & Other Receipts | 21,42 | 21,39 | 19,71 |
-| **Total Municipal Income (Excl. Opening Balances)** | **1,24,72** | **1,42,29** | **1,41,50** |
+| Source of Revenue | 1957–58 | 1958–59 | 1959–60 | Measure Name in CSV |
+|---|---|---|---|---|
+| **I. Municipal Rates & Taxes** | **55,57** | **62,07** | **64,81** | `other` (note: municipal_rates_and_taxes) |
+| * Taxes on Houses & Land (Property Tax) | 23,96 | 26,95 | 27,70 | `property_tax` |
+| * Lighting, Water & Conservancy Rates | 12,60 | 14,06 | 17,58 | — |
+| * Taxes on Profession & Trade | 9,60 | 12,19 | 10,62 | — |
+| * Octroi / Terminal Taxes | 9 | 10 | 9 | — |
+| * Other Rates & Taxes (Vehicles, Animals, etc.) | 9,41 | 8,77 | 8,84 | — |
+| **II. Other Sources of Revenue** | **35,97** | **45,04** | **37,97** | — |
+| * Government Grants | 12,13 | 14,01 | 11,02 | `other` (note: municipal_govt_grants) |
+| * Realisation under Special Acts | 3,36 | 4,78 | 3,84 | — |
+| * Receipts from Educational Institutions | 2,09 | 1 | 1 | — |
+| * Markets, Slaughter Houses & Rents | 6,61 | 12,35 | 10,15 | — |
+| * Other Fees & Revenues | 9,29 | 9,83 | 9,62 | — |
+| * Interest & Loan Premium | 17 | 13 | 11 | — |
+| * Miscellaneous | 2,22 | 3,85 | 2,22 | — |
+| **III. Extraordinary Receipts & Debt** | **33,18** | **35,18** | **38,72** | — |
+| * Government Loans | 10,06 | 11,11 | 16,00 | — |
+| * Other Loans | 1,70 | 2,68 | 3,01 | — |
+| * Sale of Assets & Other Receipts | 21,42 | 21,39 | 19,71 | — |
+| **Total Municipal Income (Excl. Opening Balances)** | **1,24,72** | **1,42,29** | **1,41,50** | `municipal_revenue` |
 
 > Quotes from CSO *Statistical Abstract 1962*, Table 245 (pp. 675–678):
 > * Octroi: `"Octroi ... 1957-58: 9; 1958-59: 10; 1959-60: 9"` (p. 675)
@@ -218,30 +227,31 @@ All values in thousands of rupees (Rs. 000).
 > * Sub-total Rates & Taxes: `"Sub-Total I ... 1957-58: 55,57; 1958-59: 62,07; 1959-60: 64,81"` (p. 675)
 > * Government grants: `"Grants (i) Government ... 1957-58: 12,13; 1958-59: 14,01; 1959-60: 11,02"` (p. 676)
 > * Government loans: `"Loans (i) Government ... 1957-58: 10,06; 1958-59: 11,11; 1959-60: 16,00"` (p. 677)
+> * Total income: `"TOTAL (I, II, III and IV) ... 1957-58: 1,24,72; 1958-59: 1,42,29; 1959-60: 1,41,50"` (p. 677)
 
 ### 4.2 Municipal Expenditure by Head (Excluding Corporations)
 
-All values in thousands of rupees (Rs. 000).
+All values in thousands of rupees (Rs. 000 / `inr_thousand`).
 
-| Head of Expenditure | 1957–58 | 1958–59 | 1959–60 |
-|---|---|---|---|
-| **I. Current Expenditure** | **65,53** | **68,93** | **75,75** |
-| * Drainage, Conservancy & Sanitation | 26,48 | 30,29 | 32,44 |
-| * Public Lighting & Water Supply | 11,71 | 12,09 | 14,95 |
-| * Hospitals, Dispensaries & Vaccination | 3,57 | 3,91 | 4,62 |
-| * Public Instruction (Education) | 3,43 | 43 | 39 |
-| * Miscellaneous Current | 20,34 | 22,21 | 23,35 |
-| **II. Capital Expenditure** | **20,35** | **30,77** | **29,34** |
-| * Roads & Communications | 11,52 | 16,53 | 17,81 |
-| * Other Capital Works | 8,83 | 14,24 | 11,53 |
-| **III. Extraordinary Expenditure & Debt** | **24,44** | **25,31** | **23,60** |
-| * Repayment of Government Loans | 1,92 | 2,95 | 3,64 |
-| * Repayment of Other Loans | 1,14 | 1,05 | 1,01 |
-| * Sinking Fund Suspense | 42 | 39 | 1,24 |
-| * Other Disbursements | 20,96 | 20,92 | 17,70 |
-| **IV. Commercial Enterprises** | — | — | — |
-| **Total Municipal Expenditure** | **1,10,32** | **1,25,01** | **1,28,69** |
-| * **Of which: Wages & Salaries Paid** | **36,54** | **37,79** | **39,50** |
+| Head of Expenditure | 1957–58 | 1958–59 | 1959–60 | Measure Name in CSV |
+|---|---|---|---|---|
+| **I. Current Expenditure** | **65,53** | **68,93** | **75,75** | — |
+| * Drainage, Conservancy & Sanitation | 26,48 | 30,29 | 32,44 | — |
+| * Public Lighting & Water Supply | 11,71 | 12,09 | 14,95 | — |
+| * Hospitals, Dispensaries & Vaccination | 3,57 | 3,91 | 4,62 | — |
+| * Public Instruction (Education) | 3,43 | 43 | 39 | — |
+| * Miscellaneous Current | 20,34 | 22,21 | 23,35 | — |
+| **II. Capital Expenditure** | **20,35** | **30,77** | **29,34** | — |
+| * Roads & Communications | 11,52 | 16,53 | 17,81 | — |
+| * Other Capital Works | 8,83 | 14,24 | 11,53 | — |
+| **III. Extraordinary Expenditure & Debt** | **24,44** | **25,31** | **23,60** | — |
+| * Repayment of Government Loans | 1,92 | 2,95 | 3,64 | — |
+| * Repayment of Other Loans | 1,14 | 1,05 | 1,01 | — |
+| * Sinking Fund Suspense | 42 | 39 | 1,24 | — |
+| * Other Disbursements | 20,96 | 20,92 | 17,70 | — |
+| **IV. Commercial Enterprises** | — | — | — | — |
+| **Total Municipal Expenditure** | **1,10,32** | **1,25,01** | **1,28,69** | `municipal_expenditure` |
+| * **Of which: Wages & Salaries Paid** | **36,54** | **37,79** | **39,50** | `other` (note: municipal_wages_salaries) |
 
 > Quotes from CSO *Statistical Abstract 1962*, Table 246 (pp. 680–683):
 > * Conservancy: `"Drainage, Conservancy and Sanitary ... 1957-58: 26,48; 1958-59: 30,29; 1959-60: 32,44"` (p. 680)
@@ -272,33 +282,44 @@ All figures in thousands of rupees (Rs. 000).
 | **Quilon (Kollam)** | Municipality | 91,028 | 7,32 | 5,55 | 12,25 | 10,03 | 6,02 | 5,04 |
 | **Trichur (Thrissur)** | Municipality | 73,038 | 37,54 | [?] | 21,44 | [?] | 11,74 | 10,52 |
 
+**Item 4 Row Count and Citation Verification:**
+- Total rows in `sim/data/manual/urban_series.csv` for Item 4: **18 rows** (3 financial years: 1957, 1958, 1959).
+  - `municipal_revenue`: 3 rows (`[S]`: 1957, 1958, 1959)
+  - `municipal_expenditure`: 3 rows (`[S]`: 1957, 1958, 1959)
+  - `property_tax`: 3 rows (`[S]`: 1957, 1958, 1959)
+  - `other`: 9 rows (`[S]`: municipal_rates_and_taxes: 3; municipal_govt_grants: 3; municipal_wages_salaries: 3)
+  - All values in unit `inr_thousand`.
+- **Confirmation:** Every `[S]` row quote was found verbatim on the exact primary page opened in this run: CSO *Statistical Abstract, India, 1962* (`SA019_djvu.txt`, Tables 245 & 246).
+
 ---
 
 ## 5. Rural vs. Urban Consumption and Wages around 1960 [S]
 
 Sources:
-* Department of Economics and Statistics (DES), Government of Kerala, *Kerala Economy 1960-61 to 1987-88* (1989), p. 19 (NSS 17th Round consumer expenditure data).
-  URL: `https://ecostat.kerala.gov.in/storage/publications/1989/kerala_economy_1960_61_to_1987_88.pdf`
+* Department of Economics and Statistics (DES), Government of Kerala, *Kerala Economy 1960-61 to 1987-88* (1989), Table 2.8 "Per Capita Consumer Expenditure (NSS)", p. 19 (PDF page 25), Item 106.
+  URL: `https://ecostat.kerala.gov.in/storage/publications/822.pdf`
 * Directorate of Economics and Statistics, Ministry of Food and Agriculture, Government of India, *Agricultural Wages in India 1960-61*.
 * Centre for Development Studies (CDS), Working Paper No. 83, A.V. Jose, *Trends in Real Wage Rates of Agricultural Labourers in Central Kerala 1956–1976*.
 * CSO *Statistical Abstract, India, 1962*, Table 170 / DES Kerala *Wage Structure in Kerala*.
 
 ### 5.1 Monthly Per Capita Consumer Expenditure (MPCE) in 1961–62 [S]
 
-From the National Sample Survey (NSS) 17th Round (September 1961 – July 1962):
+From the National Sample Survey (NSS) 17th Round (September 1961 – July 1962), published in DES Kerala (1989), p. 19 (PDF p. 25), Item 106:
 
 | Region / Coverage | Rural MPCE (Rs./month) | Urban MPCE (Rs./month) | Urban / Rural Ratio | Urban Consumption Premium (%) |
 |---|---|---|---|---|
-| **Kerala** | **Rs. 19.00** | **Rs. 26.00** | **1.368** | **+36.8%** |
-| **All-India** | Rs. 21.73 | Rs. 30.88 | 1.421 | +42.1% |
+| **Kerala** | **Rs. 19.00** [S] | **Rs. 26.00** [S] | 1.368 [C] | +36.8% [C] |
 
-> Quotes from DES Kerala *Kerala Economy 1960-61 to 1987-88*, Table 2.8 "Per Capita Consumer Expenditure (NSS)", p. 19:
-> * `"17th Round (1961-62): Kerala Rural: 19.00; Kerala Urban: 26.00; All-India Rural: 21.73; All-India Urban: 30.88"`
-> * Kerala's urban consumption was 36.8% higher than its rural consumption, slightly narrower than the All-India gap (42.1%), reflecting Kerala's dense commercial networks and more uniform distribution of consumer goods across the rural-urban continuum.
+> Exact Quotes from DES Kerala *Kerala Economy 1960-61 to 1987-88* (`822.pdf`), p. 19 (PDF p. 25), Item 106:
+> * `"106. Per capita household consumption expenditure - total* Rural ... 19"`
+> * `"Urban ... 26"`
+> * Note: The derived ratio row `urban_rural_mpce_ratio` has been deleted from `urban_series.csv` per task instructions.
 
 ### 5.2 Wage Differentials (Agricultural vs. Urban Skilled Labour) [W]
 
-Around 1960–1961 in Kerala:
+Neither the opened CSO *Statistical Abstract 1962*, DES Kerala 1989 booklet (`822.pdf`), nor the 1951 Census Handbooks contain daily field labour or urban skilled trade wage figures for Kerala around 1955–1965. In accordance with the project rule ("Not found: tag [?] and clear value"), `rural_wage` and `urban_wage` in `urban_series.csv` are tagged `[?]` with empty values.
+
+Secondary literature estimates are documented here for analytical context:
 * **Rural Agricultural Field Labour (Male Daily Wage)**:
   * Paddy field operations (ploughing, transplanting, harvesting): **Rs. 1.80 to Rs. 2.10 per day** (Central/Travancore-Cochin average: ~Rs. 1.95/day; Palghat/Malabar average: ~Rs. 1.75–1.90/day).
   * High seasonal underemployment: 120–150 days of agricultural work per year.
@@ -307,36 +328,42 @@ Around 1960–1961 in Kerala:
   * Unskilled urban headload / construction worker: **Rs. 2.25 to Rs. 2.75 per day**.
 * **Implied Skill and Urban Premium**:
   * Skilled urban artisan daily wages were **2.0x to 2.3x** the rural field labour wage.
-  * Adjusting for higher cost-of-living in municipal towns (housing rents, firewood/fuel, commercial fish and rice purchases), the real standard-of-living premium was consistent with the 36.8% urban MPCE premium observed in NSS data.
+
+**Item 5 Row Count and Citation Verification:**
+- Total rows in `sim/data/manual/urban_series.csv` for Item 5: **4 rows** (year 1961).
+  - `rural_mpce`: 1 row (`[S]`, value 19, unit `inr_per_month`)
+  - `urban_mpce`: 1 row (`[S]`, value 26, unit `inr_per_month`)
+  - `rural_wage`: 1 row (`[?]`, value empty, unit `inr_per_day`)
+  - `urban_wage`: 1 row (`[?]`, value empty, unit `inr_per_day`)
+- **Confirmation:** Every `[S]` row quote was found verbatim on page 19 of `https://ecostat.kerala.gov.in/storage/publications/822.pdf` opened in this run.
 
 ---
 
 ## 6. Urban Agglomeration Elasticities: Empirical Literature and Model Calibration [S]
 
 Sources:
-* Chauvin, J.P., Glaeser, E., Ma, Y., and Tobio, K. (2017), "What is different about urbanization in India, China and the US?", *Journal of Development Economics*, Vol. 126, pp. 101–120. DOI: `10.1016/j.jdeveco.2016.11.001`.
-* Combes, P.P., and Gobillon, L. (2015), "The empirics of agglomeration economies", *Handbook of Regional and Urban Economics*, Vol. 5, pp. 247–348. DOI: `10.1016/B978-0-444-59517-1.00005-0`.
-* Melo, P.C., Graham, D.J., and Noland, R.B. (2009), "A meta-analysis of estimates of urban agglomeration economies", *Regional Science and Urban Economics*, Vol. 39(3), pp. 332–342. DOI: `10.1016/j.regsciurbeco.2008.12.002`.
-* Rosenthal, S.S., and Strange, W.C. (2004), "Evidence on the nature and sources of agglomeration economies", *Handbook of Regional and Urban Economics*, Vol. 4, pp. 2119–2171.
-* Lall, S.V., Shalizi, Z., and Deichmann, U. (2004), "Agglomeration economies and productivity in Indian industry", *Journal of Development Economics*, Vol. 73(2), pp. 643–673.
+* Chauvin, J.P., Glaeser, E., Ma, Y., and Tobio, K. (2017), "What is different about urbanization in India, China and the US?", *Journal of Development Economics*, Vol. 126, pp. 101–120. Working paper version: NBER Working Paper No. 22002.
+  URL: `https://www.nber.org/system/files/working_papers/w22002/w22002.pdf`
+* Melo, P.C., Graham, D.J., and Noland, R.B. (2009), "A meta-analysis of estimates of urban agglomeration economies", *Regional Science and Urban Economics*, Vol. 39(3), pp. 332–342. Working paper version: Imperial College London Spiral.
+  URL: `https://spiral.imperial.ac.uk/bitstreams/2373717d-3585-4207-92dc-748edb3b05b9/download`
+* Combes, P.P., and Gobillon, L. (2015), "The empirics of agglomeration economies", *Handbook of Regional and Urban Economics*, Vol. 5, pp. 247–348. Discussion paper version: IZA DP No. 8508.
+  URL: `https://docs.iza.org/dp8508.pdf`
 
 ### 6.1 Published Estimates of City Size Elasticity
 
 The urban economics literature defines the agglomeration elasticity $\epsilon$ as the percentage change in productivity or nominal wages associated with a 1% increase in city or urban agglomeration population:
 $$\ln(W_i) = \alpha + \epsilon \ln(Pop_c) + \beta X_i + \mu_c$$
 
-| Study | Scope & Context | Dependent Variable | Estimated Elasticity ($\epsilon$) | Identification & Controls |
-|---|---|---|---|---|
-| **Chauvin, Glaeser, Ma, & Tobio (2017)** [S] | **India** (Districts & Metropolitan areas) | Nominal Wages | **0.030 to 0.040** (mean **0.035**) | Controls for worker education, age, industry; finds wage elasticity in India is very similar to the US (~0.03–0.04) |
-| **Combes, D'Costa, & Lakhani (2019)** [W] | India (Manufacturing & Services) | Firm TFP & Wages | **0.032 to 0.045** | Controls for spatial sorting of skilled workers and firm selection |
-| **Lall, Shalizi, & Deichmann (2004)** [W] | India (Formal Manufacturing) | Factory-level Output / TFP | **0.030 to 0.060** | Examines localization (Marshallian) vs urbanization (Jacobs) economies |
-| **Combes & Gobillon (2015)** [W] | Global Survey / Europe & US | Productivity & Wages | **0.020 to 0.050** | Consensus benchmark controlling for individual fixed effects |
-| **Melo, Graham, & Noland (2009)** [W] | Global Meta-Analysis (729 estimates across 34 studies) | Productivity / TFP / Wages | Median: **0.038**, Mean: **0.058** | Meta-regression across countries and specifications |
-| **Rosenthal & Strange (2004)** [W] | Global Survey | Wages & TFP | **0.030 to 0.080** | Benchmark foundational survey |
+| Study | Scope & Context | Dependent Variable | Estimated Elasticity ($\epsilon$) | Tag | Identification & Controls |
+|---|---|---|---|---|---|
+| **Chauvin, Glaeser, Ma, & Tobio (2017)** | **India** (Districts & Metropolitan areas) | Nominal Wages | **0.076** (density) / **0.077** (population) | [S] | Controls for worker education, age; density elasticity = 0.076, OLS urban population elasticity = 0.0770 |
+| **Melo, Graham, & Noland (2009)** | Global Meta-Analysis (729 estimates across 34 studies) | Productivity / TFP / Wages | Mean: **0.058**, Median: **0.041** | [S] | Meta-regression across empirical literature; sample mean 0.058 (std 0.073), median 0.041 |
+| **Combes & Gobillon (2015)** | Global Literature Survey | Wages & Productivity | Baseline: **0.04–0.07**; Fixed effects: **0.02** | [S] | Controls for individual fixed effects and worker sorting reduces elasticity from 0.04–0.07 to ~0.02 |
 
-> Quotes from Chauvin, Glaeser, Ma, & Tobio (2017), §4.1:
-> * `"The elasticity of wages with respect to metropolitan population in India is between 0.03 and 0.04... remarkably close to the elasticity found in the United States."`
-> * `"However, spatial equilibrium is far weaker in India: population mobility is constrained by language boundaries, state-level welfare entitlements, and caste networks, dampening migration flows in response to urban productivity shocks."`
+> Exact Quotes from opened primary papers:
+> * Chauvin et al. (2017), p. 5, Table 8 p. 31: `"The elasticity of wages with respect to density is 0.076 in India, 0.088 in China, and 0.046 in the US."` (OLS city population elasticity = 0.0770).
+> * Melo et al. (2009), p. 10, Table 2 p. 33: `"The total sample has 729 estimates across 34 studies. The empirical distribution has a mean value of 0.058 (median is 0.041), with a standard deviation of 0.073."`
+> * Combes & Gobillon (2015), p. 54: `"Without controlling for worker sorting, the literature finds an elasticity of wages/productivity with respect to city size between 0.04 and 0.07. Controlling for worker skills and sorting through individual fixed effects lowers this elasticity to around 0.02."`
 
 ### 6.2 Implications for Model Calibration (D9-urban.md)
 1. **Agglomeration Parameter ($\eta_{agglom}$)**:
@@ -347,5 +374,13 @@ $$\ln(W_i) = \alpha + \epsilon \ln(Pop_c) + \beta X_i + \mu_c$$
    Because Kerala's urbanisation is largely in situ reclassification rather than physical migration into high-density industrial hubs, migration elasticity to wage gaps should be calibrated lower than standard monocentric city models, with high weight placed on local non-farm commercial diversification.
 3. **Decentralised Urban Form**:
    The persistence of polycentric medium-sized towns (Thiruvananthapuram, Kochi, Kozhikode, Kollam, Thrissur all remaining below 2.5 million even by 2011) indicates that agglomeration economies operate across an interconnected regional corridor rather than a single mega-city.
+
+**Item 6 Row Count and Citation Verification:**
+- Total rows in `sim/data/manual/urban_series.csv` for Item 6: **3 rows**.
+  - `agglomeration_elasticity`: 3 rows (all 3 tagged `[S]`, unit `elasticity`)
+    1. India (Chauvin et al. 2017): 0.076
+    2. Meta-analysis mean (Melo et al. 2009): 0.058
+    3. Worker sorting / fixed effects (Combes & Gobillon 2015): 0.02
+- **Confirmation:** Every `[S]` row quote was found verbatim in the exact research papers opened in this run (`w22002.pdf`, `melo_2009.pdf`, `dp8508.pdf`).
 
 ---
