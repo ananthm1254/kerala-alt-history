@@ -13,9 +13,21 @@ against the merged code, 2026-10-24 (section "How the merged code does it today"
 - **Hard constraints:**
   - (a) `world run 1951` from `sim/steer/1951.yaml` reproduces `world-1951-03_1951-12-month-1951-s1951` exactly:
     the parity comparison of T-0036/T-0040 against a run written to a temporary runs folder.
-  - (b) `world approve 1951` reproduces that run's `world_approved/` exactly (the decisions `sim/periods/y1951_approve.py`
-    applies), compared file by file: the same file list; `.json` files equal after `json.load`; `.npz` arrays equal;
-    other files byte-equal.
+  - (b) `world approve 1951` reproduces that run's `world_approved/` (the decisions `sim/periods/y1951_approve.py`
+    applies). Revised by Claude, 2026-10-24, after the first worker found that a plain `World.load`/`World.save`
+    round trip cannot be byte-equal to a folder written before later engines existed. Compare with a helper
+    `same_world(a, b)` in the test:
+    - **Files.** Every file in the approved folder exists in the new one. Extra files in the new one are allowed only
+      under engines that the approved run's `world.json` `initialised` list lacks (today: `params/tree.json`), and
+      they are listed in the report.
+    - **`.json` files.** Equal after `json.load`. Then:
+      - drop keys that the approved file lacks (today `world.json` `queue`, which must be empty `[]`);
+      - compare the lists `initialised`, `imported` and `handed_over` as sets.
+    - **`legislature/legislature_state.json`** must be equal with no exception: it is what the decisions change.
+    - **`.csv` files.** Equal as tables: same columns and rows, numbers equal to 1e-12 relative.
+    - **`.npz` arrays.** Equal.
+    - Since 2026-10-24 `World.save` writes those three lists sorted (Claude's fix in `world/state.py`), so new folders
+      are deterministic.
   - (c) Nothing under `sim/runs/` is overwritten. Commands write new run ids only, and the tests use `tmp_path` by
     pointing `paths.RUNS` at it.
 - Commit message: `T-0042: steering files and kickoff/propose/run/approve/rollback`.
@@ -86,7 +98,10 @@ a key in the steering file:
   If the round trip through `World.load`/`save` alone changes any file's parsed content, write `BLOCKED:` with the
   file names. Do not hand-edit files to make them match.
 - `sim/periods/y1950.py` is the 1950 equivalent (start from the 1947–49 canon run). `steer/1950.yaml` must load,
-  but no 1950 parity test is required.
+  but no 1950 parity test is required. The 1947–49 canon has no saved World folder, so 1950's `start_from` is
+  `{canon_runs: "1947-08..1949-12"}`: the canon runs of `canon_runs.yaml`, imported as `y1950.py` does.
+  `steer.load_world` raises `NotImplementedError` with that message for this form. Only `start_from: <run id>/world`
+  (a saved World) must work in this task.
 
 ## Commands (`python -m kerala_sim.world …`)
 | Command | Behaviour |
@@ -109,8 +124,9 @@ def test_snapshots_and_rollback():  # run 1951 to 1951-08 with snapshots; rollba
 
 ## Done when
 - The tests pass, the full suite passes, and the parity tests pass.
-- A 30-seed `kickoff 1952 --end 1952-12` runs in under 3 minutes on this machine. Report the time; do not commit
-  that run.
+- A 30-seed `kickoff 1951 --mc 30 --end 1951-12` (from the 1950 World, as the 1951 steering file says) runs in under
+  3 minutes on this machine. Report the time; do not commit that run. (Revised 2026-10-24: there is no
+  `steer/1952.yaml` yet, and writing it is canon work for the user.)
 
 ## Context
 - `sim/design/D6-steering.md`, `D7-canon-conditioning.md` §1
