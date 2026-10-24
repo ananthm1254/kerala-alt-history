@@ -213,3 +213,19 @@ def test_i3_gap_reported_not_raised():
     assert gaps["hh"] == pytest.approx(0.0)
     assert gaps["gov"] == pytest.approx(4.0)
     assert sum(gaps.values()) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_debt_service_posts_decrease_external_debt():
+    # December debt service: interest is a current flow gov -> row, principal lowers gov_debt_ext on both sides
+    ledger = Ledger(opening=[
+        {"institution": "gov", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": 100.0, "side": "liability"},
+        {"institution": "row", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": 100.0, "side": "asset"},
+    ])
+    ledger.apply([
+        {"kind": "interest:external_debt", "frm": "gov", "to": "row", "amount_lakh": 5.0},
+        {"kind": "repay", "frm": "gov", "to": "row", "amount_lakh": 20.0, "instrument": "gov_debt_ext", "direction": "decrease"},
+    ], "1953-12")
+    ledger.check("1953-12")
+    assert ledger.balance("gov", "gov_debt_ext") == pytest.approx(80.0)
+    assert ledger.balance("row", "gov_debt_ext") == pytest.approx(80.0)
+    assert ledger.net_lending("1953-12")["gov"] == pytest.approx(-5.0)

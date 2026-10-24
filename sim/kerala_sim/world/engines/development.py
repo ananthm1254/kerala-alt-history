@@ -97,7 +97,7 @@ class Development(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
     writes = ("development.month", "development.health", "development.education", "development.ledger")
-    posts = ("fund", "gov_purchase:development", "loan")
+    posts = ("fund", "gov_purchase:development", "loan", "interest:external_debt", "repay")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -171,6 +171,7 @@ class Development(BaseEngine):
             if not any(e["id"] == entry["id"] for e in self.ledger):
                 self.ledger.append(entry)
 
+        svc = None
         if tick.month == 12:
             self.state, svc = devkit.debt_service(self.state, tick.year + 1)
             if svc["total_lakh"] > 0:
@@ -272,6 +273,24 @@ class Development(BaseEngine):
                 "amount_lakh": ext_loan,
                 "instrument": "gov_debt_ext",
             })
+
+        if svc is not None:
+            if svc.get("interest_lakh", 0.0) > 0:
+                posts.append({
+                    "kind": "interest:external_debt",
+                    "frm": "gov",
+                    "to": "row",
+                    "amount_lakh": float(svc["interest_lakh"]),
+                })
+            if svc.get("principal_lakh", 0.0) > 0:
+                posts.append({
+                    "kind": "repay",
+                    "frm": "gov",
+                    "to": "row",
+                    "amount_lakh": float(svc["principal_lakh"]),
+                    "instrument": "gov_debt_ext",
+                    "direction": "decrease",
+                })
 
         return Result(
             indicators=indicators,
