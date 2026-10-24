@@ -47,7 +47,13 @@ against the merged code, 2026-10-24 (section "How the merged code does it today"
 - `sim/steer/1950.yaml`, `sim/steer/1951.yaml` (new: the approved settings, written from `timeline/1950/_year.md`,
   `timeline/1951/_year.md`, `world_adapters.yaml` and the y1951 scripts)
 - `sim/steer/README.md` (new)
-- `sim/params/canon_runs.yaml` (rows for 1950 and 1951)
+- ~~`sim/params/canon_runs.yaml` (rows for 1950 and 1951)~~ **Dropped (Claude, 2026-10-24).** Rows there make the
+  World import 1950–51 as canon, and `tests/test_world_canon.py` asserts canon ends at 1949-12. That is a change of
+  behaviour that belongs to a real `approve --write`, not to this task. Do not touch `canon_runs.yaml`;
+  `approve --write` may write the row, but the tests never use `--write` against the real file.
+- `sim/kerala_sim/world/rng.py` (added 2026-10-24: `Streams.to_plain()` / `Streams.from_plain(d)` saving each
+  generator's `bit_generator.state`, so a snapshot restores the draws exactly; see "Rollback" below)
+- `sim/kerala_sim/world/engines/negotiations.py` (added 2026-10-24: the pin hook only; see "Pins" below)
 - `sim/tests/test_world_steer.py` (new)
 - the task status line and `collab/reports/T-0042.md`
 
@@ -102,6 +108,17 @@ a key in the steering file:
   `{canon_runs: "1947-08..1949-12"}`: the canon runs of `canon_runs.yaml`, imported as `y1950.py` does.
   `steer.load_world` raises `NotImplementedError` with that message for this form. Only `start_from: <run id>/world`
   (a saved World) must work in this task.
+
+## Rollback and pins (added by Claude, 2026-10-24)
+- **Rollback.** Monthly snapshots save the World (`World.save`) plus `streams.json` from `Streams.to_plain()`.
+  Rollback restores both, so the re-run months draw exactly what the original drew until the directive changes
+  something. `World.save` itself is unchanged.
+- **Pins.** The negotiations engine gets `self.pins: dict[str, str]` (menu key to outcome), empty by default, and
+  saved and loaded with its state. In `step`, after `draw_file`, a pinned menu's result keeps its draw (so the RNG
+  stream is unchanged for every other menu) but its `outcome` is replaced by the pinned one, and `"pinned": True` is
+  added to the draw record. An outcome that is not one of the menu's options raises `ValueError`.
+  `steer.load_world` sets `pins` from the steering file's directives (`{pin: k7.<menu>, outcome: "..."}`, D6 §1).
+  With no pins, nothing changes: parity must hold.
 
 ## Commands (`python -m kerala_sim.world …`)
 | Command | Behaviour |
