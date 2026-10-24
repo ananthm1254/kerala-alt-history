@@ -112,7 +112,7 @@ class Commodities(BaseEngine):
         if duty_total > 0:
             posts.append({
                 "kind": "tax:export_duty",
-                "frm": "row",
+                "frm": "firm",
                 "to": "gov",
                 "amount_lakh": duty_total,
             })

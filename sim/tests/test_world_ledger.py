@@ -246,3 +246,34 @@ def test_external_debt_matches_kit_loans():
         expected_debt = sum(float(l["outstanding"]) for l in dev.state.get("loans", []))
         assert ledger_eng.ledger.balance("gov", "gov_debt_ext") == pytest.approx(expected_debt, abs=1e-5)
 
+
+
+def test_export_duty_paid_by_exporters():
+    # F6: the windfall export duty is a current flow from firm (exporters) to gov, not from the rest of the world
+    from kerala_sim.world.engines.commodities import Commodities
+    from kerala_sim.world.kits import commodity
+
+    eng = Commodities()
+    eng.init(None, Tick(1950, 8))
+    cfg = eng.cfg
+    base = {c: commodity.base_price(info["price"], cfg["base_year"]) for c, info in cfg["commodities"].items() if info["price"]}
+    eng.state["fund"] = {c: 100.0 for c in base}
+    prices = {c: p for c, p in base.items()}
+    first = next(iter(prices))
+    prices[first] = base[first] * 1.2
+    world = _StubWorld({"drivers.month": {"prices": prices}})
+    res = eng.step(world, Tick(1950, 9), [], None)
+    out = world.data["commodities.month"]
+    duty_posts = [p for p in res.posts if p["kind"] == "tax:export_duty"]
+    assert len(duty_posts) == 1
+    assert duty_posts[0]["frm"] == "firm"
+    assert duty_posts[0]["to"] == "gov"
+    assert duty_posts[0]["amount_lakh"] == pytest.approx(out["duty_total_lakh"], abs=1e-9)
+    assert out["duty_total_lakh"] > 0
+    ledger = Ledger(opening=_opening_for_fund(sum(eng.state["fund"].values()), 0.0))
+    ledger.apply(res.posts, "1950-09")
+    ledger.check("1950-09")
+    nl = ledger.net_lending("1950-09")
+    assert nl["firm"] == pytest.approx(-out["duty_total_lakh"], abs=1e-6)
+    assert nl["gov"] == pytest.approx(out["duty_total_lakh"], abs=1e-6)
+    assert nl["row"] == pytest.approx(0.0, abs=1e-9)
