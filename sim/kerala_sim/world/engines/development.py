@@ -97,6 +97,7 @@ class Development(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
     writes = ("development.month", "development.health", "development.education", "development.ledger")
+    posts = ("fund", "gov_purchase:development", "loan")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
@@ -238,10 +239,43 @@ class Development(BaseEngine):
                 "project": ev["id"],
             })
 
+        posts: list[dict] = []
+        for acc, amt in out.get("credited", {}).items():
+            amt_f = float(amt)
+            if amt_f > 0:
+                posts.append({
+                    "kind": "fund",
+                    "frm": "rbk",
+                    "to": "gov",
+                    "amount_lakh": amt_f,
+                    "sub": {"frm_sub": "stabilisation_fund", "to_sub": acc},
+                    "instrument": "fund",
+                })
+
+        spent_total = float(sum(out.get("spent_lakh", {}).values()))
+        if spent_total > 0:
+            posts.append({
+                "kind": "gov_purchase:development",
+                "frm": "gov",
+                "to": "firm",
+                "amount_lakh": spent_total,
+            })
+
+        ext_loan = float(out.get("external_secured_lakh", 0.0))
+        if ext_loan > 0:
+            posts.append({
+                "kind": "loan",
+                "frm": "row",
+                "to": "gov",
+                "amount_lakh": ext_loan,
+                "instrument": "gov_debt_ext",
+            })
+
         return Result(
             indicators=indicators,
             events=events,
             assumptions=["A-51c", "A-51d", "A-51g"],
+            posts=posts,
         )
 
     def save(self, folder: Path) -> None:
