@@ -238,12 +238,13 @@ def test_posts_checked():
             self.missing_field = missing_field
 
         def step(self, world, tick, due, rng):
+            # T-0048 item 7: institutions must be real ones (hh, gov); the post checks reject any other name
             if self.bad_post:
-                p = {"kind": "unauthorized", "frm": "a", "to": "b", "amount_lakh": 10.0}
+                p = {"kind": "unauthorized", "frm": "hh", "to": "gov", "amount_lakh": 10.0}
             elif self.missing_field:
-                p = {"kind": "tax:sales", "frm": "a", "to": "b"}
+                p = {"kind": "tax:sales", "frm": "hh", "to": "gov"}
             else:
-                p = {"kind": "tax:sales", "frm": "a", "to": "b", "amount_lakh": 25.0}
+                p = {"kind": "tax:sales", "frm": "hh", "to": "gov", "amount_lakh": 25.0}
             return Result(posts=[p])
 
     # Good post
@@ -251,7 +252,7 @@ def test_posts_checked():
     w_good = World(seed=1, engines=[eng_good], modes=Modes([], default="native"))
     rec_good = runner.step_month(w_good, Tick(1950, 1))
     assert len(rec_good["posts"]) == 1
-    assert rec_good["posts"][0] == {"kind": "tax:sales", "frm": "a", "to": "b", "amount_lakh": 25.0, "engine": "eng_post"}
+    assert rec_good["posts"][0] == {"kind": "tax:sales", "frm": "hh", "to": "gov", "amount_lakh": 25.0, "engine": "eng_post"}
 
     # Undeclared kind raises PostError
     eng_bad = EngPost(bad_post=True)
