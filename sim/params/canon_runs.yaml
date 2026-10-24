@@ -2,8 +2,3 @@
 # Add a row when a year is approved. Paths are run ids under sim/runs/.
 - {span: "1947-08..1948-12", month: month-1947-1948-s1948, leg: leg-1947-1948-s1948, preview: kickoff-1948-preview-s1948}
 - {span: "1949-01..1949-12", month: month-1949-s1949, leg: leg-1949-s1949, preview: kickoff-1949-preview-s1949}
-# 1950 (approved 2026-10-22; the 1950 World's month run also holds January and February 1951, so 1951-01..02 is its
-# span too) and 1951 (approved 2026-10-23; January and February 1951 come from the 1950 run).
-- {span: "1950-01..1950-12", month: world-1947-08_1951-02-month-1950-s1950, preview: kickoff-1950-preview-s1950}
-- {span: "1951-01..1951-02", month: world-1947-08_1951-02-month-1950-s1950}
-- {span: "1951-03..1951-12", month: world-1951-03_1951-12-month-1951-s1951, preview: kickoff-1951-preview-s1951}
