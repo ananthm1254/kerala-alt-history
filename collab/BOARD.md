@@ -5,11 +5,11 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
 | T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | cli (Gemini) | open | — | for D-urban (phase D) |
-| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | review follow-up running (rows citing unopened pages: urban share 1961-2011, NSS, wages, elasticities) | agy/T-0046 | needed by T-0043 |
+| T-0046 | Towns and urbanisation data 1951-2011 (research R-U1 part 1) | cli (Gemini) | reviewed (merged) | agy/T-0046 | 124 towns 1951, city series 1961-2011, urban share, municipal finance, NSS 1961-83, elasticities; wages [?]; 1.84 M tokens incl. follow-up |
 | T-0045 | Econ plan/close and the monthly block (A-7) | cli (Gemini; Sonnet fallback) | open (waits for T-0040, T-0041) | — | spec finalised before dispatch |
 | T-0044 | Channel harness and coupling check (A-8) | cli (Gemini) | open (waits for T-0040) | — | spec finalised before dispatch |
-| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (waits for T-0046 follow-up) | — | spec finalised before dispatch |
-| T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | open (waits for T-0036, T-0040) | — | spec finalised before dispatch |
+| T-0043 | Demography v2 in the World, conditioned, shadow (A-5b) | cli (Gemini) | open (deps met; spec to finalise before dispatch) | — | spec finalised before dispatch |
+| T-0042 | Steering files and generic year commands (A-6) | cli (Gemini; Sonnet fallback) | dispatched | agy/T-0042 | spec finalised 2026-10-24 |
 | T-0041 | Monthly ledger and opening balance sheet (A-4) | cli (Gemini) | dispatched | agy/T-0041 | |
 | T-0040 | Contract v2: phases, events, handlers, posts (A-3) | cli (Gemini) | reviewed (merged) | agy/T-0040 | 369 pass; parity now checks unrounded state; Claude moved the queue into World; 0.45 M tokens |
 | T-0039 | K5 cohort kit and real-Kerala backtest (A-5a) | cli (Gemini) | reviewed (merged) | agy/T-0039 | kit sound; Claude fixed the spec's 1951 total and pre-1971 fertility: totals within 3% except 1971 (+4.4%), 0-14 fails 2001; 0.56 M tokens |
