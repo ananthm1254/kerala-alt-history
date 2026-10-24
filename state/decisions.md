@@ -5,6 +5,7 @@ here so later sessions know why).
 
 | Date | Decision | By | Where recorded |
 |---|---|---|---|
+| 2026-10-24 | Method (autonomy window): **T-0045 to the Sonnet session** (its 1e-9 annual-parity refactor suits it better than Gemini Flash); agy takes T-0043 and T-0047 after its quota resets (~17:31 IST) | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0044 to the idle Sonnet session** while agy's quota is out (fallback rule), after it finished T-0041. agy takes T-0043, T-0047 and T-0045 after the reset | Claude | collab/BOARD.md |
 | 2026-10-24 | Method (autonomy window): **T-0042 blocks resolved by Claude**. (1) approve parity is a semantic World comparison, and `World.save` sorts its set-derived lists. (2) No 1950–51 rows in `canon_runs.yaml` in this task: they would make the World import those years as canon, which only a real `approve --write` should do. (3) Snapshots save the RNG streams' state (`rng.py`), so rollback is exact. (4) A minimal pin hook in negotiations, with draws consumed and outcome overridden, so other draws are unchanged. (5) Timing on `kickoff 1951` (no 1952 steering file: canon work) | Claude | collab/tasks/T-0042-steering-commands.md |
 | 2026-10-24 | Method: **push main to origin** (user: "Yes, push main to origin."), so sessions started by the app are cut from current code. Then, under the user's three-hour autonomy grant ("take the best possible recommended route for any blocks or decision"), Claude pushes main after each merge | user | collab/PROTOCOL.md |
