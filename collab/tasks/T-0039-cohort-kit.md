@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -151,7 +151,7 @@ def test_backtest_runs():            # bt_cohort.run(quick=True) (1951-1961 only
 - The three T-0038 CSVs and `research/real-kerala-vital-rates-1951-2011.md`
 
 ## Review
-**Claude, 2026-10-24: accepted with corrections.** 0.63 M tokens.
+**Claude, 2026-10-24: accepted with corrections.** 0.56 M tokens.
 - **The kit** (`kits/cohort.py`) is as specified. The identity closes to 1e-14, the eight tests pass, and the full
   suite passed (377).
 - **The backtest's failures were mostly my spec's errors.** A year-by-year check of the simulated CBR and CDR

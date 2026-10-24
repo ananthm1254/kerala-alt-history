@@ -70,6 +70,12 @@ def test_no_canon_reads_shadow():# parity holds with the engine enabled
 - The report gives the offset ranges and any clashes, with the 1952 CBR, CDR and the first native month's jump
   against December 1951.
 
+## Notes from the T-0039 review (Claude, 2026-10-24; fold into the spec before dispatch)
+- The cohort backtest starts from Kerala's 1951 total on 1961 territory (13,549,118, [W] from Wikipedia); find a census primary.
+- Pre-1971 fertility is one factor per decade fitted to the census decade CBR (A-CO11). A TFR path falling within the 1960s would fix the 1971 overshoot (+4.4%).
+- Migration before 1971 is zero (A-CO10). The 1960s interstate out-migration needs a source.
+- After 1971 the simulated CBR runs 1–3 points below SRS with SRS's own ASFR: check the ASFR schedule against the SRS age structure.
+
 ## Context
 - `sim/design/D1-schema.md` §2, `D7-canon-conditioning.md`
 - `sim/kerala_sim/world/kits/cohort.py` (T-0039)
