@@ -3,6 +3,8 @@
 # T-0005 adds the import rows for approved years; T-0006/T-0007 add their engines to them.
 rules:
   - {years: "1947-", engines: [drivers], mode: native}   # real-world drivers in every year (P2-3)
+  - {years: "1947-1948", engines: [demography], mode: "off"}
+  - {years: "1949-", engines: [demography], mode: shadow}   # demography v2 (T-0043): shadow until the user promotes it
   - {years: "1947-", engines: [econ_m], mode: shadow}   # the monthly economy block stays in shadow until phase B (T-0045)
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}

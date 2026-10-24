@@ -1,4 +1,4 @@
-status: open
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -166,4 +166,19 @@ methods directly. They must not write under `sim/runs/`.
 - `sim/kerala_sim/engines/demography.py` (the legacy annual model and its A-D assumptions)
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-25: accepted.** Built by a Sonnet session while agy's quota was out.
+- **Results.**
+  - The conditioned totals equal canon each January.
+  - Canon's births are reproduced by division (1949) and for the state (1950–51).
+  - All 124 towns are placed.
+  - The 1952 native jump is CBR −3.4 and CDR +0.9 per 1000.
+  - Full suite after merging: 420 pass, including parity.
+- **Clash, for the user (D7 §4).** The Christian fertility offset is 1.26–1.29 in every conditioned year, above the
+  1.25 bound. The legacy engine grows Christians faster than the base differential (+5%) allows. Claude recommends
+  D7 option 1: accept a wider Christian bound (1.30) as a logged assumption, pending the R-D1 research on real
+  Christian growth rates 1931–61. Not changed until the user agrees.
+- **For later.**
+  - The Hindu sub-communities keep fixed shares, because they share one rate set.
+  - Several town-to-taluk matches rest on reading 2011 boundaries: Kanyakumari, Shenkottai, Kasaragod.
+  - The full suite now takes about 14 min, against about 4.5 before. T-0049 measures whether the demography engine
+    is the cause.
