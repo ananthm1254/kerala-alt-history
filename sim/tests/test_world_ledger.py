@@ -69,20 +69,22 @@ def test_invariant_failure_raises():
 
 
 def test_opening_balances():
-    # ledger_opening.yaml loads; every line has source or assumption
+    # ledger_opening.yaml loads; every line of every dated sheet has source or assumption; each sheet balances
     p = paths.SIM / "params" / "ledger_opening.yaml"
     assert p.is_file()
-    raw = yaml.safe_load(p.read_text(encoding="utf-8"))
-    assert isinstance(raw, list)
-    assert len(raw) > 0
-    for row in raw:
-        assert "institution" in row
-        assert "instrument" in row
-        assert "amount_lakh" in row
-        assert "source" in row or "assumption" in row
-
-    ledger = Ledger(opening=raw)
-    ledger.check("1951-12")
+    raw = yaml.safe_load(p.read_text(encoding="utf-8"))["opening"]
+    assert {"1951-03", "1952-01"} <= set(raw)
+    for date, sheet in raw.items():
+        assert len(sheet["entries"]) > 0
+        for row in sheet["entries"]:
+            assert "institution" in row
+            assert "instrument" in row
+            assert "amount_lakh" in row
+            assert "source" in row or "assumption" in row
+        for spec in sheet.get("physical", {}).values():
+            assert "source" in spec or "assumption" in spec
+        ledger = Ledger(opening=sheet["entries"])
+        ledger.check(date)
 
 
 def test_shadow_posts_not_applied():

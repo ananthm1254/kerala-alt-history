@@ -9,6 +9,9 @@ from ..contract import BaseEngine, Result, Tick
 from ..ledger import Ledger
 
 
+OPENING = paths.SIM / "params" / "ledger_opening.yaml"
+
+
 class LedgerEngine(BaseEngine):
     """Monthly stock-flow ledger engine (phase 'close').
     Reads world.month_record['posts'], posts physical accounts, checks invariants,
@@ -21,64 +24,22 @@ class LedgerEngine(BaseEngine):
     reads = ("agriculture.food",)
     writes = ("ledger.month", "ledger.balances")
     posts = ()
-    after = ()
 
     def __init__(self) -> None:
         self.ledger: Ledger | None = None
 
     def init(self, world, tick: Tick) -> None:
-        comm = world.state.get("commodities", {}).get("month", {})
-        fund_now = float(comm.get("fund_total_lakh", 0.0))
-        duty = float(comm.get("duty_total_lakh", 0.0))
-        release = float(comm.get("release_total_lakh", 0.0))
-        transfer = float(comm.get("transfer_total_lakh", 0.0))
-        fund_amt = fund_now - duty + release + transfer
-
-        money_dict = world.state.get("money", {}).get("month", {})
-        notes_amt = float(money_dict.get("rbk_notes_crore", 0.0)) * 100.0
-        reserves_amt = float(money_dict.get("rbk_reserves_crore", 0.0)) * 100.0
-        dev_accounts = world.state.get("development", {}).get("month", {}).get("accounts", {})
-        dev_debt = float(world.state.get("development", {}).get("month", {}).get("debt_outstanding_lakh", 0.0))
-
-        food = world.state.get("agriculture", {}).get("food", {})
-        if food and "stock_t" in food:
-            rice_stock = (
-                float(food["stock_t"])
-                - float(food.get("harvest_t", 0.0))
-                - float(food.get("imports_t", 0.0))
-                + float(food.get("need_t", 0.0))
-            )
-        else:
-            rice_stock = float(world.state.get("agriculture", {}).get("stock_t", 0.0))
-
-        if fund_amt > 0 or notes_amt > 0:
-            opening = [
-                {"institution": "rbk", "sub": "main", "instrument": "currency", "amount_lakh": notes_amt, "side": "liability"},
-                {"institution": "hh", "sub": "main", "instrument": "currency", "amount_lakh": notes_amt, "side": "asset"},
-                {"institution": "rbk", "sub": "main", "instrument": "reserves", "amount_lakh": reserves_amt, "side": "asset"},
-                {"institution": "row", "sub": "main", "instrument": "reserves", "amount_lakh": reserves_amt, "side": "liability"},
-                {"institution": "rbk", "sub": "stabilisation_fund", "instrument": "fund", "amount_lakh": fund_amt, "side": "liability"},
-                {"institution": "gov", "sub": "stabilisation_fund", "instrument": "fund", "amount_lakh": fund_amt, "side": "asset"},
-            ]
-            if dev_accounts:
-                for acc, a_amt in dev_accounts.items():
-                    opening.append({"institution": "gov", "sub": acc, "instrument": "deposits", "amount_lakh": float(a_amt), "side": "asset"})
-                    opening.append({"institution": "bank", "sub": "development_fund", "instrument": "deposits", "amount_lakh": float(a_amt), "side": "liability"})
-            if dev_debt > 0:
-                opening.append({"institution": "gov", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": dev_debt, "side": "liability"})
-                opening.append({"institution": "row", "sub": "main", "instrument": "gov_debt_ext", "amount_lakh": dev_debt, "side": "asset"})
-
-            self.ledger = Ledger(opening=opening)
-        else:
-            op_path = paths.SIM / "params" / "ledger_opening.yaml"
-            if op_path.is_file():
-                raw = yaml.safe_load(op_path.read_text(encoding="utf-8"))
-                self.ledger = Ledger(opening=raw)
-            else:
-                self.ledger = Ledger(opening=[])
-
-        if rice_stock > 0:
-            self.ledger._physical["rice"] = {"stock": rice_stock, "history": {}}
+        """Open the books from params/ledger_opening.yaml: the latest dated sheet at or before the first tick."""
+        if self.ledger is not None:
+            return
+        raw = yaml.safe_load(OPENING.read_text(encoding="utf-8"))["opening"]
+        dates = sorted(d for d in raw if d <= tick.label)
+        if not dates:
+            raise ValueError(f"no opening balance sheet at or before {tick.label} in {OPENING.name} (has {sorted(raw)})")
+        sheet = raw[dates[-1]]
+        self.ledger = Ledger(opening=sheet["entries"])
+        for account, spec in sheet.get("physical", {}).items():
+            self.ledger.open_physical(account, float(spec["stock_t"]))
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         if self.ledger is None:

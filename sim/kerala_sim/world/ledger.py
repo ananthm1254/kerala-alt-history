@@ -178,6 +178,10 @@ class Ledger:
         """Physical account state and history."""
         return self._physical.get(account, {"stock": 0.0, "history": {}})
 
+    def open_physical(self, account: str, stock: float) -> None:
+        """Set the opening stock of a physical account (no flows)."""
+        self._physical[account] = {"stock": float(stock), "history": {}}
+
     def post_physical(self, account: str, label: str, **flows) -> None:
         """Post a physical account movement (e.g. rice harvest, imports, consumption)."""
         if account not in self._physical:
