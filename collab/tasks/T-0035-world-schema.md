@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -253,4 +253,7 @@ for e in yaml.safe_load(open("params/engines.yaml")):
 ```
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-10-24 by Claude. Diff read against the spec: schema, crosswalk, array save/load and the make_world check as
+specified; arrays go to npz only when registered as kind array, so old worlds and blob numpy values are untouched.
+Claude re-ran the full suite on the branch (350 passed) and `world list` (order unchanged). The settlement dim `u`
+(D9) is not added: D9 is still a proposal.
