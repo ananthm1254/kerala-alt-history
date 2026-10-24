@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-24 by Claude
@@ -86,4 +86,4 @@ phase: R-U1 part 1 (sim/design/D9-urban.md §7, D8); research only; needed by T-
 - **Checks.** Claude checked the elasticity quotes in the downloaded papers, and the NSS row on the page image.
   From the same table Claude added the NSS 28th round (1973–74) and 38th round (1983) rows (rural/urban 44/56 and
   145/176).
-- **Tokens:** 1.12 M first run plus the follow-up (see usage.csv).
+- **Tokens:** 1.12 M first run + 0.72 M follow-up = 1.84 M.
