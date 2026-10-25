@@ -8,6 +8,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
+from ..errors import ShadowLeak
 from ...econ import feeds, ledger, pipeline
 from ...econ.pipeline import Model
 from .agriculture import prev_label
@@ -120,11 +121,11 @@ class EconAnnual(BaseEngine):
         pre = "~" if lag else ""
         try:
             effects_ledger = world.get(pre + "effects.ledger", self.key) or []
-        except KeyError:
+        except (KeyError, ShadowLeak):      # a ledger of a shadow engine is not read (a re-plan after a load can meet one)
             effects_ledger = []
         try:
             dev_ledger = world.get(pre + "development.ledger", self.key) or []
-        except KeyError:
+        except (KeyError, ShadowLeak):
             dev_ledger = []
 
         if self.model is None:
@@ -158,6 +159,10 @@ class EconAnnual(BaseEngine):
             view = PlanView(plan, self.model)
             if publish:
                 world.put("econ.plan", view, self.key)
+                if self.pending == y:
+                    # econ_m is native: the year closes at December, but its budget is a plan item and the House reads it in
+                    # July, so it is published now (econ.year and the politics inputs follow at the close)
+                    world.put("econ.budget", self._budget_doc(y), self.key)
             else:
                 self.replanned = view
         return proposals
@@ -256,6 +261,20 @@ class EconAnnual(BaseEngine):
         self.pending = None
         return self._publish(world, y)
 
+    def _budget_doc(self, y: int) -> dict | None:
+        if self.model.core.year != y:
+            return None
+        b = feeds.budget_document(self.model, y)
+        return {
+            "year": y,
+            "label": b.label,
+            "unit": "lakh",
+            "revenue": round(b.revenue_total),
+            "expenditure": round(b.expenditure_total),
+            "heads": {k: round(v) for k, v in b.expenditure.items()},
+            "source": "econ engine",
+        }
+
     def _publish(self, world, y: int) -> dict:
         sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
         df = pipeline.annual(sub_states)
@@ -266,19 +285,7 @@ class EconAnnual(BaseEngine):
         pol_inputs = feeds.politics_inputs(self.states, y)
         world.put("econ.politics_inputs", pol_inputs, self.key)
 
-        if self.model.core.year == y:
-            b = feeds.budget_document(self.model, y)
-            budget_doc = {
-                "year": y,
-                "label": b.label,
-                "unit": "lakh",
-                "revenue": round(b.revenue_total),
-                "expenditure": round(b.expenditure_total),
-                "heads": {k: round(v) for k, v in b.expenditure.items()},
-                "source": "econ engine",
-            }
-        else:
-            budget_doc = None
+        budget_doc = self._budget_doc(y)
         world.put("econ.budget", budget_doc, self.key)
 
         return {
