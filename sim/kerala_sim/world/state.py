@@ -83,14 +83,17 @@ def _set_nested(store: dict, path: str, val) -> None:
         curr[parts[-1]] = val
 
 
-def _pull_arrays(tree, prefix: str, out: dict, path: tuple = ()):
-    """A copy of `tree` with every numpy array replaced by "__array__"; the arrays go to `out` under "<prefix>:<a>|<b>|..." (T-0054 item 1b:
-    arrays are saved as arrays, whatever the schema says, so world.json stays small)."""
+def _pull_arrays(tree, prefix: str, out: dict, path: tuple = (), only: set | None = None):
+    """A copy of `tree` with numpy arrays replaced by "__array__"; the arrays go to `out` under "<prefix>:<a>|<b>|..." (T-0054 item 1b:
+    arrays are saved as arrays so world.json stays small). `only` = the dotted paths of the schema's array fields: with a schema just
+    those are pulled (an unregistered array stays inline as before); with none (a loaded World has no schema) every array is."""
     if isinstance(tree, np.ndarray):
+        if only is not None and ".".join(path) not in only:
+            return tree
         out[prefix + ":" + "|".join(path)] = tree
         return "__array__"
     if isinstance(tree, dict):
-        return {k: _pull_arrays(v, prefix, out, path + (str(k),)) for k, v in tree.items()}
+        return {k: _pull_arrays(v, prefix, out, path + (str(k),), only) for k, v in tree.items()}
     return tree
 
 
@@ -300,8 +303,9 @@ class World:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         arrays_to_save: dict[str, np.ndarray] = {}
-        state_data = _extract_plain(_pull_arrays(self.state, "nstate", arrays_to_save)) or {}
-        shadow_data = _extract_plain(_pull_arrays(self.shadow, "nshadow", arrays_to_save)) or {}
+        only = set(self.schema.array_paths()) if self.schema is not None else None
+        state_data = _extract_plain(_pull_arrays(self.state, "nstate", arrays_to_save, only=only)) or {}
+        shadow_data = _extract_plain(_pull_arrays(self.shadow, "nshadow", arrays_to_save, only=only)) or {}
         # the lag store (T-0054 item 1c): the "~" reads after a load; entries that are not plain (a PlanView) are rebuilt by their engine
         lag_data = {}
         for key, val in self.lag.items():
