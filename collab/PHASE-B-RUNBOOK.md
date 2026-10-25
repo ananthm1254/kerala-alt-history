@@ -112,13 +112,22 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
 
 ## 7. Notes per task (from the research intakes, the T-0050 review and the user's decisions)
 - **T-0052:** wave 1, ready. Its Scope is disjoint from T-0050's, now merged.
-- **T-0051:** econ_m becomes the hub (input registry). Later tasks add `inputs:` rows, not code in `econ_m.py`.
+- **T-0051:**
+  - econ_m becomes the hub (input registry). Later tasks add `inputs:` rows, not code in `econ_m.py`.
+  - From the T-0052 review: the ledger's RBK reserves fall with every rice import, because no exports or remittances
+    are posted. In 1952 they fall from 4,900 to 430 lakh. Post econ_m's export and remittance flows from 1952 through
+    the ledger legs, so that `owner_drift` for `rbk_reserves` shrinks. Report what is left for T-0056.
 - **T-0054:**
   - item 1b: demography's arrays go to npz; `world.json` under 1 MB.
   - The Christian fertility clash is untouched (D11 §5): the clash records stay as they are.
 - **T-0053:** the reference's rice stock falls to 0.75 months in July 1952. Explain it or fix it with a named row.
 - **T-0056:**
   - the reference's CPI spikes (344.6 → 351.5, 376.9, 357.9): explain or fix.
+  - From the T-0052 review:
+    - the RBK sheet owns the reserves, so the ledger's reserves must equal money's (`owner_drift` zero), with every
+      foreign-exchange flow posted;
+    - give the opening sheets their money lines in place of A-LD4's declared overdrafts, where the data allows;
+    - move the ledger's `STRICT_FROM` constant to `engine_versions.yaml` if it is in your Scope.
   - `sim-validator` reviews after Claude.
 - **T-0055:**
   - no hazard fires in the reference's 1952: check the rates against R-B-DS.
