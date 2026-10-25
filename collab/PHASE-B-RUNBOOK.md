@@ -3,9 +3,12 @@
 Written by Claude on 2026-10-25. The user said: "Write up the entire Phase B development work and launch a sonnet
 session to do the full task end to end. You can act as an orchestrator and then review it."
 
-**Status (2026-10-25): paused after T-0054 (user: "stop at a good point"). Merged: T-0050, T-0052, T-0051, T-0054. Next: T-0053. The builder session resumes from `C:SERSNANTKERALA-AGYPHASEB-PROGRESS.MD`.**
+**Status (2026-10-25): paused after T-0054** (the user: "stop at a good point").
+- Merged: T-0050, T-0052, T-0051, T-0054.
+- Next: T-0053.
+- The builder session resumes from `C:\Users\anant\kerala-agy\phaseB-progress.md`.
 
-## 1. ROLES
+## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and
   worktree.
 - **Orchestrator and reviewer:** the main Claude session.
