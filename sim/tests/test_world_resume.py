@@ -69,3 +69,18 @@ def test_an_old_save_without_a_lag_store_still_loads(tmp_path):
     w2 = World.load(tmp_path / "w", w0.engines, w0.modes)
     assert w2.lag == {}
     runner.run(w2, "1952-03", "1952-03", canon_source=CanonSource())
+
+
+def test_a_lag_entry_that_is_not_plain_leaves_nothing_behind(tmp_path):
+    """A lag dict holding an array and a non-plain object is dropped whole: its array must not reach the npz, and after a load the key is absent."""
+    w, w0 = _fresh()
+    runner.run(w, "1952-01", "1952-01", canon_source=CanonSource())
+    w.lag["probe.mixed"] = {"a": np.arange(3.0), "obj": object()}
+    w.lag["probe.kept"] = {"a": np.arange(3.0), "n": None}
+    w.save(tmp_path / "w")
+    with np.load(tmp_path / "w" / "arrays.npz") as npz:
+        assert not [k for k in npz.files if k.startswith("lag:probe.mixed")]
+        assert [k for k in npz.files if k.startswith("lag:probe.kept")]
+    w2 = World.load(tmp_path / "w", w0.engines, w0.modes)
+    assert "probe.mixed" not in w2.lag
+    assert np.array_equal(w2.lag["probe.kept"]["a"], np.arange(3.0)) and w2.lag["probe.kept"]["n"] is None

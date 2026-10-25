@@ -313,10 +313,12 @@ class World:
                 arrays_to_save["lag:" + key] = val
                 lag_data[key] = "__array__"
                 continue
+            pulled: dict[str, np.ndarray] = {}           # its arrays join the npz only if the entry is kept (a dropped entry must leave none)
             if isinstance(val, dict):
-                val = _pull_arrays(val, "lag:" + key, arrays_to_save)
+                val = _pull_arrays(val, "lag:" + key, pulled)
             if is_plain(val):
                 lag_data[key] = _plain(val)         # whole: None values inside a dict are kept (_extract_plain drops them)
+                arrays_to_save.update(pulled)
         if arrays_to_save:
             np.savez_compressed(folder / "arrays.npz", **arrays_to_save)
 
