@@ -177,6 +177,7 @@ class Development(BaseEngine):
         self.ledger: list[dict] = []
         self.revenue: dict[int, float] = {}
         self.interest_due: dict[int, float] = {}     # year -> interest computed in the December before, paid in that year
+        self._legacy_interest: dict[int, float] = {}   # the same, rebuilt on load for a World saved before T-0048 item 8 (not saved)
 
     def init(self, world, tick: Tick) -> None:
         self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)
@@ -365,6 +366,7 @@ class Development(BaseEngine):
             # T-0048 item 8: the interest the kit computed in December y for year y+1 is paid in December y+1, the year it
             # is due. The principal leaves the kit's stock in December y (the kit's timing, PHASE-B), so it is posted then.
             due_interest = self.interest_due.pop(tick.year, 0.0)
+            due_interest = due_interest or self._legacy_interest.pop(tick.year, 0.0)    # T-0052 item 7
             if due_interest > 0:
                 posts.append({
                     "kind": "interest:external_debt",
@@ -414,7 +416,8 @@ class Development(BaseEngine):
             self.revenue = {int(k): float(v) for k, v in data.get("revenue", {}).items()}
             self.interest_due = {int(k): float(v) for k, v in data.get("interest_due", {}).items()}
             if "interest_due" not in data and self.state:
-                # a World saved before T-0048 item 8: rebuild what the kit computed (T-0052 item 7)
-                self.interest_due = devkit.interest_due_from_state(self.state, max(self.history) if self.history else None)
+                # a World saved before T-0048 item 8: rebuild what the kit computed (T-0052 item 7). Kept apart from
+                # `interest_due` so that re-saving the World unrun reproduces the saved files (test_approve_1951_parity)
+                self._legacy_interest = devkit.interest_due_from_state(self.state, max(self.history) if self.history else None)
         if self.cfg is None:
             self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)

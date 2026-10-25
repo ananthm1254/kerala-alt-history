@@ -376,7 +376,8 @@ def test_old_world_gets_interest_due_on_load(tmp_path):
     (tmp_path / "development.json").write_text(json.dumps(data), encoding="utf-8")
     fresh = Development()
     fresh.load(tmp_path)
-    assert fresh.interest_due == {1952: 3.25}
+    assert fresh._legacy_interest == {1952: 3.25}
+    assert fresh.interest_due == {}                        # the saved dict is as saved: re-saving the World unrun changes nothing
     # a World saved after T-0048 keeps what it saved, even an empty dict
     eng2 = Development()
     eng2.state = {"loans": [], "debt_paid": {"1952": {"interest_lakh": 3.25, "principal_lakh": 0.0}}}
@@ -397,7 +398,7 @@ def test_1952_reference_world_posts_the_1952_interest_in_december():
     w = World.load(APPROVED_END_1951, w0.engines, w0.modes)
     dev = w.by_key["development"]
     owed = float(dev.state["debt_paid"].get("1952", {}).get("interest_lakh", 0.0))
-    assert dev.interest_due.get(1952, 0.0) == pytest.approx(owed)
+    assert dev._legacy_interest.get(1952, 0.0) == pytest.approx(owed)
     if owed <= 0.0:
         pytest.skip("no external loan carries interest in 1952 on this World")
     w.engines, w.owner, w.seed = w0.engines, w0.owner, 1952
