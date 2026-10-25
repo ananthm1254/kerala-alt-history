@@ -101,6 +101,10 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
   with its reason (R5). Never invent a figure. Never bypass a TLS certificate error (`-k`, `--insecure`,
   `--ssl-no-revoke`).
 - **Don't fudge.** Change only named parameters or assumptions, and log each one. Never hand-edit an output.
+- **Keep each file's line endings** (T-0051 review). Before handing back, `git diff --stat main...HEAD` must match
+  `git diff --stat -w --ignore-cr-at-eol main...HEAD` in size.
+- **Handover checks against canon** (T-0051 review). A quantity that goes native at 1952-01 must start from canon's
+  end-1951 value, not an earlier anchor. Test it against the approved run's 1951-12 indicator.
 - **Usage.** Subagents only for mechanical work (`scout`, Haiku), within the hook's caps. Cap every command's output
   (`| tail`, `| head`, `-q`). Never print a whole log, PDF or run file.
 - **Resumability.** Keep `C:\Users\anant\kerala-agy\phaseB-progress.md` (outside the repo) current:
@@ -143,6 +147,9 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
     order of size against Kerala's two points, and of the all-India trend. Use 64.3 lakh man-days for all-India 1957,
     with 49.8 as the alternative (its conflict C1).
   - The reference has no strikes in 1952.
+  - From the T-0051 review: labour v1 owns participation and unemployment. `demography.act` puts everyone aged 15+
+    in an occupied class (no unemployed or out-of-labour-force share), so econ uses the working-age share (A-EC43b).
+    Replace that with labour's own labour force, and fix or bypass the `act` classes, saying which.
 - **T-0058:** unit costs from R-B-FC. Budget heads by department where R-B-FC has them.
 - **T-0059:** L03: econ's unemployment finally reaches the jobs grievance (the T-0044 finding).
 - **T-0061:**
