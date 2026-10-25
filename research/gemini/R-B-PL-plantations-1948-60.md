@@ -145,3 +145,24 @@ Claude checked the yield arithmetic (18,893 / 92,523 = 204; 68,169 / 120,321 = 5
 - **Yield-by-age curve:** no schedule in the doc. The only inputs are tapping from year 7 and a 25–30 year life (Kurien, not opened). The "5th year" claim is not in the quote. Any curve is a weak assumption.
 - **Tapping response to price (1950–51):** NY RSS 1 rose from 17.6 (1949) to 41.3 (1950) and 60.9 (1951), then fell to 38.6 (1952) [W]. The doc has no Kerala or India annual rubber output for 1949–52, so the response cannot be measured here. Tea is the only crop with an annual test. Its export price went 4.10 to 4.66 (1950–51) with output +2.6% and area +0.4%. It rose 6.0% in 1954, the same year the export price jumped from 4.59 to 6.43, and 4.1% in 1955 ([S] arithmetic). Use this as a benchmark, not a rubber parameter.
 - **Weak assumptions:** the rubber price response, the replanting lag, the yield curve, and the coir and cashew employment (undated or one year only). Take the 1958–60 tea production from the source, not from the intake.
+
+## Resolutions (Claude, 2026-10-25; the user: "for conflicts take what you think is the best")
+1. **Rubber area basis.** Anchor Kerala's rubber area on the verified **78,457 ha for 1955–56** [S]. Drop the
+   135,809 ha for 1950–51:
+   - it comes from a source that was not opened (Kurien 2001);
+   - it sums two series that may use another basis;
+   - it implies a 42% fall in five years and a 56% rise in the next five, which a perennial crop with a 7-year
+     gestation cannot do.
+
+   Use 1960–61 (122,628 ha) and 1965–66 (154,878 ha) as `weak` trend points. Any 1950–51 area in T-0060 is a
+   `weak` assumption with this reason.
+2. **All-India tea, 1956–57.** The Analytical Study's 685,200 is in thousand **pounds**, not tonnes:
+   685,200 × 0.4536 = 310,801 t, the Tea Digest's 1957 figure (310,802 thousand kg). Use the **Tea Digest** series for
+   all-India tea.
+
+   The same row's Kerala 34,180 is in the same unit, so 15,504 t. That clashes with the 26,615 t for 1955–56 (§10.5)
+   and with the 1953–54 Plantation Inquiry figure (Travancore-Cochin 83,262 acres at 681.42 lb/acre, about 25,700 t).
+   Drop the Analytical Study's 1956–57 row for Kerala tea. Anchor Kerala tea on 1953–54 (Plantation Inquiry, [S])
+   and 1955–56 (§10.5, [S]).
+3. **Tea rows 1958–60.** Use the source's years, the "[S] source" columns above. The intake's values sit one year
+   early and are not used.

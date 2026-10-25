@@ -121,8 +121,10 @@ run apart.
   against the merged code of its dependencies, because their interfaces depend on those results.
 
 **Runners.**
-- Code tasks go to agy (Gemini Flash High) when its weekly quota returns (about 2026-10-28 13:00 IST).
-- Until then the fallback is a Haiku subagent; Sonnet only if Haiku fails (user, 2026-10-25).
+- **From T-0051 on, one Sonnet session builds every remaining task in order, and Claude orchestrates and reviews**
+  (user, 2026-10-25). The procedure is in `collab/PHASE-B-RUNBOOK.md`; branches are `phaseB/T-NNNN`.
+- Earlier plan, superseded: agy (Gemini Flash High) when its quota returns, Haiku subagents meanwhile. T-0050 ran
+  that way.
 - Review stays with Claude.
 - `sim-validator` (Opus) reviews T-0054 (health) and T-0056 (banking), and the gate.
 
