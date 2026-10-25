@@ -197,6 +197,11 @@ class Development(BaseEngine):
         pass
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
+        if self._legacy_interest:
+            # T-0052 item 7: the first step after loading an old World moves the rebuilt interest into the saved dict
+            for y, v in self._legacy_interest.items():
+                self.interest_due.setdefault(y, v)
+            self._legacy_interest = {}
         if self.cfg is None:
             self.init(world, tick)
         elif self.state is None:
@@ -366,7 +371,6 @@ class Development(BaseEngine):
             # T-0048 item 8: the interest the kit computed in December y for year y+1 is paid in December y+1, the year it
             # is due. The principal leaves the kit's stock in December y (the kit's timing, PHASE-B), so it is posted then.
             due_interest = self.interest_due.pop(tick.year, 0.0)
-            due_interest = due_interest or self._legacy_interest.pop(tick.year, 0.0)    # T-0052 item 7
             if due_interest > 0:
                 posts.append({
                     "kind": "interest:external_debt",

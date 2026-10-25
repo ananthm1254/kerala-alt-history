@@ -409,3 +409,35 @@ def test_1952_reference_world_posts_the_1952_interest_in_december():
         assert not [p for p in w.history[lbl]["posts"] if p["kind"] == "interest:external_debt"]
     dec = [p for p in w.history["1952-12"]["posts"] if p["kind"] == "interest:external_debt"]
     assert len(dec) == 1 and dec[0]["amount_lakh"] == pytest.approx(owed)
+
+
+def test_interest_survives_a_save_in_the_middle_of_the_year(tmp_path):
+    """Load the approved end-1951 World, run 1952-01..06, save, load, run 1952-07..12: the December interest is the same as in
+    the unbroken run (the first step moves the rebuilt interest into the saved dict)."""
+    from kerala_sim.world.rng import Streams
+    from kerala_sim.world.runner import APPROVED_END_1951, make_world
+    from kerala_sim.world.state import World
+
+    def fresh():
+        w0 = make_world(seed=1952)
+        w = World.load(APPROVED_END_1951, w0.engines, w0.modes)
+        w.engines, w.owner, w.seed = w0.engines, w0.owner, 1952
+        w.streams, w.halt, w.run_id = Streams(1952), None, "world-run"
+        return w, w0
+
+    def dec_interest(w):
+        return [p["amount_lakh"] for p in w.history["1952-12"]["posts"] if p["kind"] == "interest:external_debt"]
+
+    w, _ = fresh()
+    runner.run(w, "1952-01", "1952-12", canon_source=CanonSource())
+    whole = dec_interest(w)
+    if not whole:
+        pytest.skip("no external-loan interest in 1952 on this World")
+    w, w0 = fresh()
+    runner.run(w, "1952-01", "1952-06", canon_source=CanonSource())
+    w.save(tmp_path / "w")
+    saved = json.loads((tmp_path / "w" / "development" / "development.json").read_text(encoding="utf-8"))         if (tmp_path / "w" / "development" / "development.json").is_file() else None
+    w2 = World.load(tmp_path / "w", w0.engines, w0.modes)
+    w2.run_id = "world-run"
+    runner.run(w2, "1952-07", "1952-12", canon_source=CanonSource())
+    assert dec_interest(w2) == pytest.approx(whole)
