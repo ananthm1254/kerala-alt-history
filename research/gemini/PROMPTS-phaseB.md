@@ -9,7 +9,7 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 |---|---|
 | R-B-AG | sent by Claude, 2026-10-25 |
 | R-B-H | sent by Claude, 2026-10-25 |
-| R-B-DS | to paste |
+| R-B-DS | done 2026-10-25 → `R-B-DS-disasters-1900-2018.md` |
 | R-B-L | to paste |
 | R-B-FC | to paste |
 | R-B-PL | to paste |
