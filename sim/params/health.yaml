@@ -79,3 +79,13 @@ programmes:
   #  - timeline/1951/10.md: "Rural health centres, first batch (10): work begins." -> they enter through development.health (the
   #    capacity term), not through a programme level.
   sanitation_status_quo: 0.30
+
+backtest:
+  # Named parameters of the Ceylon backtest only (bt_health_ceylon.py, run B); Kerala's malaria block above is not touched by them.
+  # Run A uses the malaria block as it is and misses the bars (backtests/REPORT_health.md).
+  ceylon:
+    endemic_share: 1.0            # Ceylon's malaria was island-wide in the 1930s-40s [W]
+    death_share_ref: 0.40         # FITTED to the 1946-48 CDR fall (the data-based 0.18 is run A). Within the range the zone data allow: UN 1986
+                                  # Table 31 gives 1945 IMR 208 in the endemic zone against 105 in the non-endemic, half the infant deaths [W]
+    eff_spray: 0.97               # from the malaria table: cases per 1,000 391 (1945) -> 11 (1953), r 0.03 [W]
+    tau_months: 12.0              # from the same table: cases fell for five years after the spraying was complete [W]

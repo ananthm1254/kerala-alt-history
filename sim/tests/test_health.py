@@ -281,3 +281,25 @@ def test_the_hazards_engine_draws_no_epidemic_in_1952():
     for lbl in ("1952-01", "1952-02", "1952-03"):
         assert all(d.get("hazard") != "epidemic" for d in w.history[lbl]["draws"])
     assert "epidemic" not in (w.state["hazards"].get("fired") or {})
+
+
+# ------------------------------------------------------------------------------------------------------ item 6: the backtests
+def _bt():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bt_health_ceylon", paths.SIM / "backtests" / "bt_health_ceylon.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_ceylon_backtest_meets_its_bars_with_the_named_parameters_and_misses_without():
+    bt = _bt()
+    named = bt.run_ceylon(named=True)["bars"]
+    same = bt.run_ceylon(named=False)["bars"]
+    assert named["each_year_within_2"] and named["fall_1946_48_within_25pct"]
+    assert not same["each_year_within_2"] and not same["fall_1946_48_within_25pct"]       # reported as a miss, not tuned away
+
+
+def test_kerala_backtest_mean_cdr_is_within_two_points_of_the_intercensal_value():
+    res = _bt().run_kerala()
+    assert res["within_2"] and abs(res["canon_mean"] - res["target"]) <= 2.0
