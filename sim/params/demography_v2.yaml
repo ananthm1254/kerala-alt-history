@@ -282,3 +282,10 @@ reasons:
   Manjeri: Manjeri is in Ernad taluk
   Feroke: Feroke is in Kozhikode taluk
   Mulki: Mulki is in Mangalore taluk
+mort_inputs:
+  # T-0054 item 4 (H01, A06 later): channels that multiply demography's base mortality by division and single age from `from`. Before
+  # that month they are ignored, so the 1949-51 conditioning is unchanged. Each channel holds an array (4 divisions, 101 ages).
+  # Not double counted: the Development Fund's health projects cut the death rate of the legacy population engine (population.py
+  # dev_cut); demography has never applied that cut, and from 1952 the health kit's capacity term (A-HE-3) carries it here, so
+  # nothing else of development's cut enters demography.
+  - {channel: health.mort_mult, form: multiply, by: [div, age], from: "1952-01", assumption: A-HE-5}

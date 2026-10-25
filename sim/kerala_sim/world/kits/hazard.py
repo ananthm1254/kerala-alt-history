@@ -21,6 +21,7 @@ class HazardSpec:
     note: str
     mults: tuple            # tuple of dicts {name, rule, only_if?} exactly as in the YAML
     proposal: bool = False
+    native_until: str | None = None      # "YYYY-MM": the last month the catalogue draws it; a later engine owns it (T-0054 item 5)
 
     def hazard(self) -> kits.Hazard:
         """kits.Hazard(key, title, base, section, note)."""
@@ -58,6 +59,7 @@ def load_catalogue(path: Path | None = None, tree: ParamTree | None = None) -> C
             note=h.get("note", ""),
             mults=tuple(h.get("mults", ())),
             proposal=bool(h.get("proposal", False)),
+            native_until=h.get("native_until"),
         )
         hazards[spec.key] = spec
 
@@ -164,6 +166,11 @@ def draw_month(cat: Catalogue, ctx: dict, y: int, m: int, rng_hz, rng_out, when:
     draws = []
     fired = {}
     for key, spec in cat.hazards.items():
+        if spec.native_until and f"{y}-{m:02d}" > spec.native_until:
+            # another engine owns this hazard from the next month: no probability, no logged draw and no outcome. The shared
+            # stream still advances by the one uniform the draw would take, so that no other hazard's draw moves (T-0054 item 5).
+            rng_hz.random()
+            continue
         if mults_fn is not None:
             mm = mults_fn(key)
         else:

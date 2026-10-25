@@ -1,0 +1,104 @@
+# Health v1 (T-0054): diseases by division, the malaria stock model, programmes, mortality to demography.
+# Assumptions A-HE-1 .. A-HE-9 are registered in sim/ENGINES.md. Tags: [S] source read, [W] unverified intake, weak = Claude's
+# assumption with its reason. Figures from data/manual/health_1945_1965.csv carry that file's tag.
+divisions: [travancore, cochin, malabar, canara]
+bands: ["0-4", "5-14", "15-44", "45-59", "60+"]           # age bands of the kit; demography's single years map into them
+band_ages: [[0, 5], [5, 15], [15, 45], [45, 60], [60, 101]]
+band_population_share: [0.150, 0.230, 0.440, 0.120, 0.060]   # fallback when demography has no state (Kerala census 1951 shape, rounded)
+fallback_population:             # the four divisions' people when demography has no state yet (weak: A-AG1 16.3 M, canon 17.1 M at 1950; shares of 1951)
+  total: 17000000
+  share: {travancore: 0.44, cochin: 0.10, malabar: 0.40, canara: 0.06}
+
+malaria:
+  # A-HE-2 (weak): the stock model. r = prevalence as a multiple of the unsprayed endemic level (1 = endemic, no spray, normal rain).
+  # r moves towards r_eq = rain_mult x (1 - eff_spray x coverage) with a relaxation time of tau_months.
+  eff_spray: 0.90                 # weak. Ceylon cases per 1,000 fell 391 (1945) -> 81 (1950) -> 11 (1953) under full spraying [W]
+  tau_months: 6.0                 # weak. Ceylon spleen rate fell 30.6% (1936) -> 10.3% (1947) -> 1.2% (1950) [W]; about a year to settle
+  rain_elasticity: 0.3            # weak. C04: a wetter month raises transmission (matrix); r_eq x (rain ratio)^0.3
+  # Deaths from malaria (direct and through pyrexia) as a share of all deaths in a fully endemic, unsprayed population:
+  #   Ceylon 1945: 8,539 malaria deaths / (CDR 21.5 x 6.496 M people, from 2,539,949 cases at 391 per 1,000) = 0.061 direct [W];
+  #   Padley: until 1948 pyrexia deaths were about three times malaria deaths [W] -> 0.061 x 3 = 0.18 with the indirect deaths.
+  death_share_ref: 0.25         # review (Claude, T-0054): inside an endemic population. Ceylon 1945-48 zone IMRs net of the non-endemic trend give ~0.39 of infant deaths
+                                # (a 0-4 band of ~0.40, an all-age share ~0.24); Padley's pyrexia ratio read as 4x registered deaths gives 0.244. 0.18 was a whole-island
+                                # average and was then diluted again by the endemic shares.
+  # By age band (A-HE-2, weak): infants carry most of it (Ceylon IMR 1945, endemic zone 208 against non-endemic 105: half the
+  # infant deaths [W]). The weights are scaled so that, on Kerala's death mix by age, the all-age share is about death_share_ref
+  # (tests/test_health.py checks this).
+  band_share: [0.42, 0.19, 0.17, 0.14, 0.11]
+  # Share of each division's people who live where malaria is endemic (weak; canon H1: "Kerala's malaria is in the hills,
+  # Wayanad and the high ranges, not the coast"; the WHO/UNICEF pilot of 1949-51 was in the foothills of Ernad and Walluvanad [W]).
+  endemic_share: {travancore: 0.10, cochin: 0.05, malabar: 0.12, canara: 0.03}
+
+diseases:
+  # SEIR on a focus of people (A-HE-1, weak): an import starts a focus of `focus_pop` people in a division; the focus runs its
+  # course (cases, deaths) and ends. Rates are per month. Calibrated to the hazards catalogue's outbreak deaths (hazard_outcomes.py
+  # epidemic: lognormal, median 250, 90th percentile 1,200; the mean is about 528), a consistency calibration, not data.
+  focus_pop: {median: 312, sigma: 1.8}   # A-HE-1: lognormal size of a focus, set by backtests/calibrate_health_imports.py so that the outbreaks over 100 deaths have the catalogue's median 250 and p90 1,200
+  outbreak_deaths: 100        # A-HE-4: an outbreak is a focus that reaches 100 deaths, as the catalogue counts it
+  cholera:
+    r0: 1.35                      # weak: at the status-quo sanitation index and a normal monsoon month
+    sigma: 15.0                   # latent period about 2 days
+    gamma: 6.0                    # infectious period about 5 days
+    cfr: [0.30, 0.20, 0.20, 0.25, 0.35]     # weak: untreated cholera; Ceylon 1945: 14 deaths in 19 cases [W] (too few cases to use)
+    season: {wet_months: [6, 7, 8, 11, 12], wet: 1.5, dry: 1.0}   # A-HZ8's monsoon multiplier, kept as the analogue (canon hazard)
+    rain_elasticity: 0.5          # A-HE-1 / C04: beta x (rain ratio)^0.5, bounded 0.5 .. 2.0
+    sanitation_effect: 1.0        # R0 x (1 - sanitation_effect x (sanitation index - status quo index)), U04 first part
+  smallpox:
+    r0: 3.0                       # weak (variola major, unvaccinated population)
+    sigma: 2.5                    # latent about 12 days
+    gamma: 1.67                   # infectious about 18 days
+    cfr: [0.35, 0.20, 0.15, 0.20, 0.30]     # weak; Ceylon 1945: 108 deaths in 711 cases = 0.15 [W]
+    vaccine_efficacy: 0.95        # weak
+  # Imports (A-HE-4, weak): expected import events per year across the state, by season, spread over the divisions as the
+  # hazards catalogue's epidemic outcomes spread them (Travancore 0.35, Cochin 0.15, Malabar 0.40, Canara 0.10; analogue, canon
+  # hazard_outcomes.py). The yearly total is the catalogue's 0.5 raised to 0.8 import events, since not every import grows
+  # into an outbreak with over 100 deaths; the cholera/smallpox split follows the catalogue (wet months 0.5/0.3, dry 0.3/0.6).
+  import_events_per_year: 2.34     # base, before the multipliers below; calibrated so the native rate of outbreaks over 100 deaths is the catalogue's effective 0.27 a year
+  import_multipliers: {public_health: 0.6, h2_drive: 0.8, monsoon: 1.5, monsoon_months: [6, 7, 8], food_stress_a: 1.0, food_stress_b: 2.0}
+  import_division_weights: {travancore: 0.35, cochin: 0.15, malabar: 0.40, canara: 0.10}
+  import_disease_weights: {wet: {cholera: 0.625, smallpox: 0.375}, dry: {cholera: 0.333, smallpox: 0.667}}
+  import_seed_cases: 3
+  # Conditioning in 1949-51 (D7 section 3): each canon outbreak gets a beta multiplier within these bounds, or a clash record.
+  # No epidemic fired in the approved 1949-51 months, so there is nothing to solve there.
+
+other_causes:
+  # A-HE-3: the other causes' mortality falls with health capacity, replacing the CDR cut development gives the legacy path.
+  # mult = (1 - cut / cdr_ref) x (capacity / capacity_open) ^ (-capacity_elasticity)
+  cdr_ref_per_1000: 17.8          # the native base rate's crude death rate at the 1952 anchor (reference run, demog_cdr_ann 1952-01)
+  capacity_elasticity: 0.15       # weak
+  # Beds per 1,000 at the opening (weak; R-B-H: Travancore 3,300 beds in 1947 and 4,500 in 1956; population per bed 1956-57
+  # Travancore-Cochin 1,282, Malabar 3,125 [W]). T-0058 will move them; until then they stay and the term is 1.
+  capacity_open_beds_per_1000: {travancore: 0.78, cochin: 0.78, malabar: 0.32, canara: 0.32}
+
+programmes:
+  # Their 1952 values are the status quo of approved canon (T-0054 item 3) and live in the policy parameter tree, sim/policy/params/health.yaml
+  # (paths health.spray_coverage.<division>, health.vaccination_coverage.<division>, health.sanitation_index.<division>), so that acts
+  # change them through the tree (C-1). Canon quotes, each with the value it fixes:
+  #  - timeline/1949/07.md: "A malaria-control programme begins: DDT spraying in Wayanad, the high ranges and the Ghat taluks, with
+  #    WHO technical help (approved H1; Rs 15 lakh a year, A-L6)."; timeline/1950/_year.md H1 (a): "continue as it is (Rs 15 lakh)";
+  #    A-M50a: "malaria control in its first full year has half the A-L6 effect", the full effect from 1951. -> spray_coverage 1.0 of
+  #    the endemic (hill) population in all four divisions; canon's "the Ghat taluks" does not exclude Canara's ghats (the orchestrator's judgement on a small
+  #    detail inside the approved event, T-0054 review); weak: no fraction in canon.
+  #  - timeline/1950/_year.md line 243, H2 (b): "a vaccination and water drive, Rs 4 lakh a year from ME 1126"; A-M50f: it cuts the epidemic
+  #    hazard by 20% from 1951 (weak). -> vaccination_coverage, no fraction in canon: weak, 0.55-0.65 (Ceylon's 70-80% is primary
+  #    vaccinations as a share of births, a different measure; the cut for a drive in its second year is Claude's own number).
+  #    sanitation_index: canon names a "water drive" but no level.
+  #  - timeline/1951/10.md: "Rural health centres, first batch (10): work begins." -> they enter through development.health (the
+  #    capacity term), not through a programme level.
+  sanitation_status_quo: 0.30
+
+backtest:
+  # Named parameters of the Ceylon backtest only (bt_health_ceylon.py); Kerala's malaria block above is not touched by them (A-HE-8, weak).
+  # Run A uses the malaria block as it is. Run B and run C change the named values below.
+  ceylon:
+    endemic_share: 1.0            # Ceylon's malaria was island-wide in the 1930s-40s [W]
+    run_b:                        # share FITTED to the 1946-48 CDR fall; eff_spray and tau read off Ceylon's malaria table [W]
+      death_share_ref: 0.40
+      eff_spray: 0.97
+      tau_months: 12.0
+      other_trend: 0.0
+    run_c:                        # the malaria block's 0.25; the non-malaria annual fall of mortality is the fitted named parameter
+      death_share_ref: 0.25
+      eff_spray: 0.97
+      tau_months: 12.0
+      other_trend: 0.19           # FITTED (bt_health_ceylon.fit_trend) to the 1946-48 fall; a large free parameter, see REPORT_health.md run C

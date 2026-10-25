@@ -31,6 +31,14 @@ rows:
     from: {engine: agriculture, path: agriculture.food}
     to: {engine: politics, path: politics.pw.griev.prices}     # the grievance is engine-internal (PoliticalWorld)
     test: c_A05
+  C04:
+    from: {engine: climate, path: climate.month}
+    to: {engine: health, path: health.month}
+    test: c_C04
+  D05:
+    from: {engine: development, path: development.health}
+    to: {engine: health, path: health.mort_mult}
+    test: c_D05
   D01:
     from: {engine: drivers, path: drivers.month}
     to: {engine: commodities, path: commodities.month}
@@ -47,6 +55,10 @@ rows:
     from: {engine: politics, path: politics.approval}
     to: {engine: politics, path: politics.pw.gov}              # fall_hazard in politics/government.py
     test: c_G03
+  H01:
+    from: {engine: health, path: health.mort_mult}
+    to: {engine: demography, path: demography.N}
+    test: c_H01
   H03:
     from: {engine: demography, path: demography.N}
     to: {engine: econ_m, path: econ_m}          # econ takes the labour supply in January; the plan feeds econ_m's months

@@ -8,3 +8,7 @@ demography:
   bracket: [0.01, 20.0]                    # bisection bracket (wide, so an out-of-bounds solution is found, not clipped)
   mortality: {bounds: [0.75, 1.25]}
   fertility: {bounds: [0.75, 1.25]}
+health:
+  years: [1949, 1950, 1951]               # conditioned span; the canon epidemics reach the engine from the bus (T-0054 item 3)
+  bounds: [0.5, 3.0]                       # multiples of the beta of a focus (A-HE-1); an outbreak outside them is a clash, used, never clipped
+  size_bounds: [0.25, 40.0]                # multiples of the median focus size, solved when beta at its bound is not enough (A-HE-1)

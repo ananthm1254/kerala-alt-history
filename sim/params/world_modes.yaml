@@ -6,6 +6,9 @@
 # T-0005 adds the import rows for approved years; T-0006/T-0007 add their engines to them.
 rules:
   - {years: "1947-", engines: [drivers], mode: native}   # real-world drivers in every year (P2-3)
+  - {years: "1947-1948", engines: [health], mode: "off"}   # health v1 (T-0054): shadow and conditioned to the canon epidemics in 1949-51
+  - {years: "1949-1951", engines: [health], mode: shadow, condition: true}
+  - {years: "1952-", engines: [health], mode: native}   # it owns epidemics from 1952-01; the hazards' epidemic stops at 1951-12
   - {years: "1947-1948", engines: [demography], mode: "off"}
   - {years: "1952-", engines: [demography], mode: native}   # D7 section 5 (approved): demography native from 1952-01 (T-0051 item 7)
   - {years: "1949-", engines: [demography], mode: shadow}   # demography v2 (T-0043): shadow until the user promotes it

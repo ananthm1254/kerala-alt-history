@@ -9,6 +9,7 @@ dims:                     # name: {size: int, labels: list of str | null}
   k: {size: 9, labels: [owner, tenant, labourer, worker, middle, business, unemployed, student, not_in_lf]}
   m: {size: 3, labels: [never_married, married, widowed_separated]}
   q: {size: 5, labels: null}           # income quintiles
+  v: {size: 4, labels: [travancore, cochin, malabar, canara]}    # the four divisions (health v1, T-0054)
   o: {size: 5, labels: [travancore, cochin, malabar, canara, islands]}
   n: {size: 13, labels: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining, other_traditional,
                          modern_mfg, construction_utilities, trade_transport_tourism, finance_realestate,
@@ -83,3 +84,5 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
                     description: "test-only example of the cohort array (D1 section 2.1)"}
   schema_demo.capital: {kind: array, dims: [o, n], unit: "Rs crore", owner: schema_demo, lag: 1, canon_anchor: false,
                         description: "test-only example of a capital stock"}
+  health.mort_mult: {kind: array, dims: [v, a], unit: mult, owner: health, lag: 0, canon_anchor: false, description: "factor on demography's base mortality by division and single age (malaria x other causes x epidemic excess; native from 1952-01)"}
+  health.month: {kind: blob, dims: [], unit: mixed, owner: health, lag: 1, canon_anchor: false, description: "the month's cases and deaths by disease and division, malaria prevalence, the cholera beta and last month's rain ratio, the outbreaks that crossed the threshold (read by politics next month), and the conditioning offsets and clashes"}
