@@ -4,6 +4,21 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | cli (Gemini; Haiku fallback) | open | - | ready; wave 1 (D11) |
+| T-0052 | Money legs that close I-3; stock owners; I-5 and I-6 in World code (B-12b) | cli (Gemini; Haiku fallback) | open | - | ready; wave 1, beside T-0050 (D11) |
+| T-0051 | econ_m native from 1952: input registry, flows by sector, plan order (B-12a) | cli (Gemini; Haiku fallback) | open | - | ready; wave 2, after T-0050 (D11) |
+| T-0054 | Health v1: diseases, malaria stock model, mortality to demography (B-3) | cli (Gemini; Haiku fallback) | open | - | ready; wave 2; R-B-H first; sim-validator after (D11) |
+| T-0053 | Agriculture v2: crops by taluk and stage, food balance, flood handlers (B-1) | cli (Gemini; Haiku fallback) | open | - | ready; wave 3; R-B-AG first (D11) |
+| T-0056 | Money and banking v2: RBK sheet, banks, credit, CPI from econ_m (B-5) | cli (Gemini; Haiku fallback) | draft | - | wave 3; refresh after T-0051/T-0052 (D11) |
+| T-0055 | Disasters engine and hazard outcome handlers (B-2) | cli (Gemini; Haiku fallback) | draft | - | wave 4; R-B-DS (D11) |
+| T-0060 | Commodities supply response and plantations vintages (B-7) | cli (Gemini; Haiku fallback) | draft | - | wave 4; R-B-PL (D11) |
+| T-0057 | Labour v1: bargaining, strikes as failed bargains, wages to prices (B-4) | cli (Gemini; Haiku fallback) | draft | - | wave 5; R-B-L (D11) |
+| T-0058 | Fiscal capacity by head; power shortfall into econ_m (B-8) | cli (Gemini; Haiku fallback) | draft | - | wave 5; R-B-FC (D11) |
+| T-0059 | Politics on channels; handlers replace politics_news; electorate from pop.N (B-6) | cli (Gemini; Haiku fallback) | draft | - | wave 6 (D11) |
+| T-0061 | Travel time between taluks; taluk price differences (B-10) | cli (Gemini; Haiku fallback) | draft | - | wave 6; R-B-TT (D11) |
+| T-0062 | IO links, excise, fuels, adaptive expectations (B-11) | cli (Gemini; Haiku fallback) | draft | - | wave 7 (D11) |
+| T-0063 | Urbanisation: moves, reclassification, urban shares, urban and rural CPI (B-9) | cli (Gemini; Haiku fallback) | draft | - | wave 7 (D11) |
+| T-0064 | Gate B: loops 1-4 in native 1952, 30-seed kickoff, retro-fill amendment bundle | Claude (inline) | draft | - | after wave 6; Claude + sim-validator (D11) |
 | T-0048 | Ledger and econ_m fixes from the validator review (A) | agy (items 1-3) → Haiku subagent (4-9) | reviewed (merged) | agy/T-0048 | no engine numbers change; parity, fixture and full suite pass; PHASE-B list in D8 B-12 |
 | T-0049 | Phase A test on 1949-51 against the approved runs | Claude (inline) | reviewed (merged) | main | parity 1951 holds; fresh 1947-51 run 99.1% identical, every difference from 1951 canon added after the 1950 run; econ_m inactive on the replay path |
 | T-0047 | City profiles of the eleven starting cities 1947-51 (research R-U1 part 2) | agy → researcher subagent | reviewed (merged) | agy/T-0047 | 135 [S], 47 [W], 11 [?]; source conflicts listed; 0.90 M agy |

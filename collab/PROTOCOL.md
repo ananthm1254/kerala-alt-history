@@ -24,7 +24,7 @@ multi-file features.
   copies it here when merging (2026-10-22).
 - `collab/BOARD.md`: one line per task; Claude keeps it current.
 
-**Status flow** (the `status:` line at the top of each task): `open` → `claimed` → `done` → `reviewed` (merged) or
+**Status flow** (the `status:` line at the top of each task): `draft` (a spec Claude must refresh against merged work before dispatch; never dispatched as is) → `open` → `claimed` → `done` → `reviewed` (merged) or
 `rejected` (with Claude's notes under **Review**, and possibly a new task).
 
 ## Two ways a task runs
