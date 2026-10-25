@@ -33,7 +33,7 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
 | 5 | T-0056 money and banking v2 | draft | T-0051, T-0052 | — |
 | 6 | T-0055 disasters and handlers | draft | T-0053, T-0054 | `research/gemini/R-B-DS-disasters-1900-2018.md` |
 | 7 | T-0060 commodities and plantations | draft | T-0051 | `research/gemini/R-B-PL-plantations-1948-60.md` (read its "Resolutions") |
-| 8 | T-0057 labour v1 | draft | T-0055, T-0056 | `research/gemini/R-B-L-strikes-wages-1948-60.md`; R-B-L2 if merged |
+| 8 | T-0057 labour v1 | draft | T-0055, T-0056 | `research/gemini/R-B-L-strikes-wages-1948-60.md`, `research/R-B-L2-disputes-by-state-1947-60.md` |
 | 9 | T-0058 fiscal capacity | draft | T-0051, T-0055 | `research/gemini/R-B-FC-unit-costs-1950-56.md` |
 | 10 | T-0059 politics on channels | draft | T-0057 | — |
 | 11 | T-0061 travel time and prices | draft | T-0056 (T-0058) | `research/gemini/R-B-TT-network-1951.md`, `research/R-B-TT2-travel-1950.md` |
@@ -129,8 +129,10 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
   - Kerala tea from 1953–54 and 1955–56;
   - tea 1958–60 at the source's years.
 - **T-0057:**
-  - R-B-L found no yearly strike series. If R-B-L2 (being researched) is merged by then, use it; otherwise the strike
-    rates are `weak` and the backtest is reported as not possible.
+  - R-B-L found no yearly strike series. R-B-L2 (merged) gives Kerala 1957–58 and all-India 1951–58, mostly [W],
+    and no Travancore-Cochin series. So the 1952 strike rates are `weak`. The backtest is a check of the 1957–58
+    order of size against Kerala's two points, and of the all-India trend. Use 64.3 lakh man-days for all-India 1957,
+    with 49.8 as the alternative (its conflict C1).
   - The reference has no strikes in 1952.
 - **T-0058:** unit costs from R-B-FC. Budget heads by department where R-B-FC has them.
 - **T-0059:** L03: econ's unemployment finally reaches the jobs grievance (the T-0044 finding).
