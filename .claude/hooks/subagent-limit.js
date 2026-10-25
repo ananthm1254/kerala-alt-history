@@ -4,14 +4,19 @@
 //                            subagents are already running.
 //   SubagentStop:            marks one running subagent as finished.
 // Limits come from env (set in .claude/settings.json):
-//   KERALA_MAX_SUBAGENTS             total spawns per session (default 6)
-//   KERALA_MAX_CONCURRENT_SUBAGENTS  running at once (default 2)
+//   KERALA_MAX_SUBAGENTS             total non-Haiku spawns per session (default 6)
+//   KERALA_MAX_HAIKU_SUBAGENTS       total Haiku spawns per session, counted apart (default 20; user, 2026-10-25)
+//   KERALA_HAIKU_AGENTS              comma list of agent types that run on Haiku (default "scout"); a spawn with
+//                                    model "haiku" also counts as Haiku
+//   KERALA_MAX_CONCURRENT_SUBAGENTS  running at once, all models together (default 2)
 // Reset a session's counter by deleting its file in <tmp>/claude-subagent-limit/.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
 const MAX_TOTAL = parseInt(process.env.KERALA_MAX_SUBAGENTS || "6", 10);
+const MAX_HAIKU = parseInt(process.env.KERALA_MAX_HAIKU_SUBAGENTS || "20", 10);
+const HAIKU_AGENTS = (process.env.KERALA_HAIKU_AGENTS || "scout").split(",").map((s) => s.trim());
 const MAX_CONCURRENT = parseInt(process.env.KERALA_MAX_CONCURRENT_SUBAGENTS || "2", 10);
 const STALE_MS = 60 * 60 * 1000; // a "running" entry older than this is assumed dead
 
@@ -41,7 +46,16 @@ process.stdin.on("end", () => {
   // PreToolUse on the Agent tool
   const ti = input.tool_input || {};
   const who = `${ti.subagent_type || "general-purpose"}${ti.model ? " / " + ti.model : ""}`;
-  if (state.total >= MAX_TOTAL) {
+  const haiku = ti.model === "haiku" || (!ti.model && HAIKU_AGENTS.includes(ti.subagent_type));
+  state.haiku = state.haiku || 0;
+  if (haiku && state.haiku >= MAX_HAIKU) {
+    process.stderr.write(
+      `Haiku subagent limit reached: ${state.haiku}/${MAX_HAIKU} Haiku spawns this session ` +
+      `(KERALA_MAX_HAIKU_SUBAGENTS). Do the work inline, or ask the user to raise the limit. Blocked: ${who}.`
+    );
+    process.exit(2);
+  }
+  if (!haiku && state.total >= MAX_TOTAL) {
     process.stderr.write(
       `Subagent limit reached: ${state.total}/${MAX_TOTAL} spawns this session (KERALA_MAX_SUBAGENTS). ` +
       `Do the work inline, or ask the user to raise the limit. Blocked: ${who}.`
@@ -55,7 +69,8 @@ process.stdin.on("end", () => {
     );
     process.exit(2);
   }
-  state.total += 1;
+  if (haiku) state.haiku += 1;
+  else state.total += 1;
   state.running.push(now);
   save();
   process.exit(0);
