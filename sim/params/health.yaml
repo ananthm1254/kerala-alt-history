@@ -28,7 +28,7 @@ diseases:
   # SEIR on a focus of people (A-HE-1, weak): an import starts a focus of `focus_pop` people in a division; the focus runs its
   # course (cases, deaths) and ends. Rates are per month. Calibrated so that the median outbreak is of the size of the hazards
   # catalogue's (about 500 deaths, hazard_outcomes.py epidemic), a consistency calibration, not data.
-  focus_pop: 6000
+  focus_pop: 4000
   outbreak_week_cases: 25         # A-HE-4 (weak): weekly incidence that starts an `epidemic_outbreak`
   end_week_cases: 3               # and the level below which it ends (`epidemic_end`)
   cholera:

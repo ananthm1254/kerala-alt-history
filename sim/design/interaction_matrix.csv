@@ -2,7 +2,7 @@ id,from,via,to,effect,sign,form,lag,anchor,today,build
 C01,climate,channel climate.month[t],agriculture,monthly rain anomaly sets crop yield by season for every crop,+ then - beyond flood,crop response curve per crop and stage (A-AG3 for rice),0,IMD monthly; FAO yields; Kerala agri statistics,partial: rice only and computed inside economy_m,B-1
 C02,climate,channel climate.month[t],power,rain sets reservoir inflow,+,catchment runoff coefficient x rain,0,KSEB inflow and generation series,missing,D-power
 C03,climate,event flood/landslide/drought,disasters,extreme rain raises damage events by taluk,+,hazard x exposure x vulnerability,0,IMD; 1924 1961 2018 floods,partial: flood flag only,B-2
-C04,climate,channel climate.month[t],health,monsoon raises malaria and cholera transmission,+,seasonal beta multiplier,1,WHO; Ceylon malaria 1934-35,missing,B-3
+C04,climate,channel climate.month[t],health,monsoon raises malaria and cholera transmission,+,seasonal beta multiplier,1,WHO; Ceylon malaria 1934-35,exists: from 1952-01 last month's rain ratio sets the cholera beta (rain ratio ^ 0.5) and the malaria level (T-0054; A-HE-1; A-HE-2),B-3
 C05,climate,channel climate.month,fisheries,monsoon months cut effort and shift catch,-,effort x season factor,0,CMFRI landings,missing,D-fish
 A01,agriculture,channel agriculture.food,money/prices,stock gap raises the open-market rice premium and CPI,+,A-AG8 premium,0,1947-49 canon,exists,-
 A02,agriculture,channel agriculture.output[t; crop],econ_m,crop output sets value added of rice_food plantations coconut_coir cashew,+,identity at crop prices,0,DES state income,missing: E1 ignores the agriculture engine,A-7/B-1
@@ -15,9 +15,9 @@ D02,commodities,post tax:export_duty,fiscal/rbk,windfall duty fills the stabilis
 D03,commodities,channel commodities.month,plantations,prices set tapping intensity and replanting,+,vintage model with price response,0 / 12,Rubber Board; Tea Board,missing,B-7
 D04,commodities,channel commodities.month,hh,export prices set farm incomes by taluk and class,+,crop value x tenure shares,0,FAO producer prices,missing,B-7
 P01,plantations,channel plantations.output,econ_m,estate output sets plantation value added and exports,+,identity,0,Boards' series,missing,B-7
-H01,health,channel health.mort_mult[t; a],demography,disease burden and programmes set mortality by age,+,SEIR deaths plus stock-model CDR multipliers,0,SRS; WHO; Ceylon DDT,partial: development.health CDR cut only,B-3
+H01,health,channel health.mort_mult[t; a],demography,disease burden and programmes set mortality by age,+,SEIR deaths plus stock-model CDR multipliers,0,SRS; WHO; Ceylon DDT,exists: from 1952-01 demography multiplies its base mortality by health.mort_mult (malaria x other causes x epidemic excess; T-0054; A-HE-5),B-3
 H02,health,event epidemic_outbreak,econ_m,sick days cut utilisation,-,cases x days lost,0,analogues,missing,B-2
-H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,exists: from 1952-01 econ takes its population, working-age share and literacy from demography (T-0051, A-EC43b),A-5/A-7
+H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,"exists: from 1952-01 econ takes its population, working-age share and literacy from demography (T-0051, A-EC43b)",A-5/A-7
 H04,demography,channel pop.N,education,school-age cohorts set enrolment demand,+,identity x enrolment rates,0,education statistics,missing,D-edu
 H05,demography,channel pop.N,politics,electorate by seat from adults by community,+,identity via seat weights,0,electoral rolls,partial: politics builds its own,B-6
 H06,demography,channel pop.N,econ,per-head denominators and consumption,+,identity,0,-,partial: A-EC43,A-7
@@ -70,7 +70,7 @@ WD01,drivers,channel drivers.india,trade/migration/prices,India's growth; prices
 U01,econ_m,channel labour.wage[place],migration,urban jobs and wages pull rural movers (expected-income gap),+,Harris-Todaro logit with amenities and network,0,census migration tables; urban shares 1961-81,missing,B-9
 U02,migration,flows between places,demography,people move between rural; town and city places,+/-,identity,0,census,missing,B-9
 U03,demography,channel pop.N[city],econ_m,city size raises productivity and wages,+,agglomeration elasticity 0.02-0.05 (R-U1),12,published reviews,missing,D-urban
-U04,demography/services,channel density x sanitation,health,density and poor sanitation raise transmission,+,SEIR beta multiplier,0,cholera histories,missing,B-3/D-urban
+U04,demography/services,channel density x sanitation,health,density and poor sanitation raise transmission,+,SEIR beta multiplier,0,cholera histories,partial: the sanitation index lowers the cholera beta (T-0054); density and the urban side wait for D-urban,B-3/D-urban
 U05,demography/hh/remittances,channel city.pop; hh.income; credit,land,land prices; rents and construction,+,price index on demand vs housing supply,0,land price series (sparse),missing,D-urban
 U06,land,channel housing shortfall,health/politics,informal settlements raise disease and urban-poor grievance,+,share of shortfall,0,slum surveys,missing,D-urban
 U07,fiscal/municipal,post gov_purchase:municipal,services,spending builds water; sewer and transport capacity; congestion when demand exceeds it,+,capacity per rupee,12,municipal budgets,missing,D-urban
