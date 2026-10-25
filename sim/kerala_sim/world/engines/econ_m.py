@@ -13,7 +13,7 @@ From its v2 month (params/engine_versions.yaml, 1952-01; native, T-0051) it runs
     `econ_m.inputs_applied`; with both empty the output equals the unregistered output;
   - the windfall export duty of the month before is deducted from the surplus of the sector it falls on (F6);
   - December closes the year through EconAnnual.close_year() with the sums of the months that were posted (`realised`).
-A World loaded inside a year re-plans it (EconAnnual.ensure_plan, T-0051 item 1)."""
+A World loaded inside a year re-plans it (EconAnnual.plan_view, T-0051 item 1)."""
 from __future__ import annotations
 
 import numpy as np
@@ -98,8 +98,8 @@ class EconMonthly(BaseEngine):
         if plan is None and tick.month > 1:
             # a World loaded inside the year has no plan: re-plan it by the call January makes (T-0051 item 1). January
             # itself waits for econ's own step, which runs after this engine in that month.
-            if world.by_key["econ"].ensure_plan(world, tick.year):
-                view = world.get("econ.plan", self.key)
+            view = world.by_key["econ"].plan_view(world, tick.year, replan=True)
+            if view is not None:
                 model, plan = view, view.plan
         if plan is None:
             world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)
@@ -163,10 +163,10 @@ class EconMonthly(BaseEngine):
 
     def _step_v2(self, world, tick: Tick) -> Result:
         y, m = tick.year, tick.month
-        if not world.by_key["econ"].ensure_plan(world, y):
+        view = world.by_key["econ"].plan_view(world, y, replan=True)
+        if view is None:
             world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)
             return Result()
-        view = world.get("econ.plan", self.key)
         plan = view.plan
         if self._year != y:
             cfg = self._config()
@@ -229,8 +229,8 @@ class EconMonthly(BaseEngine):
             self._ev_log.append({"kind": event["kind"], "id": event["id"], "sector": f"unmapped:{label}", "factor": 1.0})
             return Result()
         try:
-            emp = self._employment(world.get("econ.plan", self.key))
-        except KeyError:
+            emp = self._employment(world.by_key["econ"].plan_view(world, tick.year))
+        except (KeyError, AttributeError):
             emp = None
         form = monthly.EVENT_FORMS[spec["form"]]
         arr = self._ev_mult.setdefault(mult, np.ones(len(SECTORS)))

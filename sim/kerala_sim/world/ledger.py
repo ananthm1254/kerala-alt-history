@@ -594,7 +594,10 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
             i6 = {"applicable": False, "reason": "econ_m posted nothing to the ledger this year (shadow)"}
         else:
             try:
-                view = audit_read(world, "econ.plan")
+                eng = getattr(world, "by_key", {}).get("econ")
+                view = eng.plan_view(world, year) if hasattr(eng, "plan_view") else None
+                if view is None:
+                    view = audit_read(world, "econ.plan")
                 from ..econ import monthly
                 flows = monthly.annual_flows(view.plan, view)          # the PlanView carries the model parameters annual_flows reads
             except Exception as exc:                          # the plan is not on this World

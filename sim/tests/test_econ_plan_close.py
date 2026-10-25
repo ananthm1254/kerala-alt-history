@@ -118,7 +118,7 @@ if PERIODS_DIR not in sys.path:
     sys.path.insert(0, PERIODS_DIR)
 import y1951 as K
 
-END = "1952-02"          # January 1952 plans the year (econ steps in January), February is the first econ_m month
+END = "1951-12"          # econ_m is shadow to the end of 1951; from 1952-01 it is native (tests/test_econ_m_native.py)
 
 
 def _run(off: bool):
@@ -145,15 +145,17 @@ def test_shadow_parity(worlds):
     w_on, w_off = worlds
     for lbl in labels("1951-03", END):
         assert _strip(w_on.history[lbl]) == _strip(w_off.history[lbl]), lbl
-    assert w_on.mode_of("econ_m", 1952) == "shadow"
+    assert w_on.mode_of("econ_m", 1951) == "shadow" and w_on.mode_of("econ_m", 1952) == "native"
 
 
 def test_shadow_posts(worlds):
     # econ_m's posts are in the shadow record, use declared kinds, and leave the ledger's books unchanged
     w_on, w_off = worlds
     active = [lbl for lbl in labels("1951-03", END) if w_on.history[lbl]["shadow"].get("econ_m", {}).get("posts")]
-    assert active == ["1952-02"], active          # January's plan is made after this engine's January step
-    posts = w_on.history["1952-02"]["shadow"]["econ_m"]["posts"]
+    # T-0051 item 1: the World was loaded in 1951-03 without the plan (econ.plan is not saved); econ re-plans 1951 at the first
+    # month, so econ_m is active in every month of the replay
+    assert active == labels("1951-03", END), active
+    posts = w_on.history["1951-03"]["shadow"]["econ_m"]["posts"]
     kinds = {p["kind"] for p in posts}
     assert {"wage:private", "tax:direct", "tax:indirect", "gov_purchase:budget"} <= kinds
     allowed = tuple(w_on.by_key["econ_m"].posts)
@@ -161,7 +163,7 @@ def test_shadow_posts(worlds):
     assert not any(p["engine"] == "econ_m" for lbl in labels("1951-03", END) for p in w_on.history[lbl]["posts"])
     led_on, led_off = w_on.by_key["ledger"].ledger, w_off.by_key["ledger"].ledger
     assert led_on.to_plain()["balances"] == led_off.to_plain()["balances"]
-    assert led_on.net_lending("1952-02") == led_off.net_lending("1952-02")
+    assert led_on.net_lending("1951-12") == led_off.net_lending("1951-12")
 
 
 def test_advance_matches_pre_refactor_fixture():
