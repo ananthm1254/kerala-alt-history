@@ -312,7 +312,7 @@ def test_v2_switch_leaves_canon_facing_output_before_1952_unchanged():
 
 
 def test_v2_handover_needs_no_twin_and_empty_file_switches_nothing():
-    w = _world([Main()], rules=TWIN_RULES, default="off")       # the real engine_versions.yaml is empty
+    w = _world([Main()], rules=TWIN_RULES, default="off", versions={})   # no rows: T-0051 put real rows in engine_versions.yaml
     assert w.versions == {}
     assert w.v2("tw", "2000-01") is False
     runner.run(w, "1952-01", "1952-02")                        # no twin: no handover is attempted

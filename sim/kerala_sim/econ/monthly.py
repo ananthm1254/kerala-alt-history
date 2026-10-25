@@ -142,3 +142,154 @@ def posts_for(month: dict, draw: int = 0) -> list[dict]:
     ]
     return [{"kind": kind, "frm": frm, "to": to, "amount_lakh": amount(key)} for kind, frm, to, key in rows
             if amount(key) > 0.0]
+
+
+# ------------------------------------------------------------------------------------------------ native, by sector (T-0051)
+# From 1952 econ_m runs this path (World.v2("econ_m", label)). Flows are by sector and month:
+#   wage_s    = beta_s x value_s,m                       (private sectors only; public administration pays public wages)
+#   tax head  = annual head x base_m / base_annual        (the head's own base in econ_fiscal.yaml `bases`)
+#   government purchases, public wages, transfers = annual / 12 x budget release weight of the month (A-EM3)
+#   exports_s = export share_s x value_s,m; remittances and imports (the part that is not rice) = annual / 12
+# With flat inputs and flat release weights the twelve months add up to the annual flows exactly.
+PRIVATE_HEADS = {"indirect": ("customs, excise and stamps", "income and sales taxes"),
+                 "direct": ("land revenue", "income and sales taxes")}
+
+
+def release_weights(cfg: dict | None = None) -> np.ndarray:
+    """(12,) budget release weights averaging 1.0, from econ_monthly.yaml `budget_release` (A-EM3: flat)."""
+    cfg = cfg if cfg is not None else load()
+    w = np.asarray((cfg.get("budget_release") or {}).get("weights") or np.ones(12), float)
+    return w * (12.0 / w.sum())
+
+
+def _head_flows(plan, model) -> dict[str, np.ndarray]:
+    fs = plan.fs
+    return {h: np.asarray(v, float) for h, v in fs.head.items()}
+
+
+def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = None, release: np.ndarray | None = None,
+                 rice_import_lakh: float = 0.0, flows: dict | None = None) -> dict:
+    """One month (1..12) of the planned year, by sector. `mult` maps a multiplier name (power, labour_days, damage,
+    demand) to a scalar or an (S,) array. Returns arrays (D, S) 'utilisation', 'output', 'value', 'wage' and the flows
+    (D,) 'wage_public', 'tax_direct', 'tax_indirect', 'gov_purchase', 'transfer', 'export', 'import_other', 'remittance'
+    in Rs crore, 'export_by_commodity' (D, C), and 'output_value' (D,)."""
+    from . import external, fiscal
+    mult = mult or {}
+    release = release if release is not None else np.ones(12)
+    core, cal = plan.core, model.cal
+    flows = flows if flows is not None else annual_flows(plan, model)
+    util = utilisation(season[m - 1], mult.get("power", 1.0), mult.get("labour_days", 1.0),
+                       mult.get("damage", 1.0), mult.get("demand", 1.0))
+    output = core.Y / 12.0 * util
+    value = core.P * output
+    private = np.ones(len(SECTORS))
+    private[PUBLIC] = 0.0
+    out = {"month": m, "utilisation": util, "output": output, "value": value, "output_value": value.sum(axis=1)}
+    out["wage_s"] = cal.beta * value * private                                    # (D, S)
+    out["wage"] = out["wage_s"].sum(axis=1)                                         # (D,), the annual_flows key
+    # taxes on their own bases
+    fpar = model.fcal.par
+    va = core.P * core.Y
+    base_m, base_y = fiscal.bases(fpar, value * 12.0), fiscal.bases(fpar, va)       # monthly value x 12 against the year's
+    lp = model.lpar["households"]["sales_tax_share_of_new_taxes"]
+    head = _head_flows(plan, model)
+
+    def share(h):
+        return head[h] * base_m[h] / np.maximum(base_y[h], 1e-300) / 12.0
+
+    out["tax_indirect"] = share("customs, excise and stamps") + lp * share("income and sales taxes")
+    out["tax_direct"] = share("land revenue") + (1 - lp) * share("income and sales taxes")
+    rel = float(release[m - 1])
+    for k in ("wage_public", "gov_purchase", "transfer"):
+        out[k] = flows[k] / 12.0 * rel
+    # trade and remittances
+    ecal = model.ecal
+    ex = external.exports(ecal, value * 12.0) / 12.0                                 # (D, C)
+    out["export_by_commodity"] = ex
+    out["export"] = ex.sum(axis=1)
+    by_sector = np.zeros_like(value)
+    for c, j in enumerate(ecal.sector):
+        by_sector[:, j] += ex[:, c]
+    out["export_by_sector"] = by_sector
+    mac = core.macro
+    X_year = external.exports(ecal, va).sum(axis=1)
+    M_year = X_year + (np.asarray(mac["C"]) + np.asarray(mac["G"]) + np.asarray(mac["I"])) - np.asarray(mac["Yn"])
+    drv = mac.get("drv")
+    remit_year = np.asarray(drv.remit_gdp) * np.asarray(mac["Yn"]) if drv is not None and drv.remit_gdp is not None else np.zeros_like(M_year)
+    out["import_total"] = M_year / 12.0
+    out["import_other"] = np.maximum(M_year / 12.0 - rice_import_lakh / LAKH_PER_CRORE, 0.0)
+    out["remittance"] = remit_year / 12.0
+    return out
+
+
+def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
+    """Ledger posts (Rs lakh) of a sector_month: wages by sector (firm to hh), indirect and direct tax, public wages,
+    government purchases and transfers as before, exports by sector (row to firm), the non-rice imports (firm to row)
+    and remittances (row to hh). Each post that is by sector carries "sector"."""
+    rows: list[dict] = []
+
+    def add(kind, frm, to, crore, **extra):
+        amt = float(crore) * LAKH_PER_CRORE
+        if amt > 0.0:
+            rows.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": amt, **extra})
+
+    for j, s in enumerate(SECTORS):
+        add("wage:private", "firm", "hh", mo["wage_s"][draw][j], sector=s)
+    add("wage:public", "gov", "hh", mo["wage_public"][draw])
+    add("tax:direct", "hh", "gov", mo["tax_direct"][draw])
+    add("tax:indirect", "firm", "gov", mo["tax_indirect"][draw])
+    add("gov_purchase:budget", "gov", "firm", mo["gov_purchase"][draw])
+    add("transfer:other", "gov", "hh", mo["transfer"][draw])
+    for j, s in enumerate(SECTORS):
+        add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
+    add("import", "firm", "row", mo["import_other"][draw])
+    add("transfer:remittance", "row", "hh", mo["remittance"][draw])
+    return rows
+
+
+def paddy_share(cfg: dict | None = None) -> float:
+    """A-EM2b: the paddy share of the rice_food sector, from the A-EC9 benchmark crop areas (econ_monthly.yaml)."""
+    cfg = cfg if cfg is not None else load()
+    spec = (cfg.get("rice_food_paddy_share") or {})
+    if not spec:
+        return 1.0
+    bench = yaml.safe_load((SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))["crops_1961"]
+    area = {c: float(bench[c][1]) for c in spec["crops"]}
+    return area[spec["paddy"]] / sum(area.values())
+
+
+def profiles_v2(cfg: dict | None = None) -> np.ndarray:
+    """(12, S) seasonal weights for the native path: as profiles_from, but the rice_food calendar applies to its paddy share
+    only and the rest of the sector is flat (A-EM2b, F12), so no month's value falls to zero. Each column still averages 1."""
+    cfg = cfg if cfg is not None else load()
+    prof = profiles_from(cfg)
+    j = SECTORS.index("rice_food")
+    k = paddy_share(cfg)
+    prof[:, j] = k * prof[:, j] + (1.0 - k)
+    return prof
+
+
+# ---- the input registry (T-0051 item 4): forms ------------------------------------------------------------------------
+def _form_identity(value, params, ctx):
+    return float(value)
+
+
+def _form_shortfall(value, params, ctx):
+    return 1.0 - float(value)
+
+
+FORMS = {"identity": _form_identity, "shortfall_share": _form_shortfall}      # channel inputs: value read -> multiplier
+
+
+def _form_persons_days(event: dict, params: dict, employment_persons: float) -> float:
+    """A-EM4: the share of the month's labour days lost: persons x days / (employment x days_per_month), capped at 1.
+    Returns the multiplier (1 - share)."""
+    size = event.get("size", {})
+    persons, days = size.get("persons"), size.get("days")
+    if persons is None or days is None or employment_persons <= 0.0:
+        return 1.0
+    lost = float(persons) * float(days) / (float(employment_persons) * float(params.get("days_per_month", 25)))
+    return 1.0 - min(1.0, max(0.0, lost))
+
+
+EVENT_FORMS = {"persons_days": _form_persons_days}

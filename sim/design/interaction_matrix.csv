@@ -17,7 +17,7 @@ D04,commodities,channel commodities.month,hh,export prices set farm incomes by t
 P01,plantations,channel plantations.output,econ_m,estate output sets plantation value added and exports,+,identity,0,Boards' series,missing,B-7
 H01,health,channel health.mort_mult[t; a],demography,disease burden and programmes set mortality by age,+,SEIR deaths plus stock-model CDR multipliers,0,SRS; WHO; Ceylon DDT,partial: development.health CDR cut only,B-3
 H02,health,event epidemic_outbreak,econ_m,sick days cut utilisation,-,cases x days lost,0,analogues,missing,B-2
-H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,missing: econ has its own population path (A-EC43),A-5/A-7
+H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,exists: from 1952-01 econ takes its population, working-age share and literacy from demography (T-0051, A-EC43b),A-5/A-7
 H04,demography,channel pop.N,education,school-age cohorts set enrolment demand,+,identity x enrolment rates,0,education statistics,missing,D-edu
 H05,demography,channel pop.N,politics,electorate by seat from adults by community,+,identity via seat weights,0,electoral rolls,partial: politics builds its own,B-6
 H06,demography,channel pop.N,econ,per-head denominators and consumption,+,identity,0,-,partial: A-EC43,A-7

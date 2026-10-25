@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 import dataclasses
+import numpy as np
 import pandas as pd
 import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
+from ..errors import ShadowLeak
 from ...econ import feeds, ledger, pipeline
 from ...econ.pipeline import Model
 from .agriculture import prev_label
@@ -31,6 +33,7 @@ class PlanView:
         self.fcal = model.fcal
         self.lpar = model.lpar
         self.par = model.par
+        self.ecal = model.ecal
 
 
 class EconAnnual(BaseEngine):
@@ -50,6 +53,7 @@ class EconAnnual(BaseEngine):
         self.model: Model | None = None
         self.states: dict = {}
         self.pending: int | None = None          # a year planned in January and not yet closed (econ_m native)
+        self.replanned: PlanView | None = None   # the plan of a year re-made after a load (T-0051 item 1); not in World.state
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
         if self.model is None:
@@ -110,16 +114,29 @@ class EconAnnual(BaseEngine):
 
         world.put("econ.check", check, self.key)
 
-    def step(self, world, tick: Tick, due: list, rng) -> Result:
-        y = tick.year
+    def _ledger_read(self, world, pre: str, path: str) -> list:
+        """A ledger of effects or development. `pre` "~" reads last month's value; a World loaded at the turn of the year has
+        no lagged values (`World.lag` is not saved), and the engine has not stepped yet this month (public phase, after the
+        decide phase), so the held value is last month's: the December entries (the debt service of the new year,
+        `DEV-<y>-debt`) are read from it (T-0051 review: the plan had lost that line)."""
         try:
-            effects_ledger = world.get("effects.ledger", self.key) or []
-        except KeyError:
-            effects_ledger = []
-        try:
-            dev_ledger = world.get("development.ledger", self.key) or []
-        except KeyError:
-            dev_ledger = []
+            return world.get(pre + path, self.key) or []
+        except (KeyError, ShadowLeak):      # a ledger of a shadow engine is not read (a re-plan after a load can meet one)
+            pass
+        if pre:
+            try:
+                return world.get(path, self.key) or []
+            except (KeyError, ShadowLeak):
+                pass
+        return []
+
+    def make_plan(self, world, y: int, lag: bool = False, publish: bool = True) -> list:
+        """The January plan of year y (the same call whoever makes it): the ledger entries from effects and development
+        (`lag`: from last month's values, as the econ_plan engine reads them), the model advanced to y (to y-1 and planned
+        when econ_m is native, split), and `econ.plan` published. Returns the proposals of late ledger entries."""
+        pre = "~" if lag else ""
+        effects_ledger = self._ledger_read(world, pre, "effects.ledger")
+        dev_ledger = self._ledger_read(world, pre, "development.ledger")
 
         if self.model is None:
             self._ensure_model(y - 1)
@@ -143,15 +160,116 @@ class EconAnnual(BaseEngine):
                     })
 
         split = world.mode_of("econ_m", y) == "native"
+        if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
+            self._labour_from_demography(world, y, pre)
         self._ensure_model(y, split=split)
         plan = getattr(self.model, "last_plan", None)
         if plan is not None and plan.year == y:
             # the year's plan, published for econ_m (T-0048 item 9); the planned year is the one just made
-            world.put("econ.plan", PlanView(plan, self.model), self.key)
+            view = PlanView(plan, self.model)
+            if publish:
+                world.put("econ.plan", view, self.key)
+                if self.pending == y:
+                    # econ_m is native: the year closes at December, but its budget is a plan item and the House reads it in
+                    # July, so it is published now (econ.year and the politics inputs follow at the close)
+                    world.put("econ.budget", self._budget_doc(y), self.key)
+            else:
+                self.replanned = view
+        return proposals
+
+    def _labour_from_demography(self, world, y: int, pre: str) -> None:
+        """T-0051 item 7 (H03, A-EC43b weak): from the v2 year econ's population and workers come from the World's
+        demography (native from 1952, D7 section 5), not from its own path (A-EC43):
+          pop      = demography.N, all ages (thousand);
+          wpr      = econ's own participation rate x (the working-age share, 15-59, of demography.N over the share it had
+                     when it first supplied econ): the age structure moves the rate, the level stays econ's (weak: demography.act
+                     classes every person aged 15+ as an occupied class, so it cannot give a participation rate);
+          literacy = econ's own A-EC42 literacy (the measure its productivity elasticity was calibrated on) in the first year demography supplied it,
+                     held there, + the change of demography's
+                     schooled share (any schooling, among the ages demography.edu covers) since the first year it supplied econ:
+                     a difference, because both are shares in points and the own path is in points; the two measures differ in
+                     level (0.456 against 0.534 in 1952), so the level stays econ's and only the movement comes from demography.
+        The year's record, with the figures econ would have used, is `econ.check["labour"]` (the handover jump)."""
+        if self.model is None:
+            self._ensure_model(y - 1)
+        try:
+            prev = (world.get("econ.check", self.key) or {}).get("labour")
+        except KeyError:
+            prev = None
+        if prev and prev.get("year") == y:
+            # a re-plan of the year after a load: the January figures, as saved, so the plan is the same plan
+            self.model.ext_labour[y] = {"pop": prev["pop_thousand"], "wpr": prev["wpr_pct"], "literacy": prev["literacy"]}
+            return
+        dem = world.by_key.get("demography")
+        if dem is None:
+            return
+        if getattr(dem, "core", None) is None or dem.core.N is None:
+            # a late start (the approved end-1951 World carries no demography state): the engine builds its January anchor by
+            # its own call, here a few phases earlier than its first step would; its step then finds the state in place
+            if not dem._setup_state(world, Tick(y, 1), early=True):
+                return
+        core = dem.core
+        if core.N is None or getattr(dem, "_edu", None) is None:
+            return
+        # the engine's own arrays: at the January plan (decide phase) demography has not stepped yet, and its December
+        # values sit in shadow state until it is native, so the World state has no `demography.N` to read
+        N, edu = np.asarray(core.N, float), np.asarray(dem._edu, float)
+        own = self.model.cal.drv_fn(y)
+        by_age = N.sum(axis=(0, 1, 3, 4))                              # (101,) persons by single age
+        pop_k = float(by_age.sum()) / 1000.0
+        wa_share = float(by_age[15:60].sum() / max(by_age.sum(), 1e-9))
+        try:
+            prev = (world.get("econ.check", self.key) or {}).get("labour")
+        except KeyError:
+            prev = None
+        ref = float(prev["wa_share_ref"]) if prev and prev.get("wa_share_ref") else wa_share
+        wpr = float(own.wpr) * wa_share / ref
+        Ng = N.sum(axis=1)[:, :100, :, :].reshape(N.shape[0], 20, 5, N.shape[3], N.shape[4]).sum(axis=2)    # (t, g, s, c)
+        Ng = np.concatenate([Ng, N.sum(axis=1)[:, 100:101, :, :]], axis=1)                                  # g = 20: 100+
+        defined = edu.sum(axis=-1)                                     # the age groups the education table covers (min_age_group on)
+        lit_dem = float((Ng * edu[..., 1:].sum(axis=-1)).sum() / max((Ng * defined).sum(), 1e-9))
+        lit_ref = float(prev["lit_dem_ref"]) if prev and prev.get("lit_dem_ref") is not None else lit_dem
+        own_lit = float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par))
+        own_ref = float(prev["own_lit_ref"]) if prev and prev.get("own_lit_ref") is not None else own_lit
+        lit = min(max(own_ref + lit_dem - lit_ref, 0.0), 1.0)       # econ's level frozen at the handover; only demography's change moves it
+        self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
+        check = dict(world.get("econ.check", self.key) or {}) if "check" in world.state.get("econ", {}) else {}
+        check["labour"] = {
+            "year": y, "pop_thousand": pop_k, "wpr_pct": wpr, "literacy": lit,
+            "own_pop_thousand": round(float(own.pop), 3), "own_wpr_pct": round(float(own.wpr), 4),
+            "own_literacy": round(own_lit, 5), "demography_literacy": lit_dem, "lit_dem_ref": lit_ref, "own_lit_ref": own_ref,
+            "wa_share": round(wa_share, 6), "wa_share_ref": ref,
+            "source": "demography core N and edu at the end of the month before (A-EC43b)"}
+        world.put("econ.check", check, self.key)
+
+    def plan_view(self, world, y: int, replan: bool = False):
+        """The PlanView of year y: the one January published (econ.plan), else the one re-made after a load. With `replan`,
+        a World loaded inside year y has no plan (econ.plan is not plain, so World.save drops it): re-plan y from the model
+        rebuilt from the start (deterministic), by the call January makes, without the ledger intake of the months since
+        (those entries belong to later years). The re-made plan is kept on the engine, not in World.state, so that a replay
+        World's saved and compared state is as it was. None if there is no plan of y."""
+        try:
+            view = world.get("econ.plan", self.key)
+            if view is not None and view.year == y:
+                return view
+        except KeyError:
+            pass
+        if self.replanned is not None and self.replanned.year == y:
+            return self.replanned
+        if not replan or (self.model is not None and self.model.core.year > y):
+            return None
+        self.make_plan(world, y, publish=False)
+        return self.replanned if self.replanned is not None and self.replanned.year == y else None
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        y = tick.year
+        if hasattr(world, "v2") and world.v2(self.key, tick.label):
+            return Result()                       # from the v2 month the plan is made by econ_plan (decide phase)
+        proposals = self.make_plan(world, y)
         if self.pending == y:
             return Result(proposals=proposals, assumptions=["A-WO2", "A-LG1", "A-LG2"])
         indicators = self._publish(world, y)
-        return Result(indicators=indicators, proposals=proposals, assumptions=["A-WO2", "A-LG1", "A-LG2"])
+        return Result(proposals=proposals, indicators=indicators, assumptions=["A-WO2", "A-LG1", "A-LG2"])
 
     def close_year(self, world, y: int, realised: dict | None = None) -> dict:
         """December of a year planned in January (econ_m native): close the model's year and publish it. Returns the
@@ -160,6 +278,20 @@ class EconAnnual(BaseEngine):
         self.states[y] = s
         self.pending = None
         return self._publish(world, y)
+
+    def _budget_doc(self, y: int) -> dict | None:
+        if self.model.core.year != y:
+            return None
+        b = feeds.budget_document(self.model, y)
+        return {
+            "year": y,
+            "label": b.label,
+            "unit": "lakh",
+            "revenue": round(b.revenue_total),
+            "expenditure": round(b.expenditure_total),
+            "heads": {k: round(v) for k, v in b.expenditure.items()},
+            "source": "econ engine",
+        }
 
     def _publish(self, world, y: int) -> dict:
         sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
@@ -171,19 +303,7 @@ class EconAnnual(BaseEngine):
         pol_inputs = feeds.politics_inputs(self.states, y)
         world.put("econ.politics_inputs", pol_inputs, self.key)
 
-        if self.model.core.year == y:
-            b = feeds.budget_document(self.model, y)
-            budget_doc = {
-                "year": y,
-                "label": b.label,
-                "unit": "lakh",
-                "revenue": round(b.revenue_total),
-                "expenditure": round(b.expenditure_total),
-                "heads": {k: round(v) for k, v in b.expenditure.items()},
-                "source": "econ engine",
-            }
-        else:
-            budget_doc = None
+        budget_doc = self._budget_doc(y)
         world.put("econ.budget", budget_doc, self.key)
 
         return {

@@ -7,7 +7,10 @@
 rules:
   - {years: "1947-", engines: [drivers], mode: native}   # real-world drivers in every year (P2-3)
   - {years: "1947-1948", engines: [demography], mode: "off"}
+  - {years: "1952-", engines: [demography], mode: native}   # D7 section 5 (approved): demography native from 1952-01 (T-0051 item 7)
   - {years: "1949-", engines: [demography], mode: shadow}   # demography v2 (T-0043): shadow until the user promotes it
+  - {years: "1947-1951", engines: [econ_plan], mode: "off"}   # the January plan before the market phase is v2 only (T-0051)
+  - {years: "1952-", engines: [econ_m, econ_plan], mode: native}   # econ_m native from 1952 (T-0051, D7 section 5)
   - {years: "1947-", engines: [econ_m], mode: shadow}   # the monthly economy block stays in shadow until phase B (T-0045)
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}

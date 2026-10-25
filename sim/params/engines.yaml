@@ -14,6 +14,7 @@
 - {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true, phase: social}
 - {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true, phase: decide}
 - {key: effects,     module: kerala_sim.world.engines.effects,     class: Effects,          enabled: true, phase: decide}
+- {key: econ_plan,   module: kerala_sim.world.engines.econ_plan,   class: EconPlan,          enabled: true, phase: decide}
 - {key: sport,       module: kerala_sim.world.engines.sport,       class: Sport,            enabled: true, phase: social}
 - {key: people,      module: kerala_sim.world.engines.people,      class: People,           enabled: true, phase: social}
 - {key: flows,       module: kerala_sim.world.engines.flows,       class: Flows,            enabled: true, phase: social}

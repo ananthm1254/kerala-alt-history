@@ -67,6 +67,3 @@ known_conflicts:
   - {check: population, pair: [population, econ],
      reason: "the legacy population engine and the annual econ model project population separately",
      until: "T-0059"}
-  - {check: i6, pair: [econ_m, econ],
-     reason: "econ_m posts nothing in January (the plan of the year is first visible in February, engines/econ_m.py), so its posted months fall one month short of the closed year",
-     until: "T-0051 (the plan is made before the market phase)"}

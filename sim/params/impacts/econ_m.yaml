@@ -1,0 +1,22 @@
+# Event inputs of econ_m (T-0051 item 4; format of every params/impacts/<engine>.yaml, D11 R7). Keyed by event kind (D3 section
+# 4.3); econ_m's `handles` are these keys. The handler turns the event into a multiplier on the month's utilisation:
+#   <kind>: {multiplier: power|labour_days|damage|demand,
+#            sectors_from: <event field holding a label>  | sectors: [econ sectors],
+#            form: <function in econ/monthly.py EVENT_FORMS>, params: {...}, assumption: <id>}
+# `sector_map` maps the labels the hazards give to econ sectors. An event whose label is not in the map has no effect and is
+# counted in econ_m.inputs_applied["unmapped"].
+strike:
+  multiplier: labour_days
+  sectors_from: sector
+  form: persons_days
+  params: {days_per_month: 25}
+  assumption: A-EM4
+# A-EM4 (Claude, weak): the share of a sector's labour days lost to a strike = persons x days / (employment x 25 working
+# days), capped at 1, taken in the month the event is handled (days beyond one month are not carried over). Employment is the
+# sector's workers in the year's plan (econ's labour allocation).
+sector_map:
+  "coir (Alappuzha)": coconut_coir
+  "cashew (Kollam)": cashew
+  "plantations (the high ranges)": plantations
+  "state transport": trade_transport_tourism
+  "textile mills (Thrissur and Kollam)": modern_mfg      # A-EM4: the mills are modern manufacturing (judgement, weak)

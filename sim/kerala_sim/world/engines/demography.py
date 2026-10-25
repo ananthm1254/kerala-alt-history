@@ -498,7 +498,7 @@ class Demography(BaseEngine):
             self._anchors = canon_anchors()
         return self._anchors
 
-    def _groups(self, world, y: int, which: str) -> dict | None:
+    def _groups(self, world, y: int, which: str, early: bool = False) -> dict | None:
         """persons by division x group at 1 January of `y` ('jan') or of y+1 ('next'): the World's population engine when it
         holds them, else the canon files."""
         try:
@@ -506,7 +506,9 @@ class Demography(BaseEngine):
         except KeyError:
             g = None
         if g and which in g:
-            return g[which]
+            # early: asked before the population engine has stepped into `y` (the econ plan at January, T-0051), so the groups
+            # held are those of y-1 and the January of y is their `next`
+            return g["next"] if early and which == "jan" else g[which]
         jan = self.anchors()["jan"]
         yy = y if which == "jan" else y + 1
         return jan.get(yy)
@@ -521,9 +523,9 @@ class Demography(BaseEngine):
         got = self.anchors()["vitals"].get(y)
         return float(got["deaths"]) if got else None
 
-    def _setup_state(self, world, tick: Tick) -> bool:
+    def _setup_state(self, world, tick: Tick, early: bool = False) -> bool:
         y = tick.year
-        jan = self._groups(world, y, "jan")
+        jan = self._groups(world, y, "jan", early=early)
         if jan is None:
             return False
         self.core = self.core or DemographyCore()

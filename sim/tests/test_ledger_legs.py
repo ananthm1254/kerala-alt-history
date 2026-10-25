@@ -320,7 +320,7 @@ def test_i6_mismatch_in_december_raises_from_1952(monkeypatch):
     w = _ToyWorld({"econ": {"plan": plan}})
     led = Ledger(opening=[])
     led.set_legs(SPEC)
-    # eleven months of posts: January missing, as with the econ_m of today (known conflict until T-0051)
+    # eleven months of posts: January missing, as with the econ_m before T-0051
     for m in range(2, 13):
         led.apply([_post(k, "firm", "hh", 1000.0 / 12.0, engine="econ_m") for k in
                    ("wage:private", "wage:public", "tax:direct", "tax:indirect", "gov_purchase:budget", "transfer:other")],
@@ -330,7 +330,8 @@ def test_i6_mismatch_in_december_raises_from_1952(monkeypatch):
     assert {f["check"] for f in res["failures"]} == {"i6"}
     with pytest.raises(InvariantError):
         check_totals(w, "1952-12", ledger=led, strict=True, known=[])
-    check_totals(w, "1952-12", ledger=led, strict=True, known=load_owners()["known_conflicts"])    # the listed pair
+    check_totals(w, "1952-12", ledger=led, strict=True, known=[{"check": "i6", "pair": ["econ_m", "econ"]}])   # a listed pair
+    assert not any(k["check"] == "i6" for k in load_owners()["known_conflicts"])    # none since T-0051: January is posted
     # with all twelve months it passes
     led.apply([_post(k, "firm", "hh", 1000.0 / 12.0, engine="econ_m") for k in
                ("wage:private", "wage:public", "tax:direct", "tax:indirect", "gov_purchase:budget", "transfer:other")], "1952-01")
