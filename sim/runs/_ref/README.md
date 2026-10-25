@@ -10,3 +10,7 @@ them, and no approval applies to them.
 - `_superseded/`: earlier references, moved here (never deleted) when `ref` replaces them.
 
 Refresh the reference at each merge that changes 1952 (D11 R3, Claude's step). Each refresh is logged in `runs/LOG.md`.
+
+**Not in git.** The reference folders are about 22 MB each and rebuild in about 12 s, so `.gitignore` keeps them out
+(only this README is committed). After a fresh clone, or when a diff needs it, rebuild with
+`python -m kerala_sim.world ref 1952` from `sim/`; the run is deterministic (seed 1952).
