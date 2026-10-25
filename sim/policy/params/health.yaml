@@ -1,0 +1,86 @@
+# Health programmes as dated parameters (T-0054). Their 1952 values are the status quo of approved canon; acts change them (C-1).
+# Canon quotes and the reasons are in sim/params/health.yaml `programmes:`.
+health.spray_coverage.travancore:
+  unit: share of the endemic population
+  default: 1.0
+  by: "canon:1949-07 H1 malaria control (A-L6, A-M50a)"
+  note: "canon: DDT spraying in Wayanad, the high ranges and the Ghat taluks; full effect from 1951; weak: no fraction in canon"
+  changes: []
+
+health.spray_coverage.cochin:
+  unit: share of the endemic population
+  default: 1.0
+  by: "canon:1949-07 H1 malaria control (A-L6, A-M50a)"
+  note: "canon: DDT spraying in Wayanad, the high ranges and the Ghat taluks; full effect from 1951; weak: no fraction in canon"
+  changes: []
+
+health.spray_coverage.malabar:
+  unit: share of the endemic population
+  default: 1.0
+  by: "canon:1949-07 H1 malaria control (A-L6, A-M50a)"
+  note: "canon: DDT spraying in Wayanad, the high ranges and the Ghat taluks; full effect from 1951; weak: no fraction in canon"
+  changes: []
+
+health.spray_coverage.canara:
+  unit: share of the endemic population
+  default: 0.0
+  by: "canon:1949-07 H1 malaria control (A-L6, A-M50a)"
+  note: "canon: DDT spraying in Wayanad, the high ranges and the Ghat taluks; full effect from 1951; weak: no fraction in canon"
+  changes: []
+
+health.vaccination_coverage.travancore:
+  unit: share of a focus vaccinated
+  default: 0.65
+  by: "canon:1950-07 H2 smallpox and cholera drive (A-M50f)"
+  note: "analogue: Ceylon 70-80% of births [W]; weak"
+  changes: []
+
+health.vaccination_coverage.cochin:
+  unit: share of a focus vaccinated
+  default: 0.65
+  by: "canon:1950-07 H2 smallpox and cholera drive (A-M50f)"
+  note: "analogue: Ceylon 70-80% of births [W]; weak"
+  changes: []
+
+health.vaccination_coverage.malabar:
+  unit: share of a focus vaccinated
+  default: 0.6
+  by: "canon:1950-07 H2 smallpox and cholera drive (A-M50f)"
+  note: "analogue: Ceylon 70-80% of births [W]; weak"
+  changes: []
+
+health.vaccination_coverage.canara:
+  unit: share of a focus vaccinated
+  default: 0.55
+  by: "canon:1950-07 H2 smallpox and cholera drive (A-M50f)"
+  note: "analogue: Ceylon 70-80% of births [W]; weak"
+  changes: []
+
+health.sanitation_index.travancore:
+  unit: index 0..1
+  default: 0.3
+  by: "canon:1950-07 H2 water drive"
+  note: "canon names the drive, no level; only differences matter (U04); weak"
+  changes: []
+
+health.sanitation_index.cochin:
+  unit: index 0..1
+  default: 0.3
+  by: "canon:1950-07 H2 water drive"
+  note: "canon names the drive, no level; only differences matter (U04); weak"
+  changes: []
+
+health.sanitation_index.malabar:
+  unit: index 0..1
+  default: 0.3
+  by: "canon:1950-07 H2 water drive"
+  note: "canon names the drive, no level; only differences matter (U04); weak"
+  changes: []
+
+health.sanitation_index.canara:
+  unit: index 0..1
+  default: 0.3
+  by: "canon:1950-07 H2 water drive"
+  note: "canon names the drive, no level; only differences matter (U04); weak"
+  changes: []
+

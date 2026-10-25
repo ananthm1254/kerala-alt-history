@@ -100,6 +100,7 @@ hazards:
     section: society
     importance: high
     note: "A-HZ8"
+    native_until: "1951-12"     # T-0054: the health engine owns epidemics from 1952-01 (its own draws of imports)
     mults:
       - {name: "food stress", rule: {linear: food_short, a: 1, b: 2}}
       - {name: "monsoon", rule: {months: [6, 7, 8], then: 1.5, else: 1.0}}

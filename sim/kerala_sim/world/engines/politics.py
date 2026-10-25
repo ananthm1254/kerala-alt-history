@@ -6,7 +6,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
-from ..errors import ModeError
+from ..errors import ModeError, ShadowLeak
 from ...politics import report
 from ...politics.world import PoliticalWorld
 from .. import news
@@ -83,6 +83,7 @@ class Politics(BaseEngine):
         "agriculture.food",
         "money.month",
         "~hazards.outcomes",
+        "~health.new_outbreaks",
         "effects.news",
         "~legislature.constitution",
         "~effects.facts",
@@ -183,6 +184,14 @@ class Politics(BaseEngine):
                 lagged = world.get("~hazards.outcomes", self.key) or {}
             except KeyError:
                 lagged = {}
+            if world.mode_of("health", tick.year) == "native":
+                # from 1952 epidemics come from the health engine, not the hazards catalogue (T-0054): a new outbreak last month is
+                # the same news as the catalogue's `epidemic` (politics_news.yaml)
+                try:
+                    if world.get("~health.new_outbreaks", self.key):
+                        lagged = {**lagged, "epidemic": {}}
+                except (KeyError, ShadowLeak):
+                    pass
             self.news_active += news.from_hazards(lagged, self._news_cfg, prev_label(tick.label))
         self._last_was_import = False
         self.news_active += news.dated_for(tick.label, self._news_cfg)

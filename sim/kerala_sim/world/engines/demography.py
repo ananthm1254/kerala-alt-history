@@ -22,6 +22,7 @@ from ...politics import geography
 from ...politics.params import DEFAULTS as POLITICS_DEFAULTS
 from .. import crosswalk
 from ..contract import BaseEngine, Result, Tick
+from ..errors import ShadowLeak
 from ..kits.cohort import A, Cohort, MonthOut, Rates, mx_from_e0
 
 DIVS = ("travancore", "cochin", "malabar", "canara")
@@ -277,10 +278,13 @@ class DemographyCore:
         """(4, 3) group offsets -> (4, 1, 5) per community (the three Hindu communities share the Hindu offset)."""
         return np.stack([fert[:, 0], fert[:, 0], fert[:, 0], fert[:, 1], fert[:, 2]], axis=1)[:, None, :]
 
-    def step_full(self, off: Offsets, inn: np.ndarray | None = None) -> MonthOut:
+    def step_full(self, off: Offsets, inn: np.ndarray | None = None, mort_extra: np.ndarray | None = None) -> MonthOut:
+        """`mort_extra` (4, A): the factor of the mortality inputs (T-0054, A-HE-5) by division and single age, on top of the offset."""
         flat = self.flat()
         c = Cohort(flat)
         mort = off.mort[np.maximum(self.unit_div, 0)][:, None, None, None]
+        if mort_extra is not None:
+            mort = mort * np.asarray(mort_extra, float)[np.maximum(self.unit_div, 0)][:, :, None, None]
         fert = self._fert_c(off.fert)[np.maximum(self.unit_div, 0)]
         out = c.step_month(self.rates_full, mort_mult=mort, fert_mult=fert, inn=inn)
         self.N = c.N.reshape(N_SLOTS, N_CLASS, A, 2, 5)
@@ -478,7 +482,7 @@ class Demography(BaseEngine):
     cadence = frozenset({"M"})
     phase = "physical"
     after = ("population",)
-    reads = ("population.groups", "population.vitals", "society.rows", "~flows.year")
+    reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult")
     writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes")
 
     def __init__(self) -> None:
@@ -493,6 +497,22 @@ class Demography(BaseEngine):
         self._anchors: dict | None = None
 
     # ---- helpers
+    def mort_extra(self, world, tick: Tick) -> np.ndarray | None:
+        """The product of the `mort_inputs` of params/demography_v2.yaml (T-0054 item 4, H01; A06 later) that are in force at
+        `tick`: each a channel with (division, age) values, multiplying the base mortality from its `from` month. Before that
+        month, and when the channel has no value, it is ignored, so the 1949-51 conditioning is as it was. None if no input applies."""
+        extra = None
+        for inp in load_cfg().get("mort_inputs") or []:
+            if tick.label < str(inp["from"]):
+                continue
+            try:
+                v = world.get(inp["channel"], self.key)
+            except (KeyError, ShadowLeak):
+                continue
+            arr = np.asarray(v, float)
+            extra = arr.copy() if extra is None else extra * arr
+        return extra
+
     def anchors(self) -> dict:
         if self._anchors is None:
             self._anchors = canon_anchors()
@@ -601,7 +621,7 @@ class Demography(BaseEngine):
         self.unmapped_flows.update(unmapped)
 
         before = float(self.core.N.sum())
-        out = self.core.step_full(self.off, inn=inn)
+        out = self.core.step_full(self.off, inn=inn, mort_extra=self.mort_extra(world, tick))
         births, deaths = self.core.births_deaths(out)
         after = float(self.core.N.sum())
         gap = after - (before + float(out.births.sum()) - float(out.deaths.sum()) - float(out.out.sum()) + float(out.inn.sum()))
