@@ -315,6 +315,26 @@ def test_no_literacy_jump_at_the_handover(year1952):
     assert lab["lit_dem_ref"] == pytest.approx(lab["demography_literacy"], abs=1e-5)
 
 
+def test_literacy_moves_by_demographys_change_only():
+    """1952-53: econ's literacy input of 1953 minus that of 1952 equals the change of demography's schooled share (the own path
+    does not add its trend: the level is frozen at the handover, T-0051 review)."""
+    w = _w1952()
+    runner.run(w, "1952-01", "1953-01", canon_source=CanonSource())
+    lab = w.state["econ"]["check"]["labour"]
+    assert lab["year"] == 1953
+    first = w.by_key["econ"].model.ext_labour[1952]["literacy"]
+    assert lab["own_lit_ref"] == pytest.approx(first, abs=1e-9)
+    assert lab["literacy"] - first == pytest.approx(lab["demography_literacy"] - lab["lit_dem_ref"], abs=1e-9)
+    assert lab["literacy"] != pytest.approx(first, abs=1e-9)
+
+
+def test_january_plan_sees_the_december_debt_service_entry():
+    """The load at the turn of the year has no lagged values; the plan reads the held ledger instead (T-0051 review)."""
+    w = _w1952()
+    runner.run(w, "1952-01", "1952-01", canon_source=CanonSource())
+    assert "DEV-1952-debt" in [e.id for e in w.by_key["econ"].model.ledger]
+
+
 # ------------------------------------------------------------------------------------------------------ item 8
 def test_rice_profile_applies_to_the_paddy_share_only():
     k = monthly.paddy_share()

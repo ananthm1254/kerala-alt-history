@@ -114,19 +114,29 @@ class EconAnnual(BaseEngine):
 
         world.put("econ.check", check, self.key)
 
+    def _ledger_read(self, world, pre: str, path: str) -> list:
+        """A ledger of effects or development. `pre` "~" reads last month's value; a World loaded at the turn of the year has
+        no lagged values (`World.lag` is not saved), and the engine has not stepped yet this month (public phase, after the
+        decide phase), so the held value is last month's: the December entries (the debt service of the new year,
+        `DEV-<y>-debt`) are read from it (T-0051 review: the plan had lost that line)."""
+        try:
+            return world.get(pre + path, self.key) or []
+        except (KeyError, ShadowLeak):      # a ledger of a shadow engine is not read (a re-plan after a load can meet one)
+            pass
+        if pre:
+            try:
+                return world.get(path, self.key) or []
+            except (KeyError, ShadowLeak):
+                pass
+        return []
+
     def make_plan(self, world, y: int, lag: bool = False, publish: bool = True) -> list:
         """The January plan of year y (the same call whoever makes it): the ledger entries from effects and development
         (`lag`: from last month's values, as the econ_plan engine reads them), the model advanced to y (to y-1 and planned
         when econ_m is native, split), and `econ.plan` published. Returns the proposals of late ledger entries."""
         pre = "~" if lag else ""
-        try:
-            effects_ledger = world.get(pre + "effects.ledger", self.key) or []
-        except (KeyError, ShadowLeak):      # a ledger of a shadow engine is not read (a re-plan after a load can meet one)
-            effects_ledger = []
-        try:
-            dev_ledger = world.get(pre + "development.ledger", self.key) or []
-        except (KeyError, ShadowLeak):
-            dev_ledger = []
+        effects_ledger = self._ledger_read(world, pre, "effects.ledger")
+        dev_ledger = self._ledger_read(world, pre, "development.ledger")
 
         if self.model is None:
             self._ensure_model(y - 1)
@@ -174,7 +184,8 @@ class EconAnnual(BaseEngine):
           wpr      = econ's own participation rate x (the working-age share, 15-59, of demography.N over the share it had
                      when it first supplied econ): the age structure moves the rate, the level stays econ's (weak: demography.act
                      classes every person aged 15+ as an occupied class, so it cannot give a participation rate);
-          literacy = econ's own path (A-EC42, the measure its productivity elasticity was calibrated on) + the change of demography's
+          literacy = econ's own A-EC42 literacy (the measure its productivity elasticity was calibrated on) in the first year demography supplied it,
+                     held there, + the change of demography's
                      schooled share (any schooling, among the ages demography.edu covers) since the first year it supplied econ:
                      a difference, because both are shares in points and the own path is in points; the two measures differ in
                      level (0.456 against 0.534 in 1952), so the level stays econ's and only the movement comes from demography.
@@ -219,13 +230,14 @@ class EconAnnual(BaseEngine):
         lit_dem = float((Ng * edu[..., 1:].sum(axis=-1)).sum() / max((Ng * defined).sum(), 1e-9))
         lit_ref = float(prev["lit_dem_ref"]) if prev and prev.get("lit_dem_ref") is not None else lit_dem
         own_lit = float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par))
-        lit = min(max(own_lit + lit_dem - lit_ref, 0.0), 1.0)
+        own_ref = float(prev["own_lit_ref"]) if prev and prev.get("own_lit_ref") is not None else own_lit
+        lit = min(max(own_ref + lit_dem - lit_ref, 0.0), 1.0)       # econ's level frozen at the handover; only demography's change moves it
         self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
         check = dict(world.get("econ.check", self.key) or {}) if "check" in world.state.get("econ", {}) else {}
         check["labour"] = {
             "year": y, "pop_thousand": pop_k, "wpr_pct": wpr, "literacy": lit,
             "own_pop_thousand": round(float(own.pop), 3), "own_wpr_pct": round(float(own.wpr), 4),
-            "own_literacy": round(own_lit, 5), "demography_literacy": round(lit_dem, 5), "lit_dem_ref": lit_ref,
+            "own_literacy": round(own_lit, 5), "demography_literacy": lit_dem, "lit_dem_ref": lit_ref, "own_lit_ref": own_ref,
             "wa_share": round(wa_share, 6), "wa_share_ref": ref,
             "source": "demography core N and edu at the end of the month before (A-EC43b)"}
         world.put("econ.check", check, self.key)
