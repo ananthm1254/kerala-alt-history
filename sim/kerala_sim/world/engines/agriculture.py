@@ -7,15 +7,37 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from .. import drivers
 from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
+
+RICE_SERIES = "rice_export"       # the drivers' rice price (Bangkok, Baht per 60 kg): the border price of imported rice
+RICE_BASE_LABEL = "1948-07"       # the 1948 annual average (A-DR2 places a "year" row at July): the benchmark year of A-FB4
 
 
 @functools.lru_cache(maxsize=None)
 def import_cost_lakh_per_tonne() -> float:
-    """A-FB4: the landed cost of imported rice, from params/econ_benchmark_1948.yaml (Rs per tonne), in Rs lakh."""
+    """A-FB4: the landed cost of imported rice in the 1948 benchmark year, from params/econ_benchmark_1948.yaml (Rs per
+    tonne), in Rs lakh."""
     bench = yaml.safe_load((paths.SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))
     return float(bench["accounts"]["rice_import_cost_rs_t"]) / 1e5
+
+
+@functools.lru_cache(maxsize=None)
+def _rice_price_1948() -> float:
+    """The 1948 annual-average rice price, without overrides: the base of the index."""
+    return float(drivers.price(RICE_SERIES, RICE_BASE_LABEL, ovr=[])[0])
+
+
+def rice_price_index(label: str) -> float:
+    """The drivers' rice price at `label` (with any driver overrides) over its 1948 annual average (1.0 in 1948)."""
+    return float(drivers.price(RICE_SERIES, label)[0]) / _rice_price_1948()
+
+
+def landed_cost_lakh_per_tonne(label: str) -> float:
+    """A-FB4 indexed (T-0052 item 4): the 1948 landed cost moved with the drivers' rice price index. It changes the
+    import post's amount only; the tonnage and agriculture's indicators do not depend on it."""
+    return import_cost_lakh_per_tonne() * rice_price_index(label)
 
 
 def prev_label(label: str) -> str:
@@ -54,7 +76,7 @@ class Agriculture(BaseEngine):
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
         imports_t = float(food.get("imports_t", 0.0))
-        cost_lakh = imports_t * import_cost_lakh_per_tonne()  # A-FB4
+        cost_lakh = imports_t * landed_cost_lakh_per_tonne(tick.label)  # A-FB4, indexed to the rice price (T-0052)
         posts: list[dict] = []
         if cost_lakh > 0:
             posts.append({

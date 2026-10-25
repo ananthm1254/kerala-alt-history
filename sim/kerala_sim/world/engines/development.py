@@ -413,5 +413,8 @@ class Development(BaseEngine):
             self.ledger = data.get("ledger", [])
             self.revenue = {int(k): float(v) for k, v in data.get("revenue", {}).items()}
             self.interest_due = {int(k): float(v) for k, v in data.get("interest_due", {}).items()}
+            if "interest_due" not in data and self.state:
+                # a World saved before T-0048 item 8: rebuild what the kit computed (T-0052 item 7)
+                self.interest_due = devkit.interest_due_from_state(self.state, max(self.history) if self.history else None)
         if self.cfg is None:
             self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)

@@ -72,10 +72,10 @@ rules:
   - {kind: "fund", engine: development, type: legs, why: "the Fund pays the account credit out of its deposits at the banks",
      legs: [{instrument: deposits, frm: rbk, to: bank, direction: decrease, frm_sub: fund_cash, to_sub: main}]}
   # the Development Fund's own legs (engines/development.py account_posts)
-  - {kind: "gov_purchase:development", engine: development, type: own, engine_legs: ["dev_deposit:spend"]}
-  - {kind: "interest:overdraft", engine: development, type: own, engine_legs: ["dev_deposit:overdraft"]}
-  - {kind: "interest:private_credit", engine: development, type: own, engine_legs: ["dev_deposit:private_receipts"]}
-  - {kind: "default:private_credit", engine: development, type: own, engine_legs: ["default:private_credit (loans decrease)"]}
+  - {kind: "gov_purchase:development", type: own, engine_legs: ["dev_deposit:spend"]}
+  - {kind: "interest:overdraft", type: own, engine_legs: ["dev_deposit:overdraft"]}
+  - {kind: "interest:private_credit", type: own, engine_legs: ["dev_deposit:private_receipts"]}
+  - {kind: "default:private_credit", type: own, engine_legs: ["default:private_credit (loans decrease)"]}
   - {kind: "dev_deposit:", type: leg}
   - {kind: "loan:private_credit", type: leg}
   - {kind: "repay:private_credit", type: leg}
