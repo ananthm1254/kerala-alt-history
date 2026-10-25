@@ -8,7 +8,8 @@
 //   KERALA_MAX_HAIKU_SUBAGENTS       total Haiku spawns per session, counted apart (default 20; user, 2026-10-25)
 //   KERALA_HAIKU_AGENTS              comma list of agent types that run on Haiku (default "scout"); a spawn with
 //                                    model "haiku" also counts as Haiku
-//   KERALA_MAX_CONCURRENT_SUBAGENTS  running at once, all models together (default 2)
+//   KERALA_MAX_CONCURRENT_SUBAGENTS  non-Haiku subagents running at once (default 2)
+//   KERALA_MAX_CONCURRENT_HAIKU      Haiku subagents running at once, counted apart (default 5; user, 2026-10-25)
 // Reset a session's counter by deleting its file in <tmp>/claude-subagent-limit/.
 const fs = require("fs");
 const os = require("os");
@@ -18,6 +19,7 @@ const MAX_TOTAL = parseInt(process.env.KERALA_MAX_SUBAGENTS || "6", 10);
 const MAX_HAIKU = parseInt(process.env.KERALA_MAX_HAIKU_SUBAGENTS || "20", 10);
 const HAIKU_AGENTS = (process.env.KERALA_HAIKU_AGENTS || "scout").split(",").map((s) => s.trim());
 const MAX_CONCURRENT = parseInt(process.env.KERALA_MAX_CONCURRENT_SUBAGENTS || "2", 10);
+const MAX_CONCURRENT_HAIKU = parseInt(process.env.KERALA_MAX_CONCURRENT_HAIKU || "5", 10);
 const STALE_MS = 60 * 60 * 1000; // a "running" entry older than this is assumed dead
 
 let raw = "";
@@ -34,11 +36,17 @@ process.stdin.on("end", () => {
   let state = { total: 0, running: [] };
   try { state = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
   const now = Date.now();
-  state.running = (state.running || []).filter((t) => now - t < STALE_MS);
+  // running entries are {t, h} (h: a Haiku spawn); bare numbers from older files count as non-Haiku
+  state.running = (state.running || [])
+    .map((e) => (typeof e === "number" ? { t: e, h: false } : e))
+    .filter((e) => now - e.t < STALE_MS);
   const save = () => fs.writeFileSync(file, JSON.stringify(state));
 
   if (input.hook_event_name === "SubagentStop") {
-    state.running.shift();
+    // Free a slot of the same kind when the event names the agent type; otherwise free the oldest.
+    const at = input.agent_type || input.subagent_type;
+    const i = at ? state.running.findIndex((e) => e.h === HAIKU_AGENTS.includes(at)) : -1;
+    state.running.splice(i >= 0 ? i : 0, 1);
     save();
     process.exit(0);
   }
@@ -62,16 +70,19 @@ process.stdin.on("end", () => {
     );
     process.exit(2);
   }
-  if (state.running.length >= MAX_CONCURRENT) {
+  const runningKind = state.running.filter((e) => e.h === haiku).length;
+  const cap = haiku ? MAX_CONCURRENT_HAIKU : MAX_CONCURRENT;
+  if (runningKind >= cap) {
     process.stderr.write(
-      `Concurrent subagent limit reached: ${state.running.length}/${MAX_CONCURRENT} running ` +
-      `(KERALA_MAX_CONCURRENT_SUBAGENTS). Wait for one to finish before spawning ${who}.`
+      `Concurrent ${haiku ? "Haiku " : ""}subagent limit reached: ${runningKind}/${cap} running ` +
+      `(${haiku ? "KERALA_MAX_CONCURRENT_HAIKU" : "KERALA_MAX_CONCURRENT_SUBAGENTS"}). ` +
+      `Wait for one to finish before spawning ${who}.`
     );
     process.exit(2);
   }
   if (haiku) state.haiku += 1;
   else state.total += 1;
-  state.running.push(now);
+  state.running.push({ t: now, h: haiku });
   save();
   process.exit(0);
 });
