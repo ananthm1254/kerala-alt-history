@@ -53,6 +53,11 @@ review: sim-validator (Opus) after Claude's review
      - beds and dispensaries per head, from `development.health` and later T-0058;
      - **A-HE-3**, replacing the CDR cut that development applies to legacy population.
    - **Output:** `mort_mult[div, age]`, the factor on demography's base mortality, plus cases and deaths by disease.
+1b. **Demography's arrays saved as arrays** (found in the T-0050 review).
+   - A saved World holds demography's channels (`demography.N`, `edu`, `act` and the like) in `world.json` as JSON
+     lists: about 7.5 MB in the 1952 reference. `World.save` sends only numpy arrays to npz.
+   - Write those channels as numpy arrays, so they save to npz.
+   - Test: a saved and reloaded 1952 World gives identical demography arrays, and `world.json` is under 1 MB.
 2. **Data** (`data/manual/health_1945_1965.csv`): one row per figure used, with source URL, quote and tag. At least:
    - Ceylon CDR 1945–55 and its malaria deaths;
    - Kerala or Travancore-Cochin CDR and IMR for 1951–61, where known;

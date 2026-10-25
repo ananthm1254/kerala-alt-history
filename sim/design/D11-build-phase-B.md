@@ -53,6 +53,12 @@ interpreter, write `BLOCKED:` when stuck, and commit after each numbered item.
   - reports `world diff` against the current reference;
   - explains each canon-facing indicator that moves by more than 1%, with the row that moves it.
 - Claude refreshes the reference at each merge (`python -m kerala_sim.world ref 1952`, T-0050).
+- **The reference is not in git.** It is about 22 MB and deterministic, and rebuilds in about 12 s. Each checkout or
+  worktree runs `world ref 1952` before diffing (T-0050 review).
+- **Findings in the first reference** (T-0050), for the tasks named:
+  - the CPI spikes from 344.6 to 351.5, 376.9 and 357.9 in single months (T-0056 explains or fixes them);
+  - no hazard fires in all of 1952, strikes included (T-0057 checks the rates);
+  - the rice stock falls to 0.75 months in July (T-0053).
 
 **R4. Matrix rows and channel tests.**
 - Each matrix row a task builds gets a test in `tests/test_channels.py` (the D4 perturbation, with the sign and the

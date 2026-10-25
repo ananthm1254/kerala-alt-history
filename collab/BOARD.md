@@ -4,7 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
-| T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | cli (Gemini; Haiku fallback) | open | - | ready; wave 1 (D11) |
+| T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | Haiku subagent (agy quota out) | reviewed (merged) | agy/T-0050 | 450 pass; P' fixture 35 diffs, all 1951-01..02 from approved canon; reference run kept out of git (22 MB); 1952 CPI spikes and zero hazards noted |
 | T-0052 | Money legs that close I-3; stock owners; I-5 and I-6 in World code (B-12b) | cli (Gemini; Haiku fallback) | open | - | ready; wave 1, beside T-0050 (D11) |
 | T-0051 | econ_m native from 1952: input registry, flows by sector, plan order (B-12a) | cli (Gemini; Haiku fallback) | open | - | ready; wave 2, after T-0050 (D11) |
 | T-0054 | Health v1: diseases, malaria stock model, mortality to demography (B-3) | cli (Gemini; Haiku fallback) | open | - | ready; wave 2; R-B-H first; sim-validator after (D11) |
