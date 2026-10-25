@@ -66,6 +66,7 @@ class Result:
     registry: list[dict] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
     posts: list = field(default_factory=list)
+    bus: list = field(default_factory=list)     # typed items (T-0050): dispatched to handles, logged, never in events
 
     def merge(self, other: "Result") -> None:
         """Extend the lists and update the indicators dict with other's (other wins on a key clash)."""
@@ -76,6 +77,7 @@ class Result:
         self.registry.extend(other.registry)
         self.assumptions.extend(other.assumptions)
         self.posts.extend(other.posts)
+        self.bus.extend(other.bus)
 
 
 class BaseEngine:
@@ -119,3 +121,16 @@ class BaseEngine:
 
     def load(self, folder: Path) -> None:
         """Inverse of save. Default: nothing."""
+
+    def export_state(self) -> dict:
+        """The state a v2 successor needs (the twin side of the handover, D11 R2). Default: not provided."""
+        raise NotImplementedError(f"{self.key}: export_state")
+
+    def import_v2_state(self, state: dict) -> None:
+        """Take over the state of the shadow twin at the first v2 month. Default: not provided."""
+        raise NotImplementedError(f"{self.key}: import_v2_state")
+
+    def handover_from_twin(self, world, twin) -> None:
+        """Called once by the runner, before this engine's first step in a v2 month (`World.v2`), when a twin
+        `<key>_v2` exists. Default: copy the twin's exported state into this engine."""
+        self.import_v2_state(twin.export_state())

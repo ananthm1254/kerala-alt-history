@@ -11,6 +11,7 @@ REQUIRED = ("id", "kind", "date", "source")
 _TAXONOMY_CACHE: dict | None = None
 _COUNTERS: dict[str, int] = {}
 _CURRENT_LABEL: str = ""
+_MADE_IDS: set[str] = set()     # ids made by make_event in the current month (bus validation, T-0050 item 1)
 
 
 def load_taxonomy(path=None) -> dict:
@@ -28,6 +29,12 @@ def reset_counters(label: str) -> None:
     global _CURRENT_LABEL, _COUNTERS
     _CURRENT_LABEL = label
     _COUNTERS.clear()
+    _MADE_IDS.clear()
+
+
+def is_made(ev) -> bool:
+    """True if `ev` is a dict that make_event returned in the current month (the runner's bus check)."""
+    return isinstance(ev, dict) and ev.get("id") in _MADE_IDS
 
 
 def make_event(kind: str, source: str, tick, day: int = 1, **fields) -> dict:
@@ -54,8 +61,10 @@ def make_event(kind: str, source: str, tick, day: int = 1, **fields) -> dict:
     section = fields.pop("section", kind_meta.get("section"))
     importance = fields.pop("importance", kind_meta.get("importance"))
 
+    ev_id = f"ev-{tick.label}-{source}-{n:04d}"
+    _MADE_IDS.add(ev_id)
     return {
-        "id": f"ev-{tick.label}-{source}-{n:04d}",
+        "id": ev_id,
         "kind": kind,
         "date": {"y": tick.year, "m": tick.month, "day": day},
         "source": source,

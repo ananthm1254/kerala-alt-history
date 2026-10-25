@@ -32,3 +32,6 @@ sim/data/processed/econ/
 
 # Monthly World snapshots of steering runs (T-0042, ~2 MB a month): kept on disk for rollback, not committed
 sim/runs/*/snapshots/
+
+# Reference runs (D11 R3, ~22 MB each): rebuilt in ~12 s by `python -m kerala_sim.world ref 1952`; only the README is committed
+sim/runs/_ref/*/

@@ -1,0 +1,567 @@
+{
+ "about": "T-0050 item 5: differences allowed in canon parity P' (tests/test_canon_parity_B.py). Generated from a fresh 1947-08..1951-02 run (seed 1950, canon imports) of the merged code, compared with world-1947-08_1951-02-month-1950-s1950 through normalise and comparable. Nothing else may differ.",
+ "reasons": {
+  "A": "1951-01 draw wb_sengulam_month: the 1951 negotiation menus gained this draw after the 1950 run was approved (params/negotiations/1951.yaml, commits 94f1f73, 85cf5e4, 16218bd; T-0049 summary item 2). The approved 1950 run never drew it.",
+  "B": "1951-02 legislature: A-LG-H1 (commit 56bdf6f). The House elected in February 1951 takes its seats: the government holds 97 of 160 seats instead of the old House's 140, and the ministers who lost their seats leave the cabinet (T-0049 summary item 2). Ten legislature indicators and the events that follow from it differ in 1951-02."
+ },
+ "counts": {
+  "A": 1,
+  "B_events": 24,
+  "B_indicators": 10
+ },
+ "differences": [
+  {
+   "month": "1951-01",
+   "list": "draws",
+   "side": "run",
+   "item": {
+    "draw": 0.4593862067433271,
+    "id": "wb_sengulam_month",
+    "kind": "negotiation",
+    "mods": {},
+    "negotiation": "If the World Bank's appraisal runs into 1952: the month of its answer",
+    "outcome": "1952-12",
+    "probs": {
+     "1952-06": 0.35,
+     "1952-12": 0.4,
+     "1953-06": 0.25
+    }
+   },
+   "reason": "A"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "1 February",
+    "importance": "high",
+    "iso": "1951-02-01",
+    "links": [],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The new House takes its seats: 160 members; ministers who lost their seats leave the cabinet: K. Kelappan (Revenue and Land), N. P. Raman (Public Works), M. Mammu Haji (Health)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "12 February",
+    "importance": "low",
+    "iso": "1951-02-12",
+    "links": [
+     "O. M. Koya Haji"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "[[O. M. Koya Haji]] (CPK) raises a question of privilege over the arrest of a member without intimation to the Speaker; the Speaker refers it to the Committee of Privileges."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "13 February",
+    "importance": "low",
+    "iso": "1951-02-13",
+    "links": [
+     "Communist Party of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Communist Party of Kerala]] members walk out after the Speaker refused consent to its adjournment motion on unemployment among the educated (the matter was not of recent occurrence)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "15 February",
+    "importance": "low",
+    "iso": "1951-02-15",
+    "links": [
+     "Community lists"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Community lists]] members walk out after the Speaker refused consent to its adjournment motion on the Tamil and Kannada taluks (the matter was not of recent occurrence)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "15 February",
+    "importance": "low",
+    "iso": "1951-02-15",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The Constituent Assembly sits 2 days this month; 11 articles adopted (165 of 215), 47 amendments moved."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "19 February",
+    "importance": "low",
+    "iso": "1951-02-19",
+    "links": [
+     "P. Ali Haji"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "Private members' business: introduced, Kerala Kudikidappukar (Protection from Eviction) Bill, 1951 ([[R. A. Kunhan]], CPK); Kerala Removal of Social Disabilities Bill, 1951 ([[A. Vasudevan Warrier]], LIST); [[P. Ali Haji]] (ML) moves a resolution urging fair-price shops in every village, which is negatived."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "23 February",
+    "importance": "low",
+    "iso": "1951-02-23",
+    "links": [
+     "Communist Party of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Communist Party of Kerala]] members walk out after the Speaker refused consent to its adjournment motion on evictions of tenants in Malabar and the land campaign (it did not concern the government's responsibility)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "24 February",
+    "importance": "low",
+    "iso": "1951-02-24",
+    "links": [
+     "Kerala Entertainment Tax (Amendment) Act 1951"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "law",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Amendment) Act 1951]] (Act 1 of 1951)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "26 February",
+    "importance": "low",
+    "iso": "1951-02-26",
+    "links": [
+     "Kerala Irrigation (Amendment) Act 1951"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "law",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1951]] (Act 2 of 1951)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "27 February",
+    "importance": "low",
+    "iso": "1951-02-27",
+    "links": [
+     "Community lists"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Community lists]] members walk out after the Speaker refused consent to its adjournment motion on the price of rice and the ration (a calling-attention notice was the proper course)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "27 February",
+    "importance": "low",
+    "iso": "1951-02-27",
+    "links": [
+     "Kerala Essential Commodities (Control) Act 1951"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "law",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Essential Commodities (Control) Act 1951]] (Act 3 of 1951) (introduced as the Kerala Essential Commodities (Control) Bill, 1950; the Act takes the year of assent)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "28 February",
+    "importance": "low",
+    "iso": "1951-02-28",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The February–March session, 1951 ends; the Assembly is prorogued after 17 sittings (839 question notices, 158 oral answers; 10 adjournment notices, 0 admitted; 7 divisions; 4 walkouts); questions led by land (39%), caste (20%), prices (13%)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "5 February",
+    "importance": "low",
+    "iso": "1951-02-05",
+    "links": [],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "outcome": false,
+    "period": "1951-02",
+    "probability": 0.137,
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "draws",
+    "text": "No-confidence notice in the February–March session, 1951: p = 0.137, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)"
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "5 February",
+    "importance": "medium",
+    "iso": "1951-02-05",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the February–March session, 1951 (17 sittings planned, 5 February – 28 February); the session opens with an address by [[Chithira Thirunal|the Maharaja]]. Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 97 of 160 seats."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "run",
+   "item": {
+    "date": "8 February",
+    "importance": "low",
+    "iso": "1951-02-08",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The motion of thanks on the Maharaja's address is adopted after 3 days' debate; 11 opposition amendments are moved and negatived, the principal one by division, lost 56–95."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "12 February",
+    "importance": "low",
+    "iso": "1951-02-12",
+    "links": [
+     "K. Kunhiraman"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "[[K. Kunhiraman]] (CPK) raises a question of privilege over a newspaper report of the select committee's proceedings; the Speaker refers it to the Committee of Privileges."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "14 February",
+    "importance": "low",
+    "iso": "1951-02-14",
+    "links": [
+     "Muslim League"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Muslim League]] members walk out after the Speaker refused consent to its adjournment motion on communal tension after partition (it could be raised in the debate on the bill)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "15 February",
+    "importance": "low",
+    "iso": "1951-02-15",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The Constituent Assembly sits 4 days this month; 11 articles adopted (165 of 215), 47 amendments moved."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "19 February",
+    "importance": "low",
+    "iso": "1951-02-19",
+    "links": [
+     "K. G. Ibrahim Moulavi"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "Private members' business; [[K. G. Ibrahim Moulavi]] (ML) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "27 February",
+    "importance": "low",
+    "iso": "1951-02-27",
+    "links": [
+     "Kerala Irrigation (Amendment) Act 1951"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "law",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1951]] (Act 1 of 1951)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "28 February",
+    "importance": "low",
+    "iso": "1951-02-28",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The February–March session, 1951 ends; the Assembly is prorogued after 17 sittings (909 question notices, 150 oral answers; 7 adjournment notices, 0 admitted; 6 divisions; 1 walkouts); questions led by land (46%), caste (20%), wages (8%)."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "5 February",
+    "importance": "low",
+    "iso": "1951-02-05",
+    "links": [],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "outcome": false,
+    "period": "1951-02",
+    "probability": 0.0491,
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "draws",
+    "text": "No-confidence notice in the February–March session, 1951: p = 0.049, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)"
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "5 February",
+    "importance": "medium",
+    "iso": "1951-02-05",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the February–March session, 1951 (17 sittings planned, 5 February – 28 February); the session opens with an address by [[Chithira Thirunal|the Maharaja]]. Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 140 of 160 seats."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "events",
+   "side": "approved",
+   "item": {
+    "date": "8 February",
+    "importance": "low",
+    "iso": "1951-02-08",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "marker": "(S: world-1947-08_1951-02-month-1950-s1950)",
+    "period": "1951-02",
+    "run_id": "world-1947-08_1951-02-month-1950-s1950",
+    "section": "politics",
+    "text": "The motion of thanks on the Maharaja's address is adopted after 3 days' debate; 11 opposition amendments are moved and negatived, the principal one by division, lost 18–135."
+   },
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_acts",
+   "run": 3,
+   "approved": 1,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_adjournment_notices",
+   "run": 10,
+   "approved": 7,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_amendments_adopted",
+   "run": 3,
+   "approved": 1,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_amendments_moved",
+   "run": 11,
+   "approved": 3,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_calling_attention",
+   "run": 6,
+   "approved": 15,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_divisions",
+   "run": 7,
+   "approved": 6,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_pmb_introduced",
+   "run": 2,
+   "approved": 0,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_questions_notices",
+   "run": 839,
+   "approved": 909,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_questions_oral",
+   "run": 158,
+   "approved": 150,
+   "reason": "B"
+  },
+  {
+   "month": "1951-02",
+   "list": "indicators",
+   "key": "leg_walkouts",
+   "run": 4,
+   "approved": 1,
+   "reason": "B"
+  }
+ ]
+}

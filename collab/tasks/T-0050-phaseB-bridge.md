@@ -1,5 +1,5 @@
-status: open
-runner: cli
+status: reviewed
+runner: Haiku subagent (agy weekly quota out until about 2026-10-28)
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
 phase: B, wave 1 (B-0 in `sim/design/D11-build-phase-B.md`)
@@ -147,4 +147,17 @@ depends: gate A (T-0049); runs alongside T-0052 (disjoint Scope)
 - `sim/backtests/bt_phaseA_1949_51.py`, `collab/reports/T-0049.md`
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-25: accepted.** 450 tests pass, including P′, `test_parity_1951.py` and `test_phaseA_1949_51.py`;
+`world list` order unchanged.
+- **P′ fixture.** It holds 35 differences, all in 1951-01..02 and all from approved canon: reason A (the
+  `wb_sengulam_month` draw) and reason B (A-LG-H1, the new House). The spec's "15 events" counted only the new-House
+  side; the fixture's 24 events count both sides (15 new, 9 old). Accepted: both sides are real differences.
+- **Design additions, accepted:** `by` and `variants` in `event_map.yaml`; handler bus items are logged but not
+  dispatched (dispatch comes with T-0055); `write_run(folder=)`; `runs/LOG.md`.
+- **The 1952 reference is kept out of git** (22 MB, mostly 7.5 MB of demography JSON in `world.json`). `.gitignore`
+  covers `sim/runs/_ref/*/`; the branch history was rewritten before the merge so the blob never reaches main. It
+  rebuilds in about 12 s with `world ref 1952` (D11 R3).
+- **Findings from the reference**, for later tasks (D11 R3): CPI spikes 344.6 → 351.5 / 376.9 / 357.9 (T-0056); no
+  hazard fires in all of 1952 (T-0057, and T-0055's check); the rice stock falls to 0.75 months in July (T-0053).
+- **Moved to T-0054 item 1b:** demography's channels saved as numpy arrays, so a saved World goes to npz and
+  `world.json` drops under 1 MB.

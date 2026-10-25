@@ -1,0 +1,69 @@
+# Hazard key (params/hazards.yaml) -> typed bus item (params/events.yaml), T-0050 item 2. Read by kerala_sim.world.bridge.
+#
+# kind:  the taxonomy kind the outcome becomes.
+# size:  each required size key of the kind -> where its value comes from. A string names a field of the outcome dict;
+#        null means the source does not know the value (the bus item carries None); a list sums the named outcome
+#        fields (null if one of them is missing from the outcome).
+# keep:  outcome fields carried on the bus item as they are (only those the outcome has).
+# by / variants: the outcome has two forms for this key. The field `by` of the outcome picks the variant, and the
+#        variant gives its own kind, size and keep. A value with no variant is an error, never a silent drop.
+# A key with no entry is unmapped: bridge.hazard_bus skips it, and bridge.unmapped_keys lists it for the report.
+#
+# Rule notes (A-T0050-n are mapping judgements, not data): the outcome dicts are in hazard_outcomes.py (weak, A-HZo).
+
+strike:                       # A-T0050-1: the coir, cashew, plantation and transport strike of hazards.yaml
+  kind: strike
+  size: {persons: workers, days: days}
+  keep: [sector]
+general_strike:               # A-T0050-2: a general strike is a strike; its outcome has no workers or days (null)
+  kind: strike
+  size: {persons: null, days: null}
+firing:
+  kind: police_firing
+  size: {deaths: dead, injured: null}
+  keep: [place]
+land_clash:
+  kind: riot
+  size: {arrests: null, casualties: [injured, dead]}
+  keep: [place]
+communal_minor:
+  kind: riot
+  size: {arrests: arrests, casualties: injured}
+  keep: [place]
+communal_deadly:
+  kind: riot
+  size: {arrests: arrests, casualties: [dead, injured]}
+  keep: [place]
+jenmi:                        # A-T0050-3: the outcome is a landholders' hartal or a riot against tenants
+  by: kind
+  variants:
+    "a mass protest and hartal by landholders": {kind: hartal, size: {days: null}, keep: [place]}
+    "riots against tenants": {kind: riot, size: {arrests: null, casualties: [dead]}, keep: [place]}
+tamil:                        # A-T0050-3: a hartal and march, or a clash with police
+  by: kind
+  variants:
+    "a hartal and march": {kind: hartal, size: {days: null}, keep: [place]}
+    "a clash with police": {kind: riot, size: {arrests: null, casualties: null}, keep: [place]}
+kannada:                      # A-T0050-4: an agitation with no casualty figure is a protest
+  kind: protest
+  size: {attendees: null}
+  keep: [place]
+epidemic:
+  kind: epidemic_outbreak
+  size: {cases: null, deaths: deaths}
+  keep: [disease, division]
+landslide:
+  kind: landslide
+  size: {deaths: dead}
+  keep: [place]
+cyclone:
+  kind: cyclone
+  size: {damage_lakh: null, wind_speed_kmh: null}
+  keep: [dead]
+bank:                         # A-T0050-3: a run met by the Reserve Bank, or a failure
+  by: kind
+  variants:
+    "a run, met by the Reserve Bank": {kind: bank_run, size: {deposits_withdrawn_lakh: null}, keep: []}
+    "a failure": {kind: bank_failed, size: {liabilities_lakh: null}, keep: []}
+# crown: no entry (unmapped). The serious illness of the sovereign is a proposal for the user, never an event, and no
+# kind in params/events.yaml fits it (crown_crisis is a constitutional crisis, not an illness).

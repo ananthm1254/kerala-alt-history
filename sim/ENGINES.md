@@ -33,6 +33,28 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 | `calibrate.py` | 1757 starting conditions | all of the above | Travancore 1.03M (0.73–1.23), Cochin 0.25M, Malabar 1.02M, Canara(S) 0.26M; revenue ~Rs 23 lakh | 2026-10-07 |
 | `econ/` E0-E1 (2026-10-21) | Economic engine: 13-sector annual model, structuralist closure (tradables supply-set, non-tradables demand-set), catch-up TFP, fiscal with budget document, external accounts and the peg, labour (educated queue), households (poverty, Gini), firms v2, pre-Gulf migration, feeds; real mode (1960-61 base) and sovereign mode (approved 1948 benchmark); SAM-lite and stock-flow checked every year | `sim/data/processed/econ_inputs.csv` (digest), `params/econ_*.yaml` | Real mode 1960-90: 16 of 24 counted pass after the E1-8 review (BT1 3/3, BT3 3/3, BT6 own tax 4/4, BT2 4/6, BT6 debt 0/2, BT9 2/6); nominal GDP 36% low and annual CPI too volatile (extras fail); see `econ/REPORT_econ.md`; `sim-validator` review run, price basis open | 2026-10-21 |
 
+## Phase B plumbing: the event bus, the v2 switch and twins (T-0050)
+
+**The bus.** A result may carry `bus` items, typed events made with `world.events.make_event` (a kind from
+`params/events.yaml`, with its size keys; a value may be `None` when the source does not know it). The runner checks
+each item and dispatches it as it dispatches events (D3 4.3): to the `handles` of later-phase engines the same month,
+and to earlier-or-same-phase engines the next month from `world.queue`. The bus is logged in the month record under
+`"bus"` (the key exists only when a month has items) and never enters `events`, so the month pages and parity are
+unchanged. `bridge.hazard_bus` makes the bus items of the hazard outcomes from `params/event_map.yaml`; the hazards
+engine emits them in `step`, and in `load_canon` it feeds the canon's own fired hazards to the bus in import months
+(the canon event feed, D7 3.2). Mapping judgements: A-T0050-1 to A-T0050-4 (`params/event_map.yaml`). The crown's
+hazard has no kind and stays unmapped.
+
+**The v2 switch.** `params/engine_versions.yaml` holds `{engine: {v2_from: "YYYY-MM"}}`; it is empty until an engine's
+v2 path is approved. `World.v2(key, label)` is true from that month on. `World.conditioned(key, year)` is true for
+the years of a mode rule that carries `condition: true` (`world_modes.yaml`, D7 section 3); `resolve` is unchanged.
+
+**Shadow twins and the handover (D11 R2).** A twin is an engine with key `<key>_v2`, in shadow mode for 1949-1951
+(its rule has `condition: true`) and off from 1952, with a native row for the main engine from 1952 above the
+`1950-` `"*"` row. At the main engine's first v2 month the runner calls `main.handover_from_twin(world, twin)` once,
+before the main engine's step. The default copies `twin.export_state()` into `main.import_v2_state(state)`. The
+handover is recorded in `World.save` (`v2_handed_over`), so a saved World resumes without a second handover.
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).

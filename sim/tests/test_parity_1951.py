@@ -60,7 +60,7 @@ def normalise(history, run_id):
 
 def comparable(months: dict, approved: dict) -> dict:
     """Engines added after the approved run (here `params`) add rows to each record's "by_engine". Drop every
-    by_engine key that is not in the approved record of the same month; drop posts and handled when approved lacks
+    by_engine key that is not in the approved record of the same month; drop posts, handled and bus when approved lacks
     them; compare events, draws, proposals and registry as multisets (sorted by json.dumps(item, sort_keys=True))."""
     out = copy.deepcopy(months)
     multiset_keys = ("events", "draws", "proposals", "registry")
@@ -76,6 +76,8 @@ def comparable(months: dict, approved: dict) -> dict:
                 del rec["posts"]
             if "handled" not in app_rec and "handled" in rec:
                 del rec["handled"]
+            if "bus" not in app_rec and "bus" in rec:
+                del rec["bus"]                  # typed bus items (T-0050): the approved runs predate the bus
             if "indicators" in rec and "indicators" in app_rec:
                 rec["indicators"] = {
                     k: v for k, v in rec["indicators"].items()

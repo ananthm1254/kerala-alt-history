@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import datetime
 import json
 import math
 from pathlib import Path
+import shutil
 from typing import Callable
 
 import pandas as pd
@@ -12,8 +14,8 @@ from .. import calendar, paths, runlog
 from ..runlog import _plain
 from .canon import CanonSource
 from .contract import BaseEngine, PHASES, Result, Tick, labels, parse_label
-from .errors import ModeError, PostError, SchemaError
-from .events import load_taxonomy, reset_counters
+from .errors import EventError, ModeError, PostError, SchemaError
+from .events import is_made, load_taxonomy, reset_counters
 from .ledger import INSTITUTIONS, INSTRUMENTS
 from .modes import Modes
 from . import order, registry, schema
@@ -60,12 +62,55 @@ def _check_and_record_posts(engine: BaseEngine, res: Result, record: dict, mode:
             record["posts"].append(p)
 
 
+def _check_bus(engine: BaseEngine, res: Result) -> None:
+    """T-0050 item 1: each bus item was made by world.events.make_event this month, has a kind in the taxonomy,
+    and carries every required size key (a value may be None when the source does not know it)."""
+    taxonomy = load_taxonomy()
+    for item in getattr(res, "bus", []) or []:
+        if not is_made(item):
+            raise EventError(f"Engine '{engine.key}' bus item was not made with world.events.make_event: {item!r}")
+        kind = item.get("kind")
+        if kind not in taxonomy:
+            raise EventError(f"Engine '{engine.key}' bus item has an unknown kind {kind!r}")
+        size = item.get("size")
+        if not isinstance(size, dict):
+            raise EventError(f"Engine '{engine.key}' bus item {item.get('id')} has no size dict")
+        for sk in taxonomy[kind].get("size_keys", []):
+            if sk not in size:
+                raise EventError(f"Engine '{engine.key}' bus item {item.get('id')} ({kind}) lacks size key '{sk}'")
+
+
+def _dispatch(world, items, e_phase_idx: int, same_month_events: dict, taxonomy) -> None:
+    """D3 4.3: an item emitted in phase p reaches the handles of the engines in later phases the same month
+    (same_month_events), and those in phase p or earlier next month (world.queue)."""
+    for ev in items:
+        if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+            for other in world.engines:
+                if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
+                    same_month_events[other.key].append(ev)
+            if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
+                if ev not in world.queue:
+                    world.queue.append(ev)
+
+
+def _maybe_v2_handover(world, engine: BaseEngine, tick: Tick) -> None:
+    """D11 R2: at the main engine's first v2 month (`World.v2`), its shadow twin `<key>_v2` hands its state over,
+    once, before the main engine's step."""
+    twin = world.by_key.get(engine.key + "_v2")
+    if twin is None or engine.key in world._v2_handed or not world.v2(engine.key, tick.label):
+        return
+    engine.handover_from_twin(world, twin)
+    world._v2_handed.add(engine.key)
+
+
 def _merge_result_into_record(
     res: Result, record: dict, top_indicators: dict, mode: str, engine_key: str
 ) -> None:
     if mode == "shadow":
         if engine_key not in record["shadow"]:
             record["shadow"][engine_key] = asdict(res)
+            if not res.bus:
+                record["shadow"][engine_key].pop("bus")       # shadow records keep their old keys when no bus item
         else:
             s_rec = record["shadow"][engine_key]
             s_rec["events"].extend(res.events)
@@ -75,12 +120,16 @@ def _merge_result_into_record(
             s_rec["registry"].extend(res.registry)
             s_rec["assumptions"].extend(res.assumptions)
             s_rec["posts"].extend(res.posts)
+            if res.bus:
+                s_rec.setdefault("bus", []).extend(res.bus)
     else:
         record["events"].extend(res.events)
         record["draws"].extend(res.draws)
         top_indicators.update(res.indicators)
         record["proposals"].extend(res.proposals)
         record["registry"].extend(res.registry)
+        if res.bus:
+            record.setdefault("bus", []).extend(res.bus)     # the key exists only when a month has bus items
 
 
 def should_step(engine, tick: Tick, due_for_engine: list) -> bool:
@@ -198,6 +247,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 record["handled"].append({"event": ev["id"], "engine": engine.key})
                 res_h = engine.handle(world, tick, ev, rng_h)
                 _check_and_record_posts(engine, res_h, record, mode)
+                _check_bus(engine, res_h)
                 _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
 
             # 2. Engine step
@@ -218,6 +268,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 if engine.key in world._imported and engine.key not in world._handed_over:
                     engine.handover(world, tick, canon_source)
                     world._handed_over.add(engine.key)
+                _maybe_v2_handover(world, engine, tick)
                 if should_step(engine, tick, due_e):
                     res = engine.step(world, tick, due_e, rng)
                     stepped = True
@@ -225,6 +276,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                     res = Result()
 
             _check_and_record_posts(engine, res, record, mode)
+            _check_bus(engine, res)
             _merge_result_into_record(res, record, top_indicators, mode, engine.key)
 
             record["by_engine"][engine.key] = {
@@ -236,14 +288,8 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
 
             # 3. Dispatch res.events
             e_phase_idx = _phase_index(engine)
-            for ev in res.events:
-                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
-                    for other in world.engines:
-                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
-                            same_month_events[other.key].append(ev)
-                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
-                        if ev not in world.queue:
-                            world.queue.append(ev)
+            _dispatch(world, res.events, e_phase_idx, same_month_events, taxonomy)
+            _dispatch(world, res.bus, e_phase_idx, same_month_events, taxonomy)
 
         for engine in iterating:
             mode = world.mode_of(engine.key, tick.year)
@@ -268,6 +314,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 record["handled"].append({"event": ev["id"], "engine": engine.key})
                 res_h = engine.handle(world, tick, ev, rng_h)
                 _check_and_record_posts(engine, res_h, record, mode)
+                _check_bus(engine, res_h)
                 _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
 
             rng = world.streams.get(engine.key, tick.year)
@@ -288,6 +335,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 if engine.key in world._imported and engine.key not in world._handed_over:
                     engine.handover(world, tick, canon_source)
                     world._handed_over.add(engine.key)
+                _maybe_v2_handover(world, engine, tick)
                 try:
                     if should_step(engine, tick, due_e):
                         res = engine.step(world, tick, due_e, rng)
@@ -296,6 +344,7 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                     res = Result()
 
             _check_and_record_posts(engine, res, record, mode)
+            _check_bus(engine, res)
             _merge_result_into_record(res, record, top_indicators, mode, engine.key)
 
             record["by_engine"][engine.key] = {
@@ -306,14 +355,8 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
             }
 
             e_phase_idx = _phase_index(engine)
-            for ev in res.events:
-                if isinstance(ev, dict) and ev.get("kind") in taxonomy:
-                    for other in world.engines:
-                        if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
-                            same_month_events[other.key].append(ev)
-                    if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
-                        if ev not in world.queue:
-                            world.queue.append(ev)
+            _dispatch(world, res.events, e_phase_idx, same_month_events, taxonomy)
+            _dispatch(world, res.bus, e_phase_idx, same_month_events, taxonomy)
 
         # Fixed point block for this phase
         active_iterating = [e for e in iterating if world.mode_of(e.key, tick.year) != "off"]
@@ -377,7 +420,8 @@ def run(
     return world
 
 
-def write_run(world: World, period: str, tag: str = "", log: bool = True, summary: str = "") -> Path:
+def write_run(world: World, period: str, tag: str = "", log: bool = True, summary: str = "",
+              folder: Path | None = None) -> Path:
     """with runlog.Run(engine="world", period=period, seed=world.seed, tag=tag, log=log, overwrite=True,
                      inputs={"engines": [e.key for e in world.engines], "modes": <rules list>}, summary=summary) as r:
         r.save_json("months", {label: rec without "shadow"})
@@ -391,7 +435,7 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
         "modes": [dict(r) for r in world.modes.rules],
         "halt": world.halt,
     }
-    with runlog.Run(
+    run_obj = runlog.Run(
         engine="world",
         period=period,
         seed=world.seed,
@@ -400,7 +444,10 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
         overwrite=True,
         inputs=inputs,
         summary=summary,
-    ) as r:
+    )
+    if folder is not None:
+        run_obj.dir = Path(folder)              # the reference runs (T-0050 item 6) are written where they are kept
+    with run_obj as r:
         for rec in world.history.values():          # native events made before the run id existed (legislature)
             for e in rec.get("events", []):
                 if e.get("run_id") == "world-run":
@@ -444,6 +491,44 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
 
     world.run_id = r.run_id
     return r.dir
+
+
+REFERENCE_ROOT = paths.RUNS / "_ref"
+APPROVED_END_1951 = paths.RUNS / "world-1951-03_1951-12-month-1951-s1951" / "world_approved"
+REFERENCE_SUMMARY = ("Phase B reference (D11 R3, not canon): native status quo, no steering directives, from the approved "
+                     "end-1951 World (world-1951-03_1951-12-month-1951-s1951/world_approved), seed {seed}.")
+
+
+def reference_dir(year: int, root: Path | None = None) -> Path:
+    """The folder of the phase B reference run of `year` (sim/runs/_ref/phaseB-<year>)."""
+    return (root or REFERENCE_ROOT) / f"phaseB-{year}"
+
+
+def run_reference(year: int = 1952, end: str | None = None, out: Path | None = None, log: bool = False) -> Path:
+    """`ref <year>` (T-0050 item 6): the native status-quo reference of `year` (D11 R3), from the approved end-1951
+    World. Seed = year. Written with write_run to sim/runs/_ref/phaseB-<year> (or `out`). A folder already there is
+    moved to sim/runs/_ref/_superseded/ first, never deleted."""
+    if year != 1952:
+        raise ValueError("the reference starts from the approved end-1951 World, so only 1952 has one")
+    seed = year
+    w0 = make_world(seed=seed)
+    w = World.load(APPROVED_END_1951, w0.engines, w0.modes)
+    w.engines = w0.engines
+    w.owner = w0.owner
+    w.seed = seed
+    w.streams = Streams(seed)
+    w.halt = None
+    w.run_id = "world-run"                    # write_run stamps the real run id on events made during the run
+    last = end or f"{year}-12"
+    run(w, f"{year}-01", last, canon_source=CanonSource())
+    target = Path(out) if out is not None else reference_dir(year)
+    if target.exists():
+        archive_dir = target.parent / "_superseded"      # next to the old folder (sim/runs/_ref/_superseded)
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        shutil.move(str(target), str(archive_dir / f"{target.name}-{stamp}"))
+    return write_run(w, period=f"{year}-01_{last}", tag="ref", log=log,
+                     summary=REFERENCE_SUMMARY.format(seed=seed), folder=target)
 
 
 def run_steer(steer: dict, start: str | None = None, end: str | None = None, snapshots: bool = True,
