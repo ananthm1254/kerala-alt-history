@@ -577,13 +577,14 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
     if crop is None:
         i5["output"] = {"applicable": False, "reason": "agriculture publishes no crop value by sector yet"}
     else:
-        m = getattr(getattr(world, "by_key", {}).get("econ_m"), "_months", None)
-        if not m:
-            i5["output"] = {"applicable": False, "reason": "econ_m has no month this year"}
+        try:
+            sm = audit_read(world, "econ_m.sector_month")
+        except KeyError:
+            sm = None
+        if not sm or sm.get("label") != label:
+            i5["output"] = {"applicable": False, "reason": "econ_m has no sector month this month"}
         else:
-            from ..econ.state import SECTORS
-            month = m[int(label[5:7]) - 1]
-            em = {s: float(np.asarray(month["value"])[0][SECTORS.index(s)]) * 100.0 for s in crop}
+            em = {s: float(sm["sectors"][s]["value_lakh"]) for s in crop}
             i5["output"] = compare("output", {"econ_m": sum(em.values()), "agriculture": float(sum(crop.values()))}, tol_i5)
 
     # I-6, December only
@@ -593,15 +594,22 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
         if not yp:
             i6 = {"applicable": False, "reason": "econ_m posted nothing to the ledger this year (shadow)"}
         else:
+            eng = getattr(world, "by_key", {}).get("econ")
+            st = (getattr(eng, "states", None) or {}).get(year)
+            realised = (getattr(st, "meta", None) or {}).get("realised") if st is not None else None
+            flows, i6, source = None, {"applicable": False}, "realised"
             try:
-                eng = getattr(world, "by_key", {}).get("econ")
+                from ..econ import monthly
                 view = eng.plan_view(world, year) if hasattr(eng, "plan_view") else None
                 if view is None:
                     view = audit_read(world, "econ.plan")
-                from ..econ import monthly
-                flows = monthly.annual_flows(view.plan, view)          # the PlanView carries the model parameters annual_flows reads
-            except Exception as exc:                          # the plan is not on this World
-                flows, i6 = None, {"applicable": False, "reason": f"no plan to compare with ({exc!r})"}
+                planned = monthly.annual_flows(view.plan, view)          # the PlanView carries the model parameters
+            except Exception as exc:                                     # no plan on this World
+                planned, i6 = None, {"applicable": False, "reason": f"no plan to compare with ({exc!r})"}
+            if realised is not None:
+                flows = {k: np.asarray(v, float) for k, v in realised.items()}      # econ's closed year, as the months gave it
+            elif planned is not None:
+                flows, source = planned, "plan"
             if flows is not None:
                 rows = {}
                 for kind, key in I6_KEYS.items():
@@ -609,10 +617,13 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
                     posted = float(yp["kinds"].get(kind, 0.0))
                     rel = _rel(posted, ann)
                     rows[kind] = {"posted_lakh": round(posted, 6), "annual_lakh": round(ann, 6), "rel": rel}
+                    if planned is not None:
+                        pl = float(np.asarray(planned[key])[0]) * monthly.LAKH_PER_CRORE
+                        rows[kind]["planned_lakh"] = round(pl, 6)            # the shocks of the year: realised against plan
                     if rel > tol_i6 and (posted > 0.0 or ann > 0.0):
                         failures.append({"check": "i6", "pair": ["econ_m", "econ"], "rel": rel,
                                          "known": ("i6", frozenset(("econ_m", "econ"))) in known_set, "flow": kind})
-                i6 = {"applicable": True, "months_posted": len(yp["months"]), "flows": rows}
+                i6 = {"applicable": True, "against": source, "months_posted": len(yp["months"]), "flows": rows}
     result = {"i5": i5, "i6": i6, "failures": failures}
     unknown = [f for f in failures if not f["known"]]
     if strict and unknown:

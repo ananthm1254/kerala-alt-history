@@ -25,7 +25,7 @@ def build(tmp_path):
 
     def measure(world):
         runner.step_month(world, Tick(1952, 1), canon_source=CanonSource())
-        lab = world.state["econ"]["labour"]
+        lab = world.state["econ"]["check"]["labour"]
         return {"econ_pop_thousand": lab["pop_thousand"],
                 "econ_m_output_value_crore": world.state["econ_m"]["month"]["output_value_crore"]}
 

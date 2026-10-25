@@ -74,7 +74,6 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   demography.act: {kind: array, dims: [t, g, s, c, k], unit: share, owner: demography, lag: 1, canon_anchor: false, description: "activity class shares by taluk, age group, sex and community, ages 15+"}
   demography.offsets: {kind: blob, dims: [], unit: mixed, owner: demography, lag: 0, canon_anchor: false, description: "conditioning offsets by year (A-CC-demography-<year>) with bounds and solve residuals"}
   demography.clashes: {kind: blob, dims: [], unit: mixed, owner: demography, lag: 0, canon_anchor: false, description: "offsets outside their bounds, as clash records"}
-  econ.labour: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "the labour inputs econ took from demography for the year (T-0051 item 7, A-EC43b): population, participation rate, literacy, and the figures of its own path"}
   econ_m.month: {kind: blob, dims: [], unit: mixed, owner: econ_m, lag: 0, canon_anchor: false, description: "the month of the monthly economy block: utilisation, output and flows"}
   econ_m.sector_month: {kind: blob, dims: [], unit: mixed, owner: econ_m, lag: 0, canon_anchor: false, description: "the month by sector (T-0051): utilisation, value, wages, exports, export duty and surplus, Rs lakh"}
   econ_m.inputs_applied: {kind: blob, dims: [], unit: mixed, owner: econ_m, lag: 0, canon_anchor: false, description: "the input registry of the month (T-0051): each channel or event input and the multiplier it gave, by sector"}

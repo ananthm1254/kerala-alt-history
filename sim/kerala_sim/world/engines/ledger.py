@@ -67,7 +67,7 @@ class LedgerEngine(BaseEngine):
     key = "ledger"
     cadence = frozenset({"M"})
     phase = "close"
-    reads = ("agriculture.food",)
+    reads = ("agriculture.food", "~econ_m.sector_month", "~econ_m.inputs_applied")
     writes = ("ledger.month", "ledger.balances")
     posts = ()
 
@@ -84,6 +84,17 @@ class LedgerEngine(BaseEngine):
             self.owners = load_owners()
         if self.ledger is not None and not self.ledger.has_legs():
             self.ledger.set_legs(self.leg_spec)
+
+    def _econ_m_inputs(self, world, year: int) -> dict:
+        """The registry inputs econ_m applied this month (T-0051 item 4), for the month's record. Empty in shadow years: a
+        native engine never reads a shadow engine's values."""
+        if world.mode_of("econ_m", year) == "shadow":
+            return {}
+        try:
+            got = world.get("~econ_m.inputs_applied", self.key)
+        except KeyError:
+            return {}
+        return {"label": got.get("label"), "applied": got.get("applied", {}), "events": got.get("events", [])}
 
     def owner_conflicts(self, world) -> dict:
         """T-0052 item 5: each stock against its owner (the ledger must equal it) and against other engines that hold
@@ -191,6 +202,7 @@ class LedgerEngine(BaseEngine):
             "legs": self.ledger.leg_totals(tick.label),
             "missing_legs": self.ledger.missing_legs(tick.label),
             "owner_conflicts": self.owner_conflicts(world),
+            "econ_m_inputs": self._econ_m_inputs(world, tick.year),
             "i5": totals["i5"],
             "i6": totals["i6"],
             "totals_failures": totals["failures"],

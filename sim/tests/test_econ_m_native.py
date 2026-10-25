@@ -297,7 +297,7 @@ def test_surplus_after_duty_in_the_sector_month(year1952):
 
 # ------------------------------------------------------------------------------------------------------ item 7
 def test_labour_comes_from_demography_from_1952(year1952):
-    lab = year1952.state["econ"]["labour"]
+    lab = year1952.state["econ"]["check"]["labour"]
     assert lab["year"] == 1952 and "demography" in lab["source"]
     dem = year1952.by_key["demography"]
     assert year1952.mode_of("demography", 1952) == "native" and year1952.mode_of("demography", 1951) == "shadow"

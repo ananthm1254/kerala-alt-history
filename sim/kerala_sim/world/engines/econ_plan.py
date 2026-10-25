@@ -12,7 +12,7 @@ class EconPlan(BaseEngine):
     key = "econ_plan"
     cadence = frozenset({"A"})
     phase = "decide"
-    reads = ("~effects.ledger", "~development.ledger")
+    reads = ()         # last month's ledgers are read by EconAnnual.make_plan, which declares them as econ's reads
     writes = ()
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:

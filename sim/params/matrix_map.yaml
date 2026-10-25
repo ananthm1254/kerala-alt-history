@@ -49,7 +49,7 @@ rows:
     test: c_G03
   H03:
     from: {engine: demography, path: demography.N}
-    to: {engine: econ_m, path: econ_m.month}
+    to: {engine: econ_m, path: econ_m}          # econ takes the labour supply in January; the plan feeds econ_m's months
     test: c_H03
   L03:
     from: {engine: econ, path: econ.politics_inputs}

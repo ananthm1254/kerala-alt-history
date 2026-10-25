@@ -46,7 +46,7 @@ class EconAnnual(BaseEngine):
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
     reads = ("effects.ledger", "development.ledger")
-    writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan", "econ.labour")
+    writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
         self.model: Model | None = None
@@ -149,7 +149,7 @@ class EconAnnual(BaseEngine):
                     })
 
         split = world.mode_of("econ_m", y) == "native"
-        if world.v2(self.key, f"{y}-01"):
+        if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
             self._labour_from_demography(world, y, pre)
         self._ensure_model(y, split=split)
         plan = getattr(self.model, "last_plan", None)
@@ -170,11 +170,11 @@ class EconAnnual(BaseEngine):
                      when it first supplied econ): the age structure moves the rate, the level stays econ's (weak: demography.act
                      classes every person aged 15+ as an occupied class, so it cannot give a participation rate);
           literacy = share of people with any schooling among the ages demography.edu covers (the census counts ages 5+).
-        The year's record, with the figures econ would have used, is `econ.labour` (the handover jump)."""
+        The year's record, with the figures econ would have used, is `econ.check["labour"]` (the handover jump)."""
         if self.model is None:
             self._ensure_model(y - 1)
         try:
-            prev = world.get("econ.labour", self.key)
+            prev = (world.get("econ.check", self.key) or {}).get("labour")
         except KeyError:
             prev = None
         if prev and prev.get("year") == y:
@@ -200,7 +200,7 @@ class EconAnnual(BaseEngine):
         pop_k = float(by_age.sum()) / 1000.0
         wa_share = float(by_age[15:60].sum() / max(by_age.sum(), 1e-9))
         try:
-            prev = world.get("econ.labour", self.key)
+            prev = (world.get("econ.check", self.key) or {}).get("labour")
         except KeyError:
             prev = None
         ref = float(prev["wa_share_ref"]) if prev and prev.get("wa_share_ref") else wa_share
@@ -210,12 +210,14 @@ class EconAnnual(BaseEngine):
         defined = edu.sum(axis=-1)                                     # the age groups the education table covers (min_age_group on)
         lit = float((Ng * edu[..., 1:].sum(axis=-1)).sum() / max((Ng * defined).sum(), 1e-9))
         self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
-        world.put("econ.labour", {
+        check = dict(world.get("econ.check", self.key) or {}) if "check" in world.state.get("econ", {}) else {}
+        check["labour"] = {
             "year": y, "pop_thousand": pop_k, "wpr_pct": wpr, "literacy": lit,
             "own_pop_thousand": round(float(own.pop), 3), "own_wpr_pct": round(float(own.wpr), 4),
             "own_literacy": round(float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par)), 5),
             "wa_share": round(wa_share, 6), "wa_share_ref": ref,
-            "source": "demography core N and edu at the end of the month before (A-EC43b)"}, self.key)
+            "source": "demography core N and edu at the end of the month before (A-EC43b)"}
+        world.put("econ.check", check, self.key)
 
     def plan_view(self, world, y: int, replan: bool = False):
         """The PlanView of year y: the one January published (econ.plan), else the one re-made after a load. With `replan`,
@@ -238,7 +240,7 @@ class EconAnnual(BaseEngine):
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year
-        if world.v2(self.key, tick.label):
+        if hasattr(world, "v2") and world.v2(self.key, tick.label):
             return Result()                       # from the v2 month the plan is made by econ_plan (decide phase)
         proposals = self.make_plan(world, y)
         if self.pending == y:

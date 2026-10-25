@@ -81,6 +81,41 @@ step, writes `ledger.month["i5"]`, `["i6"]` and `["totals_failures"]`. In 1947-5
 InvariantError. It reads the demography and econ_m values with `audit_read` (real state first, then the shadow store): the
 result goes into `ledger.month` only, never into an indicator, event or draw.
 
+## econ_m native from 1952 (T-0051)
+
+**Plan order.** `econ_plan` (decide phase, cadence January, mode `off` to 1951 and native from 1952; `params/engine_versions.yaml`
+`v2_from: 1952-01` for `econ`, `econ_m`, `econ_plan`) makes the year's plan by `EconAnnual.make_plan(lag=True)`, reading only last
+month's `effects.ledger` and `development.ledger`, so econ_m (market phase) posts January. From the v2 month `EconAnnual.step`
+makes no plan. `Model.plan()` raises `PlanError` if the previous planned year was not closed. `realised` (kept in the closed
+year's `meta`) sums only the months that were posted.
+
+**Plan on load.** `econ.plan` is not plain, so `World.save` drops it. A World loaded inside a year re-plans it: `EconAnnual.plan_view(world, y,
+replan=True)` rebuilds the model from the start (deterministic) and keeps the re-made plan on the engine (`EconAnnual.replanned`),
+not in `World.state`, so a replay World's saved and compared state is unchanged. In shadow years econ_m is therefore active in
+every month of a reload (not only from February of the next year). The re-made plan equals January's (tested). From 1952 a
+re-plan reuses the saved `econ.labour` record, so it is the January plan.
+
+**By sector (F4).** `monthly.sector_month`: wages are beta x value by sector and month; each tax head follows its own base in
+`econ_fiscal.yaml` (the year's head x the month's base over the year's base); government purchases, public wages and transfers follow
+`econ_monthly.yaml` `budget_release` (A-EM3); exports are the export share x the sector's value; remittances and the non-rice
+imports (the year's M less the month's rice import post) are spread flat. Posts: `wage:private` and `export` carry `"sector"`;
+`transfer:remittance` (row to hh), `export` (row to firm) and `import` (firm to row) are new and get their legs from
+`ledger_legs.yaml`. With flat inputs the twelve months add up to `annual_flows` to 1e-9.
+
+**Input registry.** `econ_monthly.yaml` `inputs:` (channels) and `params/impacts/econ_m.yaml` (events), both read at init; the engine's
+`reads` and `handles` come from them. Channel input: `{name, multiplier: power|labour_days|damage|demand, channel: <World path>, lag: 0|1,
+sectors: [...]|all, form: <FORMS in monthly.py>, params, assumption}`. Event input, keyed by event kind: `{multiplier, sectors_from: <event
+field>, form: <EVENT_FORMS>, params, assumption}` plus the file's `sector_map` from the labels hazards give to econ sectors. Handlers
+accumulate the multiplier and the next step uses it. `econ_m.inputs_applied` records each input's factor by sector; `econ_m.sector_month`
+records the month by sector (value, wage, exports, export duty, surplus, utilisation). The shipped event input is the hazards'
+`strike` (from the T-0050 bridge): it cuts `labour_days` of the sector the label maps to.
+
+**Export duty (F6).** The windfall duty of the month before (`commodities.month` duty by commodity) is deducted, by the sector the
+commodity belongs to, from that sector's `surplus_lakh` in `econ_m.sector_month`.
+
+**Labour from demography (H03).** From 1952 econ's population, working-age share and literacy come from the World's demography
+(`EconAnnual._labour_from_demography`, the record is `econ.labour`); demography is native from 1952-01 (D7 section 5).
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
@@ -342,6 +377,11 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-FB4 (T-0052) | The imported-rice landed cost moves with the drivers' rice price index: Rs 600 a tonne (1948 benchmark) x rice_export (Bangkok, Baht per 60 kg, UN Monthly Bulletin [S]) at the month over its 1948 annual average 86.1; changes the import post's amount only | world/engines/agriculture.py | agriculture (Claude) |
 | A-EM1 | Consumption smoothing, c_m = c-bar + 0.3 (income_m - i-bar) (D2 section 6.2). Reserved for consumption: not yet used. (The harvest smoothing once carried this id; it is A-EM2.) | design/D2-ledger.md section 6.2 | not in use |
 | A-EM2 | Harvest-month weights of the crop sectors smoothed by a circular moving average of smooth_months (3); the year total is kept (weak) | params/econ_monthly.yaml, world/engines/econ_m.py | econ_m (Claude) |
+| A-EM2b | The rice_food seasonal profile applies to its paddy share only, the rest flat (F12): the share is the A-EC9 benchmark's rice area over rice plus tapioca area (779 and 242 thousand ha), 0.763 (weak) | params/econ_monthly.yaml, econ/monthly.py | econ_m (Claude) |
+| A-EM3 | The budget release profile of government purchases, public wages and transfers: 12 weights averaging 1, flat until the budget agent of D5 section 5 exists (weak) | params/econ_monthly.yaml | econ_m (Claude) |
+| A-EM4 | Share of a sector's labour days lost to a strike = persons x days / (employment x 25 working days), capped at 1, in the month the event is handled; the hazard labels map to sectors in params/impacts/econ_m.yaml (textile mills to modern manufacturing, state transport to trade and transport) (weak) | params/impacts/econ_m.yaml, econ/monthly.py | econ_m (Claude) |
+| A-EM5 | Imports other than rice are posted as the year's M (exports + absorption - income) / 12 less the month's rice import post; remittances flat; exports follow the sector's value (weak: the annual closure fixes the totals, the month shape is assumed) | econ/monthly.py | econ_m (Claude) |
+| A-EC43b | From 1952 econ's population is demography's total, its participation rate is its own rate x (the 15-59 share of demography.N over its value at the handover), its literacy is the share with schooling among the ages demography.edu covers. demography.act classes every person aged 15+ as an occupied class, so it cannot give a participation rate (weak) | world/engines/econ.py | econ (Claude) |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
