@@ -302,9 +302,17 @@ def test_labour_comes_from_demography_from_1952(year1952):
     dem = year1952.by_key["demography"]
     assert year1952.mode_of("demography", 1952) == "native" and year1952.mode_of("demography", 1951) == "shadow"
     # the figures econ used are demography's, and the jump against its own path is on the record
-    assert lab["pop_thousand"] != lab["own_pop_thousand"] and lab["literacy"] != lab["own_literacy"]
+    assert lab["pop_thousand"] != lab["own_pop_thousand"]
     assert lab["wpr_pct"] == pytest.approx(lab["own_wpr_pct"], rel=1e-9)         # level unchanged at the handover (A-EC43b)
     assert dem.core is not None
+
+
+def test_no_literacy_jump_at_the_handover(year1952):
+    """Literacy keeps econ's level at 1952-01 (A-EC43b: the measures differ in definition) and moves with demography's schooled share."""
+    lab = year1952.state["econ"]["check"]["labour"]
+    assert lab["literacy"] == pytest.approx(lab["own_literacy"], abs=1e-5)   # own_literacy is stored to 5 places
+    assert lab["demography_literacy"] != pytest.approx(lab["own_literacy"], abs=0.01)     # the raw measures do differ
+    assert lab["lit_dem_ref"] == pytest.approx(lab["demography_literacy"], abs=1e-9)
 
 
 # ------------------------------------------------------------------------------------------------------ item 8

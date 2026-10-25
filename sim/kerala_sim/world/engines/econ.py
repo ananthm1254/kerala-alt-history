@@ -174,7 +174,10 @@ class EconAnnual(BaseEngine):
           wpr      = econ's own participation rate x (the working-age share, 15-59, of demography.N over the share it had
                      when it first supplied econ): the age structure moves the rate, the level stays econ's (weak: demography.act
                      classes every person aged 15+ as an occupied class, so it cannot give a participation rate);
-          literacy = share of people with any schooling among the ages demography.edu covers (the census counts ages 5+).
+          literacy = econ's own path (A-EC42, the measure its productivity elasticity was calibrated on) + the change of demography's
+                     schooled share (any schooling, among the ages demography.edu covers) since the first year it supplied econ:
+                     a difference, because both are shares in points and the own path is in points; the two measures differ in
+                     level (0.456 against 0.534 in 1952), so the level stays econ's and only the movement comes from demography.
         The year's record, with the figures econ would have used, is `econ.check["labour"]` (the handover jump)."""
         if self.model is None:
             self._ensure_model(y - 1)
@@ -213,13 +216,16 @@ class EconAnnual(BaseEngine):
         Ng = N.sum(axis=1)[:, :100, :, :].reshape(N.shape[0], 20, 5, N.shape[3], N.shape[4]).sum(axis=2)    # (t, g, s, c)
         Ng = np.concatenate([Ng, N.sum(axis=1)[:, 100:101, :, :]], axis=1)                                  # g = 20: 100+
         defined = edu.sum(axis=-1)                                     # the age groups the education table covers (min_age_group on)
-        lit = float((Ng * edu[..., 1:].sum(axis=-1)).sum() / max((Ng * defined).sum(), 1e-9))
+        lit_dem = float((Ng * edu[..., 1:].sum(axis=-1)).sum() / max((Ng * defined).sum(), 1e-9))
+        lit_ref = float(prev["lit_dem_ref"]) if prev and prev.get("lit_dem_ref") is not None else lit_dem
+        own_lit = float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par))
+        lit = min(max(own_lit + lit_dem - lit_ref, 0.0), 1.0)
         self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
         check = dict(world.get("econ.check", self.key) or {}) if "check" in world.state.get("econ", {}) else {}
         check["labour"] = {
             "year": y, "pop_thousand": pop_k, "wpr_pct": wpr, "literacy": lit,
             "own_pop_thousand": round(float(own.pop), 3), "own_wpr_pct": round(float(own.wpr), 4),
-            "own_literacy": round(float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par)), 5),
+            "own_literacy": round(own_lit, 5), "demography_literacy": round(lit_dem, 5), "lit_dem_ref": lit_ref,
             "wa_share": round(wa_share, 6), "wa_share_ref": ref,
             "source": "demography core N and edu at the end of the month before (A-EC43b)"}
         world.put("econ.check", check, self.key)
