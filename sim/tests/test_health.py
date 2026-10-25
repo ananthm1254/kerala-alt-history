@@ -130,7 +130,7 @@ def test_a_rainy_month_raises_cholera_beta_next_month():
     a, b = StubWorld(ratio=1.0), StubWorld(ratio=1.3)
     hl.Health().step(a, Tick(1952, 7), [], FixedRng())
     hl.Health().step(b, Tick(1952, 7), [], FixedRng())
-    ba, bb = a.state["health"]["transmission"]["cholera_beta"], b.state["health"]["transmission"]["cholera_beta"]
+    ba, bb = a.state["health"]["month"]["transmission"]["cholera_beta"], b.state["health"]["month"]["transmission"]["cholera_beta"]
     assert all(bb[d] > ba[d] for d in DIVS) and bb["malabar"] / ba["malabar"] == pytest.approx(1.3 ** 0.5, rel=1e-9)
 
 
@@ -154,7 +154,7 @@ def test_a_cholera_outbreak_is_emitted_runs_its_course_and_ends():
     eng2.step(w2, Tick(1952, 7), [], FixedRng(hits={0}))
     mm = w2.state["health"]["mort_mult"]
     assert mm[0].max() > 1.005 and np.array_equal(mm[1], np.ones(101))
-    assert w2.state["health"]["new_outbreaks"] and w2.state["health"]["new_outbreaks"][0]["division"] == "Travancore"
+    assert w2.state["health"]["month"]["new_outbreaks"] and w2.state["health"]["month"]["new_outbreaks"][0]["division"] == "Travancore"
 
 
 def test_vaccination_and_sanitation_shrink_the_outbreaks():

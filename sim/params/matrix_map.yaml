@@ -33,8 +33,12 @@ rows:
     test: c_A05
   C04:
     from: {engine: climate, path: climate.month}
-    to: {engine: health, path: health.transmission}
+    to: {engine: health, path: health.month}
     test: c_C04
+  D05:
+    from: {engine: development, path: development.health}
+    to: {engine: health, path: health.mort_mult}
+    test: c_D05
   D01:
     from: {engine: drivers, path: drivers.month}
     to: {engine: commodities, path: commodities.month}

@@ -33,7 +33,7 @@ def build(tmp_path):
 
     def measure(world):
         runner.run(world, "1952-07", "1952-08", canon_source=CanonSource())
-        beta = world.state["health"]["transmission"]["cholera_beta"]
+        beta = world.state["health"]["month"]["transmission"]["cholera_beta"]
         return {"cholera_beta_malabar": beta["malabar"], "cholera_beta_travancore": beta["travancore"]}
 
     return w, perturb, measure, {"cholera_beta_malabar": +1, "cholera_beta_travancore": +1}

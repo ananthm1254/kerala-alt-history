@@ -80,3 +80,4 @@ U10,cities,channel market access,agriculture/hh,hinterland taluks get better far
 U11,disasters,event flood/landslide,cities,urban flood and landslide exposure,+,exposure by place,0,2018 flood damage,missing,B-2
 U12,municipal,event election (local),politics,local-body elections and service grievances,+/-,politics engine at local scale,0,real local-body results,missing,D-urban
 U13,government,event policy_adopted (siting),cities/politics,siting competition: winners grow; losers' grievance feeds regional identity,+/-,score = fit + cost + lobbying,0,real siting disputes,missing,C-1/D-urban
+D05,development,channel development.health,health,Development Fund health projects cut the other causes of death,-,capacity term (1 - cut / base CDR) x (capacity/opening)^-0.15 (A-HE-3),1,canon A-M50a; Kerala model of public health,exists: from 1952-01 the health kit takes the CDR cut development publishes (T-0054; A-HE-3),B-3

@@ -83,7 +83,7 @@ class Politics(BaseEngine):
         "agriculture.food",
         "money.month",
         "~hazards.outcomes",
-        "~health.new_outbreaks",
+        "~health.month",
         "effects.news",
         "~legislature.constitution",
         "~effects.facts",
@@ -188,7 +188,7 @@ class Politics(BaseEngine):
                 # from 1952 epidemics come from the health engine, not the hazards catalogue (T-0054): a new outbreak last month is
                 # the same news as the catalogue's `epidemic` (politics_news.yaml)
                 try:
-                    if world.get("~health.new_outbreaks", self.key):
+                    if world.get("~health.month", self.key):
                         lagged = {**lagged, "epidemic": {}}
                 except (KeyError, ShadowLeak):
                     pass

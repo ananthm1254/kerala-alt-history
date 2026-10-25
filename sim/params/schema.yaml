@@ -85,10 +85,4 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   schema_demo.capital: {kind: array, dims: [o, n], unit: "Rs crore", owner: schema_demo, lag: 1, canon_anchor: false,
                         description: "test-only example of a capital stock"}
   health.mort_mult: {kind: array, dims: [v, a], unit: mult, owner: health, lag: 0, canon_anchor: false, description: "factor on demography's base mortality by division and single age (malaria x other causes x epidemic excess; native from 1952-01)"}
-  health.cases: {kind: blob, dims: [], unit: cases, owner: health, lag: 0, canon_anchor: false, description: "cholera and smallpox cases of the month by division"}
-  health.deaths: {kind: blob, dims: [], unit: persons, owner: health, lag: 0, canon_anchor: false, description: "cholera and smallpox deaths of the month by division"}
-  health.malaria: {kind: blob, dims: [], unit: mixed, owner: health, lag: 0, canon_anchor: false, description: "malaria prevalence by division as a multiple of the unsprayed endemic level, and its status-quo level"}
-  health.transmission: {kind: blob, dims: [], unit: mixed, owner: health, lag: 0, canon_anchor: false, description: "last month's rain ratio and the cholera beta per month by division (C04, U04)"}
-  health.offsets: {kind: blob, dims: [], unit: mixed, owner: health, lag: 0, canon_anchor: false, description: "A-CC-health-<year>: the beta multiplier solved for each canon epidemic of the conditioned years"}
-  health.clashes: {kind: blob, dims: [], unit: mixed, owner: health, lag: 0, canon_anchor: false, description: "canon epidemics the conditioning could not reach within its bounds, as clash records"}
-  health.new_outbreaks: {kind: blob, dims: [], unit: mixed, owner: health, lag: 1, canon_anchor: false, description: "epidemic outbreaks that crossed the incidence threshold this month (read by politics next month)"}
+  health.month: {kind: blob, dims: [], unit: mixed, owner: health, lag: 1, canon_anchor: false, description: "the month's cases and deaths by disease and division, malaria prevalence, the cholera beta and last month's rain ratio, the outbreaks that crossed the threshold (read by politics next month), and the conditioning offsets and clashes"}

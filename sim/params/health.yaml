@@ -5,6 +5,9 @@ divisions: [travancore, cochin, malabar, canara]
 bands: ["0-4", "5-14", "15-44", "45-59", "60+"]           # age bands of the kit; demography's single years map into them
 band_ages: [[0, 5], [5, 15], [15, 45], [45, 60], [60, 101]]
 band_population_share: [0.150, 0.230, 0.440, 0.120, 0.060]   # fallback when demography has no state (Kerala census 1951 shape, rounded)
+fallback_population:             # the four divisions' people when demography has no state yet (weak: A-AG1 16.3 M, canon 17.1 M at 1950; shares of 1951)
+  total: 17000000
+  share: {travancore: 0.44, cochin: 0.10, malabar: 0.40, canara: 0.06}
 
 malaria:
   # A-HE-2 (weak): the stock model. r = prevalence as a multiple of the unsprayed endemic level (1 = endemic, no spray, normal rain).

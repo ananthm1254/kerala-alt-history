@@ -81,9 +81,8 @@ class Health(BaseEngine):
     key = "health"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("~climate.month", "population.groups", "~development.health")
-    writes = ("health.mort_mult", "health.cases", "health.deaths", "health.malaria", "health.transmission", "health.offsets",
-              "health.clashes", "health.new_outbreaks")
+    reads = ("~climate.month", "~development.health")
+    writes = ("health.mort_mult", "health.month")
     handles = ("epidemic_outbreak",)
 
     def __init__(self, cfg: dict | None = None, cond: dict | None = None) -> None:
@@ -123,7 +122,7 @@ class Health(BaseEngine):
     # ---------------------------------------------------------------------------------------------------- tables from demography
     def _tables(self, world) -> tuple[np.ndarray, np.ndarray]:
         """(N_band (4, B) persons, mx_band (4, B) base deaths per person-year). From demography's cohort array when it has one,
-        else from the legacy population's groups on the census shape (a late start has no demography state yet)."""
+        else the fallback population of health.yaml on the census shape (shadow years before demography has a state)."""
         dem = world.by_key.get("demography")
         ages = self.cfg["band_ages"]
         core = getattr(dem, "core", None)
@@ -135,12 +134,7 @@ class Health(BaseEngine):
             n_b = np.stack([n_age[:, lo:hi].sum(axis=1) for lo, hi in ages], axis=1)
             d_b = np.stack([d_age[:, lo:hi].sum(axis=1) for lo, hi in ages], axis=1)
             return n_b, d_b / np.maximum(n_b, 1.0)
-        try:
-            groups = world.get("population.groups", self.key)
-        except KeyError:
-            groups = {}
-        key = "jan" if groups and "jan" in groups else None
-        tot = np.array([sum((groups[key].get(d) or {}).values()) if key else 4.0e6 for d in DIVS], float)
+        tot = float(self.cfg["fallback_population"]["total"]) * np.array([self.cfg["fallback_population"]["share"][d] for d in DIVS])
         share = np.array(self.cfg["band_population_share"], float)
         if self._mx_fallback is None:
             self._mx_fallback = fallback_mx_band(self.cfg)
@@ -298,16 +292,15 @@ class Health(BaseEngine):
         mm_b = dk.mort_mult(mal_m, other, epi_m)
         mm = dk.expand_bands(mm_b, cfg["band_ages"])
         world.put("health.mort_mult", mm, self.key)
-        world.put("health.cases", {"month": tick.label, **{k: dict(v) for k, v in cases_m.items()}}, self.key)
-        world.put("health.deaths", {"month": tick.label, **{k: dict(v) for k, v in deaths_m.items()}}, self.key)
-        world.put("health.malaria", {"month": tick.label, "r": {DIVS[i]: float(self.r[i]) for i in range(4)},
-                                     "r0": {DIVS[i]: float(self.r0[i]) for i in range(4)}}, self.key)
-        world.put("health.transmission", {"month": tick.label, "rain_ratio": ratio,
-                                          "cholera_beta": {DIVS[i]: self._beta("cholera", i, m, ratio, san, 1.0) for i in range(4)}},
-                  self.key)
-        world.put("health.offsets", dict(self.offsets), self.key)
-        world.put("health.clashes", list(self.clashes), self.key)
-        world.put("health.new_outbreaks", new_outbreaks, self.key)
+        world.put("health.month", {
+            "month": tick.label,
+            "cases": {k: dict(v) for k, v in cases_m.items()},
+            "deaths": {k: dict(v) for k, v in deaths_m.items()},
+            "malaria": {"r": {DIVS[i]: float(self.r[i]) for i in range(4)}, "r0": {DIVS[i]: float(self.r0[i]) for i in range(4)}},
+            "transmission": {"rain_ratio": ratio, "cholera_beta": {DIVS[i]: self._beta("cholera", i, m, ratio, san, 1.0) for i in range(4)}},
+            "new_outbreaks": new_outbreaks,
+            "offsets": dict(self.offsets),
+            "clashes": list(self.clashes)}, self.key)
         ind = {
             "health_epidemic_deaths": round(float(sum(sum(v.values()) for v in deaths_m.values())), 1),
             "health_malaria_r_mean": round(float(np.average(self.r / self.r0, weights=self._endemic())), 4),
