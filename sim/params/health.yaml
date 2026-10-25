@@ -18,11 +18,13 @@ malaria:
   # Deaths from malaria (direct and through pyrexia) as a share of all deaths in a fully endemic, unsprayed population:
   #   Ceylon 1945: 8,539 malaria deaths / (CDR 21.5 x 6.496 M people, from 2,539,949 cases at 391 per 1,000) = 0.061 direct [W];
   #   Padley: until 1948 pyrexia deaths were about three times malaria deaths [W] -> 0.061 x 3 = 0.18 with the indirect deaths.
-  death_share_ref: 0.18
+  death_share_ref: 0.25         # review (Claude, T-0054): inside an endemic population. Ceylon 1945-48 zone IMRs net of the non-endemic trend give ~0.39 of infant deaths
+                                # (a 0-4 band of ~0.40, an all-age share ~0.24); Padley's pyrexia ratio read as 4x registered deaths gives 0.244. 0.18 was a whole-island
+                                # average and was then diluted again by the endemic shares.
   # By age band (A-HE-2, weak): infants carry most of it (Ceylon IMR 1945, endemic zone 208 against non-endemic 105: half the
   # infant deaths [W]). The weights are scaled so that, on Kerala's death mix by age, the all-age share is about death_share_ref
   # (tests/test_health.py checks this).
-  band_share: [0.30, 0.14, 0.12, 0.10, 0.08]
+  band_share: [0.42, 0.19, 0.17, 0.14, 0.11]
   # Share of each division's people who live where malaria is endemic (weak; canon H1: "Kerala's malaria is in the hills,
   # Wayanad and the high ranges, not the coast"; the WHO/UNICEF pilot of 1949-51 was in the foothills of Ernad and Walluvanad [W]).
   endemic_share: {travancore: 0.10, cochin: 0.05, malabar: 0.12, canara: 0.03}
@@ -84,11 +86,17 @@ programmes:
   sanitation_status_quo: 0.30
 
 backtest:
-  # Named parameters of the Ceylon backtest only (bt_health_ceylon.py, run B); Kerala's malaria block above is not touched by them.
-  # Run A uses the malaria block as it is and misses the bars (backtests/REPORT_health.md).
+  # Named parameters of the Ceylon backtest only (bt_health_ceylon.py); Kerala's malaria block above is not touched by them (A-HE-8, weak).
+  # Run A uses the malaria block as it is. Run B and run C change the named values below.
   ceylon:
     endemic_share: 1.0            # Ceylon's malaria was island-wide in the 1930s-40s [W]
-    death_share_ref: 0.40         # FITTED to the 1946-48 CDR fall (the data-based 0.18 is run A). Within the range the zone data allow: UN 1986
-                                  # Table 31 gives 1945 IMR 208 in the endemic zone against 105 in the non-endemic, half the infant deaths [W]
-    eff_spray: 0.97               # from the malaria table: cases per 1,000 391 (1945) -> 11 (1953), r 0.03 [W]
-    tau_months: 12.0              # from the same table: cases fell for five years after the spraying was complete [W]
+    run_b:                        # share FITTED to the 1946-48 CDR fall; eff_spray and tau read off Ceylon's malaria table [W]
+      death_share_ref: 0.40
+      eff_spray: 0.97
+      tau_months: 12.0
+      other_trend: 0.0
+    run_c:                        # the malaria block's 0.25; the non-malaria annual fall of mortality is the fitted named parameter
+      death_share_ref: 0.25
+      eff_spray: 0.97
+      tau_months: 12.0
+      other_trend: 0.19           # FITTED (bt_health_ceylon.fit_trend) to the 1946-48 fall; a large free parameter, see REPORT_health.md run C

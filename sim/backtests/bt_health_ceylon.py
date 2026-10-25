@@ -68,14 +68,18 @@ def band_mult(omega_all_ages: float, band_share, r: float, r0: float, band_ages)
 
 
 def ceylon_run(base_scale: float, endemic_share: float, cfg: dict, coverage_fn, years=range(1945, 1956), eff=None, tau=None,
-               other_trend: float = 0.0, named: bool = True):
+               other_trend: float = 0.0, named=True):
     """Monthly run from 1945-01 to 1955-12. Returns {year: {"cdr", "r_mean", "deaths", "pop"}} for the years."""
     asfr, mx, shape = kerala_shape_and_rates()
     N = (shape * CEYLON_POP_1945)[None, :, :, None]
     cohort = Cohort(N)
     mal = dict(cfg["malaria"])
-    if named:
-        mal.update({k: v for k, v in cfg["backtest"]["ceylon"].items() if k in mal})       # the Ceylon-only named parameters
+    ov = {}
+    if named:                                   # True / "B" = run B, "C" = run C: the Ceylon-only named parameters
+        ov = cfg["backtest"]["ceylon"]["run_" + ("b" if named is True else str(named).lower())]
+        mal.update({k: v for k, v in ov.items() if k in mal})
+        if not other_trend:
+            other_trend = ov.get("other_trend", 0.0)
     eff = mal["eff_spray"] if eff is None else eff
     tau = mal["tau_months"] if tau is None else tau
     r = 1.0                                                          # 1945: unsprayed endemic level
@@ -105,7 +109,7 @@ def ceylon_coverage(y: int, m: int) -> float:
     return float(np.clip(t / 14.0, 0.0, 1.0)) if t >= 0 else 0.0
 
 
-def calibrate_level(endemic_share: float, cfg: dict, named: bool = True) -> float:
+def calibrate_level(endemic_share: float, cfg: dict, named=True) -> float:
     """The constant on the base mx that makes the 1945 CDR 21.5 (the level, not the path)."""
     target = real_series("ceylon", "cdr")[1945]
     lo, hi = 0.2, 3.0
@@ -119,7 +123,7 @@ def calibrate_level(endemic_share: float, cfg: dict, named: bool = True) -> floa
     return 0.5 * (lo + hi)
 
 
-def run_ceylon(endemic_share: float | None = None, cfg: dict | None = None, named: bool = True, **kw) -> dict:
+def run_ceylon(endemic_share: float | None = None, cfg: dict | None = None, named=True, **kw) -> dict:
     cfg = cfg or health_cfg()
     es = float(cfg["backtest"]["ceylon"]["endemic_share"]) if endemic_share is None else endemic_share
     scale = calibrate_level(es, cfg, named)
@@ -155,7 +159,7 @@ def kerala_run(cfg: dict, coverage_fn=None, years=range(1951, 1962)) -> dict:
     r0 = 1.0 - mal["eff_spray"] * cov0
     r = r0.copy()
     endemic = np.array([mal["endemic_share"][d] for d in div])
-    pop_w = np.array([0.45, 0.10, 0.40, 0.05])                  # division weights of the people (weak; for the state mean of the factor)
+    pop_w = np.array([cfg["fallback_population"]["share"][d] for d in div])     # the division weights of health.yaml
     out = {y: {"deaths": 0.0, "pp": 0.0} for y in years}
     rates_mx = mx[None, :, :, None]
     for y in years:
@@ -203,39 +207,84 @@ def table(rows) -> list[str]:
     return out
 
 
+def fit_trend(cfg: dict) -> float:
+    """Run C's named parameter: the annual fractional fall of the non-malaria mortality that makes the 1946-48 CDR fall equal the real one."""
+    real = real_series("ceylon", "cdr")
+    target = real[1946] - real[1948]
+    lo, hi = 0.0, 0.25
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        res = run_ceylon(cfg=cfg, named="C", other_trend=mid)
+        by = {r["year"]: r["model"] for r in res["rows"]}
+        if by[1946] - by[1948] < target:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def spray_stop_sensitivity(cfg: dict, shares=(0.18, 0.25, 0.40)) -> list[dict]:
+    """Kerala: if all spraying stopped from 1952, the rise of the CDR (points) and of deaths a year in 1956, for three values of malaria's
+    share of deaths in an endemic population (the band shares scale with it)."""
+    out = []
+    base_total = cfg["malaria"]["death_share_ref"]
+    for sh in shares:
+        c = dict(cfg)
+        c["malaria"] = dict(cfg["malaria"])
+        c["malaria"]["band_share"] = [b * sh / base_total for b in cfg["malaria"]["band_share"]]
+        c["malaria"]["death_share_ref"] = sh
+        yrs = range(1951, 1957)
+        a = kerala_run(c, years=yrs)
+        b = kerala_run(c, lambda y, m: np.zeros(4) if y >= 1952 else np.ones(4), years=yrs)
+        out.append({"share": sh, "cdr_rise": b[1956]["cdr"] - a[1956]["cdr"], "extra_deaths": b[1956]["deaths"] - a[1956]["deaths"]})
+    return out
+
+
 def main() -> dict:
     cfg = health_cfg()
     same = run_ceylon(cfg=cfg, named=False)
     cey = run_ceylon(cfg=cfg, named=True)
+    trend = fit_trend(cfg)
+    runc = run_ceylon(cfg=cfg, named="C", other_trend=trend)
     ker = run_kerala(cfg)
-    b, a = cey["bars"], same["bars"]
+    sens = spray_stop_sensitivity(cfg)
+    b, a, c = cey["bars"], same["bars"], runc["bars"]
     nm = cfg["backtest"]["ceylon"]
     verdict = lambda ok: "PASS" if ok else "FAIL"
-    lines = ["# Health v1 backtests (T-0054)", "",
-             "## Ceylon 1945-55 (malaria stock model on DDT)", "",
-             "### A. The same kit parameters as Kerala's (eff_spray 0.90, tau 6 months, malaria share of deaths 0.18 = 0.061 direct x 3 pyrexia), island-wide", "",
-             f"Level constant on the Kerala base mx (set so the 1945 CDR is 21.5): {a['level_scale']:.4f}.", ""] + table(same["rows"]) + [
-             "", f"- Bar: each year within 2.0 points: **{verdict(a['each_year_within_2'])}** (largest miss {max(abs(r['err']) for r in same['rows']):.1f} points)",
-             f"- Bar: the 1946-48 fall (real {a['fall_real']:.1f}, model {a['fall_model']:.1f}) within 25%: **{verdict(a['fall_1946_48_within_25pct'])}**", "",
-             f"### B. Ceylon's named parameters (`backtest.ceylon` in health.yaml): malaria share of all deaths {nm['death_share_ref']}, "
-             f"eff_spray {nm['eff_spray']}, tau {nm['tau_months']} months", "",
-             "eff_spray and tau are read off Ceylon's malaria table (cases per 1,000 fell to 11 by 1953 and kept falling for five years after the "
-             "spraying was complete); the share is the one fitted parameter, set to the value at which the 1946-48 fall is reproduced "
-             "(0.40; the data-based 0.18 is run A). The years outside 1946-48 are then an out-of-sample test of the path.", "",
-             f"Level constant: {b['level_scale']:.4f}.", ""] + table(cey["rows"]) + [
-             "", f"- Bar: each year within 2.0 points: **{verdict(b['each_year_within_2'])}** (largest miss {max(abs(r['err']) for r in cey['rows']):.1f} points)",
-             f"- Bar: the 1946-48 fall (real {b['fall_real']:.1f}, model {b['fall_model']:.1f}) within 25%: **{verdict(b['fall_1946_48_within_25pct'])}**", "",
-             "## Kerala 1951-61", "",
-             f"- Mean CDR 1951-60 with the canon programmes at their status quo: {ker['canon_mean']:.1f} (real intercensal {ker['target']} [W], bar +/-2.0): "
-             f"**{verdict(ker['within_2'])}**",
-             f"- Sensitivity, the real history's DDT roll-out (analogue, not canon; no spraying until April 1953, so the hills' malaria deaths start higher): {ker['real_history_mean']:.1f}",
-             "- The kit moves Kerala's CDR very little (the endemic population is 3-12% of each division and the status quo already sprays it); "
-             "the level is the demography base rate's (e0 48.3/46.3).",
-             "", "| Year | CDR (canon programmes) | CDR (real DDT roll-out) |", "|---|---|---|"]
+    mx = lambda res: max(abs(r["err"]) for r in res["rows"])
+    L = ["# Health v1 backtests (T-0054)", "",
+         "## Ceylon 1945-55 (malaria stock model on DDT)", "",
+         f"### A. The kit's own parameters (eff_spray {cfg['malaria']['eff_spray']}, tau {cfg['malaria']['tau_months']} months, malaria share of deaths in an endemic population {cfg['malaria']['death_share_ref']}), island-wide", "",
+         f"Level constant on the Kerala base mx (set so the 1945 CDR is 21.5): {a['level_scale']:.4f}.", ""] + table(same["rows"]) + [
+         "", f"- Bar: each year within 2.0 points: **{verdict(a['each_year_within_2'])}** (largest miss {mx(same):.1f} points)",
+         f"- Bar: the 1946-48 fall (real {a['fall_real']:.1f}, model {a['fall_model']:.1f}) within 25%: **{verdict(a['fall_1946_48_within_25pct'])}**", "",
+         f"### B. Named parameters `backtest.ceylon.run_b`: malaria share of deaths {nm['run_b']['death_share_ref']} (FITTED to the 1946-48 fall), "
+         f"eff_spray {nm['run_b']['eff_spray']}, tau {nm['run_b']['tau_months']} months (read off Ceylon's malaria table)", "",
+         "The share is fitted to the 1946-48 fall, so that bar is met by construction. The path in the other years is a check on the shape, not an out-of-sample test: "
+         "the prevalence this run gives falls 3-5 times faster than Ceylon's case data after 1948 (31 against 100 cases per 1,000 in 1949, 13 against 34 in 1952).", "",
+         f"Level constant: {b['level_scale']:.4f}.", ""] + table(cey["rows"]) + [
+         "", f"- Bar: each year within 2.0 points: **{verdict(b['each_year_within_2'])}** (largest miss {mx(cey):.1f} points)",
+         f"- Bar: the 1946-48 fall (real {b['fall_real']:.1f}, model {b['fall_model']:.1f}) within 25%: **{verdict(b['fall_1946_48_within_25pct'])}**", "",
+         f"### C. The kit's share {nm['run_c']['death_share_ref']} with the non-malaria trend as the fitted named parameter (`backtest.ceylon.run_c.other_trend` = {trend:.4f} a year, "
+         "fitted to the 1946-48 fall); eff_spray and tau as in B", "",
+         "The trend stands for everything that cut Ceylon's mortality besides malaria (food, drugs, services). It is a free parameter here and is not used for Kerala.", "",
+         f"Level constant: {c['level_scale']:.4f}.", ""] + table(runc["rows"]) + [
+         "", f"- Bar: each year within 2.0 points: **{verdict(c['each_year_within_2'])}** (largest miss {mx(runc):.1f} points)",
+         f"- Bar: the 1946-48 fall (real {c['fall_real']:.1f}, model {c['fall_model']:.1f}) within 25%: **{verdict(c['fall_1946_48_within_25pct'])}**", "",
+         "## Kerala 1951-61 (circular)", "",
+         "The level of this run is the demography base rate (e0 48.3/46.3 for 1951-60), set from the same decade's death rate, so the test cannot fail on the kit. It checks only that the kit does not move the level.", "",
+         f"- Mean CDR 1951-60 with the canon programmes at their status quo: {ker['canon_mean']:.1f} (real intercensal {ker['target']} [W], bar +/-2.0): **{verdict(ker['within_2'])}**",
+         f"- Sensitivity, the real history's DDT roll-out (analogue, not canon; no spraying until April 1953, so the hills' malaria deaths start higher): {ker['real_history_mean']:.1f}",
+         "- A-HE-7: demography's real 1951-60 base rate already contains the real DDT roll-out, so canon's earlier spraying gains about 0.2 points of CDR less than it should (the gap between the two columns in 1951-55).",
+         "", "| Year | CDR (canon programmes) | CDR (real DDT roll-out) |", "|---|---|---|"]
     for y in sorted(ker["canon"]):
-        lines.append(f"| {y} | {ker['canon'][y]:.1f} | {ker['real_history'][y]:.1f} |")
-    REPORT.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
-    return {"ceylon": cey, "ceylon_same": same, "kerala": ker}
+        L.append(f"| {y} | {ker['canon'][y]:.1f} | {ker['real_history'][y]:.1f} |")
+    L += ["", "## Sensitivity: all spraying stops in 1952 (Kerala, 1956)", "",
+          "| Malaria share of deaths in an endemic population | CDR rise (points) | Extra deaths a year |", "|---|---|---|"]
+    for r in sens:
+        L.append(f"| {r['share']} | {r['cdr_rise']:.3f} | {r['extra_deaths']:.0f} |")
+    REPORT.write_text(chr(10).join(L) + chr(10), encoding="utf-8")
+    return {"ceylon": cey, "ceylon_same": same, "ceylon_c": runc, "trend": trend, "kerala": ker, "sens": sens}
 
 
 if __name__ == "__main__":
@@ -244,5 +293,7 @@ if __name__ == "__main__":
         print(r["year"], f"real {r['real']:.1f} model {r['model']:.1f} err {r['err']:+.1f} r {r['r']:.2f}")
     print("same params:", {k: v for k, v in res["ceylon_same"]["bars"].items()})
     print("named:", res["ceylon"]["bars"])
+    print("run C trend", res["trend"], res["ceylon_c"]["bars"])
+    print("sens", res["sens"])
     print({k: v for k, v in res["kerala"].items() if k not in ("canon", "real_history")})
     print("report:", REPORT)

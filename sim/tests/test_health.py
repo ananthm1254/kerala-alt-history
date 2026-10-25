@@ -298,6 +298,8 @@ def test_ceylon_backtest_meets_its_bars_with_the_named_parameters_and_misses_wit
     same = bt.run_ceylon(named=False)["bars"]
     assert named["each_year_within_2"] and named["fall_1946_48_within_25pct"]
     assert not same["each_year_within_2"] and not same["fall_1946_48_within_25pct"]       # reported as a miss, not tuned away
+    c = bt.run_ceylon(named="C", other_trend=bt.health_cfg()["backtest"]["ceylon"]["run_c"]["other_trend"])["bars"]
+    assert c["fall_1946_48_within_25pct"]                                                      # run C: the fitted trend meets the fall; its yearly bar is reported, not asserted
 
 
 def test_kerala_backtest_mean_cdr_is_within_two_points_of_the_intercensal_value():
