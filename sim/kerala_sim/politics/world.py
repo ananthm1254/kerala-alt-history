@@ -577,6 +577,7 @@ class PoliticalWorld:
         arr.update({f"griev__{k}": v for k, v in self.griev.items()})
         arr.update({f"mov__{m.key}": m.support for m in self.movements})
         arr.update({f"seaterr__{k}": v for k, v in (getattr(self, "seat_err", None) or {}).items()})
+        arr.update({f"candcomm__{k}": np.asarray(v) for k, v in (self.cand_comm or {}).items()})   # T-0054: the last contest's candidates
         np.savez_compressed(folder / "state_arrays.npz", **arr)
         self.E.seats.to_csv(folder / "seats.csv", index=False)
         doc = {"year": self.year, "P_overrides": self.P_over, "parties": [p.to_dict() for p in self.parties],
@@ -623,7 +624,8 @@ class PoliticalWorld:
         rp = registry_path or (folder / "politicians.csv")
         w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()
         w.reg_pending = None
-        w.cand_comm = None
+        cc = {f[len("candcomm__"):]: arr[f] for f in arr.files if f.startswith("candcomm__")}
+        w.cand_comm = cc or None
         return w
 
     def copy(self) -> "PoliticalWorld":

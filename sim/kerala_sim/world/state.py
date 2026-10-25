@@ -38,18 +38,28 @@ def is_plain(v) -> bool:
         return False
 
 
+_SKIP = object()
+
+
 def _extract_plain(val):
+    """The plain parts of `val`; what is not plain is left out. A None inside a dict is plain and kept (T-0054: a dropped
+    None made a resumed run differ from the unbroken one)."""
+    res = _extract_plain_(val)
+    return None if res is _SKIP else res
+
+
+def _extract_plain_(val):
     if isinstance(val, dict):
         res = {}
         for k, v in val.items():
-            sub = _extract_plain(v)
-            if sub is not None:
+            sub = _extract_plain_(v)
+            if sub is not _SKIP:
                 res[k] = sub
         return res
     elif is_plain(val):
         return _plain(val)
     else:
-        return None
+        return _SKIP
 
 
 def _get_nested(store: dict, path: str):
@@ -71,6 +81,25 @@ def _set_nested(store: dict, path: str, val) -> None:
         curr = curr[p]
     if parts:
         curr[parts[-1]] = val
+
+
+def _pull_arrays(tree, prefix: str, out: dict, path: tuple = ()):
+    """A copy of `tree` with every numpy array replaced by "__array__"; the arrays go to `out` under "<prefix>:<a>|<b>|..." (T-0054 item 1b:
+    arrays are saved as arrays, whatever the schema says, so world.json stays small)."""
+    if isinstance(tree, np.ndarray):
+        out[prefix + ":" + "|".join(path)] = tree
+        return "__array__"
+    if isinstance(tree, dict):
+        return {k: _pull_arrays(v, prefix, out, path + (str(k),)) for k, v in tree.items()}
+    return tree
+
+
+def _push_array(tree: dict, path: list, arr) -> None:
+    for k in path[:-1]:
+        if not isinstance(tree.get(k), dict):
+            tree[k] = {}
+        tree = tree[k]
+    tree[path[-1]] = arr
 
 
 class World:
@@ -270,22 +299,22 @@ class World:
         values are skipped here and each engine's own save(folder / key) is called."""
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        state_data = _extract_plain(self.state) or {}
-        shadow_data = _extract_plain(self.shadow) or {}
-
-        if self.schema is not None:
-            arrays_to_save: dict[str, np.ndarray] = {}
-            for path in self.schema.array_paths():
-                val, found = _get_nested(self.state, path)
-                if found and isinstance(val, np.ndarray):
-                    arrays_to_save[f"state:{path}"] = val
-                    _set_nested(state_data, path, "__array__")
-                val, found = _get_nested(self.shadow, path)
-                if found and isinstance(val, np.ndarray):
-                    arrays_to_save[f"shadow:{path}"] = val
-                    _set_nested(shadow_data, path, "__array__")
-            if arrays_to_save:
-                np.savez_compressed(folder / "arrays.npz", **arrays_to_save)
+        arrays_to_save: dict[str, np.ndarray] = {}
+        state_data = _extract_plain(_pull_arrays(self.state, "nstate", arrays_to_save)) or {}
+        shadow_data = _extract_plain(_pull_arrays(self.shadow, "nshadow", arrays_to_save)) or {}
+        # the lag store (T-0054 item 1c): the "~" reads after a load; entries that are not plain (a PlanView) are rebuilt by their engine
+        lag_data = {}
+        for key, val in self.lag.items():
+            if isinstance(val, np.ndarray):
+                arrays_to_save["lag:" + key] = val
+                lag_data[key] = "__array__"
+                continue
+            if isinstance(val, dict):
+                val = _pull_arrays(val, "lag:" + key, arrays_to_save)
+            if is_plain(val):
+                lag_data[key] = _plain(val)         # whole: None values inside a dict are kept (_extract_plain drops them)
+        if arrays_to_save:
+            np.savez_compressed(folder / "arrays.npz", **arrays_to_save)
 
         data = {
             "seed": self.seed,
@@ -295,13 +324,14 @@ class World:
             "ledger": _plain(self.ledger),
             "state": state_data,
             "shadow": shadow_data,
+            "lag": lag_data,
             "initialised": sorted(self._initialised),     # sorted: sets have no stable order across processes
             "imported": sorted(self._imported),
             "handed_over": sorted(self._handed_over),
             "queue": _plain(self.queue),
             "v2_handed_over": sorted(self._v2_handed),
         }
-        (folder / "world.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+        (folder / "world.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
         for engine in self.engines:
             engine.save(folder / engine.key)
 
@@ -342,6 +372,7 @@ class World:
         world._handed_over = set(data.get("handed_over", []))
         world._v2_handed = set(data.get("v2_handed_over", []))
         world.queue = data.get("queue", [])
+        world.lag = dict(data.get("lag", {}))            # an old save has none
         for engine in world.engines:
             engine.load(folder / engine.key)
 
@@ -349,6 +380,18 @@ class World:
         if npz_file.exists():
             with np.load(npz_file) as npz:
                 for key in npz.files:
+                    if key.startswith(("nstate:", "nshadow:")) or key.startswith("lag:"):
+                        arr = np.array(npz[key])
+                        if key.startswith("lag:"):
+                            name, _, sub = key[len("lag:"):].partition(":")
+                            if not sub and ":" not in key[len("lag:"):]:
+                                world.lag[name] = arr
+                            else:
+                                _push_array(world.lag.setdefault(name, {}), sub.split("|"), arr)
+                        else:
+                            store = world.state if key.startswith("nstate:") else world.shadow
+                            _push_array(store, key.split(":", 1)[1].split("|"), arr)
+                        continue
                     arr = np.array(npz[key], dtype=np.float64)
                     if key.startswith("state:"):
                         p = key[len("state:") :]
