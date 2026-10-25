@@ -101,21 +101,21 @@ def test_first_native_month_changes_nothing():
 
 def test_programmes_are_canons_status_quo_and_an_act_can_change_them():
     eng = hl.Health()
-    assert eng._programme(StubWorld(), "spray_coverage").tolist() == [1.0, 1.0, 1.0, 0.0]
+    assert eng._programme(StubWorld(), "spray_coverage").tolist() == [1.0, 1.0, 1.0, 1.0]
     assert eng._programme(StubWorld(), "vaccination_coverage").tolist() == [0.65, 0.65, 0.60, 0.55]
     w = StubWorld(params={"health.spray_coverage.canara": 0.5})
     assert eng._programme(w, "spray_coverage")[3] == 0.5
 
 
-def test_more_spray_lowers_malaria_deaths_most_among_infants():
+def test_less_spray_raises_malaria_deaths_most_among_infants():
     eng = hl.Health()
     w = StubWorld()
     eng.step(w, Tick(1952, 1), [], FixedRng())
-    w._params = {"health.spray_coverage.canara": 1.0}                        # an act extends the spraying to Canara (the reference r0 stays)
+    w._params = {"health.spray_coverage.canara": 0.0}                        # an act stops the spraying in Canara (the reference r0 stays)
     for k in range(1, 13):
         eng.step(w, Tick(1952 + k // 12, k % 12 + 1), [], FixedRng())
     mm = w.state["health"]["mort_mult"]
-    assert (mm[3] < 1).all() and mm[3, 0] < mm[3, 30] < 1                      # Canara, infants most
+    assert (mm[3] > 1).all() and mm[3, 0] > mm[3, 30] > 1                      # Canara, infants most
     assert np.abs(mm[0] - 1).max() < 1e-12                                     # Travancore stayed at the status quo
 
 

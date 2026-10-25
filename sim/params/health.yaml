@@ -77,10 +77,12 @@ programmes:
   #  - timeline/1949/07.md: "A malaria-control programme begins: DDT spraying in Wayanad, the high ranges and the Ghat taluks, with
   #    WHO technical help (approved H1; Rs 15 lakh a year, A-L6)."; timeline/1950/_year.md H1 (a): "continue as it is (Rs 15 lakh)";
   #    A-M50a: "malaria control in its first full year has half the A-L6 effect", the full effect from 1951. -> spray_coverage 1.0 of
-  #    the endemic (hill) population in Travancore, Cochin and Malabar, 0.0 in Canara (no Canara taluk is named); weak: no fraction in canon.
-  #  - timeline/1950/07.md and 1950/_year.md H2 (b): "a vaccination and water drive, Rs 4 lakh a year from ME 1126"; A-M50f: "the
-  #    vaccination drive cuts the epidemic hazard by 20%" from 1951 (weak). -> vaccination_coverage, no fraction in canon: the analogue is
-  #    Ceylon's 70-80% of births [W], lowered by a year of a young drive. sanitation_index: canon names a "water drive" but no level.
+  #    the endemic (hill) population in all four divisions; canon's "the Ghat taluks" does not exclude Canara's ghats (the orchestrator's judgement on a small
+  #    detail inside the approved event, T-0054 review); weak: no fraction in canon.
+  #  - timeline/1950/_year.md line 243, H2 (b): "a vaccination and water drive, Rs 4 lakh a year from ME 1126"; A-M50f: it cuts the epidemic
+  #    hazard by 20% from 1951 (weak). -> vaccination_coverage, no fraction in canon: weak, 0.55-0.65 (Ceylon's 70-80% is primary
+  #    vaccinations as a share of births, a different measure; the cut for a drive in its second year is Claude's own number).
+  #    sanitation_index: canon names a "water drive" but no level.
   #  - timeline/1951/10.md: "Rural health centres, first batch (10): work begins." -> they enter through development.health (the
   #    capacity term), not through a programme level.
   sanitation_status_quo: 0.30
