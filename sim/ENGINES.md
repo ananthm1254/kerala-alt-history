@@ -116,6 +116,38 @@ commodity belongs to, from that sector's `surplus_lakh` in `econ_m.sector_month`
 **Labour from demography (H03).** From 1952 econ's population, working-age share and literacy come from the World's demography
 (`EconAnnual._labour_from_demography`, the record is `econ.labour`); demography is native from 1952-01 (D7 section 5).
 
+## health v1 (T-0054)
+
+Engine `health` (`world/engines/health.py`, kit `world/kits/disease.py`, `params/health.yaml`, programmes in `policy/params/health.yaml`),
+phase `physical`, before demography. Mode: off 1947-48, shadow with `condition: true` 1949-51, native from 1952-01.
+
+**Writes.** `health.mort_mult` (4 divisions x 101 ages: malaria x other causes x epidemic excess), `health.cases`, `health.deaths`,
+`health.malaria` (prevalence by division), `health.transmission` (last month's rain ratio and the cholera beta), `health.offsets`,
+`health.clashes`, `health.new_outbreaks` (read by politics next month). Reads last month's `climate.month` (C04, lag 1),
+`~development.health` (the CDR cut) and `population.groups`; the age tables come from demography's cohort array when it has one.
+
+**Diseases (A-HE-1).** An import starts a focus of `focus_pop` people in a division; the SEIR kit runs it (cholera, smallpox) until it
+ends. Beta = R0 x gamma x season x (rain ratio)^0.5 x (1 - sanitation effect) x the conditioning multiplier; smallpox susceptibles fall with
+vaccination coverage. Imports are Poisson draws on the engine's stream (the hazards catalogue's rate and its division and disease mix as the
+analogue, A-HE-4). `epidemic_outbreak` is emitted when a focus's weekly incidence passes `outbreak_week_cases`, `epidemic_end` when it falls
+below `end_week_cases`. The hazards catalogue's `epidemic` stops at 1951-12 (`native_until`; its one uniform per month is still drawn, so no
+other hazard's draw moves).
+
+**Malaria (A-HE-2).** r = prevalence as a multiple of the unsprayed endemic level moves towards (rain)^0.3 x (1 - eff_spray x coverage) with a
+relaxation time of 6 months; deaths follow r, by age band, over the share of each division's people living where it is endemic.
+
+**Other causes (A-HE-3).** (1 - development's CDR cut / the base CDR) x (capacity / opening capacity)^-0.15 replaces the CDR cut the legacy
+population engine takes; demography never applied that cut, so nothing is double counted.
+
+**Into demography (A-HE-5).** `demography_v2.yaml` `mort_inputs:` multiplies the base mortality by `health.mort_mult` from 1952-01; before that the
+input is ignored, so the 1949-51 conditioning is as it was.
+
+**Conditioning (1949-51).** Each canon `epidemic_outbreak` gets a beta multiplier (bounds in `conditioning.yaml`) so its focus ends with the canon
+deaths: `A-CC-health-<year>`; an outbreak out of reach is a clash record, used, never clipped. No epidemic fired in the approved 1949-51 months.
+
+**Saving.** `World.save` writes every numpy array in state, shadow and the lag store to `arrays.npz` (`world.json` stays small), and the lag store.
+An old save without the lag store loads. Politics saves the last contest's candidates (`cand_comm`).
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
@@ -382,6 +414,12 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-EM4 | Share of a sector's labour days lost to a strike = persons x days / (employment x 25 working days), capped at 1, in the month the event is handled; the hazard labels map to sectors in params/impacts/econ_m.yaml (textile mills to modern manufacturing, state transport to trade and transport) (weak) | params/impacts/econ_m.yaml, econ/monthly.py | econ_m (Claude) |
 | A-EM5 | Imports other than rice are posted as the year's M (exports + absorption - income) / 12 less the month's rice import post; remittances flat; exports follow the sector's value (weak: the annual closure fixes the totals, the month shape is assumed) | econ/monthly.py | econ_m (Claude) |
 | A-EC43b | From 1952 econ's population is demography's total, its participation rate is its own rate x (the 15-59 share of demography.N over its value at the handover), its literacy is the share with schooling among the ages demography.edu covers. demography.act classes every person aged 15+ as an occupied class, so it cannot give a participation rate (weak) | world/engines/econ.py | econ (Claude) |
+| A-HE-1 | A cholera or smallpox outbreak is an SEIR focus of `focus_pop` (4,000) people in a division, seeded by an import; R0 1.35 (cholera, at the status-quo sanitation index and a normal monsoon month) and 3.0 (smallpox) with the CFRs of health.yaml; focus size set so the median outbreak is of the size of the hazards catalogue's (about 500 deaths): a consistency calibration, not data (weak) | world/kits/disease.py | health (Claude) |
+| A-HE-2 | Malaria is a stock r (multiple of the unsprayed endemic level) relaxing to rain^0.3 x (1 - 0.9 x spray coverage) in 6 months; its share of all deaths in a fully endemic population is 0.18 (Ceylon 1945: 8,539 direct deaths / 139.7 thousand = 0.061, x3 for pyrexia, Padley [W]), by age band, over the endemic share of each division (3-12%, canon: "Kerala's malaria is in the hills") (weak) | world/engines/health.py | health (Claude) |
+| A-HE-3 | The other causes' mortality factor is (1 - development's CDR cut / 17.8) x (capacity/opening)^-0.15; opening beds per 1,000 from R-B-H (Travancore 0.78, Malabar 0.32; Cochin = Travancore, Canara = Malabar) (weak) | world/kits/disease.py | health (Claude) |
+| A-HE-4 | 0.8 import events a year across the state (the catalogue's 0.5 raised for imports that fizzle), split by division 0.35/0.15/0.40/0.10 and by disease as the catalogue's seasons; an outbreak starts at 25 cases a week and ends below 3 (weak) | world/engines/health.py | health (Claude) |
+| A-HE-5 | Demography multiplies its base mortality by `health.mort_mult` (division x single age) from 1952-01 through `mort_inputs`; the status-quo programmes (canon) give a factor of 1 | world/engines/demography.py | health (Claude) |
+| A-HE-6 | Programmes' 1952 values are canon's: spray coverage 1.0 of the endemic population in Travancore, Cochin and Malabar and 0.0 in Canara; vaccination 0.65/0.65/0.60/0.55 (analogue: Ceylon 70-80% of births [W]); sanitation index 0.30 (weak: canon gives no fraction) | policy/params/health.yaml | health (Claude) |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
 
