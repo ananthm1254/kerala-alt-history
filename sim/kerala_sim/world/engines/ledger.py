@@ -6,10 +6,56 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
-from ..ledger import Ledger
+from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners
 
 
 OPENING = paths.SIM / "params" / "ledger_opening.yaml"
+# I-5 and I-6 raise from this month on (D11 R2: native from 1952-01). `World.v2("ledger", label)` is the switch once
+# params/engine_versions.yaml has a ledger row; until then the constant stands in (TODO: T-0064 may add the row).
+STRICT_FROM = "1952-01"
+OWNER_TOL = 0.05        # Rs lakh: smaller differences between the ledger and a stock's owner are rounding
+
+
+def _get(world, path: str):
+    try:
+        return audit_read(world, path)
+    except KeyError:
+        return None
+
+
+def _econ_year(world):
+    return _get(world, "econ.year")
+
+
+def _getter_values(world, name: str):
+    """The owner's (or another engine's) figure for a stock, Rs lakh (tonnes for rice); None if it has none now."""
+    if name in ("money_notes", "money_reserves"):
+        mo = _get(world, "money.month")
+        key = "rbk_notes_crore" if name == "money_notes" else "rbk_reserves_crore"
+        return None if mo is None or key not in mo else float(mo[key]) * 100.0
+    if name == "econ_debt_dom":
+        ey = _econ_year(world)
+        if not ey or ey.get("debt_gdp_pct") is None or ey.get("gdp_crore") is None:
+            return None
+        return float(ey["debt_gdp_pct"]) / 100.0 * float(ey["gdp_crore"]) * 100.0
+    if name == "econ_reserves":
+        ey = _econ_year(world)
+        return None if not ey or ey.get("reserves") is None else float(ey["reserves"]) * 100.0
+    if name == "development_loans":
+        dev = world.by_key.get("development")
+        st = getattr(dev, "state", None)
+        return None if not st else sum(float(l.get("outstanding", 0.0)) for l in st.get("loans", []))
+    if name == "development_accounts":
+        dev = world.by_key.get("development")
+        st = getattr(dev, "state", None)
+        return None if not st else {a: float(v) for a, v in st.get("accounts", {}).items()}
+    if name == "commodities_fund":
+        mo = _get(world, "commodities.month")
+        return None if mo is None or mo.get("fund_total_lakh") is None else float(mo["fund_total_lakh"])
+    if name == "agriculture_rice":
+        food = _get(world, "agriculture.food")
+        return None if food is None or food.get("stock_t") is None else float(food["stock_t"])
+    raise KeyError(f"unknown stock getter {name!r}")
 
 
 class LedgerEngine(BaseEngine):
@@ -28,6 +74,49 @@ class LedgerEngine(BaseEngine):
     def __init__(self) -> None:
         self.ledger: Ledger | None = None
         self.opening_note = ""
+        self.leg_spec: dict | None = None
+        self.owners: dict | None = None
+
+    def _specs(self) -> None:
+        if self.leg_spec is None:
+            self.leg_spec = load_leg_spec()
+        if self.owners is None:
+            self.owners = load_owners()
+        if self.ledger is not None and not self.ledger.has_legs():
+            self.ledger.set_legs(self.leg_spec)
+
+    def owner_conflicts(self, world) -> dict:
+        """T-0052 item 5: each stock against its owner (the ledger must equal it) and against other engines that hold
+        their own figure (listed, never corrected)."""
+        L = self.ledger
+        drift, others = {}, {}
+        for name, spec in self.owners["stocks"].items():
+            owner = _getter_values(world, spec["getter"])
+            led = spec["ledger"]
+            if owner is None:
+                continue
+            if "physical" in led:
+                mine = float(L.physical(led["physical"])["stock"])
+                pairs = {name: (mine, float(owner))}
+            elif isinstance(owner, dict):
+                pairs = {f"{name}:{a}": (L.balance("gov", "deposits", sub=a), v) for a, v in owner.items()}
+            else:
+                mine = abs(L.balance(led["institution"], led["instrument"], sub=led.get("sub")))
+                pairs = {name: (mine, float(owner))}
+            for k, (mine, theirs) in pairs.items():
+                if abs(mine - theirs) > OWNER_TOL:
+                    drift[k] = {"owner": spec["owner"], "ledger": round(mine, 3), "owner_value": round(theirs, 3),
+                                "diff": round(mine - theirs, 3)}
+        for row in self.owners.get("others", []):
+            val = _getter_values(world, row["getter"])
+            spec = self.owners["stocks"][row["stock"]]
+            if val is None:
+                continue
+            led = spec["ledger"]
+            mine = abs(L.balance(led["institution"], led["instrument"], sub=led.get("sub")))
+            others[f"{row['stock']}|{row['engine']}"] = {"ledger": round(mine, 3), "other": round(float(val), 3),
+                                                         "diff": round(mine - float(val), 3), "owner": spec["owner"]}
+        return {"owner_drift": drift, "others": others}
 
     def init(self, world, tick: Tick) -> None:
         """Open the books from params/ledger_opening.yaml: the latest dated sheet at or before the first tick (none: stay shut)."""
@@ -39,12 +128,15 @@ class LedgerEngine(BaseEngine):
             return          # before the first sheet the books are not open: the engine stays inactive
         sheet = raw[dates[-1]]
         self.ledger = Ledger(opening=sheet["entries"])
+        self._specs()
         for account, spec in sheet.get("physical", {}).items():
             self.ledger.open_physical(account, float(spec["stock_t"]))
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         if self.ledger is None:
             self.init(world, tick)
+        if self.ledger is not None:
+            self._specs()
         if self.ledger is None:
             world.put("ledger.month", {"label": tick.label, "active": False}, self.key)
             world.put("ledger.balances", {}, self.key)
@@ -75,6 +167,9 @@ class LedgerEngine(BaseEngine):
         )
 
         self.ledger.check(tick.label)
+        strict = world.v2(self.key, tick.label) or tick.label >= STRICT_FROM
+        totals = check_totals(world, tick.label, ledger=self.ledger, strict=strict,
+                              known=self.owners.get("known_conflicts", []))
 
         gov_nl = self.ledger.net_lending(tick.label).get("gov", 0.0)
         rbk_reserves = self.ledger.balance("rbk", "reserves")
@@ -92,6 +187,13 @@ class LedgerEngine(BaseEngine):
             "opening_note": self.opening_note,
             "i3_gaps": {k: round(v, 6) for k, v in self.ledger.i3_gaps(tick.label).items()},
             "negative_stocks": self.ledger.negative_stocks(tick.label),
+            "overdrafts": self.ledger.overdrafts(tick.label),
+            "legs": self.ledger.leg_totals(tick.label),
+            "missing_legs": self.ledger.missing_legs(tick.label),
+            "owner_conflicts": self.owner_conflicts(world),
+            "i5": totals["i5"],
+            "i6": totals["i6"],
+            "totals_failures": totals["failures"],
             "indicators": indicators,
         }
         world.put("ledger.month", ledger_month, self.key)
@@ -117,3 +219,4 @@ class LedgerEngine(BaseEngine):
             data = json.loads(p.read_text(encoding="utf-8"))
             if data:
                 self.ledger = Ledger.from_plain(data)
+                self._specs()
