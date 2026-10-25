@@ -192,7 +192,7 @@ class EconAnnual(BaseEngine):
         if getattr(dem, "core", None) is None or dem.core.N is None:
             # a late start (the approved end-1951 World carries no demography state): the engine builds its January anchor by
             # its own call, here a few phases earlier than its first step would; its step then finds the state in place
-            if not dem._setup_state(world, Tick(y, 1)):
+            if not dem._setup_state(world, Tick(y, 1), early=True):
                 return
         core = dem.core
         if core.N is None or getattr(dem, "_edu", None) is None:

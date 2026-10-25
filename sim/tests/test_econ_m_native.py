@@ -322,3 +322,16 @@ def test_rice_profile_applies_to_the_paddy_share_only():
     flows = monthly.annual_flows(plan, m)
     vals = [monthly.sector_month(plan, m, k_, v2, flows=flows)["value"][0, j] for k_ in range(1, 13)]
     assert min(vals) > 0.0
+
+
+def test_demography_anchor_is_the_end_1951_population():
+    """The 1952-01 anchor of the native demography equals the legacy population's end-1951 state (1 January 1952), not the
+    year before (T-0051 review): within 0.1% of its `next` groups, and within one month of growth (0.3%) of the canon population_m of 1951-12 (17.983 m)."""
+    w = _w1952()
+    runner.run(w, "1952-01", "1952-01", canon_source=CanonSource())
+    assert w.by_key["population"].groups_by_year[1952]["jan"] == w.by_key["population"].groups_by_year[1951]["next"]
+    jan1952 = sum(sum(d.values()) for d in w.by_key["population"].groups_by_year[1951]["next"].values())
+    lab = w.state["econ"]["check"]["labour"]
+    assert lab["pop_thousand"] * 1000.0 == pytest.approx(jan1952, rel=1e-3)
+    # population_m of 1951-12 (17.983 m) is the December point of the interpolation to this January: one month of growth below it
+    assert jan1952 / 1e6 == pytest.approx(17.983, rel=3e-3)
