@@ -123,6 +123,14 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
     the ledger legs, so that `owner_drift` for `rbk_reserves` shrinks. Report what is left for T-0056.
 - **T-0054:**
   - item 1b: demography's arrays go to npz; `world.json` under 1 MB.
+  - Item 1c, added from the T-0051 review (it touches the same `World.save`/`load`): **`World.lag` is not saved**, so
+    every `~` read after a load is missing. A run resumed from a mid-year save then differs from a continuous one.
+    - Save and load the lag store (arrays to npz as in 1b).
+    - Test: run 1952-01..12 straight, then 1952-01..06, save, load, and run 07..12. Indicators, events and draws must
+      be identical.
+    - An old save without the lag store still loads. The `_ledger_read` fallback in `econ.py` can then stay as a
+      guard.
+    - Add `World.save`/`load` (`world/state.py`) to the Scope.
   - The Christian fertility clash is untouched (D11 §5): the clash records stay as they are.
 - **T-0053:** the reference's rice stock falls to 0.75 months in July 1952. Explain it or fix it with a named row.
 - **T-0056:**

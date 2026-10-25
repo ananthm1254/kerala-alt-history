@@ -6,7 +6,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 |---|---|---|---|---|---|
 | T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | Haiku subagent (agy quota out) | reviewed (merged) | agy/T-0050 | 450 pass; P' fixture 35 diffs, all 1951-01..02 from approved canon; reference run kept out of git (22 MB); 1952 CPI spikes and zero hazards noted |
 | T-0052 | Money legs that close I-3; stock owners; I-5 and I-6 in World code (B-12b) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0052 | 486 pass; I-3 gap 8,087 → 0 lakh on the 1951 replay; reserves drift until exports and remittances are posted (T-0051, T-0056) |
-| T-0051 | econ_m native from 1952: input registry, flows by sector, plan order (B-12a) | Sonnet session phaseb-builder | open | - | ready; wave 2, after T-0050 (D11) |
+| T-0051 | econ_m native from 1952: input registry, flows by sector, plan order (B-12a) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0051 | 511 pass; econ_m native 1952; reserves hold at Rs 49 crore; demography anchor fixed to end-1951; World.lag not saved (to T-0054) |
 | T-0054 | Health v1: diseases, malaria stock model, mortality to demography (B-3) | Sonnet session phaseb-builder | open | - | ready; wave 2; R-B-H first; sim-validator after (D11) |
 | T-0053 | Agriculture v2: crops by taluk and stage, food balance, flood handlers (B-1) | Sonnet session phaseb-builder | open | - | ready; wave 3; R-B-AG first (D11) |
 | T-0056 | Money and banking v2: RBK sheet, banks, credit, CPI from econ_m (B-5) | Sonnet session phaseb-builder | draft | - | wave 3; refresh after T-0051/T-0052 (D11) |

@@ -1,5 +1,5 @@
-status: done
-runner: cli
+status: reviewed
+runner: Sonnet session phaseb-builder (collab/PHASE-B-RUNBOOK.md)
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
 phase: B, wave 2 (D8 B-12, econ part; `sim/design/D11-build-phase-B.md`)
@@ -137,4 +137,21 @@ depends: T-0050 merged (bus, v2 switch, P′ test, 1952 reference)
 - `sim/design/D2-ledger.md` §6, `sim/design/D3-coupling.md` §4.3, `sim/design/D7-canon-conditioning.md` §5
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-25: accepted after three fix rounds.** 511 tests pass, and P′ and both parity tests hold. econ_m is
+native from 1952: it plans before the market phase (`econ_plan`), posts flows by sector, has an input registry, and
+posts exports and remittances. The ledger's reserves now stay at Rs 49 crore through 1952.
+- **Fixes:**
+  1. Demography's 1952-01 anchor was canon's 1 January 1951 population (17.556 m). It is now the end-1951 state,
+     18.022 m on 1 January 1952; test `test_demography_anchor_is_the_end_1951_population`.
+  2. Two files had lost their line endings; restored.
+  3. Literacy: econ's level is frozen at the handover, and only demography's change moves it (no definitional jump,
+     no double trend); tests `test_no_literacy_jump_at_the_handover` and `test_literacy_moves_by_demographys_change_only`.
+  4. The Rs 2 lakh Development Fund debt-service line had dropped out of the July 1952 budget: lagged reads fail on a
+     loaded World. `_ledger_read` falls back to the held value.
+- **Accepted:**
+  - A-EC43b. `demography.act` cannot give a participation rate, so participation and unemployment go to T-0057.
+  - Indicators at the December close: politics reads the previous year's economy until T-0059.
+  - The T-0052 reserves-indicator fix (`sub="main"`).
+- **Found, for T-0054:** `World.lag` is not saved, so any lagged read after a load is missing. A resumed run is not
+  identical to a continuous one.
+- **1952 diff:** `econ_gdp_crore` -0.4% (population alone), budget -0.4%. Nothing else canon-facing moves over 1%.
