@@ -10,10 +10,11 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 | R-B-AG | done 2026-10-25 → `R-B-AG-crops-1950-60.md` |
 | R-B-H | done 2026-10-25 → `R-B-H-health-1945-65.md` |
 | R-B-DS | done 2026-10-25 → `R-B-DS-disasters-1900-2018.md` |
-| R-B-L | done in Drive 2026-10-25; intake running |
+| R-B-L | done 2026-10-25 → `R-B-L-strikes-wages-1948-60.md` (Haiku intake; no yearly strike series found) |
 | R-B-FC | done 2026-10-25 → `R-B-FC-unit-costs-1950-56.md` (Haiku intake) |
 | R-B-PL | done in Drive 2026-10-25; intake running |
 | R-B-TT | to paste |
+| R-B-L2 | to paste (follow-up to R-B-L) |
 
 Each prompt is one paragraph, so it can be pasted in one go.
 
@@ -40,4 +41,9 @@ Research task. Write the results into a new Google Doc in my Drive named "kerala
 ## R-B-TT (transport network, for T-0061)
 ```text
 Research task. Write the results into a new Google Doc in my Drive named "kerala-research R-B-TT transport network 1951". TOPIC: the transport network of Travancore-Cochin, Malabar and South Canara around 1951. FIND: (1) Road mileage by type (metalled, unmetalled) by district or taluk around 1951, and the main road routes (for example, the MC Road, the Trivandrum-Cape Comorin road, the Ghat roads). (2) Railway lines open in 1951 with their stations and opening years (Quilon-Trivandrum, Shoranur-Cochin, the Madras-Mangalore line through Malabar, the Quilon-Sengottai line), and train journey times between main towns from a 1950s timetable. (3) Inland waterways: the West Coast Canal and backwater boat routes (Trivandrum to Shoranur), their length, and boat journey times; ports and coastal shipping (Cochin, Alleppey, Quilon, Calicut, Mangalore). (4) Typical travel speeds around 1950 by bus, bullock cart, country boat and steamer. (5) The number of motor vehicles and buses in Travancore-Cochin around 1951, and the state transport service routes. SOURCES TO TRY: Travancore-Cochin Administration Reports; Statistical Abstract of Travancore-Cochin; Census of India 1951 district handbooks; Indian Railways historical timetables; Imperial Gazetteer and the Malabar District Gazetteer; Kerala Economic Review back series; archive.org scans. RULES (important): for every figure give the number, its unit, the year, the source title, the page or table, the URL you actually opened, and a short exact quote from that page. Open each page; do not cite a search-result summary. If you cannot find a figure, write NOT FOUND for it. Never estimate or fill a gap. Put the tables first, then notes on definitions.
+```
+
+## R-B-L2 (follow-up to R-B-L, for T-0057's backtest)
+```text
+Research task. Write the results into a new Google Doc in my Drive named "kerala-research R-B-L2 disputes by state 1947-60". TOPIC: the state-wise tables of industrial disputes in India, 1947 to 1960. FIND, for each year 1947-1960, from the state-wise table of the Indian Labour Year Book (Labour Bureau, Simla) or the Indian Labour Gazette: the number of industrial disputes (work stoppages: strikes and lockouts), the number of workers involved, and the man-days lost, for Travancore-Cochin (and Kerala from 1957), Madras, and the all-India total. Also the same by industry for those states where the volume gives it. The volumes are on archive.org (search "Indian Labour Year Book" and "Indian Labour Gazette" with the year; Digital Library of India scans). Use the _djvu.txt full-text view of each archive.org item to read the tables. RULES (important): for every figure give the number, its unit, the year, the volume title and year, the table number and page, the URL you actually opened, and a short exact quote of the table row. Open each page; do not cite a search-result summary. If a volume or row cannot be found or read, write NOT FOUND for it. Never estimate or fill a gap. Put the tables first, then notes on definitions (calendar year; what counts as a dispute; whether disputes involving fewer than 10 workers are excluded).
 ```
