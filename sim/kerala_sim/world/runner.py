@@ -523,7 +523,7 @@ def run_reference(year: int = 1952, end: str | None = None, out: Path | None = N
     run(w, f"{year}-01", last, canon_source=CanonSource())
     target = Path(out) if out is not None else reference_dir(year)
     if target.exists():
-        archive_dir = REFERENCE_ROOT / "_superseded"
+        archive_dir = target.parent / "_superseded"      # next to the old folder (sim/runs/_ref/_superseded)
         archive_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         shutil.move(str(target), str(archive_dir / f"{target.name}-{stamp}"))

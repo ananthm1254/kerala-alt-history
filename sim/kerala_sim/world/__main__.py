@@ -11,7 +11,7 @@ from .contract import labels, parse_label
 from .diff import diff, report_md as diff_report_md
 from .modes import Modes
 from .registry import load_engines
-from .runner import make_world, rollback, run, run_steer, write_run
+from .runner import make_world, reference_dir, rollback, run, run_reference, run_steer, write_run
 from .state import World
 from . import order
 from . import steer as steer_mod
@@ -136,6 +136,17 @@ def safe_out(folder: Path, name: str) -> Path:
 
 
 def cmd_diff(args):
+    if args.ref is not None:
+        # `diff --ref YEAR <run>`: the run against the reference of YEAR (T-0050 item 6)
+        target = args.b if args.b is not None else args.a
+        if target is None or (args.b is not None and args.a is not None):
+            raise SystemExit("diff --ref YEAR takes one run")
+        folder_a = reference_dir(args.ref)
+        if not folder_a.exists():
+            raise SystemExit(f"no reference run {folder_a}; make it with: python -m kerala_sim.world ref {args.ref}")
+        args.a, args.b = str(folder_a), target
+    if args.a is None or args.b is None:
+        raise SystemExit("diff needs two runs (or --ref YEAR and one run)")
     folder_a = Path(args.a)
     if not folder_a.exists():
         folder_a = paths.RUNS / args.a
@@ -181,6 +192,13 @@ def cmd_coupling(args, folder: Path):
         f"{len(rep['reads_without_row'])} reads without a row, {len(rep['rows_without_test'])} exists rows without a test, "
         f"{rep['counts']['untestable']} untestable -> {out_file}"
     )
+
+
+def cmd_ref(args):
+    if args.year != 1952:
+        raise SystemExit("ref: only 1952 has a phase B reference (it starts from the approved end-1951 World)")
+    out_dir = run_reference(args.year, end=args.through, out=Path(args.out) if args.out else None, log=not args.no_log)
+    print(f"Reference run completed: {out_dir}")
 
 
 def cmd_check(args):
@@ -262,12 +280,20 @@ def main(argv=None):
     p_rerun.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
     # diff
-    p_diff = sub.add_parser("diff", help="Diff two runs")
-    p_diff.add_argument("a", help="Run A id or path")
-    p_diff.add_argument("b", help="Run B id or path")
+    p_diff = sub.add_parser("diff", help="Diff two runs, or a run against a reference (--ref YEAR)")
+    p_diff.add_argument("a", nargs="?", help="Run A id or path (with --ref: the run)")
+    p_diff.add_argument("b", nargs="?", help="Run B id or path")
+    p_diff.add_argument("--ref", type=int, default=None, help="Reference year: diff the run against sim/runs/_ref/phaseB-YEAR")
     p_diff.add_argument("--tol", type=float, default=1e-9, help="Indicator tolerance")
     p_diff.add_argument("--shadow", type=str, default=None, help="Shadow engine key")
     p_diff.add_argument("--out", type=str, default=None, help="Output path for the diff report")
+
+    # ref
+    p_ref = sub.add_parser("ref", help="Phase B reference run of a year (native, status quo): sim/runs/_ref/phaseB-YEAR")
+    p_ref.add_argument("year", type=int, help="Year (1952)")
+    p_ref.add_argument("--through", type=str, default=None, help="Last month (YYYY-MM; default: December)")
+    p_ref.add_argument("--out", type=str, default=None, help="Output folder (default: sim/runs/_ref/phaseB-YEAR)")
+    p_ref.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
     # rollback
     p_roll = sub.add_parser("rollback", help="Re-run a steering run from the month before a directive's month")
@@ -323,6 +349,8 @@ def main(argv=None):
         cmd_propose(args)
     elif args.subcommand == "rollback":
         cmd_rollback(args)
+    elif args.subcommand == "ref":
+        cmd_ref(args)
 
 
 if __name__ == "__main__":

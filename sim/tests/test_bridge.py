@@ -2,6 +2,7 @@
 shadow twins and the handover (item 4). Toy engines for items 1, 3 and 4; the canon and the 1951 replay for item 2."""
 from __future__ import annotations
 
+import json
 import sys
 
 import pytest
@@ -305,3 +306,24 @@ def test_v2_handover_needs_no_twin_and_empty_file_switches_nothing():
     assert w.v2("tw", "2000-01") is False
     runner.run(w, "1952-01", "1952-02")                        # no twin: no handover is attempted
     assert w._v2_handed == set()
+
+
+# ------------------------------------------------------------------------------------------------ item 6: the reference
+def test_reference_command_runs_two_months_in_a_temp_folder(tmp_path):
+    from kerala_sim.world.__main__ import main as cli
+    from kerala_sim.world.diff import diff
+
+    out = tmp_path / "phaseB-1952"
+    cli(["ref", "1952", "--through", "1952-02", "--out", str(out), "--no-log"])
+    assert (out / "months.json").is_file() and (out / "world" / "world.json").is_file()
+    months = json.loads((out / "months.json").read_text(encoding="utf-8"))
+    assert sorted(months) == ["1952-01", "1952-02"]
+    assert months["1952-01"]["indicators"]["period"] == "1952-01"
+    d = diff(out, out)
+    assert all(len(d[k]) == 0 for k in ("only_a", "only_b", "indicators", "events_added", "events_removed",
+                                        "draws_changed")), d
+    # a second run into the same folder moves the first one to _superseded, never deletes it
+    cli(["ref", "1952", "--through", "1952-01", "--out", str(out), "--no-log"])
+    assert sorted(json.loads((out / "months.json").read_text(encoding="utf-8"))) == ["1952-01"]
+    archived = list((tmp_path / "_superseded").iterdir())
+    assert len(archived) == 1 and (archived[0] / "months.json").is_file()
