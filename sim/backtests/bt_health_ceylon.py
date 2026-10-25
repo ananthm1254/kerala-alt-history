@@ -228,7 +228,7 @@ def main() -> dict:
              "## Kerala 1951-61", "",
              f"- Mean CDR 1951-60 with the canon programmes at their status quo: {ker['canon_mean']:.1f} (real intercensal {ker['target']} [W], bar +/-2.0): "
              f"**{verdict(ker['within_2'])}**",
-             f"- Sensitivity, the real history's DDT roll-out (analogue, not canon): {ker['real_history_mean']:.1f}",
+             f"- Sensitivity, the real history's DDT roll-out (analogue, not canon; no spraying until April 1953, so the hills' malaria deaths start higher): {ker['real_history_mean']:.1f}",
              "- The kit moves Kerala's CDR very little (the endemic population is 3-12% of each division and the status quo already sprays it); "
              "the level is the demography base rate's (e0 48.3/46.3).",
              "", "| Year | CDR (canon programmes) | CDR (real DDT roll-out) |", "|---|---|---|"]

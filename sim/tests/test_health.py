@@ -303,3 +303,16 @@ def test_ceylon_backtest_meets_its_bars_with_the_named_parameters_and_misses_wit
 def test_kerala_backtest_mean_cdr_is_within_two_points_of_the_intercensal_value():
     res = _bt().run_kerala()
     assert res["within_2"] and abs(res["canon_mean"] - res["target"]) <= 2.0
+
+
+# ------------------------------------------------------------------------------------------------------ politics hears of an outbreak
+def test_politics_gets_epidemic_news_only_in_the_month_after_an_outbreak():
+    w, _ = _fresh()
+    runner.run(w, "1952-01", "1952-03", canon_source=CanonSource())
+    pol = w.by_key["politics"]
+    assert not [n for n in pol.news_active if str(n.get("source", "")).startswith("hazard:epidemic")]       # no outbreak, no news
+    w.state["health"]["month"]["new_outbreaks"] = [{"disease": "cholera", "division": "Travancore", "cases": 100, "deaths": 10}]
+    runner.run(w, "1952-04", "1952-04", canon_source=CanonSource())
+    assert [n for n in pol.news_active if n["source"] == "hazard:epidemic:1952-03"]                         # the month after
+    runner.run(w, "1952-05", "1952-05", canon_source=CanonSource())
+    assert len([n for n in pol.news_active if str(n.get("source", "")).startswith("hazard:epidemic")]) == 1   # not repeated

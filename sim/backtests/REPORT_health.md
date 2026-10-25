@@ -49,7 +49,7 @@ Level constant: 1.2243.
 ## Kerala 1951-61
 
 - Mean CDR 1951-60 with the canon programmes at their status quo: 17.2 (real intercensal 16.1 [W], bar +/-2.0): **PASS**
-- Sensitivity, the real history's DDT roll-out (analogue, not canon): 17.4
+- Sensitivity, the real history's DDT roll-out (analogue, not canon; no spraying until April 1953, so the hills' malaria deaths start higher): 17.4
 - The kit moves Kerala's CDR very little (the endemic population is 3-12% of each division and the status quo already sprays it); the level is the demography base rate's (e0 48.3/46.3).
 
 | Year | CDR (canon programmes) | CDR (real DDT roll-out) |
