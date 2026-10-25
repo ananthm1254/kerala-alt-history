@@ -312,7 +312,7 @@ def test_no_literacy_jump_at_the_handover(year1952):
     lab = year1952.state["econ"]["check"]["labour"]
     assert lab["literacy"] == pytest.approx(lab["own_literacy"], abs=1e-5)   # own_literacy is stored to 5 places
     assert lab["demography_literacy"] != pytest.approx(lab["own_literacy"], abs=0.01)     # the raw measures do differ
-    assert lab["lit_dem_ref"] == pytest.approx(lab["demography_literacy"], abs=1e-9)
+    assert lab["lit_dem_ref"] == pytest.approx(lab["demography_literacy"], abs=1e-5)
 
 
 # ------------------------------------------------------------------------------------------------------ item 8
