@@ -1,0 +1,4 @@
+# The v2 switch (D11 R2, T-0050 item 4). One entry per engine: {engine: {v2_from: "YYYY-MM"}}.
+# From that month on World.v2(engine, label) is true, and the runner hands the engine's shadow twin `<engine>_v2`
+# over to it once, before its first v2 step (BaseEngine.handover_from_twin).
+# Empty in T-0050: no engine has switched yet. Add a row only when the engine's v2 path is approved for that month.

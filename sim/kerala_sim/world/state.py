@@ -13,9 +13,21 @@ from .errors import OwnershipError, ShadowLeak, ParamError
 from .modes import Modes
 from .registry import check_ownership
 from .rng import Streams
+from .. import paths
 
 if TYPE_CHECKING:
     from .schema import Schema
+
+ENGINE_VERSIONS = paths.SIM / "params" / "engine_versions.yaml"
+
+
+def load_versions(path: Path | None = None) -> dict:
+    """params/engine_versions.yaml: {engine: {v2_from: "YYYY-MM"}}; an empty file gives {} (T-0050 item 4)."""
+    import yaml
+    p = Path(path) if path is not None else ENGINE_VERSIONS
+    if not p.is_file():
+        return {}
+    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
 
 
 def is_plain(v) -> bool:
@@ -70,6 +82,7 @@ class World:
         run_id: str = "",
         folder: Path | None = None,
         schema: Schema | None = None,
+        versions: dict | None = None,
     ):
         self.seed = seed
         self.run_id = run_id
@@ -90,7 +103,20 @@ class World:
         self._imported: set[str] = set()
         self._handed_over: set[str] = set()
         self.queue: list[dict] = []          # events waiting for next month's handlers (contract v2, T-0040)
+        self.versions: dict = dict(versions) if versions is not None else load_versions()
+        self._v2_handed: set[str] = set()    # engines whose shadow twin has handed over (D11 R2, T-0050 item 4)
         self.streams = Streams(seed)
+
+    def v2(self, key: str, label) -> bool:
+        """True from the engine's `v2_from` month on (params/engine_versions.yaml), for a month label "YYYY-MM"."""
+        if isinstance(label, Tick):
+            label = label.label
+        frm = (self.versions.get(key) or {}).get("v2_from")
+        return frm is not None and str(label) >= str(frm)
+
+    def conditioned(self, key: str, year: int) -> bool:
+        """True if the mode rule for (key, year) carries `condition: true` (T-0050 item 3)."""
+        return self.modes.conditioned(key, year)
 
     def rng_decide(self, engine_key: str):
         """The `<engine>:decide` stream for decide-phase agents (contract v2), separate from the engine's step stream."""
@@ -273,6 +299,7 @@ class World:
             "imported": sorted(self._imported),
             "handed_over": sorted(self._handed_over),
             "queue": _plain(self.queue),
+            "v2_handed_over": sorted(self._v2_handed),
         }
         (folder / "world.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
         for engine in self.engines:
@@ -313,6 +340,7 @@ class World:
         )
         world._imported = set(data.get("imported", []))
         world._handed_over = set(data.get("handed_over", []))
+        world._v2_handed = set(data.get("v2_handed_over", []))
         world.queue = data.get("queue", [])
         for engine in world.engines:
             engine.load(folder / engine.key)

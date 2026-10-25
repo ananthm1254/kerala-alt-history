@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 
+from ..bridge import hazard_bus
 from ..contract import BaseEngine, Result, Tick, labels
 from .agriculture import prev_label
 from ..kits.hazard import load_catalogue, facts_at, draw_month, multipliers, Catalogue
@@ -36,7 +37,8 @@ class Hazards(BaseEngine):
         world.put("hazards.fired", dict(rec.get("fired") or {}), self.key)
         world.put("hazards.outcomes", dict(rec.get("outcomes") or {}), self.key)
         world.put("hazards.strike_mult", 1.0, self.key)
-        return Result()
+        # the canon event feed (D7 3.2, D11 R6): the canon's own fired hazards reach the bus in import months
+        return Result(bus=hazard_bus(dict(rec.get("outcomes") or {}), tick))
 
     def handover(self, world, tick: Tick, canon) -> None:
         if self.cat is None:
@@ -108,6 +110,7 @@ class Hazards(BaseEngine):
             indicators=indicators,
             proposals=proposals,
             assumptions=["A-HZ13", "A-L13"],
+            bus=hazard_bus(out["outcomes"], tick),
         )
 
     def save(self, folder: Path) -> None:

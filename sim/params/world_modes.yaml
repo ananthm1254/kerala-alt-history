@@ -1,5 +1,8 @@
 # Mode of each engine in each year (sim/BUILD-PLAN.md §1). First matching rule wins.
 # years: "1947-1949" | "1950-" | "1951"; engines: a list of keys or "*"; mode: import | native | shadow | off
+# condition: true (optional, T-0050 item 3): the rule's years are conditioned for the engines it matches (D7 section 3).
+#   It does not change the mode. Modes.conditioned and World.conditioned read it; Modes.resolve ignores it.
+#   A rule without the key is not conditioned. Rows with the key are added with the engines that need them (D11 R2).
 # T-0005 adds the import rows for approved years; T-0006/T-0007 add their engines to them.
 rules:
   - {years: "1947-", engines: [drivers], mode: native}   # real-world drivers in every year (P2-3)
