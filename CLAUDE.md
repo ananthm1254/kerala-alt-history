@@ -62,6 +62,10 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
   - 20 Haiku spawns (`scout`, or `model: haiku`), counted separately (user, 2026-10-25);
   - at most 2 Sonnet or Opus subagents and 5 Haiku subagents running at once.
   A blocked spawn means: do the work inline, or ask the user to raise the limit.
+- **Haiku context** (user, 2026-10-25): keep every Haiku subagent under its 200k context.
+  - Every brief caps output: chunked reads, `pytest -q | tail`, `head` on commands, no whole PDFs or logs.
+  - Every brief sets a stop-and-report point: about 120k for research, about 150k for code.
+  - Split big tasks into pieces that fit.
 - **Research intake** (user, 2026-10-25): a Haiku `scout` reads, condenses and spot-checks each Gemini research doc
   into `research/gemini/`. Claude works from the condensed file.
 - **Pick the cheapest agent that can do the job**; always use a named agent rather than general-purpose
