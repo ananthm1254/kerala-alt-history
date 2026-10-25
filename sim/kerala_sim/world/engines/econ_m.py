@@ -1,31 +1,82 @@
-"""The monthly economy block (T-0045, D2-ledger.md section 6) in the World. Phase `market`. It spreads the annual
-econ engine's planned year over twelve months (utilisation x Y*/12, incomes and taxes as shares of the annual flows)
-and posts the sector incomes and spending to the ledger. It stays in shadow in every year until phase B (its posts then
-sit in the shadow record and never reach the ledger).
+"""The monthly economy block (T-0045, D2-ledger.md section 6) in the World. Phase `market`.
 
-Order: the annual `econ` engine (phase public) plans the year in its January step, after this engine's January step, so
-the plan of year y is first visible in February: January is inactive here. Phase B must move the plan before the market
-phase. Multipliers are all 1.0 (econ_monthly.yaml); no event feeds them yet. When native, December also closes the
-year through EconAnnual.close_year()."""
+Until 1951 (shadow) it spreads the annual econ engine's planned year over twelve months (utilisation x Y*/12, incomes and
+taxes as shares of the annual flows) and posts the sector incomes and spending; its posts sit in the shadow record and
+never reach the ledger. That path is unchanged.
+
+From its v2 month (params/engine_versions.yaml, 1952-01; native, T-0051) it runs by sector:
+  - the year's plan is made by the econ_plan engine in the decide phase, so January is posted (F5);
+  - wages are beta x value by sector, taxes follow their own bases, government purchases, public wages and transfers follow a
+    budget release profile (A-EM3), exports and remittances and the non-rice imports are posted (F4);
+  - the utilisation of each sector and month is multiplied by the inputs of the registry (econ_monthly.yaml `inputs:` for
+    channels, params/impacts/econ_m.yaml for events, T-0051 item 4), and the multipliers are logged in
+    `econ_m.inputs_applied`; with both empty the output equals the unregistered output;
+  - the windfall export duty of the month before is deducted from the surplus of the sector it falls on (F6);
+  - December closes the year through EconAnnual.close_year() with the sums of the months that were posted (`realised`).
+A World loaded inside a year re-plans it (EconAnnual.ensure_plan, T-0051 item 1)."""
 from __future__ import annotations
 
+import numpy as np
+import yaml
+
+from ... import paths
 from ...econ import monthly
+from ...econ.state import COMMODITIES, SECTORS
 from ..contract import BaseEngine, Result, Tick
+
+IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
+MULTIPLIERS = ("power", "labour_days", "damage", "demand")
+BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month")
+
+
+def load_impacts(path=None) -> dict:
+    p = path or IMPACTS
+    return (yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else None) or {}
 
 
 class EconMonthly(BaseEngine):
     key = "econ_m"
     cadence = frozenset({"M"})
     phase = "market"
-    reads = ("~econ.year", "~econ.plan")
-    writes = ("econ_m.month",)
-    posts = ("wage:", "tax:", "gov_purchase:", "transfer:")
+    reads = BASE_READS
+    writes = ("econ_m.month", "econ_m.sector_month", "econ_m.inputs_applied")
+    posts = ("wage:", "tax:", "gov_purchase:", "transfer:", "export", "import")
 
-    def __init__(self) -> None:
+    def __init__(self, inputs: list | None = None, impacts: dict | None = None, cfg: dict | None = None) -> None:
         self._year: int | None = None
-        self._months: list[dict] = []
-        self._cfg: dict | None = None
+        self._months: list = []
+        self._cfg: dict | None = cfg
+        self._posted: set[int] = set()
+        self._flows: dict | None = None
+        self._season = None
+        self._release = None
+        self._ev_mult: dict[str, np.ndarray] = {}
+        self._ev_log: list[dict] = []
+        self._inputs_arg, self._impacts_arg = inputs, impacts
+        self.inputs: list[dict] = []
+        self.impacts: dict = {}
+        self.sector_map: dict = {}
+        self._load_registry()
 
+    # ---- the registry
+    def _config(self) -> dict:
+        if self._cfg is None:
+            self._cfg = monthly.load()
+        return self._cfg
+
+    def _load_registry(self) -> None:
+        cfg = self._config()
+        self.inputs = list(self._inputs_arg if self._inputs_arg is not None else (cfg.get("inputs") or []))
+        imp = dict(self._impacts_arg if self._impacts_arg is not None else load_impacts())
+        self.sector_map = dict(imp.pop("sector_map", {}) or {})
+        self.impacts = imp
+        self.handles = tuple(self.impacts)
+        self.reads = BASE_READS + tuple(("~" if i.get("lag") else "") + i["channel"] for i in self.inputs)
+
+    def _new_mult(self) -> dict[str, np.ndarray]:
+        return {k: np.ones(len(SECTORS)) for k in MULTIPLIERS}
+
+    # ---- the plan
     def _plan(self, world, y: int):
         """The year's plan as econ publishes it (econ.plan, T-0048 item 9): the Plan and the model parameters it needs."""
         try:
@@ -36,8 +87,20 @@ class EconMonthly(BaseEngine):
             return None, None
         return view, view.plan
 
+    # ---- the step
     def step(self, world, tick: Tick, due: list, rng) -> Result:
+        if world.v2(self.key, tick.label):
+            return self._step_v2(world, tick)
+        return self._step_legacy(world, tick)
+
+    def _step_legacy(self, world, tick: Tick) -> Result:
         model, plan = self._plan(world, tick.year)
+        if plan is None and tick.month > 1:
+            # a World loaded inside the year has no plan: re-plan it by the call January makes (T-0051 item 1). January
+            # itself waits for econ's own step, which runs after this engine in that month.
+            if world.by_key["econ"].ensure_plan(world, tick.year):
+                view = world.get("econ.plan", self.key)
+                model, plan = view, view.plan
         if plan is None:
             world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)
             return Result()
@@ -63,6 +126,120 @@ class EconMonthly(BaseEngine):
             realised = monthly.year_totals(self._months)
             indicators.update(world.by_key["econ"].close_year(world, tick.year, realised))
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM2"])
+
+    # ---- the v2 (native) path
+    def _employment(self, view) -> np.ndarray:
+        """Workers by sector in the year's plan, persons (draw 0). core.L is in thousand."""
+        return np.asarray(view.plan.core.L, float)[0] * 1000.0
+
+    def _channel_multipliers(self, world) -> tuple[dict, dict]:
+        mult, applied = self._new_mult(), {}
+        for inp in self.inputs:
+            path = ("~" if inp.get("lag") else "") + inp["channel"]
+            try:
+                value = world.get(path, self.key)
+            except KeyError:
+                continue
+            form = monthly.FORMS[inp.get("form", "identity")]
+            factor = form(value, inp.get("params") or {}, None)
+            sectors = inp.get("sectors") or "all"
+            sectors = list(SECTORS) if sectors == "all" else sectors
+            for s in sectors:
+                mult[inp["multiplier"]][SECTORS.index(s)] *= factor
+            applied[inp["name"]] = {s: round(factor, 6) for s in sectors}
+        return mult, applied
+
+    def _duty_by_sector(self, world, view) -> dict[str, float]:
+        try:
+            cm = world.get("~commodities.month", self.key)
+        except KeyError:
+            return {}
+        out: dict[str, float] = {}
+        for c, amt in ((cm or {}).get("duty_lakh") or {}).items():
+            if c in COMMODITIES:
+                s = SECTORS[int(view.ecal.sector[COMMODITIES.index(c)])]
+                out[s] = out.get(s, 0.0) + float(amt)
+        return out
+
+    def _step_v2(self, world, tick: Tick) -> Result:
+        y, m = tick.year, tick.month
+        if not world.by_key["econ"].ensure_plan(world, y):
+            world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)
+            return Result()
+        view = world.get("econ.plan", self.key)
+        plan = view.plan
+        if self._year != y:
+            cfg = self._config()
+            self._year, self._months, self._posted = y, [None] * 12, set()
+            self._flows = monthly.annual_flows(plan, view)
+            self._season = monthly.profiles_v2(cfg)
+            self._release = monthly.release_weights(cfg)
+        mult, applied = self._channel_multipliers(world)
+        for k, arr in self._ev_mult.items():
+            mult[k] = mult[k] * arr
+        events = list(self._ev_log)
+        self._ev_mult, self._ev_log = {}, []
+        for log in events:
+            applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
+        rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
+                        if p.get("kind") == "import" and p.get("engine") == "agriculture")
+        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows)
+        self._months[m - 1] = mo
+        self._posted.add(m - 1)
+        posts = monthly.sector_posts(mo)
+        duty = self._duty_by_sector(world, view)
+        sector_month = {}
+        for j, s in enumerate(SECTORS):
+            val = float(mo["value"][0][j]) * monthly.LAKH_PER_CRORE
+            wage = float(mo["wage_s"][0][j]) * monthly.LAKH_PER_CRORE
+            sector_month[s] = {
+                "utilisation": round(float(mo["utilisation"][j]), 6), "value_lakh": round(val, 3),
+                "wage_lakh": round(wage, 3),
+                "export_lakh": round(float(mo["export_by_sector"][0][j]) * monthly.LAKH_PER_CRORE, 3),
+                "export_duty_lakh": round(duty.get(s, 0.0), 3),
+                "surplus_lakh": round(val - wage - duty.get(s, 0.0), 3)}
+        world.put("econ_m.sector_month", {"label": tick.label, "sectors": sector_month}, self.key)
+        world.put("econ_m.inputs_applied", {"label": tick.label, "applied": applied, "events": [e["id"] for e in events]}, self.key)
+        world.put("econ_m.month", {
+            "label": tick.label,
+            "active": True,
+            "output_value_crore": float(mo["output_value"][0]),
+            "utilisation": [round(float(u), 6) for u in mo["utilisation"]],
+        }, self.key)
+        indicators = {
+            "econ_m_output_value_lakh": round(float(mo["output_value"][0]) * monthly.LAKH_PER_CRORE, 1),
+            "econ_m_wage_lakh": round(float(mo["wage"][0]) * monthly.LAKH_PER_CRORE, 1),
+        }
+        if m == 12 and world.mode_of(self.key, y) == "native":
+            posted = [self._months[i] for i in sorted(self._posted)]
+            realised = monthly.year_totals(posted)
+            indicators.update(world.by_key["econ"].close_year(world, y, realised))
+        return Result(indicators=indicators, posts=posts, assumptions=["A-EM2b", "A-EM3"])
+
+    # ---- the event inputs
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        spec = self.impacts.get(event.get("kind"))
+        if not spec:
+            return Result()
+        mult = spec["multiplier"]
+        label = event.get(spec["sectors_from"]) if spec.get("sectors_from") else None
+        sector = self.sector_map.get(label) if label is not None else None
+        sectors = [sector] if sector else list(spec.get("sectors") or [])
+        if not sectors:
+            self._ev_log.append({"kind": event["kind"], "id": event["id"], "sector": f"unmapped:{label}", "factor": 1.0})
+            return Result()
+        try:
+            emp = self._employment(world.get("econ.plan", self.key))
+        except KeyError:
+            emp = None
+        form = monthly.EVENT_FORMS[spec["form"]]
+        arr = self._ev_mult.setdefault(mult, np.ones(len(SECTORS)))
+        for s in sectors:
+            j = SECTORS.index(s)
+            factor = form(event, spec.get("params") or {}, float(emp[j]) if emp is not None else 0.0)
+            arr[j] *= factor
+            self._ev_log.append({"kind": event["kind"], "id": event["id"], "sector": s, "factor": factor})
+        return Result()
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         world.put("econ_m.month", {"label": tick.label, "active": False}, self.key)

@@ -596,7 +596,7 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
             try:
                 view = audit_read(world, "econ.plan")
                 from ..econ import monthly
-                flows = monthly.annual_flows(view.plan, view.model)
+                flows = monthly.annual_flows(view.plan, view)          # the PlanView carries the model parameters annual_flows reads
             except Exception as exc:                          # the plan is not on this World
                 flows, i6 = None, {"applicable": False, "reason": f"no plan to compare with ({exc!r})"}
             if flows is not None:

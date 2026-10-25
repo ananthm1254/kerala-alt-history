@@ -172,7 +172,7 @@ class LedgerEngine(BaseEngine):
                               known=self.owners.get("known_conflicts", []))
 
         gov_nl = self.ledger.net_lending(tick.label).get("gov", 0.0)
-        rbk_reserves = self.ledger.balance("rbk", "reserves")
+        rbk_reserves = self.ledger.balance("rbk", "reserves", sub="main")
         fund_bal = self.ledger.balance("rbk", "fund", sub="stabilisation_fund")
 
         indicators = {

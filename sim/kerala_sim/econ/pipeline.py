@@ -34,6 +34,10 @@ H, F, SE, B, G, W = range(6)
 FSVC = "foreign service, dues, Reserve Bank (5 missions)"
 
 
+class PlanError(Exception):
+    """plan() was called while the previous planned year was never closed (T-0051 item 2)."""
+
+
 def load_params() -> dict:
     return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
 
@@ -158,6 +162,7 @@ class Model:
         m = cls(mode, D, seed, policy, par, pp, cal, core, fcal, fs, external.calibrate(mode), None, lpar=lpar, rng=rng,
                 rng_f=np.random.default_rng(seed + 1))
         m.ledger = list(ledger or [])
+        m.ext_labour = {}      # year -> {pop (thousand), wpr (%), literacy}: supplied by the World's demography (T-0051 item 7)
         m.static_over = static
         base_fn = cal.drv_fn
         _base_pw = dict(cal.base.pw)
@@ -168,6 +173,9 @@ class Model:
                 p0, g_ = _m.static_over["pop_path"]
                 over["pop"] = p0 * (1 + g_) ** (y - 1948)
             ypl = _m.par["tfp"]["years_per_lit"]
+            ext = getattr(_m, "ext_labour", {}).get(y)       # T-0051 item 7: pop and wpr from demography, from 1952
+            if ext:
+                over["pop"], over["wpr"] = ext["pop"], ext["wpr"]
             d = drivers(y, _m.par, ypl, over)
             if _m.mode == "sovereign" and _m.pp.get("sovereign", {}).get("real_world_prices_from") is not None:
                 world_link.apply(d, _base_pw, y, int(_m.pp["sovereign"]["real_world_prices_from"]))
@@ -213,6 +221,13 @@ class Model:
             self.ov["g_cons_share"] = core.macro["G"] / Y
             self.ov["invest_share"] = core.macro["I"] / Y
 
+    def _lit(self, year: int) -> float:
+        """Literacy of the year: demography's (T-0051 item 7) when the World supplied it, else the engine's own path."""
+        ext = getattr(self, "ext_labour", {}).get(year)
+        if ext and ext.get("literacy") is not None:
+            return float(ext["literacy"])
+        return literacy(self.mode, year, self.pp, self.par)
+
     def _canon_community(self):
         if self.mode == "real":
             return None
@@ -250,7 +265,7 @@ class Model:
             if external.bop_identity(ex, ex_prev) >= 1e-9:
                 raise accounts.InvariantError("balance of payments identity broken")
         # labour, households
-        lit = literacy(self.mode, core.year, self.pp, par)
+        lit = self._lit(core.year)
         lab = labour.step(self.lpar, self.lab, core.year, core.L, va, cal.beta, core.Y, core.Ystar, cal.nt, lit)
         T_ind = fs.head["customs, excise and stamps"] + (1 - self.lpar["households"]["sales_tax_share_of_new_taxes"]) * 0 + \
             self.lpar["households"]["sales_tax_share_of_new_taxes"] * fs.head["income and sales taxes"]
@@ -320,6 +335,8 @@ class Model:
     def plan(self) -> Plan:
         """January: the year's capacity and prices (production), the firms row, the budget (fiscal) and the ledger's
         entries. Sets self.fs and self.core to the planned year and returns what close() needs."""
+        if getattr(self, "_open_plan", None) is not None:
+            raise PlanError(f"plan() for {self.core.year + 1} but the plan of {self._open_plan} was never closed")
         core0 = self.core
         year = core0.year + 1
         core = production.step(core0, self.cal, self.par, self.rng)
@@ -334,7 +351,7 @@ class Model:
             self.gdp_real_lakh = self.gdp_real_lakh * float(core.Y[0].sum() / core0.Y[0].sum())
             self.p_hist.append(float(core.P[0, [IX["plantations"], IX["coconut_coir"]]].mean()))
             tot = min(1.0, self.p_hist[-1] / max(self.p_hist[-5:]))
-            fr = firms2.step(self.firm, year, self.gdp_real_lakh, literacy(self.mode, year, self.pp, self.par), tot,
+            fr = firms2.step(self.firm, year, self.gdp_real_lakh, self._lit(year), tot,
                              self.rng_f, self.policy.get("firms"))
             fr = {**fr, **firms2.totals(self.firm)}
             share = fr["state_share"]
@@ -356,6 +373,7 @@ class Model:
         # T-0048 item 9: the plan carries its own copy of the fiscal state, so close()'s drops (A-LG4, applied to
         # self.fs for the next year) cannot change what the monthly block reads from the plan
         self.last_plan = Plan(year=year, core0=core0, core=core, fs=copy.deepcopy(fs), fr=fr, Y=Y, pop=pop)
+        self._open_plan = year
         return self.last_plan
 
     def close(self, plan: Plan, realised: dict | None = None) -> EconState:
@@ -364,6 +382,7 @@ class Model:
         the planned year (the monthly multipliers are 1.0 until phase B wires them)."""
         core, fs, fr, year, Y, pop = plan.core, plan.fs, plan.fr, plan.year, plan.Y, plan.pop
         mac = core.macro
+        self._open_plan = None
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
             self.firm_row = fr

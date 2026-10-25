@@ -2,3 +2,6 @@
 # From that month on World.v2(engine, label) is true, and the runner hands the engine's shadow twin `<engine>_v2`
 # over to it once, before its first v2 step (BaseEngine.handover_from_twin).
 # Empty in T-0050: no engine has switched yet. Add a row only when the engine's v2 path is approved for that month.
+econ: {v2_from: "1952-01"}        # T-0051: the January plan is made by econ_plan, not by econ's own step
+econ_m: {v2_from: "1952-01"}      # T-0051: by sector, with the input registry, exports and remittances
+econ_plan: {v2_from: "1952-01"}

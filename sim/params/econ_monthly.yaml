@@ -13,3 +13,18 @@ multipliers:
   labour_days: 1.0
   damage: 1.0
   demand: 1.0
+
+# --- T-0051: econ_m native from 1952 (World.v2("econ_m", label)) ---------------------------------------------------------
+# A-EM3 (Claude, weak): the budget release profile of government purchases, public wages and transfers: 12 weights that
+# average 1.0. Flat until the budget agent of D5 section 5 exists, so these flows do not follow the rice harvest (F4).
+budget_release:
+  weights: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# A-EM2b (Claude, weak; F12): the rice_food sector's seasonal profile is the paddy crops' calendar for the paddy share of the
+# sector and flat for the rest (tapioca and the other food crops). The share is the rice area over the rice and tapioca area
+# of the A-EC9 benchmark (params/econ_benchmark_1948.yaml crops_1961: 779 and 242 thousand ha; A-EC9 values the unpriced
+# tapioca at the value per hectare of the priced crop, so area stands for value). Used by the v2 profile only.
+rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: rice}
+# The input registry (T-0051 item 4): channel inputs read through world.get; event inputs are in params/impacts/econ_m.yaml.
+# {name, multiplier: power|labour_days|damage|demand, channel: <World path>, lag: 0|1, sectors: [...] or all, form: <function in
+#  econ/monthly.py FORMS>, params: {...}, assumption: <id>}. Empty: output equals the unregistered output.
+inputs: []
