@@ -7,11 +7,11 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 
 | Id | Status |
 |---|---|
-| R-B-AG | sent by Claude, 2026-10-25 |
-| R-B-H | sent by Claude, 2026-10-25 |
+| R-B-AG | done 2026-10-25 → `R-B-AG-crops-1950-60.md` |
+| R-B-H | done 2026-10-25 → `R-B-H-health-1945-65.md` |
 | R-B-DS | done 2026-10-25 → `R-B-DS-disasters-1900-2018.md` |
 | R-B-L | to paste |
-| R-B-FC | to paste |
+| R-B-FC | done in Drive 2026-10-25; intake pending |
 | R-B-PL | to paste |
 | R-B-TT | to paste |
 
