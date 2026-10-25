@@ -20,6 +20,17 @@ if PERIODS not in sys.path:
     sys.path.insert(0, PERIODS)
 
 
+@pytest.fixture(autouse=True)
+def _restore_wpi_anchors():
+    """A monthly step (econ_m, also in shadow) adds to the module-level WPI anchors. Restore them after each test, so the
+    channel tests, which read the same economy, see the state they saw before this file."""
+    from kerala_sim.monthly import economy_m as eco
+    saved = dict(eco.WPI_ANCHORS)
+    yield
+    eco.WPI_ANCHORS.clear()
+    eco.WPI_ANCHORS.update(saved)
+
+
 def _world(engines, rules=None, default="native", versions=None, seed=1):
     engines = order.sort(engines)
     w = World(seed=seed, engines=engines, modes=Modes(rules or [], default=default), versions=versions)
