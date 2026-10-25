@@ -10,9 +10,9 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 | R-B-AG | done 2026-10-25 → `R-B-AG-crops-1950-60.md` |
 | R-B-H | done 2026-10-25 → `R-B-H-health-1945-65.md` |
 | R-B-DS | done 2026-10-25 → `R-B-DS-disasters-1900-2018.md` |
-| R-B-L | to paste |
-| R-B-FC | done in Drive 2026-10-25; intake pending |
-| R-B-PL | to paste |
+| R-B-L | done in Drive 2026-10-25; intake running |
+| R-B-FC | done 2026-10-25 → `R-B-FC-unit-costs-1950-56.md` (Haiku intake) |
+| R-B-PL | done in Drive 2026-10-25; intake running |
 | R-B-TT | to paste |
 
 Each prompt is one paragraph, so it can be pasted in one go.
