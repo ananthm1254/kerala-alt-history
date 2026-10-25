@@ -1,5 +1,5 @@
-status: done
-runner: cli
+status: reviewed
+runner: Sonnet session phaseb-builder (collab/PHASE-B-RUNBOOK.md)
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
 phase: B, wave 2 (D8 B-3; `sim/design/D11-build-phase-B.md`)
@@ -126,4 +126,26 @@ review: sim-validator (Opus) after Claude's review
 - `collab/reports/T-0043.md` (demography v2 and the Christian clash, which this task does not touch)
 
 ## Review
-<!-- Claude fills this in -->
+**Claude and `sim-validator` (Opus), 2026-10-25: accepted after one fix round.** 554 tests pass, and P′ and both
+parity tests hold. A 1952 run resumed from a mid-year save is now identical to a continuous one (items 1b and 1c, with
+three resume bugs fixed). `world.json` is 64 KB.
+- **Fixes:**
+  1. The malaria share is 0.25 inside an endemic population. The 0.18 had been diluted twice. 0.25 comes from Ceylon's
+     zone IMRs and the pyrexia ratio. Sensitivity 0.18 / 0.25 / 0.40.
+  2. The import rate is calibrated to the catalogue's effective 0.27 outbreaks a year (over 100 deaths), with public
+     health, the H2 drive (A-M50f), the monsoon and food stress kept; native 0.25.
+  3. Focus size is lognormal and reproduces the catalogue's median of 250 and 90th percentile of 1,200. Conditioning
+     solves size as well as beta.
+  4. Canon and tags:
+     - the vaccination citation is fixed;
+     - Canara's ghats are sprayed (Claude's judgement: canon's "the Ghat taluks" does not exclude them);
+     - vaccination is retagged `weak`;
+     - Ceylon's 1945 rows have no stated source.
+  5. A-HE-7: the base rate already contains the real DDT roll-out.
+  6. A non-plain lag dict no longer leaves stray arrays.
+- **For the user** (validator): approved canon in 1950 gives the malaria programme about 1.6 CDR points at full effect
+  (17.9 with, 18.7 without at half effect, `timeline/1950/_year.md`). The kit, at its central share, gives about 0.4.
+  Nothing moves at the status quo. A later decision to stop or extend spraying would show the smaller effect.
+- **Open:**
+  - NEEDS-DESIGN: no coastal stratum, so the pending H1(b) coastal extension would do nothing.
+  - NEEDS-DATA: Kerala vaccination coverage, epidemic deaths by year, and malaria prevalence by taluk.
