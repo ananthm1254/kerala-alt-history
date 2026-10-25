@@ -13,7 +13,7 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 | R-B-L | done 2026-10-25 → `R-B-L-strikes-wages-1948-60.md` (Haiku intake; no yearly strike series found) |
 | R-B-FC | done 2026-10-25 → `R-B-FC-unit-costs-1950-56.md` (Haiku intake) |
 | R-B-PL | done 2026-10-25; intake `R-B-PL-plantations-1948-60.md` (3 conflicts to settle before T-0060) |
-| R-B-TT | done in Drive 2026-10-25; intake running |
+| R-B-TT | done 2026-10-25 → `R-B-TT-network-1951.md` (Haiku intake; 1950 speeds, 1951 timetable and fares NOT FOUND) |
 | R-B-L2 | to paste (follow-up to R-B-L) |
 
 Each prompt is one paragraph, so it can be pasted in one go.
