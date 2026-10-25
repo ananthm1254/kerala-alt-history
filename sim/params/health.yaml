@@ -32,8 +32,8 @@ diseases:
   # course (cases, deaths) and ends. Rates are per month. Calibrated so that the median outbreak is of the size of the hazards
   # catalogue's (about 500 deaths, hazard_outcomes.py epidemic), a consistency calibration, not data.
   focus_pop: 4000
-  outbreak_week_cases: 25         # A-HE-4 (weak): weekly incidence that starts an `epidemic_outbreak`
-  end_week_cases: 3               # and the level below which it ends (`epidemic_end`)
+  outbreak_week_cases: {cholera: 25, smallpox: 8}   # A-HE-4 (weak): weekly cases that start an `epidemic_outbreak` (smallpox has fewer, slower cases)
+  end_week_cases: {cholera: 3, smallpox: 1}         # and the level below which it ends (`epidemic_end`)
   cholera:
     r0: 1.35                      # weak: at the status-quo sanitation index and a normal monsoon month
     sigma: 15.0                   # latent period about 2 days

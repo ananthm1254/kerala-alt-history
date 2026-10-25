@@ -267,14 +267,14 @@ class Health(BaseEngine):
             deaths_m[disease][DIVS[d]] += float(dth.sum())
             epi_deaths[d] += dth
             week = float(c.sum()) / WEEKS_PER_MONTH
-            if not f["outbreak"] and week >= dis["outbreak_week_cases"]:
+            if not f["outbreak"] and week >= dis["outbreak_week_cases"][disease]:
                 f["outbreak"] = True
                 size = {"cases": int(round(f["cases"])), "deaths": int(round(f["deaths"]))}
                 bus.append(make_event("epidemic_outbreak", self.key, tick, day=1, size=size, disease=disease,
                                       division=DIV_NAMES[DIVS[d]]))
                 new_outbreaks.append({"disease": disease, "division": DIV_NAMES[DIVS[d]], "cases": size["cases"], "deaths": size["deaths"]})
                 events.append(self._event(tick, f"An outbreak of {disease} in {DIV_NAMES[DIVS[d]]}: {size['cases']:,} cases in its first month."))
-            ended = (sum(f["E"]) + sum(f["I"])) < 0.5 or (f["outbreak"] and week < dis["end_week_cases"])
+            ended = (sum(f["E"]) + sum(f["I"])) < 0.5 or (f["outbreak"] and week < dis["end_week_cases"][disease])
             if ended:
                 if f["outbreak"]:
                     bus.append(make_event("epidemic_end", self.key, tick, day=1, size={"total_cases": int(round(f["cases"]))},
