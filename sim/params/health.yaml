@@ -31,11 +31,10 @@ malaria:
 
 diseases:
   # SEIR on a focus of people (A-HE-1, weak): an import starts a focus of `focus_pop` people in a division; the focus runs its
-  # course (cases, deaths) and ends. Rates are per month. Calibrated so that the median outbreak is of the size of the hazards
-  # catalogue's (about 500 deaths, hazard_outcomes.py epidemic), a consistency calibration, not data.
-  focus_pop: 4000
-  outbreak_week_cases: {cholera: 25, smallpox: 8}   # A-HE-4 (weak): weekly cases that start an `epidemic_outbreak` (smallpox has fewer, slower cases)
-  end_week_cases: {cholera: 3, smallpox: 1}         # and the level below which it ends (`epidemic_end`)
+  # course (cases, deaths) and ends. Rates are per month. Calibrated to the hazards catalogue's outbreak deaths (hazard_outcomes.py
+  # epidemic: lognormal, median 250, 90th percentile 1,200; the mean is about 528), a consistency calibration, not data.
+  focus_pop: {median: 312, sigma: 1.8}   # A-HE-1: lognormal size of a focus, set by backtests/calibrate_health_imports.py so that the outbreaks over 100 deaths have the catalogue's median 250 and p90 1,200
+  outbreak_deaths: 100        # A-HE-4: an outbreak is a focus that reaches 100 deaths, as the catalogue counts it
   cholera:
     r0: 1.35                      # weak: at the status-quo sanitation index and a normal monsoon month
     sigma: 15.0                   # latent period about 2 days
@@ -54,7 +53,8 @@ diseases:
   # hazards catalogue's epidemic outcomes spread them (Travancore 0.35, Cochin 0.15, Malabar 0.40, Canara 0.10; analogue, canon
   # hazard_outcomes.py). The yearly total is the catalogue's 0.5 raised to 0.8 import events, since not every import grows
   # into an outbreak with over 100 deaths; the cholera/smallpox split follows the catalogue (wet months 0.5/0.3, dry 0.3/0.6).
-  import_events_per_year: 0.8
+  import_events_per_year: 2.34     # base, before the multipliers below; calibrated so the native rate of outbreaks over 100 deaths is the catalogue's effective 0.27 a year
+  import_multipliers: {public_health: 0.6, h2_drive: 0.8, monsoon: 1.5, monsoon_months: [6, 7, 8], food_stress_a: 1.0, food_stress_b: 2.0}
   import_division_weights: {travancore: 0.35, cochin: 0.15, malabar: 0.40, canara: 0.10}
   import_disease_weights: {wet: {cholera: 0.625, smallpox: 0.375}, dry: {cholera: 0.333, smallpox: 0.667}}
   import_seed_cases: 3

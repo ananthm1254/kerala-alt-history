@@ -81,7 +81,7 @@ class Health(BaseEngine):
     key = "health"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("~climate.month", "~development.health")
+    reads = ("~climate.month", "~development.health", "~agriculture.food")
     writes = ("health.mort_mult", "health.month")
     handles = ("epidemic_outbreak",)
 
@@ -163,12 +163,20 @@ class Health(BaseEngine):
                                c["sanitation_effect"], beta_mult)
         return dk.beta_for(c["r0"], c["gamma"], 1.0, 1.0, 0.0, 0.0, beta_mult)
 
-    def _new_focus(self, disease: str, d: int, vacc: np.ndarray, shares: np.ndarray, beta_mult: float = 1.0) -> dict:
+    def _new_focus(self, disease: str, d: int, vacc: np.ndarray, shares: np.ndarray, beta_mult: float = 1.0,
+                   pop: float | None = None) -> dict:
+        """A fresh focus of `pop` people (default the median of the size distribution)."""
         c = self.cfg["diseases"][disease]
+        pop = float(self.cfg["diseases"]["focus_pop"]["median"] if pop is None else pop)
         eff = c.get("vaccine_efficacy", 0.0) if disease == "smallpox" else 0.0
-        S, R = dk.seed_focus(self.cfg["diseases"]["focus_pop"], shares, float(vacc[d]) if disease == "smallpox" else 0.0, eff)
+        S, R = dk.seed_focus(pop, shares, float(vacc[d]) if disease == "smallpox" else 0.0, eff)
         return {"S": S.tolist(), "E": [0.0] * self.bands, "I": [0.0] * self.bands, "R": R.tolist(), "cases": 0.0, "deaths": 0.0,
-                "outbreak": False, "beta_mult": float(beta_mult), "months": 0}
+                "outbreak": False, "beta_mult": float(beta_mult), "months": 0, "pop": pop}
+
+    def _draw_pop(self, rng) -> float:
+        """A focus size from the lognormal calibrated to the catalogue's outbreak deaths (A-HE-1): median M, log-sd sigma."""
+        fp = self.cfg["diseases"]["focus_pop"]
+        return float(fp["median"] * np.exp(fp["sigma"] * float(rng.standard_normal())))
 
     def _run_focus(self, disease: str, d: int, f: dict, month: int, ratio: float, san: np.ndarray, seed: bool):
         """One month of one focus; returns (cases (B,), deaths (B,))."""
@@ -180,7 +188,7 @@ class Health(BaseEngine):
             imports[0, 2] = float(self.cfg["diseases"]["import_seed_cases"])
         beta = np.array([self._beta(disease, d, month, ratio, san, f["beta_mult"])])
         S, E, I, R, cases, deaths = dk.seir_step(S, E, I, R, beta, c["sigma"], c["gamma"], np.array(c["cfr"], float), imports,
-                                                 pop0=np.array([self.cfg["diseases"]["focus_pop"]], float))
+                                                 pop0=np.array([f.get("pop", self.cfg["diseases"]["focus_pop"]["median"])], float))
         f["S"], f["E"], f["I"], f["R"] = S[0].tolist(), E[0].tolist(), I[0].tolist(), R[0].tolist()
         f["cases"] += float(cases.sum())
         f["deaths"] += float(deaths.sum())
@@ -188,12 +196,13 @@ class Health(BaseEngine):
         return cases[0], deaths[0]
 
     def simulate_focus_deaths(self, disease: str, d: int, beta_mult: float, month: int, ratio: float = 1.0,
-                              san: np.ndarray | None = None, vacc: np.ndarray | None = None, max_months: int = 24) -> float:
+                              san: np.ndarray | None = None, vacc: np.ndarray | None = None, max_months: int = 24,
+                              pop: float | None = None) -> float:
         """Total deaths of an isolated focus seeded in `month` (conditioning and tests)."""
         san = np.full(4, self.cfg["programmes"]["sanitation_status_quo"]) if san is None else san
         vacc = np.zeros(4) if vacc is None else vacc
         shares = np.array(self.cfg["band_population_share"], float)
-        f = self._new_focus(disease, d, vacc, shares, beta_mult)
+        f = self._new_focus(disease, d, vacc, shares, beta_mult, pop)
         for k in range(max_months):
             self._run_focus(disease, d, f, (month - 1 + k) % 12 + 1, ratio, san, seed=(k == 0))
             if sum(f["E"]) + sum(f["I"]) < 0.5:
@@ -207,6 +216,26 @@ class Health(BaseEngine):
             return float((world.get("~climate.month", self.key) or {}).get("ratio", 1.0))
         except KeyError:
             return 1.0
+
+    def _import_mult(self, world, month: int) -> float:
+        """The hazards catalogue's multipliers on the epidemic rate (hazards.yaml, A-HZ8), applied to the import rate: public health x0.6, the
+        approved vaccination and water drive x0.8 (A-M50f, the fact `hazard.fact.h2_drive`), the monsoon x1.5 in June-August and
+        food stress 1 + 2 x last month's shortfall."""
+        im = self.cfg["diseases"]["import_multipliers"]
+        mult = float(im["public_health"])
+        try:
+            drive = bool(world.param("hazard.fact.h2_drive"))
+        except Exception:
+            drive = True
+        if drive:
+            mult *= float(im["h2_drive"])
+        if month in im["monsoon_months"]:
+            mult *= float(im["monsoon"])
+        try:
+            short = float((world.get("~agriculture.food", self.key) or {}).get("shortfall", 0.0))
+        except (KeyError, ShadowLeak):
+            short = 0.0
+        return mult * (im["food_stress_a"] + im["food_stress_b"] * short)
 
     def _dev_cut(self, world) -> float:
         try:
@@ -246,16 +275,19 @@ class Health(BaseEngine):
         else:
             wet = "wet" if self._wet(m) else "dry"
             dw = dis["import_disease_weights"][wet]
+            mult = self._import_mult(world, m)
             for disease in DISEASES:
                 for d, name in enumerate(DIVS):
-                    lam = dis["import_events_per_year"] / 12.0 * dis["import_division_weights"][name] * dw[disease]
+                    lam = dis["import_events_per_year"] / 12.0 * mult * dis["import_division_weights"][name] * dw[disease]
                     n = int(rng.poisson(lam))
-                    if n > 0:
-                        draws.append({"kind": "health_import", "disease": disease, "division": name, "n": n, "lambda": lam})
                     key = f"{disease}/{d}"
-                    if n > 0 and key not in self.focus:
-                        self.focus[key] = self._new_focus(disease, d, vacc, shares[d])
-                        starts[key] = True
+                    if n > 0:
+                        pop = self._draw_pop(rng)
+                        draws.append({"kind": "health_import", "disease": disease, "division": name, "n": n, "lambda": lam,
+                                      "focus_pop": pop})
+                        if key not in self.focus:
+                            self.focus[key] = self._new_focus(disease, d, vacc, shares[d], 1.0, pop)
+                            starts[key] = True
 
         # run every focus
         for key in sorted(self.focus):
@@ -266,15 +298,14 @@ class Health(BaseEngine):
             cases_m[disease][DIVS[d]] += float(c.sum())
             deaths_m[disease][DIVS[d]] += float(dth.sum())
             epi_deaths[d] += dth
-            week = float(c.sum()) / WEEKS_PER_MONTH
-            if not f["outbreak"] and week >= dis["outbreak_week_cases"][disease]:
+            if not f["outbreak"] and f["deaths"] >= dis["outbreak_deaths"]:         # the catalogue's "over 100 deaths"
                 f["outbreak"] = True
                 size = {"cases": int(round(f["cases"])), "deaths": int(round(f["deaths"]))}
                 bus.append(make_event("epidemic_outbreak", self.key, tick, day=1, size=size, disease=disease,
                                       division=DIV_NAMES[DIVS[d]]))
                 new_outbreaks.append({"disease": disease, "division": DIV_NAMES[DIVS[d]], "cases": size["cases"], "deaths": size["deaths"]})
-                events.append(self._event(tick, f"An outbreak of {disease} in {DIV_NAMES[DIVS[d]]}: {size['cases']:,} cases in its first month."))
-            ended = (sum(f["E"]) + sum(f["I"])) < 0.5 or (f["outbreak"] and week < dis["end_week_cases"][disease])
+                events.append(self._event(tick, f"An outbreak of {disease} in {DIV_NAMES[DIVS[d]]}: {size['deaths']:,} deaths so far, {size['cases']:,} cases."))
+            ended = (sum(f["E"]) + sum(f["I"])) < 0.5
             if ended:
                 if f["outbreak"]:
                     bus.append(make_event("epidemic_end", self.key, tick, day=1, size={"total_cases": int(round(f["cases"]))},
@@ -340,19 +371,27 @@ class Health(BaseEngine):
             month = ob["month"]
             mult, reached = dk.solve_beta_mult(
                 lambda mm: self.simulate_focus_deaths(disease, d, mm, month, ratio, san, vacc), ob["deaths"], bounds)
+            size = None
+            if not reached:
+                # beta at its bound is not enough: solve the focus size too (deaths rise with it), within the size bounds
+                sb = tuple(self.cond.get("size_bounds", (0.25, 40.0)))
+                med = float(self.cfg["diseases"]["focus_pop"]["median"])
+                k, reached = dk.solve_beta_mult(
+                    lambda kk: self.simulate_focus_deaths(disease, d, mult, month, ratio, san, vacc, pop=med * kk), ob["deaths"], sb)
+                size = med * k
             tag = f"A-CC-health-{ob['year']}"
             rec = self.offsets.setdefault(tag, {"bounds": list(bounds), "outbreaks": []})
             rec["outbreaks"].append({"id": ob["id"], "disease": disease, "division": ob["division"], "canon_deaths": ob["deaths"],
-                                     "beta_mult": mult, "reached": bool(reached)})
+                                     "beta_mult": mult, "focus_pop": size, "reached": bool(reached)})
             if tag not in assumptions:
                 assumptions.append(tag)
-            lo, hi = bounds
-            if not reached or mult <= lo * (1 + 1e-9) or mult >= hi * (1 - 1e-9):
-                self.clashes.append({"year": ob["year"], "kind": "epidemic_beta", "id": ob["id"], "disease": disease,
-                                     "division": ob["division"], "canon_deaths": ob["deaths"], "beta_mult": mult, "bounds": list(bounds)})
+            if not reached:
+                self.clashes.append({"year": ob["year"], "kind": "epidemic_beta_size", "id": ob["id"], "disease": disease,
+                                     "division": ob["division"], "canon_deaths": ob["deaths"], "beta_mult": mult, "focus_pop": size,
+                                     "bounds": list(bounds)})
             key = f"{disease}/{d}"
             if key not in self.focus:
-                self.focus[key] = self._new_focus(disease, d, vacc, shares[d], mult)
+                self.focus[key] = self._new_focus(disease, d, vacc, shares[d], mult, size)
                 starts[key] = True
         return starts
 

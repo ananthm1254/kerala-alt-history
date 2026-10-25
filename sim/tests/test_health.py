@@ -57,8 +57,11 @@ class StubWorld:
 class FixedRng:
     """poisson() returns 1 for the listed call indexes and 0 otherwise; the engine draws disease-major, division-minor."""
 
-    def __init__(self, hits=()):
-        self.hits, self.i = set(hits), 0
+    def __init__(self, hits=(), z=0.0):
+        self.hits, self.i, self.z = set(hits), 0, z
+
+    def standard_normal(self):
+        return self.z                                        # the focus size is median x exp(sigma z)
 
     def poisson(self, lam):
         self.i += 1
@@ -138,7 +141,7 @@ def test_a_cholera_outbreak_is_emitted_runs_its_course_and_ends():
     eng, w = hl.Health(), StubWorld()
     results = []
     for m in range(7, 13):                                   # July: the first poisson call of the month is (cholera, travancore)
-        results.append(eng.step(w, Tick(1952, m), [], FixedRng(hits={0}) if m == 7 else FixedRng()))
+        results.append(eng.step(w, Tick(1952, m), [], FixedRng(hits={0}, z=1.5) if m == 7 else FixedRng()))
     bus = [b for r in results for b in r.bus]
     kinds = [b["kind"] for b in bus]
     assert kinds[0] == "epidemic_outbreak" and "epidemic_end" in kinds
@@ -146,15 +149,19 @@ def test_a_cholera_outbreak_is_emitted_runs_its_course_and_ends():
     assert start["division"] == "Travancore" and start["disease"] == "cholera" and start["size"]["cases"] > 0
     end = next(b for b in bus if b["kind"] == "epidemic_end")
     deaths = sum(r.indicators["health_epidemic_deaths"] for r in results)
-    assert 150 < deaths < 3000 and end["size"]["total_cases"] > deaths
+    assert 100 <= deaths < 8000 and end["size"]["total_cases"] > deaths
     assert results[0].draws and results[0].draws[0]["kind"] == "health_import"
     assert eng.focus == {}                                                      # the focus is gone
     # the month of the outbreak carries an excess in the division of the deaths and nowhere else
     w2, eng2 = StubWorld(), hl.Health()
-    eng2.step(w2, Tick(1952, 7), [], FixedRng(hits={0}))
+    eng2.step(w2, Tick(1952, 7), [], FixedRng(hits={0}, z=1.5))
     mm = w2.state["health"]["mort_mult"]
     assert mm[0].max() > 1.005 and np.array_equal(mm[1], np.ones(101))
-    assert w2.state["health"]["month"]["new_outbreaks"] and w2.state["health"]["month"]["new_outbreaks"][0]["division"] == "Travancore"
+    seen = []
+    for m in range(8, 13):                                  # the outbreak is declared in the month the focus passes 100 deaths
+        eng2.step(w2, Tick(1952, m), [], FixedRng())
+        seen += w2.state["health"]["month"]["new_outbreaks"]
+    assert len(seen) == 1 and seen[0]["division"] == "Travancore" and seen[0]["deaths"] >= 100
 
 
 def test_vaccination_and_sanitation_shrink_the_outbreaks():
@@ -175,7 +182,7 @@ def test_capacity_term_carries_the_development_cut():
 
 def test_save_and_load_keep_the_stock_and_the_foci(tmp_path):
     eng, w = hl.Health(), StubWorld()
-    eng.step(w, Tick(1952, 7), [], FixedRng(hits={0}))
+    eng.step(w, Tick(1952, 7), [], FixedRng(hits={0}, z=1.5))
     eng.save(tmp_path / "h")
     eng2 = hl.Health()
     eng2.load(tmp_path / "h")
@@ -195,8 +202,10 @@ def test_a_canon_epidemic_is_conditioned_by_a_beta_multiplier():
     res = eng.step(w, Tick(1950, 8), [], NoRng())
     assert "A-CC-health-1950" in res.assumptions and eng.clashes == []
     ob = eng.offsets["A-CC-health-1950"]["outbreaks"][0]
-    assert ob["reached"] and 0.5 < ob["beta_mult"] < 3.0
-    assert eng.simulate_focus_deaths("cholera", 1, ob["beta_mult"], 8) == pytest.approx(500.0, rel=1e-6)
+    assert ob["reached"] and 0.5 <= ob["beta_mult"] <= 3.0
+    # the median focus (312 people) cannot carry 500 deaths at any beta in bounds, so the size is solved too
+    assert ob["focus_pop"] and ob["focus_pop"] > 312
+    assert eng.simulate_focus_deaths("cholera", 1, ob["beta_mult"], 8, pop=ob["focus_pop"]) == pytest.approx(500.0, rel=1e-6)
 
 
 def test_an_outbreak_out_of_reach_is_a_clash_not_clipped():
@@ -318,3 +327,56 @@ def test_politics_gets_epidemic_news_only_in_the_month_after_an_outbreak():
     assert [n for n in pol.news_active if n["source"] == "hazard:epidemic:1952-03"]                         # the month after
     runner.run(w, "1952-05", "1952-05", canon_source=CanonSource())
     assert len([n for n in pol.news_active if str(n.get("source", "")).startswith("hazard:epidemic")]) == 1   # not repeated
+
+
+# ------------------------------------------------------------------------------------------------------ review: size and rate
+def _native_outbreaks(years=500, seed=3):
+    rng = np.random.default_rng(seed)
+    eng, w = hl.Health(), StubWorld()
+    deaths, n_out, foci_deaths = [], 0, {}
+    for k in range(years * 12):
+        r = eng.step(w, Tick(1952 + k // 12, k % 12 + 1), [], rng)
+        w.lag["climate.month"] = {"ratio": 1.0}
+        for b in r.bus:
+            if b["kind"] == "epidemic_outbreak":
+                n_out += 1
+        for key, f in eng.focus.items():
+            foci_deaths[key] = f["deaths"]
+        for b in r.bus:
+            if b["kind"] == "epidemic_end":
+                deaths.append(b["size"]["total_cases"])
+    return n_out / years, rng
+
+
+def test_native_outbreak_rate_is_the_catalogues_effective_rate():
+    rate, _ = _native_outbreaks()
+    assert 0.27 * 0.8 <= rate <= 0.27 * 1.25, rate          # 0.5 x 0.6 x 0.8 x the monsoon, no food stress
+
+
+def test_outbreak_deaths_reproduce_the_catalogues_median_and_p90():
+    rng = np.random.default_rng(11)
+    eng = hl.Health()
+    pd = {f"{d}": 0 for d in DIVS}
+    deaths = []
+    vacc = np.array([0.65, 0.65, 0.60, 0.55])
+    fp = eng.cfg["diseases"]["focus_pop"]
+    for i in range(1500):
+        disease = "cholera" if rng.random() < 0.55 else "smallpox"
+        d = int(rng.choice(4, p=[0.35, 0.15, 0.40, 0.10]))
+        pop = fp["median"] * np.exp(fp["sigma"] * rng.standard_normal())
+        dth = eng.simulate_focus_deaths(disease, d, 1.0, int(rng.integers(1, 13)), vacc=vacc, pop=pop)
+        if dth >= 100:
+            deaths.append(dth)
+    assert len(deaths) > 200
+    assert np.median(deaths) == pytest.approx(250.0, rel=0.15)
+    assert np.quantile(deaths, 0.9) == pytest.approx(1200.0, rel=0.15)
+
+
+def test_food_stress_and_the_drive_multiply_the_import_rate():
+    eng = hl.Health()
+    w = StubWorld()
+    base = eng._import_mult(w, 1)
+    assert base == pytest.approx(0.6 * 0.8)                    # public health x the H2 drive (the stub has no parameter tree: the drive is on)
+    assert eng._import_mult(w, 7) == pytest.approx(base * 1.5)
+    w.lag["agriculture.food"] = {"shortfall": 0.2}
+    assert eng._import_mult(w, 1) == pytest.approx(base * 1.4)
