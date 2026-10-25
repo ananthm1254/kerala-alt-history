@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import copy
 import math
+from pathlib import Path
 from typing import Any
 
+import yaml
+
+from .. import paths
 from .errors import InvariantError
+
+LEGS_PATH = paths.SIM / "params" / "ledger_legs.yaml"
+OWNERS_PATH = paths.SIM / "params" / "stock_owners.yaml"
 
 INSTITUTIONS = ("hh", "firm", "se", "coop", "bank", "rbk", "gov", "row")
 INSTRUMENTS = ("currency", "deposits", "loans", "gov_debt_dom", "gov_debt_ext", "reserves", "equity", "fund")
@@ -21,8 +28,17 @@ DEFAULT_LIABILITIES: dict[str, set[str]] = {
 }
 
 
+def load_leg_spec(path: Path | None = None) -> dict:
+    """params/ledger_legs.yaml (T-0052): the leg rules, the sides of the settlement sub-accounts, the A-LD2 cash share
+    and the balances allowed to run below zero."""
+    return yaml.safe_load(Path(path or LEGS_PATH).read_text(encoding="utf-8"))
+
+
 class Ledger:
-    """The monthly stock-flow ledger and balance sheet (D2 §§1-5)."""
+    """The monthly stock-flow ledger and balance sheet (D2 §§1-5).
+
+    `apply` adds the financial legs of the current flows when it has leg rules (`set_legs`, T-0052); a Ledger built
+    without them applies the posts as given, as before."""
 
     def __init__(self, opening: dict | list | None = None) -> None:
         self._balances: dict[str, dict[str, dict[str, float]]] = {
@@ -35,6 +51,15 @@ class Ledger:
         self._physical: dict[str, dict] = {}
         self._posts_by_label: dict[str, list[dict]] = {}
         self._negative: dict[str, list[dict]] = {}
+        self._overdrafts: dict[str, list[dict]] = {}
+        # T-0052: leg rules (not saved with the books; the engine installs them on init and on load)
+        self._legs: dict | None = None
+        self._rules: list[dict] = []
+        self._side_defaults: dict[tuple[str, str, str], str] = {}
+        self._overdraft_ok: set[tuple[str, str, str]] = set()
+        self._missing: dict[str, dict[str, int]] = {}
+        self._leg_totals: dict[str, dict[str, float]] = {}
+        self._year_posts: dict[str, dict[str, Any]] = {}     # year -> {"months": [labels], "kinds": {kind: lakh}} of econ_m
 
         if opening:
             self._load_opening(opening)
@@ -45,7 +70,127 @@ class Ledger:
         return "asset"
 
     def _get_side(self, inst: str, sub: str, instrument: str) -> str:
-        return self._sides.get((inst, sub, instrument), self._default_side(inst, instrument))
+        key = (inst, sub, instrument)
+        if key in self._sides:
+            return self._sides[key]
+        if key in self._side_defaults:
+            return self._side_defaults[key]
+        return self._default_side(inst, instrument)
+
+    # ------------------------------------------------------------------------------------------------- legs (T-0052)
+    def set_legs(self, spec: dict | None) -> None:
+        """Install the leg rules of params/ledger_legs.yaml (None: no legs)."""
+        self._legs = spec
+        self._rules = list((spec or {}).get("rules", []))
+        self._side_defaults = {(r["institution"], r["sub"], r["instrument"]): r["side"]
+                               for r in (spec or {}).get("sides", [])}
+        self._overdraft_ok = {(r["institution"], r["instrument"], r.get("sub", "main"))
+                              for r in (spec or {}).get("overdraft_ok", [])}
+
+    def has_legs(self) -> bool:
+        return self._legs is not None
+
+    def _match_rule(self, post: dict) -> dict | None:
+        """The rule for a post: kind equal, or starting with a rule kind that ends in ":"; the longest kind wins, then a
+        rule that names the engine, then one that names the instrument. None: MISSING-LEG."""
+        kind = post["kind"]
+        engine = post.get("engine")
+        instrument = post.get("instrument") or "none"
+        best, best_score = None, None
+        for r in self._rules:
+            rk = r["kind"]
+            if not (kind == rk or (rk.endswith(":") and kind.startswith(rk))):
+                continue
+            if "engine" in r and r["engine"] != engine:
+                continue
+            if "instrument" in r and r["instrument"] != instrument:
+                continue
+            score = (len(rk), "engine" in r, "instrument" in r)
+            if best_score is None or score > best_score:
+                best, best_score = r, score
+        return best
+
+    @staticmethod
+    def _leg(kind: str, frm: str, to: str, amount: float, instrument: str, direction: str,
+             frm_sub: str = "main", to_sub: str = "main") -> dict:
+        return {"kind": "leg:" + kind, "leg_of": kind, "engine": "ledger", "frm": frm, "to": to,
+                "amount_lakh": float(amount), "instrument": instrument, "direction": direction,
+                "sub": {"frm_sub": frm_sub, "to_sub": to_sub}}
+
+    def _payer_leg(self, kind: str, who: str, amount: float) -> tuple[dict | None, str]:
+        """(leg, issuer of the money paid) for an institution that pays `amount`."""
+        if who in ("rbk", "bank"):
+            return None, who                                  # pays by creating its own liability
+        if who == "row":
+            return self._leg(kind, "rbk", "row", amount, "reserves", "increase"), "rbk"
+        if who == "gov":
+            return self._leg(kind, "gov", "rbk", amount, "deposits", "decrease", "treasury", "gov_treasury"), "rbk"
+        return self._leg(kind, who, "bank", amount, "deposits", "decrease"), "bank"
+
+    def _payee_leg(self, kind: str, who: str, amount: float) -> tuple[dict | None, str]:
+        if who in ("rbk", "bank"):
+            return None, who
+        if who == "row":
+            return self._leg(kind, "rbk", "row", amount, "reserves", "decrease"), "rbk"
+        if who == "gov":
+            return self._leg(kind, "rbk", "gov", amount, "deposits", "increase", "gov_treasury", "treasury"), "rbk"
+        return self._leg(kind, "bank", who, amount, "deposits", "increase"), "bank"
+
+    def _pay_legs(self, post: dict, rule: dict) -> list[dict]:
+        """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
+        kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
+        cash = 0.0
+        if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
+            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+        dep = amount - cash
+        legs: list[dict] = []
+        out_leg, out_issuer = self._payer_leg(kind, payer, dep)
+        in_leg, in_issuer = self._payee_leg(kind, payee, dep)
+        for leg in (out_leg, in_leg):
+            if leg is not None and dep > 0.0:
+                legs.append(leg)
+        if out_issuer != in_issuer and dep > 0.0:
+            # the banks settle with the RBK in their reserve balance there
+            direction = "decrease" if out_issuer == "bank" else "increase"
+            legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
+        if cash > 0.0:
+            legs.append(self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+        return legs
+
+    def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
+        who = {"payer": post["frm"], "payee": post["to"]}
+        out = []
+        for spec in rule.get("legs", []):
+            amount = float(post["amount_lakh"]) * float(spec.get("share", 1.0))
+            out.append(self._leg(post["kind"], who.get(spec["frm"], spec["frm"]), who.get(spec["to"], spec["to"]), amount,
+                                 spec["instrument"], spec["direction"], spec.get("frm_sub", "main"), spec.get("to_sub", "main")))
+        return out
+
+    def legs_for(self, post: dict, label: str | None = None) -> list[dict]:
+        """The financial legs of one post by the rules (empty for a post that is itself a leg, an `own`, `leg` or `open`
+        kind, or a kind with no rule: that is recorded as MISSING-LEG for `label`)."""
+        if self._legs is None or post.get("leg_of") or float(post["amount_lakh"]) <= 0.0:
+            return []
+        rule = self._match_rule(post)
+        if rule is None:
+            if label is not None:
+                miss = self._missing.setdefault(label, {})
+                miss[post["kind"]] = miss.get(post["kind"], 0) + 1
+            return []
+        typ = rule.get("type")
+        if typ == "pay":
+            return self._pay_legs(post, rule)
+        if typ == "legs":
+            return self._explicit_legs(post, rule)
+        return []                                             # own, leg, open
+
+    def missing_legs(self, label: str) -> dict[str, int]:
+        """MISSING-LEG: post kinds of the month that no rule covers, with their counts."""
+        return dict(self._missing.get(label, {}))
+
+    def leg_totals(self, label: str) -> dict[str, float]:
+        """Rs lakh of legs added in the month, by the kind they belong to."""
+        return {k: round(v, 6) for k, v in self._leg_totals.get(label, {}).items()}
 
     def _set_balance(self, inst: str, sub: str, instrument: str, amount: float, side: str | None = None) -> None:
         if inst not in self._balances:
@@ -125,9 +270,25 @@ class Ledger:
         """Apply a list of posts for month label.
         Current flows (no instrument) change net lending.
         Financial flows (instrument given) move that instrument between balance sheets.
+        With leg rules (set_legs) the financial legs of every post are added after it, tagged "leg_of" (T-0052).
         """
         if label not in self._posts_by_label:
             self._posts_by_label[label] = []
+        if self._legs is not None:
+            with_legs: list[dict] = []
+            for p in posts:
+                with_legs.append(p)
+                legs = self.legs_for(p, label)
+                with_legs.extend(legs)
+                if legs:
+                    tot = self._leg_totals.setdefault(label, {})
+                    tot[p["kind"]] = tot.get(p["kind"], 0.0) + sum(float(g["amount_lakh"]) for g in legs)
+                if p.get("engine") == "econ_m" and p["kind"].startswith(("wage:", "tax:", "gov_purchase:", "transfer:")):
+                    yr = self._year_posts.setdefault(label[:4], {"months": [], "kinds": {}})
+                    if label not in yr["months"]:
+                        yr["months"].append(label)
+                    yr["kinds"][p["kind"]] = yr["kinds"].get(p["kind"], 0.0) + float(p["amount_lakh"])
+            posts = with_legs
         self._posts_by_label[label].extend(posts)
 
         if label not in self._nfa_open:
@@ -226,11 +387,17 @@ class Ledger:
         """Balances below zero found by the last check(label) (a warning, not an error: T-0048 item 7)."""
         return [dict(row) for row in self._negative.get(label, [])]
 
+    def overdrafts(self, label: str) -> list[dict]:
+        """Declared overdrafts (params/ledger_legs.yaml overdraft_ok, A-LD4) found by the last check(label): settlement
+        balances that run below zero because the flows that refill them are not posted yet."""
+        return [dict(row) for row in self._overdrafts.get(label, [])]
+
     def check(self, label: str) -> None:
         """Check invariants I-1 to I-4 (D2 §5). Tolerance 1e-9 relative; raise InvariantError."""
         # F10: a non-finite balance passes the sums below (abs(nan) > tol is False), and an unknown institution or
         # instrument is never summed, so all of these raise here. A negative stock is listed as a warning.
         negative: list[dict] = []
+        overdrafts: list[dict] = []
         for inst, subs in self._balances.items():
             if inst not in INSTITUTIONS:
                 raise InvariantError(f"unknown institution {inst!r} holds balances in {label}")
@@ -241,8 +408,10 @@ class Ledger:
                     if not math.isfinite(amt):
                         raise InvariantError(f"non-finite balance {amt!r} at {inst}/{sub}/{instr} in {label}")
                     if amt < -1e-9:
-                        negative.append({"institution": inst, "sub": sub, "instrument": instr, "amount_lakh": round(amt, 2)})
+                        row = {"institution": inst, "sub": sub, "instrument": instr, "amount_lakh": round(amt, 2)}
+                        (overdrafts if (inst, instr, sub) in self._overdraft_ok else negative).append(row)
         self._negative[label] = negative
+        self._overdrafts[label] = overdrafts
 
         # I-1: Every post has both sides; Σ over institutions of net lending = 0 (relative 1e-9)
         nl = self.net_lending(label)
@@ -299,6 +468,7 @@ class Ledger:
             "net_lending": copy.deepcopy(self._net_lending),
             "capital": copy.deepcopy(self._capital),
             "physical": copy.deepcopy(self._physical),
+            "year_posts": copy.deepcopy(self._year_posts),
         }
 
     @classmethod
@@ -314,4 +484,136 @@ class Ledger:
         ledger._net_lending = copy.deepcopy(d.get("net_lending", {}))
         ledger._capital = copy.deepcopy(d.get("capital", {}))
         ledger._physical = copy.deepcopy(d.get("physical", {}))
+        ledger._year_posts = copy.deepcopy(d.get("year_posts", {}))
         return ledger
+
+
+# ------------------------------------------------------------------------------------------------------ I-5 and I-6
+I6_KEYS = {"wage:private": "wage", "wage:public": "wage_public", "tax:direct": "tax_direct",
+           "tax:indirect": "tax_indirect", "gov_purchase:budget": "gov_purchase", "transfer:other": "transfer"}
+
+
+def load_owners(path: Path | None = None) -> dict:
+    """params/stock_owners.yaml (T-0052): the owner of each stock, the other figures, the known I-5 and I-6 conflicts."""
+    return yaml.safe_load(Path(path or OWNERS_PATH).read_text(encoding="utf-8"))
+
+
+def audit_read(world, path: str):
+    """An audit read of a World path: the real state first, then the shadow store. Report-only: the result goes into
+    ledger.month["i5"] and ["i6"] and never into an indicator, event, draw or another engine's input, so it cannot leak a
+    shadow value into canon (D11 R2). KeyError if the path is in neither store."""
+    parts = path.split(".")
+    for store in (world.state, getattr(world, "shadow", {})):
+        curr: Any = store
+        for k in parts:
+            if isinstance(curr, dict) and k in curr:
+                curr = curr[k]
+            else:
+                curr = None
+                break
+        if curr is not None:
+            return curr
+    raise KeyError(path)
+
+
+def _rel(a: float, b: float) -> float:
+    return abs(a - b) / max(abs(a), abs(b), 1.0)
+
+
+def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool = False,
+                 known: list[dict] | None = None, tol_i5: float = 1e-6, tol_i6: float = 1e-9) -> dict:
+    """I-5 (totals agree across engines) and I-6 (December: the posted months of econ_m against econ's year), D2 section 5.
+
+    I-5, tolerance `tol_i5` (relative):
+      population: demography's cohort total against the legacy population engine against the annual econ model's
+      per-head denominator (econ.states[year].population, thousand), for the values that exist;
+      output: econ_m's crop-sector values against agriculture's crop value, where agriculture publishes one.
+    I-6, December only, `tol_i6`: the ledger's sum of the year's econ_m posts per flow against econ's annual flow for the
+    year (monthly.annual_flows of the published plan). Not applicable when econ_m posted nothing that year (shadow).
+
+    Returns {"i5": {...}, "i6": {...}, "failures": [{"check", "pair", "rel", "known"}]}. With `strict` a failure not in
+    `known` (stock_owners.yaml known_conflicts: {"check", "pair"}) raises InvariantError; otherwise it is report-only."""
+    import numpy as np
+
+    known_set = {(k["check"], frozenset(k["pair"])) for k in (known or [])}
+    failures: list[dict] = []
+
+    def compare(check: str, values: dict[str, float], tol: float) -> dict:
+        names = sorted(values)
+        out = {"values": {k: round(v, 6) for k, v in values.items()}, "diffs": {}}
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                rel = _rel(values[a], values[b])
+                bad = rel > tol
+                out["diffs"][f"{a}~{b}"] = {"rel": rel, "fail": bad}
+                if bad:
+                    failures.append({"check": check, "pair": [a, b], "rel": rel,
+                                     "known": (check, frozenset((a, b))) in known_set})
+        return out
+
+    year = int(label[:4])
+    # population
+    pops: dict[str, float] = {}
+    try:
+        pops["demography"] = float(np.sum(audit_read(world, "demography.N")))
+    except KeyError:
+        pass
+    try:
+        pops["population"] = float(audit_read(world, "population.total"))
+    except KeyError:
+        pass
+    econ_eng = getattr(world, "by_key", {}).get("econ")
+    st = (getattr(econ_eng, "states", None) or {}).get(year)
+    if st is not None and getattr(st, "population", None) is not None:
+        pops["econ"] = float(np.sum(st.population)) * 1000.0
+    i5: dict[str, Any] = {"population": compare("population", pops, tol_i5) if len(pops) > 1 else
+                          {"applicable": False, "values": pops}}
+
+    # output: crop sectors
+    try:
+        crop = audit_read(world, "agriculture.food.crop_value_lakh")
+    except KeyError:
+        crop = None
+    if crop is None:
+        i5["output"] = {"applicable": False, "reason": "agriculture publishes no crop value by sector yet"}
+    else:
+        m = getattr(getattr(world, "by_key", {}).get("econ_m"), "_months", None)
+        if not m:
+            i5["output"] = {"applicable": False, "reason": "econ_m has no month this year"}
+        else:
+            from ..econ.state import SECTORS
+            month = m[int(label[5:7]) - 1]
+            em = {s: float(np.asarray(month["value"])[0][SECTORS.index(s)]) * 100.0 for s in crop}
+            i5["output"] = compare("output", {"econ_m": sum(em.values()), "agriculture": float(sum(crop.values()))}, tol_i5)
+
+    # I-6, December only
+    i6: dict[str, Any] = {"applicable": False}
+    if label[5:7] == "12":
+        yp = (ledger._year_posts.get(str(year)) if ledger is not None else None)
+        if not yp:
+            i6 = {"applicable": False, "reason": "econ_m posted nothing to the ledger this year (shadow)"}
+        else:
+            try:
+                view = audit_read(world, "econ.plan")
+                from ..econ import monthly
+                flows = monthly.annual_flows(view.plan, view.model)
+            except Exception as exc:                          # the plan is not on this World
+                flows, i6 = None, {"applicable": False, "reason": f"no plan to compare with ({exc!r})"}
+            if flows is not None:
+                rows = {}
+                for kind, key in I6_KEYS.items():
+                    ann = float(np.asarray(flows[key])[0]) * monthly.LAKH_PER_CRORE
+                    posted = float(yp["kinds"].get(kind, 0.0))
+                    rel = _rel(posted, ann)
+                    rows[kind] = {"posted_lakh": round(posted, 6), "annual_lakh": round(ann, 6), "rel": rel}
+                    if rel > tol_i6 and (posted > 0.0 or ann > 0.0):
+                        failures.append({"check": "i6", "pair": ["econ_m", "econ"], "rel": rel,
+                                         "known": ("i6", frozenset(("econ_m", "econ"))) in known_set, "flow": kind})
+                i6 = {"applicable": True, "months_posted": len(yp["months"]), "flows": rows}
+    result = {"i5": i5, "i6": i6, "failures": failures}
+    unknown = [f for f in failures if not f["known"]]
+    if strict and unknown:
+        raise InvariantError(
+            "I-5/I-6 failed in " + label + ": " + "; ".join(
+                f"{f['check']} {f['pair'][0]}~{f['pair'][1]} rel={f['rel']:.3g}" for f in unknown))
+    return result

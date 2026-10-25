@@ -1,0 +1,85 @@
+# Financial legs of the ledger's current flows (T-0052, D2 section 3, D11 R4). Read by world/ledger.py (Ledger.set_legs) and
+# by the ledger engine. Engines post the current flow only; at close Ledger.apply adds the financial legs from the rules
+# below, each tagged "leg_of": <the post's kind> and kept in the month's posts record. A post whose kind has no rule is
+# listed as MISSING-LEG (ledger.month["missing_legs"]); nothing is guessed.
+#
+# How money moves (the "pay" rule). A payer pays a payee with the instrument each holds:
+#   - households, firms, state enterprises and the co-operatives hold deposits at the banks (sub "main"; issuer bank);
+#   - the government holds its treasury balance at the Reserve Bank (gov sub "treasury", issuer rbk, sub "gov_treasury");
+#   - the rest of the world is paid in the RBK's foreign exchange (rbk reserves fall, row's reserves liability falls);
+#   - the RBK and the banks pay by creating their own liability, so they have no payer leg;
+#   - a payment between a bank-issued balance and an RBK-issued balance settles in the banks' reserve balance at the
+#     RBK (bank sub "at_rbk", rbk sub "bank_balances").
+# Every leg is a pair of balance moves on both sides of one instrument, so I-2 holds by construction and each
+# institution's net financial assets move by exactly the current flow (I-3).
+version: 1
+
+# A-LD2 (weak): when a payer other than a household pays a household, the household takes `share` of the payment as
+# currency (taken from the payer's currency holding) and the rest as a bank deposit. India stands in for
+# Travancore-Cochin, as A-LD1 does. The ratio is currency with the public over currency with the public plus the
+# scheduled banks' aggregate deposits:
+#   currency with the public, 1950-51 (RBI Handbook of Statistics, Table 43): Rs 1,405 crore  [W, R-B1];
+#   aggregate deposits, last Friday of March 1951: Rs 90,621 lakh = Rs 906.21 crore  [S, R-B1 verified 2026-10-25];
+#   share = 1405 / (1405 + 906.21) = 0.6079; the December 1950 deposits (Rs 88,222 lakh = 882.22 crore, [S]) give
+#   1405 / (1405 + 882.22) = 0.6143. The March 1951 date is used because the 1,405 is the year-end figure of 1950-51.
+# Weak because: the currency figure is [W]; a stock ratio stands in for a payment split; India is not Kerala.
+cash_share:
+  assumption: A-LD2
+  value: 0.6079
+  low_high: [0.6079, 0.6143]
+  weak: true
+
+sides:                       # sub-accounts whose side the default (by institution and instrument) would get wrong
+  - {institution: rbk, sub: gov_treasury, instrument: deposits, side: liability}
+  - {institution: rbk, sub: bank_balances, instrument: reserves, side: liability}
+
+# A-LD4 (weak): balances allowed to run below zero. The opening sheets give households the money stock and give the
+# government, the firms and the banks none, and the sales, consumption and investment flows that refill those
+# balances are not posted yet (collab/reports/T-0049.md finding 2, "MISSING-FLOW"). So a payer's balance can go
+# negative; it is an overdraft on the settlement account, shown in ledger.month["overdrafts"] and never hidden. Any
+# other negative balance stays a warning in ledger.month["negative_stocks"].
+overdraft_ok:
+  - {institution: gov, instrument: deposits, sub: treasury}
+  - {institution: rbk, instrument: deposits, sub: gov_treasury}
+  - {institution: firm, instrument: deposits, sub: main}
+  - {institution: se, instrument: deposits, sub: main}
+  - {institution: bank, instrument: reserves, sub: at_rbk}
+  - {institution: rbk, instrument: reserves, sub: bank_balances}
+  - {institution: rbk, instrument: deposits, sub: fund_cash}
+  - {institution: gov, instrument: currency, sub: main}
+  - {institution: firm, instrument: currency, sub: main}
+  - {institution: se, instrument: currency, sub: main}
+
+# type: pay   the money channel above, payer to payee, the post's amount
+#       legs  explicit legs (frm and to are "payer", "payee" or an institution; direction as in Ledger.apply)
+#       own   the engine posts the financial legs itself (they are listed in `engine_legs`); the rule adds none
+#       leg   the post is itself a financial leg an engine posts for a current post of another kind
+#       open  no leg: the counterpart is a current flow that no engine posts yet (the reason is the `why`)
+# A kind ending in ":" matches every kind that starts with it; the longest match wins, then a rule naming the
+# engine, then a rule naming the instrument. `cash: true` applies the A-LD2 split when the payee is a household.
+rules:
+  - {kind: "import", type: pay, why: "paid in foreign exchange: gov treasury and rbk reserves fall"}
+  - {kind: "tax:", type: pay}
+  - {kind: "wage:", type: pay, cash: true}
+  - {kind: "gov_purchase:", type: pay}
+  - {kind: "transfer:", type: pay, cash: true}
+  - {kind: "interest:", type: pay}
+  - {kind: "aid_grant", type: pay, why: "a capital transfer from abroad, received as foreign exchange"}
+  - {kind: "loan", instrument: gov_debt_ext, type: pay, why: "the lender pays the proceeds in foreign exchange"}
+  - {kind: "repay", instrument: gov_debt_ext, type: pay}
+  - {kind: "fund", type: pay, why: "commodities: duty and interest paid into the Fund, release paid out of it"}
+  - {kind: "fund_release", type: pay, why: "commodities: the Fund pays growers' support out of its cash, through gov"}
+  - {kind: "fund", engine: development, type: legs, why: "the Fund pays the account credit out of its deposits at the banks",
+     legs: [{instrument: deposits, frm: rbk, to: bank, direction: decrease, frm_sub: fund_cash, to_sub: main}]}
+  # the Development Fund's own legs (engines/development.py account_posts)
+  - {kind: "gov_purchase:development", type: own, engine_legs: ["dev_deposit:spend"]}
+  - {kind: "interest:overdraft", type: own, engine_legs: ["dev_deposit:overdraft"]}
+  - {kind: "interest:private_credit", type: own, engine_legs: ["dev_deposit:private_receipts"]}
+  - {kind: "default:private_credit", type: own, engine_legs: ["default:private_credit (loans decrease)"]}
+  - {kind: "dev_deposit:", type: leg}
+  - {kind: "loan:private_credit", type: leg}
+  - {kind: "repay:private_credit", type: leg}
+  - {kind: "deposit", type: leg}
+  # money: the note issue is matched by a current flow (exports, remittances) that no engine posts yet
+  - {kind: "currency", instrument: currency, type: open, why: "notes issued against foreign exchange: the matching export or remittance flow is not posted (MISSING-FLOW, T-0056)"}
+  - {kind: "repay", instrument: currency, type: open, why: "notes withdrawn: the matching current flow is not posted (MISSING-FLOW, T-0056)"}

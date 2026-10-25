@@ -2,6 +2,9 @@
 # latest date <= the first tick it runs. Every line has `source` (a World path or a CSV row) or `assumption: A-LD1`
 # with its reason. 1951-03 is the balance sheet at the end of 1951-02 (the saved 1950 World, the parity start);
 # 1952-01 is the balance sheet at the end of 1951-12 (the approved 1951 World).
+# Owners (params/stock_owners.yaml, A-LD3): money owns the notes and reserves lines, econ the domestic debt, development the
+# external debt and the Fund accounts, commodities the stabilisation fund, agriculture the rice stock. The financial legs
+# of the month's flows (params/ledger_legs.yaml) move these balances from this sheet on; the sheet itself is unchanged.
 opening:
   1951-03:
     entries:
@@ -58,7 +61,7 @@ opening:
       instrument: deposits
       amount_lakh: 4929.58
       side: liability
-      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits.'
+      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits. R-B1 [S] check (Table 1A, last Friday): the aggregate deposits of the scheduled banks for India were Rs 88,222 lakh at Dec 1950 and Rs 90,621 lakh at Mar 1951; the Kerala line (Rs 4,929.58 lakh) is 5.6% and 5.4% of those (weak: no Travancore-Cochin deposit figure exists, R-B1). T-0052 item 8: label only, no number changed.'
     - institution: hh
       sub: main
       instrument: deposits
@@ -70,13 +73,13 @@ opening:
       instrument: loans
       amount_lakh: 2643.24
       side: asset
-      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak). R-B1 rows (research/gemini/R-B1-banking-1948-56.md): the ratio agrees with the all-reporting-commercial-banks row for 1950, credit 535.39 over deposits 998.36 crore = 53.6% [W], and lies between the two [S] rows of the scheduled banks (RBI Selected Banking Indicators, Table 1A, last Friday): Dec 1950 credit 44,515 over deposits 88,222 lakh = 50.5% and Mar 1951 credit 54,687 over deposits 90,621 lakh = 60.3%. T-0052 item 8: label only, no number changed.'
     - institution: firm
       sub: main
       instrument: loans
       amount_lakh: 2643.24
       side: liability
-      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak). R-B1 rows (research/gemini/R-B1-banking-1948-56.md): the ratio agrees with the all-reporting-commercial-banks row for 1950, credit 535.39 over deposits 998.36 crore = 53.6% [W], and lies between the two [S] rows of the scheduled banks (RBI Selected Banking Indicators, Table 1A, last Friday): Dec 1950 credit 44,515 over deposits 88,222 lakh = 50.5% and Mar 1951 credit 54,687 over deposits 90,621 lakh = 60.3%. T-0052 item 8: label only, no number changed.'
     - institution: coop
       sub: main
       instrument: deposits
@@ -220,7 +223,7 @@ opening:
       instrument: deposits
       amount_lakh: 4929.58
       side: liability
-      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits.'
+      assumption: 'A-LD1: Ceylon analogue switched to India. D2 section 7 sets bank deposits from Ceylon 1950 deposits as a share of GDP, but the Ceylon national income is not in the finance CSV (its deposits are, row 19: Rs 811,064 thousand), so the India scheduled bank deposits as 9.21% of national income (CSV row 25, a computed ratio) are applied to Kerala GDP (Rs 53,524.3 lakh). Weak: Travancore-Cochin has more bank offices per head than India, so the ratio may understate deposits. R-B1 [S] check (Table 1A, last Friday): the aggregate deposits of the scheduled banks for India were Rs 88,222 lakh at Dec 1950 and Rs 90,621 lakh at Mar 1951; the Kerala line (Rs 4,929.58 lakh) is 5.6% and 5.4% of those (weak: no Travancore-Cochin deposit figure exists, R-B1). T-0052 item 8: label only, no number changed.'
     - institution: hh
       sub: main
       instrument: deposits
@@ -232,13 +235,13 @@ opening:
       instrument: loans
       amount_lakh: 2643.24
       side: asset
-      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
+      assumption: 'A-LD1: Commercial bank loans to firms estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak). R-B1 rows (research/gemini/R-B1-banking-1948-56.md): the ratio agrees with the all-reporting-commercial-banks row for 1950, credit 535.39 over deposits 998.36 crore = 53.6% [W], and lies between the two [S] rows of the scheduled banks (RBI Selected Banking Indicators, Table 1A, last Friday): Dec 1950 credit 44,515 over deposits 88,222 lakh = 50.5% and Mar 1951 credit 54,687 over deposits 90,621 lakh = 60.3%. T-0052 item 8: label only, no number changed.'
     - institution: firm
       sub: main
       instrument: loans
       amount_lakh: 2643.24
       side: liability
-      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak)'
+      assumption: 'A-LD1: Commercial bank credit to private commerce and industry, estimated using scheduled banks credit-liability ratio of 53.62% (RBI Report on Currency and Finance 1955-56 Statement 27; 53.62% of Rs 4929.58 lakh = Rs 2643.24 lakh; weak). R-B1 rows (research/gemini/R-B1-banking-1948-56.md): the ratio agrees with the all-reporting-commercial-banks row for 1950, credit 535.39 over deposits 998.36 crore = 53.6% [W], and lies between the two [S] rows of the scheduled banks (RBI Selected Banking Indicators, Table 1A, last Friday): Dec 1950 credit 44,515 over deposits 88,222 lakh = 50.5% and Mar 1951 credit 54,687 over deposits 90,621 lakh = 60.3%. T-0052 item 8: label only, no number changed.'
     - institution: coop
       sub: main
       instrument: deposits

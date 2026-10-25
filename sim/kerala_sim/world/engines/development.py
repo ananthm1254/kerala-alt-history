@@ -177,6 +177,7 @@ class Development(BaseEngine):
         self.ledger: list[dict] = []
         self.revenue: dict[int, float] = {}
         self.interest_due: dict[int, float] = {}     # year -> interest computed in the December before, paid in that year
+        self._legacy_interest: dict[int, float] = {}   # the same, rebuilt on load for a World saved before T-0048 item 8 (not saved)
 
     def init(self, world, tick: Tick) -> None:
         self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)
@@ -196,6 +197,11 @@ class Development(BaseEngine):
         pass
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
+        if self._legacy_interest:
+            # T-0052 item 7: the first step after loading an old World moves the rebuilt interest into the saved dict
+            for y, v in self._legacy_interest.items():
+                self.interest_due.setdefault(y, v)
+            self._legacy_interest = {}
         if self.cfg is None:
             self.init(world, tick)
         elif self.state is None:
@@ -413,5 +419,9 @@ class Development(BaseEngine):
             self.ledger = data.get("ledger", [])
             self.revenue = {int(k): float(v) for k, v in data.get("revenue", {}).items()}
             self.interest_due = {int(k): float(v) for k, v in data.get("interest_due", {}).items()}
+            if "interest_due" not in data and self.state:
+                # a World saved before T-0048 item 8: rebuild what the kit computed (T-0052 item 7). Kept apart from
+                # `interest_due` so that re-saving the World unrun reproduces the saved files (test_approve_1951_parity)
+                self._legacy_interest = devkit.interest_due_from_state(self.state, max(self.history) if self.history else None)
         if self.cfg is None:
             self.cfg = devkit.load(devkit.PATH, devkit.PROJECTS_PATH)

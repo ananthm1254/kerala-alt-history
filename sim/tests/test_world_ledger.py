@@ -12,7 +12,7 @@ from kerala_sim import paths
 from kerala_sim.world import runner
 from kerala_sim.world.canon import CanonSource
 from kerala_sim.world.contract import Tick, labels, parse_label
-from kerala_sim.world.engines.agriculture import import_cost_lakh_per_tonne
+from kerala_sim.world.engines.agriculture import landed_cost_lakh_per_tonne
 from kerala_sim.world.errors import InvariantError
 from kerala_sim.world.ledger import INSTITUTIONS, INSTRUMENTS, Ledger
 
@@ -107,7 +107,7 @@ def test_shadow_posts_not_applied():
     led = by["ledger"].ledger
     nl = led.net_lending(tick.label)
     # Duty was not applied to net lending (row net lending only reflects imports)
-    assert nl["row"] == pytest.approx(rec["indicators"].get("rice_imports_t", 0.0) * import_cost_lakh_per_tonne(), abs=1e-5)
+    assert nl["row"] == pytest.approx(rec["indicators"].get("rice_imports_t", 0.0) * landed_cost_lakh_per_tonne(tick.label), abs=1e-5)
 
 
 def test_native_1951_closes():

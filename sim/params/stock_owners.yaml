@@ -1,0 +1,72 @@
+# One owner engine per stock (T-0052 item 5, A-LD3). The ledger's opening sheets and its checks take each stock from its
+# owner only (the owner's figure is the ledger's figure; a stock the ledger holds that differs from its owner's figure is a
+# ledger error and shows in ledger.month["owner_conflicts"]["owner_drift"]). Another engine that holds its own, different
+# figure is listed under `others`; the difference by month is written to ledger.month["owner_conflicts"]["others"] and
+# is not corrected: that engine keeps its number (canon owns 1947-51).
+version: 1
+
+# A-LD3 (decision, not weak): the notes and reserves have one owner, `money`, because (1) the ledger's opening sheets
+# already use money's figure (state.money.month.rbk_notes_crore, Rs 49.0 crore at the end of 1951-02 and 1951-12), and
+# (2) money's figure is the one the approved month pages show: timeline/1951/03.md line 43, "Reserve Bank of Kerala notes
+# in circulation Rs 49.0 crore." (the same sentence stands in timeline/1951/01.md, 02.md and 04.md). The annual econ
+# engine carries Rs 20.62 crore at 1951 (econ.year["reserves"]); it is listed, not changed.
+stocks:
+  rbk_notes:
+    owner: money
+    ledger: {institution: rbk, instrument: currency, sub: main}
+    getter: money_notes          # money.month.rbk_notes_crore x 100
+    unit: Rs lakh
+  rbk_reserves:
+    owner: money
+    ledger: {institution: rbk, instrument: reserves, sub: main}
+    getter: money_reserves       # money.month.rbk_reserves_crore x 100
+    unit: Rs lakh
+  gov_debt_dom:
+    owner: econ
+    ledger: {institution: gov, instrument: gov_debt_dom, sub: main}
+    getter: econ_debt_dom        # econ.year: debt_gdp_pct x gdp_crore
+    unit: Rs lakh
+    note: "the ledger holds the end-1950 stock through 1951-02 and the end-1951 stock from 1952-01 (A-LD1); it moves only when econ closes a year, so a mid-year difference is the timing, not an error"
+  gov_debt_ext:
+    owner: development
+    ledger: {institution: gov, instrument: gov_debt_ext, sub: main}
+    getter: development_loans    # sum of the kit's loans[].outstanding
+    unit: Rs lakh
+  stabilisation_fund:
+    owner: commodities
+    ledger: {institution: rbk, instrument: fund, sub: stabilisation_fund}
+    getter: commodities_fund     # commodities.month.fund_total_lakh
+    unit: Rs lakh
+  development_fund_accounts:
+    owner: development
+    ledger: {institution: gov, instrument: deposits, sub: "*"}     # the three account sub-accounts
+    getter: development_accounts # the kit's state.accounts, per account
+    unit: Rs lakh
+  rice_stock:
+    owner: agriculture
+    ledger: {physical: rice}
+    getter: agriculture_rice     # agriculture.food.stock_t
+    unit: tonnes
+
+# Engines that hold the same stock under their own figure.
+others:
+  - {stock: rbk_reserves, engine: econ, getter: econ_reserves,
+     note: "econ.year[reserves], Rs crore x 100: the annual model's reserves under its own currency-board rule (A-EC31); validator F8"}
+  - {stock: rbk_notes, engine: econ, getter: econ_reserves,
+     note: "econ keeps notes equal to reserves, so the same figure stands for its notes"}
+
+# I-5 and I-6 (world/ledger.py check_totals): pairs that are known to disagree. From 1952-01 a failure not listed here
+# raises InvariantError; in 1947-51 every failure is report-only. `until` names the task that closes it.
+known_conflicts:
+  - {check: population, pair: [demography, population],
+     reason: "two population engines run side by side (demography v2 in shadow, the legacy engine native); they were built on different 1951 census shapes and differ by about 0.2 percent (T-0049 report, findings 1 and 5)",
+     until: "T-0054 / T-0059 (demography native, politics reads pop.N) and the user's retro-fill decision at gate B"}
+  - {check: population, pair: [demography, econ],
+     reason: "econ's per-head denominator is its own annual population by household cell, not the monthly cohort total",
+     until: "T-0051 (econ labour supply from demography.act) and T-0059"}
+  - {check: population, pair: [population, econ],
+     reason: "the legacy population engine and the annual econ model project population separately",
+     until: "T-0059"}
+  - {check: i6, pair: [econ_m, econ],
+     reason: "econ_m posts nothing in January (the plan of the year is first visible in February, engines/econ_m.py), so its posted months fall one month short of the closed year",
+     until: "T-0051 (the plan is made before the market phase)"}

@@ -55,6 +55,32 @@ the years of a mode rule that carries `condition: true` (`world_modes.yaml`, D7 
 before the main engine's step. The default copies `twin.export_state()` into `main.import_v2_state(state)`. The
 handover is recorded in `World.save` (`v2_handed_over`), so a saved World resumes without a second handover.
 
+## The ledger's legs, stock owners and I-5/I-6 (T-0052)
+
+**Legs.** Engines post the current flow only. `Ledger.apply` adds the financial legs from `params/ledger_legs.yaml` (the
+engine installs the rules with `Ledger.set_legs`; a Ledger built without them applies posts as given). Each leg is tagged
+`"leg_of": <the post's kind>` and kept in the month's posts record (`Ledger._posts_by_label`; `ledger.month["legs"]` has the
+Rs lakh by kind). Households, firms and enterprises hold deposits at the banks, the government holds its treasury balance at
+the RBK (gov `treasury` / rbk `gov_treasury`), the rest of the world is paid in the RBK's foreign exchange (rbk reserves),
+and the banks settle with the RBK in their reserve balance (bank `at_rbk` / rbk `bank_balances`). Rule types: `pay`, `legs`
+(explicit), `own` (the engine posts its own legs: development's `dev_deposit:*` family), `leg` (the post is itself a leg),
+`open` (the counterpart is an unposted current flow: `currency`, money's `repay`). A post whose kind has no rule is
+**MISSING-LEG**: listed in `ledger.month["missing_legs"]`, never guessed. Balances declared in `overdraft_ok` may run below
+zero and are shown in `ledger.month["overdrafts"]`; any other negative balance stays in `negative_stocks`.
+
+**Owners.** `params/stock_owners.yaml`: one owner engine per stock (RBK notes and reserves: money; domestic debt: econ; external
+debt and the Fund's accounts: development; the stabilisation fund: commodities; the rice stock: agriculture). The ledger's
+difference from an owner is `ledger.month["owner_conflicts"]["owner_drift"]`; another engine's own figure (econ's Rs 20.62
+crore at 1951) is `["others"]`. Nothing is corrected. **The ledger's reserves fall with the rice imports** (the import leg),
+because the exports and remittances that refill them are not posted yet: the drift against money's Rs 49.0 crore is the
+measure of that gap (T-0056 closes it).
+
+**I-5 and I-6.** `check_totals(world, label, ledger, strict, known)` in `world/ledger.py`, called in the ledger engine's close
+step, writes `ledger.month["i5"]`, `["i6"]` and `["totals_failures"]`. In 1947-51 it is report-only; from `STRICT_FROM`
+(1952-01, or `World.v2("ledger", label)`) a failure not listed under `known_conflicts` in `stock_owners.yaml` raises
+InvariantError. It reads the demography and econ_m values with `audit_read` (real state first, then the shadow store): the
+result goes into `ledger.month` only, never into an indicator, event or draw.
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
@@ -310,6 +336,10 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-NG5 | Effects of K7 outcomes (params/negotiations/<year>.yaml `effects`) are Claude's and act from the outcome's month: facts, news, import caps (Burma taken as about 60% of rice imports, no 1950 supplier data), ledger entries, registry changes (weak) | world/effects.py, world/engines/effects.py |
 | A-PO-E2 | `system: constitution`: the election uses the Constituent Assembly's electoral chapter if it is approved or was decided in the run by the cutoff (1950-12 for 1951), else FPTP; an MMP or list-PR outcome without an approved design halts for the user (approved 1949 C2, 1950 E2 c) (C) | world/engines/politics.py, world/engines/legislature.py |
 | A-LD1 | Opening stocks with no source in the monthly ledger (T-0048 item 6, weak): the holder splits of public debt and deposits; bank deposits from India 1950-51 (9.21% of national income) in place of the Ceylon 1950 analogue D2 section 7 names (the Ceylon national income is not in the finance CSV); co-operative loans as the 1951-52 loans issued (a flow, CSV row 46); equity at 4.67% of GDP; the 1951-03 debt is the end-1950 econ stock | ledger, params/ledger_opening.yaml | ledger opening (Claude) |
+| A-LD2 | The currency and deposit split of a payment to a household: currency share 0.6079 = currency with the public 1,405 crore (RBI Handbook of Statistics Table 43, 1950-51, [W]) over that plus the scheduled banks' deposits 906.21 crore at March 1951 (R-B1 [S]); the December 1950 deposits (882.22 crore, [S]) give 0.6143. India stands in for Travancore-Cochin, as A-LD1 does; a stock ratio stands in for a payment split (weak) | params/ledger_legs.yaml, world/ledger.py | ledger (T-0052, Claude) |
+| A-LD3 | One owner per stock (notes and reserves: money; domestic debt: econ; external debt, Fund accounts: development; the fund: commodities; rice: agriculture). Notes and reserves go to money because the ledger's opening already uses its figure and the approved month pages show it (timeline/1951/03.md line 43, "Reserve Bank of Kerala notes in circulation Rs 49.0 crore."); econ's Rs 20.62 crore is listed, not changed | params/stock_owners.yaml, world/engines/ledger.py | ledger (T-0052, Claude) |
+| A-LD4 | Settlement balances that may run below zero (government treasury at the RBK, firm deposits, bank reserves at the RBK, the Fund's cash at the banks, payers' currency holdings): the opening sheets give them no money and the refilling flows (sales, consumption, investment, exports) are not posted yet. Shown as overdrafts, not hidden (weak, until T-0051/T-0056 post those flows) | params/ledger_legs.yaml | ledger (T-0052, Claude) |
+| A-FB4 (T-0052) | The imported-rice landed cost moves with the drivers' rice price index: Rs 600 a tonne (1948 benchmark) x rice_export (Bangkok, Baht per 60 kg, UN Monthly Bulletin [S]) at the month over its 1948 annual average 86.1; changes the import post's amount only | world/engines/agriculture.py | agriculture (Claude) |
 | A-EM1 | Consumption smoothing, c_m = c-bar + 0.3 (income_m - i-bar) (D2 section 6.2). Reserved for consumption: not yet used. (The harvest smoothing once carried this id; it is A-EM2.) | design/D2-ledger.md section 6.2 | not in use |
 | A-EM2 | Harvest-month weights of the crop sectors smoothed by a circular moving average of smooth_months (3); the year total is kept (weak) | params/econ_monthly.yaml, world/engines/econ_m.py | econ_m (Claude) |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |

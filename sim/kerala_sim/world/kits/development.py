@@ -700,6 +700,28 @@ def month_step(
     return st, out
 
 
+def interest_due_from_state(state: dict, last_label: str | None) -> dict[int, float]:
+    """Rebuild the engine's `interest_due` for a World saved before T-0048 (T-0052 item 7), from the kit's own record.
+
+    debt_service(state, y) stores the interest it computed for year y in state["debt_paid"][str(y)]["interest_lakh"]; the
+    engine pays year y's interest in December y (T-0048 item 8). A World saved before that item has the stored interests
+    but no `interest_due`, so the interest computed in December y-1 would never be posted. A year is still due when its
+    December has not been stepped: y after the year of `last_label` (the last month stepped), or y equal to it with
+    last_label before December. last_label None (no month stepped): every stored year is due. Returns {year: Rs lakh},
+    only the years with interest above zero."""
+    due: dict[int, float] = {}
+    last_y = int(last_label[:4]) if last_label else None
+    last_m = int(last_label[5:7]) if last_label else None
+    for ystr, tot in (state.get("debt_paid") or {}).items():
+        y = int(ystr)
+        interest = float(tot.get("interest_lakh", 0.0))
+        if interest <= 0.0:
+            continue
+        if last_y is None or y > last_y or (y == last_y and last_m < 12):
+            due[y] = interest
+    return due
+
+
 def debt_service(state: dict, year: int) -> tuple[dict, dict]:
     """Debt service due in `year` on every loan in state["loans"], and the state after paying it (deep copy; the
     input is not changed). For each loan with no None among rate_pct, maturity_years and grace_years:
