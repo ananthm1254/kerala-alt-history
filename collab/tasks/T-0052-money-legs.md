@@ -1,5 +1,5 @@
-status: done
-runner: cli
+status: reviewed
+runner: Sonnet session phaseb-builder (collab/PHASE-B-RUNBOOK.md)
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
 phase: B, wave 1 (D8 B-12, ledger part; `sim/design/D11-build-phase-B.md`)
@@ -140,4 +140,16 @@ depends: gate A (T-0049); runs alongside T-0050 (disjoint Scope)
 - `sim/design/D2-ledger.md`, `research/gemini/R-B1-banking-1948-56.md`
 
 ## Review
-<!-- Claude fills this in -->
+**Claude, 2026-10-25: accepted after one fix.** 486 tests pass (450 + 36 new), and P′ and both parity tests hold. On the
+1951 replay the I-3 gap fell from 8,087 lakh to 0.
+- **Fix (item 7):** the rebuilt `interest_due` was not saved, so a mid-1952 save lost the December interest. It now
+  moves into `interest_due` on the first step after load. An unrun re-save is unchanged. Test:
+  `test_interest_survives_a_save_in_the_middle_of_the_year`.
+- **Deviations accepted:**
+  - Dev 2: A-LD4 declared overdrafts. The opening sheets' money lines go to T-0056.
+  - Dev 7: the spec's import leg is kept, so the ledger's reserves fall from 4,900 to 430 lakh over 1952 with no
+    exports or remittances posted. T-0051 and T-0056 must post those flows (runbook §7).
+  - Dev 8: one line in `Development.step` outside the Scope.
+  - Dev 4: `STRICT_FROM` is a constant until `engine_versions.yaml` is in a Scope.
+- **Noted:** running `test_world_steer.py` first in one pytest call breaks later replay tests (path redirection). This
+  predates the task; the suite order is fine.
