@@ -73,6 +73,12 @@ landslide:
 # or damage are recorded for any cyclone near Kerala in 1900-65).
 cyclone: {damage_lakh: 5.0, taluks: [], assumption: A-DS-10}
 
+# A-DS-11 (weak): where the capital destroyed falls (X01 -> econ's capital stock K, by division of the event and sector): crop land and tanks, houses, roads
+# and bridges, other. Rs crore of K = lakh / 100. NEEDS-DATA: capital by sector of the 1950s.
+capital_split: {rice_food: 0.35, construction_utilities: 0.35, trade_transport_tourism: 0.15, other_traditional: 0.15, assumption: A-DS-11}
+# Fallback when demography's people are not readable (a shadow year, a toy World): the 1951 people of the four divisions (R-B1, weak), split by taluk as in 2011.
+fallback_people: 16300000
+
 # Order-of-size checks (never parameters): the 1924 and 1961 anchors the engine is tested against.
 anchors:
   paddy_lost_1924_acres: 30000          # [S] KSDMA pp. 17-18
