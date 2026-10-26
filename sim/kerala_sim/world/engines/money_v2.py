@@ -1,0 +1,119 @@
+"""Money v2 (T-0056, D11 R2): the price block both money engines share, and the shadow twin `money_v2`.
+
+`price_month` is the month's basket price (item 4): sector prices from the drivers, the rice premium and econ_m's demand multipliers
+(`econ.monthly.sector_prices`), the CPI by quintile from the plan's budget shares (`econ.monthly.cpi_relative`). It is relative to a base
+month: the handover (Dec 1951) for the main engine, the twin's first month for the twin.
+
+The twin (1950-51, shadow, conditioned; econ has no plan in the import years): each month it prices the basket from the base and solves a
+wedge so that its CPI equals the canon CPI of the legacy engine (`A-CC-money-<label>`, the conditioned offset of D7 section 3). The wedge is
+the share of the canon move the basket does not explain. A wedge outside conditioning.yaml's bounds is a clash record, used and never clipped.
+At 1952-01 the main engine takes the twin's base prices (or builds the same base from the legacy state when the twin never ran: the approved
+end-1951 World). The twin writes no channel.
+"""
+from __future__ import annotations
+
+import numpy as np
+import yaml
+
+from ... import paths
+from ...econ import monthly
+from ...econ.state import SECTORS
+from .. import drivers
+from ..contract import BaseEngine, Result, Tick
+
+
+def conditioning_bounds() -> tuple[float, float]:
+    cond = yaml.safe_load((paths.SIM / "params" / "conditioning.yaml").read_text(encoding="utf-8")) or {}
+    lo, hi = (cond.get("money") or {}).get("bounds", cond.get("default_bounds", [0.75, 1.25]))
+    return float(lo), float(hi)
+
+
+def demand_vector(world, reader: str) -> np.ndarray:
+    """econ_m's `demand` multiplier by sector of the month before (`~econ_m.sector_month`); 1.0 where there is none."""
+    out = np.ones(len(SECTORS))
+    try:
+        got = world.get("~econ_m.sector_month", reader)
+    except KeyError:
+        return out
+    for j, s in enumerate(SECTORS):
+        row = (got.get("sectors") or {}).get(s) or {}
+        out[j] = float(row.get("demand", 1.0))
+    return out
+
+
+def now_point(label: str, inr_per_krs: float) -> dict:
+    """The drivers' month as the price block reads it: WPI in Kerala rupees (A-MO6), INR/USD and the border prices."""
+    m = drivers.month(label)
+    return {"wpi": float(m["wpi_india"]) / float(inr_per_krs), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"])}
+
+
+def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_per_krs: float, view=None) -> dict | None:
+    """One month's basket prices relative to `base` ({"wpi", "inr_usd", "prices", "premium"}). None if the year has no plan."""
+    view = view if view is not None else world.by_key["econ"].plan_view(world, tick.year, replan=True)
+    if view is None:
+        return None
+    cfg = monthly.money_config()
+    now = now_point(tick.label, inr_per_krs)
+    premium_rel = (1.0 + float(premium)) / (1.0 + float(base["premium"]))
+    demand = demand_vector(world, reader)
+    P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg)
+    head, q = monthly.cpi_relative(P, view.cal, view.par)
+    return {"P": P, "head": head, "quintile": q, "now": now, "demand": demand, "premium_rel": premium_rel}
+
+
+class MoneyV2(BaseEngine):
+    """The shadow twin: 1950-51, conditioned to the canon CPI; off outside."""
+    key = "money_v2"
+    cadence = frozenset({"M"})
+    phase = "market"
+    after = ("money",)
+    reads = ("money.month", "agriculture.food", "~econ_m.sector_month")
+    writes = ()
+
+    def __init__(self) -> None:
+        self.base: dict | None = None
+        self.cpi0: float | None = None
+        self.wedges: dict[str, float] = {}
+        self.clashes: list[dict] = []
+        self.last: dict | None = None
+        self.stepped = False
+        self._view = None                              # the last plan seen: econ plans in the public phase, after this engine, in January
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        view = world.by_key["econ"].plan_view(world, tick.year, replan=False) or self._view
+        if view is None:                               # January 1950: no plan exists before econ's own step; the twin starts in February
+            return Result()
+        self._view = view
+        self.stepped = True
+        legacy = world.get("money.month", self.key)
+        food = world.get("agriculture.food", self.key)
+        premium = float(food["open_market_premium"])
+        canon_cpi = float(legacy["cpi_kerala"])
+        if self.base is None:
+            m = drivers.month(tick.label)
+            self.base = {"wpi": float(m["wpi_india"]), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"]), "premium": premium}
+            self.cpi0 = canon_cpi
+        out = price_month(world, self.key, tick, self.base, premium, 1.0, view=view)
+        if out is None:
+            return Result()
+        raw = self.cpi0 * out["head"]
+        wedge = canon_cpi / raw
+        lo, hi = conditioning_bounds()
+        if not (lo <= wedge <= hi):
+            self.clashes.append({"label": tick.label, "wedge": wedge, "bounds": [lo, hi], "used": True})
+        self.wedges[tick.label] = wedge
+        self.last = {"label": tick.label, "cpi": raw * wedge, "raw": raw, "wedge": wedge}
+        return Result(assumptions=["A-BK-6", "A-BK-6b"] if tick.month == 1 else [])
+
+    def export_state(self) -> dict:
+        """What the main engine takes at 1952-01: the last wedge, for its record. The main engine builds its own base (the handover month's
+        drivers, the legacy engine's premium and canon CPI), the same on a World the twin never ran on."""
+        if not self.stepped or self.last is None:
+            return {}
+        return {"last_label": self.last["label"], "last_wedge": self.last["wedge"], "clashes": len(self.clashes)}
+
+    def import_v2_state(self, state: dict) -> None:
+        pass

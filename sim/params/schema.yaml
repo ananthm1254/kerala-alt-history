@@ -49,6 +49,8 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   agriculture_v2.offsets: {kind: blob, dims: [], unit: factor, owner: agriculture_v2, lag: 0, canon_anchor: false, description: "shadow twin: A-CC-agriculture yield multipliers by year and season"}
   agriculture_v2.clashes: {kind: blob, dims: [], unit: mixed, owner: agriculture_v2, lag: 0, canon_anchor: false, description: "shadow twin: offsets outside their bounds (used, never clipped)"}
   money.month: {kind: blob, dims: [], unit: mixed, owner: money, lag: 0, canon_anchor: false, description: "monthly monetary and banking indicators"}
+  rbk.sheet: {kind: blob, dims: [], unit: Rs lakh, owner: rbk, lag: 0, canon_anchor: false, description: "the Reserve Bank of Kerala balance sheet at the month close: reserves, securities, notes, bank balances, reserve cover (T-0056)"}
+  money.credit: {kind: blob, dims: [], unit: mixed, owner: money, lag: 0, canon_anchor: false, description: "credit channels of the month: user cost lagged three months, credit index, India growth factor, banks (T-0056 M02, M03, WD01)"}
   commodities.month: {kind: blob, dims: [], unit: mixed, owner: commodities, lag: 0, canon_anchor: false, description: "commodities duties and stabilization fund"}
   development.month: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "monthly development spend and programme status"}
   development.health: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "public health programmes and mortality effects"}

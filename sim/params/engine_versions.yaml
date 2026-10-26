@@ -6,3 +6,5 @@ econ: {v2_from: "1952-01"}        # T-0051: the January plan is made by econ_pla
 econ_m: {v2_from: "1952-01"}      # T-0051: by sector, with the input registry, exports and remittances
 econ_plan: {v2_from: "1952-01"}
 agriculture: {v2_from: "1952-01"}     # T-0053: crops by division and taluk, the food balance, outputs and values (main engine)
+money: {v2_from: "1952-01"}        # T-0056: prices from econ_m's basket, the bank book, notes by the price level (twin money_v2 in 1950-51)
+ledger: {v2_from: "1952-01"}       # T-0056 item 7: I-5 and I-6 raise from here (was the constant STRICT_FROM in engines/ledger.py)

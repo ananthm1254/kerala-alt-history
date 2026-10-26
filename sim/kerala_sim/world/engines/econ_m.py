@@ -300,6 +300,7 @@ class EconMonthly(BaseEngine):
             wage = float(mo["wage_s"][0][j]) * monthly.LAKH_PER_CRORE
             sector_month[s] = {
                 "utilisation": round(float(mo["utilisation"][j]), 6), "value_lakh": round(val, 3),
+                "demand": round(float(mult["demand"][j]), 6),            # T-0056: the demand multiplier (money's non-tradable prices read it)
                 "wage_lakh": round(wage, 3),
                 "export_lakh": round(float(mo["export_by_sector"][0][j]) * monthly.LAKH_PER_CRORE, 3),
                 "export_duty_lakh": round(duty.get(s, 0.0), 3),

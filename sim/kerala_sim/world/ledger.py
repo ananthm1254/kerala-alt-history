@@ -184,6 +184,30 @@ class Ledger:
             return self._explicit_legs(post, rule)
         return []                                             # own, leg, open
 
+    def delta_after(self, posts: list[dict], institution: str, instrument: str, sub: str = "main") -> float:
+        """T-0056 item 1: the change `apply(posts)` would make to one balance, with the legs of the rules, without applying it (the RBK
+        sheet reads the month's reserves from it before the ledger closes the month). Legs already in `posts` (tagged "leg_of") are
+        taken as they are; the rules add the others. The direction rule is `apply`'s."""
+        total = 0.0
+        for p in posts:
+            for q in [p] + self.legs_for(p):
+                instr = q.get("instrument")
+                if not instr or instr != instrument:
+                    continue
+                amt = float(q["amount_lakh"])
+                s = q.get("sub")
+                frm_sub, to_sub = (s.get("frm_sub", "main"), s.get("to_sub", "main")) if isinstance(s, dict) else ("main", s if isinstance(s, str) else "main")
+                side_frm = self._get_side(q["frm"], frm_sub, instr)
+                side_to = self._get_side(q["to"], to_sub, instr)
+                direction = q.get("direction") or ("transfer" if side_frm == side_to else "increase")
+                d_frm = {"transfer": -amt, "increase": amt, "decrease": -amt}[direction]
+                d_to = {"transfer": amt, "increase": amt, "decrease": -amt}[direction]
+                if q["frm"] == institution and frm_sub == sub:
+                    total += d_frm
+                if q["to"] == institution and to_sub == sub:
+                    total += d_to
+        return total
+
     def missing_legs(self, label: str) -> dict[str, int]:
         """MISSING-LEG: post kinds of the month that no rule covers, with their counts."""
         return dict(self._missing.get(label, {}))

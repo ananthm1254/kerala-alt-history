@@ -29,8 +29,22 @@ rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: ri
 #  econ/monthly.py FORMS>, params: {...}, assumption: <id>}. Empty: output equals the unregistered output.
 inputs:
   - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-10}
+  - {name: user_cost, multiplier: demand, channel: money.credit.user_cost_lag3, lag: 0, sectors: [construction_utilities, modern_mfg], form: relative_gap, params: {elasticity: -0.10, ref: 0.055, lo: 0.9, hi: 1.1}, assumption: A-BK-4}
+  - {name: credit_supply, multiplier: demand, channel: money.credit.credit_index, lag: 0, sectors: [trade_transport_tourism, modern_mfg, construction_utilities], form: relative_gap, params: {elasticity: 0.3, ref: 1.0, lo: 0.7, hi: 1.05}, assumption: A-BK-5}
+  - {name: india_growth, multiplier: demand, channel: money.credit.india_growth_factor, lag: 0, sectors: [modern_mfg, other_traditional, trade_transport_tourism], form: relative_gap, params: {elasticity: 0.5, ref: 1.0, lo: 0.9, hi: 1.1}, assumption: A-BK-8}
 
 # T-0053 item 5 (A02, the output_from form), review fix A-AG-v2-10 (weak): the crop sector's month output is the plan's month output
 # x r_sector. r_sector is the ratio of agriculture's harvest value (agriculture.value, Rs lakh by crop) to the plan's value over the
 # latest harvest of that sector; it updates at each harvest and is 1.0 until the first native harvest. The monthly shape is the plan's;
 # agriculture sets the level. rice_food takes rice; coconut_coir takes the whole sector's ratio (weak; the coconut part is not split).
+
+# T-0056 (M02, M03, WD01): money's credit channels reach econ_m as `demand` multipliers (form relative_gap: 1 + elasticity x (value / ref - 1),
+# clamped to [lo, hi]). All three are weak; elasticities are not estimated (NEEDS-DATA: Kerala investment and output response to the lending
+# rate, 1950s). `lag: 0`: money steps before econ_m in the market phase and the channel is read in the month it is written.
+#  - user_cost (A-BK-4): `money.credit.user_cost_lag3` is the lending rate of three months before (the spec's lag of 3, held in money); ref 0.055 is
+#    the lending rate at the handover (bank rate 3% + spread 2.5%). Elasticity -0.10 (a rate 10% above the reference lowers demand 1%);
+#    low-high -0.05 to -0.20. Sectors: the investment-intensive ones.
+#  - credit_supply (A-BK-5): `money.credit.credit_index` (loans over the unstressed rule's loans; falls with failures and runs).
+#    Elasticity 0.3 (low-high 0.15 to 0.6). Sectors that live on working capital.
+#  - india_growth (A-BK-8, WD01): `money.credit.india_growth_factor` ((1 + g) / (1 + g_ref), India's real growth against its 1950-58 trend,
+#    [S] RBI). Elasticity 0.5 (low-high 0.25 to 1.0). Sectors that sell to India.

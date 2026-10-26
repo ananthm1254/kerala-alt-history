@@ -10,11 +10,15 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from ...econ import monthly
 from .. import drivers
 from .. import fx
 from ..contract import BaseEngine, Result, Tick, labels, parse_label
+from ..events import make_event
+from ..kits import banking as bk
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
+from .money_v2 import price_month
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -22,9 +26,10 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("agriculture.food", "drivers.month", "effects.facts")
-    writes = ("money.month",)
-    posts = ("currency",)
+    reads = ("agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month")
+    writes = ("money.month", "money.credit")
+    posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
+    handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them
     FX_PATH: Path | None = None
 
     def __init__(self) -> None:
@@ -34,6 +39,10 @@ class Money(BaseEngine):
         self.par_usd: float | None = None
         self.par_label: str | None = None
         self.resets: list[dict] = []
+        self.v2: dict | None = None                        # T-0056: the v2 state (base prices, notes, bank book), plain, saved with ms.json
+        self.pending: list[list] = []                      # bus bank_failed / bank_run items handled this month: [kind, size or None]
+        self.twin_wedge: float | None = None
+        self._tick: Tick | None = None
 
     def init(self, world, tick: Tick) -> None:
         eco.WPI_ANCHORS.update(drivers.wpi_anchors())
@@ -89,6 +98,9 @@ class Money(BaseEngine):
         else:
             inr_per_krs = 1.0
 
+        if hasattr(world, "v2") and world.v2(self.key, tick.label):      # a stub World without the switch is a legacy month
+            return self._step_v2(world, tick, rng, inr_per_krs, food, events, event_val)
+
         prev_notes = self.ms.notes_kerala_crore
         mo = eco.money_month(self.ms, tick.year, tick.month, food["open_market_premium"], inr_per_krs=inr_per_krs)
         world.put("money.month", mo, self.key)
@@ -138,6 +150,219 @@ class Money(BaseEngine):
         assumptions = ["A-MO6", "A-MO7", "A-MO8"] if self.par_usd is not None else []
         return Result(indicators=indicators, events=events, assumptions=assumptions, posts=posts)
 
+    # ------------------------------------------------------------------------------------------------ v2 (T-0056)
+    def _inr_for(self, label: str) -> float:
+        """A-MO6: Indian rupees per Kerala rupee at `label` (1.0 until the par is declared)."""
+        if self.par_usd is None or self.fx is None:
+            return 1.0
+        return self.par_usd / fx.anchor_usd(self.fx, "INR", label)
+
+    def _ledger_bal(self, world, inst: str, instrument: str, sub: str = "main") -> float:
+        """The ledger's balance at the last close (`~ledger.balances`; the engine's own books on a World whose lag store is empty)."""
+        try:
+            b = world.get("~ledger.balances", self.key)
+            if b:
+                return float(b.get(inst, {}).get(sub, {}).get(instrument, 0.0))
+        except KeyError:
+            pass
+        led = world.by_key.get("ledger")
+        if led is not None and getattr(led, "ledger", None) is None and self._tick is not None:
+            led.init(world, self._tick)                    # January 1952: the ledger engine has not stepped yet; it opens its books from the sheet
+        L = getattr(led, "ledger", None)
+        return 0.0 if L is None else float(L.balance(inst, instrument, sub=sub))
+
+    def _bank_rate(self, label: str, cfg: dict) -> float:
+        rate = float(self.ms.bank_rate)
+        for row in cfg.get("bank_rate", []):
+            if str(row["from"]) <= label:
+                rate = float(row["rate"])
+        return rate
+
+    def _india_growth_factor(self, label: str, cfg: dict) -> float:
+        """WD01: (1 + g) / (1 + g_ref), g = India's real net national output over the year to `label`, g_ref its trend (money_v2.yaml)."""
+        c = cfg["india_growth"]
+        pts = drivers.points(c["series"], c["unit"])
+        y, m = int(label[:4]), int(label[5:])
+        prev = f"{y - 1}-{m:02d}"
+        g = drivers.interp(pts, label) / drivers.interp(pts, prev) - 1.0
+        a, b = c["ref_from"], c["ref_to"]
+        months = (int(b[:4]) - int(a[:4])) * 12 + int(b[5:]) - int(a[5:])
+        g_ref = (drivers.interp(pts, b) / drivers.interp(pts, a)) ** (12.0 / months) - 1.0
+        return (1.0 + g) / (1.0 + g_ref)
+
+    def _init_v2(self, world, tick: Tick, cfg: dict, bcfg: dict) -> dict:
+        """The base of the price block and the bank book at the handover: the drivers' previous month, the legacy engine's premium, CPI
+        and notes (canon's end-1951 values), the ledger's deposits and loans. The same on a World the twin never ran on."""
+        prev = prev_label(tick.label)
+        m = drivers.month(prev)
+        inr_prev = self._inr_for(prev)
+        base = {"wpi": float(m["wpi_india"]) / inr_prev, "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"]),
+                "premium": float(self.ms.premium_prev)}
+        dep, loans = self._ledger_bal(world, "bank", "deposits"), self._ledger_bal(world, "bank", "loans")
+        book = bk.opening_book(bcfg, dep, loans)
+        rate0 = self._bank_rate(prev, cfg)
+        lend0 = bk.lending_rate(rate0, bcfg)
+        return {"base": base, "cpi0": float(self.ms.cpi), "notes0": float(self.ms.notes_kerala_crore), "run_out_crore": 0.0,
+                "book": book.to_plain(), "ucc": [lend0, lend0, lend0], "lend0": lend0, "q": [float(self.ms.cpi)] * 5,
+                "dep": dep, "loans": loans, "cpi_prev": float(self.ms.cpi)}
+
+    def _step_v2(self, world, tick: Tick, rng, inr_per_krs: float, food: dict, events: list, event_val) -> Result:
+        """The v2 month (D11 R2): prices from econ_m's basket (item 4), notes by the price level (A-BK-7), the banks' credit book, failures and
+        runs (items 2-3), India's growth (WD01). Money still publishes `money.month` with its legacy keys."""
+        cfg, bcfg = monthly.money_config(), bk.load()
+        self._tick = tick
+        if self.v2 is None:
+            self.v2 = self._init_v2(world, tick, cfg, bcfg)
+        v = self.v2
+        label = tick.label
+        premium = float(food["open_market_premium"])
+
+        # prices
+        out = price_month(world, self.key, tick, v["base"], premium, inr_per_krs)
+        if out is None:                                    # no plan for the year (not expected): the price level holds
+            cpi, quint = float(self.ms.cpi), list(v["q"])
+            now_wpi = float(self.ms.wpi_prev)
+        else:
+            cpi = v["cpi0"] * out["head"]
+            quint = [v["cpi0"] * float(x) for x in out["quintile"]]
+            now_wpi = out["now"]["wpi"]
+        self.ms.cpi, self.ms.wpi_prev, self.ms.premium_prev = cpi, now_wpi, premium
+        v["q"] = quint
+
+        # the rate
+        rate = self._bank_rate(label, cfg)
+        self.ms.bank_rate = rate
+        lend, dep_rate = bk.lending_rate(rate, bcfg), bk.deposit_rate(rate, bcfg)
+        v["ucc"].append(lend)
+
+        # the banks
+        book = bk.BankBook.from_plain(v["book"])
+        # A-BK-9 (weak): the deposit base follows prices with elasticity `deposit_elasticity`; the ledger's own deposit stock is not used for the
+        # rule because the households' spending is not posted yet (MISSING-FLOW: it sums firms' overdrafts against households' balances). The
+        # loans are the ledger's (money posts every change to them).
+        D = v["dep"] * (cpi / v["cpi_prev"]) ** float(cfg["deposit_elasticity"]["value"])
+        L = v["loans"]
+        bk.decay_panic(book, bcfg)
+        sb = bcfg["small_banks"]
+        small_loans = L * float(sb["deposit_share"])
+        p_fail = bk.failure_prob_month(bcfg, bk.capital_ratio(book, small_loans))
+        n_own = int(rng.binomial(book.n_small_open, p_fail)) if book.n_small_open > 0 else 0
+        draws = [{"kind": "bank_failure", "p": round(p_fail, 6), "n_open": book.n_small_open, "n_fail": n_own}]
+        failures: list[tuple[float, bool]] = []            # (liabilities, own)
+        runs: list[tuple[float, bool]] = []
+        for kind, size in self.pending:
+            if kind == "failed":
+                failures.append((float(size) if size is not None else bk.mean_small_liabilities(bcfg, D, book.n_small_open), False))
+            else:
+                runs.append((float(size) if size is not None else float(sb["run_share_default"]) * D, False))
+        self.pending = []
+        for _ in range(n_own):
+            failures.append((bk.mean_small_liabilities(bcfg, D, book.n_small_open), True))
+        bus, ev_lines, posts = [], [], []
+        loss_total = 0.0
+        for liab, own in failures:
+            loss = float(sb["loss_rate"]["value"]) * liab
+            loss_total += loss
+            book.n_small_open = max(0, book.n_small_open - 1)
+            book.failed_total += 1
+            book.lost_total_lakh += loss
+            bk.add_panic(book, bcfg, liab / max(D, 1e-9))
+            if own:
+                bus.append(make_event("bank_failed", self.key, tick, day=15, size={"liabilities_lakh": round(liab, 2)}))
+                ev_lines.append(self._event(tick, f"A small bank fails: Rs {liab:,.0f} lakh of liabilities; depositors lose Rs {loss:,.1f} lakh."))
+                if float(rng.random()) < 0.3:              # a failure sets off a run on the neighbours with probability 0.3 (A-BK-5, weak)
+                    runs.append((float(sb["run_share_default"]) * D, True))
+        run_total = 0.0
+        for amount, own in runs:
+            run_total += amount
+            bk.add_panic(book, bcfg, amount / max(D, 1e-9))
+            if own:
+                bus.append(make_event("bank_run", self.key, tick, day=20, size={"deposits_withdrawn_lakh": round(amount, 2)}))
+                ev_lines.append(self._event(tick, f"A run on the banks: Rs {amount:,.0f} lakh of deposits withdrawn; the Reserve Bank of Kerala meets it."))
+        D_eff = max(0.0, D - loss_total)
+        if loss_total > 0.0:
+            posts.append({"kind": "bank_failure_loss", "frm": "bank", "to": "hh", "amount_lakh": loss_total, "instrument": "deposits", "direction": "decrease"})
+            posts.append({"kind": "bank_failure_loss", "frm": "hh", "to": "bank", "amount_lakh": loss_total, "capital": True})
+        L1 = bk.next_loans(L, D_eff, bcfg, book.panic)
+        if L1 - L > 1e-9:
+            posts.append({"kind": "bank_credit", "frm": "bank", "to": "firm", "amount_lakh": L1 - L, "instrument": "loans", "direction": "increase"})
+        elif L - L1 > 1e-9:
+            posts.append({"kind": "bank_repay", "frm": "bank", "to": "firm", "amount_lakh": L - L1, "instrument": "loans", "direction": "decrease"})
+        if L > 0.0:
+            posts.append({"kind": "interest:bank_loans", "frm": "firm", "to": "bank", "amount_lakh": L * lend / 12.0})
+        if D_eff > 0.0:
+            posts.append({"kind": "interest:bank_deposits", "frm": "bank", "to": "hh", "amount_lakh": D_eff * dep_rate / 12.0})
+        bk.step_capital(book, bcfg, small_loans, lend, loss=loss_total)
+        ci = bk.credit_index(L1, D_eff, bcfg)
+
+        # notes: the price level (A-BK-7), and cash out in a run until it comes back the next month
+        prev_notes = float(self.ms.notes_kerala_crore)
+        e = float(cfg["note_elasticity"]["value"])
+        target = v["notes0"] * (cpi / v["cpi0"]) ** e
+        v["run_out_crore"] = run_total / 100.0
+        notes = target + v["run_out_crore"]
+        self.ms.notes_kerala_crore = notes
+        delta_lakh = (notes - prev_notes) * 100.0
+        if abs(delta_lakh) > 1e-9:
+            posts.append({"kind": "currency" if delta_lakh > 0 else "repay", "frm": "rbk", "to": "hh", "amount_lakh": abs(delta_lakh),
+                          "instrument": "currency", "direction": "increase" if delta_lakh > 0 else "decrease"})
+        v["book"] = book.to_plain()
+        v["dep"], v["loans"], v["cpi_prev"] = D_eff, L1, cpi
+
+        # channels (M02, M03, WD01)
+        ucc_lag3 = float(v["ucc"][-4]) if len(v["ucc"]) >= 4 else float(v["ucc"][0])
+        gf = self._india_growth_factor(label, cfg)
+        world.put("money.credit", {"label": label, "user_cost_lag3": ucc_lag3, "lending_rate": lend, "credit_index": ci,
+                                   "india_growth_factor": gf, "bank_loans_lakh": L1, "bank_deposits_lakh": D_eff,
+                                   "small_open": book.n_small_open, "panic": book.panic, "failed_total": book.failed_total}, self.key)
+        reserves = self._ledger_bal(world, "rbk", "reserves")
+        mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": 1.0, "rbk_notes_crore": notes,
+              "rbk_reserves_crore": reserves / 100.0, "cpi_quintile": quint}
+        world.put("money.month", mo, self.key)
+
+        try:
+            inr_usd_val = world.get("drivers.month", self.key)["inr_usd"]
+        except KeyError:
+            inr_usd_val = drivers.inr_usd(label)
+        indicators = {"cpi_1939_100": round(cpi, 1), "wpi_india_1939_100": round(now_wpi, 1), "inr_per_krs": 1.0,
+                      "usd_per_krs": round(1.0 / inr_usd_val, 5), "rbk_notes_crore": round(notes, 1),
+                      "cpi_q1_1939_100": round(quint[0], 1), "cpi_q5_1939_100": round(quint[4], 1),
+                      "bank_loans_lakh": round(L1, 1), "bank_credit_index": round(ci, 4), "bank_failures": len(failures)}
+        if self.par_usd is not None:
+            indicators["usd_per_krs"] = round(self.par_usd, 5)
+            indicators["inr_per_krs"] = round(inr_per_krs, 4)
+            indicators["krs_par_usd_cents"] = round(100 * self.par_usd, 3)
+            cur_shares = fx.reserve_shares(self.fx, label, self.par_label)
+            indicators["rbk_reserves_inr_share"] = round(cur_shares.get("INR", 0.0), 3)
+            indicators["rbk_reserves_gbp_share"] = round(cur_shares.get("GBP", 0.0), 3)
+            indicators["rbk_reserves_usd_share"] = round(cur_shares.get("USD", 0.0), 3)
+            indicators["rbk_fx_valuation_crore"] = round(event_val, 3) if event_val is not None else 0.0
+        indicators["cpi_yoy"] = round(cpi / self.cpi_history[-12] - 1, 3) if len(self.cpi_history) >= 12 else None
+        self.cpi_history.append(cpi)
+        assumptions = ["A-BK-1", "A-BK-3", "A-BK-6", "A-BK-6b", "A-BK-7", "A-BK-8"] + (["A-MO6", "A-MO7", "A-MO8"] if self.par_usd is not None else [])
+        return Result(indicators=indicators, events=events + ev_lines, draws=draws, assumptions=assumptions, posts=posts, bus=bus)
+
+    def _event(self, tick: Tick, text: str) -> dict:
+        return {"date": f"15 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 15, "section": "economy", "marker": "S",
+                "text": text, "importance": "medium", "engine": self.key}
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """T-0056: a bus bank_failed or bank_run (the hazards engine's, or another's) reaches the banks' book in the month's step. The engine's
+        own items (source money) are already in the book and are ignored. The legacy path ignores all of them."""
+        if not world.v2(self.key, tick.label) or event.get("source") == self.key:
+            return Result()
+        size = event.get("size") or {}
+        if event.get("kind") == "bank_failed":
+            self.pending.append(["failed", size.get("liabilities_lakh")])
+        elif event.get("kind") == "bank_run":
+            self.pending.append(["run", size.get("deposits_withdrawn_lakh")])
+        return Result()
+
+    def import_v2_state(self, state: dict) -> None:
+        """The handover from the twin (T-0050): the last wedge, for the record. The main engine builds its own base (see `_init_v2`)."""
+        if state:
+            self.twin_wedge = state.get("last_wedge")
+
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record
         world.put("money.month", rec["money"], self.key)
@@ -178,6 +403,8 @@ class Money(BaseEngine):
             "par_usd": self.par_usd,
             "par_label": self.par_label,
             "resets": list(self.resets),
+            "v2": self.v2,
+            "pending": list(self.pending),
         }
         (folder / "ms.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
@@ -199,3 +426,5 @@ class Money(BaseEngine):
             self.par_usd = data.get("par_usd")
             self.par_label = data.get("par_label")
             self.resets = list(data.get("resets", []))
+            self.v2 = data.get("v2")
+            self.pending = list(data.get("pending", []))

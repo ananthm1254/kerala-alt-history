@@ -81,6 +81,22 @@ rules:
   - {kind: "loan:private_credit", type: leg}
   - {kind: "repay:private_credit", type: leg}
   - {kind: "deposit", type: leg}
-  # money: the note issue is matched by a current flow (exports, remittances) that no engine posts yet
-  - {kind: "currency", instrument: currency, type: open, why: "notes issued against foreign exchange: the matching export or remittance flow is not posted (MISSING-FLOW, T-0056)"}
-  - {kind: "repay", instrument: currency, type: open, why: "notes withdrawn: the matching current flow is not posted (MISSING-FLOW, T-0056)"}
+  # money (T-0056, A-BK-7): the notes the public holds follow prices (and a run takes notes out). Households swap deposits for notes and the
+  # banks pay for them from their balance at the RBK (the RBK meets the demand as lender of last resort: the balance runs into overdraft,
+  # listed in ledger.month["overdrafts"]); a withdrawal of notes is the reverse. Net financial assets move by exactly the flow of each
+  # institution (I-3): hh deposits down, notes up; the banks' deposits and their balance at the RBK down; the RBK's notes up and its bank
+  # balances down.
+  - {kind: "currency", instrument: currency, type: legs, why: "notes issued: households give up deposits, the banks pay from their balance at the RBK",
+     legs: [{instrument: deposits, frm: bank, to: hh, direction: decrease},
+            {instrument: reserves, frm: bank, to: rbk, direction: decrease, frm_sub: at_rbk, to_sub: bank_balances}]}
+  - {kind: "repay", instrument: currency, type: legs, why: "notes withdrawn: households redeposit, the banks' balance at the RBK rises",
+     legs: [{instrument: deposits, frm: bank, to: hh, direction: increase},
+            {instrument: reserves, frm: bank, to: rbk, direction: increase, frm_sub: at_rbk, to_sub: bank_balances}]}
+  # banks (T-0056 item 2): credit creates the deposit it lends; a repayment destroys it. `interest:bank_loans` and `interest:bank_deposits` are
+  # `interest:` posts (the pay rule above). A failure: depositors lose `loss` of the deposits (a capital transfer from the households to
+  # the banks; the post carries its own deposit leg).
+  - {kind: "bank_credit", type: legs, why: "loans up, the deposit the loan creates",
+     legs: [{instrument: deposits, frm: bank, to: firm, direction: increase}]}
+  - {kind: "bank_repay", type: legs, why: "loans down, the deposit the repayment uses",
+     legs: [{instrument: deposits, frm: bank, to: firm, direction: decrease}]}
+  - {kind: "bank_failure_loss", type: own, why: "the post carries its own deposit leg and a capital transfer"}
