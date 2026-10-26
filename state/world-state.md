@@ -22,9 +22,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   with its four risings). First film on the full-coverage kg maps, pins and portrait medallions (public-domain
   period pictures). Script `video/scripts/kingdom-remade-1850-1900.md` (+ `.plan.md`: gaps, and the 1877 border
   year awaiting approval), build `video/pipeline/make_kingdom_remade.py`, scene `video/scenes/kingdom_remade.py`.
-- **Fifth video (stage 1 drafted 2026-10-26, awaiting review):** *The Road to Sovereignty, 1900–1947* (about 21 min).
-  Shaped on K&G's Meiji-to-Empire film (KG-STUDY §6); no sim numbers, labels or charts (user). Script
-  `video/scripts/road-to-sovereignty-1900-1947.md` + `.plan.md` (18 gaps).
+- **Fifth video (stage 1 drafted 2026-10-26, awaiting review):** *The Road to Sovereignty, 1900–1947* (draft 2, about 22 min).
+  Shaped on K&G's Meiji-to-Empire film (KG-STUDY §6); no sim numbers, labels or charts (user). Draft 2 (user):
+  only the reforms that made a liberal democracy, with invented realistic scene detail listed in the plan §0
+  (several items proposed as canon). Script `video/scripts/road-to-sovereignty-1900-1947.md` + `.plan.md`.
 
 - **Engines added 2026-10-19:** macro, firms, elections and fiscal v2 (`sim/periods/y1888_1947.py`; register in `sim/ENGINES.md`).
 - **Monthly structure set up 2026-10-20** (not canon):

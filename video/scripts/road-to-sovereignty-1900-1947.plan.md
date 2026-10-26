@@ -1,135 +1,150 @@
 # The Road to Sovereignty, 1900–1947: production plan
 
 Companion to `road-to-sovereignty-1900-1947.md` (outline and narration). Not narrated. Method:
-`.claude/skills/make-video/SKILL.md`.
+`.claude/skills/make-video/SKILL.md`. Draft 1 of the script is in `_archive/road-to-sovereignty-1900-1947.draft1.md`.
 
-**Brief (user, 2026-10-26).** "Start the film 5 plan with this shape [K&G, *How the Meiji Restoration Turned Japan
-into an Empire*, study in `video/style/KG-STUDY.md` §6]. Use a narrative tone similar to it, keep any simulation
-related numbers or labelling out of it, use similar style of narration and content flow."
+**Brief (user, 2026-10-26).**
+1. "Start the film 5 plan with this shape [K&G, *How the Meiji Restoration Turned Japan into an Empire*, study in
+   `video/style/KG-STUDY.md` §6]. Use a narrative tone similar to it, keep any simulation related numbers or
+   labelling out of it, use similar style of narration and content flow."
+2. On draft 1: "Expand on anything that hasn't been well documented, add a narrative flair to it. Don't hesitate to
+   make things up in a realistic sense. Not everything in the timeline needs to be added only critical changes and
+   reforms that happened that transformed Kerala into a liberal democracy at the time of independence."
 
-**Status:** Stage 1 (outline and script) drafted 2026-10-26. **STOP for the user's review** before assets.
+**Status:** draft 2 of stage 1, 2026-10-26. **STOP for the user's review** before assets.
 
-## Decisions taken in the draft (for review)
-1. **Slug and title:** `road-to-sovereignty-1900-1947`, *The Road to Sovereignty, 1900–1947*. Alternatives:
-   *The Lesson from Tokyo*; *Other People's Money*; *How Kerala Left the Empire*.
-2. **Length:** about 3,090 words, about 21 min at Kokoro 0.93, in line with films 3 and 4. The reference runs about
-   14 min at about 170 words a minute. To match its pace instead, either cut to about 2,400 words (about 16.5 min)
-   or try Kokoro at 1.0 on one paragraph (see KG-STUDY §4.2). Recommended: keep the length, test 1.0 for the pace.
-3. **Shape** (KG-STUDY §6): no anecdote cold open. Instead a contrast hook (1900 against 15 August 1947), two
-   questions and a roadmap. One causal chain in which each move draws a counter-move:
-   the agency houses and the Resident → the factory sale and the Kerala-first rule; the press → a trial in place of
-   banishment; the India Office's British partner → the kingdom keeps a majority; Montagu → the 1920 Act; Khilafat
-   → containment; bank failures → income tax, then KIRI; the British constitutional commissions → "our
-   constitution is our own"; Congress → dyarchy in place of repression; Burma's rice lost → early rationing; the
-   1944 promise → 1946 → 15 August. Reforms that don't serve the question get one sentence (co-operatives, NSS,
-   the University, buses). The **Japanese thread bookends** the film: Tsushima inspires the mission (1905); Japan's
-   empire reaches Colombo (1942); the close names where "Tokyo's road ended". It ties directly to the reference
-   film, which ends at Tsushima.
-4. **Wide-angle digressions:** Tsushima and the Matsukata sale (ch. 2); Rome's IRI (ch. 5); the fall of Singapore
-   and the Bengal famine (ch. 6).
-5. **No simulation numbers or labelling** (user rule for this film; record it in STYLE.md if it is to apply to every
-   film from now on, see gap 1). Applied as follows:
-   - Out of narration and screen: every figure from a sim run (populations, literacy, income, vote shares and seat
-     counts, casualties, shares of capital, treasury figures, returnees from Burma) and every hazard, probability
-     and run id. No charts. The `sim_runs` front-matter list is empty, and the `src` comments cite only timeline
-     files.
-   - Events canon took from sim draws (the bank failures, the India Office's obstruction, no Malabar rising, the
-     1944 general strike, the 1946 riots, the election results) are told as events, qualitatively ("a landslide",
-     "almost every elected seat").
-   - Kept: dates, real-world figures (none needed beyond dates), and a few figures that are terms of an approved
-     decision rather than sim output: eight officers on the mission, three quarters of each factory sold, a Kerala
-     partner holding two shares in five, a thirty-year concession with three tenths for the state, six parts in ten
-     of Kerala State Minerals, one hundred and twenty elected members (1920), a six-month suspension. Say if these
-     should go too.
-   - The screen: banners carry names and dates only; no figures on medallions or callouts.
-6. **Faces:** public-domain period pictures where they exist, as in film 4 (registry
-   `KV_HOME/assets/portraits/portraits.yaml`). Likely medallions: Moolam Thirunal, Sethu Lakshmi Bayi, Chithira
-   Thirunal, Narayana Guru, Kumaran Asan, Ayyankali, Vakkom Moulavi, K. Ramakrishna Pillai, Mannathu Padmanabhan,
-   K. C. Mammen Mappillai, Robert Bristow, K. Kelappan, C. P. Ramaswami Iyer, E. M. S. Namboodiripad,
-   A. K. Gopalan, Pattom A. Thanu Pillai; foreign: Tōgō Heihachirō, Matsukata Masayoshi, Edwin Montagu, Gandhi,
-   Mussolini (IRI beat). Check the registry first; several may already be there from film 4.
+## 0. Invented detail (user's leave, 2026-10-26)
+Everything below is made up for the film, in the spirit of the canon around it. None of it changes approved canon.
+Each is marked `INVENTED` in the script's `src` comments. Real people do only what canon or real history has them do,
+plus small scene detail; no invented quotation is put in a real person's mouth. Items marked **(proposed canon)**
+would add a fact other pages may later depend on, so they should be confirmed and then written into the timeline.
+
+| ¶ | Year | Invented detail |
+|---|---|---|
+| 5 | 1900 | graduates outnumber government posts; reading rooms and temple-festival arguments |
+| 6 | 1904 | first-morning anecdote in the Assembly (a Nair landholder, a Konkani merchant), framed as "it is said" |
+| 7 | 1905 | polling at taluk offices; clerks who had never seen an election |
+| 8 | 1905 | an anonymous orthodox pamphlet warning of a low-caste tenant sitting with his landlord |
+| 10 | 1906 | the mission spent most of a year in Japan, including shipyards; it reported **two lessons**, the strong state and the constitution (the film's spine) **(proposed canon: the mission report)** |
+| 11 | 1906– | the factory families fund Kerala politics (framing) |
+| 12–13 | 1910 | the paper's targets (appointments, favourites, private life); the Dewan wanted banishment; four days of trial; students in the rain |
+| 14 | 1910 | the Congress founded by **forty men in a school hall at Ernakulam** with a single resolution for responsible government **(proposed canon)** |
+| 18 | 1917 | the tone of Kerala's letter to London |
+| 19 | 1918 | the line on the dead in the influenza |
+| 20 | 1919 | the Commission toured the four divisions for **six months**, Nagercoil to Mangalore; witnesses; **a women's delegation from Thrissur asked for the vote** **(proposed canon)** |
+| 22 | 1920 | the polling scene (mundu and neriyathu); "in a few villages the women voted and the men could not" (tradition) |
+| 24 | 1921 | an August rumour of Ali Musliyar's arrest; **the Collector of Malabar, a fictional Nair officer "Govinda Menon", rides to Tirurangadi with no escort and sits with the committee in the mosque courtyard** **(proposed canon: the officer)** |
+| 28 | 1924 | the Vaikom routine at the barrier; the castes of the volunteers |
+| 30 | 1928 | "London, busy with India, let it pass" |
+| 31 | 1930 | the police took names and arrested no one |
+| 34 | 1933 | communal leaders threatened a boycott, then campaigned; the bench with a Pulaya, a Namboothiri and a Mappila (tradition) |
+| 35 | 1936 | an old Pulaya woman from Venganoor at the Padmanabhaswamy shrine (tradition) |
+| 37 | 1938 | three weeks of silence, then two days of talks at the Dewan's residence |
+| 38 | 1939 | **the first three ministers: T. M. Varghese, C. Kesavan, K. P. Kesava Menon** **(proposed canon; all three are real, and all are in canon's 1946 list of Congress leaders, A-AI9)** |
+| 40 | 1943 | the ministers sit on the food committee |
+| 41–42 | 1944 | the labour office's conciliation and **a cost-of-living allowance ends the strike**; **the Maharaja's promise is broadcast on the state radio that autumn** **(proposed canon)** |
+| 43–44 | 1946 | **the election in the summer of 1946**; dawn queues; the coir worker at Alappuzha (tradition) |
+| 45 | 1946 | Ramaswami Iyer leaves by the night train to Madras; Pattom takes the oath before the Maharaja |
+| 46 | 1946 | the Malabar riots met with magistrates and open trials; **the tenancy bill passes** **(proposed canon)** |
+| 47 | 1946–47 | **a delegation under the Prime Minister to London that winter**; **Parliament passes the Kerala Independence Act beside the Indian one, ending the 1805 treaty and its successors** **(proposed canon)** |
+| 48 | 1947 | **a midnight session of the Assembly; the British flag lowered at the Residency, the Maharaja's flag raised at dawn**; the Treaty "within months" **(proposed canon)** |
+
+## 1. Decisions taken in the draft (for review)
+1. **Slug and title:** `road-to-sovereignty-1900-1947`, *The Road to Sovereignty, 1900–1947*. With the new focus,
+   alternatives: *The Second Lesson*; *From Petition to Parliament*; *The Ballot and the Crown*.
+2. **Focus (user, draft 2):** only the changes that made a liberal democracy by 1947. The franchise (1905, 1911,
+   1920 with women, 1932 literacy, 1946 universal); the rule of law (the 1910 trial in place of banishment; protest
+   allowed at Payyanur; no martial law in 1921); equality (Vaikom 1925, every temple 1936; reserved seats 1932);
+   local democracy and unions (1923); responsible government (1920 legislature, 1939 dyarchy, 1946 Prime
+   Minister, the Dewan's office abolished); the peaceful transfer (1946 riots tried in court; no workers' rising).
+   Kept from the economy: the 1906 factory sale, as the base of an independent Kerala middle class; the 1915 India
+   Office overruling, as proof that the kingdom's word counted for little. **Cut:** railways, rubber, the
+   Industrial Bank, the Kerala-first rule, monazite details, the NSS, co-operatives, power, the harbour, bank
+   failures, KIRI, the Coir Marketing Board, the University, buses, the Nair Brigade abroad, war industries, the
+   Coir Export Board and the nationalisations.
+3. **Spine:** the Japan mission reports two lessons, the strong state and the constitution. The kingdom takes
+   the first in economics (the sale), then chooses the second in politics at every test. Japan follows the first
+   to 1942. The close: "Kerala had chosen the second."
+4. **Length:** about 3,300 words in 50 paragraphs, about 23 min at Kokoro 0.93 (about 21 min at 1.0). That's longer
+   than draft 1 because of the scene detail. To bring it to 20 min, cut ¶5, ¶8, ¶19, ¶30 and ¶34 (about 330
+   words). **Recommended: test speed 1.0, keep the text.**
+5. **No simulation numbers or labelling:** as in draft 1. Kept: dates, real figures (the Malayali Memorial's ten
+   thousand signatures, eight years before British women), and decision terms (eight officers, three quarters of the
+   factories, the 1905 franchise thresholds, a hundred and twenty elected members, six months' suspension).
+6. **Faces** (public-domain period pictures, registry `KV_HOME/assets/portraits/portraits.yaml`): Moolam Thirunal,
+   Sethu Lakshmi Bayi, Chithira Thirunal, Narayana Guru (Vaikom card), Ayyankali, Vakkom Moulavi, K. Ramakrishna
+   Pillai, K. Kelappan, C. P. Ramaswami Iyer, E. M. S. Namboodiripad, A. K. Gopalan, T. M. Varghese, C. Kesavan,
+   K. P. Kesava Menon, Pattom A. Thanu Pillai; foreign: Tōgō Heihachirō, Edwin Montagu, Gandhi. The fictional
+   Collector gets no face (a silhouette, or a painting without a portrait).
 7. **No YouTube package** (personal videos).
 
-## 1. Illustrations (to commission at stage 2; Gemini, prompts in `KV_HOME/assets/generated/<slug>/prompts/`)
+## 2. Illustrations (to commission at stage 2)
 | id | Used for | Year | Subject (short) |
 |---|---|---|---|
-| `01-resident-1900` | hook | 1900 | a Resident's carriage at the palace gate, Thiruvananthapuram |
-| `02-agency-house` | ch. 1 card, ¶5 | 1900 | a European agency house office on the Alappuzha canal, coir bales |
-| `03-rubber-clearing` | ¶6 | 1902 | forest cleared for rubber on a hill slope |
-| `04-tsushima` | ch. 2 card, ¶9 | 1905 | a battle fleet in smoke on a grey sea (no faces) |
-| `05-mission-tokyo` | ¶10 | 1906 | Malayali officers in a Japanese factory hall |
-| `06-monazite-beach` | ¶12 | 1910 | black-sand beach, a separation plant shed |
-| `07-press-trial` | ¶14 | 1910 | a courtroom, an editor standing |
-| `08-war-docks` | ch. 3 card, ¶16 | 1915 | idle coir bales on the Kochi waterfront |
-| `09-influenza` | ¶19 | 1918 | a dry paddy and a funeral procession |
-| `10-assembly-1920` | ¶20 | 1920 | women queueing to vote outside a school |
-| `11-vaikom` | ch. 4 card, ¶26 | 1924 | volunteers before the temple barrier |
-| `12-flood-1924` | ¶26 | 1924 | flooded plains, boats among palm tops |
-| `13-harbour` | ¶28 | 1926 | a steamer at the new Kochi wharf, a dredger |
-| `14-coir-idle` | ch. 5 card, ¶29 | 1931 | silent looms in an Alappuzha shed |
-| `15-salt-payyanur` | ¶30 | 1930 | salt-makers on the shore |
-| `16-pallivasal` | ¶35 | 1935 | a power house in the mountains, pipelines |
-| `17-temple-1936` | ¶36 | 1936 | a crowd entering a temple gate at dawn |
-| `18-colombo-raid` | ch. 6 card, ¶39 | 1942 | carrier aircraft over a harbour |
-| `19-ration-shop` | ¶40 | 1943 | a ration queue, rice and tapioca |
-| `20-alwaye-works` | ¶41 | 1943 | a fertiliser works under construction by a river |
-| `21-polling-1946` | ch. 7 card, ¶44 | 1946 | a village polling station, every caste in line |
-| `22-fifteenth-august` | ¶46, close | 1947 | a flag raised over Thiruvananthapuram at dawn |
+| `01-resident-1900` | hook | 1900 | the Resident's carriage at the palace gate, Thiruvananthapuram |
+| `02-queue-1946` | hook | 1946 | a dawn polling queue, every caste in line |
+| `03-memorial` | ch. 1 card, ¶4 | 1891 | a long petition unrolled on a table, signatures |
+| `04-assembly-1904` | ¶6 | 1904 | the first Assembly in a colonnaded hall |
+| `05-taluk-poll-1905` | ¶7 | 1905 | landholders signing a roll at a taluk office |
+| `06-tsushima` | ch. 2 card, ¶9 | 1905 | a fleet in smoke on a grey sea |
+| `07-mission-tokyo` | ¶10 | 1906 | Malayali officers in a Tokyo hall, the Diet building beyond |
+| `08-press-trial` | ¶13 | 1910 | a crowded courtroom; students in the rain outside |
+| `09-ernakulam-hall` | ¶14 | 1910 | forty men in a school hall, a resolution read |
+| `10-kandala` | ¶15 | 1913 | labourers idle on the field bunds |
+| `11-montagu-letter` | ch. 3 card, ¶18 | 1917 | a letter sealed at the Dewan's desk |
+| `12-commission` | ¶20 | 1919 | commissioners hearing a women's delegation |
+| `13-women-vote-1920` | ¶22 | 1920 | women in mundu and neriyathu queueing at a booth |
+| `14-tirurangadi` | ch. 4 card, ¶24 | 1921 | an officer sitting with elders in a mosque courtyard at dusk |
+| `15-vaikom` | ¶28 | 1924 | volunteers standing in flood water before the barrier |
+| `16-regent` | ¶29 | 1925 | the barrier taken down |
+| `17-salt-payyanur` | ch. 5 card, ¶31 | 1930 | salt-makers on the shore, a policeman writing names |
+| `18-polls-1933` | ¶34 | 1933 | a mixed bench in the new Assembly |
+| `19-temple-1936` | ¶35 | 1936 | an old woman at a temple gate at dusk |
+| `20-reforms-talks` | ch. 6 card, ¶37 | 1938 | the Dewan and Congress leaders at a long table |
+| `21-colombo-raid` | ¶39 | 1942 | carrier aircraft over a harbour |
+| `22-ration-shop` | ¶40 | 1943 | a ration queue, rice and tapioca |
+| `23-radio-1944` | ¶42 | 1944 | a village crowd round a radio set |
+| `24-polling-1946` | ch. 7 card, ¶43 | 1946 | the coir worker at the back of the queue |
+| `25-night-train` | ¶45 | 1946 | a night train leaving Thiruvananthapuram |
+| `26-midnight-session` | ¶48 | 1947 | the Assembly at midnight; a flag lowered at the Residency |
 
-## 2. Places, frames, borders
-- **New places** for `video/assets/places.yaml` (check each Nominatim hit): Shencottah, Punalur, Manavalakurichi,
-  Chavara, Thiruvalla, Feroke, Kandala, Guruvayur, Payyanur, Malappuram, Pinarayi, Pallivasal, Fort Cochin (if
-  distinct from the Cochin entry); Asia frame: Tokyo, the Tsushima Strait, Port Arthur, Singapore, Rangoon, Colombo,
-  Calcutta (Bengal label), Rome (inset only).
-- **Frames:** south India (LCC, as film 4); Kerala coast close views (central Travancore, Malabar, Kochi harbour);
-  **new: an Asia and Indian Ocean frame** (Japan to Ceylon, LCC or Mercator) for ¶9 and ¶39, labels and markers
-  only, no borders (gap 16); a Europe inset for 1914 and Rome, labels only.
+## 3. Places, frames, borders
+- **New places** for `video/assets/places.yaml`: Kandala, Tirurangadi (check), Malappuram, Payyanur, Guruvayur,
+  Pinarayi, Nagercoil, Fort Cochin (if distinct), the Residency at Thiruvananthapuram; Asia frame: Tokyo, the Tsushima
+  Strait, Singapore, Rangoon, Colombo, Calcutta (Bengal label).
+- **Frames:** south India (LCC, as film 4); Kerala close views (Malabar for ch. 4; central Travancore for Vaikom);
+  **a new Asia and Indian Ocean frame** (Japan to Ceylon) for ¶9–10 and ¶39, labels and markers only; a Europe
+  inset for 1914, labels only.
 - **Borders:** 1877 (as film 4; still to be approved there) for 1900–1946. **New year 1947:** Fort Cochin, Anjengo
-  and Tangasseri to the kingdom (posts); Mahé stays French. Neighbouring British India filled as in film 4; no
-  1947 India–Pakistan lines needed at south-India scale.
+  and Tangasseri to the kingdom; Mahé stays French.
 
-## 3. Charts
-None (user rule for this film).
+## 4. Charts
+None (user rule for this film). A **franchise ladder** graphic (1905, 1911, 1920, 1932, 1946: who could vote, in
+words, no percentages) could stand in for a chart: one rung lights up per election. Recommended.
 
-## 4. Gaps and points for review (recommended answer in bold)
-1. **Scope of the no-sim-numbers rule.** This film only, or every film from now on? **Ask; if every film, add it to
-   STYLE.md and the make-video skill.**
-2. **Length and pace**: see decision 2. **Keep about 21 min; test Kokoro 1.0.**
-3. ¶6: rubber money. Canon has rubber 45% Kerala-owned in 1903, so the draft says "much of the money behind it
-   was European" (changed from "most of it from London and Colombo"). **Done.**
-4. ¶12: Schomberg as a "German chemist". Canon has his firm German (D3, "the forfeited German concession"); the
-   real C. W. Schomberg is usually described as a German chemist. **Fact-check before voicing.**
-5. ¶14: "The old remedy for such a man was banishment" refers to the real 1910 banishment (rejected option (a)) as
-   the expected course. **Keep; it's framing, not a claim about this world.**
-6. ¶15: the Kandala strike "to make the landlords let their children go to school". Canon gives its aim, not its
-   result. **Keep (aim only).**
-7. ¶20: the Constitutional Commission sat "at Thiruvananthapuram". Not in canon (narrated without a place in the
-   current draft). **No place; the line is fine as written.**
-8. ¶22–23: the British course across the border is framing from D2(b). The season the tension fell is not in canon,
-   so the draft gives none. **Fine.**
-9. ¶27: Gandhi's visit (March 1925) and the proclamation: canon gives no month for the proclamation, so the draft
-   does not say which came first. **Fine; give the proclamation a month if canon wants one.**
-10. ¶30: "the government let the first marches pass, then gave way". Canon: "after the first marches, allow…
-   (1931)". **Fine.**
-11. ¶38: Pinarayi "near Thalassery" (real geography). **Fine.**
-12. ¶39: the coast "on alert" is canon. No blackout claimed. **Fine.**
-13. ¶44: the Dewan's office "had governed the kingdom for more than a century". Canon's Dewans date from the
-   Company era (Velu Thampi was Dalawa in 1802). **Check the first "Dewan" title in canon; else "for generations".**
-14. ¶46: "the Kerala Independence Act ended the treaties that had bound the kingdom since the days of the East India
-   Company". Canon names the Act and the date, not who passed it or what it repealed. **Recommended canon: an Act of
-   the British Parliament passed with the Indian one, ending the 1805 treaty and its successors. Approve or
-   correct.**
-15. ¶47: the Treaty of Friendship's terms are working terms of December 1947 (free trade, own tariff, a semi-open
-   border). The draft says only "kept trade between them free" and "no military clause". The signing date is not in
-   canon. **Fine; give a date if wanted.**
-16. Asia frame: show Japan's 1905 and 1942 empires as borders, or labels only? **Labels and markers only** (borders
-   would need sourcing and approval).
-17. ¶1: "his kingdom could make no treaty of its own" is the standard term of a subsidiary treaty. Canon has the
-   1805 treaty but not its clauses. **Confirm or drop.**
-18. Whether the fixed subsidy still ran in 1900–1947 is not in canon after 1857. The draft doesn't mention it.
-   **Leave out unless canon settles it.**
+## 5. Gaps and points for review (recommended answer in bold)
+1. **Scope of the no-sim-numbers rule:** this film only, or all films? **Ask; if all, add it to STYLE.md and the
+   skill.**
+2. **The invented details in §0:** approve them as film detail, and say which of the **(proposed canon)** items to
+   write into the timeline (Congress founding, the Commission's tour, the Collector, the three ministers, the
+   broadcast, the summer 1946 election, the tenancy bill passing, the London delegation, the Act's terms, the
+   midnight session). **Approve all; write the proposed-canon ones into the 1906–1947 timeline files.**
+3. ¶21: the 1920 Act gives the Assembly "the power to make laws". Canon's D1 makes it 120 elected and 30 nominated
+   members with the Council half elected, but doesn't say which house legislates. **Approve: the Assembly
+   legislates from 1920, the Dewan's veto remains.**
+4. ¶42: the real Travancore state radio station opened in the early 1940s (believed 1943). **Fact-check before
+   voicing.**
+5. ¶45: Pattom "twenty years leading the elected members against the Dewans". He was real and active in Travancore
+   politics from the 1920s. **Fact-check the span.**
+6. ¶48: the Maharaja's flag has no design in canon. Travancore's real flag bore a conch shell. **Recommended canon:
+   the conch-shell flag on a red field, adopted for the kingdom.** It is shown, not narrated.
+7. Asia frame: **labels and markers only**, no Japanese empire borders.
+8. ¶1: "the kingdom could speak to the world only through London" is the standard subsidiary-treaty term. **Confirm.**
+9. The old Pulaya woman at Padmanabhaswamy (¶35) and the women voting where men couldn't (¶22) are framed as "it is
+   said". **Keep the framing.**
 
-## 5. Progress log
-- 2026-10-26: K&G reference studied (KG-STUDY §6). Canon 1900–1947 read. Script drafted (49 ¶, about 3,090 words),
-  plan written. Next: the user's review of the script, decisions 1–7 and the gaps, then stage 2 (places, frames,
-  the 1947 border year, portraits, paintings, narration).
+## 6. Progress log
+- 2026-10-26: K&G reference studied (KG-STUDY §6). Canon 1900–1947 read. Draft 1 written (49 ¶, about 3,090 words).
+- 2026-10-26: user asked for narrative flair, invented realistic detail, and a liberal-democracy focus. Draft 2
+  written (50 ¶, about 3,300 words); draft 1 archived. Next: the user's review of draft 2, §0 and the gaps, then
+  stage 2.
