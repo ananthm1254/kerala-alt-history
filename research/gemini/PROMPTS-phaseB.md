@@ -17,7 +17,7 @@ task uses before they enter `sim/data`. The list and the tasks that need each pr
 | R-B-L2 | done 2026-10-25 → `../R-B-L2-disputes-by-state-1947-60.md` (Haiku researcher; Kerala 1957–58 and all-India 1951–58, mostly [W]; no Travancore-Cochin series) |
 | R-B-TT2 | done 2026-10-25 → `../R-B-TT2-travel-1950.md` (Haiku researcher; Claude read the 1948 SIR Bradshaw: rail times and fares. Speeds by road and boat, bus and freight fares, 1951 vehicle stock still NOT FOUND) |
 
-| R-B-X | **open** (prompt below, written 2026-10-26): one combined run for every gap still open in phase B |
+| R-B-X | done 2026-10-26 → `R-B-X-phaseB-gaps.md` (parts 1–4), `R-B-X-part2.md` (5–8), `R-B-X-part4.md` (9–10), `R-B-X-part3.md` (NOT FOUND, spot-check); raw in `raw/`. Haiku intake in four pieces; all rows [W], unverified at source |
 
 Each prompt is one paragraph, so it can be pasted in one go. R-B-X is the exception: one block, ten parts.
 

@@ -124,5 +124,5 @@
 | Navigable waterways, Kerala | over 1,200 (more than 20 % of India's total inland waterways) | miles | c. 1959 (calendar) | Kerala State | Kerala 1960: An Economic Review, p. 6 (PDF 11), para 1.10 | https://spb.kerala.gov.in/sites/default/files/inline-files/1960.pdf | "The total length of the navigable waterways is over 1200 miles" | [W] (flag: the "more than 20 %" share is not in the quote and is unverified) |
 | Post offices, Kerala | 2,496 (1 per 6,000 people; All-India 1 per 13,000) | post offices; persons per office | c. 1959 (calendar) | Kerala State; All-India (comparator) | Kerala 1960: An Economic Review, p. 6 (PDF 11), para 1.10 | https://spb.kerala.gov.in/sites/default/files/inline-files/1960.pdf | "The total number of post-offices in Kerala is 2496" | [W] (flag: the 1 per 6,000 ratio is derived and does not match 2,496 offices against about 16.5 million people (about 6,600); All-India comparator is other-region) |
 
-## Unfinished: parts 9–10
+## Parts 9–10: condensed separately in `R-B-X-part4.md`
 
