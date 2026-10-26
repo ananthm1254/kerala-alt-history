@@ -331,7 +331,7 @@ class EconMonthly(BaseEngine):
         mult = spec["multiplier"]
         label = event.get(spec["sectors_from"]) if spec.get("sectors_from") else None
         sector = self.sector_map.get(label) if label is not None else None
-        sectors = [sector] if sector else list(spec.get("sectors") or [])
+        sectors = [sector] if sector else (list(SECTORS) if spec.get("sectors") == "all" else list(spec.get("sectors") or []))
         if not sectors:
             self._ev_log.append({"kind": event["kind"], "id": event["id"], "sector": f"unmapped:{label}", "factor": 1.0})
             return Result()
@@ -343,7 +343,7 @@ class EconMonthly(BaseEngine):
         arr = self._ev_mult.setdefault(mult, np.ones(len(SECTORS)))
         for s in sectors:
             j = SECTORS.index(s)
-            factor = form(event, spec.get("params") or {}, float(emp[j]) if emp is not None else 0.0)
+            factor = form(event, spec.get("params") or {}, float(emp[j]) if emp is not None else 0.0, total_employment=float(emp.sum()) if emp is not None else 0.0)
             arr[j] *= factor
             self._ev_log.append({"kind": event["kind"], "id": event["id"], "sector": s, "factor": factor})
         return Result()

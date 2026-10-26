@@ -11,6 +11,7 @@ from ..contract import BaseEngine, Result, Tick
 from ..errors import ShadowLeak
 from ...econ import feeds, ledger, pipeline
 from ...econ.pipeline import Model
+from ...econ.state import SECTORS
 from .agriculture import prev_label
 
 
@@ -46,7 +47,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("effects.ledger", "development.ledger")
+    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -54,6 +55,8 @@ class EconAnnual(BaseEngine):
         self.states: dict = {}
         self.pending: int | None = None          # a year planned in January and not yet closed (econ_m native)
         self.replanned: PlanView | None = None   # the plan of a year re-made after a load (T-0051 item 1); not in World.state
+        self.losses: list[dict] = []             # the capital destroyed by disasters (disasters.capital, T-0055 X01), replayed when the model is rebuilt
+        self._applied: set[str] = set()          # ids of the losses already taken from the model's capital stock
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
         if self.model is None:
@@ -72,6 +75,21 @@ class EconAnnual(BaseEngine):
                 return
             s = self.model.advance()
             self.states[self.model.core.year] = s
+            self._apply_losses(self.model.core.year)          # a rebuilt model replays the losses of the years it closes (T-0055 X01)
+
+    def _apply_losses(self, year: int) -> None:
+        """T-0055 X01 (A-DS-11): the capital a disaster destroyed in `year` comes out of the model's capital stock K (Rs crore = lakh / 100) as the
+        year closes, so next year's production starts from the smaller stock. Each loss is applied once (`_applied`); at most half of a sector's
+        capital goes in one loss."""
+        K = self.model.core.K
+        for L in self.losses:
+            if L["year"] != year or L["id"] in self._applied:
+                continue
+            lakh = sum(float(v) for v in L["by_div"].values())
+            for sec, w in L["split"].items():
+                j = SECTORS.index(sec)
+                K[:, j] = np.maximum(K[:, j] * 0.5, K[:, j] - lakh * float(w) / 100.0 / K.shape[0])
+            self._applied.add(L["id"])
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -137,6 +155,8 @@ class EconAnnual(BaseEngine):
         pre = "~" if lag else ""
         effects_ledger = self._ledger_read(world, pre, "effects.ledger")
         dev_ledger = self._ledger_read(world, pre, "development.ledger")
+        dis_ledger = self._ledger_read(world, pre, "disasters.ledger")            # relief and repair after a flood (T-0055 X02)
+        self.losses = self._ledger_read(world, pre, "disasters.capital") or self.losses
 
         if self.model is None:
             self._ensure_model(y - 1)
@@ -144,7 +164,7 @@ class EconAnnual(BaseEngine):
         proposals = []
         existing_ids = {e.id for e in self.model.ledger}
         entry_fields = {f.name for f in dataclasses.fields(ledger.Entry)}
-        for entry in effects_ledger + dev_ledger:
+        for entry in effects_ledger + dev_ledger + dis_ledger:
             if entry["id"] not in existing_ids:
                 if entry["year"] > self.model.core.year:
                     kwargs = {k: entry[k] for k in entry_fields if k in entry}
@@ -276,6 +296,8 @@ class EconAnnual(BaseEngine):
         indicators of the year."""
         s = self.model.close(self.model.last_plan, realised)
         self.states[y] = s
+        self.losses = self._ledger_read(world, "", "disasters.capital") or self.losses
+        self._apply_losses(y)
         self.pending = None
         return self._publish(world, y)
 
@@ -320,3 +342,5 @@ class EconAnnual(BaseEngine):
         self.model = None
         self.states = {}
         self.pending = None
+        self.losses = []
+        self._applied = set()
