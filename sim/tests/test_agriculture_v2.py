@@ -56,10 +56,13 @@ def test_native_1952_closes_the_rice_account_and_keeps_stock_non_negative(approv
 
 
 def test_handover_keeps_the_legacy_stock_when_the_twin_never_ran(approved):
+    # DECISION (T-0053): the approved end-1951 World predates the twin, so the twin never ran; it hands over nothing and the
+    # 1952-01 opening rice stock is canon's end-1951 value.
     eng = approved.by_key["agriculture"]
-    before = eng.fs.stock_t
-    eng.import_v2_state({})                          # an empty export: a twin that never stepped hands over nothing
-    assert eng.fs.stock_t == before
+    canon_1951_12 = approved.state["agriculture"]["stock_t"]
+    eng.import_v2_state({})
+    assert eng.fs.stock_t == canon_1951_12
+    assert approved.by_key["agriculture_v2"].export_state() == {}
 
 
 def test_food_balance_identity_holds_with_losses_and_tapioca():
