@@ -32,7 +32,7 @@ class Disasters(BaseEngine):
     key = "disasters"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~demography.N",)
+    reads = ("climate.month", "~demography.N")
     writes = ("disasters.month", "disasters.ledger", "disasters.capital")
     handles = ("landslide",)
     posts = ("transfer:relief",)
@@ -43,6 +43,7 @@ class Disasters(BaseEngine):
         self.ledger: list[dict] = []
         self.capital: list[dict] = []
         self.canon_seen: list[dict] = []
+        self.x_prev: dict[str, float] = {}               # each division's flood severity of the last month (A-DS-1c)
         self.geo = None
         self.rice_value_per_ha = 0.0
 
@@ -70,6 +71,18 @@ class Disasters(BaseEngine):
         tot = by_class.sum(axis=1)
         return tot, by_class / np.maximum(tot[:, None], 1e-9)
 
+    def _ratios(self, world, y: int, m: int) -> dict:
+        """Each division's rain ratio of the month (C03): climate.month's `by_div` when published (from 1952-01), else the IMD table (the shadow years)."""
+        try:
+            bd = (world.get("climate.month", self.key) or {}).get("by_div")
+        except (KeyError, ShadowLeak):
+            bd = None
+        if m in self.cfg["flood"]["months"]:
+            return dk.monsoon_ratios(y, m, bd or None, self.cfg)             # A-DS-1b: wet ground as well as heavy rain
+        if bd:
+            return {d: float(v["ratio"]) for d, v in bd.items()}
+        return {d: v["ratio"] for d, v in eco.climate_by_division(y, m).items()}
+
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """A canon landslide (the hazards catalogue, 1949-51): noted for the report, never used."""
         if event.get("source") == self.key or world.mode_of(self.key, tick.year) != "shadow":
@@ -83,11 +96,12 @@ class Disasters(BaseEngine):
         self._setup()
         y, m = tick.year, tick.month
         native = world.mode_of(self.key, y) == "native"
-        ratios_all = {d: v["ratio"] for d, v in eco.climate_by_division(y, m).items()}
+        ratios_all = self._ratios(world, y, m)
         flood_ratios = ratios_all if m in self.cfg["flood"]["months"] else {}
         draws = {d: (float(rng.random()), float(rng.random()), float(rng.standard_normal())) for d in HILL_DIVS}
         pop, classes = self._people(world)
-        fl = dk.flood_month(self.ex, flood_ratios, pop, classes, cfg=self.cfg, rice_value_per_ha_lakh=self.rice_value_per_ha)
+        fl = dk.flood_month(self.ex, flood_ratios, pop, classes, cfg=self.cfg, rice_value_per_ha_lakh=self.rice_value_per_ha, x_prev=self.x_prev)
+        self.x_prev = {d: dk.severity(float(flood_ratios.get(d, 0.0)), self.cfg) for d in dk.DIVS}
         slides = dk.landslide_month(self.ex, ratios_all, m, draws, self.cfg)
         month = {"label": tick.label, "active": True, "native": native, "ratios": {d: round(r, 3) for d, r in ratios_all.items()},
                  "flood": None if fl is None else {k: v for k, v in fl.items() if k not in ("deaths_by_taluk", "taluks")},
@@ -151,7 +165,7 @@ class Disasters(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "disasters.json").write_text(json.dumps({"ledger": self.ledger, "capital": self.capital, "canon_seen": self.canon_seen}),
+        (folder / "disasters.json").write_text(json.dumps({"ledger": self.ledger, "capital": self.capital, "canon_seen": self.canon_seen, "x_prev": self.x_prev}),
                                                encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -159,3 +173,4 @@ class Disasters(BaseEngine):
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.ledger, self.capital, self.canon_seen = list(d.get("ledger", [])), list(d.get("capital", [])), list(d.get("canon_seen", []))
+            self.x_prev = dict(d.get("x_prev", {}))

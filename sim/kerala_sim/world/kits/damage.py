@@ -40,6 +40,34 @@ def severity(ratio: float, cfg: dict | None = None) -> float:
     return min(float(f["x_cap"]), (ratio - float(f["ratio_floor"])) / float(f["ratio_scale"]))
 
 
+def effective_ratios(by_div: dict, prior: dict, cfg: dict | None = None) -> dict:
+    """A-DS-1b (weak): a flood needs wet ground as well as heavy rain, so a month's effective ratio is the larger of its own ratio and the monsoon-to-date
+    ratio (June to this month) times `season_boost`: the wet months of 1961 (1.46, 1.54, 1.58, 1.75 times normal) flood although none passes 1.8 alone.
+    `by_div`: division -> {rain_mm, normal_mm, ratio} of the month; `prior`: division -> (rain_mm, normal_mm) summed over the months of the monsoon before it."""
+    boost = float((cfg or load())["flood"]["season_boost"])
+    out = {}
+    for d, v in by_div.items():
+        pm, pn = prior.get(d, (0.0, 0.0))
+        season = (pm + float(v["rain_mm"])) / (pn + float(v["normal_mm"]))
+        out[d] = max(float(v["ratio"]), boost * season) if (pn + float(v["normal_mm"])) > 0 else float(v["ratio"])
+    return out
+
+
+def monsoon_ratios(y: int, m: int, by_div: dict | None = None, cfg: dict | None = None) -> dict:
+    """The effective rain ratio of each division in month m of year y (A-DS-1b): the months June..m-1 from the IMD table, the month itself from `by_div`
+    (climate.month's, which a test may change) or the table."""
+    from ...monthly import economy_m as eco
+    cfg = cfg or load()
+    now = by_div or eco.climate_by_division(y, m)
+    prior = {d: [0.0, 0.0] for d in now}
+    for mm in range(int(cfg["flood"]["months"][0]), m):
+        for d, v in eco.climate_by_division(y, mm).items():
+            if d in prior:
+                prior[d][0] += v["rain_mm"]
+                prior[d][1] += v["normal_mm"]
+    return effective_ratios(now, {d: tuple(v) for d, v in prior.items()}, cfg)
+
+
 @dataclass
 class Exposure:
     """The taluk table (A-DS-2), in Geo order: division index, flood propensity, rice area (ha), the hill flag, and the share of the people."""
@@ -73,11 +101,13 @@ def build_exposure(base, rice_ha_total: float, cfg: dict | None = None) -> Expos
 
 
 def flood_month(ex: Exposure, ratios: dict, pop: np.ndarray, classes: np.ndarray | None = None, price_factor: float | None = None,
-                cfg: dict | None = None, rice_value_per_ha_lakh: float = 0.0) -> dict | None:
+                cfg: dict | None = None, rice_value_per_ha_lakh: float = 0.0, x_prev: dict | None = None) -> dict | None:
     """The outcome of the month's flood, or None when no division is at the threshold. `ratios`: division -> rain ratio; `pop`: persons by taluk
-    (Geo order); `classes`: (taluk, 3) shares of rural, town, city (rural if None). The dict has the size of the event, its parts and by-taluk detail."""
+    (Geo order); `classes`: (taluk, 3) shares of rural, town, city (rural if None). `x_prev`: each division's severity of the month before: land already
+    under water is not flooded again, so only the excess over it counts (A-DS-1c). The dict has the size of the event, its parts and by-taluk detail."""
     cfg = cfg or load()
-    x_div = np.array([severity(float(ratios.get(d, 0.0)), cfg) for d in DIVS])
+    xp = x_prev or {}
+    x_div = np.array([max(0.0, severity(float(ratios.get(d, 0.0)), cfg) - float(xp.get(d, 0.0))) for d in DIVS])
     if not (x_div > 0.0).any():
         return None
     x = x_div[ex.div]

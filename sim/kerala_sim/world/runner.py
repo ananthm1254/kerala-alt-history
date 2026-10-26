@@ -85,12 +85,15 @@ def _dispatch(world, items, e_phase_idx: int, same_month_events: dict, taxonomy)
     (same_month_events), and those in phase p or earlier next month (world.queue)."""
     for ev in items:
         if isinstance(ev, dict) and ev.get("kind") in taxonomy:
+            served = []
             for other in world.engines:
                 if _phase_index(other) > e_phase_idx and ev["kind"] in getattr(other, "handles", ()):
                     same_month_events[other.key].append(ev)
+                    served.append(other.key)
             if any(_phase_index(other) <= e_phase_idx and ev["kind"] in getattr(other, "handles", ()) for other in world.engines):
-                if ev not in world.queue:
-                    world.queue.append(ev)
+                if not any(q.get("id") == ev.get("id") for q in world.queue):
+                    # T-0055 (dispatch check): the next-month copy goes only to the handlers that did not get the item this month
+                    world.queue.append({**ev, "_served": served} if served else ev)
 
 
 def _maybe_v2_handover(world, engine: BaseEngine, tick: Tick) -> None:
@@ -240,7 +243,8 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 world._initialised.add(engine.key)
 
             # 1. Event handling before step
-            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            q_events = [ev for ev in incoming_queue
+                        if ev.get("kind") in getattr(engine, "handles", ()) and engine.key not in ev.get("_served", ())]
             s_events = same_month_events[engine.key]
             rng_h = world.streams.get(engine.key + ":handle", tick.year)
             for ev in q_events + s_events:
@@ -307,7 +311,8 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
                 world._initialised.add(engine.key)
 
             # Queued and same-month event handling before step/solve
-            q_events = [ev for ev in incoming_queue if ev.get("kind") in getattr(engine, "handles", ())]
+            q_events = [ev for ev in incoming_queue
+                        if ev.get("kind") in getattr(engine, "handles", ()) and engine.key not in ev.get("_served", ())]
             s_events = same_month_events[engine.key]
             rng_h = world.streams.get(engine.key + ":handle", tick.year)
             for ev in q_events + s_events:

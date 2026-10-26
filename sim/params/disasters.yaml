@@ -4,14 +4,15 @@
 version: 1
 
 # A-DS-1 (weak): a flood is a monsoon month (June to September) in which a division's rain is at least `ratio_min` times its 1901-46 normal: the A-CL1
-# flag (climate.month["flood"]) by division. Severity x = (ratio - ratio_floor) / ratio_scale, capped at x_cap; x = 1 at ratio 2.0 (July 1924 was 2.05 [S]).
+# flag (climate.month["flood"]) by division. Severity x = (ratio - ratio_floor) / ratio_scale, capped at x_cap; x = 1 at ratio 2.05 (July 1924 [S]); the threshold 1.8 gives 28 flood years in 1901-2015 (1.5 gave 59: half of all years, too many for damaging floods, A-DS-1 sensitivity in the report).
 # Everything below scales with x.
 flood:
   months: [6, 7, 8, 9]
-  ratio_min: 1.5
-  ratio_floor: 1.4
-  ratio_scale: 0.6
+  ratio_min: 1.8
+  ratio_floor: 1.7
+  ratio_scale: 0.35
   x_cap: 3.0
+  season_boost: 1.2          # A-DS-1b: effective ratio = max(month ratio, 1.2 x the June-to-date ratio): a wet monsoon floods at a lower month ratio (1961)
   assumption: A-DS-1
 
 # A-DS-2 (weak): exposure by taluk. The belt is the taluks named in the 1924 flood records (R-B-DS calibration table, [W]: Vaikom, Kuttanad pakuthies of
@@ -24,12 +25,12 @@ exposure:
   default_propensity: {travancore: 0.02, cochin: 0.02, malabar: 0.01, canara: 0.01}
   flooded_at_x1: 0.723
   flooded_cap: 0.90
-  people_exposed: 0.062
+  people_exposed: 0.0497
   assumption: A-DS-2
 
 # A-DS-3 (weak, calibrated): of the wetland under water, the share whose crop is lost. Set so that the 1924 flood (July 1924 rain, 1952 exposure) loses the
 # confirmed 30,000 acres of paddy (12,141 ha; KSDMA pp. 17-18, [S]). Low-high 0.08 to 0.5 (the 1961 'severely affected' 115,000 acres is a different measure).
-rice_loss_share: {value: 0.18, low_high: [0.08, 0.50], assumption: A-DS-3}
+rice_loss_share: {value: 0.16, low_high: [0.08, 0.50], assumption: A-DS-3}
 
 # A-DS-4 (weak, calibrated): deaths per 1,000 affected persons. Set so that the 1924 flood gives deaths of the 1961 order (115, KSDMA p. 18, [S]): R-B-DS found
 # no statewide 1924 count and says to size to about 100. Low-high 0.4 to 2.5. The age pattern of the dead (A-DS-6): weights by age band.
@@ -62,7 +63,7 @@ output: {downtime: 0.25, assumption: A-DS-8}
 # deaths per event are lognormal (median 14, R-B-DS [W]: Erumakolli 1961, 14 deaths; Thodupuzha 1958, 24; Parambikulam 1960, 7; Ommala 1962, 17).
 landslide:
   months: [6, 7, 8, 9, 10]
-  ratio_min: 1.5
+  ratio_min: 1.8
   p_per_x: 0.25
   deaths_median: 14
   deaths_sigma: 0.6
@@ -76,8 +77,8 @@ cyclone: {damage_lakh: 5.0, taluks: [], assumption: A-DS-10}
 # A-DS-11 (weak): where the capital destroyed falls (X01 -> econ's capital stock K, by division of the event and sector): crop land and tanks, houses, roads
 # and bridges, other. Rs crore of K = lakh / 100. NEEDS-DATA: capital by sector of the 1950s.
 capital_split: {rice_food: 0.35, construction_utilities: 0.35, trade_transport_tourism: 0.15, other_traditional: 0.15, assumption: A-DS-11}
-# Fallback when demography's people are not readable (a shadow year, a toy World): the 1951 people of the four divisions (R-B1, weak), split by taluk as in 2011.
-fallback_people: 16300000
+# Fallback when demography's people are not readable (a shadow year, a toy World): the 1952 people of demography (about 18.25 million), split by taluk as in 2011.
+fallback_people: 18250000
 
 # Order-of-size checks (never parameters): the 1924 and 1961 anchors the engine is tested against.
 anchors:
