@@ -1,0 +1,86 @@
+# Disasters (T-0055; kits/damage.py, engines/disasters.py). Every row is weak unless the source says otherwise: each has the data behind it and a low-high
+# range for the sensitivity table of the report. Rain is the IMD subdivision series (real, by year and month); only Canara differs from the other three
+# divisions (one subdivision, KERALA). Rs lakh, hectares, persons.
+version: 1
+
+# A-DS-1 (weak): a flood is a monsoon month (June to September) in which a division's rain is at least `ratio_min` times its 1901-46 normal: the A-CL1
+# flag (climate.month["flood"]) by division. Severity x = (ratio - ratio_floor) / ratio_scale, capped at x_cap; x = 1 at ratio 2.0 (July 1924 was 2.05 [S]).
+# Everything below scales with x.
+flood:
+  months: [6, 7, 8, 9]
+  ratio_min: 1.5
+  ratio_floor: 1.4
+  ratio_scale: 0.6
+  x_cap: 3.0
+  assumption: A-DS-1
+
+# A-DS-2 (weak): exposure by taluk. The belt is the taluks named in the 1924 flood records (R-B-DS calibration table, [W]: Vaikom, Kuttanad pakuthies of
+# Changanassery, Alleppey and Ambalapuzha, Kottayam, Parur, Thiruvalla, Karthikappally, Chengannur, Mukundapuram): propensity 1.0. The other taluks take their
+# division's default (no taluk wetland table exists before 1959-60; R-B-X part 4's 1953-2010 flood areas are flagged). `flooded_at_x1` is the share of a
+# belt taluk's wetland under water when x = 1: Vaikom 20,000 of 28,400 acres (0.704) and Changanassery 16,356 of 22,042 (0.742), mean 0.723 (R-B-DS [W]).
+# `people_exposed` is the share of a taluk's people who live on land that floods (weak, no source).
+exposure:
+  belt: [Vaikom, Changanassery, Kuttanad, Ambalappuzha, Kottayam, Paravur, Thiruvalla, Karthikappally, Chengannur, Mukundapuram]
+  default_propensity: {travancore: 0.02, cochin: 0.02, malabar: 0.01, canara: 0.01}
+  flooded_at_x1: 0.723
+  flooded_cap: 0.90
+  people_exposed: 0.062
+  assumption: A-DS-2
+
+# A-DS-3 (weak, calibrated): of the wetland under water, the share whose crop is lost. Set so that the 1924 flood (July 1924 rain, 1952 exposure) loses the
+# confirmed 30,000 acres of paddy (12,141 ha; KSDMA pp. 17-18, [S]). Low-high 0.08 to 0.5 (the 1961 'severely affected' 115,000 acres is a different measure).
+rice_loss_share: {value: 0.18, low_high: [0.08, 0.50], assumption: A-DS-3}
+
+# A-DS-4 (weak, calibrated): deaths per 1,000 affected persons. Set so that the 1924 flood gives deaths of the 1961 order (115, KSDMA p. 18, [S]): R-B-DS found
+# no statewide 1924 count and says to size to about 100. Low-high 0.4 to 2.5. The age pattern of the dead (A-DS-6): weights by age band.
+deaths_per_1000: {value: 1.25, low_high: [0.4, 2.5], assumption: A-DS-4}
+death_age_weights: {child_0_14: 1.5, adult_15_59: 1.0, elderly_60_plus: 2.0, assumption: A-DS-6}
+
+# A-DS-5 (weak): houses damaged = affected persons / persons per house x damaged share (1961 check: over 50,000 houses damaged, [S]); a house's value, and the
+# other capital (roads, bridges, tanks, stock) as a share of crop and house losses. NEEDS-DATA: house and infrastructure values, 1950s.
+houses: {persons_per_house: 5.2, damaged_share: 0.30, value_lakh: 0.005, other_capital_share: 1.0, assumption: A-DS-5}
+
+# A-DS-7 (weak): relief (X02). A share of those affected is fed in camps (R-B-DS [W], early August 1924: about 23,000 fed in six places; 4,000 Ambalapuzha,
+# 3,000 Alleppey, 5,000 Kottayam, 3,000 Changanassery, 8,000 Parur); the government pays `works_rs_per_camp_person` (Rs 50,000 immediate relief works
+# over those 23,000, [W]) and the Central Flood Relief Committee's payout reached 3,243 persons at Rs 22 (Rs 71,803, [W]: private money, so not in the government's
+# relief; kept as the check of `cash_rs`). Prices are 1924 rupees; `price_factor` lifts them to the event's year (weak; NEEDS-DATA: a Kerala price index, 1924).
+relief:
+  camp_share: 0.25
+  works_rs_per_camp_person: 2.2
+  cash_rs: 22.0
+  cash_eligible_share: 0.035
+  price_factor: {value: 1.0, low_high: [1.0, 2.0]}
+  repair_share_of_damage: 0.10
+  assumption: A-DS-7
+
+# A-DS-8 (weak): the output lost to a flood (X01): the share of the state's output in the flooded taluks (their share of people times f) times a downtime
+# (the share of the month their non-farm output stops).
+output: {downtime: 0.25, assumption: A-DS-8}
+
+# A-DS-9 (weak): a landslide (hills: Devikulam, Udumbanchola, Peerumade, Thodupuzha in Travancore; Mananthavady, Sulthanbathery, Vythiri, Nilambur in Malabar).
+# It happens in a monsoon month (June-October) whose division rain is at least `ratio_min` x its normal, in the hill taluks, with probability `p_per_x` x x a month;
+# deaths per event are lognormal (median 14, R-B-DS [W]: Erumakolli 1961, 14 deaths; Thodupuzha 1958, 24; Parambikulam 1960, 7; Ommala 1962, 17).
+landslide:
+  months: [6, 7, 8, 9, 10]
+  ratio_min: 1.5
+  p_per_x: 0.25
+  deaths_median: 14
+  deaths_sigma: 0.6
+  hill_taluks: [Devikulam, Udumbanchola, Peerumade, Thodupuzha, Mananthavady, Sulthanbathery, Vythiri, Nilambur]
+  assumption: A-DS-9
+
+# The hazards' own cyclone stays in params/hazards.yaml; a cyclone event reaches the handlers with its dead and these defaults (A-DS-10, weak; R-B-DS: no deaths
+# or damage are recorded for any cyclone near Kerala in 1900-65).
+cyclone: {damage_lakh: 5.0, taluks: [], assumption: A-DS-10}
+
+# Order-of-size checks (never parameters): the 1924 and 1961 anchors the engine is tested against.
+anchors:
+  paddy_lost_1924_acres: 30000          # [S] KSDMA pp. 17-18
+  acre_ha: 0.404686
+  deaths_1961: 115                      # [S] KSDMA p. 18
+  houses_1961: 50000                    # [S] KSDMA p. 18 (over)
+  paddy_severely_affected_1961_acres: 115000   # [S] KSDMA p. 18
+  relief_works_1924_rs: 50000           # [W] R-B-DS (Travancore immediate relief works)
+  relief_committee_1924_rs: 71803       # [W] R-B-DS (private; Rs 22 each to 3,243 persons)
+  camp_persons_1924: 23000              # [W] R-B-DS
+  deaths_1924_flagged: 1000             # R-B-X part 4, FLAGGED (source not identified): a check of order, never used
