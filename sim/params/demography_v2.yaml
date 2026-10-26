@@ -289,3 +289,5 @@ mort_inputs:
   # dev_cut); demography has never applied that cut, and from 1952 the health kit's capacity term (A-HE-3) carries it here, so
   # nothing else of development's cut enters demography.
   - {channel: health.mort_mult, form: multiply, by: [div, age], from: "1952-01", assumption: A-HE-5}
+  # T-0053 item 7 (A06): food stress to mortality (A-EC49 moved here). The channel is 1 below the stress threshold.
+  - {channel: agriculture.mort_mult, form: multiply, by: [div, age], from: "1952-01", assumption: A-AG-v2-8}

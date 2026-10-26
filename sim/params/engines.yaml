@@ -7,6 +7,7 @@
 - {key: population,  module: kerala_sim.world.engines.population,  class: PopulationDemography, enabled: true, phase: physical}
 - {key: society,     module: kerala_sim.world.engines.society,     class: Society,          enabled: true, phase: physical}
 - {key: agriculture, module: kerala_sim.world.engines.agriculture, class: Agriculture,      enabled: true, phase: physical}
+- {key: agriculture_v2, module: kerala_sim.world.engines.agriculture_v2, class: AgricultureV2, enabled: true, phase: physical}
 - {key: health,      module: kerala_sim.world.engines.health,      class: Health,           enabled: true, phase: physical}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true, phase: market}
 - {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}

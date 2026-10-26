@@ -109,19 +109,35 @@ def need_by_age(N_age: np.ndarray, ages: np.ndarray | None = None) -> float:
     return float((n * w).sum()) * eco.RICE_NEED_PER_HEAD_T
 
 
+def tapioca_month_rice_eq() -> float:
+    """A-AG-v2-2: the rice-equivalent tonnes of tapioca available in a month (its 1955-56 output over 12, times the ratio)."""
+    return float(crop_table()["tapioca"]["output_1955_56"]) / 12.0 * float(params()["tapioca_rice_equivalent"])
+
+
 def food_balance(month_stock_t: float, arrivals_t: float, need_t: float, tapioca_t: float = 0.0,
-                 import_cap_t: float = 60000.0, floor_months: float = 1.5, horizon_need_t: float | None = None) -> dict:
-    """One month's rice account (F12): arrivals less the handling loss (5%), tapioca as a partial substitute for the gap (A-AG-v2-2),
-    imports up to the cap to keep the stock at the floor, the stock never below 0 (clamp). Returns the month's stocks and flows.
-    The import rule keeps A-AG6 (import toward a floor of 1.5 months' need, within the cap)."""
+                 import_cap_t: float = 60000.0, floor_months: float = 1.5, ahead_net_t: list | None = None) -> dict:
+    """One month's rice account (F12). Arrivals lose the handling loss (A-FB4, 5%). Tapioca substitutes for part of the rice gap
+    (A-AG-v2-2): it lowers the rice consumed, it is not rice stock. Imports (A-AG6) cover the lowest projected stock, within the cap,
+    where `ahead_net_t` holds the projected (arrivals - need) of the next months. The stock is never below 0 (clamp).
+    The record's identity (ledger I-4): stock = prev + harvest_t - losses_t + imports_t - consumption_t - clamped_t."""
     need = float(need_t)
-    arr = float(arrivals_t) * (1.0 - HANDLING_LOSS)
-    stock = float(month_stock_t) + arr - need
+    loss = float(arrivals_t) * HANDLING_LOSS
+    arr = float(arrivals_t) - loss
+    stock_c = float(month_stock_t) + arr - need
     floor = floor_months * need
-    gap = max(0.0, floor - stock)
-    sub = min(float(tapioca_t), gap * params()["tapioca_substitute_share"]) if gap > 0 else 0.0
-    stock += sub
-    gap = max(0.0, floor - stock)
+    ahead = list(ahead_net_t or [])
+
+    def lowest(stock):
+        low, proj = stock, stock
+        for d in ahead:
+            proj += float(d)
+            low = min(low, proj)
+        return low
+
+    gap0 = max(0.0, floor - lowest(stock_c))
+    sub = min(float(tapioca_t), gap0 * params()["tapioca_substitute_share"], need) if gap0 > 0 else 0.0
+    stock = stock_c + sub
+    gap = max(0.0, floor - lowest(stock))
     imports = min(import_cap_t, gap)
     stock += imports
     clamped = 0.0
@@ -129,5 +145,59 @@ def food_balance(month_stock_t: float, arrivals_t: float, need_t: float, tapioca
         clamped = -stock
         stock = 0.0
     short = max(0.0, (floor - stock) / floor) if floor > 0 else 0.0
+    cons = need - sub
     return {"stock_t": stock, "stock_months": stock / need if need > 0 else float("inf"), "imports_t": imports,
-            "tapioca_sub_t": sub, "arrivals_net_t": arr, "need_t": need, "shortfall": short, "clamped_t": clamped}
+            "harvest_t": float(arrivals_t), "losses_t": loss, "consumption_t": cons, "tapioca_sub_t": sub,
+            "need_t": need, "shortfall": short, "clamped_t": clamped}
+
+
+# ------------------------------------------------------------------------------------------------ the season by division
+def _season_rain_ratio(sub: str, season: str, year: int) -> float:
+    """Rain of the season's growing months in one IMD subdivision over its 1901-46 normal, minus nothing: the ratio (A-AG3's
+    anomaly is ratio - 1). Puncha's December is the December before its harvest year, as in economy_m.crop_outcome."""
+    c = eco.CROPS[season]
+    tot, nor = 0.0, 0.0
+    tab = eco.rain_table_subdivision(sub)
+    for mo in c["rain"]:
+        yy = year - 1 if (season == "puncha" and mo == 12) else year
+        tot += float(tab.loc[yy, eco.MONTHS[mo - 1]])
+        nor += eco.rain_normal_subdivision(sub, mo)
+    return tot / nor
+
+
+def rice_season_by_division(season: str, year: int, yield_mult: float = 1.0) -> dict:
+    """The season's rice tonnes by division (A-AG1 total x the season share x the division share x the division's A-AG3 index),
+    and the statewide total. The division index uses its own IMD subdivision's rain (C01, T-0053 item 1). `yield_mult` is the
+    conditioned offset of 1949-51 (A-CC-agriculture-<year>); 1.0 from 1952."""
+    shares = division_shares()
+    out, idx = {}, {}
+    for d in DIVS:
+        sub = eco.DIV_SUBDIVISION[d]
+        a = _season_rain_ratio(sub, season, year) - 1.0
+        idx[d] = eco.crop_index(a, season == "puncha")
+        out[d] = eco.RICE_NORMAL_T * eco.CROPS[season]["share"] * shares["rice"][d] * idx[d] * yield_mult
+    return {"div": out, "index": idx, "total": float(sum(out.values()))}
+
+
+@functools.lru_cache(maxsize=None)
+def division_shares() -> dict:
+    """A-AG-v2-7 (weak): each crop's division share = the division's share of rural population (geography base, pop2011 x
+    (1 - urban)). Rubber, tea and coffee are not here (T-0060). Returns {crop: {division: share}}."""
+    from ..engines.demography import Geo                     # the taluk table of the base map (no World)
+    g = Geo()
+    base = g.base
+    rural = (base["pop2011"] * (1.0 - base["urban"])).to_numpy()
+    per_div = {d: float(rural[(base["division"] == d).to_numpy()].sum()) for d in DIVS}
+    tot = sum(per_div.values())
+    weights = {d: per_div[d] / tot for d in DIVS}
+    return {c: dict(weights) for c in list(crop_table()) + ["rice"]}
+
+
+def taluk_shares(division: str) -> np.ndarray:
+    """A-AG-v2-1 (weak): the taluks of one division, their share of that division's rural population (in base-map order)."""
+    from ..engines.demography import Geo
+    base = Geo().base
+    m = (base["division"] == division).to_numpy()
+    rural = (base["pop2011"] * (1.0 - base["urban"])).to_numpy()
+    r = np.where(m, rural, 0.0)
+    return r / max(r.sum(), 1e-12)

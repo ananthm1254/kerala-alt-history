@@ -161,9 +161,12 @@ class LedgerEngine(BaseEngine):
         if not rice["history"]:
             # First month on the books. The sheet's rice stock holds on the path it was taken from; on any other path
             # (a different run reaching this month) the physical stock is the World's own, and the month says so.
+            # the flows of this month as the ledger posts them (T-0053: consumption, losses net of the handover adjustment)
+            cons = float(food.get("consumption_t", food.get("need_t", 0.0)))
+            loss = float(food.get("losses_t", 0.0)) - float(food.get("handover_t", 0.0))
             implied = (
                 float(food.get("stock_t", 0.0)) - float(food.get("harvest_t", 0.0))
-                - float(food.get("imports_t", 0.0)) + float(food.get("need_t", 0.0))
+                - float(food.get("imports_t", 0.0)) + cons + loss
             )
             if abs(implied - rice["stock"]) > 1e-6 * max(1.0, abs(implied)):
                 self.ledger.open_physical("rice", implied)
@@ -173,7 +176,9 @@ class LedgerEngine(BaseEngine):
             tick.label,
             harvest=food.get("harvest_t", 0.0),
             imports=food.get("imports_t", 0.0),
-            consumption=food.get("need_t", 0.0),
+            consumption=food.get("consumption_t", food.get("need_t", 0.0)),     # T-0053: tapioca's substitute lowers rice consumed
+            losses=food.get("losses_t", 0.0) - food.get("handover_t", 0.0),      # T-0053: the handling loss (A-FB4, 5%); the handover of
+                                                                                 # the twin's stock is the adjustment of its month
             stock=food.get("stock_t", 0.0),
         )
 

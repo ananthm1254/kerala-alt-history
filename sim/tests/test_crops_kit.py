@@ -48,7 +48,8 @@ def test_rice_stages_are_in_the_params_calendar():
 
 def test_food_balance_keeps_stock_non_negative_and_nets_the_handling_loss():
     r = ck.food_balance(month_stock_t=0.0, arrivals_t=100000.0, need_t=50000.0, tapioca_t=0.0)
-    assert r["arrivals_net_t"] == pytest.approx(100000.0 * (1 - ck.HANDLING_LOSS))
+    assert r["losses_t"] == pytest.approx(100000.0 * ck.HANDLING_LOSS)
+    assert r["stock_t"] == pytest.approx(0.0 + 100000.0 - r["losses_t"] + r["imports_t"] - 50000.0)
     assert r["stock_t"] >= 0.0
     r2 = ck.food_balance(month_stock_t=0.0, arrivals_t=0.0, need_t=50000.0, tapioca_t=1e9, import_cap_t=0.0)
     assert r2["stock_t"] >= 0.0 and r2["clamped_t"] >= 0.0

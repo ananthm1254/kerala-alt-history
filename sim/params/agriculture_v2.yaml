@@ -36,6 +36,9 @@ drought_extra_loss_irrigation_failure: 0.10   # weak: an extra loss beyond the r
 
 # A-AG-v2-2 (weak): tapioca covers part of the rice gap in a short month, up to its stock. Its share of a rice gap: 0.5 (weak).
 tapioca_substitute_share: 0.5
+# A-AG-v2-2 (weak): fresh tapioca roots as rice-equivalent (the calorie ratio of roots to milled rice, roughly 0.3; weak, no tagged source).
+# The crop table holds the fresh tonnes; a month's tapioca available to substitute is its monthly output times this ratio.
+tapioca_rice_equivalent: 0.3
 # A-AG-v2-3 (weak): adult-equivalent weights for rice need by age band (children and the elderly eat less than a man).
 adult_equivalent: {child_0_14: 0.6, adult_15_59: 1.0, elderly_60_plus: 0.8}
 # A-AG-v2-1 (weak): the taluk split is the taluk's rural population share within its division (A-AG-v2-7 above).

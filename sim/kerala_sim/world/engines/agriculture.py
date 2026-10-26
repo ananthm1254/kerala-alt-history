@@ -10,6 +10,17 @@ from ... import paths
 from .. import drivers
 from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
+from ..kits import crops as ck
+from . import agriculture_v2 as av2
+
+# T-0053 item 5: unit values of the crops that feed econ_m's crop sectors, Rs lakh per unit at 1955-56 prices, from Table 2.7 of
+# R-B-AG ([S]): rice Rs 41.4 crore / 869 thousand long tons; cashew Rs 3.8 crore / 56 thousand long tons; coconut Rs 49.4 crore /
+# 310 crore nuts. Constant prices (weak: no price series in hand; the 1959-60 values are a check, not used).
+UNIT_VALUE_LAKH = {"rice": 0.004764, "cashew": 0.006786, "coconut": 1.594e-6}   # per tonne; coconut per nut
+# A-EC49 moved here (T-0053 item 7): excess mortality from food stress (weak). Zero below the threshold.
+FOOD_STRESS_THRESHOLD = 0.35
+FOOD_STRESS_MORT_EXCESS = 0.002
+N_AGES = 101
 
 RICE_SERIES = "rice_export"       # the drivers' rice price (Bangkok, Baht per 60 kg): the border price of imported rice
 RICE_BASE_LABEL = "1948-07"       # the 1948 annual average (A-DR2 places a "year" row at July): the benchmark year of A-FB4
@@ -50,13 +61,124 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total", "effects.import_cap_mult")
-    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t")
+    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~agriculture.stock_t")
+    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
+              "agriculture.labour_demand", "agriculture.food_stress", "agriculture.mort_mult")
     posts = ("import",)
 
     def __init__(self) -> None:
         self.fs = eco.FoodState()
         self.hv: dict[tuple[str, int], dict] = {}
+        self._season: dict[tuple[str, int], float] = {}     # v2: rice tonnes by season (no offset from 1952)
+
+    def export_state(self) -> dict:
+        return {"stock_t": self.fs.stock_t, "imports_ytd_t": self.fs.imports_ytd_t,
+                "ration_share": self.fs.ration_share, "rationing": self.fs.rationing}
+
+    def import_v2_state(self, state: dict) -> None:
+        """The handover from the shadow twin (T-0050, D11 R2): its food stock and import total take over at 1952-01. A twin that
+        never ran (the approved end-1951 World predates it) hands over nothing: the legacy stock carries on."""
+        if not state:
+            return
+        self.fs = eco.FoodState(stock_t=state["stock_t"], ration_share=state["ration_share"], rationing=state["rationing"],
+                                imports_ytd_t=state["imports_ytd_t"])
+
+    def _v2_tonnes(self, season: str, y: int) -> float:
+        if (season, y) not in self._season:
+            self._season[(season, y)] = ck.rice_season_by_division(season, y)["total"]
+        return self._season[(season, y)]
+
+    def _need_t(self, world, pop: float) -> float:
+        """Rice need of the month (t): by single age from demography's array when it has one (A-AG-v2-3), else the legacy per head."""
+        try:
+            N = world.get("~demography.N", self.key)
+        except KeyError:
+            return pop * eco.RICE_NEED_PER_HEAD_T / 12
+        import numpy as np
+        N_age = np.asarray(N, float).sum(axis=(0, 1, 3, 4))
+        return ck.need_by_age(N_age) / 12
+
+    def _step_v2(self, world, tick: Tick) -> Result:
+        """T-0053 item 5: the native path from 1952-01. Same food stock as the twin at the handover (no offset); the outputs by taluk
+        and crop, the values for econ_m (A02), labour demand, food stress and its mortality channel (A06)."""
+        import numpy as np
+        y, m = tick.year, tick.month
+        pop = float(world.get("population.total", self.key))
+        need = self._need_t(world, pop)
+        tap = ck.tapioca_month_rice_eq()
+        # the handover month: the twin's stock (F12 rules) replaces the legacy stock of December 1951. The difference is posted by the
+        # ledger as an explicit handover adjustment (food.handover_t), so the rice account still closes (I-4).
+        handover_t = 0.0
+        if tick.label == "1952-01":
+            try:
+                legacy_prev = float(world.get("~agriculture.stock_t", self.key))
+            except KeyError:
+                legacy_prev = self.fs.stock_t
+            handover_t = self.fs.stock_t - legacy_prev
+        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap)
+        food = {"need_t": need, "harvest_t": rec["harvest_t"], "imports_t": rec["imports_t"], "stock_t": self.fs.stock_t,
+                "consumption_t": rec["need_t"] - rec["tapioca_sub_t"], "losses_t": rec["harvest_t"] * ck.HANDLING_LOSS,
+                "tapioca_sub_t": rec["tapioca_sub_t"], "handover_t": handover_t, "stock_months": self.fs.stock_t / need,
+                "shortfall": rec["shortfall"],
+                "open_market_premium": rec["open_market_premium"]}
+        world.put("agriculture.food", food, self.key)
+        world.put("agriculture.stock_t", self.fs.stock_t, self.key)
+        # outputs by crop and taluk (t at harvest): rice by season, the other crops at their table output over the year
+        taluk_out, value, labour = {}, {}, np.zeros(76)
+        for season in eco.CROPS:
+            if m in eco.CROPS[season]["harvest"]:
+                hy = av2.season_of_harvest(season, y, m)
+                split = ck.rice_season_by_division(season, hy)["div"]           # tonnes by division (no offset from 1952)
+                n_months = len(eco.CROPS[season]["harvest"])
+                taluk_out.setdefault("rice", np.zeros(76))
+                for d, t in split.items():
+                    taluk_out["rice"] += t / n_months * self._taluk_w_div(d)
+        value["rice"] = float(taluk_out.get("rice", np.zeros(76)).sum()) * UNIT_VALUE_LAKH["rice"]
+        for crop in ("cashew", "coconut"):
+            c = ck.params()["crops"][crop]
+            if m in c["harvest"]:
+                tab = ck.crop_table()[crop]
+                per_month = tab["output_1955_56"] / len(c["harvest"]) if crop == "cashew" else tab["output_1955_56"] / 12
+                taluk_out[crop] = per_month * self._taluk_w_all()
+                value[crop] = float(per_month * UNIT_VALUE_LAKH[crop])
+        for crop in ck.params()["crops"]:
+            if crop.startswith("rice"):
+                continue
+            area = ck.crop_table().get(crop, {}).get("area_ha", 0.0) if crop in ck.crop_table() else 0.0
+            labour += ck.labour_days(crop, area / 12) * self._taluk_w_all()
+        world.put("agriculture.output", {k: v.tolist() for k, v in taluk_out.items()}, self.key)
+        world.put("agriculture.value", value, self.key)
+        world.put("agriculture.labour_demand", {"label": tick.label, "person_days_by_taluk": labour.tolist()}, self.key)
+        world.put("agriculture.food_stress", float(rec["shortfall"]), self.key)
+        excess = max(0.0, rec["shortfall"] - FOOD_STRESS_THRESHOLD) / (1.0 - FOOD_STRESS_THRESHOLD)
+        mort = np.ones((4, N_AGES)) * (1.0 + FOOD_STRESS_MORT_EXCESS * excess)
+        world.put("agriculture.mort_mult", mort.tolist(), self.key)
+        world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
+        return Result(indicators={
+            "rice_stock_months": round(food["stock_months"], 2),
+            "rice_imports_t": round(food["imports_t"]),
+            "rice_open_market_premium": round(food["open_market_premium"], 3),
+            "agri_food_stress": round(float(rec["shortfall"]), 4),
+        })
+
+    def _taluk_w_all(self):
+        """A-AG-v2-1 (weak): the 76 taluks' weights over the state: each division's share times the taluk's share of its division's
+        rural population; the sum is 1."""
+        import numpy as np
+        if not hasattr(self, "_tw"):
+            w = np.zeros(76)
+            for d in ck.DIVS:
+                w += self._taluk_w_div(d) * ck.division_shares()["rice"][d]
+            self._tw = w
+        return self._tw
+
+    def _taluk_w_div(self, d: str):
+        """A-AG-v2-1 (weak): the 76 taluks' weights within division `d` (sum 1 over the division's taluks, 0 elsewhere)."""
+        if not hasattr(self, "_twd"):
+            self._twd = {}
+        if d not in self._twd:
+            self._twd[d] = ck.taluk_shares(d)
+        return self._twd[d]
 
     def _fill_harvests(self, year: int) -> None:
         for c in eco.CROPS:
@@ -65,6 +187,8 @@ class Agriculture(BaseEngine):
                     self.hv[(c, s)] = eco.crop_outcome(c, s)
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
+        if world.v2(self.key, tick.label):
+            return self._step_v2(world, tick)
         self._fill_harvests(tick.year)
         pop = world.get("population.total", self.key)
         try:
