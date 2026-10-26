@@ -195,12 +195,16 @@ class Agriculture(BaseEngine):
         mort = np.ones((4, N_AGES)) * (1.0 + FOOD_STRESS_MORT_EXCESS * excess)
         world.put("agriculture.mort_mult", mort.tolist(), self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
+        # T-0053 regression found in T-0056: the v2 path dropped the rice import post (A-FB4, T-0052), so the government's outlay and the RBK's
+        # reserves never saw the imports. Same post as the legacy path.
+        cost_lakh = float(food.get("imports_t", 0.0)) * landed_cost_lakh_per_tonne(tick.label)
+        posts = [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh}] if cost_lakh > 0 else []
         return Result(indicators={
             "rice_stock_months": round(food["stock_months"], 2),
             "rice_imports_t": round(food["imports_t"]),
             "rice_open_market_premium": round(food["open_market_premium"], 3),
             "agri_food_stress": round(float(rec["shortfall"]), 4),
-        })
+        }, posts=posts)
 
     def _taluk_w_all(self):
         """A-AG-v2-1 (weak): the 76 taluks' weights over the state: each division's share times the taluk's share of its division's

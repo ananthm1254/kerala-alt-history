@@ -39,9 +39,9 @@ L02,labour,channel labour.wage[n; o],prices/econ_m,wage settlements raise unit l
 L03,labour,channel labour.unemployment,politics,unemployment raises the jobs grievance,+,A-EC48,0,-,missing (World): econ.politics_inputs has unemployment but politics never passes it to the jobs grievance (found by T-0044),B-6
 L04,labour,event strike,public_order/hazards,strikes raise the police-firing hazard,+,A-HZ3,0,canon,exists,-
 M01,money,channel prices.cpi,politics,inflation lowers approval,-,economic voting weights,0,fitted 1991-2026,exists,-
-M02,money,channel credit.rate,econ_m/firms,interest rates change investment,-,user cost of capital,3,RBI; CBSL,missing,B-5
-M03,banking,channel credit.supply,firms/hh,credit supply and bank failures constrain investment and consumption,+,credit constraint,0,RBI district banking,missing,B-5
-M04,ledger,channel rbk.reserves,money/government,low reserve cover raises a crisis proposal,-,A-EC31,0,peg histories,partial: annual,B-5
+M02,money,channel credit.rate,econ_m/firms,interest rates change investment,-,user cost of capital,3,RBI; CBSL,"exists: from 1952-01 money's lending rate (bank rate plus spread, held three months in money.credit.user_cost_lag3) is a demand multiplier in econ_m on construction_utilities and modern_mfg (input row user_cost; T-0056 item 3; A-BK-3, A-BK-4)",B-5
+M03,banking,channel credit.supply,firms/hh,credit supply and bank failures constrain investment and consumption,+,credit constraint,0,RBI district banking,"exists: from 1952-01 the credit index (loans over the unstressed credit-deposit rule; failures and runs lower it, A-BK-1, A-BK-5) is a demand multiplier in econ_m on trade_transport_tourism, modern_mfg and construction_utilities (input row credit_supply; T-0056 item 3; A-BK-5)",B-5
+M04,ledger,channel rbk.reserves,money/government,low reserve cover raises a crisis proposal,-,A-EC31,0,peg histories,"exists: from 1952-01 the RBK sheet (rbk.sheet) puts reserves over the last three months' imports; under 1.5 months it raises a reserve_crisis proposal, never canon (T-0056 item 5; A-EC31 monthly)",B-5
 M05,remittances,post remittance,hh/bank,remittances raise household income and deposits,+,identity,0,KMS; RBI,partial: pre-Gulf annual,D-mig
 O01,public_order,event hartal/riot,econ_m,hartals and riots cut output days,-,days x share of taluk economy,0,real hartal counts,missing,B-2
 O02,public_order,event riot,firms,riots raise the investment hurdle locally,+,hurdle +x for 12 months,0,analogues,missing,C-3
@@ -66,7 +66,7 @@ S03,community,channel community.tension[t],public_order/hazards,communal tension
 SP01,demography/education/fiscal,channel sport.talent,sport,population; schooling and spending feed the talent pool,+,participation x spending,12,Olympedia; OCA,missing,D-sport
 PE01,people,event notable_death,politics/crown,deaths of sitting members and royals cause by-elections and successions,+,identity,0,real dates (P-2),partial,B-6
 PE02,people,actors,all events,named actors cast for events,n/a,people.assign,0,-,missing,E-1
-WD01,drivers,channel drivers.india,trade/migration/prices,India's growth; prices and policy reach Kerala,+,elasticities,0,real series,partial,B-5
+WD01,drivers,channel drivers.india,trade/migration/prices,India's growth; prices and policy reach Kerala,+,elasticities,0,real series,"exists: from 1952-01 India's wholesale index (drivers.month) moves the CPI of money through the basket (A-BK-6, A-BK-6b) and India's real growth is a demand multiplier in econ_m on modern_mfg, other_traditional and trade_transport_tourism (input row india_growth; T-0056 item 6; A-BK-8)",B-5
 U01,econ_m,channel labour.wage[place],migration,urban jobs and wages pull rural movers (expected-income gap),+,Harris-Todaro logit with amenities and network,0,census migration tables; urban shares 1961-81,missing,B-9
 U02,migration,flows between places,demography,people move between rural; town and city places,+/-,identity,0,census,missing,B-9
 U03,demography,channel pop.N[city],econ_m,city size raises productivity and wages,+,agglomeration elasticity 0.02-0.05 (R-U1),12,published reviews,missing,D-urban

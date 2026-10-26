@@ -41,9 +41,13 @@ def demand_vector(world, reader: str) -> np.ndarray:
     return out
 
 
-def now_point(label: str, inr_per_krs: float) -> dict:
-    """The drivers' month as the price block reads it: WPI in Kerala rupees (A-MO6), INR/USD and the border prices."""
-    m = drivers.month(label)
+def now_point(world, reader: str, label: str, inr_per_krs: float) -> dict:
+    """The drivers' month as the price block reads it (the World's `drivers.month`, the function's value when the path is not there): WPI in
+    Kerala rupees (A-MO6), INR/USD and the border prices."""
+    try:
+        m = world.get("drivers.month", reader)
+    except KeyError:
+        m = drivers.month(label)
     return {"wpi": float(m["wpi_india"]) / float(inr_per_krs), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"])}
 
 
@@ -53,7 +57,7 @@ def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_
     if view is None:
         return None
     cfg = monthly.money_config()
-    now = now_point(tick.label, inr_per_krs)
+    now = now_point(world, reader, tick.label, inr_per_krs)
     premium_rel = (1.0 + float(premium)) / (1.0 + float(base["premium"]))
     demand = demand_vector(world, reader)
     P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg)
@@ -67,7 +71,7 @@ class MoneyV2(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     after = ("money",)
-    reads = ("money.month", "agriculture.food", "~econ_m.sector_month")
+    reads = ("money.month", "agriculture.food", "drivers.month", "~econ_m.sector_month")
     writes = ()
 
     def __init__(self) -> None:

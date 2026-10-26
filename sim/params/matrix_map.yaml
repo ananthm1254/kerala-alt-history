@@ -101,3 +101,19 @@ rows:
     from: {engine: climate, path: climate.month}
     to: {engine: agriculture, path: agriculture.food}
     test: c_C01
+  M02:
+    from: {engine: money, path: money.credit}
+    to: {engine: econ_m, path: econ_m}
+    test: c_M02
+  M03:
+    from: {engine: money, path: money.credit}
+    to: {engine: econ_m, path: econ_m}
+    test: c_M03
+  M04:
+    from: {engine: rbk, path: rbk.sheet}
+    to: {engine: rbk, path: rbk.sheet}
+    test: c_M04
+  WD01:
+    from: {engine: drivers, path: drivers.month}
+    to: {engine: money, path: money.month}
+    test: c_WD01
