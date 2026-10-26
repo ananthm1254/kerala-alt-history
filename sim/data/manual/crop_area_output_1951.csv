@@ -1,0 +1,13 @@
+# T-0053 item 2: crop areas and outputs for the four divisions, 1951 basis (the 1955-56 output of Table 2.7; the area of Table 2.6 1957-58).
+# Source: research/gemini/R-B-AG-crops-1950-60.md, both tables read by Claude (Kerala 1961 Review, Tables 2.6 and 2.7): [S] for the
+# figures; the 1951 basis and the division split are weak (A-AG-v2-6, A-AG-v2-7). Kerala 1956 boundaries (no Kanyakumari); Canara's
+# share is weak. Rubber, tea, coffee, cardamom, ginger, turmeric and sugarcane are not here (plantations: T-0060; the rest outside this table).
+# crop,unit_out,area_ha_1957_58,output_1955_56,area_source,output_source,unit_note
+rice,t,766800,883000,"Table 2.6 rice 1,894.70 thousand acres x 0.404686","Table 2.7 rice 869 thousand long tons x 1.016047","paddy; season split A-AG2"
+pulses,t,45100,17290,"Table 2.6 pulses 111.44 thousand acres","Table 2.7 pulses 17 thousand long tons","rounded"
+tapioca,t,213970,1594800,"Table 2.6 tapioca 528.71 thousand acres","Table 2.7 tapioca 1,569 thousand long tons","fresh roots"
+coconut,nuts,463270,3100000000,"Table 2.6 coconut 1,144.77 thousand acres","Table 2.7 coconut 310 crore nuts","nuts, not tonnes"
+arecanut,nuts,49700,6480000000,"Table 2.6 arecanut 122.83 thousand acres","Table 2.7 arecanut 648 crore nuts","nuts, not tonnes"
+cashew,t,44030,56900,"Table 2.6 cashew 108.82 thousand acres","Table 2.7 cashew 56 thousand long tons","raw nut"
+banana,t,40580,315900,"Table 2.6 bananas and plantains 100.25 thousand acres","Table 2.7 bananas 311 thousand long tons","plantains included"
+pepper,t,90910,27430,"Table 2.6 pepper 224.66 thousand acres","Table 2.7 pepper 27 thousand long tons","dry pepper"
