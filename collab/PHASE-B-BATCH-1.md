@@ -14,6 +14,8 @@ check list §4.6, the report layout §4.7) still applies. Where this file and th
 
 Do not skim: read every file named in step 0 before you write code, and follow the steps in order.
 
+**Paused after T-0055** (the user, 2026-10-26: "stop after T 55 for now"). T-0060 waits for the user's go-ahead.
+
 ## One task per turn (the user, 2026-10-26: "Compact the session and continue after each task is done")
 After each task, the builder ends its turn with `DONE T-NNNN` and waits. Claude compacts the session and sends
 `continue`, and the builder resumes from the progress file and this brief's section for the next task.
