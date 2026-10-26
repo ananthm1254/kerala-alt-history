@@ -4,7 +4,7 @@
 version: 1
 
 # A-DS-1 (weak): a flood is a monsoon month (June to September) in which a division's rain is at least `ratio_min` times its 1901-46 normal: the A-CL1
-# flag (climate.month["flood"]) by division. Severity x = (ratio - ratio_floor) / ratio_scale, capped at x_cap; x = 1 at ratio 2.05 (July 1924 [S]); the threshold 1.8 gives 28 flood years in 1901-2015 (1.5 gave 59: half of all years, too many for damaging floods, A-DS-1 sensitivity in the report).
+# flag (climate.month["flood"]) by division. Severity x = (ratio - ratio_floor) / ratio_scale, capped at x_cap; x = 1 at ratio 2.05 (July 1924 [S]); the threshold 1.8 with A-DS-1b gives 33 flood years in 1901-2015 (a threshold of 1.5 gave 69: more than half of all years, too many for damaging floods).
 # Everything below scales with x.
 flood:
   months: [6, 7, 8, 9]
