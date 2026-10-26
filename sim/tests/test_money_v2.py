@@ -25,6 +25,16 @@ for _p in (str(paths.SIM / "backtests"), str(paths.SIM / "periods")):
         sys.path.insert(0, _p)
 
 J = {s: i for i, s in enumerate(SECTORS)}
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _keep_the_wpi_anchors():
+    """A fresh run calls Money.init, which loads the drivers' anchors into the module-level dict of the legacy engine; the parity tests expect canon's
+    (T-0049's fresh_history saves and restores them the same way)."""
+    saved = dict(eco.WPI_ANCHORS)
+    yield
+    eco.WPI_ANCHORS.clear()
+    eco.WPI_ANCHORS.update(saved)
 CANON_CPI_DEC_1951 = 342.59121880161473          # world_approved state.money.month.cpi_kerala at 1951-12
 DECLARED_OVERDRAFTS = {("gov", "deposits", "treasury"), ("rbk", "deposits", "gov_treasury"), ("firm", "deposits", "main"),
                        ("se", "deposits", "main"), ("bank", "reserves", "at_rbk"), ("rbk", "reserves", "bank_balances"),

@@ -403,9 +403,10 @@ class Money(BaseEngine):
             "par_usd": self.par_usd,
             "par_label": self.par_label,
             "resets": list(self.resets),
-            "v2": self.v2,
             "pending": list(self.pending),
         }
+        if self.v2 is not None:                          # absent until the first v2 month: the approved World's ms.json is unchanged (parity)
+            data["v2"] = self.v2
         (folder / "ms.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder: Path) -> None:

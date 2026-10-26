@@ -30,6 +30,10 @@ class RBK(BaseEngine):
         self.imports_hist: list[float] = []      # Rs lakh of imports posted, by month (the cover's window)
         self.crisis_open = False                 # a proposal is raised once per spell under the threshold
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        """An import year: canon has no RBK sheet; the engine is off before 1952 (world_modes.yaml)."""
+        return Result()
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         led_engine = world.by_key.get("ledger")
         L = getattr(led_engine, "ledger", None)
