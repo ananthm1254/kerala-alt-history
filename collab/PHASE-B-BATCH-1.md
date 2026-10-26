@@ -95,6 +95,33 @@ How to run Python (every task): interpreter
 - If you get a fix list from Claude part-way, do the fixes on the **top** branch of the stack (the task in hand),
   committed as `T-NNNN fix: <what>` naming the task they belong to, then continue.
 
+## New research: R-B-X (2026-10-26), for T-0056, T-0055 and T-0060
+Gemini's combined gap run arrived during the batch. A Haiku scout condensed it in pieces:
+`research/gemini/R-B-X-phaseB-gaps.md` (parts 1–4), `R-B-X-part2.md` (parts 5–8), `R-B-X-part4.md` (parts 9–10),
+`R-B-X-part3.md` (NOT FOUND list and spot-check). The raw doc is `research/gemini/raw/R-B-X-gemini-2026-10-26.md`.
+
+Rules for using it:
+- **Every R-B-X row is [W] and not yet verified by Claude.** The spot-check confirmed quotes but no source page.
+  Use a row only if it has no `(flag: ...)`, and still tag the assumption `weak`. Write `VERIFY: R-B-X <part, item>`
+  in the report for each row you use, and Claude verifies those at review.
+- A flagged row (all-India, secondary, no quote, conflict, derived) may be used only as an order-of-size check,
+  never as a parameter.
+- The raw doc may be read only for the rows you use, never whole.
+
+What it gives each task:
+- **T-0056:** part 1 (NSS consumer shares, **all-India rural**, so the basket stays an India analogue; monthly price
+  indices 1950–53 NOT FOUND, so the CPI envelope stays `NEEDS-DATA`); part 2 (single-bank figures, such as the
+  Palai Central Bank's deposits and advances, which are not state totals; the count of 123 failures is ambiguous in
+  the source, so flag it; state deposit and advance series 1946–56, co-operatives, notes in circulation, and exports
+  and remittances are NOT FOUND).
+- **T-0055:** part 4 (1924 taluk wetland losses, a 1924 relief figure, the 1961 flood's effect on 1961–62 rice
+  output). Statewide 1924 deaths and houses are still not found, so the R-B-DS rule stands: weak, sized to the
+  confirmed crop loss and the 1961 order of deaths.
+- **T-0060:** part 5 (Kerala rubber area and output for some years 1955–60, such as 1958–59 and 1955–56; Malabar
+  1949–50 plantation acres, flagged secondary). Rubber 1959–60 conflicts inside the source (Table 2.5 against 2.7):
+  use neither as an anchor. Grower prices, yields by age, the age profile and replanting are still NOT FOUND, so
+  they stay `weak` as R-B-PL's Resolutions set out.
+
 ## Per-task instructions (on top of each spec)
 
 ### T-0053 agriculture v2 (spec ready; build it as written)
