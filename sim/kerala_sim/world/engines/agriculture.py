@@ -67,8 +67,8 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~agriculture.stock_t")
-    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
+    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N")
+    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.value",
               "agriculture.labour_demand", "agriculture.food_stress", "agriculture.mort_mult")
     posts = ("import",)
     handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
@@ -133,7 +133,7 @@ class Agriculture(BaseEngine):
         handover_t = 0.0
         if tick.label == "1952-01":
             try:
-                legacy_prev = float(world.get("~agriculture.stock_t", self.key))
+                legacy_prev = float(world.get("agriculture.stock_t", self.key))   # December 1951's, not yet overwritten this month
             except KeyError:
                 legacy_prev = self.fs.stock_t
             handover_t = self.fs.stock_t - legacy_prev
@@ -173,7 +173,6 @@ class Agriculture(BaseEngine):
                 continue
             area = ck.crop_table().get(crop, {}).get("area_ha", 0.0) if crop in ck.crop_table() else 0.0
             labour += ck.labour_days(crop, area / 12) * self._taluk_w_all()
-        world.put("agriculture.output", {k: v.tolist() for k, v in taluk_out.items()}, self.key)
         world.put("agriculture.value", value, self.key)
         world.put("agriculture.labour_demand", {"label": tick.label, "person_days_by_taluk": labour.tolist()}, self.key)
         world.put("agriculture.food_stress", float(rec["shortfall"]), self.key)

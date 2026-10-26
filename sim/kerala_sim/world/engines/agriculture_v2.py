@@ -88,7 +88,7 @@ class AgricultureV2(BaseEngine):
     phase = "physical"
     after = ("agriculture",)
     reads = ("population.total", "agriculture.harvests")
-    writes = ("agriculture_v2.food", "agriculture_v2.stock_t", "agriculture_v2.offsets", "agriculture_v2.clashes")
+    writes = ("agriculture_v2.offsets",)
 
     def __init__(self) -> None:
         self.fs = FoodV2()
@@ -132,10 +132,9 @@ class AgricultureV2(BaseEngine):
         need = pop * eco.RICE_NEED_PER_HEAD_T / 12
         tap = ck.tapioca_month_rice_eq()
         rec = month_balance(self.fs, y, m, need, self.tonnes_of, tapioca_t=tap)
-        world.put("agriculture_v2.food", rec, self.key)
-        world.put("agriculture_v2.stock_t", self.fs.stock_t, self.key)
-        world.put("agriculture_v2.offsets", {"mult": self.mult, "tonnes": {f"{s}-{yy}": t for (s, yy), t in self._tonnes.items()}}, self.key)
-        world.put("agriculture_v2.clashes", list(self.clashes), self.key)
+        # one audit record (the multipliers, the tonnes they give, and the clashes); the stock lives in the engine (export_state)
+        world.put("agriculture_v2.offsets", {"mult": self.mult, "clashes": list(self.clashes),
+                                             "tonnes": {f"{s}-{yy}": t for (s, yy), t in self._tonnes.items()}}, self.key)
         return Result(assumptions=["A-AG-v2-1", "A-AG-v2-2", "A-AG-v2-6", "A-AG-v2-7"] if m == 1 else [])
 
     def export_state(self) -> dict:
