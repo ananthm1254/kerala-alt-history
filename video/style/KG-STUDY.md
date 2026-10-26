@@ -161,3 +161,43 @@ Applied in film 4: an anecdote cold open (kept from §1, it suits us) followed b
 roadmap; each chapter built on one reform and the reaction it drew, its rising as the climax; numbers on screen from
 the sim runs; a short verdict naming the irony (freedoms won by proclamation, guarded by the paramount power's
 bayonets) and a teaser.
+
+## 6. A series prequel: *How the Meiji Restoration Turned Japan into an Empire* (2026-10-26)
+*Pacific War #0.2* (youtube.com/watch?v=rHgbG1HsIrY, about 16:00). Studied from the transcript the user pasted, so
+there are no frames; nothing kept but these notes. This is a different film from §5: a context episode that sets
+up a long war series, covering about 1850 to 1910 in some 14 minutes of narration.
+- **Numbers:** about 2,400 words in about 14.2 min of narration (0:12–1:15 and 2:50–16:00), so about 165–175 words
+  a minute, the fastest K&G pace studied so far. A survey film is quick and dense, with almost no clock-time
+  passages. The sponsor read runs about 1.5 min and we drop it.
+- **Hook is a contrast thesis:** the starting state in two sentences (a poor agrarian country, indebted warriors,
+  merchants holding the money, peasant unrest, foreign ships), then the end state four decades on (it beat a great
+  power), then two rhetorical questions and the roadmap. About 60 s, no anecdote.
+- **One causal chain, each link a reaction to the last:** class and money strain (the treasury can't tax commerce,
+  so it debases the coin) → foreign pressure (closed ports, the gunboat, the unequal treaties) → the nationalist
+  reaction → the political break and a short civil war → the reforms → the revolt of the old warrior class →
+  the first expeditions abroad → the first war → gains clawed back by the great powers → humiliation drives
+  industry, the navy and an alliance → the second war → its treaty → annexation. The engine of the film is
+  **the humiliation loop**: every gain draws a counter-move, and every counter-move pushes the state further.
+- **Reforms get one sentence, not a chapter:** the whole programme (classes abolished, domains into prefectures, a
+  new capital name, a central oligarchy) is one list, about 15 s. That is the opposite of §5. Which reforms get
+  airtime depends on the film's question: here the question is power, so only the army and navy reforms are
+  developed.
+- **Wars as plan, then execution:** each war opens with its strategy in one or two sentences (win the sea first,
+  then land the army; spies estimate the enemy is outnumbered locally), then the campaign in a few beats, then one
+  decisive battle named with its date, then the **treaty terms listed in full** (what each side gains and cedes).
+  The treaty is the payoff, not the battle.
+- **Territorial accretion as a list:** small annexations come as a run of years and islands, one map beat each. A
+  map device we can copy for minor acquisitions or treaties (one banner per item, quick succession).
+- **Transitions are pivots:** "but it wasn't only…", "meanwhile", "all of this would change when…", "yet". Each
+  paragraph opens by turning against the one before.
+- **Close:** a one-line image verdict (the empire born from burning enemy ships), the threat it poses, then the
+  next episode named. About 20 s. One cross-promotion mid-film to the channel's deeper film on the naval battle.
+- **Accuracy is loose:** the transcript names the wrong tsar for the 1890s lease and misstates what each side ceded
+  in the 1875 treaty. Compressing at this pace invites slips. A reminder that our real-history lines are checked
+  against sources (or by `fact-checker`), never taken from a K&G script.
+
+**Where it fits us.** This shape suits a film whose question is "how did the kingdom get from A to B", covering a
+long span quickly. The obvious candidate is film 5 (1900–1947: from the Udyoga sell-off and the Japan mission to
+independence), or an overview or prequel to a series. In our version the humiliation loop would be Kerala's own
+counter-moves: pressure from the paramount power and the agency houses, each reform answered, each answer pushing
+the next step. Not yet applied; the user picks the film it is used for.
