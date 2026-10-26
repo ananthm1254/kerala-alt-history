@@ -385,7 +385,10 @@ class World:
         npz_file = folder / "arrays.npz"
         if npz_file.exists():
             with np.load(npz_file) as npz:
+                has_lag = "lag" in data          # an old save has no lag store: its lag: arrays (if any) are orphans and are not loaded
                 for key in npz.files:
+                    if key.startswith("lag:") and not has_lag:
+                        continue
                     if key.startswith(("nstate:", "nshadow:")) or key.startswith("lag:"):
                         arr = np.array(npz[key])
                         if key.startswith("lag:"):

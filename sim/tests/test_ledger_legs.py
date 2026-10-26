@@ -331,7 +331,8 @@ def test_i6_mismatch_in_december_raises_from_1952(monkeypatch):
     with pytest.raises(InvariantError):
         check_totals(w, "1952-12", ledger=led, strict=True, known=[])
     check_totals(w, "1952-12", ledger=led, strict=True, known=[{"check": "i6", "pair": ["econ_m", "econ"]}])   # a listed pair
-    assert not any(k["check"] == "i6" for k in load_owners()["known_conflicts"])    # none since T-0051: January is posted
+    # since T-0051 January is posted; T-0053 lists only the sized A02 residual (the index, A-AG-v2-10): no other i6 conflict
+    assert all(k["reason"].startswith("T-0053 A02") for k in load_owners()["known_conflicts"] if k["check"] == "i6")
     # with all twelve months it passes
     led.apply([_post(k, "firm", "hh", 1000.0 / 12.0, engine="econ_m") for k in
                ("wage:private", "wage:public", "tax:direct", "tax:indirect", "gov_purchase:budget", "transfer:other")], "1952-01")

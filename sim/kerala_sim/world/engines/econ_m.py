@@ -34,6 +34,30 @@ def load_impacts(path=None) -> dict:
     return (yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else None) or {}
 
 
+def eco_crops() -> tuple:
+    """The rice seasons of economy_m.CROPS (virippu, mundakan, puncha)."""
+    from ...monthly import economy_m as eco
+    return tuple(eco.CROPS)
+
+
+def _baseline_month(crop: str, m: int, base: dict) -> float:
+    """T-0053 review round 2 (A-AG-v2-10): the baseline value (Rs lakh) of crop `crop` in month m, from agriculture.value_base: a rice
+    season's value spread over its harvest months, the cashew and coconut annual values spread the way agriculture spreads them."""
+    from ...monthly import economy_m as eco
+    from ..kits import crops as ck
+    if crop == "rice":
+        for season, c in eco.CROPS.items():
+            if m in c["harvest"]:
+                return float(base[f"rice_{season}"]) / len(c["harvest"])
+        return 0.0
+    if crop == "cashew":
+        months = ck.params()["crops"]["cashew"]["harvest"]
+        return float(base["cashew"]) / len(months) if m in months else 0.0
+    if crop == "coconut":
+        return float(base["coconut"]) / 12.0
+    return 0.0
+
+
 class EconMonthly(BaseEngine):
     key = "econ_m"
     cadence = frozenset({"M"})
@@ -72,6 +96,8 @@ class EconMonthly(BaseEngine):
         self.impacts = imp
         self.handles = tuple(self.impacts)
         self.reads = BASE_READS + tuple(("~" if i.get("lag") else "") + i["channel"] for i in self.inputs)
+        if any(i.get("form") == "output_from" for i in self.inputs):      # the A02 index baseline (A-AG-v2-10), read the same month
+            self.reads = self.reads + ("agriculture.value_base",)
 
     def _new_mult(self) -> dict[str, np.ndarray]:
         return {k: np.ones(len(SECTORS)) for k in MULTIPLIERS}
@@ -151,10 +177,31 @@ class EconMonthly(BaseEngine):
             applied[inp["name"]] = {s: round(factor, 6) for s in sectors}
         return mult, applied
 
-    def _output_overrides(self, world) -> tuple[dict, dict]:
-        """T-0053 item 5 (A02): the `output_from` inputs. The channel holds a monthly value (Rs lakh) by crop; each crop maps to its
-        econ sector, and the sector's month output becomes that value (crore). A crop absent from the month's value is 0."""
+    def _output_overrides(self, world, view, plan_value, m: int) -> tuple[dict, dict]:
+        """T-0053 item 5 (A02, the output_from form), an index (review round 2, A-AG-v2-10 and -11). For each crop sector:
+            r = 1 + farm_share x (V_season / V0_season - 1)
+        V_season is agriculture's harvested value over the months of the season so far; V0_season the same months at the handover baseline
+        (canon's 1951 season values at the same prices, agriculture.value_base). farm_share is the crop's share of the sector: V0 (annual)
+        over the plan's 1952 value of the sector (A-AG-v2-11, weak; NEEDS-DATA: the farm-gate share from the input-output weights). The
+        month output is the plan's month output x r, so the sector's level is the plan's, moved only by the farm's change from the baseline.
+        A crop sector's season is the run of months with a harvest value; the ratio updates at each harvest month and holds after the season."""
+        if not hasattr(self, "_acc"):
+            self._acc = {}            # sector index -> [agriculture crore, baseline crore] over the open season
+            self._inh = {}            # sector index -> inside a season
+            self._r = {}              # sector index -> r
+        if getattr(self, "_share", None) is None:
+            try:
+                base = world.get("agriculture.value_base", self.key)
+            except KeyError:
+                return {}, {}
+            plan_annual = (view.plan.core.P * view.plan.core.Y)[0] * monthly.LAKH_PER_CRORE          # lakh by sector
+            v0 = {"rice_food": sum(base[f"rice_{s}"] for s in eco_crops()), "cashew": base["cashew"], "coconut_coir": base["coconut"]}
+            self._share = {}
+            for sec, v in v0.items():
+                j = SECTORS.index(sec)
+                self._share[j] = min(1.0, float(v) / max(float(plan_annual[j]), 1e-300))
         overrides, applied = {}, {}
+        base = world.get("agriculture.value_base", self.key) if self._share else {}
         for inp in self.inputs:
             if inp.get("form") != "output_from":
                 continue
@@ -163,11 +210,47 @@ class EconMonthly(BaseEngine):
             except KeyError:
                 continue
             for crop, sector in inp["crops"].items():
-                lakh = float((value or {}).get(crop, 0.0))
                 j = SECTORS.index(sector)
-                overrides[j] = lakh / monthly.LAKH_PER_CRORE
-                applied.setdefault(inp["name"], {})[sector] = round(lakh, 3)
+                ag = float((value or {}).get(crop, 0.0)) / monthly.LAKH_PER_CRORE          # crore, this month
+                exp = _baseline_month(crop, m, base) / monthly.LAKH_PER_CRORE                 # crore, the baseline of the same month
+                acc = self._acc.setdefault(j, [0.0, 0.0])
+                if ag > 0.0:
+                    acc[0] += ag
+                    acc[1] += exp
+                    if acc[1] > 0.0:
+                        self._r[j] = 1.0 + self._share[j] * (acc[0] / acc[1] - 1.0)
+                    self._inh[j] = True
+                elif self._inh.get(j):
+                    self._acc[j] = [0.0, 0.0]
+                    self._inh[j] = False
+                r = self._r.get(j, 1.0)
+                pv = float(plan_value[j])
+                overrides[j] = pv * r
+                applied.setdefault(inp["name"], {})[sector] = round(r, 6)
         return overrides, applied
+
+    def save(self, folder) -> None:
+        """T-0053 review: the index state (the open seasons, r and the farm shares) persists, so a resumed run matches a continuous one."""
+        import json
+        from pathlib import Path
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        data = {"acc": {str(j): v for j, v in getattr(self, "_acc", {}).items()},
+                "inh": {str(j): bool(v) for j, v in getattr(self, "_inh", {}).items()},
+                "r": {str(j): v for j, v in getattr(self, "_r", {}).items()},
+                "share": {str(j): v for j, v in (getattr(self, "_share", None) or {}).items()}}
+        (folder / "ratio.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    def load(self, folder) -> None:
+        import json
+        from pathlib import Path
+        p = Path(folder) / "ratio.json"
+        if p.is_file():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            self._acc = {int(j): list(v) for j, v in d["acc"].items()}
+            self._inh = {int(j): bool(v) for j, v in d["inh"].items()}
+            self._r = {int(j): float(v) for j, v in d["r"].items()}
+            self._share = {int(j): float(v) for j, v in d["share"].items()} if d.get("share") else None
 
     def _duty_by_sector(self, world, view) -> dict[str, float]:
         try:
@@ -203,7 +286,8 @@ class EconMonthly(BaseEngine):
             applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
-        overrides, out_applied = self._output_overrides(world)
+        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows)
+        overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
         applied.update(out_applied)
         mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides)
         self._months[m - 1] = mo

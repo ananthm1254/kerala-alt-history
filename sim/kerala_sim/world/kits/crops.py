@@ -152,28 +152,35 @@ def food_balance(month_stock_t: float, arrivals_t: float, need_t: float, tapioca
 
 
 # ------------------------------------------------------------------------------------------------ the season by division
-def _season_rain_ratio(sub: str, season: str, year: int) -> float:
-    """Rain of the season's growing months in one IMD subdivision over its 1901-46 normal, minus nothing: the ratio (A-AG3's
-    anomaly is ratio - 1). Puncha's December is the December before its harvest year, as in economy_m.crop_outcome."""
+def table_ratio(d: str, y: int, mo: int) -> float:
+    """The division's rain over its 1901-46 normal for month `mo` of year `y`, from the IMD table (the default source)."""
+    sub = eco.DIV_SUBDIVISION[d]
+    return float(eco.rain_table_subdivision(sub).loc[y, eco.MONTHS[mo - 1]]) / eco.rain_normal_subdivision(sub, mo)
+
+
+def _season_rain_ratio(d: str, season: str, year: int, ratio_at=None) -> float:
+    """The season's growing-month rain of division `d` over its normal (A-AG3's anomaly is ratio - 1). `ratio_at(d, y, mo)` gives a
+    month's rain ratio: the World's climate.month by_div in the native years (T-0053 review, C01), the IMD table by default.
+    Puncha's December is the December before its harvest year, as in economy_m.crop_outcome."""
+    ratio_at = ratio_at or table_ratio
     c = eco.CROPS[season]
     tot, nor = 0.0, 0.0
-    tab = eco.rain_table_subdivision(sub)
     for mo in c["rain"]:
         yy = year - 1 if (season == "puncha" and mo == 12) else year
-        tot += float(tab.loc[yy, eco.MONTHS[mo - 1]])
-        nor += eco.rain_normal_subdivision(sub, mo)
+        nrm = eco.rain_normal_subdivision(eco.DIV_SUBDIVISION[d], mo)
+        tot += ratio_at(d, yy, mo) * nrm
+        nor += nrm
     return tot / nor
 
 
-def rice_season_by_division(season: str, year: int, yield_mult: float = 1.0) -> dict:
+def rice_season_by_division(season: str, year: int, yield_mult: float = 1.0, ratio_at=None) -> dict:
     """The season's rice tonnes by division (A-AG1 total x the season share x the division share x the division's A-AG3 index),
-    and the statewide total. The division index uses its own IMD subdivision's rain (C01, T-0053 item 1). `yield_mult` is the
-    conditioned offset of 1949-51 (A-CC-agriculture-<year>); 1.0 from 1952."""
+    and the statewide total. The division index uses its rain (`ratio_at`; the IMD table by default). `yield_mult` is the conditioned
+    offset of 1949-51 (A-CC-agriculture-<year>); 1.0 from 1952."""
     shares = division_shares()
     out, idx = {}, {}
     for d in DIVS:
-        sub = eco.DIV_SUBDIVISION[d]
-        a = _season_rain_ratio(sub, season, year) - 1.0
+        a = _season_rain_ratio(d, season, year, ratio_at) - 1.0
         idx[d] = eco.crop_index(a, season == "puncha")
         out[d] = eco.RICE_NORMAL_T * eco.CROPS[season]["share"] * shares["rice"][d] * idx[d] * yield_mult
     return {"div": out, "index": idx, "total": float(sum(out.values()))}

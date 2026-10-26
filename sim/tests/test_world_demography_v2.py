@@ -180,5 +180,26 @@ def test_no_canon_reads_shadow():
     rec = runner.step_month(w, Tick(1951, 3), canon_source=CanonSource())
     assert "demography" in rec["shadow"] and rec["shadow"]["demography"]["indicators"]["demog_pop_m"] > 17.0
     assert "demog_pop_m" not in rec["indicators"]
-    reads = {r.lstrip("~") for e in w.engines if e.key != "demography" for r in e.reads}
+    # agriculture reads demography.N (lagged) only in its v2 path, from 1952-01, when demography is native (T-0053 item 5);
+    # in 1951 it never reads it, so the shadow guard is kept for every other reader
+    reads = {r.lstrip("~") for e in w.engines if e.key not in ("demography", "agriculture") for r in e.reads}
     assert not any(r.startswith("demography.") for r in reads)
+
+
+def test_agriculture_never_reads_demography_before_1952(monkeypatch):
+    # DECISION (T-0053 round 3, option b): the static guard above leaves agriculture out, because agriculture declares its lagged
+    # demography.N read for the v2 path only. This runtime check is the proof: a spy on World.get records every read of demography.*
+    # by agriculture while the 1951 World runs (its own months, 1951-03..12: the first month of the stored World is 1951-03).
+    from kerala_sim.world.state import World
+    calls = []
+    original = World.get
+
+    def spy(self, path, reader):
+        if reader == "agriculture" and path.lstrip("~").startswith("demography."):
+            calls.append((self.tick.label if self.tick is not None else None, path))
+        return original(self, path, reader)
+
+    monkeypatch.setattr(World, "get", spy)
+    w = K.load_world(1951)
+    runner.run(w, "1951-03", "1951-12", canon_source=CanonSource())
+    assert calls == [], f"agriculture read demography before 1952-01: {calls[:3]}"

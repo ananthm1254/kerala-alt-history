@@ -88,7 +88,7 @@ class AgricultureV2(BaseEngine):
     phase = "physical"
     after = ("agriculture",)
     reads = ("population.total", "agriculture.harvests")
-    writes = ("agriculture_v2.offsets",)
+    writes = ()
 
     def __init__(self) -> None:
         self.fs = FoodV2()
@@ -117,6 +117,10 @@ class AgricultureV2(BaseEngine):
             self.mult[str(y)][season] = mult
             self._tonnes[(season, y)] = ck.rice_season_by_division(season, y, mult)["total"]
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        """An import year (canon 1947-49): the twin has nothing to load; canon's harvests are the legacy engine's."""
+        return Result()
+
     def tonnes_of(self, season: str, y: int) -> float:
         if (season, y) not in self._tonnes:
             mult = self.mult.get(str(y), {}).get(season, 1.0)
@@ -132,9 +136,7 @@ class AgricultureV2(BaseEngine):
         need = pop * eco.RICE_NEED_PER_HEAD_T / 12
         tap = ck.tapioca_month_rice_eq()
         rec = month_balance(self.fs, y, m, need, self.tonnes_of, tapioca_t=tap)
-        # one audit record (the multipliers, the tonnes they give, and the clashes); the stock lives in the engine (export_state)
-        world.put("agriculture_v2.offsets", {"mult": self.mult, "clashes": list(self.clashes),
-                                             "tonnes": {f"{s}-{yy}": t for (s, yy), t in self._tonnes.items()}}, self.key)
+        # no channel is written: the multipliers and clashes stay in the engine and in the report (no reader; review round 2)
         return Result(assumptions=["A-AG-v2-1", "A-AG-v2-2", "A-AG-v2-6", "A-AG-v2-7"] if m == 1 else [])
 
     def export_state(self) -> dict:

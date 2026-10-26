@@ -97,3 +97,7 @@ rows:
     from: {engine: agriculture, path: agriculture.mort_mult}
     to: {engine: demography, path: demography.N}
     test: c_A06
+  C01:
+    from: {engine: climate, path: climate.month}
+    to: {engine: agriculture, path: agriculture.food}
+    test: c_C01

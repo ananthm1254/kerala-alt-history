@@ -68,15 +68,15 @@ class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
     reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N")
-    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.value",
-              "agriculture.labour_demand", "agriculture.food_stress", "agriculture.mort_mult")
+    writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
+              "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base")
     posts = ("import",)
     handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
 
     def __init__(self) -> None:
         self.fs = eco.FoodState()
         self.hv: dict[tuple[str, int], dict] = {}
-        self._season: dict[tuple[str, int], float] = {}     # v2: rice tonnes by season (no offset from 1952)
+        self._ratio: dict[tuple[str, int, int], float] = {}  # v2: (division, year, month) -> rain ratio, from climate.month by_div
         self._pending_loss = 0.0                            # the arrival loss of the bus events handled this month
         self._pending_log: list[dict] = []
 
@@ -105,10 +105,14 @@ class Agriculture(BaseEngine):
         self.fs = eco.FoodState(stock_t=state["stock_t"], ration_share=state["ration_share"], rationing=state["rationing"],
                                 imports_ytd_t=state["imports_ytd_t"])
 
+    def _ratio_at(self, d: str, y: int, mo: int) -> float:
+        """A month's rain ratio of division d: the World's climate.month by_div as it was published that month (T-0053 review, C01),
+        the IMD table for the months before the native history starts."""
+        v = self._ratio.get((d, y, mo))
+        return v if v is not None else ck.table_ratio(d, y, mo)
+
     def _v2_tonnes(self, season: str, y: int) -> float:
-        if (season, y) not in self._season:
-            self._season[(season, y)] = ck.rice_season_by_division(season, y)["total"]
-        return self._season[(season, y)]
+        return ck.rice_season_by_division(season, y, ratio_at=self._ratio_at)["total"]
 
     def _need_t(self, world, pop: float) -> float:
         """Rice need of the month (t): by single age from demography's array when it has one (A-AG-v2-3), else the legacy per head."""
@@ -137,6 +141,11 @@ class Agriculture(BaseEngine):
             except KeyError:
                 legacy_prev = self.fs.stock_t
             handover_t = self.fs.stock_t - legacy_prev
+        bd = (world.get("climate.month", self.key) or {}).get("by_div") or {}
+        for d, v in bd.items():
+            self._ratio[(d, y, m)] = float(v["ratio"])
+        for k in [k for k in self._ratio if (k[1], k[2]) < (y - 2, 1)]:      # keep the last two years only
+            del self._ratio[k]
         loss = self._pending_loss
         flood_flag = bool(world.get("climate.month", self.key).get("flood", False))
         if flood_flag and loss > 0.0:                       # the double count rule (params/impacts/agriculture.yaml, flood)
@@ -155,7 +164,7 @@ class Agriculture(BaseEngine):
         for season in eco.CROPS:
             if m in eco.CROPS[season]["harvest"]:
                 hy = av2.season_of_harvest(season, y, m)
-                split = ck.rice_season_by_division(season, hy)["div"]           # tonnes by division (no offset from 1952)
+                split = ck.rice_season_by_division(season, hy, ratio_at=self._ratio_at)["div"]   # tonnes by division (no offset from 1952)
                 n_months = len(eco.CROPS[season]["harvest"])
                 taluk_out.setdefault("rice", np.zeros(76))
                 for d, t in split.items():
@@ -173,9 +182,15 @@ class Agriculture(BaseEngine):
                 continue
             area = ck.crop_table().get(crop, {}).get("area_ha", 0.0) if crop in ck.crop_table() else 0.0
             labour += ck.labour_days(crop, area / 12) * self._taluk_w_all()
+        world.put("agriculture.output", {k: v.tolist() for k, v in taluk_out.items()}, self.key)   # taluk x crop, tonnes at harvest (T-0053 review, item 3)
+        # the handover baseline of the A02 index (A-AG-v2-10): canon's 1951 season values at the same prices (review round 2)
+        self._fill_harvests(y)
+        base = {f"rice_{s}": float(self.hv[(s, 1951)]["tonnes"]) * UNIT_VALUE_LAKH["rice"] for s in eco.CROPS}
+        base["cashew"] = float(ck.crop_table()["cashew"]["output_1955_56"]) * UNIT_VALUE_LAKH["cashew"]
+        base["coconut"] = float(ck.crop_table()["coconut"]["output_1955_56"]) * UNIT_VALUE_LAKH["coconut"]
+        world.put("agriculture.value_base", base, self.key)
         world.put("agriculture.value", value, self.key)
         world.put("agriculture.labour_demand", {"label": tick.label, "person_days_by_taluk": labour.tolist()}, self.key)
-        world.put("agriculture.food_stress", float(rec["shortfall"]), self.key)
         excess = max(0.0, rec["shortfall"] - FOOD_STRESS_THRESHOLD) / (1.0 - FOOD_STRESS_THRESHOLD)
         mort = np.ones((4, N_AGES)) * (1.0 + FOOD_STRESS_MORT_EXCESS * excess)
         world.put("agriculture.mort_mult", mort.tolist(), self.key)
@@ -267,6 +282,7 @@ class Agriculture(BaseEngine):
             "rationing": self.fs.rationing,
             "imports_ytd_t": self.fs.imports_ytd_t,
         }
+        data["ratio"] = [[d, y, mo, v] for (d, y, mo), v in self._ratio.items()]     # the rain history of the native seasons
         (folder / "fs.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -280,3 +296,4 @@ class Agriculture(BaseEngine):
                 rationing=data["rationing"],
                 imports_ytd_t=data["imports_ytd_t"],
             )
+            self._ratio = {(d, int(y), int(mo)): float(v) for d, y, mo, v in data.get("ratio", [])}

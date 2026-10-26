@@ -68,8 +68,7 @@ def climate_month(y: int, m: int) -> dict:
     n = rain_normal(m)
     ratio = mm / n
     return {"rain_mm": mm, "normal_mm": n, "ratio": ratio,
-            "flood": bool(m in (6, 7, 8) and ratio > 1.5), "drought": bool(m in (6, 7, 8, 9) and ratio < 0.6),
-            "by_div": climate_by_division(y, m)}
+            "flood": bool(m in (6, 7, 8) and ratio > 1.5), "drought": bool(m in (6, 7, 8, 9) and ratio < 0.6)}
 
 
 # ------------------------------------------------------------------------------------------------ agriculture

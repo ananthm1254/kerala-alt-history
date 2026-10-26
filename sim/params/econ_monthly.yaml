@@ -28,8 +28,9 @@ rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: ri
 # {name, multiplier: power|labour_days|damage|demand, channel: <World path>, lag: 0|1, sectors: [...] or all, form: <function in
 #  econ/monthly.py FORMS>, params: {...}, assumption: <id>}. Empty: output equals the unregistered output.
 inputs:
-  - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-9}
+  - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-10}
 
-# T-0053 item 5 (A02, the output_from form): the crop sectors' month output is agriculture's harvest value (Rs lakh by crop,
-# agriculture.value). rice_food takes rice; coconut_coir takes the coconut part; cashew takes cashew. A crop absent from the month's
-# value is 0 that month. econ_m's annual totals stay the plan's; the monthly shape is agriculture's harvest timing (A-AG-v2-9, weak).
+# T-0053 item 5 (A02, the output_from form), review fix A-AG-v2-10 (weak): the crop sector's month output is the plan's month output
+# x r_sector. r_sector is the ratio of agriculture's harvest value (agriculture.value, Rs lakh by crop) to the plan's value over the
+# latest harvest of that sector; it updates at each harvest and is 1.0 until the first native harvest. The monthly shape is the plan's;
+# agriculture sets the level. rice_food takes rice; coconut_coir takes the whole sector's ratio (weak; the coconut part is not split).
