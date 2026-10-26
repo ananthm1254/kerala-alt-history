@@ -23,6 +23,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   period pictures). Script `video/scripts/kingdom-remade-1850-1900.md` (+ `.plan.md`: gaps, and the 1877 border
   year awaiting approval), build `video/pipeline/make_kingdom_remade.py`, scene `video/scenes/kingdom_remade.py`.
 
+- **Monthly newspaper designed 2026-10-26** (not canon, awaiting the user's review of the format): *The Kerala Review*, one issue per approved month, in `press/` (design `press/DESIGN.md`, skeleton `press/TEMPLATE.md`, prototype `press/1951/07.md`, checker `tools/press_lint.py`, command `/newsletter`).
 - **Engines added 2026-10-19:** macro, firms, elections and fiscal v2 (`sim/periods/y1888_1947.py`; register in `sim/ENGINES.md`).
 - **Monthly structure set up 2026-10-20** (not canon):
   - procedure in `sim/MONTHLY.md`;
