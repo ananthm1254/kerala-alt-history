@@ -269,7 +269,7 @@ class Money(BaseEngine):
             bk.add_panic(book, bcfg, liab / max(D, 1e-9))
             if own:
                 bus.append(make_event("bank_failed", self.key, tick, day=15, size={"liabilities_lakh": round(liab, 2)}))
-                ev_lines.append(self._event(tick, f"A small bank fails: Rs {liab:,.0f} lakh of liabilities; depositors lose Rs {loss:,.1f} lakh."))
+                ev_lines.append(self._event(tick, f"A small bank fails: Rs {liab:,.1f} lakh of liabilities; depositors lose Rs {loss:,.1f} lakh.", "low"))
                 if float(rng.random()) < 0.3:              # a failure sets off a run on the neighbours with probability 0.3 (A-BK-5, weak)
                     runs.append((float(sb["run_share_default"]) * D, True))
         run_total = 0.0
@@ -342,9 +342,9 @@ class Money(BaseEngine):
         assumptions = ["A-BK-1", "A-BK-3", "A-BK-6", "A-BK-6b", "A-BK-7", "A-BK-8"] + (["A-MO6", "A-MO7", "A-MO8"] if self.par_usd is not None else [])
         return Result(indicators=indicators, events=events + ev_lines, draws=draws, assumptions=assumptions, posts=posts, bus=bus)
 
-    def _event(self, tick: Tick, text: str) -> dict:
+    def _event(self, tick: Tick, text: str, importance: str = "medium") -> dict:
         return {"date": f"15 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 15, "section": "economy", "marker": "S",
-                "text": text, "importance": "medium", "engine": self.key}
+                "text": text, "importance": importance, "engine": self.key}
 
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """T-0056: a bus bank_failed or bank_run (the hazards engine's, or another's) reaches the banks' book in the month's step. The engine's
