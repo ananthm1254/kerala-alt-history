@@ -1,0 +1,18 @@
+# Agriculture's handlers (T-0053 item 6, D11 R7). Keyed by bus event kind; the engine's `handles` are these keys.
+# INTERFACE: flood event (T-0055 emits it; T-0053 tests it with toy events): {kind: flood, size: {damage_lakh, deaths}, taluks: [taluk
+#   names of params/... or base-map names], month: the event's month}. The handler reads only `kind` and `taluks` (an empty list means
+#   the whole state).
+# INTERFACE: drought event: {kind: drought, size: {rainfall_deficit_pct}, irrigation_failure: bool}.
+#
+# flood (A-AG-v2-5, weak): the rice harvest loss share of the flood, the same as the 1961 calibration of the climate flag (6%).
+#   The handler's loss applies to this month's rice arrivals (the harvest that month). Double count rule: when the climate flood flag
+#   is set in the same month, the climate response has already taken `climate_flag_loss`; the handler adds only the event's loss
+#   above that (never less than 0). Nothing is counted twice.
+flood:
+  rice_arrival_loss: 0.06
+  climate_flag_loss: 0.06
+  assumption: A-AG-v2-5
+# drought (A-AG-v2-5, weak): an extra loss beyond the rain response, only when the event carries irrigation_failure: true.
+drought:
+  extra_arrival_loss_irrigation_failure: 0.10
+  assumption: A-AG-v2-5

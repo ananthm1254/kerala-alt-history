@@ -61,9 +61,10 @@ def premium(short: float, imports_t: float, need_t: float, rationing: bool) -> f
 
 
 def month_balance(fs: FoodV2, y: int, m: int, need_t: float, tonnes_of, tapioca_t: float = 0.0,
-                  import_cap_t: float = IMPORT_CAP_T) -> dict:
-    """One month of the rice account on `fs` (mutated): arrivals, the food balance of the kit with A-AG6's horizon, A-AG7's premium."""
-    arr = arrivals_month(y, m, tonnes_of)
+                  import_cap_t: float = IMPORT_CAP_T, arrival_loss: float = 0.0) -> dict:
+    """One month of the rice account on `fs` (mutated): arrivals, the food balance of the kit with A-AG6's horizon, A-AG7's premium.
+    `arrival_loss` (T-0053 item 6): a share of this month's arrivals lost to a bus event (flood, drought); the horizon is not changed."""
+    arr = arrivals_month(y, m, tonnes_of) * (1.0 - float(arrival_loss))
     ahead = []
     yy, mm = y, m
     for _ in range(HORIZON):
@@ -75,6 +76,7 @@ def month_balance(fs: FoodV2, y: int, m: int, need_t: float, tonnes_of, tapioca_
     fs.stock_t = rec["stock_t"]
     fs.imports_ytd_t += rec["imports_t"]
     rec["open_market_premium"] = premium(rec["shortfall"], rec["imports_t"], need_t, fs.rationing)
+    rec["arrival_loss"] = float(arrival_loss)
     rec["period"] = f"{y}-{m:02d}"
     return rec
 

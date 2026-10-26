@@ -68,3 +68,18 @@ def test_food_balance_identity_holds_with_losses_and_tapioca():
     prev = 100000.0
     cons = rec["consumption_t"]
     assert rec["stock_t"] == pytest.approx(prev + rec["harvest_t"] - rec["losses_t"] + rec["imports_t"] - cons - rec["clamped_t"])
+
+
+def test_flood_loss_takes_a_share_of_the_month_arrivals():
+    fs = av2.FoodV2(stock_t=1e6)
+    base = av2.month_balance(av2.FoodV2(stock_t=1e6), 1952, 9, 80000.0, lambda s, y: 300000.0 if s == "virippu" else 0.0)
+    hit = av2.month_balance(fs, 1952, 9, 80000.0, lambda s, y: 300000.0 if s == "virippu" else 0.0, arrival_loss=0.06)
+    assert hit["harvest_t"] == pytest.approx(base["harvest_t"] * 0.94)
+
+
+def test_flood_double_count_rule_and_drought_extra_come_from_the_yaml():
+    from kerala_sim.world.engines.agriculture import av2_impacts
+    imp = av2_impacts()
+    assert imp["flood"]["rice_arrival_loss"] == pytest.approx(0.06)
+    assert imp["flood"]["climate_flag_loss"] == pytest.approx(0.06)
+    assert imp["drought"]["extra_arrival_loss_irrigation_failure"] == pytest.approx(0.10)

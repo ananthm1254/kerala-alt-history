@@ -67,3 +67,6 @@ known_conflicts:
   - {check: population, pair: [population, econ],
      reason: "the legacy population engine and the annual econ model project population separately",
      until: "T-0059"}
+  - {check: i6, pair: [econ_m, econ],
+     reason: "T-0053 A02: the crop sectors' monthly output is agriculture's harvest value (agriculture.value, the harvest timing and the 1955-56 values of R-B-AG), so the year's posted wages and the sectors' surplus differ from the plan's annual rice and crop output; the plan keeps its annual totals",
+     until: "T-0056 / T-0060 (the plan takes agriculture's annual crop value at the close)"}

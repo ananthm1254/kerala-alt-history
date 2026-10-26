@@ -13,6 +13,12 @@ from ...monthly import economy_m as eco
 from ..kits import crops as ck
 from . import agriculture_v2 as av2
 
+def av2_impacts() -> dict:
+    """params/impacts/agriculture.yaml (T-0053 item 6)."""
+    from ... import paths as _p
+    return yaml.safe_load((_p.SIM / "params" / "impacts" / "agriculture.yaml").read_text(encoding="utf-8")) or {}
+
+
 # T-0053 item 5: unit values of the crops that feed econ_m's crop sectors, Rs lakh per unit at 1955-56 prices, from Table 2.7 of
 # R-B-AG ([S]): rice Rs 41.4 crore / 869 thousand long tons; cashew Rs 3.8 crore / 56 thousand long tons; coconut Rs 49.4 crore /
 # 310 crore nuts. Constant prices (weak: no price series in hand; the 1959-60 values are a check, not used).
@@ -65,11 +71,27 @@ class Agriculture(BaseEngine):
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.food_stress", "agriculture.mort_mult")
     posts = ("import",)
+    handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
 
     def __init__(self) -> None:
         self.fs = eco.FoodState()
         self.hv: dict[tuple[str, int], dict] = {}
         self._season: dict[tuple[str, int], float] = {}     # v2: rice tonnes by season (no offset from 1952)
+        self._pending_loss = 0.0                            # the arrival loss of the bus events handled this month
+        self._pending_log: list[dict] = []
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """T-0053 item 6: a bus flood or drought takes a share of the month's rice arrivals (v2 only; the legacy path ignores them)."""
+        if not world.v2(self.key, tick.label):
+            return Result()
+        imp = av2_impacts()
+        kind = event.get("kind")
+        if kind == "flood":
+            self._pending_loss = max(self._pending_loss, float(imp["flood"]["rice_arrival_loss"]))
+        elif kind == "drought" and event.get("irrigation_failure"):
+            self._pending_loss += float(imp["drought"]["extra_arrival_loss_irrigation_failure"])
+        self._pending_log.append({"id": event.get("id"), "kind": kind})
+        return Result()
 
     def export_state(self) -> dict:
         return {"stock_t": self.fs.stock_t, "imports_ytd_t": self.fs.imports_ytd_t,
@@ -115,7 +137,12 @@ class Agriculture(BaseEngine):
             except KeyError:
                 legacy_prev = self.fs.stock_t
             handover_t = self.fs.stock_t - legacy_prev
-        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap)
+        loss = self._pending_loss
+        flood_flag = bool(world.get("climate.month", self.key).get("flood", False))
+        if flood_flag and loss > 0.0:                       # the double count rule (params/impacts/agriculture.yaml, flood)
+            loss = max(0.0, loss - float(av2_impacts()["flood"]["climate_flag_loss"]))
+        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss)
+        self._pending_loss, self._pending_log = 0.0, []
         food = {"need_t": need, "harvest_t": rec["harvest_t"], "imports_t": rec["imports_t"], "stock_t": self.fs.stock_t,
                 "consumption_t": rec["need_t"] - rec["tapioca_sub_t"], "losses_t": rec["harvest_t"] * ck.HANDLING_LOSS,
                 "tapioca_sub_t": rec["tapioca_sub_t"], "handover_t": handover_t, "stock_months": self.fs.stock_t / need,

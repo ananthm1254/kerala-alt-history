@@ -27,4 +27,9 @@ rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: ri
 # The input registry (T-0051 item 4): channel inputs read through world.get; event inputs are in params/impacts/econ_m.yaml.
 # {name, multiplier: power|labour_days|damage|demand, channel: <World path>, lag: 0|1, sectors: [...] or all, form: <function in
 #  econ/monthly.py FORMS>, params: {...}, assumption: <id>}. Empty: output equals the unregistered output.
-inputs: []
+inputs:
+  - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-9}
+
+# T-0053 item 5 (A02, the output_from form): the crop sectors' month output is agriculture's harvest value (Rs lakh by crop,
+# agriculture.value). rice_food takes rice; coconut_coir takes the coconut part; cashew takes cashew. A crop absent from the month's
+# value is 0 that month. econ_m's annual totals stay the plan's; the monthly shape is agriculture's harvest timing (A-AG-v2-9, weak).

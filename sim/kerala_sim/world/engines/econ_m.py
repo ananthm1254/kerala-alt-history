@@ -135,6 +135,8 @@ class EconMonthly(BaseEngine):
     def _channel_multipliers(self, world) -> tuple[dict, dict]:
         mult, applied = self._new_mult(), {}
         for inp in self.inputs:
+            if inp.get("form") == "output_from":          # the A02 form is read by _output_overrides, not as a multiplier
+                continue
             path = ("~" if inp.get("lag") else "") + inp["channel"]
             try:
                 value = world.get(path, self.key)
@@ -148,6 +150,24 @@ class EconMonthly(BaseEngine):
                 mult[inp["multiplier"]][SECTORS.index(s)] *= factor
             applied[inp["name"]] = {s: round(factor, 6) for s in sectors}
         return mult, applied
+
+    def _output_overrides(self, world) -> tuple[dict, dict]:
+        """T-0053 item 5 (A02): the `output_from` inputs. The channel holds a monthly value (Rs lakh) by crop; each crop maps to its
+        econ sector, and the sector's month output becomes that value (crore). A crop absent from the month's value is 0."""
+        overrides, applied = {}, {}
+        for inp in self.inputs:
+            if inp.get("form") != "output_from":
+                continue
+            try:
+                value = world.get(inp["channel"], self.key)
+            except KeyError:
+                continue
+            for crop, sector in inp["crops"].items():
+                lakh = float((value or {}).get(crop, 0.0))
+                j = SECTORS.index(sector)
+                overrides[j] = lakh / monthly.LAKH_PER_CRORE
+                applied.setdefault(inp["name"], {})[sector] = round(lakh, 3)
+        return overrides, applied
 
     def _duty_by_sector(self, world, view) -> dict[str, float]:
         try:
@@ -183,7 +203,9 @@ class EconMonthly(BaseEngine):
             applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
-        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows)
+        overrides, out_applied = self._output_overrides(world)
+        applied.update(out_applied)
+        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides)
         self._months[m - 1] = mo
         self._posted.add(m - 1)
         posts = monthly.sector_posts(mo)
