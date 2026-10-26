@@ -117,3 +117,35 @@ rows:
     from: {engine: drivers, path: drivers.month}
     to: {engine: money, path: money.month}
     test: c_WD01
+  C03:
+    from: {engine: climate, path: climate.month}
+    to: {engine: disasters, path: disasters.month}
+    test: c_C03
+  H02:
+    from: {engine: health, path: health.month}
+    to: {engine: econ_m, path: econ_m}
+    test: c_H02
+  L01:
+    from: {engine: hazards, path: hazards.outcomes}
+    to: {engine: econ_m, path: econ_m}
+    test: c_L01
+  O01:
+    from: {engine: hazards, path: hazards.outcomes}
+    to: {engine: econ_m, path: econ_m}
+    test: c_O01
+  X01:
+    from: {engine: disasters, path: disasters.capital}
+    to: {engine: econ, path: econ.plan}
+    test: c_X01
+  X02:
+    from: {engine: disasters, path: disasters.ledger}
+    to: {engine: econ, path: econ.budget}
+    test: c_X02
+  X03:
+    from: {engine: disasters, path: disasters.month}
+    to: {engine: demography, path: demography.N}
+    test: c_X03
+  U11:
+    from: {engine: demography, path: demography.N}
+    to: {engine: disasters, path: disasters.month}
+    test: c_U11
