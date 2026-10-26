@@ -10,12 +10,12 @@ check list §4.6, the report layout §4.7) still applies. Where this file and th
 
 Do not skim: read every file named in step 0 before you write code, and follow the steps in order.
 
-## Context budget (Haiku, 200k)
-This batch is far bigger than one context window. Plan for several compactions:
+## Context budget (Haiku with the 1M context, the user's choice for this session)
+The batch may still outgrow one context. Plan for a compaction:
 - Cap every command's output: `| tail -20`, `| head -40`, `pytest -q`. Never print a whole log, run file, PDF or
   research file. Read large files in chunks (`offset`/`limit`) and only the parts you need.
 - Commit after every numbered item and update the progress file at the same time, so a compaction loses nothing.
-- At about 150k tokens in a context, finish the item in hand, commit, write the progress file (task, branch, last
+- At the end of each task, and at about 800k tokens in a context, finish the item in hand, commit, write the progress file (task, branch, last
   item, exact next step, open `DECISION:`s), and carry on. After a compaction, read the progress file, then this
   file's step and task section, then `git log --oneline -5` in the worktree.
 - Subagents: none, except `scout` (Haiku) for mechanical greps, within the hook's caps.
