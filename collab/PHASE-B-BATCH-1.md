@@ -2,7 +2,10 @@
 
 Written by Claude on 2026-10-26. The user said: "Trigger a sonnet session at effort low with a bunch of the tasks
 combined, give it exactly what to do and how to do it in the combined list", then: "Wait use haiku at medium effort
-for it". The builder is a Claude Haiku session at medium effort.
+for it". The builder is a Claude Haiku session at medium effort for T-0053. The user then said: "do all the next task
+with Sonnet on low effort instead. After it completes the current one". So T-0056, T-0055 and T-0060 run in the same
+session on Sonnet 5.5 at low effort. The builder ends its turn with `DONE T-0053`, Claude switches the model, and a
+message starts T-0056.
 
 This file **replaces §4 steps 4 and 8 of `collab/PHASE-B-RUNBOOK.md` for these four tasks**: you refresh the draft
 specs yourself and you do not stop between tasks. Everything else in the runbook (roles, firm rules §6, the per-task
@@ -10,7 +13,7 @@ check list §4.6, the report layout §4.7) still applies. Where this file and th
 
 Do not skim: read every file named in step 0 before you write code, and follow the steps in order.
 
-## Context budget (Haiku 5.5, 200k; the app offers no 1M Haiku)
+## Context budget (Haiku 5.5 for T-0053, then Sonnet 5.5 at low effort; 200k)
 This batch is far bigger than one context window. Plan for several compactions:
 - Cap every command's output: `| tail -20`, `| head -40`, `pytest -q`. Never print a whole log, run file, PDF or
   research file. Read large files in chunks (`offset`/`limit`) and only the parts you need.
