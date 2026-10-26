@@ -14,6 +14,10 @@ check list §4.6, the report layout §4.7) still applies. Where this file and th
 
 Do not skim: read every file named in step 0 before you write code, and follow the steps in order.
 
+## One task per turn (the user, 2026-10-26: "Compact the session and continue after each task is done")
+After each task, the builder ends its turn with `DONE T-NNNN` and waits. Claude compacts the session and sends
+`continue`, and the builder resumes from the progress file and this brief's section for the next task.
+
 ## Context budget (Haiku 5.5 for T-0053, then Sonnet 5.5 at low effort; 200k)
 This batch is far bigger than one context window. Plan for several compactions:
 - Cap every command's output: `| tail -20`, `| head -40`, `pytest -q`. Never print a whole log, run file, PDF or
