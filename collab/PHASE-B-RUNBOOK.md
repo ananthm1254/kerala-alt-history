@@ -7,6 +7,9 @@ session to do the full task end to end. You can act as an orchestrator and then 
 - Merged: T-0050, T-0052, T-0051, T-0054.
 - Next: T-0053.
 - The builder session resumes from `C:\Users\anant\kerala-agy\phaseB-progress.md`.
+- **2026-10-26: batch 1 (T-0053, T-0056, T-0055, T-0060) runs in one Haiku session at medium effort, per
+  `collab/PHASE-B-BATCH-1.md`.** The branches are stacked, the builder refreshes the draft specs itself and does not
+  stop between tasks, and Claude reviews the stack at the end.
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and
