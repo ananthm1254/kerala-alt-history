@@ -35,14 +35,41 @@ def rain_normal(m: int) -> float:
 
 
 # ------------------------------------------------------------------------------------------------ climate
+# T-0053 item 1: the IMD subdivision of each division (Canara takes the coastal Karnataka subdivision).
+DIV_SUBDIVISION = {"travancore": "KERALA", "cochin": "KERALA", "malabar": "KERALA", "canara": "COASTAL KARNATAKA"}
+_RAIN_DIV: dict = {}
+
+
+def rain_table_subdivision(name: str) -> pd.DataFrame:
+    if name not in _RAIN_DIV:
+        r = pd.read_csv(SIM / "data/raw/imd_subdivision_rainfall_1901-2015.csv")
+        _RAIN_DIV[name] = r[r.SUBDIVISION == name].set_index("YEAR")[MONTHS]
+    return _RAIN_DIV[name]
+
+
+def rain_normal_subdivision(name: str, m: int) -> float:
+    return float(rain_table_subdivision(name).loc[1901:1946, MONTHS[m - 1]].mean())
+
+
+def climate_by_division(y: int, m: int) -> dict:
+    """T-0053 item 1: each division's rain (mm), its 1901-46 normal and the ratio, from its IMD subdivision."""
+    out = {}
+    for div, sub in DIV_SUBDIVISION.items():
+        mm = float(rain_table_subdivision(sub).loc[y, MONTHS[m - 1]])
+        n = rain_normal_subdivision(sub, m)
+        out[div] = {"rain_mm": mm, "normal_mm": n, "ratio": mm / n}
+    return out
+
+
 def climate_month(y: int, m: int) -> dict:
     """Real rain (mm) and its ratio to the 1901-46 normal. Flood flag (A-CL1): a south-west monsoon month above
-    1.5 x normal; drought flag: a monsoon month below 0.6 x normal."""
+    1.5 x normal; drought flag: a monsoon month below 0.6 x normal. `by_div` (T-0053) holds each division's rain."""
     mm = float(rain_table().loc[y, MONTHS[m - 1]])
     n = rain_normal(m)
     ratio = mm / n
     return {"rain_mm": mm, "normal_mm": n, "ratio": ratio,
-            "flood": bool(m in (6, 7, 8) and ratio > 1.5), "drought": bool(m in (6, 7, 8, 9) and ratio < 0.6)}
+            "flood": bool(m in (6, 7, 8) and ratio > 1.5), "drought": bool(m in (6, 7, 8, 9) and ratio < 0.6),
+            "by_div": climate_by_division(y, m)}
 
 
 # ------------------------------------------------------------------------------------------------ agriculture
