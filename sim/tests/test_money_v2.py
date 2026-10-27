@@ -328,6 +328,15 @@ def test_the_failure_hazard_draws_each_month_and_its_bus_items_are_valid(year195
     assert w.state["money"]["credit"]["small_open"] == 136 - w.state["money"]["credit"]["failed_total"]
 
 
+def test_the_catalogue_bank_hazard_stops_at_1951_12_so_a_bk2_alone_fails_banks(year1952):
+    """T-0065 item 3: one source of failures from 1952."""
+    from kerala_sim.world.kits.hazard import load_catalogue
+    assert load_catalogue().hazards["bank"].native_until == "1951-12"
+    w, _ = year1952
+    for m in range(1, 13):
+        assert all(d.get("hazard") != "bank" for d in w.history[f"1952-{m:02d}"]["draws"])
+
+
 def test_the_failure_hazard_has_the_annual_rate_in_a_long_run():
     from kerala_sim.world.kits import banking as bk
     cfg = bk.load()
