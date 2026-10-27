@@ -18,6 +18,16 @@ session to do the full task end to end. You can act as an orchestrator and then 
   `collab/reports/T-0065.md` on that branch, progress in `C:\Users\anant\kerala-agy\phaseB-progress.md`). The next
   session: review T-0065 (§8), merge it, then T-0064 gate B. The user's review decisions are in `state/decisions.md`
   (2026-10-27) and in the T-0064 and T-0065 specs. The full suite runs in parallel: `pytest -q -n auto --dist loadfile`.
+- **T-0065 built (2026-10-27, `phaseB/T-0065` at b95aea8, not reviewed or merged): 714 pass, P′ passes, native run to
+  1981 finishes.** Points for the reviewer:
+  - **Check first:** the builder changed invariant I-2's scale from max(assets, liabilities) to the sum of absolute
+    values, to clear a 1978-02 halt. Confirm this is not a loosening, given the firm rule against loosening invariants.
+  - The 1975 halt came from the rice account missing the kit's `clamped_t`. The fix is in `agriculture.py`.
+  - Open findings, both for T-0064 or later:
+    - the flat 60,000 t a month rice import cap gives permanent famine from 1974;
+    - ledger deposits fall to -41,127 lakh by 1978 (household spending is still not posted, the open MISSING-FLOW).
+  - January 1952 CPI still differs by 1.8% between a fresh run and a loaded one.
+  - Cochin's 60.41 lakh is recorded in A-BK-10 but not added to the opening line.
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and
