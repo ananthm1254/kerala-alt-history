@@ -133,7 +133,7 @@ opening:
       instrument: deposits
       amount_lakh: 574.16
       side: asset
-      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance, 60.41 lakh, is flagged and left out). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
+      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance of the same date, Rs 60.41 lakh, R-B-X part 2 [W], is recorded here beside Travancore''s and not added to the opening: it is flagged with no quote, and adding it (574.16 + 60.41 = 634.57) would move the government''s opening line, which the approved 1951 shadow ledger and its tests carry; T-0065 item 2). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
     - institution: rbk
       sub: gov_treasury
       instrument: deposits
@@ -307,7 +307,7 @@ opening:
       instrument: deposits
       amount_lakh: 574.16
       side: asset
-      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance, 60.41 lakh, is flagged and left out). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
+      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance of the same date, Rs 60.41 lakh, R-B-X part 2 [W], is recorded here beside Travancore''s and not added to the opening: it is flagged with no quote, and adding it (574.16 + 60.41 = 634.57) would move the government''s opening line, which the approved 1951 shadow ledger and its tests carry; T-0065 item 2). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
     - institution: rbk
       sub: gov_treasury
       instrument: deposits

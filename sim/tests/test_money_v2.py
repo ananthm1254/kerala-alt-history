@@ -77,6 +77,16 @@ def test_rbk_reserves_equal_the_ledgers_in_every_month(year1952):
         assert r["ledger"]["indicators"]["ledger_rbk_reserves_lakh"] == pytest.approx(r["sheet"]["reserves_lakh"], abs=0.006)
 
 
+def test_the_rbk_sheet_balances_and_shows_the_full_backing(year1952):
+    """T-0065 item 2: securities are the balancing asset, so net is about 0 from January 1952, and reserves over notes (backing) is shown."""
+    w, rec = year1952
+    for m, r in rec.items():
+        sh = r["sheet"]
+        assert abs(sh["net_lakh"]) < 1e-3, f"month {m}: {sh['net_lakh']}"
+        assert sh["securities_lakh"] == pytest.approx(sh["notes_lakh"] + sh["bank_balances_lakh"] + sh["gov_deposits_lakh"] + sh["fund_lakh"] - sh["reserves_lakh"], abs=1e-3)
+    assert rec[1]["sheet"]["backing_pct"] == pytest.approx(100.0, abs=3.0)       # canon: the issue is 100% backed at par
+
+
 def test_every_foreign_exchange_flow_is_in_the_reserves(year1952):
     # the reserves move by exactly the posted flows that cross the border: exports, remittances, aid and new external loans in; imports (rice and
     # other goods), external interest and loan repayments out. No other post touches them.
