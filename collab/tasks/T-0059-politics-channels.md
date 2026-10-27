@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0057 merged (and T-0051 to T-0056)
 
 # T-0059: Politics on channels: monthly economic inputs, handlers in place of `politics_news.yaml`, electorate from `pop.N`
 
-**Draft.** Claude refreshes it against the merged engines before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0058: built in part (L03, the bus handlers); items 3 to 5 and the twin are deferred (see the report).
 
 ## Goal
 Politics today:
@@ -23,12 +23,10 @@ From 1952 this task changes that:
 Politics is a **rebuilt** engine. The legacy path stays to 1951-12 and a twin runs in 1949–51 (D11 R2). The twin's
 conditioning offset is a sentiment wedge per month, so approval equals canon.
 
-## Scope (to be confirmed)
-- `world/engines/politics.py`, `world/engines/politics_v2.py` (twin)
-- the politics kit modules it calls
-- `params/impacts/politics.yaml` (from `politics_news.yaml`, which is kept as the legacy path's file)
-- `params/politics.yaml`
-- tests and matrix rows H05, E01, L03, S01, PE01
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/engines/politics.py` (handles, `handle`, the unemployment input, `_u0` saved), `params/impacts/politics.yaml` (new), `design/interaction_matrix.csv` (L03), `params/matrix_map.yaml`, `tests/test_channels.py` (count),
+  `tests/channels/c_L03.py`, `tests/test_politics_channels.py`, `ENGINES.md`
+- Not touched: `politics_news.yaml` (the legacy path's file), a twin `politics_v2` (not built)
 
 ## Items
 1. **Monthly economy inputs:**

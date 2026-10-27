@@ -1,0 +1,14 @@
+# Event inputs of politics (T-0059 item 2; format of params/impacts/<engine>.yaml, D11 R7). Keyed by bus kind; politics' `handles` are these keys. Each row is a news item of
+# the shape kerala_sim.world.news takes: {months, grievance, approval, target}. Used from 1952-01 only (before, politics reads the hazards path of politics_news.yaml, kept as the
+# legacy file). A-PO-N2 sizes (weak).
+# strike (from the labour engine; a strike item made by the hazards bridge for a general strike is skipped, its news comes from politics_news.yaml): the size of the legacy `strike` row.
+# flood, bank_failed, load_shedding, wage_settlement: new rows, weak (A-PO-I1). epidemic_outbreak is NOT here: from 1952 the health engine's new_outbreaks already raise the legacy `epidemic`
+# news (politics.py), so a row here would count it twice.
+strike:           {months: 6,  grievance: {wages: 0.12}, approval: -0.015, target: {class: [worker, labourer]}, assumption: A-PO-N2}
+flood:            {months: 4,  approval: -0.015, assumption: A-PO-I1}                                  # as the legacy landslide and cyclone rows
+bank_failed:      {months: 6,  grievance: {prices: 0.015}, approval: -0.005, assumption: A-PO-I1}      # one-sixth of the legacy bank row: the banking kit fails small banks (8 in the 1952 reference), the legacy hazard a major one
+load_shedding:    {months: 3,  grievance: {prices: 0.03}, approval: -0.01, assumption: A-PO-I1}
+wage_settlement:  {months: 2,  grievance: {wages: -0.03}, assumption: A-PO-I1}                         # a settlement eases the wage grievance a little (weak)
+# L03 (A-PO-L03): the jobs grievance reads labour's unemployment relative to its level at the handover, times the default 0.10 (sentiment.py's calibration level), so there is no jump
+# at 1952-01 and the grievance moves with the rate.
+unemployment_default: 0.10

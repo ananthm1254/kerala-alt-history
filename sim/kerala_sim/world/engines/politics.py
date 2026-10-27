@@ -87,7 +87,9 @@ class Politics(BaseEngine):
         "effects.news",
         "~legislature.constitution",
         "~effects.facts",
+        "~labour.month",
     )
+    handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
 
     def __init__(self) -> None:
@@ -160,6 +162,36 @@ class Politics(BaseEngine):
         system = el.get("system")
         return month, system, autonomous, el
 
+    def _impacts(self) -> dict:
+        if getattr(self, "_imp", None) is None:
+            import yaml
+            self._imp = yaml.safe_load((paths.SIM / "params" / "impacts" / "politics.yaml").read_text(encoding="utf-8"))
+        return self._imp
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """T-0059 item 2: a bus item becomes a news item (params/impacts/politics.yaml), from 1952-01. Hazards-made strike items (a general strike) are skipped: their news is the legacy path's."""
+        if tick.year < 1952:
+            return Result()
+        spec = self._impacts().get(event.get("kind"))
+        if not spec or (event.get("kind") == "strike" and event.get("source") == "hazards"):
+            return Result()
+        self.news_active.append({"source": f"bus:{event['kind']}:{event.get('id', '')}", "event": news.event_of(spec), "left": int(spec["months"])})
+        return Result(assumptions=[spec.get("assumption", "A-PO-I1")])
+
+    def _unemployment_in(self, world, tick: Tick) -> float | None:
+        """T-0059 item 1 (L03, A-PO-L03): labour's unemployment relative to its level at the handover, times the default 0.10; None before labour publishes (the default stays)."""
+        if tick.year < 1952:
+            return None
+        try:
+            u = float((world.get("~labour.month", self.key) or {}).get("unemployment_rate") or 0.0)
+        except KeyError:
+            return None
+        if u <= 0.0:
+            return None
+        if getattr(self, "_u0", None) is None:
+            self._u0 = u
+        return float(self._impacts()["unemployment_default"]) * u / self._u0
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         growth = world.get("econ.politics_inputs", self.key)["growth"]
         cpi = world.get("money.month", self.key)["cpi_kerala"]
@@ -211,6 +243,9 @@ class Politics(BaseEngine):
             "events": events,
             "policy_effects": list(self.pw.policies_in_force),
         }
+        u_in = self._unemployment_in(world, tick)
+        if u_in is not None:
+            inp["unemployment"] = u_in
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
 
         props_seen = world.get("politics.proposals_seen", self.key)
@@ -392,6 +427,7 @@ class Politics(BaseEngine):
         (folder / "news_active.json").write_text(
             json.dumps(self.news_active, indent=2), encoding="utf-8"
         )
+        (folder / "u0.json").write_text(json.dumps({"u0": getattr(self, "_u0", None)}), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
@@ -401,6 +437,9 @@ class Politics(BaseEngine):
         folder = Path(folder)
         if (folder / "state.json").is_file():
             self.pw = PoliticalWorld.load(folder)
+        p_u0 = folder / "u0.json"
+        if p_u0.is_file():
+            self._u0 = json.loads(p_u0.read_text(encoding="utf-8"))["u0"]
         p_cpi = folder / "cpi_hist.json"
         if p_cpi.is_file():
             self.cpi_hist = json.loads(p_cpi.read_text(encoding="utf-8"))

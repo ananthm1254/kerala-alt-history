@@ -64,11 +64,9 @@ rows:
     to: {engine: econ_m, path: econ_m}          # econ takes the labour supply in January; the plan feeds econ_m's months
     test: c_H03
   L03:
-    from: {engine: econ, path: econ.politics_inputs}
+    from: {engine: labour, path: labour.month}
     to: {engine: politics, path: politics.pw.griev.jobs}
-    untestable: >-
-      the politics engine reads only econ.politics_inputs["growth"]; "unemployment" (the educated job-seeker rate) is
-      in the feed but never reaches sentiment.hurts, so the jobs grievance runs on its default 0.10 and does not respond
+    test: c_L03
   L04:
     from: {engine: hazards, path: hazards.fired}
     to: {engine: hazards, path: hazards.strike_mult}
