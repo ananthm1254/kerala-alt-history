@@ -204,8 +204,9 @@ class Labour(BaseEngine):
                     f"(the union asked {100 * d:.1f}%, the employers offered {100 * o:.1f}%); it ends in a settlement of {100 * w:.1f}%.", name, causes))
             st["W"] *= 1.0 + w
             st["last"], st["next"] = tick.label, add_months(tick.label, p["round_months"])
-            bus.append(make_event("wage_settlement", self.key, tick, day=min(28, day + int(days) // 2),
-                                  size={"workers": int(round(workers, -2)), "pct_increase": round(100 * w, 2)}, sector=u["label"], struck=bool(struck), **causes))
+            if struck or w >= 0.0005:               # a round that settles at nothing posts no settlement
+                bus.append(make_event("wage_settlement", self.key, tick, day=min(28, day + int(days) // 2),
+                                      size={"workers": int(round(workers, -2)), "pct_increase": round(100 * w, 2)}, sector=u["label"], struck=bool(struck), **causes))
         month = self._month_record(world, tick, view, cpi_rel, struck_now, sectors)
         world.put("labour.month", month, self.key)
         world.put("labour.offsets", {"offsets": self.offsets, "clashes": self.clashes}, self.key)

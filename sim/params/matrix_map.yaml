@@ -105,6 +105,14 @@ rows:
     from: {engine: plantations, path: plantations.index}
     to: {engine: econ_m, path: econ_m}
     test: c_P01
+  A04:
+    from: {engine: agriculture, path: agriculture.labour_demand}
+    to: {engine: labour, path: labour.month}
+    test: c_A04
+  L02:
+    from: {engine: labour, path: labour.month}
+    to: {engine: money, path: money.month}
+    test: c_L02
   A06:
     from: {engine: agriculture, path: agriculture.mort_mult}
     to: {engine: demography, path: demography.N}
