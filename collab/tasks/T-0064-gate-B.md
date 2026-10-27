@@ -31,6 +31,11 @@ Show that phase B closed the loops, and hand the user the canon amendments it im
    - econ_m and the ledger (balance sheets, the owner conflicts of T-0052);
    - health (deaths by cause);
    - labour (wages, units).
+   - money and prices (the user, 2026-10-27): the Korean-war boom in 1950-51 (real India WPI from about 391 to 457.5 in
+     April 1951 and 433.1 in December 1951), which the approved runs missed (their WPI is flat at 376);
+   - disasters (the user, 2026-10-27): a September 1950 flood from the real rain (2.66 times normal in Canara, 1.8 in the
+     Kerala subdivision), with simulated deaths and damage;
+   - labour: canon's 0 strikes in 1950-51 stay as clash records, listed for information only (the user, 2026-10-27).
    Each proposal gives its offsets, clashes and new detail, for the user to approve or amend. Nothing is applied until
    the user decides.
 5. **sim-validator review** of the coupled 1952 World: assumptions, data, the loop traces.

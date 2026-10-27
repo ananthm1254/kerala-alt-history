@@ -34,7 +34,18 @@ Fix what the review of the merged batch 1-2 stack found, before gate B runs anyt
 6. **Report the reference's failure count (finding 7).** After item 1, report 1952 failures for seeds 1952 and 7
    against the 4.1 expected.
 
-Not in this task (with the user): the CPI base for 1952 (finding 3) and the twin's conditioning target (finding 4).
+7. **Money twin target (finding 4).** `money_v2.py` (about line 98): condition the twin on the approved `money.month`
+   (canon's CPI), not the fresh replay's legacy CPI. Add a test that a fresh run to 1952 and the loaded approved World
+   hand over the same CPI.
+8. **Weak power supply path (the user, 2026-10-27: "Add a weak supply path").** In the status-quo run Sengulam stalls on
+   money and supply stays at Pallivasal's 38.5 MW (25% shortfall by 1958). Add a `weak` default supply path in
+   `params/development.yaml`: Sengulam's 48 MW online about 1954 (the real size and year, already cited in
+   `params/projects.yaml` A-51l) unless the steering changes it. Count it once: when `hydro_sengulam` opens through the
+   Development Fund, the default path does not add it again (test). Later schemes only from tagged research; otherwise
+   `NEEDS-DATA: Kerala hydro capacity additions 1955-65`. Report the 1955-58 shortfall after the change.
+
+The 1952 CPI base (finding 3) is settled by the user: the Korean-war boom goes into 1950-51 canon through the gate B
+amendment bundle (T-0064), and 1952 keeps the real 433.1 base. Log the base as an assumption id (A-BK-11) here.
 
 ## Checks
 Light: the tests of every module touched, P′, `test_parity_1951.py`, `test_phaseA_1949_51.py`, `world check --coupling`,
