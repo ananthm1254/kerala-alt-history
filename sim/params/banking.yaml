@@ -17,8 +17,8 @@ deposit_rate_gap: {value: 0.01, low_high: [0.005, 0.02], assumption: A-BK-3b, we
 # Panic: how failures and runs reach the supply of credit (A-BK-5, weak). The target loan ratio falls by panic_k x panic; panic rises by
 # panic_per_share x (deposits lost or withdrawn over all deposits) and decays by panic_decay a month.
 panic_k: {value: 0.5, low_high: [0.25, 0.75], assumption: A-BK-5, weak: true}
-panic_per_share: 10.0
-panic_decay: 0.85
+panic_per_share: {value: 10.0, low_high: [5.0, 20.0], assumption: A-BK-5b, weak: true}     # NEEDS-DATA: depositor-confidence response to failures
+panic_decay: {value: 0.85, low_high: [0.7, 0.95], assumption: A-BK-5c, weak: true}         # a month; NEEDS-DATA: as above
 
 # A-BK-2 (weak): small-bank failures. Count 136 small of 163 banks, the 1954 Banking Inquiry survey (R-B1 [W], RBI Report on Currency and
 # Finance 2006-07, Ch. III, para 3.49); the survey is 1954 and is used for 1952. The failure rate is sized so the expected failures
@@ -28,16 +28,21 @@ panic_decay: 0.85
 small_banks:
   count: 136
   of_total: 163
-  deposit_share: 0.20              # of all commercial-bank deposits; [0.10, 0.35]
+  deposit_share: {value: 0.20, low_high: [0.10, 0.35], assumption: A-BK-2e, weak: true}      # of all commercial-bank deposits; NEEDS-DATA: small banks' deposit share
   failure_rate_year: {value: 0.03, low_high: [0.015, 0.05], assumption: A-BK-2, weak: true}
-  capital_ratio_ref: 0.15          # capital over loans of the small banks at the opening; [0.08, 0.20]
-  hazard_power: 2.0                # the hazard scales as (ref / ratio)^power
+  capital_ratio_ref: {value: 0.15, low_high: [0.08, 0.20], assumption: A-BK-2f, weak: true}  # capital over loans of the small banks at the opening; NEEDS-DATA: small banks' capital
+  hazard_power: {value: 2.0, low_high: [1.0, 3.0], assumption: A-BK-2g, weak: true}       # the hazard scales as (ref / ratio)^power; NEEDS-DATA: failure hazard against capital
   p_month_cap: 0.05
-  retain: 0.3                      # share of the margin kept as capital
+  # A-BK-2d (T-0065): the share of the lending margin kept as capital. At 0.3 the retained margin (0.3 x 2.5% = 0.75% of loans a year) was less
+  # than the loan losses (1%), so the small banks' capital ran down and the failure hazard (which rises as the ratio falls) fed on itself.
+  # 0.5 x 2.5% = 1.25% covers the 1% losses; the banks pay out what lifts the ratio above the reference (kit `step_capital`). Test: retain x spread >= losses.
+  retain: {value: 0.5, low_high: [0.4, 0.8], assumption: A-BK-2d, weak: true}
   loan_loss_year: {value: 0.01, low_high: [0.005, 0.03], assumption: A-BK-2b, weak: true}
   loss_rate: {value: 0.30, low_high: [0.15, 0.50], assumption: A-BK-2c, weak: true}      # share of a failed bank's deposits the depositors lose
   # a bus bank_run / bank_failed event from the hazards engine with no size (null) takes these (A-BK-5, weak)
   run_share_default: 0.02          # of all deposits withdrawn in a run
+  # A-BK-5d (weak): the chance that a failure sets off a run on the neighbours (was 0.3 in money.py)
+  run_prob_after_failure: {value: 0.3, low_high: [0.1, 0.6], assumption: A-BK-5d, weak: true}
 
 # Order-of-size checks only (flagged rows; never a parameter)
 checks:

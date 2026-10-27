@@ -322,7 +322,7 @@ def test_the_failure_hazard_has_the_annual_rate_in_a_long_run():
     from kerala_sim.world.kits import banking as bk
     cfg = bk.load()
     rng = np.random.default_rng(7)
-    p = bk.failure_prob_month(cfg, cfg["small_banks"]["capital_ratio_ref"])
+    p = bk.failure_prob_month(cfg, cfg["small_banks"]["capital_ratio_ref"]["value"])
     n = sum(int(rng.binomial(136, p)) for _ in range(12 * 200))
     assert n / 200 == pytest.approx(136 * cfg["small_banks"]["failure_rate_year"]["value"], rel=0.1)
 
