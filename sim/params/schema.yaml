@@ -59,6 +59,8 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   plantations.farm_income: {kind: blob, dims: [], unit: Rs lakh, owner: plantations, lag: 0, canon_anchor: false, description: "T-0060 (D04): smallholder and estate incomes by crop and by taluk, estate wages, duty deducted (A-PL-7)"}
   plantations.labour_demand: {kind: blob, dims: [], unit: person-days, owner: plantations, lag: 0, canon_anchor: false, description: "T-0060: estate person-days by taluk this month (T-0057 reads it)"}
   plantations.area: {kind: blob, dims: [], unit: ha, owner: plantations, lag: 0, canon_anchor: false, description: "T-0060: planted, no-response and bearing area by crop"}
+  labour.month: {kind: blob, dims: [], unit: mixed, owner: labour, lag: 0, canon_anchor: false, description: "T-0057: unit wage indices, sector wage indices and the real-wage gap (L02), agricultural wage index and tightness (A04), unemployment rate and labour force (A-LB-7), strike flag"}
+  labour.offsets: {kind: blob, dims: [], unit: mixed, owner: labour, lag: 0, canon_anchor: false, description: "T-0057: A-CC-labour-<year> militancy offsets and clash records (conditioning, 1949-51)"}
   money.credit: {kind: blob, dims: [], unit: mixed, owner: money, lag: 0, canon_anchor: false, description: "credit channels of the month: user cost lagged three months, credit index, India growth factor, banks (T-0056 M02, M03, WD01)"}
   commodities.month: {kind: blob, dims: [], unit: mixed, owner: commodities, lag: 0, canon_anchor: false, description: "commodities duties and stabilization fund"}
   development.month: {kind: blob, dims: [], unit: mixed, owner: development, lag: 0, canon_anchor: false, description: "monthly development spend and programme status"}

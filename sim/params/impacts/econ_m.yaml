@@ -68,4 +68,6 @@ sector_map:
   "cashew (Kollam)": cashew
   "plantations (the high ranges)": plantations
   "state transport": trade_transport_tourism
+  "ports (Cochin)": trade_transport_tourism              # T-0057 (labour units; weak)
+  "public service (Travancore-Cochin)": public_admin_edu_health
   "textile mills (Thrissur and Kollam)": modern_mfg      # A-EM4: the mills are modern manufacturing (judgement, weak)

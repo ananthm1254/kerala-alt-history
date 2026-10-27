@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0055 and T-0056 merged; research R-B-L (strikes, man-days lost, wage 
 
 # T-0057: Labour v1: bargaining units, rounds, strikes as failed bargains, wages to prices
 
-**Draft.** Claude refreshes it against the merged T-0055 and T-0056 before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0060 (see the report's Spec refresh).
 
 ## Goal
 - Strikes are a hazard draw today (A-HZ*): a probability scaled by inflation and food stress.
@@ -20,12 +20,12 @@ depends: T-0055 and T-0056 merged; research R-B-L (strikes, man-days lost, wage 
   canon (D7 §3).
 - From 1952 the hazards `strike` draw stops (`native_until: 1951-12`, as T-0054 did for epidemics).
 
-## Scope (to be confirmed)
-- `world/kits/bargain.py`, `world/engines/labour.py` (new)
-- `params/labour.yaml`, `params/hazards.yaml` (`native_until` for strike)
-- `params/impacts/econ_m.yaml` (wage push), `econ/monthly.py` (the L02 form only, if the registry lacks it)
-- `data/manual/labour_1948_1960.csv` (from R-B-L)
-- tests and matrix rows A04, L02 (and L01, L04 kept working)
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/kits/bargain.py`, `kerala_sim/world/engines/labour.py` (new; phase `decide`), `params/labour.yaml`, `data/manual/labour_1948_1960.csv`
+- `params/hazards.yaml` (`native_until` for strike), `kerala_sim/world/engines/hazards.py` (the strike flag from labour), `params/impacts/econ_m.yaml` (sector labels)
+- L02: `kerala_sim/econ/monthly.py` (`sector_prices` push argument), `kerala_sim/world/engines/money_v2.py` and `money.py` (read, `cost_push`)
+- `params/engines.yaml`, `params/world_modes.yaml`, `params/schema.yaml`, `design/interaction_matrix.csv`, `params/matrix_map.yaml`, `tests/test_channels.py` (count),
+  `tests/channels/c_A04.py c_L02.py`, `tests/test_labour.py`, `ENGINES.md`
 
 ## Items
 1. **Units:** sector, members, union density, wage, last settlement, militancy. Starting values for 1952 come from the

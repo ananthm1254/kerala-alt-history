@@ -19,7 +19,7 @@ from ..kits.hazard_outcomes import event_text, MN
 class Hazards(BaseEngine):
     key = "hazards"
     cadence = frozenset({"M"})
-    reads = ("money.month", "agriculture.food", "climate.month", "effects.facts")
+    reads = ("money.month", "agriculture.food", "climate.month", "effects.facts", "~labour.month")
     writes = ("hazards.fired", "hazards.outcomes", "hazards.strike_mult")
 
     def __init__(self) -> None:
@@ -67,6 +67,11 @@ class Hazards(BaseEngine):
             "flood": bool(world.get("climate.month", self.key)["flood"]),
             "strike_now": False,
         }
+        if tick.year >= 1952:                        # T-0057 (L04): from 1952 a strike is the labour engine's (shadow before); its flag raises the firing hazard as the draw's did
+            try:
+                self.ctx["strike_now"] = bool((world.get("~labour.month", self.key) or {}).get("striking"))
+            except KeyError:
+                pass
         mult = float(math.prod(multipliers(self.cat.hazards["strike"], self.ctx, tick.year, tick.month).values()))
         world.put("hazards.strike_mult", mult, self.key)
         when = f"{MN[tick.month]} {tick.year}"

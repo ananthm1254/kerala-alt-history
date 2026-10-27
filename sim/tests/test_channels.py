@@ -62,7 +62,7 @@ def test_coupling_report_covers_every_exists_row():
 
     rep = coupling_report(runner.make_world(seed=0))
     assert rep["rows_without_test"] == []
-    assert rep["counts"]["exists"] == 33          # C01, A02, A06 from T-0053; L03 became "missing (World)" after T-0044; H03 exists from T-0051; C04, H01 and D05 from T-0054; M02, M03, M04 and WD01 from T-0056; C03, H02, L01, O01, X01, X02, X03 and U11 from T-0055; D03, D04 and P01 from T-0060
+    assert rep["counts"]["exists"] == 35          # C01, A02, A06 from T-0053; L03 became "missing (World)" after T-0044; H03 exists from T-0051; C04, H01 and D05 from T-0054; M02, M03, M04 and WD01 from T-0056; C03, H02, L01, O01, X01, X02, X03 and U11 from T-0055; D03, D04 and P01 from T-0060; A04 and L02 from T-0057
     assert set(rep["untestable"]) == {"L03"}
     assert rep["rows_without_writer"] == []
     assert "UNTESTABLE: L03" in coupling_report_md(rep, "test")

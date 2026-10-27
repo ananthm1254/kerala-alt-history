@@ -19,6 +19,9 @@ rules:
   - {years: "1947-1948", engines: [health], mode: "off"}   # health v1 (T-0054): shadow and conditioned to the canon epidemics in 1949-51
   - {years: "1949-1951", engines: [health], mode: shadow, condition: true}
   - {years: "1952-", engines: [health], mode: native}   # it owns epidemics from 1952-01; the hazards' epidemic stops at 1951-12
+  - {years: "1947-1948", engines: [labour], mode: "off"}   # labour v1 (T-0057): shadow and conditioned to canon's strike count in 1949-51, native from 1952-01
+  - {years: "1949-1951", engines: [labour], mode: shadow, condition: true}
+  - {years: "1952-", engines: [labour], mode: native}   # it owns strikes from 1952-01; the hazards strike draw stops at 1951-12
   - {years: "1947-1948", engines: [plantations], mode: "off"}   # plantations (T-0060): shadow in 1949-51 (canon has no output of these crops: nothing to condition), native from 1952-01
   - {years: "1949-1951", engines: [plantations], mode: shadow}
   - {years: "1952-", engines: [plantations], mode: native}
