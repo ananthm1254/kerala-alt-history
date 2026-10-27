@@ -440,3 +440,20 @@ def test_debt_service_interest_posted_in_due_year():
         expected = [stored] if stored > 0 else []
         assert posted.get(f"{year}-12", []) == pytest.approx(expected, abs=1e-9), year
     assert set(posted) == {f"{y}-12" for y in (1952, 1953) if dev.state["debt_paid"][str(y)]["interest_lakh"] > 0}
+
+
+def test_i2_tolerance_is_relative_for_large_negative_sums():
+    """T-0065 item 5: the 1978-02 halt. Both sums of 'deposits' were about -41,127 lakh and differed by 1e-9 (rounding, 2.6e-14 relative); the scale was
+    max(assets, liabilities) of two negatives = 1.0, so the tolerance was absolute. The relative tolerance (1e-9) must hold; a real gap still raises."""
+    big = 41127.2459308693
+    ledger = Ledger(opening=[
+        {"institution": "hh", "sub": "main", "instrument": "deposits", "amount_lakh": -big, "side": "asset"},
+        {"institution": "bank", "sub": "main", "instrument": "deposits", "amount_lakh": -(big + 1.1e-9), "side": "liability"},
+    ])
+    ledger.check("1978-02")
+    bad = Ledger(opening=[
+        {"institution": "hh", "sub": "main", "instrument": "deposits", "amount_lakh": -big, "side": "asset"},
+        {"institution": "bank", "sub": "main", "instrument": "deposits", "amount_lakh": -(big + 1.0), "side": "liability"},
+    ])
+    with pytest.raises(InvariantError):
+        bad.check("1978-02")
