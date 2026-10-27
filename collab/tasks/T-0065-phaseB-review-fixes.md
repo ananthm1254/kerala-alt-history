@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: Sonnet builder (one task), Claude reviews
 created: 2026-10-27 by Claude
 phase: B (fixes from the batch 1-2 review and the T-0056 sim-validator review), before T-0064
