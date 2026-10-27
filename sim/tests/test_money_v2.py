@@ -7,6 +7,7 @@ import sys
 import numpy as np
 import pytest
 import yaml
+from kerala_sim.world.engines.labour import canon_cpi
 
 from kerala_sim import paths
 from kerala_sim.econ import monthly
@@ -432,8 +433,10 @@ def test_the_conditioned_twin_reproduces_the_canon_cpi(replay):
     twin = replay.by_key["money_v2"]
     assert twin.clashes == [] and len(twin.wedges) == 13                      # 1950-02 .. 1951-02
     last = twin.last
-    assert last["cpi"] == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=1e-9)      # raw x wedge = the canon CPI
-    assert last["raw"] * last["wedge"] == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=1e-9)
+    approved = canon_cpi(CanonSource(), "1951-02")                            # T-0065 item 7: the target is the approved series, not the replay's legacy CPI
+    assert last["cpi"] == pytest.approx(approved, rel=1e-9)                   # raw x wedge = the canon CPI
+    assert last["raw"] * last["wedge"] == pytest.approx(approved, rel=1e-9)
+    assert approved == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=0.05)      # the legacy replay is near it, not necessarily on it
     assert all(0.9 <= x <= 1.1 for x in twin.wedges.values())
     assert twin.wedges["1950-02"] == pytest.approx(1.0)                       # the base month
     assert twin.export_state()["last_label"] == "1951-02"
@@ -464,3 +467,22 @@ def test_a_run_split_by_a_save_equals_the_unbroken_run(tmp_path):
             assert b["indicators"][k] == a["indicators"][k], f"{m} {k}"
         assert [d for d in b["draws"] if d.get("kind") == "bank_failure"] == [d for d in a["draws"] if d.get("kind") == "bank_failure"]
         assert [p for p in b["posts"] if p["engine"] == "money"] == [p for p in a["posts"] if p["engine"] == "money"]
+
+
+def test_a_fresh_run_to_1952_and_the_loaded_approved_world_hand_over_the_same_cpi(replay):
+    """T-0065 item 7: the twin is conditioned on the approved series, so the CPI that money v2 takes at 1952-01 is canon's end-1951 value on both paths."""
+    import copy
+    w = replay
+    import bt_phaseA_1949_51 as B
+    B.step_range(w, "1951-03", "1951-12", CanonSource(), {})
+    runner.step_month(w, Tick(1952, 1), canon_source=CanonSource())
+    fresh = w.state["money"]
+    wl, _ = _w1952()
+    _step(wl, 1)
+    loaded = wl.state["money"]
+    fv, lv = w.by_key["money"].v2, wl.by_key["money"].v2
+    assert fv["cpi0"] == pytest.approx(CANON_CPI_DEC_1951, rel=1e-9)
+    assert fv["cpi0"] == pytest.approx(lv["cpi0"], rel=1e-12)
+    # January itself still differs a little: the fresh run carries its own open-market premium and plan into the month (measured: 337.9 against 344.1,
+    # 1.8%); the base the month starts from is the same
+    assert fresh["month"]["cpi_kerala"] == pytest.approx(loaded["month"]["cpi_kerala"], rel=0.03)

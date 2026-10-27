@@ -19,6 +19,8 @@ from ..kits import banking as bk
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
 from .money_v2 import price_month
+from .labour import canon_cpi
+from ..canon import CanonSource
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -200,11 +202,15 @@ class Money(BaseEngine):
                 "premium": float(self.ms.premium_prev)}
         dep, loans = self._ledger_bal(world, "bank", "deposits"), self._ledger_bal(world, "bank", "loans")
         book = bk.opening_book(bcfg, dep, loans)
+        # T-0065 item 7: the CPI base is the approved series' value at the handover (canon's end-1951 CPI), so a fresh run and the loaded approved
+        # World hand over the same number; a fresh run's own legacy CPI differs from it (the legacy engine loads the drivers' anchors, T-0056 finding 2).
+        approved = canon_cpi(CanonSource(), prev)
+        cpi_base = float(approved) if approved is not None else float(self.ms.cpi)
         rate0 = self._bank_rate(prev, cfg)
         lend0 = bk.lending_rate(rate0, bcfg)
-        return {"base": base, "cpi0": float(self.ms.cpi), "notes0": float(self.ms.notes_kerala_crore), "run_out_crore": 0.0,
-                "book": book.to_plain(), "ucc": [lend0, lend0, lend0], "lend0": lend0, "q": [float(self.ms.cpi)] * 5,
-                "dep": dep, "loans": loans, "cpi_prev": float(self.ms.cpi)}
+        return {"base": base, "cpi0": cpi_base, "notes0": float(self.ms.notes_kerala_crore), "run_out_crore": 0.0,
+                "book": book.to_plain(), "ucc": [lend0, lend0, lend0], "lend0": lend0, "q": [cpi_base] * 5,
+                "dep": dep, "loans": loans, "cpi_prev": cpi_base}
 
     def _step_v2(self, world, tick: Tick, rng, inr_per_krs: float, food: dict, events: list, event_val) -> Result:
         """The v2 month (D11 R2): prices from econ_m's basket (item 4), notes by the price level (A-BK-7), the banks' credit book, failures and
