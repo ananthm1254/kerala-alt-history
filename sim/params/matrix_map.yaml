@@ -119,6 +119,14 @@ rows:
     from: {engine: development, path: development.power}
     to: {engine: econ_m, path: econ_m}
     test: c_W02
+  U01:
+    from: {engine: labour, path: labour.month}
+    to: {engine: migration, path: migration.month}
+    test: c_U01
+  U02:
+    from: {engine: migration, path: migration.month}
+    to: {engine: demography, path: demography.N}
+    test: c_U02
   A06:
     from: {engine: agriculture, path: agriculture.mort_mult}
     to: {engine: demography, path: demography.N}

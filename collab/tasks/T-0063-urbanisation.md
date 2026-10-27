@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0059 and T-0061 merged
 
 # T-0063: Urbanisation: moves between places, reclassification, urban shares to politics, urban and rural CPI
 
-**Draft.** Claude refreshes it against the merged T-0059 and T-0061 before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0062: built in part (U01, U02); the reclassification, U08 and U09 are deferred (see the report).
 
 ## Goal
 D9 §4.2:
@@ -17,13 +17,10 @@ D9 §4.2:
 - politics reads the urban shares of seats from the population array, retiring A-PO-E8's fixed path;
 - urban and rural CPI baskets differ.
 
-## Scope (to be confirmed)
-- `world/kits/migration.py`, `world/engines/migration.py` (new; phase `physical`, after demography)
-- `world/engines/demography.py` (the moves intake only)
-- `params/migration.yaml`
-- `world/engines/politics.py` (U08's read only)
-- `econ/monthly.py` (the urban and rural basket split in the CPI block)
-- tests and matrix rows U01, U02, U08, U09
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/kits/migration.py`, `kerala_sim/world/engines/migration.py` (new; phase `physical`, after demography), `params/migration.yaml`
+- `params/engines.yaml`, `params/world_modes.yaml`, `params/schema.yaml`, `design/interaction_matrix.csv` (U01, U02), `params/matrix_map.yaml`, `tests/test_channels.py` (count), `tests/channels/c_U01.py c_U02.py`, `tests/test_migration.py`, `ENGINES.md`
+- `demography.py` is not changed: the engine moves people in `DemographyCore.N` in place. Not built: `politics.py` (U08), the CPI split in `econ/monthly.py` (U09)
 
 ## Items
 1. **Moves:**
