@@ -359,6 +359,20 @@ class DemographyCore:
                                 "bounds": [lo_f, hi_f], "id": f"A-CC-demography-{year}"})
         return out
 
+    def remove_deaths(self, slot: int, deaths: float, weights: np.ndarray) -> float:
+        """T-0055 X03: take `deaths` persons out of taluk slot `slot`, by single age in proportion to the people there times `weights` (A-DS-6: the dead
+        of a disaster are weighted to the young and the old), over every class, sex and community. At most 90% of the weighted people go. Returns the
+        number removed. The cohort array only: the month's totals are the caller's."""
+        cell = self.N[slot]                                   # (N_CLASS, A, 2, 5)
+        w = np.asarray(weights, float)[None, :, None, None]
+        base = cell * w
+        tot = float(base.sum())
+        if tot <= 0.0 or deaths <= 0.0:
+            return 0.0
+        k = min(0.9, float(deaths) / tot)
+        self.N[slot] = cell - base * k
+        return float((base * k).sum())
+
     def births_deaths(self, out: MonthOut) -> tuple[np.ndarray, np.ndarray]:
         """(births (4,), deaths (4,)) of one full-array month by division."""
         b = out.births.reshape(P_UNITS, 2, 5).sum(axis=(1, 2))
@@ -482,6 +496,7 @@ class Demography(BaseEngine):
     cadence = frozenset({"M"})
     phase = "physical"
     after = ("population",)
+    handles = ("flood", "landslide", "cyclone")           # T-0055 X03: the dead of a disaster come out of the taluks (native months only)
     reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult",
              "~agriculture.mort_mult")         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
     writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes")
@@ -496,6 +511,46 @@ class Demography(BaseEngine):
         self.year_log: dict[int, dict] = {}
         self.unmapped_flows: set[str] = set()
         self._anchors: dict | None = None
+        self._event_deaths: list[dict] = []              # disaster deaths handled this month, applied after the step (T-0055 X03)
+        self.disaster_log: list[dict] = []
+
+    # ---- helpers
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """T-0055 X03: a flood, landslide or cyclone with deaths. The deaths wait for this month's step and then come out of the taluks the event
+        names (all taluks by their people when it names none), weighted by age (A-DS-6). Inert while demography is a shadow (1949-51)."""
+        if world.mode_of(self.key, tick.year) != "native":
+            return Result()
+        size = event.get("size") or {}
+        deaths = size.get("deaths") if size.get("deaths") is not None else event.get("dead")
+        if deaths is None or float(deaths) <= 0.0:
+            return Result()
+        self._event_deaths.append({"id": event.get("id"), "kind": event.get("kind"), "deaths": float(deaths),
+                                   "by_taluk": dict(event.get("deaths_by_taluk") or {}), "taluks": list(event.get("taluks") or [])})
+        return Result()
+
+    def _apply_event_deaths(self, tick: Tick) -> np.ndarray:
+        """Remove this month's handled disaster deaths from the cohort array; (4,) deaths by division."""
+        out = np.zeros(4)
+        todo, self._event_deaths = self._event_deaths, []
+        if not todo:
+            return out
+        from ..kits import damage as dk
+        core, geo = self.core, self.core.geo
+        w = dk.age_weights(ages=core.N.shape[2])
+        for ev in todo:
+            by = {n: v for n, v in ev["by_taluk"].items() if n in geo.by_name}
+            if not by:
+                names = [n for n in ev["taluks"] if n in geo.by_name] or list(geo.name)
+                pop = np.array([core.N[geo.slot[geo.by_name[n]]].sum() for n in names])
+                by = dict(zip(names, ev["deaths"] * pop / max(pop.sum(), 1e-9)))
+            removed = 0.0
+            for n, d in by.items():
+                i = geo.by_name[n]
+                r = core.remove_deaths(int(geo.slot[i]), float(d), w)
+                out[int(geo.div[i])] += r
+                removed += r
+            self.disaster_log.append({"label": tick.label, "id": ev["id"], "kind": ev["kind"], "asked": ev["deaths"], "removed": round(removed, 3)})
+        return out
 
     # ---- helpers
     def mort_extra(self, world, tick: Tick) -> np.ndarray | None:
@@ -624,8 +679,10 @@ class Demography(BaseEngine):
         before = float(self.core.N.sum())
         out = self.core.step_full(self.off, inn=inn, mort_extra=self.mort_extra(world, tick))
         births, deaths = self.core.births_deaths(out)
+        removed = self._apply_event_deaths(tick)
+        deaths = deaths + removed
         after = float(self.core.N.sum())
-        gap = after - (before + float(out.births.sum()) - float(out.deaths.sum()) - float(out.out.sum()) + float(out.inn.sum()))
+        gap = after - (before + float(out.births.sum()) - float(out.deaths.sum()) - float(removed.sum()) - float(out.out.sum()) + float(out.inn.sum()))
         yl = self.year_log[y]
         yl["births"] = yl["births"] + births
         yl["deaths"] = yl["deaths"] + deaths

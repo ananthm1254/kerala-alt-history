@@ -1,7 +1,7 @@
 id,from,via,to,effect,sign,form,lag,anchor,today,build
 C01,climate,channel climate.month[t],agriculture,monthly rain anomaly sets crop yield by season for every crop,+ then - beyond flood,crop response curve per crop and stage (A-AG3 for rice),0,IMD monthly; FAO yields; Kerala agri statistics,"exists: from 1952-01 each division's rain (climate.month by_div, the monthly ratio) sets its rice season index (T-0053 review; A-AG3 shape; the 1901-46 check stays on the IMD table)",B-1
 C02,climate,channel climate.month[t],power,rain sets reservoir inflow,+,catchment runoff coefficient x rain,0,KSEB inflow and generation series,missing,D-power
-C03,climate,event flood/landslide/drought,disasters,extreme rain raises damage events by taluk,+,hazard x exposure x vulnerability,0,IMD; 1924 1961 2018 floods,partial: flood flag only,B-2
+C03,climate,event flood/landslide/drought,disasters,extreme rain raises damage events by taluk,+,hazard x exposure x vulnerability,0,IMD; 1924 1961 2018 floods,"exists: from 1952-01 a month whose effective rain ratio (the larger of its own and 1.2 x the June-to-date ratio) reaches 1.8 times normal is a flood, with severity (ratio - 1.7) / 0.35 and damage by taluk from a belt of the 1924 taluks (T-0055; A-DS-1, A-DS-2)",B-2
 C04,climate,channel climate.month[t],health,monsoon raises malaria and cholera transmission,+,seasonal beta multiplier,1,WHO; Ceylon malaria 1934-35,exists: from 1952-01 last month's rain ratio sets the cholera beta (rain ratio ^ 0.5) and the malaria level (T-0054; A-HE-1; A-HE-2),B-3
 C05,climate,channel climate.month,fisheries,monsoon months cut effort and shift catch,-,effort x season factor,0,CMFRI landings,missing,D-fish
 A01,agriculture,channel agriculture.food,money/prices,stock gap raises the open-market rice premium and CPI,+,A-AG8 premium,0,1947-49 canon,exists,-
@@ -16,7 +16,7 @@ D03,commodities,channel commodities.month,plantations,prices set tapping intensi
 D04,commodities,channel commodities.month,hh,export prices set farm incomes by taluk and class,+,crop value x tenure shares,0,FAO producer prices,missing,B-7
 P01,plantations,channel plantations.output,econ_m,estate output sets plantation value added and exports,+,identity,0,Boards' series,missing,B-7
 H01,health,channel health.mort_mult[t; a],demography,disease burden and programmes set mortality by age,+,SEIR deaths plus stock-model CDR multipliers,0,SRS; WHO; Ceylon DDT,exists: from 1952-01 demography multiplies its base mortality by health.mort_mult (malaria x other causes x epidemic excess; T-0054; A-HE-5),B-3
-H02,health,event epidemic_outbreak,econ_m,sick days cut utilisation,-,cases x days lost,0,analogues,missing,B-2
+H02,health,event epidemic_outbreak,econ_m,sick days cut utilisation,-,cases x days lost,0,analogues,exists: from 1952-01 an epidemic_outbreak item cuts the month labour days of every sector by cases x 7 sick days over the state workers days (econ_m impacts row; T-0055; A-EM6),B-2
 H03,demography,channel pop.N/pop.act,labour/econ,working-age population sets labour supply,+,identity,0,census,"exists: from 1952-01 econ takes its population, working-age share and literacy from demography (T-0051, A-EC43b)",A-5/A-7
 H04,demography,channel pop.N,education,school-age cohorts set enrolment demand,+,identity x enrolment rates,0,education statistics,missing,D-edu
 H05,demography,channel pop.N,politics,electorate by seat from adults by community,+,identity via seat weights,0,electoral rolls,partial: politics builds its own,B-6
@@ -34,7 +34,7 @@ G02,legislature,event act_passed,params/government,passed acts set dated params 
 G03,politics,channel politics.approval/seats,government,approval and margin set the fall hazard,-,A-PO-G1h,0,ministry durations,exists,-
 G04,politics,event election/ministry_formed,government,a new ministry changes the agent's ideology and coalition,+,party positions,0,-,partial,C-1
 G05,orgs,channel org.demands,government,movements; unions and community orgs press for policies,+,pressure term in utility,1,real campaigns,missing,C-2
-L01,labour,event strike/lockout,econ_m,strike days cut output,-,persons x days,0,Kerala strike statistics,partial: new plants only (A-51s),B-2
+L01,labour,event strike/lockout,econ_m,strike days cut output,-,persons x days,0,Kerala strike statistics,"exists: a strike item (persons x days by sector) cuts the sector labour days in the month it is handled (T-0051 item 4, A-EM4); tested from T-0055",B-2
 L02,labour,channel labour.wage[n; o],prices/econ_m,wage settlements raise unit labour costs and non-traded prices,+,cost push share,0,coir and cashew wage history,missing,B-4
 L03,labour,channel labour.unemployment,politics,unemployment raises the jobs grievance,+,A-EC48,0,-,missing (World): econ.politics_inputs has unemployment but politics never passes it to the jobs grievance (found by T-0044),B-6
 L04,labour,event strike,public_order/hazards,strikes raise the police-firing hazard,+,A-HZ3,0,canon,exists,-
@@ -43,16 +43,16 @@ M02,money,channel credit.rate,econ_m/firms,interest rates change investment,-,us
 M03,banking,channel credit.supply,firms/hh,credit supply and bank failures constrain investment and consumption,+,credit constraint,0,RBI district banking,"exists: from 1952-01 the credit index (loans over the unstressed credit-deposit rule; failures and runs lower it, A-BK-1, A-BK-5) is a demand multiplier in econ_m on trade_transport_tourism, modern_mfg and construction_utilities (input row credit_supply; T-0056 item 3; A-BK-5)",B-5
 M04,ledger,channel rbk.reserves,money/government,low reserve cover raises a crisis proposal,-,A-EC31,0,peg histories,"exists: from 1952-01 the RBK sheet (rbk.sheet) puts reserves over the last three months' imports; under 1.5 months it raises a reserve_crisis proposal, never canon (T-0056 item 5; A-EC31 monthly)",B-5
 M05,remittances,post remittance,hh/bank,remittances raise household income and deposits,+,identity,0,KMS; RBI,partial: pre-Gulf annual,D-mig
-O01,public_order,event hartal/riot,econ_m,hartals and riots cut output days,-,days x share of taluk economy,0,real hartal counts,missing,B-2
+O01,public_order,event hartal/riot,econ_m,hartals and riots cut output days,-,days x share of taluk economy,0,real hartal counts,"exists: from 1952-01 a hartal, riot or police_firing item stops days x the kind share of the state work (econ_m impacts rows; T-0055; A-EM5)",B-2
 O02,public_order,event riot,firms,riots raise the investment hurdle locally,+,hurdle +x for 12 months,0,analogues,missing,C-3
 O03,public_order,event firing (hazard key; taxonomy kind police_firing),politics,firings raise grievance,+,news impacts,1,canon,exists,-
 N01,negotiations,effects,various,K7 outcomes set facts; news; import caps; ledger entries,+/-,hand sizes (A-NG5),0,-,exists,C-4
 N02,foreign,channel relations[k],negotiations,relations and leverage set K7 option weights,+,logit on features (D5 §8),0,small-state analogues,missing: weights hand-written (A-NG3),C-4
 N03,foreign,channel visa.access[d],migration,visa and labour regimes set emigration access,+,access multiplier,0,real regime dates,partial: A-EC41 switches,D-mig
 N04,foreign,event treaty,trade,treaties set tariffs and quotas,+/-,param changes,0,-,partial,C-4
-X01,disasters,event flood/cyclone/landslide,econ/infrastructure,damage destroys capital and assets,-,damage function by taluk,0,1961 and 2018 damage reports,missing,B-2
-X02,disasters,event flood,fiscal,relief and repair spending,+,per affected person and per asset,0,relief codes,missing,B-2
-X03,disasters,event flood/landslide/cyclone,demography,deaths by taluk,+,deaths per exposed person,0,IMD; NDMA,missing,B-2
+X01,disasters,event flood/cyclone/landslide,econ/infrastructure,damage destroys capital and assets,-,damage function by taluk,0,1961 and 2018 damage reports,"exists: from 1952-01 a flood destroys capital (the disasters.capital record): econ takes it from its capital stock K by sector at the December close, saved and replayed after a load, and a flood stops a share of the month output in every sector (T-0055; A-DS-8, A-DS-11)",B-2
+X02,disasters,event flood,fiscal,relief and repair spending,+,per affected person and per asset,0,relief codes,"exists: from 1952-01 a flood posts transfer:relief (camps and cash, gov to hh) in its month and a repair entry (add_to_head public works) that econ takes at the next January plan (T-0055; A-DS-7)",B-2
+X03,disasters,event flood/landslide/cyclone,demography,deaths by taluk,+,deaths per exposed person,0,IMD; NDMA,"exists: from 1952-01 the deaths of a flood or landslide (or the dead of a cyclone) come out of the taluks the item names, weighted to the young and the old, in demography (T-0055; A-DS-4, A-DS-6)",B-2
 X04,disasters,event flood,agriculture,crop losses by stage,-,stage loss share,0,FAO,partial: rice flood response,B-1
 W01,development,channel development.month,power,new hydro adds capacity,+,MW on completion,0,canon,exists,-
 W02,power,channel power.shortfall[o],econ_m,load shedding cuts industrial utilisation,-,shortfall x power intensity,0,KSEB 1983 1987 cuts,partial: development plants only,B-8
@@ -77,7 +77,7 @@ U07,fiscal/municipal,post gov_purchase:municipal,services,spending builds water;
 U08,demography,channel pop.N[u],politics,urban shares of seats from the population (replaces A-PO-E8),+,identity via seat weights,0,electoral rolls,missing,B-9
 U09,demography,channel settlement class,prices,urban and rural CPI baskets,+/-,basket weights (NSS),0,NSS consumption,missing,B-9
 U10,cities,channel market access,agriculture/hh,hinterland taluks get better farm-gate prices and grow cash crops,+,distance decay on travel time (G-5),0,price gradients,missing,D-urban
-U11,disasters,event flood/landslide,cities,urban flood and landslide exposure,+,exposure by place,0,2018 flood damage,missing,B-2
+U11,disasters,event flood/landslide,cities,urban flood and landslide exposure,+,exposure by place,0,2018 flood damage,"exists: from 1952-01 a flood item carries the persons affected by place class (rural, town, city) from demography cohort array (T-0055; A-DS-2)",B-2
 U12,municipal,event election (local),politics,local-body elections and service grievances,+/-,politics engine at local scale,0,real local-body results,missing,D-urban
 U13,government,event policy_adopted (siting),cities/politics,siting competition: winners grow; losers' grievance feeds regional identity,+/-,score = fit + cost + lobbying,0,real siting disputes,missing,C-1/D-urban
 D05,development,channel development.health,health,Development Fund health projects cut the other causes of death,-,capacity term (1 - cut / base CDR) x (capacity/opening)^-0.15 (A-HE-3),1,canon A-M50a; Kerala model of public health,exists: from 1952-01 the health kit takes the CDR cut development publishes (T-0054; A-HE-3),B-3

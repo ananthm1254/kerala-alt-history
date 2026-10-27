@@ -1,0 +1,14 @@
+id,year,item,value,unit,tag,source
+DS01,1924,paddy lost statewide,30000,acres,S,KSDMA pp. 17-18 (R-B-DS)
+DS02,1924,Vaikom wetland submerged,20000,acres of 28400,W,Jacob & Joseph 2020 (R-B-DS)
+DS03,1924,Changanassery wetland submerged,16356,acres of 22042,W,Jacob & Joseph 2020 (R-B-DS)
+DS04,1924,refugees fed early August (six places),23000,persons,W,VimalKumar 2018 (R-B-DS)
+DS05,1924,Travancore immediate relief works,50000,Rs,W,VimalKumar 2018 (R-B-DS)
+DS06,1924,Central Flood Relief Committee paid,71803,Rs to 3243 persons (about Rs 22 each),W,VimalKumar 2018 (R-B-DS)
+DS07,1924,statewide deaths,,persons,,NOT FOUND (R-B-DS); sized to the 1961 order
+DS08,1961,deaths (floods and landslides),115,persons,S,KSDMA p. 18 (R-B-DS)
+DS09,1961,houses damaged,50000,houses (over),S,KSDMA p. 18 (R-B-DS)
+DS10,1961,paddy severely affected,115000,acres,S,KSDMA p. 18 (R-B-DS)
+DS11,1961,Erumakolli landslide deaths,14,persons,W,Landslide Atlas (R-B-DS)
+DS12,1958,Thodupuzha landslide deaths,24,persons,W,Landslide Atlas (R-B-DS)
+DS13,1961-2009,fatal landslides in Kerala,63,events (257 deaths),W,R-B-DS

@@ -284,7 +284,7 @@ def _form_shortfall(value, params, ctx):
 FORMS = {"identity": _form_identity, "shortfall_share": _form_shortfall}      # channel inputs: value read -> multiplier
 
 
-def _form_persons_days(event: dict, params: dict, employment_persons: float) -> float:
+def _form_persons_days(event: dict, params: dict, employment_persons: float, total_employment: float = 0.0) -> float:
     """A-EM4: the share of the month's labour days lost: persons x days / (employment x days_per_month), capped at 1.
     Returns the multiplier (1 - share)."""
     size = event.get("size", {})
@@ -295,7 +295,33 @@ def _form_persons_days(event: dict, params: dict, employment_persons: float) -> 
     return 1.0 - min(1.0, max(0.0, lost))
 
 
-EVENT_FORMS = {"persons_days": _form_persons_days}
+def _form_share_days(event: dict, params: dict, employment_persons: float, total_employment: float = 0.0) -> float:
+    """O01 (A-EM5, weak): the share of the month's labour days lost to a disorder: days x the place's share of the state's work / the working days of
+    the month. `days` is the event's size when it has one, else the kind's default (a hartal's length is not always known)."""
+    days = (event.get("size") or {}).get("days")
+    days = float(params["default_days"]) if days is None else float(days)
+    lost = days * float(params["place_share"]) / float(params.get("days_per_month", 25))
+    return 1.0 - min(1.0, max(0.0, lost))
+
+
+def _form_sick_days(event: dict, params: dict, employment_persons: float, total_employment: float = 0.0) -> float:
+    """H02 (A-EM6, weak): an outbreak's cases x the working days each loses, over the state's workers' days of the month (every sector alike)."""
+    cases = (event.get("size") or {}).get("cases")
+    if cases is None or total_employment <= 0.0:
+        return 1.0
+    lost = float(cases) * float(params["sick_days"]) / (float(total_employment) * float(params.get("days_per_month", 25)))
+    return 1.0 - min(1.0, max(0.0, lost))
+
+
+def _form_damage_share(event: dict, params: dict, employment_persons: float, total_employment: float = 0.0) -> float:
+    """X01 (A-DS-8): the share of the month's output a disaster stops: the event's `output_share` (a flood's, from the taluks under water and the
+    downtime), else the kind's default (none recorded for a landslide or a cyclone, R-B-DS)."""
+    share = event.get("output_share")
+    share = float(params.get("default_share", 0.0)) if share is None else float(share)
+    return 1.0 - min(1.0, max(0.0, share))
+
+
+EVENT_FORMS = {"persons_days": _form_persons_days, "share_days": _form_share_days, "sick_days": _form_sick_days, "damage_share": _form_damage_share}
 
 
 # ---- T-0056: credit forms (M02, M03, WD01) and the price block (item 4) ------------------------------------------------------

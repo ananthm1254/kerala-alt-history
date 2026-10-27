@@ -112,6 +112,7 @@ hazards:
     section: infrastructure
     importance: medium
     note: "A-HZ9"
+    native_until: "1951-12"     # T-0055: the disasters engine owns landslides from 1952-01 (rain-driven, by taluk)
     mults:
       - {name: "flood month", rule: {flag: flood, then: 6.0, else: {months: [6, 7, 8, 9, 10], then: 0.5, else: 0.0}}}
   - key: cyclone

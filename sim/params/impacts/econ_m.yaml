@@ -14,6 +14,55 @@ strike:
 # A-EM4 (Claude, weak): the share of a sector's labour days lost to a strike = persons x days / (employment x 25 working
 # days), capped at 1, taken in the month the event is handled (days beyond one month are not carried over). Employment is the
 # sector's workers in the year's plan (econ's labour allocation).
+# T-0055 rows (sectors: all = every econ sector; the form reads the event, items 5 of the task):
+# O01 (A-EM5, weak): a disorder stops a share of the month's labour days: days x the place's share of the state's work / 25. The place's share is the
+#   kind's own (no place table of work before 1959): a hartal 6%, a riot 3%, a police firing 1%; the length of a hartal when the event has none is 1 day,
+#   a riot 0.5 and a firing 0.25.
+riot:
+  multiplier: labour_days
+  sectors: all
+  form: share_days
+  params: {default_days: 0.5, place_share: 0.03, days_per_month: 25}
+  assumption: A-EM5
+hartal:
+  multiplier: labour_days
+  sectors: all
+  form: share_days
+  params: {default_days: 1.0, place_share: 0.06, days_per_month: 25}
+  assumption: A-EM5
+police_firing:
+  multiplier: labour_days
+  sectors: all
+  form: share_days
+  params: {default_days: 0.25, place_share: 0.04, days_per_month: 25}
+  assumption: A-EM5
+# H02 (A-EM6, weak): the cases of an outbreak x 7 working days each loses, over the state's workers' days of the month (every sector alike).
+epidemic_outbreak:
+  multiplier: labour_days
+  sectors: all
+  form: sick_days
+  params: {sick_days: 7, days_per_month: 25}
+  assumption: A-EM6
+# X01 (A-DS-8, weak): the share of the month's output a flood stops (the event's `output_share`: the people in the taluks under water x the share under
+#   water x the downtime). A landslide and a cyclone stop none (R-B-DS: no damage or output loss recorded; default_share 0 until a source gives one).
+flood:
+  multiplier: damage
+  sectors: all
+  form: damage_share
+  params: {default_share: 0.0}
+  assumption: A-DS-8
+landslide:
+  multiplier: damage
+  sectors: all
+  form: damage_share
+  params: {default_share: 0.0}
+  assumption: A-DS-8
+cyclone:
+  multiplier: damage
+  sectors: all
+  form: damage_share
+  params: {default_share: 0.0}
+  assumption: A-DS-8
 sector_map:
   "coir (Alappuzha)": coconut_coir
   "cashew (Kollam)": cashew

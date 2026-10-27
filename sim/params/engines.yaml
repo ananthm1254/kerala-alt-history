@@ -15,6 +15,7 @@
 - {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true, phase: public}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true, phase: exo}
 - {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true, phase: social}
+- {key: disasters,   module: kerala_sim.world.engines.disasters,   class: Disasters,        enabled: true, phase: decide}   # T-0055: floods and landslides by taluk
 - {key: negotiations, module: kerala_sim.world.engines.negotiations, class: Negotiations,   enabled: true, phase: decide}
 - {key: effects,     module: kerala_sim.world.engines.effects,     class: Effects,          enabled: true, phase: decide}
 - {key: econ_plan,   module: kerala_sim.world.engines.econ_plan,   class: EconPlan,          enabled: true, phase: decide}

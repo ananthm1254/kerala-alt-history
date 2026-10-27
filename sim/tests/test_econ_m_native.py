@@ -243,7 +243,7 @@ def test_strike_event_reaches_labour_days_in_its_sector():
     w = _w1952()
     runner.step_month(w, Tick(1952, 1), canon_source=CanonSource())
     eng = w.by_key["econ_m"]
-    assert eng.handles == ("strike",)
+    assert set(eng.handles) == {"strike", "riot", "hartal", "police_firing", "epidemic_outbreak", "flood", "landslide", "cyclone"}   # T-0055 rows
     view = w.by_key["econ"].plan_view(w, 1952)
     coir_workers = float(np.asarray(view.plan.core.L)[0, J["coconut_coir"]]) * 1000.0
     ev = {"id": "ev-test-0001", "kind": "strike", "sector": "coir (Alappuzha)", "size": {"persons": 0.2 * coir_workers, "days": 25}}
