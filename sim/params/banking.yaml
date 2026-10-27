@@ -37,6 +37,9 @@ small_banks:
   # than the loan losses (1%), so the small banks' capital ran down and the failure hazard (which rises as the ratio falls) fed on itself.
   # 0.5 x 2.5% = 1.25% covers the 1% losses; the banks pay out what lifts the ratio above the reference (kit `step_capital`). Test: retain x spread >= losses.
   retain: {value: 0.5, low_high: [0.4, 0.8], assumption: A-BK-2d, weak: true}
+  # A-BK-2h (weak): below the reference ratio the banks keep the whole margin (no dividends), so loan growth does not dilute the ratio for good
+  # (with retain alone the ratio drifts to loss-cover / growth). NEEDS-DATA: small banks' dividend behaviour and capital rules.
+  retain_short: {value: 1.0, low_high: [0.6, 1.0], assumption: A-BK-2h, weak: true}
   loan_loss_year: {value: 0.01, low_high: [0.005, 0.03], assumption: A-BK-2b, weak: true}
   loss_rate: {value: 0.30, low_high: [0.15, 0.50], assumption: A-BK-2c, weak: true}      # share of a failed bank's deposits the depositors lose
   # a bus bank_run / bank_failed event from the hazards engine with no size (null) takes these (A-BK-5, weak)

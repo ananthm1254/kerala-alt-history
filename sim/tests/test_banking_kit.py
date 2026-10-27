@@ -75,10 +75,10 @@ def test_capital_is_built_by_margin_and_eaten_by_losses():
     c0 = book.small_capital
     bk.step_capital(book, CFG, small_loans, 0.055)
     assert book.small_capital == pytest.approx(c0)
-    # below the reference the margin builds it back: retain 0.5 x 2.5% less a 1% annual loss, over twelve
+    # below the reference the banks keep the whole margin: 2.5% less a 1% annual loss, over twelve
     book.small_capital = 0.5 * c0
     bk.step_capital(book, CFG, small_loans, 0.055)
-    assert book.small_capital == pytest.approx(0.5 * c0 + small_loans * (0.025 * 0.5 - 0.01) / 12.0)
+    assert book.small_capital == pytest.approx(0.5 * c0 + small_loans * (0.025 * 1.0 - 0.01) / 12.0)
     book.small_capital = 0.0
     assert bk.failure_prob_month(CFG, bk.capital_ratio(book, small_loans)) == CFG["small_banks"]["p_month_cap"]
 
@@ -105,8 +105,8 @@ def test_a_failure_scales_the_groups_capital_and_share_and_leaves_the_ratio():
 @pytest.mark.parametrize("seed", [1952, 7, 2024])
 def test_twenty_years_on_the_1952_book_keep_the_ratio_and_the_count(seed):
     """The review's finding 1: the capital ratio ran down and the hazard fed on itself. 20 years of the money engine's failure block on the 1952
-    book (deposits 4,929.58 and loans 2,643.24 lakh, growing 3% a year). Bars: the capital ratio ends within 20% of its reference and never
-    below 80% of it; the failures over the 20 years are within 4 sigma of the constant-hazard binomial (136 banks at 3% a year, no entry), so
+    book (deposits 4,929.58 and loans 2,643.24 lakh, growing 3% a year). Bars: the capital ratio ends within 10% of its reference and never
+    below 90% of it (loan growth dilutes it, the retained margin rebuilds it); the failures over the 20 years are within 4 sigma of the constant-hazard binomial (136 banks at 3% a year, no entry), so
     the hazard did not run away (no entry, so the constant hazard itself leaves about 74 of 136 open; a collapse would show as failures far above that band)."""
     import numpy as np
     rng = np.random.default_rng(seed)
@@ -131,7 +131,7 @@ def test_twenty_years_on_the_1952_book_keep_the_ratio_and_the_count(seed):
     p_year = CFG["small_banks"]["failure_rate_year"]["value"]
     p20 = 1 - (1 - p_year) ** 20
     mean, sd = 136 * p20, (136 * p20 * (1 - p20)) ** 0.5
-    assert 0.8 <= final <= 1.2 and lowest >= 0.8
+    assert 0.9 <= final <= 1.1 and lowest >= 0.9
     assert abs((136 - book.n_small_open) - mean) <= 4 * sd
 
 
@@ -149,7 +149,7 @@ def test_book_round_trips():
 def test_every_parameter_row_is_weak_with_a_range():
     for key in ("cd_ratio", "adjust_per_month", "lending_spread", "deposit_rate_gap", "panic_k"):
         assert CFG[key]["weak"] is True and len(CFG[key]["low_high"]) == 2
-    for key in ("failure_rate_year", "loan_loss_year", "loss_rate", "deposit_share", "capital_ratio_ref", "hazard_power", "retain", "run_prob_after_failure"):
+    for key in ("failure_rate_year", "loan_loss_year", "loss_rate", "retain_short", "deposit_share", "capital_ratio_ref", "hazard_power", "retain", "run_prob_after_failure"):
         row = CFG["small_banks"][key]
         assert row["weak"] is True and row["low_high"][0] <= row["value"] <= row["low_high"][1]
     for key in ("panic_per_share", "panic_decay"):

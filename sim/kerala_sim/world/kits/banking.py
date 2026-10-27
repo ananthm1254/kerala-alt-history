@@ -119,14 +119,17 @@ def mean_small_liabilities(cfg: dict, deposits: float, book: BankBook) -> float:
 
 
 def step_capital(book: BankBook, cfg: dict, small_loans: float, lending: float) -> None:
-    """Retained margin on the small banks' loans less their loan losses (a year's rate over twelve). The banks pay out what lifts the ratio above
-    the reference (A-BK-2d), so the ratio does not drift up; the retained margin covers the loan losses at the reference (tested), so it does
-    not drift down either."""
+    """Retained margin on the small banks' loans less their loan losses (a year's rate over twelve). Below the reference ratio the banks keep the
+    whole margin (`retain_short`, no dividends: A-BK-2h); at or above it they keep `retain` (which covers the loan losses at the reference: tested) and
+    pay out what lifts the ratio above the reference (A-BK-2d). Growing loans dilute the ratio; the retention rebuilds it, so it stays near the
+    reference without being set (the 20-year kit test)."""
     s = cfg["small_banks"]
-    margin = small_loans * float(cfg["lending_spread"]["value"]) / 12.0 * float(s["retain"]["value"])
+    ref = float(s["capital_ratio_ref"]["value"])
+    keep = float(s["retain"]["value"]) if book.small_capital >= ref * small_loans else float(s["retain_short"]["value"])
+    margin = small_loans * float(cfg["lending_spread"]["value"]) / 12.0 * keep
     losses = small_loans * float(s["loan_loss_year"]["value"]) / 12.0
     cap = book.small_capital + margin - losses
-    book.small_capital = min(max(0.0, cap), small_loans * float(s["capital_ratio_ref"]["value"]))
+    book.small_capital = min(max(0.0, cap), small_loans * ref)
 
 
 def decay_panic(book: BankBook, cfg: dict) -> None:
