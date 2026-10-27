@@ -113,6 +113,14 @@ rows:
     from: {engine: labour, path: labour.month}
     to: {engine: money, path: money.month}
     test: c_L02
+  F01:
+    from: {engine: econ, path: econ.budget}
+    to: {engine: capacity, path: capacity.stocks}
+    test: c_F01
+  W02:
+    from: {engine: development, path: development.power}
+    to: {engine: econ_m, path: econ_m}
+    test: c_W02
   A06:
     from: {engine: agriculture, path: agriculture.mort_mult}
     to: {engine: demography, path: demography.N}

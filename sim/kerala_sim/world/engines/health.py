@@ -81,7 +81,7 @@ class Health(BaseEngine):
     key = "health"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("~climate.month", "~development.health", "~agriculture.food")
+    reads = ("~climate.month", "~development.health", "~agriculture.food", "~capacity.index")
     writes = ("health.mort_mult", "health.month")
     handles = ("epidemic_outbreak",)
 
@@ -317,7 +317,13 @@ class Health(BaseEngine):
         # the factor on demography's base mortality
         cut = self._dev_cut(world)
         cap = np.array([cfg["other_causes"]["capacity_open_beds_per_1000"][d] for d in DIVS])
-        other = dk.other_mult(cut, cfg["other_causes"]["cdr_ref_per_1000"], cap, cap, cfg["other_causes"]["capacity_elasticity"])
+        cap_now = cap
+        if tick.year >= 1952:                       # T-0058 (F01): beds built by ordinary spending move the open beds per 1,000 from the January 1952 level
+            try:
+                cap_now = cap * float(world.get("~capacity.index", self.key)["beds"])
+            except KeyError:
+                pass
+        other = dk.other_mult(cut, cfg["other_causes"]["cdr_ref_per_1000"], cap_now, cap, cfg["other_causes"]["capacity_elasticity"])
         mal_m = dk.malaria_mult(self._omega, self.r, self.r0)
         epi_m = dk.epidemic_mult(epi_deaths, n_band, mx_band)
         mm_b = dk.mort_mult(mal_m, other, epi_m)

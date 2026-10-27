@@ -1,0 +1,100 @@
+"""Capacity by head (T-0058, F01): ordinary spending builds teachers, beds, dispensaries and road miles (kits/capacity.py). Native from 1952-01 (phase `public`, after
+econ and development); off before: canon has no capacity stocks, and the 1951 opening stocks are params/capacity.yaml.
+
+Writes capacity.stocks (units by head, the per-head index S/S0, teachers per 1,000 children-free population not claimed: only totals and indices) and capacity.index
+({head: S / S0}, read by health for beds, by T-0061 for roads, by D-edu later for teachers). Also the bus `load_shedding` (W02) when development's power shortfall reaches
+the threshold (once a spell). No double count: the budget heads are ordinary spending; Development Fund projects add their capacity in development, and the flood repair
+the disasters engine adds to the public works head is taken out before roads are fed (A-FC-4).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import yaml
+
+from ... import paths
+from ..contract import BaseEngine, Result, Tick
+from ..events import make_event
+from ..kits import capacity as ck
+
+
+def config() -> dict:
+    return yaml.safe_load((paths.SIM / "params" / "capacity.yaml").read_text(encoding="utf-8"))
+
+
+class Capacity(BaseEngine):
+    key = "capacity"
+    cadence = frozenset({"M"})
+    phase = "public"
+    after = ("econ", "development")
+    reads = ("econ.budget", "~money.month", "~disasters.ledger", "development.power")
+    writes = ("capacity.stocks", "capacity.index")
+    posts = ()
+
+    def __init__(self) -> None:
+        self.cfg = config()
+        self.heads: dict[str, dict] = {k: ck.new_stock(h["stock0"], h["delta"], h["lag"]) for k, h in self.cfg["heads"].items()}
+        self.cpi0: float | None = None
+        self.shedding = False
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()
+
+    def _relief_lakh(self, world, year: int) -> float:
+        try:
+            led = world.get("~disasters.ledger", self.key) or []
+        except KeyError:
+            return 0.0
+        return sum(float(e.get("lakh", 0.0)) for e in led if int(e.get("year", 0)) == year and e.get("head") == "public works")
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        try:
+            bud = world.get("econ.budget", self.key)
+            money = world.get("~money.month", self.key)
+        except KeyError:
+            return Result()
+        if not bud or int(bud.get("year", 0)) != tick.year:
+            return Result()
+        cpi = float(money["cpi_kerala"])
+        if self.cpi0 is None:
+            self.cpi0 = cpi
+        rel = cpi / self.cpi0
+        relief = self._relief_lakh(world, tick.year)
+        out, ind = {}, {}
+        for name, h in self.cfg["heads"].items():
+            spend = float(bud["heads"].get(h["budget_head"], 0.0))
+            if name == self.cfg.get("exclude_relief_from"):
+                spend = max(0.0, spend - relief)
+            real = spend * float(h["share"]) / rel
+            r = ck.step(self.heads[name], real)
+            out[name] = round(self.heads[name]["stock"], 3)
+            ind[f"cap_{name}"] = round(self.heads[name]["stock"], 1)
+        index = {n: self.heads[n]["stock"] / self.heads[n]["s0"] for n in self.heads}
+        world.put("capacity.stocks", {"label": tick.label, "stocks": out, "units": {n: h["unit"] for n, h in self.cfg["heads"].items()}, "relief_excluded_lakh": relief,
+                                         "pipeline": {n: round(sum(self.heads[n]["queue"]), 4) for n in self.heads}}, self.key)
+        world.put("capacity.index", index, self.key)
+        bus = []
+        try:
+            pw = world.get("development.power", self.key)
+        except KeyError:
+            pw = None
+        if pw:
+            thr = float(self.cfg["power"]["load_shedding_threshold"])
+            s = float(pw["shortfall"])
+            if s >= thr and not self.shedding:
+                bus.append(make_event("load_shedding", self.key, tick, day=1, size={"hours_daily": round(s * float(self.cfg["power"]["hours_per_day_at_full"]), 2)},
+                                      shortfall=round(s, 4), supply_mw=pw["supply_mw"], base_load_mw=pw["base_load_mw"]))
+            self.shedding = s >= thr
+        return Result(indicators=ind, bus=bus, assumptions=["A-FC-1", "A-FC-2", "A-FC-3", "A-FC-4", "A-EM-W02"])
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "capacity.json").write_text(json.dumps({"heads": self.heads, "cpi0": self.cpi0, "shedding": self.shedding}), encoding="utf-8")
+
+    def load(self, folder: Path) -> None:
+        p = Path(folder) / "capacity.json"
+        if p.is_file():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            self.heads, self.cpi0, self.shedding = d["heads"], d["cpi0"], d["shedding"]
