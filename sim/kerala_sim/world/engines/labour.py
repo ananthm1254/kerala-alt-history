@@ -172,7 +172,7 @@ class Labour(BaseEngine):
             self.cpi_base = cpi
         cpi_rel = cpi / self.cpi_base
         p = self.cfg["bargain"]
-        view = world.by_key["econ"].plan_view(world, tick.year)
+        view = world.by_key["econ"].plan_view(world, tick.year, replan=True)    # a World loaded mid-year has no published plan (resume test)
         sectors = self._sector_names()
         emp_sector = np.asarray(view.plan.core.L, float)[0] * 1000.0 if view is not None else None
         cap = self._capacity(world)
