@@ -23,6 +23,8 @@ rules:
   - {years: "1952-", engines: [capacity], mode: native}
   - {years: "1947-1951", engines: [transport], mode: "off"}   # travel time and price wedges (T-0061): native from 1952-01
   - {years: "1952-", engines: [transport], mode: native}
+  - {years: "1947-1951", engines: [migration], mode: "off"}   # moves between settlement classes (T-0063): native from 1952-01
+  - {years: "1952-", engines: [migration], mode: native}
   - {years: "1947-1948", engines: [labour], mode: "off"}   # labour v1 (T-0057): shadow and conditioned to canon's strike count in 1949-51, native from 1952-01
   - {years: "1949-1951", engines: [labour], mode: shadow, condition: true}
   - {years: "1952-", engines: [labour], mode: native}   # it owns strikes from 1952-01; the hazards strike draw stops at 1951-12

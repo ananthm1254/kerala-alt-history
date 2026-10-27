@@ -1,0 +1,13 @@
+# Moves between rural places, towns and cities (T-0063; D9 4.2; U01 U02). Engine kerala_sim/world/engines/migration.py, kit kits/migration.py.
+# Weak unless tagged. R-B-TT and the census tables give no migration flows between places; the one anchor is the urban share series (data/manual/urban_series.csv:
+# 1951 Travancore-Cochin 16.04% [S/C], and the D9 targets 15.1, 16.3 and 18.7% for 1961, 1971 and 1981).
+# A-MG-1 (weak): annual rates, the share of the origin class that moves in a year at the handover job chance: rural -> town and town -> city.
+#   Set by arithmetic, not tuned: the 1952-81 average gain wanted (18.7% less the run's 12.6% in 1952, over 29 years = 0.21 points a year) over the rural share gives about 0.24% of the
+#   rural people a year; split 0.0027 rural -> town (the town share) and 0.0300 town -> city. One 30-year run checked it (collab/reports/T-0063.md: 15.22% in 1961 against 15.1, 17.53% in
+#   1971 against 16.3); the rates were not changed after it. The run starts at 12.6% (demography's town shares, T-0043), below the 1951 census 16.0%: a difference of definition (NEEDS-DATA).
+rates: {rural_to_town: 0.0027, town_to_city: 0.0300}
+# A-MG-3 (weak): the elasticity of the move rate to the job chance ratio (1 - unemployment now over its handover level). 3.0: a 1-point rise in unemployment lowers moves by about 3%.
+job_chance_elasticity: 3.0
+# A-MG-2 (weak): movers are young adults: weight 1 at ages 15 to 39, 0.2 elsewhere.
+age_weights: {lo: 15, hi: 40, off_peak: 0.2}
+# Not built (NEEDS-DATA): amenities (T-0058 capacities), the network stock of earlier movers, travel time (T-0061), the yearly census-town reclassification, U08 (politics' urban shares) and U09 (the urban and rural CPI baskets).

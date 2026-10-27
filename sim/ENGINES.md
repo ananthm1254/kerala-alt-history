@@ -184,6 +184,14 @@ Engine `transport` (`world/engines/transport.py`, kit `world/kits/network.py`, `
 **Writes.** `transport.matrix` (hours, road speed multiplier), `transport.prices` (raw and normalised wedge, spread, weights). **Reads.** `~capacity.index`. For T-0063 (migration) and T-0055 (relief logistics) later.
 **Not built.** A taluk-level matrix (no taluk-to-town table in the research), the local rice stock gap in the wedge, the CPI effect.
 
+## migration between settlement classes (T-0063)
+
+Engine `migration` (`world/engines/migration.py`, kit `world/kits/migration.py`, `params/migration.yaml`), phase `physical`, after demography. Mode: off to 1951-12, native from 1952-01.
+
+**Model.** Each month a share of the rural people of every taluk moves to its towns and a share of the town people to its cities, in demography's class dimension (N: slot x rural, town, city x age x sex x community); people are moved, not created. The annual rates (A-MG-1) are scaled by the job chance, (1 - labour's unemployment) over its handover value, to the power 3 (A-MG-3, the Harris-Todaro term with a constant urban wage premium), and weighted to young adults (A-MG-2).
+**Writes.** `migration.month` (moved, factor, urban, town and city shares). **Reads.** `~labour.month`. The engine changes `DemographyCore.N` in place after demography's step.
+**Not built (deferred; NEEDS-DATA).** Amenities (T-0058), the network of earlier movers, travel time (T-0061), the census-town reclassification (item 2), U08 (politics' urban shares replacing A-PO-E8) and U09 (urban and rural CPI baskets: no NSS weights in the research).
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
@@ -486,6 +494,9 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-IO-1 (T-0062) | Input-output table (13 sectors) as sales[i][j]: the share of supplier i's output sold as an input to user j (params/econ_io.yaml; 7 suppliers, rows sum to under 0.31). weak: no real Kerala IO table is in the tagged research; the structure is an IO table's, the magnitudes are placeholders. NEEDS-DATA: the earliest Kerala IO table (1970s) scaled back |
 | A-IO-2 (T-0062) | One round a month, upstream only: supplier demand multiplier = 1 - sum of sales[i][j] x (1 - utilisation of j last month); flat utilisation gives 1.0 (the plan, I-6 and the reference are unchanged). The econ_m registry carries it (seven `inputs:` rows, form `io_demand`). rice_food is not a user (its utilisation is the harvest calendar). weak |
 | A-EM1 (T-0062 kit) | The consumption smoothing rule c = base + 0.3 (income - expected income) is in kits/expectations.py (`smoothed_consumption`) with the adaptive rule `update(expected, actual, lam)`; still **not wired** into households (econ's annual model owns consumption): reserved |
+| A-MG-1 (T-0063) | Annual share of the origin class that moves: rural to town 0.0027, town to city 0.0300, set by arithmetic from the D9 urban-share targets (not tuned) and checked by a 30-year run: urban share 15.22% in 1961 (target 15.1), 17.53% in 1971 (16.3); the run stops in 1975 (I-4 rice account) before 1981. weak |
+| A-MG-2 (T-0063) | Movers are young adults: weight 1 at ages 15-39, 0.2 elsewhere. weak |
+| A-MG-3 (T-0063) | Move rates x ((1 - U) / (1 - U handover)) ** 3, U labour's unemployment rate (U01). weak; amenities, network and travel time not wired |
 | A-EM4 | Share of a sector's labour days lost to a strike = persons x days / (employment x 25 working days), capped at 1, in the month the event is handled; the hazard labels map to sectors in params/impacts/econ_m.yaml (textile mills to modern manufacturing, state transport to trade and transport) (weak) | params/impacts/econ_m.yaml, econ/monthly.py | econ_m (Claude) |
 | A-EM5 | Imports other than rice are posted as the year's M (exports + absorption - income) / 12 less the month's rice import post; remittances flat; exports follow the sector's value (weak: the annual closure fixes the totals, the month shape is assumed) | econ/monthly.py | econ_m (Claude) |
 | A-EC43b | From 1952 econ's population is demography's total, its participation rate is its own rate x (the 15-59 share of demography.N over its value at the handover), its literacy is the share with schooling among the ages demography.edu covers. demography.act classes every person aged 15+ as an occupied class, so it cannot give a participation rate (weak) | world/engines/econ.py | econ (Claude) |
