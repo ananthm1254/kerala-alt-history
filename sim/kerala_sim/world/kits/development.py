@@ -173,7 +173,9 @@ def draw_build(cfg: dict, project: dict, rng) -> tuple[int, float]:
 
 def power_balance(cfg: dict, state: dict, label: str) -> dict:
     """{"supply_mw", "base_load_mw", "available_mw", "need_mw", "factor", "skipped"}.
-    supply = cfg["power"]["base_mw"] + sum of power_mw over projects with status "open" and kind "hydro".
+    supply = cfg["power"]["base_mw"] + sum of power_mw over projects with status "open" and kind "hydro"
+    + the default supply path (T-0065 item 8, A-DV-P1): each entry of cfg["power"]["default_path"] (when its `enabled` is not false) adds
+    its `mw` from its `online` month on, unless the entry's `project` is "open" (the project's own power_mw is then in the sum: counted once).
     If base_load_mw_1951 or base_load_growth_pa is None: base_load = 0.0 and "skipped" = ["power.base_load"]
     (month_step adds it to its own skipped list and leaves the "skipped" key out of out["power"]); else "skipped" = [].
     Else base_load = base_load_mw_1951 * (1 + growth) ** (year - 1951),
@@ -185,6 +187,13 @@ def power_balance(cfg: dict, state: dict, label: str) -> dict:
     for p in cfg.get("projects", []):
         if p.get("kind") == "hydro" and state.get("projects", {}).get(p["id"], {}).get("status") == "open":
             supply += float(p.get("power_mw") or 0.0)
+
+    for e in (pw_cfg.get("default_path") or []):
+        if e.get("enabled", True) is False or label < str(e["online"]):
+            continue
+        if e.get("project") and state.get("projects", {}).get(e["project"], {}).get("status") == "open":
+            continue                                    # the Development Fund built it: its power_mw is in the sum above
+        supply += float(e["mw"])
 
     bl_1951 = pw_cfg.get("base_load_mw_1951")
     growth = pw_cfg.get("base_load_growth_pa")

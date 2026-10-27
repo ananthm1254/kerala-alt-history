@@ -355,3 +355,24 @@ def test_deterministic():
         outs2.append(out2)
 
     assert outs1 == outs2
+
+
+def test_default_power_path_brings_sengulam_in_1954_and_counts_it_once():
+    """T-0065 item 8 (A-DV-P1): 38.5 MW until 1954-06, 86.5 MW from 1954-07 on the default path; when the Fund opens hydro_sengulam the project's own
+    power_mw is the only 48 MW (not 96); the entry can be switched off (the steering's way to change it)."""
+    cfg = development.load()
+    entry = cfg["power"]["default_path"][0]
+    assert entry["project"] == "hydro_sengulam" and entry["mw"] == 48.0 and entry["weak"] is True
+    proj = next(p for p in cfg["projects"] if p["id"] == "hydro_sengulam")
+    assert proj["power_mw"] == entry["mw"]                                          # the same 48 MW, so the two paths agree
+    st = development.new_state(cfg)
+    assert development.power_balance(cfg, st, "1954-06")["supply_mw"] == pytest.approx(38.5)
+    assert development.power_balance(cfg, st, "1954-07")["supply_mw"] == pytest.approx(38.5 + 48.0)
+    assert development.power_balance(cfg, st, "1958-12")["supply_mw"] == pytest.approx(86.5)
+    st["projects"]["hydro_sengulam"]["status"] = "open"                              # opened through the Fund
+    assert development.power_balance(cfg, st, "1956-01")["supply_mw"] == pytest.approx(86.5)
+    st["projects"]["hydro_sengulam"]["status"] = "building"                          # still building: the default path stands in
+    assert development.power_balance(cfg, st, "1956-01")["supply_mw"] == pytest.approx(86.5)
+    cfg2 = copy.deepcopy(cfg)
+    cfg2["power"]["default_path"][0]["enabled"] = False
+    assert development.power_balance(cfg2, st, "1956-01")["supply_mw"] == pytest.approx(38.5)
