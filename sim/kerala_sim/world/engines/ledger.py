@@ -10,9 +10,8 @@ from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owner
 
 
 OPENING = paths.SIM / "params" / "ledger_opening.yaml"
-# I-5 and I-6 raise from this month on (D11 R2: native from 1952-01). `World.v2("ledger", label)` is the switch once
-# params/engine_versions.yaml has a ledger row; until then the constant stands in (TODO: T-0064 may add the row).
-STRICT_FROM = "1952-01"
+# I-5 and I-6 raise from the month `World.v2("ledger", label)` turns true: the `ledger` row of params/engine_versions.yaml (T-0056 item 7;
+# it was the constant STRICT_FROM = "1952-01" in T-0052).
 OWNER_TOL = 0.05        # Rs lakh: smaller differences between the ledger and a stock's owner are rounding
 
 
@@ -29,6 +28,10 @@ def _econ_year(world):
 
 def _getter_values(world, name: str):
     """The owner's (or another engine's) figure for a stock, Rs lakh (tonnes for rice); None if it has none now."""
+    if name == "money_reserves":
+        sheet = _get(world, "rbk.sheet")                      # T-0056: from the v2 month the RBK sheet owns the reserves
+        if sheet and sheet.get("active"):
+            return float(sheet["reserves_lakh"])
     if name in ("money_notes", "money_reserves"):
         mo = _get(world, "money.month")
         key = "rbk_notes_crore" if name == "money_notes" else "rbk_reserves_crore"
@@ -67,6 +70,7 @@ class LedgerEngine(BaseEngine):
     key = "ledger"
     cadence = frozenset({"M"})
     phase = "close"
+    after = ("rbk",)                 # T-0056: the RBK sheet reads the month's reserves before the ledger closes it
     reads = ("agriculture.food", "~econ_m.sector_month", "~econ_m.inputs_applied")
     writes = ("ledger.month", "ledger.balances")
     posts = ()
@@ -183,7 +187,7 @@ class LedgerEngine(BaseEngine):
         )
 
         self.ledger.check(tick.label)
-        strict = world.v2(self.key, tick.label) or tick.label >= STRICT_FROM
+        strict = world.v2(self.key, tick.label)
         totals = check_totals(world, tick.label, ledger=self.ledger, strict=strict,
                               known=self.owners.get("known_conflicts", []))
 

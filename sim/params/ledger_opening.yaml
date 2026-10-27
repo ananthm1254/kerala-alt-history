@@ -128,6 +128,18 @@ opening:
       amount_lakh: 0.0
       side: liability
       assumption: 'T-0048 item 5: the private credit line has lent nothing before the Act (see the gov line above).'
+    - institution: gov
+      sub: treasury
+      instrument: deposits
+      amount_lakh: 574.16
+      side: asset
+      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance, 60.41 lakh, is flagged and left out). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
+    - institution: rbk
+      sub: gov_treasury
+      instrument: deposits
+      amount_lakh: 574.16
+      side: liability
+      assumption: 'A-BK-10: the RBK side of the government treasury balance (the treasury is kept at the Reserve Bank, ledger_legs.yaml).'
     physical:
       rice:
         stock_t: 443373.7881194778
@@ -290,6 +302,18 @@ opening:
       amount_lakh: 12.145753991638564
       side: liability
       source: 'runs/world-1951-03_1951-12-month-1951-s1951/world_approved/world.json: state.development.month.private.outstanding (end of 1951-12): the firms that borrow from the line'
+    - institution: gov
+      sub: treasury
+      instrument: deposits
+      amount_lakh: 574.16
+      side: asset
+      assumption: 'A-BK-10 (weak, T-0056 item 7): the government''s treasury balance. The only figure is the cash balance of the Travancore treasury on 16 Aug 1949, Rs 574.16 lakh (Travancore-Cochin Administration Report 1124 M.E., pp. 13 and 20; R-B-X part 2, [W], VERIFY: R-B-X part 2, Travancore treasury cash). It is a 1949 figure for one of the two covenanting states, used for the end of 1951 and of February 1951 (the Cochin balance, 60.41 lakh, is flagged and left out). NEEDS-DATA: the Kerala treasury balance at 31 Dec 1951.'
+    - institution: rbk
+      sub: gov_treasury
+      instrument: deposits
+      amount_lakh: 574.16
+      side: liability
+      assumption: 'A-BK-10: the RBK side of the government treasury balance (the treasury is kept at the Reserve Bank, ledger_legs.yaml).'
     physical:
       rice:
         stock_t: 284470.1249817546

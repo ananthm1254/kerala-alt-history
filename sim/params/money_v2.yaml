@@ -1,0 +1,50 @@
+# Money v2 (T-0056): prices from econ_m's monthly block, the bank rate, notes, WD01, the reserve-cover rule. From 1952-01 (engine_versions.yaml).
+version: 1
+
+# Bank rate: a policy row (item 3). Status quo from canon: 3% (A-MO3, as the Reserve Bank of India's rate to 1951). India raised its rate
+# to 3.5% on 15 Nov 1951 (R-B1 india_macro, [S]); Kerala does not follow unless a row is added here.
+bank_rate:
+  - {from: "1952-01", rate: 0.03}
+
+# A-EC20, monthly (A-BK-6a, weak): a non-tradable's price moves by kappa x ln(its econ_m demand multiplier); 1.0 means no pressure.
+kappa: 0.3
+
+# A-BK-7 (weak): notes follow prices: notes = handover notes x (CPI / CPI at the handover) ^ note_elasticity (A-MO4, currency need in
+# money terms). The RBK issues the extra by buying securities from the banks (the legs of the `currency` kind, ledger_legs.yaml).
+# Low-high 0.5 to 1.0. NEEDS-DATA: notes in circulation, Travancore-Cochin or India by month, 1952-56 (R-B-X part 2: NOT FOUND).
+note_elasticity: {value: 1.0, low_high: [0.5, 1.0], assumption: A-BK-7, weak: true}
+
+# M04 (A-EC31, monthly): reserves over the last `window` months' imports, in months. Under `crisis_below` months the RBK sheet raises
+# a proposal (kind reserve_crisis), never canon.
+reserve_cover: {window: 3, crisis_below: 1.5, assumption: A-EC31}
+
+# Twin (1949-51): the wedge on the basket price that reproduces the canon CPI each month (A-CC-money-<label>); bounds in conditioning.yaml.
+twin: {assumption_prefix: A-CC-money}
+
+# WD01 (A-BK-8, weak): India's real growth enters econ_m as a demand multiplier on the sectors that sell to India, factor
+# 1 + elasticity x ((1 + g) / (1 + g_ref) - 1). g = India's net national output at constant prices over the year before ([S], RBI, series
+# india_ni_constant, the fiscal-year values interpolated by drivers.interp); g_ref = its average annual growth 1950-51 to 1958-59 from the
+# same series. The elasticity row is in econ_monthly.yaml (inputs: india_growth).
+india_growth: {series: india_ni_constant, unit: "Rs crore (1948-49 prices)", ref_from: "1950-10", ref_to: "1958-10"}
+
+# A-BK-6b (weak): the consumer pass-through of India's wholesale index to India-priced sectors' prices: dom = (WPI now / WPI at handover)^lambda.
+# 1.0 would be full pass-through (A-K4's 0.8 on the whole CPI is about 0.9 on the India-priced sectors of the basket, which are 0.91 of
+# the budget). Sized from RBI [S] (research/real-prices-1948-1960.md): 1950-51 to 1951-52 the WPI rose 6.1% (409.7 to 434.6) and the
+# all-India working-class CPI 3.0% (101 to 104), a ratio of 0.5; 1951-52 to 1952-53 the WPI fell 12.4% (434.6 to 380.6) and the CPI stayed at 104,
+# a ratio of 0. The mean of the two ratios is 0.25 on the whole CPI; the India-priced sectors are 0.91 of the budget, so 0.25 / 0.91 = 0.27.
+# Low-high 0.0 (the 1952-53 stickiness) to 0.55 (the 1951-52 ratio over 0.91). The India envelope of the 1952 path in the report comes from the
+# same two years, so it is a consistency check, not an independent one. NEEDS-DATA: India WPI/CPI 1952 monthly; a Kerala consumer index.
+dom_passthrough: {value: 0.27, low_high: [0.0, 0.55], assumption: A-BK-6b, weak: true}
+passthrough_mode: sovereign        # econ_production.yaml passthrough: real 0.5 | sovereign 1.0 (A-EC50); the World's econ runs sovereign
+
+# econ series (econ_production.yaml price_source) -> the series of drivers.month["prices"]. "Shrimps, Mexican" has no driver series: a
+# sector whose series are all unmapped is priced at India's level.
+border_map:
+  "Rubber, RSS3": rubber
+  "Tea, avg 3 auctions": tea
+  "Coffee, Arabica": coffee
+  "Coconut oil": coconut_oil
+
+# A-BK-9 (weak): the deposit base of the credit rule moves with prices with this elasticity (nominal deposits of the public). India's scheduled
+# banks' deposits fell 2.5% from December 1951 to December 1952 (869.28 to 847.52 crore, R-B1 [W]) against a CPI path of about -4%: a check.
+deposit_elasticity: {value: 0.5, low_high: [0.0, 1.0], assumption: A-BK-9, weak: true}

@@ -10,6 +10,12 @@ rules:
   - {years: "1947-1948", engines: [agriculture_v2], mode: "off"}
   - {years: "1949-1951", engines: [agriculture_v2], mode: shadow, condition: true}
   - {years: "1952-", engines: [agriculture_v2], mode: "off"}
+  # money v2 (T-0056): the shadow twin, conditioned to the canon CPI in 1950-51 (econ has no plan in the import years); the main engine takes over at 1952-01
+  - {years: "1947-1949", engines: [money_v2], mode: "off"}
+  - {years: "1950-1951", engines: [money_v2], mode: shadow, condition: true}
+  - {years: "1952-", engines: [money_v2], mode: "off"}
+  - {years: "1947-1951", engines: [rbk], mode: "off"}   # the RBK sheet (T-0056 item 1) is v2 only
+  - {years: "1952-", engines: [rbk], mode: native}
   - {years: "1947-1948", engines: [health], mode: "off"}   # health v1 (T-0054): shadow and conditioned to the canon epidemics in 1949-51
   - {years: "1949-1951", engines: [health], mode: shadow, condition: true}
   - {years: "1952-", engines: [health], mode: native}   # it owns epidemics from 1952-01; the hazards' epidemic stops at 1951-12

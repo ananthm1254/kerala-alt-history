@@ -1,0 +1,13 @@
+series,period,value,unit,market,tag,source,note
+bank_deposits_scheduled,1950-12,88222,Rs lakh,India,S,RBI Selected Banking Indicators 1947-1997 Table 1A (research/gemini/R-B1-banking-1948-56.md),"verified 2026-10-25 (VERIFY-2026-10-25.md), last Friday of the month"
+bank_credit_scheduled,1950-12,44515,Rs lakh,India,S,RBI Selected Banking Indicators 1947-1997 Table 1A,"verified 2026-10-25"
+bank_deposits_scheduled,1951-03,90621,Rs lakh,India,S,RBI Selected Banking Indicators 1947-1997 Table 1A,"verified 2026-10-25"
+bank_credit_scheduled,1951-03,54687,Rs lakh,India,S,RBI Selected Banking Indicators 1947-1997 Table 1A,"verified 2026-10-25"
+bank_deposits_scheduled,1951-12,86928,Rs lakh,India,W,R-B1 (Table 1A; Gemini rows not verified),"869.28 crore; used only as the check of A-BK-9"
+bank_deposits_scheduled,1952-12,84752,Rs lakh,India,W,R-B1 (Table 1A; Gemini rows not verified),"847.52 crore; used only as the check of A-BK-9"
+bank_deposits_all_reporting,1950-12,99836,Rs lakh,India,W,R-B1 (Table 2),"998.36 crore; the opening sheet's ratio 53.62% (A-LD1, A-BK-1)"
+bank_credit_all_reporting,1950-12,53539,Rs lakh,India,W,R-B1 (Table 2),"535.39 crore"
+banks_total,1954,163,count,Travancore-Cochin,W,RBI Report on Currency and Finance 2006-07 Ch. III para 3.49 (R-B1),"1954 Banking Inquiry survey"
+banks_small,1954,136,count,Travancore-Cochin,W,same,"small 'hamlet' banks; A-BK-2 count"
+bank_suspensions_1926_1952,1952,123,count,Travancore-Cochin,W,Vellukunnel v. RBI 1962 (R-B-X part 2),"FLAGGED: the count is ambiguous in the source; an order-of-size check of A-BK-2 only, never a parameter"
+treasury_cash_travancore,1949-08,574.16,Rs lakh,Travancore,W,TC Administration Report 1124 M.E. pp. 13 20 (R-B-X part 2),"574.16 lakh on 16 Aug 1949; A-BK-10, VERIFY: R-B-X part 2"

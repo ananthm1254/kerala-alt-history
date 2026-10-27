@@ -296,3 +296,80 @@ def _form_persons_days(event: dict, params: dict, employment_persons: float) -> 
 
 
 EVENT_FORMS = {"persons_days": _form_persons_days}
+
+
+# ---- T-0056: credit forms (M02, M03, WD01) and the price block (item 4) ------------------------------------------------------
+def _form_relative_gap(value, params, ctx):
+    """Factor = 1 + elasticity x (value / ref - 1), clamped to [lo, hi] (A-BK-4, A-BK-5, A-BK-8): the multiplier of a channel whose value
+    is read against a reference (the lending rate against its handover level, the credit index against 1, India's growth against its trend)."""
+    ref = float(params.get("ref", 1.0))
+    factor = 1.0 + float(params["elasticity"]) * (float(value) / ref - 1.0)
+    return min(float(params.get("hi", 1.5)), max(float(params.get("lo", 0.5)), factor))
+
+
+FORMS["relative_gap"] = _form_relative_gap
+
+MONEY_PATH = SIM / "params" / "money_v2.yaml"
+
+
+def money_config(path: Path | None = None) -> dict:
+    return yaml.safe_load(Path(path or MONEY_PATH).read_text(encoding="utf-8")) or {}
+
+
+def border_index(source: dict, base: dict, now: dict, border_map: dict) -> float | None:
+    """Border price index of a sector priced on world series (A-EC15, A-EC50): the weighted mean of price_now / price_base over the series
+    that `drivers.month` has (`border_map` names each econ series' driver), times the INR/USD rate over its base. None if no series is mapped."""
+    num = den = 0.0
+    for name, wt in source.items():
+        key = border_map.get(name)
+        if key is None or key not in now["prices"] or base["prices"].get(key, 0.0) <= 0.0:
+            continue
+        num += float(wt) * float(now["prices"][key]) / float(base["prices"][key])
+        den += float(wt)
+    if den <= 0.0:
+        return None
+    return num / den * float(now["inr_usd"]) / float(base["inr_usd"])
+
+
+def sector_prices(par: dict, nt: np.ndarray, now: dict, base: dict, premium_rel: float, demand: np.ndarray, cfg: dict,
+                  exposure: dict | None = None) -> np.ndarray:
+    """(S,) price of each sector relative to the handover month (T-0056 item 4, D2 section 6.2).
+
+    India-priced sectors follow India's wholesale index in Kerala rupees with the consumer pass-through `dom_passthrough` (A-BK-6b, weak):
+    dom = (wpi_now / wpi_base) ^ lambda. rice_food adds the open-market premium (A-MO2's food channel kept for rice). World-priced
+    sectors follow A-EC50: P = (1 - x) dom + x dom^(1 - phi) border^phi, x the share sold to the rest of the world, phi the pass-through of
+    the sovereign mode. Non-tradables: dom x demand ^ kappa (kappa = 0.3, A-EC20 monthly; demand is econ_m's `demand` multiplier, 1 = none)."""
+    from . import prices as pr
+    exposure = exposure if exposure is not None else pr.world_exposure(par)
+    phi = float(par.get("passthrough", {}).get(cfg.get("passthrough_mode", "sovereign"), 1.0))
+    lam = float(cfg["dom_passthrough"]["value"])
+    kappa = float(cfg["kappa"])
+    dom = (float(now["wpi"]) / float(base["wpi"])) ** lam
+    out = np.ones(len(SECTORS))
+    for j, s in enumerate(SECTORS):
+        src = par["price_source"].get(s)
+        if bool(nt[j]):
+            out[j] = dom * max(float(demand[j]), 1e-6) ** kappa
+        elif isinstance(src, dict):
+            b = border_index(src, base, now, cfg.get("border_map", {}))
+            if b is None:
+                out[j] = dom
+            else:
+                xs = float(exposure.get(s, 1.0))
+                out[j] = (1.0 - xs) * dom + xs * dom ** (1.0 - phi) * b ** phi
+        else:
+            out[j] = dom
+        if s == "rice_food":
+            out[j] *= float(premium_rel)
+    return out
+
+
+def cpi_relative(P: np.ndarray, cal, par: dict) -> tuple[float, np.ndarray]:
+    """(headline, (5,) by income quintile) CPI relative to the handover month: the plan's base budget shares w0 and Engel elasticities,
+    the lognormal quintile means (A-EC19, A-EC20). Weights are the model's base-year shares (a Laspeyres chain from the handover)."""
+    from . import prices as pr
+    P1 = np.asarray(P, float)[None, :]
+    one = np.ones(1)
+    head = float(pr.cpi(P1, cal.w0, cal.eps, one)[0])
+    q = pr.cpi_by_quintile(P1, cal.w0, cal.eps, one, par["prices"]["quintile_sigma"])[0]
+    return head, np.asarray(q, float)

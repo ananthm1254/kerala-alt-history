@@ -1,0 +1,44 @@
+# Banking kit parameters (T-0056, kits/banking.py). Every row is weak unless the source says otherwise; each carries a low-high range
+# (the sensitivity the report quotes) and the data it needs (NEEDS-DATA). Rs lakh, rates a share a year.
+version: 1
+
+# A-BK-1 (weak): the banks' credit-deposit ratio. Central 53.62% = R-B1 [W] all-reporting commercial banks, 31 Dec 1950: advances 535.39
+# over deposits 998.36 crore (the ratio of the opening sheet, A-LD1). It sits inside the [S] scheduled-bank range, 50.5% (Dec 1950) to
+# 60.3% (Mar 1951) (R-B1, Table 1A, verified 2026-10-25). India stands in for Travancore-Cochin.
+# NEEDS-DATA: Travancore-Cochin bank deposits and advances, 1948-56 (R-B1: NOT FOUND; R-B-X part 2: NOT FOUND).
+cd_ratio: {value: 0.5362, low_high: [0.50, 0.60], assumption: A-BK-1, weak: true}
+adjust_per_month: {value: 0.25, low_high: [0.10, 0.50], assumption: A-BK-1b, weak: true}    # share of the gap to the target closed a month
+
+# A-BK-3 (weak): the lending rate is the bank rate plus a spread; the deposit rate is the bank rate less a gap. No Travancore-Cochin
+# rates are in the research files. NEEDS-DATA: scheduled banks' lending and deposit rates, 1950-56 (RBI).
+lending_spread: {value: 0.025, low_high: [0.015, 0.04], assumption: A-BK-3, weak: true}
+deposit_rate_gap: {value: 0.01, low_high: [0.005, 0.02], assumption: A-BK-3b, weak: true}
+
+# Panic: how failures and runs reach the supply of credit (A-BK-5, weak). The target loan ratio falls by panic_k x panic; panic rises by
+# panic_per_share x (deposits lost or withdrawn over all deposits) and decays by panic_decay a month.
+panic_k: {value: 0.5, low_high: [0.25, 0.75], assumption: A-BK-5, weak: true}
+panic_per_share: 10.0
+panic_decay: 0.85
+
+# A-BK-2 (weak): small-bank failures. Count 136 small of 163 banks, the 1954 Banking Inquiry survey (R-B1 [W], RBI Report on Currency and
+# Finance 2006-07, Ch. III, para 3.49); the survey is 1954 and is used for 1952. The failure rate is sized so the expected failures
+# (136 x 3% = 4 a year) are of the order of 123 suspensions in Travancore-Cochin over 1926-52 (about 4.6 a year; R-B-X part 2, FLAGGED:
+# the count is ambiguous in the source, so it is a check only, never the parameter). Deposit share, capital ratio, losses: no source.
+# NEEDS-DATA: Travancore-Cochin bank failures by year 1948-56 and the small banks' share of deposits and capital.
+small_banks:
+  count: 136
+  of_total: 163
+  deposit_share: 0.20              # of all commercial-bank deposits; [0.10, 0.35]
+  failure_rate_year: {value: 0.03, low_high: [0.015, 0.05], assumption: A-BK-2, weak: true}
+  capital_ratio_ref: 0.15          # capital over loans of the small banks at the opening; [0.08, 0.20]
+  hazard_power: 2.0                # the hazard scales as (ref / ratio)^power
+  p_month_cap: 0.05
+  retain: 0.3                      # share of the margin kept as capital
+  loan_loss_year: {value: 0.01, low_high: [0.005, 0.03], assumption: A-BK-2b, weak: true}
+  loss_rate: {value: 0.30, low_high: [0.15, 0.50], assumption: A-BK-2c, weak: true}      # share of a failed bank's deposits the depositors lose
+  # a bus bank_run / bank_failed event from the hazards engine with no size (null) takes these (A-BK-5, weak)
+  run_share_default: 0.02          # of all deposits withdrawn in a run
+
+# Order-of-size checks only (flagged rows; never a parameter)
+checks:
+  suspensions_tc_1926_52: 123      # R-B-X part 2, FLAGGED (ambiguous count)

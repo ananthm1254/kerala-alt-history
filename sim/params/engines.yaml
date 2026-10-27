@@ -10,6 +10,7 @@
 - {key: agriculture_v2, module: kerala_sim.world.engines.agriculture_v2, class: AgricultureV2, enabled: true, phase: physical}
 - {key: health,      module: kerala_sim.world.engines.health,      class: Health,           enabled: true, phase: physical}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true, phase: market}
+- {key: money_v2,    module: kerala_sim.world.engines.money_v2,    class: MoneyV2,          enabled: true, phase: market}   # T-0056: the shadow twin, 1950-51
 - {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}
 - {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true, phase: public}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true, phase: exo}
@@ -25,6 +26,7 @@
 - {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true, phase: opinion}
 - {key: demography,  module: kerala_sim.world.engines.demography,  class: Demography,         enabled: true, phase: physical}
 - {key: econ_m,      module: kerala_sim.world.engines.econ_m,      class: EconMonthly,         enabled: true, phase: market}
+- {key: rbk,         module: kerala_sim.world.engines.rbk,         class: RBK,                enabled: true, phase: close}   # T-0056: the RBK sheet, before the ledger
 - {key: ledger,      module: kerala_sim.world.engines.ledger,      class: LedgerEngine,       enabled: true, phase: close}
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}

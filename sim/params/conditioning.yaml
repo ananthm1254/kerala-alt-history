@@ -15,3 +15,6 @@ health:
   years: [1949, 1950, 1951]               # conditioned span; the canon epidemics reach the engine from the bus (T-0054 item 3)
   bounds: [0.5, 3.0]                       # multiples of the beta of a focus (A-HE-1); an outbreak outside them is a clash, used, never clipped
   size_bounds: [0.25, 40.0]                # multiples of the median focus size, solved when beta at its bound is not enough (A-HE-1)
+money:
+  years: [1950, 1951]                     # T-0056: the twin's basket CPI is wedged to the canon CPI each month (A-CC-money-<label>); econ plans in the public phase, so the twin starts in February 1950
+  bounds: [0.9, 1.1]                      # the wedge (canon CPI over the basket's); outside it a clash record, used, never clipped
