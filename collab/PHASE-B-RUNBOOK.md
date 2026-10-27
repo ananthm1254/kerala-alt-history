@@ -10,6 +10,8 @@ session to do the full task end to end. You can act as an orchestrator and then 
 - **2026-10-26: batch 1 (T-0053, T-0056, T-0055, T-0060) runs in one Haiku session at medium effort, per
   `collab/PHASE-B-BATCH-1.md`.** The branches are stacked, the builder refreshes the draft specs itself and does not
   stop between tasks, and Claude reviews the stack at the end.
+- **2026-10-27: batch 2 (T-0060, T-0057, T-0058, T-0059, T-0061, T-0062, T-0063) runs in one Sonnet subagent at low
+  effort, per `collab/PHASE-B-BATCH-2.md`:** light tests per task, the full suite once at the end. T-0064 stays with Claude.
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and
