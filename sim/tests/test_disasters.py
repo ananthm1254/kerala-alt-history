@@ -196,7 +196,7 @@ def test_the_flood_reaches_each_handler_once(flood_year):
     assert len(flood) == 1
     fid = flood[0]["id"]
     who = sorted(h["engine"] for h in hist[7]["handled"] if h["event"] == fid)
-    assert who == ["agriculture", "demography", "econ_m"]
+    assert who == ["agriculture", "demography", "econ_m", "politics"]       # T-0059: politics handles the flood as news from 1952
     pairs = [(h["event"], h["engine"]) for m in range(1, 13) for h in hist[m]["handled"]]
     assert len(pairs) == len(set(pairs)), "an event reached a handler twice"
     assert not any(h["engine"] == "disasters" for m in range(1, 13) for h in hist[m]["handled"])         # canon landslides are for the shadow years only
