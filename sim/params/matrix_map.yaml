@@ -89,3 +89,15 @@ rows:
     from: {engine: development, path: development.month}
     to: {engine: development, path: development.month}
     test: c_W01
+  A02:
+    from: {engine: agriculture, path: agriculture.value}
+    to: {engine: econ_m, path: econ_m}
+    test: c_A02
+  A06:
+    from: {engine: agriculture, path: agriculture.mort_mult}
+    to: {engine: demography, path: demography.N}
+    test: c_A06
+  C01:
+    from: {engine: climate, path: climate.month}
+    to: {engine: agriculture, path: agriculture.food}
+    test: c_C01

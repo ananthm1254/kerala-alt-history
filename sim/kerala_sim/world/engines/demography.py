@@ -482,7 +482,8 @@ class Demography(BaseEngine):
     cadence = frozenset({"M"})
     phase = "physical"
     after = ("population",)
-    reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult")
+    reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult",
+             "~agriculture.mort_mult")         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
     writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes")
 
     def __init__(self) -> None:

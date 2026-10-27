@@ -67,3 +67,6 @@ known_conflicts:
   - {check: population, pair: [population, econ],
      reason: "the legacy population engine and the annual econ model project population separately",
      until: "T-0059"}
+  - {check: i6, pair: [econ_m, econ],
+     reason: "T-0053 A02 index (A-AG-v2-10, -11): the crop sectors move with agriculture's harvest value over the baseline, so the year's posts differ from the plan's annual flows by the 1952 season ratio (about 0.2 percent of the year's output at normal rain; fixD: +0.17 percent)",
+     until: "T-0056 / T-0060 (the plan takes agriculture's annual values at the close)"}

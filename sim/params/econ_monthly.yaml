@@ -27,4 +27,10 @@ rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: ri
 # The input registry (T-0051 item 4): channel inputs read through world.get; event inputs are in params/impacts/econ_m.yaml.
 # {name, multiplier: power|labour_days|damage|demand, channel: <World path>, lag: 0|1, sectors: [...] or all, form: <function in
 #  econ/monthly.py FORMS>, params: {...}, assumption: <id>}. Empty: output equals the unregistered output.
-inputs: []
+inputs:
+  - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-10}
+
+# T-0053 item 5 (A02, the output_from form), review fix A-AG-v2-10 (weak): the crop sector's month output is the plan's month output
+# x r_sector. r_sector is the ratio of agriculture's harvest value (agriculture.value, Rs lakh by crop) to the plan's value over the
+# latest harvest of that sector; it updates at each harvest and is 1.0 until the first native harvest. The monthly shape is the plan's;
+# agriculture sets the level. rice_food takes rice; coconut_coir takes the whole sector's ratio (weak; the coconut part is not split).

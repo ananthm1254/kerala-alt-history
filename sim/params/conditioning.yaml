@@ -8,6 +8,9 @@ demography:
   bracket: [0.01, 20.0]                    # bisection bracket (wide, so an out-of-bounds solution is found, not clipped)
   mortality: {bounds: [0.75, 1.25]}
   fertility: {bounds: [0.75, 1.25]}
+agriculture:
+  years: [1949, 1950, 1951]               # T-0053 item 4: the twin's rice seasons equal the canon harvest (A-CC-agriculture-<year>)
+  bounds: [0.75, 1.25]                     # multiples of the division-level season; outside them a clash record, used, never clipped
 health:
   years: [1949, 1950, 1951]               # conditioned span; the canon epidemics reach the engine from the bus (T-0054 item 3)
   bounds: [0.5, 3.0]                       # multiples of the beta of a focus (A-HE-1); an outbreak outside them is a clash, used, never clipped

@@ -168,7 +168,7 @@ def _head_flows(plan, model) -> dict[str, np.ndarray]:
 
 
 def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = None, release: np.ndarray | None = None,
-                 rice_import_lakh: float = 0.0, flows: dict | None = None) -> dict:
+                 rice_import_lakh: float = 0.0, flows: dict | None = None, overrides: dict | None = None) -> dict:
     """One month (1..12) of the planned year, by sector. `mult` maps a multiplier name (power, labour_days, damage,
     demand) to a scalar or an (S,) array. Returns arrays (D, S) 'utilisation', 'output', 'value', 'wage' and the flows
     (D,) 'wage_public', 'tax_direct', 'tax_indirect', 'gov_purchase', 'transfer', 'export', 'import_other', 'remittance'
@@ -182,6 +182,9 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
                        mult.get("damage", 1.0), mult.get("demand", 1.0))
     output = core.Y / 12.0 * util
     value = core.P * output
+    for j, v in (overrides or {}).items():                  # T-0053 item 5 (A02, the output_from form): the month's value of a sector
+        output[:, j] = np.where(core.P[:, j] > 0, float(v) / np.maximum(core.P[:, j], 1e-300), 0.0)
+        value[:, j] = core.P[:, j] * output[:, j]
     private = np.ones(len(SECTORS))
     private[PUBLIC] = 0.0
     out = {"month": m, "utilisation": util, "output": output, "value": value, "output_value": value.sum(axis=1)}

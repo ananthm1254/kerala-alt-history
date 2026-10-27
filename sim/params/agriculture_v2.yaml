@@ -1,0 +1,44 @@
+# Agriculture v2 (T-0053; D11 R2). Crops by division and taluk, stages, the food balance and the flood and drought responses.
+# Read by kerala_sim/world/kits/crops.py. Real figures: data/manual/crop_area_output_1951.csv (tagged there). Every other
+# number is a logged assumption (A-AG-v2-n, ENGINES.md) or a NEEDS-DATA line. Rice keeps A-AG1 and A-AG2 in economy_m.py.
+
+# A-AG-v2-6 (weak): the 1951 basis is the 1955-56 output of Table 2.7 (1951 has no figure); the area is the 1957-58 area of Table 2.6.
+basis: {area_year: 1957, output_year: 1955, year_1951_proxy: true}
+
+# A-AG-v2-7 (weak): the division split of each crop's area and output is the division's share of rural population (geography base,
+# pop2011 x (1 - urban)). No district table of crop areas exists before 1959-60 (R-B-AG, NOT FOUND); Canara's share is weak.
+division_split: rural_population
+
+# Crops in the table: sow / flower / harvest months (calendar, R-B-AG "Crop calendars", [W] KAU Package of Practices, modern
+# timing used for stage timing only). Rice harvests keep economy_m's CROPS months (virippu Aug-Sep, mundakan Dec-Jan, puncha
+# Mar-Apr) so the arrivals of A-AG6 do not move; the research calendar differs by about one month (DECISION, T-0053).
+crops:
+  rice_virippu:  {sow: [4, 5],  flower: [7],  harvest: [8, 9],   labour_days_per_ha: 90, season: virippu,  calendar: "[W]"}
+  rice_mundakan: {sow: [9, 10], flower: [11], harvest: [12, 1],  labour_days_per_ha: 90, season: mundakan, calendar: "[W]"}
+  rice_puncha:   {sow: [12, 1], flower: [2],  harvest: [3, 4],   labour_days_per_ha: 90, season: puncha,   calendar: "[W]"}
+  tapioca:  {sow: [4, 5],  flower: [11],  harvest: [1, 2, 3],  labour_days_per_ha: 40, calendar: "[W] 9-10 months"}
+  coconut:  {sow: [],      flower: [],    harvest: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], labour_days_per_ha: 30, calendar: "[W] all year"}
+  pepper:   {sow: [],      flower: [3],   harvest: [11, 12, 1],   labour_days_per_ha: 80, calendar: "[W] plains; hills Jan-Mar"}
+  arecanut: {sow: [],      flower: [],    harvest: [11, 12, 1, 2, 3], labour_days_per_ha: 60, calendar: "[W] ripe nuts Nov-Mar"}
+  cashew:   {sow: [],      flower: [12],  harvest: [2, 3, 4, 5],  labour_days_per_ha: 40, calendar: "[W] Feb-May"}
+  banana:   {sow: [4],     flower: [8],   harvest: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], labour_days_per_ha: 120, calendar: "NEEDS-DATA: banana calendar"}
+  pulses:   {sow: [6, 7],  flower: [9],   harvest: [11, 12],     labour_days_per_ha: 30, calendar: "NEEDS-DATA: pulses calendar"}
+
+# A-AG-v2-4 (weak): labour days per hectare (labour_days_per_ha above) are placeholders for the labour demand of T-0057; no tagged
+# source. NEEDS-DATA: person-days per hectare by crop, Travancore-Cochin and Malabar, 1950s.
+
+# A-AG-v2-5 (weak; X04 and the flood handler): the loss share of a flood event by crop and stage, the calibration check being the
+# 1961 flood's rice loss of about 6% of a year's rice (R-B-AG, Kerala 1963 Review p. 9). Stage order: sow, vegetative, flower, harvest.
+flood_loss_share:
+  rice: {sow: 0.02, vegetative: 0.06, flower: 0.10, harvest: 0.05}
+  other: {sow: 0.01, vegetative: 0.03, flower: 0.05, harvest: 0.02}
+drought_extra_loss_irrigation_failure: 0.10   # weak: an extra loss beyond the rain response when the event says irrigation has failed
+
+# A-AG-v2-2 (weak): tapioca covers part of the rice gap in a short month, up to its stock. Its share of a rice gap: 0.5 (weak).
+tapioca_substitute_share: 0.5
+# A-AG-v2-2 (weak): fresh tapioca roots as rice-equivalent (the calorie ratio of roots to milled rice, roughly 0.3; weak, no tagged source).
+# The crop table holds the fresh tonnes; a month's tapioca available to substitute is its monthly output times this ratio.
+tapioca_rice_equivalent: 0.3
+# A-AG-v2-3 (weak): adult-equivalent weights for rice need by age band (children and the elderly eat less than a man).
+adult_equivalent: {child_0_14: 0.6, adult_15_59: 1.0, elderly_60_plus: 0.8}
+# A-AG-v2-1 (weak): the taluk split is the taluk's rural population share within its division (A-AG-v2-7 above).
