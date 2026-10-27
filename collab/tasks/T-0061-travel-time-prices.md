@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -8,7 +8,7 @@ R-B-TT2 (1948 rail times and fares), both done
 
 # T-0061: Travel time between taluks by mode; taluk price differences
 
-**Draft.** Claude refreshes it against the merged T-0056 and T-0058 before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0059 (see the report's Spec refresh): a town-level network (11 towns), not taluks.
 
 ## Goal
 - Kerala has one price everywhere today (D10 M-1), and no notion of distance (G-5).
@@ -18,13 +18,9 @@ R-B-TT2 (1948 rail times and fares), both done
   - taluk price differences: rice in a highland taluk in a bad month costs more, by transport cost and local supply.
 - Migration (T-0063) and relief logistics (T-0055) read the matrix later.
 
-## Scope (to be confirmed)
-- `world/kits/network.py` (new: a graph and shortest paths by mode)
-- `world/engines/transport.py` (new; cadence annual, phase `public`)
-- `data/manual/network_1951.csv` (from R-B-TT)
-- `params/transport.yaml`
-- `econ/monthly.py` (taluk price wedges in the price block of T-0056 only)
-- tests
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/kits/network.py`, `kerala_sim/world/engines/transport.py` (new; annual, phase `public`), `params/transport.yaml`, `data/manual/network_1951.csv`
+- `params/engines.yaml`, `params/world_modes.yaml`, `params/schema.yaml`, `tests/test_transport.py`, `ENGINES.md`; `econ/monthly.py` is not touched (the wedge is normalised to a state mean of 1)
 
 ## Data and logged assumptions (user, 2026-10-25: the gaps stay as assumptions)
 Research is closed for this task: `research/gemini/R-B-TT-network-1951.md` and `research/R-B-TT2-travel-1950.md`.

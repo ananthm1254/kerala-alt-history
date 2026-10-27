@@ -176,6 +176,14 @@ Engine `capacity` (`world/engines/capacity.py`, kit `world/kits/capacity.py`, `p
 **Readers.** `health` multiplies its open beds per 1,000 by `~capacity.index["beds"]` from 1952 (A-HE-3's capacity term); T-0061 reads roads; D-edu will read teachers.
 **W02.** econ_m's `power` multiplier = 1 - shortfall x the sector class's intensity (four `inputs:` rows, form `power_shortfall`).
 
+## transport (T-0061)
+
+Engine `transport` (`world/engines/transport.py`, kit `world/kits/network.py`, `params/transport.yaml`, network `data/manual/network_1951.csv`), annual (January), phase `public`, after capacity. Mode: off to 1951-12, native from 1952-01.
+
+**Model.** An inter-town network of 11 market towns with road, rail and waterway edges (lengths and rail speeds from R-B-TT and the 1948 Bradshaw; weak rows labelled). Travel time (people) is the shortest time over all modes with a 2-hour change at a town; road speeds grow with the roads capacity index ** 0.3 (T-0058). The rice wedge of a town = the cheapest freight from Ernakulam plus a cart leg, over the price of a tonne, divided by the population-weighted mean so the state price level (the CPI) is unchanged.
+**Writes.** `transport.matrix` (hours, road speed multiplier), `transport.prices` (raw and normalised wedge, spread, weights). **Reads.** `~capacity.index`. For T-0063 (migration) and T-0055 (relief logistics) later.
+**Not built.** A taluk-level matrix (no taluk-to-town table in the research), the local rice stock gap in the wedge, the CPI effect.
+
 ## Planned (build when the story reaches them)
 **From 1947 the full plan is `sim/ENGINES-ROADMAP.md`:** 36 engines with cadence, data anchors, backtests and
 need-by dates, plus shared kits (hazard, tournament, founding, diffusion, cohort, project, negotiation, people).
@@ -466,6 +474,15 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-EM-W02 (T-0058) | Power shortfall = max(0, 1 - supply / base load) (development.power); the sector's utilisation x (1 - shortfall x intensity): modern manufacturing 0.9; construction, forestry-mining, IT 0.5; plantations, cashew, other traditional, trade-transport, coir 0.3; rice, fisheries, finance, public services 0.1. weak; NEEDS-DATA: the KSEB 1983 and 1987 cuts are not in data/manual/econ_kerala_power_kseb.csv (it starts in 2009-10). A `load_shedding` item at a 10% shortfall |
 | A-PO-L03 (T-0059) | The jobs grievance reads 0.10 x labour's unemployment rate over its rate at the handover (from 1952-01), not the level: labour's open rate (about 6.9%) and sentiment.py's educated job-seeker rate (calibrated near 0.10) are different measures. weak |
 | A-PO-I1 (T-0059) | News sizes of the new bus rows in params/impacts/politics.yaml: flood = the legacy landslide row; bank_failed = one-sixth of the legacy bank row; load_shedding and wage_settlement new. weak; NEEDS-DATA: any source for the political weight of these events |
+| A-TT-1 (T-0061) | A missing network segment is the rail or canal length times a detour factor of 1.08, or a labelled estimate in network_1951.csv (tag weak); a mode change at a town costs 2 hours. weak; NEEDS-DATA: road lengths between towns in 1951 |
+| A-TT-2 (T-0061) | Town price of rice = port price (Ernakulam) + the cheapest freight over the network + a 10-mile cart leg, over Rs 476 a tonne (agriculture's 1952 unit value); normalised to a population-weighted mean of 1. weak |
+| A-TT-3 (T-0061) | Road speeds, km/h: bus 25 (20-35), lorry 20 (15-30), bullock cart 3.5 (2.5-4.5), porter 3.0 (2.5-4.0). weak (R-B-TT2 1i: not found). Pending Claude's approval |
+| A-TT-4 (T-0061) | Waterway speeds, km/h: country boat 3.0 (2-4), launch 10.6 (8-14). weak; the launch is the 2024 Kollam-Alappuzha boat (85 km in 8 hours) [W]. Pending approval |
+| A-TT-5 (T-0061) | Passenger fares, Rs a mile: bus 0.06 (0.04-0.09), boat 0.03 (0.02-0.05); rail 3rd ordinary 0.019, 2nd 0.0625, 1st 0.125 [S] (1948 Bradshaw). Recorded, not used by the wedge. Pending approval |
+| A-TT-6 (T-0061) | Freight, Rs a ton-mile: rail 0.025 (0.015-0.040), lorry 0.12 (0.08-0.20), bullock cart 0.30 (0.20-0.50), country boat 0.04 (0.025-0.07). weak; rail about two paise a ton-mile (not in the tagged research). The 1952 rice spread is 1.98% (1.5 to 2.8 across the rail range). Pending approval |
+| A-TT-7 (T-0061) | 1951 motor vehicle stock: Travancore-Cochin about 12,000 (8,000-18,000), Malabar 40% of that; buses 15%, lorries 25%, cars 45%, two-wheelers 15%. Anchors: 1,241 registrations in ME 1124 [S], express buses 30 to 39 [S]. Recorded, not used. weak |
+| A-TT-8 (T-0061) | Town weights: the division's rural population share (A-AG-v2-7), split equally among its towns. weak |
+| A-TT-9 (T-0061) | Road speed multiplier = roads capacity index ** 0.3. weak |
 | A-EM4 | Share of a sector's labour days lost to a strike = persons x days / (employment x 25 working days), capped at 1, in the month the event is handled; the hazard labels map to sectors in params/impacts/econ_m.yaml (textile mills to modern manufacturing, state transport to trade and transport) (weak) | params/impacts/econ_m.yaml, econ/monthly.py | econ_m (Claude) |
 | A-EM5 | Imports other than rice are posted as the year's M (exports + absorption - income) / 12 less the month's rice import post; remittances flat; exports follow the sector's value (weak: the annual closure fixes the totals, the month shape is assumed) | econ/monthly.py | econ_m (Claude) |
 | A-EC43b | From 1952 econ's population is demography's total, its participation rate is its own rate x (the 15-59 share of demography.N over its value at the handover), its literacy is the share with schooling among the ages demography.edu covers. demography.act classes every person aged 15+ as an occupied class, so it cannot give a participation rate (weak) | world/engines/econ.py | econ (Claude) |
