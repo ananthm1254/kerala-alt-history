@@ -427,7 +427,8 @@ class Politics(BaseEngine):
         (folder / "news_active.json").write_text(
             json.dumps(self.news_active, indent=2), encoding="utf-8"
         )
-        (folder / "u0.json").write_text(json.dumps({"u0": getattr(self, "_u0", None)}), encoding="utf-8")
+        if getattr(self, "_u0", None) is not None:          # no file in the approved 1949-51 saves (the steer parity test lists the files)
+            (folder / "u0.json").write_text(json.dumps({"u0": self._u0}), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
