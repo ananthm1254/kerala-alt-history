@@ -13,6 +13,11 @@ session to do the full task end to end. You can act as an orchestrator and then 
 - **2026-10-27: batch 2 (T-0060, T-0057, T-0058, T-0059, T-0061, T-0062, T-0063) runs in one Sonnet subagent at low
   effort, per `collab/PHASE-B-BATCH-2.md`:** light tests per task, the full suite once at the end. T-0064 stays with Claude.
 - **2026-10-27: T-0053 to T-0063 reviewed and merged (704 pass).** Next: T-0065 (review fixes), then T-0064 (gate B).
+- **2026-10-27, handoff (the user: "Stop after this, the next steps will be done later by another session"):** a Sonnet
+  builder is building T-0065 on `phaseB/T-0065` (worktree `C:\Users\anant\kerala-agy\wt\T-0065`, report
+  `collab/reports/T-0065.md` on that branch, progress in `C:\Users\anant\kerala-agy\phaseB-progress.md`). The next
+  session: review T-0065 (§8), merge it, then T-0064 gate B. The user's review decisions are in `state/decisions.md`
+  (2026-10-27) and in the T-0064 and T-0065 specs. The full suite runs in parallel: `pytest -q -n auto --dist loadfile`.
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and
