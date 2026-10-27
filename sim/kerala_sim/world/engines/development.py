@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick
 from ..kits import development as devkit
+from ..kits.capacity import power_shortfall
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 LEDGER_HEAD = "Development Fund projects: running costs (new)"
@@ -164,7 +165,7 @@ class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
-    writes = ("development.month", "development.health", "development.education", "development.ledger")
+    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power")
     posts = (
         "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
         "dev_deposit", "interest:overdraft", "interest:private_credit", "default:private_credit",
@@ -266,6 +267,10 @@ class Development(BaseEngine):
         world.put("development.health", {"cdr_cut_per_1000": out["cdr_cut_per_1000"]}, self.key)
         world.put("development.education", {"spend_lakh": out["education_running_lakh"]}, self.key)
         world.put("development.ledger", list(self.ledger), self.key)
+        if tick.year >= 1952:                           # T-0058 (W02): from 1952 only, so the approved 1949-51 World state is unchanged (parity)
+            pw = out["power"]                           # the share of the base load the supply cannot serve
+            world.put("development.power", {"shortfall": power_shortfall(pw["supply_mw"], pw["base_load_mw"]), "supply_mw": pw["supply_mw"],
+                                            "base_load_mw": pw["base_load_mw"], "factor": pw["factor"]}, self.key)
 
         indicators = {
             "dev_account_edu_health_lakh": round(out["accounts"]["edu_health"], 1),

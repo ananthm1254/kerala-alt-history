@@ -30,6 +30,10 @@ rice_food_paddy_share: {from: benchmark_crops, crops: [rice, tapioca], paddy: ri
 inputs:
   - {name: crop_value_output, form: output_from, channel: agriculture.value, crops: {rice: rice_food, coconut: coconut_coir, cashew: cashew}, assumption: A-AG-v2-10}
   - {name: plantation_output, form: output_from, mode: index, channel: plantations.index, assumption: A-PL-1}   # T-0060 (P01): the sector's plan output x the price-induced quantity ratio
+  - {name: power_modern_mfg, multiplier: power, channel: development.power, lag: 1, sectors: [modern_mfg], form: power_shortfall, params: {intensity: 0.9}, assumption: A-EM-W02}
+  - {name: power_heavy, multiplier: power, channel: development.power, lag: 1, sectors: [construction_utilities, forestry_mining, it_business], form: power_shortfall, params: {intensity: 0.5}, assumption: A-EM-W02}
+  - {name: power_medium, multiplier: power, channel: development.power, lag: 1, sectors: [plantations, cashew, other_traditional, trade_transport_tourism, coconut_coir], form: power_shortfall, params: {intensity: 0.3}, assumption: A-EM-W02}
+  - {name: power_light, multiplier: power, channel: development.power, lag: 1, sectors: [rice_food, fisheries, finance_realestate, public_admin_edu_health], form: power_shortfall, params: {intensity: 0.1}, assumption: A-EM-W02}
   - {name: user_cost, multiplier: demand, channel: money.credit.user_cost_lag3, lag: 0, sectors: [construction_utilities, modern_mfg], form: relative_gap, params: {elasticity: -0.10, ref: 0.055, lo: 0.9, hi: 1.1}, assumption: A-BK-4}
   - {name: credit_supply, multiplier: demand, channel: money.credit.credit_index, lag: 0, sectors: [trade_transport_tourism, modern_mfg, construction_utilities], form: relative_gap, params: {elasticity: 0.3, ref: 1.0, lo: 0.7, hi: 1.05}, assumption: A-BK-5}
   - {name: india_growth, multiplier: demand, channel: money.credit.india_growth_factor, lag: 0, sectors: [modern_mfg, other_traditional, trade_transport_tourism], form: relative_gap, params: {elasticity: 0.5, ref: 1.0, lo: 0.9, hi: 1.1}, assumption: A-BK-8}

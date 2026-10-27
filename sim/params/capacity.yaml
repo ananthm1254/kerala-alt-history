@@ -1,0 +1,48 @@
+# Capacity by head (T-0058; F01 W02). Engine kerala_sim/world/engines/capacity.py, kit kits/capacity.py. Ids A-FC-n and A-EM-W02 are in sim/ENGINES.md.
+# Everything is `weak` unless tagged; R-B-FC (research/gemini/R-B-FC-unit-costs-1950-56.md) has no unit cost for beds, dispensaries, roads or school buildings.
+# Opening stocks (end of 1951, state totals). Teachers: schools 9,100 x 3 teachers a school. Schools: T-C 4,133 primary + 762 middle + 553 high = 5,448 in Feb 1953 [S]
+#   plus Malabar 3,577 elementary + 122 secondary in 1950-51 [W] = 9,147; Kerala 1956: 9,050 [S] (CSES WP 8). 9,100 sits between them. 3 teachers a school: NEEDS-DATA
+#   (R-B-FC has no teacher count; the Travancore section's 10,000+ primary teachers [S] is a floor: 10,000 / (about 60% of the schools) ~ 2.7 to 3).
+# Beds: Travancore more than 3,300 (1947) and more than 4,500 (1956) [S] (Kartha 2020), Kerala more than 7,600 at the end of the First Plan [S]; the Kerala 1952 figure
+#   interpolated from the Travancore path and scaled by Kerala/Travancore in 1956 (7,600 / 4,500 = 1.69) is about 6,700; 7,000 is used (health's A-HE-3 open beds per 1,000
+#   give about 7,700). Dispensaries and hospitals: Travancore 140 (1947) and 186 (1956) [S], Kerala 270 [S] at the end of the First Plan; 1952 about 240.
+# Road miles: Travancore-Cochin about 7,500 in 1951 [W] (census report not opened); Malabar not found, so the stock is T-C's (NEEDS-DATA).
+# delta: depreciation a year (weak); lag: months from spending to capacity (weak).
+# share_of_head: the part of the budget head that builds this stock (the rest is running cost not counted; the health head is split between beds and dispensaries, weak).
+heads:
+  teachers:
+    budget_head: "schools and the university"
+    share: 1.0
+    stock0: 27300.0
+    delta: 0.04
+    lag: 12
+    unit: teachers
+  beds:
+    budget_head: "institutions (health, research, KIRI)"
+    share: 0.7
+    stock0: 7000.0
+    delta: 0.04
+    lag: 24
+    unit: beds
+  dispensaries:
+    budget_head: "institutions (health, research, KIRI)"
+    share: 0.3
+    stock0: 240.0
+    delta: 0.03
+    lag: 12
+    unit: institutions
+  roads:
+    budget_head: "public works"
+    share: 1.0
+    stock0: 7500.0
+    delta: 0.05
+    lag: 18
+    unit: road miles (Travancore-Cochin)
+# The public works head carries the flood repair the disasters engine adds (add_to_head "public works"): it restores damage and is not new road, so it is taken out of the
+# head before the roads stock is fed (A-FC-4).
+exclude_relief_from: roads
+# W02 (A-EM-W02): the utilisation multiplier of sector s is 1 - shortfall x power_intensity[s]; shortfall = max(0, 1 - supply / base load) from development.month["power"].
+# Intensities are weak (NEEDS-DATA: the KSEB 1983 and 1987 cuts and their output effects are not in data/manual/econ_kerala_power_kseb.csv, which starts in 2009-10).
+power:
+  load_shedding_threshold: 0.10      # a bus `load_shedding` item when the shortfall reaches this share, once a spell
+  hours_per_day_at_full: 8.0         # hours of daily cut = shortfall x this (a 10% shortfall is 0.8 hours); weak

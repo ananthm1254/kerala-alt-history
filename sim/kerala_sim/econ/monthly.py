@@ -281,7 +281,12 @@ def _form_shortfall(value, params, ctx):
     return 1.0 - float(value)
 
 
-FORMS = {"identity": _form_identity, "shortfall_share": _form_shortfall}      # channel inputs: value read -> multiplier
+def _form_power(value, params, ctx):
+    """T-0058 (W02, A-EM-W02): 1 - shortfall x the sector class's power intensity, from the dict development.power publishes."""
+    return max(0.0, 1.0 - float(value["shortfall"]) * float(params["intensity"]))
+
+
+FORMS = {"identity": _form_identity, "shortfall_share": _form_shortfall, "power_shortfall": _form_power}      # channel inputs: value read -> multiplier
 
 
 def _form_persons_days(event: dict, params: dict, employment_persons: float, total_employment: float = 0.0) -> float:

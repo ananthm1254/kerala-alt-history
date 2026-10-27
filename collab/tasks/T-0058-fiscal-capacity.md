@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0051 and T-0055 merged; research R-B-FC (unit costs 1950–56, budget
 
 # T-0058: Fiscal capacity by head; the power shortfall into econ_m
 
-**Draft.** Claude refreshes it against the merged T-0051 and T-0055 before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0057 (see the report's Spec refresh).
 
 ## Goal
 - Only Development Fund projects add capacity today. Ordinary spending on schools, hospitals and roads builds nothing.
@@ -20,13 +20,11 @@ depends: T-0051 and T-0055 merged; research R-B-FC (unit costs 1950–56, budget
 - The capacities feed health (the T-0054 capacity term), education (`pop.edu` flows later in D-edu), and travel time
   (T-0061).
 
-## Scope (to be confirmed)
-- `world/kits/capacity.py`, `world/engines/capacity.py` (new; phase `public`, after econ)
-- `params/capacity.yaml`
-- `params/econ_monthly.yaml` (the `power` channel input)
-- `world/engines/development.py` (`power.shortfall` channel only)
-- `data/manual/unit_costs_1950_1956.csv` (from R-B-FC)
-- tests and matrix rows F01, W02
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/kits/capacity.py`, `kerala_sim/world/engines/capacity.py` (new; phase `public`), `params/capacity.yaml`
+- `kerala_sim/world/engines/development.py` (`development.power` only), `kerala_sim/world/engines/health.py` (the beds reader), `kerala_sim/econ/monthly.py` (the `power_shortfall` form), `params/econ_monthly.yaml` (four `power` input rows)
+- `params/engines.yaml`, `params/world_modes.yaml`, `params/schema.yaml`, `design/interaction_matrix.csv`, `params/matrix_map.yaml`, `tests/test_channels.py` (count), `tests/channels/c_F01.py c_W02.py`, `tests/test_capacity.py`, `ENGINES.md`
+- `data/manual/unit_costs_1950_1956.csv`: not created (R-B-FC has no usable unit cost for these stocks; the figures it has are in `params/capacity.yaml` comments)
 
 ## Items
 1. **Capacity per head.** Spending by head from econ's budget, divided by the unit cost, gives additions after a build
