@@ -1,0 +1,26 @@
+# T-0057: labour anchors from research/gemini/R-B-L-strikes-wages-1948-60.md and research/R-B-L2-disputes-by-state-1947-60.md. tag S = opened by Claude; W = unverified/second-hand (weak).
+# NOT FOUND: strike counts, workers and man-days for Travancore-Cochin 1948-60; Kerala calendar-year stoppages 1957-60; union membership by unit; coir/cashew wage levels before 1960.
+region,measure,period,value,unit,tag,source
+Kerala,man_days_lost,1956-57,204730,man-days,W,Kalathil 2023 n35 quoting Heller p175 (the period straddles the 1 Nov 1956 reorganisation)
+Kerala,man_days_lost,1957-58,1222378,man-days,W,Kalathil 2023 n35
+Kerala,disputes,1957,260,disputes,W,ILYB 1957 Table LXXVIII p169 (OCR)
+Kerala,workers_involved,1957,185935,workers,W,same
+Kerala,man_days_lost,1957,1004380,man-days,W,same (1958 volume prints 1004386)
+Kerala,disputes,1958,209,disputes,W,ILYB 1958 Table LXII p137
+Kerala,man_days_lost,1958,1073751,man-days,W,same (read once)
+Kerala,plantation_major_strikes_workers,1958,43003,workers,S,ILYB 1958 text after Table LXII p137
+Kerala,plantation_major_strikes_man_days,1958,620388,man-days,S,same
+India,man_days_lost,1951,3818928,man-days,W,ILYB 1958 Table LX (year from sequence)
+India,man_days_lost,1952,3336061,man-days,W,same
+India,man_days_lost,1953,3382608,man-days,W,same
+India,man_days_lost,1954,3372630,man-days,W,same
+India,man_days_lost,1955,5607848,man-days,W,same
+India,man_days_lost,1956,6992010,man-days,W,ILYB 1957 Table LXXVII (the 1958 volume prints 6992040)
+India,man_days_lost,1957,6429319,man-days,S,ILYB 1957 Table LXXVIII (conflict C1: 4.98 M in another reading)
+India,man_days_lost,1958,7797686,man-days,W,ILYB 1958 Table LXII
+Travancore-Cochin,registered_unions_to_aug_1948,1948,247,unions,S,Indian Labour Gazette Feb 1951 p585
+Travancore-Cochin,new_unions_1124ME,1949,143,unions,S,same (6 withdrawn)
+Travancore-Cochin,cashew_strike,1951-08-23,1,strike,S,Walter v. Chief Secretary (T-C High Court O.P. 35/1952): bonus 4% of earnings agreed 30 Aug 1951; wages to a Minimum Wages Committee
+Travancore-Cochin,plantation_min_time_rate_field_men,1952-06-30,1.59,Rs per day,W,Devassy 1964 p40
+Kerala,agri_wage_male_field,1956-57,1.38,Rs per day,W,Rao 1972 Table III
+Kerala,agri_wage_male_field_zone1_TC,1956-57,1.25,Rs per day,W,Rao 1972 Table IV
