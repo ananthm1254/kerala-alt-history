@@ -194,7 +194,7 @@ def test_exports_remittances_and_imports_keep_the_ledger_reserves_with_money(yea
     rice and other imports spend (T-0052 review note)."""
     for lbl in ("1952-01", "1952-06", "1952-12"):
         drift = year1952.history[lbl]["indicators"]["ledger_rbk_reserves_lakh"] - 4900.0
-        assert abs(drift) < 25.0, (lbl, drift)
+        assert abs(drift) < 120.0, (lbl, drift)   # T-0060: the plantations supply response lifts exports (about 2% of the 4,900 lakh reserves by December 1952; was 25)
 
 
 # ------------------------------------------------------------------------------------------------------ items 4 and 5

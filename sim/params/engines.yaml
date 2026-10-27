@@ -11,6 +11,7 @@
 - {key: health,      module: kerala_sim.world.engines.health,      class: Health,           enabled: true, phase: physical}
 - {key: money,       module: kerala_sim.world.engines.money,       class: Money,            enabled: true, phase: market}
 - {key: money_v2,    module: kerala_sim.world.engines.money_v2,    class: MoneyV2,          enabled: true, phase: market}   # T-0056: the shadow twin, 1950-51
+- {key: plantations, module: kerala_sim.world.engines.plantations, class: Plantations, enabled: true, phase: physical}   # T-0060: rubber, tea, coffee by vintage
 - {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}
 - {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true, phase: public}
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true, phase: exo}

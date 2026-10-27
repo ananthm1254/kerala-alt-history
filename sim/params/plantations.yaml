@@ -1,0 +1,108 @@
+# Plantations by vintage (T-0060, D03 D04 P01). Engine: kerala_sim/world/engines/plantations.py; kit: kits/vintage.py.
+# Every number is `weak` unless a tag says otherwise; ids A-PL-n are in sim/ENGINES.md. Change a number here, never an output.
+# Anchors: data/manual/plantations_1948_1960.csv (R-B-PL with its Resolutions). Real figures [S]/[W] as tagged there.
+start_year: 1949                  # the stock is built for 1949-01 and runs in shadow in 1949-51, native from 1952-01
+price_deflator: wpi_india         # A-PL-1: relative price = (price / its 1949 mean) / (WPI / its 1949 mean)
+reference_year: 1949
+# A-PL-1..A-PL-4, A-PL-8: the crop specs (kits/vintage.py Spec). cost_rel 1.0: tapping is normal when the real price is at its 1949 mean
+# (NEEDS-DATA: cost of production by crop; R-B-PL has South India tea cost 1950-53 [W] only). eps: the response of output to the real price,
+# low-high: rubber 0.08-0.30; tea 0.02-0.10; coffee 0.05-0.20 (NEEDS-DATA: no measured Kerala response; R-B-PL has no output series for 1949-52).
+# lam 1/12: the expected price adapts over about a year (D03 "replanting over 12 months and more"); delay 12 months from decision to planting.
+crops:
+  rubber:
+    mature_age: 7            # [W] Kurien 2001 p12 (tapping from year 7); ramp, peak and the decline are weak
+    ramp_years: 5
+    peak_kg_ha: 600.0
+    old_age: 25
+    life: 35                 # [W] yield life 25-30 years
+    floor: 0.5
+    eps: 0.15
+    tau_lo: 0.7
+    tau_hi: 1.3
+    cost_rel: 1.0
+    lam: 0.0833333333
+    eta: 1.0
+    cap: 3.0
+    delay: 12
+    n0_frac: 0.05
+    rep_frac: 0.03
+    replant_age: 30
+    first_planting: 1905
+    g: 0.04
+    sub_from: "1957-01"      # [S] Velimalai 1990 para 8: subsidy from 1957, 33,481 ha to 30 Sep 1974
+    sub_to: "1974-09"
+    sub_ha_yr: 1886.0        # 33,481 ha / 17.75 years (computed)
+  tea:
+    mature_age: 4
+    ramp_years: 3
+    peak_kg_ha: 1000.0
+    old_age: 50
+    life: 90
+    floor: 0.6
+    eps: 0.05
+    tau_lo: 0.9
+    tau_hi: 1.1
+    cost_rel: 1.0
+    lam: 0.0833333333
+    eta: 0.3
+    cap: 1.5
+    delay: 12
+    n0_frac: 0.003
+    rep_frac: 0.01
+    replant_age: 60
+    first_planting: 1880
+    g: 0.02
+  coffee:
+    mature_age: 4
+    ramp_years: 3
+    peak_kg_ha: 450.0
+    old_age: 30
+    life: 60
+    floor: 0.5
+    eps: 0.10
+    tau_lo: 0.8
+    tau_hi: 1.2
+    cost_rel: 1.0
+    lam: 0.0833333333
+    eta: 0.8
+    cap: 2.0
+    delay: 12
+    n0_frac: 0.02
+    rep_frac: 0.02
+    replant_age: 40
+    first_planting: 1880
+    g: 0.02
+# A-PL-5: the calibration targets. Solve a0_ha (the 1949-01 stock) so that the area at area_label equals the anchor, and scale so that the
+# output over the output year equals the anchor. Results are written below by `python -m kerala_sim.world.engines.plantations` (the tool prints them).
+anchors:
+  rubber: {area_label: "1956-03", area_ha: 78457.0, out_from: "1955-04", out_to: "1956-03", out_t: 21680.0}      # [S] 1955-56
+  tea:    {area_label: "1956-03", area_ha: 33826.0, out_from: "1955-04", out_to: "1956-03", out_t: 26615.0}      # [S] 1955-56
+  coffee: {area_label: "1957-03", area_ha: 18640.0, out_from: "1956-04", out_to: "1957-03", out_t: 4340.0}       # [W] 1956-57
+calibrated:                       # filled from the tool's output
+  rubber: {a0_ha: 45724.3, scale: 0.87068}
+  tea: {a0_ha: 33120.3, scale: 0.82176}
+  coffee: {a0_ha: 15332.3, scale: 0.66755}
+# A-PL-6 (weak): value of output at 1949 prices. Rubber and tea: the commodities engine's export base (params/commodities.yaml base_crore, Rs crore a
+# year at 1949 prices) divided by the model's 1949 output (A-CM1 holds export volumes at that level); coffee: its value share of the sector from
+# the A-EC15 price_source weights (params/econ_production.yaml plantations). Border value = tonnes x unit value x real relative price.
+unit_value: {from: commodities_export_base, coffee_from: econ_production_price_source}
+# A-PL-7 (weak): farm incomes. farm_gate: the share of the border value the grower receives before the duty. Tenure from R-B-PL: rubber estates
+# 55.35% of area and holdings under 2 ha 25% [W]; tea and coffee estate shares and the small share of the rest are weak (NEEDS-DATA: Plantation
+# Inquiry 1956 holdings tables). workers_per_ha: tea 3.005 (Tea Digest 1950, all-India labour / area, computed); rubber and coffee weak.
+# wage: Rs per day, 1952 minimum time rates for Travancore-Cochin [W] Devassy 1964 (field men 1.59, women 1.20; women tappers 1.41); days a year 300 (weak),
+# moved with Kerala's CPI after the handover (money.month cpi_kerala).
+farm_income:
+  farm_gate: 0.85
+  tenure:
+    rubber: {estate: 0.5535, small: 0.25, medium: 0.1965}
+    tea: {estate: 0.90, small: 0.07, medium: 0.03}
+    coffee: {estate: 0.80, small: 0.14, medium: 0.06}
+  workers_per_ha: {rubber: 0.8, tea: 3.005, coffee: 1.5}
+  wage_rs_day: {rubber: 1.41, tea: 1.40, coffee: 1.40}
+  days: 300
+  wage_cpi_from: "1952-01"
+# Division weights of the crops (A-PL-7b, weak): rural population of the division (as A-AG-v2-7) except tea, where Malabar (Wayanad) has 12,675 of 95,937
+# acres [S] (Plantation Inquiry 1956 Table VII, with Travancore-Cochin 83,262 acres) = 13.2%, and Canara none. Taluk weights within a division as A-AG-v2-1.
+tea_malabar_share: 0.1321
+# Econ_m link (P01): sector `plantations`; weights of the crops in the sector's quantity index = their value at 1949 unit values (A-PL-6).
+sector: plantations

@@ -93,6 +93,18 @@ rows:
     from: {engine: agriculture, path: agriculture.value}
     to: {engine: econ_m, path: econ_m}
     test: c_A02
+  D03:
+    from: {engine: drivers, path: drivers.month}
+    to: {engine: plantations, path: plantations.output}
+    test: c_D03
+  D04:
+    from: {engine: drivers, path: drivers.month}
+    to: {engine: plantations, path: plantations.farm_income}
+    test: c_D04
+  P01:
+    from: {engine: plantations, path: plantations.index}
+    to: {engine: econ_m, path: econ_m}
+    test: c_P01
   A06:
     from: {engine: agriculture, path: agriculture.mort_mult}
     to: {engine: demography, path: demography.N}
