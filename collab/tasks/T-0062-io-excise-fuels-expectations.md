@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -57,4 +57,4 @@ Four D10 gaps, all inside the monthly economy:
 - Check the excise head in econ's fiscal state.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27, partial: IO demand link and the expectations kit. Excise and fuels deferred to T-0062b after a data intake.

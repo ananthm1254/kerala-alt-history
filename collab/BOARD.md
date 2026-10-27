@@ -4,20 +4,21 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0065 | Phase B review fixes: small-bank spiral, RBK sheet, bank hazard overlap, unlogged parameters, 1975 rice halt | Sonnet builder | open | - | from the batch 1-2 review and the T-0056 sim-validator; before T-0064 |
 | T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | Haiku subagent (agy quota out) | reviewed (merged) | agy/T-0050 | 450 pass; P' fixture 35 diffs, all 1951-01..02 from approved canon; reference run kept out of git (22 MB); 1952 CPI spikes and zero hazards noted |
 | T-0052 | Money legs that close I-3; stock owners; I-5 and I-6 in World code (B-12b) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0052 | 486 pass; I-3 gap 8,087 → 0 lakh on the 1951 replay; reserves drift until exports and remittances are posted (T-0051, T-0056) |
 | T-0051 | econ_m native from 1952: input registry, flows by sector, plan order (B-12a) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0051 | 511 pass; econ_m native 1952; reserves hold at Rs 49 crore; demography anchor fixed to end-1951; World.lag not saved (to T-0054) |
 | T-0054 | Health v1: diseases, malaria stock model, mortality to demography (B-3) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0054 | 554 pass; sim-validator: merge with changes, all done; resume identical; malaria share 0.25; epidemics 0.25 a year; canon malaria effect larger than the kit (told the user) |
-| T-0053 | Agriculture v2: crops by taluk and stage, food balance, flood handlers (B-1) | Sonnet session phaseb-builder | open | - | ready; wave 3; R-B-AG first (D11) |
-| T-0056 | Money and banking v2: RBK sheet, banks, credit, CPI from econ_m (B-5) | Sonnet session phaseb-builder | draft | - | wave 3; refresh after T-0051/T-0052 (D11) |
-| T-0055 | Disasters engine and hazard outcome handlers (B-2) | Sonnet session phaseb-builder | draft | - | wave 4; R-B-DS (D11) |
-| T-0060 | Commodities supply response and plantations vintages (B-7) | Sonnet session phaseb-builder | draft | - | wave 4; R-B-PL (D11) |
-| T-0057 | Labour v1: bargaining, strikes as failed bargains, wages to prices (B-4) | Sonnet session phaseb-builder | draft | - | wave 5; R-B-L (D11) |
-| T-0058 | Fiscal capacity by head; power shortfall into econ_m (B-8) | Sonnet session phaseb-builder | draft | - | wave 5; R-B-FC (D11) |
-| T-0059 | Politics on channels; handlers replace politics_news; electorate from pop.N (B-6) | Sonnet session phaseb-builder | draft | - | wave 6 (D11) |
-| T-0061 | Travel time between taluks; taluk price differences (B-10) | Sonnet session phaseb-builder | draft | - | wave 6; R-B-TT (D11) |
-| T-0062 | IO links, excise, fuels, adaptive expectations (B-11) | Sonnet session phaseb-builder | draft | - | wave 7 (D11) |
-| T-0063 | Urbanisation: moves, reclassification, urban shares, urban and rural CPI (B-9) | Sonnet session phaseb-builder | draft | - | wave 7 (D11) |
+| T-0053 | Agriculture v2: crops by taluk and stage, food balance, flood handlers (B-1) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0053 | batch 1; 704 pass on the merged stack; rice import post restored by T-0056 |
+| T-0056 | Money and banking v2: RBK sheet, banks, credit, CPI from econ_m (B-5) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0056 | sim-validator: merge with changes -> T-0065; CPI base and twin target with the user |
+| T-0055 | Disasters engine and hazard outcome handlers (B-2) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0055 | bus double-fire fixed; Sep 1950 flood vs canon with the user |
+| T-0060 | Commodities supply response and plantations vintages (B-7) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0060 | 1955-56 anchors within 0.5% |
+| T-0057 | Labour v1: bargaining, strikes as failed bargains, wages to prices (B-4) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0057 | canon 0 strikes 1950-51 clash (gate B bundle); backtest lumpy |
+| T-0058 | Fiscal capacity by head; power shortfall into econ_m (B-8) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0058 | power shortfall 25% by 1958 (Sengulam stalls): with the user |
+| T-0059 | Politics on channels; handlers replace politics_news; electorate from pop.N (B-6) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged, partial) | phaseB/T-0059 | L03 + handlers; rest to T-0059b |
+| T-0061 | Travel time between taluks; taluk price differences (B-10) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged) | phaseB/T-0061 | town network; A-TT-3..7 approved as weak |
+| T-0062 | IO links, excise, fuels, adaptive expectations (B-11) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged, partial) | phaseB/T-0062 | IO + expectations; excise and fuels to T-0062b |
+| T-0063 | Urbanisation: moves, reclassification, urban shares, urban and rural CPI (B-9) | Sonnet sessions (batch 1 Haiku/Sonnet, batch 2 Sonnet subagent) | reviewed (merged, partial) | phaseB/T-0063 | U01-U02; 1975 rice halt to T-0065 |
 | T-0064 | Gate B: loops 1-4 in native 1952, 30-seed kickoff, retro-fill amendment bundle | Claude (inline) | draft | - | after wave 6; Claude + sim-validator (D11) |
 | T-0048 | Ledger and econ_m fixes from the validator review (A) | agy (items 1-3) → Haiku subagent (4-9) | reviewed (merged) | agy/T-0048 | no engine numbers change; parity, fixture and full suite pass; PHASE-B list in D8 B-12 |
 | T-0049 | Phase A test on 1949-51 against the approved runs | Claude (inline) | reviewed (merged) | main | parity 1951 holds; fresh 1947-51 run 99.1% identical, every difference from 1951 canon added after the 1950 run; econ_m inactive on the replay path |

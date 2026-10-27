@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -56,4 +56,4 @@ depends: T-0055 and T-0056 merged; research R-B-L (strikes, man-days lost, wage 
 - Confirm the price-block interface from T-0056.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27. Clash records for canon's 0 strikes in 1950-51 go to the gate B amendment bundle. The backtest is too lumpy and misses 1957 (order of size only).

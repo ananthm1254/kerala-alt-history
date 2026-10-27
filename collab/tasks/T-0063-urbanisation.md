@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -48,4 +48,4 @@ D9 §4.2:
 - Confirm the travel-time interface (T-0061).
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27, partial: U01 and U02. Reclassification, U08 and U09 deferred. The 1975-06 rice I-4 halt goes to T-0065.

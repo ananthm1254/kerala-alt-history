@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -50,4 +50,4 @@ depends: T-0051 merged; research R-B-PL (plantation vintages, yields, tapping re
 - Confirm the econ_m sector names.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27. Fits its 1955-56 anchors within 0.5%; reserves drift bar raised to 120 lakh for the export response (explained).

@@ -12,6 +12,7 @@ session to do the full task end to end. You can act as an orchestrator and then 
   stop between tasks, and Claude reviews the stack at the end.
 - **2026-10-27: batch 2 (T-0060, T-0057, T-0058, T-0059, T-0061, T-0062, T-0063) runs in one Sonnet subagent at low
   effort, per `collab/PHASE-B-BATCH-2.md`:** light tests per task, the full suite once at the end. T-0064 stays with Claude.
+- **2026-10-27: T-0053 to T-0063 reviewed and merged (704 pass).** Next: T-0065 (review fixes), then T-0064 (gate B).
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and

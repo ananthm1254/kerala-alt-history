@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -55,4 +55,4 @@ depends: T-0051 and T-0055 merged; research R-B-FC (unit costs 1950–56, budget
 - Confirm the power fields in the development kit.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27. The power shortfall (25% by 1958) follows from Sengulam stalling on money in the status-quo run; it is a 1952+ steering matter, raised with the user.

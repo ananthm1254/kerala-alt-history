@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -135,4 +135,4 @@ the weak placeholders in item 2 and list them.
 - `collab/reviews/validator-T-0041-T-0045.md` F12, the R-B-AG research file when it exists
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27 (main, batch 1-2 stack). 704 pass on the merged tree (parallel suite), P' and parity pass. A later T-0056 commit restores the rice import post that the v2 path had dropped. The July 1952 rice-stock dip is explained in the report.

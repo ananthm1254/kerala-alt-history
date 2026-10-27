@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -72,4 +72,4 @@ Research is closed for this task: `research/gemini/R-B-TT-network-1951.md` and `
 - Confirm the price-block interface from T-0056.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27, as a town network (11 towns). A-TT-3 to A-TT-7 central values approved by Claude as weak assumptions; the taluk matrix needs a taluk-to-town table.

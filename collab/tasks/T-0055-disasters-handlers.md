@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -69,4 +69,4 @@ their handlers, so that:
   houses are not found: weak, sized to the confirmed crop loss and a death toll of the 1961 order (R-B-DS instruction). R-B-X part 4 rows are all flagged: checks only.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27. The bus dispatch double-fire bug (since T-0050) is fixed. The Sep 1950 real-rain flood that canon lacks is with the user. Under-reproduces the 1961 flood and recent landslides (noted).

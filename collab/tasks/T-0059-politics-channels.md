@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -59,4 +59,4 @@ conditioning offset is a sentiment wedge per month, so approval equals canon.
 - Confirm the seat weights' source.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27, partial: L03 and the bus handlers. The twin, H05, E01, S01/PE01 and CPI by quintile are deferred (T-0059b).

@@ -1,4 +1,4 @@
-status: done
+status: reviewed
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -88,4 +88,4 @@ review: sim-validator (Opus) after Claude's review
 - Bank failure base rate: R-B1 [W] 1954 survey; the 123 suspensions of R-B-X part 2 are flagged (ambiguous) and used as a check only.
 
 ## Review
-<!-- Claude fills this in -->
+Reviewed and merged 2026-10-27; sim-validator: merge with changes. Fixes go to T-0065 (small-bank failure spiral, RBK sheet net -727 lakh, bank hazard overlap, unlogged parameters). The CPI base (433.1 against canon's flat 376) and the twin's conditioning target are with the user.
