@@ -254,7 +254,7 @@ def test_strike_event_reaches_labour_days_in_its_sector():
     applied = w.state["econ_m"]["inputs_applied"]
     assert applied["applied"]["strike"]["coconut_coir"] == pytest.approx(0.8, abs=1e-9)
     assert feb["coconut_coir"]["utilisation"] == pytest.approx(0.8, rel=1e-3)         # a flat seasonal profile; T-0062: coir also feels the IO demand of its users (0.99983 in January), so not exact
-    assert feb["cashew"]["utilisation"] == pytest.approx(1.0, rel=1e-9)
+    assert feb["cashew"]["utilisation"] == pytest.approx(1.0, rel=1e-3)           # T-0062: IO demand from its user (transport-trade) moves it by 5e-5
     others = [s for s in SECTORS if s not in ("coconut_coir",)]
     assert all(applied["applied"]["strike"].get(s) is None for s in others)
     assert base_value > 0
