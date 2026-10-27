@@ -1,4 +1,4 @@
-status: draft
+status: open
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0051 merged; research R-B-PL (plantation vintages, yields, tapping re
 
 # T-0060: Commodities supply response; plantations by vintage; export prices to farm incomes
 
-**Draft.** Claude refreshes it against the merged T-0051 (and T-0053, if merged) before dispatch.
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0055 (see the report's Spec refresh).
 
 ## Goal
 - Export prices move today, but output does not respond: the Korea boom changes duty and the fund, not tapping or
@@ -18,13 +18,14 @@ depends: T-0051 merged; research R-B-PL (plantation vintages, yields, tapping re
   - estate output into econ_m's plantation sector (P01);
   - export prices into farm incomes by taluk and tenure class (D04).
 
-## Scope (to be confirmed)
-- `world/kits/vintage.py`, `world/engines/plantations.py` (new; phase `physical`)
-- `params/plantations.yaml`
-- `world/engines/commodities.py` (supply-response hook only)
-- `params/econ_monthly.yaml` (the P01 `output_from` row)
+## Scope (exact; all under `sim/`)
+- `kerala_sim/world/kits/vintage.py`, `kerala_sim/world/engines/plantations.py` (new; phase `physical`)
+- `params/plantations.yaml`, `params/engines.yaml`, `params/world_modes.yaml`, `params/engine_versions.yaml` (rows)
+- `kerala_sim/world/engines/econ_m.py` (the `mode: index` branch of `output_from` only), `params/econ_monthly.yaml` (the P01 row)
+- `kerala_sim/world/engines/commodities.py`: NOT changed (the duty is read from `commodities.month`; the supply response is in plantations)
 - `data/manual/plantations_1948_1960.csv` (from R-B-PL)
-- tests and matrix rows D03, D04, P01
+- `design/interaction_matrix.csv`, `params/matrix_map.yaml`, `tests/test_channels.py` (count), `tests/channels/c_D03.py c_D04.py c_P01.py`,
+  `tests/test_plantations.py`, `ENGINES.md`
 
 ## Items
 1. **Vintages:** area by planting year from R-B-PL, a yield curve by age, and a tapping or plucking intensity that

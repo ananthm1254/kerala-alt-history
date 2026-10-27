@@ -1,0 +1,55 @@
+# T-0060: plantation anchors for Kerala (Travancore-Cochin, Malabar), from research/gemini/R-B-PL-plantations-1948-60.md, with its "Resolutions" (Claude, 2026-10-25).
+# tag: S = opened by Claude in the intake; W = unverified intake (weak). period "1955-56" is an April-March year. Kerala = the 1956 state unless noted.
+# Dropped by the Resolutions: rubber area 1950-51 (135,809 ha, basis conflict); Kerala tea 1956-57 (34,180 t, thousand lb mix-up). NOT FOUND: rubber area by planting year, yield by age, annual replanting 1948-60, Kerala output 1948-54.
+crop,measure,period,value,unit,tag,source
+rubber,area_planted,1955-56,78457,ha,S,Analytical Study on Agriculture in Kerala 1955-2014 s10.10 p110
+rubber,output,1955-56,21680,t,S,Analytical Study s10.10 p110
+rubber,area_planted,1960-61,122628,ha,W,Analytical Study s10.10 p110 (not checked)
+rubber,output,1960-61,23175,t,W,Analytical Study s10.10 p110 (not checked)
+rubber,area_planted,1965-66,154878,ha,W,Analytical Study s10.11 p111 (not checked)
+rubber,output,1965-66,46953,t,W,Analytical Study s10.11 p111 (not checked)
+rubber,replanting_cumulative_1957_to_1974_09,1957-1974,33481,ha,S,Velimalai Rubber Co. v. Agricultural Income-Tax Officer (Madras HC 1990) para 8
+rubber,replanting_subsidy,1957,2471,Rs per ha,S,same
+rubber,estate_share_of_area,1955-56,0.5535,share,W,Major Plantation Crops Ch.1 p22 (not opened)
+rubber,holdings_under_2ha_share_of_area,1955-56,0.25,share,W,Johnson 2018 p19 (not opened)
+rubber,price_ny_rss1,1948,21.9,US cents per lb,W,Vayagool 1967 Table 29
+rubber,price_ny_rss1,1949,17.6,US cents per lb,W,Vayagool 1967 Table 29
+rubber,price_ny_rss1,1950,41.3,US cents per lb,W,Vayagool 1967 Table 29
+rubber,price_ny_rss1,1951,60.9,US cents per lb,W,Vayagool 1967 Table 29
+rubber,price_ny_rss1,1952,38.6,US cents per lb,W,Vayagool 1967 Table 29
+tea,area_planted,1953-54,33696,ha,S,Plantation Inquiry Commission 1956 Table VII: Travancore-Cochin 83262 acres x 0.404686
+tea,output,1953-54,25700,t,S,same: 83262 acres x 681.42 lb/acre (about 25700 t)
+tea,area_planted,1955-56,33826,ha,S,Analytical Study s10.5 p104
+tea,output,1955-56,26615,t,S,Analytical Study s10.5 p104
+tea,malabar_wynaad_area,1953-54,5129,ha,S,Plantation Inquiry 1956 Table VII: 12675 acres
+tea,india_area,1950..1960,see rows below,ha,S,Tea Digest 1999 Table 1A p6
+tea,india_area,1950,315656,ha,S,Tea Digest 1999
+tea,india_production,1950,278212,t,S,Tea Digest 1999 (thousand kg)
+tea,india_production,1951,285399,t,S,Tea Digest 1999
+tea,india_production,1952,278671,t,S,Tea Digest 1999
+tea,india_production,1953,278777,t,S,Tea Digest 1999
+tea,india_production,1954,295519,t,S,Tea Digest 1999
+tea,india_production,1955,307704,t,S,Tea Digest 1999
+tea,india_production,1956,308719,t,S,Tea Digest 1999
+tea,india_production,1957,310802,t,S,Tea Digest 1999
+tea,india_production,1958,325225,t,S,Tea Digest 1999 (source year; the intake's row shift is dropped)
+tea,india_production,1959,325955,t,S,Tea Digest 1999
+tea,india_production,1960,312077,t,S,Tea Digest 1999
+tea,india_area,1957,323285,ha,S,Tea Digest 1999
+tea,india_area,1960,330738,ha,S,Tea Digest 1999
+tea,india_export_price,1950,4.10,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1951,4.66,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1952,4.30,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1953,4.59,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1954,6.43,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1955,6.82,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1956,6.01,Rs per kg,S,Tea Digest 1999
+tea,india_export_price,1957,6.15,Rs per kg,S,Tea Digest 1999
+tea,india_labour_per_ha,1950,3.005,persons per ha,S,Tea Digest 1999: 948598 daily labour / 315656 ha (computed)
+coffee,area_bearing,1956-57,18640,ha,W,Analytical Study s10.6 p105
+coffee,output,1956-57,4340,t,W,Analytical Study s10.6 p105
+coffee,india_bearing_area,1950-51,92523,ha,W,Coffee Board Database on Coffee 2013 Table 1.7
+coffee,india_output,1950-51,18893,t,W,same
+wage,plantation_min_time_rate_women_tappers_1952,1952-06,1.41,Rs per day,W,Devassy 1964 p40; Malayalam Plantations 1974 paras 2 58-59
+wage,plantation_min_time_rate_field_men_1952,1952-06,1.59,Rs per day,W,same
+wage,plantation_min_time_rate_field_women_1952,1952-06,1.20,Rs per day,W,same
