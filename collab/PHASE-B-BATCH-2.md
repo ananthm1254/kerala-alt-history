@@ -39,7 +39,7 @@ Research files live in `research/gemini/` and `research/`; the runbook §3 table
 2. Add to the progress file: `## Batch 2 (collab/PHASE-B-BATCH-2.md): stack on phaseB/T-0055. Now T-0060.`
 
 How to run Python: interpreter `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`,
-working directory `<worktree>\sim`, `PYTHONPATH=.`. Never `pip install`. Copy git-ignored data a test needs
+working directory `<worktree>\sim`, `PYTHONPATH=.`. Never `pip install` (pytest-xdist was installed once, on the user's say-so, 2026-10-27). Copy git-ignored data a test needs
 (`sim/data/raw/econ/`, `sim/data/processed/econ/`) from the main checkout into the worktree; never edit it there.
 
 ## The loop for each task
@@ -69,7 +69,7 @@ working directory `<worktree>\sim`, `PYTHONPATH=.`. Never `pip install`. Copy gi
 
 ## At the end of the batch: the one full suite
 1. On `phaseB/T-0063`, in a detached worktree (`git worktree add --detach C:\Users\anant\kerala-agy\wt\B2-full
-   phaseB/T-0063`, copy the ignored data in), run `python -m pytest -q 2>&1 | tail -15` (no `-x`, so every failure is
+   phaseB/T-0063`, copy the ignored data in), run `python -m pytest -q -n auto --dist loadfile 2>&1 | tail -15` (no `-x`, so every failure is
    listed; about 15 min; run it in the background and wait for it).
 2. Fix each failure on the branch of the task that caused it if you can tell, otherwise on `phaseB/T-0063`, committed
    as `T-NNNN fix: <what>`. A fix on a lower branch must then reach the top: do the same fix on `phaseB/T-0063` as a

@@ -57,11 +57,13 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
 2. **Worktree.** From the main checkout run
    `git worktree add C:\Users\anant\kerala-agy\wt\T-NNNN -b phaseB/T-NNNN main`. Work only inside that worktree.
    - Python: `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`, as the
-     interpreter only, with the working directory `<worktree>\sim` and `PYTHONPATH=.`. Never `pip install`.
+     interpreter only, with the working directory `<worktree>\sim` and `PYTHONPATH=.`. Never `pip install` (pytest-xdist is installed, 2026-10-27).
    - A test that needs a git-ignored data file (`sim/data/raw/econ/`, `sim/data/processed/econ/`): copy it from the
      main checkout into the worktree. Never edit it there.
 3. **Baseline.**
-   - Run the full suite in the background (`python -m pytest -q -x 2>&1 | tail -5`, about 8 min, 450 at T-0050) and
+   - Run the full suite in the background, in parallel on all cores
+     (`python -m pytest -q -n auto --dist loadfile 2>&1 | tail -5`: 704 tests in about 5.5 min at batch 2, against about
+     15 min serially; no test file is unsafe in parallel) and
      write the count in the report.
    - Run `python -m kerala_sim.world ref 1952` (about 12 s) for the reference.
 4. **A draft spec is refreshed first.** For T-0055 to T-0064:
