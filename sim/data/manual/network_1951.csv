@@ -1,0 +1,29 @@
+# T-0061: the inter-town network, c. 1951, from research/gemini/R-B-TT-network-1951.md and research/R-B-TT2-travel-1950.md. km = length; kmh = speed where the source gives one (rail, from the 1948 SIR
+# Bradshaw read by Claude, R-B-TT2 2b, derived from printed miles and times: 16.4 mph Quilon-Trivandrum, 17.0 Shoranur-Cochin passenger, 21.6 Shoranur-Calicut and 22.4 Calicut-Mangalore express);
+# a blank kmh uses the mode's A-TT-3/A-TT-4 speed in params/transport.yaml. tag S = opened by Claude; W = unverified intake; weak = an assumption of this task with its reason (A-TT-1:
+# a missing segment is the rail or canal length times a detour factor, or a labelled estimate). All 1948-51 except where noted. Quilon-Ernakulam rail was not open in 1951 (R-B-TT2 2b).
+# Nodes: town, port, division (for the population weights). Ernakulam is the port of entry (Cochin).
+a,b,mode,km,kmh,tag,source
+Trivandrum,Quilon,rail,65,26.4,W,Kollam-Trivandrum trunk line 65 km (R-B-TT 2B); speed 16.4 mph 1948 SIR Bradshaw p71 [S]
+Ernakulam,Trichur,rail,74,27.4,W,Shoranur-Cochin Harbour 107 km less Shoranur-Trichur 33 (R-B-TT 2B); speed 17.0 mph 1948 Bradshaw
+Trichur,Shoranur,rail,33,27.4,W,R-B-TT 2B; speed as Shoranur-Cochin
+Shoranur,Calicut,rail,86,34.8,W,Shoranur-Mangalore 86 km (R-B-TT 2B); speed 21.6 mph express 1948 Bradshaw p60 [S]
+Calicut,Cannanore,rail,89,36.0,W,175 less 86 (R-B-TT 2B); speed 22.4 mph express Calicut-Mangalore 1948 Bradshaw
+Cannanore,Mangalore,rail,132,36.0,W,307 less 175 (R-B-TT 2B); speed as above
+Shoranur,Palghat,rail,45,30.0,weak,Walayar-Shoranur nearly 55 miles within Palghat district (R-B-TT 2B [W]); the Palghat-Shoranur part is an estimate (A-TT-1); NEEDS-DATA
+Trivandrum,Quilon,road,70,,weak,rail 65 km x detour 1.08 (A-TT-1); the Quilon-Alleppey-Shertalai-Cochin coastal road is 92 miles (R-B-TT 1D [W])
+Quilon,Alleppey,road,85,,weak,boat 85 km (R-B-TT 3A [W] 2024 proxy) used for the road (A-TT-1)
+Alleppey,Ernakulam,road,63,,W,coastal road Quilon-Cochin 92 miles = 148 km (R-B-TT 1D) less Quilon-Alleppey 85
+Trivandrum,Kottayam,road,150,,weak,Main Central Road Trivandrum-Angamaly 156 miles = 251 km (R-B-TT 1D [W]) through Kottayam; the split is an estimate (A-TT-1); NEEDS-DATA
+Kottayam,Ernakulam,road,65,,weak,as above (the Angamaly end); NEEDS-DATA
+Alleppey,Kottayam,road,30,,weak,canal 17.5 miles = 28 km (R-B-TT 3A [W]) x 1.07
+Ernakulam,Trichur,road,80,,weak,rail 74 km x 1.08 (A-TT-1)
+Trichur,Palghat,road,80,,weak,Trichur-Coimbatore road through the Palghat gap (R-B-TT 1D [W]); length an estimate; NEEDS-DATA
+Trichur,Calicut,road,128,,weak,rail Trichur-Shoranur-Calicut 119 km x 1.08 (A-TT-1)
+Palghat,Calicut,road,120,,weak,estimate (A-TT-1); NEEDS-DATA
+Calicut,Cannanore,road,96,,weak,rail 89 km x 1.08 (A-TT-1)
+Cannanore,Mangalore,road,143,,weak,rail 132 km x 1.08 (A-TT-1)
+Trivandrum,Quilon,waterway,79,,S,TS canal Kovalam-Kollam reach 79 km (R-B-TT 3A [S])
+Quilon,Alleppey,waterway,85,,W,Kollam-Alappuzha passenger boat 85 km; 8 hours (R-B-TT 3A [W], a 2024 proxy)
+Alleppey,Kottayam,waterway,28,,W,Alleppey-Kottayam canal 17.5 miles (R-B-TT 3A [W])
+Alleppey,Ernakulam,waterway,60,,weak,Kollam-Kottapuram main line 168 km less Kollam-Alappuzha 85 = 83 km to Kottapuram (R-B-TT 3A [W]); Ernakulam is nearer; estimate (A-TT-1)

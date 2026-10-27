@@ -1,0 +1,53 @@
+# Travel time and taluk price wedges (T-0061; G-5, M-1). Engine kerala_sim/world/engines/transport.py, kit kits/network.py, network data/manual/network_1951.csv.
+# Every number is `weak` unless a tag says; each has a central value, a low-high range and its reason. R-B-TT and R-B-TT2 found NO speed, fare or freight rate for 1950-51
+# (R-B-TT2 sections 1i, 3e-3h, 4c-4h: NOT FOUND). Central values are the batch-2 builder's reasoning; Claude approves them at review (DECISION lines in the report).
+# A-TT-1: a missing segment is a rail or canal length times `detour`, or a labelled estimate in the CSV (tag weak). transfer_hours: the time to change mode at a town (weak).
+detour: 1.08
+transfer_hours: 2.0
+# A-TT-3 road speeds, km/h (average with stops, 1951 roads: mostly water-bound macadam and earth, ferries on the coast road):
+#   bus 25 (20-35): "buses run between almost all important places" (Census 1951 [S], qualitative); express services were being added (R-B-TT2 1e).
+#   lorry 20 (15-30): slower than a bus on the same road, loaded.
+#   bullock cart 3.5 (2.5-4.5): the bullocks' walking pace. head-load porter 3.0 (2.5-4.0).
+# A-TT-4 waterway speeds: country boat (vallam, kettuvallam) 3.0 (2-4) against current and wind; launch 10.6 (8-14): Kollam-Alappuzha 85 km in 8 hours [W] (a 2024 passenger boat, so an upper bound for 1951).
+# Rail: from the CSV (derived from the 1948 Bradshaw [S]); where blank, 26 km/h (16 mph MG passenger).
+speeds_kmh:
+  road: {bus: 25.0, lorry: 20.0, bullock_cart: 3.5, porter: 3.0}
+  waterway: {country_boat: 3.0, launch: 10.6}
+  rail: 26.0
+ranges_kmh:
+  road: {bus: [20, 35], lorry: [15, 30], bullock_cart: [2.5, 4.5], porter: [2.5, 4.0]}
+  waterway: {country_boat: [2.0, 4.0], launch: [8.0, 14.0]}
+# The time matrix is for people: bus on road, launch on waterway, train on rail.
+people: {road: bus, waterway: launch}
+# A-TT-5 passenger fares, Rs per mile: bus 0.06 (0.04-0.09) = about 1 anna a mile (weak; the only fare in the research is 0.5 chakram a mile for Travancore State Transport in 1938 [W]);
+# boat 0.03 (0.02-0.05) (weak); rail 3rd ordinary 3.6 pies a mile = 0.019 Rs, 2nd 1 anna = 0.0625, 1st 2 annas = 0.125 [S] (1948 Bradshaw). Recorded; the price wedge uses freight.
+fares_rs_mile: {bus: 0.06, boat: 0.03, rail_3rd: 0.019, rail_2nd: 0.0625, rail_1st: 0.125}
+fare_ranges: {bus: [0.04, 0.09], boat: [0.02, 0.05]}
+# A-TT-6 freight, Rs per ton-mile, 1951 (weak; R-B-TT2 3h NOT FOUND): rail 0.025 (0.015-0.040), lorry 0.12 (0.08-0.20), bullock cart 0.30 (0.20-0.50), country boat 0.04 (0.025-0.07).
+# Reasoning: rail goods earnings of the order of two paise a ton-mile in 1950-51 (not in the tagged research: NEEDS-DATA), lorries about five times rail, carts two to three times lorries, boats about 1.5 times rail.
+# The Cochin cart hire of 1 anna 9 pies a mile (1844/1961 [W]) is a ceiling for a passenger cart, not a goods rate.
+freight_rs_ton_mile: {rail: 0.025, lorry: 0.12, bullock_cart: 0.30, country_boat: 0.04}
+freight_ranges: {rail: [0.015, 0.040], lorry: [0.08, 0.20], bullock_cart: [0.20, 0.50], country_boat: [0.025, 0.07]}
+# A-TT-2: the town price of a tradable = the port price + the cheapest freight from the port over the network (rate x miles, the cheapest carrier on each leg), as a share of the price of a tonne.
+# For rice the port is Ernakulam (Cochin) and the tonne costs agriculture's unit value (Rs 476, 1952). `access_miles`: the first and last leg by bullock cart from the taluk to its town (weak, 10 miles at the consuming end).
+port: Ernakulam
+access_miles: 10.0
+rice_rs_per_tonne: 476.4
+# A-TT-7 the 1951 motor vehicle stock (recorded, weak; not used by the code): T-C about 12,000 (8,000-18,000) = the 1,241 registrations of ME 1124 [S] x about 10 years of life; Malabar about 40% of that. By type (weak):
+# buses 15%, lorries 25%, cars and jeeps 45%, two-wheelers 15%. Anchors: 1,241 new registrations (ME 1124); State Transport express buses 30 to 39 [S]. NEEDS-DATA: the Motor Vehicles Department stock.
+vehicles_1951: {total_tc: 12000, range_tc: [8000, 18000], malabar_share: 0.40, by_type: {bus: 0.15, lorry: 0.25, car: 0.45, two_wheeler: 0.15}}
+# Node population weights (A-TT-8, weak): the division's rural population share (as A-AG-v2-7), split equally among the division's nodes.
+nodes:
+  Trivandrum: travancore
+  Quilon: travancore
+  Alleppey: travancore
+  Kottayam: travancore
+  Ernakulam: cochin
+  Trichur: cochin
+  Palghat: malabar
+  Shoranur: malabar
+  Calicut: malabar
+  Cannanore: malabar
+  Mangalore: canara
+# Roads built: {year, a, b, km} edges added from that year (none in the status quo; the test adds one).
+projects: []
