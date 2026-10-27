@@ -1,0 +1,16 @@
+# Input-output links in econ_m (T-0062 item 1; D10 G-6). Code: kerala_sim/econ/io.py, the `io_demand` form in econ/monthly.py, rows in params/econ_monthly.yaml.
+# NO real Kerala input-output table is in the tagged research (the earliest Kerala IO tables date from the 1970s and are not in `research/` or `sim/data`): every number below is
+# a `weak` placeholder, and the structure (who sells to whom) is what a 13-sector IO table must show; the magnitudes are NEEDS-DATA (A-IO-1). Change a number here, never an output.
+# A-IO-1 (weak): sales[i][j] = the share of supplier i's output that is sold as an input to user j (the row of an IO table over gross output). The sum over j of a row is below 1;
+#   the rest of i's output is final demand. rice_food is not a user: its monthly utilisation carries the harvest calendar (a season, not a shock), so it cannot be read as one.
+# A-IO-2 (weak): one round a month. Supplier i's `demand` multiplier this month = 1 - sum_j sales[i][j] x (1 - utilisation of j last month). Flat utilisation (all 1.0) gives 1.0 for
+#   every supplier: the plan, the identities (I-6) and the reference are unchanged; only a shock to a user (a strike, a flood, a power cut, a price collapse) passes upstream.
+# The upstream direction only (a user's slump cuts its suppliers' demand). A supplier shortage hitting its users is not modelled (NEEDS-DATA).
+sales:
+  trade_transport_tourism: {coconut_coir: 0.04, cashew: 0.03, modern_mfg: 0.05, plantations: 0.03, construction_utilities: 0.04, fisheries: 0.02, other_traditional: 0.04}
+  modern_mfg: {construction_utilities: 0.15, trade_transport_tourism: 0.04, plantations: 0.04, fisheries: 0.03}
+  forestry_mining: {construction_utilities: 0.15, other_traditional: 0.15, modern_mfg: 0.05}
+  finance_realestate: {trade_transport_tourism: 0.05, modern_mfg: 0.04, construction_utilities: 0.03}
+  coconut_coir: {other_traditional: 0.08}
+  plantations: {modern_mfg: 0.03}
+  cashew: {trade_transport_tourism: 0.02}

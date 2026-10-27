@@ -1,4 +1,4 @@
-status: draft
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-10-25 by Claude
@@ -7,7 +7,7 @@ depends: T-0056 and T-0060 merged
 
 # T-0062: Input–output links in econ_m; excise and alcohol; fuels and the oil bill; adaptive expectations
 
-**Draft.** Claude refreshes it against the merged T-0056 and T-0060 before dispatch. It may be split in two
+**Refreshed 2026-10-27 by the batch-2 builder** against phaseB/T-0061. Split as allowed: IO and the expectations kit are built here; excise (G-14) and fuels (G-16) are deferred for want of research (see the report). It may be split in two
 (IO plus expectations; excise plus fuels) if the refresh shows it is too large for one run.
 
 ## Goal
@@ -21,13 +21,10 @@ Four D10 gaps, all inside the monthly economy:
 - **M-2, adaptive expectations:** households, firms and unions hold expected inflation, prices and wages, each with
   one smoothing parameter. T-0057 already uses the unions' one.
 
-## Scope (to be confirmed)
-- `econ/monthly.py` (the IO propagation step), `econ/io.py` (new)
-- `params/econ_io.yaml`, `data/manual/kerala_io_scaled.csv`
-- `world/kits/excise.py` (new), `params/excise.yaml`
-- `params/energy.yaml`, and the drivers' oil series (already in `sim/data`)
-- `world/kits/expectations.py` (new)
-- tests
+## Scope (exact; all under `sim/`)
+- `kerala_sim/econ/io.py` (new), `kerala_sim/econ/monthly.py` (the `io_demand` form), `params/econ_io.yaml`, `params/econ_monthly.yaml` (seven `inputs:` rows)
+- `kerala_sim/world/kits/expectations.py` (new), `tests/test_io_expectations.py`, `ENGINES.md`
+- Not built: `kits/excise.py`, `params/excise.yaml`, `params/energy.yaml`, `data/manual/kerala_io_scaled.csv` (no tagged source for an IO table, excise or household fuels)
 
 ## Items
 1. **IO:**

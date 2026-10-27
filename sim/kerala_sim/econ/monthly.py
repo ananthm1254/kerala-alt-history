@@ -340,6 +340,16 @@ def _form_relative_gap(value, params, ctx):
 
 FORMS["relative_gap"] = _form_relative_gap
 
+
+def _form_io_demand(value, params, ctx):
+    """T-0062 (G-6, A-IO-2): the supplier's demand multiplier from its users' utilisation of the month before (value = econ_m.sector_month)."""
+    from . import io
+    util = {s: float((row or {}).get("utilisation", 1.0)) for s, row in ((value or {}).get("sectors") or {}).items()}
+    return io.demand_factor(params["sector"], util)
+
+
+FORMS["io_demand"] = _form_io_demand
+
 MONEY_PATH = SIM / "params" / "money_v2.yaml"
 
 

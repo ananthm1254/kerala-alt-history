@@ -34,6 +34,14 @@ inputs:
   - {name: power_heavy, multiplier: power, channel: development.power, lag: 1, sectors: [construction_utilities, forestry_mining, it_business], form: power_shortfall, params: {intensity: 0.5}, assumption: A-EM-W02}
   - {name: power_medium, multiplier: power, channel: development.power, lag: 1, sectors: [plantations, cashew, other_traditional, trade_transport_tourism, coconut_coir], form: power_shortfall, params: {intensity: 0.3}, assumption: A-EM-W02}
   - {name: power_light, multiplier: power, channel: development.power, lag: 1, sectors: [rice_food, fisheries, finance_realestate, public_admin_edu_health], form: power_shortfall, params: {intensity: 0.1}, assumption: A-EM-W02}
+  # T-0062 (G-6, A-IO-1/2): a user's slump of last month lowers its suppliers' demand (params/econ_io.yaml); flat utilisation gives 1.0
+  - {name: io_trade_transport_tourism, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [trade_transport_tourism], form: io_demand, params: {sector: trade_transport_tourism}, assumption: A-IO-2}
+  - {name: io_modern_mfg, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [modern_mfg], form: io_demand, params: {sector: modern_mfg}, assumption: A-IO-2}
+  - {name: io_forestry_mining, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [forestry_mining], form: io_demand, params: {sector: forestry_mining}, assumption: A-IO-2}
+  - {name: io_finance_realestate, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [finance_realestate], form: io_demand, params: {sector: finance_realestate}, assumption: A-IO-2}
+  - {name: io_coconut_coir, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [coconut_coir], form: io_demand, params: {sector: coconut_coir}, assumption: A-IO-2}
+  - {name: io_plantations, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [plantations], form: io_demand, params: {sector: plantations}, assumption: A-IO-2}
+  - {name: io_cashew, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [cashew], form: io_demand, params: {sector: cashew}, assumption: A-IO-2}
   - {name: user_cost, multiplier: demand, channel: money.credit.user_cost_lag3, lag: 0, sectors: [construction_utilities, modern_mfg], form: relative_gap, params: {elasticity: -0.10, ref: 0.055, lo: 0.9, hi: 1.1}, assumption: A-BK-4}
   - {name: credit_supply, multiplier: demand, channel: money.credit.credit_index, lag: 0, sectors: [trade_transport_tourism, modern_mfg, construction_utilities], form: relative_gap, params: {elasticity: 0.3, ref: 1.0, lo: 0.7, hi: 1.05}, assumption: A-BK-5}
   - {name: india_growth, multiplier: demand, channel: money.credit.india_growth_factor, lag: 0, sectors: [modern_mfg, other_traditional, trade_transport_tourism], form: relative_gap, params: {elasticity: 0.5, ref: 1.0, lo: 0.9, hi: 1.1}, assumption: A-BK-8}
