@@ -15,6 +15,7 @@ hazards:
     section: economy
     importance: medium
     note: "A-HZ1: about one major strike a year in the coir and cashew belts in the 1940s (weak)"
+    native_until: "1951-12"     # T-0057: the labour engine owns strikes from 1952-01 (a strike is a failed wage bargain)
     mults:
       - {name: "CPK line", rule: {flag: cpk_parl, then: 0.9, else: 1.8}}
       - {name: "price squeeze", rule: {squeeze: infl_yoy, k: 4, x0: 0.08}}

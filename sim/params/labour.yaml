@@ -1,0 +1,49 @@
+# Labour v1 (T-0057; L01 L02 A04). Engine kerala_sim/world/engines/labour.py, kit kits/bargain.py. Everything is `weak` unless a tag says otherwise
+# (R-B-L: no strike series by state for 1948-60, no union membership by unit; the 1957-58 Kerala man-days are second-hand). Change a number here, never an output.
+# Ids A-LB-n are in sim/ENGINES.md.
+bargain:
+  profit_share: 0.5          # A-LB-1: share of the sector's above-normal output (capacity) claimed on top of the price rise
+  mil_weight: 0.3            # A-LB-1: militancy scales the demand by (1 - w + w m)
+  employer_passthrough: 0.5  # A-LB-2: share of the price rise the employers would pay
+  cap_lo: 0.5
+  cap_hi: 1.2
+  b0: 0.2                    # A-LB-3: Nash weight = b0 + b_density x density x militancy, within [b_lo, b_hi]
+  b_density: 0.9
+  b_lo: 0.1
+  b_hi: 0.8
+  strike_bonus: 0.1
+  p0: 0.10                   # A-LB-4: chance a round fails for reasons other than the gap
+  k: 1.0
+  gap0: 0.05
+  days0: 8.0                 # A-LB-5
+  fund_weeks: 2.0
+  days_min: 3.0
+  days_max: 60.0
+  round_months: 24           # A-LB-8: a unit meets every 24 months, or sooner when the price rise since the last settlement reaches `trigger`
+  trigger: 0.12
+  strikers_share: 0.6        # share of a unit's members who stop work
+  agri_eps: 0.15             # A-LB-6 (A04)
+  agri_adjust: 0.3
+  agri_window: 12
+# Units (A-LB-8). members = density x unit_share x the sector's workers in the plan. last = the month of the last settlement at the handover:
+# cashew 1951-09 ([S] Walter v. Chief Secretary 1952: conference of 30 Aug 1951, wages to a Minimum Wages Committee, 47 factories referred 26 Oct 1951); the others
+# 1951-01 (NEEDS-DATA). First rounds (`first_due`, weak; the plantations' is the 30 Jun 1952 minimum time rates [W] Devassy 1964) are staggered over 1952. density: NEEDS-DATA (R-B-L has beedi 5,000 of 75,000 in 1960 only).
+units:
+  coir:       {label: "coir (Alappuzha)",                    sector: coconut_coir,            share: 1.00, density: 0.30, militancy: 1.3, last: "1951-01", first_due: "1952-04"}
+  cashew:     {label: "cashew (Kollam)",                     sector: cashew,                  share: 1.00, density: 0.35, militancy: 1.2, last: "1951-09", first_due: "1952-10"}
+  plantations: {label: "plantations (the high ranges)",     sector: plantations,             share: 1.00, density: 0.45, militancy: 1.0, last: "1951-01", first_due: "1952-06"}
+  textiles:   {label: "textile mills (Thrissur and Kollam)", sector: modern_mfg,              share: 0.30, density: 0.40, militancy: 1.0, last: "1951-01", first_due: "1952-08"}
+  transport:  {label: "state transport",                     sector: trade_transport_tourism, share: 0.15, density: 0.40, militancy: 1.0, last: "1951-01", first_due: "1952-02"}
+  ports:      {label: "ports (Cochin)",                      sector: trade_transport_tourism, share: 0.05, density: 0.60, militancy: 0.8, last: "1951-01", first_due: "1952-11"}
+  public:     {label: "public service (Travancore-Cochin)",  sector: public_admin_edu_health, share: 0.80, density: 0.35, militancy: 0.6, last: "1951-01", first_due: "1952-12"}
+# A-CC-labour (conditioning, 1949-51): a militancy multiplier per year so that the expected strike count (sum of the rounds' failure probabilities at militancy 1)
+# equals canon's count (hazards.outcomes `strike`: 2 in 1949, none in 1950-51). Outside the bounds a clash record, used, never clipped. The 1952 militancy of each
+# unit is its base x the geometric mean of the three years' offsets, held within the bounds (A-LB-9).
+conditioning: {years: [1949, 1950, 1951], bounds: [0.5, 2.0], canon_strikes: {1949: 2, 1950: 0, 1951: 0}}   # canon_strikes: the `strike` hazard rows 'fired' in timeline/1949-1951 (2 in 1949: Mar plantations, Aug coir)
+# L02 (A-LB-10): the cost push on non-traded prices from `labour.month["real_wage_gap"]`: P_s x gap_s ^ (omega x beta_s), for the non-traded sectors with a unit
+# (the others have no organised wage to move). gap_s = the sector's wage index over the CPI since the handover. From `push_from`: the twin's CPI is canon's before.
+cost_push: {omega: 0.5, push_from: "1952-01", sectors: [trade_transport_tourism, public_admin_edu_health]}
+# Labour force (A-LB-7): labour owns the rule. Participation: the level is econ's own rate (A-EC43), moved by the working-age share (15-59) of demography.N
+# (A-EC43b); demography.act is not used (it classes everyone aged 15+ as occupied and is the electorate's class table). Unemployment = 1 - employed / force,
+# employed = the plan's workers by sector (econ_m employment).
+labour_force: {working_ages: [15, 60]}

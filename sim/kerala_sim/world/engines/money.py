@@ -26,7 +26,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month")
+    reads = ("agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
     writes = ("money.month", "money.credit")
     posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
     handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them

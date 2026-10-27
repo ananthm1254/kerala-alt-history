@@ -51,6 +51,26 @@ def now_point(world, reader: str, label: str, inr_per_krs: float) -> dict:
     return {"wpi": float(m["wpi_india"]) / float(inr_per_krs), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"])}
 
 
+def cost_push(world, reader: str, label: str, view) -> np.ndarray | None:
+    """T-0057 (L02, A-LB-10): P_s x gap_s ^ (omega x beta_s) for the non-traded sectors with an organised wage, gap_s = labour's sector wage index over the CPI
+    since the handover (`~labour.month`). None before push_from or when labour has not published (the twin's CPI is canon's before 1952)."""
+    from .labour import config as labour_config
+    cp = labour_config()["cost_push"]
+    if label < cp["push_from"]:
+        return None
+    try:
+        gap = (world.get("~labour.month", reader) or {}).get("real_wage_gap")
+    except KeyError:
+        return None
+    if not gap:
+        return None
+    out = np.ones(len(SECTORS))
+    for j, s in enumerate(SECTORS):
+        if s in cp["sectors"] and s in gap:
+            out[j] = float(gap[s]) ** (float(cp["omega"]) * float(view.cal.beta[j]))
+    return out
+
+
 def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_per_krs: float, view=None) -> dict | None:
     """One month's basket prices relative to `base` ({"wpi", "inr_usd", "prices", "premium"}). None if the year has no plan."""
     view = view if view is not None else world.by_key["econ"].plan_view(world, tick.year, replan=True)
@@ -60,7 +80,7 @@ def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_
     now = now_point(world, reader, tick.label, inr_per_krs)
     premium_rel = (1.0 + float(premium)) / (1.0 + float(base["premium"]))
     demand = demand_vector(world, reader)
-    P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg)
+    P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg, push=cost_push(world, reader, tick.label, view))
     head, q = monthly.cpi_relative(P, view.cal, view.par)
     return {"P": P, "head": head, "quintile": q, "now": now, "demand": demand, "premium_rel": premium_rel}
 
@@ -71,7 +91,7 @@ class MoneyV2(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     after = ("money",)
-    reads = ("money.month", "agriculture.food", "drivers.month", "~econ_m.sector_month")
+    reads = ("money.month", "agriculture.food", "drivers.month", "~econ_m.sector_month", "~labour.month")
     writes = ()
 
     def __init__(self) -> None:

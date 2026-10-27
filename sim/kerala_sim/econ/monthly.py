@@ -358,7 +358,7 @@ def border_index(source: dict, base: dict, now: dict, border_map: dict) -> float
 
 
 def sector_prices(par: dict, nt: np.ndarray, now: dict, base: dict, premium_rel: float, demand: np.ndarray, cfg: dict,
-                  exposure: dict | None = None) -> np.ndarray:
+                  exposure: dict | None = None, push: np.ndarray | None = None) -> np.ndarray:
     """(S,) price of each sector relative to the handover month (T-0056 item 4, D2 section 6.2).
 
     India-priced sectors follow India's wholesale index in Kerala rupees with the consumer pass-through `dom_passthrough` (A-BK-6b, weak):
@@ -376,6 +376,8 @@ def sector_prices(par: dict, nt: np.ndarray, now: dict, base: dict, premium_rel:
         src = par["price_source"].get(s)
         if bool(nt[j]):
             out[j] = dom * max(float(demand[j]), 1e-6) ** kappa
+            if push is not None:                                                  # T-0057 (L02, A-LB-10): the cost push of wage settlements
+                out[j] *= float(push[j])
         elif isinstance(src, dict):
             b = border_index(src, base, now, cfg.get("border_map", {}))
             if b is None:
