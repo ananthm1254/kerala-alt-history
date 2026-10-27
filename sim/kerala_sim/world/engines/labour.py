@@ -128,6 +128,7 @@ class Labour(BaseEngine):
         self.lf_ref: float | None = None
         self.lf_wa: float | None = None
         self.m52 = 1.0
+        self.emp_sector: list | None = None
         self.cap_hist: dict[str, deque] = {}
         self.canon = None
 
@@ -172,9 +173,11 @@ class Labour(BaseEngine):
             self.cpi_base = cpi
         cpi_rel = cpi / self.cpi_base
         p = self.cfg["bargain"]
-        view = world.by_key["econ"].plan_view(world, tick.year, replan=True)    # a World loaded mid-year has no published plan (resume test)
+        view = world.by_key["econ"].plan_view(world, tick.year)
+        if view is not None:                                    # the plan's workers by sector; kept (and saved) because a World loaded mid-year has no published plan
+            self.emp_sector = (np.asarray(view.plan.core.L, float)[0] * 1000.0).tolist()
         sectors = self._sector_names()
-        emp_sector = np.asarray(view.plan.core.L, float)[0] * 1000.0 if view is not None else None
+        emp_sector = np.asarray(self.emp_sector) if self.emp_sector is not None else None
         cap = self._capacity(world)
         events, bus = [], []
         struck_now = False
@@ -279,9 +282,9 @@ class Labour(BaseEngine):
     def _unemployment(self, world, view) -> tuple[float, float, float]:
         """A-LB-7: the force is fixed at the handover at employed / (1 - U0), U0 = econ's rate at the last close, then moves with the working-age population;
         employed = the plan's workers."""
-        if view is None:
+        if self.emp_sector is None:
             return 0.0, 0.0, 0.0
-        emp = float(np.asarray(view.plan.core.L, float)[0].sum())
+        emp = float(np.sum(self.emp_sector)) / 1000.0
         wa = self._working_age(world)
         if self.lf_ref is None:
             try:
@@ -297,7 +300,7 @@ class Labour(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         d = {"units": self.units, "cpi": self.cpi, "cpi_base": self.cpi_base, "offsets": self.offsets, "clashes": self.clashes, "agri_w": self.agri_w,
-             "agri_d": list(self.agri_d), "wa_ref": self.wa_ref, "lf_ref": self.lf_ref, "lf_wa": self.lf_wa, "m52": self.m52,
+             "agri_d": list(self.agri_d), "wa_ref": self.wa_ref, "lf_ref": self.lf_ref, "lf_wa": self.lf_wa, "m52": self.m52, "emp_sector": self.emp_sector,
              "cap_hist": {k: list(v) for k, v in self.cap_hist.items()}}
         (folder / "labour.json").write_text(json.dumps(d), encoding="utf-8")
 
@@ -311,3 +314,4 @@ class Labour(BaseEngine):
         self.agri_d = deque(d["agri_d"], maxlen=int(self.cfg["bargain"]["agri_window"]))
         self.wa_ref, self.lf_ref, self.lf_wa, self.m52 = d["wa_ref"], d["lf_ref"], d["lf_wa"], d["m52"]
         self.cap_hist = {k: deque(v, maxlen=12) for k, v in d["cap_hist"].items()}
+        self.emp_sector = d.get("emp_sector")
