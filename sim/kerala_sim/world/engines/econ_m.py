@@ -209,6 +209,12 @@ class EconMonthly(BaseEngine):
                 value = world.get(inp["channel"], self.key)
             except KeyError:
                 continue
+            if inp.get("mode") == "index":              # T-0060 (P01): the channel is {sector: ratio}, the price-induced quantity index
+                for sector, r in (value or {}).items():
+                    j = SECTORS.index(sector)
+                    overrides[j] = float(plan_value[j]) * float(r)
+                    applied.setdefault(inp["name"], {})[sector] = round(float(r), 6)
+                continue
             for crop, sector in inp["crops"].items():
                 j = SECTORS.index(sector)
                 ag = float((value or {}).get(crop, 0.0)) / monthly.LAKH_PER_CRORE          # crore, this month

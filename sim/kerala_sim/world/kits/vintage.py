@@ -115,7 +115,7 @@ class CropModel:
     scale: float = 1.0
     area: np.ndarray = field(default_factory=lambda: np.zeros(NY))
     base_area: np.ndarray = field(default_factory=lambda: np.zeros(NY))
-    queue: list = field(default_factory=list)            # [(new_ha, replant_ha)] decided, not yet planted (oldest first)
+    queue: list = field(default_factory=list)            # multipliers of the planting decided, not yet executed (oldest first)
     pe: float = 1.0
     hist: list = field(default_factory=list)             # the last 3 months' real relative prices
 
@@ -124,7 +124,7 @@ class CropModel:
         a = initial_area(spec, a0_ha, year)
         m = cls(spec=spec, scale=scale, area=a.copy(), base_area=a.copy())
         m.n0 = spec.n0_frac * a0_ha                       # ha a year, fixed at the start (A-PL-2)
-        m.queue = [(m.n0 / 12.0, 0.0)] * spec.delay      # the decisions of the months before the start were at the base rate
+        m.queue = [1.0] * spec.delay                      # the decisions of the months before the start were at the base rate (multiplier 1)
         return m
 
     def tau(self) -> float:
@@ -146,10 +146,10 @@ class CropModel:
         # decisions of this month, planted `delay` months on
         mult = min(s.cap, max(0.0, (self.pe / s.cost_rel) ** s.eta))
         n0 = getattr(self, "n0", 0.0)
-        new_d = n0 / 12.0 * mult
-        rep_d = s.rep_frac * old_area(s, self.area, year) / 12.0 * mult
-        self.queue.append((new_d, rep_d))
-        new_p, rep_p = self.queue.pop(0)
+        self.queue.append(mult)                          # the queue holds the decision's multiplier on the base rates
+        m_t = self.queue.pop(0)
+        new_p = n0 / 12.0 * m_t
+        rep_p = s.rep_frac * old_area(s, self.area, year) / 12.0 * m_t
         plant(self.area, year, new_p)
         got = fell_old(s, self.area, year, rep_p)
         plant(self.area, year, got)
@@ -171,13 +171,13 @@ class CropModel:
         return float(self.area[ages >= self.spec.mature_age].sum())
 
     def to_dict(self) -> dict:
-        return {"area": self.area.tolist(), "base_area": self.base_area.tolist(), "queue": [list(q) for q in self.queue],
+        return {"area": self.area.tolist(), "base_area": self.base_area.tolist(), "queue": list(self.queue),
                 "pe": self.pe, "hist": list(self.hist), "n0": getattr(self, "n0", 0.0), "scale": self.scale}
 
     def load_dict(self, d: dict) -> None:
         self.area = np.array(d["area"])
         self.base_area = np.array(d["base_area"])
-        self.queue = [tuple(q) for q in d["queue"]]
+        self.queue = [float(q) for q in d["queue"]]
         self.pe, self.hist, self.n0, self.scale = float(d["pe"]), list(d["hist"]), float(d["n0"]), float(d["scale"])
 
 

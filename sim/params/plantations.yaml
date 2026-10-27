@@ -79,9 +79,9 @@ anchors:
   tea:    {area_label: "1956-03", area_ha: 33826.0, out_from: "1955-04", out_to: "1956-03", out_t: 26615.0}      # [S] 1955-56
   coffee: {area_label: "1957-03", area_ha: 18640.0, out_from: "1956-04", out_to: "1957-03", out_t: 4340.0}       # [W] 1956-57
 calibrated:                       # filled from the tool's output
-  rubber: {a0_ha: 45724.3, scale: 0.86875}
-  tea: {a0_ha: 33120.3, scale: 0.82168}
-  coffee: {a0_ha: 15332.3, scale: 0.66963}
+  rubber: {a0_ha: 45724.3, scale: 0.87068}
+  tea: {a0_ha: 33120.3, scale: 0.82176}
+  coffee: {a0_ha: 15332.3, scale: 0.66755}
 # A-PL-6 (weak): value of output at 1949 prices. Rubber and tea: the commodities engine's export base (params/commodities.yaml base_crore, Rs crore a
 # year at 1949 prices) divided by the model's 1949 output (A-CM1 holds export volumes at that level); coffee: its value share of the sector from
 # the A-EC15 price_source weights (params/econ_production.yaml plantations). Border value = tonnes x unit value x real relative price.
