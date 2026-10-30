@@ -19,6 +19,8 @@ from ..kits import banking as bk
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
 from .money_v2 import price_month
+from .labour import canon_cpi
+from ..canon import CanonSource
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -200,11 +202,15 @@ class Money(BaseEngine):
                 "premium": float(self.ms.premium_prev)}
         dep, loans = self._ledger_bal(world, "bank", "deposits"), self._ledger_bal(world, "bank", "loans")
         book = bk.opening_book(bcfg, dep, loans)
+        # T-0065 item 7: the CPI base is the approved series' value at the handover (canon's end-1951 CPI), so a fresh run and the loaded approved
+        # World hand over the same number; a fresh run's own legacy CPI differs from it (the legacy engine loads the drivers' anchors, T-0056 finding 2).
+        approved = canon_cpi(CanonSource(), prev)
+        cpi_base = float(approved) if approved is not None else float(self.ms.cpi)
         rate0 = self._bank_rate(prev, cfg)
         lend0 = bk.lending_rate(rate0, bcfg)
-        return {"base": base, "cpi0": float(self.ms.cpi), "notes0": float(self.ms.notes_kerala_crore), "run_out_crore": 0.0,
-                "book": book.to_plain(), "ucc": [lend0, lend0, lend0], "lend0": lend0, "q": [float(self.ms.cpi)] * 5,
-                "dep": dep, "loans": loans, "cpi_prev": float(self.ms.cpi)}
+        return {"base": base, "cpi0": cpi_base, "notes0": float(self.ms.notes_kerala_crore), "run_out_crore": 0.0,
+                "book": book.to_plain(), "ucc": [lend0, lend0, lend0], "lend0": lend0, "q": [cpi_base] * 5,
+                "dep": dep, "loans": loans, "cpi_prev": cpi_base}
 
     def _step_v2(self, world, tick: Tick, rng, inr_per_krs: float, food: dict, events: list, event_val) -> Result:
         """The v2 month (D11 R2): prices from econ_m's basket (item 4), notes by the price level (A-BK-7), the banks' credit book, failures and
@@ -244,7 +250,7 @@ class Money(BaseEngine):
         L = v["loans"]
         bk.decay_panic(book, bcfg)
         sb = bcfg["small_banks"]
-        small_loans = L * float(sb["deposit_share"])
+        small_loans = L * bk.share(book, bcfg)
         p_fail = bk.failure_prob_month(bcfg, bk.capital_ratio(book, small_loans))
         n_own = int(rng.binomial(book.n_small_open, p_fail)) if book.n_small_open > 0 else 0
         draws = [{"kind": "bank_failure", "p": round(p_fail, 6), "n_open": book.n_small_open, "n_fail": n_own}]
@@ -252,25 +258,25 @@ class Money(BaseEngine):
         runs: list[tuple[float, bool]] = []
         for kind, size in self.pending:
             if kind == "failed":
-                failures.append((float(size) if size is not None else bk.mean_small_liabilities(bcfg, D, book.n_small_open), False))
+                failures.append((float(size) if size is not None else bk.mean_small_liabilities(bcfg, D, book), False))
             else:
                 runs.append((float(size) if size is not None else float(sb["run_share_default"]) * D, False))
         self.pending = []
         for _ in range(n_own):
-            failures.append((bk.mean_small_liabilities(bcfg, D, book.n_small_open), True))
+            failures.append((bk.mean_small_liabilities(bcfg, D, book), True))
         bus, ev_lines, posts = [], [], []
         loss_total = 0.0
         for liab, own in failures:
             loss = float(sb["loss_rate"]["value"]) * liab
             loss_total += loss
-            book.n_small_open = max(0, book.n_small_open - 1)
+            bk.fail_banks(book, bcfg, 1)                   # the survivors keep their own capital and share (T-0065 item 1)
             book.failed_total += 1
             book.lost_total_lakh += loss
             bk.add_panic(book, bcfg, liab / max(D, 1e-9))
             if own:
                 bus.append(make_event("bank_failed", self.key, tick, day=15, size={"liabilities_lakh": round(liab, 2)}))
                 ev_lines.append(self._event(tick, f"A small bank fails: Rs {liab:,.1f} lakh of liabilities; depositors lose Rs {loss:,.1f} lakh.", "low"))
-                if float(rng.random()) < 0.3:              # a failure sets off a run on the neighbours with probability 0.3 (A-BK-5, weak)
+                if float(rng.random()) < float(sb["run_prob_after_failure"]["value"]):     # a failure sets off a run on the neighbours (A-BK-5d, weak)
                     runs.append((float(sb["run_share_default"]) * D, True))
         run_total = 0.0
         for amount, own in runs:
@@ -292,7 +298,7 @@ class Money(BaseEngine):
             posts.append({"kind": "interest:bank_loans", "frm": "firm", "to": "bank", "amount_lakh": L * lend / 12.0})
         if D_eff > 0.0:
             posts.append({"kind": "interest:bank_deposits", "frm": "bank", "to": "hh", "amount_lakh": D_eff * dep_rate / 12.0})
-        bk.step_capital(book, bcfg, small_loans, lend, loss=loss_total)
+        bk.step_capital(book, bcfg, L * bk.share(book, bcfg), lend)      # the depositors' loss is not charged to the survivors' capital
         ci = bk.credit_index(L1, D_eff, bcfg)
 
         # notes: the price level (A-BK-7), and cash out in a run until it comes back the next month

@@ -6,7 +6,7 @@ engine is in the figure and the ledger's reserves equal the sheet's: `owner_drif
 the getter `money_reserves` reads `rbk.sheet` in a v2 month).
 
 rbk.sheet (Rs lakh): reserves, securities, notes, bank balances, government deposits, the Stabilisation Fund, `net` (assets less liabilities,
-the sheet's residual, shown never hidden), `cover_months` (reserves over the mean of the last `window` months' imports, M04) and `active`.
+zero by construction since T-0065: securities balance the sheet; `backing_pct` shows the reserves over the notes), `cover_months` (reserves over the mean of the last `window` months' imports, M04) and `active`.
 M04 (A-EC31, monthly): cover under `crisis_below` months raises a proposal of kind `reserve_crisis`, never canon.
 """
 from __future__ import annotations
@@ -51,17 +51,20 @@ class RBK(BaseEngine):
         bank_bal = bal("reserves", "bank_balances")
         gov_dep = bal("deposits", "gov_treasury")
         fund = bal("fund", "stabilisation_fund")
-        securities = bal("gov_debt_dom", "main")
         imports = sum(float(p["amount_lakh"]) for p in posts if str(p.get("kind", "")) == "import")
         self.imports_hist.append(imports)
         window = self.imports_hist[-int(cfg["window"]):]
         mean_imports = sum(window) / len(window)
         cover = reserves / mean_imports if mean_imports > 0.0 else None
-        assets = reserves + securities
         liabilities = notes + bank_bal + gov_dep + fund
+        # T-0065 item 2: securities are the balancing asset (the T-0056 spec; canon states the issue 100% backed and the RBK holds no other
+        # asset line in the ledger). The ledger's own `gov_debt_dom` held by the RBK is zero, so reading it left the sheet short by every
+        # liability beyond the reserves (-727 lakh each month). `backing_pct` (reserves over notes) is the number that carries information.
+        securities = liabilities - reserves
+        assets = reserves + securities
         sheet = {"label": tick.label, "active": True, "reserves_lakh": round(reserves, 6), "securities_lakh": round(securities, 6),
                  "notes_lakh": round(notes, 6), "bank_balances_lakh": round(bank_bal, 6), "gov_deposits_lakh": round(gov_dep, 6),
-                 "fund_lakh": round(fund, 6), "net_lakh": round(assets - liabilities, 6), "imports_lakh": round(imports, 3),
+                 "fund_lakh": round(fund, 6), "backing_pct": round(100.0 * reserves / notes, 3) if notes > 0.0 else None, "net_lakh": round(assets - liabilities, 6), "imports_lakh": round(imports, 3),
                  "cover_months": None if cover is None else round(cover, 4)}
         world.put("rbk.sheet", sheet, self.key)
         proposals = []

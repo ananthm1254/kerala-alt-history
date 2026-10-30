@@ -19,7 +19,9 @@ from ... import paths
 from ...econ import monthly
 from ...econ.state import SECTORS
 from .. import drivers
+from ..canon import CanonSource
 from ..contract import BaseEngine, Result, Tick
+from .labour import canon_cpi
 
 
 def conditioning_bounds() -> tuple[float, float]:
@@ -101,6 +103,7 @@ class MoneyV2(BaseEngine):
         self.clashes: list[dict] = []
         self.last: dict | None = None
         self.stepped = False
+        self.canon = None                              # a CanonSource, read lazily (the approved CPI series)
         self._view = None                              # the last plan seen: econ plans in the public phase, after this engine, in January
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
@@ -115,16 +118,21 @@ class MoneyV2(BaseEngine):
         legacy = world.get("money.month", self.key)
         food = world.get("agriculture.food", self.key)
         premium = float(food["open_market_premium"])
-        canon_cpi = float(legacy["cpi_kerala"])
+        # T-0065 item 7: the target is the approved series (canon's CPI, the one the end-1951 World carries), not the fresh replay's legacy CPI, which
+        # differs from it where the legacy engine has not loaded the drivers' anchors (T-0056 finding 2). Fallback: the legacy value, if the month is not covered.
+        if self.canon is None:
+            self.canon = CanonSource()
+        approved = canon_cpi(self.canon, tick.label)
+        canon_cpi_now = float(approved) if approved is not None else float(legacy["cpi_kerala"])
         if self.base is None:
             m = drivers.month(tick.label)
             self.base = {"wpi": float(m["wpi_india"]), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"]), "premium": premium}
-            self.cpi0 = canon_cpi
+            self.cpi0 = canon_cpi_now
         out = price_month(world, self.key, tick, self.base, premium, 1.0, view=view)
         if out is None:
             return Result()
         raw = self.cpi0 * out["head"]
-        wedge = canon_cpi / raw
+        wedge = canon_cpi_now / raw
         lo, hi = conditioning_bounds()
         if not (lo <= wedge <= hi):
             self.clashes.append({"label": tick.label, "wedge": wedge, "bounds": [lo, hi], "used": True})

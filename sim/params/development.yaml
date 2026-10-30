@@ -16,6 +16,14 @@ power:                                  # D1: industry needs power; hydro suppli
                                         # Malabar's ~1.5 MW give about 30 (1951 generation 163.8 MU = 18.7 MW average)
   base_load_growth_pa: 0.08             # A-51m: real sales grew 6% a year while supply was short (1948-51) and 11% in
                                         # 1951-56 including the aluminium smelter's doubling; 8% between
+  # T-0065 item 8, A-DV-P1 (weak; the user, 2026-10-27: "Add a weak supply path"): in the status-quo run the Fund's Sengulam stalls on money and
+  # the supply stayed at Pallivasal's 38.5 MW (a 25% shortfall by 1958). The default path puts Sengulam's 48 MW online in 1954 unless the steering changes
+  # it (set `enabled: false`, or move `online`). Real size and year: 48 MW (4 x 12 MW), commissioned 1954 (research/real-power-travancore-cochin-1948-1956.md
+  # section 3, Wikipedia/KSEB; A-51l in projects.yaml). The month is not in the sources: July is a weak midpoint. Counted once: when `hydro_sengulam`
+  # opens through the Fund the entry adds nothing (the project's own power_mw is counted). Later schemes: none, no tagged research.
+  # NEEDS-DATA: Kerala hydro capacity additions 1955-65
+  default_path:
+    - {id: sengulam_default, project: hydro_sengulam, mw: 48.0, online: "1954-07", enabled: true, assumption: A-DV-P1, weak: true}
 private_credit:                         # D2 (a): Industrial Bank credit line for local private firms (A-51n, Claude, weak)
   lend_max_lakh_pa: 30.0                # how fast local firms can take up the line
   loan_years: 7                         # as the World Bank's 7-year machinery loans (India 1949, Pakistan 1952;

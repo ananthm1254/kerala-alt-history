@@ -152,8 +152,12 @@ class Agriculture(BaseEngine):
             loss = max(0.0, loss - float(av2_impacts()["flood"]["climate_flag_loss"]))
         rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss)
         self._pending_loss, self._pending_log = 0.0, []
+        # T-0065 item 5: the kit never lets the stock go below 0 and reports the part of the month's need that stock, arrivals and imports could not
+        # meet as `clamped_t`. That rice was not eaten, so consumption_t is net of it (the ledger's rice account then closes in a famine month: the
+        # 1975-06 halt was this term missing from the post: expected stock -29,167 t, actual 0). The unmet need is the `shortfall` the mortality
+        # channel (A06) reads, so it is not hidden.
         food = {"need_t": need, "harvest_t": rec["harvest_t"], "imports_t": rec["imports_t"], "stock_t": self.fs.stock_t,
-                "consumption_t": rec["need_t"] - rec["tapioca_sub_t"], "losses_t": rec["harvest_t"] * ck.HANDLING_LOSS,
+                "consumption_t": rec["need_t"] - rec["tapioca_sub_t"] - rec["clamped_t"], "clamped_t": rec["clamped_t"], "losses_t": rec["harvest_t"] * ck.HANDLING_LOSS,
                 "tapioca_sub_t": rec["tapioca_sub_t"], "handover_t": handover_t, "stock_months": self.fs.stock_t / need,
                 "shortfall": rec["shortfall"],
                 "open_market_premium": rec["open_market_premium"]}

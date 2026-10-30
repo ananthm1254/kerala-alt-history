@@ -32,6 +32,7 @@ class BankBook:
     """The kit's own state (saved with money). Deposits and loans are read from the ledger each month; these are the rest."""
     n_small_open: int = 0
     small_capital: float = 0.0           # Rs lakh
+    small_share: float = 0.0             # the small banks' share of all deposits and loans now (it shrinks as they fail; 0 = not yet set)
     panic: float = 0.0                   # 0 .. 1, memory of recent failures and runs
     failed_total: int = 0
     lost_total_lakh: float = 0.0
@@ -48,8 +49,28 @@ class BankBook:
 
 def opening_book(cfg: dict, deposits_lakh: float, loans_lakh: float) -> BankBook:
     s = cfg["small_banks"]
-    small_loans = loans_lakh * s["deposit_share"]
-    return BankBook(n_small_open=int(s["count"]), small_capital=small_loans * s["capital_ratio_ref"])
+    small_loans = loans_lakh * float(s["deposit_share"]["value"])
+    return BankBook(n_small_open=int(s["count"]), small_capital=small_loans * float(s["capital_ratio_ref"]["value"]), small_share=float(s["deposit_share"]["value"]))
+
+
+def share(book: BankBook, cfg: dict) -> float:
+    """The small banks' present share of deposits and loans (a book saved before T-0065 has none: the opening share)."""
+    return book.small_share if book.small_share > 0.0 else float(cfg["small_banks"]["deposit_share"]["value"])
+
+
+def fail_banks(book: BankBook, cfg: dict, n: int = 1) -> None:
+    """`n` small banks close: the survivors keep their own capital and their own share of the business, so the group's capital and deposit share
+    both scale by (open - n) / open and the ratio of capital to loans is unchanged by the closure itself (T-0065 item 1). The depositors' loss is
+    theirs and the closed banks' own; it is not charged to the survivors' capital."""
+    book.small_share = share(book, cfg)
+    for _ in range(max(0, int(n))):
+        o = book.n_small_open
+        if o <= 0:
+            break
+        f = (o - 1) / o
+        book.small_capital *= f
+        book.small_share *= f
+        book.n_small_open = o - 1
 
 
 def lending_rate(bank_rate: float, cfg: dict) -> float:
@@ -87,28 +108,34 @@ def failure_prob_month(cfg: dict, cap_ratio: float) -> float:
     """A-BK-2: the monthly failure probability of one small bank, raised as its capital ratio falls under the reference."""
     s = cfg["small_banks"]
     p_m = 1.0 - (1.0 - float(s["failure_rate_year"]["value"])) ** (1.0 / 12.0)
-    ref = float(s["capital_ratio_ref"])
-    mult = (ref / max(cap_ratio, 1e-6)) ** float(s["hazard_power"])
+    ref = float(s["capital_ratio_ref"]["value"])
+    mult = (ref / max(cap_ratio, 1e-6)) ** float(s["hazard_power"]["value"])
     return min(float(s["p_month_cap"]), p_m * mult)
 
 
-def mean_small_liabilities(cfg: dict, deposits: float, n_open: int) -> float:
-    """Rs lakh of deposits in the average small bank still open."""
-    return deposits * float(cfg["small_banks"]["deposit_share"]) / max(1, n_open)
+def mean_small_liabilities(cfg: dict, deposits: float, book: BankBook) -> float:
+    """Rs lakh of deposits in the average small bank still open (the group's present share over the banks open)."""
+    return deposits * share(book, cfg) / max(1, book.n_small_open)
 
 
-def step_capital(book: BankBook, cfg: dict, small_loans: float, lending: float, loss: float = 0.0) -> None:
-    """Retained margin on the small banks' loans less their loan losses (a year's rate over twelve) and `loss` (Rs lakh)."""
+def step_capital(book: BankBook, cfg: dict, small_loans: float, lending: float) -> None:
+    """Retained margin on the small banks' loans less their loan losses (a year's rate over twelve). Below the reference ratio the banks keep the
+    whole margin (`retain_short`, no dividends: A-BK-2h); at or above it they keep `retain` (which covers the loan losses at the reference: tested) and
+    pay out what lifts the ratio above the reference (A-BK-2d). Growing loans dilute the ratio; the retention rebuilds it, so it stays near the
+    reference without being set (the 20-year kit test)."""
     s = cfg["small_banks"]
-    margin = small_loans * float(cfg["lending_spread"]["value"]) / 12.0 * float(s["retain"])
+    ref = float(s["capital_ratio_ref"]["value"])
+    keep = float(s["retain"]["value"]) if book.small_capital >= ref * small_loans else float(s["retain_short"]["value"])
+    margin = small_loans * float(cfg["lending_spread"]["value"]) / 12.0 * keep
     losses = small_loans * float(s["loan_loss_year"]["value"]) / 12.0
-    book.small_capital = max(0.0, book.small_capital + margin - losses - loss)
+    cap = book.small_capital + margin - losses
+    book.small_capital = min(max(0.0, cap), small_loans * ref)
 
 
 def decay_panic(book: BankBook, cfg: dict) -> None:
-    book.panic *= float(cfg["panic_decay"])
+    book.panic *= float(cfg["panic_decay"]["value"])
 
 
 def add_panic(book: BankBook, cfg: dict, share_of_deposits: float) -> None:
     """A failure or a run of `share_of_deposits` of all deposits adds to the panic memory (capped at 1)."""
-    book.panic = min(1.0, book.panic + float(cfg["panic_per_share"]) * max(0.0, share_of_deposits))
+    book.panic = min(1.0, book.panic + float(cfg["panic_per_share"]["value"]) * max(0.0, share_of_deposits))

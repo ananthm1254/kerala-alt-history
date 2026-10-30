@@ -7,6 +7,7 @@ import sys
 import numpy as np
 import pytest
 import yaml
+from kerala_sim.world.engines.labour import canon_cpi
 
 from kerala_sim import paths
 from kerala_sim.econ import monthly
@@ -75,6 +76,16 @@ def test_rbk_reserves_equal_the_ledgers_in_every_month(year1952):
         assert set(drift) <= {"gov_debt_dom"}, f"month {m}: {drift}"          # econ's debt moves at its December close (A-LD1 timing, T-0052)
         assert r["sheet"]["active"] and r["sheet"]["label"] == f"1952-{m:02d}"
         assert r["ledger"]["indicators"]["ledger_rbk_reserves_lakh"] == pytest.approx(r["sheet"]["reserves_lakh"], abs=0.006)
+
+
+def test_the_rbk_sheet_balances_and_shows_the_full_backing(year1952):
+    """T-0065 item 2: securities are the balancing asset, so net is about 0 from January 1952, and reserves over notes (backing) is shown."""
+    w, rec = year1952
+    for m, r in rec.items():
+        sh = r["sheet"]
+        assert abs(sh["net_lakh"]) < 1e-3, f"month {m}: {sh['net_lakh']}"
+        assert sh["securities_lakh"] == pytest.approx(sh["notes_lakh"] + sh["bank_balances_lakh"] + sh["gov_deposits_lakh"] + sh["fund_lakh"] - sh["reserves_lakh"], abs=1e-3)
+    assert rec[1]["sheet"]["backing_pct"] == pytest.approx(100.0, abs=3.0)       # canon: the issue is 100% backed at par
 
 
 def test_every_foreign_exchange_flow_is_in_the_reserves(year1952):
@@ -318,11 +329,20 @@ def test_the_failure_hazard_draws_each_month_and_its_bus_items_are_valid(year195
     assert w.state["money"]["credit"]["small_open"] == 136 - w.state["money"]["credit"]["failed_total"]
 
 
+def test_the_catalogue_bank_hazard_stops_at_1951_12_so_a_bk2_alone_fails_banks(year1952):
+    """T-0065 item 3: one source of failures from 1952."""
+    from kerala_sim.world.kits.hazard import load_catalogue
+    assert load_catalogue().hazards["bank"].native_until == "1951-12"
+    w, _ = year1952
+    for m in range(1, 13):
+        assert all(d.get("hazard") != "bank" for d in w.history[f"1952-{m:02d}"]["draws"])
+
+
 def test_the_failure_hazard_has_the_annual_rate_in_a_long_run():
     from kerala_sim.world.kits import banking as bk
     cfg = bk.load()
     rng = np.random.default_rng(7)
-    p = bk.failure_prob_month(cfg, cfg["small_banks"]["capital_ratio_ref"])
+    p = bk.failure_prob_month(cfg, cfg["small_banks"]["capital_ratio_ref"]["value"])
     n = sum(int(rng.binomial(136, p)) for _ in range(12 * 200))
     assert n / 200 == pytest.approx(136 * cfg["small_banks"]["failure_rate_year"]["value"], rel=0.1)
 
@@ -413,8 +433,10 @@ def test_the_conditioned_twin_reproduces_the_canon_cpi(replay):
     twin = replay.by_key["money_v2"]
     assert twin.clashes == [] and len(twin.wedges) == 13                      # 1950-02 .. 1951-02
     last = twin.last
-    assert last["cpi"] == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=1e-9)      # raw x wedge = the canon CPI
-    assert last["raw"] * last["wedge"] == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=1e-9)
+    approved = canon_cpi(CanonSource(), "1951-02")                            # T-0065 item 7: the target is the approved series, not the replay's legacy CPI
+    assert last["cpi"] == pytest.approx(approved, rel=1e-9)                   # raw x wedge = the canon CPI
+    assert last["raw"] * last["wedge"] == pytest.approx(approved, rel=1e-9)
+    assert approved == pytest.approx(replay.state["money"]["month"]["cpi_kerala"], rel=0.05)      # the legacy replay is near it, not necessarily on it
     assert all(0.9 <= x <= 1.1 for x in twin.wedges.values())
     assert twin.wedges["1950-02"] == pytest.approx(1.0)                       # the base month
     assert twin.export_state()["last_label"] == "1951-02"
@@ -445,3 +467,22 @@ def test_a_run_split_by_a_save_equals_the_unbroken_run(tmp_path):
             assert b["indicators"][k] == a["indicators"][k], f"{m} {k}"
         assert [d for d in b["draws"] if d.get("kind") == "bank_failure"] == [d for d in a["draws"] if d.get("kind") == "bank_failure"]
         assert [p for p in b["posts"] if p["engine"] == "money"] == [p for p in a["posts"] if p["engine"] == "money"]
+
+
+def test_a_fresh_run_to_1952_and_the_loaded_approved_world_hand_over_the_same_cpi(replay):
+    """T-0065 item 7: the twin is conditioned on the approved series, so the CPI that money v2 takes at 1952-01 is canon's end-1951 value on both paths."""
+    import copy
+    w = replay
+    import bt_phaseA_1949_51 as B
+    B.step_range(w, "1951-03", "1951-12", CanonSource(), {})
+    runner.step_month(w, Tick(1952, 1), canon_source=CanonSource())
+    fresh = w.state["money"]
+    wl, _ = _w1952()
+    _step(wl, 1)
+    loaded = wl.state["money"]
+    fv, lv = w.by_key["money"].v2, wl.by_key["money"].v2
+    assert fv["cpi0"] == pytest.approx(CANON_CPI_DEC_1951, rel=1e-9)
+    assert fv["cpi0"] == pytest.approx(lv["cpi0"], rel=1e-12)
+    # January itself still differs a little: the fresh run carries its own open-market premium and plan into the month (measured: 337.9 against 344.1,
+    # 1.8%); the base the month starts from is the same
+    assert fresh["month"]["cpi_kerala"] == pytest.approx(loaded["month"]["cpi_kerala"], rel=0.03)

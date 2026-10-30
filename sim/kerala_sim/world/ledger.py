@@ -461,7 +461,7 @@ class Ledger:
                         assets += amt
                     else:
                         liabilities += amt
-            scale_i = max(1.0, max(assets, liabilities))
+            scale_i = max(1.0, abs(assets), abs(liabilities))     # T-0065: abs(), so a large negative pair (households' deposits) gets its relative tolerance too
             if abs(assets - liabilities) > 1e-9 * scale_i:
                 posts = self._posts_by_label.get(label, [])
                 raise InvariantError(
