@@ -1,6 +1,6 @@
 # Gate B: the 1949–51 retro-fill amendment bundle (for the user)
 
-Written by Claude on 2026-10-30 (T-0064 item 4; D7 §3.4, §4, §6). **Nothing here is applied.** Each section gives one engine's
+Written by Claude on 2026-10-30 (T-0064 item 4; D7 §3.4, §4, §6). **Approved as recommended by the user on 2026-10-30 and applied** (`sim/params/canon_amendments.yaml`; state/decisions.md). Each section gives one engine's
 offsets, clashes and new detail for 1949–51. Each section ends with options and a recommendation, and you approve or amend
 each one.
 
@@ -36,8 +36,12 @@ about equal to Hindu growth (R-D1, Claude's proposal of 2026-10-25).
   Christians' share is lower by 1951. The size of the shift is computed when this option is chosen; it has not been run yet.
 - (c) Leave demography off for 1949–51.
 
-**Recommendation: (b).** It removes the clash at its cause and the 1952 jump with it. The month pages then gain the new
-detail.
+**Recommendation: (b).** It removes the clash at its cause. The month pages then gain the new detail.
+
+*Correction after applying it (2026-10-30):* the 1952 jump does **not** go away. The fertility offsets are now Hindu 1.14,
+Christian 1.09 and Muslim 1.06, so the native model is about 6–14% below canon's fertility in every community. The CBR still
+falls from 42.8 (1951, conditioned) to 39.2 (1952, native). It is listed as an alarm for the 1952 proposal (D7 §5) and as
+carry D-1 in `collab/reports/T-0064.md`.
 
 ## 2. Agriculture (crops other than rice)
 - Rice: the season multipliers are all within 0.99–1.02, with **no clash**. The canon rice harvest needs almost no offset.

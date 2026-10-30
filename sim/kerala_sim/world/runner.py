@@ -18,7 +18,7 @@ from .errors import EventError, ModeError, PostError, SchemaError
 from .events import is_made, load_taxonomy, reset_counters
 from .ledger import INSTITUTIONS, INSTRUMENTS
 from .modes import Modes
-from . import order, registry, schema
+from . import amendments, order, registry, schema
 from . import steer as S
 from .diff import diff as diff_runs, report_md as diff_report_md
 from .order import _phase_index
@@ -499,9 +499,9 @@ def write_run(world: World, period: str, tag: str = "", log: bool = True, summar
 
 
 REFERENCE_ROOT = paths.RUNS / "_ref"
-APPROVED_END_1951 = paths.RUNS / "world-1951-03_1951-12-month-1951-s1951" / "world_approved"
+APPROVED_END_1951 = paths.RUNS / amendments.APPROVED_1951_RUN / "world_approved"      # the amended World once built (A-CA-*)
 REFERENCE_SUMMARY = ("Phase B reference (D11 R3, not canon): native status quo, no steering directives, from the approved "
-                     "end-1951 World (world-1951-03_1951-12-month-1951-s1951/world_approved), seed {seed}.")
+                     "end-1951 World (" + amendments.APPROVED_1951_RUN + "/world_approved), seed {seed}.")
 
 
 def reference_dir(year: int, root: Path | None = None) -> Path:

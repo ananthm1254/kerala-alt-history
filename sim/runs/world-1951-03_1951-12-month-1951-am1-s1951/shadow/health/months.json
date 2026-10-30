@@ -1,0 +1,172 @@
+{
+ "1951-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.965,
+   "health_mort_mult_mean": 0.99996
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9736,
+   "health_mort_mult_mean": 0.99997
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 1.0026,
+   "health_mort_mult_mean": 1.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9832,
+   "health_mort_mult_mean": 0.99998
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9911,
+   "health_mort_mult_mean": 0.99999
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9788,
+   "health_mort_mult_mean": 0.99998
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9488,
+   "health_mort_mult_mean": 0.99994
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.972,
+   "health_mort_mult_mean": 0.99997
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9674,
+   "health_mort_mult_mean": 0.99996
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ },
+ "1951-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9832,
+   "health_mort_mult_mean": 0.99998
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-HE-1",
+   "A-HE-2",
+   "A-HE-3"
+  ],
+  "posts": []
+ }
+}

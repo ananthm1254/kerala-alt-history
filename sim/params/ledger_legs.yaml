@@ -45,7 +45,7 @@ overdraft_ok:
   - {institution: se, instrument: deposits, sub: main}
   - {institution: bank, instrument: reserves, sub: at_rbk}
   - {institution: rbk, instrument: reserves, sub: bank_balances}
-  - {institution: rbk, instrument: deposits, sub: fund_cash}
+  - {institution: rbk, instrument: deposits, sub: fund_cash}          # unused since T-0064 (the fund leg pays in reserves); kept for saved Worlds
   - {institution: gov, instrument: currency, sub: main}
   - {institution: firm, instrument: currency, sub: main}
   - {institution: se, instrument: currency, sub: main}
@@ -70,8 +70,12 @@ rules:
   - {kind: "repay", instrument: gov_debt_ext, type: pay}
   - {kind: "fund", type: pay, why: "commodities: duty and interest paid into the Fund, release paid out of it"}
   - {kind: "fund_release", type: pay, why: "commodities: the Fund pays growers' support out of its cash, through gov"}
-  - {kind: "fund", engine: development, type: legs, why: "the Fund pays the account credit out of its deposits at the banks",
-     legs: [{instrument: deposits, frm: rbk, to: bank, direction: decrease, frm_sub: fund_cash, to_sub: main}]}
+  # T-0064 (gate B bundle 3a, owner error): the Stabilisation Fund is a liability of the RBK, so it pays the Development Fund's
+  # account credit by crediting the banks' reserves (bank at_rbk and rbk bank_balances both rise), and the banks hold the new
+  # development_fund deposit against them. Before, the leg drew on an RBK deposit at the banks (`fund_cash`) that nothing ever
+  # funded, so it only ran negative (-911 lakh at end-1951 in the shadow ledger, -237.5 in native 1952).
+  - {kind: "fund", engine: development, type: legs, why: "the RBK pays the Fund's account credit in bank reserves",
+     legs: [{instrument: reserves, frm: bank, to: rbk, direction: increase, frm_sub: at_rbk, to_sub: bank_balances}]}
   # the Development Fund's own legs (engines/development.py account_posts)
   - {kind: "gov_purchase:development", type: own, engine_legs: ["dev_deposit:spend"]}
   - {kind: "interest:overdraft", type: own, engine_legs: ["dev_deposit:overdraft"]}

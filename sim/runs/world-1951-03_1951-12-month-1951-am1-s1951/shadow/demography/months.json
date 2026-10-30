@@ -1,0 +1,134 @@
+{
+ "1951-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.6019,
+   "demog_cbr_ann": 48.1,
+   "demog_cdr_ann": 16.56
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CC-demography-1951"
+  ],
+  "posts": []
+ },
+ "1951-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.6483,
+   "demog_cbr_ann": 48.08,
+   "demog_cdr_ann": 16.57
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.6947,
+   "demog_cbr_ann": 48.07,
+   "demog_cdr_ann": 16.57
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.7413,
+   "demog_cbr_ann": 48.05,
+   "demog_cdr_ann": 16.57
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.7879,
+   "demog_cbr_ann": 48.03,
+   "demog_cdr_ann": 16.58
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.8346,
+   "demog_cbr_ann": 48.02,
+   "demog_cdr_ann": 16.58
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.8814,
+   "demog_cbr_ann": 48.0,
+   "demog_cdr_ann": 16.59
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.9283,
+   "demog_cbr_ann": 47.99,
+   "demog_cdr_ann": 16.59
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 17.9753,
+   "demog_cbr_ann": 47.97,
+   "demog_cdr_ann": 16.6
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1951-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "demog_pop_m": 18.0224,
+   "demog_cbr_ann": 47.95,
+   "demog_cdr_ann": 16.61
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ }
+}

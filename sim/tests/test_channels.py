@@ -36,8 +36,12 @@ def test_every_exists_row_has_a_test_or_untestable_line():
 
 
 @pytest.mark.parametrize("row", ROWS)
-def test_channel(row, tmp_path):
+def test_channel(row, tmp_path, monkeypatch):
     mod = importlib.import_module(MAP["rows"][row]["test"])
+    if getattr(mod, "WITHOUT_AMENDMENTS", False):
+        # a mechanism test set in an amended canon month (T-0064, A-CA-1 pins 1951-03..12 prices): run it on the engines' own prices
+        from kerala_sim.world import amendments
+        monkeypatch.setattr(amendments, "money_month", lambda label: None)
     w0, _, measure0, signs = mod.build(tmp_path)
     base = measure0(w0)
     w1, perturb, measure1, _ = mod.build(tmp_path)

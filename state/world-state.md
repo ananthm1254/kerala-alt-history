@@ -40,7 +40,9 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Deep simulation, phase B done (gate B passed 2026-10-30, not canon).**
   - Report: `collab/reports/T-0064.md`.
   - The loops close in a native 1952 run from the approved end-1951 World. The carries are listed in the report.
-  - Waiting on the user: the 1949–51 amendment bundle, `collab/reports/T-0064-retrofill-bundle.md`. Nothing has been applied.
+  - The 1949–51 amendment bundle was approved as recommended and applied on 2026-10-30 (`sim/params/canon_amendments.yaml`).
+    1952 now starts from the amended World `world-1951-03_1951-12-month-1951-am1-s1951`: December 1951 CPI 383, WPI 433.1,
+    approval 33.6%, 4.18 m Christians at 1 Jan 1952. The September 1950 floods are added.
   - **Next: phase C**, the decision layer (`sim/design/D8-build-phase-A.md` C-0 to C-6). Canon resumes with 1952 after
     gate C.
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range

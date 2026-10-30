@@ -14,6 +14,7 @@ import numpy as np
 from ... import params, paths, shocks as shk
 from ... import periodkit as pk
 from ...engines import climate, demography
+from .. import amendments
 from ..contract import BaseEngine, Result, Tick
 
 POP0: float = 16.31e6 * (1 - 0.0244 * 4.5 / 12)
@@ -216,13 +217,18 @@ class PopulationDemography(BaseEngine):
         folder.mkdir(parents=True, exist_ok=True)
         div_groups = {k: dict(d.pop) for k, d in self.divs.items()} if self.divs is not None else None
         div_phi = {k: d.phi for k, d in self.divs.items()} if self.divs is not None else None
+        # A-CA-2 (canon amendment, 2026-10-30): a saved World carries the amended community split, so a World loaded from it
+        # (1952 on) projects from it. The split in memory is left alone, so the approved 1950-51 months replay unchanged.
+        if div_groups is not None:
+            div_groups = amendments.regroup(div_groups)
+        groups_by_year = {str(k): {w: amendments.regroup(g) for w, g in v.items()} for k, v in self.groups_by_year.items()}
         data = {
             "div_groups": div_groups,
             "div_phi": div_phi,
             "jan": {str(k): v for k, v in self.jan.items()},
             "vitals": {str(k): v for k, v in self.vitals.items()},
             "cdr_prev": self.cdr_prev,
-            "groups_by_year": {str(k): v for k, v in self.groups_by_year.items()},
+            "groups_by_year": groups_by_year,
             "dev_cut": self.dev_cut,
         }
         (folder / "population.json").write_text(json.dumps(data, indent=2), encoding="utf-8")

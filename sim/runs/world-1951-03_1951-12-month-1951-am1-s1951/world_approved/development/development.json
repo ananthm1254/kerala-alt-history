@@ -1,0 +1,795 @@
+{
+  "state": {
+    "accounts": {
+      "edu_health": 360.538241270156,
+      "industry_jv": 283.63895902878164,
+      "private_credit": 118.1019462336835
+    },
+    "projects": {
+      "tvm_medical_college": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 40,
+        "months_done": 5,
+        "cost_actual": 161.94153131913046,
+        "fund_need": 161.94153131913046,
+        "fund_paid": 20.24269141489131,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "polytechnic_alwaye": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 29,
+        "months_done": 5,
+        "cost_actual": 11.04968607809171,
+        "fund_need": 11.04968607809171,
+        "fund_paid": 1.9051182893261571,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "polytechnic_quilon": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 34,
+        "months_done": 5,
+        "cost_actual": 10.923952330644527,
+        "fund_need": 10.923952330644527,
+        "fund_paid": 1.6064635780359597,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "polytechnic_calicut": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 34,
+        "months_done": 5,
+        "cost_actual": 10.400897505528196,
+        "fund_need": 10.400897505528196,
+        "fund_paid": 1.52954375081297,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "rhc_batch_1": {
+        "status": "building",
+        "start_label": "1951-10",
+        "months_total": 13,
+        "months_done": 3,
+        "cost_actual": 11.766140258255444,
+        "fund_need": 11.766140258255444,
+        "fund_paid": 2.715263136520487,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "rhc_batch_2": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "rhc_batch_3": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "calicut_medical_college": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {
+          "0": "pending"
+        },
+        "finance_wait": {
+          "0": 0
+        }
+      },
+      "teacher_training": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "school_buildings": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "scholarships_abroad": {
+        "status": "running",
+        "start_label": "1951-08",
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 2.0833333333333335,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "hydro_sengulam": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 39,
+        "months_done": 5,
+        "cost_actual": 754.7449778284068,
+        "fund_need": 754.7449778284068,
+        "fund_paid": 96.76217664466755,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": true,
+        "finance": {
+          "0": "pending",
+          "1": "pending"
+        },
+        "finance_wait": {
+          "0": 5,
+          "1": 5
+        },
+        "_stalled_run": 0
+      },
+      "fact_expansion": {
+        "status": "building",
+        "start_label": "1951-08",
+        "months_total": 50,
+        "months_done": 5,
+        "cost_actual": 126.67067796343841,
+        "fund_need": 64.6020457613536,
+        "fund_paid": 6.46020457613536,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {},
+        "_stalled_run": 0
+      },
+      "alwaye_rare_earths": {
+        "status": "building",
+        "start_label": "1951-12",
+        "months_total": 20,
+        "months_done": 1,
+        "cost_actual": 107.40898638547705,
+        "fund_need": 75.18629046983393,
+        "fund_paid": 3.759314523491697,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {
+          "0": "secured"
+        },
+        "finance_wait": {
+          "0": 1
+        },
+        "_stalled_run": 0
+      },
+      "titanium_expansion": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {},
+        "finance_wait": {}
+      },
+      "cochin_dry_dock": {
+        "status": "planned",
+        "start_label": null,
+        "months_total": null,
+        "months_done": 0,
+        "cost_actual": null,
+        "fund_need": null,
+        "fund_paid": 0.0,
+        "stalled_months": 0,
+        "wait_loan_months": 0,
+        "wait_budget_months": 0,
+        "opened_label": null,
+        "fund_covers_loan": false,
+        "fund_first": false,
+        "finance": {
+          "0": "pending"
+        },
+        "finance_wait": {
+          "0": 0
+        }
+      }
+    },
+    "private": {
+      "outstanding": 12.145753991638564,
+      "capital": 12.438391998545837,
+      "lent_total": 12.5,
+      "defaults_total": 0.06160800145416259
+    },
+    "running_total_lakh": 0.0,
+    "loans": [
+      {
+        "project": "alwaye_rare_earths",
+        "source": "partner",
+        "principal": 32.222695915643115,
+        "outstanding": 32.222695915643115,
+        "rate_pct": 5.5,
+        "maturity_years": 8,
+        "grace_years": 2,
+        "start_year": 1951
+      }
+    ],
+    "debt_paid": {
+      "1952": {
+        "year": 1952,
+        "interest_lakh": 1.7722482753603714,
+        "principal_lakh": 0.0,
+        "total_lakh": 1.7722482753603714
+      }
+    }
+  },
+  "history": {
+    "1951-03": {
+      "label": "1951-03",
+      "active": false
+    },
+    "1951-04": {
+      "label": "1951-04",
+      "active": false
+    },
+    "1951-05": {
+      "label": "1951-05",
+      "active": false
+    },
+    "1951-06": {
+      "label": "1951-06",
+      "active": false
+    },
+    "1951-07": {
+      "label": "1951-07",
+      "active": false
+    },
+    "1951-08": {
+      "label": "1951-08",
+      "active": true,
+      "credited": {
+        "edu_health": 309.09337249654186,
+        "industry_jv": 309.09337249654186,
+        "private_credit": 103.03112416551397
+      },
+      "accounts": {
+        "edu_health": 303.61994242326193,
+        "industry_jv": 288.4488962523813,
+        "private_credit": 100.53112416551397
+      },
+      "private": {
+        "outstanding": 2.5,
+        "capital": 2.5,
+        "lent": 2.5,
+        "repaid": 0.0,
+        "defaults": 0.0,
+        "interest": 0.0,
+        "output_lakh_pa": 0.8250000000000001,
+        "jobs": 25.0
+      },
+      "projects": {
+        "tvm_medical_college": "building",
+        "polytechnic_alwaye": "building",
+        "polytechnic_quilon": "building",
+        "polytechnic_calicut": "building",
+        "rhc_batch_1": "planned",
+        "rhc_batch_2": "planned",
+        "rhc_batch_3": "planned",
+        "calicut_medical_college": "planned",
+        "teacher_training": "planned",
+        "school_buildings": "planned",
+        "scholarships_abroad": "running",
+        "hydro_sengulam": "building",
+        "fact_expansion": "building",
+        "alwaye_rare_earths": "planned",
+        "titanium_expansion": "planned",
+        "cochin_dry_dock": "planned"
+      },
+      "events": [
+        {
+          "kind": "start",
+          "id": "tvm_medical_college",
+          "name": "Trivandrum Medical College",
+          "label": "1951-08"
+        },
+        {
+          "kind": "start",
+          "id": "polytechnic_alwaye",
+          "name": "Alwaye Polytechnic",
+          "label": "1951-08"
+        },
+        {
+          "kind": "start",
+          "id": "polytechnic_quilon",
+          "name": "Quilon Polytechnic",
+          "label": "1951-08"
+        },
+        {
+          "kind": "start",
+          "id": "polytechnic_calicut",
+          "name": "Calicut Polytechnic",
+          "label": "1951-08"
+        },
+        {
+          "kind": "waiting for finance",
+          "id": "hydro_sengulam",
+          "name": "Sengulam hydro-electric scheme",
+          "label": "1951-08",
+          "source": "world_bank"
+        },
+        {
+          "kind": "waiting for finance",
+          "id": "hydro_sengulam",
+          "name": "Sengulam hydro-electric scheme",
+          "label": "1951-08",
+          "source": "colombo_canada"
+        },
+        {
+          "kind": "start",
+          "id": "hydro_sengulam",
+          "name": "Sengulam hydro-electric scheme",
+          "label": "1951-08"
+        },
+        {
+          "kind": "start",
+          "id": "fact_expansion",
+          "name": "FACT expansion, Alwaye",
+          "label": "1951-08"
+        }
+      ],
+      "power": {
+        "supply_mw": 38.5,
+        "base_load_mw": 30.0,
+        "available_mw": 8.5,
+        "need_mw": 0.0,
+        "factor": 1.0
+      },
+      "industry_output": {},
+      "jobs": 0.0,
+      "cdr_cut_per_1000": 0.0,
+      "education_running_lakh": 0.0,
+      "running_total_lakh": 0.0,
+      "spent_lakh": {
+        "edu_health": 5.473430073279946,
+        "industry_jv": 20.644476244160582,
+        "private_credit": 0.0
+      },
+      "external_secured_lakh": 0.0,
+      "reimbursed_lakh": 0.0,
+      "debt_outstanding_lakh": 0.0,
+      "strikes": [],
+      "overdraft_lakh": {
+        "industry_jv": 0.0
+      },
+      "skipped": []
+    },
+    "1951-09": {
+      "label": "1951-09",
+      "active": true,
+      "credited": {
+        "edu_health": 21.843006090441506,
+        "industry_jv": 21.843006090441506,
+        "private_credit": 7.28100203014717
+      },
+      "accounts": {
+        "edu_health": 319.9895184404235,
+        "industry_jv": 289.64742609866227,
+        "private_credit": 105.35220432066113
+      },
+      "private": {
+        "outstanding": 4.9640625,
+        "capital": 4.99375,
+        "lent": 2.5,
+        "repaid": 0.0296875,
+        "defaults": 0.0062499999999999995,
+        "interest": 0.010390625,
+        "output_lakh_pa": 1.6479375000000003,
+        "jobs": 49.9375
+      },
+      "projects": {
+        "tvm_medical_college": "building",
+        "polytechnic_alwaye": "building",
+        "polytechnic_quilon": "building",
+        "polytechnic_calicut": "building",
+        "rhc_batch_1": "planned",
+        "rhc_batch_2": "planned",
+        "rhc_batch_3": "planned",
+        "calicut_medical_college": "planned",
+        "teacher_training": "planned",
+        "school_buildings": "planned",
+        "scholarships_abroad": "running",
+        "hydro_sengulam": "building",
+        "fact_expansion": "building",
+        "alwaye_rare_earths": "planned",
+        "titanium_expansion": "planned",
+        "cochin_dry_dock": "planned"
+      },
+      "events": [],
+      "power": {
+        "supply_mw": 38.5,
+        "base_load_mw": 30.0,
+        "available_mw": 8.5,
+        "need_mw": 0.0,
+        "factor": 1.0
+      },
+      "industry_output": {},
+      "jobs": 0.0,
+      "cdr_cut_per_1000": 0.0,
+      "education_running_lakh": 0.0,
+      "running_total_lakh": 0.0,
+      "spent_lakh": {
+        "edu_health": 5.473430073279946,
+        "industry_jv": 20.644476244160582,
+        "private_credit": 0.0
+      },
+      "external_secured_lakh": 0.0,
+      "reimbursed_lakh": 0.0,
+      "debt_outstanding_lakh": 0.0,
+      "strikes": [],
+      "overdraft_lakh": {
+        "industry_jv": 0.0
+      },
+      "skipped": []
+    },
+    "1951-10": {
+      "label": "1951-10",
+      "active": true,
+      "credited": {
+        "edu_health": 21.173275208260208,
+        "industry_jv": 21.173275208260208,
+        "private_credit": 7.057758402753403
+      },
+      "accounts": {
+        "edu_health": 334.78427586323033,
+        "industry_jv": 290.17622506276194,
+        "private_credit": 109.98954285036766
+      },
+      "private": {
+        "outstanding": 7.3927041015625,
+        "capital": 7.48133984375,
+        "lent": 2.5,
+        "repaid": 0.0589482421875,
+        "defaults": 0.012410156249999998,
+        "interest": 0.020631884765625,
+        "output_lakh_pa": 2.4688421484375,
+        "jobs": 74.8133984375
+      },
+      "projects": {
+        "tvm_medical_college": "building",
+        "polytechnic_alwaye": "building",
+        "polytechnic_quilon": "building",
+        "polytechnic_calicut": "building",
+        "rhc_batch_1": "building",
+        "rhc_batch_2": "planned",
+        "rhc_batch_3": "planned",
+        "calicut_medical_college": "planned",
+        "teacher_training": "planned",
+        "school_buildings": "planned",
+        "scholarships_abroad": "running",
+        "hydro_sengulam": "building",
+        "fact_expansion": "building",
+        "alwaye_rare_earths": "planned",
+        "titanium_expansion": "planned",
+        "cochin_dry_dock": "planned"
+      },
+      "events": [
+        {
+          "kind": "start",
+          "id": "rhc_batch_1",
+          "name": "Rural health centres, first batch (10)",
+          "label": "1951-10"
+        }
+      ],
+      "power": {
+        "supply_mw": 38.5,
+        "base_load_mw": 30.0,
+        "available_mw": 8.5,
+        "need_mw": 0.0,
+        "factor": 1.0
+      },
+      "industry_output": {},
+      "jobs": 0.0,
+      "cdr_cut_per_1000": 0.0,
+      "education_running_lakh": 0.0,
+      "running_total_lakh": 0.0,
+      "spent_lakh": {
+        "edu_health": 6.378517785453442,
+        "industry_jv": 20.644476244160582,
+        "private_credit": 0.0
+      },
+      "external_secured_lakh": 0.0,
+      "reimbursed_lakh": 0.0,
+      "debt_outstanding_lakh": 0.0,
+      "strikes": [],
+      "overdraft_lakh": {
+        "industry_jv": 0.0
+      },
+      "skipped": []
+    },
+    "1951-11": {
+      "label": "1951-11",
+      "active": true,
+      "credited": {
+        "edu_health": 19.73554432607891,
+        "industry_jv": 19.73554432607891,
+        "private_credit": 6.578514775359636
+      },
+      "accounts": {
+        "edu_health": 348.14130240385583,
+        "industry_jv": 289.2672931446803,
+        "private_credit": 114.18657191335546
+      },
+      "private": {
+        "outstanding": 9.786433980102538,
+        "capital": 9.962858083496094,
+        "lent": 2.5,
+        "repaid": 0.08778836120605468,
+        "defaults": 0.01848176025390625,
+        "interest": 0.030725926422119142,
+        "output_lakh_pa": 3.287743167553711,
+        "jobs": 99.62858083496094
+      },
+      "projects": {
+        "tvm_medical_college": "building",
+        "polytechnic_alwaye": "building",
+        "polytechnic_quilon": "building",
+        "polytechnic_calicut": "building",
+        "rhc_batch_1": "building",
+        "rhc_batch_2": "planned",
+        "rhc_batch_3": "planned",
+        "calicut_medical_college": "planned",
+        "teacher_training": "planned",
+        "school_buildings": "planned",
+        "scholarships_abroad": "running",
+        "hydro_sengulam": "building",
+        "fact_expansion": "building",
+        "alwaye_rare_earths": "planned",
+        "titanium_expansion": "planned",
+        "cochin_dry_dock": "planned"
+      },
+      "events": [
+        {
+          "kind": "waiting for finance",
+          "id": "alwaye_rare_earths",
+          "name": "Alwaye rare-earths and thorium plant",
+          "label": "1951-11",
+          "source": "partner"
+        }
+      ],
+      "power": {
+        "supply_mw": 38.5,
+        "base_load_mw": 30.0,
+        "available_mw": 8.5,
+        "need_mw": 0.0,
+        "factor": 1.0
+      },
+      "industry_output": {},
+      "jobs": 0.0,
+      "cdr_cut_per_1000": 0.0,
+      "education_running_lakh": 0.0,
+      "running_total_lakh": 0.0,
+      "spent_lakh": {
+        "edu_health": 6.378517785453442,
+        "industry_jv": 20.644476244160582,
+        "private_credit": 0.0
+      },
+      "external_secured_lakh": 0.0,
+      "reimbursed_lakh": 0.0,
+      "debt_outstanding_lakh": 0.0,
+      "strikes": [],
+      "overdraft_lakh": {
+        "industry_jv": 0.0
+      },
+      "skipped": []
+    },
+    "1951-12": {
+      "label": "1951-12",
+      "active": true,
+      "credited": {
+        "edu_health": 18.775456651753583,
+        "industry_jv": 18.775456651753583,
+        "private_credit": 6.258485550584528
+      },
+      "accounts": {
+        "edu_health": 360.538241270156,
+        "industry_jv": 283.63895902878164,
+        "private_credit": 118.1019462336835
+      },
+      "private": {
+        "outstanding": 12.145753991638564,
+        "capital": 12.438391998545837,
+        "lent": 2.5,
+        "repaid": 0.11621390351371763,
+        "defaults": 0.024466084950256345,
+        "interest": 0.040674866229801175,
+        "output_lakh_pa": 4.104669359520127,
+        "jobs": 124.38391998545838
+      },
+      "projects": {
+        "tvm_medical_college": "building",
+        "polytechnic_alwaye": "building",
+        "polytechnic_quilon": "building",
+        "polytechnic_calicut": "building",
+        "rhc_batch_1": "building",
+        "rhc_batch_2": "planned",
+        "rhc_batch_3": "planned",
+        "calicut_medical_college": "planned",
+        "teacher_training": "planned",
+        "school_buildings": "planned",
+        "scholarships_abroad": "running",
+        "hydro_sengulam": "building",
+        "fact_expansion": "building",
+        "alwaye_rare_earths": "building",
+        "titanium_expansion": "planned",
+        "cochin_dry_dock": "planned"
+      },
+      "events": [
+        {
+          "kind": "finance secured",
+          "id": "alwaye_rare_earths",
+          "name": "Alwaye rare-earths and thorium plant",
+          "label": "1951-12",
+          "source": "partner",
+          "share": 0.3
+        },
+        {
+          "kind": "start",
+          "id": "alwaye_rare_earths",
+          "name": "Alwaye rare-earths and thorium plant",
+          "label": "1951-12"
+        }
+      ],
+      "power": {
+        "supply_mw": 38.5,
+        "base_load_mw": 30.0,
+        "available_mw": 8.5,
+        "need_mw": 0.0,
+        "factor": 1.0
+      },
+      "industry_output": {},
+      "jobs": 0.0,
+      "cdr_cut_per_1000": 0.0,
+      "education_running_lakh": 0.0,
+      "running_total_lakh": 0.0,
+      "spent_lakh": {
+        "edu_health": 6.378517785453442,
+        "industry_jv": 24.40379076765228,
+        "private_credit": 0.0
+      },
+      "external_secured_lakh": 32.222695915643115,
+      "reimbursed_lakh": 0.0,
+      "debt_outstanding_lakh": 32.222695915643115,
+      "strikes": [],
+      "overdraft_lakh": {
+        "industry_jv": 0.0
+      },
+      "skipped": []
+    }
+  },
+  "ledger": [
+    {
+      "id": "DEV-1952-debt",
+      "year": 1952,
+      "kind": "set_head",
+      "head": "external debt service: Development Fund projects (new)",
+      "lakh": 1.8,
+      "rename_to": null,
+      "title": "Interest and repayments on the Development Fund projects' external loans",
+      "source": "timeline/1951/_year.md part 2 (external finance); world/engines/development.py"
+    }
+  ],
+  "revenue": {
+    "1950": 2657.0,
+    "1951": 2873.0
+  }
+}

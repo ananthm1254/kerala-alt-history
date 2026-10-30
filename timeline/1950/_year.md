@@ -297,3 +297,8 @@ the 1951 proposal, with the February 1951 election result (`reports/election-195
 **Fixes made while writing:** the World legislature now cites the World run instead of the canon run it loaded
 (runner fills the id at record time); the sport engine saves a copy of each month's table and its results (the saved
 tables had all shown the final values). Neither changes any number: the indicators are identical before and after.
+
+## Amendment (approved by the user 2026-10-30)
+The gate B retro-fill bundle adds the **September 1950 floods in South Canara**: 30 dead, about 24,100 affected and about
+Rs 49 lakh of damage, from the real rain (A-CA-3; [[September 1950]]). Its other changes to 1949–51 are listed in
+[[1951]], in the section "Amendment: the gate B retro-fill bundle".

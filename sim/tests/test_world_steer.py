@@ -135,7 +135,8 @@ def same_world(ref: Path, new: Path) -> list[str]:
             jb = json.loads(b.read_text(encoding="utf-8"))
             if isinstance(ja, dict) and isinstance(jb, dict):
                 for k in [k for k in jb if k not in ja]:
-                    assert jb[k] in ([], {}), f"{f}: key '{k}' is not in the approved file and not empty"
+                    # `lag` (World.lag, saved since T-0054) is newer than the approved 1951 World, which never stored it
+                    assert jb[k] in ([], {}) or (f == "world.json" and k == "lag"), f"{f}: key '{k}' is not in the approved file and not empty"
                     del jb[k]
                 for k in ("initialised", "imported", "handed_over"):
                     if k in ja and k in jb:

@@ -1,0 +1,60 @@
+# Canon amendments to approved years (D7 §3.5). Approved by the user on 2026-10-30 ("Take recommendations", on
+# collab/reports/T-0064-retrofill-bundle.md); logged in state/decisions.md. Read by kerala_sim/world/amendments.py.
+# The approved runs keep their own files. These rows override what the engines read from them, and the amended end-1951
+# World (amended_world below) is the one 1952 starts from.
+
+# The amended end-1951 World: the approved 1951 replay (1951-03..12 from the saved 1950 World, seed 1951) rerun with these
+# amendments, by sim/periods/y1951_amend.py.
+amended_world: world-1951-03_1951-12-month-1951-am1-s1951
+
+# A-CA-1 (bundle item 6a): the Korean-war boom in 1951-03..12.
+# - WPI: the real India series (drivers.month; R-0001 research, 457.5 in April 1951 and 433.1 in December).
+# - CPI: the money v2 basket path. It is the approved CPI over the v2 twin's conditioning wedge in the retro-fill run
+#   (sim/backtests/gate_b_retrofill.py; retrofill.json, engines.money_v2.wedges).
+# The approved 1951 replay held WPI at 376 because a World loaded from a save never ran Money.init.
+# The legacy money engine takes these values in place of its own, with its state, so approval, notes and wages follow them.
+money:
+  assumption: A-CA-1
+  months:
+    "1951-03": {wpi_india: 438.6000, cpi_kerala: 370.9225, approved_cpi: 344.7010}
+    "1951-04": {wpi_india: 457.5000, cpi_kerala: 373.4636, approved_cpi: 343.7833}
+    "1951-05": {wpi_india: 456.8000, cpi_kerala: 373.9389, approved_cpi: 343.7773}
+    "1951-06": {wpi_india: 456.5000, cpi_kerala: 392.4429, approved_cpi: 347.1225}
+    "1951-07": {wpi_india: 447.0000, cpi_kerala: 433.8950, approved_cpi: 376.8073}
+    "1951-08": {wpi_india: 437.6000, cpi_kerala: 393.5585, approved_cpi: 343.7594}
+    "1951-09": {wpi_india: 435.1000, cpi_kerala: 370.1597, approved_cpi: 343.7535}
+    "1951-10": {wpi_india: 438.0000, cpi_kerala: 398.3579, approved_cpi: 343.7476}
+    "1951-11": {wpi_india: 435.6000, cpi_kerala: 440.2021, approved_cpi: 369.4508}
+    "1951-12": {wpi_india: 433.1000, cpi_kerala: 382.6686, approved_cpi: 342.5912}
+
+# A-CA-2 (bundle item 1b): in each division, Christians grow at the Hindu rate from 1 January 1949.
+# - Christians keep their 1 Jan 1949 ratio to Hindus (kickoff-1949-preview-s1949, demography.flows_1949).
+# - Hindus plus Christians keep their canon sum, and Muslims are unchanged, so division and state totals do not move.
+# - Applied where the community split is read as canon: demography v2's conditioning targets for 1949-51, and the
+#   population state of the amended end-1951 World (1 Jan 1952 on).
+# - Not applied: the legacy engines' 1950-51 outputs that were computed on the old split. These are society's literacy of
+#   1 Jan 1950 and 1 Jan 1951; they stay as approved (noted in timeline/1951/_year.md).
+demography:
+  assumption: A-CA-2
+  christians_at_hindu_rate_from: "1949-01"
+
+# A-CA-3 (bundle item 7b): the September 1950 flood, from the shadow disasters engine on the real rain
+# (Canara 2.657 x normal, the Kerala divisions 1.802; retrofill_months.json 1950-09 disasters.month). The landslides
+# drawn by that run are not canon. Event only: canon's rice, budget and population totals absorb it.
+# - The relief (Rs 0.32 lakh) is recorded as drawn; the relief rule is under review.
+# - The repair (Rs 4.9 lakh) goes in the 1951 public works head as a note only (the approved budget is not reopened).
+events:
+  - id: flood-1950-09
+    assumption: A-CA-3
+    label: "1950-09"
+    marker: "◆"
+    kind: flood
+    divisions: {canara: 2.735, travancore: 0.290, cochin: 0.290, malabar: 0.290}       # severity x by division
+    deaths: 30
+    affected_persons: 24100
+    camp_persons: 6030
+    houses: 1390
+    rice_loss_ha: 3208
+    damage_lakh: 49.1
+    relief_lakh: 0.32
+    repair_lakh_1951: 4.9

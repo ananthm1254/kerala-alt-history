@@ -511,3 +511,55 @@ nothing borrowed yet.
 **Real-world feed:** `sim/periods/y1951_world.py`, from research/real/1951.md (T-0026, spot-checked). Left out as
 real Kerala events that do not happen here: the Travancore-Cochin ministries and election, Nehru's dedication of the
 medical college, the Sabarimala rebuilding (O1 b).
+
+## Amendment: the gate B retro-fill bundle (approved by the user 2026-10-30)
+The phase B deep engines were run over 1949–51, shadow and conditioned to canon. You approved their amendment bundle as
+recommended ("Take recommendations"; `collab/reports/T-0064-retrofill-bundle.md`). The overrides are in
+`sim/params/canon_amendments.yaml`, and the amended end-1951 World that 1952 starts from is
+`world-1951-03_1951-12-month-1951-am1-s1951`. The original approved runs are kept as they were.
+
+**Prices: the Korean-war boom (A-CA-1).**
+- The approved 1951 replay had held India's wholesale index at 376 from March. The month pages now carry the real series:
+  457.5 at the April peak and 433.1 in December.
+- Kerala's consumer index now follows the money v2 basket: 371 in March, 434 in July (the rice-premium month), 440 in
+  November and **383 in December**. December is +4.0% on a year earlier; the approved run showed 343 (−6.9%).
+- Approval and vote intention are recomputed from these prices:
+  - Approval ranges from 33.6% to 35.7% and ends the year at **33.6%** (was 34.6%).
+  - In December Congress (KSC) intention is 32.4% and the CPK's 23.2%.
+- The no-confidence hazards moved by a fraction of a point, from 0.140 to 0.141 in July and from 0.142 to 0.145 in November.
+  Their outcomes stand, and no event changes.
+- The approved year-summary sentence above ("Approval held between 34.5% and 36.0%") is the original run's.
+
+**Population by community (A-CA-2).**
+- From 1 January 1949, Christians grow at the Hindu rate within each division. Division totals and Muslims are unchanged.
+- At 1 January 1952 there are **4.18 m Christians** (was 4.27 m) and 10.77 m Hindus (was 10.68 m), out of 18.02 m:
+  23.2% Christian against 23.7%.
+- This removes the 1949–51 fertility clash: the offsets are now Hindu 1.14, Christian 1.09 and Muslim 1.06, all inside their
+  bounds.
+- The birth rate still drops at the handover: the native model gives a CBR of 39.2 in 1952 against canon's 42.8 in 1951.
+  This is noted for the 1952 proposal.
+- Society's literacy for 1 January 1950 and 1951 was computed on the old split and stays as approved. The difference is a
+  fraction of a point.
+
+**New detail (approved as drawn).**
+- Plantations:
+
+  | | 1949 | 1950 | 1951 |
+  |---|---|---|---|
+  | Rubber (t) | 14,400 | 16,845 | 18,947 |
+  | Tea (t) | 24,006 | 24,518 | 24,928 |
+  | Coffee (t) | 3,600 | 3,818 | 3,891 |
+
+- Output value by sector (econ_m): Rs 426, 454 and 484 crore in 1949, 1950 and 1951, with a wage bill of Rs 211, 225 and
+  239 crore.
+- Health: the December 1948 cholera outbreak in Travancore gives 95 deaths in the engine (canon 100). There are no
+  epidemics in 1950–51, and malaria prevalence holds near 0.92–0.98 of its 1949 level.
+- The ledger closes all its I-3 gaps. Two overdrafts are declared and stay open, because canon does not say how they were
+  paid:
+  - the treasury, Rs −1,290 lakh: the 1949–51 deficits have no posted borrowing, carried to C-1's budget work;
+  - the firms' deposits, Rs −571 lakh: household and firm spending not yet posted.
+
+  The Fund's transfer leg was fixed in the same change (owner error).
+- Labour: canon's 0 strikes in 1950–51 stand. The model's two clash records are kept for information.
+
+**1950:** a flood in South Canara in September (A-CA-3; see [[September 1950]]).

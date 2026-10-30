@@ -33,7 +33,7 @@ from kerala_sim import paths
 from kerala_sim.econ import monthly
 from kerala_sim.econ.state import SECTORS
 from kerala_sim.monthly import economy_m as eco
-from kerala_sim.world import runner
+from kerala_sim.world import amendments, runner
 from kerala_sim.world.canon import CanonSource
 from kerala_sim.world.check import coupling_report
 from kerala_sim.world.contract import Tick, labels, parse_label
@@ -43,7 +43,7 @@ HERE = Path(__file__).resolve().parent
 REPORT_PATH = HERE / "REPORT_phaseA_1949_51.md"
 CSV_PATH = HERE / "REPORT_phaseA_1949_51_indicators.csv"
 RUN_1950 = paths.RUNS / "world-1947-08_1951-02-month-1950-s1950"
-RUN_1951 = paths.RUNS / "world-1951-03_1951-12-month-1951-s1951"
+RUN_1951 = paths.RUNS / amendments.APPROVED_1951_RUN      # the amended 1951 run (gate B bundle)
 CENSUS_AGE = paths.SIM / "data" / "manual" / "kerala_census_age.csv"
 TOWNS_1951 = paths.SIM / "data" / "manual" / "towns_1951.csv"
 SINCE = "2026-10-22"

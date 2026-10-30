@@ -1,0 +1,210 @@
+run_id: world-1951-03_1951-12-month-1951-am1-s1951
+engine: world
+period: 1951-03_1951-12
+seed: 1951
+date_run: '2026-10-30'
+inputs:
+  engines:
+  - canon
+  - params
+  - drivers
+  - climate
+  - festivals
+  - labour
+  - disasters
+  - negotiations
+  - effects
+  - econ_plan
+  - population
+  - society
+  - agriculture
+  - agriculture_v2
+  - health
+  - plantations
+  - demography
+  - migration
+  - money
+  - money_v2
+  - commodities
+  - econ_m
+  - development
+  - econ
+  - capacity
+  - transport
+  - hazards
+  - sport
+  - people
+  - flows
+  - politics
+  - legislature
+  - rbk
+  - ledger
+  modes:
+  - years: 1947-
+    engines:
+    - drivers
+    mode: native
+  - years: 1947-1948
+    engines:
+    - agriculture_v2
+    mode: 'off'
+  - years: 1949-1951
+    engines:
+    - agriculture_v2
+    mode: shadow
+    condition: true
+  - years: 1952-
+    engines:
+    - agriculture_v2
+    mode: 'off'
+  - years: 1947-1949
+    engines:
+    - money_v2
+    mode: 'off'
+  - years: 1950-1951
+    engines:
+    - money_v2
+    mode: shadow
+    condition: true
+  - years: 1952-
+    engines:
+    - money_v2
+    mode: 'off'
+  - years: 1947-1951
+    engines:
+    - rbk
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - rbk
+    mode: native
+  - years: 1947-1948
+    engines:
+    - health
+    mode: 'off'
+  - years: 1949-1951
+    engines:
+    - health
+    mode: shadow
+    condition: true
+  - years: 1952-
+    engines:
+    - health
+    mode: native
+  - years: 1947-1951
+    engines:
+    - capacity
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - capacity
+    mode: native
+  - years: 1947-1951
+    engines:
+    - transport
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - transport
+    mode: native
+  - years: 1947-1951
+    engines:
+    - migration
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - migration
+    mode: native
+  - years: 1947-1948
+    engines:
+    - labour
+    mode: 'off'
+  - years: 1949-1951
+    engines:
+    - labour
+    mode: shadow
+    condition: true
+  - years: 1952-
+    engines:
+    - labour
+    mode: native
+  - years: 1947-1948
+    engines:
+    - plantations
+    mode: 'off'
+  - years: 1949-1951
+    engines:
+    - plantations
+    mode: shadow
+  - years: 1952-
+    engines:
+    - plantations
+    mode: native
+  - years: 1947-1948
+    engines:
+    - disasters
+    mode: 'off'
+  - years: 1949-1951
+    engines:
+    - disasters
+    mode: shadow
+    condition: true
+  - years: 1952-
+    engines:
+    - disasters
+    mode: native
+  - years: 1947-1948
+    engines:
+    - demography
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - demography
+    mode: native
+  - years: 1949-
+    engines:
+    - demography
+    mode: shadow
+  - years: 1947-1951
+    engines:
+    - econ_plan
+    mode: 'off'
+  - years: 1952-
+    engines:
+    - econ_m
+    - econ_plan
+    mode: native
+  - years: 1947-
+    engines:
+    - econ_m
+    mode: shadow
+  - years: 1947-1949
+    engines:
+    - canon
+    - params
+    - climate
+    - population
+    - agriculture
+    - money
+    - festivals
+    - econ
+    - politics
+    - legislature
+    - hazards
+    - negotiations
+    - effects
+    - society
+    - commodities
+    - sport
+    - people
+    - flows
+    - development
+    mode: import
+  - years: 1947-1949
+    engines: '*'
+    mode: shadow
+  - years: 1950-
+    engines: '*'
+    mode: native
+  halt: null
+shocks: []

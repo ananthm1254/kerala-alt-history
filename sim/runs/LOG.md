@@ -162,4 +162,5 @@
 | kickoff-1951-industry-leave-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
 | kickoff-1951-industry-power_first-s1951 | 2026-10-22 | kickoff | 1951 | 1951 | — | 1951 kickoff: 30 seeds from the accepted 1950 World, 1951-03 to 1956-12 |
 | world-1951-03_1951-12-month-1951-s1951 | 2026-10-23 | world | 1951-03_1951-12 | 1951 | — | 1951 month run, March-December, from the 1950 month run's World (parts 1-3 approved) |
-| world-1952-01_1952-12-ref-s1952 | 2026-10-30 | world | 1952-01_1952-12 | 1952 | — | Phase B reference (D11 R3, not canon): native status quo, no steering directives, from the approved end-1951 World (world-1951-03_1951-12-month-1951-s1951/world_approved), seed 1952. |
+| world-1951-03_1951-12-month-1951-am1-s1951 | 2026-10-30 | world | 1951-03_1951-12 | 1951 | — | 1951 month run, March-December, amended (gate B bundle, A-CA-1 and A-CA-2): the approved 1951 replay with the real WPI and the money v2 CPI path; from the 1950 month run's World |
+| world-1952-01_1952-12-ref-s1952 | 2026-10-30 | world | 1952-01_1952-12 | 1952 | — | Phase B reference (D11 R3, not canon): native status quo, no steering directives, from the approved end-1951 World (world-1951-03_1951-12-month-1951-am1-s1951/world_approved), seed 1952. |

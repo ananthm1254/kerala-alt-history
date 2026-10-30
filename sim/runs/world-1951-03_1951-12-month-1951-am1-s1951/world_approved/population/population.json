@@ -1,0 +1,315 @@
+{
+  "div_groups": {
+    "travancore": {
+      "hindu": 4751170.646941426,
+      "christian": 3027107.5885974793,
+      "muslim": 518025.40102949296
+    },
+    "cochin": {
+      "hindu": 1128140.433335777,
+      "christian": 830174.615591296,
+      "muslim": 145866.93365186895
+    },
+    "malabar": {
+      "hindu": 3900880.270259307,
+      "christian": 185617.71527194278,
+      "muslim": 1957124.200268193
+    },
+    "canara": {
+      "hindu": 989235.2832811914,
+      "christian": 141325.91937541764,
+      "muslim": 447717.3286326133
+    }
+  },
+  "div_phi": {
+    "travancore": 1.0,
+    "cochin": 1.0,
+    "malabar": 1.0,
+    "canara": 1.0
+  },
+  "jan": {
+    "1950": 17118577.950310417,
+    "1951": 17555680.902802072,
+    "1952": 18022386.336236004
+  },
+  "vitals": {
+    "1950": {
+      "cbr": 43.38754367123661,
+      "cdr": 17.853708222964,
+      "births": 742733.0484085613,
+      "deaths": 305630.09591690724,
+      "shocks": [
+        {
+          "id": "influenza-1918",
+          "years": [
+            1918
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.08433,
+          "kind": "real",
+          "reason": "1918 influenza pandemic. Fitted on 1911-21 decade (Malabar/Canara PHI=0, Travancore/Cochin PHI~1). Likely absorbs other 1911-21 Malabar losses.",
+          "phi_scaling": 0.62961,
+          "approved": true
+        },
+        {
+          "id": "india-mortality-divide-1921",
+          "years": {
+            "from": 1921,
+            "to": 1951
+          },
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": -0.00694,
+          "kind": "real",
+          "reason": "End of the epidemic/famine mortality era in India (Davis 1951). Size from all-India growth change 1881-1911 vs 1921-41 (Maddison 2023).",
+          "approved": true
+        },
+        {
+          "id": "subsidy-1805",
+          "years": {
+            "from": 1805,
+            "to": 1947
+          },
+          "engine": "fiscal",
+          "target": "subsidy_extra_rs",
+          "op": "add",
+          "value": 401655,
+          "kind": "real",
+          "reason": "Additional subsidy under the 1805 treaty (Wikipedia 'Travancore rebellion'). In this world payable to Calcutta (butterfly E8).",
+          "approved": true
+        },
+        {
+          "id": "food-1950-k",
+          "years": [
+            1950
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.0,
+          "kind": "sim",
+          "divisions": [
+            "travancore",
+            "cochin",
+            "malabar"
+          ]
+        },
+        {
+          "id": "food-1950-c",
+          "years": [
+            1950
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.0,
+          "kind": "sim",
+          "divisions": [
+            "canara"
+          ]
+        },
+        {
+          "id": "malaria-1950",
+          "years": [
+            1950
+          ],
+          "engine": "demography",
+          "target": "deaths_mult",
+          "op": "mult",
+          "value": 0.966753950408167,
+          "kind": "sim"
+        }
+      ]
+    },
+    "1951": {
+      "cbr": 43.40841743203171,
+      "cdr": 16.82412053019846,
+      "births": 762064.3249323798,
+      "deaths": 295358.89149844536,
+      "shocks": [
+        {
+          "id": "influenza-1918",
+          "years": [
+            1918
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.08433,
+          "kind": "real",
+          "reason": "1918 influenza pandemic. Fitted on 1911-21 decade (Malabar/Canara PHI=0, Travancore/Cochin PHI~1). Likely absorbs other 1911-21 Malabar losses.",
+          "phi_scaling": 0.62961,
+          "approved": true
+        },
+        {
+          "id": "india-mortality-divide-1921",
+          "years": {
+            "from": 1921,
+            "to": 1951
+          },
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": -0.00694,
+          "kind": "real",
+          "reason": "End of the epidemic/famine mortality era in India (Davis 1951). Size from all-India growth change 1881-1911 vs 1921-41 (Maddison 2023).",
+          "approved": true
+        },
+        {
+          "id": "subsidy-1805",
+          "years": {
+            "from": 1805,
+            "to": 1947
+          },
+          "engine": "fiscal",
+          "target": "subsidy_extra_rs",
+          "op": "add",
+          "value": 401655,
+          "kind": "real",
+          "reason": "Additional subsidy under the 1805 treaty (Wikipedia 'Travancore rebellion'). In this world payable to Calcutta (butterfly E8).",
+          "approved": true
+        },
+        {
+          "id": "food-1951-k",
+          "years": [
+            1951
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.0,
+          "kind": "sim",
+          "divisions": [
+            "travancore",
+            "cochin",
+            "malabar"
+          ]
+        },
+        {
+          "id": "food-1951-c",
+          "years": [
+            1951
+          ],
+          "engine": "demography",
+          "target": "excess_mortality",
+          "op": "add",
+          "value": 0.0,
+          "kind": "sim",
+          "divisions": [
+            "canara"
+          ]
+        },
+        {
+          "id": "malaria-1951-on",
+          "years": [
+            1951
+          ],
+          "engine": "demography",
+          "target": "deaths_mult",
+          "op": "mult",
+          "value": 0.9299865336439065,
+          "kind": "sim"
+        }
+      ]
+    }
+  },
+  "cdr_prev": 16.82412053019846,
+  "groups_by_year": {
+    "1950": {
+      "jan": {
+        "travancore": {
+          "hindu": 4503987.511027667,
+          "christian": 2869620.0971769067,
+          "muslim": 490976.2896835057
+        },
+        "cochin": {
+          "hindu": 1068633.7142406222,
+          "christian": 786384.8832227408,
+          "muslim": 138250.37484566765
+        },
+        "malabar": {
+          "hindu": 3726142.2338769957,
+          "christian": 177303.0599025702,
+          "muslim": 1854931.3921437769
+        },
+        "canara": {
+          "hindu": 943252.3606228855,
+          "christian": 134756.6239508764,
+          "muslim": 424339.4096162019
+        }
+      },
+      "next": {
+        "travancore": {
+          "hindu": 4623544.469018015,
+          "christian": 2945793.2767353375,
+          "muslim": 504066.84277465387
+        },
+        "cochin": {
+          "hindu": 1097417.995353321,
+          "christian": 807566.6251421836,
+          "muslim": 141936.44667808744
+        },
+        "malabar": {
+          "hindu": 3810582.528729161,
+          "christian": 181321.02854591608,
+          "muslim": 1904388.1141474978
+        },
+        "canara": {
+          "hindu": 965478.3862988969,
+          "christian": 137931.9186111166,
+          "muslim": 435653.2707678842
+        }
+      }
+    },
+    "1951": {
+      "jan": {
+        "travancore": {
+          "hindu": 4623544.469018015,
+          "christian": 2945793.2767353375,
+          "muslim": 504066.84277465387
+        },
+        "cochin": {
+          "hindu": 1097417.995353321,
+          "christian": 807566.6251421836,
+          "muslim": 141936.44667808744
+        },
+        "malabar": {
+          "hindu": 3810582.528729161,
+          "christian": 181321.02854591608,
+          "muslim": 1904388.1141474978
+        },
+        "canara": {
+          "hindu": 965478.3862988969,
+          "christian": 137931.9186111166,
+          "muslim": 435653.2707678842
+        }
+      },
+      "next": {
+        "travancore": {
+          "hindu": 4751170.646941426,
+          "christian": 3027107.5885974793,
+          "muslim": 518025.40102949296
+        },
+        "cochin": {
+          "hindu": 1128140.433335777,
+          "christian": 830174.615591296,
+          "muslim": 145866.93365186895
+        },
+        "malabar": {
+          "hindu": 3900880.270259307,
+          "christian": 185617.71527194278,
+          "muslim": 1957124.200268193
+        },
+        "canara": {
+          "hindu": 989235.2832811914,
+          "christian": 141325.91937541764,
+          "muslim": 447717.3286326133
+        }
+      }
+    }
+  },
+  "dev_cut": 0.0
+}

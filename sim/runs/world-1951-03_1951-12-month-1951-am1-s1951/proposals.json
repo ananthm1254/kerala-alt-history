@@ -1,0 +1,246 @@
+[
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-asian_games_football-1951",
+  "p": 0.45,
+  "text": "Kerala's football team at the first Asian Games: out in the first round",
+  "options": {
+   "out in the first round": 0.45,
+   "a semi-final lost": 0.35,
+   "the final lost": 0.15,
+   "gold": 0.05
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-asian_games_athletics-1951",
+  "p": 0.5,
+  "text": "Kerala's athletes at the first Asian Games: no medal",
+  "options": {
+   "no medal": 0.5,
+   "one or two bronzes": 0.35,
+   "a gold": 0.15
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_question-1951-03-20-11",
+  "kind": "constitution_question",
+  "iso": "1951-03-20",
+  "date": "20 March",
+  "p": 0.875,
+  "text": "Constituent Assembly decides: The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 88%, German-style MMP written into the constitution 12%, list proportional representation 0%",
+  "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+  "shock": {
+   "id": "leg-constitution_question-1951-03-20-11",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Constituent Assembly decides: The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 88%, German-style MMP written into the constitution 12%, list proportional representation 0%",
+   "type": "constitution",
+   "decision": "question",
+   "value": {
+    "question": "electoral_system",
+    "option": "first past the post kept; a change left to statute"
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-gatt-1951",
+  "p": 0.55,
+  "text": "GATT accession at Torquay (28 September 1950 - 21 April 1951): not admitted",
+  "options": {
+   "admitted": 0.45,
+   "not admitted": 0.55
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-burma_rice-1951",
+  "p": 0.3,
+  "text": "Burma's rice deliveries to Kerala in 1951: about half",
+  "options": {
+   "most of the contract": 0.6,
+   "about half": 0.3,
+   "deliveries stop for months": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-india_mahe-1951",
+  "p": 0.7,
+  "text": "India's reaction to Kerala's talks with France on Mahe: no objection: Mahe is inside Kerala",
+  "options": {
+   "no objection: Mahe is inside Kerala": 0.7,
+   "a note asking that the French establishments be settled together": 0.25,
+   "a formal objection": 0.05
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-china-1951",
+  "p": 0.8,
+  "text": "Beijing's relations with Kerala (charge level since 1950): charge level kept",
+  "options": {
+   "ambassadors": 0.2,
+   "charge level kept": 0.8
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-siam_rice-1951",
+  "p": 0.65,
+  "text": "Rice contract with Siam for 1951: renewed",
+  "options": {
+   "renewed": 0.65,
+   "reduced": 0.25,
+   "spot purchases only": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-us_wheat-1951",
+  "p": 0.35,
+  "text": "A US wheat offer (F3 a: only if the civil-use thorium terms stay unchanged): a loan with no link",
+  "options": {
+   "a loan with no link": 0.35,
+   "a loan, with Congress pressing for monazite": 0.35,
+   "no offer": 0.3
+  }
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-constitution_adopt-1951-07-25-12",
+  "kind": "constitution_adopt",
+  "iso": "1951-07-25",
+  "date": "25 July",
+  "p": 1.0,
+  "text": "Adoption of the Constitution of Kerala: projected carried 120\u201329 (5 abstentions; rebels: R. Joseph Pinto (KSC, no); S. Mani Joseph (KSC, abstain); T. K. Joseph Chacko (KSC, no); R. A. Philip Pothen (KSC, no); K. P. Mathew Abraham (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain) and 3 more) (threshold 67%); plebiscite p = 25%; commencement about 2 months later",
+  "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+  "shock": {
+   "id": "leg-constitution_adopt-1951-07-25-12",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "Adoption of the Constitution of Kerala: projected carried 120\u201329 (5 abstentions; rebels: R. Joseph Pinto (KSC, no); S. Mani Joseph (KSC, abstain); T. K. Joseph Chacko (KSC, no); R. A. Philip Pothen (KSC, no); K. P. Mathew Abraham (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain) and 3 more) (threshold 67%); plebiscite p = 25%; commencement about 2 months later",
+   "type": "constitution",
+   "decision": "adopt",
+   "value": {
+    "lag_months": 2
+   }
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-ceylon-1951",
+  "p": 0.3,
+  "text": "Talks with Ceylon on Malayalis: an exchange of letters",
+  "options": {
+   "an exchange of letters": 0.3,
+   "talks stall": 0.55,
+   "a residence quota": 0.15
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-pak_trade-1951",
+  "p": 0.5,
+  "text": "The Kerala-Pakistan arrangement for Kerala goods, after the India-Pakistan agreement of 25 February 1951 (F5 a): signed under certificates of origin",
+  "options": {
+   "signed under certificates of origin": 0.5,
+   "stalls": 0.4,
+   "India objects; dropped": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-mahe_talks-1951",
+  "p": 0.2,
+  "text": "Mahe: France's answer in the talks on a treaty of cession (F1 a): France withdraws the offer",
+  "options": {
+   "a treaty of cession signed within the year": 0.25,
+   "talks drag, France tying Mahe to the other establishments": 0.55,
+   "France withdraws the offer": 0.2
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-partner_minerals-1951",
+  "p": 0.35,
+  "text": "The rare-earths plant's technical partner, by open tender (D3): French",
+  "options": {
+   "French": 0.35,
+   "American": 0.3,
+   "British": 0.2,
+   "none found this year": 0.15
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-colombo_aid-1951",
+  "p": 0.6,
+  "text": "The first year's Colombo Plan aid (F4 c: technical and capital aid asked for): technical aid and scholarships",
+  "options": {
+   "technical aid and scholarships": 0.6,
+   "plus capital aid for the hydro scheme": 0.15,
+   "little this year": 0.25
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-world_bank_power-1951",
+  "p": 0.2,
+  "text": "A World Bank loan for the hydro scheme (D1): refused",
+  "options": {
+   "approved within the year": 0.2,
+   "appraisal runs into 1952": 0.6,
+   "refused": 0.2
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-western_pressure-1951",
+  "p": 0.85,
+  "text": "US or British concern, voiced in private, about a possible CPK government (G4): none",
+  "options": {
+   "voiced in private": 0.15,
+   "none": 0.85
+  }
+ },
+ {
+  "engine": "politics",
+  "id": "pol-byelection-1951-1",
+  "kind": "byelection",
+  "year": 1951,
+  "p": 1.0,
+  "text": "By-election in Nedumangad: the sitting member died",
+  "shock": {
+   "id": "pol-byelection-1951-1",
+   "years": [
+    1951
+   ],
+   "engine": "politics",
+   "kind": "alternate",
+   "approved": false,
+   "reason": "By-election in Nedumangad: the sitting member died",
+   "type": "byelection",
+   "seat": "Nedumangad"
+  }
+ }
+]

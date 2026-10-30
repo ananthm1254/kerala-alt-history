@@ -2,6 +2,7 @@
 from _common import step, world_before
 
 MONTH = "1951-06"
+WITHOUT_AMENDMENTS = True      # 1951-06 is an amended canon month (A-CA-1): the test needs the engines' own prices
 
 
 def build(tmp_path):

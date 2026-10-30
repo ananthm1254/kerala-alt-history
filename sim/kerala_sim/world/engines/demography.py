@@ -20,7 +20,7 @@ import yaml
 from ... import paths
 from ...politics import geography
 from ...politics.params import DEFAULTS as POLITICS_DEFAULTS
-from .. import crosswalk
+from .. import amendments, crosswalk
 from ..contract import BaseEngine, Result, Tick
 from ..errors import ShadowLeak
 from ..kits.cohort import A, Cohort, MonthOut, Rates, mx_from_e0
@@ -32,8 +32,8 @@ HINDU_C = (0, 1, 2)
 N_SLOTS, N_CLASS = crosswalk.N_SLOTS, 3       # classes: rural, town, city
 P_UNITS = N_SLOTS * N_CLASS
 KICKOFF = paths.RUNS / "kickoff-1949-preview-s1949" / "kickoff.json"
-APPROVED_POP = paths.RUNS / "world-1951-03_1951-12-month-1951-s1951" / "world_approved" / "population" / "population.json"
-APPROVED_WORLD = paths.RUNS / "world-1951-03_1951-12-month-1951-s1951" / "world_approved" / "world.json"
+APPROVED_POP = amendments.REAL_RUNS / amendments.APPROVED_1951_RUN / "world_approved" / "population" / "population.json"
+APPROVED_WORLD = amendments.REAL_RUNS / amendments.APPROVED_1951_RUN / "world_approved" / "world.json"
 
 
 def load_cfg() -> dict:
@@ -58,6 +58,7 @@ def canon_anchors() -> dict:
     for y in (1950, 1951):
         nxt = pop["groups_by_year"][str(y)]["next"]
         jan[y + 1] = {d: {g: float(nxt[d][g]) for g in GROUPS} for d in DIVS}
+    jan = {y: amendments.regroup(g) for y, g in jan.items()}           # A-CA-2: Christians at the Hindu rate (1 Jan 1949 is its base)
     return {"jan": jan, "flows_1949": flows,
             "vitals": {int(y): {"births": float(v["births"]), "deaths": float(v["deaths"])} for y, v in pop["vitals"].items()}}
 
@@ -584,7 +585,7 @@ class Demography(BaseEngine):
         if g and which in g:
             # early: asked before the population engine has stepped into `y` (the econ plan at January, T-0051), so the groups
             # held are those of y-1 and the January of y is their `next`
-            return g["next"] if early and which == "jan" else g[which]
+            return amendments.regroup(g["next"] if early and which == "jan" else g[which])     # A-CA-2
         jan = self.anchors()["jan"]
         yy = y if which == "jan" else y + 1
         return jan.get(yy)

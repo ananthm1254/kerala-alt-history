@@ -11,6 +11,7 @@ import pytest
 from kerala_sim import paths, runlog
 from kerala_sim.paths import RUNS
 from kerala_sim.world import runner
+from kerala_sim.world import amendments
 from kerala_sim.world.canon import CanonSource
 
 PERIODS_DIR = str(paths.SIM / "periods")
@@ -18,7 +19,7 @@ if PERIODS_DIR not in sys.path:
     sys.path.insert(0, PERIODS_DIR)
 import y1951 as K
 
-APPROVED = RUNS / "world-1951-03_1951-12-month-1951-s1951"
+APPROVED = RUNS / amendments.APPROVED_1951_RUN      # the amended 1951 run (A-CA-1, gate B bundle)
 
 _REPLAY_CACHE = None
 _REPLAY_STATE = None

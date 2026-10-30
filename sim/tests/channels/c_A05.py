@@ -6,6 +6,7 @@ from kerala_sim.politics.params import CLASSES
 from _common import after_step, step, world_before
 
 MONTH = "1951-06"
+WITHOUT_AMENDMENTS = True      # 1951-06 is an amended canon month (A-CA-1): the test needs the engines' own prices
 UNMOVED = ("owner", "business")
 
 

@@ -1,0 +1,572 @@
+{
+ "1951-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4116.5,
+   "econ_m_wage_lakh": 2036.6
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2036.6468229028633,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 122.21222706743416,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 21.190895957575385,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 194.23296372752284,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 81.4748180449561,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.220043842361231e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4116.5,
+   "econ_m_wage_lakh": 2036.6
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2036.6468229028633,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 122.21222706743416,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 21.190895957575385,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 194.23296372752284,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 81.4748180449561,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.220043842361231e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 3858.6,
+   "econ_m_wage_lakh": 1909.1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 1909.0565996337223,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 114.55597309035636,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 19.863345635106377,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 182.06481217098587,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 76.37064872690424,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.080964309116276e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 3600.7,
+   "econ_m_wage_lakh": 1781.5
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 1781.466376364581,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 106.89971911327856,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 18.535795312637365,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 169.89666061444885,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 71.26647940885238,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 1.9418847758713207e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4288.4,
+   "econ_m_wage_lakh": 2121.7
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2121.706971748958,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 127.31639638548604,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 22.075929505888066,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 202.34506476521426,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 84.87759759032402,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.312763531191202e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4976.1,
+   "econ_m_wage_lakh": 2461.9
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2461.9475671333353,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 147.73307365769352,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 25.61606369913877,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 234.79346891597967,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 98.48871577179568,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.6836422865110837e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4976.1,
+   "econ_m_wage_lakh": 2461.9
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2461.9475671333353,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 147.73307365769352,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 25.61606369913877,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 234.79346891597967,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 98.48871577179568,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.6836422865110837e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4288.4,
+   "econ_m_wage_lakh": 2121.7
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2121.706971748958,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 127.31639638548604,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 22.075929505888066,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 202.34506476521426,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 84.87759759032402,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.312763531191202e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 4374.4,
+   "econ_m_wage_lakh": 2164.2
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2164.237046172005,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 129.86848104451198,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 22.518446280044408,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 206.40111528405996,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 86.57898736300798,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.3591233756061873e-14,
+    "engine": "econ_m"
+   }
+  ]
+ },
+ "1951-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "econ_m_output_value_lakh": 5148.1,
+   "econ_m_wage_lakh": 2547.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EM2"
+  ],
+  "posts": [
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 2547.007715979429,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 152.83724297574543,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 26.50109724745145,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 242.90556995367106,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 101.89149531716359,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:other",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.7763619753410542e-14,
+    "engine": "econ_m"
+   }
+  ]
+ }
+}

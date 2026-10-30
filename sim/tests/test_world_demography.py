@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 import pytest
 
+from kerala_sim.world import amendments
 from kerala_sim import paths
 from kerala_sim.engines import demography
 from kerala_sim.monthly import economy_m as eco
@@ -122,7 +123,9 @@ def test_save_load(tmp_path):
     assert pop2.vitals == pop1.vitals
     assert pop2.cdr_prev == pop1.cdr_prev
     assert set(pop2.divs.keys()) == set(pop1.divs.keys())
-    assert pop2.divs["travancore"].pop == pop1.divs["travancore"].pop
+    # a saved World carries the amended community split (A-CA-2, gate B bundle): Christians at their 1949 ratio to Hindus
+    assert pop2.divs["travancore"].pop == amendments.regroup({"travancore": pop1.divs["travancore"].pop})["travancore"]
+    assert sum(pop2.divs["travancore"].pop.values()) == pytest.approx(sum(pop1.divs["travancore"].pop.values()), rel=1e-12)
     assert pop2.divs["travancore"].phi == pop1.divs["travancore"].phi
     assert pop2.groups_by_year == pop1.groups_by_year
 

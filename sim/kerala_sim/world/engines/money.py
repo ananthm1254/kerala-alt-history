@@ -15,6 +15,7 @@ from .. import drivers
 from .. import fx
 from ..contract import BaseEngine, Result, Tick, labels, parse_label
 from ..events import make_event
+from .. import amendments
 from ..kits import banking as bk
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
@@ -105,6 +106,10 @@ class Money(BaseEngine):
 
         prev_notes = self.ms.notes_kerala_crore
         mo = eco.money_month(self.ms, tick.year, tick.month, food["open_market_premium"], inr_per_krs=inr_per_krs)
+        am = amendments.money_month(tick.label)
+        if am is not None:                       # A-CA-1: an amended canon month (the 1951 boom); the state carries it on
+            mo["wpi_india"], mo["cpi_kerala"] = am["wpi_india"] / inr_per_krs, am["cpi_kerala"]
+            self.ms.cpi, self.ms.wpi_prev = mo["cpi_kerala"], mo["wpi_india"]
         world.put("money.month", mo, self.key)
 
         delta_crore = mo["rbk_notes_crore"] - prev_notes

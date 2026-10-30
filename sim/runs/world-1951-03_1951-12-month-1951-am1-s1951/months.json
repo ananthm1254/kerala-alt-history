@@ -1,0 +1,8376 @@
+{
+ "1951-03": {
+  "events": [
+   {
+    "date": "1 March",
+    "iso": "1951-03-01",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The new House takes its seats: 160 members; ministers who lost their seats leave the cabinet: K. Kelappan (Revenue and Land), N. P. Raman (Public Works), M. Mammu Haji (Health).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "period": "1951-03"
+   },
+   {
+    "date": "1 March",
+    "iso": "1951-03-01",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "E. K. Padmanabhan Kartha (KSC, Taliparamba) is sworn in as minister for Revenue and Land.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "period": "1951-03"
+   },
+   {
+    "date": "1 March",
+    "iso": "1951-03-01",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "E. Kesavan (KSC, Balussery) is sworn in as minister for Public Works.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "period": "1951-03"
+   },
+   {
+    "date": "1 March",
+    "iso": "1951-03-01",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "O. E. Usman Saheb (KSC, Belthangady) is sworn in as minister for Health.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "period": "1951-03"
+   },
+   {
+    "date": "3 March",
+    "iso": "1951-03-03",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agriculturists' Debt Relief Act 1951]] (Act 2 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Agriculturists' Debt Relief Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "3 March",
+    "iso": "1951-03-03",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Amendment) Act 1951]] (Act 3 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Entertainment Tax (Amendment) Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "6 March",
+    "iso": "1951-03-06",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Legislature (Removal of Disqualifications) Act 1951]] (Act 4 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Legislature (Removal of Disqualifications) Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "10 March",
+    "iso": "1951-03-10",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Abkari (Amendment) Act 1951]] (Act 5 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Abkari (Amendment) Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "10 March",
+    "iso": "1951-03-10",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Essential Commodities (Control) Act 1951]] (Act 6 of 1951) (introduced as the Kerala Essential Commodities (Control) Bill, 1950; the Act takes the year of assent).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Essential Commodities (Control) Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "14 March",
+    "iso": "1951-03-14",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Second Amendment) Act 1951]] (Act 7 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Entertainment Tax (Second Amendment) Act 1951"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "15 March",
+    "iso": "1951-03-15",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Constituent Assembly sits 4 days this month; 12 articles adopted (177 of 215), 52 amendments moved.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "period": "1951-03"
+   },
+   {
+    "date": "20 March",
+    "iso": "1951-03-20",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "PROPOSAL (constitution_question): Constituent Assembly decides: The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 88%, German-style MMP written into the constitution 12%, list proportional representation 0% (p = 0.88; pending approval)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "probability": 0.875,
+    "outcome": "proposal",
+    "period": "1951-03"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "wb_sengulam_month",
+    "negotiation": "If the World Bank's appraisal runs into 1952: the month of its answer",
+    "probs": {
+     "1952-06": 0.35,
+     "1952-12": 0.4,
+     "1953-06": 0.25
+    },
+    "draw": 0.1965526428776665,
+    "outcome": "1952-06",
+    "mods": {},
+    "void": true
+   },
+   {
+    "kind": "negotiation",
+    "id": "asian_games_football",
+    "negotiation": "Kerala's football team at the first Asian Games",
+    "probs": {
+     "out in the first round": 0.45,
+     "a semi-final lost": 0.35,
+     "the final lost": 0.15,
+     "gold": 0.05
+    },
+    "draw": 0.4092672073324095,
+    "outcome": "out in the first round",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "asian_games_athletics",
+    "negotiation": "Kerala's athletes at the first Asian Games",
+    "probs": {
+     "no medal": 0.5,
+     "one or two bronzes": 0.35,
+     "a gold": 0.15
+    },
+    "draw": 0.13415891592489526,
+    "outcome": "no medal",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "March 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.6855885949958916,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "March 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.13528146216485126,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "March 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.5602413183249497,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "March 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.46740395758508757,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "March 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.2977380685033765,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "March 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.28326076103824205,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "March 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.5376237910184176,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "March 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.553957792530345,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "March 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.687034558699269,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "March 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.13117625737942695,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "March 1951",
+    "p": 0.0,
+    "draw": 0.8946917341521199,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "March 1951",
+    "p": 0.0,
+    "draw": 0.16104586490906836,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "March 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.16140143249464634,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "March 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.9677871911620772,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-03",
+   "rain_mm": 41.6,
+   "rain_pct_normal": 107,
+   "population_m": 17.633,
+   "rice_stock_months": 3.0,
+   "rice_imports_t": 60000,
+   "rice_open_market_premium": 0.031,
+   "cpi_1939_100": 370.9,
+   "wpi_india_1939_100": 438.6,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.667,
+   "rbk_reserves_gbp_share": 0.2,
+   "rbk_reserves_usd_share": 0.133,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.042,
+   "windfall_duty_lakh": 103.76,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 671.5,
+   "export_price_rel_rubber": 5.685,
+   "export_price_rel_pepper": 1.637,
+   "export_price_rel_tea": 1.107,
+   "hazards_fired": 0,
+   "govt_approval_pct": 35.7,
+   "intention_ksc": 0.33,
+   "intention_cpk": 0.227,
+   "unrest": 0.0141,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 6,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -226.42,
+   "ledger_rbk_reserves_lakh": 4569.83,
+   "ledger_fund_lakh": 671.5
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-asian_games_football-1951",
+    "p": 0.45,
+    "text": "Kerala's football team at the first Asian Games: out in the first round",
+    "options": {
+     "out in the first round": 0.45,
+     "a semi-final lost": 0.35,
+     "the final lost": 0.15,
+     "gold": 0.05
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-asian_games_athletics-1951",
+    "p": 0.5,
+    "text": "Kerala's athletes at the first Asian Games: no medal",
+    "options": {
+     "no medal": 0.5,
+     "one or two bronzes": 0.35,
+     "a gold": 0.15
+    }
+   },
+   {
+    "engine": "legislature",
+    "id": "leg-constitution_question-1951-03-20-11",
+    "kind": "constitution_question",
+    "iso": "1951-03-20",
+    "date": "20 March",
+    "p": 0.875,
+    "text": "Constituent Assembly decides: The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 88%, German-style MMP written into the constitution 12%, list proportional representation 0%",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "shock": {
+     "id": "leg-constitution_question-1951-03-20-11",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "Constituent Assembly decides: The electoral system (canon: German-style MMP later; the date is simulated): first past the post kept; a change left to statute 88%, German-style MMP written into the constitution 12%, list proportional representation 0%",
+     "type": "constitution",
+     "decision": "question",
+     "value": {
+      "question": "electoral_system",
+      "option": "first past the post kept; a change left to statute"
+     }
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-puncha"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-CC-demography-1951"
+    ],
+    "due": [
+     "census"
+    ]
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "trade",
+     "gdp-flash",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "sl-cold-war",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sl-tenancy",
+     "sl-constitution",
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 330.1742160278746,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 103.75889081557199,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 103.75889081557199,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   }
+  ],
+  "handled": []
+ },
+ "1951-04": {
+  "events": [
+   {
+    "date": "April 1951",
+    "y": 1951,
+    "m": 4,
+    "day": 0,
+    "section": "sport",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "**FACT SC (Alwaye)** win the 1950\u201351 Kerala Football League with 19 points",
+    "importance": "medium",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "sport"
+   },
+   {
+    "date": "1 April",
+    "iso": "1951-04-01",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0198,
+    "outcome": false,
+    "period": "1951-04"
+   },
+   {
+    "date": "1 April",
+    "iso": "1951-04-01",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Primary Education (Amendment) Ordinance, 1951 (Ordinance 2 of 1951) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Primary Education (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-04"
+   },
+   {
+    "date": "1 April",
+    "iso": "1951-04-01",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Public Health (Amendment) Ordinance, 1951 (Ordinance 3 of 1951) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Public Health (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-04"
+   },
+   {
+    "date": "3 April",
+    "iso": "1951-04-03",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Court Fees (Amendment) Ordinance, 1951 (Ordinance 4 of 1951) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Court Fees (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-04"
+   },
+   {
+    "date": "15 April",
+    "iso": "1951-04-15",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Constituent Assembly sits 4 days this month; 12 articles adopted (189 of 215), 52 amendments moved.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "period": "1951-04"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "gatt",
+    "negotiation": "GATT accession at Torquay (28 September 1950 - 21 April 1951)",
+    "probs": {
+     "admitted": 0.45,
+     "not admitted": 0.55
+    },
+    "draw": 0.45144695883224717,
+    "outcome": "not admitted",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "burma_rice",
+    "negotiation": "Burma's rice deliveries to Kerala in 1951",
+    "probs": {
+     "most of the contract": 0.6,
+     "about half": 0.3,
+     "deliveries stop for months": 0.1
+    },
+    "draw": 0.85939731363223,
+    "outcome": "about half",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "April 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.8095931113835392,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "April 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.31623187854802315,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "April 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.05228925296863296,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "April 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.21653204306035922,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "April 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.841107718361225,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "April 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.4894592121492961,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "April 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.22396164344087244,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "April 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.2935976753104539,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "April 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.45412449168350966,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "April 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.5566989977217045,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "April 1951",
+    "p": 0.0,
+    "draw": 0.300956635400373,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "April 1951",
+    "p": 0.0,
+    "draw": 0.7286796831422211,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "April 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.9412373301830346,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "April 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.2801834522074562,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-04",
+   "rain_mm": 175.9,
+   "rain_pct_normal": 165,
+   "import_cap_mult": 0.75,
+   "population_m": 17.672,
+   "rice_stock_months": 2.82,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.023,
+   "cpi_1939_100": 373.5,
+   "wpi_india_1939_100": 457.5,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.625,
+   "rbk_reserves_gbp_share": 0.225,
+   "rbk_reserves_usd_share": 0.15,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.049,
+   "windfall_duty_lakh": 90.54,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 762.0,
+   "export_price_rel_rubber": 5.186,
+   "export_price_rel_pepper": 1.65,
+   "export_price_rel_tea": 0.892,
+   "hazards_fired": 0,
+   "govt_approval_pct": 35.7,
+   "intention_ksc": 0.33,
+   "intention_cpk": 0.228,
+   "unrest": 0.0143,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 3,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -157.04,
+   "ledger_rbk_reserves_lakh": 4322.25,
+   "ledger_fund_lakh": 762.0
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-gatt-1951",
+    "p": 0.55,
+    "text": "GATT accession at Torquay (28 September 1950 - 21 April 1951): not admitted",
+    "options": {
+     "admitted": 0.45,
+     "not admitted": 0.55
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-burma_rice-1951",
+    "p": 0.3,
+    "text": "Burma's rice deliveries to Kerala in 1951: about half",
+    "options": {
+     "most of the contract": 0.6,
+     "about half": 0.3,
+     "deliveries stop for months": 0.1
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-puncha"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 247.5783972125436,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 90.54199843722849,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 90.54199843722849,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   }
+  ],
+  "handled": []
+ },
+ "1951-05": {
+  "events": [
+   {
+    "date": "May 1951",
+    "y": 1951,
+    "m": 5,
+    "day": 0,
+    "section": "sport",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "**Cochin** win the Kerala inter-division football championship at Thiruvananthapuram (Cochin 1\u20130 Travancore).",
+    "importance": "medium",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "sport"
+   },
+   {
+    "date": "1 May",
+    "iso": "1951-05-01",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0198,
+    "outcome": false,
+    "period": "1951-05"
+   },
+   {
+    "date": "15 May",
+    "iso": "1951-05-15",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Constituent Assembly sits 1 days this month; 11 articles adopted (200 of 215), 47 amendments moved.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "period": "1951-05"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "May 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.5211141047992486,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "May 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.14540821607246113,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "May 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.9201740858746803,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "May 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.7130075939268662,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "May 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.3653447053287615,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "May 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.613666214997768,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "May 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.21204491391678582,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "May 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.9562741584836707,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "May 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.17399370635668165,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "May 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.18542932476284102,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "May 1951",
+    "p": 0.0,
+    "draw": 0.7475968477639006,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "May 1951",
+    "p": 0.012422199506118559,
+    "draw": 0.7595409885244634,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "May 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.8342578762612288,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "May 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.10065691171222801,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-05",
+   "rain_mm": 148.5,
+   "rain_pct_normal": 64,
+   "import_cap_mult": 0.75,
+   "population_m": 17.711,
+   "rice_stock_months": 2.12,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.023,
+   "cpi_1939_100": 373.9,
+   "wpi_india_1939_100": 456.8,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.583,
+   "rbk_reserves_gbp_share": 0.25,
+   "rbk_reserves_usd_share": 0.167,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.046,
+   "windfall_duty_lakh": 74.42,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 836.4,
+   "export_price_rel_rubber": 4.15,
+   "export_price_rel_pepper": 1.663,
+   "export_price_rel_tea": 0.833,
+   "hazards_fired": 0,
+   "govt_approval_pct": 35.7,
+   "intention_ksc": 0.33,
+   "intention_cpk": 0.228,
+   "unrest": 0.0144,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -173.11,
+   "ledger_rbk_reserves_lakh": 4074.72,
+   "ledger_fund_lakh": 836.4
+  },
+  "proposals": [],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "lean-season"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 247.5261324041812,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 74.42016455059697,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 74.42016455059697,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   }
+  ],
+  "handled": []
+ },
+ "1951-06": {
+  "events": [
+   {
+    "date": "1 Jun",
+    "y": 1951,
+    "m": 6,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "medium",
+    "text": "The Commodity Stabilisation Fund makes its first payment to tea growers (Rs 11.8 lakh), after three months of prices below the 1949 average.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "commodities"
+   },
+   {
+    "date": "1 June",
+    "iso": "1951-06-01",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0198,
+    "outcome": false,
+    "period": "1951-06"
+   },
+   {
+    "date": "15 June",
+    "iso": "1951-06-15",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Constituent Assembly sits 3 days this month; 12 articles adopted (212 of 215), 52 amendments moved.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "period": "1951-06"
+   },
+   {
+    "date": "20 June",
+    "iso": "1951-06-20",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala General Sales Tax (Amendment) Ordinance, 1951 (Ordinance 5 of 1951) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala General Sales Tax (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-06"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "india_mahe",
+    "negotiation": "India's reaction to Kerala's talks with France on Mahe",
+    "probs": {
+     "no objection: Mahe is inside Kerala": 0.7,
+     "a note asking that the French establishments be settled together": 0.25,
+     "a formal objection": 0.05
+    },
+    "draw": 0.19691437420164581,
+    "outcome": "no objection: Mahe is inside Kerala",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "china",
+    "negotiation": "Beijing's relations with Kerala (charge level since 1950)",
+    "probs": {
+     "ambassadors": 0.2,
+     "charge level kept": 0.8
+    },
+    "draw": 0.354978936836429,
+    "outcome": "charge level kept",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "siam_rice",
+    "negotiation": "Rice contract with Siam for 1951",
+    "probs": {
+     "renewed": 0.65,
+     "reduced": 0.25,
+     "spot purchases only": 0.1
+    },
+    "draw": 0.2807190281310522,
+    "outcome": "renewed",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "June 1951",
+    "p": 0.07371495856393107,
+    "draw": 0.5437911085421915,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.064,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "June 1951",
+    "p": 0.003980248955301913,
+    "draw": 0.5573363363941468,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.064
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "June 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.04166279301219955,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "June 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.8343103054533797,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "June 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.7630702256112513,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "June 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.5579459272988586,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "June 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.034333182412881524,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "June 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.7937027091151456,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "June 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.33563138140948157,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "June 1951",
+    "p": 0.032341136033943174,
+    "draw": 0.3188799215016016,
+    "fired": false,
+    "mults": {
+     "food stress": 1.096,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "June 1951",
+    "p": 0.01652854617838251,
+    "draw": 0.7784687021917104,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "June 1951",
+    "p": 0.0,
+    "draw": 0.646489238242662,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "June 1951",
+    "p": 0.0044215197589535515,
+    "draw": 0.1427935146867243,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.064
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "June 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.5793668463963574,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-06",
+   "rain_mm": 774.1,
+   "rain_pct_normal": 112,
+   "import_cap_mult": 0.75,
+   "population_m": 17.75,
+   "rice_stock_months": 1.43,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.052,
+   "cpi_1939_100": 392.4,
+   "wpi_india_1939_100": 456.5,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.542,
+   "rbk_reserves_gbp_share": 0.275,
+   "rbk_reserves_usd_share": 0.183,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.096,
+   "windfall_duty_lakh": 70.28,
+   "fund_release_lakh": 11.76,
+   "stabilisation_fund_lakh": 894.9,
+   "export_price_rel_rubber": 3.863,
+   "export_price_rel_pepper": 1.675,
+   "export_price_rel_tea": 0.78,
+   "hazards_fired": 0,
+   "govt_approval_pct": 35.3,
+   "intention_ksc": 0.329,
+   "intention_cpk": 0.228,
+   "unrest": 0.0146,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 1,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -188.95,
+   "ledger_rbk_reserves_lakh": 3827.25,
+   "ledger_fund_lakh": 894.9
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-india_mahe-1951",
+    "p": 0.7,
+    "text": "India's reaction to Kerala's talks with France on Mahe: no objection: Mahe is inside Kerala",
+    "options": {
+     "no objection: Mahe is inside Kerala": 0.7,
+     "a note asking that the French establishments be settled together": 0.25,
+     "a formal objection": 0.05
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-china-1951",
+    "p": 0.8,
+    "text": "Beijing's relations with Kerala (charge level since 1950): charge level kept",
+    "options": {
+     "ambassadors": 0.2,
+     "charge level kept": 0.8
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-siam_rice-1951",
+    "p": 0.65,
+    "text": "Rice contract with Siam for 1951: renewed",
+    "options": {
+     "renewed": 0.65,
+     "reduced": 0.25,
+     "spot purchases only": 0.1
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sw-monsoon",
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "fishing-season"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "trade",
+     "gdp-flash",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "sl-cold-war",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sl-tenancy",
+     "sl-constitution"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 247.47386759581886,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 70.28130938736969,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 70.28130938736969,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund_release",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 11.755237502592818,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "engine": "commodities"
+   },
+   {
+    "kind": "transfer:fund_release",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 11.755237502592818,
+    "engine": "commodities"
+   }
+  ],
+  "handled": []
+ },
+ "1951-07": {
+  "events": [
+   {
+    "date": "2 July",
+    "iso": "1951-07-02",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "No-confidence notice in the budget session, 1951: p = 0.141, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.1412,
+    "outcome": false,
+    "period": "1951-07"
+   },
+   {
+    "date": "2 July",
+    "iso": "1951-07-02",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the budget session, 1951 (21 sittings planned, 2 July \u2013 30 July). Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 97 of 160 seats.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "2 July",
+    "iso": "1951-07-02",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Finance Minister [[T. M. Varghese]] presents the budget for ME 1127: revenue Rs 2,873 lakh, expenditure Rs 2,691 lakh, a surplus of Rs 182 lakh; general administration and police Rs 1,474 lakh; schools and the university Rs 509 lakh; institutions (health, research, KIRI) Rs 109 lakh; public works Rs 28 lakh; the Kerala Defence Force Rs 324 lakh; tenancy tribunals and the labour office Rs 9 lakh; food department (handling loss) Rs 154 lakh; foreign service, dues, Reserve Bank (8 missions) Rs 37 lakh; the Constituent Assembly Rs 7 lakh; malaria control (new) Rs 17 lakh; the Korea medical team (new) Rs 2 lakh; smallpox and cholera drive (new) Rs 4 lakh; interest Rs 17 lakh (figures: econ engine). 30 demands for grants are laid.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "Kerala budget, ME 1127",
+     "T. M. Varghese"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "4 July",
+    "iso": "1951-07-04",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Disorderly scenes in the Assembly: Communist Party of Kerala members crowd the well of the House over evictions of tenants in Malabar and the land campaign; the Speaker adjourns the House for half an hour.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "A. R. Kesavan"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "5 July",
+    "iso": "1951-07-05",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Community lists]] members walk out at the end of the general discussion of the budget, calling it extravagant.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Community lists"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "5 July",
+    "iso": "1951-07-05",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "General discussion of the budget ends after 3 days; [[T. M. Varghese]] replies to the debate.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "T. M. Varghese"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "15 July",
+    "iso": "1951-07-15",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Constituent Assembly sits 2 days this month; 3 articles adopted (215 of 215), 13 amendments moved.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Constituent Assembly of Kerala"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "18 July",
+    "iso": "1951-07-18",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Communist Party of Kerala]] members walk out after the Speaker refused consent to its adjournment motion on communal tension after partition (a calling-attention notice was the proper course).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Communist Party of Kerala"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "23 July",
+    "iso": "1951-07-23",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Communist Party of Kerala]] members walk out after the Speaker refused consent to its adjournment motion on the price of rice and the ration (a calling-attention notice was the proper course).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Communist Party of Kerala"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "23 July",
+    "iso": "1951-07-23",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Demands for grants for ME 1127: 24 of 30 debated over 12 days; 184 cut motions moved (118 token, 30 economy, 36 disapproval-of-policy), 46 withdrawn and the rest negatived (53 by division, e.g. lost 52\u201381; lost 48\u201371 (rebels: T. Prabhakaran (KSC, aye); N. Raghavan Panicker (KSC, aye))). At 5 p.m. the Speaker applies the guillotine and the remaining 6 demands are voted without discussion.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Kerala budget, ME 1127"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "24 July",
+    "iso": "1951-07-24",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Assembly passes the [[Kerala Appropriation Act 1951|Kerala Appropriation Bill, 1951]] on a voice vote.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "Kerala Appropriation Act 1951"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "25 July",
+    "iso": "1951-07-25",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "PROPOSAL (constitution_adopt): Adoption of the Constitution of Kerala: projected carried 120\u201329 (5 abstentions; rebels: R. Joseph Pinto (KSC, no); S. Mani Joseph (KSC, abstain); T. K. Joseph Chacko (KSC, no); R. A. Philip Pothen (KSC, no); K. P. Mathew Abraham (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain) and 3 more) (threshold 67%); plebiscite p = 25%; commencement about 2 months later (p = 1.00; pending approval)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [],
+    "probability": 1.0,
+    "outcome": "proposal",
+    "period": "1951-07"
+   },
+   {
+    "date": "26 July",
+    "iso": "1951-07-26",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Disorderly scenes in the Assembly: Community lists members crowd the well of the House over evictions of tenants in Malabar and the land campaign; the Speaker adjourns the House for half an hour.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "M. Chathu Vaidyar"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "26 July",
+    "iso": "1951-07-26",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Clause-by-clause consideration of the [[Kerala Finance Act 1951|Kerala Finance Bill, 1951]]: 21 amendments moved (ministers 4; members: CPK 11, LIST 3, KSC 2, ML 1), 5 adopted; divisions on amendments: lost 0\u201377 (49 abstentions); lost 0\u201384 (49 abstentions).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Finance Act 1951"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "26 July",
+    "iso": "1951-07-26",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Assembly passes the [[Kerala Finance Act 1951|Kerala Finance Bill, 1951]], carried 90\u201354 (1 abstention; rebels: C. Paul Joseph (KSC, abstain)).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "Kerala Finance Act 1951"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "27 July",
+    "iso": "1951-07-27",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Private members' business; [[R. A. Kunhan]] (CPK) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "R. A. Kunhan"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "30 July",
+    "iso": "1951-07-30",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The budget session, 1951 ends; the Assembly is prorogued after 21 sittings (1131 question notices, 170 oral answers; 11 adjournment notices, 0 admitted; 38 divisions; 3 walkouts); questions led by land (43%), caste (17%), prices (13%). Pending into the next session: [[Kerala Public Health (Amendment) Act 1951|Kerala Public Health (Amendment) Bill, 1951]].",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1951-07"
+   },
+   {
+    "date": "30 July",
+    "iso": "1951-07-30",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Disorderly scenes, budget session, 1951 (21 sittings): p = 0.036, fired 2 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0362,
+    "outcome": 2,
+    "period": "1951-07"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "us_wheat",
+    "negotiation": "A US wheat offer (F3 a: only if the civil-use thorium terms stay unchanged)",
+    "probs": {
+     "a loan with no link": 0.35,
+     "a loan, with Congress pressing for monazite": 0.35,
+     "no offer": 0.3
+    },
+    "draw": 0.17842532008918677,
+    "outcome": "a loan with no link",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "July 1951",
+    "p": 0.08360936524994722,
+    "draw": 0.8563230341405671,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.213,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "July 1951",
+    "p": 0.0045372041931057705,
+    "draw": 0.033298981922902704,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.213
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "July 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.20066768881897068,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "July 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.8472740336007956,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "July 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.9138152742688401,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "July 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.8741306702084518,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "July 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.7947084505481908,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "July 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.9065049063000555,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "July 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.35576909189504924,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "July 1951",
+    "p": 0.05886937820939675,
+    "draw": 0.31223709181992987,
+    "fired": false,
+    "mults": {
+     "food stress": 2.022,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "July 1951",
+    "p": 0.01652854617838251,
+    "draw": 0.3234611313698875,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "July 1951",
+    "p": 0.0,
+    "draw": 0.8029619932451779,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "July 1951",
+    "p": 0.005040065525884874,
+    "draw": 0.5692871879776047,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.213
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "July 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.2095216735612414,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-07",
+   "rain_mm": 544.6,
+   "rain_pct_normal": 73,
+   "import_cap_mult": 0.75,
+   "population_m": 17.789,
+   "rice_stock_months": 0.73,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.33,
+   "cpi_1939_100": 433.9,
+   "wpi_india_1939_100": 447.0,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.133,
+   "windfall_duty_lakh": 68.43,
+   "fund_release_lakh": 1.63,
+   "stabilisation_fund_lakh": 961.8,
+   "export_price_rel_rubber": 3.718,
+   "export_price_rel_pepper": 1.688,
+   "export_price_rel_tea": 0.766,
+   "hazards_fired": 0,
+   "govt_approval_pct": 34.6,
+   "intention_ksc": 0.327,
+   "intention_cpk": 0.229,
+   "unrest": 0.0147,
+   "news_active": 0,
+   "leg_sittings": 21,
+   "leg_bills_introduced": 2,
+   "leg_bills_passed_assembly": 3,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 38,
+   "leg_walkouts": 3,
+   "leg_adjournment_notices": 11,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 1131,
+   "leg_questions_oral": 170,
+   "leg_calling_attention": 10,
+   "leg_no_confidence": 0,
+   "leg_disorder": 2,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 25,
+   "leg_amendments_adopted": 6,
+   "leg_cut_motions": 184,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 1,
+   "ledger_gov_net_lending_lakh": -180.62,
+   "ledger_rbk_reserves_lakh": 3579.83,
+   "ledger_fund_lakh": 961.8
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-us_wheat-1951",
+    "p": 0.35,
+    "text": "A US wheat offer (F3 a: only if the civil-use thorium terms stay unchanged): a loan with no link",
+    "options": {
+     "a loan with no link": 0.35,
+     "a loan, with Congress pressing for monazite": 0.35,
+     "no offer": 0.3
+    }
+   },
+   {
+    "engine": "legislature",
+    "id": "leg-constitution_adopt-1951-07-25-12",
+    "kind": "constitution_adopt",
+    "iso": "1951-07-25",
+    "date": "25 July",
+    "p": 1.0,
+    "text": "Adoption of the Constitution of Kerala: projected carried 120\u201329 (5 abstentions; rebels: R. Joseph Pinto (KSC, no); S. Mani Joseph (KSC, abstain); T. K. Joseph Chacko (KSC, no); R. A. Philip Pothen (KSC, no); K. P. Mathew Abraham (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain) and 3 more) (threshold 67%); plebiscite p = 25%; commencement about 2 months later",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "shock": {
+     "id": "leg-constitution_adopt-1951-07-25-12",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "Adoption of the Constitution of Kerala: projected carried 120\u201329 (5 abstentions; rebels: R. Joseph Pinto (KSC, no); S. Mani Joseph (KSC, abstain); T. K. Joseph Chacko (KSC, no); R. A. Philip Pothen (KSC, no); K. P. Mathew Abraham (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain) and 3 more) (threshold 67%); plebiscite p = 25%; commencement about 2 months later",
+     "type": "constitution",
+     "decision": "adopt",
+     "value": {
+      "lag_months": 2
+     }
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sw-monsoon",
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "budget",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 247.4216027874565,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 68.434303651311,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 68.434303651311,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund_release",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 1.632856253889278,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "engine": "commodities"
+   },
+   {
+    "kind": "transfer:fund_release",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 1.632856253889278,
+    "engine": "commodities"
+   }
+  ],
+  "handled": []
+ },
+ "1951-08": {
+  "events": [
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "The Kerala Development Fund Act takes effect: 70% of the Commodity Stabilisation Fund passes to the Development Fund (education and health 30, industry 30, private credit 10); the reserve keeps 30%.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "society",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Trivandrum Medical College: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "tvm_medical_college"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "society",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Alwaye Polytechnic: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "polytechnic_alwaye"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "society",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Quilon Polytechnic: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "polytechnic_quilon"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "society",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Calicut Polytechnic: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "polytechnic_calicut"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "medium",
+    "text": "Sengulam hydro-electric scheme: waiting for the World Bank.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "hydro_sengulam"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "medium",
+    "text": "Sengulam hydro-electric scheme: waiting for Canada under the Colombo Plan.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "hydro_sengulam"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Sengulam hydro-electric scheme: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "hydro_sengulam"
+   },
+   {
+    "date": "1 Aug",
+    "y": 1951,
+    "m": 8,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "FACT expansion, Alwaye: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "fact_expansion"
+   },
+   {
+    "date": "6 August",
+    "iso": "1951-08-06",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Finance Act 1951]] (Act 8 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "Kerala Finance Act 1951"
+    ],
+    "period": "1951-08"
+   },
+   {
+    "date": "7 August",
+    "iso": "1951-08-07",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation Act 1951]] (Act 9 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "Kerala Appropriation Act 1951"
+    ],
+    "period": "1951-08"
+   },
+   {
+    "date": "13 August",
+    "iso": "1951-08-13",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Kerala Public Health (Amendment) Ordinance, 1951 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Kerala Public Health (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-08"
+   },
+   {
+    "date": "13 August",
+    "iso": "1951-08-13",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Kerala Court Fees (Amendment) Ordinance, 1951 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Kerala Court Fees (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-08"
+   },
+   {
+    "date": "13 August",
+    "iso": "1951-08-13",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Kerala General Sales Tax (Amendment) Ordinance, 1951 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Kerala General Sales Tax (Amendment) Ordinance, 1951"
+    ],
+    "period": "1951-08"
+   },
+   {
+    "date": "15 August",
+    "iso": "1951-08-15",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Primary Education (Amendment) Act 1951]] (Act 10 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Primary Education (Amendment) Act 1951"
+    ],
+    "period": "1951-08"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "ceylon",
+    "negotiation": "Talks with Ceylon on Malayalis",
+    "probs": {
+     "an exchange of letters": 0.3,
+     "talks stall": 0.55,
+     "a residence quota": 0.15
+    },
+    "draw": 0.053947984844293306,
+    "outcome": "an exchange of letters",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "August 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.3285963681472106,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "August 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.1161770478995734,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "August 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.8940621456866868,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "August 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.7242687919505187,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "August 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.1418314587571855,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "August 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.45295485586498085,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "August 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.6869346830078734,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "August 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.28515994646431775,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "August 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.9482078645802084,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "August 1951",
+    "p": 0.029554466451491845,
+    "draw": 0.5593245625398947,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.5,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "August 1951",
+    "p": 0.01652854617838251,
+    "draw": 0.2145847267157539,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "August 1951",
+    "p": 0.0,
+    "draw": 0.8560653498757093,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "August 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.8991164782715838,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "August 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.5812203083649027,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-08",
+   "rain_mm": 190.6,
+   "rain_pct_normal": 44,
+   "import_cap_mult": 0.75,
+   "population_m": 17.828,
+   "rice_stock_months": 1.53,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.023,
+   "cpi_1939_100": 393.6,
+   "wpi_india_1939_100": 437.6,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.07,
+   "windfall_duty_lakh": 68.56,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 309.1,
+   "export_price_rel_rubber": 3.789,
+   "export_price_rel_pepper": 1.66,
+   "export_price_rel_tea": 0.806,
+   "fund_transfer_lakh": 721.22,
+   "dev_account_edu_health_lakh": 303.6,
+   "dev_account_industry_jv_lakh": 288.4,
+   "dev_account_private_credit_lakh": 100.5,
+   "dev_spent_lakh": 26.1,
+   "dev_running_cost_lakh": 0.0,
+   "dev_projects_open": 1,
+   "power_supply_mw": 38.5,
+   "power_factor": 1.0,
+   "dev_jobs": 25,
+   "private_credit_capital_lakh": 2.5,
+   "dev_cdr_cut_per_1000": 0.0,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 0.0,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "hazards_fired": 0,
+   "govt_approval_pct": 34.5,
+   "intention_ksc": 0.327,
+   "intention_cpk": 0.23,
+   "unrest": 0.0149,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 3,
+   "leg_acts_major": 1,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 3,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -206.31,
+   "ledger_rbk_reserves_lakh": 3331.07,
+   "ledger_fund_lakh": 309.1
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-ceylon-1951",
+    "p": 0.3,
+    "text": "Talks with Ceylon on Malayalis: an exchange of letters",
+    "options": {
+     "an exchange of letters": 0.3,
+     "talks stall": 0.55,
+     "a residence quota": 0.15
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sw-monsoon",
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-virippu"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 248.7543554006969,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 68.56075444774977,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 68.56075444774977,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 309.09337249654186,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "edu_health",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 309.09337249654186,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "industry_jv",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 103.03112416551397,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "private_credit",
+    "engine": "development"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 26.11790631744053,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 309.09337249654186,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "edu_health"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 309.09337249654186,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 103.03112416551397,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 5.473430073279946,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 20.644476244160582,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   }
+  ],
+  "handled": []
+ },
+ "1951-09": {
+  "events": [
+   {
+    "date": "1 September",
+    "iso": "1951-09-01",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0198,
+    "outcome": false,
+    "period": "1951-09"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "pak_trade",
+    "negotiation": "The Kerala-Pakistan arrangement for Kerala goods, after the India-Pakistan agreement of 25 February 1951 (F5 a)",
+    "probs": {
+     "signed under certificates of origin": 0.5,
+     "stalls": 0.4,
+     "India objects; dropped": 0.1
+    },
+    "draw": 0.3249796007431216,
+    "outcome": "signed under certificates of origin",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "September 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.35106540168664846,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "September 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.30108239865062014,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "September 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.9025828518593865,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "September 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.49869824484252967,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "September 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.2274365514090133,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "September 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.7411399343266508,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "September 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.9528432301679824,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "September 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.6477435353523993,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "September 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.2560851419168527,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "September 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.6454662160863138,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "September 1951",
+    "p": 0.01652854617838251,
+    "draw": 0.44116400215032403,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "September 1951",
+    "p": 0.0,
+    "draw": 0.4621101398182631,
+    "fired": false,
+    "mults": {
+     "season": 0.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "September 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.7953536813871482,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "September 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.9832118640856836,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-09",
+   "rain_mm": 313.8,
+   "rain_pct_normal": 137,
+   "import_cap_mult": 0.75,
+   "population_m": 17.867,
+   "rice_stock_months": 2.31,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.023,
+   "cpi_1939_100": 370.2,
+   "wpi_india_1939_100": 435.1,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.003,
+   "windfall_duty_lakh": 72.81,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 330.9,
+   "export_price_rel_rubber": 4.118,
+   "export_price_rel_pepper": 1.633,
+   "export_price_rel_tea": 0.712,
+   "fund_transfer_lakh": 50.97,
+   "dev_account_edu_health_lakh": 320.0,
+   "dev_account_industry_jv_lakh": 289.6,
+   "dev_account_private_credit_lakh": 105.4,
+   "dev_spent_lakh": 26.1,
+   "dev_running_cost_lakh": 0.0,
+   "dev_projects_open": 1,
+   "power_supply_mw": 38.5,
+   "power_factor": 1.0,
+   "dev_jobs": 50,
+   "private_credit_capital_lakh": 5.0,
+   "dev_cdr_cut_per_1000": 0.0,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 0.0,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "hazards_fired": 0,
+   "govt_approval_pct": 34.6,
+   "intention_ksc": 0.327,
+   "intention_cpk": 0.23,
+   "unrest": 0.0151,
+   "news_active": 0,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -203.38,
+   "ledger_rbk_reserves_lakh": 3080.98,
+   "ledger_fund_lakh": 330.9
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-pak_trade-1951",
+    "p": 0.5,
+    "text": "The Kerala-Pakistan arrangement for Kerala goods, after the India-Pakistan agreement of 25 February 1951 (F5 a): signed under certificates of origin",
+    "options": {
+     "signed under certificates of origin": 0.5,
+     "stalls": 0.4,
+     "India objects; dropped": 0.1
+    }
+   }
+  ],
+  "registry": [
+   {
+    "registry": "foreign_relations",
+    "item": "Pakistan",
+    "field": "trade",
+    "value": "arrangement for Kerala goods (1951)",
+    "source": "k7:pak_trade:1951-09",
+    "label": "1951-09"
+   }
+  ],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sw-monsoon",
+     "rain-month",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-virippu",
+     "fishing-season"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "trade",
+     "gdp-flash",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "sl-cold-war",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sl-tenancy",
+     "sl-constitution"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 250.0871080139373,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 72.8100203014717,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 72.8100203014717,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 21.843006090441506,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "edu_health",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 21.843006090441506,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "industry_jv",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 7.28100203014717,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "private_credit",
+    "engine": "development"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 26.11790631744053,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 21.843006090441506,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "edu_health"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 21.843006090441506,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 7.28100203014717,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 5.473430073279946,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 20.644476244160582,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.0296875,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.010390625,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.040078125,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.0062499999999999995,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.0062499999999999995,
+    "capital": true,
+    "engine": "development"
+   }
+  ],
+  "handled": []
+ },
+ "1951-10": {
+  "events": [
+   {
+    "date": "1 Oct",
+    "y": 1951,
+    "m": 10,
+    "day": 1,
+    "section": "society",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Rural health centres, first batch (10): work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "rhc_batch_1"
+   },
+   {
+    "date": "1 October",
+    "iso": "1951-10-01",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0198,
+    "outcome": false,
+    "period": "1951-10"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "mahe_talks",
+    "negotiation": "Mahe: France's answer in the talks on a treaty of cession (F1 a)",
+    "probs": {
+     "a treaty of cession signed within the year": 0.25,
+     "talks drag, France tying Mahe to the other establishments": 0.55,
+     "France withdraws the offer": 0.2
+    },
+    "draw": 0.8855604652907925,
+    "outcome": "France withdraws the offer",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "October 1951",
+    "p": 0.07044898442790715,
+    "draw": 0.1311169168182006,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.015,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "October 1951",
+    "p": 0.003797645031271335,
+    "draw": 0.5603106129780283,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.015
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "October 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.4462491887247827,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "October 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.5835136218351481,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "October 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.5794429217744747,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "October 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.576177429698787,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "October 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.4506996588727873,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "October 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.47674795975195894,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "October 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.8910093121213506,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "October 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.5871611062036793,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "October 1951",
+    "p": 0.01652854617838251,
+    "draw": 0.9907597223670802,
+    "fired": false,
+    "mults": {
+     "flood month": 0.5
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "October 1951",
+    "p": 0.012422199506118559,
+    "draw": 0.3885034322174782,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "October 1951",
+    "p": 0.004218714333195872,
+    "draw": 0.7208410562532913,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.015
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "October 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.9698775965995403,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-10",
+   "rain_mm": 250.6,
+   "rain_pct_normal": 82,
+   "import_cap_mult": 0.75,
+   "population_m": 17.906,
+   "rice_stock_months": 1.61,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.023,
+   "cpi_1939_100": 398.4,
+   "wpi_india_1939_100": 438.0,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.084,
+   "windfall_duty_lakh": 70.58,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 352.1,
+   "export_price_rel_rubber": 4.041,
+   "export_price_rel_pepper": 1.605,
+   "export_price_rel_tea": 0.811,
+   "fund_transfer_lakh": 49.4,
+   "dev_account_edu_health_lakh": 334.8,
+   "dev_account_industry_jv_lakh": 290.2,
+   "dev_account_private_credit_lakh": 110.0,
+   "dev_spent_lakh": 27.0,
+   "dev_running_cost_lakh": 0.0,
+   "dev_projects_open": 1,
+   "power_supply_mw": 38.5,
+   "power_factor": 1.0,
+   "dev_jobs": 75,
+   "private_credit_capital_lakh": 7.5,
+   "dev_cdr_cut_per_1000": 0.0,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 0.0,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "hazards_fired": 0,
+   "govt_approval_pct": 34.4,
+   "intention_ksc": 0.327,
+   "intention_cpk": 0.23,
+   "unrest": 0.0152,
+   "news_active": 1,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 0,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -207.84,
+   "ledger_rbk_reserves_lakh": 2829.56,
+   "ledger_fund_lakh": 352.1
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-mahe_talks-1951",
+    "p": 0.2,
+    "text": "Mahe: France's answer in the talks on a treaty of cession (F1 a): France withdraws the offer",
+    "options": {
+     "a treaty of cession signed within the year": 0.25,
+     "talks drag, France tying Mahe to the other establishments": 0.55,
+     "France withdraws the offer": 0.2
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "ne-monsoon",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 251.41986062717774,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 70.57758402753403,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 70.57758402753403,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 21.173275208260208,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "edu_health",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 21.173275208260208,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "industry_jv",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 7.057758402753403,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "private_credit",
+    "engine": "development"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 27.022994029614026,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 21.173275208260208,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "edu_health"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 21.173275208260208,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 7.057758402753403,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 6.378517785453442,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 20.644476244160582,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.0589482421875,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.020631884765625,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.079580126953125,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.012410156249999998,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.012410156249999998,
+    "capital": true,
+    "engine": "development"
+   }
+  ],
+  "handled": []
+ },
+ "1951-11": {
+  "events": [
+   {
+    "date": "1 Nov",
+    "y": 1951,
+    "m": 11,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "medium",
+    "text": "Alwaye rare-earths and thorium plant: waiting for the foreign partner.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "alwaye_rare_earths"
+   },
+   {
+    "date": "7 November",
+    "iso": "1951-11-07",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "No-confidence notice in the November\u2013December session, 1951: p = 0.145, drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.1447,
+    "outcome": true,
+    "period": "1951-11"
+   },
+   {
+    "date": "7 November",
+    "iso": "1951-11-07",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the November\u2013December session, 1951 (13 sittings planned, 7 November \u2013 26 November). Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 97 of 160 seats.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "medium",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "12 November",
+    "iso": "1951-11-12",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Kerala Electricity Supply (Amendment) Act 1951|Kerala Electricity Supply (Amendment) Bill, 1951]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Electricity Supply (Amendment) Act 1951"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "12 November",
+    "iso": "1951-11-12",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The [[Kerala Weights and Measures Act 1951|Kerala Weights and Measures Bill, 1951]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Weights and Measures Act 1951"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "14 November",
+    "iso": "1951-11-14",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The Assembly debates a motion of no confidence in the ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]], moved by [[G. A. Kesavan Nair]] (CPK; supported by CPK, LIST, ML). After two days it is lost 62\u201391.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "high",
+    "links": [
+     "G. A. Kesavan Nair",
+     "Pattom A. Thanu Pillai"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "20 November",
+    "iso": "1951-11-20",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Private members' business; [[A. R. Kesavan]] (CPK) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "A. R. Kesavan"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "20 November",
+    "iso": "1951-11-20",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Court Fees (Amendment) Act 1951]] (Act 11 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Court Fees (Amendment) Act 1951"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "22 November",
+    "iso": "1951-11-22",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala General Sales Tax (Amendment) Act 1951]] (Act 12 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala General Sales Tax (Amendment) Act 1951"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "26 November",
+    "iso": "1951-11-26",
+    "section": "politics",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "The November\u2013December session, 1951 ends; the Assembly is prorogued after 13 sittings (732 question notices, 120 oral answers; 8 adjournment notices, 0 admitted; 14 divisions; 0 walkouts); questions led by land (41%), caste (16%), prices (14%). Pending into the next session: [[Kerala Electricity Supply (Amendment) Act 1951|Kerala Electricity Supply (Amendment) Bill, 1951]], [[Kerala Weights and Measures Act 1951|Kerala Weights and Measures Bill, 1951]].",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "26 November",
+    "iso": "1951-11-26",
+    "section": "draws",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "Disorderly scenes, November\u2013December session, 1951 (13 sittings): p = 0.036, fired 0 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0362,
+    "outcome": 0,
+    "period": "1951-11"
+   },
+   {
+    "date": "27 November",
+    "iso": "1951-11-27",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala District Boards (Amendment) Act 1951]] (Act 13 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala District Boards (Amendment) Act 1951"
+    ],
+    "period": "1951-11"
+   },
+   {
+    "date": "30 November",
+    "iso": "1951-11-30",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Registration (Amendment) Act 1951]] (Act 14 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Registration (Amendment) Act 1951"
+    ],
+    "period": "1951-11"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "partner_minerals",
+    "negotiation": "The rare-earths plant's technical partner, by open tender (D3)",
+    "probs": {
+     "French": 0.35,
+     "American": 0.3,
+     "British": 0.2,
+     "none found this year": 0.15
+    },
+    "draw": 0.14264228265826495,
+    "outcome": "French",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "November 1951",
+    "p": 0.09553030597169399,
+    "draw": 0.2672910801672743,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.395,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "November 1951",
+    "p": 0.005215854139381193,
+    "draw": 0.3759318331162248,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.395
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "November 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.09610235487944208,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "November 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.4160522949296086,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "November 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.6896451609108998,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "November 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.7223465791453645,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "November 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.4397868719781144,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "November 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.964203476444818,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "November 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.5485080137528675,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "November 1951",
+    "p": 0.034979631929167754,
+    "draw": 0.6630358544944984,
+    "fired": false,
+    "mults": {
+     "food stress": 1.78,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "November 1951",
+    "p": 0.0,
+    "draw": 0.7231830440312021,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "November 1951",
+    "p": 0.012422199506118559,
+    "draw": 0.224274745641167,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "November 1951",
+    "p": 0.005793711557205872,
+    "draw": 0.8958184346428025,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.395
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "November 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.9174506688475873,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   }
+  ],
+  "indicators": {
+   "period": "1951-11",
+   "rain_mm": 229.6,
+   "rain_pct_normal": 125,
+   "import_cap_mult": 0.75,
+   "population_m": 17.945,
+   "rice_stock_months": 0.91,
+   "rice_imports_t": 45000,
+   "rice_open_market_premium": 0.257,
+   "cpi_1939_100": 440.2,
+   "wpi_india_1939_100": 435.6,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.179,
+   "windfall_duty_lakh": 65.79,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 371.8,
+   "export_price_rel_rubber": 3.804,
+   "export_price_rel_pepper": 1.577,
+   "export_price_rel_tea": 0.798,
+   "fund_transfer_lakh": 46.05,
+   "dev_account_edu_health_lakh": 348.1,
+   "dev_account_industry_jv_lakh": 289.3,
+   "dev_account_private_credit_lakh": 114.2,
+   "dev_spent_lakh": 27.0,
+   "dev_running_cost_lakh": 0.0,
+   "dev_projects_open": 1,
+   "power_supply_mw": 38.5,
+   "power_factor": 1.0,
+   "dev_jobs": 100,
+   "private_credit_capital_lakh": 10.0,
+   "dev_cdr_cut_per_1000": 0.0,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 0.0,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "hazards_fired": 0,
+   "govt_approval_pct": 33.6,
+   "intention_ksc": 0.324,
+   "intention_cpk": 0.231,
+   "unrest": 0.0154,
+   "news_active": 1,
+   "leg_sittings": 13,
+   "leg_bills_introduced": 10,
+   "leg_bills_passed_assembly": 9,
+   "leg_acts": 4,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 14,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 8,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 732,
+   "leg_questions_oral": 120,
+   "leg_calling_attention": 9,
+   "leg_no_confidence": 1,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 5,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 1,
+   "ledger_gov_net_lending_lakh": -213.96,
+   "ledger_rbk_reserves_lakh": 2576.81,
+   "ledger_fund_lakh": 371.8
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-partner_minerals-1951",
+    "p": 0.35,
+    "text": "The rare-earths plant's technical partner, by open tender (D3): French",
+    "options": {
+     "French": 0.35,
+     "American": 0.3,
+     "British": 0.2,
+     "none found this year": 0.15
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "ne-monsoon",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 252.75261324041819,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 65.78514775359636,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 65.78514775359636,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 19.73554432607891,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "edu_health",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 19.73554432607891,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "industry_jv",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 6.578514775359636,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "private_credit",
+    "engine": "development"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 27.022994029614026,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 19.73554432607891,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "edu_health"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 19.73554432607891,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 6.578514775359636,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 6.378517785453442,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 20.644476244160582,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.08778836120605468,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.030725926422119142,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.11851428762817383,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.01848176025390625,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.01848176025390625,
+    "capital": true,
+    "engine": "development"
+   }
+  ],
+  "handled": []
+ },
+ "1951-12": {
+  "events": [
+   {
+    "date": "1 Dec",
+    "y": 1951,
+    "m": 12,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Alwaye rare-earths and thorium plant: the foreign partner agrees to provide 30% of the cost.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "alwaye_rare_earths"
+   },
+   {
+    "date": "1 Dec",
+    "y": 1951,
+    "m": 12,
+    "day": 1,
+    "section": "economy",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "importance": "high",
+    "text": "Alwaye rare-earths and thorium plant: work begins.",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "engine": "development",
+    "project": "alwaye_rare_earths"
+   },
+   {
+    "date": "1 December",
+    "iso": "1951-12-01",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Public Health (Amendment) Act 1951]] (Act 15 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Public Health (Amendment) Act 1951"
+    ],
+    "period": "1951-12"
+   },
+   {
+    "date": "8 December",
+    "iso": "1951-12-08",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Factories (Amendment) Act 1951]] (Act 16 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Factories (Amendment) Act 1951"
+    ],
+    "period": "1951-12"
+   },
+   {
+    "date": "13 December",
+    "iso": "1951-12-13",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Police (Amendment) Act 1951]] (Act 17 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Police (Amendment) Act 1951"
+    ],
+    "period": "1951-12"
+   },
+   {
+    "date": "13 December",
+    "iso": "1951-12-13",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Amendment) Act 1951]] (Act 18 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Ports (Amendment) Act 1951"
+    ],
+    "period": "1951-12"
+   },
+   {
+    "date": "17 December",
+    "iso": "1951-12-17",
+    "section": "law",
+    "marker": "(S: world-1951-03_1951-12-month-1951-am1-s1951)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Legislature (Removal of Disqualifications) (No. 2) Act 1951]] (Act 19 of 1951).",
+    "run_id": "world-1951-03_1951-12-month-1951-am1-s1951",
+    "importance": "low",
+    "links": [
+     "Kerala Legislature (Removal of Disqualifications) (No. 2) Act 1951"
+    ],
+    "period": "1951-12"
+   }
+  ],
+  "draws": [
+   {
+    "kind": "negotiation",
+    "id": "colombo_aid",
+    "negotiation": "The first year's Colombo Plan aid (F4 c: technical and capital aid asked for)",
+    "probs": {
+     "technical aid and scholarships": 0.6,
+     "plus capital aid for the hydro scheme": 0.15,
+     "little this year": 0.25
+    },
+    "draw": 0.2932579125438878,
+    "outcome": "technical aid and scholarships",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "world_bank_power",
+    "negotiation": "A World Bank loan for the hydro scheme (D1)",
+    "probs": {
+     "approved within the year": 0.2,
+     "appraisal runs into 1952": 0.6,
+     "refused": 0.2
+    },
+    "draw": 0.8723195792056312,
+    "outcome": "refused",
+    "mods": {}
+   },
+   {
+    "kind": "negotiation",
+    "id": "western_pressure",
+    "negotiation": "US or British concern, voiced in private, about a possible CPK government (G4)",
+    "probs": {
+     "voiced in private": 0.15,
+     "none": 0.85
+    },
+    "draw": 0.4191267982869481,
+    "outcome": "none",
+    "mods": {}
+   },
+   {
+    "kind": "hazard",
+    "hazard": "strike",
+    "title": "Major strike (coir, cashew, plantations, transport; over 5,000 workers or a week)",
+    "when": "December 1951",
+    "p": 0.06946910418879426,
+    "draw": 0.1947074779308906,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0,
+     "Minimum Wages Act": 0.8
+    },
+    "base": 1.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "December 1951",
+    "p": 0.0037429775308289726,
+    "draw": 0.03156532441116089,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "December 1951",
+    "p": 0.005982035946064723,
+    "draw": 0.43173476602831284,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "December 1951",
+    "p": 0.010445067432100719,
+    "draw": 0.7226601623584582,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "December 1951",
+    "p": 0.011598875001476161,
+    "draw": 0.863535645947887,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "December 1951",
+    "p": 0.03921056084767682,
+    "draw": 0.5579719481918343,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "December 1951",
+    "p": 0.003992010656008516,
+    "draw": 0.687244584619274,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "December 1951",
+    "p": 0.015052232038854307,
+    "draw": 0.4769154172805278,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "December 1951",
+    "p": 0.004365443628953969,
+    "draw": 0.2599237596042241,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "epidemic",
+    "title": "Epidemic outbreak (cholera or smallpox, over 100 deaths)",
+    "when": "December 1951",
+    "p": 0.019801326693244747,
+    "draw": 0.7362657152357353,
+    "fired": false,
+    "mults": {
+     "food stress": 1.0,
+     "monsoon": 1.0,
+     "public health (PHI cap)": 0.6,
+     "vaccination and water drive (H2)": 0.8
+    },
+    "base": 0.5
+   },
+   {
+    "kind": "hazard",
+    "hazard": "landslide",
+    "title": "Flood or landslide damage",
+    "when": "December 1951",
+    "p": 0.0,
+    "draw": 0.09914761881751544,
+    "fired": false,
+    "mults": {
+     "flood month": 0.0
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "December 1951",
+    "p": 0.012422199506118559,
+    "draw": 0.82563494529345,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "bank",
+    "title": "Bank run or failure",
+    "when": "December 1951",
+    "p": 0.004157998154890041,
+    "draw": 0.5748437558100823,
+    "fired": false,
+    "mults": {
+     "Reserve Bank as lender of last resort": 0.5,
+     "price squeeze": 1.0
+    },
+    "base": 0.1
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "December 1951",
+    "p": 0.0016652785490612887,
+    "draw": 0.1970712245579498,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "politics",
+    "p": 1.0,
+    "outcome": "byelection",
+    "text": "By-election in Nedumangad: the sitting member died",
+    "id": "pol-byelection-1951-1",
+    "proposal": true
+   }
+  ],
+  "indicators": {
+   "period": "1951-12",
+   "rain_mm": 23.2,
+   "rain_pct_normal": 48,
+   "import_cap_mult": 0.75,
+   "population_m": 17.983,
+   "rice_stock_months": 1.93,
+   "rice_imports_t": 25904,
+   "rice_open_market_premium": 0.013,
+   "cpi_1939_100": 382.7,
+   "wpi_india_1939_100": 433.1,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.04,
+   "windfall_duty_lakh": 62.58,
+   "fund_release_lakh": 0.0,
+   "stabilisation_fund_lakh": 390.6,
+   "export_price_rel_rubber": 3.667,
+   "export_price_rel_pepper": 1.549,
+   "export_price_rel_tea": 0.78,
+   "fund_transfer_lakh": 43.81,
+   "dev_account_edu_health_lakh": 360.5,
+   "dev_account_industry_jv_lakh": 283.6,
+   "dev_account_private_credit_lakh": 118.1,
+   "dev_spent_lakh": 30.8,
+   "dev_running_cost_lakh": 0.0,
+   "dev_projects_open": 1,
+   "power_supply_mw": 38.5,
+   "power_factor": 1.0,
+   "dev_jobs": 124,
+   "private_credit_capital_lakh": 12.4,
+   "dev_cdr_cut_per_1000": 0.0,
+   "dev_external_secured_lakh": 32.2,
+   "dev_debt_outstanding_lakh": 32.2,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "hazards_fired": 0,
+   "govt_approval_pct": 33.6,
+   "intention_ksc": 0.324,
+   "intention_cpk": 0.232,
+   "unrest": 0.0156,
+   "news_active": 1,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 5,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "ledger_gov_net_lending_lakh": -114.42,
+   "ledger_rbk_reserves_lakh": 2462.77,
+   "ledger_fund_lakh": 390.6
+  },
+  "proposals": [
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-colombo_aid-1951",
+    "p": 0.6,
+    "text": "The first year's Colombo Plan aid (F4 c: technical and capital aid asked for): technical aid and scholarships",
+    "options": {
+     "technical aid and scholarships": 0.6,
+     "plus capital aid for the hydro scheme": 0.15,
+     "little this year": 0.25
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-world_bank_power-1951",
+    "p": 0.2,
+    "text": "A World Bank loan for the hydro scheme (D1): refused",
+    "options": {
+     "approved within the year": 0.2,
+     "appraisal runs into 1952": 0.6,
+     "refused": 0.2
+    }
+   },
+   {
+    "engine": "negotiations",
+    "kind": "negotiation",
+    "id": "k7-western_pressure-1951",
+    "p": 0.85,
+    "text": "US or British concern, voiced in private, about a possible CPK government (G4): none",
+    "options": {
+     "voiced in private": 0.15,
+     "none": 0.85
+    }
+   },
+   {
+    "engine": "politics",
+    "id": "pol-byelection-1951-1",
+    "kind": "byelection",
+    "year": 1951,
+    "p": 1.0,
+    "text": "By-election in Nedumangad: the sitting member died",
+    "shock": {
+     "id": "pol-byelection-1951-1",
+     "years": [
+      1951
+     ],
+     "engine": "politics",
+     "kind": "alternate",
+     "approved": false,
+     "reason": "By-election in Nedumangad: the sitting member died",
+     "type": "byelection",
+     "seat": "Nedumangad"
+    }
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "ne-monsoon",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-9"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "disasters": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-mundakan"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "shadow",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "trade",
+     "gdp-flash",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "transport": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PP1"
+    ],
+    "due": [
+     "notable-deaths"
+    ]
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1"
+    ],
+    "due": [
+     "cold-war-feed",
+     "sl-cold-war",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sl-tenancy",
+     "sl-constitution",
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 146.26275072030293,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "tax:export_duty",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 62.584855505845276,
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 62.584855505845276,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "increase",
+    "engine": "commodities"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 18.775456651753583,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "edu_health",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 18.775456651753583,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "industry_jv",
+    "engine": "development"
+   },
+   {
+    "kind": "fund",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 6.258485550584528,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "ref": "private_credit",
+    "engine": "development"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 30.78230855310572,
+    "engine": "development"
+   },
+   {
+    "kind": "loan",
+    "frm": "row",
+    "to": "gov",
+    "amount_lakh": 32.222695915643115,
+    "instrument": "gov_debt_ext",
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 18.775456651753583,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "edu_health"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 18.775456651753583,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:credit",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 6.258485550584528,
+    "instrument": "deposits",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 6.378517785453442,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 24.40379076765228,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.11621390351371763,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.040674866229801175,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.1568887697435188,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.024466084950256345,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.024466084950256345,
+    "capital": true,
+    "engine": "development"
+   }
+  ],
+  "handled": []
+ }
+}

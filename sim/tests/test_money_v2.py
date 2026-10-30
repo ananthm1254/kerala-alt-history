@@ -13,7 +13,7 @@ from kerala_sim import paths
 from kerala_sim.econ import monthly
 from kerala_sim.econ.state import SECTORS
 from kerala_sim.monthly import economy_m as eco
-from kerala_sim.world import drivers, runner
+from kerala_sim.world import amendments, drivers, runner
 from kerala_sim.world.canon import CanonSource
 from kerala_sim.world.contract import Tick
 from kerala_sim.world.events import make_event
@@ -36,7 +36,8 @@ def _keep_the_wpi_anchors():
     yield
     eco.WPI_ANCHORS.clear()
     eco.WPI_ANCHORS.update(saved)
-CANON_CPI_DEC_1951 = 342.59121880161473          # world_approved state.money.month.cpi_kerala at 1951-12
+ORIGINAL_CPI_DEC_1951 = 342.59121880161473       # the original approved run (WPI flat at 376), before the gate B amendment
+CANON_CPI_DEC_1951 = amendments.money_month("1951-12")["cpi_kerala"]     # canon since A-CA-1 (the 1951 boom): 382.6686
 DECLARED_OVERDRAFTS = {("gov", "deposits", "treasury"), ("rbk", "deposits", "gov_treasury"), ("firm", "deposits", "main"),
                        ("se", "deposits", "main"), ("bank", "reserves", "at_rbk"), ("rbk", "reserves", "bank_balances"),
                        ("rbk", "deposits", "fund_cash"), ("gov", "currency", "main"), ("firm", "currency", "main"),
@@ -192,12 +193,12 @@ def test_the_v2_cpi_has_no_january_spike_where_the_legacy_rule_has_one():
     saved = dict(eco.WPI_ANCHORS)
     try:
         eco.WPI_ANCHORS.update(drivers.wpi_anchors())
-        ms = eco.MoneyState(cpi=CANON_CPI_DEC_1951, wpi_prev=376.0, premium_prev=0.0, bank_rate=0.03, notes_kerala_crore=49.0, rbk_open=True)
+        ms = eco.MoneyState(cpi=ORIGINAL_CPI_DEC_1951, wpi_prev=376.0, premium_prev=0.0, bank_rate=0.03, notes_kerala_crore=49.0, rbk_open=True)
         jan = eco.money_month(ms, 1952, 1, 0.0)["cpi_kerala"]
     finally:
         eco.WPI_ANCHORS.clear()
         eco.WPI_ANCHORS.update(saved)
-    assert jan / CANON_CPI_DEC_1951 > 1.08
+    assert jan / ORIGINAL_CPI_DEC_1951 > 1.08
     w, _ = _w1952()
     _step(w, 1)
     assert abs(w.state["money"]["month"]["cpi_kerala"] / CANON_CPI_DEC_1951 - 1) < 0.02

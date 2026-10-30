@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "colombo_plan": "member",
+    "treaty_status": "confirmed with the Republic",
+    "rbk_inr_swap_line": true,
+    "mahe_status": "French offer withdrawn",
+    "point_four": "public health and fisheries",
+    "thorium_sales_us": "civil-use contract",
+    "us_wheat_loan": "no link",
+    "ceylon_letters": true,
+    "pak_trade_arrangement": true,
+    "minerals_partner": "French",
+    "partner_minerals_credit": "agreed",
+    "colombo_technical_aid": true,
+    "wb_sengulam": "refused"
+  },
+  "caps": [
+    {
+      "mult": 0.75,
+      "to": "1951-12",
+      "source": "k7:burma_rice:1951-04"
+    }
+  ],
+  "ledger": []
+}
