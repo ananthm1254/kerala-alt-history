@@ -8,10 +8,13 @@ inflow, so with spending at its opening level the stock does not move.
 from __future__ import annotations
 
 
-def new_stock(s0: float, delta: float, lag: int) -> dict:
-    """State of one head: stock, the queue of units in the pipeline (oldest first), opening spending (set at the first month)."""
+def new_stock(s0: float, delta: float, lag: int, spend0: float | None = None) -> dict:
+    """State of one head: stock, the queue of units in the pipeline (oldest first), opening spending. `spend0` is the status-quo spending (A-FC-5,
+    params); None falls back to the first month's spending, which makes that month's own budget the steady state (T-0064: a steered first
+    year was then undone the next year, so the engine passes the parameter)."""
     inflow = delta * s0 / 12.0
-    return {"stock": float(s0), "queue": [inflow] * int(lag), "spend0": None, "s0": float(s0), "delta": float(delta), "lag": int(lag)}
+    return {"stock": float(s0), "queue": [inflow] * int(lag), "spend0": None if spend0 is None else float(spend0), "s0": float(s0),
+            "delta": float(delta), "lag": int(lag)}
 
 
 def step(st: dict, real_spend_lakh_year: float) -> dict:

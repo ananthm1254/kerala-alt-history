@@ -28,6 +28,9 @@ session to do the full task end to end. You can act as an orchestrator and then 
     - ledger deposits fall to -41,127 lakh by 1978 (household spending is still not posted, the open MISSING-FLOW).
   - January 1952 CPI still differs by 1.8% between a fresh run and a loaded one.
   - Cochin's 60.41 lakh is recorded in A-BK-10 but not added to the opening line.
+- **2026-10-30: T-0065 reviewed and merged (510ea75, 714 pass); gate B (T-0064) built inline by Claude and passed with carries.**
+  Phase B is complete. Report `collab/reports/T-0064.md`; the 1949-51 amendment bundle `collab/reports/T-0064-retrofill-bundle.md` waits
+  on the user. Next: phase C (D8 C-0 to C-6).
 
 ## 1. Roles
 - **Builder:** one Claude Sonnet session. It builds the tasks in order, one at a time, each on its own branch and

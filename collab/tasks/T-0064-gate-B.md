@@ -6,7 +6,18 @@ depends: T-0050 to T-0060 merged (loops 1–4); T-0061 to T-0063 can follow the 
 
 # T-0064: Gate B: loops 1–4 in a native 1952, a 30-seed kickoff, and the retro-fill amendment bundle
 
-**Draft.** Claude refreshes it once wave 6 has merged.
+**Refreshed by Claude on 2026-10-30, after T-0065 merged. Built inline by Claude.**
+
+Methods, as built:
+- Loop traces: `sim/backtests/gate_b_loops.py`. Each pair (base and twin) starts from the approved end-1951 World at seed 1952,
+  as `ref 1952` does. Output goes to `sim/backtests/gate_b/`.
+  - Loops 1 and 2 run to 1953-12; loops 3 and 4 run to 1960-12, because projects and literacy need years.
+  - The twin's strike chance is the sum of the bargaining rounds' `p_fail`, not the drawn count.
+  - Loop 3 also runs with the A-DV-P1 default supply path off (`loop3b`). With the path on, power is not short before about 1965,
+    so W02 can't move.
+- Kickoff: a draft `sim/steer/1952.yaml` with no directives or decisions, started from the approved end-1951 World. It is not canon.
+- Retro-fill data: `sim/backtests/gate_b_retrofill.py`. It runs a fresh 1947-08..1951-12 at seed 1950, as P′ does, carried past the
+  February 1951 politics halt. A `--wpi` variant loads the real India WPI.
 
 ## Goal
 Show that phase B closed the loops, and hand the user the canon amendments it implies for 1949–51.
@@ -47,4 +58,11 @@ Show that phase B closed the loops, and hand the user the canon amendments it im
 - The validator's findings are listed, and each one is fixed or carried to phase C.
 
 ## Review
-<!-- Claude fills this in -->
+**Done, 2026-10-30 (Claude): gate B passes with carries.** Full report: `collab/reports/T-0064.md`.
+- The loop traces close where their channels are built.
+- Loop 3's power step needs a larger shock than +30%, because the Fund's industry account sits at its overdraft (carried to C-1).
+- Loop 4 stops at teachers until D-edu.
+- Fixed: the capacity baseline (A-FC-5).
+- The kickoff took 30 s. The suite has 716 passing and P′ holds.
+- The amendment bundle is with the user (`collab/reports/T-0064-retrofill-bundle.md`).
+- The validator review was skipped by the user.

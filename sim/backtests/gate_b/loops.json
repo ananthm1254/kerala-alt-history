@@ -1,0 +1,678 @@
+{
+ "loop1": {
+  "end": "1953-12",
+  "seconds": 25.2,
+  "moved": {
+   "agri_wage_index": {
+    "sum_delta": 0.006700000000000039,
+    "first": "1952-08"
+   },
+   "rice_stock_months": {
+    "sum_delta": 0.4700000000000002,
+    "first": "1952-07"
+   },
+   "rice_imports_t": {
+    "sum_delta": 32835.0,
+    "first": "1952-07"
+   },
+   "rice_open_market_premium": {
+    "sum_delta": 0.018000000000000002,
+    "first": "1952-07"
+   },
+   "health_epidemic_deaths": {
+    "sum_delta": -10.3,
+    "first": "1952-07"
+   },
+   "health_malaria_r_mean": {
+    "sum_delta": -0.32719999999999994,
+    "first": "1952-07"
+   },
+   "health_mort_mult_mean": {
+    "sum_delta": -0.0021599999999999397,
+    "first": "1952-07"
+   },
+   "demog_pop_m": {
+    "sum_delta": 0.0002999999999993008,
+    "first": "1952-11"
+   },
+   "demog_cbr_ann": {
+    "sum_delta": -0.00999999999999801,
+    "first": "1953-06"
+   },
+   "demog_cdr_ann": {
+    "sum_delta": -0.03999999999999915,
+    "first": "1952-09"
+   },
+   "cpi_1939_100": {
+    "sum_delta": 2.6999999999999886,
+    "first": "1952-07"
+   },
+   "rbk_notes_crore": {
+    "sum_delta": 0.4000000000000057,
+    "first": "1952-07"
+   },
+   "cpi_q1_1939_100": {
+    "sum_delta": 2.800000000000068,
+    "first": "1952-07"
+   },
+   "cpi_q5_1939_100": {
+    "sum_delta": 2.099999999999966,
+    "first": "1952-07"
+   },
+   "bank_loans_lakh": {
+    "sum_delta": 8.600000000000364,
+    "first": "1952-07"
+   },
+   "bank_credit_index": {
+    "sum_delta": 0.00019999999999975593,
+    "first": "1952-07"
+   },
+   "cpi_yoy": {
+    "sum_delta": -0.0030000000000000165,
+    "first": "1952-07"
+   },
+   "econ_m_output_value_lakh": {
+    "sum_delta": -241.69999999999982,
+    "first": "1952-07"
+   },
+   "econ_m_wage_lakh": {
+    "sum_delta": -121.10000000000036,
+    "first": "1952-07"
+   },
+   "cap_teachers": {
+    "sum_delta": -2.900000000005093,
+    "first": "1953-08"
+   },
+   "govt_approval_pct": {
+    "sum_delta": -0.29999999999999716,
+    "first": "1952-08"
+   },
+   "intention_ksc": {
+    "sum_delta": -0.0010000000000000009,
+    "first": "1952-12"
+   },
+   "ksc_majority_risk": {
+    "sum_delta": 0.004999999999999949,
+    "first": "1953-01"
+   },
+   "ledger_gov_net_lending_lakh": {
+    "sum_delta": -192.49000000000007,
+    "first": "1952-07"
+   },
+   "ledger_rbk_reserves_lakh": {
+    "sum_delta": -0.019999999999527063,
+    "first": "1952-09"
+   },
+   "rice_harvest_t": {
+    "sum_delta": -51605.53033974313,
+    "first": "1952-08"
+   },
+   "labour_unemployment_rate": {
+    "sum_delta": 3.9337808848127764e-06,
+    "first": "1952-08"
+   },
+   "labour_labour_force_k": {
+    "sum_delta": 0.07657187762833928,
+    "first": "1952-08"
+   },
+   "labour_employed_k": {
+    "sum_delta": 0.0465624885091529,
+    "first": "1953-02"
+   },
+   "labour_agri_wage_index": {
+    "sum_delta": 0.007011824746937179,
+    "first": "1952-08"
+   },
+   "labour_agri_tightness": {
+    "sum_delta": -1.1364971747584995e-05,
+    "first": "1952-08"
+   },
+   "labour_cpi_rel": {
+    "sum_delta": 0.007052695244735396,
+    "first": "1952-08"
+   },
+   "econ_unemployment_pct": {
+    "sum_delta": 1.1166127844575158e-05,
+    "first": "1953-12"
+   },
+   "econ_gdp_crore": {
+    "sum_delta": 0.0001410362934279874,
+    "first": "1953-12"
+   },
+   "econ_growth_per_head": {
+    "sum_delta": 3.1016676538264676e-07,
+    "first": "1953-12"
+   }
+  }
+ },
+ "loop2": {
+  "end": "1953-12",
+  "seconds": 18.7,
+  "moved": {
+   "labour_unemployment_pct": {
+    "sum_delta": -0.012000000000000455,
+    "first": "1952-08"
+   },
+   "rice_imports_t": {
+    "sum_delta": -35.0,
+    "first": "1952-08"
+   },
+   "health_epidemic_deaths": {
+    "sum_delta": 488.79999999999995,
+    "first": "1952-07"
+   },
+   "health_mort_mult_mean": {
+    "sum_delta": 0.016270000000000007,
+    "first": "1952-07"
+   },
+   "demog_pop_m": {
+    "sum_delta": -0.008600000000001273,
+    "first": "1952-07"
+   },
+   "demog_cdr_ann": {
+    "sum_delta": 0.3100000000000023,
+    "first": "1952-07"
+   },
+   "urban_share_pct": {
+    "sum_delta": -0.002000000000000668,
+    "first": "1953-07"
+   },
+   "migrants_rural_town": {
+    "sum_delta": -1.0,
+    "first": "1953-06"
+   },
+   "migrants_town_city": {
+    "sum_delta": -1.0,
+    "first": "1952-11"
+   },
+   "econ_m_output_value_lakh": {
+    "sum_delta": -0.900000000000091,
+    "first": "1952-07"
+   },
+   "econ_m_wage_lakh": {
+    "sum_delta": -0.5,
+    "first": "1952-07"
+   },
+   "govt_approval_pct": {
+    "sum_delta": -7.70000000000001,
+    "first": "1952-08"
+   },
+   "intention_ksc": {
+    "sum_delta": -0.026000000000000023,
+    "first": "1952-08"
+   },
+   "intention_cpk": {
+    "sum_delta": 0.009999999999999953,
+    "first": "1952-09"
+   },
+   "news_active": {
+    "sum_delta": 6.0,
+    "first": "1952-08"
+   },
+   "ksc_majority_risk": {
+    "sum_delta": 0.02999999999999997,
+    "first": "1953-01"
+   },
+   "rbk_cover_months": {
+    "sum_delta": 0.0001000000000015433,
+    "first": "1952-08"
+   },
+   "ledger_gov_net_lending_lakh": {
+    "sum_delta": 0.18999999999999773,
+    "first": "1952-07"
+   },
+   "ledger_rbk_reserves_lakh": {
+    "sum_delta": -0.4999999999990905,
+    "first": "1952-07"
+   },
+   "labour_unemployment_rate": {
+    "sum_delta": -0.00011714756015213101,
+    "first": "1952-08"
+   },
+   "labour_labour_force_k": {
+    "sum_delta": -2.5590392947096916,
+    "first": "1952-08"
+   },
+   "labour_employed_k": {
+    "sum_delta": -1.6519457583835901,
+    "first": "1953-02"
+   },
+   "labour_agri_wage_index": {
+    "sum_delta": 4.4259774503285776e-05,
+    "first": "1952-08"
+   },
+   "labour_agri_tightness": {
+    "sum_delta": 0.00038058836647125727,
+    "first": "1952-08"
+   },
+   "labour_cpi_rel": {
+    "sum_delta": -4.456519430040551e-06,
+    "first": "1952-09"
+   },
+   "econ_unemployment_pct": {
+    "sum_delta": -0.0002740192659809182,
+    "first": "1953-12"
+   },
+   "econ_gdp_crore": {
+    "sum_delta": -0.00566414710999652,
+    "first": "1953-12"
+   },
+   "econ_growth_per_head": {
+    "sum_delta": -1.2029749787423327e-05,
+    "first": "1953-12"
+   }
+  }
+ },
+ "loop3": {
+  "end": "1960-12",
+  "seconds": 122.6,
+  "moved": {
+   "plantation_index": {
+    "sum_delta": 0.9109000000000003,
+    "first": "1952-01"
+   },
+   "rubber_output_t": {
+    "sum_delta": 6064.5,
+    "first": "1952-01"
+   },
+   "windfall_duty_lakh": {
+    "sum_delta": 434.27,
+    "first": "1952-01"
+   },
+   "fund_release_lakh": {
+    "sum_delta": -126.54999999999998,
+    "first": "1952-10"
+   },
+   "stabilisation_fund_lakh": {
+    "sum_delta": 15554.799999999997,
+    "first": "1952-01"
+   },
+   "export_price_rel_rubber": {
+    "sum_delta": 35.466,
+    "first": "1952-01"
+   },
+   "fund_transfer_lakh": {
+    "sum_delta": 263.49,
+    "first": "1952-01"
+   },
+   "econ_m_output_value_lakh": {
+    "sum_delta": 830.9999999999959,
+    "first": "1952-01"
+   },
+   "econ_m_wage_lakh": {
+    "sum_delta": 373.5999999999999,
+    "first": "1952-01"
+   },
+   "dev_account_edu_health_lakh": {
+    "sum_delta": 7148.000000000001,
+    "first": "1952-01"
+   },
+   "dev_account_industry_jv_lakh": {
+    "sum_delta": 2403.5000000000005,
+    "first": "1952-01"
+   },
+   "dev_account_private_credit_lakh": {
+    "sum_delta": 2383.5000000000005,
+    "first": "1952-01"
+   },
+   "dev_spent_lakh": {
+    "sum_delta": 75.70000000000003,
+    "first": "1954-06"
+   },
+   "dev_projects_open": {
+    "sum_delta": 3.0,
+    "first": "1955-10"
+   },
+   "dev_jobs": {
+    "sum_delta": 1200.0,
+    "first": "1955-10"
+   },
+   "rbk_cover_months": {
+    "sum_delta": 17.820699999999995,
+    "first": "1952-01"
+   },
+   "ledger_gov_net_lending_lakh": {
+    "sum_delta": 536.4999999999999,
+    "first": "1952-01"
+   },
+   "ledger_rbk_reserves_lakh": {
+    "sum_delta": 12802.620000000003,
+    "first": "1952-01"
+   },
+   "ledger_fund_lakh": {
+    "sum_delta": 15554.9,
+    "first": "1952-01"
+   },
+   "labour_unit_wage_mean": {
+    "sum_delta": 9.745399563310109e-05,
+    "first": "1954-06"
+   },
+   "strike_p_fail_sum": {
+    "sum_delta": 0.0007801567654238672,
+    "first": "1954-06"
+   }
+  }
+ },
+ "loop3b": {
+  "end": "1960-12",
+  "seconds": 55.5,
+  "moved": {
+   "plantation_index": {
+    "sum_delta": 0.9109000000000003,
+    "first": "1952-01"
+   },
+   "rubber_output_t": {
+    "sum_delta": 6064.5,
+    "first": "1952-01"
+   },
+   "windfall_duty_lakh": {
+    "sum_delta": 434.27,
+    "first": "1952-01"
+   },
+   "fund_release_lakh": {
+    "sum_delta": -126.54999999999998,
+    "first": "1952-10"
+   },
+   "stabilisation_fund_lakh": {
+    "sum_delta": 15554.799999999997,
+    "first": "1952-01"
+   },
+   "export_price_rel_rubber": {
+    "sum_delta": 35.466,
+    "first": "1952-01"
+   },
+   "fund_transfer_lakh": {
+    "sum_delta": 263.49,
+    "first": "1952-01"
+   },
+   "econ_m_output_value_lakh": {
+    "sum_delta": 790.6000000000017,
+    "first": "1952-01"
+   },
+   "econ_m_wage_lakh": {
+    "sum_delta": 355.10000000000014,
+    "first": "1952-01"
+   },
+   "dev_account_edu_health_lakh": {
+    "sum_delta": 7148.000000000001,
+    "first": "1952-01"
+   },
+   "dev_account_industry_jv_lakh": {
+    "sum_delta": 2403.5000000000005,
+    "first": "1952-01"
+   },
+   "dev_account_private_credit_lakh": {
+    "sum_delta": 2383.5000000000005,
+    "first": "1952-01"
+   },
+   "dev_spent_lakh": {
+    "sum_delta": 75.70000000000003,
+    "first": "1954-06"
+   },
+   "dev_projects_open": {
+    "sum_delta": 3.0,
+    "first": "1955-10"
+   },
+   "dev_jobs": {
+    "sum_delta": 1200.0,
+    "first": "1955-10"
+   },
+   "rbk_cover_months": {
+    "sum_delta": 17.424800000000005,
+    "first": "1952-01"
+   },
+   "ledger_gov_net_lending_lakh": {
+    "sum_delta": 534.4200000000002,
+    "first": "1952-01"
+   },
+   "ledger_rbk_reserves_lakh": {
+    "sum_delta": 12503.88,
+    "first": "1952-01"
+   },
+   "ledger_fund_lakh": {
+    "sum_delta": 15554.9,
+    "first": "1952-01"
+   },
+   "labour_unit_wage_mean": {
+    "sum_delta": 9.775031115255572e-05,
+    "first": "1954-06"
+   },
+   "strike_p_fail_sum": {
+    "sum_delta": 0.0008018546928493242,
+    "first": "1954-06"
+   }
+  }
+ },
+ "loop4": {
+  "end": "1960-12",
+  "seconds": 96.1,
+  "moved": {
+   "cap_teachers": {
+    "sum_delta": 75271.99999999997,
+    "first": "1953-01"
+   }
+  }
+ },
+ "loop3c": {
+  "end": "1960-12",
+  "seconds": 52.9,
+  "moved": {
+   "agri_wage_index": {
+    "sum_delta": 0.0252,
+    "first": "1955-05"
+   },
+   "rice_imports_t": {
+    "sum_delta": -1.0,
+    "first": "1960-06"
+   },
+   "health_mort_mult_mean": {
+    "sum_delta": 0.00010999999999994348,
+    "first": "1957-10"
+   },
+   "plantation_index": {
+    "sum_delta": 2.532,
+    "first": "1952-01"
+   },
+   "rubber_output_t": {
+    "sum_delta": 16873.3,
+    "first": "1952-01"
+   },
+   "cpi_1939_100": {
+    "sum_delta": 9.999999999999716,
+    "first": "1955-05"
+   },
+   "rbk_notes_crore": {
+    "sum_delta": 0.8999999999999986,
+    "first": "1957-03"
+   },
+   "cpi_q1_1939_100": {
+    "sum_delta": 6.100000000000193,
+    "first": "1955-08"
+   },
+   "cpi_q5_1939_100": {
+    "sum_delta": 13.000000000000227,
+    "first": "1955-05"
+   },
+   "bank_loans_lakh": {
+    "sum_delta": 32.899999999999636,
+    "first": "1955-05"
+   },
+   "bank_credit_index": {
+    "sum_delta": -0.0012999999999998568,
+    "first": "1955-04"
+   },
+   "cpi_yoy": {
+    "sum_delta": 0.005000000000000003,
+    "first": "1955-04"
+   },
+   "windfall_duty_lakh": {
+    "sum_delta": 1687.15,
+    "first": "1952-01"
+   },
+   "fund_release_lakh": {
+    "sum_delta": -196.26,
+    "first": "1952-10"
+   },
+   "stabilisation_fund_lakh": {
+    "sum_delta": 42849.8,
+    "first": "1952-01"
+   },
+   "export_price_rel_rubber": {
+    "sum_delta": 118.229,
+    "first": "1952-01"
+   },
+   "fund_transfer_lakh": {
+    "sum_delta": 992.21,
+    "first": "1952-01"
+   },
+   "econ_m_output_value_lakh": {
+    "sum_delta": 22534.300000000003,
+    "first": "1952-01"
+   },
+   "econ_m_wage_lakh": {
+    "sum_delta": 12138.599999999999,
+    "first": "1952-01"
+   },
+   "dev_account_edu_health_lakh": {
+    "sum_delta": 28263.399999999998,
+    "first": "1952-01"
+   },
+   "dev_account_industry_jv_lakh": {
+    "sum_delta": 14037.4,
+    "first": "1952-01"
+   },
+   "dev_account_private_credit_lakh": {
+    "sum_delta": 9421.300000000001,
+    "first": "1952-01"
+   },
+   "dev_spent_lakh": {
+    "sum_delta": 363.49999999999994,
+    "first": "1954-06"
+   },
+   "dev_projects_open": {
+    "sum_delta": 134.0,
+    "first": "1954-10"
+   },
+   "power_supply_mw": {
+    "sum_delta": 3600.0,
+    "first": "1954-10"
+   },
+   "power_factor": {
+    "sum_delta": 73.938,
+    "first": "1954-10"
+   },
+   "dev_jobs": {
+    "sum_delta": 43300.0,
+    "first": "1954-10"
+   },
+   "dev_plant_strikes": {
+    "sum_delta": 0.0,
+    "first": "1955-09"
+   },
+   "cap_teachers": {
+    "sum_delta": -38.899999999983265,
+    "first": "1956-10"
+   },
+   "cap_beds": {
+    "sum_delta": -5.5,
+    "first": "1957-06"
+   },
+   "cap_dispensaries": {
+    "sum_delta": -0.3000000000000398,
+    "first": "1958-10"
+   },
+   "cap_roads": {
+    "sum_delta": -10.700000000003456,
+    "first": "1957-03"
+   },
+   "govt_approval_pct": {
+    "sum_delta": 1.499999999999993,
+    "first": "1956-02"
+   },
+   "intention_ksc": {
+    "sum_delta": 0.01200000000000001,
+    "first": "1956-03"
+   },
+   "intention_cpk": {
+    "sum_delta": -0.0020000000000000018,
+    "first": "1956-03"
+   },
+   "unrest": {
+    "sum_delta": 0.00010000000000000286,
+    "first": "1958-08"
+   },
+   "news_active": {
+    "sum_delta": -3.0,
+    "first": "1956-01"
+   },
+   "ksc_majority_risk": {
+    "sum_delta": -0.010000000000000009,
+    "first": "1956-01"
+   },
+   "rbk_cover_months": {
+    "sum_delta": 154.1863,
+    "first": "1952-01"
+   },
+   "ledger_gov_net_lending_lakh": {
+    "sum_delta": 3029.1199999999994,
+    "first": "1952-01"
+   },
+   "ledger_rbk_reserves_lakh": {
+    "sum_delta": 114562.44000000002,
+    "first": "1952-01"
+   },
+   "ledger_fund_lakh": {
+    "sum_delta": 42849.9,
+    "first": "1952-01"
+   },
+   "labour_unemployment_rate": {
+    "sum_delta": -2.9390447497945615e-07,
+    "first": "1958-05"
+   },
+   "labour_labour_force_k": {
+    "sum_delta": -0.00538361115832231,
+    "first": "1957-07"
+   },
+   "labour_employed_k": {
+    "sum_delta": -0.0028569930236699292,
+    "first": "1958-02"
+   },
+   "labour_agri_wage_index": {
+    "sum_delta": 0.02540787772226072,
+    "first": "1955-05"
+   },
+   "labour_agri_tightness": {
+    "sum_delta": 5.889298625438855e-07,
+    "first": "1958-02"
+   },
+   "labour_cpi_rel": {
+    "sum_delta": 0.02767266657718892,
+    "first": "1955-05"
+   },
+   "labour_unit_wage_mean": {
+    "sum_delta": 0.12865979464566712,
+    "first": "1954-06"
+   },
+   "strike_p_fail_sum": {
+    "sum_delta": 0.2005133070454751,
+    "first": "1954-06"
+   },
+   "power_shortfall": {
+    "sum_delta": -15.485219776423257,
+    "first": "1955-01"
+   },
+   "econ_unemployment_pct": {
+    "sum_delta": -2.5777431895690484e-06,
+    "first": "1958-12"
+   },
+   "econ_gdp_crore": {
+    "sum_delta": -8.105623919618665e-06,
+    "first": "1958-12"
+   },
+   "econ_growth_per_head": {
+    "sum_delta": -1.1934966570592564e-08,
+    "first": "1959-12"
+   }
+  }
+ }
+}

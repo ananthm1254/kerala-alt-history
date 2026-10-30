@@ -1,0 +1,17 @@
+# 1952: draft steering file (T-0064 gate B). Not canon: it carries no directives or decisions, only the start of the first native
+# year, so `kickoff 1952` can run the 30-seed ensemble from the approved end-1951 World (the same World as `ref 1952`).
+# The 1952 proposal (directives, shocks, decisions) is written after phase C (D11; decision Q4: no canon after 1951 until phases A-C pass).
+year: 1952
+status: draft
+seeds: {canon: 1952, ensemble: 30}
+start_from: world-1951-03_1951-12-month-1951-s1951/world_approved
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: false}
+elections: {}
+directives: []
+shocks: []
+proposals: []
+decisions: []

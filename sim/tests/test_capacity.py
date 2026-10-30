@@ -78,3 +78,22 @@ def test_beds_index_moves_health_mortality_the_right_way():
     base = dk.other_mult(0.0, 20.0, cap, cap, 0.2)
     more = dk.other_mult(0.0, 20.0, cap * 1.2, cap, 0.2)
     assert np.all(more < base)
+
+
+def test_a_first_year_raise_is_not_the_baseline():
+    """T-0064 (gate B loop 4): with the status-quo spending as a parameter (A-FC-5), a head raised 20% in the first year only adds units, and the
+    stock returns towards S0 after the year; it never ends below the status-quo path. Before, the first month's spending was the baseline, so the
+    next year's normal budget read as a cut and the stock fell below S0."""
+    base = ck.new_stock(1000.0, 0.04, 12, spend0=200.0)
+    raised = ck.new_stock(1000.0, 0.04, 12, spend0=200.0)
+    b = run(base, [200.0] * 72)
+    r = run(raised, [240.0] * 12 + [200.0] * 60)
+    assert max(abs(x - 1000.0) for x in b) < 1e-9
+    assert all(x >= y - 1e-9 for x, y in zip(r, b)) and max(r) > 1000.0 + 5.0
+
+
+def test_the_engine_heads_carry_the_status_quo_spending():
+    for name, h in CFG["heads"].items():
+        assert float(h["spend0_lakh"]) > 0.0, name
+    eng = C.Capacity()
+    assert eng.heads["beds"]["spend0"] == pytest.approx(103.0 * 0.7)

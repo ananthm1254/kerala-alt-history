@@ -1,0 +1,1062 @@
+[
+ {
+  "seed": 1952,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1952,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1952,
+  "month": "1952-10",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 34%, majority 97/160)",
+  "id": "pol-government_fall-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1952,
+  "month": "1952-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chelakkara: the sitting member died",
+  "id": "pol-byelection-1952-3",
+  "proposal": true
+ },
+ {
+  "seed": 1953,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1953,
+  "month": "1952-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Padmanabhapuram: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1953,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1954,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1954,
+  "month": "1952-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vallikkunnu: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1954,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1954,
+  "month": "1952-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thrithala: the sitting member died",
+  "id": "pol-byelection-1952-3",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1955,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1956,
+  "month": "1952-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Idukki: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1956,
+  "month": "1952-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Perinthalmanna: the sitting member died",
+  "id": "pol-byelection-1952-3",
+  "proposal": true
+ },
+ {
+  "seed": 1956,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1956,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1957,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1957,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1958,
+  "month": "1952-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kuttanad: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1958,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1959,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1959,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1960,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1960,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1961,
+  "month": "1952-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manjeri: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1961,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1962,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1962,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1963,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1963,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1952-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Punalur: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1964,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1965,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1965,
+  "month": "1952-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kuttanad: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1966,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1966,
+  "month": "1952-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kongad: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1967,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1967,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1968,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1968,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1969,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1969,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1970,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1970,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1971,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1971,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1972,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1972,
+  "month": "1952-09",
+  "kind": "politics",
+  "p": 0.001,
+  "outcome": "party_split",
+  "text": "Loyalist Party splits (supporter spread 0.24, 1 years out of office)",
+  "id": "pol-party_split-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1972,
+  "month": "1952-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam North: the sitting member died",
+  "id": "pol-byelection-1952-3",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1973,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1974,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1952-12",
+  "kind": "politics",
+  "p": 0.0,
+  "outcome": "party_split",
+  "text": "Muslim League splits (supporter spread 0.21, 1 years out of office)",
+  "id": "pol-party_split-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1975,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1952-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Taliparamba: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1976,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1952-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nenmara: the sitting member died",
+  "id": "pol-byelection-1952-3",
+  "proposal": true
+ },
+ {
+  "seed": 1977,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1977,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1978,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1978,
+  "month": "1952-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ernakulam: the sitting member died",
+  "id": "pol-byelection-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1979,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1979,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1980,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1980,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ },
+ {
+  "seed": 1980,
+  "month": "1952-11",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 35%, majority 97/160)",
+  "id": "pol-government_fall-1952-2",
+  "proposal": true
+ },
+ {
+  "seed": 1981,
+  "month": "1952-06",
+  "kind": "negotiation",
+  "id": "wb_sengulam_answer",
+  "negotiation": "The World Bank's answer on the hydro loan after appraisal (Ceylon: 13 months from submission, 1953-54)",
+  "probs": {
+   "approved": 0.65,
+   "refused": 0.35
+  },
+  "draw": 0.26777419914824596,
+  "outcome": "approved",
+  "mods": {},
+  "void": true
+ },
+ {
+  "seed": 1981,
+  "month": "1952-10",
+  "kind": "negotiation",
+  "id": "colombo_sengulam_1952",
+  "negotiation": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak)",
+  "probs": {
+   "granted": 0.35,
+   "declined": 0.65
+  },
+  "draw": 0.03320761320828791,
+  "outcome": "granted",
+  "mods": {}
+ }
+]

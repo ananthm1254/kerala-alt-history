@@ -34,7 +34,8 @@ class Capacity(BaseEngine):
 
     def __init__(self) -> None:
         self.cfg = config()
-        self.heads: dict[str, dict] = {k: ck.new_stock(h["stock0"], h["delta"], h["lag"]) for k, h in self.cfg["heads"].items()}
+        self.heads: dict[str, dict] = {k: ck.new_stock(h["stock0"], h["delta"], h["lag"], spend0=float(h["spend0_lakh"]) * float(h["share"]))
+                                       for k, h in self.cfg["heads"].items()}
         self.cpi0: float | None = None
         self.shedding = False
 

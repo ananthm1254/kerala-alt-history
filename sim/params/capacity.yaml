@@ -8,11 +8,15 @@
 #   give about 7,700). Dispensaries and hospitals: Travancore 140 (1947) and 186 (1956) [S], Kerala 270 [S] at the end of the First Plan; 1952 about 240.
 # Road miles: Travancore-Cochin about 7,500 in 1951 [W] (census report not opened); Malabar not found, so the stock is T-C's (NEEDS-DATA).
 # delta: depreciation a year (weak); lag: months from spending to capacity (weak).
+# spend0_lakh (A-FC-5, T-0064): the head's status-quo spending, Rs lakh a year at the opening price level: the econ engine's own ME 1128 (1952) budget head in
+#   the native status-quo run (`ref 1952`). The opening stock is in steady state at this spending (k = delta x S0 / (spend0 x share)), so a steered budget moves
+#   capacity from the first native month on. Before T-0064 the kit took the first month's spending, so a 1952 change became the baseline and was undone in 1953.
 # share_of_head: the part of the budget head that builds this stock (the rest is running cost not counted; the health head is split between beds and dispensaries, weak).
 heads:
   teachers:
     budget_head: "schools and the university"
     share: 1.0
+    spend0_lakh: 483.0
     stock0: 27300.0
     delta: 0.04
     lag: 12
@@ -20,6 +24,7 @@ heads:
   beds:
     budget_head: "institutions (health, research, KIRI)"
     share: 0.7
+    spend0_lakh: 103.0
     stock0: 7000.0
     delta: 0.04
     lag: 24
@@ -27,6 +32,7 @@ heads:
   dispensaries:
     budget_head: "institutions (health, research, KIRI)"
     share: 0.3
+    spend0_lakh: 103.0
     stock0: 240.0
     delta: 0.03
     lag: 12
@@ -34,6 +40,7 @@ heads:
   roads:
     budget_head: "public works"
     share: 1.0
+    spend0_lakh: 27.0
     stock0: 7500.0
     delta: 0.05
     lag: 18
