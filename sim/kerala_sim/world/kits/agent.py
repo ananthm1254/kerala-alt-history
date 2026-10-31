@@ -222,3 +222,65 @@ def allocate(envelope_lakh: float, heads: dict, need: dict, priority: dict, step
 def envelope(revenue_lakh: float, spending_lakh: float, gdp_lakh: float, deficit_gdp: float) -> float:
     """Steps 1-2 of D5 5: allowed deficit minus the projected deficit (positive = discretionary room)."""
     return deficit_gdp * gdp_lakh - (spending_lakh - revenue_lakh)
+
+
+# ---------------------------------------------------------------- the agenda (T-0076 items 2 and 3, D5 4.2 and 6.1)
+def issue_of(entry: dict, cfg: dict) -> str | None:
+    """The issue an entry answers: the entry's own `issue`, else `salience.issue_of_domain[domain]` (A-GV26). None = ungated."""
+    return entry.get("issue") or (cfg.get("salience", {}).get("issue_of_domain") or {}).get(entry.get("domain"))
+
+
+def event_driven(entry: dict, cfg: dict) -> bool:
+    """A disaster relief or a bank-failure measure has its own trigger (its `when` names an event channel), so salience does not gate it."""
+    from ..catalogue import when_names
+    ev = set(cfg.get("salience", {}).get("event_channels") or [])
+    a = entry.get("available") or {}
+    return bool(entry.get("relief")) or bool(a.get("when") and ev & set(when_names(a["when"])))
+
+
+def salience_target(issue: str, inputs: dict, cfg: dict, answered: float) -> float:
+    """The level the salience of `issue` is pulled towards (A-GV25, Kingdon's problem stream): a weighted sum of the issue's grievance, the
+    strength of its movements, the community organisations' demands and its extra drivers, each over its norm and capped at 1, then capped at 1
+    and cut by the share of the issue that in-force policies answer."""
+    s = cfg["salience"]
+    w = s["weights"]
+    n = s["norms"]
+    g = min(1.0, float(inputs.get("grievance", 0.0)) / float(n["grievance"]))
+    m = min(1.0, float(inputs.get("movement", 0.0)) / float(n["movement"]))
+    o = min(1.0, float(inputs.get("orgs", 0.0)) / float(n["orgs"]))
+    x = min(1.0, float(inputs.get("extra", 0.0)))
+    raw = float(w["grievance"]) * g + float(w["movement"]) * m + float(w["orgs"]) * o + float(w["extra"]) * x
+    return min(1.0, raw) * (1.0 - min(float(s["answer_cap"]), max(0.0, answered)))
+
+
+def salience_step(prev: float | None, target: float, cfg: dict) -> float:
+    """One month of the stock: an exponential pull towards the target with time constant `salience.tau_months`; the first month starts at the target."""
+    if prev is None:
+        return float(target)
+    return float(prev) + (float(target) - float(prev)) / float(cfg["salience"]["tau_months"])
+
+
+def answered_share(adopted: list, issue: str, label: str, entries: dict, cfg: dict) -> float:
+    """Share of an issue that policies adopted by this government in the last `answer_months` answer: the sum of their importance weights
+    (A-GV27). `adopted` is [(entry id, adoption label)]."""
+    s = cfg["salience"]
+    now = int(label[:4]) * 12 + int(label[5:])
+    tot = 0.0
+    for i, at in adopted:
+        e = entries.get(i) or {}
+        if issue_of(e, cfg) != issue or e.get("origin") == "canon":
+            continue
+        if now - (int(at[:4]) * 12 + int(at[5:])) <= int(s["answer_months"]):
+            tot += float(s["answer_weight"].get(e.get("importance"), 0.0))
+    return tot
+
+
+def in_pool(entry: dict, salience: dict, platform: set, cfg: dict) -> bool:
+    """An entry joins the agenda pool when its issue's salience is over the threshold, or it is a platform item of the governing party,
+    or it is event-driven; an entry with no issue is ungated (A-GV25)."""
+    if entry.get("id") in platform or event_driven(entry, cfg):
+        return True
+    iss = issue_of(entry, cfg)
+    if iss is None:
+        return True
+    return float(salience.get(iss, 0.0)) >= float(cfg["salience"]["threshold"])

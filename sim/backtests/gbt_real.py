@@ -10,6 +10,7 @@ score filter). Terms of U are cached per (family, conditions), so a calibration 
 """
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -58,6 +59,18 @@ def cond_at(fx: dict, label: str) -> dict:
     return out
 
 
+KEEP = ("food_stock_months", "unrest", "reserve_cover_months", "disaster_damage", "bank_failed_recently")      # channels that the fixture conditions supply
+_ATOM = re.compile(r"([A-Za-z_][A-Za-z_0-9.]*)\s*(<=|>=|==|!=|<|>)\s*(\d+(?:\.\d+)?)")
+
+
+def open_when(text: str) -> str:
+    """T-0076 item 1: the backtest tests the choice given that the problem is present, not the problem's emergence (the live sim supplies that). Every
+    comparison on a channel the fixture does not supply is taken as true; param premises and the fixture's channels are kept."""
+    def sub(m):
+        return m.group(0) if m.group(1).startswith("param.") or m.group(1) in KEEP else "1 == 1"
+    return _ATOM.sub(sub, text)
+
+
 def test_catalogue(cat: Catalogue, origins: tuple) -> Catalogue:
     """A copy whose transplant entries are open from the start (the real dates stay in `real`; analogues and mirrors keep the date the policy exists elsewhere), keeping only `origins` and decoys."""
     ents = []
@@ -67,8 +80,10 @@ def test_catalogue(cat: Catalogue, origins: tuple) -> Catalogue:
         if not (e.get("origin") in origins or e.get("decoy")):
             continue
         e2 = dict(e)
+        if (e.get("available") or {}).get("when"):
+            e2["available"] = dict(e["available"], when=open_when(e["available"]["when"]))
         if e.get("origin") == "transplant" and not e.get("decoy"):
-            e2["available"] = dict(e.get("available") or {}, **{"from": "0000-01"})
+            e2["available"] = dict(e2.get("available") or {}, **{"from": "0000-01"})
         ents.append(e2)
     canon = [e for e in cat.entries if e.get("canon")]
     return Catalogue(canon + ents)
@@ -105,10 +120,12 @@ class Harness:
         return t
 
     def available(self, label: str, in_force: frozenset, cond: dict, kinds: str) -> list:
-        key = (label, in_force, bool(cond.get("bank_failed")), kinds)
+        key = (label, in_force, bool(cond.get("bank_failed")), tuple(sorted((k, v) for k, v in cond.items() if k in KEEP)), kinds)
         v = self._avail.get(key)
         if v is None:
-            ids = self.cat.available(label, set(in_force), {"disaster_damage": 0.0, "bank_failed_recently": int(bool(cond.get("bank_failed")))}, include_decoys=True)
+            wctx = {"disaster_damage": 0.0, "bank_failed_recently": int(bool(cond.get("bank_failed"))), **(self.fx.get("premises") or {}),
+                    **{k: float(cond[k]) for k in ("food_stock_months", "unrest", "reserve_cover_months") if k in cond}}
+            ids = self.cat.available(label, set(in_force), wctx, include_decoys=True)
             v = [i for i in ids if (self.cat.get(i).get("kind") == "act") == (kinds == "act")]
             self._avail[key] = v
         return v

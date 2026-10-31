@@ -1,9 +1,8 @@
-# Phase C batch 2 progress (builder)
-Branch: worktree-agent-a5c310c918ca48b74. Spec: collab/PHASE-C-BATCH-2.md. Python: main checkout venv, run from sim/ with PYTHONPATH=.
-Bash tool refuses compound commands (heredoc+git, cd to computed path); use Write for files, plain commands, edit helper scripts in the scratchpad (ed.py rep()).
-Design: transplants available.from 1952-01 with requires ladders (real dates in `real:`); tax readers via government add_to_revenue
-ledger rows (persistent tax_rows); wage floor reader in labour (W>=floor); ration share param read in agriculture premium; politics `scale`=1-evasion.
-DONE + committed: items 1+2 (b0ac5c1-1), item 3 G-BT1/G-BT2 harness (b0ac5c1), item 5 budget choice + families repeatable (1513839).
-Findings: G-BT1 agent ~0.16 vs random 0.14 (bar 0.5): choice counts are catalogue-limited (pool exhausted early), calibration grid in sim/runs/_gate_c/calibration_search1.json.
-TODO: item 4 live calibration (background runs, 20 cores), item 6 D-1 fertility, item 7 loose ends, item 8 gate_c steer, item 9 30-seed ensemble,
-reports collab/reports/T-0068b.md + T-0075a.md, ENGINES.md rows (CRLF; use ed.append), matrix status, full suite once, SubagentHandback (<400 words).
+# Phase C batch 3 progress (builder, T-0076)
+Branch: worktree-agent-ab85b107bd6469702. Spec: collab/PHASE-C-BATCH-3.md. Python (PowerShell): `$env:PYTHONPATH="."` from sim/, venv python of the main checkout.
+Bash tool refuses compound commands with that venv path: use PowerShell for python; Edit/Write for files.
+
+DONE + committed: items 1-3 (2c43a8e): `when` on 59 transplant/mirror entries; channels in government._channels (A-GV29); salience stock (A-GV25..28, kits/agent.py); platform bypass; promise bias from the first month.
+DONE: item 4 (budget): baseline_eps_scale 0.61 from 1953 (A-GV30, via engines/econ.py, not econ_fiscal.yaml: editing it moved P'), save_pressure 4.0; check +7.9% / +5.9% over canon in total.
+TODO: item 5 recalibrate (threshold, base appeal, temperature, cost scale) in background; item 6 30-seed ensemble into sim/runs/_gate_c3/; salience by year in the report;
+ENGINES.md rows (CRLF), report collab/reports/T-0076.md, full suite once, SubagentHandback (<400 words).
