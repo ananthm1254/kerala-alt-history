@@ -11,6 +11,30 @@ class ParamsEngine(BaseEngine):
     key = "params"
     cadence = frozenset({"M"})
     writes = ("params.tree",)
+    handles = ("act_passed", "policy_adopted")      # T-0069 (G02): the government agent's enactments set the instrument
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """Apply an enactment's instrument with `by: act:<id>` (acts) or `by: policy:<id>` (executive and money measures).
+        Events from other sources without an `instrument` list change nothing. Params named in `new_params` are declared
+        first (default None, so the tree has the param only from this month). History is never rewritten: a change dated
+        before the param's latest one is skipped and noted in the result's assumptions."""
+        res = Result()
+        inst = event.get("instrument") or []
+        if not inst:
+            return res
+        by = ("act:" if event.get("kind") == "act_passed" else "policy:") + str(event.get("policy"))
+        for n in event.get("new_params") or []:
+            if isinstance(n, dict) and n.get("param"):
+                self.tree.declare(n["param"], unit=str(n.get("unit", "")), default=None, note=str(n.get("source", "")))
+        for i in inst:
+            if not isinstance(i, dict) or not i.get("param") or "value" not in i or not self.tree.has(i["param"]):
+                continue
+            try:
+                self.tree.set(i["param"], tick.label, i["value"], by)
+            except Exception:
+                res.assumptions.append(f"params: skipped {i['param']} ({by})")
+        world.put("params.tree", self.tree.to_plain(), self.key)
+        return res
 
     def __init__(self) -> None:
         self.tree = ParamTree.load()

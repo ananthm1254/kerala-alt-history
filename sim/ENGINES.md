@@ -519,6 +519,22 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-CT2 | Family `spending_head_growth`: growth variants +5%, +10%, -10% on a budget head, controversy 0.15, 0.25, 0.45; weak, no source. Heads = E1's fiscal heads with the policy ledger applied (set, rename, drop) | same |
 | A-CT3 | Family `wage_floor_step`: a 10% raise of each `labour.min_wage.*` param, controversy 0.35; weak, no source. Generates nothing until those params exist | same |
 | A-CT4 | Canon catalogue entries (canon_1947_1951.yaml) carry no shift, controversy or stances unless an approved text gives them; the agent treats a missing value as 0 (to settle in T-0069). `new_params` hold only values quoted from approved text | policy/catalogue |
+| A-GV1 | Government agent (T-0069): party family from keywords in the governing lead party's name (Communist, League, Socialist, Congress, else regional); weak | params/government.yaml, kits/agent.py |
+| A-GV2 | Utility weights by party family (w_ideo, w_vote, w_press, w_crisis, w_for, w_cost, w_veto, w_ally, w_lead); priors by judgement, no source, to be calibrated at gate C (D5 section 10) | params/government.yaml |
+| A-GV3 | Legislative pass in months 1, 6, 10 (the month before each session); budget pass in July | same |
+| A-GV4 | Crisis thresholds: food stock 1.5 months, reserve cover 3 months, unrest 0.3 (D5 4.2); which domains answer each channel is a judgement | same |
+| A-GV5 | Domain to issue map for the press term | same |
+| A-GV6 | Population share of each target group in the vote term (flat priors); NEEDS-DATA: R-C-ORG | same |
+| A-GV7 | vote_scale 1.0: one approval point of a politics effect is one unit of expected votes | same |
+| A-GV8 | Fiscal room floor Rs 50 lakh when the budget channel is missing | same |
+| A-GV9 | A policy with no shift or controversy: shift 0, controversy 0.2 | same |
+| A-GV10 | Bill passage stand-in: p = clip(seat share x (1 - 0.5 x controversy) + 0.35, 0.05, 0.98); the real Legislature does not take outside Bills yet (BLOCKED, see collab/reports/T-0069.md) | engines/government.py |
+| A-GV11 | Choice: softmax temperature 0.5 over the top 20, without replacement | params/government.yaml |
+| A-GV13 | Budget gain of a head = priority x (level / need)^-0.5 per Rs 10 lakh; family priorities for Communist (education, health 1.3) and Congress (administration and police 1.1); cuts capped at 5% a head | same |
+| A-GV14 | A measure with U <= 0 is never adopted | engines/government.py |
+| A-GV15 | Budget GDP = revenue / 0.07 (revenue about 7% of output, timeline/1948/_year.md); no GDP channel read yet | same |
+| A-GV16 | base_appeal by importance (0.02, 0.05, 0.08, 0.10): a small momentum so entries without modelled effects are chosen at a low rate; weak, to be replaced when entries carry effects | params/government.yaml |
+| A-GV17 | The executive pass never picks family entries (the budget pass owns them) | same |
 
 ## Data gaps
 | Id | Gap | Effect |

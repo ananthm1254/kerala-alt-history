@@ -112,6 +112,14 @@ class ParamTree:
 
         p.changes.append(Change(start=start, value=value, by=by))
 
+    def declare(self, path: str, unit: str = "", default=None, note: str = "") -> bool:
+        """Add a param that does not exist yet (a catalogue entry's new_params, T-0069). Returns True if it was added;
+        an existing path is left alone."""
+        if self.has(path):
+            return False
+        self.params[path] = Param(path=path, unit=unit, default=default, changes=[], note=note)
+        return True
+
     def as_fact_specs(self, prefix: str) -> dict:
         """The old hazards.yaml `facts` format: {name: {"default": d, "changes": [{"from": s, "value": v}, ...]}} for
         every path under prefix (name = path without prefix); `by` is dropped. Lets kits.hazard keep its API."""

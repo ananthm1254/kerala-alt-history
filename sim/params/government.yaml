@@ -1,0 +1,79 @@
+# The government agent (T-0069, D5 sections 4-5). Every number is a logged weak assumption (A-GV*) unless a note names a
+# source. Nothing here moves approved canon: the engine is off before 1952-01.
+active_from: "1952-01"
+
+# A-GV1: party family by keyword in the party name (first match wins)
+families:
+  - {match: "Communist", family: communist}
+  - {match: "League", family: league}
+  - {match: "Socialist", family: socialist}
+  - {match: "Congress", family: congress}
+default_family: regional
+
+# A-GV2: utility weights by party family (D5 4.2). w_ideo, w_vote, w_press, w_crisis, w_for, w_cost, w_veto, w_ally,
+# w_lead. Priors by judgement, no source; D5 section 10 calibration comes at gate C.
+weights:
+  congress:  {w_ideo: 1.0, w_vote: 1.0, w_press: 0.6, w_crisis: 1.2, w_for: 0.4, w_cost: 1.0, w_veto: 0.8, w_ally: 0.8, w_lead: 0.3}
+  communist: {w_ideo: 1.4, w_vote: 0.8, w_press: 0.9, w_crisis: 1.0, w_for: 0.2, w_cost: 0.6, w_veto: 0.8, w_ally: 0.4, w_lead: 0.3}
+  league:    {w_ideo: 0.8, w_vote: 1.0, w_press: 0.7, w_crisis: 1.0, w_for: 0.5, w_cost: 1.0, w_veto: 0.8, w_ally: 1.0, w_lead: 0.3}
+  socialist: {w_ideo: 1.2, w_vote: 0.9, w_press: 0.8, w_crisis: 1.0, w_for: 0.3, w_cost: 0.8, w_veto: 0.8, w_ally: 0.6, w_lead: 0.3}
+  regional:  {w_ideo: 0.8, w_vote: 1.0, w_press: 0.7, w_crisis: 1.0, w_for: 0.4, w_cost: 1.0, w_veto: 0.8, w_ally: 0.8, w_lead: 0.3}
+
+# A-GV11: choice. Softmax temperature over the top `top_n` available policies, drawn without replacement.
+choice: {temperature: 0.5, top_n: 20}
+# D5 4.2 capacity per slot; k = 3 major bills a session (legislature RESEARCH.md, Kerala 1957-70s mean)
+capacity: {executive_per_month: 2, bills_per_session: 3}
+# A-GV3: months when the legislative pass runs (the month before each session: Feb-Mar, Jul-Aug, Nov-Dec) and the budget month
+passes: {legislative_months: [1, 6, 10], budget_month: 7}
+# A-GV4: crisis urgency thresholds (D5 4.2) and which catalogue domains answer each channel
+crisis:
+  food_stock_months: 1.5
+  reserve_cover_months: 3.0
+  unrest: 0.3
+  food_domains: [food, trade]
+  reserve_domains: [money, trade, spending]
+  unrest_domains: [labour, land, social, community]
+# A-GV5: domain -> issue name used in politics_policies.yaml grievance keys and movements
+issue_of_domain: {land: land, labour: wages, food: prices, language: language, community: caste, constitution: crown, education: religion}
+# A-GV6 (NEEDS-DATA: R-C-ORG): population share of each target group for the vote term; a flat prior until the electorate
+# shares are read from the politics engine
+group_share: {tenant: 0.20, owner: 0.08, labourer: 0.25, worker: 0.10, business: 0.05, middle: 0.12, bonded: 0.10, avarna: 0.35, savarna: 0.15, christian: 0.22, other: 0.05}
+all_share: 1.0
+# A-GV7: how many approval points a unit of `approval` effect is worth in expected votes (ΔV = approval effect x share x vote_scale)
+vote_scale: 1.0
+# A-GV8: the fiscal room in Rs lakh used to scale cost when the budget channel is missing
+fiscal_room_floor_lakh: 50.0
+# A-GV16 (weak, no source): a small positive appeal by importance, so that a catalogue entry whose effects are not yet
+# modelled (no shift, politics key or cost) is chosen at a low rate instead of never. Replace with data when the catalogue
+# entries carry effects (NEEDS-DATA: R-C-CAT).
+base_appeal: {minor: 0.02, normal: 0.05, major: 0.08, critical: 0.10}
+# A-GV17: origins the executive pass never picks (the budget pass owns the spending families)
+executive_exclude_origins: [family]
+# A-GV9: shift of a policy with no `shift` field (catalogue A-CT4)
+default_shift: {}
+default_controversy: 0.2
+
+# Bill passage (the interface to the legislature, G01/G02). BLOCKED for the real Legislature object: see the T-0069 report.
+bills:
+  lead_months_default: 6          # A-GV10: draft lead when the entry has no cost.lead_months
+  support_floor: 0.05             # lowest passage probability
+  coalition_seats_prior: 0.55     # seat share of the coalition when the House is not readable
+
+# Budget pass (D5 section 5)
+budget:
+  step_lakh: 10                   # D5: greedy in Rs 10 lakh steps
+  deficit_gdp: 0.015              # D5: fiscal.rule.deficit_gdp default 1.5% of GDP
+  cut_cap: 0.05                   # D5 step 4: cuts capped at 5% a head
+  need_floor: 0.1
+  diminishing: 0.5                # A-GV13: gain falls as (level / need)^-diminishing
+  family_priority:                # A-GV13: priority of each head by party family (default 1.0)
+    communist: {"schools and the university": 1.3, "institutions (health, research, KIRI)": 1.3, "public works": 1.0}
+    congress: {"general administration and police": 1.1}
+  wire_econ: false                # the agent's budget is published in government.budget and government.ledger_rows; econ reads it only when true (review decision)
+
+# Fork detection (D5 section 9, D6 section 4)
+forks:
+  top_prob_below: 0.6
+  critical_kinds_stop: true
+  ensemble_modal_below: 0.6
+  long_range_directions: []       # catalogue ids or domains that a choice must not contradict (filled with the user's directions)
