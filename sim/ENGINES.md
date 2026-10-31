@@ -620,3 +620,10 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-SN7 | from 1952-01 until the Senate sits (1953-03) the State Council passes every bill | | C4 approved; canon gives the Council no recorded votes |
 Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses `council_division`; money bills delay 1 month, others 6; a rejected constitutional bill is defeated.
 | A-LB-11 | toddy tappers as a labour unit from 1952-01: workforce 50 thousand (premises_1952.yaml A-PR2 placeholder), density 0.25, militancy 1.0, first round 1953-03; share = workforce / coconut-sector workers | density 0.1-0.4 | weak: Claude (NEEDS-DATA: tapper count, T-0077) |
+| A-DF1 | deficit waterfall (kits/deficit.py): reserve down to a floor of 6 months of imports, then market loans, then RBK ways and means | floor 3-9 months | E1 (a) approved; floor approved |
+| A-DF2 | market-loan rate = bank rate + spread 0.01 | 0-0.03 | weak |
+| A-DF3 | ways and means capped at 10% of revenue | 5-15% | weak (the law cap is Claude's) |
+| A-DF4 | ways-and-means rate 0.035 | | weak |
+| A-RT1 | ration issue price at end-1951 Rs 18 a maund | 10-30 | weak placeholder, NEEDS-DATA (no engine carried an issue price) |
+| A-RT2 | issue-price step Rs 1, cooldown 18 months, A-CT14 reversal window 48 months, politics key as a tax step | | weak |
+| A-RT3 | ration cost = (0.5 procurement + 0.5 import price - issue price) x rationed quantity | share 0.3-0.7 | weak |

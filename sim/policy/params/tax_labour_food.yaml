@@ -52,6 +52,12 @@ food.ration.share:
   changes: []
   note: "A-PA-FD1: share of rice reaching people through the ration (A-AG5, weak); the end-1951 value. Real template: 160 g an adult a day, cut to 120 g in 1966 [W]"
 
+food.ration.issue_price:
+  unit: "Rs per maund of rice"
+  default: 18.0
+  changes: []
+  note: "T-0078 item 4 (A-RT1, weak: Claude's placeholder, NEEDS-DATA): the issue price of rationed rice at the end of 1951; the engines carried no issue price before. The ration's cost to the budget is (procurement or import price - issue price) x the rationed quantity (kits/ration.py)"
+
 tax.surcharge.yield_lakh:
   unit: "Rs lakh a year"
   default: 0.0
