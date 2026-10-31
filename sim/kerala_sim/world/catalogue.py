@@ -454,3 +454,8 @@ def _check_stances(i: str, stances) -> list[str]:
         elif not isinstance(d, (int, float)) or not (-1 <= d <= 1):
             errs.append(f"{i}: stance {group}={d} outside -1..1")
     return errs
+
+
+def when_names(text: str) -> list[str]:
+    """The names a `when` string reads (for the government's channel builder and the agenda's event test)."""
+    return [str(v) for k, v in _tokenise(str(text)) if k == "name"]

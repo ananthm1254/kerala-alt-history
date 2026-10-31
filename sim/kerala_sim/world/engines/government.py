@@ -29,12 +29,17 @@ def _months(label: str) -> int:
     return int(label[:4]) * 12 + int(label[5:]) - 1
 
 
+def _add(label: str, n: int) -> str:
+    m = _months(label) + n
+    return f"{m // 12}-{m % 12 + 1:02d}"
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
     reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~disasters.ledger", "~development.month",
-             "~capacity_state.index", "~identity.pressure")
+             "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap")
     posts = ("loan",)                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
@@ -60,6 +65,11 @@ class Government(BaseEngine):
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
         self.tax_rows: list[dict] = []          # T-0068b: add_to_revenue rows from tax-param changes (persist; ids unique)
+        self.salience: dict[str, float] = {}    # T-0076 item 2: the issue-salience stock (A-GV25)
+        self.salience_inputs: dict = {}
+        self.strike_hist: list[int] = []        # T-0076: 1 for each month labour reported a strike (the strikes_12m channel)
+        self._param_names: list[str] | None = None
+        self._ch: dict = {}
 
     # ------------------------------------------------------------------ helpers
     def _cat(self) -> Catalogue:
@@ -148,14 +158,134 @@ class Government(BaseEngine):
     def _allied_orgs(self, world) -> list:
         return [org for org, o in self._org_cfg().items() if o["ally"].lower() == self.family]
 
+    # ------------------------------------------------------------------ T-0076: the problem channels for `when` and the salience stock
+    def _param_when_names(self) -> list[str]:
+        if self._param_names is None:
+            from ..catalogue import when_names
+            names = set()
+            for e in self._cat().entries:
+                w = (e.get("available") or {}).get("when")
+                if w:
+                    names.update(n for n in when_names(w) if n.startswith("param."))
+            self._param_names = sorted(names)
+        return self._param_names
+
+    def _channels(self, world, tick) -> dict:
+        """Named numeric channels that a catalogue `when` may read (T-0076 item 1; logged in ENGINES.md as A-GV29). A channel with no reader value is left out, so a
+        condition on it is false. g_<issue> and m_<issue>: the politics world's mean grievance and its active movements' size x radicalism; unrest;
+        food_stock_months; cpi_rise_12m; strikes_12m; unemployment; agri_real_wage (the agricultural wage index over the CPI); tenant_share (the tenants' share of
+        the electorate, a level); literacy; edu_spend_lakh; power_shortfall; reserve_cover_months; deficit_share (the baseline budget's gap over revenue);
+        firms_<sector> (firm count over its 1952 count); density_<unit> and militancy_<unit>, union_organised (labour units); org_<id> (a community organisation's
+        pressure); salience_<issue>; disaster_damage; bank_failed_recently; param.<name> (a param's value at the label, absent if it is not set)."""
+        out: dict = {}
+        pw = getattr(world.by_key.get("politics"), "pw", None)
+        if pw is not None and getattr(pw, "E", None) is not None and getattr(pw, "griev", None):
+            W = pw.E.W
+            tot = max(float(W.sum()), 1e-9)
+            for i in pw.griev:
+                out[f"g_{i}"] = float((pw.griev[i] * W).sum() / tot)
+                out[f"m_{i}"] = sum(float(m.national(W)) * float(m.radicalism) for m in pw.movements if m.active and m.issue == i)
+            out["tenant_share"] = float(W.sum(axis=(0, 1, 3))[1] / tot)
+        u = self._get(world, "~politics.unrest")
+        if u is not None:
+            out["unrest"] = float(u)
+        food = (self._get(world, "~agriculture.food", {}) or {}).get("stock_months")
+        if food is not None:
+            out["food_stock_months"] = float(food)
+        lab = self._get(world, "~labour.month", {}) or {}
+        if lab.get("active"):
+            out["unemployment"] = float(lab["unemployment_rate"])
+            if lab.get("cpi_rel"):
+                out["agri_real_wage"] = float(lab["agri_wage_index"]) / float(lab["cpi_rel"])
+            out["strikes_12m"] = float(sum(self.strike_hist[-12:]))
+            lb = world.by_key.get("labour")
+            if lb is not None and getattr(lb, "units", None):
+                org = 0.0
+                for n, uc in lb.cfg["units"].items():
+                    out[f"density_{n}"] = float(uc["density"])
+                    out[f"militancy_{n}"] = float(lb.units[n]["mil"])
+                    org += float(uc["density"]) * float(uc["share"])
+                out["union_organised"] = org / len(lb.cfg["units"])
+                cpi_now = (self._get(world, "~money.month", {}) or {}).get("cpi_kerala")
+                then = lb._cpi_at(_add(tick.label, -12))
+                if cpi_now and then:
+                    out["cpi_rise_12m"] = float(cpi_now) / float(then) - 1.0
+        lit = self._get(world, "~society.literacy")
+        if lit is not None:
+            out["literacy"] = float(lit)
+        out["edu_spend_lakh"] = float((self._get(world, "~development.education", {}) or {}).get("spend_lakh", 0.0))
+        ps = (self._get(world, "~development.power", {}) or {}).get("shortfall")
+        if ps is not None:
+            out["power_shortfall"] = float(ps)
+        rc = (self._get(world, "~rbk.sheet", {}) or {}).get("cover_months")
+        if rc is not None:
+            out["reserve_cover_months"] = float(rc)
+        bud = self._get(world, "~econ.budget", {}) or {}
+        if bud.get("revenue") and bud.get("expenditure") is not None:
+            out["deficit_share"] = (float(bud["expenditure"]) - float(bud["revenue"])) / float(bud["revenue"])
+        stock = self._get(world, "~firms_agent.stock", {}) or {}
+        if stock:
+            from .firms_agent import config as fcfg
+            for s, v in fcfg()["sectors"].items():
+                if s in stock:
+                    out[f"firms_{s}"] = float(stock[s]) / float(v["firms"])
+        for org, v in (self._get(world, "~community.pressure", {}) or {}).items():
+            out["org_" + org.split(":")[-1].replace("-", "_")] = float(v)
+        for iss, v in self.salience.items():
+            out[f"salience_{iss}"] = float(v)
+        out["disaster_damage"] = float(self._damage(world, tick))
+        for name in self._param_when_names():
+            try:
+                v = world.param(name[len("param."):], tick.label)
+            except Exception:
+                continue
+            if isinstance(v, (int, float)):
+                out[name] = float(v)
+        return out
+
+    def _salience_update(self, world, tick, ch: dict) -> None:
+        """A-GV25: move each issue's salience towards its target (kits.agent.salience_target): the politics grievance and movements, the organisations'
+        demands (G05, via `_movements`), the named extras (A-GV28), cut by the policies adopted in the last `answer_months` that answer the issue."""
+        s = self.cfg["salience"]
+        orgs = self._movements(world)
+        adopted = [(i, at) for i, at in self.adopted_at.items()]
+        ent = self._cat().by_id
+        ex = s.get("extras") or {}
+        self.salience_inputs = {}
+        for iss, pis in s["politics_issues"].items():
+            g = max([ch.get(f"g_{p}", 0.0) for p in pis] or [0.0])
+            m = sum(ch.get(f"m_{p}", 0.0) for p in pis)
+            o = sum(float(orgs.get(p, 0.0)) for p in set([iss] + list(pis)))
+            terms = []
+            e = ex.get(iss) or {}
+            if "food_stock_months" in e and "food_stock_months" in ch:
+                terms.append(max(0.0, (float(e["food_stock_months"]) - ch["food_stock_months"]) / float(e["food_stock_months"])))
+            if "cpi_rise_12m" in e and "cpi_rise_12m" in ch:
+                terms.append(max(0.0, ch["cpi_rise_12m"]) / float(e["cpi_rise_12m"]))
+            if "strikes_12m" in e and "strikes_12m" in ch:
+                terms.append(ch["strikes_12m"] / float(e["strikes_12m"]))
+            if "unemployment" in e and "unemployment" in ch:
+                terms.append(ch["unemployment"] / float(e["unemployment"]))
+            if "deficit_share" in e and "deficit_share" in ch:
+                terms.append(max(0.0, ch["deficit_share"]) / float(e["deficit_share"]))
+            inputs = {"grievance": g, "movement": m, "orgs": o, "extra": max(terms or [0.0])}
+            ans = ag.answered_share(adopted, iss, tick.label, ent, self.cfg)
+            tgt = ag.salience_target(iss, inputs, self.cfg, ans)
+            self.salience[iss] = round(ag.salience_step(self.salience.get(iss), tgt, self.cfg), 6)
+            self.salience_inputs[iss] = {**{k: round(v, 5) for k, v in inputs.items()}, "answered": round(ans, 3), "target": round(tgt, 4)}
+
     def _score(self, ids: list[str], ctx) -> list[tuple[str, float]]:
         w = ag.weights_for(self.family, self.cfg)
         return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids]
 
-    def _available(self, tick, kinds=None, exclude_kinds=None, when_ctx=None) -> list[str]:
-        ids = self._cat().available(tick.label, set(self.in_force), when_ctx)
+    def _available(self, tick, kinds=None, exclude_kinds=None, when_ctx=None, gate=True) -> list[str]:
+        """Entries open now (preconditions over the channels) and, with `gate`, on the agenda: their issue's salience is over the threshold or they are a
+        platform item of the governing party (self.bias keys), or event-driven (T-0076 items 1-3)."""
+        ids = self._cat().available(tick.label, set(self.in_force), self._ch if when_ctx is None else when_ctx)
         out = []
         for i in ids:
+            if gate and not ag.in_pool(self._cat().get(i), self.salience, set(self.bias), self.cfg):
+                continue
             k = self._cat().get(i).get("kind")
             if kinds is not None and k not in kinds:
                 continue
@@ -191,7 +321,7 @@ class Government(BaseEngine):
         if self.bank_failed_at:
             ya, ma = int(self.bank_failed_at[:4]), int(self.bank_failed_at[5:])
             recent = int((tick.year - ya) * 12 + tick.month - ma <= 6)
-        ids = self._available(tick, exclude_kinds=ACT_KINDS, when_ctx={"disaster_damage": ctx.get("disaster_damage") or 0.0, "bank_failed_recently": recent})
+        ids = self._available(tick, exclude_kinds=ACT_KINDS, when_ctx=dict(self._ch, disaster_damage=ctx.get("disaster_damage") or 0.0, bank_failed_recently=recent))
         if not ids:
             return
         ctx["revenue"] = self._revenue_gains(world, tick, ids)
@@ -283,7 +413,7 @@ class Government(BaseEngine):
         self.ministry_changes += int(changed)
         coalition, partners = self._coalition(world)              # resets coalition, family and the weights read from it
         w_all = ag.weights_for(self.family, self.cfg)
-        ids = self._available(tick)
+        ids = self._available(tick, gate=False)                   # a manifesto is drawn from everything whose precondition holds, not only the salient (T-0076 item 3)
         ctx0 = self._context(world, tick)
         self.platforms = {}
         for p in pw.parties:
@@ -297,7 +427,7 @@ class Government(BaseEngine):
             self.platforms[p.key] = [i for i, u in sc[: int(self.cfg["platform_size"])] if u > 0]
         self.bias = {}                                            # the previous winner's promises lapse
         lead = max((p for p in pw.parties if p.in_gov and p.active), key=lambda p: p.last_support, default=None)
-        if lead is not None and not first:
+        if lead is not None and (not first or elec is not None):      # T-0076 item 3: the government in office at the start was elected (the 1951 election in canon), so its manifesto binds from the first month
             for i in self.platforms.get(lead.key, []):
                 self.bias[i] = float(self.cfg["promise_bias"])
 
@@ -521,6 +651,13 @@ class Government(BaseEngine):
             self.in_force = sorted(self._cat().in_force(tick.label))
         choices: list[dict] = []
         forks: list[dict] = []
+        lab = self._get(world, "~labour.month", {}) or {}
+        if lab.get("active"):
+            self.strike_hist.append(int(bool(lab.get("striking"))))
+            self.strike_hist = self.strike_hist[-12:]
+        self._ch = self._channels(world, tick)                     # T-0076: the problem channels, then the salience stock they feed
+        self._salience_update(world, tick, self._ch)
+        self._ch.update({f"salience_{i}": v for i, v in self.salience.items()})
         self._ministry_and_platforms(world, tick, res)
         self._release_exec(tick, res, world)
         self._finance(tick, res)
@@ -541,7 +678,8 @@ class Government(BaseEngine):
             world.put("government.budget", doc, self.key)
             world.put("government.recap", doc.get("recap") or {}, self.key)
         world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
-                                       "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec)}, self.key)
+                                       "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec),
+                                       "salience": dict(self.salience), "salience_inputs": self.salience_inputs}, self.key)
         for f in forks:
             res.proposals.append({"engine": self.key, "kind": "fork", "label": tick.label, **f})
             if f["stop"] and self.stop_on_fork and not getattr(world, "halt", None):
@@ -557,7 +695,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -571,3 +709,4 @@ class Government(BaseEngine):
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
+            self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])

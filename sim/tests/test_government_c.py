@@ -44,6 +44,7 @@ def test_family_tax_and_wage_steps_are_repeatable_after_a_cooldown():
     g.in_force = ["canon.x"]
     t0, t1, t2 = T("1953-03"), T("1954-03"), T("1954-10")
     eid = "family.tax_rate_step.tax.sales.rate.raise"
+    g.salience = {"finance": 1.0}                         # T-0076: a tax step is on the agenda when the finance issue is salient
     assert eid in g._available(t0)
     res = type("R", (), {"bus": [], "draws": []})()
     g._adopt(t0, eid, res)

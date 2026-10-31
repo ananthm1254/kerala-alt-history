@@ -15,7 +15,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Travancore-Cochin Prevention of Eviction of Kudikidappukars Act 1955 (XIII), in force 7 Apr 1955; repealed by Act 1 of 1964", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_land > 0.10"}
   new_params:
     - {param: land.homestead.protected, value: true, unit: bool, source: "R-C-P1 [!]: a flag only; the row's plot sizes and rent are not used"}
   instrument:
@@ -32,7 +32,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Stay of Eviction Proceedings Ordinance/Act 1957 (R-C-X A1 [W]); Tenants and Kudikidappukars (Protection) Act 1963; Act 9 of 1967, in force 30 Jul 1967, repealed 1 Jan 1970", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_land > 0.12 and m_land > 0.010"}
   new_params:
     - {param: land.eviction.stay, value: true, unit: bool, source: "R-C-P1 rows 5 and 7 [!], R-C-X A1 [W]: a flag only"}
   instrument:
@@ -49,7 +49,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Malabar Tenancy (Amendment) Act 1954 (Madras VII), in force 17 Mar 1954; repealed by Kerala Act 4 of 1961", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_land > 0.10 and tenant_share > 0.15"}
   importance: normal
   politics: land_tenure_fixity
   controversy: 0.5
@@ -62,7 +62,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Agrarian Relations Act 1960 (Act 4 of 1961): introduced 21 Dec 1957, passed 10 Jun 1959, assent 21 Jan 1961, in force 15 Feb 1961; struck down by the Supreme Court 1962 under Article 14 (Kunhikoman, AIR 1962 SC 723)", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_land > 0.12 and m_land > 0.010 and tenant_share > 0.15"}
   new_params:
     - {param: land.ceiling.double_crop_paddy_acres, value: 15, unit: acres, source: "Kunhikoman, AIR 1962 SC 723: 15 acres of double-crop paddy for five persons, confirmed at source [S]"}
     - {param: land.ceiling.cap_acres, value: 25, unit: acres, source: "same: one more acre a member over five, total not over 25 [S]"}
@@ -86,7 +86,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Land Reforms Act, 1963 (Act 1 of 1964), passed 4 Dec 1963, in force 1 Apr 1964; placed in the Ninth Schedule by the 17th Amendment", india: null}
-  available: {from: "1952-01", requires: [land.agrarian_relations_act_1960]}
+  available: {from: "1952-01", requires: [land.agrarian_relations_act_1960], when: "g_land > 0.08"}
   new_params:
     - {param: land.ceiling.exemptions_plantations_trusts, value: true, unit: bool, source: "R-C-P1 row 6 [!]: plantations, orchards, private forests, cashew estates and trusts exempt; a flag only"}
   instrument:
@@ -103,7 +103,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Act 35 of 1969, introduced 19 Aug 1968, passed 17 Oct 1969, in force 1 Jan 1970; s. 72 vesting upheld (V.N. Narayanan Nair, 1970 KLT 659)", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_act_1963]}
+  available: {from: "1952-01", requires: [land.land_reforms_act_1963], when: "m_land > 0.005"}
   new_params:
     - {param: land.ceiling.family_std_acres, value: 10, source: "research/real-1955-1975-kerala-india.md section 1 (family of 2 to 5 members)"}
     - {param: land.ceiling.single_adult_std_acres, value: 5, source: "same"}
@@ -127,7 +127,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Land Reforms (Amendment) Act 1971 (Act 25), in force 25 Aug 1971, retrospective to 1 Jan 1970", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969]}
+  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969], when: "param.land.evasion.share > 0.5"}
   importance: normal
   politics: land_ceiling_redistribution
   controversy: 0.5
@@ -140,7 +140,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Kerala Land Reforms (Amendment) Act 1972 (Act 17), in force 6 Nov 1972; Twenty-Point Programme speeds ceiling cases from 1 Jul 1975", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969]}
+  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969], when: "param.land.evasion.share > 0.5"}
   new_params:
     - {param: land.boards.active, value: true, unit: bool, source: "R-C-P1 row 10 [!]: a flag only; the row's board count and costs are not used"}
   instrument:
@@ -157,7 +157,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Private Forests (Vesting and Assignment) Act 1971 (Act 26), in force 10 May 1971 (retrospective); upheld in Gwalior Rayon (1973) 2 SCC 713; Ninth Schedule 1975", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969]}
+  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969], when: "g_land > 0.06"}
   new_params:
     - {param: land.private_forests.vested, value: true, unit: bool, source: "R-C-P1 row 12 [S]: s. 9 vesting with no compensation, confirmed at source"}
     - {param: land.private_forests.assigned_share, value: 0.5, unit: share, source: "R-C-P1 row 12 [S]: half to be assigned to the landless, Dalits and tribes"}
@@ -176,7 +176,7 @@
   kind: treaty_initiative
   origin: transplant
   real: {kerala: "Tripartite agreement of 17 October 1952 (UN, Norway, India); station at Neendakara and Sakthikulangara from 1953", india: null}
-  available: {from: "1952-10"}
+  available: {from: "1952-10", when: "g_jobs > 0.035"}
   cost: {setup_lakh: null}
   negotiation: {template: treaty_request, counterparty: india, subject: "the Indo-Norwegian fisheries project", delay_months: 0}   # T-0075a item 7: choosing it opens a K7 menu with India (Norway is not a modelled state; the agreement was tripartite via India)
   importance: major
@@ -188,7 +188,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Established 1962 on land ceded by the Diocese of Trivandrum; first launch 21 November 1963", india: "INCOSPAR, 1962"}
-  available: {from: "1962-01"}
+  available: {from: "1962-01", when: "literacy > 0.60 and g_jobs > 0.03"}
   mirror: IND-1962-01-INCOSPAR
   importance: normal
   evidence: ["research/real-1955-1975-kerala-india.md section 6; D12 and timeline/1948/_year.md D13 defer Thumba to 1957-62"]
@@ -199,7 +199,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Incorporated 1951 as a joint venture (state, Mallya, FACT); production from 1954", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "g_jobs > 0.035"}
   importance: minor
   evidence: ["research/real-1955-1975-kerala-india.md section 7 (opens at the first agent month because incorporation predates 1952)"]
 
@@ -209,7 +209,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Cochin Shipyard Limited, incorporated 29 March 1972; collaboration with Mitsubishi Heavy Industries", india: "a Government of India enterprise"}
-  available: {from: "1972-03"}
+  available: {from: "1972-03", when: "g_jobs > 0.04"}
   mirror: IND-1972-03-CSL
   importance: major
   evidence: ["research/real-1955-1975-kerala-india.md section 7 (first vessel MV Rani Padmini launched 1980)"]
@@ -220,7 +220,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Founded 1 June 1973 under C. Achutha Menon; 12 units; K. P. P. Nambiar chairman", india: null}
-  available: {from: "1973-06"}
+  available: {from: "1973-06", when: "g_jobs > 0.04 and literacy > 0.60"}
   importance: normal
   evidence: ["research/real-1955-1975-kerala-india.md section 7"]
 
@@ -291,7 +291,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Compensation for Tenants Improvements Act 1958 (Act 29), Feb 1958", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_land > 0.10"}
   importance: minor
   politics: land_tenure_fixity
   controversy: 0.1
@@ -304,7 +304,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Scheduled Tribes (Restriction on Transfer of Lands and Restoration) Act 1975 (Oct 1975)", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969]}
+  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969], when: "g_land > 0.06 and g_caste > 0.08"}
   importance: normal
   politics: land_tenure_fixity
   controversy: 0.1
@@ -318,7 +318,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Plantation minimum wage notifications 1952 (T-C 30 Jun, Madras 20 Mar), 1958, 1965, 1970, 1974; Malayalam Plantations v. State (1974, upheld)", india: null}
-  available: {from: "1952-01", requires: [labour.minimum_wages_act]}
+  available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "cpi_rise_12m > 0.05 and density_plantations > 0.30"}
   new_params:
     - {param: labour.plantations.da_indexed, value: true, unit: bool, source: "R-C-P2 row 2 [S]: DA indexed quarterly to the CPI (tea +1 paisa, rubber +2 paise per 5 points)"}
   instrument:
@@ -335,7 +335,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Plantations 30 Apr 1957; cashew 30 Sep 1962; coir 30 Sep 1965 (Union scheme extended)", india: "Employees' Provident Funds Act 1952 extended by industry"}
-  available: {from: "1952-01", requires: [labour.minimum_wages_act]}
+  available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "strikes_12m >= 1 and union_organised > 0.15"}
   new_params:
     - {param: labour.pf.contribution_each, value: 0.0625, unit: share, source: "R-C-P2 row 7 [W]: 6.25% each side (later 8%)"}
   instrument:
@@ -352,7 +352,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "ESI extended to Kerala 16 Sep 1956, seven centres; the state pays one-eighth of the medical cost", india: "ESI Act 1948"}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "density_textiles > 0.30 and g_wages > 0.05"}
   new_params:
     - {param: labour.esi.state_medical_share, value: 0.125, unit: share, source: "R-C-P2 row 8 [W]: the state pays 1/8 of medical cost"}
   instrument:
@@ -369,7 +369,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Plantations Labour Act 1951 in force 1 Apr 1954; Kerala rules 1959", india: "Plantations Labour Act 1951"}
-  available: {from: "1952-01", requires: [labour.minimum_wages_act]}
+  available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "density_plantations > 0.40 and g_wages > 0.04"}
   new_params:
     - {param: labour.plantations.housing_share_per_year, value: 0.08, unit: share, source: "R-C-P2 row 5 [W]: housing for 8% of workers a year"}
     - {param: labour.plantations.weekly_hours, value: 54, unit: hours, source: "R-C-P2 row 5 [W]"}
@@ -388,7 +388,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Notifications 1957 and 1968 (harvest share about one-seventh to one-eighth of the paddy)", india: null}
-  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act]}
+  available: {from: "1952-01", requires: [land.malabar_canara_tenancy_act], when: "g_wages > 0.05 and unemployment > 0.04"}
   new_params:
     - {param: labour.agri.harvest_share, value: 0.135, unit: share, source: "R-C-P2 row 4 [W]: about 1/7 to 1/8 of the paddy; midpoint"}
   instrument:
@@ -405,7 +405,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Agricultural Workers Act 1974 (Act 18): introduced 1972, passed Mar 1974, assent 31 Jul 1974, in force 2 Oct 1975; upheld in Muthu Rowther (1982)", india: null}
-  available: {from: "1952-01", requires: [labour.agricultural_minimum_wage_notification]}
+  available: {from: "1952-01", requires: [labour.agricultural_minimum_wage_notification], when: "m_wages > 0.01"}
   new_params:
     - {param: labour.agri.pf_contribution_each, value: 0.05, unit: share, source: "R-C-P2 row 6 [W]: provident fund 5% + 5%; holdings of 1 ha or less exempt"}
     - {param: labour.agri.work_hours_day, value: 8, unit: hours, source: "R-C-P2 row 6 [W]"}
@@ -425,7 +425,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "S.R.O. 474/73 of 26 Jul 1973: machines banned in Trivandrum, Quilon and Alleppey (282 of 414 units); upheld in M.A. Rasheed (AIR 1974 SC 2249)", india: null}
-  available: {from: "1952-01", requires: [labour.minimum_wages_act]}
+  available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "param.labour.coir.defibring_machines_present == 1 and g_wages > 0.04"}
   new_params:
     - {param: labour.coir.defibring_machines_banned, value: true, unit: bool, source: "R-C-P2 row 3 [S], confirmed at source (T-0071: husks and work move north, a firm-flight channel)"}
   instrument:
@@ -442,7 +442,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Kerala Toddy Workers' Welfare Fund Act 1969 (Act 22), 1 Jan 1969; about 35,000 workers", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "param.labour.toddy.workforce_k > 0 and g_wages > 0.04"}
   new_params:
     - {param: labour.welfare_board.contribution_each, value: 0.08, unit: share, source: "R-C-P2 row 17 [W]: 8% + 8% contributions"}
   instrument:
@@ -458,7 +458,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Cashew Corporation, Jul 1969: took over 34 closed factories (30,000+ workers); Rs 1 crore capital; Cashew Factories (Acquisition) Act 1974", india: null}
-  available: {from: "1952-01", requires: [labour.minimum_wages_act]}
+  available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "firms_cashew < 0.90 and density_cashew > 0.30"}
   cost: {setup_lakh: 100, annual_lakh: 8}
   importance: major
   politics: industrial_relations_act
@@ -473,7 +473,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Education Bill 1957: introduced 13 Jul 1957, passed 2 Sep 1957, Supreme Court opinion 22 May 1958 (AIR 1958 SC 956), repassed 28 Nov 1958, Act 6 of 1959 in force 1 Jun 1959; the ministry dismissed 31 Jul 1959", india: null}
-  available: {from: "1952-01", requires: [education.chapter_secular_state_aided_schools]}
+  available: {from: "1952-01", requires: [education.chapter_secular_state_aided_schools], when: "g_religion > 0.015 and literacy < 0.70"}
   new_params:
     - {param: education.aided_teachers.paid_by_treasury, value: true, unit: bool, source: "R-C-P2 row 9 [S]: pay and service clauses took effect 1959"}
   instrument:
@@ -491,7 +491,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala University Acts 1957 (Act 14, 30 Aug 1957), 1969 (Act 9; parts struck down for minority colleges 10 Aug 1970, Mother Provincial, AIR 1970 SC 2079), 1974 (Act 17)", india: null}
-  available: {from: "1952-01", requires: [education.chapter_secular_state_aided_schools]}
+  available: {from: "1952-01", requires: [education.chapter_secular_state_aided_schools], when: "g_religion > 0.015 and literacy < 0.70"}
   importance: normal
   politics: state_control_of_schools
   controversy: 0.5
@@ -504,7 +504,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Calicut University Act 1968 (Act 24): ordinance 23 Jul 1968, Act 22 Sep 1968", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "org_muslim_league > 1.0"}
   importance: normal
   controversy: 0.3
   stances: {orgs: {"org:muslim-league": 0.7}}
@@ -516,7 +516,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "Agreement of 17 Aug 1972 after a 52-day strike; G.O. 30 Aug 1972; about 130 colleges; Rs 4 crore extra in 1972-73", india: null}
-  available: {from: "1952-01", requires: [education.education_act_state_control]}
+  available: {from: "1952-01", requires: [education.education_act_state_control], when: "strikes_12m >= 1 and unemployment > 0.05"}
   cost: {setup_lakh: 0, annual_lakh: 400}
   importance: major
   controversy: 0.5
@@ -529,7 +529,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "Statewide from Jul 1961 (Travancore from the 1940s); 1.5 to over 2 million children", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "g_prices > 0.06 and food_stock_months < 3.0"}
   importance: normal
   controversy: 0.1
   stances: {class: {labourer: 0.4, middle: 0.2}}
@@ -542,7 +542,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "Beds about 9,000-10,000 (1956-57), 13,000 (1960-61), 20,000+ (1970-71), over 25,000 and 160+ PHCs (1975-76); revenue health spending Rs 5.41 crore (1960-61) to Rs 17.86 crore (1971-72)", india: null}
-  available: {from: "1952-01", requires: [health.malaria_control_programme]}
+  available: {from: "1952-01", requires: [health.malaria_control_programme], when: "g_prices > 0.05"}
   new_params:
     - {param: health.public_beds.target, value: 25000, unit: beds, source: "R-C-P2 row 14 [W]: over 25,000 by 1975-76"}
     - {param: health.phc.target, value: 160, unit: centres, source: "R-C-P2 row 14 [W]: 160+ PHCs by 1975-76"}
@@ -561,7 +561,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "Ernakulam vasectomy camps 20 Nov-20 Dec 1970 (15,005) and 1-31 Jul 1971 (63,418 sterilisations); incentive Rs 60-100", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "unemployment > 0.06 and g_jobs > 0.04"}
   new_params:
     - {param: health.family_planning.incentive_rs, value: 80, unit: Rs, source: "R-C-P2 row 15 [W]: Rs 60-100; midpoint"}
   instrument:
@@ -579,7 +579,7 @@
   kind: programme
   origin: transplant
   real: {kerala: "Informal rationing from 1 Nov 1964 (160 g rice an adult a day; about 11,000 fair price shops, 3.5 million card families); Kerala Rationing Order 1966", india: null}
-  available: {from: "1952-01", requires: [food.rationing_and_procurement]}
+  available: {from: "1952-01", requires: [food.rationing_and_procurement], when: "food_stock_months < 1.8 or cpi_rise_12m > 0.10"}
   new_params:
     - {param: food.universal_cards, value: true, unit: bool, source: "R-C-P3 row 1 [W]"}
   instrument:
@@ -597,7 +597,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "1966: 160 g cut to 120 g and briefly 80 g; restored to 160 g for 34 weeks in 1969; the Kerala bandh of 28 Jan 1966", india: null}
-  available: {from: "1952-01", requires: [food.universal_ration_cards]}
+  available: {from: "1952-01", requires: [food.universal_ration_cards], when: "food_stock_months < 1.2"}
   instrument:
     - {param: food.ration.share, value: 0.45}
   repeatable: false
@@ -612,7 +612,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Kerala Rice and Paddy (Procurement by Levy) Order 1966; clause 3C 4 Sep 1967; held violative in State of Kerala v. Annam (AIR 1969 Ker 38 FB)", india: null}
-  available: {from: "1952-01", requires: [food.rationing_and_procurement]}
+  available: {from: "1952-01", requires: [food.rationing_and_procurement], when: "food_stock_months < 1.8 and g_land > 0.08"}
   new_params:
     - {param: food.levy.exempt_acres, value: 2.0, unit: acres, source: "R-C-P3 row 2 [S]: holdings under 2-2.5 acres exempt; the lower bound"}
     - {param: food.levy.tonnes_a_year, value: 95000, unit: tonnes, source: "R-C-P3 row 2 [S]: 60,000-130,000 t a year; midpoint"}
@@ -632,7 +632,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala General Sales Tax Act 1963 (Act 15), in force 1 Apr 1963: revenue Rs 13.82 crore (1963-64) to Rs 65.80 crore (1974-75)", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "deficit_share > 0.08"}
   instrument:
     - {param: tax.sales.rate, value: 0.03}
   cost: {lead_months: {draft: 6, implement: 1}}
@@ -647,7 +647,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Plantations (Additional Tax) Act 1960 (Act 17), assent 20 Aug 1960; upheld in Twyford Tea (AIR 1970 SC 1133)", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "deficit_share > 0.08 and g_land > 0.08"}
   instrument:
     - {param: tax.plantation.rs_per_acre, value: 8}
   importance: normal
@@ -661,7 +661,7 @@
   kind: act
   origin: transplant
   real: {kerala: "T-C Agricultural Income Tax Act 1950 (XXII), in force 1 Apr 1951, Malabar from 1 Nov 1956: Rs 2.18 crore (1957-58) to Rs 4.65 crore (1974-75)", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "deficit_share > 0.06"}
   instrument:
     - {param: tax.agri_income.schedule, value: 1.0}
   importance: normal
@@ -675,7 +675,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Surcharge on Taxes Act 1957 (Act 11): Rs 32 lakh (1958-59) to Rs 2.80 crore (1974-75)", india: null}
-  available: {from: "1952-01", requires: [tax.agricultural_income_tax]}
+  available: {from: "1952-01", requires: [tax.agricultural_income_tax], when: "deficit_share > 0.12"}
   instrument:
     - {param: tax.surcharge.yield_lakh, value: 32}
   importance: minor
@@ -689,7 +689,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Prohibition (Madras 1937; T-C 1950) repealed 1 May 1967; state excise Rs 2.75 crore (1966-67) to Rs 8.85 crore (1967-68) to Rs 16.50 crore (1974-75)", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "param.excise.prohibition == 1 and deficit_share > 0.08"}
   instrument:
     - {param: tax.excise.schedule, value: 3.2}
   importance: major
@@ -703,7 +703,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Kerala State Lotteries: directorate 1 Sep 1967, first draw 26 Jan 1968", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "deficit_share > 0.12"}
   importance: minor
   controversy: 0.3
   stances: {orgs: {"org:church-syro-malabar": -0.4, "org:church-latin": -0.4, "org:muslim-league": -0.3, "org:samastha": -0.4}}
@@ -716,7 +716,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "KSIDC incorporated 21 Jul 1961, authorised capital Rs 5 crore", india: null}
-  available: {from: "1952-01", requires: [industry.industrial_policy_statement]}
+  available: {from: "1952-01", requires: [industry.industrial_policy_statement], when: "g_jobs > 0.04 and firms_modern_mfg < 1.0"}
   cost: {setup_lakh: 500, annual_lakh: 10}
   importance: normal
   controversy: 0.3
@@ -729,7 +729,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Travancore-Cochin Financial Corporation 1953, renamed Nov 1956 (State Financial Corporations Act 1951); loans at 6.5-8.5%", india: "SFC Act 1951"}
-  available: {from: "1952-01", requires: [money.reserve_bank_of_kerala]}
+  available: {from: "1952-01", requires: [money.reserve_bank_of_kerala], when: "firms_modern_mfg < 0.95 or firms_coconut_coir < 0.90"}
   new_params:
     - {param: money.sfc.lending_rate, value: 0.075, unit: share, source: "R-C-X2 Part 4 row 3 [W]: 6.5-8.5%; midpoint"}
   instrument:
@@ -745,7 +745,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "KSEB constituted 1 Apr 1957 (Electricity (Supply) Act 1948 s. 5); 528.5 MW by Feb 1968", india: "Electricity (Supply) Act 1948"}
-  available: {from: "1952-01", requires: [power.sengulam_hydro_scheme]}
+  available: {from: "1952-01", requires: [power.sengulam_hydro_scheme], when: "power_shortfall > 0.02"}
   importance: major
   controversy: 0.7
   stances: {class: {worker: 0.3, owner: 0.3, business: -0.3}}
@@ -757,7 +757,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "KSRTC established 15 Mar 1965 under the Road Transport Corporations Act 1950; 1,000+ vehicles", india: "RTC Act 1950"}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "density_transport >= 0.40 and g_jobs > 0.04"}
   importance: major
   controversy: 0.7
   stances: {class: {worker: 0.6, middle: 0.4, business: -0.7}}
@@ -769,7 +769,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Co-operative Societies Act 1969 (Act 21): State Co-operative Bank, district banks, primary credit societies", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "g_land > 0.10 and g_prices > 0.05"}
   importance: normal
   controversy: 0.5
   stances: {class: {tenant: 0.3, labourer: 0.3, business: -0.3}}
@@ -794,7 +794,7 @@
   kind: institution
   origin: transplant
   real: {kerala: "Kumara Pillai Commission, appointed Jul 1964, report 1965, applied 1966", india: null}
-  available: {from: "1952-01", requires: [community.chapter_reserved_seats]}
+  available: {from: "1952-01", requires: [community.chapter_reserved_seats], when: "g_caste > 0.08 and (org_sndp > 1.0 or org_dalit_bodies > 1.0)"}
   importance: normal
   controversy: 0.3
   stances: {community: {avarna: 0.5, bonded: 0.4}, orgs: {"org:sndp": 0.4}}
@@ -806,7 +806,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Nettoor P. Damodaran Commission 1967-70: 40% of posts for OBC (Ezhavas, Muslims, Latin Catholics and others) and 10% SC/ST; shelved on the income ceiling", india: null}
-  available: {from: "1952-01", requires: [community.backward_classes_commission], excludes: [community.sebc_income_ceiling]}
+  available: {from: "1952-01", requires: [community.backward_classes_commission], excludes: [community.sebc_income_ceiling], when: "org_sndp > 2.0 or org_dalit_bodies > 2.0"}
   importance: major
   politics: reservation_in_public_jobs
   controversy: 0.5
@@ -819,7 +819,7 @@
   kind: executive
   origin: transplant
   real: {kerala: "Applied 1966 on the Kumara Pillai report (a ceiling of Rs 4,200 a year, [!])", india: null}
-  available: {from: "1952-01", requires: [community.backward_classes_commission], excludes: [community.reservation_quota_in_posts]}
+  available: {from: "1952-01", requires: [community.backward_classes_commission], excludes: [community.reservation_quota_in_posts], when: "org_nss > 5.0"}
   importance: normal
   politics: reservation_in_public_jobs
   controversy: 0.5
@@ -832,7 +832,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Official Languages (Legislation) Act 1969 (Act 7), amended 1973 (Act 15): Tamil and Kannada minority rights in border pockets", india: null}
-  available: {from: "1952-01", requires: [language.malayalam_national_local_languages]}
+  available: {from: "1952-01", requires: [language.malayalam_national_local_languages], when: "g_language > 0.008"}
   importance: normal
   politics: minority_language_rights
   controversy: 0.3
@@ -844,7 +844,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Panchayats Act 1960 (Act 32), in force 1961-62; replaced 1994", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "g_corruption > 0.06"}
   importance: normal
   controversy: 0.1
   evidence: ["research/gemini/R-C-X2-laws-1952-75.md Part 5 row 7 [!] (the count of panchayats (922 or 960) is contradictory and not used; all parties for)"]
@@ -855,7 +855,7 @@
   kind: act
   origin: transplant
   real: {kerala: "Kerala Municipalities Act 1960 (Act 14 of 1961); replaced 1994", india: null}
-  available: {from: "1952-01"}
+  available: {from: "1952-01", when: "g_corruption > 0.07"}
   importance: minor
   controversy: 0.5
   stances: {class: {owner: -0.5, middle: 0.2}}
@@ -867,8 +867,9 @@
   kind: programme
   origin: transplant
   real: {kerala: "One Lakh Housing Scheme (Laksham Veedu), Sep 1972", india: null}
-  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969]}
+  available: {from: "1952-01", requires: [land.land_reforms_amendment_1969], when: "g_land > 0.06 and unemployment > 0.05"}
   importance: normal
+  issue: land
   controversy: 0.1
   stances: {class: {labourer: 0.6, tenant: 0.4}, community: {bonded: 0.5}}
   evidence: ["research/gemini/R-C-X-phaseC.md A23 [!] (internally inconsistent count (100 houses x 960 panchayats), not used; supported with mass participation)"]

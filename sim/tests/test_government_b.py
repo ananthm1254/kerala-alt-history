@@ -129,7 +129,8 @@ def test_ministry_change_resets_family_and_promise_bias():
     pw = NS(parties=parties, last_election=1951, X=None)
     w.by_key = {"politics": NS(pw=pw)}
     r = g.step(w, T("1952-02"), [], np.random.default_rng(1))
-    assert g.family == "congress" and set(g.platforms) == {"ksc", "cpk"} and all(len(v) <= 6 for v in g.platforms.values()) and g.bias == {}
+    assert g.family == "congress" and set(g.platforms) == {"ksc", "cpk"} and all(len(v) <= 6 for v in g.platforms.values())
+    assert set(g.bias) == set(g.platforms["ksc"])      # T-0076 item 3: the government in office was elected in 1951, so its manifesto binds from the first month
     parties[0].in_gov, parties[1].in_gov = False, True                               # a new ministry
     g.step(w, T("1952-03"), [], np.random.default_rng(1))
     assert g.family == "communist" and g.ministry_changes == 1

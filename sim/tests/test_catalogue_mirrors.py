@@ -19,8 +19,10 @@ def test_mirror_entries_open_on_the_calendar_date():
         assert e["available"]["from"] == rows[e["mirror"]]["date"], e["id"]
     # nothing opens before its real date
     inf = cat.in_force("1952-01")
-    assert "money.devaluation_1966" not in cat.available("1965-12", inf)
-    assert "money.devaluation_1966" in cat.available("1966-06", inf)
+    ctx = {"reserve_cover_months": 2.0}                 # T-0076 item 1: the entry answers a reserve crisis, and opens no earlier than its India date
+    assert "money.devaluation_1966" not in cat.available("1965-12", inf, ctx)
+    assert "money.devaluation_1966" in cat.available("1966-06", inf, ctx)
+    assert "money.devaluation_1966" not in cat.available("1966-06", inf, {"reserve_cover_months": 8.0})
 
 
 def test_decoys_are_hidden_from_the_agent_and_visible_to_the_backtest():

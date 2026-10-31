@@ -113,3 +113,54 @@ tax_readers:
 tax_head_share: {"land revenue": 0.20, "customs, excise and stamps": 0.30, "income and sales taxes": 0.35}
 # A-GV23 (T-0068b): scale on the cost term of U (cost / fiscal room); fitted at calibration (item 4)
 cost_scale: 1.0
+
+# T-0076 item 2: the agenda's own dynamics (A-GV25..A-GV28). Kingdon's problem stream: an issue's salience is a stock pulled towards its grievance, its
+# movements, the community organisations' demands and a few named stresses, and cut by the policies that answer it. An entry joins the agenda pool only when its
+# issue's salience is over `threshold`, or it is a platform item of the governing party (A-GV12), or its trigger is an event. The repo holds no agenda-setting
+# priors (no source in research/), so every number below is WEAK JUDGEMENT; only `threshold` is fitted (item 5).
+salience:
+  threshold: 0.30                 # A-GV25 (fitted at calibration, T-0076 item 5)
+  tau_months: 6                   # A-GV25 (weak): the stock closes 1/6 of the gap to its target each month
+  weights: {grievance: 0.5, movement: 0.3, orgs: 0.3, extra: 0.4}      # A-GV25 (weak): inputs each over their norm, capped at 1; the sum is capped at 1
+  norms: {grievance: 0.15, movement: 0.02, orgs: 1.0}                  # A-GV25 (weak): 0.15 is the highest 1952 grievance (land 0.146); 0.02 a land movement at its 1952 size; 1.0 an organisation with a tenth of the people at pressure 10
+  answer_months: 36               # A-GV27 (weak): a policy answers its issue for 3 years after adoption
+  answer_weight: {minor: 0.10, normal: 0.20, major: 0.35, critical: 0.50}    # A-GV27 (weak): the share of the issue's target a policy of that importance removes; the total is capped at answer_cap
+  answer_cap: 0.9
+  extras:                         # A-GV28 (weak): named stresses that feed an issue's `extra` input, each over its norm and capped at 1
+    prices: {food_stock_months: 3.0, cpi_rise_12m: 0.15}   # the larger of: the shortfall of the food stock under 3 months (as a share of 3), and the 12-month CPI rise over 15%
+    wages: {strikes_12m: 3.0}
+    industry: {unemployment: 0.10}
+    finance: {deficit_share: 0.20}
+  issue_of_domain:                # A-GV26 (weak): the issue each catalogue domain answers (an entry's own `issue` overrides)
+    land: land
+    labour: wages
+    food: prices
+    health: prices
+    education: religion
+    language: language
+    community: caste
+    constitution: crown
+    foreign: crown
+    defence: crown
+    media: crown
+    industry: industry
+    power: industry
+    transport: industry
+    science: industry
+    tax: finance
+    money: finance
+    trade: finance
+    spending: finance
+    social: governance
+  politics_issues:                # which politics-world grievance and movement issues feed each salience issue
+    land: [land]
+    wages: [wages]
+    prices: [prices]
+    caste: [caste]
+    religion: [religion]
+    language: [language]
+    industry: [jobs]
+    crown: [crown, india]
+    finance: []
+    governance: [corruption]
+  event_channels: [disaster_damage, bank_failed_recently]    # an entry whose `when` names one of these has its own trigger and is not gated

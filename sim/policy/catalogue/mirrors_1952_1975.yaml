@@ -8,6 +8,7 @@
   origin: mirror
   mirror: IND-1952-07-RUBBER
   real: {kerala: null, india: "24 July 1952 revision to Rs 138; Rs 90.50 in 1949-51, Rs 122.50 from 8 March 1951"}
+  available: {when: "firms_plantations < 0.95"}
   importance: normal
   evidence: ["research/real-1949-1955-korea-boom.md section 4"]
 
@@ -18,6 +19,7 @@
   origin: mirror
   mirror: IND-1954-11-ATOMIC
   real: {kerala: null, india: "Bhabha, November 1954"}
+  available: {when: "param.science.nuclear_programme == 1"}
   importance: major
   evidence: ["research/real-1955-1975-kerala-india.md section 8"]
 
@@ -28,6 +30,7 @@
   origin: mirror
   mirror: IND-1956-01-PL480
   real: {kerala: null, india: "PL-480 Title I from 1956; 0.44 Mt in 1955 to 5.14 Mt in 1960"}
+  available: {when: "food_stock_months < 2.0 or cpi_rise_12m > 0.08"}
   importance: major
   evidence: ["research/real-1955-1975-kerala-india.md section 2"]
 
@@ -38,6 +41,7 @@
   origin: mirror
   mirror: IND-1957-07-IAEA
   real: {kerala: null, india: "IAEA Statute in force 29 July 1957"}
+  available: {requires: [science.three_stage_nuclear_programme]}
   importance: minor
   evidence: ["research/real-1955-1975-kerala-india.md section 8"]
 
@@ -59,6 +63,7 @@
   origin: mirror
   mirror: IND-1966-06-DEVALUATION
   real: {kerala: null, india: "6 June 1966: Rs 4.76 to Rs 7.50 per dollar; Rs 13.33 to Rs 21 per pound"}
+  available: {when: "reserve_cover_months < 3.0"}
   importance: critical
   evidence: ["research/real-1955-1975-kerala-india.md section 4"]
 
@@ -69,5 +74,6 @@
   origin: mirror
   mirror: IND-1968-07-NPT
   real: {kerala: null, india: "NPT opened 1 July 1968; India refused"}
+  available: {requires: [science.three_stage_nuclear_programme]}
   importance: normal
   evidence: ["research/real-1955-1975-kerala-india.md section 8"]
