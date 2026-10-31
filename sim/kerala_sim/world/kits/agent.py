@@ -103,7 +103,8 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
     t["for"] = sum(float(rel.get(k, 0.0)) * float(v) for k, v in (stances.get("foreign") or {}).items())
     room = max(float(ctx.get("fiscal_room_lakh") or 0.0), float(cfg["fiscal_room_floor_lakh"]))
     cost = entry.get("cost") or {}
-    t["cost"] = float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) / room
+    gain = float((ctx.get("revenue") or {}).get(entry.get("id"), 0.0))     # T-0068b: a tax step's yearly revenue is a negative cost
+    t["cost"] = float(cfg.get("cost_scale", 1.0)) * (float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) - gain) / room
     partners = ctx.get("partners") or {}
     t["veto"] = sum(float(share) * max(0.0, -float((stances.get("parties") or {}).get(k, 0.0)) - 0.5) for k, share in partners.items())
     orgs = stances.get("orgs") or {}

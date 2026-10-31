@@ -30,7 +30,7 @@ def test_load_all():
         "hazard.fact.league_mult",
     ):
         assert tree.has(fact), f"Missing hazard fact: {fact}"
-    assert len(tree.params) == 10 + 12        # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3)
+    assert len(tree.params) == 10 + 12 + 9    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b)
 
 
 def test_value_by_date():

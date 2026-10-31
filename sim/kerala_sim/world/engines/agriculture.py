@@ -244,6 +244,11 @@ class Agriculture(BaseEngine):
             mult = world.get("effects.import_cap_mult", self.key)
         except KeyError:
             mult = 1.0
+        if tick.year >= 1952:                       # T-0068b: the ration size is a dated param (food.ration.share)
+            try:
+                self.fs.ration_share = float(world.param("food.ration.share", tick.label))
+            except Exception:
+                pass
         food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv, import_cap_t=60000.0 * mult)
         world.put("agriculture.food", food, self.key)
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)

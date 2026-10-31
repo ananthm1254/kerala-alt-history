@@ -27,11 +27,16 @@ class ParamsEngine(BaseEngine):
             if isinstance(n, dict) and n.get("param"):
                 self.tree.declare(n["param"], unit=str(n.get("unit", "")), default=None, note=str(n.get("source", "")))
         for i in inst:
-            if not isinstance(i, dict) or not i.get("param") or "value" not in i or not self.tree.has(i["param"]):
+            if not isinstance(i, dict) or not i.get("param") or ("value" not in i and "delta" not in i) or not self.tree.has(i["param"]):
                 continue
-            value = i["value"]
-            r = float(event.get("ramp", 1.0) or 1.0)
             cur = self.tree.value(i["param"], tick.label)
+            if "value" in i:
+                value = i["value"]
+            else:                                          # T-0068b: a family step (tax rate, wage floor) is a change of the current value
+                if not isinstance(cur, (int, float)) or isinstance(cur, bool):
+                    continue
+                value = cur * (1.0 + float(i["delta"])) if i.get("relative") else cur + float(i["delta"])
+            r = float(event.get("ramp", 1.0) or 1.0)
             if r < 1.0 and isinstance(value, (int, float)) and not isinstance(value, bool) and isinstance(cur, (int, float)) and not isinstance(cur, bool):
                 value = cur + r * (value - cur)        # item 10: low state capacity delivers only the ramp's share of the change
             try:

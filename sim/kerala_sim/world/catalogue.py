@@ -205,13 +205,16 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
             else:  # wage_floor_step and any other prefix family
                 prefix = spec.get("prefix", "labour.min_wage.")
                 targets = sorted(p for p in tree.params if p.startswith(prefix))
-            step = spec.get("step")
             for p in targets:
+                step = (spec.get("param_steps") or {}).get(p, spec.get("step"))     # T-0068b: one rupee an acre, a tenth of a schedule
                 for var, sign in (spec.get("variants") or {"raise": 1}).items():
                     cur = tree.params[p].default
                     delta = sign * step
+                    ins = {"param": p, "delta": delta, "from_value": cur}
+                    if spec.get("relative"):
+                        ins["relative"] = True              # a share of the current value (a wage floor raised by 10%)
                     e = dict(base, id=f"family.{fam}.{p}.{var}", title=f"{p}: {var} by {step}",
-                             instrument=[{"param": p, "delta": delta, "from_value": cur}])
+                             instrument=[ins])
                     out.append({k: v for k, v in e.items() if v is not None})
                     n += 1
         counts[fam] = n
@@ -248,14 +251,15 @@ def apply_priors(entries: list[dict], cfg: dict | None = None) -> None:
             if base:
                 e["shift"] = {a: round(sign * float(v) * scale, 4) for a, v in base.items()}
                 filled.append("shift")
-        if not e.get("cost"):
+        cst = e.get("cost")
+        if not cst or (isinstance(cst, dict) and set(cst) <= {"lead_months"}):      # T-0068b: a cost block with only lags still takes the prior
             if growth is not None and e.get("domain") == "spending":
                 e["cost"] = {"setup_lakh": 0.0, "annual_lakh": round(abs(growth) * float(cfg["family_head_scale_lakh"]) * (1.0 if growth > 0 else 0.0), 3)}
                 filled.append("cost")
             else:
                 c = cfg["cost"].get(e.get("kind")) or {}
                 if c:
-                    e["cost"] = {k: round(float(v) * scale, 3) for k, v in c.items()}
+                    e["cost"] = {**(cst or {}), **{k: round(float(v) * scale, 3) for k, v in c.items()}}
                     filled.append("cost")
         if e.get("controversy") is None:
             e["controversy"] = float(cfg["controversy"].get(e.get("importance"), 0.3))

@@ -93,3 +93,19 @@ financing:                       # L-1 (D12 4): the budget deficit is financed b
   costs: {tbill: 0.035, rbk_advance: 0.075, loan: 0.045}     # A-GV22 (weak): rate, with a 0.04 inflation penalty on RBK advances in rbk_advance
   temperature: 0.01
   primary_share: 0.70
+
+# T-0068b item 1 and 2: tax readers. A change of the named param raises or cuts revenue of the head by the entry's effect, posted as an
+# `add_to_revenue` ledger row for the next plan year (A-LG5: it carries forward with the head's buoyancy). Elasticity 1 (A-TX1, logged).
+tax_readers:
+  tax.sales.rate:
+    {head: "income and sales taxes", mode: ratio, share: 0.5, elasticity: 1.0, fallback_lakh: 1500.0}   # A-TX1: sales tax is half the head (A-EC12); revenue scales with the rate
+  tax.excise.schedule:
+    {head: "customs, excise and stamps", mode: ratio, share: 0.3, elasticity: 1.0, fallback_lakh: 1500.0}   # A-TX3 (weak): the abkari take is 30% of the head; no source
+  tax.plantation.rs_per_acre:
+    {head: "land revenue", mode: per_unit, lakh_per_unit: 6.56}         # A-TX2: Rs 45-60 lakh (mid 52.5) a year at Rs 8 an acre in the 1960s [W] = 6.56 lakh per rupee an acre
+  tax.surcharge.yield_lakh:
+    {head: "income and sales taxes", mode: per_unit, lakh_per_unit: 1.0}   # A-TX2: the param is the yield itself, in lakh a year
+  tax.agri_income.schedule:
+    {head: "income and sales taxes", mode: per_unit, lakh_per_unit: 218.0}   # A-TX2: the real schedule raised Rs 2.18 crore in 1957-58 [W]
+# A-GV23 (T-0068b): scale on the cost term of U (cost / fiscal room); fitted at calibration (item 4)
+cost_scale: 1.0

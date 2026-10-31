@@ -1,7 +1,6 @@
-# Phase C progress (builder)
-Branch: worktree-agent-a4eda251ebe44b1aa (stacked). Spec: collab/PHASE-C-BATCH.md. Python: main checkout venv; run from sim/ with PYTHONPATH=.
-Bash tool refuses compound cd/heredoc+git; use Write tool for files, plain commands.
-- T-0066: DONE, committed 952704d (72 canon entries; 25+4 tests pass).
-- T-0068: DONE (committed after 952704d).
-- T-0069: DONE core (engine, kit, handler, tests, report); see report BLOCKED list.
-- T-0070..T-0074: DONE (engines, params, schema, tests, reports). Remaining: full suite once, smoke 1952-01..1956-12, final reply.
+# Phase C batch 2 progress (builder)
+Branch: worktree-agent-a5c310c918ca48b74. Spec: collab/PHASE-C-BATCH-2.md. Python: main checkout venv, run from sim/ with PYTHONPATH=.
+Bash tool refuses compound commands with heredoc + git; use Write for files, plain commands.
+Design: transplants available.from 1952-01 with requires ladders (real dates in `real:`); tax readers via government add_to_revenue
+ledger rows (persistent tax_rows); wage floor reader in labour (W>=floor); ration share param read in agriculture premium; politics `scale`=1-evasion.
+Items: 2 params+readers [ ], 1 catalogue [ ], 3 g_bt1/g_bt2 [ ], 4 calibration [ ], 5 budget fix [ ], 6 D-1 fertility [ ], 7 loose ends [ ], 8 gate_c steer [ ], 9 gate runs [ ]

@@ -158,9 +158,14 @@ def test_families_generate_expected_ids():
 def test_real_families_generate_for_real_heads_only():
     cat = Catalogue.load()
     fam = [e for e in cat.entries if e["origin"] == "family"]
-    assert cat.family_counts["tax_rate_step"] == 0 and cat.family_counts["wage_floor_step"] == 0
+    # T-0068b item 2: the tax params (sales, plantation acreage, agricultural income, excise) and the three wage floors now exist
+    assert cat.family_counts["tax_rate_step"] == 2 * 4 and cat.family_counts["wage_floor_step"] == 3
     assert cat.family_counts["spending_head_growth"] == 3 * len(spending_heads())
-    assert len(fam) == cat.family_counts["spending_head_growth"] + cat.family_counts["disaster_relief"]
+    assert len(fam) == sum(cat.family_counts.values())
+    wage = cat.get("family.wage_floor_step.labour.min_wage.coir.raise")["instrument"][0]
+    assert wage["relative"] is True and abs(wage["delta"] - 0.10) < 1e-9
+    plant = cat.get("family.tax_rate_step.tax.plantation.rs_per_acre.raise")["instrument"][0]
+    assert plant["delta"] == 1.0 and "relative" not in plant
 
 
 def test_in_force_1952_includes_every_unrepealed_canon_entry():

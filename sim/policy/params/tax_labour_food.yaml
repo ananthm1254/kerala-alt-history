@@ -1,0 +1,59 @@
+# Tax rates, wage floors and the ration size as dated parameters (T-0068b item 2; ENGINES.md A-PA-TX1..A-PA-FD1).
+# Dated values come only from canon or [S] rows; everything else keeps the end-1951 value. Readers: the government engine turns a
+# change of a tax param into an `add_to_revenue` ledger row for the next plan year (params/government.yaml `tax_readers`, elasticity 1);
+# the labour engine lifts a unit's wage index to its floor; the agriculture engine scales the ration's damping of the open-market premium.
+
+tax.sales.rate:
+  unit: share
+  default: 0.02
+  changes:
+    - {from: "1939-08", value: 0.02, by: "canon:A-AI5"}
+  note: "sales tax 2% of turnover since 1939 (canon A-AI5); R-C-P3 T-C GST Act 1125: 2 nP in the rupee = 2% [W], same value"
+
+tax.plantation.rs_per_acre:
+  unit: "Rs per acre"
+  default: 0.0
+  changes: []
+  note: "A-PA-TX1 (weak): no plantation acreage tax is found in canon, so none is levied at the end of 1951. Real template: Rs 8 an acre (Twyford Tea, AIR 1970 SC 1133: confirmed at source)"
+
+tax.agri_income.schedule:
+  unit: "multiple of the 1957-58 schedule"
+  default: 0.0
+  changes: []
+  note: "A-PA-TX2 (weak): no agricultural income tax is found in canon (checked 2026-10-31: canon, timeline 1948-51, ENGINES.md), so none is levied; 1.0 = the real T-C schedule, which yielded Rs 2.18 crore in 1957-58 [W]"
+
+tax.excise.schedule:
+  unit: "multiple of the end-1951 abkari take"
+  default: 1.0
+  changes: []
+  note: "A-PA-TX3 (weak): canon has an Abkari Act (1950 amendment) but no yield or prohibition status; the 1951 take is 1.0"
+
+labour.min_wage.coir:
+  unit: "unit wage index (end-1951 = 1.0, nominal)"
+  default: 1.0
+  changes: []
+  note: "A-PA-LB1 (weak): the Minimum Wages Act 1948 (canon labour.minimum_wages_act) covers coir, cashew and plantations; the floor is the unit's wage index and starts at the 1951 level. No rupee floors are in canon or [S] rows (cashew Rs 1.60 piece rate 1959-60 is confirmed but has no 1951 base)"
+
+labour.min_wage.cashew:
+  unit: "unit wage index (end-1951 = 1.0, nominal)"
+  default: 1.0
+  changes: []
+  note: "A-PA-LB1"
+
+labour.min_wage.plantations:
+  unit: "unit wage index (end-1951 = 1.0, nominal)"
+  default: 1.0
+  changes: []
+  note: "A-PA-LB1"
+
+food.ration.share:
+  unit: share
+  default: 0.45
+  changes: []
+  note: "A-PA-FD1: share of rice reaching people through the ration (A-AG5, weak); the end-1951 value. Real template: 160 g an adult a day, cut to 120 g in 1966 [W]"
+
+tax.surcharge.yield_lakh:
+  unit: "Rs lakh a year"
+  default: 0.0
+  changes: []
+  note: "A-PA-TX4 (weak): the yield of the surcharge on agricultural income tax and large sales-tax turnovers; none levied at the end of 1951. Real template: Rs 32 lakh in 1958-59 [W]"

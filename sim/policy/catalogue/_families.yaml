@@ -4,8 +4,9 @@
 families:
   tax_rate_step:
     # candidate tax-rate params; only those present in the param tree generate entries (none exist before T-0069).
-    params: [tax.sales.rate, tax.land_revenue.rate, tax.income.rate, tax.customs.rate]
+    params: [tax.sales.rate, tax.plantation.rs_per_acre, tax.agri_income.schedule, tax.excise.schedule]
     step: 0.01                 # A-CT1: one point of the rate (share)
+    param_steps: {tax.plantation.rs_per_acre: 1.0, tax.agri_income.schedule: 0.1, tax.excise.schedule: 0.1}   # A-CT1b: one rupee an acre; a tenth of the schedule
     variants: {raise: 1, cut: -1}
     domain: tax
     importance: minor
@@ -22,6 +23,7 @@ families:
     prefix: "labour.min_wage."
     step: 0.10                 # A-CT3: a 10% raise of the floor (share of the current value)
     variants: {raise: 1}
+    relative: true             # the step is a share of the current value
     domain: labour
     importance: minor
     available_from: "1952-01"
