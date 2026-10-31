@@ -298,6 +298,13 @@ class Government(BaseEngine):
                 continue
             if cd and any(q["id"] == i for q in self.pending_exec):
                 continue
+            rc = self._cat().get(i).get("reverse_cooldown_months")   # A-CT14: a step is not reversed (a raise then a cut) within this window
+            if rc:
+                stem, _, var = i.rpartition(".")
+                opp = {"raise": "cut", "cut": "raise"}.get(var)
+                o = f"{stem}.{opp}" if opp else None
+                if o and o in self.adopted_at and _months(tick.label) - _months(self.adopted_at[o]) < int(rc):
+                    continue
             e_ = self._cat().get(i)
             if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and e_.get("domain") == "spending" and not e_.get("relief"):
                 continue                    # T-0068b: the budget pass owns the spending families; tax and wage-floor steps go through the executive pass

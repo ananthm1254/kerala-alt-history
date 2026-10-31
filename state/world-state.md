@@ -47,8 +47,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     1947-51 entries, research-based transplants with preconditions), a government agent with issue salience, platforms, a July
     budget and bills through the Legislature, plus community, firms, foreign, state-capacity and identity engines. Reports:
     `collab/reports/T-0066.md`..`T-0076.md`; carries in `T-0076.md` and `state/decisions.md`.
-  - **Next: the 1952 year proposal** (canon resumes, decision Q4). Questions it must put to the user: prohibition, coir
-    defibring machines, a toddy workforce and a nuclear programme at end-1951; the 1956 general election's month and system.
+  - **1952 proposal part 1 written 2026-10-31, awaiting the user** (`timeline/1952/_year.md`; evidence `sim/runs/_p1952_preview`,
+    30 seeds 1952-56): premises A1-A4 (prohibition, toddy, coir machines, nuclear), the 1956 election (B), the elected senate
+    (C), the government's 1952 agenda from the decision layer (D), deficit financing and the ration (E), the 1952 menus (F).
+    Real 1952 research T-0077 dispatched to agy; its *(to check)* facts wait on it. Method fix A-CT14 (tax-step churn).
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).

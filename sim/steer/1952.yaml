@@ -4,7 +4,7 @@
 year: 1952
 status: draft
 seeds: {canon: 1952, ensemble: 30}
-start_from: world-1951-03_1951-12-month-1951-s1951/world_approved
+start_from: world-1951-03_1951-12-month-1951-am1-s1951/world_approved   # the amended World (gate B bundle, approved 2026-10-30)
 reseed: true
 clear_halt: true
 redraw_menus: []

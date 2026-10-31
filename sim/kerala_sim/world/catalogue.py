@@ -182,6 +182,7 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
                 "available": {"from": spec.get("available_from", "1952-01")},
                 "controversy": spec.get("controversy"), "stances": spec.get("stances"), "shift": spec.get("shift"),
                 "repeatable": spec.get("repeatable"), "cooldown_months": spec.get("cooldown_months"), "politics": spec.get("politics"),
+                "reverse_cooldown_months": spec.get("reverse_cooldown_months"),
                 "evidence": [f"_families.yaml {fam}: weak assumption A-CT (ENGINES.md)"]}
         n = 0
         if fam == "disaster_relief":

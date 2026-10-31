@@ -53,6 +53,20 @@ def test_family_tax_and_wage_steps_are_repeatable_after_a_cooldown():
     assert eid in g._available(t2)                       # 19 months: offered again
 
 
+def test_a_tax_step_is_not_reversed_within_four_years():
+    cat = Catalogue.load()                               # A-CT14: the gate C churn (a raise in 1955, a cut in 1956)
+    up, down = "family.tax_rate_step.tax.excise.schedule.raise", "family.tax_rate_step.tax.excise.schedule.cut"
+    assert cat.get(down)["reverse_cooldown_months"] == 48
+    g = Government()
+    g.cat = cat
+    g.in_force = ["canon.x"]
+    g.salience = {"finance": 1.0}
+    res = type("R", (), {"bus": [], "draws": []})()
+    g._adopt(T("1953-03"), up, res)
+    assert down not in g._available(T("1956-02"))        # 35 months after the raise
+    assert down in g._available(T("1957-04"))            # 49 months
+
+
 def test_a_second_step_of_a_rate_adds_to_the_first():
     eng = ParamsEngine()
     w, ev = W(), {"kind": "policy_adopted", "policy": "f", "instrument": [{"param": "tax.sales.rate", "delta": 0.01}]}

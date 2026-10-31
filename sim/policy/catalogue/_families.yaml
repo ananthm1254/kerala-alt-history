@@ -10,6 +10,7 @@ families:
     variants: {raise: 1, cut: -1}
     repeatable: true           # T-0068b item 4: a rate is changed again (A-CT13); a step is offered again after the cooldown
     cooldown_months: 18        # A-CT13 (weak): about one budget cycle and a half between changes of the same rate
+    reverse_cooldown_months: 48   # A-CT14 (weak; gate C carry): a raise is not cut back, nor a cut raised again, within four years
     politics_by_variant: {raise: tax_raised, cut: tax_cut}      # approval effects of a change of the burden (params/politics_policies.yaml)
     domain: tax
     importance: minor
