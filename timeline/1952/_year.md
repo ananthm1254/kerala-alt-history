@@ -1,6 +1,6 @@
 ---
 period: 1952
-status: proposed (part 1)  # written 2026-10-31 by Claude; nothing here is canon until the user approves it
+status: approved (part 1)  # user, 2026-10-31: "Approve as recommended" (A-F, J; the month batch still comes back for approval)
 summary: "Year proposal for 1952, part 1 (with the user's additions J1-J4: a Communist populist surge, CIA and Soviet involvement, a planning board, export promotion): the first year the government decides through the decision layer. The premises canon left open (prohibition, toddy, coir machines, a nuclear programme), the 1956 general election, the elected senate, the government's 1952 agenda, deficit financing and the ration, and the year's foreign menus."
 sim_runs: [world-1951-03_1951-12-month-1951-am1-s1951, p1952-preview (sim/runs/_p1952_preview)]
 months: [1952/01, 1952/02, 1952/03, 1952/04, 1952/05, 1952/06, 1952/07, 1952/08, 1952/09, 1952/10, 1952/11, 1952/12]
@@ -9,6 +9,20 @@ months: [1952/01, 1952/02, 1952/03, 1952/04, 1952/05, 1952/06, 1952/07, 1952/08,
 # 1952
 
 ## Year proposal 1952, part 1 (for the user)
+> **Approved 2026-10-31 as recommended** (user: "Approve as recommended"). Taken:
+> - A1 (a) wet, A2 (a) a toddy workforce (placeholder until research), A3 (a) no defibring machines, A4 (a) no nuclear
+>   programme. These are in `sim/policy/params/premises_1952.yaml`.
+> - B1 (a) February 1956, the five-year term recorded as a detail of the Constitution; B2 (a) the law in force at the
+>   cutoff.
+> - C1–C4 (a): a 40-seat senate by STV in each division, six-year terms renewed by halves, first elected in March 1953.
+> - D1 (a), D2 (b) the transport corporation pinned for August 1952, D3 (a).
+> - E1 (a), E2 (a).
+> - F1 (a) the menus as listed; F2 (a), F3 (a), F4 (a), F5 (a).
+> - J1 (a) A. K. Gopalan, from 1952 (b); J2 (a), (a); J3 (a), (a), (a); J4 (a), (a).
+> - K: the three real CPK leaders restored; EMS's 1951 loss at Mankada kept.
+>
+> The settings are in `sim/steer/1952.yaml`. The builds (T-0078 for C, E, K and the menus; T-0079 for J) come before the
+> month run. The month batch comes back to you for approval. The *(to check)* facts still wait on the T-0077 audit.
 *Written 2026-10-31 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as
 recommended" takes all of them.*
 

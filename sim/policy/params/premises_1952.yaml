@@ -1,0 +1,30 @@
+# Premises canon left open at the end of 1951, set by the user's approval of the 1952 proposal part 1 (A1-A4, "Approve as recommended",
+# 2026-10-31; timeline/1952/_year.md section A). Catalogue preconditions read them as `param.<path>`.
+
+excise.prohibition:
+  unit: "0 = wet (abkari licensing), 1 = dry"
+  default: 0
+  changes:
+    - {from: "1947-08", value: 0, by: "canon:1952-A1"}
+  note: "A1 (a): Kerala is wet at the end of 1951; liquor under licence, toddy and arrack shops auctioned under the Abkari Act (canon amended it in 1950 and 1951). The end-prohibition entry stays closed; a prohibition entry is a later catalogue choice"
+
+labour.toddy.workforce_k:
+  unit: "thousand toddy tappers"
+  default: 50
+  changes:
+    - {from: "1947-08", value: 50, by: "canon:1952-A2"}
+  note: "A2 (a): a toddy workforce exists. 50 thousand is Claude's placeholder (weak, A-PR2), not a sourced figure: research on the 1950s tapper count is pending"
+
+labour.coir.defibring_machines_present:
+  unit: "0 = none in general use, 1 = present"
+  default: 0
+  changes:
+    - {from: "1947-08", value: 0, by: "canon:1952-A3"}
+  note: "A3 (a): husks are retted and beaten by hand; machines come later as a choice of the Coir Board, KIRI or private firms"
+
+science.nuclear_programme:
+  unit: "0 = none, 1 = an atomic energy board"
+  default: 0
+  changes:
+    - {from: "1947-08", value: 0, by: "canon:1952-A4"}
+  note: "A4 (a): no programme; the Atomic Minerals Act regime, civil-use thorium sales, the rare-earths plant (French partner) and a small atomic-minerals research unit at the University. Revisit at Atoms for Peace (Dec 1953)"

@@ -47,7 +47,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     1947-51 entries, research-based transplants with preconditions), a government agent with issue salience, platforms, a July
     budget and bills through the Legislature, plus community, firms, foreign, state-capacity and identity engines. Reports:
     `collab/reports/T-0066.md`..`T-0076.md`; carries in `T-0076.md` and `state/decisions.md`.
-  - **1952 proposal part 1 written 2026-10-31, awaiting the user** (`timeline/1952/_year.md`; evidence `sim/runs/_p1952_preview`,
+  - **1952 proposal part 1 approved 2026-10-31 as recommended** (with the user's additions J1-J4; settings `sim/steer/1952.yaml`, premises `sim/policy/params/premises_1952.yaml`). Next: builds T-0078 (senate, deficit financing, ration, menus, the CPK roster fix) and T-0079 (J1-J4), the T-0077 audit, then the 1952 month run. Was: (`timeline/1952/_year.md`; evidence `sim/runs/_p1952_preview`,
     30 seeds 1952-56): premises A1-A4 (prohibition, toddy, coir machines, nuclear), the 1956 election (B), the elected senate
     (C), the government's 1952 agenda from the decision layer (D), deficit financing and the ration (E), the 1952 menus (F).
     Real 1952 research T-0077 dispatched to agy; its *(to check)* facts wait on it. Method fix A-CT14 (tax-step churn).

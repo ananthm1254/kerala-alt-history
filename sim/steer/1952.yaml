@@ -1,8 +1,8 @@
-# 1952: draft steering file (T-0064 gate B). Not canon: it carries no directives or decisions, only the start of the first native
-# year, so `kickoff 1952` can run the 30-seed ensemble from the approved end-1951 World (the same World as `ref 1952`).
-# The 1952 proposal (directives, shocks, decisions) is written after phase C (D11; decision Q4: no canon after 1951 until phases A-C pass).
+# 1952 steering file. Proposal part 1 approved by the user 2026-10-31 ("Approve as recommended"; timeline/1952/_year.md).
+# The premises A1-A4 are dated params in policy/params/premises_1952.yaml. Items marked BUILD are recorded here and act only once their
+# build is merged (collab/tasks/T-0078, T-0079); the month run waits for them.
 year: 1952
-status: draft
+status: approved
 seeds: {canon: 1952, ensemble: 30}
 start_from: world-1951-03_1951-12-month-1951-am1-s1951/world_approved   # the amended World (gate B bundle, approved 2026-10-30)
 reseed: true
@@ -10,8 +10,25 @@ clear_halt: true
 redraw_menus: []
 engine_state: {}
 autonomy: {autonomous: false}
-elections: {}
-directives: []
+elections:
+  # B1 (a), B2 (a): February 1956, rolls closed December 1955, under the law in force then (FPTP unless an MMP statute has passed)
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives:
+  # D2 (b): the state road transport corporation is pinned (canon has state transport from 1937). BUILD: the government engine honours force
+  - {id: d2-transport-corporation, force: transport.state_road_transport_corporation, month: "1952-08", reason: "1952 proposal D2 (b)"}
 shocks: []
-proposals: []
+proposals:
+  # D1 (a) and D3 (a): the canon seed draws the government's other choices and the paddy levy; they come back with the month batch
+  - {id: senate, item: C1-C4, value: {seats: {travancore: 18, cochin: 5, malabar: 13, canara: 4}, system: stv_by_division, term_years: 6, renewal: half_every_3_years, delay_months: {ordinary: 6, money: 1}, amendments_need_both_houses: true, first_election: "1953-03", first_half_retires: "1956-03"}, build: T-0078}
+  - {id: deficit-financing, item: E1, value: {order: [reserve_to_floor, market_loans, rbk_ways_and_means], reserve_floor_months_of_imports: 6}, build: T-0078}
+  - {id: ration-subsidy, item: E2, value: {modelled: true, issue_price: budget_choice}, build: T-0078}
+  - {id: menus-1952, item: F1, value: "the seven menus in timeline/1952/_year.md section F, written to params/negotiations/1952.yaml", build: T-0078}
+  - {id: commonwealth-mourning, item: F2, value: "court mourning, the Maharaja's message, Elizabeth II recognised as Head of the Commonwealth; the Maharaja at the 1953 coronation"}
+  - {id: helsinki, item: F3, value: "athletics and football, about 20, if the IOC recognises Kerala in time"}
+  - {id: chess-olympiad, item: F4, value: "not in 1952"}
+  - {id: ceylon-china-pact, item: F5, value: "no comment"}
+  - {id: populist-surge, item: J1, value: {leader: A. K. Gopalan, charisma: 0.8, ems_charisma: 0.5, secretary: P. Krishna Pillai, from: "1952-01"}, build: T-0079}
+  - {id: covert-powers, item: J2, value: {start: low, visible: exposure_only}, build: T-0079}
+  - {id: planning-board, item: J3, value: {body: Kerala Planning Board, statute: 1952, first_plan: ["1953-08", "1958-07"], binding: indicative}, build: T-0079}
+  - {id: export-promotion, item: J4, value: {body: Kerala Export Promotion Board, year: 1952, lakh_a_year: [15, 25], funded_by: development_fund_industry, goods_first: [coir_goods, cashew_kernels, tea, pepper]}, build: T-0079}
 decisions: []
