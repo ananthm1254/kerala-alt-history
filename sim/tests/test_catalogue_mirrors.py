@@ -39,3 +39,13 @@ def test_transplants_and_analogues_carry_evidence_in_repo_research():
             assert e.get("evidence"), e["id"]
     assert "land.land_reforms_amendment_1969" in cat.by_id
     assert cat.get("land.land_reforms_amendment_1969")["available"]["requires"] == ["land.land_reforms_act_1963"]
+
+
+def test_analogues_hidden_from_live_choice():
+    """Analogue entries are other states' laws: the backtests see them, the live agent never does."""
+    from kerala_sim.world.catalogue import Catalogue
+    cat = Catalogue.load()
+    inf = cat.in_force("1955-01")
+    ana = {e["id"] for e in cat.entries if e.get("origin") == "analogue"}
+    assert ana
+    assert not ana & set(cat.available("1955-01", inf))

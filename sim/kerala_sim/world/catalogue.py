@@ -352,8 +352,9 @@ class Catalogue:
         out = []
         for e in self.entries:
             i = e.get("id")
-            if i in in_force or e.get("canon") or (e.get("decoy") and not include_decoys):
-                continue  # canon entries are history: in force, or repealed and not re-offered
+            if i in in_force or e.get("canon") or ((e.get("decoy") or e.get("origin") == "analogue") and not include_decoys):
+                continue  # canon entries are history: in force, or repealed and not re-offered; decoys and analogues (other
+                          # states' own laws, e.g. Ceylon's citizenship acts) exist only for the backtests
             a = e.get("available") or {}
             if str(a.get("from") or "0000-00") > label or str(a.get("until") or "9999-99") < label:
                 continue
