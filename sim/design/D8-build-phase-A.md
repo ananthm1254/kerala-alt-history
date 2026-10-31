@@ -74,6 +74,8 @@ Every phase-A task keeps the 336 existing tests passing, and passes **parity P**
 **Gate B.** The loops 1–4 of D4 show in a 1952 native run, and their channel tests pass.
 
 ## Phase C: the decision layer
+Working plan: `D12-build-phase-C.md` (tasks T-0066 to T-0075).
+
 | Task | Content |
 |---|---|
 | C-0 | Catalogue seed (research plus Claude): the approved 1947–51 decisions as `canon` entries; real Kerala and Indian legislation and programmes 1952–75 as transplants and mirrors; the parametric families |

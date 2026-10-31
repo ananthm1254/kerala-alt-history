@@ -4,6 +4,9 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0066..T-0074 | Phase C coding in one stacked batch: catalogue, mirrors, government agent and budget, community orgs, firms, foreign, state capacity, identity (`collab/PHASE-C-BATCH.md`) | Sonnet subagent (one builder) | in progress | worktree branch (stacked) | user 2026-10-31: one long agent, limited tests per task, full suite at the end; data gaps as NEEDS-DATA priors |
+| T-0067 | Phase C research: R-C-CAT, R-C-BT, R-C-ORG, R-C-FIRM, R-C-FOR, R-C-CAP | Gemini Task mode (the user pastes) | waiting on the user | — | prompts in `research/gemini/PROMPTS-phaseC.md`; Haiku intake |
+| T-0075 | Gate C: 1952-56 ensemble, forks, the 1952 proposal | Claude (inline) | pending | main | after the batch and the research |
 | T-0065 | Phase B review fixes: small-bank spiral, RBK sheet, bank hazard overlap, unlogged parameters, 1975 rice halt | Sonnet builder | reviewed (merged) | phaseB/T-0065 | 714 pass; I-2 change confirmed not a loosening (scale on abs sums); merged 510ea75 |
 | T-0050 | Event bus and bridge, conditioning flag, v2 switch, P' test, 1952 reference (B-0) | Haiku subagent (agy quota out) | reviewed (merged) | agy/T-0050 | 450 pass; P' fixture 35 diffs, all 1951-01..02 from approved canon; reference run kept out of git (22 MB); 1952 CPI spikes and zero hazards noted |
 | T-0052 | Money legs that close I-3; stock owners; I-5 and I-6 in World code (B-12b) | Sonnet session phaseb-builder | reviewed (merged) | phaseB/T-0052 | 486 pass; I-3 gap 8,087 → 0 lakh on the 1951 replay; reserves drift until exports and remittances are posted (T-0051, T-0056) |

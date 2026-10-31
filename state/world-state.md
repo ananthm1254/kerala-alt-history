@@ -43,8 +43,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - The 1949–51 amendment bundle was approved as recommended and applied on 2026-10-30 (`sim/params/canon_amendments.yaml`).
     1952 now starts from the amended World `world-1951-03_1951-12-month-1951-am1-s1951`: December 1951 CPI 383, WPI 433.1,
     approval 33.6%, 4.18 m Christians at 1 Jan 1952. The September 1950 floods are added.
-  - **Next: phase C**, the decision layer (`sim/design/D8-build-phase-A.md` C-0 to C-6). Canon resumes with 1952 after
-    gate C.
+  - **Phase C started 2026-10-31** (plan `sim/design/D12-build-phase-C.md`). One Sonnet builder codes T-0066 and T-0068..T-0074
+    on one stacked branch (`collab/PHASE-C-BATCH.md`, progress in `collab/scratch/phaseC-progress.md`). The six research prompts
+    (`research/gemini/PROMPTS-phaseC.md`) wait on the user; until they land, data gaps are weak priors marked NEEDS-DATA.
+    Then Claude reviews and runs gate C (T-0075). Canon resumes with 1952 after gate C.
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
