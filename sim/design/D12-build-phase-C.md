@@ -1,5 +1,7 @@
 # D12. Build plan: phase C in detail
 
+**Status: done 2026-10-31. Gate C passed with carries (user); see `collab/reports/T-0076.md`.**
+
 Written by Claude on 2026-10-31, after gate B (T-0064) and the 1949–51 amendment bundle. The user said "Start Phase C".
 It turns the C rows of D8 into tasks T-0066 to T-0075 and sets the rules every phase-C task shares. D5 is the design;
 D8 keeps the outline; this file is the working plan.
