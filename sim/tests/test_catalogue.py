@@ -13,7 +13,8 @@ def _tree(*paths):
 
 
 def _entry(i, **kw):
-    e = {"id": i, "title": i, "domain": "land", "kind": "act", "origin": "transplant", "importance": "normal"}
+    e = {"id": i, "title": i, "domain": "land", "kind": "act", "origin": "transplant", "importance": "normal",
+         "evidence": ["x"]}
     e.update(kw)
     return e
 

@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from .. import paths
+from . import india_calendar
 from .params_tree import ParamTree
 
 CATALOGUE_DIR = paths.SIM / "policy" / "catalogue"
@@ -240,6 +241,10 @@ class Catalogue:
                     e = dict(e)
                     e["_file"] = f.name
                     entries.append(e)
+        rows = india_calendar.load()
+        for e in entries:   # a mirror entry opens on the real India date of its calendar row
+            if e.get("mirror") and e["mirror"] in rows:
+                e["available"] = dict(e.get("available") or {}, **{"from": rows[e["mirror"]]["date"]})
         counts: dict = {}
         fam_file = folder / "_families.yaml"
         if fam_file.exists():
@@ -303,6 +308,8 @@ class Catalogue:
         root = Path(root) if root is not None else paths.ROOT
         ids = set(self.by_id)
         errs: list[str] = []
+        rows = india_calendar.load()
+        errs.extend(india_calendar.check(rows))
         for d in self.duplicates:
             errs.append(f"{d}: duplicate id")
         for e in self.entries:
@@ -313,6 +320,12 @@ class Catalogue:
             for f, allowed in (("kind", KINDS), ("origin", ORIGINS), ("importance", IMPORTANCE), ("domain", DOMAINS)):
                 if e.get(f) is not None and e[f] not in allowed:
                     errs.append(f"{i}: unknown {f} '{e[f]}'")
+            if e.get("mirror") and e["mirror"] not in rows:
+                errs.append(f"{i}: mirror row '{e['mirror']}' not in india_policies.csv")
+            if e.get("origin") == "mirror" and not e.get("mirror"):
+                errs.append(f"{i}: origin mirror needs a `mirror` calendar row")
+            if e.get("origin") in ("transplant", "mirror", "analogue") and not e.get("evidence"):
+                errs.append(f"{i}: {e['origin']} entry needs `evidence`")
             a = e.get("available") or {}
             for f in ("from", "until"):
                 if a.get(f) is not None and not _LABEL.match(str(a[f])):
