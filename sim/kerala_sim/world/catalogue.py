@@ -181,6 +181,7 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
                 "importance": spec.get("importance", "minor"),
                 "available": {"from": spec.get("available_from", "1952-01")},
                 "controversy": spec.get("controversy"), "stances": spec.get("stances"), "shift": spec.get("shift"),
+                "repeatable": spec.get("repeatable"), "cooldown_months": spec.get("cooldown_months"), "politics": spec.get("politics"),
                 "evidence": [f"_families.yaml {fam}: weak assumption A-CT (ENGINES.md)"]}
         n = 0
         if fam == "disaster_relief":
@@ -205,13 +206,18 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
             else:  # wage_floor_step and any other prefix family
                 prefix = spec.get("prefix", "labour.min_wage.")
                 targets = sorted(p for p in tree.params if p.startswith(prefix))
-            step = spec.get("step")
             for p in targets:
+                step = (spec.get("param_steps") or {}).get(p, spec.get("step"))     # T-0068b: one rupee an acre, a tenth of a schedule
                 for var, sign in (spec.get("variants") or {"raise": 1}).items():
                     cur = tree.params[p].default
                     delta = sign * step
+                    ins = {"param": p, "delta": delta, "from_value": cur}
+                    if spec.get("relative"):
+                        ins["relative"] = True              # a share of the current value (a wage floor raised by 10%)
                     e = dict(base, id=f"family.{fam}.{p}.{var}", title=f"{p}: {var} by {step}",
-                             instrument=[{"param": p, "delta": delta, "from_value": cur}])
+                             instrument=[ins])
+                    if (spec.get("politics_by_variant") or {}).get(var):
+                        e["politics"] = spec["politics_by_variant"][var]
                     out.append({k: v for k, v in e.items() if v is not None})
                     n += 1
         counts[fam] = n
@@ -248,14 +254,15 @@ def apply_priors(entries: list[dict], cfg: dict | None = None) -> None:
             if base:
                 e["shift"] = {a: round(sign * float(v) * scale, 4) for a, v in base.items()}
                 filled.append("shift")
-        if not e.get("cost"):
+        cst = e.get("cost")
+        if not cst or (isinstance(cst, dict) and set(cst) <= {"lead_months"}):      # T-0068b: a cost block with only lags still takes the prior
             if growth is not None and e.get("domain") == "spending":
                 e["cost"] = {"setup_lakh": 0.0, "annual_lakh": round(abs(growth) * float(cfg["family_head_scale_lakh"]) * (1.0 if growth > 0 else 0.0), 3)}
                 filled.append("cost")
             else:
                 c = cfg["cost"].get(e.get("kind")) or {}
                 if c:
-                    e["cost"] = {k: round(float(v) * scale, 3) for k, v in c.items()}
+                    e["cost"] = {**(cst or {}), **{k: round(float(v) * scale, 3) for k, v in c.items()}}
                     filled.append("cost")
         if e.get("controversy") is None:
             e["controversy"] = float(cfg["controversy"].get(e.get("importance"), 0.3))
@@ -345,8 +352,9 @@ class Catalogue:
         out = []
         for e in self.entries:
             i = e.get("id")
-            if i in in_force or e.get("canon") or (e.get("decoy") and not include_decoys):
-                continue  # canon entries are history: in force, or repealed and not re-offered
+            if i in in_force or e.get("canon") or ((e.get("decoy") or e.get("origin") == "analogue") and not include_decoys):
+                continue  # canon entries are history: in force, or repealed and not re-offered; decoys and analogues (other
+                          # states' own laws, e.g. Ceylon's citizenship acts) exist only for the backtests
             a = e.get("available") or {}
             if str(a.get("from") or "0000-00") > label or str(a.get("until") or "9999-99") < label:
                 continue

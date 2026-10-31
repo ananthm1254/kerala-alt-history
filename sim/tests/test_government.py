@@ -123,16 +123,16 @@ def test_engine_is_inert_before_1952():
 
 def test_engine_executive_pass_queues_picks_and_releases_policy_adopted_after_the_lead():
     g, w, r = _run("1952-10")
-    assert len(g.pending_exec) <= CFG["capacity"]["executive_per_month"] and len(r.draws) == len(g.pending_exec)
+    assert len(g.pending_exec) <= CFG["capacity"]["executive_per_month"] and len(r.draws) >= len(g.pending_exec)      # draws also hold the month's legislative picks
     assert all(d["alternatives"] is not None for d in r.draws)
     assert set(w.put_log) >= {"government.choices", "government.forks", "government.state"}
-    assert not r.bus
+    assert not [e for e in r.bus if e["kind"] == "policy_adopted"]          # an executive measure waits its lead (bills may be introduced the same month)
     out = []
     for q in list(g.pending_exec):
         res = type("R", (), {"bus": [], "posts": [], "draws": []})()
         g._release_exec(Tick(int(q["due"][:4]), int(q["due"][5:])), res)
         out += res.bus
-    assert {e["kind"] for e in out} <= {"policy_adopted"} and all(e["policy"] in g.in_force for e in out)
+    assert {e["kind"] for e in out} <= {"policy_adopted"} and all(e["policy"] in g.in_force or g._cat().get(e["policy"]).get("repeatable") for e in out)
 
 
 def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():
@@ -140,7 +140,7 @@ def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():
     g, w, r = _run("1952-07", vals)
     b = w.put_log["government.budget"]
     assert b["by"] == "budget:1952" and b["envelope_lakh"] > 0
-    assert abs(sum(b["delta"].values()) - b["envelope_lakh"]) <= CFG["budget"]["step_lakh"]
+    assert 0 < sum(b["delta"].values()) <= b["envelope_lakh"] + CFG["budget"]["step_lakh"]          # T-0068b item 5: the envelope is a choice, part of it is saved
     assert w.put_log["government.ledger_rows"] and all(r_["source"] == "budget:1952" for r_ in w.put_log["government.ledger_rows"])
 
 
@@ -161,7 +161,8 @@ def test_legislative_pass_introduces_and_later_passes_an_act():
         b["earliest"] = "1960-02"
     reset_counters("1960-02")
     r2 = g.step(w, Tick(1960, 2), [], np.random.default_rng(4))
-    assert g.bills == [] and sum(1 for c in w.put_log["government.choices"] if c["pass"] == "vote") == n
+    # T-0069b G01: the Legislature owns the bill; with no Legislature in this stub world the bills wait (the real passage is tested in test_government_b)
+    assert len(g.bills) == n and not any(c["pass"] == "vote" for c in w.put_log["government.choices"])
     assert all(e["kind"] in ("act_passed", "policy_adopted") for e in r2.bus)
 
 

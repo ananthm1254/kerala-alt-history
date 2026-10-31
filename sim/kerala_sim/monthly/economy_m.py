@@ -152,7 +152,9 @@ def food_month(fs: FoodState, y: int, m: int, pop: float, harvests: dict, horizo
     short = max(0.0, (floor - fs.stock_t) / floor)
     # A-AG7: the open-market rice premium over the ration rises with the stock gap (x1.2) and with imports' share of
     # need (private supply is scarce when the state must import, x0.15); rationing halves the pass-through
-    premium = (1.2 * short + 0.15 * imports / need) * (0.5 if fs.rationing else 1.0)
+    # T-0068b (A-PA-FD1): the ration's damping scales with the ration size: 0.5 at the end-1951 share (0.45), none at 0, none beyond twice it
+    damp = (1.0 - 0.5 * min(2.0, fs.ration_share / 0.45)) if fs.rationing else 1.0
+    premium = (1.2 * short + 0.15 * imports / need) * damp
     rec = {"need_t": need, "harvest_t": arrive, "imports_t": imports, "stock_t": fs.stock_t, "stock_months": fs.stock_t / need,
            "shortfall": short, "open_market_premium": premium}
     fs.log.append({"period": f"{y}-{m:02d}", **rec})

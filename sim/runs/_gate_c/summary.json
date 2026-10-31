@@ -1,0 +1,377 @@
+{
+ "seeds": 30,
+ "years": {
+  "1952": {
+   "executive": {
+    "mean": 17.33,
+    "min": 13,
+    "max": 20
+   },
+   "bills_introduced": {
+    "mean": 9.0,
+    "min": 9,
+    "max": 9
+   },
+   "acts_passed": {
+    "mean": 2.3,
+    "min": 0,
+    "max": 3
+   },
+   "by_kind_mean": {
+    "act": 9.0,
+    "executive": 5.67,
+    "institution": 3.43,
+    "money_measure": 7.5,
+    "programme": 0.03,
+    "treaty_initiative": 0.7
+   },
+   "by_domain_mean": {
+    "community": 1.13,
+    "constitution": 0.67,
+    "education": 0.7,
+    "food": 1.0,
+    "industry": 0.7,
+    "labour": 6.3,
+    "land": 1.97,
+    "language": 0.63,
+    "money": 1.43,
+    "power": 0.7,
+    "social": 0.83,
+    "tax": 8.7,
+    "trade": 0.8,
+    "transport": 0.77
+   },
+   "deficit_lakh_mean": 208.0,
+   "deficit_lakh_range": [
+    208.0,
+    208.0
+   ],
+   "envelope_lakh_mean": 735.9,
+   "spent_of_envelope_mean": 0.489,
+   "cpi_mean": 366.47,
+   "approval_mean": 33.13
+  },
+  "1953": {
+   "executive": {
+    "mean": 5.97,
+    "min": 2,
+    "max": 9
+   },
+   "bills_introduced": {
+    "mean": 5.37,
+    "min": 3,
+    "max": 6
+   },
+   "acts_passed": {
+    "mean": 7.87,
+    "min": 4,
+    "max": 11
+   },
+   "by_kind_mean": {
+    "act": 5.37,
+    "executive": 0.97,
+    "institution": 0.33,
+    "money_measure": 4.37,
+    "treaty_initiative": 0.3
+   },
+   "by_domain_mean": {
+    "community": 0.47,
+    "constitution": 1.03,
+    "food": 0.07,
+    "industry": 0.3,
+    "labour": 2.23,
+    "land": 0.8,
+    "language": 0.33,
+    "money": 0.37,
+    "power": 0.13,
+    "social": 1.17,
+    "tax": 4.2,
+    "trade": 0.2,
+    "transport": 0.03
+   },
+   "deficit_lakh_mean": 385.7,
+   "deficit_lakh_range": [
+    380.0,
+    400.0
+   ],
+   "envelope_lakh_mean": 686.9,
+   "spent_of_envelope_mean": 0.493,
+   "cpi_mean": 367.39,
+   "approval_mean": 32.63
+  },
+  "1954": {
+   "executive": {
+    "mean": 3.23,
+    "min": 1,
+    "max": 5
+   },
+   "bills_introduced": {
+    "mean": 0.33,
+    "min": 0,
+    "max": 1
+   },
+   "acts_passed": {
+    "mean": 3.8,
+    "min": 0,
+    "max": 9
+   },
+   "by_kind_mean": {
+    "act": 0.33,
+    "money_measure": 3.23
+   },
+   "by_domain_mean": {
+    "constitution": 0.3,
+    "labour": 1.83,
+    "language": 0.03,
+    "tax": 1.4
+   },
+   "deficit_lakh_mean": 622.4,
+   "deficit_lakh_range": [
+    613.0,
+    629.0
+   ],
+   "envelope_lakh_mean": 289.2,
+   "spent_of_envelope_mean": 0.519,
+   "cpi_mean": 360.23,
+   "approval_mean": 32.57
+  },
+  "1955": {
+   "executive": {
+    "mean": 5.67,
+    "min": 3,
+    "max": 8
+   },
+   "bills_introduced": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "acts_passed": {
+    "mean": 0.7,
+    "min": 0,
+    "max": 2
+   },
+   "by_kind_mean": {
+    "executive": 1.17,
+    "money_measure": 4.5
+   },
+   "by_domain_mean": {
+    "labour": 1.1,
+    "spending": 1.17,
+    "tax": 3.4
+   },
+   "deficit_lakh_mean": 703.6,
+   "deficit_lakh_range": [
+    698.0,
+    710.0
+   ],
+   "envelope_lakh_mean": 171.2,
+   "spent_of_envelope_mean": 0.508,
+   "cpi_mean": 362.08,
+   "approval_mean": 32.49
+  },
+  "1956": {
+   "executive": {
+    "mean": 12.37,
+    "min": 10,
+    "max": 17
+   },
+   "bills_introduced": {
+    "mean": 1.17,
+    "min": 1,
+    "max": 3
+   },
+   "acts_passed": {
+    "mean": 0.03,
+    "min": 0,
+    "max": 1
+   },
+   "by_kind_mean": {
+    "act": 1.17,
+    "executive": 5.17,
+    "money_measure": 6.2,
+    "treaty_initiative": 1.0
+   },
+   "by_domain_mean": {
+    "education": 0.13,
+    "food": 1.0,
+    "labour": 1.27,
+    "language": 1.0,
+    "money": 0.07,
+    "spending": 5.1,
+    "tax": 4.97
+   },
+   "deficit_lakh_mean": 752.1,
+   "deficit_lakh_range": [
+    744.0,
+    758.0
+   ],
+   "envelope_lakh_mean": 131.9,
+   "spent_of_envelope_mean": 0.51,
+   "cpi_mean": 379.35,
+   "approval_mean": 31.48
+  }
+ },
+ "executive_per_year_overall": 8.91,
+ "bills_per_year_overall": 3.17,
+ "forks": {
+  "community.reservation_quota_in_posts": {
+   "seeds_flagged": 11,
+   "share_of_seeds": 0.367,
+   "mean_prob": 0.301,
+   "share_chosen": 0.367,
+   "modal_share": 0.633
+  },
+  "constitution.citizenship_by_descent_proof_1948": {
+   "seeds_flagged": 28,
+   "share_of_seeds": 0.933,
+   "mean_prob": 0.256,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "constitution.residents_citizenship_registration_1949": {
+   "seeds_flagged": 18,
+   "share_of_seeds": 0.6,
+   "mean_prob": 0.549,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.concessional_grain_imports_pl480": {
+   "seeds_flagged": 28,
+   "share_of_seeds": 0.933,
+   "mean_prob": 0.327,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.paddy_levy_graduated": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.123,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.universal_ration_cards": {
+   "seeds_flagged": 1,
+   "share_of_seeds": 0.033,
+   "mean_prob": 0.003,
+   "share_chosen": 0.033,
+   "modal_share": 0.967
+  },
+  "industry.indo_norwegian_fisheries_project": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.216,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "labour.agricultural_workers_act_1974": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.256,
+   "share_chosen": 0.867,
+   "modal_share": 0.867
+  },
+  "labour.coir_defibring_machine_ban": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.106,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "language.sinhala_only_style_official_language": {
+   "seeds_flagged": 11,
+   "share_of_seeds": 0.367,
+   "mean_prob": 0.703,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "power.state_electricity_board": {
+   "seeds_flagged": 25,
+   "share_of_seeds": 0.833,
+   "mean_prob": 0.056,
+   "share_chosen": 0.833,
+   "modal_share": 0.833
+  },
+  "tax.general_sales_tax_act_1963": {
+   "seeds_flagged": 4,
+   "share_of_seeds": 0.133,
+   "mean_prob": 0.684,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "transport.state_road_transport_corporation": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.059,
+   "share_chosen": 0.8,
+   "modal_share": 0.8
+  }
+ },
+ "unstable_choices_modal_below_0.6": {},
+ "major_choice_shares": {
+  "community.reservation_quota_in_posts": 0.367,
+  "constitution.citizenship_by_descent_proof_1948": 1.0,
+  "constitution.residents_citizenship_registration_1949": 1.0,
+  "education.education_act_state_control": 0.067,
+  "food.concessional_grain_imports_pl480": 1.0,
+  "food.paddy_levy_graduated": 1.0,
+  "food.universal_ration_cards": 0.033,
+  "industry.indo_norwegian_fisheries_project": 1.0,
+  "labour.agricultural_workers_act_1974": 0.867,
+  "labour.coir_defibring_machine_ban": 1.0,
+  "language.sinhala_only_style_official_language": 1.0,
+  "power.state_electricity_board": 0.833,
+  "tax.end_prohibition_unify_abkari": 1.0,
+  "tax.general_sales_tax_act_1963": 1.0,
+  "transport.state_road_transport_corporation": 0.8
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "kerala_state_congress": 20,
+   "community_lists+kerala_state_congress": 10
+  },
+  "gov_type": {
+   "majority": 20,
+   "coalition": 10
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    89.2,
+    40,
+    125
+   ],
+   "communist_party": [
+    40.5,
+    21,
+    57
+   ],
+   "community_lists": [
+    26.4,
+    4,
+    70
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    4.0,
+    2,
+    9
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ },
+ "system": [
+  "fptp"
+ ],
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ }
+}

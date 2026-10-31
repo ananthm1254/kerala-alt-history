@@ -20,7 +20,7 @@ weights:
   regional:  {w_ideo: 0.8, w_vote: 1.0, w_press: 0.7, w_crisis: 1.0, w_for: 0.4, w_cost: 1.0, w_veto: 0.8, w_ally: 0.8, w_lead: 0.3}
 
 # A-GV11: choice. Softmax temperature over the top `top_n` available policies, drawn without replacement.
-choice: {temperature: 0.5, top_n: 20}
+choice: {temperature: 0.25, top_n: 20}     # T-0075a calibration 2026-10-31 (was 0.5); 0.25 and 0.6 both inside the bands, 0.25 kept for fewer one-in-five picks
 # D5 4.2 capacity per slot; k = 3 major bills a session (legislature RESEARCH.md, Kerala 1957-70s mean)
 capacity: {executive_per_month: 2, bills_per_session: 3}
 # A-GV3: months when the legislative pass runs (the month before each session: Feb-Mar, Jul-Aug, Nov-Dec) and the budget month
@@ -46,14 +46,14 @@ fiscal_room_floor_lakh: 50.0
 # A-GV16 (weak, no source): a small positive appeal by importance, so that a catalogue entry whose effects are not yet
 # modelled (no shift, politics key or cost) is chosen at a low rate instead of never. Replace with data when the catalogue
 # entries carry effects (NEEDS-DATA: R-C-CAT).
-base_appeal: {minor: 0.02, normal: 0.05, major: 0.08, critical: 0.10}
+base_appeal: {minor: 0.08, normal: 0.20, major: 0.32, critical: 0.40}     # T-0075a calibration 2026-10-31: the batch-1 priors (0.02/0.05/0.08/0.10) x 4 (base_scale 4; base_scale 1 ruled out: 3.5-5 executive measures a year)
 # A-GV17: origins the executive pass never picks (the budget pass owns the spending families)
 executive_exclude_origins: [family]
 # A-GV9: shift of a policy with no `shift` field (catalogue A-CT4)
 default_shift: {}
 default_controversy: 0.2
 
-# Bill passage (the interface to the legislature, G01/G02). BLOCKED for the real Legislature object: see the T-0069 report.
+# Bill passage (the interface to the legislature, G01/G02): built in T-0069b (bills go to the real Legislature). Only the lead default and support floor are read here.
 bills:
   lead_months_default: 6          # A-GV10: draft lead when the entry has no cost.lead_months
   support_floor: 0.05             # lowest passage probability
@@ -69,6 +69,8 @@ budget:
   family_priority:                # A-GV13: priority of each head by party family (default 1.0)
     communist: {"schools and the university": 1.3, "institutions (health, research, KIRI)": 1.3, "public works": 1.0}
     congress: {"general administration and police": 1.1}
+  save_pressure: 2.0              # A-GV24 (T-0068b item 5): the value of saving the fiscal room, times w_cost, against the gain of a step; 0 = spend the whole envelope (batch 1). Fitted to the 1950-51 budget check
+  spend_weight: 1.0
   wire_econ: true                 # T-0069b: econ reads government.ledger_rows for plan years from 1953 (the ME 1128 budget, July 1952)
 
 # Fork detection (D5 section 9, D6 section 4)
@@ -93,3 +95,21 @@ financing:                       # L-1 (D12 4): the budget deficit is financed b
   costs: {tbill: 0.035, rbk_advance: 0.075, loan: 0.045}     # A-GV22 (weak): rate, with a 0.04 inflation penalty on RBK advances in rbk_advance
   temperature: 0.01
   primary_share: 0.70
+
+# T-0068b item 1 and 2: tax readers. A change of the named param raises or cuts revenue of the head by the entry's effect, posted as an
+# `add_to_revenue` ledger row for the next plan year (A-LG5: it carries forward with the head's buoyancy). Elasticity 1 (A-TX1, logged).
+tax_readers:
+  tax.sales.rate:
+    {head: "income and sales taxes", mode: ratio, share: 0.5, elasticity: 1.0, fallback_lakh: 1500.0}   # A-TX1: sales tax is half the head (A-EC12); revenue scales with the rate
+  tax.excise.schedule:
+    {head: "customs, excise and stamps", mode: ratio, share: 0.3, elasticity: 1.0, fallback_lakh: 1500.0}   # A-TX3 (weak): the abkari take is 30% of the head; no source
+  tax.plantation.rs_per_acre:
+    {head: "land revenue", mode: per_unit, lakh_per_unit: 6.56}         # A-TX2: Rs 45-60 lakh (mid 52.5) a year at Rs 8 an acre in the 1960s [W] = 6.56 lakh per rupee an acre
+  tax.surcharge.yield_lakh:
+    {head: "income and sales taxes", mode: per_unit, lakh_per_unit: 1.0}   # A-TX2: the param is the yield itself, in lakh a year
+  tax.agri_income.schedule:
+    {head: "income and sales taxes", mode: per_unit, lakh_per_unit: 218.0}   # A-TX2: the real schedule raised Rs 2.18 crore in 1957-58 [W]
+# A-TX4 (weak, no source): each revenue head's share of total revenue, for the tax readers (the three tax heads of econ_fiscal.yaml; the rest is state enterprises)
+tax_head_share: {"land revenue": 0.20, "customs, excise and stamps": 0.30, "income and sales taxes": 0.35}
+# A-GV23 (T-0068b): scale on the cost term of U (cost / fiscal room); fitted at calibration (item 4)
+cost_scale: 1.0

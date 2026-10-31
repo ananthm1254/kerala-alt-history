@@ -103,7 +103,8 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
     t["for"] = sum(float(rel.get(k, 0.0)) * float(v) for k, v in (stances.get("foreign") or {}).items())
     room = max(float(ctx.get("fiscal_room_lakh") or 0.0), float(cfg["fiscal_room_floor_lakh"]))
     cost = entry.get("cost") or {}
-    t["cost"] = float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) / room
+    gain = float((ctx.get("revenue") or {}).get(entry.get("id"), 0.0))     # T-0068b: a tax step's yearly revenue is a negative cost
+    t["cost"] = (float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) - gain) / room
     partners = ctx.get("partners") or {}
     t["veto"] = sum(float(share) * max(0.0, -float((stances.get("parties") or {}).get(k, 0.0)) - 0.5) for k, share in partners.items())
     orgs = stances.get("orgs") or {}
@@ -116,10 +117,15 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
         others = [v for d, v in pr.items() if d != home]
         t["ident"] = float(pr[home]) - sum(others) / len(others)
     t["base"] = float((cfg.get("base_appeal") or {}).get(entry.get("importance"), 0.0))      # A-GV16 (weak): momentum of an entry with no modelled effect
-    U = (w["w_ideo"] * t["ideo"] + w["w_vote"] * t["vote"] + w["w_press"] * t["press"] + w["w_crisis"] * t["crisis"]
-         + w["w_for"] * t["for"] - w["w_cost"] * t["cost"] - w["w_veto"] * t["veto"] - w["w_ally"] * t["ally"]
-         + w["w_lead"] * t["lead"] + t["bias"] + t["base"] + float(cfg.get("w_ident", 0.0)) * t["ident"])
-    return float(U), {k: round(v, 6) for k, v in t.items()}
+    return combine(t, w, cfg), {k: round(v, 6) for k, v in t.items()}
+
+
+def combine(t: dict, w: dict, cfg: dict) -> float:
+    """U from the terms (D5 4.2). Split from `utility` so that a calibration can re-weight cached terms. `cost_scale` (A-GV23) scales the cost term and
+    `base_scale` (A-GV16) the base appeal; both are fitted at calibration (T-0068b item 4)."""
+    return float(w["w_ideo"] * t["ideo"] + w["w_vote"] * t["vote"] + w["w_press"] * t["press"] + w["w_crisis"] * t["crisis"]
+                 + w["w_for"] * t["for"] - float(cfg.get("cost_scale", 1.0)) * w["w_cost"] * t["cost"] - w["w_veto"] * t["veto"] - w["w_ally"] * t["ally"]
+                 + w["w_lead"] * t["lead"] + t["bias"] + float(cfg.get("base_scale", 1.0)) * t["base"] + float(cfg.get("w_ident", 0.0)) * t["ident"])
 
 
 def softmax(scores: list[float], temperature: float) -> list[float]:
@@ -179,11 +185,13 @@ def ensemble_unstable(choices_by_seed: list[list[str]], below: float = 0.6) -> d
 
 # ---------------------------------------------------------------- the budget (D5 section 5)
 def allocate(envelope_lakh: float, heads: dict, need: dict, priority: dict, step: float, diminishing: float,
-             cut_cap: float) -> dict:
+             cut_cap: float, spend_weight: float = 1.0, save_weight: float = 0.0) -> dict:
     """Steps 3 of D5 5: split the discretionary envelope across heads by marginal utility, greedy in `step` lakh.
     heads {head: level_lakh}; need {head: need level}; priority {head: weight}. The gain of one more step in a head is
     priority x (level / need)^-diminishing x step. A negative envelope cuts the heads with the lowest gain per lakh,
-    each by at most cut_cap of its level. Returns {head: delta_lakh}."""
+    each by at most cut_cap of its level. The envelope is a choice (T-0068b item 5): with `save_weight` > 0 a step is spent only while
+    spend_weight x gain >= save_weight x (spent + step) / envelope, i.e. while the value of the step in the head beats the value of saving the
+    fiscal room, which rises with the share of the room already used (the fiscal-room term of U). Returns {head: delta_lakh}."""
     delta = dict.fromkeys(heads, 0.0)
     level = dict(heads)
 
@@ -192,8 +200,10 @@ def allocate(envelope_lakh: float, heads: dict, need: dict, priority: dict, step
 
     if envelope_lakh >= 0:
         n = int(envelope_lakh // step)
-        for _ in range(n):
+        for k in range(n):
             h = max(sorted(level), key=gain)
+            if save_weight > 0 and spend_weight * gain(h) < save_weight * ((k + 1) * step) / envelope_lakh:
+                break
             level[h] += step
             delta[h] += step
     else:

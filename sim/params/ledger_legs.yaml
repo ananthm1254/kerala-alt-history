@@ -113,3 +113,5 @@ rules:
   - {kind: "bank_repay", type: legs, why: "loans down, the deposit the repayment uses",
      legs: [{instrument: deposits, frm: bank, to: firm, direction: decrease}]}
   - {kind: "bank_failure_loss", type: own, why: "the post carries its own deposit leg and a capital transfer"}
+  # T-0075a item 7: the sales receipts of the firms (households buy the firms' goods with the wages the firms paid): the other side of the MISSING-FLOW
+  - {kind: "sales:firms_agent", type: pay, cash: true, why: "T-0075a item 7: households pay firms for goods, from the wages the firms paid"}

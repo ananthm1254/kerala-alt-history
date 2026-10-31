@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 import re
 
+import yaml
+
 from kerala_sim import paths
 from kerala_sim.world.kits import agent as ag
 
@@ -43,11 +45,17 @@ def remake(year: int) -> dict:
     prev, cur = (approved(year - 1) if year > 1950 else approved(1949)), approved(year)
     cfg = ag.load_config()
     b = cfg["budget"]
-    base = {h: v for h, v in prev["heads"].items() if h in cur["heads"] and h != "interest"}
-    spending_prev = sum(prev["heads"].values()) if prev["heads"] else prev["expenditure"]
+    # T-0068b item 5, step 1 of D5 section 5: the baseline is E1's own rule (a head grows with nominal GDP^eps, GDP growth taken as the revenue
+    # forecast's growth), and the envelope is the room above that baseline; the agent then chooses how much of the room to spend.
+    eps = (yaml.safe_load((paths.SIM / "params" / "econ_fiscal.yaml").read_text(encoding="utf-8")) or {}).get("spend_eps") or {}
+    g = cur["revenue"] / prev["revenue"] if prev.get("revenue") else 1.0
+    base = {h: v * g ** float(eps.get(h, 1.0)) for h, v in prev["heads"].items() if h in cur["heads"] and h != "interest"}
+    spending_base = sum(base.values()) + prev["heads"].get("interest", 0.0)
     gdp = cur["revenue"] / 0.07
-    room = ag.envelope(cur["revenue"], spending_prev, gdp, float(b["deficit_gdp"]))
-    delta = ag.allocate(room, base, dict(base), (b.get("family_priority") or {}).get("congress", {}), float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]))
+    room = ag.envelope(cur["revenue"], spending_base, gdp, float(b["deficit_gdp"]))
+    save_w = float(ag.weights_for("congress", cfg)["w_cost"]) * float(b.get("save_pressure", 0.0))
+    delta = ag.allocate(room, base, dict(base), (b.get("family_priority") or {}).get("congress", {}), float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]),
+                        float(b.get("spend_weight", 1.0)), save_w)
     rows = []
     for h in sorted(cur["heads"]):
         made = base.get(h, 0.0) + delta.get(h, 0.0) if h in base else None
@@ -56,9 +64,11 @@ def remake(year: int) -> dict:
 
 
 def report() -> str:
-    out = ["# D5 section 10 budget check, 1950 and 1951 (T-0069b item 6; a report, not a bar)", "",
-           "The agent's rule (envelope at 1.5% of GDP and the diminishing-gain allocation, A-GV13/15) applied to the previous year's approved heads, "
-           "against the approved ME 1126 and ME 1127 heads. New heads of the year are outside the choice set.", ""]
+    out = ["# D5 section 10 budget check, 1950 and 1951 (T-0069b item 6, redone in T-0068b item 5; a report, not a bar)", "",
+           "The agent's rule applied to the previous year's approved heads, against the approved ME 1126 and ME 1127 heads. Step 1 is E1's own baseline "
+           "(each head grows with the revenue forecast's growth to the power of its `spend_eps`); the envelope is 1.5% of GDP minus the baseline deficit; "
+           "and the envelope is now a choice: a step of Rs 10 lakh is spent only while its gain in the head beats the value of saving the room "
+           "(`budget.save_pressure`, A-GV24). New heads of the year are outside the choice set.", ""]
     for y in (1950, 1951):
         r = remake(y)
         out += [f"## {r['label']} ({y}): envelope Rs {r['envelope_lakh']} lakh, approved expenditure Rs {r['approved_total']:.0f} lakh", "",

@@ -25,6 +25,10 @@ from ..kits import agent as ag
 ACT_KINDS = ("act",)
 
 
+def _months(label: str) -> int:
+    return int(label[:4]) * 12 + int(label[5:]) - 1
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
@@ -54,6 +58,8 @@ class Government(BaseEngine):
         self.pending_exec: list[dict] = []
         self.financing: dict = {}
         self.recap_done: list[str] = []
+        self.bank_failed_at: str | None = None
+        self.tax_rows: list[dict] = []          # T-0068b: add_to_revenue rows from tax-param changes (persist; ids unique)
 
     # ------------------------------------------------------------------ helpers
     def _cat(self) -> Catalogue:
@@ -157,9 +163,14 @@ class Government(BaseEngine):
                 continue
             if any(b["id"] == i for b in self.bills):
                 continue
-            e_ = self._cat().get(i)
-            if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and not e_.get("relief"):
+            cd = self._cat().get(i).get("cooldown_months")          # a repeatable step (a tax rate, a wage floor) is offered again after its cooldown
+            if cd and i in self.adopted_at and _months(tick.label) - _months(self.adopted_at[i]) < int(cd):
                 continue
+            if cd and any(q["id"] == i for q in self.pending_exec):
+                continue
+            e_ = self._cat().get(i)
+            if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and e_.get("domain") == "spending" and not e_.get("relief"):
+                continue                    # T-0068b: the budget pass owns the spending families; tax and wage-floor steps go through the executive pass
             out.append(i)
         return out
 
@@ -176,9 +187,14 @@ class Government(BaseEngine):
     # ------------------------------------------------------------------ passes
     def _executive(self, world, tick, rng, res, choices, forks) -> None:
         ctx = self._context(world, tick)
-        ids = self._available(tick, exclude_kinds=ACT_KINDS, when_ctx={"disaster_damage": ctx.get("disaster_damage") or 0.0})
+        recent = 0
+        if self.bank_failed_at:
+            ya, ma = int(self.bank_failed_at[:4]), int(self.bank_failed_at[5:])
+            recent = int((tick.year - ya) * 12 + tick.month - ma <= 6)
+        ids = self._available(tick, exclude_kinds=ACT_KINDS, when_ctx={"disaster_damage": ctx.get("disaster_damage") or 0.0, "bank_failed_recently": recent})
         if not ids:
             return
+        ctx["revenue"] = self._revenue_gains(world, tick, ids)
         scored = self._score(ids, ctx)
         for pick in ag.choose(scored, int(self.cfg["capacity"]["executive_per_month"]), float(self.cfg["choice"]["temperature"]),
                               int(self.cfg["choice"]["top_n"]), rng):
@@ -206,13 +222,13 @@ class Government(BaseEngine):
             self.in_force.append(entry_id)          # decided: no longer offered while it waits
         self.pending_exec.append({"id": entry_id, "due": f"{y}-{m:02d}", "ramp": round(ramp(idx), 4)})
 
-    def _release_exec(self, tick, res) -> None:
+    def _release_exec(self, tick, res, world=None) -> None:
         keep = []
         for q in self.pending_exec:
             if q["due"] > tick.label:
                 keep.append(q)
             else:
-                self._adopt(tick, q["id"], res, ramp=q["ramp"])
+                self._adopt(tick, q["id"], res, ramp=q["ramp"], world=world)
         self.pending_exec = keep
 
     def _legislative(self, world, tick, rng, res, choices, forks) -> None:
@@ -220,6 +236,7 @@ class Government(BaseEngine):
         if not ids:
             return
         ctx = self._context(world, tick)
+        ctx["revenue"] = self._revenue_gains(world, tick, ids)
         scored = self._score(ids, ctx)
         for pick in ag.choose(scored, int(self.cfg["capacity"]["bills_per_session"]), float(self.cfg["choice"]["temperature"]),
                               int(self.cfg["choice"]["top_n"]), rng):
@@ -325,10 +342,13 @@ class Government(BaseEngine):
                 keep.append(b)
         self.bills = keep
 
-    handles = ("act_passed",)
+    handles = ("act_passed", "bank_failed")
 
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """G01: the Legislature's `act_passed` for a bill this engine introduced puts the entry in force."""
+        if event.get("kind") == "bank_failed":          # T-0068b: opens the bank-failure measures for six months (catalogue `when: bank_failed_recently > 0`)
+            self.bank_failed_at = tick.label
+            return Result()
         pid = event.get("policy")
         if event.get("source") != "legislature" or not any(b["id"] == pid for b in self.bills):
             return Result()
@@ -337,14 +357,15 @@ class Government(BaseEngine):
             self.in_force.append(pid)
         self.adopted_at[pid] = tick.label
         self._passed_now.append(pid)
+        self._post_tax_rows(world, tick, pid, event.get("instrument") or [])
         for a, v in (self._cat().by_id.get(pid, {}).get("shift") or {}).items():
             if a in ag.AXES:
                 self.s0[ag.AXES.index(a)] += float(v)
         return Result()
 
-    def _adopt(self, tick, entry_id, res, kind_event="policy_adopted", ramp=1.0) -> None:
+    def _adopt(self, tick, entry_id, res, kind_event="policy_adopted", ramp=1.0, world=None) -> None:
         e = self._cat().get(entry_id)
-        if not e.get("relief") and entry_id not in self.in_force:
+        if not (e.get("relief") or e.get("repeatable")) and entry_id not in self.in_force:
             self.in_force.append(entry_id)
         if not e.get("relief"):
             self.adopted_at[entry_id] = tick.label
@@ -358,6 +379,75 @@ class Government(BaseEngine):
         for a, v in shift.items():
             if a in ag.AXES:
                 self.s0[ag.AXES.index(a)] += float(v)
+        if world is not None:
+            self._post_tax_rows(world, tick, entry_id, instrument, ramp)
+            neg = e.get("negotiation")
+            fo = world.by_key.get("foreign") if e.get("kind") == "treaty_initiative" and neg else None
+            if fo is not None and hasattr(fo, "ask"):          # T-0075a item 7: a chosen treaty initiative opens a K7 menu through Foreign.ask
+                y, m = tick.year, tick.month + int(neg.get("delay_months", 0))
+                y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+                fo.ask(f"gov-{entry_id}", neg["template"], f"{y}-{m:02d}", neg["counterparty"], neg.get("subject", e.get("title", entry_id)), neg.get("features"))
+
+    # ------------------------------------------------------------------ tax readers (T-0068b item 1)
+    def _head_revenue_lakh(self, world, head: str) -> float | None:
+        """Revenue of one head in Rs lakh: the published budget's revenue times the head's share of revenue (params/government.yaml `tax_head_share`,
+        A-TX4, weak). Read from the published budget, not the econ model, so that a World resumed from a save decides as the unbroken run does."""
+        rev = (self._get(world, "~econ.budget", {}) or {}).get("revenue")
+        share = (self.cfg.get("tax_head_share") or {}).get(head)
+        if rev is None or share is None:
+            return None
+        return float(rev) * float(share)
+
+    def _tax_effect(self, world, tick, instrument, ramp: float = 1.0) -> list[dict]:
+        """For each instrument item that sets a param named in params/government.yaml `tax_readers`: the yearly revenue change in Rs lakh.
+        mode ratio: revenue of the head x its share x (new / current - 1) x elasticity (A-TX1, elasticity 1); mode per_unit: (new - current) x
+        lakh per unit (A-TX2). A param with no current value, or no readable head, gives nothing."""
+        out = []
+        readers = self.cfg.get("tax_readers") or {}
+        for ins in instrument or []:
+            spec = readers.get(ins.get("param")) if isinstance(ins, dict) else None
+            if not spec:
+                continue
+            try:
+                cur = world.param(ins["param"], tick.label)
+            except Exception:
+                continue
+            if not isinstance(cur, (int, float)) or isinstance(cur, bool):
+                continue
+            if "value" in ins:
+                new = float(ins["value"])
+            elif ins.get("relative"):
+                new = cur * (1.0 + float(ins["delta"]))
+            else:
+                new = cur + float(ins.get("delta", 0.0))
+            new = cur + ramp * (new - cur)
+            if spec["mode"] == "ratio":
+                if cur <= 0:
+                    continue
+                head = self._head_revenue_lakh(world, spec["head"])
+                if head is None:
+                    head = float(spec.get("fallback_lakh", 0.0))
+                lakh = head * float(spec.get("share", 1.0)) * (new / cur - 1.0) * float(spec.get("elasticity", 1.0))
+            else:
+                lakh = (new - cur) * float(spec["lakh_per_unit"])
+            out.append({"param": ins["param"], "head": spec["head"], "lakh": round(lakh, 3)})
+        return out
+
+    def _revenue_gains(self, world, tick, ids) -> dict:
+        """ctx['revenue']: the yearly revenue an available entry would raise (Rs lakh), so that U counts the fiscal gain of a tax step."""
+        out = {}
+        for i in ids:
+            ins = self._cat().get(i).get("instrument")
+            if ins:
+                eff = self._tax_effect(world, tick, ins)
+                if eff:
+                    out[i] = sum(x["lakh"] for x in eff)
+        return out
+
+    def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
+        for x in self._tax_effect(world, tick, instrument, ramp):
+            self.tax_rows.append({"id": f"GT-{entry_id}-{x['param']}", "year": tick.year + 1, "kind": "add_to_revenue", "head": x["head"],
+                                  "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 
     def _recap(self, world, tick, res) -> dict | None:
         """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
@@ -387,7 +477,9 @@ class Government(BaseEngine):
         heads_all = heads
         heads = {h: v for h, v in heads_all.items() if h in allowed}
         need = {h: v for h, v in heads.items()}
-        delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]))
+        save_w = float(ag.weights_for(self.family, self.cfg)["w_cost"]) * float(b.get("save_pressure", 0.0))      # A-GV24: the value of saving the room
+        delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]),
+                            float(b.get("spend_weight", 1.0)), save_w)
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
@@ -430,7 +522,7 @@ class Government(BaseEngine):
         choices: list[dict] = []
         forks: list[dict] = []
         self._ministry_and_platforms(world, tick, res)
-        self._release_exec(tick, res)
+        self._release_exec(tick, res, world)
         self._finance(tick, res)
         for pid in self._passed_now:
             choices.append({"label": tick.label, "pass": "vote", "id": pid, "passed": True, "prob": None})
@@ -444,7 +536,7 @@ class Government(BaseEngine):
             doc = self._budget(world, tick, rng, res)
         world.put("government.choices", choices, self.key)
         world.put("government.forks", forks, self.key)
-        world.put("government.ledger_rows", list(self.ledger_rows), self.key)
+        world.put("government.ledger_rows", list(self.ledger_rows) + list(self.tax_rows), self.key)
         if doc is not None:
             world.put("government.budget", doc, self.key)
             world.put("government.recap", doc.get("recap") or {}, self.key)
@@ -465,7 +557,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -474,6 +566,8 @@ class Government(BaseEngine):
             self.in_force, self.bills, self.s0 = d["in_force"], d["bills"], d["s0"]
             self.bias, self.ledger_rows, self.family = d["bias"], d["ledger_rows"], d["family"]
             self.adopted_at = d.get("adopted_at", {})
+            self.tax_rows = d.get("tax_rows", [])
+            self.bank_failed_at = d.get("bank_failed_at")
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})

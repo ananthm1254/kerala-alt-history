@@ -178,7 +178,11 @@ class Politics(BaseEngine):
             res.assumptions.append("A-GV-F02")
         key = event.get("politics")
         if key:
-            self.pw.apply_shock({**base, "type": "policy", "policy": key, "id": f"gov-{event.get('policy')}-{tick.label}"}, tick.year, None, force=True)
+            scale = 1.0
+            for ins in event.get("instrument") or []:      # T-0068b: a land ceiling relieves grievance only for the share of surplus not evaded
+                if isinstance(ins, dict) and ins.get("param") == "land.evasion.share" and isinstance(ins.get("value"), (int, float)):
+                    scale = max(0.0, 1.0 - float(ins["value"]))
+            self.pw.apply_shock({**base, "type": "policy", "policy": key, "scale": scale, "id": f"gov-{event.get('policy')}-{tick.label}"}, tick.year, None, force=True)
             res.assumptions.append("A-GV-F02")
         return res
 

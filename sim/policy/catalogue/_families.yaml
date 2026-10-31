@@ -4,9 +4,13 @@
 families:
   tax_rate_step:
     # candidate tax-rate params; only those present in the param tree generate entries (none exist before T-0069).
-    params: [tax.sales.rate, tax.land_revenue.rate, tax.income.rate, tax.customs.rate]
+    params: [tax.sales.rate, tax.plantation.rs_per_acre, tax.agri_income.schedule, tax.excise.schedule]
     step: 0.01                 # A-CT1: one point of the rate (share)
+    param_steps: {tax.plantation.rs_per_acre: 1.0, tax.agri_income.schedule: 0.1, tax.excise.schedule: 0.1}   # A-CT1b: one rupee an acre; a tenth of the schedule
     variants: {raise: 1, cut: -1}
+    repeatable: true           # T-0068b item 4: a rate is changed again (A-CT13); a step is offered again after the cooldown
+    cooldown_months: 18        # A-CT13 (weak): about one budget cycle and a half between changes of the same rate
+    politics_by_variant: {raise: tax_raised, cut: tax_cut}      # approval effects of a change of the burden (params/politics_policies.yaml)
     domain: tax
     importance: minor
     available_from: "1952-01"
@@ -22,6 +26,10 @@ families:
     prefix: "labour.min_wage."
     step: 0.10                 # A-CT3: a 10% raise of the floor (share of the current value)
     variants: {raise: 1}
+    relative: true             # the step is a share of the current value
+    repeatable: true           # A-CT13: the floor is raised again after the cooldown (bargaining rounds are 24 months, A-LB-8)
+    cooldown_months: 24
+    politics: industrial_relations_act
     domain: labour
     importance: minor
     available_from: "1952-01"

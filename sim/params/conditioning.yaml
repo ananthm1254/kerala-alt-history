@@ -8,6 +8,19 @@ demography:
   bracket: [0.01, 20.0]                    # bisection bracket (wide, so an out-of-bounds solution is found, not clipped)
   mortality: {bounds: [0.75, 1.25]}
   fertility: {bounds: [0.75, 1.25]}
+  # D-1 / A-DM-C (T-0075a item 6): after the span the native fertility keeps the level of the conditioned years (geometric mean of their offsets per
+  # division and group, i.e. fitted to canon's 1949-51 fertility), so that the birth rate continues from 1951 into 1952. The years before 1949 are unchanged.
+  # The saved end-1951 World carries no demography state (the engine was a shadow in 1949-51 and starts fresh at 1952-01), so the level is a table:
+  # the geometric mean of the three years' fertility offsets per division and group (hindu, christian, muslim), from the amended 1949-51 shadow run
+  # (sim/backtests/gate_b/retrofill.json engines.demography.offsets; after A-CA-2). Source tag: calibration 2026-10-31, canon 1949-51 fertility.
+  native_fertility_level:
+    enabled: true
+    from_years: [1949, 1950, 1951]
+    table:
+      travancore: [1.1448, 1.0903, 1.0631]
+      cochin:     [1.1557, 1.1007, 1.0630]
+      malabar:    [1.0365, 0.9871, 1.0635]
+      canara:     [1.0616, 1.0110, 1.0634]
 agriculture:
   years: [1949, 1950, 1951]               # T-0053 item 4: the twin's rice seasons equal the canon harvest (A-CC-agriculture-<year>)
   bounds: [0.75, 1.25]                     # multiples of the division-level season; outside them a clash record, used, never clipped

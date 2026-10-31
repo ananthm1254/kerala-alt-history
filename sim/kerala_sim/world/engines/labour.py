@@ -181,6 +181,13 @@ class Labour(BaseEngine):
         cap = self._capacity(world)
         events, bus = [], []
         struck_now = False
+        for name in self.cfg["units"]:                          # T-0068b (A-PA-LB1): a statutory floor lifts the unit's wage index at once
+            try:
+                floor = float(world.param(f"labour.min_wage.{name}", tick.label))
+            except Exception:
+                continue
+            if self.units[name]["W"] < floor:
+                self.units[name]["W"] = floor
         for name, u in self.cfg["units"].items():
             st = self.units[name]
             pi = cpi / (self._cpi_at(st["last"]) or cpi) - 1.0

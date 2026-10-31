@@ -306,10 +306,13 @@ class PoliticalWorld:
                                            "approval": pol.get("approval", 0.0)}]
             if first and sh["id"] not in self.applied_shocks:
                 self.applied_shocks.append(sh["id"])
+                sc = float(sh.get("scale", 1.0))        # T-0068b: evasion shrinks a land policy's relief (grievance and approval gain)
                 for e in effs:
+                    gr = {k: (v * sc if v < 0 else v) for k, v in (e.get("grievance", {}) or {}).items()}
+                    ap = e.get("approval", 0.0)
                     self.policies_in_force.append({"name": sh["policy"], "target": e.get("target"),
-                                                   "grievance": e.get("grievance", {}),
-                                                   "approval": e.get("approval", 0.0)})
+                                                   "grievance": gr,
+                                                   "approval": ap * sc if ap > 0 else ap})
                 for mk in pol.get("concedes", []):
                     for m in self.movements:
                         if m.issue == mk and m.active:
