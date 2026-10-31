@@ -1,0 +1,21 @@
+# Gate C steering file (T-0075a item 8): DRAFT, NOT CANON, for gate runs only. It carries no directives, shocks or decisions.
+# It starts from the amended approved end-1951 World (amendments.APPROVED_1951_RUN) and sets the general election due in 1956 to
+# February 1956, five years after the February 1951 election, under whatever electoral law is in force then (system: constitution reads the
+# Constitution's electoral chapter; the 1951 canon is first-past-the-post, `constitution.electoral_system_fptp`).
+# The REAL choice of the 1956 election month and system goes to the user in the 1952 proposal; this file only stops the gate runs from halting
+# on "general election due in 1956: month and system not set".
+year: 1952
+status: draft
+seeds: {canon: 1952, ensemble: 30}
+start_from: world-1951-03_1951-12-month-1951-am1-s1951/world_approved
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: false}
+elections:
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives: []
+shocks: []
+proposals: []
+decisions: []
