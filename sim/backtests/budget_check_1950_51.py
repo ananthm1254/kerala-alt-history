@@ -49,7 +49,8 @@ def remake(year: int) -> dict:
     # forecast's growth), and the envelope is the room above that baseline; the agent then chooses how much of the room to spend.
     eps = (yaml.safe_load((paths.SIM / "params" / "econ_fiscal.yaml").read_text(encoding="utf-8")) or {}).get("spend_eps") or {}
     g = cur["revenue"] / prev["revenue"] if prev.get("revenue") else 1.0
-    base = {h: v * g ** float(eps.get(h, 1.0)) for h, v in prev["heads"].items() if h in cur["heads"] and h != "interest"}
+    scale = float(b.get("baseline_eps_scale", 1.0))        # T-0076 item 4 (A-GV30): the refit of E1's elasticities
+    base = {h: v * g ** (float(eps.get(h, 1.0)) * scale) for h, v in prev["heads"].items() if h in cur["heads"] and h != "interest"}
     spending_base = sum(base.values()) + prev["heads"].get("interest", 0.0)
     gdp = cur["revenue"] / 0.07
     room = ag.envelope(cur["revenue"], spending_base, gdp, float(b["deficit_gdp"]))
@@ -76,11 +77,34 @@ def report() -> str:
         for x in r["rows"]:
             f = lambda v: "-" if v is None else f"{v:,.1f}"
             out.append(f"| {x['head']} | {f(x['previous'])} | {f(x['approved'])} | {f(x['agent'])} | {f(x['diff'])} |")
-        out.append("")
+        sh = [x for x in r["rows"] if x["agent"] is not None]
+        tot_a, tot_c = sum(x["agent"] for x in sh), sum(x["approved"] for x in sh)
+        out += [f"| **Total of the heads the agent can change** | | {tot_c:,.1f} | {tot_a:,.1f} | {tot_a - tot_c:+,.1f} ({100 * (tot_a / tot_c - 1):+.1f}%) |", ""]
+    out += ["T-0076 item 4 (A-GV30, A-GV24): E1's elasticities are scaled by `budget.baseline_eps_scale` (0.61, the least-squares fit; run this module with `fit`) and `budget.save_pressure` is 4.0. "
+            "Before, the heads were +17.2% (1950) and +15.0% (1951) over canon in total (scale 1.0, save pressure 2.0). The check re-makes the budgets; it changes no approved number.", ""]
     return "\n".join(out)
 
 
+def fit() -> float:
+    """The least-squares scale s on E1's spend_eps so that ln(approved head / previous head) = s x eps x ln(revenue growth), over the heads in both years."""
+    import math
+    eps = (yaml.safe_load((paths.SIM / "params" / "econ_fiscal.yaml").read_text(encoding="utf-8")) or {}).get("spend_eps") or {}
+    xs, ys = [], []
+    for y in (1950, 1951):
+        prev, cur = approved(y - 1), approved(y)
+        g = cur["revenue"] / prev["revenue"]
+        for h, v in prev["heads"].items():
+            if h in cur["heads"] and h != "interest" and v > 0 and h in eps:
+                xs.append(float(eps[h]) * math.log(g))
+                ys.append(math.log(cur["heads"][h] / v))
+    return sum(x * y for x, y in zip(xs, ys)) / sum(x * x for x in xs)
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["fit"]:
+        print(round(fit(), 3))
+        raise SystemExit
     t = report()
     (paths.SIM / "backtests" / "REPORT_budget_check_1950_51.md").write_text(t, encoding="utf-8")
     print(t)

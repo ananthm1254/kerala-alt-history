@@ -237,6 +237,8 @@ def step(cal: FiscalCal, fs: FiscalState, year: int, va: np.ndarray, pop: float,
         over = fs.debt / gdp > par["debt_ceiling"]
         for k, v in fs.spend.items():
             eps = par["spend_eps"].get(k, 1.0)
+            if year >= int(par.get("spend_eps_scale_from", 9999)):      # T-0076 item 4 (A-FI-eps): refit against the approved ME 1126-1127 heads, native years only (the approved years must not move)
+                eps *= float(par.get("spend_eps_scale", 1.0))
             gr = g ** eps * (1 + pol.get("spend_growth", {}).get(k, 0.0)) * np.where(over, 1 - par["austerity"], 1.0)
             spend[k] = v * gr
         if gov_consumption is not None:
