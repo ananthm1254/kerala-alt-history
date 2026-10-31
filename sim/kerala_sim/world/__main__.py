@@ -253,12 +253,36 @@ def cmd_rollback(args):
     print(f"Rollback completed: {out_dir}")
 
 
+def cmd_catalogue(args):
+    from .catalogue import Catalogue
+    cat = Catalogue.load()
+    if args.action == "check":
+        errs = cat.validate()
+        for e in errs:
+            print(e)
+        sys.exit(1 if errs else 0)
+    label = args.at
+    inf = cat.in_force(label)
+    avail = set(cat.available(label, inf))
+    for e in cat.entries:
+        i = e["id"]
+        status = "in_force" if i in inf else ("available" if i in avail else "-")
+        if args.available and status != "available":
+            continue
+        print(f"{i}	{e.get('kind')}	{e.get('origin')}	{status}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m kerala_sim.world", description="World runner CLI")
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     # list
     sub.add_parser("list", help="Print engines and run order")
+
+    p_cat = sub.add_parser("catalogue", help="The policy catalogue: check, or list --at YYYY-MM [--available]")
+    p_cat.add_argument("action", choices=["check", "list"])
+    p_cat.add_argument("--at", default="1952-01")
+    p_cat.add_argument("--available", action="store_true")
 
     # run
     p_run = sub.add_parser("run", help="Run a month range (run START END --seed N), or a year's steering run (run YYYY)")
@@ -333,6 +357,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.subcommand == "list":
         cmd_list(args)
+    elif args.subcommand == "catalogue":
+        cmd_catalogue(args)
     elif args.subcommand == "run":
         cmd_run(args)
     elif args.subcommand == "rerun":

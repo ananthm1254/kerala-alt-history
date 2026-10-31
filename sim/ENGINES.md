@@ -515,6 +515,10 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-HE-8 | Ceylon backtest only: `backtest.ceylon` run B (malaria share 0.40 fitted to the 1946-48 fall; eff_spray 0.97 and tau 12 from Ceylon's malaria table) and run C (share 0.25 with a fitted non-malaria trend of 0.19 a year); Kerala's malaria block is untouched (weak) | params/health.yaml | health (Claude) |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
+| A-CT1 | Policy catalogue family `tax_rate_step` (T-0066): a step of one point of the rate (0.01), controversy 0.3; weak, no source. Generates nothing until tax-rate params exist in the tree (T-0069) | world/catalogue.py, policy/catalogue/_families.yaml |
+| A-CT2 | Family `spending_head_growth`: growth variants +5%, +10%, -10% on a budget head, controversy 0.15, 0.25, 0.45; weak, no source. Heads = E1's fiscal heads with the policy ledger applied (set, rename, drop) | same |
+| A-CT3 | Family `wage_floor_step`: a 10% raise of each `labour.min_wage.*` param, controversy 0.35; weak, no source. Generates nothing until those params exist | same |
+| A-CT4 | Canon catalogue entries (canon_1947_1951.yaml) carry no shift, controversy or stances unless an approved text gives them; the agent treats a missing value as 0 (to settle in T-0069). `new_params` hold only values quoted from approved text | policy/catalogue |
 
 ## Data gaps
 | Id | Gap | Effect |

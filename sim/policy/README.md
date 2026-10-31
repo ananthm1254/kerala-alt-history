@@ -1,7 +1,7 @@
 # Policy rules and parameter catalogue
 
 This directory holds the rules-as-code parameter tree and policy definitions.
-The policy catalogue will arrive in a later task; `params/` holds dated parameters today.
+The policy catalogue is in `catalogue/` (see `catalogue/README.md`); `params/` holds dated parameters.
 
 ## File format (`params/*.yaml`)
 Each file defines dotted parameter paths mapping to:
