@@ -9,7 +9,7 @@ Paste each prompt into Gemini Task mode (3.8 Flash), one at a time. Each one wri
 |---|---|---|
 | R-C-X | all of phase C (combined) | done 2026-10-31, Parts 7-12 only; raw `raw/R-C-X-gemini-2026-10-31.md`, intake `R-C-X-phaseC.md` |
 | R-C-X2 | Parts 1-6 of R-C-X (T-0068 catalogue) | done 2026-10-31, Parts 4-6 only; intake `R-C-X2-laws-1952-75.md` |
-| R-C-P1, R-C-P2, R-C-P3 | Parts 1, 2 and 3 alone (land; labour, education, health; food and tax) | waiting for the user to run them |
+| R-C-P1, R-C-P2, R-C-P3 | Parts 1, 2 and 3 alone (land; labour, education, health; food and tax) | done 2026-10-31, complete; intake `R-C-P-laws-land-labour-food-1952-75.md` (9 of 12 spot-checks confirmed) |
 | R-C-CAT | T-0068 (catalogue transplants and mirrors) | waiting for the user to run it |
 | R-C-BT | T-0069 (backtests G-BT1 and G-BT2) | waiting for the user to run it |
 | R-C-ORG | T-0070 (community organisations, unions) | waiting for the user to run it |
