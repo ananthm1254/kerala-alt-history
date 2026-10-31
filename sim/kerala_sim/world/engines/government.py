@@ -322,7 +322,25 @@ class Government(BaseEngine):
                 "alternatives": pick["alternatives"], "value": pick["id"]}
 
     # ------------------------------------------------------------------ passes
+    def _forced(self, world, tick, res, choices) -> None:
+        """T-0078 item 2 (D2): a `force` directive of the steering file adopts its catalogue entry in its month, whatever its utility
+        (an executive-pass entry, recorded with by "directive:<id>"; it counts as a choice in the records)."""
+        for d in (getattr(world, "steer", None) or {}).get("directives") or []:
+            eid = d.get("force")
+            if not eid or d.get("month") != tick.label or eid in self.in_force:
+                continue
+            e = self._cat().by_id.get(eid)
+            if e is None or e.get("kind") in ACT_KINDS:
+                continue
+            self._queue_exec(world, tick, eid, e, res)
+            pick = {"id": eid, "score": None, "prob": 1.0, "slot": 0, "alternatives": []}
+            rec, _ = self._log_pick(tick, pick, e, None, "executive")
+            rec["by"] = f"directive:{d['id']}"
+            choices.append(rec)
+            res.draws.append({**self._draw(tick, pick), "what": f"forced {eid}", "directive": d["id"]})
+
     def _executive(self, world, tick, rng, res, choices, forks) -> None:
+        self._forced(world, tick, res, choices)
         ctx = self._context(world, tick)
         recent = 0
         if self.bank_failed_at:
