@@ -607,3 +607,15 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | D-EC-2 | India's GDP deflator, INR/USD and world commodity prices (rubber, tea, coffee, pepper, coconut oil) 1949-59 are not in the digest; the sovereign run holds them at their 1960 level, so its inflation is about zero until the data are added (needs one `researcher` run, then `drivers.py`) | econ sovereign canon 1949-59 |
 | D-EC-3 | Kerala debt in 1960-61 and the committed-spending share before 2018 are not in hand (debt is assumed at 20% of NSDP) | econ fiscal BT6 |
 | D-EC-4 | Gulf demand and remittances 1972-90 (E2); real Kerala remittance series before 1998 | econ real-mode backtests BT1, 2, 9 |
+
+## T-0078 / T-0079 assumptions (1952 build; `build/1952`)
+| id | value | range | source |
+|---|---|---|---|
+| A-SN1 | senate STV transfer distance scale tau 0.6 (weight exp(-d/tau) on party position axes) | 0.3-1.2 | weak: Claude's judgement (`params/senate.yaml`) |
+| A-SN2 | 0.75 of an eliminated candidate's votes stay in the party | 0.5-0.9 | weak |
+| A-SN3 | 0.08 of transferred votes exhaust | 0-0.2 | weak |
+| A-SN4 | log-share noise SD 0.015 on each division party vote at the senate election | 0-0.05 | weak |
+| A-SN5 | a party under 1% of a division fields no slate | | weak |
+| A-SN6 | the lot: n//2 seats per division take the short term (odd seats alternate, Cochin then Malabar): 20 retire 1956 | | weak (C4 approved the half; the odd-seat split is Claude's) |
+| A-SN7 | from 1952-01 until the Senate sits (1953-03) the State Council passes every bill | | C4 approved; canon gives the Council no recorded votes |
+Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses `council_division`; money bills delay 1 month, others 6; a rejected constitutional bill is defeated.

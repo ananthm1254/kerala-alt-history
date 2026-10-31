@@ -1,0 +1,15 @@
+# The elected senate (T-0078 item 1; 1952 proposal C1-C4, approved 2026-10-31). Every number here is a logged assumption
+# (sim/ENGINES.md A-SN*). Off before `active_from`.
+version: 1
+values:
+  active_from: "1952-01"            # the State Council passes every bill from here until the first senate sits (canon gives it no recorded votes)
+  first_election: "1953-03"
+  renewal_months: 36                # half renewed every three years
+  seats: {travancore: 18, cochin: 5, malabar: 13, canara: 4}      # C1 (a), approved
+  delay_months: {ordinary: 6, money: 1}                           # C3 (a), approved
+  amendments_need_both_houses: true
+  tau: 0.6                          # A-SN1 (weak): transfer distance scale; weight = exp(-d / tau) on the party position axes
+  within_party: 0.75                # A-SN2 (weak): share of an eliminated candidate's votes that stays in the party
+  exhaust: 0.08                     # A-SN3 (weak): share of transferred votes that exhaust (no further preference)
+  noise_sd: 0.015                   # A-SN4 (weak): SD of the log-share noise on each division party vote (senate turnout differs from the Assembly's)
+  min_share: 0.01                   # A-SN5 (weak): a party below this share of a division fields no slate

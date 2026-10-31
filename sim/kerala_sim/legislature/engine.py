@@ -37,6 +37,7 @@ import yaml
 
 from ..paths import ROOT
 from . import bills as B
+from . import senate as SEN
 from . import votes as V
 from .house import House
 from .params import AXES, MONTHS, interp, load
@@ -908,19 +909,31 @@ class Legislature:
             self.session["council_queue"].remove(b.key)
         if end_of_session:
             iso = (dt.date.fromisoformat(iso) + dt.timedelta(days=int(rng.integers(1, 4)))).isoformat()
-        if b.is_money():
+        senate_cfg = SEN.load()
+        sen_mode = self.house.council_mode == "senate"
+        if not sen_mode and iso[:7] >= senate_cfg["active_from"] and self.house.council_mode != "abolished":
+            # T-0078 item 1 (A-SN7): from 1952-01 the old State Council, with no recorded votes in canon, passes every bill
+            b.log(iso, "council", "State Council: passed (sitting until the Senate is elected)")
+            self._to_assent(b, iso, rng)
+            return
+        if b.is_money() and not sen_mode:
             b.log(iso, "council", "State Council: returned without recommendations")
             self._to_assent(b, iso, rng)
             return
-        div = V.council_division(self.house, b, self.sq, P, rng, "State Council: motion that the bill be passed")
+        house_name = "Senate" if sen_mode else "State Council"
+        div = V.council_division(self.house, b, self.sq, P, rng, f"{house_name}: motion that the bill be passed")
         cs = f"{div['ayes']}–{div['noes']}"
+        if not div["carried"] and sen_mode and b.kind == "constitutional":
+            self._defeated(b, iso, div)          # amendments need both houses, with no override (C3)
+            return
         if not div["carried"]:
-            until = (dt.date.fromisoformat(iso) + dt.timedelta(days=30 * P["state_council"]["delay_months"])).isoformat()
+            months = (senate_cfg["delay_months"]["money" if b.is_money() else "ordinary"] if sen_mode else P["state_council"]["delay_months"])
+            until = (dt.date.fromisoformat(iso) + dt.timedelta(days=30 * months)).isoformat()
             b.council_delay_until = until
             b.stage = "council"
             b.status = "open"
-            b.log(iso, "council", f"rejected by the State Council ({cs}); delayed to {until}")
-            self._ev(iso, SECTION_LAW, f"The [[{LINKS['council']}|State Council]] rejects the {self._lk(b)} ({cs}); "
+            b.log(iso, "council", f"rejected by the {house_name} ({cs}); delayed to {until}")
+            self._ev(iso, SECTION_LAW, f"The [[{LINKS['council']}|{house_name}]] rejects the {self._lk(b)} ({cs}); "
                      f"under its delaying power the bill can be presented for assent after {fmt(until)} {until[:4]}.",
                      "high", [b.link, LINKS["council"]])
             self._delayed_rejoin(b)
