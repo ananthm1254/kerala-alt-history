@@ -24,6 +24,7 @@ class LegislatureMonthly(BaseEngine):
     calendar_keys = ("legislature", "legislation")
     reads = ("politics.approval", "politics.unrest", "econ.budget")
     writes = ("legislature.stats", "legislature.constitution")
+    handles = ("bill_introduced",)          # T-0069b (G01): the government's bills enter the Legislature's agenda
 
     def __init__(self) -> None:
         self.leg: Legislature | None = None
@@ -87,6 +88,45 @@ class LegislatureMonthly(BaseEngine):
                    f"minister for {a['portfolio']}.")
         return out
 
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """G01: a `bill_introduced` event from the government agent becomes a Bill on the agenda (bills.make fields). The
+        catalogue id travels in `notes` as "catalogue:<id>" (no new Bill field, so approved states load unchanged)."""
+        if self.leg is None or event.get("source") != "government" or not event.get("policy"):
+            return Result()
+        title = f"{event.get('title') or event['policy']} Bill, {tick.year}"
+        d = {"key": "cat-" + str(event["policy"]), "title": title, "kind": "government", "tags": [event.get("domain") or "general"],
+             "shift": dict(event.get("shift") or {}), "priority": int(event.get("priority", 2)), "urgency": float(event.get("urgency", 0.3)),
+             "controversy": float(event.get("controversy", 0.2)), "clauses": int(event["size"]["clauses"]), "earliest": event.get("earliest", ""),
+             "portfolio": event.get("portfolio", ""), "notes": "catalogue:" + str(event["policy"])}
+        self.leg.add_agenda([d])
+        return Result()
+
+    def _catalogue_acts(self, world, tick: Tick) -> list:
+        """G01: an act whose bill carries a catalogue id is posted once as `act_passed` (the params and politics handlers apply it)."""
+        from ..catalogue import Catalogue
+        from ..events import make_event
+        out = []
+        cat = getattr(self, "_cat", None)
+        for a in self.leg.acts:
+            if a.get("posted") or "catalogue" in a and a.get("posted"):
+                continue
+            b = self.leg.bills.get(a["bill"])
+            note = getattr(b, "notes", "") or ""
+            if not note.startswith("catalogue:"):
+                continue
+            cid = note.split(":", 1)[1]
+            cat = cat or Catalogue.load()
+            self._cat = cat
+            e = cat.by_id.get(cid, {})
+            div = (b.divisions[-1] if b.divisions else {})
+            vf, va = int(div.get("ayes", div.get("for", 0)) or 0), int(div.get("noes", div.get("against", 0)) or 0)
+            a["catalogue"], a["posted"] = cid, True
+            out.append(make_event("act_passed", "legislature", tick, size={"votes_for": vf, "votes_against": va}, policy=cid, title=e.get("title"),
+                                  instrument=[i for i in (e.get("instrument") or []) if isinstance(i, dict) and i.get("param")],
+                                  new_params=[n for n in (e.get("new_params") or []) if isinstance(n, dict)], politics=e.get("politics"),
+                                  act_no=a.get("title")))
+        return out
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year
         m = tick.month
@@ -142,6 +182,7 @@ class LegislatureMonthly(BaseEngine):
         )
 
         return Result(
+            bus=self._catalogue_acts(world, tick),
             events=r["events"],
             proposals=[{"engine": "legislature", **p} for p in r["proposals"]],
             indicators=r["indicators"],

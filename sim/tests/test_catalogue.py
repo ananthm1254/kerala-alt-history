@@ -160,7 +160,7 @@ def test_real_families_generate_for_real_heads_only():
     fam = [e for e in cat.entries if e["origin"] == "family"]
     assert cat.family_counts["tax_rate_step"] == 0 and cat.family_counts["wage_floor_step"] == 0
     assert cat.family_counts["spending_head_growth"] == 3 * len(spending_heads())
-    assert len(fam) == cat.family_counts["spending_head_growth"]
+    assert len(fam) == cat.family_counts["spending_head_growth"] + cat.family_counts["disaster_relief"]
 
 
 def test_in_force_1952_includes_every_unrepealed_canon_entry():

@@ -17,7 +17,7 @@ from ... import paths
 AXES = ("econ", "social", "identity", "crown", "india", "bloc")
 CONFIG_PATH = paths.SIM / "params" / "government.yaml"
 POLICIES_PATH = paths.SIM / "params" / "politics_policies.yaml"
-TERMS = ("ideo", "vote", "press", "crisis", "for", "cost", "veto", "ally", "lead", "bias", "base")
+TERMS = ("ideo", "vote", "press", "crisis", "for", "cost", "veto", "ally", "lead", "bias", "base", "ident")
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -110,10 +110,15 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
     t["ally"] = sum(max(0.0, -float(orgs.get(o, 0.0))) for o in ctx.get("allied_orgs") or [])
     t["lead"] = float((ctx.get("minister_trait") or {}).get(entry.get("domain"), 0.0))
     t["bias"] = float((ctx.get("bias") or {}).get(entry.get("id"), 0.0))
+    pr = ctx.get("identity") or {}
+    home = entry.get("division") or entry.get("siting")
+    if home in pr and len(pr) > 1:     # A-GV18 (T-0074): a siting choice gains by the pressure it relieves at home and costs the others' grievance
+        others = [v for d, v in pr.items() if d != home]
+        t["ident"] = float(pr[home]) - sum(others) / len(others)
     t["base"] = float((cfg.get("base_appeal") or {}).get(entry.get("importance"), 0.0))      # A-GV16 (weak): momentum of an entry with no modelled effect
     U = (w["w_ideo"] * t["ideo"] + w["w_vote"] * t["vote"] + w["w_press"] * t["press"] + w["w_crisis"] * t["crisis"]
          + w["w_for"] * t["for"] - w["w_cost"] * t["cost"] - w["w_veto"] * t["veto"] - w["w_ally"] * t["ally"]
-         + w["w_lead"] * t["lead"] + t["bias"] + t["base"])
+         + w["w_lead"] * t["lead"] + t["bias"] + t["base"] + float(cfg.get("w_ident", 0.0)) * t["ident"])
     return float(U), {k: round(v, 6) for k, v in t.items()}
 
 

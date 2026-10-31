@@ -38,6 +38,7 @@ class PlanView:
 
 
 class EconAnnual(BaseEngine):
+    WIRE_OVERRIDE = None
     """Annual economic engine adapter wrapping kerala_sim.econ.pipeline.Model.
 
     A-WO2: After handover the econ engine's own fiscal state is used; canon budget
@@ -47,7 +48,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital")
+    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -132,6 +133,17 @@ class EconAnnual(BaseEngine):
 
         world.put("econ.check", check, self.key)
 
+    @staticmethod
+    def _wire_government(y: int) -> bool:
+        """params/government.yaml budget.wire_econ, and only for plan years after the first agent budget (July 1952)."""
+        if y < 1953:
+            return False
+        if EconAnnual.WIRE_OVERRIDE is not None:        # tests and the report of T-0069b compare wired and unwired runs
+            return bool(EconAnnual.WIRE_OVERRIDE)
+        import yaml
+        cfg = yaml.safe_load((paths.SIM / "params" / "government.yaml").read_text(encoding="utf-8"))
+        return bool(cfg["budget"].get("wire_econ"))
+
     def _ledger_read(self, world, pre: str, path: str) -> list:
         """A ledger of effects or development. `pre` "~" reads last month's value; a World loaded at the turn of the year has
         no lagged values (`World.lag` is not saved), and the engine has not stepped yet this month (public phase, after the
@@ -156,6 +168,9 @@ class EconAnnual(BaseEngine):
         effects_ledger = self._ledger_read(world, pre, "effects.ledger")
         dev_ledger = self._ledger_read(world, pre, "development.ledger")
         dis_ledger = self._ledger_read(world, pre, "disasters.ledger")            # relief and repair after a flood (T-0055 X02)
+        gov_ledger = []
+        if self._wire_government(y):         # T-0069b item 5: the agent's budget (government.ledger_rows) from the ME 1128 budget
+            gov_ledger = self._ledger_read(world, pre, "government.ledger_rows")
         self.losses = self._ledger_read(world, pre, "disasters.capital") or self.losses
 
         if self.model is None:
@@ -164,7 +179,7 @@ class EconAnnual(BaseEngine):
         proposals = []
         existing_ids = {e.id for e in self.model.ledger}
         entry_fields = {f.name for f in dataclasses.fields(ledger.Entry)}
-        for entry in effects_ledger + dev_ledger + dis_ledger:
+        for entry in effects_ledger + dev_ledger + dis_ledger + gov_ledger:
             if entry["id"] not in existing_ids:
                 if entry["year"] > self.model.core.year:
                     kwargs = {k: entry[k] for k in entry_fields if k in entry}

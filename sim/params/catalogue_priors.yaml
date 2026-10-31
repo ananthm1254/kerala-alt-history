@@ -1,0 +1,50 @@
+# Weak priors for catalogue entries of origin transplant, mirror, analogue and family (T-0069b item 11; ENGINES.md A-CT6..A-CT9).
+# A rule, not an entry-by-entry table: a field the entry does not set is filled from its domain, kind, importance and the sign of its
+# instrument. Filled fields are listed in the entry's `prior_fields`. Canon entries are never filled (A-CT4). All numbers are judgement,
+# no source; NEEDS-DATA: R-C-CAT.
+origins: [transplant, mirror, analogue, family]
+importance_scale: {minor: 0.5, normal: 1.0, major: 1.5, critical: 2.0}
+# A-CT6: shift on the politics AXES per unit scale, by domain (econ: + = left/interventionist; social; identity; crown; india: + = closer; bloc)
+shift:
+  land: {econ: 0.20}
+  labour: {econ: 0.15}
+  tax: {econ: 0.05}
+  spending: {econ: 0.05}
+  education: {social: 0.10}
+  health: {social: 0.05}
+  food: {econ: 0.10}
+  industry: {econ: 0.05}
+  money: {econ: -0.05}
+  trade: {econ: -0.05, india: -0.03}
+  foreign: {india: -0.03, bloc: 0.05}
+  defence: {bloc: 0.03}
+  language: {identity: 0.15}
+  community: {social: 0.10}
+  constitution: {crown: 0.10}
+  social: {social: 0.10}
+  science: {}
+  transport: {}
+  power: {econ: 0.03}
+  media: {}
+# A-CT7: cost prior in Rs lakh by kind, times the importance scale (family spending entries: |growth| x family_head_scale a year)
+cost:
+  act: {setup_lakh: 5, annual_lakh: 2}
+  programme: {setup_lakh: 25, annual_lakh: 10}
+  institution: {setup_lakh: 20, annual_lakh: 8}
+  money_measure: {setup_lakh: 0, annual_lakh: 0}
+  executive: {setup_lakh: 1, annual_lakh: 1}
+  treaty_initiative: {setup_lakh: 2, annual_lakh: 1}
+family_head_scale_lakh: 1000
+# A-CT8: controversy prior by importance (when the entry has none); stances by domain: class stances (-1..1) and organisation stances
+controversy: {minor: 0.2, normal: 0.3, major: 0.5, critical: 0.7}
+stances:
+  land: {class: {owner: -0.6, tenant: 0.6, labourer: 0.4}, orgs: {"org:nss": -0.4, "org:church-syro-malabar": -0.3}}
+  labour: {class: {worker: 0.5, business: -0.4}}
+  tax: {class: {business: -0.4, middle: -0.3}}
+  spending: {class: {middle: 0.2}}
+  education: {class: {middle: 0.2}, orgs: {"org:church-syro-malabar": -0.3, "org:church-latin": -0.3}}
+  food: {class: {labourer: 0.3, owner: -0.1}}
+  language: {community: {savarna: -0.2}}
+  industry: {class: {business: 0.2, worker: 0.2}}
+# A-CT9: politics_policies key by domain for acts and programmes without one
+politics: {land: land_tenure_fixity, labour: industrial_relations_act, food: food_rationing, language: minority_language_rights}

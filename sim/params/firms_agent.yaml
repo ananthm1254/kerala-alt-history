@@ -30,3 +30,11 @@ state_capex_lakh_per_entry: 10.0
 state_months: 36
 state_domains: [industry, power]
 state_kinds: [programme, institution]
+# A-FI6 (weak, NEEDS-DATA: R-C-FIRM): strike risk of a sector = person-days lost in the trailing 12 months / this norm, capped at 1;
+# the unit label of the labour engine's `strike` item is matched to a sector by keyword
+strike_person_days_norm: 300000
+strike_default_sector: modern_mfg
+strike_sector_keywords: {coir: coconut_coir, cashew: cashew, plantation: plantations, tea: plantations, rubber: plantations, estate: plantations}
+# A-FI7 (weak, NEEDS-DATA: R-C-FIRM): the share of private firms' investment spending paid to households as wages (the rest is bought from
+# other firms and nets out); posted as wage:firms_agent (L-1b)
+wage_share: 0.6

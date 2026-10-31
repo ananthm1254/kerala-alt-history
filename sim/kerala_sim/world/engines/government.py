@@ -29,9 +29,10 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations",
+    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure")
-    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state")
+    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap")
+    posts = ("loan",)                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
     def __init__(self) -> None:
@@ -45,6 +46,14 @@ class Government(BaseEngine):
         self.ledger_rows: list[dict] = []
         self.family = self.cfg["default_family"]
         self.adopted_at: dict[str, str] = {}
+        self._passed_now: list[str] = []
+        self.ministry_sig: tuple | None = None
+        self.last_election: int | None = None
+        self.ministry_changes = 0
+        self.platforms: dict[str, list[str]] = {}
+        self.pending_exec: list[dict] = []
+        self.financing: dict = {}
+        self.recap_done: list[str] = []
 
     # ------------------------------------------------------------------ helpers
     def _cat(self) -> Catalogue:
@@ -98,9 +107,16 @@ class Government(BaseEngine):
             "s0": dict(zip(ag.AXES, self.s0)), "coalition": coalition, "partners": partners,
             "fiscal_room_lakh": room, "food_stock_months": food.get("stock_months"),
             "unrest": self._get(world, "~politics.unrest"), "bias": self.bias,
-            "reserve_cover_months": None, "movements": self._movements(world), "relations": self._get(world, "~foreign.relations", {}) or {},
+            "reserve_cover_months": (self._get(world, "~rbk.sheet", {}) or {}).get("cover_months"),
+            "disaster_damage": self._damage(world, tick), "movements": self._movements(world), "relations": self._get(world, "~foreign.relations", {}) or {},
             "allied_orgs": self._allied_orgs(world), "minister_trait": {}, "identity": self._get(world, "~identity.pressure", {}) or {},
         }
+
+    def _damage(self, world, tick) -> float:
+        """F-1: this year's and next year's flood repair entries (disasters.ledger, Rs lakh) over the norm, capped at 1."""
+        led = self._get(world, "~disasters.ledger", []) or []
+        lakh = sum(float(e.get("lakh", 0.0)) for e in led if int(e.get("year", 0)) in (tick.year, tick.year + 1))
+        return min(1.0, lakh / float(self.cfg["crisis_extra"]["disaster_norm_lakh"]))
 
     def _org_cfg(self) -> dict:
         if not hasattr(self, "_orgs"):
@@ -125,8 +141,8 @@ class Government(BaseEngine):
         w = ag.weights_for(self.family, self.cfg)
         return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids]
 
-    def _available(self, tick, kinds=None, exclude_kinds=None) -> list[str]:
-        ids = self._cat().available(tick.label, set(self.in_force))
+    def _available(self, tick, kinds=None, exclude_kinds=None, when_ctx=None) -> list[str]:
+        ids = self._cat().available(tick.label, set(self.in_force), when_ctx)
         out = []
         for i in ids:
             k = self._cat().get(i).get("kind")
@@ -136,7 +152,8 @@ class Government(BaseEngine):
                 continue
             if any(b["id"] == i for b in self.bills):
                 continue
-            if self._cat().get(i).get("origin") in self.cfg.get("executive_exclude_origins", []):
+            e_ = self._cat().get(i)
+            if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and not e_.get("relief"):
                 continue
             out.append(i)
         return out
@@ -153,27 +170,52 @@ class Government(BaseEngine):
 
     # ------------------------------------------------------------------ passes
     def _executive(self, world, tick, rng, res, choices, forks) -> None:
-        ids = self._available(tick, exclude_kinds=ACT_KINDS)
+        ctx = self._context(world, tick)
+        ids = self._available(tick, exclude_kinds=ACT_KINDS, when_ctx={"disaster_damage": ctx.get("disaster_damage") or 0.0})
         if not ids:
             return
-        scored = self._score(ids, self._context(world, tick))
+        scored = self._score(ids, ctx)
         for pick in ag.choose(scored, int(self.cfg["capacity"]["executive_per_month"]), float(self.cfg["choice"]["temperature"]),
                               int(self.cfg["choice"]["top_n"]), rng):
             if pick["score"] <= 0:       # A-GV14: a measure with no net gain is not adopted
                 continue
-            self._adopt(tick, pick["id"], res, kind_event="policy_adopted")
             e = self._cat().get(pick["id"])
+            self._queue_exec(world, tick, pick["id"], e, res)
             rec, fork = self._log_pick(tick, pick, e, None, "executive")
             choices.append(rec)
             res.draws.append(self._draw(tick, pick))
             if fork:
                 forks.append(fork)
 
+    def _queue_exec(self, world, tick, entry_id, e, res) -> None:
+        """G-10 (item 10): an executive measure takes effect after its lead months (cost.lead_months.implement, else the base lead) divided by the
+        domain's capacity index, with the index as the effect ramp (params moves a value only that share of the way)."""
+        idx = (self._get(world, "~capacity_state.index", {}) or {}).get(e.get("domain"), 1.0)
+        lm = (e.get("cost") or {}).get("lead_months")
+        base = int(lm.get("implement", self.cfg["executive"]["base_lead_months"])) if isinstance(lm, dict) else int(self.cfg["executive"]["base_lead_months"])
+        from .capacity_state import scale_lead, ramp
+        lead = scale_lead(base, idx)
+        y, m = tick.year, tick.month + lead
+        y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+        if not e.get("repeatable") and not e.get("relief"):
+            self.in_force.append(entry_id)          # decided: no longer offered while it waits
+        self.pending_exec.append({"id": entry_id, "due": f"{y}-{m:02d}", "ramp": round(ramp(idx), 4)})
+
+    def _release_exec(self, tick, res) -> None:
+        keep = []
+        for q in self.pending_exec:
+            if q["due"] > tick.label:
+                keep.append(q)
+            else:
+                self._adopt(tick, q["id"], res, ramp=q["ramp"])
+        self.pending_exec = keep
+
     def _legislative(self, world, tick, rng, res, choices, forks) -> None:
         ids = self._available(tick, kinds=ACT_KINDS)
         if not ids:
             return
-        scored = self._score(ids, self._context(world, tick))
+        ctx = self._context(world, tick)
+        scored = self._score(ids, ctx)
         for pick in ag.choose(scored, int(self.cfg["capacity"]["bills_per_session"]), float(self.cfg["choice"]["temperature"]),
                               int(self.cfg["choice"]["top_n"]), rng):
             if pick["score"] <= 0:
@@ -188,57 +230,139 @@ class Government(BaseEngine):
             y, m = tick.year, tick.month + lead
             y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
             self.bills.append({"id": pick["id"], "introduced": tick.label, "earliest": f"{y}-{m:02d}"})
+            ctrl = e.get("controversy")
             res.bus.append(make_event("bill_introduced", self.key, tick, size={"clauses": 1 + len(e.get("instrument") or [])},
-                                      policy=pick["id"], title=e.get("title")))
+                                      policy=pick["id"], title=e.get("title"), domain=e.get("domain"), shift=dict(e.get("shift") or {}),
+                                      controversy=float(ctrl if ctrl is not None else self.cfg["default_controversy"]),
+                                      urgency=round(0.3 + 0.7 * ag.urgency(e, ctx, self.cfg), 4), priority=min(3, 1 + pick["slot"]),
+                                      earliest=f"{y}-{m:02d}", portfolio=""))
             rec, fork = self._log_pick(tick, pick, e, None, "legislative")
             choices.append(rec)
             res.draws.append(self._draw(tick, pick))
             if fork:
                 forks.append(fork)
 
-    def _seat_share(self, world) -> float:
-        coalition, _ = self._coalition(world)
-        s = sum(c["seat_share"] for c in coalition)
-        return s if s > 0 else float(self.cfg["bills"]["coalition_seats_prior"])
+    # ------------------------------------------------------------------ G04 and platforms (D5 6.1)
+    def _ministry_and_platforms(self, world, tick, res) -> None:
+        """A change of the governing parties, or an election (the politics world's last_election), resets the coalition, the
+        party families and the weights (they are recomputed from the House here), drops the previous promise biases, and has every
+        party pick up to `platform_size` catalogue policies by its own U with no fiscal term for the opposition; the winner's items get
+        the promise bias A-GV12."""
+        pw = getattr(world.by_key.get("politics"), "pw", None)
+        if pw is None:
+            return
+        sig = tuple(sorted(p.key for p in pw.parties if p.in_gov and p.active))
+        elec = getattr(pw, "last_election", None)
+        if sig == self.ministry_sig and elec == self.last_election:
+            return
+        changed = self.ministry_sig is not None and sig != self.ministry_sig
+        first = self.ministry_sig is None
+        self.ministry_sig, self.last_election = sig, elec
+        self.ministry_changes += int(changed)
+        coalition, partners = self._coalition(world)              # resets coalition, family and the weights read from it
+        w_all = ag.weights_for(self.family, self.cfg)
+        ids = self._available(tick)
+        ctx0 = self._context(world, tick)
+        self.platforms = {}
+        for p in pw.parties:
+            if not p.active or p.pos is None:
+                continue
+            w = ag.weights_for(ag.family_of(p.name, self.cfg), self.cfg)
+            if not p.in_gov:
+                w = dict(w, w_cost=0.0, w_veto=0.0)               # no fiscal term for the opposition
+            ctx = dict(ctx0, coalition=[{"pos": [float(x) for x in p.pos], "seat_share": 1.0}], partners={})
+            sc = sorted(((i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids), key=lambda x: (-x[1], x[0]))
+            self.platforms[p.key] = [i for i, u in sc[: int(self.cfg["platform_size"])] if u > 0]
+        self.bias = {}                                            # the previous winner's promises lapse
+        lead = max((p for p in pw.parties if p.in_gov and p.active), key=lambda p: p.last_support, default=None)
+        if lead is not None and not first:
+            for i in self.platforms.get(lead.key, []):
+                self.bias[i] = float(self.cfg["promise_bias"])
 
-    def _bill_votes(self, world, tick, rng, res, choices) -> None:
+    # ------------------------------------------------------------------ L-1 treasury financing
+    def _finance(self, tick, res) -> None:
+        f = self.financing
+        if not f or f.get("left", 0) <= 0 or tick.label < f["start"]:
+            return
+        for inst, share in f["mix"].items():
+            if share > 0:
+                res.posts.append({"kind": "loan", "frm": "rbk" if inst == "rbk_advance" else "bank", "to": "gov", "amount_lakh": round(f["monthly"] * share, 6),
+                                  "instrument": "gov_debt_dom", "direction": "increase", "ref": f"financing:{inst}"})
+        f["left"] -= 1
+
+    def _plan_financing(self, tick, deficit_lakh, rng, res) -> dict:
+        import math
+        c = self.cfg["financing"]
+        names = list(c["costs"])
+        sc = [(n, -float(c["costs"][n]) / max(1e-9, float(c["temperature"]))) for n in names]
+        pick = ag.choose([(n, s_) for n, s_ in sc], 1, 1.0, 3, rng)[0]
+        res.draws.append(self._draw(tick, pick))
+        others = [n for n in names if n != pick["id"]]
+        mix = {pick["id"]: float(c["primary_share"]), **{n: (1 - float(c["primary_share"])) / len(others) for n in others}}
+        m = tick.month + 1
+        y = tick.year + (m - 1) // 12
+        m = (m - 1) % 12 + 1
+        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "monthly": max(0.0, deficit_lakh) / 12.0, "mix": mix, "primary": pick["id"]}
+        return self.financing
+
+    def _sync_bills(self, world, tick, choices) -> None:
+        """G01: the Legislature owns the bill. A queued bill the Legislature has defeated, withdrawn or let lapse leaves the queue;
+        a passed one arrives as an `act_passed` event (see handle)."""
+        leg = getattr(world.by_key.get("legislature"), "leg", None)
+        if leg is None:
+            return
         keep = []
         for b in self.bills:
-            if b["earliest"] > tick.label:
+            lb = leg.bills.get("cat-" + b["id"])
+            if lb is not None and lb.status in ("defeated", "withdrawn", "lapsed", "rejected"):
+                choices.append({"label": tick.label, "pass": "vote", "id": b["id"], "passed": False, "prob": None, "status": lb.status})
+            else:
                 keep.append(b)
-                continue
-            e = self._cat().get(b["id"])
-            share = self._seat_share(world)
-            ctrl = float(e["controversy"]) if e.get("controversy") is not None else float(self.cfg["default_controversy"])
-            p = float(np.clip(share * (1.0 - 0.5 * ctrl) + 0.35, self.cfg["bills"]["support_floor"], 0.98))
-            passed = bool(rng.random() < p)
-            house = 160
-            vf = int(round(house * p)) if passed else int(round(house * p * 0.6))
-            res.draws.append({"engine": self.key, "label": tick.label, "what": f"passage {b['id']}", "p": round(p, 4), "value": passed})
-            if passed:
-                self._adopt(tick, b["id"], res, kind_event="act_passed", votes=(vf, house - vf))
-            choices.append({"label": tick.label, "pass": "vote", "id": b["id"], "passed": passed, "prob": round(p, 4)})
         self.bills = keep
 
-    def _adopt(self, tick, entry_id, res, kind_event, votes=None) -> None:
+    handles = ("act_passed",)
+
+    def handle(self, world, tick: Tick, event: dict, rng) -> Result:
+        """G01: the Legislature's `act_passed` for a bill this engine introduced puts the entry in force."""
+        pid = event.get("policy")
+        if event.get("source") != "legislature" or not any(b["id"] == pid for b in self.bills):
+            return Result()
+        self.bills = [b for b in self.bills if b["id"] != pid]
+        if pid not in self.in_force:
+            self.in_force.append(pid)
+        self.adopted_at[pid] = tick.label
+        self._passed_now.append(pid)
+        for a, v in (self._cat().by_id.get(pid, {}).get("shift") or {}).items():
+            if a in ag.AXES:
+                self.s0[ag.AXES.index(a)] += float(v)
+        return Result()
+
+    def _adopt(self, tick, entry_id, res, kind_event="policy_adopted", ramp=1.0) -> None:
         e = self._cat().get(entry_id)
-        self.in_force.append(entry_id)
-        self.adopted_at[entry_id] = tick.label
+        if not e.get("relief") and entry_id not in self.in_force:
+            self.in_force.append(entry_id)
+        if not e.get("relief"):
+            self.adopted_at[entry_id] = tick.label
         instrument = [i for i in (e.get("instrument") or []) if isinstance(i, dict) and i.get("param")]
         decl = [n for n in (e.get("new_params") or []) if isinstance(n, dict)]
         cost = e.get("cost") or {}
-        if kind_event == "act_passed":
-            vf, va = votes
-            ev = make_event("act_passed", self.key, tick, size={"votes_for": vf, "votes_against": va}, policy=entry_id,
-                            title=e.get("title"), instrument=instrument, new_params=decl, politics=e.get("politics"))
-        else:
-            ev = make_event("policy_adopted", self.key, tick, size={"budget_lakh": float(cost.get("setup_lakh") or 0.0) + float(cost.get("annual_lakh") or 0.0)},
-                            policy=entry_id, title=e.get("title"), instrument=instrument, new_params=decl, politics=e.get("politics"))
+        ev = make_event("policy_adopted", self.key, tick, size={"budget_lakh": float(cost.get("setup_lakh") or 0.0) + float(cost.get("annual_lakh") or 0.0)},
+                        policy=entry_id, title=e.get("title"), instrument=instrument, new_params=decl, politics=e.get("politics"), ramp=ramp)
         res.bus.append(ev)
         shift = e.get("shift") or {}
         for a, v in shift.items():
             if a in ag.AXES:
                 self.s0[ag.AXES.index(a)] += float(v)
+
+    def _recap(self, world, tick, res) -> dict | None:
+        """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
+        development engine reads `government.recap` once)."""
+        r = self.cfg["recap"]
+        acc = ((self._get(world, "~development.month", {}) or {}).get("accounts") or {}).get("industry_jv")
+        if acc is None or float(acc) >= float(r["below_lakh"]):
+            return None
+        self.recap_done.append(tick.label)
+        return {"label": tick.label, "amount_lakh": float(r["amount_lakh"]), "account_lakh": round(float(acc), 3)}
 
     def _budget(self, world, tick, rng, res) -> dict | None:
         """D5 section 5, steps 1-3 and 5 (step 4, tax measures, scores the family entries when room is negative).
@@ -253,15 +377,29 @@ class Government(BaseEngine):
         room = ag.envelope(revenue, spending, gdp, float(b["deficit_gdp"]))
         need = {h: v for h, v in heads.items()}
         prio = (b.get("family_priority") or {}).get(self.family, {})
+        from ..catalogue import spending_heads
+        allowed = set(spending_heads())            # only heads the policy ledger can change (not interest or capital lines)
+        heads_all = heads
+        heads = {h: v for h, v in heads_all.items() if h in allowed}
+        need = {h: v for h, v in heads.items()}
         delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]))
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
-        doc["spending_lakh"] = round(sum(doc["heads"].values()), 2)
+        recap = self._recap(world, tick, res)
+        if recap:
+            doc["recap"] = recap
+        doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0)
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]
+        if recap:
+            rows.append({"id": f"GB-{tick.year}-recap", "year": rows[0]["year"] if rows else tick.year + 1, "kind": "set_head",
+                         "head": "Development Fund industry recapitalisation (new)", "lakh": recap["amount_lakh"], "title": "B2: recapitalise the industry account",
+                         "source": f"budget:{tick.year}"})
         self.ledger_rows = rows
+        fin = self._plan_financing(tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), rng, res)
+        doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"]}
         res.bus.append(make_event("policy_adopted", self.key, tick, size={"budget_lakh": round(sum(max(0.0, d) for d in delta.values()), 2)},
                                   policy=f"budget:{tick.year}", title=f"Budget {tick.year}", instrument=[], new_params=[], politics=None))
         return doc
@@ -273,6 +411,7 @@ class Government(BaseEngine):
         world.put("government.forks", [], self.key)
         world.put("government.ledger_rows", [], self.key)
         world.put("government.state", {"in_force": 0, "bills": 0, "family": self.family}, self.key)
+        world.put("government.recap", {}, self.key)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()      # off in the approved years: nothing to import
@@ -285,7 +424,13 @@ class Government(BaseEngine):
             self.in_force = sorted(self._cat().in_force(tick.label))
         choices: list[dict] = []
         forks: list[dict] = []
-        self._bill_votes(world, tick, rng, res, choices)
+        self._ministry_and_platforms(world, tick, res)
+        self._release_exec(tick, res)
+        self._finance(tick, res)
+        for pid in self._passed_now:
+            choices.append({"label": tick.label, "pass": "vote", "id": pid, "passed": True, "prob": None})
+        self._passed_now = []
+        self._sync_bills(world, tick, choices)
         self._executive(world, tick, rng, res, choices, forks)
         if tick.month in self.cfg["passes"]["legislative_months"]:
             self._legislative(world, tick, rng, res, choices, forks)
@@ -297,7 +442,9 @@ class Government(BaseEngine):
         world.put("government.ledger_rows", list(self.ledger_rows), self.key)
         if doc is not None:
             world.put("government.budget", doc, self.key)
-        world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family}, self.key)
+            world.put("government.recap", doc.get("recap") or {}, self.key)
+        world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
+                                       "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec)}, self.key)
         for f in forks:
             res.proposals.append({"engine": self.key, "kind": "fork", "label": tick.label, **f})
             if f["stop"] and self.stop_on_fork and not getattr(world, "halt", None):
@@ -313,7 +460,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "family": self.family, "adopted_at": self.adopted_at}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -322,3 +469,6 @@ class Government(BaseEngine):
             self.in_force, self.bills, self.s0 = d["in_force"], d["bills"], d["s0"]
             self.bias, self.ledger_rows, self.family = d["bias"], d["ledger_rows"], d["family"]
             self.adopted_at = d.get("adopted_at", {})
+            self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
+            self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
+            self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})

@@ -121,16 +121,18 @@ def test_engine_is_inert_before_1952():
     assert not r.bus and not r.draws and g.in_force == []
 
 
-def test_engine_executive_pass_emits_policy_adopted_with_draws():
+def test_engine_executive_pass_queues_picks_and_releases_policy_adopted_after_the_lead():
     g, w, r = _run("1952-10")
-    kinds = {e["kind"] for e in r.bus}
-    assert kinds <= {"policy_adopted"}
-    assert len(r.bus) <= CFG["capacity"]["executive_per_month"]
-    assert len(r.draws) == len(r.bus)
+    assert len(g.pending_exec) <= CFG["capacity"]["executive_per_month"] and len(r.draws) == len(g.pending_exec)
     assert all(d["alternatives"] is not None for d in r.draws)
     assert set(w.put_log) >= {"government.choices", "government.forks", "government.state"}
-    for e in r.bus:
-        assert e["policy"] in g.in_force
+    assert not r.bus
+    out = []
+    for q in list(g.pending_exec):
+        res = type("R", (), {"bus": [], "posts": [], "draws": []})()
+        g._release_exec(Tick(int(q["due"][:4]), int(q["due"][5:])), res)
+        out += res.bus
+    assert {e["kind"] for e in out} <= {"policy_adopted"} and all(e["policy"] in g.in_force for e in out)
 
 
 def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():

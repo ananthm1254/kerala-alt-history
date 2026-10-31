@@ -183,6 +183,14 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
                 "controversy": spec.get("controversy"), "stances": spec.get("stances"), "shift": spec.get("shift"),
                 "evidence": [f"_families.yaml {fam}: weak assumption A-CT (ENGINES.md)"]}
         n = 0
+        if fam == "disaster_relief":
+            out.append({"id": "family.disaster_relief.relief", "title": "Relief after a disaster", "domain": "spending", "kind": "executive",
+                        "origin": "family", "importance": spec.get("importance", "normal"), "relief": True, "repeatable": True,
+                        "available": {"from": spec.get("available_from", "1952-01"), "when": "disaster_damage > 0.05"},
+                        "cost": {"setup_lakh": 0.0, "annual_lakh": float(spec.get("annual_lakh", 20.0))}, "controversy": spec.get("controversy", 0.1),
+                        "evidence": ["_families.yaml disaster_relief: weak assumption A-CT10 (a relief cost of Rs 20 lakh, a placeholder)"]})
+            counts[fam] = 1
+            continue
         if fam == "spending_head_growth":
             for head in heads:
                 for var, g in (spec.get("variants") or {}).items():
@@ -210,6 +218,62 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
     return out, counts
 
 
+# ---------------------------------------------------------------- weak priors (T-0069b item 11)
+PRIORS_PATH = paths.SIM / "params" / "catalogue_priors.yaml"
+
+
+def apply_priors(entries: list[dict], cfg: dict | None = None) -> None:
+    """Fill shift, cost, controversy, stances and politics of transplant, mirror, analogue and family entries from
+    params/catalogue_priors.yaml by a rule on domain, kind, importance and the sign of the instrument (A-CT6..A-CT9). A field the
+    entry sets is never changed; filled fields are listed in `prior_fields`. Canon entries are untouched (A-CT4)."""
+    if cfg is None:
+        cfg = yaml.safe_load(PRIORS_PATH.read_text(encoding="utf-8")) if PRIORS_PATH.exists() else None
+    if not cfg:
+        return
+    for e in entries:
+        if e.get("origin") not in cfg["origins"] or e.get("canon"):
+            continue
+        scale = float(cfg["importance_scale"].get(e.get("importance"), 1.0))
+        sign = 1.0
+        growth = None
+        for ins in e.get("instrument") or []:
+            if isinstance(ins, dict):
+                g = ins.get("growth", ins.get("delta"))
+                if isinstance(g, (int, float)):
+                    growth = float(g)
+                    sign = -1.0 if g < 0 else 1.0
+        filled = []
+        if not e.get("shift"):
+            base = (cfg["shift"].get(e.get("domain")) or {})
+            if base:
+                e["shift"] = {a: round(sign * float(v) * scale, 4) for a, v in base.items()}
+                filled.append("shift")
+        if not e.get("cost"):
+            if growth is not None and e.get("domain") == "spending":
+                e["cost"] = {"setup_lakh": 0.0, "annual_lakh": round(abs(growth) * float(cfg["family_head_scale_lakh"]) * (1.0 if growth > 0 else 0.0), 3)}
+                filled.append("cost")
+            else:
+                c = cfg["cost"].get(e.get("kind")) or {}
+                if c:
+                    e["cost"] = {k: round(float(v) * scale, 3) for k, v in c.items()}
+                    filled.append("cost")
+        if e.get("controversy") is None:
+            e["controversy"] = float(cfg["controversy"].get(e.get("importance"), 0.3))
+            filled.append("controversy")
+        if not e.get("stances"):
+            st = cfg["stances"].get(e.get("domain"))
+            if st:
+                e["stances"] = {k: dict(v) for k, v in st.items()}
+                filled.append("stances")
+        if not e.get("politics") and e.get("kind") in ("act", "programme"):
+            k = (cfg.get("politics") or {}).get(e.get("domain"))
+            if k:
+                e["politics"] = k
+                filled.append("politics")
+        if filled:
+            e["prior_fields"] = filled
+
+
 # ---------------------------------------------------------------- the catalogue
 class Catalogue:
     def __init__(self, entries: list[dict], folder: Path | None = None, family_counts: dict | None = None):
@@ -227,7 +291,7 @@ class Catalogue:
 
     @classmethod
     def load(cls, folder: Path | None = None, tree: ParamTree | None = None,
-             heads: list[str] | None = None) -> "Catalogue":
+             heads: list[str] | None = None, priors: bool = True) -> "Catalogue":
         folder = Path(folder) if folder is not None else CATALOGUE_DIR
         entries: list[dict] = []
         for f in sorted(folder.glob("*.yaml"), key=lambda p: p.name):
@@ -254,6 +318,8 @@ class Catalogue:
             for e in gen:
                 e["_file"] = "_families.yaml"
             entries.extend(gen)
+        if priors:
+            apply_priors(entries)
         return cls(entries, folder, counts)
 
     def get(self, entry_id: str) -> dict:

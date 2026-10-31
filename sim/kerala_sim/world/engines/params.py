@@ -29,8 +29,13 @@ class ParamsEngine(BaseEngine):
         for i in inst:
             if not isinstance(i, dict) or not i.get("param") or "value" not in i or not self.tree.has(i["param"]):
                 continue
+            value = i["value"]
+            r = float(event.get("ramp", 1.0) or 1.0)
+            cur = self.tree.value(i["param"], tick.label)
+            if r < 1.0 and isinstance(value, (int, float)) and not isinstance(value, bool) and isinstance(cur, (int, float)) and not isinstance(cur, bool):
+                value = cur + r * (value - cur)        # item 10: low state capacity delivers only the ramp's share of the change
             try:
-                self.tree.set(i["param"], tick.label, i["value"], by)
+                self.tree.set(i["param"], tick.label, value, by)
             except Exception:
                 res.assumptions.append(f"params: skipped {i['param']} ({by})")
         world.put("params.tree", self.tree.to_plain(), self.key)

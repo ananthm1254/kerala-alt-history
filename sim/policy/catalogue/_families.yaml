@@ -26,3 +26,11 @@ families:
     importance: minor
     available_from: "1952-01"
     controversy: 0.35
+  disaster_relief:
+    # F-1 (D12 4): relief after a flood as an executive measure; open when disaster damage is above 0.05; urgency is the damage (kit urgency)
+    domain: spending
+    kind: executive
+    importance: normal
+    available_from: "1952-01"
+    controversy: 0.1
+    annual_lakh: 20.0
