@@ -1,0 +1,10 @@
+# Event impacts on foreign relations (T-0072; weak, A-FO4). Size in relation points per event, keyed by event kind; `country_field` names
+# the event field that holds the counterparty (events without it move nothing).
+by_kind:
+  policy_adopted: {scale: 0.0}      # catalogue stances.foreign carry the effect instead (params/foreign.yaml policy_impact_scale)
+  act_passed: {scale: 0.0}
+  treaty_signed: {country_field: counterparty, delta: 0.10}
+  treaty_denounced: {country_field: counterparty, delta: -0.20}
+  border_incident: {country_field: counterparty, delta: -0.08}
+  aid_granted: {country_field: donor, delta: 0.05}
+  aid_refused: {country_field: donor, delta: -0.05}

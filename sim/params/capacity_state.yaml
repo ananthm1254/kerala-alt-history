@@ -1,0 +1,22 @@
+# State capacity (T-0073, D10 G-10). Departments' civil-service stocks are normalised to 1.0 at 1952-01 because no headcount by
+# department is in the repo (NEEDS-DATA: R-C-CAP); every rate is a weak prior (A-SC1..).
+active_from: "1952-01"
+# A-SC1: each department serves catalogue domains; the domain's capacity is the mean of its departments' effective capacity
+departments:
+  administration: {domains: [constitution, community, social, foreign, defence], head: "general administration and police", target_growth: 0.0}
+  revenue:        {domains: [tax, land, trade, money], head: "general administration and police", target_growth: 0.0}
+  education:      {domains: [education, language, media, science], head: "schools and the university", target_growth: 0.0}
+  health:         {domains: [health], head: "institutions (health, research, KIRI)", target_growth: 0.0}
+  works:          {domains: [transport, power, industry, spending], head: "public works", target_growth: 0.0}
+  food:           {domains: [food, labour], head: "food department (handling loss)", target_growth: 0.0}
+# A-SC2: stock dynamics per month: attrition (retirements, leaving), recruitment as a share of the vacancy, pay as a share of CPI
+attrition: 0.004
+recruit_share_of_vacancy: 0.10
+# A-SC3: the target stock follows the department's budget head in real terms (head / head at 1952-01 / CPI ratio)
+real_budget_elasticity: 0.8
+# A-SC4: corruption c in 0..1 rises when real pay falls and falls with vacancies filled
+corruption: {base: 0.3, pay_beta: 0.5, vacancy_beta: 0.2, speed: 0.05}
+# A-SC5: effective capacity = filled share x (1 - corruption_loss x corruption); the index of a domain is clipped to [floor, 1.5]
+corruption_loss: 0.5
+index_floor: 0.3
+# A-SC6: lead months of a policy are divided by the domain index (low capacity = slower), and its effect ramp is multiplied by it

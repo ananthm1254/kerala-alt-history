@@ -92,6 +92,31 @@ def section_alarms(alarms: list, seeds: list, year: int) -> list[str]:
     return lines
 
 
+def section_forks(kd: Path) -> list[str]:
+    """Section 2 (T-0069, D5 9 / D6 4): the government agent's forks. Reads `forks.json` of the kickoff, a list of per-seed
+    records {seed, choices: [ids], forks: [{id, importance, reasons, stop, prob}]}. Lists every flagged fork with the share of
+    seeds that raised it, and the choices whose modal outcome holds in under 60% of seeds."""
+    from .kits import agent as ag
+    p = Path(kd) / "forks.json"
+    if not p.is_file():
+        return ["No forks file in the kickoff (`forks.json`); the government agent writes none before 1952."]
+    recs = json.loads(p.read_text(encoding="utf-8"))
+    n = max(1, len(recs))
+    flagged: dict = {}
+    for r in recs:
+        for f in r.get("forks", []):
+            d = flagged.setdefault(f["id"], {"n": 0, "importance": f["importance"], "reasons": set(), "stop": False})
+            d["n"] += 1
+            d["reasons"].update(f.get("reasons", []))
+            d["stop"] = d["stop"] or bool(f.get("stop"))
+    out = ["| Choice | importance | seeds | reasons | stops the run |", "|---|---|---:|---|---|"]
+    for i, d in sorted(flagged.items()):
+        out.append(f"| {i} | {d['importance']} | {d['n']}/{n} | {'; '.join(sorted(d['reasons']))} | {'yes' if d['stop'] else 'no'} |")
+    unstable = ag.ensemble_unstable([r.get("choices", []) for r in recs], float(ag.load_config()["forks"]["ensemble_modal_below"]))
+    out += ["", "Choices whose modal outcome holds in under 60% of seeds: " + (", ".join(f"{i} ({s:.0%})" for i, s in unstable.items()) or "none") + "."]
+    return out
+
+
 def build(year: int) -> str:
     """The generated proposal text (the section, without the file it goes into)."""
     kd = kickoff_dir(year)
@@ -112,7 +137,9 @@ def build(year: int) -> str:
         *section_bands(ens, year),
         "",
         "### 2. Forks",
-        "After phase C: the decisions with dispersed outcomes, the knock-on differences and Claude's recommendation.",
+        "The government agent's flagged choices and the choices the ensemble splits on (Claude adds the knock-on differences and a recommendation).",
+        "",
+        *section_forks(kd),
         "",
         "### 3. Scheduled events",
         *section_scheduled(year),

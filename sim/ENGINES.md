@@ -515,6 +515,55 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-HE-8 | Ceylon backtest only: `backtest.ceylon` run B (malaria share 0.40 fitted to the 1946-48 fall; eff_spray 0.97 and tau 12 from Ceylon's malaria table) and run C (share 0.25 with a fitted non-malaria trend of 0.19 a year); Kerala's malaria block is untouched (weak) | params/health.yaml | health (Claude) |
 | D-4 (data gap) | Allen–Studer rice prices for the 1780s look thin or interpolated (1782 = 1785) | economy |
 | C-1 | 1757 Malabar back-projection ignores 1766–92 war/flight losses; true 1757 figure likely in upper band | calibrate |
+| A-CT1 | Policy catalogue family `tax_rate_step` (T-0066): a step of one point of the rate (0.01), controversy 0.3; weak, no source. Generates nothing until tax-rate params exist in the tree (T-0069) | world/catalogue.py, policy/catalogue/_families.yaml |
+| A-CT2 | Family `spending_head_growth`: growth variants +5%, +10%, -10% on a budget head, controversy 0.15, 0.25, 0.45; weak, no source. Heads = E1's fiscal heads with the policy ledger applied (set, rename, drop) | same |
+| A-CT3 | Family `wage_floor_step`: a 10% raise of each `labour.min_wage.*` param, controversy 0.35; weak, no source. Generates nothing until those params exist | same |
+| A-CT4 | Canon catalogue entries (canon_1947_1951.yaml) carry no shift, controversy or stances unless an approved text gives them; the agent treats a missing value as 0 (to settle in T-0069). `new_params` hold only values quoted from approved text | policy/catalogue |
+| A-GV1 | Government agent (T-0069): party family from keywords in the governing lead party's name (Communist, League, Socialist, Congress, else regional); weak | params/government.yaml, kits/agent.py |
+| A-GV2 | Utility weights by party family (w_ideo, w_vote, w_press, w_crisis, w_for, w_cost, w_veto, w_ally, w_lead); priors by judgement, no source, to be calibrated at gate C (D5 section 10) | params/government.yaml |
+| A-GV3 | Legislative pass in months 1, 6, 10 (the month before each session); budget pass in July | same |
+| A-GV4 | Crisis thresholds: food stock 1.5 months, reserve cover 3 months, unrest 0.3 (D5 4.2); which domains answer each channel is a judgement | same |
+| A-GV5 | Domain to issue map for the press term | same |
+| A-GV6 | Population share of each target group in the vote term (flat priors); NEEDS-DATA: R-C-ORG | same |
+| A-GV7 | vote_scale 1.0: one approval point of a politics effect is one unit of expected votes | same |
+| A-GV8 | Fiscal room floor Rs 50 lakh when the budget channel is missing | same |
+| A-GV9 | A policy with no shift or controversy: shift 0, controversy 0.2 | same |
+| A-GV10 | Bill passage stand-in: p = clip(seat share x (1 - 0.5 x controversy) + 0.35, 0.05, 0.98); the real Legislature does not take outside Bills yet (BLOCKED, see collab/reports/T-0069.md) | engines/government.py |
+| A-GV11 | Choice: softmax temperature 0.5 over the top 20, without replacement | params/government.yaml |
+| A-GV13 | Budget gain of a head = priority x (level / need)^-0.5 per Rs 10 lakh; family priorities for Communist (education, health 1.3) and Congress (administration and police 1.1); cuts capped at 5% a head | same |
+| A-GV14 | A measure with U <= 0 is never adopted | engines/government.py |
+| A-GV15 | Budget GDP = revenue / 0.07 (revenue about 7% of output, timeline/1948/_year.md); no GDP channel read yet | same |
+| A-GV16 | base_appeal by importance (0.02, 0.05, 0.08, 0.10): a small momentum so entries without modelled effects are chosen at a low rate; weak, to be replaced when entries carry effects | params/government.yaml |
+| A-GV17 | The executive pass never picks family entries (the budget pass owns them) | same |
+| A-CO1 | Community organisations (T-0070): campaign hazard h = 0.08 x strength x mobilisation x (1 + 1.0 if an allied party is in opposition); strength = membership x cohesion; membership and cohesion are weak priors (NEEDS-DATA: R-C-ORG) | params/community.yaml |
+| A-CO2 | Mobilisation keeps 90% a month and halves after a campaign | same |
+| A-CO3 | Campaign kind by the stock at launch: below 1.0 protest, below 2.5 hartal, else riot | same |
+| A-CO4/5 | Policies adopted within 24 months count as recent for hurt; tension = 0.2 x the community's mobilisation | same |
+| A-FI1 | Firms (T-0071): expected return by sector is a flat prior (0.10-0.14); firm counts and capex per firm weak (NEEDS-DATA: R-C-FIRM) | params/firms_agent.yaml |
+| A-FI2 | Hurdle = 0.10 + 0.15 strike + 0.20 power shortfall + 0.50 lending rate + 0.04 policy risk + 0.10 riot tension | same |
+| A-FI3/4 | Investment probability logistic (k 40) in return minus hurdle; exit 10% below a -0.05 gap; entry Poisson 0.5-0.8 a year x exp(20 x gap) | same |
+| A-FI5 | A state enterprise costs Rs 10 lakh a year of capex per industry or power programme adopted within 36 months | same |
+| A-FO1 | Foreign relations (T-0072): relation moves 3% a month toward a structural target; levels and targets are qualitative weak priors from canon (NEEDS-DATA: R-C-FOR) | params/foreign.yaml |
+| A-FO2/3/4 | A catalogue stance on a country moves its relation by 0.10 x stance; leverage = dependence x (1 - relation/2); event deltas in params/impacts/foreign.yaml | same |
+| A-NG10-14 | K7 logit betas: relation 1.0, leverage -0.8, alignment 0.5, precedent 0.4, pressure -0.6 (weak) | params/foreign.yaml |
+| A-SC1-6 | State capacity (T-0073): six departments normalised to 1.0 at 1952-01 (no headcounts, NEEDS-DATA: R-C-CAP); attrition 0.4% a month, recruitment 10% of the vacancy, target follows the real budget head^0.8, corruption responds to real pay and vacancies, lead = lead / index | params/capacity_state.yaml |
+| A-ID1-6 | Identity (T-0074): national identity 0.70/0.65/0.55/0.35 for Travancore/Cochin/Malabar/Canara are priors, not data (NEEDS-DATA: R-C-CAP part 2); pull 0.004, push 0.03, siting hurt 0.15, hazard base 0.004-0.006 x (1 - n)^2 | params/identity.yaml |
+| A-GV10 | SUPERSEDED (T-0069b): bill passage is the real Legislature's. A `bill_introduced` event becomes a Bill on its agenda (bills.make fields, the catalogue id in `notes`); the Legislature's act is posted as `act_passed` with the instrument | engines/legislature.py, engines/government.py |
+| A-GV12 | Promise bias: the winning party's platform items get +1.0 in its government's U until the next election or ministry change (D5 6.1) | params/government.yaml |
+| A-GV18 | Identity term in U: w_ident 0.3 x (pressure at the entry's home division minus the mean of the others), for entries that name a `division`; weak | kits/agent.py |
+| A-GV19 | Disaster damage = this and next year's flood repair entries (Rs lakh) / 40, capped at 1; the urgency of the relief measure | params/government.yaml |
+| A-GV20 | An executive measure takes effect after 1 month (or cost.lead_months.implement) divided by the domain's capacity index, with the index as the effect ramp; params moves a numeric value only that share of the way | engines/government.py, engines/params.py |
+| A-GV21 | B2: when the Development Fund's industry account is under Rs 50 lakh the July budget puts Rs 100 lakh into it; weak | params/government.yaml |
+| A-GV22 | L-1: the deficit of the budget year is financed 70% by the cheapest of treasury bills (3.5%), loans (4.5%) and RBK advances (7.5%, including an inflation penalty) and 15% each by the others, posted as 12 monthly `loan` posts (instrument gov_debt_dom; legs by the pay rule); weak | params/government.yaml, params/ledger_legs.yaml |
+| A-CT5 | Transplants, mirrors and analogues carry no shift, stance or controversy from a source; A-CT6..9 fill them by rule | policy/catalogue |
+| A-CT6 | RULE for transplant, mirror, analogue and family entries (params/catalogue_priors.yaml; fields the entry sets are never changed; filled fields are listed in `prior_fields`): shift on the politics axes by domain x importance scale (minor 0.5, normal 1, major 1.5, critical 2), sign flipped when the instrument's growth or delta is negative | params/catalogue_priors.yaml, world/catalogue.py apply_priors |
+| A-CT7 | Cost prior by kind (act 5+2, programme 25+10, institution 20+8, executive 1+1, treaty 2+1, money measure 0 Rs lakh a year) x the importance scale; a family spending raise costs |growth| x Rs 1,000 lakh a year, a cut costs 0 | same |
+| A-CT8 | Controversy prior by importance (0.2, 0.3, 0.5, 0.7) when the entry has none; class and organisation stances by domain (land: owners -0.6, tenants +0.6, labourers +0.4, NSS -0.4, Syro-Malabar -0.3; labour, tax, spending, education, food, language, industry as in the file) | same |
+| A-CT9 | Politics key by domain for acts and programmes without one (land, labour, food, language) | same |
+| A-CT10 | Family disaster_relief: one repeatable executive measure, Rs 20 lakh, open when disaster damage exceeds 0.05 | policy/catalogue/_families.yaml |
+| A-FI6 | Firm strike risk by sector = person-days (persons x days of the labour engine's `strike` items, matched to a sector by unit-label keyword) in the trailing 12 months / 300,000, capped at 1; weak, NEEDS-DATA: R-C-FIRM | params/firms_agent.yaml |
+| A-FI7 | 60% of private firms' investment spending is wages paid to households (the L-1b `wage:firms_agent` post); state enterprises' capex is `gov_purchase:firms_agent`; weak | same |
+| A-NG-T | From 1952 the negotiations engine draws menus the foreign engine computes from params/negotiations/templates/ (logit weights, A-NG10..14); 1947-51 yearly files unchanged | engines/negotiations.py |
 
 ## Data gaps
 | Id | Gap | Effect |

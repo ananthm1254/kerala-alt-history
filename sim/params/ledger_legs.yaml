@@ -68,6 +68,15 @@ rules:
   - {kind: "aid_grant", type: pay, why: "a capital transfer from abroad, received as foreign exchange"}
   - {kind: "loan", instrument: gov_debt_ext, type: pay, why: "the lender pays the proceeds in foreign exchange"}
   - {kind: "repay", instrument: gov_debt_ext, type: pay}
+  # T-0069b L-1 (D12 4): the budget deficit is financed by the government engine's `loan` posts: treasury bills bought by the banks
+  # (frm bank) or RBK advances (frm rbk), the instrument gov_debt_dom. The lender pays the proceeds into the treasury (the pay rule).
+  # Only native 1952-01 on; 1949-51 are untouched.
+  - {kind: "loan", instrument: gov_debt_dom, type: pay, why: "T-0069b L-1: the lender (banks or the RBK) pays the proceeds into the treasury"}
+  - {kind: "repay", instrument: gov_debt_dom, type: pay}
+  # T-0069b L-1b: the firms engine posts the firms' own spending that no other engine posts (the -Rs 571 lakh MISSING-FLOW): wages and
+  # purchases paid to households, and state enterprises' capex, as `gov_purchase:`-style current flows.
+  - {kind: "wage:firms_agent", type: pay, cash: true, why: "T-0069b L-1b: firms' own labour spending"}
+  - {kind: "gov_purchase:firms_agent", type: pay, why: "T-0069b L-1b: state enterprises' capital spending, paid by the treasury"}
   - {kind: "fund", type: pay, why: "commodities: duty and interest paid into the Fund, release paid out of it"}
   - {kind: "fund_release", type: pay, why: "commodities: the Fund pays growers' support out of its cash, through gov"}
   # T-0064 (gate B bundle 3a, owner error): the Stabilisation Fund is a liability of the RBK, so it pays the Development Fund's

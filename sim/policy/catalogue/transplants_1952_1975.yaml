@@ -1,0 +1,157 @@
+# Transplants (real Kerala events with internal causes) and analogues (other states) for 1952-1975 (T-0068).
+# Only items documented in repo research. available.from is the real date (the month is the first of the year where the
+# file gives a year only). Shift, controversy and stances are left out (weak assumption A-CT5: no source gives them).
+# Items the repo research does not document are listed in the T-0068 report as NEEDS-DATA: R-C-CAT.
+
+- id: land.agrarian_relations_act_1960
+  title: "Kerala Agrarian Relations Act (introduced December 1957, passed 10 June 1959)"
+  domain: land
+  kind: act
+  origin: transplant
+  real: {kerala: "Kerala Agrarian Relations Act, 1960 (struck down by the Kerala High Court 1961 and the Supreme Court 1962 under Article 14)", india: null}
+  available: {from: "1957-12"}
+  importance: major
+  politics: land_ceiling_redistribution
+  evidence: ["research/real-1955-1975-kerala-india.md section 1"]
+
+- id: land.land_reforms_act_1963
+  title: "Kerala Land Reforms Act 1963 (Act 1 of 1964): fixity of tenure, weak implementation"
+  domain: land
+  kind: act
+  origin: transplant
+  real: {kerala: "Kerala Land Reforms Act, 1963 (Act 1 of 1964), placed in the Ninth Schedule by the 17th Amendment", india: null}
+  available: {from: "1963-01"}
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 1 (year only: month 01 is a placeholder)"]
+
+- id: land.land_reforms_amendment_1969
+  title: "Kerala Land Reforms (Amendment) Act 1969: landlordism abolished, hutment purchase, ceilings"
+  domain: land
+  kind: act
+  origin: transplant
+  real: {kerala: "Act 35 of 1969, passed October 1969, in force 1 January 1970", india: null}
+  available: {from: "1969-10", requires: [land.land_reforms_act_1963]}
+  new_params:
+    - {param: land.ceiling.family_std_acres, value: 10, source: "research/real-1955-1975-kerala-india.md section 1 (family of 2 to 5 members)"}
+    - {param: land.ceiling.single_adult_std_acres, value: 5, source: "same"}
+    - {param: land.hutment.purchase_share_of_market_value, value: 0.25, source: "same (half paid by the state, half by the dweller)"}
+  instrument:
+    - {param: land.ceiling.family_std_acres, value: 10}
+    - {param: land.ceiling.single_adult_std_acres, value: 5}
+    - {param: land.hutment.purchase_share_of_market_value, value: 0.25}
+  importance: critical
+  politics: land_ceiling_redistribution
+  evidence: ["research/real-1955-1975-kerala-india.md section 1 (plantations, cashew estates over 10 acres and trusts exempt; 1.27 million tenants gained ownership; 145,000 acres declared surplus)"]
+
+- id: industry.indo_norwegian_fisheries_project
+  title: "Indo-Norwegian Project at Neendakara: motorised trawlers, ice plants, cold stores"
+  domain: industry
+  kind: treaty_initiative
+  origin: transplant
+  real: {kerala: "Tripartite agreement of 17 October 1952 (UN, Norway, India); station at Neendakara and Sakthikulangara from 1953", india: null}
+  available: {from: "1952-10"}
+  cost: {setup_lakh: null}
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 5 (about NOK 60 million, roughly US$8.5 million)"]
+
+- id: science.thumba_equatorial_rocket_station
+  title: "Thumba Equatorial Rocket Launching Station (TERLS)"
+  domain: science
+  kind: institution
+  origin: transplant
+  real: {kerala: "Established 1962 on land ceded by the Diocese of Trivandrum; first launch 21 November 1963", india: "INCOSPAR, 1962"}
+  available: {from: "1962-01"}
+  mirror: IND-1962-01-INCOSPAR
+  importance: normal
+  evidence: ["research/real-1955-1975-kerala-india.md section 6; D12 and timeline/1948/_year.md D13 defer Thumba to 1957-62"]
+
+- id: industry.travancore_cochin_chemicals
+  title: "Travancore-Cochin Chemicals, Eloor (caustic soda by the mercury cell process)"
+  domain: industry
+  kind: institution
+  origin: transplant
+  real: {kerala: "Incorporated 1951 as a joint venture (state, Mallya, FACT); production from 1954", india: null}
+  available: {from: "1952-01"}
+  importance: minor
+  evidence: ["research/real-1955-1975-kerala-india.md section 7 (opens at the first agent month because incorporation predates 1952)"]
+
+- id: industry.cochin_shipyard
+  title: "Cochin Shipyard with Japanese technical collaboration (large bulk carriers)"
+  domain: industry
+  kind: institution
+  origin: transplant
+  real: {kerala: "Cochin Shipyard Limited, incorporated 29 March 1972; collaboration with Mitsubishi Heavy Industries", india: "a Government of India enterprise"}
+  available: {from: "1972-03"}
+  mirror: IND-1972-03-CSL
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 7 (first vessel MV Rani Padmini launched 1980)"]
+
+- id: industry.keltron
+  title: "Keltron: a state electronics development corporation with units in backward districts"
+  domain: industry
+  kind: institution
+  origin: transplant
+  real: {kerala: "Founded 1 June 1973 under C. Achutha Menon; 12 units; K. P. P. Nambiar chairman", india: null}
+  available: {from: "1973-06"}
+  importance: normal
+  evidence: ["research/real-1955-1975-kerala-india.md section 7"]
+
+- id: language.sinhala_only_style_official_language
+  title: "A single official language replacing the lingua franca (Ceylon's Sinhala Only Act, June 1956)"
+  domain: language
+  kind: act
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Ceylon Official Language Act No. 33 of 1956", "1958 anti-Tamil riots", "1972 constitution"]}
+  available: {from: "1956-06"}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 5"]
+
+- id: money.dual_exchange_rate_feec
+  title: "Dual exchange rate: Foreign Exchange Entitlement Certificates (Ceylon, May 1968)"
+  domain: money
+  kind: money_measure
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Ceylon FEEC scheme, May 1968 (44% to 55% premium)"]}
+  available: {from: "1968-05"}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 5/10; research/real-1955-1975-kerala-india.md section 4"]
+
+- id: money.devalue_with_sterling_1967
+  title: "Devalue with sterling (Ceylon: 20% on 22 November 1967 after the pound's 14.3%)"
+  domain: money
+  kind: money_measure
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Ceylon devaluation of 22 November 1967"]}
+  available: {from: "1967-11"}
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 4"]
+
+- id: trade.export_led_liberalisation_1977
+  title: "Dismantle import licensing, unify the exchange rate, devalue and float (Sri Lanka, November 1977)"
+  domain: trade
+  kind: money_measure
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Sri Lanka 1977: Rs 8.60 to Rs 15.56 per dollar, FEECs abolished, quantitative import restrictions removed"]}
+  available: {from: "1977-11"}
+  importance: critical
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 6"]
+
+- id: industry.export_processing_zone_1978
+  title: "Export free trade zone with 100% foreign equity and tax holidays (Katunayake, 1978)"
+  domain: industry
+  kind: institution
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Greater Colombo Economic Commission Law No. 4 of 1978; Katunayake FTZ"]}
+  available: {from: "1978-01"}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 6 (53 firms and 28,100 workers by 1983)"]
+
+- id: food.targeted_food_stamps_1979
+  title: "Replace the universal ration with targeted food stamps (Sri Lanka, 1979)"
+  domain: food
+  kind: executive
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Sri Lanka 1979 food stamps replacing the universal subsidised ration"]}
+  available: {from: "1979-01", requires: [food.rationing_and_procurement]}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 6"]

@@ -164,7 +164,7 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
 class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
-    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult")
+    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap")
     writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power")
     posts = (
         "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
@@ -208,6 +208,13 @@ class Development(BaseEngine):
         elif self.state is None:
             self.state = devkit.new_state(self.cfg)
 
+        try:                                     # T-0069b B2: the budget's recapitalisation of the industry account, once
+            rc = world.get("~government.recap", self.key)
+        except KeyError:
+            rc = None
+        if rc and rc.get("label") and rc["label"] != getattr(self, "_recap_done", None) and self.state is not None:
+            self.state["accounts"]["industry_jv"] += float(rc["amount_lakh"])
+            self._recap_done = rc["label"]
         c = world.get("commodities.month", self.key)
         transfer = float(c.get("transfer_total_lakh", 0.0)) if c.get("active") else 0.0
 

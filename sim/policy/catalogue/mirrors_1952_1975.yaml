@@ -1,0 +1,73 @@
+# Mirror entries (real India's policies, T-0068): each opens on its row's date in sim/data/india_policies.csv.
+# Shift, controversy and stances left out (weak assumption A-CT5).
+
+- id: trade.raw_rubber_statutory_price_revision
+  title: "Revise the statutory price of raw rubber upward (Rs 138 per 100 lb)"
+  domain: trade
+  kind: money_measure
+  origin: mirror
+  mirror: IND-1952-07-RUBBER
+  real: {kerala: null, india: "24 July 1952 revision to Rs 138; Rs 90.50 in 1949-51, Rs 122.50 from 8 March 1951"}
+  importance: normal
+  evidence: ["research/real-1949-1955-korea-boom.md section 4"]
+
+- id: science.three_stage_nuclear_programme
+  title: "Three-stage nuclear power programme leading to the thorium cycle"
+  domain: science
+  kind: programme
+  origin: mirror
+  mirror: IND-1954-11-ATOMIC
+  real: {kerala: null, india: "Bhabha, November 1954"}
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 8"]
+
+- id: food.concessional_grain_imports_pl480
+  title: "Concessional foodgrain imports paid in local currency (US PL-480)"
+  domain: food
+  kind: treaty_initiative
+  origin: mirror
+  mirror: IND-1956-01-PL480
+  real: {kerala: null, india: "PL-480 Title I from 1956; 0.44 Mt in 1955 to 5.14 Mt in 1960"}
+  importance: major
+  evidence: ["research/real-1955-1975-kerala-india.md section 2"]
+
+- id: foreign.iaea_membership
+  title: "Founder member of the Board of the International Atomic Energy Agency"
+  domain: foreign
+  kind: treaty_initiative
+  origin: mirror
+  mirror: IND-1957-07-IAEA
+  real: {kerala: null, india: "IAEA Statute in force 29 July 1957"}
+  importance: minor
+  evidence: ["research/real-1955-1975-kerala-india.md section 8"]
+
+- id: food.four_year_pl480_agreement
+  title: "Four-year PL-480 agreement for 16 Mt of wheat and 1 Mt of rice"
+  domain: food
+  kind: treaty_initiative
+  origin: mirror
+  mirror: IND-1960-01-PL480-4YR
+  real: {kerala: null, india: "1960 agreement"}
+  available: {requires: [food.concessional_grain_imports_pl480]}
+  importance: normal
+  evidence: ["research/real-1955-1975-kerala-india.md section 2"]
+
+- id: money.devaluation_1966
+  title: "Devalue by 36.5% with specific export duties on 12 commodities (tea, pepper, coir among them)"
+  domain: money
+  kind: money_measure
+  origin: mirror
+  mirror: IND-1966-06-DEVALUATION
+  real: {kerala: null, india: "6 June 1966: Rs 4.76 to Rs 7.50 per dollar; Rs 13.33 to Rs 21 per pound"}
+  importance: critical
+  evidence: ["research/real-1955-1975-kerala-india.md section 4"]
+
+- id: foreign.refuse_npt
+  title: "Refuse to sign the Non-Proliferation Treaty"
+  domain: foreign
+  kind: treaty_initiative
+  origin: mirror
+  mirror: IND-1968-07-NPT
+  real: {kerala: null, india: "NPT opened 1 July 1968; India refused"}
+  importance: normal
+  evidence: ["research/real-1955-1975-kerala-india.md section 8"]

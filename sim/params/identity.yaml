@@ -1,0 +1,27 @@
+# Identity (T-0074, D10 G-12): Kerala-national against the regional loyalties, by division. Priors weak (A-ID1..),
+# NEEDS-DATA: R-C-CAP part 2 (survey or electoral evidence of regional loyalty, siting grievances).
+active_from: "1952-01"
+# A-ID1: national identity n_d in 0..1 per division; regional loyalty = 1 - n_d. Starting values reflect the 1949 state (a unified
+# kingdom since 1947 after Travancore, Cochin, Malabar and Canara were joined): a prior, not data.
+divisions:
+  travancore: {national: 0.70, region_name: Travancore}
+  cochin:     {national: 0.65, region_name: Cochin}
+  malabar:    {national: 0.55, region_name: Malabar}
+  canara:     {national: 0.35, region_name: Canara}
+# A-ID2: dynamics n += pull x (1 - n) x common_gain - push x n x grievance; per month
+pull: 0.004
+push: 0.03
+# A-ID3: siting grievance from the agent's choices: a siting entry (domain in siting_domains, kind programme or institution) adopted for
+# division X gives the other divisions grievance `siting_hurt` each (decays); catalogue entries name the division in `division` or `siting`
+siting_domains: [industry, power, education, health, transport]
+siting_hurt: 0.15
+grievance_decay: 0.97
+# A-ID4: language and border disputes: language-domain policies adopted that are `stances.community`-negative to the division's language
+# group, plus the Canara and Kanyakumari border-dispute flags, add this much grievance a month while open
+border_dispute: {canara: 0.02, travancore: 0.0}
+# A-ID5: the politics identity axis (pw.X, axis "identity", mean by division) adds axis_weight x |axis| to the grievance when readable
+axis_weight: 0.01
+# A-ID6: hazards: separatist agitation and border agitation hazards per month = base x (regional loyalty)^2 x (1 + grievance)
+hazards:
+  separatist: {base: 0.004, divisions: [canara]}
+  border: {base: 0.006, divisions: [canara, travancore]}

@@ -1,0 +1,57 @@
+# G-BT1 decoys (T-0068): plausible entries that did NOT happen in any documented history. Flagged decoy: true, so the
+# agent never sees them (Catalogue.available hides them); only the backtest adds them (include_decoys=True) to check that
+# the agent does not simply choose everything that is available. They assert no real-world fact.
+- id: decoy.land_ceiling_1956
+  title: "[decoy] A state land ceiling in 1956"
+  domain: land
+  kind: act
+  origin: analogue
+  decoy: true
+  available: {from: "1956-01"}
+  importance: major
+  evidence: ["decoy for G-BT1: invented, not a real event"]
+- id: decoy.nationalise_plantations_1960
+  title: "[decoy] Nationalise the plantations"
+  domain: industry
+  kind: act
+  origin: analogue
+  decoy: true
+  available: {from: "1960-01"}
+  importance: critical
+  evidence: ["decoy for G-BT1: invented, not a real event"]
+- id: decoy.rupee_float_1958
+  title: "[decoy] Float the rupee"
+  domain: money
+  kind: money_measure
+  origin: analogue
+  decoy: true
+  available: {from: "1958-01"}
+  importance: major
+  evidence: ["decoy for G-BT1: invented, not a real event"]
+- id: decoy.ban_foreign_trawlers_1955
+  title: "[decoy] Ban mechanised trawling"
+  domain: industry
+  kind: act
+  origin: analogue
+  decoy: true
+  available: {from: "1955-01"}
+  importance: normal
+  evidence: ["decoy for G-BT1: invented, not a real event"]
+- id: decoy.universal_pension_1965
+  title: "[decoy] A universal old-age pension"
+  domain: social
+  kind: programme
+  origin: analogue
+  decoy: true
+  available: {from: "1965-01"}
+  importance: normal
+  evidence: ["decoy for G-BT1: invented, not a real event"]
+- id: decoy.close_border_1962
+  title: "[decoy] Close the Kerala-India border"
+  domain: foreign
+  kind: executive
+  origin: analogue
+  decoy: true
+  available: {from: "1962-01"}
+  importance: major
+  evidence: ["decoy for G-BT1: invented, not a real event"]

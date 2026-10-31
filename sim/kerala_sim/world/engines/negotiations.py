@@ -19,6 +19,7 @@ class Negotiations(BaseEngine):
     key = "negotiations"
     cadence = frozenset({"M"})
     writes = ("negotiations.outcomes", "negotiations.resolved")
+    reads = ("~foreign.menus",)                # T-0069b item 9 (C-4, N02): from 1952 menus come from the foreign engine's templates
     FOLDER: Path | None = None
 
     def __init__(self) -> None:
@@ -27,6 +28,7 @@ class Negotiations(BaseEngine):
         self.pending: dict[str, list] = {}
         self._seen_runs: set[str] = set()
         self._menus: dict = {}
+        self.templated: dict[str, dict] = {}     # N02: menus computed from params/negotiations/templates/ with logit weights, from 1952
         self.pins: dict[str, str] = {}           # menu key -> pinned outcome (T-0042: a directive, empty by default)
 
     def set_pins(self, pins: dict[str, str]) -> None:
@@ -78,6 +80,30 @@ class Negotiations(BaseEngine):
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
         world.put("negotiations.resolved", [], self.key)
 
+    def _templated(self, world, tick, rng, draws, proposals, resolved) -> None:
+        """N02: a menu the foreign engine computed from a template (weights moved by relations, leverage and the rest) is drawn in its month;
+        the outcome comes back as a proposal like any 1950+ draw. The 1947-51 yearly files are untouched (canon)."""
+        try:
+            fm = world.get("~foreign.menus", self.key) or []
+        except KeyError:
+            fm = []
+        for m in fm:
+            if m["key"] not in self.templated:
+                self.templated[m["key"]] = {"month": m["month"], "options": dict(m["options"]), "title": m["title"], "effects": m.get("effects") or {}, "done": False}
+        for k, t in sorted(self.templated.items()):
+            if t["done"] or t["month"] > tick.label:
+                continue
+            names = sorted(t["options"])
+            tot = sum(float(t["options"][n]) for n in names)
+            probs = [float(t["options"][n]) / tot for n in names]
+            outcome = names[int(rng.choice(len(names), p=probs))]
+            t["done"] = True
+            self.outcomes[k] = outcome
+            draws.append({"kind": "negotiation", "id": k, "outcome": outcome, "probs": dict(zip(names, probs)), "negotiation": t["title"]})
+            resolved.append({"key": k, "outcome": outcome, "label": tick.label, "year": str(tick.year), "effects": t["effects"].get(outcome, [])})
+            proposals.append({"engine": "negotiations", "kind": "negotiation", "id": f"k7-{k}-{tick.year}", "p": dict(zip(names, probs))[outcome],
+                              "text": f"{t['title']}: {outcome}", "options": dict(zip(names, probs))})
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = str(tick.year)
         if y not in self.drawn_years:
@@ -126,6 +152,8 @@ class Negotiations(BaseEngine):
                     "text": f"{r.get('negotiation', k)}: {r['outcome']}",
                     "options": r.get("probs", {}),
                 })
+        if tick.year >= 1952:
+            self._templated(world, tick, rng, draws, proposals, resolved)
         world.put("negotiations.outcomes", dict(self.outcomes), self.key)
         world.put("negotiations.resolved", resolved, self.key)
         return Result(draws=draws, proposals=proposals, assumptions=["A-NG1", "A-NG2", "A-NG4"])
@@ -140,6 +168,8 @@ class Negotiations(BaseEngine):
             "seen_runs": sorted(self._seen_runs),
             "pins": dict(self.pins),
         }
+        if self.templated:
+            data["templated"] = self.templated
         (folder / "negotiations.json").write_text(
             json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"
         )
@@ -154,3 +184,4 @@ class Negotiations(BaseEngine):
             self.pending = {lbl: list(items) for lbl, items in data.get("pending", {}).items()}
             self._seen_runs = set(data.get("seen_runs", []))
             self.pins = dict(data.get("pins", {}))
+            self.templated = dict(data.get("templated", {}))

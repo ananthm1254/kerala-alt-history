@@ -1,0 +1,1041 @@
+# The approved policy decisions of 1947-08..1951-12 as catalogue entries (origin: canon; T-0066).
+# Every entry cites the approved text in canon.source. shift, controversy and stances are left out: no approved text
+# or politics_policies.yaml effect gives them a size, except where `evidence` says so. new_params carry only values
+# the approved text gives.
+
+# ------------------------------------------------------------------ 1947: independence terms
+- id: constitution.citizenship_at_independence
+  title: "Citizenship law at independence"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1947-08"}
+  canon:
+    adopted: "1947-08"
+    decision: "Citizenship by birth or descent; 5-year registration for Malayalis abroad; registration after 7 years' residence (estate workers included)"
+    source: state/decisions.md
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-19 'Citizenship at independence'; the 5-year window closes August 1952 (timeline/1949/_year.md F3)"]
+
+- id: language.malayalam_national_local_languages
+  title: "Malayalam the national language; Kannada, Tulu, Konkani and Tamil local administrative languages"
+  domain: language
+  kind: act
+  origin: canon
+  available: {from: "1947-08"}
+  canon:
+    adopted: "1947-08"
+    decision: "Malayalam is the national language; Kannada, Tulu and Konkani (Canara) and Tamil (Kanyakumari and the Idukki high ranges) are local administrative languages of minority taluks"
+    source: state/decisions.md
+  instrument:
+    - {param: adapter.politics.lang_status, value: 0.7}
+  politics: minority_language_rights
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-19 'Official language at independence'", "politics_policies.yaml minority_language_rights comment (taluk languages in schools, courts, administration)", "adapter value 0.7 from sim/policy/params/adapters.yaml (canon:1947-49)"]
+
+- id: defence.armed_neutrality
+  title: "Armed neutrality: no alliance, no foreign bases"
+  domain: defence
+  kind: executive
+  origin: canon
+  available: {from: "1947-08"}
+  canon:
+    adopted: "1947-08"
+    decision: "Armed neutrality (no alliance, no foreign bases); force size and cost to be simulated"
+    source: state/decisions.md
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-19 'Defence at independence'"]
+
+- id: money.kerala_rupee_peg_inr
+  title: "Kerala rupee pegged 1:1 to the Indian rupee (Reserve Bank of Kerala)"
+  domain: money
+  kind: money_measure
+  origin: canon
+  available: {from: "1947-08"}
+  canon:
+    adopted: "1947-08"
+    decision: "A Kerala rupee pegged 1:1 to the Indian rupee (Reserve Bank of Kerala); a float may come later, decided by the simulation"
+    source: state/decisions.md
+  repealed: "1950-08"
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-19 'Currency at independence'; replaced by the August 1950 dollar-par regime (row 2026-10-22)"]
+
+- id: constitution.electoral_system_fptp
+  title: "First-past-the-post continues; German-style MMP left for the simulation"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1947-08"}
+  canon:
+    adopted: "1947-08"
+    decision: "The 1946 result stands; first-past-the-post continues, set to change to German-style MMP (timing and path simulated)"
+    source: state/decisions.md
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-19 'Party and electoral system at independence'; the 1951 Constitution keeps FPTP with change left to statute (timeline/1951/_year.md)"]
+
+- id: trade.treaty_of_friendship_working_terms
+  title: "Treaty of Friendship with India: own tariff, free trade"
+  domain: trade
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1947-12"}
+  canon:
+    adopted: "1947-12"
+    decision: "Kerala keeps its own tariff with a free-trade treaty with India (D1 changed to option b; not a customs union on India's tariff)"
+    source: timeline/1948/_year.md
+  importance: critical
+  evidence: ["timeline/1948/_year.md approval note on D1; state/decisions.md row 2026-10-20 '1947-48 proposal approved'", "timeline/1947/12.md"]
+
+- id: foreign.kerala_india_travel_permit
+  title: "Semi-open Kerala-India border: Travel Permit, border passes, work permits"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1947-12"}
+  canon:
+    adopted: "1947-12"
+    decision: "Travel on a non-passport Kerala-India Travel Permit (2 years, multi-entry, stays up to 6 months, no work); local border passes for the border taluks; work needs a passport and a work permit; those working on 15 Aug 1947 grandfathered; reciprocity for Malayalis in India"
+    source: state/decisions.md
+  new_params:
+    - {param: border.travel_permit.validity_years, value: 2, source: "state/decisions.md row 2026-10-22 'semi-open border'"}
+    - {param: border.travel_permit.max_stay_months, value: 6, source: "state/decisions.md row 2026-10-22 'semi-open border'"}
+  instrument:
+    - {param: border.travel_permit.validity_years, value: 2}
+    - {param: border.travel_permit.max_stay_months, value: 6}
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-22 'Canon revision: semi-open Kerala-India border'"]
+
+- id: food.rationing_and_procurement
+  title: "Rationing and state procurement kept when India decontrols"
+  domain: food
+  kind: executive
+  origin: canon
+  available: {from: "1947-11"}
+  canon:
+    adopted: "1947-11"
+    decision: "Keep rationing and procurement when India decontrols (P2); kept through 1949 (M2), 1950 (B4) and reviewed January 1951"
+    source: timeline/1947/11.md
+  politics: food_rationing
+  importance: major
+  evidence: ["timeline/1948/_year.md P2; timeline/1949/_year.md M2; timeline/1950/_year.md B4", "politics_policies.yaml food_rationing"]
+
+- id: trade.atomic_ore_export_ban
+  title: "Ban on exports of atomic ore (September 1947), kept"
+  domain: trade
+  kind: executive
+  origin: canon
+  available: {from: "1947-09"}
+  canon:
+    adopted: "1947-09"
+    decision: "The September 1947 ban on ore exports kept (P4); licensed sales of thorium and rare earths for civil use only"
+    source: timeline/1948/_year.md
+  importance: normal
+  evidence: ["timeline/1948/_year.md P4 (approved 2026-10-20)"]
+
+# ------------------------------------------------------------------ 1948
+- id: money.reserve_bank_of_kerala
+  title: "Reserve Bank of Kerala"
+  domain: money
+  kind: institution
+  origin: canon
+  available: {from: "1948-01"}
+  canon:
+    adopted: "1948-01"
+    decision: "The Reserve Bank of Kerala opens on 1 January 1948"
+    source: timeline/1948/01.md
+  instrument:
+    - {param: hazard.fact.rbk, value: true}
+  importance: critical
+  evidence: ["timeline/1948/_year.md 'The year in brief'"]
+
+- id: defence.kerala_defence_force_act
+  title: "Kerala Defence Force Act 1948 (option B: 1% of GDP)"
+  domain: defence
+  kind: act
+  origin: canon
+  available: {from: "1948-02"}
+  canon:
+    adopted: "1948-02"
+    decision: "Act 2 of 1948 (assent 27 February). Defence option B: Rs 293 lakh, about 6,200 regulars and 6,200 reservists, the Nair Brigade as the core, a coast guard and a militia reserve; full strength in 1949"
+    source: timeline/1948/02.md
+  new_params:
+    - {param: defence.force.regulars, value: 6200, source: "timeline/1948/_year.md D6 option B"}
+    - {param: defence.force.reservists, value: 6200, source: "timeline/1948/_year.md D6 option B"}
+    - {param: defence.budget_share_gdp, value: 0.01, source: "state/decisions.md row 2026-10-20 (defence option B, 1% of GDP)"}
+  instrument:
+    - {param: defence.force.regulars, value: 6200}
+    - {param: defence.force.reservists, value: 6200}
+    - {param: defence.budget_share_gdp, value: 0.01}
+  cost: {annual_lakh: 293}
+  importance: major
+  evidence: ["timeline/1948/_year.md D6; sim/params/policy_ledger.yaml PL-1949-01 (head 293 lakh)"]
+
+- id: industry.atomic_minerals_act
+  title: "Atomic Minerals Act 1948"
+  domain: industry
+  kind: act
+  origin: canon
+  available: {from: "1948-03"}
+  canon:
+    adopted: "1948-03"
+    decision: "Act 3 of 1948 (assent 5 March): state monopoly of monazite; export ban kept; licensed civil sales of thorium and rare earths to any buyer; a processing plant at Alwaye with a foreign partner"
+    source: timeline/1948/03.md
+  importance: major
+  evidence: ["timeline/1948/_year.md P4"]
+
+- id: land.malabar_canara_tenancy_act
+  title: "Malabar and Canara Tenancy Act 1948"
+  domain: land
+  kind: act
+  origin: canon
+  available: {from: "1948-03"}
+  canon:
+    adopted: "1948-03"
+    decision: "Act 4 of 1948 (passed 19 February 137-8, assent 6 March): fixity of tenure, fair rent, no eviction; no ceiling"
+    source: timeline/1948/03.md
+  instrument:
+    - {param: hazard.fact.tenancy_act, value: true}
+  politics: land_tenure_fixity
+  importance: critical
+  evidence: ["timeline/1948/_year.md P1", "politics_policies.yaml land_tenure_fixity comment cites the Malabar Tenancy Act"]
+
+- id: industry.industrial_policy_statement
+  title: "Industrial Policy Statement 1948"
+  domain: industry
+  kind: executive
+  origin: canon
+  available: {from: "1948-04"}
+  canon:
+    adopted: "1948-04"
+    decision: "Power, the railways, the harbour, atomic minerals and the state bank stay public; KIRI keeps controlling stakes in coir, cashew, paper, engineering and chemicals"
+    source: timeline/1948/04.md
+  importance: major
+  evidence: ["timeline/1948/_year.md P6; timeline/1951/_year.md section D ('The 1948 Industrial Policy Statement keeps power, the railways, the harbour, atomic minerals and the state bank public')"]
+
+- id: labour.minimum_wages_act
+  title: "Minimum Wages Act 1948 (coir, cashew, plantations)"
+  domain: labour
+  kind: act
+  origin: canon
+  available: {from: "1948-08"}
+  canon:
+    adopted: "1948-08"
+    decision: "Act 7 of 1948 (assent 14 August): minimum wages for coir, cashew and plantations"
+    source: timeline/1948/08.md
+  instrument:
+    - {param: hazard.fact.min_wages, value: true}
+  importance: major
+  evidence: ["timeline/1948/_year.md P6"]
+
+- id: social.rss_ban
+  title: "Ban on the RSS (lifted February 1949)"
+  domain: social
+  kind: executive
+  origin: canon
+  available: {from: "1948-02"}
+  canon:
+    adopted: "1948-02"
+    decision: "Kerala bans the RSS after Gandhi's murder (K7 draw, approved 2026-10-20), with a review after one year; lifted at the February 1949 review on India's conditions"
+    source: timeline/1948/02.md
+  repealed: "1949-02"
+  instrument:
+    - {param: hazard.fact.rss_ban, value: true}
+  importance: normal
+  evidence: ["timeline/1948/02.md decisions line; timeline/1949/_year.md C4 and 'The year in brief'"]
+
+- id: money.fiscal_year_malayalam_era
+  title: "Malayalam-era fiscal year from Chingam; budget in July"
+  domain: money
+  kind: executive
+  origin: canon
+  available: {from: "1948-07"}
+  canon:
+    adopted: "1948-07"
+    decision: "Keep the Malayalam-era year; the budget comes in July; the first sovereign budget is July 1948 for ME 1124"
+    source: timeline/1948/_year.md
+  importance: normal
+  evidence: ["timeline/1948/_year.md D7; timeline/1948/07.md"]
+
+- id: foreign.mahe_talks_with_france_1948
+  title: "Talks with France on Mahe"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1948-06"}
+  canon:
+    adopted: "1948-06"
+    decision: "Open talks with France on a referendum in Mahe; Kerala stays neutral towards the Mahajana Sabha; France agrees in principle to a referendum (K7 draw)"
+    source: timeline/1948/06.md
+  repealed: "1950-06"
+  importance: normal
+  evidence: ["timeline/1948/_year.md P5; timeline/1950/_year.md 'The 1950 batch' (France cancels the referendum and offers talks on a transfer)"]
+
+- id: constitution.constituent_assembly
+  title: "Constituent Assembly of Kerala (the sitting Assembly as the constituent body)"
+  domain: constitution
+  kind: institution
+  origin: canon
+  available: {from: "1948-11"}
+  canon:
+    adopted: "1948-11"
+    decision: "Resolution of 12 November 1948 (137-11) calling a Constituent Assembly; the sitting Assembly is the constituent body; first sitting February 1949"
+    source: timeline/1948/_year.md
+  repealed: "1951-09"
+  cost: {annual_lakh: 6}
+  importance: major
+  evidence: ["timeline/1948/_year.md 'Batch approval'; sim/params/policy_ledger.yaml PL-1949-03 (Rs 6 lakh) and PL-1952-03 (head dropped after adoption, H7)", "ends when the Constitution comes into force on 25 September 1951 (timeline/1951/09.md)"]
+
+- id: foreign.five_missions
+  title: "First five missions: Delhi, London, Colombo, Washington, Paris"
+  domain: foreign
+  kind: institution
+  origin: canon
+  available: {from: "1948-07"}
+  canon:
+    adopted: "1948-07"
+    decision: "Five missions (P7), Paris for Mahe; Rs 3 lakh a resident post"
+    source: timeline/1948/_year.md
+  cost: {annual_lakh: 15}
+  importance: normal
+  evidence: ["timeline/1948/_year.md P7 (approved 2026-10-20); sim/params/policy_ledger.yaml PL-1949-02 ('5 missions'); adopted month taken as the first budget (ME 1124)"]
+
+- id: foreign.united_nations_membership
+  title: "Member of the United Nations"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1948-11"}
+  canon:
+    adopted: "1948-11"
+    decision: "Kerala is admitted to the United Nations on 22 November 1948"
+    source: timeline/1948/11.md
+  importance: major
+  evidence: ["timeline/1948/_year.md D2 and 'The year in brief'"]
+
+- id: social.buildings_rent_control_act_1948
+  title: "Kerala Buildings (Lease and Rent Control) Act 1948"
+  domain: social
+  kind: act
+  origin: canon
+  available: {from: "1948-12"}
+  canon:
+    adopted: "1948-12"
+    decision: "Act 14 of 1948 (assent 7 December); re-enacted as Acts of 1949 and 1950 (timeline/1949/08.md, 1949/11.md, 1950/08.md)"
+    source: timeline/1948/12.md
+  importance: minor
+  evidence: ["the title and assent date only; the month page states no content"]
+
+# ------------------------------------------------------------------ 1949
+- id: foreign.passports_and_foreigners_act
+  title: "Kerala Passports and Foreigners Act 1949"
+  domain: foreign
+  kind: act
+  origin: canon
+  available: {from: "1949-03"}
+  canon:
+    adopted: "1949-03"
+    decision: "Act 5 of 1949 (assent 9 March); the visa letters with India keep the travel permit for Kerala and Indian citizens only"
+    source: timeline/1949/03.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md F3 and 'The year in brief'"]
+
+- id: foreign.pakistan_trade_commissioner_karachi
+  title: "Trade commissioner in Karachi (Colombo envoy also accredited to Pakistan)"
+  domain: foreign
+  kind: institution
+  origin: canon
+  available: {from: "1949-05"}
+  canon:
+    adopted: "1949-05"
+    decision: "F1 (b): a trade commissioner in Karachi, with the Colombo envoy accredited as non-resident minister; about Rs 3 lakh a year; upgraded to a legation in mid-1950"
+    source: timeline/1949/_year.md
+  repealed: "1950-07"
+  importance: normal
+  evidence: ["timeline/1949/_year.md F1; timeline/1949/05.md"]
+
+- id: foreign.rangoon_legation
+  title: "Legation in Rangoon; Siamese rice contract as second source"
+  domain: foreign
+  kind: institution
+  origin: canon
+  available: {from: "1949-05"}
+  canon:
+    adopted: "1949-05"
+    decision: "F9 (b) and (c): upgrade Rangoon to a legation (Rs 3 lakh) and sign a smaller Siamese rice contract (June 1949, about 60,000 t, renewed in 1950 and 1951)"
+    source: timeline/1949/05.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md F9; timeline/1949/06.md; timeline/1950/_year.md N13"]
+
+- id: foreign.singapore_commissioner
+  title: "Trade and welfare commissioner in Singapore"
+  domain: foreign
+  kind: institution
+  origin: canon
+  available: {from: "1949-06"}
+  canon:
+    adopted: "1949-06"
+    decision: "A trade and welfare commissioner for Malayalis in Malaya opens an office in Singapore (F14); eight posts abroad in all"
+    source: timeline/1949/06.md
+  importance: minor
+  evidence: ["timeline/1949/_year.md F14"]
+
+- id: foreign.who_membership
+  title: "Member of the World Health Organization"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1949-06"}
+  canon:
+    adopted: "1949-06"
+    decision: "The Second World Health Assembly in Rome admits Kerala to the WHO (draw p 0.94)"
+    source: timeline/1949/06.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md 'Draws already made'"]
+
+- id: health.malaria_control_programme
+  title: "Malaria control (DDT spraying in the hills), Rs 15 lakh a year"
+  domain: health
+  kind: programme
+  origin: canon
+  available: {from: "1949-07"}
+  canon:
+    adopted: "1949-07"
+    decision: "H1: start a DDT malaria programme in mid-1949 with WHO help; about Rs 15 lakh a year; continued in 1950 (H1 a); half effect in 1950, full from 1951"
+    source: timeline/1949/_year.md
+  instrument:
+    - {param: health.spray_coverage.travancore, value: 1.0}
+    - {param: health.spray_coverage.cochin, value: 1.0}
+    - {param: health.spray_coverage.malabar, value: 1.0}
+    - {param: health.spray_coverage.canara, value: 1.0}
+  cost: {annual_lakh: 15}
+  importance: major
+  evidence: ["timeline/1949/_year.md H1; timeline/1950/_year.md H1; sim/params/policy_ledger.yaml PL-1949-04; param values from sim/policy/params/health.yaml (canon 1949-07 H1)"]
+
+- id: foreign.haj_committee_act
+  title: "Kerala Haj Committee Act 1949 and a seasonal Hajj officer in Jeddah"
+  domain: foreign
+  kind: act
+  origin: canon
+  available: {from: "1949-08"}
+  canon:
+    adopted: "1949-08"
+    decision: "Act 13 of 1949 (assent 17 August); F11 (b): recognise Saudi Arabia, form the committee, post a seasonal officer; sailings through Bombay by arrangement with India"
+    source: timeline/1949/08.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md F11 and 'The year in brief'"]
+
+- id: foreign.imf_world_bank_membership
+  title: "Member of the IMF and the World Bank"
+  domain: money
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1949-09"}
+  canon:
+    adopted: "1949-09"
+    decision: "Kerala joins the IMF and the World Bank (draw p 0.61)"
+    source: timeline/1949/09.md
+  importance: major
+  evidence: ["timeline/1949/_year.md 'Draws already made'"]
+
+- id: money.follow_india_devaluation_keep_peg
+  title: "Devalue with India on 19 September 1949 and keep the 1:1 peg"
+  domain: money
+  kind: money_measure
+  origin: canon
+  available: {from: "1949-09"}
+  canon:
+    adopted: "1949-09"
+    decision: "M1 (a): follow India the same day and keep the 1:1 peg; ME 1125 gains Rs 115 to 191 lakh of export duty (A-L4, weak)"
+    source: timeline/1949/_year.md
+  repealed: "1950-08"
+  importance: major
+  evidence: ["timeline/1949/_year.md M1; sim/params/policy_ledger.yaml PL-1950-01 (carry-over Rs 128 lakh)"]
+
+- id: foreign.commonwealth_membership
+  title: "Member of the Commonwealth, keeping its own Maharaja"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1949-10"}
+  canon:
+    adopted: "1949-10"
+    decision: "F5: apply in May 1949 after the London Declaration; admitted October 1949 (draw p 0.45); the Maharaja stays Kerala's head of state"
+    source: timeline/1949/10.md
+  importance: major
+  evidence: ["timeline/1949/_year.md F5 and 'The year in brief'"]
+
+- id: foreign.holy_see_relations
+  title: "Diplomatic relations with the Holy See (non-resident nuncio, no concordat)"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1949-10"}
+  canon:
+    adopted: "1949-10"
+    decision: "F8 (a): relations with the nuncio in New Delhi also accredited to Kerala; no concordat"
+    source: timeline/1949/10.md
+  importance: minor
+  evidence: ["timeline/1949/_year.md F8"]
+
+- id: community.cochin_jews_free_emigration
+  title: "The Cochin Jews may emigrate freely with their property; synagogues protected"
+  domain: community
+  kind: executive
+  origin: canon
+  available: {from: "1949-10"}
+  canon:
+    adopted: "1949-10"
+    decision: "F7: the Cochin Jews may emigrate freely, sell their property and take its value out under the exchange rules, and keep Kerala citizenship until they take Israel's; their synagogues are protected as heritage"
+    source: timeline/1949/10.md
+  importance: minor
+  evidence: ["timeline/1949/_year.md F7"]
+
+- id: money.agriculturists_debt_relief_act_1949
+  title: "Kerala Agriculturists' Debt Relief Act 1949"
+  domain: money
+  kind: act
+  origin: canon
+  available: {from: "1949-12"}
+  canon:
+    adopted: "1949-12"
+    decision: "Act 31 of 1949 (assent 3 December), with Act 32 (No. 2)"
+    source: timeline/1949/12.md
+  importance: minor
+  evidence: ["the title and assent date only; the month page states no content"]
+
+# ------------------------------------------------------------------ 1950
+- id: foreign.china_recognition
+  title: "Recognition of the People's Republic of China; no mission"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1950-01"}
+  canon:
+    adopted: "1950-01"
+    decision: "F6 (b): recognise the People's Republic in early January 1950 (6 January); no mission until trade justifies one; charge-level relations (1950 draw)"
+    source: timeline/1950/01.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md F6; timeline/1950/_year.md N8 and 'The 1950 batch'"]
+
+- id: foreign.colombo_plan
+  title: "Colombo Plan: full participant; aid for fisheries, ports, hydro, polytechnics"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1950-01"}
+  canon:
+    adopted: "1950-01"
+    decision: "P5 (a): join the Colombo Plan from the start; ask for aid for fisheries, ports and technical training. 1951 F4 (c): technical aid and capital aid for the hydro scheme, the polytechnics and fisheries (the Plan began 1 July 1951)"
+    source: timeline/1950/_year.md
+  importance: normal
+  evidence: ["timeline/1950/_year.md A1 P5; timeline/1951/_year.md E F4"]
+
+- id: money.bank_rate_3pct
+  title: "Bank rate held at 3%"
+  domain: money
+  kind: money_measure
+  origin: canon
+  available: {from: "1950-07"}
+  canon:
+    adopted: "1950-07"
+    decision: "B3 (a): hold the bank rate at 3%, as India does; reviewed at the first parity question"
+    source: timeline/1950/_year.md
+  new_params:
+    - {param: money.bank_rate, value: 0.03, source: "timeline/1950/_year.md B3 (a)"}
+  instrument:
+    - {param: money.bank_rate, value: 0.03}
+  importance: normal
+  evidence: ["timeline/1950/_year.md B3"]
+
+- id: finance.me1126_budget_four_heads
+  title: "ME 1126 budget with the devaluation carry-over and four new heads"
+  domain: spending
+  kind: money_measure
+  origin: canon
+  available: {from: "1950-07"}
+  canon:
+    adopted: "1950-07"
+    decision: "B1 (a): budget cautiously with the devaluation carry-over (Rs 128 lakh) and four new heads: the 1951 census Rs 8 lakh, the Asian Games team Rs 2 lakh, the Korea medical team Rs 2 lakh, the smallpox drive Rs 4 lakh"
+    source: timeline/1950/_year.md
+  cost: {annual_lakh: 16}
+  importance: normal
+  evidence: ["timeline/1950/_year.md B1; sim/params/policy_ledger.yaml PL-1950-01..05"]
+
+- id: foreign.pakistan_legation_karachi
+  title: "Legation in Karachi after the Liaquat-Nehru Pact"
+  domain: foreign
+  kind: institution
+  origin: canon
+  available: {from: "1950-07"}
+  canon:
+    adopted: "1950-07"
+    decision: "P1 (a): a legation in Karachi from mid-1950, the Colombo envoy's accreditation to Karachi ended; India raised no objection (June 1950 draw); opens in July"
+    source: timeline/1950/06.md
+  importance: normal
+  evidence: ["timeline/1950/_year.md P1 and 'The 1950 batch'"]
+
+- id: foreign.point_four_agreement
+  title: "Point Four agreement with the United States (public health and fisheries)"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1950-07"}
+  canon:
+    adopted: "1950-07"
+    decision: "Point Four signed for public health and fisheries, with no military clause (1950 draw, month 1950-07)"
+    source: timeline/1950/07.md
+  importance: normal
+  evidence: ["timeline/1949/_year.md F13; timeline/1950/_year.md N7 and 'The 1950 batch'"]
+
+- id: money.kerala_rupee_dollar_par
+  title: "Kerala rupee regime from August 1950: dollar par and a basket rule"
+  domain: money
+  kind: money_measure
+  origin: canon
+  available: {from: "1950-08"}
+  canon:
+    adopted: "1950-08"
+    decision: "A par value in US dollars at 21 US cents (still Rs 1 = Re 1 in practice), with a published rule in the Reserve Bank of Kerala Act: when India, Britain or the US changes parity, the RBK resets the par to hold a trade-weighted basket steady. Placeholder weights INR 0.5, GBP 0.3, USD 0.2 (A-MO6, weak)"
+    source: state/decisions.md
+  new_params:
+    - {param: money.par_usd, value: 0.21, source: "state/decisions.md row 2026-10-22 'Kerala rupee regime'"}
+    - {param: money.basket.weight_inr, value: 0.5, source: "same row (A-MO6, weak)"}
+    - {param: money.basket.weight_gbp, value: 0.3, source: "same row (A-MO6, weak)"}
+    - {param: money.basket.weight_usd, value: 0.2, source: "same row (A-MO6, weak)"}
+  instrument:
+    - {param: money.par_usd, value: 0.21}
+    - {param: money.basket.weight_inr, value: 0.5}
+    - {param: money.basket.weight_gbp, value: 0.3}
+    - {param: money.basket.weight_usd, value: 0.2}
+  importance: critical
+  evidence: ["state/decisions.md row 2026-10-22; timeline/1950/_year.md A3; timeline/1950/08.md"]
+
+- id: trade.export_windfall_duty_stabilisation_fund
+  title: "Sliding-scale windfall duty on rubber, pepper, coir and tea; Commodity Stabilisation Fund"
+  domain: trade
+  kind: money_measure
+  origin: canon
+  available: {from: "1950-08"}
+  canon:
+    adopted: "1950-08"
+    decision: "B2 (b), from 1 August 1950: half the price above the 1949 average is paid into a Commodity Stabilisation Fund at the Reserve Bank of Kerala, released to growers only when prices fall below that average (three months running)"
+    source: timeline/1950/_year.md
+  new_params:
+    - {param: commodity.windfall_duty.share, value: 0.5, source: "timeline/1950/_year.md B2 (b)"}
+    - {param: commodity.stabilisation_fund.release_months, value: 3, source: "timeline/1950/_year.md B2 ('below the 1949 average for three months running')"}
+  instrument:
+    - {param: commodity.windfall_duty.share, value: 0.5}
+    - {param: commodity.stabilisation_fund.release_months, value: 3}
+  importance: critical
+  evidence: ["timeline/1950/_year.md B2; timeline/1950/08.md"]
+
+- id: health.smallpox_cholera_drive
+  title: "Smallpox and cholera vaccination and water drive, Rs 4 lakh a year"
+  domain: health
+  kind: programme
+  origin: canon
+  available: {from: "1950-08"}
+  canon:
+    adopted: "1950-08"
+    decision: "H2 (b): a vaccination and water drive, Rs 4 lakh a year from ME 1126; assumed to cut the epidemic hazard by 20% from 1951 (A-M50f, weak)"
+    source: timeline/1950/_year.md
+  instrument:
+    - {param: hazard.fact.h2_drive, value: true}
+  cost: {annual_lakh: 4}
+  importance: normal
+  evidence: ["timeline/1950/_year.md H2; sim/params/policy_ledger.yaml PL-1950-05"]
+
+- id: social.census_1951_reserved_castes_only
+  title: "The 1951 census counts religion, mother tongue and the reserved-seat castes only"
+  domain: social
+  kind: executive
+  origin: canon
+  available: {from: "1950-07"}
+  canon:
+    adopted: "1950-07"
+    decision: "H3 (i): enumerate religion, mother tongue and only the castes that have reserved seats (the former slave castes), on India's reference date (March 1951); Rs 8 lakh"
+    source: timeline/1950/_year.md
+  importance: normal
+  evidence: ["timeline/1950/_year.md H3; sim/params/policy_ledger.yaml PL-1950-02"]
+
+- id: foreign.israel_recognition
+  title: "Recognition of Israel with India; no mission"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1950-09"}
+  canon:
+    adopted: "1950-09"
+    decision: "F7 (b): recognise Israel later, with India; no mission"
+    source: timeline/1950/09.md
+  importance: minor
+  evidence: ["timeline/1949/_year.md F7; timeline/1950/09.md"]
+
+# ------------------------------------------------------------------ 1951
+- id: social.debt_relief_act_1951
+  title: "Kerala Agriculturists' Debt Relief Act 1951"
+  domain: money
+  kind: act
+  origin: canon
+  available: {from: "1951-03"}
+  canon:
+    adopted: "1951-03"
+    decision: "Act 2 of 1951 (assent 3 March)"
+    source: timeline/1951/03.md
+  importance: minor
+  evidence: ["the title and assent date only; the month page states no content"]
+
+- id: food.essential_commodities_control_act
+  title: "Kerala Essential Commodities (Control) Act 1951"
+  domain: food
+  kind: act
+  origin: canon
+  available: {from: "1951-03"}
+  canon:
+    adopted: "1951-03"
+    decision: "Act 6 of 1951 (assent 10 March)"
+    source: timeline/1951/03.md
+  importance: minor
+  evidence: ["the title and assent date only; the month page states no content"]
+
+- id: foreign.mahe_cession_talks
+  title: "Talks with France on the cession of Mahe (residents may keep French nationality)"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1951-06"}
+  canon:
+    adopted: "1951-06"
+    decision: "F1 (a): accept the talks for a treaty of cession (residents may keep French nationality, French schools and pensions guaranteed, a referendum only if France asks); India told in advance and raises no objection (June 1951); France withdraws the offer in October 1951"
+    source: timeline/1951/_year.md
+  repealed: "1951-10"
+  importance: major
+  evidence: ["timeline/1951/_year.md E F1 and 'The 1951 month run' table (Jun, Oct)"]
+
+- id: foreign.us_wheat_loan_no_link
+  title: "US wheat loan on terms that leave the civil-use thorium contract unchanged"
+  domain: food
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1951-07"}
+  canon:
+    adopted: "1951-07"
+    decision: "F3 (a): accept a US wheat loan on terms that keep the existing civil-use thorium contract unchanged; the draw: a loan with no link to monazite (July 1951)"
+    source: timeline/1951/07.md
+  importance: normal
+  evidence: ["timeline/1951/_year.md F3 and 'The 1951 month run' table"]
+
+- id: constitution.constitution_of_kerala
+  title: "Constitution of Kerala (adopted 25 July 1951, in force 25 September 1951)"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1951-07"}
+  canon:
+    adopted: "1951-07"
+    decision: "Adopted 25 July 1951 (120-29), no plebiscite, in force 25 September 1951, 215 articles in eight chapters; the Constituent Assembly's work ends and the House sits as the Popular Assembly"
+    source: timeline/1951/07.md
+  importance: critical
+  evidence: ["state/decisions.md row 2026-10-23 '1951 batch approved as drawn'; timeline/1951/09.md"]
+
+- id: constitution.chapter_constitutional_monarchy
+  title: "Constitutional monarchy with written (codified) reserve powers"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "A constitutional monarchy with written reserve powers (1950 outcome accepted 2026-10-22; in the Constitution in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: major
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'; timeline/1951/09.md"]
+
+- id: language.chapter_language_settlement_entrenched
+  title: "The 1947 language settlement entrenched in the Constitution"
+  domain: language
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "The 1947 language settlement entrenched (1950 outcome accepted 2026-10-22; in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: major
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'; timeline/1951/09.md"]
+
+- id: community.chapter_reserved_seats
+  title: "Reserved seats kept for the former slave castes"
+  domain: community
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "Reserved seats kept for the former slave castes (1950 outcome accepted 2026-10-22; in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: major
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'; timeline/1949/_year.md C3"]
+
+- id: land.chapter_property_and_land_laws
+  title: "Right to property with compensation fixed by law; land-reform laws protected"
+  domain: land
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "A right to property with compensation fixed by law and land-reform laws protected (1950 outcome accepted 2026-10-22; in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: major
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'"]
+
+- id: education.chapter_secular_state_aided_schools
+  title: "Secular state that regulates aided schools and protects minorities"
+  domain: education
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "A secular state that regulates aided schools and protects minorities (1950 outcome accepted 2026-10-22; in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: major
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'"]
+
+- id: constitution.chapter_emergency_powers
+  title: "Emergency on ministerial advice, approved by the Assembly within 30 days"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "Emergencies need the Assembly's approval within 30 days (1950 outcome accepted 2026-10-22; in force 25 September 1951)"
+    source: timeline/1950/_year.md
+  importance: normal
+  evidence: ["timeline/1950/_year.md 'The 1950 batch'; timeline/1949/_year.md C3"]
+
+- id: constitution.chapter_elected_senate
+  title: "An elected senate in place of the State Council"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "An elected senate in place of the State Council (outcome of January 1951, model 61%, approved 2026-10-23)"
+    source: timeline/1951/_year.md
+  importance: major
+  evidence: ["timeline/1951/_year.md 'The 1951 month run' table (Jan); state/decisions.md row 2026-10-23"]
+
+- id: constitution.chapter_electoral_fptp_statute
+  title: "Electoral chapter: FPTP kept, change left to statute"
+  domain: constitution
+  kind: act
+  origin: canon
+  available: {from: "1951-07", requires: [constitution.constitution_of_kerala]}
+  canon:
+    adopted: "1951-07"
+    decision: "FPTP kept, a change left to statute (March 1951 outcome, model 88%, approved 2026-10-23)"
+    source: timeline/1951/_year.md
+  importance: major
+  evidence: ["timeline/1951/_year.md 'The 1951 month run' table (Mar); state/decisions.md row 2026-10-22 (MMP trigger left to the politics engine)"]
+
+- id: money.kerala_development_fund_act
+  title: "Kerala Development Fund Act 1951 (in effect 1 August 1951)"
+  domain: spending
+  kind: act
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "B1 (a): three accounts at the Reserve Bank of Kerala with the split written into the Act, each year's drawings voted in the budget; in effect 1 August 1951: 70% of the Stabilisation Fund passes to the Development Fund (education and health 30, industry 30, private credit 10); the reserve keeps 30% in treasury bills; from ME 1128 the windfall duty's base becomes a moving average of the three previous years"
+    source: timeline/1951/08.md
+  new_params:
+    - {param: fund.dev.share.reserve, value: 0.30, source: "timeline/1951/08.md (1 August entry)"}
+    - {param: fund.dev.share.education_health, value: 0.30, source: "timeline/1951/08.md"}
+    - {param: fund.dev.share.industry, value: 0.30, source: "timeline/1951/08.md"}
+    - {param: fund.dev.share.private_credit, value: 0.10, source: "timeline/1951/08.md"}
+  instrument:
+    - {param: fund.dev.share.reserve, value: 0.30}
+    - {param: fund.dev.share.education_health, value: 0.30}
+    - {param: fund.dev.share.industry, value: 0.30}
+    - {param: fund.dev.share.private_credit, value: 0.10}
+  importance: critical
+  evidence: ["timeline/1951/_year.md B1-B3; state/decisions.md rows 2026-10-22 and 2026-10-23"]
+
+- id: spending.development_fund_running_cost_cap
+  title: "Cap on the running costs of Development Fund projects"
+  domain: spending
+  kind: money_measure
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "New running costs of Development Fund projects are capped at one-third of the growth in ordinary revenue since the 1950 budget (user, 2026-10-22: 'Ok, then 1950 it is')"
+    source: state/decisions.md
+  new_params:
+    - {param: fund.dev.running_cost_cap_share, value: 0.3333, source: "state/decisions.md row 2026-10-22 ('one-third')"}
+  instrument:
+    - {param: fund.dev.running_cost_cap_share, value: 0.3333}
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-22; timeline/1951/_year.md B4"]
+
+- id: money.industry_account_borrowing
+  title: "The industry account may borrow up to Rs 300 lakh from the banks at 5%"
+  domain: money
+  kind: money_measure
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "Part 3 option (b): the Development Fund's industry account may borrow up to Rs 300 lakh from the banks at 5% against later transfers, so Sengulam is not held up"
+    source: state/decisions.md
+  new_params:
+    - {param: fund.dev.industry_borrow_limit_lakh, value: 300, source: "state/decisions.md row 2026-10-22 part 3"}
+    - {param: fund.dev.industry_borrow_rate, value: 0.05, source: "same row"}
+  instrument:
+    - {param: fund.dev.industry_borrow_limit_lakh, value: 300}
+    - {param: fund.dev.industry_borrow_rate, value: 0.05}
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-22 'part 3'; timeline/1951/08.md"]
+
+- id: industry.private_credit_line
+  title: "Private credit line for local firms, Rs 30 lakh a year (tax holiday)"
+  domain: industry
+  kind: programme
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "H4 (a): private credit Rs 30 lakh a year, through an Industrial Bank credit line from the fund for local private firms, with a tax holiday (D2 a)"
+    source: state/decisions.md
+  new_params:
+    - {param: fund.dev.private_credit_lakh_per_year, value: 30, source: "state/decisions.md row 2026-10-22 part 2 H4 (a)"}
+  instrument:
+    - {param: fund.dev.private_credit_lakh_per_year, value: 30}
+  cost: {annual_lakh: 30}
+  importance: normal
+  evidence: ["state/decisions.md row 2026-10-22 part 2; timeline/1951/_year.md D2"]
+
+- id: industry.joint_venture_open_tender
+  title: "Big plants as state-foreign joint ventures by open tender through KIRI"
+  domain: industry
+  kind: executive
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "D2 (a): the big plants as state-foreign joint ventures through KIRI (the state only in power and atomic minerals), about 75/25 with local private firms; D3 (a): an open tender for each plant, with the US, Britain, France, West Germany and Japan eligible"
+    source: timeline/1951/_year.md
+  importance: major
+  evidence: ["timeline/1951/_year.md D2, D3 (approved 2026-10-22 as recommended)"]
+
+- id: labour.new_plants_strike_factor
+  title: "Strikes in the new plants at 0.7 times the World's rate"
+  domain: labour
+  kind: executive
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "H6 (a): strikes in the new plants at 0.7 times the World's rate (a build)"
+    source: state/decisions.md
+  new_params:
+    - {param: labour.hazard.new_plants_mult, value: 0.7, source: "state/decisions.md row 2026-10-22 part 2 H6 (a)"}
+  instrument:
+    - {param: labour.hazard.new_plants_mult, value: 0.7}
+  importance: normal
+  evidence: ["state/decisions.md row 2026-10-22 part 2; timeline/1951/_year.md D4"]
+
+- id: education.medical_college_and_polytechnics
+  title: "Trivandrum Medical College and three polytechnics (education and health account)"
+  domain: education
+  kind: programme
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "C1 order 1, 6, 3, 2, 5, 4, 7 (Trivandrum Medical College, polytechnics at Alwaye, Quilon and Calicut, rural health centres, a Malabar medical college, teacher training, school buildings, scholarships); work begins in August 1951 on the medical college and three polytechnics"
+    source: timeline/1951/_year.md
+  importance: major
+  evidence: ["timeline/1951/_year.md C1 and 'The 1951 month run'; state/decisions.md row 2026-10-22 part 1; timeline/1951/08.md"]
+
+- id: power.sengulam_hydro_scheme
+  title: "Sengulam hydro scheme, started on the fund's own money"
+  domain: power
+  kind: programme
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "H1 (b): Sengulam starts in August 1951 on the fund's money; later loans and grants repay the fund (a build); World Bank loan refused in December 1951, Canada's grant still to come"
+    source: state/decisions.md
+  importance: major
+  evidence: ["state/decisions.md row 2026-10-22 part 2; timeline/1951/08.md; timeline/1951/_year.md D1 (48 MW in the real scheme)"]
+
+- id: industry.fact_expansion
+  title: "FACT expansion, the fund taking up the state's share"
+  domain: industry
+  kind: programme
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "D1 (2) with H2 (a) the approved plant order: FACT's expansion, the fund taking up the state's share; work begins August 1951"
+    source: timeline/1951/_year.md
+  importance: normal
+  evidence: ["timeline/1951/_year.md D1; timeline/1951/08.md"]
+
+- id: industry.alwaye_rare_earths_plant
+  title: "Rare-earths and thorium plant at Alwaye (Kerala State Minerals, French partner)"
+  domain: industry
+  kind: programme
+  origin: canon
+  available: {from: "1951-11"}
+  canon:
+    adopted: "1951-11"
+    decision: "D1 (3): a rare-earths and thorium plant at Alwaye run by Kerala State Minerals; D3: partner by open tender, which goes to a French firm offering supplier credit for 30% of the cost (November 1951)"
+    source: timeline/1951/11.md
+  importance: normal
+  evidence: ["timeline/1951/_year.md D1; timeline/1951/11.md"]
+
+- id: foreign.ceylon_malayalis_letters
+  title: "Exchange of letters with Ceylon on the status of Malayalis"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1951-08"}
+  canon:
+    adopted: "1951-08"
+    decision: "Ceylon: an exchange of letters (August 1951 draw; Kerala takes back those who register, per 1949 F10 (b))"
+    source: timeline/1951/08.md
+  importance: minor
+  evidence: ["timeline/1949/_year.md F10; timeline/1950/_year.md N11; timeline/1951/_year.md 'The 1951 month run' (Aug)"]
+
+- id: foreign.japanese_peace_treaty
+  title: "Signs the Japanese peace treaty at San Francisco with a declaration"
+  domain: foreign
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1951-09"}
+  canon:
+    adopted: "1951-09"
+    decision: "F2 (c): attend and sign, with a declaration against foreign bases and for Japan's early UN entry"
+    source: timeline/1951/09.md
+  importance: normal
+  evidence: ["timeline/1951/_year.md E F2 and 'The 1951 month run' (Sep)"]
+
+- id: trade.pakistan_trade_arrangement
+  title: "Kerala-Pakistan trade arrangement under certificates of origin"
+  domain: trade
+  kind: treaty_initiative
+  origin: canon
+  available: {from: "1951-09"}
+  canon:
+    adopted: "1951-09"
+    decision: "F5 (a): reopen talks for Kerala's own goods with India told first; arrangement signed under certificates of origin (September 1951 draw)"
+    source: timeline/1951/09.md
+  importance: normal
+  evidence: ["timeline/1951/_year.md F5 and 'The 1951 month run' (Sep); timeline/1949/_year.md F4"]

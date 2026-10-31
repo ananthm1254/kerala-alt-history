@@ -89,7 +89,7 @@ class Politics(BaseEngine):
         "~effects.facts",
         "~labour.month",
     )
-    handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement")      # T-0059: params/impacts/politics.yaml
+    handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
 
     def __init__(self) -> None:
@@ -168,10 +168,26 @@ class Politics(BaseEngine):
             self._imp = yaml.safe_load((paths.SIM / "params" / "impacts" / "politics.yaml").read_text(encoding="utf-8"))
         return self._imp
 
+    def _enactment(self, tick: Tick, event: dict) -> Result:
+        """F02 (T-0069b): an enacted catalogue entry with a `politics` key gives the politics world a `policy` shock, whose grievance and
+        approval effects then act every year it is in force; a `repeal` key (a politics key) removes the policy (`policy_repeal`)."""
+        res = Result()
+        base = {"engine": "politics", "approved": True, "years": [tick.year]}
+        if event.get("repeal"):
+            self.pw.apply_shock({**base, "type": "policy_repeal", "policy": event["repeal"], "id": f"gov-repeal-{event['repeal']}-{tick.label}"}, tick.year, None, force=True)
+            res.assumptions.append("A-GV-F02")
+        key = event.get("politics")
+        if key:
+            self.pw.apply_shock({**base, "type": "policy", "policy": key, "id": f"gov-{event.get('policy')}-{tick.label}"}, tick.year, None, force=True)
+            res.assumptions.append("A-GV-F02")
+        return res
+
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """T-0059 item 2: a bus item becomes a news item (params/impacts/politics.yaml), from 1952-01. Hazards-made strike items (a general strike) are skipped: their news is the legacy path's."""
         if tick.year < 1952:
             return Result()
+        if event.get("kind") in ("act_passed", "policy_adopted"):
+            return self._enactment(tick, event)
         spec = self._impacts().get(event.get("kind"))
         if not spec or (event.get("kind") == "strike" and event.get("source") == "hazards"):
             return Result()

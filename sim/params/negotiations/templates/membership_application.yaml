@@ -1,0 +1,8 @@
+# K7 menu template (T-0072): an application to join a body (UN agency, GATT round, a union of states). Weak priors (A-NG3).
+kind: membership_application
+title: "{counterparty}: Kerala's application to join {subject}"
+month_offset: 9
+options:
+  "admitted":     {base: 0.45, features: {relation: 1, precedent: 1}}
+  "not admitted": {base: 0.55, features: {relation: -1, pressure: 1}}
+effects: {}

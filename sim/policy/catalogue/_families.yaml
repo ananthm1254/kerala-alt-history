@@ -1,0 +1,36 @@
+# Parametric families (D5 section 1.2 "Engine-made"; T-0066). A family generates entries on load, origin: family.
+# Generated ids: family.<family>.<param or head slug>.<variant>. Shift, controversy and stances are logged weak
+# assumptions A-CT1..A-CT3 (sim/ENGINES.md). Used only where the param or head exists; none found = nothing generated.
+families:
+  tax_rate_step:
+    # candidate tax-rate params; only those present in the param tree generate entries (none exist before T-0069).
+    params: [tax.sales.rate, tax.land_revenue.rate, tax.income.rate, tax.customs.rate]
+    step: 0.01                 # A-CT1: one point of the rate (share)
+    variants: {raise: 1, cut: -1}
+    domain: tax
+    importance: minor
+    available_from: "1952-01"
+    controversy: 0.3
+  spending_head_growth:
+    variants: {up5: 0.05, up10: 0.10, cut10: -0.10}     # A-CT2: growth on top of the engine's own rule
+    domain: spending
+    importance: minor
+    available_from: "1952-01"
+    controversy: 0.2
+    controversy_by_variant: {up5: 0.15, up10: 0.25, cut10: 0.45}
+  wage_floor_step:
+    prefix: "labour.min_wage."
+    step: 0.10                 # A-CT3: a 10% raise of the floor (share of the current value)
+    variants: {raise: 1}
+    domain: labour
+    importance: minor
+    available_from: "1952-01"
+    controversy: 0.35
+  disaster_relief:
+    # F-1 (D12 4): relief after a flood as an executive measure; open when disaster damage is above 0.05; urgency is the damage (kit urgency)
+    domain: spending
+    kind: executive
+    importance: normal
+    available_from: "1952-01"
+    controversy: 0.1
+    annual_lakh: 20.0
