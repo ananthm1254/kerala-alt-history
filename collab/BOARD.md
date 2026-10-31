@@ -4,7 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
-| T-0077 | Real world 1952 and the 1952 proposal's checks (research) | cli (Gemini) | running | agy/T-0077 | for the 1952 year proposal |
+| T-0077 | Real world 1952 and the 1952 proposal's checks (research) | cli (Gemini) | review: audit needed | agy/T-0077 | 80 URLs; items 10 (TC prohibition 1950) and 11 (1952 defibring debate) not on their cited pages; clause-by-clause audit before merge |
 | T-0066..T-0074 | Phase C coding in one stacked batch, two passes: catalogue (72 canon entries), mirrors, government agent, budget, real bill flow, platforms, community orgs, firms, foreign, state capacity, identity (`collab/PHASE-C-BATCH.md`) | Sonnet subagent (one builder) | reviewed (merged) | worktree-agent-a4eda251ebe44b1aa | 792 pass; merged 3e48985. The agent makes only 2 choices in 1952-55 (cost outweighs weak appeal): calibration is gate C work. Open: Foreign.ask never called; firms MISSING-FLOW; forks.json not written; most new_params unread |
 | T-0067 | Phase C research: R-C-X (Parts 7-12 done, weak: 6/14 spot-checks pass), R-C-X2 (Parts 1-6, Gemini skipped them) | Gemini Task mode (the user) | partly done | — | intake `research/gemini/R-C-X-phaseC.md`; R-C-X2 being run by the user |
 | T-0076 | Phase C batch 3: agenda dynamics (preconditions, issue salience, platforms), budget baseline refit, recalibration, gate rerun (`collab/PHASE-C-BATCH-3.md`) | Sonnet subagent, finished by Claude | reviewed (merged) | worktree-agent-ab85b107bd6469702 | merged ac7e1be; 819 pass; gate C attempt 2: plausibility check passes, 5 forks; G-BT1 0.157 below bar; carries in collab/reports/T-0076.md |

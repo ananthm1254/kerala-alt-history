@@ -1,7 +1,7 @@
 ---
 period: 1952
 status: proposed (part 1)  # written 2026-10-31 by Claude; nothing here is canon until the user approves it
-summary: "Year proposal for 1952, part 1: the first year the government decides through the decision layer. The premises canon left open (prohibition, toddy, coir machines, a nuclear programme), the 1956 general election, the elected senate, the government's 1952 agenda, deficit financing and the ration, and the year's foreign menus."
+summary: "Year proposal for 1952, part 1 (with the user's additions J1-J4: a Communist populist surge, CIA and Soviet involvement, a planning board, export promotion): the first year the government decides through the decision layer. The premises canon left open (prohibition, toddy, coir machines, a nuclear programme), the 1956 general election, the elected senate, the government's 1952 agenda, deficit financing and the ration, and the year's foreign menus."
 sim_runs: [world-1951-03_1951-12-month-1951-am1-s1951, p1952-preview (sim/runs/_p1952_preview)]
 months: [1952/01, 1952/02, 1952/03, 1952/04, 1952/05, 1952/06, 1952/07, 1952/08, 1952/09, 1952/10, 1952/11, 1952/12]
 ---
@@ -147,6 +147,129 @@ answer on Sengulam and Canada's grant (October).
 
 ---
 
+### J. Your additions (2026-10-31)
+You added four directions. Below is how each would enter the World. Each one works through a cause the engines can
+compute, so its size comes from the simulation and is never set by hand. Each needs a build before the month run (listed
+in I).
+
+#### J1. A populist surge for the Communists, driven by boom wealth and led by a charismatic leader
+**The cause.** The Korean boom (1950–51) made planters, estate companies and produce traders rich. Wages and the ration
+rose far less, and in 1952 prices for growers fell while the new wealth stayed in view: estates bought, new cars and
+houses. Canon dampens this. The windfall duty took about half the export windfall into the Stabilisation Fund, and the
+Fund's money goes to schools, health and industry. The question is how much resentment is left after that.
+
+**How it would be modelled (a build).**
+- **A boom-inequality grievance.** For each year, compare plantation and trading surpluses (econ_m by sector, net of
+  the windfall duty) with wage growth. The gap feeds a grievance among workers, tenants and smallholders. That grievance
+  raises the class issue's salience and feeds the labour and land movements, which endorse the CPK.
+- **Party leaders with charisma.** Each party gets a leader with a charisma score from 0 to 1. A charismatic leader:
+  - adds to the party's appeal among voters who hold the grievance;
+  - speeds the spread of the movements the party leads.
+  - Leaders change through death, ouster or a rising rival, each a drawn hazard.
+- **Calibration.** Against the real 1957 Communist win in Kerala and the CPI's Malabar result in 1952 (CPI 6 of 29
+  Malabar seats, Congress 4: T-0077 item 4, not yet audited). Weak.
+
+| # | Question | Options | Evidence | Recommended |
+|---|---|---|---|---|
+| J1a | **Who leads the surge** | (a) **A. K. Gopalan** (real, b. 1904): canon's CPK leader in the Assembly since 1946, member for Payyanur, mover of the 1947 no-confidence motion and the 1949–50 land and wage bills; the real "AKG" was the party's great mass agitator *(to check)*; (b) **E. M. S. Namboodiripad** (real, b. 1909): the party's theorist and writer more than a crowd orator; in the World's 1951 draw he lost Mankada (see K); (c) **a new leader** (◆): for example a young coir-union organiser from Alappuzha, with a career the engines draw; (d) a rising-leader hazard decides | AKG fits a charisma-led, agitational surge. EMS fits a party that wins by organisation and programme. A new figure gives the most freedom but no grounding | **(a) AKG as the mass leader**, with charisma about 0.8 (weak). EMS (about 0.5) stays the strategist, and P. Krishna Pillai stays secretary. A rising-leader hazard can still produce a new figure later |
+| J1b | **The timing** | (a) **from 1952**: the grievance builds from the boom years (1950–51 surpluses are in canon's ledger); (b) from 1953, after the boom's fall is felt | The 1951 data already shows CPK vote intention up from 18% (1948) to 23.2% (December 1951) | **(a)** |
+
+**What it changes.** The CPK's share and seats in 1956 rise by whatever the engines produce. That makes the MMP trigger
+more likely to fire before 1956, as your 1951 direction foresaw ("MMP as a Congress defence against a CPK majority"). It
+also feeds J2.
+
+#### J2. CIA and Soviet involvement in Kerala's politics
+**The cause.** A sovereign Kerala with a strong Communist party sits beside India, on a sea route, and holds thorium
+sands. In real history both powers worked through parties, unions, the press and cultural fronts in South Asia. The claims
+about CIA money in Kerala in 1958–59 come later and are disputed in detail *(to check)*.
+
+**How it would be modelled (a build).** Two hidden actors, each with a budget that tracks the CPK's chance of power:
+- **The United States**, through the CIA and the US Information Service: money to the Congress and the community lists at
+  elections; support for anti-Communist unions, Catholic and NSS bodies, and friendly papers; scholarships and visits.
+  It is raised by the CPK's chance of a majority, the same measure as the "Western pressure" menu.
+- **The Soviet Union**, through the Cominform line and fraternal parties: money and newsprint for the CPK's press, Soviet
+  books and films, scholarships to Moscow, and front organisations (peace councils, friendship societies). It grows
+  when the CPK is near power, and it steers the party's line (as with the 1948 Calcutta Thesis and the 1949 return).
+- **Effects:** party resources at elections; union competition; press tone (approval); the CPK's line.
+- **An exposure hazard:** a scandal hurts the side exposed, and Kerala's relations with its sponsor.
+- **What the government can do,** as new catalogue entries: a party-funding disclosure law; a foreign-contributions
+  law (India's came in 1976 *(to check)*); a counter-intelligence branch in the police; or quiet tolerance.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| J2a | **Starting intensity, 1952** | (a) **low on both sides**: the CPK is far from a majority (Congress governs in 30 of 30 runs to 1956), so the money is small and rises with the threat; (b) already active at a high level | **(a)** |
+| J2b | **What the public learns** | (a) **nothing at first**: the actors are hidden, and only exposure draws put them in the record; (b) open from the start | **(a)**. The wiki marks covert items (◆, hidden) until they are exposed |
+
+#### J3. A planning board and five-year plans (indicative, not Soviet)
+**The model.** Indicative planning on the French pattern (the Monnet Plan's Commissariat général du Plan, 1946 *(to
+check)*), not Gosplan:
+- a small expert board advises the cabinet;
+- the plan sets public investment by sector and targets for the private sector, which it reaches through credit, tax
+  and licensing, not orders;
+- a mid-term review revises the plan.
+
+Next door, India's Planning Commission dates from March 1950 *(to check)*. Its First Plan was finalised on 8 December
+1952 with a public outlay of Rs 2,069 crore (T-0077 item 9, not yet audited). Ceylon had a six-year programme *(to
+check)*.
+
+**How it would be modelled (a build).**
+- **The plan:** a dated object with sector outlays and targets.
+- **The budget pass:** spending gains a pull toward the plan's shares; a soft constraint the government can break at a
+  cost to its standing.
+- **The Development Fund:** its 30/30/40 split becomes the plan's frame.
+- **Fulfilment:** a yearly fulfilment index feeds approval and the planners' revisions.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| J3a | **The body** | (a) **the Kerala Planning Board**, under a 1952 statute: the Prime Minister chairs; a full-time deputy chairman (an economist); members for industry, agriculture and labour; advisory only; (b) a commission with power over ministries' budgets (India's model); (c) a planning unit inside the Finance department | **(a)**. The people are proposed later as ◆ names, or real Kerala economists if research finds fitting ones |
+| J3b | **The first plan's period** | (a) **August 1953 to July 1958 (ME 1129–1133)**, drafted in 1952–53, with a short plan frame for 1952–53 in the budget; (b) April 1951–March 1956, matching India's | **(a)**. Kerala's budget year starts in August, and a plan drafted in 1952 cannot start in 1951 |
+| J3c | **How binding** | (a) **indicative**: the plan's shares pull the budget, but the cabinet can depart from them; (b) the plan's outlays are statutory ceilings | **(a)**, as you said: "not set in stone" |
+
+#### J4. Selling Kerala's goods in the West
+**The model.** An export promotion board.
+- **Precedents:** Ceylon's Tea Propaganda Board (1932); Japan's export trade research body (from 1951), later JETRO
+  (1958); India's export promotion councils (mid-1950s). *(All to check.)*
+- **What Kerala already has:** the Coir Export Board (1946), which holds the coir export monopoly (canon).
+- **What the board does:**
+  - trade offices in London, New York and Hamburg;
+  - stands at the big fairs, the British Industries Fair and others; neutrality lets Kerala go East too (Leipzig);
+  - quality marks and pre-shipment inspection;
+  - brand campaigns for coir mats and carpets, cashew kernels, tea, pepper and spices, rubber goods, and later frozen
+    seafood from the Neendakara project;
+  - export credit through the Industrial Bank.
+- **The aim:** move from raw produce toward finished goods.
+
+**How it would be modelled (a build).**
+- **A promotion stock:** spending builds it, and it decays.
+- **What the stock does:** it raises Kerala's share of Western demand and its price premium for each good, with a lag.
+- **Where the gains are larger:** for processed goods.
+- **The effect sizes** come from research on export-promotion returns. Until then they are a weak placeholder.
+- **The link to J1:** the gains go first to firms and planters, so they also feed the inequality grievance unless wages
+  follow.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| J4a | **The body and its money** | (a) **a Kerala Export Promotion Board** (1952): trade offices, fairs, quality marks and brands, about Rs 15–25 lakh a year (placeholder), from the Development Fund's industry account; (b) trade commissioners only, in the existing missions; (c) leave it to the firms and the Coir Export Board | **(a)** |
+| J4b | **Which goods first** | (a) **coir goods, cashew kernels, tea and pepper now; rubber goods and seafood as capacity comes**; (b) every export at once | **(a)** |
+
+### K. Found while preparing J (engineering, not canon)
+- **The politics engine's roster has lost the three real Communist leaders** (D11, approved 2026-10-20). In the approved
+  end-1951 World:
+  - A. K. Gopalan's record (Payyanur, 1946 and 1951) carries an invented name, "N. V. Prabhakaran";
+  - E. M. S. Namboodiripad's (Mankada, 1946; lost in 1951) carries "A. Seethi Haji";
+  - P. Krishna Pillai's record was reused for a Muslim League member elected for Kasaragod in 1951.
+
+  The 1947–50 pages name them correctly, from the legislature engine. The 1951 pages never name them, so no approved
+  text contradicts the fix.
+  - **The fix:** restore the three names; give the Kasaragod member a new record.
+  - **One detail for you:** in the World's approved 1951 draw, EMS lost Mankada. He leaves the Assembly and stays a party
+    leader outside it. I recommend keeping that draw.
+- **T-0077 (real 1952) is back but not yet merged.** Two of its 18 checks failed my spot-check. The cited pages say
+  nothing about the Travancore-Cochin Prohibition Act of 1950 (prohibition in six southern taluks) or about a 1952 fight
+  over coir defibring machines. Both lines were tagged [W] and may be invented, and the taluk list differs between the
+  file and the report. So A1 and A3 keep their evidence and recommendations. The task goes back for a clause-by-clause
+  audit, as T-0026 did, before any of it becomes canon.
+
 ### G. Scheduled 1952 events that need no decision
 - **World** (Kerala reacts through prices and diplomacy): George VI dies and Elizabeth II accedes (February); the Treaty
   of San Francisco comes into force (April); Egypt's revolution (July); Britain's first atomic test (October); the first
@@ -170,7 +293,20 @@ answer on Sengulam and Canada's grant (October).
 
 ### I. After approval
 1. Write `sim/steer/1952.yaml`: the premises (A), the election (B), the pins (D), the menus (F) and the decisions.
-2. Builds (one task): the senate in the legislature engine (C); deficit financing (E1); the ration subsidy (E2); the
-   prohibition entry (A1); the toddy workforce placeholder (A2).
+2. Builds:
+   - the senate in the legislature engine (C);
+   - deficit financing (E1);
+   - the ration subsidy (E2);
+   - the prohibition entry (A1);
+   - the toddy workforce placeholder (A2);
+   - the restored real CPK leaders (K).
+
+   A second, larger task covers your additions:
+   - the boom-inequality grievance and party leaders with charisma (J1);
+   - the covert actors and the exposure hazard (J2);
+   - the plan object and the plan's pull on the budget (J3);
+   - the export promotion stock (J4).
+
+   J1 and J4 need short research on their effect sizes first.
 3. Review T-0077 (real 1952). Any item whose facts change comes back to you.
 4. The 1952 month run (seed 1952), then the pages `timeline/1952/01`–`12` for batch approval.
