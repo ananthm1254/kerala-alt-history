@@ -548,6 +548,22 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-NG10-14 | K7 logit betas: relation 1.0, leverage -0.8, alignment 0.5, precedent 0.4, pressure -0.6 (weak) | params/foreign.yaml |
 | A-SC1-6 | State capacity (T-0073): six departments normalised to 1.0 at 1952-01 (no headcounts, NEEDS-DATA: R-C-CAP); attrition 0.4% a month, recruitment 10% of the vacancy, target follows the real budget head^0.8, corruption responds to real pay and vacancies, lead = lead / index | params/capacity_state.yaml |
 | A-ID1-6 | Identity (T-0074): national identity 0.70/0.65/0.55/0.35 for Travancore/Cochin/Malabar/Canara are priors, not data (NEEDS-DATA: R-C-CAP part 2); pull 0.004, push 0.03, siting hurt 0.15, hazard base 0.004-0.006 x (1 - n)^2 | params/identity.yaml |
+| A-GV10 | SUPERSEDED (T-0069b): bill passage is the real Legislature's. A `bill_introduced` event becomes a Bill on its agenda (bills.make fields, the catalogue id in `notes`); the Legislature's act is posted as `act_passed` with the instrument | engines/legislature.py, engines/government.py |
+| A-GV12 | Promise bias: the winning party's platform items get +1.0 in its government's U until the next election or ministry change (D5 6.1) | params/government.yaml |
+| A-GV18 | Identity term in U: w_ident 0.3 x (pressure at the entry's home division minus the mean of the others), for entries that name a `division`; weak | kits/agent.py |
+| A-GV19 | Disaster damage = this and next year's flood repair entries (Rs lakh) / 40, capped at 1; the urgency of the relief measure | params/government.yaml |
+| A-GV20 | An executive measure takes effect after 1 month (or cost.lead_months.implement) divided by the domain's capacity index, with the index as the effect ramp; params moves a numeric value only that share of the way | engines/government.py, engines/params.py |
+| A-GV21 | B2: when the Development Fund's industry account is under Rs 50 lakh the July budget puts Rs 100 lakh into it; weak | params/government.yaml |
+| A-GV22 | L-1: the deficit of the budget year is financed 70% by the cheapest of treasury bills (3.5%), loans (4.5%) and RBK advances (7.5%, including an inflation penalty) and 15% each by the others, posted as 12 monthly `loan` posts (instrument gov_debt_dom; legs by the pay rule); weak | params/government.yaml, params/ledger_legs.yaml |
+| A-CT5 | Transplants, mirrors and analogues carry no shift, stance or controversy from a source; A-CT6..9 fill them by rule | policy/catalogue |
+| A-CT6 | RULE for transplant, mirror, analogue and family entries (params/catalogue_priors.yaml; fields the entry sets are never changed; filled fields are listed in `prior_fields`): shift on the politics axes by domain x importance scale (minor 0.5, normal 1, major 1.5, critical 2), sign flipped when the instrument's growth or delta is negative | params/catalogue_priors.yaml, world/catalogue.py apply_priors |
+| A-CT7 | Cost prior by kind (act 5+2, programme 25+10, institution 20+8, executive 1+1, treaty 2+1, money measure 0 Rs lakh a year) x the importance scale; a family spending raise costs |growth| x Rs 1,000 lakh a year, a cut costs 0 | same |
+| A-CT8 | Controversy prior by importance (0.2, 0.3, 0.5, 0.7) when the entry has none; class and organisation stances by domain (land: owners -0.6, tenants +0.6, labourers +0.4, NSS -0.4, Syro-Malabar -0.3; labour, tax, spending, education, food, language, industry as in the file) | same |
+| A-CT9 | Politics key by domain for acts and programmes without one (land, labour, food, language) | same |
+| A-CT10 | Family disaster_relief: one repeatable executive measure, Rs 20 lakh, open when disaster damage exceeds 0.05 | policy/catalogue/_families.yaml |
+| A-FI6 | Firm strike risk by sector = person-days (persons x days of the labour engine's `strike` items, matched to a sector by unit-label keyword) in the trailing 12 months / 300,000, capped at 1; weak, NEEDS-DATA: R-C-FIRM | params/firms_agent.yaml |
+| A-FI7 | 60% of private firms' investment spending is wages paid to households (the L-1b `wage:firms_agent` post); state enterprises' capex is `gov_purchase:firms_agent`; weak | same |
+| A-NG-T | From 1952 the negotiations engine draws menus the foreign engine computes from params/negotiations/templates/ (logit weights, A-NG10..14); 1947-51 yearly files unchanged | engines/negotiations.py |
 
 ## Data gaps
 | Id | Gap | Effect |
