@@ -274,6 +274,9 @@ class Government(BaseEngine):
         world.put("government.ledger_rows", [], self.key)
         world.put("government.state", {"in_force": 0, "bills": 0, "family": self.family}, self.key)
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()      # off in the approved years: nothing to import
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         res = Result()
         if tick.label < self.cfg["active_from"]:

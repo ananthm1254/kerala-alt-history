@@ -52,6 +52,9 @@ class CapacityState(BaseEngine):
             return default
         return default if v is None else v
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()      # off in the approved years: nothing to import
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         res = Result()
         c = self.cfg

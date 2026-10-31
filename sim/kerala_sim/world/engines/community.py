@@ -66,6 +66,9 @@ class Community(BaseEngine):
                     out[org] = out.get(org, 0.0) - float(v)
         return out
 
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()      # off in the approved years: nothing to import
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         res = Result()
         c = self.cfg
