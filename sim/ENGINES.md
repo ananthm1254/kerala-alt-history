@@ -619,3 +619,4 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-SN6 | the lot: n//2 seats per division take the short term (odd seats alternate, Cochin then Malabar): 20 retire 1956 | | weak (C4 approved the half; the odd-seat split is Claude's) |
 | A-SN7 | from 1952-01 until the Senate sits (1953-03) the State Council passes every bill | | C4 approved; canon gives the Council no recorded votes |
 Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses `council_division`; money bills delay 1 month, others 6; a rejected constitutional bill is defeated.
+| A-LB-11 | toddy tappers as a labour unit from 1952-01: workforce 50 thousand (premises_1952.yaml A-PR2 placeholder), density 0.25, militancy 1.0, first round 1953-03; share = workforce / coconut-sector workers | density 0.1-0.4 | weak: Claude (NEEDS-DATA: tapper count, T-0077) |

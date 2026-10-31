@@ -47,3 +47,7 @@ cost_push: {omega: 0.5, push_from: "1952-01", sectors: [trade_transport_tourism,
 # (A-EC43b); demography.act is not used (it classes everyone aged 15+ as occupied and is the electorate's class table). Unemployment = 1 - employed / force,
 # employed = the plan's workers by sector (econ_m employment).
 labour_force: {working_ages: [15, 60]}
+# T-0078 item 7 (A2, approved 2026-10-31): the toddy tappers, a unit from 1952-01 once `labour.toddy.workforce_k` (policy/params/premises_1952.yaml) is above zero.
+# share = workforce / the coconut sector's workers in the plan. Weak (A-LB-11); the tapper count itself is NEEDS-DATA (A-PR2, T-0077 is researching it).
+late_units:
+  toddy: {label: "toddy tappers (the coconut districts)", sector: coconut_coir, density: 0.25, militancy: 1.0, last: "1951-12", first_due: "1953-03", from: "1952-01", workforce_param: "labour.toddy.workforce_k"}

@@ -178,6 +178,7 @@ class Labour(BaseEngine):
             self.emp_sector = (np.asarray(view.plan.core.L, float)[0] * 1000.0).tolist()
         sectors = self._sector_names()
         emp_sector = np.asarray(self.emp_sector) if self.emp_sector is not None else None
+        self._late_units(world, tick, sectors, emp_sector)
         cap = self._capacity(world)
         events, bus = [], []
         struck_now = False
@@ -223,6 +224,23 @@ class Labour(BaseEngine):
         ind = {"labour_unemployment_pct": round(100 * month["unemployment_rate"], 3), "agri_wage_index": round(month["agri_wage_index"], 4)}
         return Result(events=events, bus=bus, indicators=ind,
                       assumptions=[f"A-LB-{i}" for i in range(1, 11)])
+
+    def _late_units(self, world, tick, sectors, emp_sector) -> None:
+        """T-0078 item 7 (A-LB-11): units that open after the handover. The unit's members are the premise's workforce (thousand) in the sector's
+        workers, so its share is workforce / the sector's workers in the plan. Added to this engine's unit table once, after the 1949-51 conditioning."""
+        for name, u in (self.cfg.get("late_units") or {}).items():
+            if name in self.cfg["units"] or tick.label < u["from"] or emp_sector is None:
+                continue
+            try:
+                wf = float(world.param(u["workforce_param"], tick.label))
+            except Exception:
+                wf = 0.0
+            n = float(emp_sector[sectors.index(u["sector"])])
+            if wf <= 0.0 or n <= 0.0:
+                continue
+            self.cfg["units"][name] = {k: v for k, v in u.items() if k not in ("from", "workforce_param")} | {"share": round(min(1.0, wf * 1000.0 / n), 4)}
+            if name not in self.units:
+                self.units[name] = {"W": 1.0, "last": u["last"], "next": u["first_due"], "mil": u["militancy"] * self.m52}
 
     def _event(self, tick, day, text, unit, causes) -> dict:
         return {"date": f"{day} {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": day, "section": "economy", "marker": "S",
