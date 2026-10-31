@@ -871,3 +871,55 @@
   controversy: 0.1
   stances: {class: {labourer: 0.6, tenant: 0.4}, community: {bonded: 0.5}}
   evidence: ["research/gemini/R-C-X-phaseC.md A23 [!] (internally inconsistent count (100 houses x 960 panchayats), not used; supported with mass participation)"]
+
+# ---------------------------------------------------------------- T-0068b item 3: Ceylon analogues added for G-BT2 (dated rows [S] or in research/real-ceylon-srilanka-1948-2009.md)
+- id: constitution.citizenship_by_descent_proof_1948
+  title: "Citizenship by descent only on proof of two generations of birth (Ceylon Citizenship Act, Aug 1948)"
+  domain: constitution
+  kind: act
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Ceylon Citizenship Act No. 18 of 1948, passed 20 Aug 1948, effective 15 Nov 1948"]}
+  available: {from: "1948-08"}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 1 [S]"]
+
+- id: constitution.residents_citizenship_registration_1949
+  title: "Registration of resident aliens for citizenship on a long residence test (Ceylon, Feb 1949)"
+  domain: constitution
+  kind: act
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Ceylon Indian and Pakistani Residents (Citizenship) Act No. 3 of 1949, passed 28 Feb 1949; Parliamentary Elections (Amendment) Act No. 48 of 1949"]}
+  available: {from: "1949-02", requires: [constitution.citizenship_by_descent_proof_1948]}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 1 [S]"]
+
+- id: foreign.citizenship_and_repatriation_pact_1964
+  title: "Pact with the neighbour on citizenship for one stateless group and repatriation of another (Sirima-Shastri, 30 Oct 1964)"
+  domain: foreign
+  kind: treaty_initiative
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Indo-Ceylon Agreement of 30 Oct 1964: 300,000 granted citizenship, 525,000 repatriated"]}
+  available: {from: "1964-10"}
+  importance: major
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 2 [S]", "research/gemini/R-C-X-phaseC.md S13 [S] (both figures confirmed)"]
+
+- id: constitution.republic_constitution_dominion_severed_1972
+  title: "A republican constitution severing dominion status, with a foremost place for the majority religion (Ceylon, May 1972)"
+  domain: constitution
+  kind: act
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["First Republican Constitution of Sri Lanka, adopted 22 May 1972"]}
+  available: {from: "1972-05"}
+  importance: critical
+  evidence: ["research/real-ceylon-srilanka-1948-2009.md section 5 [W]", "research/gemini/R-C-X-phaseC.md S15 [W]"]
+
+- id: land.ceiling_with_state_acquisition_1972
+  title: "Land ceiling of 50 acres with acquisition of the surplus by a commission (Ceylon Land Reform Law, Aug 1972)"
+  domain: land
+  kind: act
+  origin: analogue
+  real: {kerala: null, india: null, analogues: ["Land Reform Law No. 1 of 1972: 563,411 acres acquired under the Land Reform Commission"]}
+  available: {from: "1972-08"}
+  importance: major
+  politics: land_ceiling_redistribution
+  evidence: ["research/gemini/R-C-X-phaseC.md S16 [S] (the Act and the acreage confirmed at source; the 50-acre ceiling was not checked and is not used)"]

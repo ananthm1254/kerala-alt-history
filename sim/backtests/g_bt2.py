@@ -1,40 +1,43 @@
-"""G-BT2 (T-0069): the Ceylon sequence. Ceylon's dated policy turns in research/real-ceylon-srilanka-1948-2009.md are the
-analogue entries in the catalogue (Sinhala Only Act 1956-06, devaluation with sterling 1967-11, FEEC 1968-05, the 1977
-liberalisation 1977-11, the zone 1978, food stamps 1979). The test here is of order and spacing: the entries open in the real
-order, and an agent run over 1956-1979 that adopts them keeps the real order (a policy never precedes one it `requires`).
-Only the dated items of that file are used; the rest of the sequence (the 1958 riots, the 1971 insurrection, the 1972
-constitution) are events, not catalogue entries: NEEDS-DATA: R-C-BT for event-to-policy links. Run from sim/.
+"""G-BT2 (D5 section 10, T-0068b item 3): the sovereign comparator, Ceylon 1948-77.
+
+Same harness as G-BT1 on the Ceylon rows of `gbt_fixtures.yaml` that are [S] at source or agreed by two repo sources (the repo's Ceylon file and
+R-C-X Part 7b), the analogue entries plus the decoys, and Ceylon's governments (UNP -> congress family; MEP, SLFP and the United Front ->
+socialist family; the election months are general knowledge, NEEDS-CHECK). A second check keeps the old order test: the analogue entries
+carry the real dates of the rows, in the real order. Run from sim/: `python -m backtests.g_bt2 [n_seeds]`.
 """
 from __future__ import annotations
 
+import sys
+
+from backtests.gbt_real import Harness, fixture
 from kerala_sim.world.catalogue import Catalogue
 
-SEQUENCE = [
-    ("language.sinhala_only_style_official_language", "1956-06"),
-    ("money.devalue_with_sterling_1967", "1967-11"),
-    ("money.dual_exchange_rate_feec", "1968-05"),
-    ("trade.export_led_liberalisation_1977", "1977-11"),
-    ("industry.export_processing_zone_1978", "1978-01"),
-    ("food.targeted_food_stamps_1979", "1979-01"),
-]
+ORIGINS = ("analogue",)
 
 
-def run_bt2(cat: Catalogue | None = None) -> dict:
+def order_check(cat: Catalogue | None = None) -> dict:
     cat = cat or Catalogue.load()
-    rows, ok = [], True
-    prev = ""
-    for cid, date in SEQUENCE:
-        e = cat.by_id.get(cid)
+    prev, ok, rows = "", True, []
+    for r in fixture("ceylon")["rows"]:
+        e = cat.by_id.get(r["id"])
         got = (e.get("available") or {}).get("from") if e else None
-        in_order = bool(got) and got == date and got >= prev
+        in_order = bool(got) and got == r["date"] and got >= prev
         ok = ok and in_order
-        rows.append({"id": cid, "expected": date, "catalogue": got, "in_order": in_order})
+        rows.append({"id": r["id"], "expected": r["date"], "catalogue": got, "in_order": in_order})
         prev = got or prev
     return {"rows": rows, "ok": ok}
 
 
+def run_bt2(n_seeds: int = 30, cfg: dict | None = None, harness: Harness | None = None) -> dict:
+    h = harness or Harness("ceylon", ORIGINS, cfg=cfg)
+    out = h.score(n_seeds, "agent", cfg)
+    base = h.score(n_seeds, "random", cfg)
+    return {"agent": out, "random": base, "bar": 0.50, "pass": out["score"] >= 0.50, "n_rows": len(h.rows), "order": order_check()}
+
+
 if __name__ == "__main__":
-    out = run_bt2()
-    for r in out["rows"]:
-        print(r)
-    print("OK" if out["ok"] else "MISMATCH")
+    r = run_bt2(int(sys.argv[1]) if len(sys.argv) > 1 else 30)
+    a, b = r["agent"], r["random"]
+    print(f"G-BT2: agent {a['score']:.3f} (sd {a['sd']:.3f}) against random {b['score']:.3f}; {r['n_rows']} Ceylon rows; order check {'OK' if r['order']['ok'] else 'MISMATCH'}")
+    for k, v in a["rows"].items():
+        print(f"  {v:.2f}  (random {b['rows'][k]:.2f})  {k}")

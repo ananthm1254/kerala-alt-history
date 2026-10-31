@@ -104,7 +104,7 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
     room = max(float(ctx.get("fiscal_room_lakh") or 0.0), float(cfg["fiscal_room_floor_lakh"]))
     cost = entry.get("cost") or {}
     gain = float((ctx.get("revenue") or {}).get(entry.get("id"), 0.0))     # T-0068b: a tax step's yearly revenue is a negative cost
-    t["cost"] = float(cfg.get("cost_scale", 1.0)) * (float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) - gain) / room
+    t["cost"] = (float((cost.get("setup_lakh") or 0.0) + (cost.get("annual_lakh") or 0.0)) - gain) / room
     partners = ctx.get("partners") or {}
     t["veto"] = sum(float(share) * max(0.0, -float((stances.get("parties") or {}).get(k, 0.0)) - 0.5) for k, share in partners.items())
     orgs = stances.get("orgs") or {}
@@ -117,10 +117,15 @@ def utility(entry: dict, ctx: dict, w: dict, cfg: dict, policies: dict) -> tuple
         others = [v for d, v in pr.items() if d != home]
         t["ident"] = float(pr[home]) - sum(others) / len(others)
     t["base"] = float((cfg.get("base_appeal") or {}).get(entry.get("importance"), 0.0))      # A-GV16 (weak): momentum of an entry with no modelled effect
-    U = (w["w_ideo"] * t["ideo"] + w["w_vote"] * t["vote"] + w["w_press"] * t["press"] + w["w_crisis"] * t["crisis"]
-         + w["w_for"] * t["for"] - w["w_cost"] * t["cost"] - w["w_veto"] * t["veto"] - w["w_ally"] * t["ally"]
-         + w["w_lead"] * t["lead"] + t["bias"] + t["base"] + float(cfg.get("w_ident", 0.0)) * t["ident"])
-    return float(U), {k: round(v, 6) for k, v in t.items()}
+    return combine(t, w, cfg), {k: round(v, 6) for k, v in t.items()}
+
+
+def combine(t: dict, w: dict, cfg: dict) -> float:
+    """U from the terms (D5 4.2). Split from `utility` so that a calibration can re-weight cached terms. `cost_scale` (A-GV23) scales the cost term and
+    `base_scale` (A-GV16) the base appeal; both are fitted at calibration (T-0068b item 4)."""
+    return float(w["w_ideo"] * t["ideo"] + w["w_vote"] * t["vote"] + w["w_press"] * t["press"] + w["w_crisis"] * t["crisis"]
+                 + w["w_for"] * t["for"] - float(cfg.get("cost_scale", 1.0)) * w["w_cost"] * t["cost"] - w["w_veto"] * t["veto"] - w["w_ally"] * t["ally"]
+                 + w["w_lead"] * t["lead"] + t["bias"] + float(cfg.get("base_scale", 1.0)) * t["base"] + float(cfg.get("w_ident", 0.0)) * t["ident"])
 
 
 def softmax(scores: list[float], temperature: float) -> list[float]:
