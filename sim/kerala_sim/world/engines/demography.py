@@ -642,11 +642,37 @@ class Demography(BaseEngine):
             self.offsets[y] = plain
             assumptions.append(f"A-CC-demography-{y}")
         else:
-            off = Offsets.unit()
+            off = self._native_level(y)
             self.offsets[y] = {**off.to_plain(), "from_month": m}
+            if y > max(cond_years) and self.core.cond.get("native_fertility_level", {}).get("enabled"):
+                assumptions.append("A-DM-C")
         self.off = off
         self.year_log[y] = {"births": np.zeros(4), "deaths": np.zeros(4), "from_month": m}
         return assumptions
+
+    def _native_level(self, y: int) -> Offsets:
+        """D-1 (gate B carry, T-0075a item 6; A-DM-C): from the year after the conditioned span the native fertility is the base ASFR times the
+        geometric mean of the conditioned years' fertility offsets, per division and group, so that 1952 continues 1951 (the native base
+        fertility is 6-14% below canon's, which dropped the crude birth rate from 42.8 to 39.2 at the handover). Mortality stays at the base rate (1.0).
+        Before the span, or with the switch off, the offsets are 1.0."""
+        spec = self.core.cond.get("native_fertility_level") or {}
+        cond_years = self.core.cond["years"]
+        if not spec.get("enabled") or y <= max(cond_years):
+            return Offsets.unit()
+        tab = spec.get("table")
+        if tab:
+            return Offsets(np.ones(4), np.array([[float(x) for x in tab[dv]] for dv in DIVS]), "native")
+        logs = np.zeros((4, 3))
+        n = 0
+        for cy in spec.get("from_years") or cond_years:
+            rec = self.offsets.get(int(cy))
+            if not rec or "fertility" not in rec:
+                continue
+            logs += np.log(np.array([[float(rec["fertility"][DIVS[d]][GROUPS[g]]) for g in range(3)] for d in range(4)]))
+            n += 1
+        if n == 0:
+            return Offsets.unit()
+        return Offsets(np.ones(4), np.exp(logs / n), "native")
 
     def _community_shares(self) -> dict:
         t = self.core.aggregate().sum(axis=(1, 2))                    # (4, 5)
