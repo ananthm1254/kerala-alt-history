@@ -69,6 +69,8 @@ budget:
   family_priority:                # A-GV13: priority of each head by party family (default 1.0)
     communist: {"schools and the university": 1.3, "institutions (health, research, KIRI)": 1.3, "public works": 1.0}
     congress: {"general administration and police": 1.1}
+  save_pressure: 2.0              # A-GV24 (T-0068b item 5): the value of saving the fiscal room, times w_cost, against the gain of a step; 0 = spend the whole envelope (batch 1). Fitted to the 1950-51 budget check
+  spend_weight: 1.0
   wire_econ: true                 # T-0069b: econ reads government.ledger_rows for plan years from 1953 (the ME 1128 budget, July 1952)
 
 # Fork detection (D5 section 9, D6 section 4)

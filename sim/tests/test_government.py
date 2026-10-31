@@ -132,7 +132,7 @@ def test_engine_executive_pass_queues_picks_and_releases_policy_adopted_after_th
         res = type("R", (), {"bus": [], "posts": [], "draws": []})()
         g._release_exec(Tick(int(q["due"][:4]), int(q["due"][5:])), res)
         out += res.bus
-    assert {e["kind"] for e in out} <= {"policy_adopted"} and all(e["policy"] in g.in_force for e in out)
+    assert {e["kind"] for e in out} <= {"policy_adopted"} and all(e["policy"] in g.in_force or g._cat().get(e["policy"]).get("repeatable") for e in out)
 
 
 def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():
@@ -140,7 +140,7 @@ def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():
     g, w, r = _run("1952-07", vals)
     b = w.put_log["government.budget"]
     assert b["by"] == "budget:1952" and b["envelope_lakh"] > 0
-    assert abs(sum(b["delta"].values()) - b["envelope_lakh"]) <= CFG["budget"]["step_lakh"]
+    assert 0 < sum(b["delta"].values()) <= b["envelope_lakh"] + CFG["budget"]["step_lakh"]          # T-0068b item 5: the envelope is a choice, part of it is saved
     assert w.put_log["government.ledger_rows"] and all(r_["source"] == "budget:1952" for r_ in w.put_log["government.ledger_rows"])
 
 

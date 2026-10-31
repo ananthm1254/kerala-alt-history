@@ -52,3 +52,13 @@ crown_powers_curtailed:      # constitutional amendment reducing the ruler's res
   effects:
     - {target: null, grievance: {crown: -0.10}}
     - {target: {community: [savarna]}, approval: -0.03}
+
+# T-0068b item 4: the burden of a tax change (family tax_rate_step). A raise costs approval among the people who pay; a cut earns it. Weak (A-PO-PL).
+tax_raised:
+  effects:
+    - {target: {class: [business, middle]}, grievance: {prices: 0.05}, approval: -0.04}
+    - {target: {class: [owner]}, approval: -0.02}
+tax_cut:
+  effects:
+    - {target: {class: [business, middle]}, grievance: {prices: -0.05}, approval: 0.04}
+    - {target: {class: [owner]}, approval: 0.02}

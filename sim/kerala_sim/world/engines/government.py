@@ -25,6 +25,10 @@ from ..kits import agent as ag
 ACT_KINDS = ("act",)
 
 
+def _months(label: str) -> int:
+    return int(label[:4]) * 12 + int(label[5:]) - 1
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
@@ -158,6 +162,11 @@ class Government(BaseEngine):
             if exclude_kinds is not None and k in exclude_kinds:
                 continue
             if any(b["id"] == i for b in self.bills):
+                continue
+            cd = self._cat().get(i).get("cooldown_months")          # a repeatable step (a tax rate, a wage floor) is offered again after its cooldown
+            if cd and i in self.adopted_at and _months(tick.label) - _months(self.adopted_at[i]) < int(cd):
+                continue
+            if cd and any(q["id"] == i for q in self.pending_exec):
                 continue
             e_ = self._cat().get(i)
             if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and e_.get("domain") == "spending" and not e_.get("relief"):
@@ -356,7 +365,7 @@ class Government(BaseEngine):
 
     def _adopt(self, tick, entry_id, res, kind_event="policy_adopted", ramp=1.0, world=None) -> None:
         e = self._cat().get(entry_id)
-        if not e.get("relief") and entry_id not in self.in_force:
+        if not (e.get("relief") or e.get("repeatable")) and entry_id not in self.in_force:
             self.in_force.append(entry_id)
         if not e.get("relief"):
             self.adopted_at[entry_id] = tick.label
@@ -461,7 +470,9 @@ class Government(BaseEngine):
         heads_all = heads
         heads = {h: v for h, v in heads_all.items() if h in allowed}
         need = {h: v for h, v in heads.items()}
-        delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]))
+        save_w = float(ag.weights_for(self.family, self.cfg)["w_cost"]) * float(b.get("save_pressure", 0.0))      # A-GV24: the value of saving the room
+        delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]),
+                            float(b.get("spend_weight", 1.0)), save_w)
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}

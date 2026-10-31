@@ -181,6 +181,7 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
                 "importance": spec.get("importance", "minor"),
                 "available": {"from": spec.get("available_from", "1952-01")},
                 "controversy": spec.get("controversy"), "stances": spec.get("stances"), "shift": spec.get("shift"),
+                "repeatable": spec.get("repeatable"), "cooldown_months": spec.get("cooldown_months"), "politics": spec.get("politics"),
                 "evidence": [f"_families.yaml {fam}: weak assumption A-CT (ENGINES.md)"]}
         n = 0
         if fam == "disaster_relief":
@@ -215,6 +216,8 @@ def generate_family_entries(families: dict, tree: ParamTree, heads: list[str]) -
                         ins["relative"] = True              # a share of the current value (a wage floor raised by 10%)
                     e = dict(base, id=f"family.{fam}.{p}.{var}", title=f"{p}: {var} by {step}",
                              instrument=[ins])
+                    if (spec.get("politics_by_variant") or {}).get(var):
+                        e["politics"] = spec["politics_by_variant"][var]
                     out.append({k: v for k, v in e.items() if v is not None})
                     n += 1
         counts[fam] = n

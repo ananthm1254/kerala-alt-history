@@ -185,11 +185,13 @@ def ensemble_unstable(choices_by_seed: list[list[str]], below: float = 0.6) -> d
 
 # ---------------------------------------------------------------- the budget (D5 section 5)
 def allocate(envelope_lakh: float, heads: dict, need: dict, priority: dict, step: float, diminishing: float,
-             cut_cap: float) -> dict:
+             cut_cap: float, spend_weight: float = 1.0, save_weight: float = 0.0) -> dict:
     """Steps 3 of D5 5: split the discretionary envelope across heads by marginal utility, greedy in `step` lakh.
     heads {head: level_lakh}; need {head: need level}; priority {head: weight}. The gain of one more step in a head is
     priority x (level / need)^-diminishing x step. A negative envelope cuts the heads with the lowest gain per lakh,
-    each by at most cut_cap of its level. Returns {head: delta_lakh}."""
+    each by at most cut_cap of its level. The envelope is a choice (T-0068b item 5): with `save_weight` > 0 a step is spent only while
+    spend_weight x gain >= save_weight x (spent + step) / envelope, i.e. while the value of the step in the head beats the value of saving the
+    fiscal room, which rises with the share of the room already used (the fiscal-room term of U). Returns {head: delta_lakh}."""
     delta = dict.fromkeys(heads, 0.0)
     level = dict(heads)
 
@@ -198,8 +200,10 @@ def allocate(envelope_lakh: float, heads: dict, need: dict, priority: dict, step
 
     if envelope_lakh >= 0:
         n = int(envelope_lakh // step)
-        for _ in range(n):
+        for k in range(n):
             h = max(sorted(level), key=gain)
+            if save_weight > 0 and spend_weight * gain(h) < save_weight * ((k + 1) * step) / envelope_lakh:
+                break
             level[h] += step
             delta[h] += step
     else:
