@@ -1,0 +1,89 @@
+# K7 menus for 1952 (T-0078 item 5). The seven menus of timeline/1952/_year.md section F, approved by the user 2026-10-31 ("Approve as recommended",
+# F1 a). Base weights are Claude's (A-NG3, weak); the foreign engine scales them by relations, leverage and outside pressure. The two 1951 menus that run
+# on into 1952 (the World Bank's answer on Sengulam; Canada's grant in October) stay in 1951.yaml as they are. Drawn once at the first native month of
+# 1952, in this order (A-NG1); each outcome comes back to the user as a proposal until the 1952 months are approved (A-NG2).
+year: "1952"
+seed_offset: 2
+menus:
+  - key: us_technical
+    title: "A US technical co-operation agreement (Point Four)"
+    options:
+      "signed": 0.40
+      "talks only": 0.40
+      "none": 0.20
+    month: "1952-03"
+    effects:
+      "signed":
+        - {kind: fact, name: us_point_four, value: "agreement signed"}
+        - {kind: news, months: 3, approval: 0.004}
+      "talks only": [{kind: fact, name: us_point_four, value: "talks only"}]
+      "none": [{kind: fact, name: us_point_four, value: "none"}]
+
+  - key: burma_rice_1952
+    title: "Burma's rice contract for 1952"
+    options:
+      "most of the contract": 0.60
+      "about half": 0.30
+      "deliveries stop": 0.10
+    month: "1952-04"
+    effects:
+      "most of the contract": [{kind: import_cap, mult: 0.9, to: "1952-12"}]
+      "about half": [{kind: import_cap, mult: 0.75, to: "1952-12"}]
+      "deliveries stop":
+        - {kind: import_cap, mult: 0.55, to: "1952-12"}
+        - {kind: news, months: 3, approval: -0.006}
+
+  - key: ioc
+    title: "The Kerala Olympic Committee's application to the IOC"
+    options:
+      "recognised before Helsinki": 0.55
+      "recognised after Helsinki": 0.35
+      "refused": 0.10
+    month: "1952-05"
+    effects:
+      "recognised before Helsinki": [{kind: fact, name: ioc_status, value: "recognised before Helsinki"}]
+      "recognised after Helsinki": [{kind: fact, name: ioc_status, value: "recognised after Helsinki"}]
+      "refused": [{kind: fact, name: ioc_status, value: "refused"}]
+
+  - key: siam_rice_1952
+    title: "Rice contract with Siam for 1952"
+    options:
+      "renewed": 0.65
+      "reduced": 0.25
+      "spot only": 0.10
+    month: "1952-06"
+    effects:
+      "reduced": [{kind: import_cap, mult: 0.95, to: "1952-12"}]
+      "spot only": [{kind: import_cap, mult: 0.9, to: "1952-12"}]
+
+  - key: pakistan_legation
+    title: "Raising the Karachi trade commission to a legation"
+    options:
+      "agreed": 0.30
+      "deferred": 0.70
+    month: "1952-07"
+    effects:
+      "agreed": [{kind: registry, registry: foreign_relations, item: Pakistan, field: level, value: "legation (1952)"}]
+
+  - key: japan_trade
+    title: "A trade arrangement with Japan once the peace treaty is in force"
+    options:
+      "most-favoured-nation treatment within the year": 0.45
+      "talks run into 1953": 0.45
+      "nothing": 0.10
+    month: "1952-09"
+    effects:
+      "most-favoured-nation treatment within the year":
+        - {kind: fact, name: japan_trade_mfn, value: true}
+        - {kind: registry, registry: foreign_relations, item: Japan, field: trade, value: "most-favoured-nation treatment (1952)"}
+
+  - key: mahe_1952
+    title: "France's position on Mahe, after it withdrew its offer in October 1951"
+    options:
+      "silence": 0.70
+      "France offers talks again": 0.10
+      "France ties Mahe to its talks with India": 0.20
+    month: "1952-10"
+    effects:
+      "France offers talks again": [{kind: fact, name: mahe_status, value: "talks offered again (1952)"}]
+      "France ties Mahe to its talks with India": [{kind: fact, name: mahe_status, value: "tied to France-India talks (1952)"}]
