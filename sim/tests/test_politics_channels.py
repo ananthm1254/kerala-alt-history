@@ -53,7 +53,7 @@ def test_the_engine_lists_its_handles_and_a_1952_world_holds_u0(tmp_path):
     from _plant import world_before_june
     w = world_before_june()
     pol = w.by_key["politics"]
-    assert set(pol.handles) == {"strike", "flood", "bank_failed", "load_shedding", "wage_settlement"}
+    assert set(pol.handles) == {"strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted"}
     assert pol._u0 > 0.0
     pol.save(tmp_path)
     other = Politics()

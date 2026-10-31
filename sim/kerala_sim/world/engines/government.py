@@ -65,7 +65,12 @@ class Government(BaseEngine):
         try:
             v = world.get(path, self.key)
         except KeyError:
-            return default
+            v = None
+            if path.startswith("~"):      # a World loaded mid-run has no lag store: the held value of a later-phase owner is last month's
+                try:
+                    v = world.get(path[1:], self.key)
+                except KeyError:
+                    v = None
         return default if v is None else v
 
     def _coalition(self, world) -> tuple[list[dict], dict]:
@@ -84,14 +89,14 @@ class Government(BaseEngine):
         out, partners = [], {}
         for p in gov:
             share = seats.get(p.key, 0) / total if seats else 1.0 / max(1, len(gov))
-            out.append({"key": p.key, "pos": [float(x) for x in p.pos], "seat_share": share})
+            out.append({"key": p.key, "pos": [round(float(x), 4) for x in p.pos], "seat_share": share})   # 4 dp: a saved politics world stores positions rounded
         if gov:
             lead = max(gov, key=lambda p: seats.get(p.key, 0))
             self.family = ag.family_of(lead.name, self.cfg)
             partners = {c["key"]: c["seat_share"] for c in out if c["key"] != lead.key}
         if not any(self.s0) and getattr(pw, "X", None) is not None:
             try:
-                self.s0 = [float(x) for x in np.nanmean(np.asarray(pw.X, float).reshape(-1, len(ag.AXES)), axis=0)]
+                self.s0 = [round(float(x), 4) for x in np.nanmean(np.asarray(pw.X, float).reshape(-1, len(ag.AXES)), axis=0)]
             except Exception:
                 pass
         return out, partners
@@ -270,7 +275,7 @@ class Government(BaseEngine):
             w = ag.weights_for(ag.family_of(p.name, self.cfg), self.cfg)
             if not p.in_gov:
                 w = dict(w, w_cost=0.0, w_veto=0.0)               # no fiscal term for the opposition
-            ctx = dict(ctx0, coalition=[{"pos": [float(x) for x in p.pos], "seat_share": 1.0}], partners={})
+            ctx = dict(ctx0, coalition=[{"pos": [round(float(x), 4) for x in p.pos], "seat_share": 1.0}], partners={})
             sc = sorted(((i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids), key=lambda x: (-x[1], x[0]))
             self.platforms[p.key] = [i for i, u in sc[: int(self.cfg["platform_size"])] if u > 0]
         self.bias = {}                                            # the previous winner's promises lapse

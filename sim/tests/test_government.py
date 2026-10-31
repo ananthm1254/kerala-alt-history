@@ -136,7 +136,7 @@ def test_engine_executive_pass_queues_picks_and_releases_policy_adopted_after_th
 
 
 def test_engine_budget_pass_in_july_writes_document_and_ledger_rows():
-    vals = {"~econ.budget": {"year": 1952, "revenue": 2725, "expenditure": 2567, "heads": {"schools": 500.0, "health": 100.0, "works": 300.0}}}
+    vals = {"~econ.budget": {"year": 1952, "revenue": 2725, "expenditure": 2567, "heads": {"schools and the university": 500.0, "institutions (health, research, KIRI)": 100.0, "public works": 300.0}}}
     g, w, r = _run("1952-07", vals)
     b = w.put_log["government.budget"]
     assert b["by"] == "budget:1952" and b["envelope_lakh"] > 0
