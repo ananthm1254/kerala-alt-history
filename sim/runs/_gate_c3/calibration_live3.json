@@ -1,0 +1,1586 @@
+[
+ {
+  "threshold": 0.1,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 5,
+   "1955": 5,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.48,
+   0.63
+  ],
+  "chosen": 46,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 2,
+   "1955": 4,
+   "1956": 5
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.52
+  ],
+  "chosen": 33,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 3,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 3,
+   "1955": 5,
+   "1956": 15
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.53,
+   0.66
+  ],
+  "chosen": 43,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 2,
+   "1955": 4,
+   "1956": 5
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.54
+  ],
+  "chosen": 33,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 0,
+   "1954": 4,
+   "1955": 3,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 1
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.5,
+   0.62
+  ],
+  "chosen": 45,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 3,
+   "1955": 0,
+   "1956": 6
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.6
+  ],
+  "chosen": 26,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 1,
+   "1954": 4,
+   "1955": 3,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.59
+  ],
+  "chosen": 44,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 3,
+   "1955": 0,
+   "1956": 6
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.6
+  ],
+  "chosen": 26,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1524
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 14,
+   "1953": 0,
+   "1954": 4,
+   "1955": 3,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 1
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.63
+  ],
+  "chosen": 46,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 0,
+   "1954": 4,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.6
+  ],
+  "chosen": 45,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.181
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 14,
+   "1953": 0,
+   "1954": 4,
+   "1955": 3,
+   "1956": 15
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 1
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.49,
+   0.63
+  ],
+  "chosen": 45,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1476
+ },
+ {
+  "threshold": 0.1,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 0,
+   "1954": 4,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.51,
+   0.59
+  ],
+  "chosen": 45,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 0,
+   "1955": 8,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.85,
+   0.5
+  ],
+  "chosen": 47,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 0,
+   "1955": 2,
+   "1956": 7
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 28,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 0,
+   "1955": 6,
+   "1956": 15
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.86,
+   0.51
+  ],
+  "chosen": 44,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 3,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 0,
+   "1955": 2,
+   "1956": 8
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 32,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 8,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.47
+  ],
+  "chosen": 47,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 0,
+   "1955": 5,
+   "1956": 6
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.47
+  ],
+  "chosen": 31,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 3,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 11,
+   "1953": 1,
+   "1954": 0,
+   "1955": 8,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.48
+  ],
+  "chosen": 47,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 0,
+   "1955": 5,
+   "1956": 6
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.47
+  ],
+  "chosen": 31,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 3,
+  "g_bt1": 0.1524
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 1,
+   "1954": 0,
+   "1955": 9,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.48
+  ],
+  "chosen": 51,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 9,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.48
+  ],
+  "chosen": 48,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.181
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 1,
+   "1954": 0,
+   "1955": 9,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.48
+  ],
+  "chosen": 50,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1476
+ },
+ {
+  "threshold": 0.15,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 9,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 7,
+   "1953": 1,
+   "1954": 0,
+   "1955": 3,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.48
+  ],
+  "chosen": 48,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 0,
+   "1955": 5,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.85,
+   0.88
+  ],
+  "chosen": 41,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 0,
+   "1955": 2,
+   "1956": 5
+  },
+  "bills_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 25,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 2,
+   "1954": 0,
+   "1955": 5,
+   "1956": 15
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.86,
+   0.88
+  ],
+  "chosen": 40,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 10,
+   "1953": 3,
+   "1954": 0,
+   "1955": 2,
+   "1956": 4
+  },
+  "bills_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 24,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 43,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 9
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 1
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 27,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 11,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 18
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 43,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 9,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 9
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 1
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 27,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1524
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 44,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 43,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.181
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 13,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 44,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.1476
+ },
+ {
+  "threshold": 0.2,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 12,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 17
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 0,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 43,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 4,
+  "bills_misses": 3,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 5,
+   "1956": 15
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.85,
+   0.88
+  ],
+  "chosen": 36,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 1.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 6,
+   "1953": 3,
+   "1954": 5,
+   "1955": 2,
+   "1956": 4
+  },
+  "bills_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 25,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1571
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 6,
+   "1953": 2,
+   "1954": 0,
+   "1955": 5,
+   "1956": 16
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.57,
+   0.8,
+   0.85,
+   0.88
+  ],
+  "chosen": 37,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1619
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 1.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 6,
+   "1953": 3,
+   "1954": 4,
+   "1955": 2,
+   "1956": 4
+  },
+  "bills_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.58,
+   0.81,
+   0.87,
+   0.89
+  ],
+  "chosen": 24,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 2,
+  "bills_misses": 4,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 13
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 35,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 2.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 5
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 18,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1333
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 13
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 35,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 2.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 5,
+   "1953": 0,
+   "1954": 0,
+   "1955": 0,
+   "1956": 5
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 0
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 18,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 4,
+  "g_bt1": 0.1524
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 13
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 35,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1667
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 4.0,
+  "temperature": 0.25,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 14
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 36,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.181
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 1.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 13
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 35,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1476
+ },
+ {
+  "threshold": 0.3,
+  "base_scale": 4.0,
+  "temperature": 0.5,
+  "cost_scale": 2.0,
+  "exec_by_year": {
+   "1952": 8,
+   "1953": 0,
+   "1954": 0,
+   "1955": 3,
+   "1956": 14
+  },
+  "bills_by_year": {
+   "1952": 6,
+   "1953": 0,
+   "1954": 0,
+   "1955": 2,
+   "1956": 3
+  },
+  "deficit_over_ceiling": [
+   0.07,
+   0.5,
+   0.75,
+   0.82,
+   0.86
+  ],
+  "chosen": 36,
+  "exec_ok": false,
+  "bills_ok": false,
+  "exec_misses": 3,
+  "bills_misses": 3,
+  "g_bt1": 0.1571
+ }
+]

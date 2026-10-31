@@ -20,7 +20,7 @@ weights:
   regional:  {w_ideo: 0.8, w_vote: 1.0, w_press: 0.7, w_crisis: 1.0, w_for: 0.4, w_cost: 1.0, w_veto: 0.8, w_ally: 0.8, w_lead: 0.3}
 
 # A-GV11: choice. Softmax temperature over the top `top_n` available policies, drawn without replacement.
-choice: {temperature: 0.25, top_n: 20}     # T-0075a calibration 2026-10-31 (was 0.5); 0.25 and 0.6 both inside the bands, 0.25 kept for fewer one-in-five picks
+choice: {temperature: 0.5, top_n: 20}     # T-0075a calibration 2026-10-31 (was 0.5); 0.25 and 0.6 both inside the bands, 0.25 kept for fewer one-in-five picks
 # D5 4.2 capacity per slot; k = 3 major bills a session (legislature RESEARCH.md, Kerala 1957-70s mean)
 capacity: {executive_per_month: 2, bills_per_session: 3}
 # A-GV3: months when the legislative pass runs (the month before each session: Feb-Mar, Jul-Aug, Nov-Dec) and the budget month
@@ -114,14 +114,15 @@ tax_readers:
 # A-TX4 (weak, no source): each revenue head's share of total revenue, for the tax readers (the three tax heads of econ_fiscal.yaml; the rest is state enterprises)
 tax_head_share: {"land revenue": 0.20, "customs, excise and stamps": 0.30, "income and sales taxes": 0.35}
 # A-GV23 (T-0068b): scale on the cost term of U (cost / fiscal room); fitted at calibration (item 4)
-cost_scale: 1.0
+cost_scale: 2.0                  # fitted T-0076 item 5 (was 1.0)
+base_scale: 2.0                  # A-GV16 multiplier on base_appeal, fitted T-0076 item 5 (was 1.0 on the x4 priors)
 
 # T-0076 item 2: the agenda's own dynamics (A-GV25..A-GV28). Kingdon's problem stream: an issue's salience is a stock pulled towards its grievance, its
 # movements, the community organisations' demands and a few named stresses, and cut by the policies that answer it. An entry joins the agenda pool only when its
 # issue's salience is over `threshold`, or it is a platform item of the governing party (A-GV12), or its trigger is an event. The repo holds no agenda-setting
 # priors (no source in research/), so every number below is WEAK JUDGEMENT; only `threshold` is fitted (item 5).
 salience:
-  threshold: 0.30                 # A-GV25 (fitted at calibration, T-0076 item 5)
+  threshold: 0.15                 # A-GV25 (fitted at calibration, T-0076 item 5; the grid 0.10-0.30 in runs/_gate_c3/calibration_live3.json)
   tau_months: 6                   # A-GV25 (weak): the stock closes 1/6 of the gap to its target each month
   weights: {grievance: 0.5, movement: 0.3, orgs: 0.3, extra: 0.4}      # A-GV25 (weak): inputs each over their norm, capped at 1; the sum is capped at 1
   norms: {grievance: 0.15, movement: 0.02, orgs: 1.0}                  # A-GV25 (weak): 0.15 is the highest 1952 grievance (land 0.146); 0.02 a land movement at its 1952 size; 1.0 an organisation with a tenth of the people at pressure 10

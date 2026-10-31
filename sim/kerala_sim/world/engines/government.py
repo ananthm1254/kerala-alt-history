@@ -679,7 +679,7 @@ class Government(BaseEngine):
             world.put("government.recap", doc.get("recap") or {}, self.key)
         world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
                                        "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec),
-                                       "salience": dict(self.salience), "salience_inputs": self.salience_inputs}, self.key)
+                                       "salience": dict(self.salience), "salience_inputs": self.salience_inputs, "promises": sorted(self.bias)}, self.key)
         for f in forks:
             res.proposals.append({"engine": self.key, "kind": "fork", "label": tick.label, **f})
             if f["stop"] and self.stop_on_fork and not getattr(world, "halt", None):

@@ -29,6 +29,15 @@ def test_unset_premise_params_keep_an_entry_closed():
     assert "food.concessional_grain_imports_pl480" in cat.available("1956-01", inf, short)
 
 
+def test_backtest_harness_takes_the_problem_as_present_but_keeps_premises():
+    from backtests.gbt_real import open_when
+    from kerala_sim.world.catalogue import eval_when
+    t = open_when("param.excise.prohibition == 1 and deficit_share > 0.08")
+    assert t == "param.excise.prohibition == 1 and 1 == 1"
+    assert eval_when(t, {"param.excise.prohibition": 1.0}) and not eval_when(t, {})
+    assert open_when("food_stock_months < 1.8 and g_land > 0.08") == "food_stock_months < 1.8 and 1 == 1"      # the fixture supplies food
+
+
 def test_when_names_reads_channels():
     assert when_names("g_land > 0.1 and (org_sndp > 1 or param.x.y == 1)") == ["g_land", "org_sndp", "param.x.y"]
 

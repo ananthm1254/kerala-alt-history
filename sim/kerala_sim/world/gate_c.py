@@ -50,14 +50,22 @@ def run_seed(task: tuple) -> dict:
     src = CanonSource()
     per_year: dict = {}
     chosen, forks, halts, election = [], [], [], None
+    platforms, post_election = {}, []
     for lbl in labels("1952-01", end):
         y = int(lbl[:4])
         step_month(w, Tick(y, int(lbl[5:])), canon_source=src)
         Y = per_year.setdefault(str(y), {"exec": 0, "bills": 0, "acts_passed": 0, "by_kind": {}, "by_domain": {}, "budget": None, "cpi": None, "approval": None})
         st = w.state
+        gs = st.get("government", {}).get("state") or {}
+        for iss, v in (gs.get("salience") or {}).items():            # T-0076 item 6: the mean salience of each issue over the year's months
+            Y.setdefault("_sal", {}).setdefault(iss, []).append(v)
+        if lbl in ("1952-01", "1956-03"):
+            platforms[lbl] = {"platforms": gs.get("platforms"), "promises": gs.get("promises"), "family": gs.get("family")}
         for c in (st.get("government", {}).get("choices") or []):
             if c["pass"] in ("executive", "legislative"):
                 e = cat.by_id.get(c["id"], {})
+                if lbl > "1956-03":
+                    post_election.append({"id": c["id"], "platform": c["id"] in (gs.get("promises") or [])})
                 Y["exec" if c["pass"] == "executive" else "bills"] += 1
                 Y["by_kind"][e.get("kind")] = Y["by_kind"].get(e.get("kind"), 0) + 1
                 Y["by_domain"][e.get("domain")] = Y["by_domain"].get(e.get("domain"), 0) + 1
@@ -81,7 +89,10 @@ def run_seed(task: tuple) -> dict:
                 w.halt = None
             else:
                 break
-    return {"seed": seed, "per_year": per_year, "chosen": chosen, "forks": forks, "halts": halts, "election": election, "last": lbl}
+    for Y in per_year.values():
+        Y["salience"] = {i: round(float(np.mean(v)), 3) for i, v in (Y.pop("_sal", None) or {}).items()}
+    return {"seed": seed, "per_year": per_year, "chosen": chosen, "forks": forks, "halts": halts, "election": election, "last": lbl,
+            "platforms": platforms, "post_election": post_election}
 
 
 def summarise(results: list[dict]) -> dict:
@@ -105,6 +116,8 @@ def summarise(results: list[dict]) -> dict:
                            "deficit_lakh_range": [min(b["deficit_lakh"] for b in bud), max(b["deficit_lakh"] for b in bud)] if bud else None,
                            "envelope_lakh_mean": round(float(np.mean([b["envelope_lakh"] for b in bud])), 1) if bud else None,
                            "spent_of_envelope_mean": round(float(np.mean([sum(b["delta"].values()) / b["envelope_lakh"] for b in bud if b["envelope_lakh"] and b["envelope_lakh"] > 0] or [0.0])), 3),
+                           "salience_mean": {i: round(float(np.mean([x["salience"][i] for x in rows if i in (x.get("salience") or {})])), 3)
+                                             for i in sorted({i for x in rows for i in (x.get("salience") or {})})},
                            "cpi_mean": round(float(np.mean([x["cpi"] for x in rows if x["cpi"] is not None])), 2),
                            "approval_mean": round(float(np.mean([x["approval"] for x in rows if x["approval"] is not None])), 2)}
     out["executive_per_year_overall"] = round(float(np.mean([out["years"][y]["executive"]["mean"] for y in years])), 2)
@@ -135,6 +148,14 @@ def summarise(results: list[dict]) -> dict:
         for p, s in (e.get("seats") or {}).items():
             out["election_1956"]["seats_mean"].setdefault(p, []).append(s)
     out["election_1956"]["seats_mean"] = {p: [round(float(np.mean(v)), 1), min(v), max(v)] for p, v in out["election_1956"]["seats_mean"].items()}
+    # T-0076 item 3: platforms are redrawn at the 1956 election, and the next ministry's choices follow them
+    post = [c for r in results for c in r.get("post_election", [])]
+    p56 = [r["platforms"].get("1956-03") for r in results if r.get("platforms", {}).get("1956-03")]
+    p52 = [r["platforms"].get("1952-01") for r in results if r.get("platforms", {}).get("1952-01")]
+    changed = sum(1 for a, b in zip(p52, p56) if a.get("platforms") != b.get("platforms"))
+    out["platforms"] = {"seeds_with_platforms_1952": len(p52), "seeds_with_platforms_1956": len(p56), "seeds_where_the_platforms_changed_by_1956": changed,
+                        "choices_after_the_1956_election": len(post), "share_that_are_platform_items": round(sum(c["platform"] for c in post) / max(1, len(post)), 3),
+                        "promise_items_in_force_1956_mean": round(float(np.mean([len(p.get("promises") or []) for p in p56])), 2) if p56 else None}
     out["system"] = sorted({str(e.get("system")) for e in el})
     out["halts"] = {}
     for r in results:

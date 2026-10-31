@@ -39,6 +39,15 @@ kerala:
     - {from: "1964-10", to: "1966-03", food_stock_months: 0.8, note: "food crisis (R-C-P3 row 4)"}
     - {from: "1966-02", to: "1967-03", reserve_cover_months: 1.5, note: "1966 devaluation (R-C-X2 Part 6)"}
     - {from: "1970-01", to: "1970-06", unrest: 0.5, note: "the CPI(M) land campaign from 1 Jan 1970 (R-C-P1 row 8)"}
+  # T-0076 item 1: the premise params that the live sim leaves unset because canon does not establish them (a question for the user), set here to the real Kerala
+  # state, so that the backtest tests the choice given the premise. Sources: prohibition (Madras 1937; T-C 1950) R-C-P3 row 12; the coir machines and the
+  # toddy workforce (about 35,000) R-C-P2 rows 3 and 12; evasion 0.92 R-C-P1 appendix [W]; India's nuclear programme REAL section 8.
+  premises:
+    param.excise.prohibition: 1
+    param.labour.coir.defibring_machines_present: 1
+    param.labour.toddy.workforce_k: 35
+    param.land.evasion.share: 0.92
+    param.science.nuclear_programme: 1
   rows:
     - {id: education.university_act_state_nominees, date: "1957-08", family: communist, basis: "[S] R-C-P2 row 10: Act 14 in force 30 Aug 1957"}
     - {id: education.education_act_state_control, date: "1957-09", family: communist, basis: "[S] R-C-P2 row 9: passed 2 Sep 1957 (opinion of the Supreme Court confirmed at source)"}
