@@ -1,0 +1,144 @@
+{
+ "seeds": 30,
+ "executive_per_year_overall": 8.91,
+ "bills_per_year_overall": 3.17,
+ "forks": {
+  "community.reservation_quota_in_posts": {
+   "seeds_flagged": 11,
+   "share_of_seeds": 0.367,
+   "mean_prob": 0.301,
+   "share_chosen": 0.367,
+   "modal_share": 0.633
+  },
+  "constitution.citizenship_by_descent_proof_1948": {
+   "seeds_flagged": 28,
+   "share_of_seeds": 0.933,
+   "mean_prob": 0.256,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "constitution.residents_citizenship_registration_1949": {
+   "seeds_flagged": 18,
+   "share_of_seeds": 0.6,
+   "mean_prob": 0.549,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.concessional_grain_imports_pl480": {
+   "seeds_flagged": 28,
+   "share_of_seeds": 0.933,
+   "mean_prob": 0.327,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.paddy_levy_graduated": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.123,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.universal_ration_cards": {
+   "seeds_flagged": 1,
+   "share_of_seeds": 0.033,
+   "mean_prob": 0.003,
+   "share_chosen": 0.033,
+   "modal_share": 0.967
+  },
+  "industry.indo_norwegian_fisheries_project": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.216,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "labour.agricultural_workers_act_1974": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.256,
+   "share_chosen": 0.867,
+   "modal_share": 0.867
+  },
+  "labour.coir_defibring_machine_ban": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.106,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "language.sinhala_only_style_official_language": {
+   "seeds_flagged": 11,
+   "share_of_seeds": 0.367,
+   "mean_prob": 0.703,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "power.state_electricity_board": {
+   "seeds_flagged": 25,
+   "share_of_seeds": 0.833,
+   "mean_prob": 0.056,
+   "share_chosen": 0.833,
+   "modal_share": 0.833
+  },
+  "tax.general_sales_tax_act_1963": {
+   "seeds_flagged": 4,
+   "share_of_seeds": 0.133,
+   "mean_prob": 0.684,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "transport.state_road_transport_corporation": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.059,
+   "share_chosen": 0.8,
+   "modal_share": 0.8
+  }
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "kerala_state_congress": 20,
+   "community_lists+kerala_state_congress": 10
+  },
+  "gov_type": {
+   "majority": 20,
+   "coalition": 10
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    89.2,
+    40,
+    125
+   ],
+   "communist_party": [
+    40.5,
+    21,
+    57
+   ],
+   "community_lists": [
+    26.4,
+    4,
+    70
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    4.0,
+    2,
+    9
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ },
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ }
+}

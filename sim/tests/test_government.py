@@ -123,10 +123,10 @@ def test_engine_is_inert_before_1952():
 
 def test_engine_executive_pass_queues_picks_and_releases_policy_adopted_after_the_lead():
     g, w, r = _run("1952-10")
-    assert len(g.pending_exec) <= CFG["capacity"]["executive_per_month"] and len(r.draws) == len(g.pending_exec)
+    assert len(g.pending_exec) <= CFG["capacity"]["executive_per_month"] and len(r.draws) >= len(g.pending_exec)      # draws also hold the month's legislative picks
     assert all(d["alternatives"] is not None for d in r.draws)
     assert set(w.put_log) >= {"government.choices", "government.forks", "government.state"}
-    assert not r.bus
+    assert not [e for e in r.bus if e["kind"] == "policy_adopted"]          # an executive measure waits its lead (bills may be introduced the same month)
     out = []
     for q in list(g.pending_exec):
         res = type("R", (), {"bus": [], "posts": [], "draws": []})()
@@ -161,7 +161,8 @@ def test_legislative_pass_introduces_and_later_passes_an_act():
         b["earliest"] = "1960-02"
     reset_counters("1960-02")
     r2 = g.step(w, Tick(1960, 2), [], np.random.default_rng(4))
-    assert g.bills == [] and sum(1 for c in w.put_log["government.choices"] if c["pass"] == "vote") == n
+    # T-0069b G01: the Legislature owns the bill; with no Legislature in this stub world the bills wait (the real passage is tested in test_government_b)
+    assert len(g.bills) == n and not any(c["pass"] == "vote" for c in w.put_log["government.choices"])
     assert all(e["kind"] in ("act_passed", "policy_adopted") for e in r2.bus)
 
 

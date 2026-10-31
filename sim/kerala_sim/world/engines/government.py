@@ -390,12 +390,13 @@ class Government(BaseEngine):
 
     # ------------------------------------------------------------------ tax readers (T-0068b item 1)
     def _head_revenue_lakh(self, world, head: str) -> float | None:
-        """The fiscal state's revenue of one head in Rs lakh (fs.head is in crore), or None when the model is not readable."""
-        try:
-            fs = world.by_key["econ"].model.fs
-            return float(np.asarray(fs.head[head], float).ravel()[0]) * 100.0
-        except Exception:
+        """Revenue of one head in Rs lakh: the published budget's revenue times the head's share of revenue (params/government.yaml `tax_head_share`,
+        A-TX4, weak). Read from the published budget, not the econ model, so that a World resumed from a save decides as the unbroken run does."""
+        rev = (self._get(world, "~econ.budget", {}) or {}).get("revenue")
+        share = (self.cfg.get("tax_head_share") or {}).get(head)
+        if rev is None or share is None:
             return None
+        return float(rev) * float(share)
 
     def _tax_effect(self, world, tick, instrument, ramp: float = 1.0) -> list[dict]:
         """For each instrument item that sets a param named in params/government.yaml `tax_readers`: the yearly revenue change in Rs lakh.

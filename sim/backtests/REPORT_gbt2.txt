@@ -1,0 +1,9 @@
+G-BT2: agent 1.000 (sd 0.000) against random 1.000; 8 Ceylon rows; order check OK
+  1.00  (random 1.00)  constitution.citizenship_by_descent_proof_1948
+  1.00  (random 1.00)  constitution.residents_citizenship_registration_1949
+  1.00  (random 1.00)  language.sinhala_only_style_official_language
+  1.00  (random 1.00)  foreign.citizenship_and_repatriation_pact_1964
+  1.00  (random 1.00)  money.devalue_with_sterling_1967
+  1.00  (random 1.00)  money.dual_exchange_rate_feec
+  1.00  (random 1.00)  constitution.republic_constitution_dominion_severed_1972
+  1.00  (random 1.00)  land.ceiling_with_state_acquisition_1972
