@@ -381,6 +381,12 @@ class Government(BaseEngine):
                 self.s0[ag.AXES.index(a)] += float(v)
         if world is not None:
             self._post_tax_rows(world, tick, entry_id, instrument, ramp)
+            neg = e.get("negotiation")
+            fo = world.by_key.get("foreign") if e.get("kind") == "treaty_initiative" and neg else None
+            if fo is not None and hasattr(fo, "ask"):          # T-0075a item 7: a chosen treaty initiative opens a K7 menu through Foreign.ask
+                y, m = tick.year, tick.month + int(neg.get("delay_months", 0))
+                y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+                fo.ask(f"gov-{entry_id}", neg["template"], f"{y}-{m:02d}", neg["counterparty"], neg.get("subject", e.get("title", entry_id)), neg.get("features"))
 
     # ------------------------------------------------------------------ tax readers (T-0068b item 1)
     def _head_revenue_lakh(self, world, head: str) -> float | None:

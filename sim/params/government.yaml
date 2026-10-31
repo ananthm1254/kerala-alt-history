@@ -53,7 +53,7 @@ executive_exclude_origins: [family]
 default_shift: {}
 default_controversy: 0.2
 
-# Bill passage (the interface to the legislature, G01/G02). BLOCKED for the real Legislature object: see the T-0069 report.
+# Bill passage (the interface to the legislature, G01/G02): built in T-0069b (bills go to the real Legislature). Only the lead default and support floor are read here.
 bills:
   lead_months_default: 6          # A-GV10: draft lead when the entry has no cost.lead_months
   support_floor: 0.05             # lowest passage probability

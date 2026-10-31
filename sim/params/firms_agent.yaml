@@ -38,3 +38,4 @@ strike_sector_keywords: {coir: coconut_coir, cashew: cashew, plantation: plantat
 # A-FI7 (weak, NEEDS-DATA: R-C-FIRM): the share of private firms' investment spending paid to households as wages (the rest is bought from
 # other firms and nets out); posted as wage:firms_agent (L-1b)
 wage_share: 0.6
+sales_share_of_wages: 0.8      # A-FI8 (T-0075a item 7, weak): households spend this share of the firms' wages on the firms' goods (the sales receipts that no engine posted)

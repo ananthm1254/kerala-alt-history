@@ -32,7 +32,7 @@ class FirmsAgent(BaseEngine):
     writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle")
     handles = ("strike",)
     POST_LEDGER = True                   # False: the report of T-0069b compares the MISSING-FLOW with and without the L-1b posts
-    posts = ("wage:firms_agent", "gov_purchase:firms_agent")      # L-1b: legs in params/ledger_legs.yaml
+    posts = ("wage:firms_agent", "gov_purchase:firms_agent", "sales:firms_agent")      # L-1b: legs in params/ledger_legs.yaml
 
     def __init__(self) -> None:
         self.cfg = config()
@@ -139,7 +139,10 @@ class FirmsAgent(BaseEngine):
                                                              "strike_risk": {sec: round(self.strike_risk(sec, tick.label), 5) for sec in c["sectors"]}}, self.key)
         priv = sum(v for k, v in spend.items() if k != "state_enterprises")
         if priv > 0 and self.POST_LEDGER:      # the private firms' own labour spending, paid to households (A-FI7)
-            res.posts.append({"kind": "wage:firms_agent", "frm": "firm", "to": "hh", "amount_lakh": round(priv * float(c["wage_share"]), 6)})
+            wages = priv * float(c["wage_share"])
+            res.posts.append({"kind": "wage:firms_agent", "frm": "firm", "to": "hh", "amount_lakh": round(wages, 6)})
+            # T-0075a item 7 (A-FI8, weak): the sales receipts that closed no flow: households spend a share of those wages on the firms' goods
+            res.posts.append({"kind": "sales:firms_agent", "frm": "hh", "to": "firm", "amount_lakh": round(wages * float(c.get("sales_share_of_wages", 0.8)), 6)})
         if state > 0 and self.POST_LEDGER:     # state enterprises' capital spending, bought by the treasury (the state's own spending)
             res.posts.append({"kind": "gov_purchase:firms_agent", "frm": "gov", "to": "firm", "amount_lakh": round(state / 12.0, 6)})
         res.indicators = {"firms_hurdle": round(hurdle, 5), "firms_spend_lakh": round(sum(spend.values()), 4), "firms_entries": entries}

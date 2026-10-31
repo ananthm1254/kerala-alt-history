@@ -58,3 +58,22 @@ def test_a_second_step_of_a_rate_adds_to_the_first():
     eng.handle(w, T("1953-03"), ev, None)
     eng.handle(w, T("1954-10"), ev, None)
     assert abs(eng.tree.value("tax.sales.rate", "1954-10") - 0.04) < 1e-12
+
+
+def test_a_chosen_treaty_initiative_asks_foreign_and_a_menu_follows():
+    from kerala_sim.world.engines.foreign import Foreign
+    g, fo = Government(), Foreign()
+    g.cat = Catalogue.load()
+    eid = "industry.indo_norwegian_fisheries_project"
+    assert g.cat.get(eid)["negotiation"]["counterparty"] == "india"
+    w = W(engines={"foreign": fo})
+    res = type("R", (), {"bus": [], "draws": [], "posts": []})()
+    g._adopt(T("1952-10"), eid, res, world=w)
+    assert len(fo.requests) == 1 and fo.requests[0]["template"] == "treaty_request" and fo.requests[0]["counterparty"] == "india"
+    assert fo.requests[0]["label"] == "1952-10"
+
+
+def test_the_firms_sales_receipts_are_posted_with_a_rule():
+    from kerala_sim import paths
+    text = (paths.SIM / "params" / "ledger_legs.yaml").read_text(encoding="utf-8")
+    assert 'kind: "sales:firms_agent"' in text and 'kind: "wage:firms_agent"' in text

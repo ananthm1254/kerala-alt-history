@@ -178,6 +178,7 @@
   real: {kerala: "Tripartite agreement of 17 October 1952 (UN, Norway, India); station at Neendakara and Sakthikulangara from 1953", india: null}
   available: {from: "1952-10"}
   cost: {setup_lakh: null}
+  negotiation: {template: treaty_request, counterparty: india, subject: "the Indo-Norwegian fisheries project", delay_months: 0}   # T-0075a item 7: choosing it opens a K7 menu with India (Norway is not a modelled state; the agreement was tripartite via India)
   importance: major
   evidence: ["research/real-1955-1975-kerala-india.md section 5 (about NOK 60 million, roughly US$8.5 million)"]
 
