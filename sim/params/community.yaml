@@ -1,0 +1,24 @@
+# Community organisations (T-0070, D5 section 6.3). Every size is a weak prior (A-CO1..), NEEDS-DATA: R-C-ORG (membership
+# by taluk, cohesion, demand lists). Catalogue entries carry the organisations' stances in `stances.orgs` (ids "org:...").
+active_from: "1952-01"
+# A-CO1: campaign hazard h = h0 x strength x mobilisation x (1 + allied party in opposition); strength = membership x cohesion
+h0: 0.08
+mobilisation_decay: 0.9         # A-CO2: the stock keeps 90% a month
+mobilisation_after_campaign: 0.5
+allied_opposition_bonus: 1.0
+# A-CO3: size of a campaign by the mobilisation stock at launch
+campaign_kinds: [{below: 1.0, kind: protest, size: {attendees: 2000}}, {below: 2.5, kind: hartal, size: {days: 1}}, {below: 99, kind: riot, size: {arrests: 40, casualties: 1}}]
+# A-CO4: how long a policy counts as "recent" for hurt (months after adoption)
+recent_months: 24
+# A-CO5: tension (feeds the riot hazards, S03) is the sum of mobilisation of orgs of the community, scaled
+tension_scale: 0.2
+orgs:
+  org:nss:                   {name: "Nair Service Society", community: savarna, membership: 0.10, cohesion: 0.7, ally: Loyalist, issue: caste}
+  org:sndp:                  {name: "SNDP Yogam", community: avarna, membership: 0.20, cohesion: 0.6, ally: Socialist, issue: caste}
+  org:church-syro-malabar:   {name: "Syro-Malabar hierarchy", community: christian, membership: 0.12, cohesion: 0.8, ally: Congress, issue: religion}
+  org:church-latin:          {name: "Latin Catholic hierarchy", community: christian, membership: 0.04, cohesion: 0.8, ally: Congress, issue: religion}
+  org:church-orthodox:       {name: "Orthodox and Jacobite churches", community: christian, membership: 0.04, cohesion: 0.6, ally: Congress, issue: religion}
+  org:muslim-league:         {name: "Muslim League", community: muslim, membership: 0.15, cohesion: 0.7, ally: League, issue: religion}
+  org:samastha:              {name: "Samastha", community: muslim, membership: 0.08, cohesion: 0.6, ally: League, issue: religion}
+  org:dalit-bodies:          {name: "Pulaya and other Dalit bodies", community: bonded, membership: 0.08, cohesion: 0.5, ally: Communist, issue: caste}
+  org:kerala-brahmana-sabha: {name: "Kerala Brahmana Sabha", community: savarna, membership: 0.01, cohesion: 0.7, ally: Loyalist, issue: caste}

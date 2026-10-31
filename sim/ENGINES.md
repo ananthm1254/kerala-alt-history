@@ -535,6 +535,19 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-GV15 | Budget GDP = revenue / 0.07 (revenue about 7% of output, timeline/1948/_year.md); no GDP channel read yet | same |
 | A-GV16 | base_appeal by importance (0.02, 0.05, 0.08, 0.10): a small momentum so entries without modelled effects are chosen at a low rate; weak, to be replaced when entries carry effects | params/government.yaml |
 | A-GV17 | The executive pass never picks family entries (the budget pass owns them) | same |
+| A-CO1 | Community organisations (T-0070): campaign hazard h = 0.08 x strength x mobilisation x (1 + 1.0 if an allied party is in opposition); strength = membership x cohesion; membership and cohesion are weak priors (NEEDS-DATA: R-C-ORG) | params/community.yaml |
+| A-CO2 | Mobilisation keeps 90% a month and halves after a campaign | same |
+| A-CO3 | Campaign kind by the stock at launch: below 1.0 protest, below 2.5 hartal, else riot | same |
+| A-CO4/5 | Policies adopted within 24 months count as recent for hurt; tension = 0.2 x the community's mobilisation | same |
+| A-FI1 | Firms (T-0071): expected return by sector is a flat prior (0.10-0.14); firm counts and capex per firm weak (NEEDS-DATA: R-C-FIRM) | params/firms_agent.yaml |
+| A-FI2 | Hurdle = 0.10 + 0.15 strike + 0.20 power shortfall + 0.50 lending rate + 0.04 policy risk + 0.10 riot tension | same |
+| A-FI3/4 | Investment probability logistic (k 40) in return minus hurdle; exit 10% below a -0.05 gap; entry Poisson 0.5-0.8 a year x exp(20 x gap) | same |
+| A-FI5 | A state enterprise costs Rs 10 lakh a year of capex per industry or power programme adopted within 36 months | same |
+| A-FO1 | Foreign relations (T-0072): relation moves 3% a month toward a structural target; levels and targets are qualitative weak priors from canon (NEEDS-DATA: R-C-FOR) | params/foreign.yaml |
+| A-FO2/3/4 | A catalogue stance on a country moves its relation by 0.10 x stance; leverage = dependence x (1 - relation/2); event deltas in params/impacts/foreign.yaml | same |
+| A-NG10-14 | K7 logit betas: relation 1.0, leverage -0.8, alignment 0.5, precedent 0.4, pressure -0.6 (weak) | params/foreign.yaml |
+| A-SC1-6 | State capacity (T-0073): six departments normalised to 1.0 at 1952-01 (no headcounts, NEEDS-DATA: R-C-CAP); attrition 0.4% a month, recruitment 10% of the vacancy, target follows the real budget head^0.8, corruption responds to real pay and vacancies, lead = lead / index | params/capacity_state.yaml |
+| A-ID1-6 | Identity (T-0074): national identity 0.70/0.65/0.55/0.35 for Travancore/Cochin/Malabar/Canara are priors, not data (NEEDS-DATA: R-C-CAP part 2); pull 0.004, push 0.03, siting hurt 0.15, hazard base 0.004-0.006 x (1 - n)^2 | params/identity.yaml |
 
 ## Data gaps
 | Id | Gap | Effect |

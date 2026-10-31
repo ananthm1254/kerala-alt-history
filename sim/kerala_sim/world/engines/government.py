@@ -29,7 +29,8 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget")
+    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations",
+             "~capacity_state.index", "~identity.pressure")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state")
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
@@ -43,6 +44,7 @@ class Government(BaseEngine):
         self.bias: dict = {}
         self.ledger_rows: list[dict] = []
         self.family = self.cfg["default_family"]
+        self.adopted_at: dict[str, str] = {}
 
     # ------------------------------------------------------------------ helpers
     def _cat(self) -> Catalogue:
@@ -96,8 +98,28 @@ class Government(BaseEngine):
             "s0": dict(zip(ag.AXES, self.s0)), "coalition": coalition, "partners": partners,
             "fiscal_room_lakh": room, "food_stock_months": food.get("stock_months"),
             "unrest": self._get(world, "~politics.unrest"), "bias": self.bias,
-            "reserve_cover_months": None, "movements": {}, "relations": {}, "allied_orgs": [], "minister_trait": {},
+            "reserve_cover_months": None, "movements": self._movements(world), "relations": self._get(world, "~foreign.relations", {}) or {},
+            "allied_orgs": self._allied_orgs(world), "minister_trait": {}, "identity": self._get(world, "~identity.pressure", {}) or {},
         }
+
+    def _org_cfg(self) -> dict:
+        if not hasattr(self, "_orgs"):
+            from .community import config as ccfg
+            self._orgs = ccfg()["orgs"]
+        return self._orgs
+
+    def _movements(self, world) -> dict:
+        """G05: the organisations' mobilisation, as issue -> strength, for the press term."""
+        pr = self._get(world, "~community.pressure", {}) or {}
+        out: dict = {}
+        for org, v in pr.items():
+            o = self._org_cfg().get(org)
+            if o:
+                out[o["issue"]] = out.get(o["issue"], 0.0) + float(v) * float(o["membership"])
+        return out
+
+    def _allied_orgs(self, world) -> list:
+        return [org for org, o in self._org_cfg().items() if o["ally"].lower() == self.family]
 
     def _score(self, ids: list[str], ctx) -> list[tuple[str, float]]:
         w = ag.weights_for(self.family, self.cfg)
@@ -159,6 +181,10 @@ class Government(BaseEngine):
             e = self._cat().get(pick["id"])
             lead = int(((e.get("cost") or {}).get("lead_months") or {}).get("draft", self.cfg["bills"]["lead_months_default"])
                        if isinstance((e.get("cost") or {}).get("lead_months"), dict) else self.cfg["bills"]["lead_months_default"])
+            idx = (self._get(world, "~capacity_state.index", {}) or {}).get(e.get("domain"))
+            if idx:
+                from .capacity_state import scale_lead           # G-10: low state capacity lengthens the draft and implementation lead
+                lead = scale_lead(lead, idx)
             y, m = tick.year, tick.month + lead
             y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
             self.bills.append({"id": pick["id"], "introduced": tick.label, "earliest": f"{y}-{m:02d}"})
@@ -197,6 +223,7 @@ class Government(BaseEngine):
     def _adopt(self, tick, entry_id, res, kind_event, votes=None) -> None:
         e = self._cat().get(entry_id)
         self.in_force.append(entry_id)
+        self.adopted_at[entry_id] = tick.label
         instrument = [i for i in (e.get("instrument") or []) if isinstance(i, dict) and i.get("param")]
         decl = [n for n in (e.get("new_params") or []) if isinstance(n, dict)]
         cost = e.get("cost") or {}
@@ -283,7 +310,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "family": self.family}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "family": self.family, "adopted_at": self.adopted_at}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -291,3 +318,4 @@ class Government(BaseEngine):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.in_force, self.bills, self.s0 = d["in_force"], d["bills"], d["s0"]
             self.bias, self.ledger_rows, self.family = d["bias"], d["ledger_rows"], d["family"]
+            self.adopted_at = d.get("adopted_at", {})

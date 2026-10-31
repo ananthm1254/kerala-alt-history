@@ -21,6 +21,16 @@ rules:
   - {years: "1952-", engines: [health], mode: native}   # it owns epidemics from 1952-01; the hazards' epidemic stops at 1951-12
   - {years: "1947-1951", engines: [government], mode: "off"}   # the government agent (T-0069): native from 1952-01
   - {years: "1952-", engines: [government], mode: native}
+  - {years: "1947-1951", engines: [community], mode: "off"}   # T-0070
+  - {years: "1952-", engines: [community], mode: native}
+  - {years: "1947-1951", engines: [firms_agent], mode: "off"}   # T-0071
+  - {years: "1952-", engines: [firms_agent], mode: native}
+  - {years: "1947-1951", engines: [foreign], mode: "off"}   # T-0072
+  - {years: "1952-", engines: [foreign], mode: native}
+  - {years: "1947-1951", engines: [capacity_state], mode: "off"}   # T-0073
+  - {years: "1952-", engines: [capacity_state], mode: native}
+  - {years: "1947-1951", engines: [identity], mode: "off"}   # T-0074
+  - {years: "1952-", engines: [identity], mode: native}
   - {years: "1947-1951", engines: [capacity], mode: "off"}   # capacity by head (T-0058): native from 1952-01 (the opening stocks are params/capacity.yaml)
   - {years: "1952-", engines: [capacity], mode: native}
   - {years: "1947-1951", engines: [transport], mode: "off"}   # travel time and price wedges (T-0061): native from 1952-01

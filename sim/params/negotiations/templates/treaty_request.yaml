@@ -1,0 +1,13 @@
+# K7 menu template (T-0072): a treaty or agreement Kerala asks a counterparty for. From 1952 the foreign engine instantiates it
+# (kits/foreign.py instantiate) in place of a yearly menu file; 1947-51 keep their files, for canon.
+# Option base weights are weak priors (A-NG3). Features are looked up by name in the counterparty's context; the logit betas are
+# params/foreign.yaml betas.
+kind: treaty_request
+title: "{counterparty}: answer to Kerala's request for {subject}"
+month_offset: 3                 # months after the request
+options:
+  "signed as asked":        {base: 0.35, features: {relation: 1, leverage: 1, alignment: 1}}
+  "signed with conditions": {base: 0.35, features: {relation: 0.5, alignment: 0.5}}
+  "talks drag":             {base: 0.20, features: {}}
+  "refused":                {base: 0.10, features: {relation: -1, leverage: -1, pressure: 1}}
+effects: {}

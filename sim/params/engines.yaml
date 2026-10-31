@@ -14,6 +14,11 @@
 - {key: plantations, module: kerala_sim.world.engines.plantations, class: Plantations, enabled: true, phase: physical}   # T-0060: rubber, tea, coffee by vintage
 - {key: labour, module: kerala_sim.world.engines.labour, class: Labour, enabled: true, phase: decide}   # T-0057: bargaining units, strikes, wages
 - {key: government, module: kerala_sim.world.engines.government, class: Government, enabled: true, phase: decide}   # T-0069: the government agent, native from 1952-01
+- {key: community, module: kerala_sim.world.engines.community, class: Community, enabled: true, phase: social}   # T-0070: native from 1952-01
+- {key: firms_agent, module: kerala_sim.world.engines.firms_agent, class: FirmsAgent, enabled: true, phase: market}   # T-0071: native from 1952-01
+- {key: foreign, module: kerala_sim.world.engines.foreign, class: Foreign, enabled: true, phase: decide}   # T-0072: native from 1952-01
+- {key: capacity_state, module: kerala_sim.world.engines.capacity_state, class: CapacityState, enabled: true, phase: public}   # T-0073: native from 1952-01
+- {key: identity, module: kerala_sim.world.engines.identity, class: Identity, enabled: true, phase: opinion}   # T-0074: native from 1952-01
 - {key: capacity, module: kerala_sim.world.engines.capacity, class: Capacity, enabled: true, phase: public}   # T-0058: teachers, beds, dispensaries, roads from ordinary spending
 - {key: transport, module: kerala_sim.world.engines.transport, class: Transport, enabled: true, phase: public}   # T-0061: travel time by mode, price wedges
 - {key: migration, module: kerala_sim.world.engines.migration, class: Migration, enabled: true, phase: physical}   # T-0063: moves between rural, town and city

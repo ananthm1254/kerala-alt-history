@@ -1,0 +1,32 @@
+# Firms (T-0071, D5 section 6.4, K3). Sector sizes and priors are weak, NEEDS-DATA: R-C-FIRM (large-firm counts by sector,
+# hurdle rates, entry rates). Sectors follow econ_fiscal.yaml's tax bases.
+active_from: "1952-01"
+decision_month: 1                 # large firms decide investment yearly, in January
+# A-FI1: expected return on capital by sector (annual share), a flat prior until econ_m profit rates are wired
+sectors:
+  modern_mfg:    {firms: 12, ret: 0.14, capex_lakh: 15.0, entry_per_year: 0.8}
+  plantations:   {firms: 30, ret: 0.12, capex_lakh: 5.0,  entry_per_year: 0.5}
+  cashew:        {firms: 20, ret: 0.11, capex_lakh: 4.0,  entry_per_year: 0.6}
+  coconut_coir:  {firms: 25, ret: 0.10, capex_lakh: 3.0,  entry_per_year: 0.6}
+# A-FI2: hurdle = base + sum of risk premiums (each beta x channel)
+hurdle:
+  base: 0.10
+  strike: 0.15           # x strike intensity 0..1 (labour.month)
+  power: 0.20            # x power shortfall 0..1 (development.power)
+  credit: 0.50           # x lending rate
+  policy: 0.04           # x policy risk (controversial measures in force / policy_risk_norm)
+  riot: 0.10             # x community tension (O02)
+policy_risk_norm: 5.0
+policy_risk_months: 24
+# A-FI3: investment probability is logistic in (ret - hurdle); exit when the gap is below -exit_margin
+logistic_k: 40.0
+exit_margin: 0.05
+exit_prob: 0.10
+# A-FI4: entry Poisson rate = entry_per_year x exp(entry_k x gap), spread over months
+entry_k: 20.0
+# A-FI5: a state enterprise follows the agent's industry choices: each in-force industry or power programme or institution adopted in the
+# last `state_months` adds this much capex a year
+state_capex_lakh_per_entry: 10.0
+state_months: 36
+state_domains: [industry, power]
+state_kinds: [programme, institution]

@@ -69,6 +69,20 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   government.forks: {kind: blob, dims: [], unit: mixed, owner: government, lag: 0, canon_anchor: false, description: "T-0069: fork flags of major and critical choices"}
   government.ledger_rows: {kind: blob, dims: [], unit: Rs lakh, owner: government, lag: 0, canon_anchor: false, description: "T-0069: the budget as policy-ledger rows (econ reads them only when budget.wire_econ)"}
   government.state: {kind: blob, dims: [], unit: count, owner: government, lag: 0, canon_anchor: false, description: "T-0069: policies in force, bills queued, party family of the government"}
+  community.pressure: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: mobilisation stock of each organisation (G05)"}
+  community.endorse: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: organisation to allied party (S02)"}
+  community.tension: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: tension by community (S03)"}
+  community.campaigns: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: the month's campaigns"}
+  firms_agent.spend: {kind: blob, dims: [], unit: mixed, owner: firms_agent, lag: 0, canon_anchor: false, description: "Phase C: Rs lakh a month by sector, with state enterprises"}
+  firms_agent.stock: {kind: blob, dims: [], unit: mixed, owner: firms_agent, lag: 0, canon_anchor: false, description: "Phase C: large firms by sector"}
+  firms_agent.hurdle: {kind: blob, dims: [], unit: mixed, owner: firms_agent, lag: 0, canon_anchor: false, description: "Phase C: hurdle rate and risk channels"}
+  foreign.relations: {kind: blob, dims: [], unit: mixed, owner: foreign, lag: 0, canon_anchor: false, description: "Phase C: relation level by country"}
+  foreign.leverage: {kind: blob, dims: [], unit: mixed, owner: foreign, lag: 0, canon_anchor: false, description: "Phase C: leverage by country"}
+  foreign.menus: {kind: blob, dims: [], unit: mixed, owner: foreign, lag: 0, canon_anchor: false, description: "Phase C: computed K7 menus of the month"}
+  capacity_state.index: {kind: blob, dims: [], unit: mixed, owner: capacity_state, lag: 0, canon_anchor: false, description: "Phase C: state capacity index by catalogue domain"}
+  capacity_state.staff: {kind: blob, dims: [], unit: mixed, owner: capacity_state, lag: 0, canon_anchor: false, description: "Phase C: civil-service stock and corruption by department"}
+  identity.state: {kind: blob, dims: [], unit: mixed, owner: identity, lag: 0, canon_anchor: false, description: "Phase C: national identity and grievance by division"}
+  identity.pressure: {kind: blob, dims: [], unit: mixed, owner: identity, lag: 0, canon_anchor: false, description: "Phase C: regional pressure by division (read by the agent)"}
   transport.matrix: {kind: blob, dims: [], unit: hours, owner: transport, lag: 0, canon_anchor: false, description: "T-0061 (G-5): travel time in hours between the network's towns over all modes, with the road speed multiplier from the roads capacity index"}
   transport.prices: {kind: blob, dims: [], unit: ratio, owner: transport, lag: 0, canon_anchor: false, description: "T-0061 (M-1): the rice price wedge by town (population-weighted mean 1), the raw wedge and the spread"}
   migration.month: {kind: blob, dims: [], unit: persons, owner: migration, lag: 0, canon_anchor: false, description: "T-0063 (U01 U02): people moved rural to town and town to city this month, the job-chance factor, the urban, town and city shares of the population"}

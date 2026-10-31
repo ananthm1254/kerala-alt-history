@@ -1,0 +1,27 @@
+# Foreign relations (T-0072, D5 section 6.6). Starting levels follow approved canon qualitatively (the Treaty of Friendship,
+# Commonwealth membership, Point Four, the Mahe talks, the Pakistan legation); the numbers are weak priors (A-FO1..), NEEDS-DATA: R-C-FOR.
+active_from: "1952-01"
+# A-FO1: relation r in [-1, 1] moves toward its structural target: r += rate x (target - r) + impacts
+rate: 0.03
+# A-FO2: how much a catalogue entry's `stances.foreign.<country>` (-1..1) moves the relation when it is adopted
+policy_impact_scale: 0.10
+# A-FO3: leverage = dependence x (1 - relation / 2); dependence is the country's weight in Kerala's food, finance or trade
+countries:
+  india:    {level: 0.60, target: 0.60, dependence: 0.90}
+  britain:  {level: 0.40, target: 0.40, dependence: 0.30}
+  usa:      {level: 0.20, target: 0.25, dependence: 0.25}
+  france:   {level: 0.20, target: 0.20, dependence: 0.05}
+  pakistan: {level: 0.10, target: 0.10, dependence: 0.05}
+  ceylon:   {level: 0.20, target: 0.20, dependence: 0.05}
+  burma:    {level: 0.20, target: 0.20, dependence: 0.20}
+  siam:     {level: 0.10, target: 0.10, dependence: 0.10}
+  china:    {level: 0.00, target: 0.00, dependence: 0.02}
+  ussr:     {level: 0.00, target: 0.00, dependence: 0.02}
+  japan:    {level: 0.10, target: 0.15, dependence: 0.05}
+# A-NG10..A-NG14 (weak): betas of the K7 logit over features (D5 6.6): the weight of an option is its base weight x exp(sum beta x feature)
+betas:
+  relation: 1.0        # A-NG10: the relation level with the counterparty
+  leverage: -0.8       # A-NG11: the counterparty's leverage over Kerala (hurts Kerala's asks)
+  alignment: 0.5       # A-NG12: how close the request is to the counterparty's own interest
+  precedent: 0.4       # A-NG13: analogue base rate (R-C-FOR)
+  pressure: -0.6       # A-NG14: a third power's pressure against the request
