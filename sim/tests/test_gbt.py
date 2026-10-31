@@ -45,7 +45,7 @@ def test_combine_equals_utility_so_cached_terms_can_be_reweighted():
     for i in ("land.land_reforms_amendment_1969", "tax.general_sales_tax_act_1963"):
         U, t = ag.utility(cat.get(i), ctx, w, cfg, pol)
         assert abs(U - ag.combine(t, w, cfg)) < 1e-5
-    cfg2 = dict(cfg, cost_scale=2.0)
+    cfg2 = dict(cfg, cost_scale=float(cfg.get("cost_scale", 1.0)) + 1.0)   # a different scale from the fitted one
     assert ag.combine(t, w, cfg2) != ag.combine(t, w, cfg)
 
 
