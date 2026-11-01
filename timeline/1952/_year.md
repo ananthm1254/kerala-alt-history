@@ -1,6 +1,6 @@
 ---
 period: 1952
-status: approved (part 1)  # user, 2026-10-31: "Approve as recommended" (A-F, J; the month batch still comes back for approval)
+status: approved (part 1 and the month batch)  # user, 2026-10-31: part 1 "Approve as recommended"; 2026-11-01: the month batch "approve as recommended"
 summary: "Year proposal for 1952, part 1 (with the user's additions J1-J4: a Communist populist surge, CIA and Soviet involvement, a planning board, export promotion): the first year the government decides through the decision layer. The premises canon left open (prohibition, toddy, coir machines, a nuclear programme), the 1956 general election, the elected senate, the government's 1952 agenda, deficit financing and the ration, and the year's foreign menus."
 sim_runs: [world-1951-03_1951-12-month-1951-am1-s1951, p1952-preview (sim/runs/_p1952_preview)]
 months: [1952/01, 1952/02, 1952/03, 1952/04, 1952/05, 1952/06, 1952/07, 1952/08, 1952/09, 1952/10, 1952/11, 1952/12]
@@ -325,8 +325,11 @@ check)*.
 3. Review T-0077 (real 1952). Any item whose facts change comes back to you.
 4. The 1952 month run (seed 1952), then the pages `timeline/1952/01`–`12` for batch approval.
 
-## The 1952 month batch (for the user's approval)
-Drafted 2026-11-01. Pages [[January 1952]] to [[December 1952]] (`timeline/1952/01`–`12`, status draft). Run
+## The 1952 month batch (approved)
+**Approved 2026-11-01** (user: "approve as recommended"): the decisions below were taken as recommended. The user also
+chose to keep the J1 effect sizes as they are, not calibrated to the real 1954–57 Communist path.
+
+Drafted 2026-11-01. Pages [[January 1952]] to [[December 1952]] (`timeline/1952/01`–`12`, status approved). Run
 `world-1952-01_1952-12-steer-s1952` (seed 1952, from the amended end-1951 World). By-elections `elec-1952-byelections-s1952`.
 The run had no halts.
 
@@ -372,7 +375,7 @@ The run had no halts.
 - **Health.** Cholera in Canara (June–September, about 702 cases, 160 deaths); the first ten rural health centres open
   (Oct).
 
-### Decisions for the user
+### Decisions for the user (all approved as recommended, 2026-11-01)
 1. **Fork: the Indo-Norwegian Fisheries Project** (probability 0.54, under the 0.6 bar). The government adopts it, in force
    November 1952, as Kerala's own agreement with Norway at Neendakara and Sakthikulangara (the real project was India's,
    signed 17 October 1952). **Recommended: keep.**
