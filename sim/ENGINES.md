@@ -646,7 +646,7 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-J2c | the Soviet line 0.35 (1952), 0.25 (1956) (0 parliamentary, 1 agitational); the CPK line starts at 0.5 and follows it at 0.10 a month x spend/(spend+25) | | weak. NEEDS-DATA |
 | A-J2d | CPK line: radicalism of CPK-endorsed movements +0.04 a year per unit of (line-0.5)x2; vote penalty 0.30 x line among owners, middle class, business | | weak |
 | A-J2e | effect half-saturation: Rs 25 lakh a year | 10-60 | weak |
-| A-J2f | US budget starts at Rs 6 lakh a year, target = 6 + 110 x chance x temperature (max 120), 8% of the gap a month; USSR starts at 4, target = 4 + 40 x temperature x (0.5 + CPK support) (max 70), 6% a month | | weak ("both actors start low", J2 a). NEEDS-DATA |
+| A-J2f | US budget starts at Rs 6 lakh a year, target = 6 + 44 x chance x temperature (max 50; was 110/120, revised 2026-11-01 from R-1952-J2: about $1 million a year, the documented Masjumi 1955 scale), 8% of the gap a month; USSR starts at 4, target = 4 + 16 x temperature x (0.5 + CPK support) (max 30; was 40/70, revised from Mitrokhin's single-source CPI figures), 6% a month | | weak ("both actors start low", J2 a). NEEDS-DATA |
 | A-J2g | spending splits: US party 35 / union 25 / press 25 / bodies 15; USSR press 45 / fronts 30 / party 25; US party money 60 Congress, 40 community lists | | weak |
 | A-J2h | effect ceilings: party utility 0.12, union density -10%, militancy +15%, press tone 0.04 approval, bodies 0.04 | | weak |
 | A-J2i | exposure hazard a month = 0.004 + 0.030 x (12-month spend / max); scandal -0.08 on the funded parties decaying 6% a month; the sponsor halves its target for 12 months; relation with the sponsor -0.12 (impacts/foreign.yaml) | | weak |
@@ -665,7 +665,7 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-J3g | approval target += 0.03 x (fulfilment - 0.5) - 0.03 x (departure - 0.05)+/0.25 | 0.01-0.08 | weak |
 | A-J4a | the Export Promotion Board costs Rs 20 lakh a year (the approved 15-25), paid monthly from the Development Fund's industry account (what it holds) | 15-25 | J4 approved (range); midpoint is Claude's |
 | A-J4b | promotion stock: built by the payments, half-life 48 months | 24-96 | weak: Claude's judgement. NEEDS-DATA (R-1952-J4) |
-| A-J4c | effect = S/(S + 60 lakh), saturating | 30-120 | weak |
+| A-J4c | effect = S/(S + 60 lakh), saturating | 30-120 | weak Checked 2026-11-01 against R-1952-J4: at Rs 20 lakh a year the implied export elasticity to the budget is about 0.01-0.02, inside the 0.01-0.07 estimate (Olarreaga, Sperlich and Trachsel 2015); kept. |
 | A-J4d | demand-multiplier ceilings by econ_m sector: coconut_coir 0.08, cashew 0.08 (processed goods), plantations 0.03 (tea, pepper) | | weak. NEEDS-DATA (R-1952-J4) |
 | A-J4e | price-premium ceilings in the commodities engine: tea 0.03, pepper 0.03 | | weak |
 | A-J4f | rubber goods and seafood join when their capacity exists: not built (no such capacity engine); parameters listed in `params/export_promo.yaml` `later` | | NEEDS-DATA / design |

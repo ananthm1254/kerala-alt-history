@@ -15,15 +15,15 @@ values:
   half: 25.0                          # A-J2e (weak): lakh a year at which an effect is half of its ceiling
   us:
     start_lakh: 6.0                   # A-J2f (weak): "both actors start low in 1952" (J2 a)
-    max_lakh: 120.0
-    k_chance: 110.0                   # target = start + k_chance x chance x cold-war temperature
+    max_lakh: 50.0                    # A-J2f rev (R-1952-J2): about $1 million a year, the Masjumi 1955 scale; was 120
+    k_chance: 44.0                    # target = start + k_chance x chance x cold-war temperature
     adjust: 0.08                      # monthly share of the gap to the target closed
     split: {party: 0.35, union: 0.25, press: 0.25, bodies: 0.15}   # A-J2g (weak): Congress and community-list resources, rival unions, friendly papers, Catholic and NSS bodies
     party_share: {kerala_state_congress: 0.6, community_lists: 0.4}
   ussr:
     start_lakh: 4.0
-    max_lakh: 70.0
-    k_temp: 40.0                      # target = start + k_temp x temperature x (0.5 + CPK support share)
+    max_lakh: 30.0                    # A-J2f rev (R-1952-J2, Mitrokhin, single source): CPI receipts of about Rs 50 lakh a year all-India in 1975 prices; was 70
+    k_temp: 16.0                      # target = start + k_temp x temperature x (0.5 + CPK support share)
     adjust: 0.06
     split: {press: 0.45, fronts: 0.30, party: 0.25}                # A-J2g (weak): the CPK's press, its fronts, the party
   effects:                            # A-J2h (weak): ceilings at spend >> half
