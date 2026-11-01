@@ -1,0 +1,514 @@
+[
+ {
+  "seed": 1953,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1954,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1955,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1956,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1957,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.concessional_grain_imports_pl480",
+    "importance": "major",
+    "reasons": [
+     "probability 0.35 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.354055
+   }
+  ]
+ },
+ {
+  "seed": 1958,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1959,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "labour.plantation_da_indexation",
+   "labour.provident_fund_extension",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1960,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1961,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1962,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.plantation_da_indexation",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1963,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.provident_fund_extension",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.concessional_grain_imports_pl480",
+    "importance": "major",
+    "reasons": [
+     "probability 0.35 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.351176
+   }
+  ]
+ },
+ {
+  "seed": 1964,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "labour.provident_fund_extension",
+   "labour.plantation_da_indexation",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1965,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1966,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "labour.plantation_da_indexation",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.concessional_grain_imports_pl480",
+    "importance": "major",
+    "reasons": [
+     "probability 0.38 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.382397
+   }
+  ]
+ },
+ {
+  "seed": 1967,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1968,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1969,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1970,
+  "choices": [
+   "social.municipalities_code",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1971,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1972,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.provident_fund_extension",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "labour.plantation_da_indexation",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1973,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1974,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1975,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1976,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1977,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1978,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1979,
+  "choices": [
+   "social.municipalities_code",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1980,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1981,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1982,
+  "choices": [
+   "social.municipalities_code",
+   "family.ration_issue_price_step.food.ration.issue_price.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ }
+]
