@@ -324,3 +324,88 @@ check)*.
    J1 and J4 need short research on their effect sizes first.
 3. Review T-0077 (real 1952). Any item whose facts change comes back to you.
 4. The 1952 month run (seed 1952), then the pages `timeline/1952/01`–`12` for batch approval.
+
+## The 1952 month batch (for the user's approval)
+Drafted 2026-11-01. Pages [[January 1952]] to [[December 1952]] (`timeline/1952/01`–`12`, status draft). Run
+`world-1952-01_1952-12-steer-s1952` (seed 1952, from the amended end-1951 World). By-elections `elec-1952-byelections-s1952`.
+The run had no halts.
+
+### The year in brief
+- **Politics.** Pattom's government holds all year:
+  - approval 33.4–34.0%; vote intention KSC 32.4–32.7%, CPK 23.3–23.9%;
+  - a no-confidence motion (July) is defeated;
+  - **26 Acts**, among them the [[Kerala Official Languages Act 1952]], the [[Kerala Plantation Labour Act 1952]] and the
+    [[Kerala Co-operative Societies Act 1952]] (August);
+  - the senate's first election is due in March 1953.
+- **By-elections.**
+  - **Nedumangad** (February, approved canon): KSC hold, V. Sankaran Panicker, 30.0% of the vote, margin 2.7 points.
+  - **Nilambur** (September): CPK hold, E. Pocker Koya, 49.5%, after O. Kunhiraman Channar's death in May.
+- **Decisions by the government (decision layer).**
+  - **Ration:** the issue price is cut by Re 1 to Rs 21.32 a maund (Feb).
+  - **Minimum wages:** raised for cashew, coir and plantations (Mar–May); agricultural minimum wages are notified (Jun).
+  - **Pinned boards:** the Export Promotion Board (decided Feb, in force Apr) and the Planning Board (Mar, in force May).
+  - **Other measures:**
+    - bank-failure resolution (Jun);
+    - a stay of eviction proceedings (Aug);
+    - the state road transport corporation, pinned (decided Aug, in force Sep);
+    - the Indo-Norwegian Fisheries Project (Nov, a **fork**);
+    - the panchayat code chosen (Oct; its bill is for 1953).
+- **Budget ME 1128 (July):** revenue Rs 2,725 lakh, expenditure Rs 3,034 lakh, a **deficit of Rs 309 lakh**. It includes the
+  ration subsidy (about Rs 271 lakh a year after the price cut) and is paid by market loans (Rs 445 lakh with next
+  year's service).
+- **Economy: the commodity bust.**
+  - CPI falls from 384 to 367; unemployment rises from 4.7% to 6.9%.
+  - Rubber falls from 3.5 to 2.5 times its 1949 price by July.
+  - From August the Stabilisation Fund measures against the 36-month average (approved B2 c). It pays rubber and pepper
+    growers from October; the Fund holds Rs 463 lakh in December.
+  - Reserve cover stays near 8 months.
+- **Foreign.**
+  - Rice: Siam's contract is renewed; Burma's gives about half.
+  - US Point Four: talks only.
+  - Japan: most-favoured-nation treatment within the year.
+  - Canada's Colombo Plan grant for Sengulam: **granted** (Oct).
+  - Mahé: France ties it to its talks with India.
+  - Karachi legation: deferred.
+- **Sport.**
+  - The IOC recognises the Kerala Olympic Committee only after Helsinki, so Kerala does not compete in 1952.
+  - FACT SC win the 1951–52 Kerala Football League; Travancore win the inter-division championship.
+- **Health.** Cholera in Canara (June–September, about 702 cases, 160 deaths); the first ten rural health centres open
+  (Oct).
+
+### Decisions for the user
+1. **Fork: the Indo-Norwegian Fisheries Project** (probability 0.54, under the 0.6 bar). The government adopts it, in force
+   November 1952, as Kerala's own agreement with Norway at Neendakara and Sakthikulangara (the real project was India's,
+   signed 17 October 1952). **Recommended: keep.**
+2. **Nilambur** (◆, a hazard draw): the death of O. Kunhiraman Channar (CPK, b. 1921) in May and the CPK hold in September.
+   **Recommended: accept.**
+3. **Low-probability menu outcomes:**
+   - Canada's grant (0.35);
+   - Burma's "about half" (0.30);
+   - IOC recognition after Helsinki (0.35);
+   - Point Four "talks only" (0.40).
+
+   **Recommended: accept as drawn.**
+
+### Open points (no run output; left out of the pages)
+- **Planning Board people** (deputy chairman and members): names to propose in 1953 (◆).
+- **Malayalam cinema** (*Marumakal*, May): whether the film industry is Kerala's own here (the real films were made in
+  Madras studios). The pages give the real fact only.
+- **The IOC's recognition** has no month; it goes in the 1953 run.
+- **No run output** for these, so the pages leave them out:
+  - the Cold War's effect on the CPK (the monthly due item);
+  - defence;
+  - the India-relations storyline;
+  - Senanayake's death (March);
+  - Egypt's revolution (July);
+  - the 1952–53 football league;
+  - the NSS campaign draw (November) has no content.
+- **Engine notes:**
+  - rice imports are lumpy under A-AG6: 60,000 t a month in Jan–Mar, then under 1,000 t in some months as the stock
+    sits above its floor;
+  - the Nov→Dec 1951 CPI step (440 to 383, from the approved amended World) makes the 1952 year-on-year figures swing.
+
+### Fixes made during the run (method, not canon)
+- **Budget speech:** it now gives the government's budget; before, it gave econ's planning figures (a Rs 152 lakh surplus).
+- **Bank failures:** their sizes now vary (A-BK-5f); before, Rs 7.1 lakh each time. The first run is archived as
+  `sim/runs/_archive_world-1952-steer-s1952-r1`.
+- **The Fund's payment text:** it now names the 36-month base it uses from August 1952.

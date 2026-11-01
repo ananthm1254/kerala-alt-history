@@ -127,7 +127,7 @@ class Commodities(BaseEngine):
                 "section": "economy",
                 "marker": "S",
                 "importance": "medium",
-                "text": f"The Commodity Stabilisation Fund makes its first payment to {c} growers (Rs {rel_amount:.1f} lakh), after three months of prices below the 1949 average.",
+                "text": f"The Commodity Stabilisation Fund makes its first payment to {c} growers (Rs {rel_amount:.1f} lakh), after three months of prices below {'their 36-month average' if out.get('base_kind') == 'moving' else 'the 1949 average'}.",
                 "run_id": getattr(world, "run_id", ""),
                 "engine": self.key,
             })
