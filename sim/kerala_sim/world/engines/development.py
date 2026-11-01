@@ -131,7 +131,7 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
             posts.append(_leg("dev_deposit:reimbursed", bank, "gov", reimb[acc], "deposits", "increase", fund_sub, acc))
     recap = float(out.get("recap_lakh", 0.0))
     if recap > 0:
-        posts.append(_leg("dev_deposit:recap", bank, "gov", recap, "deposits", "increase", fund_sub, "industry_jv"))
+        posts.append(_leg("dev_deposit:recap", "gov", "gov", recap, "deposits", "transfer", "treasury", "industry_jv"))   # internal transfer; the head is non_consumption
     for acc in devkit.ACCOUNTS:
         spent = float(out.get("spent_lakh", {}).get(acc, 0.0))
         if spent > 0:
