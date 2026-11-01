@@ -97,6 +97,14 @@ financing:                       # L-1 (D12 4): the budget deficit is financed b
   costs: {tbill: 0.035, rbk_advance: 0.075, loan: 0.045}     # A-GV22 (weak): rate, with a 0.04 inflation penalty on RBK advances in rbk_advance
   temperature: 0.01
   primary_share: 0.70
+  market_capacity_share: 0.25     # A-DF5 (T-0078 item 3, weak): the rupee market takes at most this share of a year's revenue in new loans before ways and means
+  deficit:                        # A-DF1..A-DF6 (kits/deficit.py), from 1952-08: deposits first (while RBK cover >= floor_months), market loans, ways and means, unfunded
+    floor_months: 6.0             # A-DF1 (approved): a monetary limit on drawing the treasury's deposits, not a claim on the reserves
+    spread: 0.01                  # A-DF2 (weak): market-loan rate = bank rate + spread
+    wm_cap_share: 0.10            # A-DF3 (weak): outstanding ways and means <= this share of revenue
+    wm_rate: 0.035                # A-DF4 (weak)
+    market_term_years: 10.0       # A-DF6 (weak): market loans amortise straight-line over ten years
+    treasury_buffer_months: 1.0   # A-DF6 (weak): the treasury keeps a month of spending in deposits
 
 # T-0068b item 1 and 2: tax readers. A change of the named param raises or cuts revenue of the head by the entry's effect, posted as an
 # `add_to_revenue` ledger row for the next plan year (A-LG5: it carries forward with the head's buoyancy). Elasticity 1 (A-TX1, logged).

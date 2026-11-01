@@ -1,0 +1,49 @@
+# Catalogue entries that answer the covert powers (T-0079 item 2 = J2, the user's addition, approved 2026-10-31). origin `user`: not a real Kerala measure.
+# Each opens after a public exposure of covert funding within 36 months (channel covert_exposed_36m, A-J2j). Their effects are flags read by politics/covert.py
+# (A-J2j, weak): disclosure halves the vote value of sponsored resources; the foreign-contributions ban cuts the sponsored effects by 35-50%;
+# the counter-intelligence branch doubles the exposure hazard. NEEDS-DATA (R-1952-J2): stances, costs.
+
+- id: constitution.party_funding_disclosure_law
+  title: "Party-funding disclosure law: parties publish their donors and accounts"
+  domain: constitution
+  kind: act
+  origin: user
+  real: {kerala: null, india: null}
+  available: {from: "1952-01", when: "covert_exposed_36m >= 1"}
+  new_params:
+    - {param: covert.law.disclosure, value: 1, unit: flag, source: "A-J2j (weak): disclosure halves the resource value of sponsored parties"}
+  instrument:
+    - {param: covert.law.disclosure, value: 1}
+  importance: normal
+  controversy: 0.4
+  stances: {class: {middle: 0.4, business: -0.3}}
+  evidence: ["T-0079 J2: weak, Claude's judgement; NEEDS-DATA (R-1952-J2)"]
+
+- id: foreign.foreign_contributions_law
+  title: "Foreign Contributions Act: gifts to parties, unions and papers from abroad are barred or reported"
+  domain: foreign
+  kind: act
+  origin: user
+  real: {kerala: null, india: null}
+  available: {from: "1952-01", when: "covert_exposed_36m >= 1"}
+  new_params:
+    - {param: covert.law.foreign_contributions, value: 1, unit: flag, source: "A-J2j (weak): cuts the sponsored effects by 35 to 50%"}
+  instrument:
+    - {param: covert.law.foreign_contributions, value: 1}
+  importance: normal
+  controversy: 0.5
+  stances: {class: {worker: 0.2, middle: 0.4, business: -0.3}}
+  evidence: ["T-0079 J2: weak, Claude's judgement; NEEDS-DATA (R-1952-J2)"]
+
+- id: defence.police_counter_intelligence_branch
+  title: "A police counter-intelligence branch watches foreign agents and funded fronts"
+  domain: defence
+  kind: institution
+  origin: user
+  real: {kerala: null, india: null}
+  available: {from: "1952-01", when: "covert_exposed_36m >= 1"}
+  cost: {setup_lakh: 4, annual_lakh: 9, lead_months: {draft: 3, implement: 6}}
+  importance: normal
+  controversy: 0.5
+  stances: {class: {owner: 0.3, business: 0.3, worker: -0.4}}
+  evidence: ["T-0079 J2: weak, Claude's judgement; NEEDS-DATA (R-1952-J2)"]

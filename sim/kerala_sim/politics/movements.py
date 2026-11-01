@@ -92,7 +92,11 @@ def step(m: Movement, st, dt: float, P: dict, legitimacy: float = 1.0):
     comm_mean = (m.support * W).sum((0, 2, 3)) / np.maximum(W.sum((0, 2, 3)), 1e-9)
     s_net = 0.5 * seat_mean[:, None, None, None] + 0.5 * comm_mean[None, :, None, None]
     S = m.support
-    dS = dt * ((P["mov_p"] * m.org + P["mov_q"] * s_net) * (1 - S) * f - P["mov_decay"] * S * (1 - f)
+    boost = 1.0
+    if getattr(st, "leaders", None):          # T-0079 J1 (A-J1f): the charisma of the endorsed parties' leaders raises imitation
+        from .leaders import cfg
+        boost += cfg()["bass_char"] * sum(m.endorse.get(p.key, 0.0) * getattr(p, "charisma", 0.0) for p in st.parties if p.active)
+    dS = dt * ((P["mov_p"] * m.org + P["mov_q"] * s_net) * boost * (1 - S) * f - P["mov_decay"] * S * (1 - f)
                - (P["mov_coopt"] * S if m.conceded else 0.0))
     if m.repression > 0:
         dS -= dt * 0.5 * m.repression * S

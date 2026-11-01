@@ -350,6 +350,14 @@ def _form_io_demand(value, params, ctx):
 
 FORMS["io_demand"] = _form_io_demand
 
+
+def _form_promo_sector(value, params, ctx):
+    """T-0079 J4 (A-J4d): the export-promotion demand multiplier of one sector, from commodities.export_promotion (1.0 if the sector has none)."""
+    return float(((value or {}).get("mult") or {}).get(params["sector"], 1.0))
+
+
+FORMS["promo_sector"] = _form_promo_sector
+
 MONEY_PATH = SIM / "params" / "money_v2.yaml"
 
 

@@ -129,6 +129,9 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     for acc in devkit.ACCOUNTS:
         if reimb[acc] > 0:
             posts.append(_leg("dev_deposit:reimbursed", bank, "gov", reimb[acc], "deposits", "increase", fund_sub, acc))
+    recap = float(out.get("recap_lakh", 0.0))
+    if recap > 0:
+        posts.append(_leg("dev_deposit:recap", "gov", "gov", recap, "deposits", "transfer", "treasury", "industry_jv"))   # internal transfer; the head is non_consumption
     for acc in devkit.ACCOUNTS:
         spent = float(out.get("spent_lakh", {}).get(acc, 0.0))
         if spent > 0:
@@ -164,8 +167,8 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
 class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
-    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap")
-    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power")
+    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap", "~commodities.export_promotion")
+    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power", "development.export_paid")
     posts = (
         "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
         "dev_deposit", "interest:overdraft", "interest:private_credit", "default:private_credit",
@@ -215,6 +218,7 @@ class Development(BaseEngine):
         if rc and rc.get("label") and rc["label"] != getattr(self, "_recap_done", None) and self.state is not None:
             self.state["accounts"]["industry_jv"] += float(rc["amount_lakh"])
             self._recap_done = rc["label"]
+            self._recap_amt = float(rc["amount_lakh"])          # T-0079: the ledger gets its deposit leg this month (the account and the ledger agreed only while no recap fell due)
         c = world.get("commodities.month", self.key)
         transfer = float(c.get("transfer_total_lakh", 0.0)) if c.get("active") else 0.0
 
@@ -246,6 +250,19 @@ class Development(BaseEngine):
         self.state, out = devkit.month_step(
             self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng, strike_mult=strike_mult
         )
+        try:                                     # T-0079 J4: the Export Promotion Board's monthly spend is paid from the industry account (what the account holds, no more)
+            xs = float((world.get("~commodities.export_promotion", self.key) or {}).get("spend_lakh", 0.0))
+        except KeyError:
+            xs = 0.0
+        if xs > 0 and out.get("active") and tick.year >= 1952:
+            paid = min(xs, max(0.0, float(self.state["accounts"]["industry_jv"])))
+            self.state["accounts"]["industry_jv"] -= paid
+            out["accounts"]["industry_jv"] = self.state["accounts"]["industry_jv"]
+            out["spent_lakh"]["industry_jv"] = float(out["spent_lakh"].get("industry_jv", 0.0)) + paid
+            world.put("development.export_paid", {"paid_lakh": round(paid, 4)}, self.key)
+        if getattr(self, "_recap_amt", 0.0):
+            out["recap_lakh"] = self._recap_amt
+            self._recap_amt = 0.0
         self.history[tick.label] = out
 
         if not out.get("active"):

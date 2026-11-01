@@ -46,6 +46,15 @@ def utilities(st, parties: list, stand: np.ndarray, err: dict | None = None, can
         if p.in_gov:
             u = u + P["beta_inc"] * (st.G - 0.5)
         u = u + P["beta_lead"] * p.leader_pop
+        if getattr(st, "covert", None):           # T-0079 J2: sponsored resources, scandal, and the CPK line among the propertied classes
+            from .covert import alpha, line_penalty
+            u = u + alpha(st, p.key)
+            pen = line_penalty(st, p.key)
+            if pen:
+                u = u - pen * np.array([1.0, 0.0, 0.0, 0.0, 1.0, 1.0])[None, None, :, None]
+        if getattr(p, "charisma", 0.0):           # T-0079 J1 (A-J1e): charisma, scaled by the voter's class grievance
+            from .leaders import cfg
+            u = u + cfg()["beta_char"] * p.charisma * 0.5 * (st.griev["wages"] + st.griev["land"])
         u = u + p.alpha + np.array([p.alpha_div.get(DIVS[d], 0.0) for d in st.E.div])[:, None, None, None]
         if p.pos is not None:
             u = u + P["beta_org"] * np.log(np.maximum(p.org_seat(st), 0.02))[:, None, None, None]

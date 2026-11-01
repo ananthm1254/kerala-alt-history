@@ -12,6 +12,12 @@ from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
 from ..kits import crops as ck
 from . import agriculture_v2 as av2
+from ..kits import ration as rt
+
+def rt_cfg() -> dict:
+    """params/agriculture_v2.yaml `ration` (T-0078 item 4, A-RT4..A-RT6, weak)."""
+    return (yaml.safe_load((paths.SIM / "params" / "agriculture_v2.yaml").read_text(encoding="utf-8")) or {}).get("ration", {})
+
 
 def av2_impacts() -> dict:
     """params/impacts/agriculture.yaml (T-0053 item 6)."""
@@ -69,7 +75,7 @@ class Agriculture(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
-              "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base")
+              "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
     posts = ("import",)
     handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
 
@@ -203,11 +209,23 @@ class Agriculture(BaseEngine):
         # reserves never saw the imports. Same post as the legacy path.
         cost_lakh = float(food.get("imports_t", 0.0)) * landed_cost_lakh_per_tonne(tick.label)
         posts = [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh}] if cost_lakh > 0 else []
+        # T-0078 item 4 (E2): the ration. Quantity = ration share x the month's need while rationing; economic cost = import parity (the world
+        # rice series, as the import post prices it) plus a handling margin, the procured share at the domestic price; the subsidy line is
+        # (economic cost - issue price) x quantity. The budget (government engine) reads it as a line in the deficit; no cash post is added
+        # here (the import post is the cash side; sales receipts are not posted anywhere, A-RT6).
+        try:
+            share = float(world.param("food.ration.share", tick.label))
+        except Exception:
+            share = self.fs.ration_share
+        issue = float(world.param("food.ration.issue_price", tick.label))
+        rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
+        world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
         return Result(indicators={
             "rice_stock_months": round(food["stock_months"], 2),
             "rice_imports_t": round(food["imports_t"]),
             "rice_open_market_premium": round(food["open_market_premium"], 3),
             "agri_food_stress": round(float(rec["shortfall"]), 4),
+            "ration_subsidy_lakh": rline["subsidy_lakh"],
         }, posts=posts)
 
     def _taluk_w_all(self):

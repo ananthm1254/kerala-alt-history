@@ -46,6 +46,7 @@ court_ruling: {group: state, section: judiciary, importance: major, size_keys: [
 crown_crisis: {group: state, section: crown, importance: critical, size_keys: [severity], needs_actors: true}
 
 # Group 5: Parties (6 kinds)
+covert_exposed: {group: parties, section: politics, importance: major, size_keys: [annual_lakh], needs_actors: false}
 party_split: {group: parties, section: politics, importance: major, size_keys: [faction_seats], needs_actors: true}
 party_founded: {group: parties, section: politics, importance: notable, size_keys: [founding_members], needs_actors: true}
 merger: {group: parties, section: politics, importance: major, size_keys: [combined_seats], needs_actors: true}

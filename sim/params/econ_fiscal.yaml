@@ -74,6 +74,7 @@ real_shares:
 non_consumption:
   - foreign service, dues, Reserve Bank (5 missions)
   - "external debt service: Development Fund projects (new)"   # A-51t (Claude): payments abroad are a transfer, not G
+  - "Development Fund industry recapitalisation (new)"          # T-0078 A: a transfer treasury -> industry account (development.py), not spending to firms
 
 # Capital spending. Sovereign: committed items from the canon budget plus the state's share of investment. Real: share of NSDP.
 capital:

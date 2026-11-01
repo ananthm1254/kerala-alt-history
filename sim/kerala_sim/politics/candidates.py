@@ -88,6 +88,12 @@ def make_name(rng, community: str, sex: str, region: str = "") -> str:
     return f"{ini}{given} {sur}".strip()
 
 
+def next_pid(reg: pd.DataFrame) -> str:
+    """T-0078 item 6: one above the highest pid, not len + 1 (a roster missing a real person gave the next person that person's pid)."""
+    top = max((int(p[1:]) for p in reg.pid), default=0) if len(reg) else 0
+    return f"P{max(top, len(reg)) + 1:05d}"
+
+
 def new_person(reg: pd.DataFrame, rng, community: str, party: str, year: int, region: str = "") -> dict:
     sex = "f" if rng.random() < interp(WOMEN, year) else "m"
     names = set(reg.name) if len(reg) else set()
@@ -95,7 +101,7 @@ def new_person(reg: pd.DataFrame, rng, community: str, party: str, year: int, re
         nm = make_name(rng, community, sex, region)
         if nm not in names:
             break
-    pid = f"P{len(reg) + 1:05d}"
+    pid = next_pid(reg)
     return {"pid": pid, "name": nm, "community": community, "sex": sex, "born": int(year - rng.integers(30, 58)),
             "party": party, "region": region, "real": False, "marker": "◆", "status": "active", "first_elected": "",
             "terms": 0, "seats": "", "note": ""}
@@ -104,7 +110,7 @@ def new_person(reg: pd.DataFrame, rng, community: str, party: str, year: int, re
 def add_real(reg: pd.DataFrame, name: str, community: str, party: str, born: int | None = None, note: str = "") -> pd.DataFrame:
     if len(reg) and (reg.name == name).any():
         return reg
-    row = {"pid": f"P{len(reg) + 1:05d}", "name": name, "community": community, "sex": "m", "born": born or "",
+    row = {"pid": next_pid(reg), "name": name, "community": community, "sex": "m", "born": born or "",
            "party": party, "region": "", "real": True, "marker": "R", "status": "active", "first_elected": "",
            "terms": 0, "seats": "", "note": note}
     return pd.concat([reg, pd.DataFrame([row])], ignore_index=True)

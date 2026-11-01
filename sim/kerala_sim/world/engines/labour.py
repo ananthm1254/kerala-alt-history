@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year")
+    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour")
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -178,6 +178,7 @@ class Labour(BaseEngine):
             self.emp_sector = (np.asarray(view.plan.core.L, float)[0] * 1000.0).tolist()
         sectors = self._sector_names()
         emp_sector = np.asarray(self.emp_sector) if self.emp_sector is not None else None
+        self._late_units(world, tick, sectors, emp_sector)
         cap = self._capacity(world)
         events, bus = [], []
         struck_now = False
@@ -188,15 +189,21 @@ class Labour(BaseEngine):
                 continue
             if self.units[name]["W"] < floor:
                 self.units[name]["W"] = floor
+        try:                                                     # T-0079 J2: rival unions cut density, Soviet fronts raise militancy (absent before 1952)
+            cvl = world.get("~politics.covert_labour", self.key) or {}
+        except KeyError:
+            cvl = {}
+        dm, mm = float(cvl.get("density_mult", 1.0)), float(cvl.get("militancy_mult", 1.0))
         for name, u in self.cfg["units"].items():
             st = self.units[name]
             pi = cpi / (self._cpi_at(st["last"]) or cpi) - 1.0
             if not (tick.label >= st["next"] or pi >= p["trigger"]):
                 continue
             c = cap.get(u["sector"], 1.0)
-            d, o = bg.demand(p, pi, c, st["mil"]), bg.offer(p, pi, c)
-            b = bg.power(p, u["density"], st["mil"])
-            pf = bg.p_fail(p, d, o, u["density"], st["mil"])
+            dens, mil = u["density"] * dm, st["mil"] * mm
+            d, o = bg.demand(p, pi, c, mil), bg.offer(p, pi, c)
+            b = bg.power(p, dens, mil)
+            pf = bg.p_fail(p, d, o, dens, mil)
             struck = float(rng.random()) < pf
             w = bg.settle(p, d, o, b, struck)
             workers = u["density"] * u["share"] * float(emp_sector[sectors.index(u["sector"])]) if emp_sector is not None else 0.0
@@ -205,7 +212,7 @@ class Labour(BaseEngine):
                       "p_fail": round(pf, 4), "militancy": round(st["mil"], 3), "price_rise_pct": round(100 * pi, 2), "capacity": round(c, 3)}
             days = 0.0
             if struck:
-                days = bg.strike_days(p, d, o, u["density"])
+                days = bg.strike_days(p, d, o, dens)
                 persons = int(round(workers * p["strikers_share"], -2))
                 struck_now = True
                 bus.append(make_event("strike", self.key, tick, day=day, size={"persons": persons, "days": round(days, 1)}, sector=u["label"], **causes))
@@ -223,6 +230,23 @@ class Labour(BaseEngine):
         ind = {"labour_unemployment_pct": round(100 * month["unemployment_rate"], 3), "agri_wage_index": round(month["agri_wage_index"], 4)}
         return Result(events=events, bus=bus, indicators=ind,
                       assumptions=[f"A-LB-{i}" for i in range(1, 11)])
+
+    def _late_units(self, world, tick, sectors, emp_sector) -> None:
+        """T-0078 item 7 (A-LB-11): units that open after the handover. The unit's members are the premise's workforce (thousand) in the sector's
+        workers, so its share is workforce / the sector's workers in the plan. Added to this engine's unit table once, after the 1949-51 conditioning."""
+        for name, u in (self.cfg.get("late_units") or {}).items():
+            if name in self.cfg["units"] or tick.label < u["from"] or emp_sector is None:
+                continue
+            try:
+                wf = float(world.param(u["workforce_param"], tick.label))
+            except Exception:
+                wf = 0.0
+            n = float(emp_sector[sectors.index(u["sector"])])
+            if wf <= 0.0 or n <= 0.0:
+                continue
+            self.cfg["units"][name] = {k: v for k, v in u.items() if k not in ("from", "workforce_param")} | {"share": round(min(1.0, wf * 1000.0 / n), 4)}
+            if name not in self.units:
+                self.units[name] = {"W": 1.0, "last": u["last"], "next": u["first_due"], "mil": u["militancy"] * self.m52}
 
     def _event(self, tick, day, text, unit, causes) -> dict:
         return {"date": f"{day} {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": day, "section": "economy", "marker": "S",

@@ -88,6 +88,27 @@ class LegislatureMonthly(BaseEngine):
                    f"minister for {a['portfolio']}.")
         return out
 
+    def _senate_election(self, world, tick: Tick, rng) -> list[dict]:
+        """T-0078 item 1: the first Senate election (1953-03) and the half-renewals every three years. Off before 1952-01
+        (the config's `active_from`); needs the politics engine's world."""
+        from ...legislature import senate as SEN
+        C = SEN.load()
+        label = tick.label
+        if label < C["active_from"]:
+            return []
+        sen = getattr(self.leg, "senate", None)
+        first = sen is None and label == C["first_election"]
+        renew = sen is not None and any(m["term_end"] == label[:7] for m in sen["members"])
+        if not (first or renew):
+            return []
+        pw = getattr(world.by_key.get("politics"), "pw", None)
+        if pw is None:
+            return []
+        evs = SEN.hold_election(self.leg, pw, tick.year, tick.month, rng, first)
+        for e in evs:
+            e["period"] = e["iso"][:7]
+        return evs
+
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """G01: a `bill_introduced` event from the government agent becomes a Bill on the agenda (bills.make fields). The
         catalogue id travels in `notes` as "catalogue:<id>" (no new Bill field, so approved states load unchanged)."""
@@ -132,6 +153,7 @@ class LegislatureMonthly(BaseEngine):
         m = tick.month
 
         house_events = self._sync_house(world, tick, rng)
+        house_events += self._senate_election(world, tick, rng)
         self.leg.house.approval = world.get("politics.approval", self.key) / 100
         self.leg.house.unrest = world.get("politics.unrest", self.key)
 

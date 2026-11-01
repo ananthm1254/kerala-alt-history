@@ -42,3 +42,8 @@ tapioca_rice_equivalent: 0.3
 # A-AG-v2-3 (weak): adult-equivalent weights for rice need by age band (children and the elderly eat less than a man).
 adult_equivalent: {child_0_14: 0.6, adult_15_59: 1.0, elderly_60_plus: 0.8}
 # A-AG-v2-1 (weak): the taluk split is the taluk's rural population share within its division (A-AG-v2-7 above).
+
+# T-0078 item 4 (E2, A-RT4..A-RT6; weak, NEEDS-DATA): the ration's economic cost = import parity (the drivers' rice series through A-FB4) with the procured share
+# bought at the domestic price (parity x (1 + open-market premium)), plus a handling margin. The issue price starts at 1951-12 at start_cost_share of that
+# month's economic cost (food.ration.issue_price default 22.32 = 1.0 x 22.32, A-RT1 revised by Claude 2026-11-01, computed by kits/ration.start_issue_price), then moves only through the family step.
+ration: {handling_margin: 0.05, procured_share: 0.30, start_cost_share: 1.0, start_premium: 0.03}

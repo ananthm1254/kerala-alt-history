@@ -16,6 +16,19 @@ families:
     importance: minor
     available_from: "1952-01"
     controversy: 0.3
+  ration_issue_price_step:
+    # T-0078 item 4 (E2): the government raises or cuts the issue price of rationed rice (A-RT2, weak): Rs 1 a maund a step; unpopular to raise (as for a tax step)
+    prefix: "food.ration.issue_price"
+    step: 1.0
+    variants: {raise: 1, cut: -1}
+    repeatable: true
+    cooldown_months: 18
+    reverse_cooldown_months: 48   # the A-CT14 rule: no raise then cut (or cut then raise) within four years
+    politics_by_variant: {raise: tax_raised, cut: tax_cut}
+    domain: tax
+    importance: normal
+    available_from: "1952-01"
+    controversy: 0.5
   spending_head_growth:
     variants: {up5: 0.05, up10: 0.10, cut10: -0.10}     # A-CT2: growth on top of the engine's own rule
     domain: spending

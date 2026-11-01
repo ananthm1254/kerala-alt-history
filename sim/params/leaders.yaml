@@ -1,0 +1,42 @@
+# Boom inequality, party leaders (T-0079 item 1 = J1; 1952 proposal J1, added by the user, approved 2026-10-31). Every number is a logged
+# assumption (sim/ENGINES.md A-J1*, weak: Claude's judgement) unless a source is given. NEEDS-DATA: the effect sizes (research prompt R-1952-J1).
+version: 1
+values:
+  active_from: "1952-01"            # nothing here acts before this month, so 1947-51 canon is untouched
+  # --- the boom grievance (A-J1a..d)
+  gap:
+    window_months: 12               # A-J1a: the retained windfall and the wage bill are 12-month sums
+    k_wages: 0.55                   # A-J1b (weak): hurt on the wages issue of workers per unit of gap (labourers 0.8x)
+    k_land: 0.30                    # A-J1b (weak): hurt on the land issue of tenants (labourers 0.6x) per unit of gap
+    k_small: 0.20                   # A-J1b (weak): smallholders (class "owner") feel it on the wages issue at this weight
+    cap: 1.0                        # A-J1c: the gap is capped
+    preload_years: 1.0              # A-J1d: at activation the grievance stock starts at the level a year of the 1951 gap would have built
+  # --- the bust distress (A-J1l..n; 1952 commodity bust: wage cuts and layoffs in coir, cashew and plantations, research/real/1952.md item 3)
+  bust:
+    avg_months: 3                   # A-J1l (weak): the export sectors' wage bill, trailing mean of this many months ...
+    lag_months: 12                  # ... against the same mean a year earlier; the fall (0..cap) is the distress
+    cap: 1.0
+    k_wages: 0.5                    # A-J1m (weak, NEEDS-DATA): hurt on the wages issue of workers per unit of distress (labourers 0.8x)
+    k_jobs: 0.4                     # A-J1m (weak): hurt on the jobs issue of workers and labourers (layoffs)
+    k_small: 0.15                   # A-J1n (weak): smallholders (class "owner") on the wages issue
+  # --- leaders (A-J1e..k)
+  beta_char: 1.0                    # A-J1e (weak): utility per unit of charisma x the voter's class grievance (mean of wages and land)
+  bass_char: 1.2                    # A-J1f (weak): a movement's imitation term is multiplied by 1 + bass_char x (endorsed party's charisma x endorsement)
+  ouster_base: 0.10                 # A-J1g (weak): chance a defeated party's leader is ousted (a loss = fewer seats than before and out of office)
+  ouster_k: 0.6                     # A-J1g: plus this x the share of its seats lost
+  rival_h: 0.12                     # A-J1h (weak): yearly hazard x (rival charisma - leader charisma + margin)+ that a rising rival takes over
+  rival_margin: 0.15
+  new_charisma: {a: 2.0, b: 3.0}    # A-J1i (weak): a new leader's charisma ~ Beta(a, b), mean 0.4
+  rival_gain: 0.04                  # A-J1j (weak): a rival's yearly charisma gain
+  leaders:                          # A-J1k: the starting leaders. Real people from state/politicians.csv (D11) and canon A-AI9
+    communist_party:
+      head: {name: "A. K. Gopalan", pid: P00018, born: 1904, charisma: 0.8, role: "mass leader"}      # the user's J1 value
+      rivals:
+        - {name: "E. M. S. Namboodiripad", pid: P00079, born: 1909, charisma: 0.5, role: "rival"}    # the user's J1 value
+      secretary: {name: "P. Krishna Pillai", pid: P00321, born: 1906}
+    kerala_state_congress:
+      head: {name: "Pattom A. Thanu Pillai", pid: P00001, born: 1885, charisma: 0.5, role: "party leader and Chief Minister"}   # weak prior 0.5 (batch file)
+      rivals: []
+    community_lists: {head: {name: "", pid: null, born: null, charisma: 0.35, role: "weak prior"}, rivals: []}
+    loyalist: {head: {name: "", pid: null, born: null, charisma: 0.30, role: "weak prior"}, rivals: []}
+    muslim_league: {head: {name: "", pid: null, born: null, charisma: 0.40, role: "weak prior"}, rivals: []}

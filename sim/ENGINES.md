@@ -607,3 +607,66 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | D-EC-2 | India's GDP deflator, INR/USD and world commodity prices (rubber, tea, coffee, pepper, coconut oil) 1949-59 are not in the digest; the sovereign run holds them at their 1960 level, so its inflation is about zero until the data are added (needs one `researcher` run, then `drivers.py`) | econ sovereign canon 1949-59 |
 | D-EC-3 | Kerala debt in 1960-61 and the committed-spending share before 2018 are not in hand (debt is assumed at 20% of NSDP) | econ fiscal BT6 |
 | D-EC-4 | Gulf demand and remittances 1972-90 (E2); real Kerala remittance series before 1998 | econ real-mode backtests BT1, 2, 9 |
+
+## T-0078 / T-0079 assumptions (1952 build; `build/1952`)
+| id | value | range | source |
+|---|---|---|---|
+| A-SN1 | senate STV transfer distance scale tau 0.6 (weight exp(-d/tau) on party position axes) | 0.3-1.2 | weak: Claude's judgement (`params/senate.yaml`) |
+| A-SN2 | 0.75 of an eliminated candidate's votes stay in the party | 0.5-0.9 | weak |
+| A-SN3 | 0.08 of transferred votes exhaust | 0-0.2 | weak |
+| A-SN4 | log-share noise SD 0.015 on each division party vote at the senate election | 0-0.05 | weak |
+| A-SN5 | a party under 1% of a division fields no slate | | weak |
+| A-SN6 | the lot: n//2 seats per division take the short term (odd seats alternate, Cochin then Malabar): 20 retire 1956 | | weak (C4 approved the half; the odd-seat split is Claude's) |
+| A-SN7 | from 1952-01 until the Senate sits (1953-03) the State Council passes every bill | | C4 approved; canon gives the Council no recorded votes |
+Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses `council_division`; money bills delay 1 month, others 6; a rejected constitutional bill is defeated.
+| A-LB-11 | toddy tappers as a labour unit from 1952-01: workforce read from `labour.toddy.workforce_k` (40 thousand: 24,738 in the 1951 T-C census plus a weak Malabar-Canara share, premises_1952.yaml A-PR2), density 0.25, militancy 1.0, first round 1953-03; share = workforce / coconut-sector workers | density 0.1-0.4 | weak: Claude (Malabar-Canara share NEEDS-DATA) |
+| A-DF1 | deficit waterfall (kits/deficit.py): reserve down to a floor of 6 months of imports, then market loans, then RBK ways and means | floor 3-9 months | E1 (a) approved; floor approved |
+| A-DF2 | market-loan rate = bank rate + spread 0.01 | 0-0.03 | weak |
+| A-DF3 | ways and means capped at 10% of revenue | 5-15% | weak (the law cap is Claude's) |
+| A-DF4 | ways-and-means rate 0.035 | | weak |
+| A-RT1 | ration issue price at 1951-12 = 100% of that month's economic cost = Rs 22.32 a maund (cost recovery, consistent with the approved 1948-51 budgets, which carry no food subsidy beyond the handling-loss head; revised by Claude 2026-11-01 from 80%, which gave a Rs 340-1,750 lakh subsidy) | 80-100% of cost | weak, NEEDS-DATA (no source for the real issue price) |
+| A-RT4 | economic cost of ration rice = import parity (drivers' rice series through the A-FB4 landed cost, Rs 600 a tonne in 1948, indexed; the exchange rate is the peg, 1.0, and the series already carries the import price) + 5% handling margin; 1 maund = 37.32 kg (26.8 to the tonne) | handling 0-15% | weak, NEEDS-DATA |
+| A-RT5 | procured share 30% of the ration bought at the domestic price = parity x (1 + the open-market premium of the month) | 0-60% | weak, NEEDS-DATA (no procurement series) |
+| A-RT6 | the ration line = (economic cost - issue price) x ration_share x the month's need (while `rationing`), published as `agriculture.ration` from 1952-01; the budget (July) carries 12 x the month's subsidy as a spending line in `spending_lakh` and so in the deficit that A-DF6 pays. No cash post is added: imports are already posted as full outlay (A-FB4) and ration sales receipts are posted nowhere. The canon head "food department (handling loss)" is a handling loss, not a subsidy: not replaced, no double count | | weak: Claude's judgement |
+| A-RT7 | a Rs 1 step of the issue price counts in the policy choice as a yearly fiscal gain of (step x a year of rationed maunds) lakh, so a cut is not free in U | | weak: Claude's judgement |
+| A-RT2 | issue-price step Rs 1, cooldown 18 months, A-CT14 reversal window 48 months, politics key as a tax step | | weak |
+| A-RT3 | ration cost = (0.5 procurement + 0.5 import price - issue price) x rationed quantity | share 0.3-0.7 | weak |
+| A-J1a | boom gap = (retained windfall = duty x (1-rate)/rate, read from the commodities engine) / (plantation sector wage bill, econ_m), 12-month sums, less wage growth and ration-price growth over the year, clipped 0..1 | window 12 | weak: Claude's judgement. NEEDS-DATA (R-1952-J1) |
+| A-J1b | gap hurts: wages issue 0.55 x gap on workers (labourers 0.8x, smallholders 0.20), land issue 0.30 x gap on tenants (labourers 0.6x); salience and movements follow by the existing channels | 0.2-1.0 | weak: Claude's judgement |
+| A-J1c | gap capped at 1 | | weak |
+| A-J1d | at 1952-01 the grievance stock is preloaded with a year of the gap, and the 12-month windows start from the 1951 commodities history (wages flat) | 0-2 years | weak: reads canon's commodities ledger |
+| A-J1e | charisma adds 1.0 x charisma x (wages + land grievance)/2 to a party's vote utility | 0.3-2 | weak |
+| A-J1f | a movement's Bass imitation term is multiplied by 1 + 1.2 x (endorsement x endorsed party's charisma) | 0.5-2 | weak |
+| A-J1g | a defeated out-of-office party ousts its head with p = 0.10 + 0.6 x share of seats lost | | weak |
+| A-J1h | a rising rival takes over at 0.12 a year x (rival - leader charisma + 0.15)+; a rival gains 0.04 charisma a year | | weak |
+| A-J1i | a new unnamed leader's charisma ~ Beta(2, 3), mean 0.4 | | weak |
+| A-J2a | covert: the CPK's chance of a majority = 1 - `majority_risk` (Monte Carlo, 30 draws), computed each January and held for the year | mc 20-100 | the MMP trigger's measure; weak count |
+| A-J2b | cold-war temperature 0.70 (1952), 0.60 (1956), 0.50 (1960), interpolated | 0.3-1.0 | weak: Claude's judgement. NEEDS-DATA (R-1952-J2) |
+| A-J2c | the Soviet line 0.35 (1952), 0.25 (1956) (0 parliamentary, 1 agitational); the CPK line starts at 0.5 and follows it at 0.10 a month x spend/(spend+25) | | weak. NEEDS-DATA |
+| A-J2d | CPK line: radicalism of CPK-endorsed movements +0.04 a year per unit of (line-0.5)x2; vote penalty 0.30 x line among owners, middle class, business | | weak |
+| A-J2e | effect half-saturation: Rs 25 lakh a year | 10-60 | weak |
+| A-J2f | US budget starts at Rs 6 lakh a year, target = 6 + 110 x chance x temperature (max 120), 8% of the gap a month; USSR starts at 4, target = 4 + 40 x temperature x (0.5 + CPK support) (max 70), 6% a month | | weak ("both actors start low", J2 a). NEEDS-DATA |
+| A-J2g | spending splits: US party 35 / union 25 / press 25 / bodies 15; USSR press 45 / fronts 30 / party 25; US party money 60 Congress, 40 community lists | | weak |
+| A-J2h | effect ceilings: party utility 0.12, union density -10%, militancy +15%, press tone 0.04 approval, bodies 0.04 | | weak |
+| A-J2i | exposure hazard a month = 0.004 + 0.030 x (12-month spend / max); scandal -0.08 on the funded parties decaying 6% a month; the sponsor halves its target for 12 months; relation with the sponsor -0.12 (impacts/foreign.yaml) | | weak |
+| A-J2j | catalogue answers (opened by an exposure within 36 months): disclosure halves sponsored party effects, the foreign-contributions ban cuts party effects by 35% and the others by 50%, the counter-intelligence branch doubles the hazard (disclosure +50%) | | weak |
+| A-DF5 | the rupee market lends at most 25% of a year's revenue in new loans per budget (before ways and means) | 10-40% | weak: Claude's judgement. Now posted (A-DF6) |
+| A-DF6 | Claude's reading of E1 (a), posted from the 1952-07 budget (1949-51 untouched): the reserves are the RBK's and its sheet balances through securities, so "the reserve first" is the government's own cash: (1) treasury deposits at the RBK, down to a one-month-of-spending buffer, while RBK `cover_months` >= 6 (a monetary limit; ordinary spending, no FX leg); (2) rupee market loans (banks buy; `loan`, gov_debt_dom) at bank rate + 1pt, interest (`interest:market_loans`) and 10-year straight-line amortisation (`repay`) paid monthly from the month after; (3) RBK ways and means (`loan` frm rbk), outstanding capped at 10% of revenue, interest 3.5% (`interest:ways_means`); (4) the rest is `unfunded` (the declared overdraft). The year's need = the budget deficit (with the recap) + next year's market principal and interest + the treasury overdraft at the sheet (C-1). The econ block's own interest on the debt is not posted to the ledger (monthly.py), so the engine's service is not a double post; the budget document's deficit is econ's and is unchanged. The L-1 random mix (A-GV22) is retired from 1952-07 | buffer 0.5-2 months; term 5-20 y; spread 0-3 pt | weak: Claude's judgement ("Claude's reading of E1(a)"); NEEDS-DATA for the term and the buffer |
+| A-J3a | the first plan (1953-08..1958-07) is drafted at the first budget after the Planning Board is in force; its frame is the Development Fund's 30/30/40 (social 0.30, industry 0.30, works 0.40) | | J3 approved; frame from the Fund's accounts |
+| A-J3b | shares tilted by 0.6 x the relative salience of each sector's issues (social: jobs, caste, language; industry: wages, jobs; works: land, prices) | tilt 0.3-1.0 | weak: Claude's judgement. NEEDS-DATA (R-1952-J3) |
+| A-J3h | the plan's pulled-sector split starts half-way between the frame (tilted) and the budget's present split of those heads; the salience tilt is capped at +-30% | anchor 0.25-0.75 | weak: Claude's judgement |
+| A-J3c | budget heads each sector pulls on: social = schools, institutions, malaria, smallpox drive; works = public works, food department; industry is carried by the Development Fund (no budget head) | | weak |
+| A-J3d | the pull: a head's priority x (plan share / actual share)^0.5 among the pulled sectors | 0.25-1 | weak |
+| A-J3e | the 1956 mid-term review blends the old shares 50/50 with a fresh draft on that year's salience | | weak |
+| A-J3f | departure = half the sum of absolute share gaps; tolerated to 0.05; the fulfilment index = 1 - departure/0.25 (floor 0) | | weak |
+| A-J3g | approval target += 0.03 x (fulfilment - 0.5) - 0.03 x (departure - 0.05)+/0.25 | 0.01-0.08 | weak |
+| A-J4a | the Export Promotion Board costs Rs 20 lakh a year (the approved 15-25), paid monthly from the Development Fund's industry account (what it holds) | 15-25 | J4 approved (range); midpoint is Claude's |
+| A-J4b | promotion stock: built by the payments, half-life 48 months | 24-96 | weak: Claude's judgement. NEEDS-DATA (R-1952-J4) |
+| A-J4c | effect = S/(S + 60 lakh), saturating | 30-120 | weak |
+| A-J4d | demand-multiplier ceilings by econ_m sector: coconut_coir 0.08, cashew 0.08 (processed goods), plantations 0.03 (tea, pepper) | | weak. NEEDS-DATA (R-1952-J4) |
+| A-J4e | price-premium ceilings in the commodities engine: tea 0.03, pepper 0.03 | | weak |
+| A-J4f | rubber goods and seafood join when their capacity exists: not built (no such capacity engine); parameters listed in `params/export_promo.yaml` `later` | | NEEDS-DATA / design |
+| A-J1k | start leaders: A. K. Gopalan 0.8 and E. M. S. Namboodiripad 0.5 (user's J1), P. Krishna Pillai secretary; Pattom A. Thanu Pillai 0.5 (born 1885, batch prior); community lists 0.35, loyalists 0.30, Muslim League 0.40 | | user and weak. NEEDS-DATA (R-1952-J1) |
+| A-J1l | bust distress: the export sectors' wage bill (econ_m plantations + coconut_coir + cashew `wage_lakh`), trailing 3-month mean against the same mean a year earlier; the fall, 0..1, is the distress. Only active from 1952-01; nothing shows until a real fall (history filled flat). Employment is carried by the wage bill (no separate sector employment series is read) | mean 1-6 months; lag 12 | weak: Claude's judgement. NEEDS-DATA (R-1952-J1: coir, cashew and plantation wage cuts and layoffs in the 1952 bust, research/real/1952.md item 3) |
+| A-J1m | bust hurts: wages issue of workers 0.5 x distress (labourers 0.8x), jobs issue of workers and labourers 0.4 x distress; added to the same class grievance as the boom gap (`bust_hurts`, sentiment.py) | 0.2-1.0 | weak, NEEDS-DATA |
+| A-J1n | smallholders (class owner) feel the bust on the wages issue at 0.15 x distress | 0-0.3 | weak |

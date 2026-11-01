@@ -92,6 +92,12 @@ def hurts(st, inp: dict, P: dict) -> dict:
     h["crown"][:, :, ki["worker"], :] += inp.get("republican_base", 0.06)
     h["crown"][:, :, ki["labourer"], :] += inp.get("republican_base", 0.06) * 0.7
     h["religion"] += 0.02
+    if inp.get("boom_gap"):                                    # T-0079 J1: the boom-inequality grievance (zero, and so absent, before 1952)
+        for iss, v in boom_hurts(st, float(inp["boom_gap"])).items():
+            h[iss] += v
+    if inp.get("bust_distress"):                               # T-0079 J1 (A-J1l..n): the same class grievance, from the bust in the export sectors' wages
+        for iss, v in bust_hurts(st, float(inp["bust_distress"])).items():
+            h[iss] += v
     for ev in inp.get("events", []):
         m = filt(st, ev.get("target"))
         for iss, size in ev.get("grievance", {}).items():
@@ -101,6 +107,37 @@ def hurts(st, inp: dict, P: dict) -> dict:
         for iss, size in pol.get("grievance", {}).items():
             h[iss] += size * m
     return {i: np.clip(v, 0, 2) for i, v in h.items()}
+
+
+def boom_hurts(st, gap: float) -> dict:
+    """T-0079 J1 (A-J1b): the class grievance of the boom's inequality, as wages and land hurts on workers, labourers, smallholders and
+    tenants, proportional to the gap (0..1)."""
+    from .leaders import cfg
+    c = cfg()["gap"]
+    S, C, K, L, _ = st.X.shape
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    w, l = np.zeros((S, C, K, L)), np.zeros((S, C, K, L))
+    w[:, :, ki["worker"], :] = c["k_wages"] * gap
+    w[:, :, ki["labourer"], :] = 0.8 * c["k_wages"] * gap
+    w[:, :, ki["owner"], :] = c["k_small"] * gap
+    l[:, :, ki["tenant"], :] = c["k_land"] * gap
+    l[:, :, ki["labourer"], :] = 0.6 * c["k_land"] * gap
+    return {"wages": w, "land": l}
+
+
+def bust_hurts(st, distress: float) -> dict:
+    """T-0079 J1 (A-J1m, A-J1n): the fall in the export sectors' wage bill hurts workers and labourers on wages and jobs, smallholders a little on wages."""
+    from .leaders import cfg
+    c = cfg()["bust"]
+    S, C, K, L, _ = st.X.shape
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    w, j = np.zeros((S, C, K, L)), np.zeros((S, C, K, L))
+    w[:, :, ki["worker"], :] = c["k_wages"] * distress
+    w[:, :, ki["labourer"], :] = 0.8 * c["k_wages"] * distress
+    w[:, :, ki["owner"], :] = c["k_small"] * distress
+    j[:, :, ki["worker"], :] = c["k_jobs"] * distress
+    j[:, :, ki["labourer"], :] = c["k_jobs"] * distress
+    return {"wages": w, "jobs": j}
 
 
 def salience(st, P: dict, events: list | None = None) -> np.ndarray:
@@ -133,6 +170,10 @@ def step(st, dt: float, inp: dict, P: dict, rng):
     if gov:
         pid_gov = sum(st.PID.get(k, 0.0) for k in gov)
         tgt = tgt + 0.35 * (pid_gov - 0.3)
+    if inp.get("plan_term"):                                   # T-0079 J3
+        tgt = tgt + float(inp["plan_term"])
+    if inp.get("press_tone"):                                  # T-0079 J2: friendly and hostile papers (zero before 1952)
+        tgt = tgt + float(inp["press_tone"])
     for src in list(inp.get("events", [])) + list(inp.get("policy_effects", [])):
         if "approval" in src:
             tgt = tgt + src["approval"] * filt(st, src.get("target"))

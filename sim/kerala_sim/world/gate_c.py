@@ -39,9 +39,59 @@ def apply_overrides(gov, ov: dict) -> None:
             cfg[k] = v
 
 
+def _digest_month(w, lbl: str, dig: dict) -> None:
+    """T-0078/T-0079 digest items (collab/PHASE-1952-BATCH.md "Done when"), read from the World after a month."""
+    ind = w.history[lbl]["indicators"]
+    y, m = lbl[:4], lbl[5:]
+    if m == "01":
+        dig.setdefault("mmp_trigger_january", {})[y] = ind.get("ksc_majority_risk")
+        dig.setdefault("cpk_chance_january", {})[y] = None
+    if m in ("01", "12"):
+        dig.setdefault("cpk_intention", {})[lbl] = ind.get("intention_cpk")
+    if m == "12":
+        pol = getattr(w.by_key.get("politics"), "pw", None)
+        cv = getattr(pol, "covert", None)
+        if cv:
+            dig.setdefault("covert", {})[y] = {"us_budget_lakh": round(cv["us"]["budget"], 2), "ussr_budget_lakh": round(cv["ussr"]["budget"], 2),
+                                               "exposures_to_date": len(cv["exposures"]), "cpk_line": round(cv["line"], 3), "cpk_chance": cv.get("chance")}
+            dig["cpk_chance_january"][y] = cv.get("chance")
+        ld = getattr(pol, "leaders", None)
+        if ld:
+            dig.setdefault("leaders", {})[y] = {k: [d["head"].get("name") or "(unnamed)", round(d["head"]["charisma"], 3)] for k, d in ld.items() if k in ("communist_party", "kerala_state_congress")}
+        bm = getattr(pol, "boom", None)
+        if bm:
+            dig.setdefault("boom_gap", {})[y] = round(bm.get("gap", 0.0), 4)
+            dig.setdefault("bust_distress", {})[y] = round((bm.get("bust") or {}).get("distress", 0.0), 4)
+        com = w.by_key.get("commodities")
+        if getattr(com, "promo_on", False):
+            dig.setdefault("export_stock_lakh", {})[y] = round(com.promo_stock, 2)
+        gov = w.by_key.get("government")
+        if getattr(gov, "plan", None):
+            dig.setdefault("plan", {})[y] = {"shares": gov.plan["shares"], "fulfilment": gov.plan["fulfilment"], "departure": gov.plan["departure"]}
+    if lbl == "1953-04":
+        leg = getattr(w.by_key.get("legislature"), "leg", None)
+        sen = getattr(leg, "senate", None) if leg is not None else None
+        if sen:
+            seats: dict = {}
+            for mem in sen["members"]:
+                seats[str(mem.get("party"))] = seats.get(str(mem.get("party")), 0) + 1
+            dig["senate_1953"] = seats
+    b = (w.state.get("government", {}).get("budget") or {})
+    if b.get("label") == lbl:
+        gov = w.by_key.get("government")
+        fin = dict(getattr(gov, "financing", {}) or {})
+        dig.setdefault("deficits", {})[y] = {"deficit_lakh": b.get("deficit_lakh"), "revenue_lakh": b.get("revenue_lakh"),
+                                            "financing_primary": (fin.get("primary")), "financing_mix": {k: round(v, 3) for k, v in (fin.get("mix") or {}).items()},
+                                            "waterfall": b.get("waterfall"), "ration": b.get("ration"), "service_lines": b.get("service_lines")}
+        if gov is not None:
+            dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2)}
+
+
 def run_seed(task: tuple) -> dict:
-    seed, end, ov = task
-    steer = S.load_file(GATE_STEER, 1952)
+    seed, end, ov = task[:3]
+    steer_path = task[3] if len(task) > 3 and task[3] else GATE_STEER
+    steer = S.load_file(Path(steer_path), 1952)
+    dig: dict = {}
     w = S.load_world(steer, seed)
     gov = w.by_key["government"]
     gov.stop_on_fork = False
@@ -54,6 +104,7 @@ def run_seed(task: tuple) -> dict:
     for lbl in labels("1952-01", end):
         y = int(lbl[:4])
         step_month(w, Tick(y, int(lbl[5:])), canon_source=src)
+        _digest_month(w, lbl, dig)
         Y = per_year.setdefault(str(y), {"exec": 0, "bills": 0, "acts_passed": 0, "by_kind": {}, "by_domain": {}, "budget": None, "cpi": None, "approval": None})
         st = w.state
         gs = st.get("government", {}).get("state") or {}
@@ -92,7 +143,7 @@ def run_seed(task: tuple) -> dict:
     for Y in per_year.values():
         Y["salience"] = {i: round(float(np.mean(v)), 3) for i, v in (Y.pop("_sal", None) or {}).items()}
     return {"seed": seed, "per_year": per_year, "chosen": chosen, "forks": forks, "halts": halts, "election": election, "last": lbl,
-            "platforms": platforms, "post_election": post_election}
+            "platforms": platforms, "post_election": post_election, "digest": dig}
 
 
 def summarise(results: list[dict]) -> dict:
@@ -164,15 +215,65 @@ def summarise(results: list[dict]) -> dict:
     return out
 
 
-def ensemble(out_dir: str, n_seeds: int = 30, procs: int = 10, end: str = "1956-12", ov: dict | None = None) -> dict:
-    steer = S.load_file(GATE_STEER, 1952)
+def summarise_digest(results: list) -> dict:
+    """Means over seeds of the digest items (the report's headlines)."""
+    def mean_by(key, field=None, sub=None):
+        acc: dict = {}
+        for r in results:
+            for k, v in (r.get("digest", {}).get(key) or {}).items():
+                x = v if field is None else (v or {}).get(field)
+                if sub is not None:
+                    x = (x or {}).get(sub)
+                if isinstance(x, (int, float)):
+                    acc.setdefault(k, []).append(float(x))
+        return {k: [round(float(np.mean(v)), 4), round(min(v), 4), round(max(v), 4), len(v)] for k, v in sorted(acc.items())}
+    out = {"cpk_intention_mean_min_max_n": mean_by("cpk_intention"), "mmp_trigger_january_ksc_majority_risk": mean_by("mmp_trigger_january"),
+           "cpk_chance_of_majority": mean_by("cpk_chance_january"), "boom_gap": mean_by("boom_gap"), "export_stock_lakh": mean_by("export_stock_lakh"),
+           "covert_us_budget_lakh": mean_by("covert", "us_budget_lakh"), "covert_ussr_budget_lakh": mean_by("covert", "ussr_budget_lakh"),
+           "covert_exposures_to_date": mean_by("covert", "exposures_to_date"), "cpk_line": mean_by("covert", "cpk_line"),
+           "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh"),
+           "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
+           "ration_economic_cost_rs_maund": mean_by("deficits", "ration", "economic_cost_rs_maund"),
+           "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh")}
+    for leg in ("deposits", "market", "ways_and_means", "unfunded"):
+        out[f"deficit_leg_{leg}_lakh"] = mean_by("deficits", "waterfall", leg)
+    sen: dict = {}
+    for r in results:
+        for p, n in (r.get("digest", {}).get("senate_1953") or {}).items():
+            sen.setdefault(p, []).append(n)
+    out["senate_1953_seats_mean_min_max"] = {p: [round(float(np.mean(v)), 1), min(v), max(v)] for p, v in sen.items()}
+    shares: dict = {}
+    for r in results:
+        for y, pl in (r.get("digest", {}).get("plan") or {}).items():
+            for s, v in pl["shares"].items():
+                shares.setdefault(y, {}).setdefault(s, []).append(v)
+    out["plan_shares_mean"] = {y: {s: round(float(np.mean(v)), 3) for s, v in d.items()} for y, d in sorted(shares.items())}
+    fin: dict = {}
+    for r in results:
+        for y, d in (r.get("digest", {}).get("deficits") or {}).items():
+            k = d.get("financing_primary")
+            fin.setdefault(y, {})[k] = fin.setdefault(y, {}).get(k, 0) + 1
+    out["deficit_financing_primary_counts"] = fin
+    lead: dict = {}
+    for r in results:
+        for y, d in (r.get("digest", {}).get("leaders") or {}).items():
+            for party, (nm, _) in d.items():
+                lead.setdefault(y, {}).setdefault(party, {})[nm] = lead.setdefault(y, {}).setdefault(party, {}).get(nm, 0) + 1
+    out["party_heads_by_year_seed_counts"] = lead
+    return out
+
+
+def ensemble(out_dir: str, n_seeds: int = 30, procs: int = 10, end: str = "1956-12", ov: dict | None = None, steer_path: str | None = None) -> dict:
+    steer = S.load_file(Path(steer_path) if steer_path else GATE_STEER, 1952)
     seeds = [int(steer["seeds"]["canon"]) + i for i in range(n_seeds)]
-    tasks = [(s, end, ov or {}) for s in seeds]
+    tasks = [(s, end, ov or {}, steer_path) for s in seeds]
     with ProcessPoolExecutor(max_workers=procs) as ex:
         results = list(ex.map(run_seed, tasks))
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     summ = summarise(results)
+    summ["digest"] = summarise_digest(results)
+    (out / "digest_seeds.json").write_text(json.dumps([{"seed": r["seed"], **r.get("digest", {})} for r in results], indent=1, default=str), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=str), encoding="utf-8")
     (out / "forks.json").write_text(json.dumps([{"seed": r["seed"], "choices": [c["id"] for c in r["chosen"]], "forks": r["forks"]} for r in results], indent=1), encoding="utf-8")
     (out / "seeds.json").write_text(json.dumps([{k: r[k] for k in ("seed", "last", "halts", "election")} for r in results], indent=1, default=str), encoding="utf-8")
@@ -186,5 +287,10 @@ if __name__ == "__main__":
         ov = json.loads(Path(a[3]).read_text(encoding="utf-8")) if len(a) > 3 else {}
         print(json.dumps(run_seed((int(a[1]), a[2] if len(a) > 2 else "1955-12", ov)), default=str))
     else:
-        s = ensemble(a[1], int(a[2]) if len(a) > 2 else 30, int(a[3]) if len(a) > 3 else 10)
+        steer_arg = None
+        if "--steer" in a:                                 # T-0078/T-0079: the steering file is an argument, not an edit of GATE_STEER
+            i = a.index("--steer")
+            steer_arg = a[i + 1]
+            a = a[:i] + a[i + 2:]
+        s = ensemble(a[1], int(a[2]) if len(a) > 2 else 30, int(a[3]) if len(a) > 3 else 10, steer_path=steer_arg)
         print(json.dumps({k: s[k] for k in ("seeds", "executive_per_year_overall", "bills_per_year_overall", "forks", "election_1956", "halts")}, indent=1, default=str))

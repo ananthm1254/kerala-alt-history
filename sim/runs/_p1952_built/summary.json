@@ -1,0 +1,890 @@
+{
+ "seeds": 30,
+ "years": {
+  "1952": {
+   "executive": {
+    "mean": 12.47,
+    "min": 11,
+    "max": 14
+   },
+   "bills_introduced": {
+    "mean": 7.0,
+    "min": 7,
+    "max": 7
+   },
+   "acts_passed": {
+    "mean": 2.47,
+    "min": 0,
+    "max": 3
+   },
+   "by_kind_mean": {
+    "act": 7.0,
+    "executive": 4.1,
+    "institution": 3.0,
+    "money_measure": 4.37,
+    "treaty_initiative": 1.0
+   },
+   "by_domain_mean": {
+    "food": 0.7,
+    "industry": 1.0,
+    "labour": 5.37,
+    "land": 4.0,
+    "language": 1.0,
+    "money": 2.0,
+    "social": 1.0,
+    "spending": 1.0,
+    "tax": 1.4,
+    "trade": 1.0,
+    "transport": 1.0
+   },
+   "deficit_lakh_mean": 38.0,
+   "deficit_lakh_range": [
+    38.0,
+    38.0
+   ],
+   "envelope_lakh_mean": 735.9,
+   "spent_of_envelope_mean": 0.258,
+   "salience_mean": {
+    "caste": 0.344,
+    "crown": 0.043,
+    "finance": 0.0,
+    "governance": 0.176,
+    "industry": 0.227,
+    "land": 0.656,
+    "language": 0.039,
+    "prices": 0.465,
+    "religion": 0.08,
+    "wages": 0.218
+   },
+   "cpi_mean": 366.48,
+   "approval_mean": 33.36
+  },
+  "1953": {
+   "executive": {
+    "mean": 0.97,
+    "min": 0,
+    "max": 2
+   },
+   "bills_introduced": {
+    "mean": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "acts_passed": {
+    "mean": 4.5,
+    "min": 3,
+    "max": 7
+   },
+   "by_kind_mean": {
+    "act": 1.0,
+    "executive": 0.33,
+    "money_measure": 0.63
+   },
+   "by_domain_mean": {
+    "food": 0.3,
+    "labour": 0.07,
+    "social": 1.0,
+    "tax": 0.6
+   },
+   "deficit_lakh_mean": 285.0,
+   "deficit_lakh_range": [
+    285.0,
+    285.0
+   ],
+   "envelope_lakh_mean": 519.3,
+   "spent_of_envelope_mean": 0.25,
+   "salience_mean": {
+    "caste": 0.513,
+    "crown": 0.043,
+    "finance": 0.002,
+    "governance": 0.216,
+    "industry": 0.165,
+    "land": 0.377,
+    "language": 0.028,
+    "prices": 0.321,
+    "religion": 0.143,
+    "wages": 0.097
+   },
+   "cpi_mean": 367.39,
+   "approval_mean": 33.42
+  },
+  "1954": {
+   "executive": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "bills_introduced": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "acts_passed": {
+    "mean": 1.03,
+    "min": 1,
+    "max": 2
+   },
+   "by_kind_mean": {},
+   "by_domain_mean": {},
+   "deficit_lakh_mean": 456.9,
+   "deficit_lakh_range": [
+    450.0,
+    458.0
+   ],
+   "envelope_lakh_mean": 333.4,
+   "spent_of_envelope_mean": 0.267,
+   "salience_mean": {
+    "caste": 0.557,
+    "crown": 0.043,
+    "finance": 0.012,
+    "governance": 0.215,
+    "industry": 0.119,
+    "land": 0.204,
+    "language": 0.02,
+    "prices": 0.215,
+    "religion": 0.183,
+    "wages": 0.052
+   },
+   "cpi_mean": 360.23,
+   "approval_mean": 33.65
+  },
+  "1955": {
+   "executive": {
+    "mean": 1.77,
+    "min": 0,
+    "max": 5
+   },
+   "bills_introduced": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "acts_passed": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "by_kind_mean": {
+    "executive": 0.1,
+    "money_measure": 1.67
+   },
+   "by_domain_mean": {
+    "labour": 0.57,
+    "tax": 1.17,
+    "trade": 0.03
+   },
+   "deficit_lakh_mean": 520.6,
+   "deficit_lakh_range": [
+    511.0,
+    522.0
+   ],
+   "envelope_lakh_mean": 273.2,
+   "spent_of_envelope_mean": 0.256,
+   "salience_mean": {
+    "caste": 0.498,
+    "crown": 0.043,
+    "finance": 0.06,
+    "governance": 0.235,
+    "industry": 0.127,
+    "land": 0.194,
+    "language": 0.016,
+    "prices": 0.157,
+    "religion": 0.147,
+    "wages": 0.081
+   },
+   "cpi_mean": 362.08,
+   "approval_mean": 33.56
+  },
+  "1956": {
+   "executive": {
+    "mean": 7.43,
+    "min": 5,
+    "max": 12
+   },
+   "bills_introduced": {
+    "mean": 2.7,
+    "min": 0,
+    "max": 5
+   },
+   "acts_passed": {
+    "mean": 0.7,
+    "min": 0,
+    "max": 3
+   },
+   "by_kind_mean": {
+    "act": 2.7,
+    "executive": 0.43,
+    "money_measure": 6.17,
+    "treaty_initiative": 0.83
+   },
+   "by_domain_mean": {
+    "constitution": 0.5,
+    "food": 0.83,
+    "foreign": 0.5,
+    "labour": 1.67,
+    "tax": 5.67,
+    "trade": 0.97
+   },
+   "deficit_lakh_mean": 546.5,
+   "deficit_lakh_range": [
+    369.0,
+    560.0
+   ],
+   "envelope_lakh_mean": 274.3,
+   "spent_of_envelope_mean": 0.243,
+   "salience_mean": {
+    "caste": 0.375,
+    "crown": 0.043,
+    "finance": 0.123,
+    "governance": 0.279,
+    "industry": 0.309,
+    "land": 0.33,
+    "language": 0.014,
+    "prices": 0.187,
+    "religion": 0.106,
+    "wages": 0.122
+   },
+   "cpi_mean": 379.35,
+   "approval_mean": 32.2
+  }
+ },
+ "executive_per_year_overall": 4.53,
+ "bills_per_year_overall": 2.14,
+ "forks": {
+  "food.concessional_grain_imports_pl480": {
+   "seeds_flagged": 4,
+   "share_of_seeds": 0.133,
+   "mean_prob": 0.608,
+   "share_chosen": 0.833,
+   "modal_share": 0.833
+  },
+  "food.paddy_levy_graduated": {
+   "seeds_flagged": 17,
+   "share_of_seeds": 0.567,
+   "mean_prob": 0.667,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "industry.indo_norwegian_fisheries_project": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.552,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "planning.kerala_planning_board": {
+   "seeds_flagged": 16,
+   "share_of_seeds": 0.533,
+   "mean_prob": 0.514,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  }
+ },
+ "unstable_choices_modal_below_0.6": {},
+ "major_choice_shares": {
+  "food.concessional_grain_imports_pl480": 0.833,
+  "food.paddy_levy_graduated": 1.0,
+  "industry.indo_norwegian_fisheries_project": 1.0,
+  "planning.kerala_planning_board": 1.0,
+  "tax.general_sales_tax_act_1963": 0.7,
+  "transport.state_road_transport_corporation": 1.0
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "kerala_state_congress": 23,
+   "community_lists+kerala_state_congress": 7
+  },
+  "gov_type": {
+   "majority": 23,
+   "coalition": 7
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    91.8,
+    65,
+    114
+   ],
+   "communist_party": [
+    41.9,
+    20,
+    56
+   ],
+   "community_lists": [
+    22.4,
+    3,
+    40
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    3.9,
+    2,
+    6
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ },
+ "platforms": {
+  "seeds_with_platforms_1952": 30,
+  "seeds_with_platforms_1956": 30,
+  "seeds_where_the_platforms_changed_by_1956": 30,
+  "choices_after_the_1956_election": 173,
+  "share_that_are_platform_items": 0.451,
+  "promise_items_in_force_1956_mean": 5.9
+ },
+ "system": [
+  "fptp"
+ ],
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ },
+ "digest": {
+  "cpk_intention_mean_min_max_n": {
+   "1952-01": [
+    0.2322,
+    0.22,
+    0.234,
+    30
+   ],
+   "1952-12": [
+    0.2369,
+    0.23,
+    0.245,
+    30
+   ],
+   "1953-01": [
+    0.2373,
+    0.231,
+    0.245,
+    30
+   ],
+   "1953-12": [
+    0.2367,
+    0.219,
+    0.246,
+    30
+   ],
+   "1954-01": [
+    0.2364,
+    0.217,
+    0.244,
+    30
+   ],
+   "1954-12": [
+    0.2372,
+    0.224,
+    0.25,
+    30
+   ],
+   "1955-01": [
+    0.2369,
+    0.218,
+    0.249,
+    30
+   ],
+   "1955-12": [
+    0.2372,
+    0.226,
+    0.249,
+    30
+   ],
+   "1956-01": [
+    0.2376,
+    0.226,
+    0.249,
+    30
+   ],
+   "1956-12": [
+    0.2441,
+    0.226,
+    0.263,
+    30
+   ]
+  },
+  "mmp_trigger_january_ksc_majority_risk": {
+   "1952": [
+    0.1978,
+    0.14,
+    0.265,
+    30
+   ],
+   "1953": [
+    0.2588,
+    0.205,
+    0.365,
+    30
+   ],
+   "1954": [
+    0.2925,
+    0.245,
+    0.42,
+    30
+   ],
+   "1955": [
+    0.3093,
+    0.21,
+    0.385,
+    30
+   ],
+   "1956": [
+    0.347,
+    0.25,
+    0.455,
+    30
+   ]
+  },
+  "cpk_chance_of_majority": {
+   "1952": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1953": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1954": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1955": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1956": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ]
+  },
+  "boom_gap": {
+   "1952": [
+    0.0623,
+    0.0245,
+    0.0815,
+    30
+   ],
+   "1953": [
+    0.0043,
+    0.0,
+    0.0065,
+    30
+   ],
+   "1954": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1955": [
+    0.0,
+    0.0,
+    0.0,
+    30
+   ],
+   "1956": [
+    0.0023,
+    0.0,
+    0.0066,
+    30
+   ]
+  },
+  "export_stock_lakh": {
+   "1952": [
+    14.6567,
+    14.17,
+    15.63,
+    30
+   ],
+   "1953": [
+    16.65,
+    16.24,
+    17.47,
+    30
+   ],
+   "1954": [
+    14.0033,
+    13.66,
+    14.69,
+    30
+   ],
+   "1955": [
+    11.7733,
+    11.48,
+    12.36,
+    30
+   ],
+   "1956": [
+    9.9033,
+    9.66,
+    10.39,
+    30
+   ]
+  },
+  "covert_us_budget_lakh": {
+   "1952": [
+    5.992,
+    5.76,
+    6.0,
+    30
+   ],
+   "1953": [
+    5.869,
+    4.25,
+    6.0,
+    30
+   ],
+   "1954": [
+    5.665,
+    4.42,
+    6.0,
+    30
+   ],
+   "1955": [
+    5.715,
+    4.39,
+    6.0,
+    30
+   ],
+   "1956": [
+    5.8473,
+    4.39,
+    6.0,
+    30
+   ]
+  },
+  "covert_ussr_budget_lakh": {
+   "1952": [
+    14.385,
+    8.56,
+    14.61,
+    30
+   ],
+   "1953": [
+    18.8033,
+    14.63,
+    19.37,
+    30
+   ],
+   "1954": [
+    19.6693,
+    12.87,
+    21.2,
+    30
+   ],
+   "1955": [
+    20.0447,
+    13.37,
+    21.78,
+    30
+   ],
+   "1956": [
+    20.1177,
+    14.2,
+    21.78,
+    30
+   ]
+  },
+  "covert_exposures_to_date": {
+   "1952": [
+    0.0667,
+    0.0,
+    1.0,
+    30
+   ],
+   "1953": [
+    0.3,
+    0.0,
+    2.0,
+    30
+   ],
+   "1954": [
+    0.7,
+    0.0,
+    3.0,
+    30
+   ],
+   "1955": [
+    0.9,
+    0.0,
+    3.0,
+    30
+   ],
+   "1956": [
+    0.9667,
+    0.0,
+    4.0,
+    30
+   ]
+  },
+  "cpk_line": {
+   "1952": [
+    0.4389,
+    0.368,
+    0.525,
+    30
+   ],
+   "1953": [
+    0.3861,
+    0.303,
+    0.484,
+    30
+   ],
+   "1954": [
+    0.3449,
+    0.285,
+    0.405,
+    30
+   ],
+   "1955": [
+    0.3152,
+    0.244,
+    0.387,
+    30
+   ],
+   "1956": [
+    0.2924,
+    0.214,
+    0.35,
+    30
+   ]
+  },
+  "plan_fulfilment": {
+   "1952": [
+    0.5319,
+    0.5252,
+    0.5486,
+    30
+   ],
+   "1953": [
+    0.6883,
+    0.676,
+    0.7001,
+    30
+   ],
+   "1954": [
+    0.743,
+    0.732,
+    0.7542,
+    30
+   ],
+   "1955": [
+    0.745,
+    0.7367,
+    0.754,
+    30
+   ],
+   "1956": [
+    0.6898,
+    0.6716,
+    0.7162,
+    30
+   ]
+  },
+  "plan_departure": {
+   "1952": [
+    0.117,
+    0.1128,
+    0.1187,
+    30
+   ],
+   "1953": [
+    0.0779,
+    0.075,
+    0.081,
+    30
+   ],
+   "1954": [
+    0.0642,
+    0.0614,
+    0.067,
+    30
+   ],
+   "1955": [
+    0.0637,
+    0.0615,
+    0.0658,
+    30
+   ],
+   "1956": [
+    0.0776,
+    0.0709,
+    0.0821,
+    30
+   ]
+  },
+  "deficit_lakh": {
+   "1952": [
+    38.0,
+    38.0,
+    38.0,
+    30
+   ],
+   "1953": [
+    285.0,
+    285.0,
+    285.0,
+    30
+   ],
+   "1954": [
+    456.8667,
+    450.0,
+    458.0,
+    30
+   ],
+   "1955": [
+    520.6333,
+    511.0,
+    522.0,
+    30
+   ],
+   "1956": [
+    546.5,
+    369.0,
+    560.0,
+    30
+   ]
+  },
+  "senate_1953_seats_mean_min_max": {
+   "communist_party": [
+    9.0,
+    8,
+    9
+   ],
+   "community_lists": [
+    10.0,
+    10,
+    10
+   ],
+   "independents": [
+    2.1,
+    2,
+    3
+   ],
+   "kerala_state_congress": [
+    14.0,
+    13,
+    14
+   ],
+   "loyalist": [
+    3.0,
+    3,
+    3
+   ],
+   "muslim_league": [
+    2.0,
+    2,
+    2
+   ]
+  },
+  "plan_shares_mean": {
+   "1952": {
+    "social": 0.414,
+    "industry": 0.223,
+    "works": 0.363
+   },
+   "1953": {
+    "social": 0.414,
+    "industry": 0.223,
+    "works": 0.363
+   },
+   "1954": {
+    "social": 0.414,
+    "industry": 0.223,
+    "works": 0.363
+   },
+   "1955": {
+    "social": 0.414,
+    "industry": 0.223,
+    "works": 0.363
+   },
+   "1956": {
+    "social": 0.391,
+    "industry": 0.217,
+    "works": 0.391
+   }
+  },
+  "deficit_financing_primary_counts": {
+   "1952": {
+    "tbill": 24,
+    "loan": 6
+   },
+   "1953": {
+    "tbill": 21,
+    "loan": 9
+   },
+   "1954": {
+    "loan": 10,
+    "tbill": 20
+   },
+   "1955": {
+    "tbill": 22,
+    "loan": 8
+   },
+   "1956": {
+    "tbill": 21,
+    "loan": 9
+   }
+  },
+  "party_heads_by_year_seed_counts": {
+   "1952": {
+    "communist_party": {
+     "A. K. Gopalan": 30
+    },
+    "kerala_state_congress": {
+     "Pattom A. Thanu Pillai": 30
+    }
+   },
+   "1953": {
+    "communist_party": {
+     "A. K. Gopalan": 30
+    },
+    "kerala_state_congress": {
+     "Pattom A. Thanu Pillai": 30
+    }
+   },
+   "1954": {
+    "communist_party": {
+     "A. K. Gopalan": 30
+    },
+    "kerala_state_congress": {
+     "Pattom A. Thanu Pillai": 30
+    }
+   },
+   "1955": {
+    "communist_party": {
+     "A. K. Gopalan": 30
+    },
+    "kerala_state_congress": {
+     "Pattom A. Thanu Pillai": 29,
+     "T. Damodaran Nair": 1
+    }
+   },
+   "1956": {
+    "communist_party": {
+     "A. K. Gopalan": 30
+    },
+    "kerala_state_congress": {
+     "Pattom A. Thanu Pillai": 29,
+     "T. Damodaran Nair": 1
+    }
+   }
+  }
+ }
+}

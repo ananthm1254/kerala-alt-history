@@ -7,7 +7,8 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import report
+from ...politics import covert, leaders, report
+from ..events import make_event
 from ...politics.world import PoliticalWorld
 from .. import news
 from .agriculture import prev_label
@@ -88,9 +89,12 @@ class Politics(BaseEngine):
         "~legislature.constitution",
         "~effects.facts",
         "~labour.month",
+        "~commodities.month",
+        "~econ_m.sector_month",
+        "~government.plan",
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
-    writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
+    writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen", "politics.covert_labour")
 
     def __init__(self) -> None:
         self.pw: PoliticalWorld | None = None
@@ -266,7 +270,15 @@ class Politics(BaseEngine):
         u_in = self._unemployment_in(world, tick)
         if u_in is not None:
             inp["unemployment"] = u_in
+        j1_events = self._j1_pre(world, tick, inp)
+        self._j2_pre(world, tick, inp)
+        try:                                                    # T-0079 J3: the plan's fulfilment index enters approval (absent until the Planning Board is in force)
+            inp["plan_term"] = float((world.get("~government.plan", self.key) or {}).get("term", 0.0))
+        except KeyError:
+            pass
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+        j1_events += self._j1_post(tick, rng)
+        j2_events = self._j2_post(world, tick, rng)
 
         props_seen = world.get("politics.proposals_seen", self.key)
         new_props = self.pw.proposals[props_seen:]
@@ -332,10 +344,13 @@ class Politics(BaseEngine):
                         }
                 else:
                     n_before = len(self.pw.proposals)
+                    seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(self.pw.history) if h_.get("kind") == "election"), {})
                     res = self.pw.run_election(y, rng, system=system or self.pw.system, rule=cfg_entry.get("mmp_rule"))
                     self._election_done_years.add(y)
                     seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
                     shares = {k: round(float(v["share"]), 4) for k, v in res["parties"].items()}
+                    if self.pw.leaders:                                                 # T-0079 J1: ouster after a defeat
+                        j1_events += leaders.on_election(self.pw, seats_before, seats, y, rng)
                     gov = res.get("government") or {}
                     res_dict = {
                         "seats": seats,
@@ -407,6 +422,27 @@ class Politics(BaseEngine):
                     ),
                 })
 
+        bus = []
+        for ev in j2_events:
+            bus.append(make_event("covert_exposed", self.key, tick, size={"annual_lakh": ev["annual_lakh"]}, sponsor=ev["sponsor"], funded=ev["funded"]))
+            res_proposals.append({"engine": "politics", "kind": "covert_exposed", "id": f"covert-{ev['actor']}-{tick.label}", "p": 1.0,
+                                  "text": f"{ev['sponsor']}: covert funding of {', '.join(ev['funded']) or 'its friends'} is exposed (about Rs {ev['annual_lakh']} lakh a year)",
+                                  "event": ev})
+        if self.pw.covert:
+            indicators_extra["covert_us_lakh"] = round(self.pw.covert["us"]["budget"], 2)
+            indicators_extra["covert_ussr_lakh"] = round(self.pw.covert["ussr"]["budget"], 2)
+            indicators_extra["cpk_line"] = round(self.pw.covert["line"], 3)
+            assumptions.append("A-J2a")
+        for ev in j1_events:
+            res_proposals.append({"engine": "politics", "kind": "leader_change", "id": f"leader-{ev['party']}-{tick.label}", "p": 1.0,
+                                  "text": f"{ev['party']}: {ev['old']} is succeeded by {ev['new']} ({ev['why']}); charisma {ev['charisma'][0]} to {ev['charisma'][1]}",
+                                  "event": ev})
+        if self.pw.boom:
+            indicators_extra["boom_gap"] = round(self.pw.boom.get("gap", 0.0), 4)
+            indicators_extra["bust_distress"] = round((self.pw.boom.get("bust") or {}).get("distress", 0.0), 4)
+        if self.pw.leaders:
+            indicators_extra["charisma_cpk"] = round(float(self.pw.party("communist_party").charisma), 3)
+            assumptions.extend(["A-J1a", "A-J1e"])
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
         intention = self.pw.intention()
@@ -430,7 +466,86 @@ class Politics(BaseEngine):
             indicators=indicators,
             proposals=res_proposals,
             assumptions=assumptions,
+            bus=bus,
         )
+
+    # ------------------------------------------------------------------ T-0079 J1: the boom grievance and the party leaders
+    def _j1_pre(self, world, tick: Tick, inp: dict) -> list:
+        """From 1952-01: load the leaders and the boom-gap histories (first month only), then set this month's ``boom_gap`` input."""
+        pw = self.pw
+        if not leaders.active(tick.label):
+            return []
+        try:
+            ration = float(world.param("food.ration.issue_price"))
+        except Exception:
+            ration = None
+        try:
+            com = world.get("~commodities.month", self.key) or {}
+        except KeyError:
+            com = {}
+        rate = float(world.by_key["commodities"].cfg.get("rate", 0.5)) if hasattr(world.by_key.get("commodities"), "cfg") else 0.5
+        retained = float(com.get("duty_total_lakh", 0.0)) * (1 - rate) / rate if com.get("active") else 0.0
+        wage = None
+        try:
+            sm = (world.get("~econ_m.sector_month", self.key) or {}).get("sectors") or {}
+            wage = sum(float(sm[s]["wage_lakh"]) for s in ("plantations",) if s in sm) or None
+        except KeyError:
+            pass
+        first = pw.boom is None
+        if first:
+            hist = getattr(world.by_key.get("commodities"), "history", {}) or {}
+            past = [float(hist[k].get("duty_total_lakh", 0.0)) * (1 - rate) / rate for k in sorted(hist) if k < tick.label and hist[k].get("active")]
+            pw.boom = leaders.boom_start(past, ration)
+        if pw.leaders is None:
+            leaders.init(pw)
+        gap = leaders.boom_push(pw.boom, retained, wage, ration)
+        if first:
+            leaders.preload(pw, gap)
+        inp["boom_gap"] = gap
+        try:                                                    # A-J1l: the export sectors' wage bill (plantations, coir, cashew) for the bust distress
+            sm2 = (world.get("~econ_m.sector_month", self.key) or {}).get("sectors") or {}
+            ew = sum(float(sm2[s]["wage_lakh"]) for s in ("plantations", "coconut_coir", "cashew") if s in sm2) or None
+        except KeyError:
+            ew = None
+        inp["bust_distress"] = leaders.bust_push(pw.boom, ew)
+        return []
+
+    def _j2_pre(self, world, tick: Tick, inp: dict) -> None:
+        """J2: set up the hidden actors at the activation month; the press tone goes to approval."""
+        pw = self.pw
+        if not covert.active(tick.label):
+            return
+        if pw.covert is None:
+            covert.init(pw)
+        inp["press_tone"] = pw.covert["press_tone"]
+
+    def _j2_post(self, world, tick: Tick, rng) -> list:
+        pw = self.pw
+        if not pw.covert:
+            return []
+        chance = None
+        cpk_support = float(pw.intention().get("communist_party", 0.2))
+        if tick.month == 1 or pw.covert["chance"] is None:
+            risk = pw.majority_risk(tick.year, "communist_party", seed=int(world.seed) * 1000 + tick.year + 7, mc=int(covert.cfg()["mc"]))
+            chance = 1.0 - risk
+        laws = {}
+        for k, path in (("disclosure", "covert.law.disclosure"), ("foreign_contributions", "covert.law.foreign_contributions")):
+            try:
+                laws[k] = float(world.param(path))
+            except Exception:
+                laws[k] = 0.0
+        gov = world.by_key.get("government")
+        laws["counter_intelligence"] = 1.0 if gov is not None and "defence.police_counter_intelligence_branch" in getattr(gov, "in_force", ()) else 0.0
+        ev = covert.step_month(pw, tick.label, tick.year, tick.month, rng, chance, cpk_support, laws)
+        world.put("politics.covert_labour", dict(pw.covert["labour"]), self.key)
+        return ev
+
+    def _j1_post(self, tick: Tick, rng) -> list:
+        pw = self.pw
+        if not pw.leaders:
+            return []
+        leaders.rival_growth(pw, 1 / 12)
+        return leaders.step_month(pw, tick.year, rng)
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
