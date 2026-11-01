@@ -278,7 +278,7 @@ def test_econ_m_applies_the_three_credit_inputs(year1952):
     # the demand multiplier econ_m publishes is what money's non-tradable prices read
     assert rec[12]["econ_m"]["sectors"]["trade_transport_tourism"]["demand"] == pytest.approx(
         applied["credit_supply"]["trade_transport_tourism"] * applied["india_growth"]["trade_transport_tourism"]
-        * applied.get("io_trade_transport_tourism", {}).get("trade_transport_tourism", 1.0), abs=1e-6)     # T-0062: and the IO demand of its users
+        * applied.get("io_trade_transport_tourism", {}).get("trade_transport_tourism", 1.0), abs=3e-6)     # three factors each rounded to 6 places can differ by 2e-6 (T-0078 run: was 1e-6); T-0062: and the IO demand of its users
 
 
 def test_the_user_cost_is_lagged_three_months_and_follows_the_bank_rate():

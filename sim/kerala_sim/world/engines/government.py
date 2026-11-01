@@ -615,11 +615,12 @@ class Government(BaseEngine):
         reserve draw are a design question (collab/reports/T-0078-T-0079.md), so the financing that is posted is still the L-1 mix. A-DF5 (weak)."""
         from ..kits import deficit as dk
         sheet = self._get(world, "~rbk.sheet", {}) or {}
-        res_, cover = sheet.get("reserves"), sheet.get("cover_months")
+        res_, cover = sheet.get("reserves_lakh"), sheet.get("cover_months")
         if res_ is None or not cover or deficit_lakh <= 0:
             return None
+        imports_m = float(sheet.get("imports_lakh") or float(res_) / float(cover))        # the month's imports, as the RBK sheet carries them
         cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
-        wf = dk.waterfall(float(deficit_lakh), float(res_), float(res_) / float(cover), float(revenue), market_capacity_lakh=cap_share * float(revenue))
+        wf = dk.waterfall(float(deficit_lakh), float(res_), imports_m, float(revenue), market_capacity_lakh=cap_share * float(revenue))
         return {**wf, "posted": False}
 
     # ------------------------------------------------------------------ T-0079 J3: the planning board and the plan

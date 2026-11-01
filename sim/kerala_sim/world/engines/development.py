@@ -129,6 +129,9 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     for acc in devkit.ACCOUNTS:
         if reimb[acc] > 0:
             posts.append(_leg("dev_deposit:reimbursed", bank, "gov", reimb[acc], "deposits", "increase", fund_sub, acc))
+    recap = float(out.get("recap_lakh", 0.0))
+    if recap > 0:
+        posts.append(_leg("dev_deposit:recap", bank, "gov", recap, "deposits", "increase", fund_sub, "industry_jv"))
     for acc in devkit.ACCOUNTS:
         spent = float(out.get("spent_lakh", {}).get(acc, 0.0))
         if spent > 0:
@@ -215,6 +218,7 @@ class Development(BaseEngine):
         if rc and rc.get("label") and rc["label"] != getattr(self, "_recap_done", None) and self.state is not None:
             self.state["accounts"]["industry_jv"] += float(rc["amount_lakh"])
             self._recap_done = rc["label"]
+            self._recap_amt = float(rc["amount_lakh"])          # T-0079: the ledger gets its deposit leg this month (the account and the ledger agreed only while no recap fell due)
         c = world.get("commodities.month", self.key)
         transfer = float(c.get("transfer_total_lakh", 0.0)) if c.get("active") else 0.0
 
@@ -256,6 +260,9 @@ class Development(BaseEngine):
             out["accounts"]["industry_jv"] = self.state["accounts"]["industry_jv"]
             out["spent_lakh"]["industry_jv"] = float(out["spent_lakh"].get("industry_jv", 0.0)) + paid
             world.put("development.export_paid", {"paid_lakh": round(paid, 4)}, self.key)
+        if getattr(self, "_recap_amt", 0.0):
+            out["recap_lakh"] = self._recap_amt
+            self._recap_amt = 0.0
         self.history[tick.label] = out
 
         if not out.get("active"):

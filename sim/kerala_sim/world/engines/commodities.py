@@ -30,7 +30,7 @@ class Commodities(BaseEngine):
         price premia are published as commodities.export_promotion, with the spend the board asks of the Fund. Returns the price premia."""
         from ..kits import export_promo as xp
         pc = xp.cfg()
-        gov = world.by_key.get("government")
+        gov = getattr(world, "by_key", {}).get("government")
         if tick.year < 1952 or gov is None or pc["board"] not in getattr(gov, "in_force", ()):
             return {}
         try:

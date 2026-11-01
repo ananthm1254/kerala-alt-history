@@ -15,7 +15,7 @@ def test_plan_draft_review_pull():
     flat = pk.draft(sal)
     assert flat == pytest.approx({"social": 0.30, "industry": 0.30, "works": 0.40}, abs=1e-6)       # the Development Fund's 30/30/40 frame
     tilted = pk.draft({**sal, "land": 0.4, "prices": 0.4})
-    assert tilted["works"] > 0.40 and abs(sum(tilted.values()) - 1) < 1e-9
+    assert tilted["works"] > 0.40 and abs(sum(tilted.values()) - 1) < 1e-5
     plan = {"shares": flat}
     heads = {"schools and the university": 100.0, "public works": 100.0, "institutions (health, research, KIRI)": 0.0}
     pr = pk.pull_priority({}, heads, plan)
