@@ -21,4 +21,13 @@ def test_deposits_first_then_market_then_wm_then_unfunded():
     # buffer 100: 300 from deposits, 150 market, 50 ways and means (cap 100), nothing unfunded
     assert (r["deposits"], r["market"], r["ways_and_means"], r["unfunded"]) == (300, 150, 50, 0)
     low = D.waterfall_deposits(500, 400, 5.9, 1000, 1200, 150, 90)       # cover below six months: no deposit draw; the advance already uses 90 of its 100 cap
-    assert (low["deposits"], low["market"], low["ways_and_means"], low["unfunded"]) == (0, 150, 10, 340)
+    assert (low["deposits"], low["market"], low["ways_and_means"], low["monetised"], low["unfunded"]) == (0, 150, 10, 340, 0)   # A-DF7: the RBK prints the rest
+
+
+def test_remainder_is_printed_by_the_rbk():
+    """A-DF7 (user, 2026-11-01): what market loans and ways and means leave, the RBK takes as ad hoc treasury bills; nothing stays unfunded."""
+    from kerala_sim.world.kits import deficit as dk
+    w = dk.waterfall_deposits(1000.0, -50.0, 5.0, 2000.0, 2500.0, 300.0, 150.0)
+    assert w["market"] == 300.0 and w["ways_and_means"] == 50.0 and w["monetised"] == 650.0 and w["unfunded"] == 0.0
+    w = dk.waterfall_deposits(1000.0, -50.0, 5.0, 2000.0, 2500.0, 300.0, 150.0, {"print_remainder": False})
+    assert w["monetised"] == 0.0 and w["unfunded"] == 650.0

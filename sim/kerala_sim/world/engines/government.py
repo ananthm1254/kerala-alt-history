@@ -481,16 +481,20 @@ class Government(BaseEngine):
             mk["service_paid"] = mk.get("service_paid", 0.0) + interest
         if wm["stock"] > 1e-9:
             res.posts.append({"kind": "interest:ways_means", "frm": "gov", "to": "rbk", "amount_lakh": round(wm["stock"] * float(dc["wm_rate"]) / 12.0, 6)})
+        if wm.get("adhoc", 0.0) > 1e-9:                          # A-DF7: interest on the RBK's ad hoc treasury bills
+            res.posts.append({"kind": "interest:ways_means", "frm": "gov", "to": "rbk", "amount_lakh": round(wm["adhoc"] * float(dc["adhoc_rate"]) / 12.0, 6)})
         f = self.financing
         if not f or f.get("left", 0) <= 0 or tick.label < f["start"]:
             return
-        for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk")):
+        for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk"), ("monetised", f.get("adhoc_m", 0.0), "rbk")):
             if amt > 0:
                 res.posts.append({"kind": "loan", "frm": frm, "to": "gov", "amount_lakh": round(amt, 6), "instrument": "gov_debt_dom", "direction": "increase",
                                   "ref": f"financing:{inst}"})
                 if inst == "market":
                     mk["interest_annual"] += amt * float(f["rate"])
                     mk["stock"] += amt
+                elif inst == "monetised":
+                    wm["adhoc"] = wm.get("adhoc", 0.0) + amt
                 else:
                     wm["stock"] += amt
         f["left"] -= 1
@@ -504,7 +508,7 @@ class Government(BaseEngine):
         rate = dk.loan_rate(bank_rate, dc)
         cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
         amort = self.mkt["stock"] / float(dc["market_term_years"])            # next year's principal falls due: gross borrowing need
-        service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"])
+        service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"]) + self.wm.get("adhoc", 0.0) * float(dc["adhoc_rate"])
         overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
         need = max(0.0, float(deficit_lakh)) + amort + service + overdraft
         wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
@@ -512,9 +516,9 @@ class Government(BaseEngine):
         m = tick.month + 1
         y = tick.year + (m - 1) // 12
         m = (m - 1) % 12 + 1
-        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "rate": rate,
+        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "adhoc_m": wf.get("monetised", 0.0) / 12.0, "rate": rate,
                           "primary": "market" if wf["market"] >= wf["ways_and_means"] else "ways_and_means",
-                          "mix": {"market": wf["market"], "ways_and_means": wf["ways_and_means"]}}
+                          "mix": {"market": wf["market"], "ways_and_means": wf["ways_and_means"], "monetised": wf.get("monetised", 0.0)}}
         return {**self.financing, "split": wf, "need_lakh": round(need, 4), "service_lines": {"overdraft_lakh": round(overdraft, 4), "market_interest_lakh": round(self.mkt["interest_annual"], 4),
                 "ways_means_interest_lakh": round(self.wm["stock"] * float(dc["wm_rate"]), 4), "market_amortisation_lakh": round(amort, 4)}}
 
