@@ -8,6 +8,19 @@ from .errors import EventError
 
 REQUIRED = ("id", "kind", "date", "source")
 
+
+def me_date(ev: dict, lang: str = "en") -> str | None:
+    """The event's date in the Malayalam Era ("9 Kanni 1127"; lang="ml": "1127 കന്നി 9"), from its Gregorian
+    ``date`` {"y","m","day"}. Event records keep only the Gregorian date, so approved runs replay unchanged (T-0080);
+    pages and reports call this to print both."""
+    import datetime as _dt
+    from .. import me_calendar
+    d = ev.get("date") or {}
+    try:
+        return me_calendar.to_me(_dt.date(int(d["y"]), int(d["m"]), int(d.get("day") or 1))).format(lang)
+    except (KeyError, TypeError, ValueError):
+        return None
+
 _TAXONOMY_CACHE: dict | None = None
 _COUNTERS: dict[str, int] = {}
 _CURRENT_LABEL: str = ""

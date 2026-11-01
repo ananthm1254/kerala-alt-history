@@ -4,7 +4,7 @@ type: act
 date: 1951-07-25
 status: alternate
 tags: [constitution]
-related: [constituent-assembly-of-kerala, drafting-of-the-constitution-of-kerala, constitution-of-kerala-text-1, constitution-of-kerala-text-2, kerala-constitution-act, popular-assembly-of-kerala, chithira-thirunal, pattom-thanu-pillai, panampilly-govinda-menon]
+related: [constituent-assembly-of-kerala, drafting-of-the-constitution-of-kerala, constitution-of-kerala-text-1, constitution-of-kerala-text-2, constitution-of-kerala-malayalam-1, constitution-of-kerala-malayalam-2, kerala-constitution-act, popular-assembly-of-kerala, chithira-thirunal, pattom-thanu-pillai, panampilly-govinda-menon]
 sim_runs: [con-1950-1951-s1951, world-1951-03_1951-12-month-1951-s1951]
 aliases: ["Kerala Constitution", "Constitution of the Kingdom of Kerala"]
 ---
@@ -77,7 +77,10 @@ The electoral chapter was taken last by agreement, after the general election of
 | XVII | 203–215 | Transitional and final provisions |
 | Schedules | I–V | Oaths and anthem; seats; minority taluks; protected land laws; repeals |
 
-The full text is in [[Constitution of Kerala (text, Parts I–IX)]] and [[Constitution of Kerala (text, Parts X–XVII)]].
+The full text is in [[Constitution of Kerala (text, Parts I–IX)]] and [[Constitution of Kerala (text, Parts X–XVII)]]. The
+authoritative Malayalam text (Article 143) is in [[കേരളത്തിന്റെ ഭരണഘടന (മലയാളം, ഭാഗങ്ങൾ I–IX)]] and
+[[കേരളത്തിന്റെ ഭരണഘടന (മലയാളം, ഭാഗങ്ങൾ X–XVII)]]. Both are printed as Law Department editions:
+`media/texts/constitution-of-kerala-1951.pdf` (English) and `media/texts/constitution-of-kerala-1951-malayalam.pdf`.
 
 ## Main features
 

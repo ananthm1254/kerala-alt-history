@@ -80,7 +80,8 @@ def me_year(year: int) -> int:
 
 
 def chingam_1(year: int) -> str:
-    """1 Chingam: about 17 August (assumption; canon notes the exact start is unconfirmed)."""
+    """1 Chingam: about 17 August (assumption; canon notes the exact start is unconfirmed). Kept fixed because the
+    approved runs depend on it through the vote-on-account rule (A-ME4); exact dates: kerala_sim.me_calendar."""
     return f"{year}-08-17"
 
 

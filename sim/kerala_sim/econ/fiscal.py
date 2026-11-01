@@ -21,6 +21,7 @@ import yaml
 
 from ..paths import SIM
 from . import benchmark, inputs
+from .. import me_calendar
 from .state import SECTORS
 
 PARAMS = SIM / "params" / "econ_fiscal.yaml"
@@ -328,4 +329,4 @@ def budget(fs: FiscalState, draw: int = 0) -> Budget:
     exp = {k: L(v) for k, v in fs.spend.items()}
     exp["interest"] = L(fs.interest)
     cap = {k: L(v) for k, v in fs.capital_items.items()}
-    return Budget(fs.year, f"ME {fs.year - 824}", rev, exp, cap)
+    return Budget(fs.year, me_calendar.fiscal_label(fs.year), rev, exp, cap)    # = f"ME {year - 824}" (T-0080)

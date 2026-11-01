@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "sim"))
 
 from kerala_sim import calendar as cal  # noqa: E402
+from kerala_sim import me_calendar  # noqa: E402
 
 TEMPLATES = ROOT / "timeline" / "_templates"
 ALWAYS = ("headlines", "world", "indicators", "draws")
@@ -48,6 +49,7 @@ def month_skeleton(year: int, month: int, show_hidden: bool = False) -> str:
     text = (TEMPLATES / "month.md").read_text(encoding="utf-8")
     period, name = f"{year}-{month:02d}", pycal.month_name[month]
     text = text.replace("{period}", period).replace("{year}", str(year)).replace("{month_name}", name)
+    text = text.replace("{me_span_ml}", me_calendar.span(year, month, "ml")).replace("{me_span}", me_calendar.span(year, month))
     head, *parts = SECTION_RE.split(text)
     if (year, month) == FIRST_MONTH[:2]:
         head += (f"<!-- This file covers {FIRST_MONTH[2]}–31 August 1947. Everything to independence day is in "

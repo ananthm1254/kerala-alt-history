@@ -682,3 +682,24 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 ## 1952 month run fixes (Claude, 2026-11-01)
 - **A-BK-5f** (weak): from 1952 a small bank failure's liabilities are the mean times a lognormal draw (sigma 0.6, mean 1); before, every failure had exactly the mean (Rs 7.1 lakh seven times in the first 1952 run). 1947-51 unchanged.
 - **Budget speech:** the legislature presents the government agent's budget (revenue and spending of `government.budget`) when one is made that month; before, the speech quoted econ's planning document (a Rs 152 lakh surplus against the agent's Rs 309 lakh deficit).
+
+## me_calendar: the Malayalam Era (T-0080, Claude, 2026-11-01)
+`kerala_sim/me_calendar.py`, params `sim/params/me_calendar.yaml`, anchors `sim/data/me_calendar_anchors.csv`, tests
+`tests/test_me_calendar.py`.
+- It converts any date between 1700 and 2100 both ways: `to_me`, `from_me`, `dual("1951-09-25")` gives
+  "25 September 1951 (9 Kanni 1127)", and `span(year, month)` gives the month-page line.
+- `world.events.me_date(ev)` prints an event's ME date. Event records keep only the Gregorian date, so approved runs
+  replay unchanged.
+- Month skeletons (`tools/month_plan.py`) carry an `me:` frontmatter key and an ME line under the heading.
+- The fiscal label in `econ/fiscal.py` comes from `fiscal_label`, with an identical output.
+- Anchors: 10 published dates match (1 Chingam 2019, 2023 and 2024; 1 Medam 2019–2023; 5 Kanni 1104; plus two
+  unfetched but well attested: 27 Thulam 1112, the Temple Entry Proclamation, and 32 Karkidakam 1199). One source
+  date differs (1 Medam 2018: the source gives the 15th, the model the 14th), and it is logged, not tuned away.
+
+| Id | Assumption |
+|---|---|
+| A-ME0 | ME = AD − 824 from 1 Chingam, AD − 825 before it |
+| A-ME1 | The sun: Meeus ch. 25 low-precision apparent longitude (about 0.01°), with ΔT a constant 60 s |
+| A-ME2 | The sidereal zodiac uses the Lahiri ayanamsa, 23.853° at J2000 plus 50.29″ a year (linear) |
+| A-ME3 | A month begins on the sankranti's own day if the sankranti falls in the first three fifths of the daytime (sunrise to sunset at Thiruvananthapuram, NOAA equations), otherwise on the next day. A fixed 13:12 cutoff failed the 2023 anchor |
+| A-ME4 | Legacy: `legislature.engine.chingam_1` stays a fixed 17 August and `me_year` stays `year − 824`, because the approved 1947–52 runs depend on them (vote on account) |

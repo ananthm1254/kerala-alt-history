@@ -1,0 +1,37 @@
+# The Malayalam Era (Kollavarsham) solar calendar (T-0080; kerala_sim/me_calendar.py).
+# A month begins when the sun enters a sidereal sign (sankranti). The year begins on 1 Chingam.
+
+era:
+  offset_from_chingam: 824      # ME = AD - 824 on or after 1 Chingam, AD - 825 before it (A-ME0)
+  range: [1700, 2100]           # Gregorian years the module answers for
+
+months:                         # in order from Chingam; deg = sidereal longitude at which the month begins
+  - {ml: "ചിങ്ങം", en: "Chingam", sign: Leo, deg: 120}
+  - {ml: "കന്നി", en: "Kanni", sign: Virgo, deg: 150}
+  - {ml: "തുലാം", en: "Thulam", sign: Libra, deg: 180}
+  - {ml: "വൃശ്ചികം", en: "Vrischikam", sign: Scorpio, deg: 210}
+  - {ml: "ധനു", en: "Dhanu", sign: Sagittarius, deg: 240}
+  - {ml: "മകരം", en: "Makaram", sign: Capricorn, deg: 270}
+  - {ml: "കുംഭം", en: "Kumbham", sign: Aquarius, deg: 300}
+  - {ml: "മീനം", en: "Meenam", sign: Pisces, deg: 330}
+  - {ml: "മേടം", en: "Medam", sign: Aries, deg: 0}
+  - {ml: "ഇടവം", en: "Edavam", sign: Taurus, deg: 30}
+  - {ml: "മിഥുനം", en: "Mithunam", sign: Gemini, deg: 60}
+  - {ml: "കർക്കടകം", en: "Karkidakam", sign: Cancer, deg: 90}
+
+sun:                            # A-ME1: Meeus, Astronomical Algorithms (2nd ed.), ch. 25, low precision (~0.01 deg)
+  delta_t_seconds: 60           # TT - UT, a constant over 1900-2030 (about 29 s in 1950, 69 s in 2020); its effect is
+                                # under a minute of sankranti time
+
+ayanamsa:                       # A-ME2: Lahiri (Chitrapaksha), linear about J2000
+  j2000_deg: 23.853             # 23 deg 51.2' at 2000.0
+  rate_deg_per_year: 0.0139694  # 50.29" a year (general precession)
+
+day_rule:                       # A-ME3: the daytime (sunrise to sunset) is divided into five parts; a sankranti in the
+                                # first three (to the end of madhyahna) begins the month that day, a later one the next
+                                # day. Source: drikpanchang.com (madhyahna rule) and templesinindiainfo.com (five
+                                # parts); the 2023 anchor (sankranti about 13:30, 1 Chingam on 17 August) needs a cutoff
+                                # later than a fixed 13:12, and the true 3/5 point that day is about 13:36.
+  timezone_hours: 5.5           # IST
+  fraction_of_daytime: 0.6
+  place: {name: Thiruvananthapuram, lat: 8.5241, lon: 76.9366}

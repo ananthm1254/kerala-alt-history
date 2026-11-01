@@ -127,3 +127,37 @@ institution, Travancore's own Malayalam usage is preferred (പ്രജാസ�
 | Jenmi–Kudiyan Proclamation (1867) | 1867-ലെ ജന്മി-കുടിയാൻ വിളംബരം |
 | Malabar and Canara Tenancy Regulation (1867) / Act 1948 | 1867-ലെ മലബാർ-കാനറ കുടിയായ്മ റെഗുലേഷൻ / 1948-ലെ മലബാർ-കാനറ കുടിയായ്മ നിയമം |
 | Senate Act | സെനറ്റ് നിയമം |
+
+## Terms added during translation (Parts X–XVII, 2026-11-01)
+| English | Malayalam |
+|---|---|
+| court of record | രേഖാകോടതി |
+| contempt (of court) | കോടതിയലക്ഷ്യം |
+| address (of the Houses) / representation | നിവേദനം |
+| charged on the Consolidated Fund | സഞ്ചിതനിധിയിൽ ചുമത്തുക |
+| vote on account | കണക്കിന്മേലുള്ള മുൻകൂർ വോട്ട് |
+| grant | ധനാനുമതി |
+| credit / guarantee | ഈട് / ജാമ്യം |
+| public servant | പൊതുസേവകൻ |
+| supersession (of a local council) | പിരിച്ചുവിടലും ഭരണമേറ്റെടുക്കലും |
+| advisory board | ഉപദേശക ബോർഡ് |
+| entrenched articles | സംരക്ഷിത അനുച്ഛേദങ്ങൾ |
+| Reserve Bank of Kerala Act 1947 | 1947-ലെ റിസർവ് ബാങ്ക് ഓഫ് കേരള നിയമം |
+| language settlement | ഭാഷാ ഒത്തുതീർപ്പ് |
+| the high range | ഹൈറേഞ്ച് |
+
+## Terms added during translation (Parts I–IX, 2026-11-01)
+| English | Malayalam |
+|---|---|
+| the Crown | രാജകിരീടം |
+| discretionary powers | വിവേചനാധികാരങ്ങൾ |
+| countersignature | പ്രതിഹസ്താക്ഷരം |
+| quorum | ഗണപൂരണസംഖ്യ |
+| stateless person | രാഷ്ട്രരഹിതൻ |
+| territorial waters | ഭൂപ്രാദേശിക സമുദ്രജലം |
+| office of profit | ആദായപദവി |
+| trust | ന്യാസം |
+| trustee | ധർമ്മകർത്താവ് |
+| absentee landlordism | അസാന്നിധ്യ ജന്മിത്തം |
+| Chief Election Commissioner | മുഖ്യ തിരഞ്ഞെടുപ്പ് കമ്മീഷണർ |
+| prior restraint / licensing (of the press) | മുൻകൂർ പരിശോധന / അനുമതിപത്രവ്യവസ്ഥ |
