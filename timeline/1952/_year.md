@@ -180,8 +180,8 @@ Fund's money goes to schools, health and industry. The question is how much rese
   - adds to the party's appeal among voters who hold the grievance;
   - speeds the spread of the movements the party leads.
   - Leaders change through death, ouster or a rising rival, each a drawn hazard.
-- **Calibration.** Against the real 1957 Communist win in Kerala and the CPI's Malabar result in 1952 (CPI 6 of 29
-  Malabar seats, Congress 4: T-0077 item 4, not yet audited). Weak.
+- **Calibration.** Against the real 1957 Communist win in Kerala and the CPI's Malabar result in 1952 (CPI 6-7 of 29
+  Malabar seats, Congress 4: `research/real/1952.md` item 4, audited; split corrected by Claude 2026-11-01). Weak.
 
 | # | Question | Options | Evidence | Recommended |
 |---|---|---|---|---|

@@ -10,10 +10,10 @@ excise.prohibition:
 
 labour.toddy.workforce_k:
   unit: "thousand toddy tappers"
-  default: 50
+  default: 40
   changes:
-    - {from: "1947-08", value: 50, by: "canon:1952-A2"}
-  note: "A2 (a): a toddy workforce exists. 50 thousand is Claude's placeholder (weak, A-PR2), not a sourced figure: research on the 1950s tapper count is pending"
+    - {from: "1947-08", value: 40, by: "canon:1952-A2"}
+  note: "A2 (a): a toddy workforce exists. 40 thousand (range 30-60, A-PR2): the 1951 census counts 24,738 toddy drawers in Travancore-Cochin (research/real/1952.md, T-0077); Malabar and Canara are not in that table, so Claude adds about 15 thousand by the Thiyya share of the coconut belt (weak). Census counts principal livelihood only, so the true figure may be higher"
 
 labour.coir.defibring_machines_present:
   unit: "0 = none in general use, 1 = present"

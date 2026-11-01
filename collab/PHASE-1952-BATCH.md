@@ -73,8 +73,8 @@ One Sonnet builder, one branch (`build/1952`), the rules of `collab/PHASE-C-BATC
 
    This is a name fix, not an outcome change. Show in the report that every seat, vote and draw is unchanged, with a diff
    of the World before and after.
-7. **The toddy workforce (A2).** The labour engine reads `labour.toddy.workforce_k` (50 thousand, placeholder) as a unit in
-   the coconut districts, so the toddy welfare entry can open. Weak; NEEDS-DATA (T-0077 is researching the count).
+7. **The toddy workforce (A2).** The labour engine reads `labour.toddy.workforce_k` (40 thousand: 24,738 in the 1951 T-C census plus a weak Malabar-Canara share) as a unit in
+   the coconut districts, so the toddy welfare entry can open. Weak; the T-C part is sourced (T-0077).
 
 ## T-0079: the user's additions (J1–J4)
 
@@ -92,7 +92,7 @@ One Sonnet builder, one branch (`build/1952`), the rules of `collab/PHASE-C-BATC
      - Other parties get weak priors.
    - **Leader change:** death (age tables), ouster after a defeat, and a rising rival, each a drawn hazard. A new leader's
      charisma is drawn from a prior.
-   - **Calibration (weak):** the real 1952 Malabar results (CPI 6, Congress 4 of 29; T-0077, being audited) and the real
+   - **Calibration (weak):** the real 1952 Malabar results (Congress 4 of 29, CPI 6-7; `research/real/1952.md` item 4) and the real
      1957 Communist win. Log it; NEEDS-DATA for the effect sizes (research prompt R-1952-J1).
 2. **Covert powers (J2).** A new engine or kit, `covert`, with two hidden actors.
    - **The United States** (CIA and USIS) raises its budget with the CPK's chance of a majority (the MMP trigger's Monte
