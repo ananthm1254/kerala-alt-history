@@ -75,8 +75,8 @@ questions for you; each has a recommendation, and "approve as recommended" takes
 | Month | Adopted | Articles | Note |
 |---|---|---|---|
 | Dec 1949 | 1 | Art. 1 | The name and the Kingdom |
-| Jan 1950 | 12 | 2–6, 7–13 | The rest of Part I; the Crown begins |
-| Feb 1950 | 11 | 14–24 | **The Crown** (20 Feb) |
+| Jan 1950 | 12 | 2–6, 8–14 | The rest of Part I; the Crown begins (Art. 7 held over to the Crown question) |
+| Feb 1950 | 11 | 7, 15–24 | **The Crown** (20 Feb) |
 | Mar 1950 | 12 | 25–36 | The Government |
 | Apr 1950 | 12 | 136–143, 89–92 | **Language** (20 Apr); citizenship |
 | May 1950 | 12 | 93–104 | Equality and the freedoms |

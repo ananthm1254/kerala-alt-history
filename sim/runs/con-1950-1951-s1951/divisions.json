@@ -347,7 +347,7 @@
  },
  {
   "id": "C06",
-  "month": "1950-02",
+  "month": "1950-01",
   "article": "8",
   "question": "Art. 8, the succession: the Travancore custom, a Rani failing a male heir, the Hindu faith",
   "mover": "government",
@@ -2543,11 +2543,11 @@
  },
  {
   "id": "C36",
-  "month": "1951-03",
+  "month": "1950-06",
   "article": "81",
   "question": "Amendment (CPK): the vote at eighteen",
   "mover": "CPK",
-  "house": "new",
+  "house": "old",
   "canon_bound": true,
   "major": false,
   "shift": {
@@ -2555,14 +2555,21 @@
    "econ": 0.05
   },
   "reason": "section 7: the 1946 age kept",
-  "result": "lost 31–94 (4 abstentions; rebels: T. G. Shankara Alva (KSC, aye); K. Ayyappan (KSC, aye); A. Chathan (KSC, abstain); A. Gopalan (KSC, abstain); R. N. Raman (KSC, abstain); P. Murugan Chettiar (KSC, abstain))",
+  "result": "lost 13–111 (5 abstentions; rebels: T. G. Shankara Alva (KSC, abstain); K. Ayyappan (KSC, aye); A. Chathan (KSC, abstain); A. Gopalan (KSC, abstain); R. N. Raman (KSC, abstain); P. Murugan Chettiar (KSC, abstain))",
   "carried": false,
-  "ayes": 31,
-  "noes": 94,
-  "abstentions": 4,
+  "ayes": 13,
+  "noes": 111,
+  "abstentions": 5,
   "absent": 30,
   "by_party": {
-   "ML": {
+   "KSC": {
+    "aye": 1,
+    "no": 105,
+    "abstain": 5,
+    "absent": 28,
+    "walkout": 0
+   },
+   "LIST": {
     "aye": 0,
     "no": 3,
     "abstain": 0,
@@ -2570,24 +2577,17 @@
     "walkout": 0
    },
    "CPK": {
-    "aye": 29,
+    "aye": 12,
     "no": 0,
     "abstain": 0,
-    "absent": 8,
+    "absent": 1,
     "walkout": 0
    },
-   "KSC": {
-    "aye": 2,
-    "no": 73,
-    "abstain": 4,
-    "absent": 17,
-    "walkout": 0
-   },
-   "LIST": {
+   "ML": {
     "aye": 0,
-    "no": 18,
+    "no": 3,
     "abstain": 0,
-    "absent": 4,
+    "absent": 0,
     "walkout": 0
    }
   },
@@ -2596,7 +2596,7 @@
     "name": "T. G. Shankara Alva",
     "party": "KSC",
     "seat": "Mangalore",
-    "vote": "aye"
+    "vote": "abstain"
    },
    {
     "name": "K. Ayyappan",

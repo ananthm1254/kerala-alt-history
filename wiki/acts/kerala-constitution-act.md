@@ -22,7 +22,8 @@ aliases: ["Kerala Constitution Act, 1932", "Constitution Act (1932)"]
 | Franchise | Every literate adult; or Rs 1 land revenue; or Rs 200 income |
 | Safeguards | 12 seats for the former slave castes; 6 for the Muslims of Travancore and Cochin |
 | Real model | Travancore Legislative Reforms Regulation, 28 October 1932 |
-| Superseded | 1946 (universal franchise, responsible government) |
+| Amended | 1939 (dyarchy); 1946 (universal franchise, responsible government); 1947 (sovereignty) |
+| Repealed | 25 September 1951, by the [[Constitution of Kerala]] (Art. 214) |
 
 </div>
 
@@ -41,11 +42,12 @@ The 1920 Kerala Government Act had given about 14% of adults the vote. The [[Ker
 ## Aftermath
 In the first election, of 1933, 3.19 million people voted. The Congress won 134 of the 150 elected seats.[^e] Christians, Ezhavas and Muslims led the abstention movement of 1933 in our history. Here they had their share of the electorate and the reserved seats, and no such movement arose.[^tl33]
 
-The Act was amended for dyarchy in 1939. It was superseded in 1946, when universal suffrage and a Prime Minister responsible to the Assembly replaced the Dewan's government.[^tl39][^tl46]
+The Act was amended for dyarchy in 1939. In 1946 it was amended again, when universal suffrage and a Prime Minister responsible to the Assembly replaced the Dewan's government.[^tl39][^tl46] After sovereignty in 1947 the Assembly sat as a [[Constituent Assembly of Kerala|constituent assembly]] from 1949 to write a constitution that a simple majority could not change. The [[Constitution of Kerala]] repealed the Act when it came into force on 25 September 1951; its elected Senate replaced the State Council, which sat until the Senate was constituted.[^con]
 
 ## See also
 - [[Popular Assembly of Kerala]]
 - [[Kerala Independence Act]]
+- [[Constitution of Kerala]]
 
 ## Notes
 The reserved seats are reported, not modelled separately (A-AH5).
@@ -59,3 +61,4 @@ The reserved seats are reported, not modelled separately (A-AH5).
 [^tl33]: Timeline, [[1933]].
 [^tl39]: Timeline, [[1939]].
 [^tl46]: Timeline, [[1946]].
+[^con]: [[Constitution of Kerala]]; [[September 1951]].

@@ -49,7 +49,7 @@ CLAUSES = [
      {"crown": 0.17}, False, True, "the codified option (0.35) less the status quo"),
     ("C05", "1950-02", "16", "Amendment (lists): a six-month suspensive veto", LISTS, ["crown"],
      {"crown": 0.25}, True, False, "O2 option (b)"),
-    ("C06", "1950-02", "8", "Art. 8, the succession: the Travancore custom, a Rani failing a male heir, the Hindu faith",
+    ("C06", "1950-01", "8", "Art. 8, the succession: the Travancore custom, a Rani failing a male heir, the Hindu faith",
      None, ["crown", "religion"], {"crown": 0.05, "identity": 0.1}, False, False, "custom written down"),
     ("C07", "1950-02", "20", "Amendment (CPK): the Civil List cut by a third", CPK, ["crown", "finance"],
      {"crown": -0.3, "econ": 0.2}, False, False, "a cut, not abolition"),
@@ -110,7 +110,7 @@ CLAUSES = [
      None, ["general"], {"identity": 0.35, "social": -0.05}, False, True, "the approved option less the status quo"),
     ("C35", "1951-03", "77", "Amendment (CPK): German-style mixed-member proportional voting in the Constitution", CPK,
      ["general"], {"social": 0.25, "identity": -0.15}, True, True, "the MMP option less the status quo"),
-    ("C36", "1951-03", "81", "Amendment (CPK): the vote at eighteen", CPK, ["general"],
+    ("C36", "1950-06", "81", "Amendment (CPK): the vote at eighteen", CPK, ["general"],
      {"social": 0.15, "econ": 0.05}, True, False, "section 7: the 1946 age kept"),
     ("C37", "1951-05", "196", "Arts. 196-197, war by the Assembly's assent; foreign forces only by two-thirds", None,
      ["defence"], {"bloc": -0.1, "india": -0.02}, False, True, "O5 (a)"),
@@ -123,6 +123,70 @@ CLAUSES = [
     ("C41", "1951-07", "Preamble", "Amendment (lists): the Preamble opens in the name of Sri Padmanabha", LISTS,
      ["religion", "crown"], {"identity": 0.3, "crown": 0.15}, True, False, "O1: no invocation"),
 ]
+
+
+# The order of consideration (approved outline, section 4) and the canon monthly totals: articles adopted and
+# amendments moved (month pages; December 1950 is not on its page and is implied by the 928 total). 115 amendments
+# were adopted in all (the engine's constitution state).
+def _r(a, b):
+    return list(range(a, b + 1))
+
+
+ORDER = [
+    ("1949-12", [1], 4), ("1950-01", _r(2, 6) + _r(8, 14), 52), ("1950-02", [7] + _r(15, 24), 47), ("1950-03", _r(25, 36), 52),
+    ("1950-04", _r(136, 143) + _r(89, 92), 52), ("1950-05", _r(93, 104), 52),
+    ("1950-06", _r(105, 108) + _r(81, 87), 47), ("1950-07", _r(109, 114) + _r(144, 149), 52),
+    ("1950-08", _r(115, 119) + _r(126, 132), 52), ("1950-09", _r(150, 160) + [133], 52),
+    ("1950-10", _r(120, 125) + [134, 135] + _r(184, 186), 47),
+    ("1950-11", _r(189, 194) + [187, 188] + _r(177, 180), 52), ("1950-12", _r(181, 183) + _r(161, 169), 52),
+    ("1951-01", _r(37, 42) + _r(51, 56), 52), ("1951-02", _r(43, 50) + _r(170, 172), 47),
+    ("1951-03", _r(77, 80) + [88] + _r(57, 63), 52), ("1951-04", _r(64, 75), 52),
+    ("1951-05", [76] + _r(173, 176) + _r(195, 198) + [199, 200], 47), ("1951-06", [201, 202] + _r(203, 212), 52),
+    ("1951-07", _r(213, 215), 13),
+]
+ADOPTED_TOTAL = 115
+# articles that took a CPK or other amendment carried on a division (C09, C13): at least one adopted
+MUST_ADOPT = {27: 1, 99: 1}
+
+
+def allocate(out: list, rng) -> list:
+    """Amendments moved and adopted per article: the monthly totals spread by weight (1, or 4 where a clause went
+    to a division), with gamma noise; adopted amendments drawn over all articles in proportion to those moved."""
+    contested = set()
+    for o in out:
+        a = o["article"]
+        if a.isdigit():
+            contested.add(int(a))
+    rows = []
+    for month, arts, moved in ORDER:
+        w = np.array([(4.0 if a in contested else 1.0) * rng.gamma(2.0, 0.5) for a in arts])
+        m = rng.multinomial(moved, w / w.sum())
+        rows += [{"article": a, "month": month, "moved": int(k), "adopted": 0} for a, k in zip(arts, m)]
+    n_amend = {}
+    for o in out:                                     # each amendment put to a division was moved on its article
+        if o["mover"] != "government" and o["article"].isdigit():
+            n_amend[int(o["article"])] = n_amend.get(int(o["article"]), 0) + 1
+    for r in rows:
+        r["adopted"] = MUST_ADOPT.get(r["article"], 0)
+        need = max(n_amend.get(r["article"], 0) + r["adopted"], r["adopted"])
+        while r["moved"] < need:                      # take the shortfall from the month's largest article
+            donor = max((x for x in rows if x["month"] == r["month"] and x is not r), key=lambda x: x["moved"])
+            donor["moved"] -= 1
+            r["moved"] += 1
+    left = ADOPTED_TOTAL - sum(r["adopted"] for r in rows)
+    lost = {a: n - MUST_ADOPT.get(a, 0) for a, n in n_amend.items()}      # amendments defeated on a division
+    cap = np.array([max(r["moved"] - r["adopted"] - lost.get(r["article"], 0), 0) for r in rows], float)
+    while left > 0:
+        i = rng.choice(len(rows), p=cap / cap.sum())
+        rows[i]["adopted"] += 1
+        cap[i] -= 1
+        left -= 1
+    divs = {}
+    for o in out:
+        divs.setdefault(o["article"], []).append(o["id"])
+    for r in rows:
+        r["divisions"] = ",".join(divs.get(str(r["article"]), []))
+    return sorted(rows, key=lambda r: r["article"])
 
 
 def load_house(key: str) -> tuple[House, np.ndarray]:
@@ -172,6 +236,12 @@ def main():
                      f"{o['result']} | {rb} | {ck} |")
     (rdir / "divisions.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+    rows = allocate(out, rng)
+    assert len(rows) == 215 and sorted(r["article"] for r in rows) == list(range(1, 216))
+    csv = ["article,month,moved,adopted,divisions"] + [
+        f"{r['article']},{r['month']},{r['moved']},{r['adopted']},{r['divisions']}" for r in rows]
+    (rdir / "articles.csv").write_text("\n".join(csv) + "\n", encoding="utf-8")
+    print(f"articles: moved {sum(r['moved'] for r in rows)}, adopted {sum(r['adopted'] for r in rows)}")
 
 
 if __name__ == "__main__":
