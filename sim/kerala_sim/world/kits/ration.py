@@ -14,7 +14,7 @@ def cost_lakh(issue_price: float, procurement_price: float, import_price: float,
 
 # ---- T-0078 item 4 (E2): the monthly ration line from the engines' own series (A-RT4..A-RT6, weak)
 MAUNDS_PER_TONNE = 26.8                  # 1 maund = 37.32 kg
-DEFAULTS = {"handling_margin": 0.05, "procured_share": 0.30, "start_cost_share": 0.80, "start_premium": 0.03}
+DEFAULTS = {"handling_margin": 0.05, "procured_share": 0.30, "start_cost_share": 1.0, "start_premium": 0.03}
 
 
 def economic_cost_rs_maund(import_rs_per_tonne: float, open_market_premium: float = 0.0, cfg: dict | None = None) -> float:
@@ -27,7 +27,7 @@ def economic_cost_rs_maund(import_rs_per_tonne: float, open_market_premium: floa
 
 
 def start_issue_price(import_rs_per_tonne_1951_12: float, cfg: dict | None = None) -> float:
-    """The issue price at 1951-12: `start_cost_share` (80%) of that month's economic cost (A-RT1, weak, NEEDS-DATA)."""
+    """The issue price at 1951-12: `start_cost_share` (100%: cost recovery, A-RT1) of that month's economic cost (A-RT1, weak, NEEDS-DATA)."""
     c = {**DEFAULTS, **(cfg or {})}
     return float(c["start_cost_share"]) * economic_cost_rs_maund(import_rs_per_tonne_1951_12, c["start_premium"], c)
 

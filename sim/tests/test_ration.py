@@ -28,11 +28,11 @@ def test_economic_cost_and_month_line():
     assert ration.month_line(100000.0, 0.45, True, 99.0, 600.0, 0.0)["subsidy_lakh"] == 0.0     # an issue price above cost is no subsidy
 
 
-def test_issue_price_starts_at_80_percent_of_the_1951_12_cost():
+def test_issue_price_starts_at_cost_recovery_in_1951_12():
     from kerala_sim.world.engines.agriculture import landed_cost_lakh_per_tonne as L
     from kerala_sim.world.catalogue import Catalogue
     import yaml
     from kerala_sim import paths
     start = ration.start_issue_price(L("1951-12") * 1e5)
     d = yaml.safe_load((paths.SIM / "policy" / "params" / "tax_labour_food.yaml").read_text(encoding="utf-8"))["food.ration.issue_price"]["default"]
-    assert abs(d - start) < 0.01 and abs(start / ration.economic_cost_rs_maund(L("1951-12") * 1e5, 0.03) - 0.8) < 1e-9
+    assert abs(d - start) < 0.01 and abs(start / ration.economic_cost_rs_maund(L("1951-12") * 1e5, 0.03) - 1.0) < 1e-9
