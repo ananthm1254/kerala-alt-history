@@ -204,7 +204,7 @@ FRONT_CSS = BASE_CSS + """
 @page { @bottom-center { content: "(" counter(page, lower-roman) ")"; font: 11pt "Times New Roman", serif; } }
 @page cover { margin: 0.8in 1in; @bottom-center { content: none; } }
 .cover { page: cover; text-align: center; }
-.cover .emblem { margin: 0.45in auto 0; width: 1.25in; }
+.cover .emblem { margin: 0.2in auto 0; width: 3.4in; height: auto; display: block; }
 .cover .ml-title { font-size: 27pt; white-space: nowrap; font-weight: bold; margin: 0.18in 0 0.05in; }
 .cover .ml-sub { font-size: 10pt; margin-bottom: 0.65in; }
 .cover .en-title { font-size: 23pt; font-weight: bold; letter-spacing: .5pt; }
@@ -229,25 +229,19 @@ h2.front-sub { text-align: center; font-size: 13pt; font-weight: normal; margin:
 .toc .tsch { margin: 2pt 0; text-align: left; }
 """
 
-# A dextral conch (shankha), the emblem of the State (Article 6), drawn as line art.
-CONCH_SVG = """<svg class="emblem" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#000"
- stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
- <path d="M100 8 C94 20 88 34 80 46 C70 54 62 62 58 72 C44 88 36 112 38 140 C40 176 58 214 82 240
-   L94 270 L106 270 L116 240 C142 212 162 176 164 140 C166 112 158 88 142 72 C138 62 130 54 120 46
-   C112 34 106 20 100 8 Z" fill="#fff"/>
- <path d="M92 22 C98 26 104 26 108 22"/><path d="M85 35 C95 41 107 41 115 35"/>
- <path d="M78 48 C92 56 110 56 122 48"/><path d="M60 70 C84 82 118 82 142 70"/>
- <path d="M146 84 C164 118 160 176 120 236 C110 206 112 128 146 84 Z" fill="#fff"/>
- <path d="M140 108 C130 140 126 186 124 216"/>
- <path d="M44 110 C66 104 94 104 116 110"/><path d="M40 146 C62 140 90 140 114 146"/>
- <path d="M50 182 C70 177 92 177 112 182"/><path d="M68 214 C80 211 94 211 106 214"/>
-</svg>"""
+# The State emblem (Art. 6(2)), drawn by tools/emblem.py.
+EMBLEM = ROOT / "media/emblem/kerala-emblem.svg"
+
+
+def emblem_svg() -> str:
+    svg = EMBLEM.read_text(encoding="utf-8")
+    return svg.replace("<svg ", '<svg class="emblem" ', 1).replace(' width="840" height="500"', "")
 
 
 def front_html(doc: dict) -> str:
     cover = f"""
 <div class="cover">
-  {CONCH_SVG}
+  {emblem_svg()}
   <div class="ml ml-title">കേരളത്തിന്റെ ഭരണഘടന</div>
   <div class="ml ml-sub">[1951 ജൂലൈ 25-ന് അംഗീകരിച്ചത്]</div>
   <div class="en-title">THE CONSTITUTION OF KERALA</div>
