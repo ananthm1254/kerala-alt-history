@@ -92,6 +92,9 @@ def hurts(st, inp: dict, P: dict) -> dict:
     h["crown"][:, :, ki["worker"], :] += inp.get("republican_base", 0.06)
     h["crown"][:, :, ki["labourer"], :] += inp.get("republican_base", 0.06) * 0.7
     h["religion"] += 0.02
+    if inp.get("boom_gap"):                                    # T-0079 J1: the boom-inequality grievance (zero, and so absent, before 1952)
+        for iss, v in boom_hurts(st, float(inp["boom_gap"])).items():
+            h[iss] += v
     for ev in inp.get("events", []):
         m = filt(st, ev.get("target"))
         for iss, size in ev.get("grievance", {}).items():
@@ -101,6 +104,22 @@ def hurts(st, inp: dict, P: dict) -> dict:
         for iss, size in pol.get("grievance", {}).items():
             h[iss] += size * m
     return {i: np.clip(v, 0, 2) for i, v in h.items()}
+
+
+def boom_hurts(st, gap: float) -> dict:
+    """T-0079 J1 (A-J1b): the class grievance of the boom's inequality, as wages and land hurts on workers, labourers, smallholders and
+    tenants, proportional to the gap (0..1)."""
+    from .leaders import cfg
+    c = cfg()["gap"]
+    S, C, K, L, _ = st.X.shape
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    w, l = np.zeros((S, C, K, L)), np.zeros((S, C, K, L))
+    w[:, :, ki["worker"], :] = c["k_wages"] * gap
+    w[:, :, ki["labourer"], :] = 0.8 * c["k_wages"] * gap
+    w[:, :, ki["owner"], :] = c["k_small"] * gap
+    l[:, :, ki["tenant"], :] = c["k_land"] * gap
+    l[:, :, ki["labourer"], :] = 0.6 * c["k_land"] * gap
+    return {"wages": w, "land": l}
 
 
 def salience(st, P: dict, events: list | None = None) -> np.ndarray:

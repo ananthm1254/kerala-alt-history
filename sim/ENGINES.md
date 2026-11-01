@@ -619,7 +619,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-SN6 | the lot: n//2 seats per division take the short term (odd seats alternate, Cochin then Malabar): 20 retire 1956 | | weak (C4 approved the half; the odd-seat split is Claude's) |
 | A-SN7 | from 1952-01 until the Senate sits (1953-03) the State Council passes every bill | | C4 approved; canon gives the Council no recorded votes |
 Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses `council_division`; money bills delay 1 month, others 6; a rejected constitutional bill is defeated.
-| A-LB-11 | toddy tappers as a labour unit from 1952-01: workforce 50 thousand (premises_1952.yaml A-PR2 placeholder), density 0.25, militancy 1.0, first round 1953-03; share = workforce / coconut-sector workers | density 0.1-0.4 | weak: Claude (NEEDS-DATA: tapper count, T-0077) |
+| A-LB-11 | toddy tappers as a labour unit from 1952-01: workforce read from `labour.toddy.workforce_k` (40 thousand: 24,738 in the 1951 T-C census plus a weak Malabar-Canara share, premises_1952.yaml A-PR2), density 0.25, militancy 1.0, first round 1953-03; share = workforce / coconut-sector workers | density 0.1-0.4 | weak: Claude (Malabar-Canara share NEEDS-DATA) |
 | A-DF1 | deficit waterfall (kits/deficit.py): reserve down to a floor of 6 months of imports, then market loans, then RBK ways and means | floor 3-9 months | E1 (a) approved; floor approved |
 | A-DF2 | market-loan rate = bank rate + spread 0.01 | 0-0.03 | weak |
 | A-DF3 | ways and means capped at 10% of revenue | 5-15% | weak (the law cap is Claude's) |
@@ -627,3 +627,13 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-RT1 | ration issue price at end-1951 Rs 18 a maund | 10-30 | weak placeholder, NEEDS-DATA (no engine carried an issue price) |
 | A-RT2 | issue-price step Rs 1, cooldown 18 months, A-CT14 reversal window 48 months, politics key as a tax step | | weak |
 | A-RT3 | ration cost = (0.5 procurement + 0.5 import price - issue price) x rationed quantity | share 0.3-0.7 | weak |
+| A-J1a | boom gap = (retained windfall = duty x (1-rate)/rate, read from the commodities engine) / (plantation sector wage bill, econ_m), 12-month sums, less wage growth and ration-price growth over the year, clipped 0..1 | window 12 | weak: Claude's judgement. NEEDS-DATA (R-1952-J1) |
+| A-J1b | gap hurts: wages issue 0.55 x gap on workers (labourers 0.8x, smallholders 0.20), land issue 0.30 x gap on tenants (labourers 0.6x); salience and movements follow by the existing channels | 0.2-1.0 | weak: Claude's judgement |
+| A-J1c | gap capped at 1 | | weak |
+| A-J1d | at 1952-01 the grievance stock is preloaded with a year of the gap, and the 12-month windows start from the 1951 commodities history (wages flat) | 0-2 years | weak: reads canon's commodities ledger |
+| A-J1e | charisma adds 1.0 x charisma x (wages + land grievance)/2 to a party's vote utility | 0.3-2 | weak |
+| A-J1f | a movement's Bass imitation term is multiplied by 1 + 1.2 x (endorsement x endorsed party's charisma) | 0.5-2 | weak |
+| A-J1g | a defeated out-of-office party ousts its head with p = 0.10 + 0.6 x share of seats lost | | weak |
+| A-J1h | a rising rival takes over at 0.12 a year x (rival - leader charisma + 0.15)+; a rival gains 0.04 charisma a year | | weak |
+| A-J1i | a new unnamed leader's charisma ~ Beta(2, 3), mean 0.4 | | weak |
+| A-J1k | start leaders: A. K. Gopalan 0.8 and E. M. S. Namboodiripad 0.5 (user's J1), P. Krishna Pillai secretary; Pattom A. Thanu Pillai 0.5 (born 1885, batch prior); community lists 0.35, loyalists 0.30, Muslim League 0.40 | | user and weak. NEEDS-DATA (R-1952-J1) |

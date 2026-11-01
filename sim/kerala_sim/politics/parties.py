@@ -43,6 +43,7 @@ class Party:
     color: str = "#888888"
     alpha: float = 0.0                          # unmodelled valence (fitted intercept, A-PO-V8)
     alpha_div: dict = field(default_factory=dict)
+    charisma: float = 0.0                       # T-0079 J1: the head's charisma, 0..1 (set by politics/leaders.py; saved only when non-zero)
 
     def org_seat(self, st) -> np.ndarray:
         return np.array([self.org.get(DIVS[d], 0.0) for d in st.E.div]) * st.seat_org.get(self.key, 1.0)
@@ -51,6 +52,8 @@ class Party:
         d = {k: getattr(self, k) for k in ("key", "name", "short", "rule", "lang", "org", "leader", "leader_pop",
                                            "in_gov", "founded", "front", "active", "years_out", "last_support", "color",
                                            "alpha", "alpha_div")}
+        if self.charisma:
+            d["charisma"] = round(float(self.charisma), 4)
         d["pos"] = None if self.pos is None else [round(float(x), 4) for x in self.pos]
         d["anchor"] = None if self.anchor is None else [round(float(x), 4) for x in self.anchor]
         d["tie"] = [round(float(x), 4) for x in self.tie]

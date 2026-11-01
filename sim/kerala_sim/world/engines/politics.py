@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import report
+from ...politics import leaders, report
 from ...politics.world import PoliticalWorld
 from .. import news
 from .agriculture import prev_label
@@ -88,6 +88,8 @@ class Politics(BaseEngine):
         "~legislature.constitution",
         "~effects.facts",
         "~labour.month",
+        "~commodities.month",
+        "~econ_m.sector_month",
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen")
@@ -266,7 +268,9 @@ class Politics(BaseEngine):
         u_in = self._unemployment_in(world, tick)
         if u_in is not None:
             inp["unemployment"] = u_in
+        j1_events = self._j1_pre(world, tick, inp)
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+        j1_events += self._j1_post(tick, rng)
 
         props_seen = world.get("politics.proposals_seen", self.key)
         new_props = self.pw.proposals[props_seen:]
@@ -332,10 +336,13 @@ class Politics(BaseEngine):
                         }
                 else:
                     n_before = len(self.pw.proposals)
+                    seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(self.pw.history) if h_.get("kind") == "election"), {})
                     res = self.pw.run_election(y, rng, system=system or self.pw.system, rule=cfg_entry.get("mmp_rule"))
                     self._election_done_years.add(y)
                     seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
                     shares = {k: round(float(v["share"]), 4) for k, v in res["parties"].items()}
+                    if self.pw.leaders:                                                 # T-0079 J1: ouster after a defeat
+                        j1_events += leaders.on_election(self.pw, seats_before, seats, y, rng)
                     gov = res.get("government") or {}
                     res_dict = {
                         "seats": seats,
@@ -407,6 +414,15 @@ class Politics(BaseEngine):
                     ),
                 })
 
+        for ev in j1_events:
+            res_proposals.append({"engine": "politics", "kind": "leader_change", "id": f"leader-{ev['party']}-{tick.label}", "p": 1.0,
+                                  "text": f"{ev['party']}: {ev['old']} is succeeded by {ev['new']} ({ev['why']}); charisma {ev['charisma'][0]} to {ev['charisma'][1]}",
+                                  "event": ev})
+        if self.pw.boom:
+            indicators_extra["boom_gap"] = round(self.pw.boom.get("gap", 0.0), 4)
+        if self.pw.leaders:
+            indicators_extra["charisma_cpk"] = round(float(self.pw.party("communist_party").charisma), 3)
+            assumptions.extend(["A-J1a", "A-J1e"])
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
         intention = self.pw.intention()
@@ -431,6 +447,48 @@ class Politics(BaseEngine):
             proposals=res_proposals,
             assumptions=assumptions,
         )
+
+    # ------------------------------------------------------------------ T-0079 J1: the boom grievance and the party leaders
+    def _j1_pre(self, world, tick: Tick, inp: dict) -> list:
+        """From 1952-01: load the leaders and the boom-gap histories (first month only), then set this month's ``boom_gap`` input."""
+        pw = self.pw
+        if not leaders.active(tick.label):
+            return []
+        try:
+            ration = float(world.param("food.ration.issue_price"))
+        except Exception:
+            ration = None
+        try:
+            com = world.get("~commodities.month", self.key) or {}
+        except KeyError:
+            com = {}
+        rate = float(world.by_key["commodities"].cfg.get("rate", 0.5)) if hasattr(world.by_key.get("commodities"), "cfg") else 0.5
+        retained = float(com.get("duty_total_lakh", 0.0)) * (1 - rate) / rate if com.get("active") else 0.0
+        wage = None
+        try:
+            sm = (world.get("~econ_m.sector_month", self.key) or {}).get("sectors") or {}
+            wage = sum(float(sm[s]["wage_lakh"]) for s in ("plantations",) if s in sm) or None
+        except KeyError:
+            pass
+        first = pw.boom is None
+        if first:
+            hist = getattr(world.by_key.get("commodities"), "history", {}) or {}
+            past = [float(hist[k].get("duty_total_lakh", 0.0)) * (1 - rate) / rate for k in sorted(hist) if k < tick.label and hist[k].get("active")]
+            pw.boom = leaders.boom_start(past, ration)
+        if pw.leaders is None:
+            leaders.init(pw)
+        gap = leaders.boom_push(pw.boom, retained, wage, ration)
+        if first:
+            leaders.preload(pw, gap)
+        inp["boom_gap"] = gap
+        return []
+
+    def _j1_post(self, tick: Tick, rng) -> list:
+        pw = self.pw
+        if not pw.leaders:
+            return []
+        leaders.rival_growth(pw, 1 / 12)
+        return leaders.step_month(pw, tick.year, rng)
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
