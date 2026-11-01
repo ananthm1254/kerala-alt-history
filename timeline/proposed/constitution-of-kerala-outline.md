@@ -7,6 +7,13 @@ storylines: [sl-constitution]
 
 # The Constitution of Kerala: outline for approval
 
+> **Approved 2026-11-01** (user). O2–O6 and O8 as recommended, and section 7 as written, with two changes:
+> - **O1:** the government is secular, but **Hinduism is the state religion**, as in some European monarchies, so the
+>   Maharaja keeps his official title. Model: Norway 1814 Art. 2 and Denmark 1849 §4 (an established religion with
+>   freedom of worship for all). The *Padmanabhadasa* title becomes official. The succession and regency follow (a).
+> - **O7:** the reserved seats are set in proportion to population, but they **expire after ten years unless renewed**,
+>   on the model of India's Art. 334. The first renewal falls due in 1961.
+
 *Written 2026-11-01 by Claude. Nothing here is canon until you approve it. It plans the full text of the Constitution
 adopted on 25 July 1951 and the record of how the Constituent Assembly weighed each article. Section 6 lists the
 questions for you; each has a recommendation, and "approve as recommended" takes all of them.*

@@ -1,0 +1,2936 @@
+[
+ {
+  "id": "C01",
+  "month": "1950-01",
+  "article": "3",
+  "question": "Art. 3(3), the admission of territory by law (for Mahé)",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "india": 0.05
+  },
+  "reason": "a door for Mahé without a claim on French India",
+  "result": "carried 122–16",
+  "carried": true,
+  "ayes": 122,
+  "noes": 16,
+  "abstentions": 0,
+  "absent": 21,
+  "by_party": {
+   "KSC": {
+    "aye": 122,
+    "no": 0,
+    "abstain": 0,
+    "absent": 17,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 12,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 1,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C02",
+  "month": "1950-01",
+  "article": "6",
+  "question": "Amendment (League): a neutral state emblem in place of the conch",
+  "mover": "ML",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "identity": -0.15,
+   "crown": -0.05
+  },
+  "reason": "the conch is Padmanabha's emblem",
+  "result": "lost 5–123",
+  "carried": false,
+  "ayes": 5,
+  "noes": 123,
+  "abstentions": 0,
+  "absent": 31,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 113,
+    "abstain": 0,
+    "absent": 26,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 10,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 2,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C03",
+  "month": "1950-02",
+  "article": "7",
+  "question": "Amendment (CPK): Kerala a republic",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "crown": -0.78
+  },
+  "reason": "the republic option (-0.6) less the status quo (0.18)",
+  "result": "lost 12–141",
+  "carried": false,
+  "ayes": 12,
+  "noes": 141,
+  "abstentions": 0,
+  "absent": 6,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 134,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 12,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C04",
+  "month": "1950-02",
+  "article": "15",
+  "question": "Art. 15, the written reserve powers",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "crown": 0.17
+  },
+  "reason": "the codified option (0.35) less the status quo",
+  "result": "carried 122–21 (6 abstentions; rebels: G. Sreedharan Vaidyar (KSC, no); K. N. Kunhi Muhammad Sahib (KSC, abstain); N. Venkatesha Pai (KSC, abstain); V. R. Sukumaran Channar (KSC, no); C. Raman (KSC, no); A. Chadayan (KSC, no) and 8 more)",
+  "carried": true,
+  "ayes": 122,
+  "noes": 21,
+  "abstentions": 6,
+  "absent": 10,
+  "by_party": {
+   "KSC": {
+    "aye": 118,
+    "no": 8,
+    "abstain": 6,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 10,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "G. Sreedharan Vaidyar",
+    "party": "KSC",
+    "seat": "Kanhangad",
+    "vote": "no"
+   },
+   {
+    "name": "K. N. Kunhi Muhammad Sahib",
+    "party": "KSC",
+    "seat": "Wandoor",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. Venkatesha Pai",
+    "party": "KSC",
+    "seat": "Puttur",
+    "vote": "abstain"
+   },
+   {
+    "name": "V. R. Sukumaran Channar",
+    "party": "KSC",
+    "seat": "Pattambi",
+    "vote": "no"
+   },
+   {
+    "name": "C. Raman",
+    "party": "KSC",
+    "seat": "Palakkad",
+    "vote": "no"
+   },
+   {
+    "name": "A. Chadayan",
+    "party": "KSC",
+    "seat": "Chelakkara",
+    "vote": "no"
+   },
+   {
+    "name": "M. George Pothen",
+    "party": "KSC",
+    "seat": "Vypin",
+    "vote": "no"
+   },
+   {
+    "name": "C. Kumaran Panicker",
+    "party": "KSC",
+    "seat": "Ranni",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. A. Kunhan",
+    "party": "KSC",
+    "seat": "Adoor",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. Kalyani",
+    "party": "KSC",
+    "seat": "Kottarakkara",
+    "vote": "no"
+   },
+   {
+    "name": "G. E. Divakaran",
+    "party": "KSC",
+    "seat": "Kazhakkoottam",
+    "vote": "no"
+   },
+   {
+    "name": "N. A. Chadayan",
+    "party": "KSC",
+    "seat": "Kovalam",
+    "vote": "abstain"
+   },
+   {
+    "name": "T. Thomas Gnanamuthu",
+    "party": "KSC",
+    "seat": "Nagercoil",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. P. Muthu Chettiar",
+    "party": "KSC",
+    "seat": "Colachel",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C05",
+  "month": "1950-02",
+  "article": "16",
+  "question": "Amendment (lists): a six-month suspensive veto",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "crown": 0.25
+  },
+  "reason": "O2 option (b)",
+  "result": "lost 4–119",
+  "carried": false,
+  "ayes": 4,
+  "noes": 119,
+  "abstentions": 0,
+  "absent": 36,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 108,
+    "abstain": 0,
+    "absent": 31,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 9,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C06",
+  "month": "1950-02",
+  "article": "8",
+  "question": "Art. 8, the succession: the Travancore custom, a Rani failing a male heir, the Hindu faith",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "crown": 0.05,
+   "identity": 0.1
+  },
+  "reason": "custom written down",
+  "result": "carried 113–16 (rebels: O. E. Usman Saheb (KSC, no))",
+  "carried": true,
+  "ayes": 113,
+  "noes": 16,
+  "abstentions": 0,
+  "absent": 30,
+  "by_party": {
+   "KSC": {
+    "aye": 113,
+    "no": 1,
+    "abstain": 0,
+    "absent": 25,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 10,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "O. E. Usman Saheb",
+    "party": "KSC",
+    "seat": "Belthangady",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C07",
+  "month": "1950-02",
+  "article": "20",
+  "question": "Amendment (CPK): the Civil List cut by a third",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "crown": -0.3,
+   "econ": 0.2
+  },
+  "reason": "a cut, not abolition",
+  "result": "lost 12–116",
+  "carried": false,
+  "ayes": 12,
+  "noes": 116,
+  "abstentions": 0,
+  "absent": 31,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 113,
+    "abstain": 0,
+    "absent": 26,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 1,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 12,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C08",
+  "month": "1950-03",
+  "article": "31",
+  "question": "Amendment (lists): a constructive vote of no confidence (Basic Law Art. 67)",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "crown": 0.05,
+   "social": -0.05
+  },
+  "reason": "canon has ordinary no-confidence motions",
+  "result": "lost 7–121",
+  "carried": false,
+  "ayes": 7,
+  "noes": 121,
+  "abstentions": 0,
+  "absent": 31,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 112,
+    "abstain": 0,
+    "absent": 27,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 9,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C09",
+  "month": "1950-03",
+  "article": "27",
+  "question": "Amendment (CPK): no more than fifteen ministers",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "econ": 0.05,
+   "social": 0.05
+  },
+  "reason": "a small reform",
+  "result": "carried 109–8 (2 abstentions; rebels: N. R. Sankaran Kurup (KSC, no); V. Achuthan Nambisan (KSC, no); E. R. Venkatesha Shetty (KSC, abstain); G. Mammu Sahib (KSC, abstain))",
+  "carried": true,
+  "ayes": 109,
+  "noes": 8,
+  "abstentions": 2,
+  "absent": 40,
+  "by_party": {
+   "KSC": {
+    "aye": 99,
+    "no": 2,
+    "abstain": 2,
+    "absent": 36,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 10,
+    "no": 0,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "N. R. Sankaran Kurup",
+    "party": "KSC",
+    "seat": "Kozhikode South",
+    "vote": "no"
+   },
+   {
+    "name": "V. Achuthan Nambisan",
+    "party": "KSC",
+    "seat": "Koduvally",
+    "vote": "no"
+   },
+   {
+    "name": "E. R. Venkatesha Shetty",
+    "party": "KSC",
+    "seat": "Karkal",
+    "vote": "abstain"
+   },
+   {
+    "name": "G. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Attingal",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C10",
+  "month": "1950-04",
+  "article": "138",
+  "question": "Arts. 136-139, the 1947 language settlement entrenched",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "identity": 0.15,
+   "social": 0.05
+  },
+  "reason": "the approved option less the status quo",
+  "result": "carried 136–8 (3 abstentions; rebels: A. N. Mammu Sahib (KSC, no); K. N. Kunhi Muhammad Sahib (KSC, abstain); A. Kunhi Muhammad Kutty (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain); G. Mammu Sahib (KSC, no))",
+  "carried": true,
+  "ayes": 136,
+  "noes": 8,
+  "abstentions": 3,
+  "absent": 12,
+  "by_party": {
+   "KSC": {
+    "aye": 124,
+    "no": 2,
+    "abstain": 3,
+    "absent": 10,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 12,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "A. N. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Manjeri",
+    "vote": "no"
+   },
+   {
+    "name": "K. N. Kunhi Muhammad Sahib",
+    "party": "KSC",
+    "seat": "Wandoor",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Kunhi Muhammad Kutty",
+    "party": "KSC",
+    "seat": "Nattika",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. M. Seethi Moulavi",
+    "party": "KSC",
+    "seat": "Chengannur",
+    "vote": "abstain"
+   },
+   {
+    "name": "G. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Attingal",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C11",
+  "month": "1950-04",
+  "article": "139",
+  "question": "Amendment (lists): regional autonomy for the Canara taluks",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "identity": -0.65,
+   "social": 0.15
+  },
+  "reason": "the autonomy option (-0.5) less the status quo",
+  "result": "lost 5–148 (rebels: T. Narayana Bhat (LIST, no); A. C. Antony Joseph (LIST, no))",
+  "carried": false,
+  "ayes": 5,
+  "noes": 148,
+  "abstentions": 0,
+  "absent": 6,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 134,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 2,
+    "no": 2,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 12,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "T. Narayana Bhat",
+    "party": "LIST",
+    "seat": "Mangalore City North",
+    "vote": "no"
+   },
+   {
+    "name": "A. C. Antony Joseph",
+    "party": "LIST",
+    "seat": "Manalur",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C12",
+  "month": "1950-04",
+  "article": "137",
+  "question": "Art. 137, English for legislation and the courts as Parliament provides",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "identity": -0.05
+  },
+  "reason": "a concession to the courts and Canara",
+  "result": "carried 108–10 (7 abstentions; rebels: G. Sreedharan Vaidyar (KSC, abstain); O. G. Damodaran Kurup (KSC, no); A. N. Mammu Sahib (KSC, abstain); K. Sreedharan Channar (KSC, abstain); A. V. Thomas Thomas (KSC, abstain); C. Raghavan Kurup (KSC, abstain) and 3 more)",
+  "carried": true,
+  "ayes": 108,
+  "noes": 10,
+  "abstentions": 7,
+  "absent": 34,
+  "by_party": {
+   "KSC": {
+    "aye": 102,
+    "no": 2,
+    "abstain": 7,
+    "absent": 28,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 8,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "G. Sreedharan Vaidyar",
+    "party": "KSC",
+    "seat": "Kanhangad",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. G. Damodaran Kurup",
+    "party": "KSC",
+    "seat": "Eranad",
+    "vote": "no"
+   },
+   {
+    "name": "A. N. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Manjeri",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. Sreedharan Channar",
+    "party": "KSC",
+    "seat": "Tirur",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. V. Thomas Thomas",
+    "party": "KSC",
+    "seat": "Kalamassery",
+    "vote": "abstain"
+   },
+   {
+    "name": "C. Raghavan Kurup",
+    "party": "KSC",
+    "seat": "Thrikkakara",
+    "vote": "abstain"
+   },
+   {
+    "name": "V. Chathan",
+    "party": "KSC",
+    "seat": "Kanjirappally",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. C. Ramachandran Nambiar",
+    "party": "KSC",
+    "seat": "Cherthala",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Joseph Ponnappan",
+    "party": "KSC",
+    "seat": "Padmanabhapuram",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C13",
+  "month": "1950-05",
+  "article": "99",
+  "question": "Amendment (CPK): no licence or security deposit for the press",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "social": 0.1,
+   "crown": -0.1
+  },
+  "reason": "the memory of the 1910 Act",
+  "result": "carried 10–6 (115 abstentions)",
+  "carried": true,
+  "ayes": 10,
+  "noes": 6,
+  "abstentions": 115,
+  "absent": 28,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 0,
+    "abstain": 115,
+    "absent": 24,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 10,
+    "no": 0,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C14",
+  "month": "1950-05",
+  "article": "101",
+  "question": "Amendment (CPK): a right to strike",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "econ": 0.3,
+   "social": 0.1
+  },
+  "reason": "organised labour's demand",
+  "result": "lost 11–112 (1 abstention; rebels: N. O. Chathan (KSC, abstain); E. R. Kumaran (KSC, aye))",
+  "carried": false,
+  "ayes": 11,
+  "noes": 112,
+  "abstentions": 1,
+  "absent": 35,
+  "by_party": {
+   "KSC": {
+    "aye": 1,
+    "no": 107,
+    "abstain": 1,
+    "absent": 30,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 10,
+    "no": 0,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "N. O. Chathan",
+    "party": "KSC",
+    "seat": "Peerumade",
+    "vote": "abstain"
+   },
+   {
+    "name": "E. R. Kumaran",
+    "party": "KSC",
+    "seat": "Aruvikkara",
+    "vote": "aye"
+   }
+  ],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C15",
+  "month": "1950-06",
+  "article": "105",
+  "question": "Arts. 105-106, caste disability abolished; public temples open to all as of right",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "social": 0.1
+  },
+  "reason": "writes 1936 into the Constitution",
+  "result": "carried 140–6 (4 abstentions; rebels: P. R. Ahmed Sahib (KSC, abstain); A. N. Mammu Sahib (KSC, abstain); O. E. Usman Saheb (KSC, abstain); G. Mammu Sahib (KSC, abstain))",
+  "carried": true,
+  "ayes": 140,
+  "noes": 6,
+  "abstentions": 4,
+  "absent": 9,
+  "by_party": {
+   "KSC": {
+    "aye": 127,
+    "no": 0,
+    "abstain": 4,
+    "absent": 8,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 13,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "P. R. Ahmed Sahib",
+    "party": "KSC",
+    "seat": "Kondotty",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. N. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Manjeri",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. E. Usman Saheb",
+    "party": "KSC",
+    "seat": "Belthangady",
+    "vote": "abstain"
+   },
+   {
+    "name": "G. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Attingal",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C16",
+  "month": "1950-06",
+  "article": "84",
+  "question": "Arts. 84-85, reserved seats in proportion to population, lapsing after ten years unless renewed",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "social": 0.1
+  },
+  "reason": "the approved option (O7 as changed)",
+  "result": "carried 137–7 (6 abstentions; rebels: S. T. Raghavan Nambisan (KSC, abstain); P. R. Ahmed Sahib (KSC, abstain); A. N. Mammu Sahib (KSC, abstain); K. N. Kunhi Muhammad Sahib (KSC, abstain); M. R. Narayana Kamath (KSC, abstain); O. C. Ramachandran Nambiar (KSC, abstain))",
+  "carried": true,
+  "ayes": 137,
+  "noes": 7,
+  "abstentions": 6,
+  "absent": 9,
+  "by_party": {
+   "KSC": {
+    "aye": 126,
+    "no": 0,
+    "abstain": 6,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 11,
+    "no": 0,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "S. T. Raghavan Nambisan",
+    "party": "KSC",
+    "seat": "Beypore",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. R. Ahmed Sahib",
+    "party": "KSC",
+    "seat": "Kondotty",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. N. Mammu Sahib",
+    "party": "KSC",
+    "seat": "Manjeri",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. N. Kunhi Muhammad Sahib",
+    "party": "KSC",
+    "seat": "Wandoor",
+    "vote": "abstain"
+   },
+   {
+    "name": "M. R. Narayana Kamath",
+    "party": "KSC",
+    "seat": "Bantval",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. C. Ramachandran Nambiar",
+    "party": "KSC",
+    "seat": "Cherthala",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C17",
+  "month": "1950-06",
+  "article": "107",
+  "question": "Amendment (CPK): reserved posts and school places in the Constitution",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "social": 0.4,
+   "econ": 0.3
+  },
+  "reason": "the depressed-classes option less the status quo",
+  "result": "lost 13–137 (2 abstentions; rebels: C. Raman (KSC, abstain); R. N. Raman (KSC, abstain))",
+  "carried": false,
+  "ayes": 13,
+  "noes": 137,
+  "abstentions": 2,
+  "absent": 7,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 130,
+    "abstain": 2,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 13,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "C. Raman",
+    "party": "KSC",
+    "seat": "Palakkad",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. N. Raman",
+    "party": "KSC",
+    "seat": "Kottarakkara North",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C18",
+  "month": "1950-06",
+  "article": "85",
+  "question": "Amendment (lists): strike out the ten-year limit",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "social": 0.1
+  },
+  "reason": "O7 as changed by the user",
+  "result": "lost 17–111 (5 abstentions; rebels: K. R. Varghese D'Souza (LIST, no); K. Sukumaran Channar (KSC, aye); E. Kesavan (KSC, abstain); P. C. Ouseph Mathai (KSC, abstain); T. Sreedharan Vaidyar (KSC, abstain); G. S. Kumaran (KSC, aye) and 5 more)",
+  "carried": false,
+  "ayes": 17,
+  "noes": 111,
+  "abstentions": 5,
+  "absent": 26,
+  "by_party": {
+   "KSC": {
+    "aye": 5,
+    "no": 107,
+    "abstain": 4,
+    "absent": 23,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 2,
+    "no": 1,
+    "abstain": 1,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 10,
+    "no": 0,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "K. R. Varghese D'Souza",
+    "party": "LIST",
+    "seat": "Manjeshwaram",
+    "vote": "no"
+   },
+   {
+    "name": "K. Sukumaran Channar",
+    "party": "KSC",
+    "seat": "Kalliasseri",
+    "vote": "aye"
+   },
+   {
+    "name": "E. Kesavan",
+    "party": "KSC",
+    "seat": "Balussery",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. C. Ouseph Mathai",
+    "party": "KSC",
+    "seat": "Chittur",
+    "vote": "abstain"
+   },
+   {
+    "name": "T. Sreedharan Vaidyar",
+    "party": "KSC",
+    "seat": "Ollur",
+    "vote": "abstain"
+   },
+   {
+    "name": "G. S. Kumaran",
+    "party": "KSC",
+    "seat": "Irinjalakuda",
+    "vote": "aye"
+   },
+   {
+    "name": "S. T. Chathan",
+    "party": "KSC",
+    "seat": "Thrippunithura",
+    "vote": "aye"
+   },
+   {
+    "name": "A. Chathan",
+    "party": "KSC",
+    "seat": "Devikulam",
+    "vote": "aye"
+   },
+   {
+    "name": "E. Vijayan",
+    "party": "KSC",
+    "seat": "Thiruvalla",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. Kurumba",
+    "party": "KSC",
+    "seat": "Kollam",
+    "vote": "aye"
+   },
+   {
+    "name": "G. R. Chacko Devadoss",
+    "party": "LIST",
+    "seat": "Killiyoor",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C19",
+  "month": "1950-07",
+  "article": "111",
+  "question": "Amendment (lists): preventive detention in peacetime (India Art. 22)",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "crown": 0.3,
+   "econ": -0.2
+  },
+  "reason": "follows the approved emergency answer",
+  "result": "lost 4–147",
+  "carried": false,
+  "ayes": 4,
+  "noes": 147,
+  "abstentions": 0,
+  "absent": 8,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 131,
+    "abstain": 0,
+    "absent": 8,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C20",
+  "month": "1950-08",
+  "article": "115",
+  "question": "Arts. 115-117, property with compensation fixed by law; land laws protected",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "econ": 0.05
+  },
+  "reason": "the approved option (econ 0.2) against the status quo",
+  "result": "carried 142–6",
+  "carried": true,
+  "ayes": 142,
+  "noes": 6,
+  "abstentions": 0,
+  "absent": 11,
+  "by_party": {
+   "KSC": {
+    "aye": 129,
+    "no": 0,
+    "abstain": 0,
+    "absent": 10,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 13,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C21",
+  "month": "1950-08",
+  "article": "115",
+  "question": "Amendment (CPK): no right to property; land to the tiller",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "econ": 0.6
+  },
+  "reason": "the land-to-the-tiller option less the status quo",
+  "result": "lost 13–140",
+  "carried": false,
+  "ayes": 13,
+  "noes": 140,
+  "abstentions": 0,
+  "absent": 6,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 134,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 13,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C22",
+  "month": "1950-08",
+  "article": "116",
+  "question": "Amendment (lists): full market compensation",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "econ": -0.6
+  },
+  "reason": "the absolute-property option less the status quo",
+  "result": "lost 1–150 (1 abstention; rebels: T. Narayana Bhat (LIST, abstain))",
+  "carried": false,
+  "ayes": 1,
+  "noes": 150,
+  "abstentions": 1,
+  "absent": 7,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 134,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 1,
+    "no": 0,
+    "abstain": 1,
+    "absent": 2,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "T. Narayana Bhat",
+    "party": "LIST",
+    "seat": "Mangalore City North",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C23",
+  "month": "1950-08",
+  "article": "128",
+  "question": "Amendment (Congress members): a directive for prohibition (India Art. 47)",
+  "mover": "KSC",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "social": -0.05,
+   "identity": 0.05
+  },
+  "reason": "Gandhian members; a free vote",
+  "result": "lost 32–33 (64 abstentions)",
+  "carried": false,
+  "ayes": 32,
+  "noes": 33,
+  "abstentions": 64,
+  "absent": 30,
+  "by_party": {
+   "KSC": {
+    "aye": 32,
+    "no": 19,
+    "abstain": 64,
+    "absent": 24,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 8,
+    "abstain": 0,
+    "absent": 5,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C24",
+  "month": "1950-08",
+  "article": "129",
+  "question": "Amendment (Congress members): a directive to protect the cow (India Art. 48)",
+  "mover": "KSC",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "identity": 0.2,
+   "social": -0.15
+  },
+  "reason": "Hindu conservative members; a free vote",
+  "result": "lost 22–103 (2 abstentions)",
+  "carried": false,
+  "ayes": 22,
+  "noes": 103,
+  "abstentions": 2,
+  "absent": 32,
+  "by_party": {
+   "KSC": {
+    "aye": 22,
+    "no": 88,
+    "abstain": 2,
+    "absent": 27,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 12,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 1,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": null
+ },
+ {
+  "id": "C25",
+  "month": "1950-09",
+  "article": "145",
+  "question": "Arts. 144-146, a Supreme Court with judicial review",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": false,
+  "shift": {
+   "crown": -0.05,
+   "social": 0.05
+  },
+  "reason": "O3 (a)",
+  "result": "carried 115–6 (2 abstentions; rebels: A. Kunhi Muhammad Kutty (KSC, abstain); R. M. Seethi Moulavi (KSC, abstain))",
+  "carried": true,
+  "ayes": 115,
+  "noes": 6,
+  "abstentions": 2,
+  "absent": 36,
+  "by_party": {
+   "KSC": {
+    "aye": 106,
+    "no": 0,
+    "abstain": 2,
+    "absent": 31,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 9,
+    "no": 0,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "A. Kunhi Muhammad Kutty",
+    "party": "KSC",
+    "seat": "Nattika",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. M. Seethi Moulavi",
+    "party": "KSC",
+    "seat": "Chengannur",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C26",
+  "month": "1950-10",
+  "article": "120",
+  "question": "Art. 120, Hinduism the religion of the State; the State secular in government",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "identity": 0.2,
+   "crown": 0.1,
+   "social": -0.05
+  },
+  "reason": "the user's O1: Norway 1814 Art. 2, Denmark 1849 s. 4",
+  "result": "carried 133–22 (rebels: S. Ayisha Saheb (KSC, no); M. O. Sivan Nadar (KSC, no))",
+  "carried": true,
+  "ayes": 133,
+  "noes": 22,
+  "abstentions": 0,
+  "absent": 4,
+  "by_party": {
+   "KSC": {
+    "aye": 133,
+    "no": 2,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "S. Ayisha Saheb",
+    "party": "KSC",
+    "seat": "Kasaragod",
+    "vote": "no"
+   },
+   {
+    "name": "M. O. Sivan Nadar",
+    "party": "KSC",
+    "seat": "Shencottah",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C27",
+  "month": "1950-10",
+  "article": "120",
+  "question": "Amendment (CPK): strike out the religion of the State",
+  "mover": "CPK",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "identity": -0.2,
+   "crown": -0.1,
+   "social": 0.05
+  },
+  "reason": "the reverse of C26",
+  "result": "lost 19–132",
+  "carried": false,
+  "ayes": 19,
+  "noes": 132,
+  "abstentions": 0,
+  "absent": 8,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 132,
+    "abstain": 0,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 12,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C28",
+  "month": "1950-10",
+  "article": "123",
+  "question": "Arts. 122-124, aided schools regulated; minority schools protected",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "social": 0.15,
+   "identity": 0.05
+  },
+  "reason": "the approved option less the status quo",
+  "result": "carried 140–6",
+  "carried": true,
+  "ayes": 140,
+  "noes": 6,
+  "abstentions": 0,
+  "absent": 13,
+  "by_party": {
+   "KSC": {
+    "aye": 129,
+    "no": 0,
+    "abstain": 0,
+    "absent": 10,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 11,
+    "no": 0,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 2,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C29",
+  "month": "1950-10",
+  "article": "123",
+  "question": "Amendment (lists): state aid to community schools guaranteed",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "social": -0.35,
+   "identity": -0.55
+  },
+  "reason": "the protected-schools option less the status quo",
+  "result": "lost 7–149",
+  "carried": false,
+  "ayes": 7,
+  "noes": 149,
+  "abstentions": 0,
+  "absent": 3,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 136,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C30",
+  "month": "1950-11",
+  "article": "189",
+  "question": "Arts. 189-190, emergency on advice; the Assembly's approval within 30 days",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "crown": 0.02,
+   "econ": -0.2
+  },
+  "reason": "the approved option less the status quo",
+  "result": "carried 125–18 (9 abstentions; rebels: T. Prabhakaran (KSC, abstain); E. Sukumaran (KSC, abstain); P. R. Ahmed Sahib (KSC, abstain); N. Chadayan (KSC, no); V. R. Sukumaran Channar (KSC, no); R. V. Kumaran (KSC, abstain) and 8 more)",
+  "carried": true,
+  "ayes": 125,
+  "noes": 18,
+  "abstentions": 9,
+  "absent": 7,
+  "by_party": {
+   "KSC": {
+    "aye": 118,
+    "no": 5,
+    "abstain": 9,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "T. Prabhakaran",
+    "party": "KSC",
+    "seat": "Nadapuram",
+    "vote": "abstain"
+   },
+   {
+    "name": "E. Sukumaran",
+    "party": "KSC",
+    "seat": "Elathur",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. R. Ahmed Sahib",
+    "party": "KSC",
+    "seat": "Kondotty",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. Chadayan",
+    "party": "KSC",
+    "seat": "Ottapalam",
+    "vote": "no"
+   },
+   {
+    "name": "V. R. Sukumaran Channar",
+    "party": "KSC",
+    "seat": "Pattambi",
+    "vote": "no"
+   },
+   {
+    "name": "R. V. Kumaran",
+    "party": "KSC",
+    "seat": "Thrissur",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. Joseph Mathew",
+    "party": "KSC",
+    "seat": "Thodupuzha",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. O. Chathan",
+    "party": "KSC",
+    "seat": "Peerumade",
+    "vote": "no"
+   },
+   {
+    "name": "A. Kumaran",
+    "party": "KSC",
+    "seat": "Puthuppally",
+    "vote": "no"
+   },
+   {
+    "name": "N. Raghavan Panicker",
+    "party": "KSC",
+    "seat": "Changanassery",
+    "vote": "abstain"
+   },
+   {
+    "name": "V. Chathan",
+    "party": "KSC",
+    "seat": "Kanjirappally",
+    "vote": "abstain"
+   },
+   {
+    "name": "E. Vijayan",
+    "party": "KSC",
+    "seat": "Thiruvalla",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. N. Raman",
+    "party": "KSC",
+    "seat": "Kottarakkara North",
+    "vote": "no"
+   },
+   {
+    "name": "G. C. Kesavan Panicker",
+    "party": "KSC",
+    "seat": "Nedumangad",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C31",
+  "month": "1950-11",
+  "article": "189",
+  "question": "Amendment (lists): broad emergency and detention powers",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "crown": 0.42,
+   "econ": -0.5
+  },
+  "reason": "the broad option less the status quo",
+  "result": "lost 3–144 (rebels: G. R. Chacko Devadoss (LIST, no))",
+  "carried": false,
+  "ayes": 3,
+  "noes": 144,
+  "abstentions": 0,
+  "absent": 12,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 127,
+    "abstain": 0,
+    "absent": 12,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 3,
+    "no": 1,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 13,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "G. R. Chacko Devadoss",
+    "party": "LIST",
+    "seat": "Killiyoor",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C32",
+  "month": "1951-01",
+  "article": "51",
+  "question": "Arts. 51-56, an elected Senate in place of the State Council",
+  "mover": "government",
+  "house": "old",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "crown": -0.28,
+   "social": 0.15
+  },
+  "reason": "the senate option less the status quo",
+  "result": "carried 117–16 (18 abstentions; rebels: M. Velayudhan Asan (KSC, abstain); O. R. Sreedharan Panicker (KSC, no); K. O. Vasudevan Unnithan (KSC, abstain); C. Kunhiraman (KSC, no); T. Prabhakaran (KSC, no); T. G. Shankara Alva (KSC, abstain) and 21 more)",
+  "carried": true,
+  "ayes": 117,
+  "noes": 16,
+  "abstentions": 18,
+  "absent": 8,
+  "by_party": {
+   "KSC": {
+    "aye": 105,
+    "no": 9,
+    "abstain": 18,
+    "absent": 7,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 12,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "M. Velayudhan Asan",
+    "party": "KSC",
+    "seat": "Irikkur",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. R. Sreedharan Panicker",
+    "party": "KSC",
+    "seat": "Kannur",
+    "vote": "no"
+   },
+   {
+    "name": "K. O. Vasudevan Unnithan",
+    "party": "KSC",
+    "seat": "Thalassery",
+    "vote": "abstain"
+   },
+   {
+    "name": "C. Kunhiraman",
+    "party": "KSC",
+    "seat": "Kuthuparamba",
+    "vote": "no"
+   },
+   {
+    "name": "T. Prabhakaran",
+    "party": "KSC",
+    "seat": "Nadapuram",
+    "vote": "no"
+   },
+   {
+    "name": "T. G. Shankara Alva",
+    "party": "KSC",
+    "seat": "Mangalore",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. Shankara Pai",
+    "party": "KSC",
+    "seat": "Moodabidri",
+    "vote": "no"
+   },
+   {
+    "name": "O. E. Usman Saheb",
+    "party": "KSC",
+    "seat": "Belthangady",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. Venkatesha Pai",
+    "party": "KSC",
+    "seat": "Puttur",
+    "vote": "no"
+   },
+   {
+    "name": "R. Joseph Pinto",
+    "party": "KSC",
+    "seat": "Kaup",
+    "vote": "abstain"
+   },
+   {
+    "name": "E. R. Venkatesha Shetty",
+    "party": "KSC",
+    "seat": "Karkal",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. V. Kumaran",
+    "party": "KSC",
+    "seat": "Thrissur",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Kunhi Muhammad Kutty",
+    "party": "KSC",
+    "seat": "Nattika",
+    "vote": "abstain"
+   },
+   {
+    "name": "Panampilly Govinda Menon",
+    "party": "KSC",
+    "seat": "Chalakudy",
+    "vote": "no"
+   },
+   {
+    "name": "C. Raghavan Kurup",
+    "party": "KSC",
+    "seat": "Thrikkakara",
+    "vote": "abstain"
+   },
+   {
+    "name": "M. George Pothen",
+    "party": "KSC",
+    "seat": "Vypin",
+    "vote": "no"
+   },
+   {
+    "name": "N. Raghavan Panicker",
+    "party": "KSC",
+    "seat": "Changanassery",
+    "vote": "abstain"
+   },
+   {
+    "name": "C. S. Chathan",
+    "party": "KSC",
+    "seat": "Aroor",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. A. Sukumaran Channar",
+    "party": "KSC",
+    "seat": "Alappuzha",
+    "vote": "abstain"
+   },
+   {
+    "name": "V. Thomas Pothen",
+    "party": "KSC",
+    "seat": "Kuttanad",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Gopalan",
+    "party": "KSC",
+    "seat": "Haripad",
+    "vote": "no"
+   },
+   {
+    "name": "R. M. Seethi Moulavi",
+    "party": "KSC",
+    "seat": "Chengannur",
+    "vote": "no"
+   },
+   {
+    "name": "R. Parameswaran Warrier",
+    "party": "KSC",
+    "seat": "Chavara",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. N. Govindan Nambiar",
+    "party": "KSC",
+    "seat": "Punalur",
+    "vote": "abstain"
+   },
+   {
+    "name": "M. Kandan",
+    "party": "KSC",
+    "seat": "Chirayinkeezhu",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. P. Divakaran",
+    "party": "KSC",
+    "seat": "Vamanapuram",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. Murugan Chettiar",
+    "party": "KSC",
+    "seat": "Kanniyakumari",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C33",
+  "month": "1951-01",
+  "article": "51",
+  "question": "Amendment (lists): keep the State Council with a delaying power",
+  "mover": "LIST",
+  "house": "old",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "crown": 0.22,
+   "social": -0.15
+  },
+  "reason": "the council option less the status quo",
+  "result": "lost 7–147",
+  "carried": false,
+  "ayes": 7,
+  "noes": 147,
+  "abstentions": 0,
+  "absent": 5,
+  "by_party": {
+   "KSC": {
+    "aye": 0,
+    "no": 136,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 4,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 11,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "ML": {
+    "aye": 3,
+    "no": 0,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C34",
+  "month": "1951-03",
+  "article": "77",
+  "question": "Art. 77, the electoral system as the law provides; first past the post until then",
+  "mover": "government",
+  "house": "new",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "identity": 0.35,
+   "social": -0.05
+  },
+  "reason": "the approved option less the status quo",
+  "result": "carried 89–25 (41 abstentions; rebels: O. Joseph Mathew (KSC, abstain); N. O. Chathan (KSC, abstain); O. E. Govindan Nambiar (KSC, abstain); N. A. Chadayan (KSC, abstain); A. Joseph Ponnappan (KSC, abstain); K. Varghese Ponnappan (KSC, no))",
+  "carried": true,
+  "ayes": 89,
+  "noes": 25,
+  "abstentions": 41,
+  "absent": 4,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 0,
+    "abstain": 36,
+    "absent": 1,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 89,
+    "no": 1,
+    "abstain": 5,
+    "absent": 1,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 21,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "O. Joseph Mathew",
+    "party": "KSC",
+    "seat": "Thodupuzha",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. O. Chathan",
+    "party": "KSC",
+    "seat": "Peerumade",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. E. Govindan Nambiar",
+    "party": "KSC",
+    "seat": "Adoor North",
+    "vote": "abstain"
+   },
+   {
+    "name": "N. A. Chadayan",
+    "party": "KSC",
+    "seat": "Kovalam",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Joseph Ponnappan",
+    "party": "KSC",
+    "seat": "Padmanabhapuram",
+    "vote": "abstain"
+   },
+   {
+    "name": "K. Varghese Ponnappan",
+    "party": "KSC",
+    "seat": "Vilavancode",
+    "vote": "no"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C35",
+  "month": "1951-03",
+  "article": "77",
+  "question": "Amendment (CPK): German-style mixed-member proportional voting in the Constitution",
+  "mover": "CPK",
+  "house": "new",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "social": 0.25,
+   "identity": -0.15
+  },
+  "reason": "the MMP option less the status quo",
+  "result": "lost 36–119",
+  "carried": false,
+  "ayes": 36,
+  "noes": 119,
+  "abstentions": 0,
+  "absent": 4,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 36,
+    "no": 0,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 0,
+    "no": 94,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 21,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C36",
+  "month": "1951-03",
+  "article": "81",
+  "question": "Amendment (CPK): the vote at eighteen",
+  "mover": "CPK",
+  "house": "new",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "social": 0.15,
+   "econ": 0.05
+  },
+  "reason": "section 7: the 1946 age kept",
+  "result": "lost 31–94 (4 abstentions; rebels: T. G. Shankara Alva (KSC, aye); K. Ayyappan (KSC, aye); A. Chathan (KSC, abstain); A. Gopalan (KSC, abstain); R. N. Raman (KSC, abstain); P. Murugan Chettiar (KSC, abstain))",
+  "carried": false,
+  "ayes": 31,
+  "noes": 94,
+  "abstentions": 4,
+  "absent": 30,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 29,
+    "no": 0,
+    "abstain": 0,
+    "absent": 8,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 2,
+    "no": 73,
+    "abstain": 4,
+    "absent": 17,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 18,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "T. G. Shankara Alva",
+    "party": "KSC",
+    "seat": "Mangalore",
+    "vote": "aye"
+   },
+   {
+    "name": "K. Ayyappan",
+    "party": "KSC",
+    "seat": "Puthukkad",
+    "vote": "aye"
+   },
+   {
+    "name": "A. Chathan",
+    "party": "KSC",
+    "seat": "Devikulam",
+    "vote": "abstain"
+   },
+   {
+    "name": "A. Gopalan",
+    "party": "KSC",
+    "seat": "Haripad",
+    "vote": "abstain"
+   },
+   {
+    "name": "R. N. Raman",
+    "party": "KSC",
+    "seat": "Kottarakkara North",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. Murugan Chettiar",
+    "party": "KSC",
+    "seat": "Kanniyakumari",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C37",
+  "month": "1951-05",
+  "article": "196",
+  "question": "Arts. 196-197, war by the Assembly's assent; foreign forces only by two-thirds",
+  "mover": "government",
+  "house": "new",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "bloc": -0.1,
+   "india": -0.02
+  },
+  "reason": "O5 (a)",
+  "result": "carried 124–23 (5 abstentions; rebels: A. V. Thomas Thomas (KSC, no); N. Antony Kurian (KSC, abstain))",
+  "carried": true,
+  "ayes": 124,
+  "noes": 23,
+  "abstentions": 5,
+  "absent": 7,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 0,
+    "abstain": 4,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 34,
+    "no": 0,
+    "abstain": 0,
+    "absent": 3,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 90,
+    "no": 1,
+    "abstain": 1,
+    "absent": 4,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 22,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "A. V. Thomas Thomas",
+    "party": "KSC",
+    "seat": "Kalamassery",
+    "vote": "no"
+   },
+   {
+    "name": "N. Antony Kurian",
+    "party": "KSC",
+    "seat": "Paravur",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C38",
+  "month": "1951-05",
+  "article": "197",
+  "question": "Amendment (CPK): armed neutrality binding in the Constitution",
+  "mover": "CPK",
+  "house": "new",
+  "canon_bound": true,
+  "major": true,
+  "shift": {
+   "bloc": -0.4
+  },
+  "reason": "O5 option (b)",
+  "result": "lost 35–115",
+  "carried": false,
+  "ayes": 35,
+  "noes": 115,
+  "abstentions": 0,
+  "absent": 9,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 35,
+    "no": 0,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 0,
+    "no": 90,
+    "abstain": 0,
+    "absent": 6,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 22,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C39",
+  "month": "1951-06",
+  "article": "200",
+  "question": "Arts. 199-201, amendment by two-thirds and the Senate; a referendum for the entrenched articles",
+  "mover": "government",
+  "house": "new",
+  "canon_bound": false,
+  "major": true,
+  "shift": {
+   "crown": 0.05,
+   "identity": 0.05
+  },
+  "reason": "O4 (a)",
+  "result": "carried 89–61 (1 abstention; rebels: V. Kumaran (KSC, abstain))",
+  "carried": true,
+  "ayes": 89,
+  "noes": 61,
+  "abstentions": 1,
+  "absent": 8,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 37,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 89,
+    "no": 0,
+    "abstain": 1,
+    "absent": 6,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 20,
+    "abstain": 0,
+    "absent": 2,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "V. Kumaran",
+    "party": "KSC",
+    "seat": "Kollam North",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C40",
+  "month": "1951-06",
+  "article": "201",
+  "question": "Amendment (CPK): the monarchy taken off the entrenched list",
+  "mover": "CPK",
+  "house": "new",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "crown": -0.3
+  },
+  "reason": "O4 as approved",
+  "result": "lost 31–103",
+  "carried": false,
+  "ayes": 31,
+  "noes": 103,
+  "abstentions": 0,
+  "absent": 25,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 4,
+    "abstain": 0,
+    "absent": 0,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 31,
+    "no": 0,
+    "abstain": 0,
+    "absent": 6,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 0,
+    "no": 81,
+    "abstain": 0,
+    "absent": 15,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 0,
+    "no": 18,
+    "abstain": 0,
+    "absent": 4,
+    "walkout": 0
+   }
+  },
+  "rebels": [],
+  "consistent_with_canon": true
+ },
+ {
+  "id": "C41",
+  "month": "1951-07",
+  "article": "Preamble",
+  "question": "Amendment (lists): the Preamble opens in the name of Sri Padmanabha",
+  "mover": "LIST",
+  "house": "new",
+  "canon_bound": true,
+  "major": false,
+  "shift": {
+   "identity": 0.3,
+   "crown": 0.15
+  },
+  "reason": "O1: no invocation",
+  "result": "lost 14–107 (3 abstentions; rebels: R. P. Annappa Bhat (LIST, abstain); S. C. Sukumaran Channar (LIST, abstain); M. Chathu Vaidyar (LIST, abstain))",
+  "carried": false,
+  "ayes": 14,
+  "noes": 107,
+  "abstentions": 3,
+  "absent": 35,
+  "by_party": {
+   "ML": {
+    "aye": 0,
+    "no": 3,
+    "abstain": 0,
+    "absent": 1,
+    "walkout": 0
+   },
+   "CPK": {
+    "aye": 0,
+    "no": 30,
+    "abstain": 0,
+    "absent": 7,
+    "walkout": 0
+   },
+   "KSC": {
+    "aye": 0,
+    "no": 74,
+    "abstain": 0,
+    "absent": 22,
+    "walkout": 0
+   },
+   "LIST": {
+    "aye": 14,
+    "no": 0,
+    "abstain": 3,
+    "absent": 5,
+    "walkout": 0
+   }
+  },
+  "rebels": [
+   {
+    "name": "R. P. Annappa Bhat",
+    "party": "LIST",
+    "seat": "Karkal",
+    "vote": "abstain"
+   },
+   {
+    "name": "S. C. Sukumaran Channar",
+    "party": "LIST",
+    "seat": "Nattika",
+    "vote": "abstain"
+   },
+   {
+    "name": "M. Chathu Vaidyar",
+    "party": "LIST",
+    "seat": "Vypin",
+    "vote": "abstain"
+   }
+  ],
+  "consistent_with_canon": true
+ }
+]
