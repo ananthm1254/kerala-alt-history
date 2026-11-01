@@ -649,10 +649,10 @@ Every treaty in force at the commencement continues in force and binds the Kingd
 
 **6. The anthem** (Article 6)
 
-The national anthem is the anthem of the Travancore house, sung at the State's ceremonies.
-<!-- TODO: check the title and the author of the anthem before any page names them. -->
+The national anthem is *Vanchi Bhumi*, formally *Vancheesa Mangalam*, the anthem of the Travancore house, sung at the State's ceremonies.
+<!-- Title checked 2026-11-01 (fact-check of the constitution). The lyricist is often given as Ulloor S. Parameswara Iyer, which is unconfirmed: do not name him until verified. -->
 
-*Source: Norway 1814, Art. 9, and Belgium 1831, Art. 80 (the king's oath); Ireland 1937, Art. 12.8 and 34.5; India 1950, Third Schedule (forms of oath); Japan 1947, Art. 99. Kerala: the Travancore house's anthem, adopted by Article 6.*
+*Source: Norway 1814, Art. 9, and Belgium 1831, Art. 80 (the king's oath); Ireland 1937, Art. 12.8 and 34.5; India 1950, Third Schedule (forms of oath); Japan 1947, Art. 99. Kerala: the Travancore house's anthem, *Vanchi Bhumi*, adopted by Article 6.*
 
 ### Schedule II. The Popular Assembly
 **1. Seats by division at the commencement** (Article 203)
@@ -710,7 +710,7 @@ The following laws, and the rights they give, are protected under Article 117 fr
 *Source: the Kerala Constitution Act and the amending Acts of 1939 and 1946, described by year only. <!-- TODO: the titles of the 1939 and 1946 amending Acts are not in canon; add them if the timeline pages for 1939 and 1946 give them. -->*
 
 ## Notes
-The text is the English version; under Article 143 the Malayalam text prevails. The months adopted and the counts of amendments come from the Constituent Assembly's monthly totals, spread over the articles by simulation.[^run] The divisions were drawn with the legislature engine in the House of their month.[^div] The anthem's title and the titles of the 1939 and 1946 amending Acts are left unnamed until checked.
+The text is the English version; under Article 143 the Malayalam text prevails. The months adopted and the counts of amendments come from the Constituent Assembly's monthly totals, spread over the articles by simulation.[^run] The divisions were drawn with the legislature engine in the House of their month.[^div] The anthem's author and the titles of the 1939 and 1946 amending Acts are left unnamed until checked.
 
 ## References
 {{references}}

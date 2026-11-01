@@ -69,7 +69,7 @@ Thiruvananthapuram is the capital of the Kingdom and the seat of Parliament and 
 
 (2) The emblem of the State is the conch.
 
-(3) The national anthem is the anthem named in Schedule I.
+(3) The national anthem is *Vanchi Bhumi*, as set out in Schedule I.
 
 *Models: Ireland 1937, Art. 7; India 1950 (the emblem by law). Kerala: the flag and conch of the Travancore house. Drafting committee. Adopted January 1950; 4 amendments moved, none adopted. A Muslim League amendment for an emblem without religious meaning was lost (division C02, 5–123).*
 
