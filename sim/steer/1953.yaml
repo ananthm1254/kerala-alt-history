@@ -1,0 +1,19 @@
+# 1953 steering file. DRAFT for the 1953 proposal part 1 (timeline/1953/_year.md), written 2026-11-01 by Claude.
+# Nothing here is canon until the user approves the proposal. The preview ensemble (sim/runs/_p1953_preview) runs this
+# draft: the status quo from the approved end-1952 World, with no 1953 menus, pins or shocks yet.
+year: 1953
+status: draft
+seeds: {canon: 1953, ensemble: 30}
+start_from: world-1952-01_1952-12-steer-s1952/world_approved   # the approved 1952 batch (user 2026-11-01)
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: false}
+elections:
+  # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives: []
+shocks: []
+proposals: []
+decisions: []

@@ -92,9 +92,10 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
 def run_seed(task: tuple) -> dict:
     seed, end, ov = task[:3]
     steer_path = task[3] if len(task) > 3 and task[3] else GATE_STEER
-    steer = S.load_file(Path(steer_path), 1952)
+    steer = S.load_file(Path(steer_path))              # any year's steering file (2026-11-01: was 1952 only)
     dig: dict = {}
     w = S.load_world(steer, seed)
+    start = S.first_label(w)
     gov = w.by_key["government"]
     gov.stop_on_fork = False
     apply_overrides(gov, ov)
@@ -103,7 +104,7 @@ def run_seed(task: tuple) -> dict:
     per_year: dict = {}
     chosen, forks, halts, election = [], [], [], None
     platforms, post_election = {}, []
-    for lbl in labels("1952-01", end):
+    for lbl in labels(start, end):
         y = int(lbl[:4])
         step_month(w, Tick(y, int(lbl[5:])), canon_source=src)
         _digest_month(w, lbl, dig)
@@ -112,8 +113,8 @@ def run_seed(task: tuple) -> dict:
         gs = st.get("government", {}).get("state") or {}
         for iss, v in (gs.get("salience") or {}).items():            # T-0076 item 6: the mean salience of each issue over the year's months
             Y.setdefault("_sal", {}).setdefault(iss, []).append(v)
-        if lbl in ("1952-01", "1956-03"):
-            platforms[lbl] = {"platforms": gs.get("platforms"), "promises": gs.get("promises"), "family": gs.get("family")}
+        if lbl in (start, "1956-03"):
+            platforms["start" if lbl == start else lbl] = {"platforms": gs.get("platforms"), "promises": gs.get("promises"), "family": gs.get("family")}
         for c in (st.get("government", {}).get("choices") or []):
             if c["pass"] in ("executive", "legislative"):
                 e = cat.by_id.get(c["id"], {})
@@ -204,7 +205,7 @@ def summarise(results: list[dict]) -> dict:
     # T-0076 item 3: platforms are redrawn at the 1956 election, and the next ministry's choices follow them
     post = [c for r in results for c in r.get("post_election", [])]
     p56 = [r["platforms"].get("1956-03") for r in results if r.get("platforms", {}).get("1956-03")]
-    p52 = [r["platforms"].get("1952-01") for r in results if r.get("platforms", {}).get("1952-01")]
+    p52 = [r["platforms"].get("start") for r in results if r.get("platforms", {}).get("start")]     # the run's first month (was 1952-01)
     changed = sum(1 for a, b in zip(p52, p56) if a.get("platforms") != b.get("platforms"))
     out["platforms"] = {"seeds_with_platforms_1952": len(p52), "seeds_with_platforms_1956": len(p56), "seeds_where_the_platforms_changed_by_1956": changed,
                         "choices_after_the_1956_election": len(post), "share_that_are_platform_items": round(sum(c["platform"] for c in post) / max(1, len(post)), 3),
@@ -267,7 +268,7 @@ def summarise_digest(results: list) -> dict:
 
 
 def ensemble(out_dir: str, n_seeds: int = 30, procs: int = 10, end: str = "1956-12", ov: dict | None = None, steer_path: str | None = None) -> dict:
-    steer = S.load_file(Path(steer_path) if steer_path else GATE_STEER, 1952)
+    steer = S.load_file(Path(steer_path) if steer_path else GATE_STEER)
     seeds = [int(steer["seeds"]["canon"]) + i for i in range(n_seeds)]
     tasks = [(s, end, ov or {}, steer_path) for s in seeds]
     with ProcessPoolExecutor(max_workers=procs) as ex:
