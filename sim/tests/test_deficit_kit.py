@@ -31,3 +31,13 @@ def test_remainder_is_printed_by_the_rbk():
     assert w["market"] == 300.0 and w["ways_and_means"] == 50.0 and w["monetised"] == 650.0 and w["unfunded"] == 0.0
     w = dk.waterfall_deposits(1000.0, -50.0, 5.0, 2000.0, 2500.0, 300.0, 150.0, {"print_remainder": False})
     assert w["monetised"] == 0.0 and w["unfunded"] == 650.0
+
+
+def test_printed_money_leaks_with_a_half_life():
+    """A-DF8: 80% of new RBK credit joins the excess money stock, which leaks into imports with a six-month half-life."""
+    from kerala_sim.world.kits import deficit as dk
+    leak, ex = dk.monetary_leak(0.0, 100.0)
+    assert abs(leak + ex - 80.0) < 1e-9 and abs(leak - 80.0 * (1 - 0.5 ** (1 / 6))) < 1e-9
+    for _ in range(6):
+        ex = dk.monetary_leak(ex, 0.0)[1]
+    assert abs(ex - 80.0 * 0.5 ** (7 / 6)) < 1e-6

@@ -8,7 +8,18 @@ Pure functions; the government engine calls `waterfall`, the ledger posts the le
 from __future__ import annotations
 
 DEFAULTS = {"floor_months": 6.0, "spread": 0.01, "wm_cap_share": 0.10, "wm_rate": 0.035, "market_term_years": 10.0, "treasury_buffer_months": 1.0,
-            "print_remainder": True, "adhoc_rate": 0.01}
+            "print_remainder": True, "adhoc_rate": 0.01, "leak_share": 0.8, "leak_half_life_months": 6.0}
+
+
+def monetary_leak(excess_lakh: float, new_rbk_credit_lakh: float, cfg: dict | None = None) -> tuple[float, float]:
+    """A-DF8 (Claude, the user's go-ahead 2026-11-01): the monetary approach to the balance of payments under the peg. New RBK credit to the
+    government (ways and means and ad hoc bills; market loans create no money) adds `leak_share` of itself to an excess money stock, the part
+    money demand does not absorb; the public spends the excess on imports with a half-life of `leak_half_life_months`, so the RBK's reserves
+    fall by it. Returns (this month's leak, the excess left)."""
+    c = {**DEFAULTS, **(cfg or {})}
+    ex = max(0.0, float(excess_lakh)) + float(c["leak_share"]) * max(0.0, float(new_rbk_credit_lakh))
+    leak = ex * (1.0 - 0.5 ** (1.0 / float(c["leak_half_life_months"])))
+    return leak, ex - leak
 
 
 def waterfall(deficit_lakh: float, reserves_lakh: float, monthly_imports_lakh: float, revenue_lakh: float, market_capacity_lakh: float | None = None,

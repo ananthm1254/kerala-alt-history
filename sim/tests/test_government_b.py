@@ -149,15 +149,15 @@ def test_budget_recapitalises_the_industry_account_and_plans_financing():
     b = w.put_log["government.budget"]
     assert b["recap"]["amount_lakh"] == 100.0 and w.put_log["government.recap"]["amount_lakh"] == 100.0
     assert any(x["kind"] == "set_head" for x in w.put_log["government.ledger_rows"])
-    assert g.financing["left"] == 12 and set(g.financing["mix"]) == {"market", "ways_and_means"}
-    wf = b["waterfall"]                                  # no sheet in this stub world: no deposits, so the market takes up to 25% of revenue (200), ways and means 10% (80), the rest is unfunded
-    assert wf["deposits"] == 0 and wf["market"] == 200 and wf["ways_and_means"] == 80 and abs(wf["unfunded"] - (b["deficit_lakh"] + 100.0 - 280)) < 0.01 and wf["posted"]
+    assert g.financing["left"] == 12 and set(g.financing["mix"]) == {"market", "ways_and_means", "monetised"}
+    wf = b["waterfall"]                                  # no sheet in this stub world: no deposits, so the market takes up to 25% of revenue (200), ways and means 10% (80), the RBK prints the rest (A-DF7)
+    assert wf["deposits"] == 0 and wf["market"] == 200 and wf["ways_and_means"] == 80 and abs(wf["monetised"] - (b["deficit_lakh"] + 100.0 - 280)) < 0.01 and wf["unfunded"] == 0 and wf["posted"]
     total = 0.0
     for m in range(8, 20):
         label = f"{1952 + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
         res = NS(posts=[])
         Government._finance.__get__(g)(T(label), res)
-        loans = [p for p in res.posts if p["kind"] == "loan"]
+        loans = [p for p in res.posts if p["kind"] == "loan" and p.get("ref") != "financing:monetised"]
         total += sum(p["amount_lakh"] for p in loans)
         assert all(p["instrument"] == "gov_debt_dom" and p["to"] == "gov" for p in loans)
     assert abs(total - 280) < 0.01 and g.financing["left"] == 0 and abs(g.mkt["stock"] - 200 * (1 - 1 / 10 / 12 * 6.5 / 1)) < 20     # market stock, net of the amortisation of the months after each instalment

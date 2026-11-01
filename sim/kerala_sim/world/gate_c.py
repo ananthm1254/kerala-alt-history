@@ -84,7 +84,9 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
                                             "financing_primary": (fin.get("primary")), "financing_mix": {k: round(v, 3) for k, v in (fin.get("mix") or {}).items()},
                                             "waterfall": b.get("waterfall"), "ration": b.get("ration"), "service_lines": b.get("service_lines")}
         if gov is not None:
-            dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2), "adhoc_lakh": round(gov.wm.get("adhoc", 0.0), 2)}
+            dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2), "adhoc_lakh": round(gov.wm.get("adhoc", 0.0), 2), "leaked_lakh": round(gov.wm.get("leaked", 0.0), 2)}
+            sh = w.state.get("rbk", {}).get("sheet") or {}
+            dig.setdefault("rbk", {})[y] = {"reserves_lakh": sh.get("reserves_lakh"), "cover_months": sh.get("cover_months")}
 
 
 def run_seed(task: tuple) -> dict:
@@ -234,7 +236,8 @@ def summarise_digest(results: list) -> dict:
            "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh"),
            "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
            "ration_economic_cost_rs_maund": mean_by("deficits", "ration", "economic_cost_rs_maund"),
-           "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh"), "debt_adhoc_bills_lakh": mean_by("debt_stocks", "adhoc_lakh")}
+           "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh"), "debt_adhoc_bills_lakh": mean_by("debt_stocks", "adhoc_lakh"),
+           "monetary_leak_to_date_lakh": mean_by("debt_stocks", "leaked_lakh"), "rbk_reserves_lakh": mean_by("rbk", "reserves_lakh"), "rbk_cover_months": mean_by("rbk", "cover_months")}
     for leg in ("deposits", "market", "ways_and_means", "monetised", "unfunded"):
         out[f"deficit_leg_{leg}_lakh"] = mean_by("deficits", "waterfall", leg)
     sen: dict = {}

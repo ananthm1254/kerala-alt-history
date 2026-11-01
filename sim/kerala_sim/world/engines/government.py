@@ -35,6 +35,9 @@ def _add(label: str, n: int) -> str:
     return f"{m // 12}-{m % 12 + 1:02d}"
 
 
+RATION_HEAD = "Ration subsidy (new)"     # T-0078 item 4 / A-RT8: the ration's budget head in econ's ledger
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
@@ -42,7 +45,7 @@ class Government(BaseEngine):
     reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
-    posts = ("loan", "repay", "interest:market_loans", "interest:ways_means")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
+    posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
     def __init__(self) -> None:
@@ -484,6 +487,14 @@ class Government(BaseEngine):
         if wm.get("adhoc", 0.0) > 1e-9:                          # A-DF7: interest on the RBK's ad hoc treasury bills
             res.posts.append({"kind": "interest:ways_means", "frm": "gov", "to": "rbk", "amount_lakh": round(wm["adhoc"] * float(dc["adhoc_rate"]) / 12.0, 6)})
         f = self.financing
+        new_rbk = 0.0
+        if f and f.get("left", 0) > 0 and tick.label >= f["start"]:
+            new_rbk = f.get("wm_m", 0.0) + f.get("adhoc_m", 0.0)
+        if new_rbk > 0 or wm.get("excess", 0.0) > 1e-9:          # A-DF8: printed money leaks out through imports and drains the reserves
+            leak, wm["excess"] = dk.monetary_leak(wm.get("excess", 0.0), new_rbk, dc)
+            if leak > 1e-6:
+                res.posts.append({"kind": "import", "frm": "hh", "to": "row", "amount_lakh": round(leak, 6), "ref": "financing:monetary_leak"})
+                wm["leaked"] = wm.get("leaked", 0.0) + leak
         if not f or f.get("left", 0) <= 0 or tick.label < f["start"]:
             return
         for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk"), ("monetised", f.get("adhoc_m", 0.0), "rbk")):
@@ -733,6 +744,7 @@ class Government(BaseEngine):
         if rat:
             doc["ration"] = {"subsidy_lakh": ration_line, "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
                              "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
+        spending -= float(heads_all.get(RATION_HEAD, 0.0))          # A-RT8: last year's ration head is replaced by this year's line, not added to it
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
@@ -741,6 +753,9 @@ class Government(BaseEngine):
             rows.append({"id": f"GB-{tick.year}-recap", "year": rows[0]["year"] if rows else tick.year + 1, "kind": "set_head",
                          "head": "Development Fund industry recapitalisation (new)", "lakh": recap["amount_lakh"], "title": "B2: recapitalise the industry account",
                          "source": f"budget:{tick.year}"})
+        if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
+            rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
+                         "head": RATION_HEAD, "lakh": ration_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
         self.ledger_rows = rows
         fin = self._plan_financing(world, tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), revenue, doc["spending_lakh"], rng, res)
         doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"], "rate": round(fin["rate"], 5)}
