@@ -8,7 +8,10 @@ start_from: world-1952-01_1952-12-steer-s1952/world_approved   # the approved 19
 reseed: true
 clear_halt: true
 redraw_menus: []
-engine_state: {}
+engine_state:
+  # 1953 proposal G (method): the Indo-Norwegian project is canon in force since Nov 1952 as Kerala's own agreement with Norway; the menu the
+  # 1952 run left pending ("India's answer", due 1953-02) contradicts it, so it is marked done and never drawn
+  negotiations: {templated: {"gov-industry.indo_norwegian_fisheries_project": {done: true}}}
 autonomy: {autonomous: false}
 elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
