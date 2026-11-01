@@ -624,7 +624,11 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-DF2 | market-loan rate = bank rate + spread 0.01 | 0-0.03 | weak |
 | A-DF3 | ways and means capped at 10% of revenue | 5-15% | weak (the law cap is Claude's) |
 | A-DF4 | ways-and-means rate 0.035 | | weak |
-| A-RT1 | ration issue price at end-1951 Rs 18 a maund | 10-30 | weak placeholder, NEEDS-DATA (no engine carried an issue price) |
+| A-RT1 | ration issue price at 1951-12 = 80% of that month's economic cost = Rs 17.86 a maund (param default; was a Rs 18 placeholder) | 60-100% of cost | weak, NEEDS-DATA (no source for the real issue price) |
+| A-RT4 | economic cost of ration rice = import parity (drivers' rice series through the A-FB4 landed cost, Rs 600 a tonne in 1948, indexed; the exchange rate is the peg, 1.0, and the series already carries the import price) + 5% handling margin; 1 maund = 37.32 kg (26.8 to the tonne) | handling 0-15% | weak, NEEDS-DATA |
+| A-RT5 | procured share 30% of the ration bought at the domestic price = parity x (1 + the open-market premium of the month) | 0-60% | weak, NEEDS-DATA (no procurement series) |
+| A-RT6 | the ration line = (economic cost - issue price) x ration_share x the month's need (while `rationing`), published as `agriculture.ration` from 1952-01; the budget (July) carries 12 x the month's subsidy as a spending line in `spending_lakh` and so in the deficit that A-DF6 pays. No cash post is added: imports are already posted as full outlay (A-FB4) and ration sales receipts are posted nowhere. The canon head "food department (handling loss)" is a handling loss, not a subsidy: not replaced, no double count | | weak: Claude's judgement |
+| A-RT7 | a Rs 1 step of the issue price counts in the policy choice as a yearly fiscal gain of (step x a year of rationed maunds) lakh, so a cut is not free in U | | weak: Claude's judgement |
 | A-RT2 | issue-price step Rs 1, cooldown 18 months, A-CT14 reversal window 48 months, politics key as a tax step | | weak |
 | A-RT3 | ration cost = (0.5 procurement + 0.5 import price - issue price) x rationed quantity | share 0.3-0.7 | weak |
 | A-J1a | boom gap = (retained windfall = duty x (1-rate)/rate, read from the commodities engine) / (plantation sector wage bill, econ_m), 12-month sums, less wage growth and ration-price growth over the year, clipped 0..1 | window 12 | weak: Claude's judgement. NEEDS-DATA (R-1952-J1) |

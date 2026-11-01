@@ -39,7 +39,7 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~disasters.ledger", "~development.month",
+    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
     posts = ("loan", "repay", "interest:market_loans", "interest:ways_means")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
@@ -633,7 +633,22 @@ class Government(BaseEngine):
                 eff = self._tax_effect(world, tick, ins)
                 if eff:
                     out[i] = sum(x["lakh"] for x in eff)
+                out_r = self._ration_gain(world, ins)
+                if out_r:
+                    out[i] = out.get(i, 0.0) + out_r
         return out
+
+    def _ration_gain(self, world, instrument) -> float:
+        """A-RT7 (weak): a Rs-a-maund step of the ration issue price saves (or costs) a year of the rationed quantity times the step, Rs lakh; so the
+        choice of a cut or a raise sees the fiscal side that the budget then carries as the ration line."""
+        from ..kits import ration as rt
+        rat = self._get(world, "~agriculture.ration", {}) or {}
+        q = float(rat.get("quantity_t") or 0.0)
+        gain = 0.0
+        for x in instrument or []:
+            if isinstance(x, dict) and x.get("param") == "food.ration.issue_price" and q > 0:
+                gain += float(x.get("delta") or 0.0) * q * 12.0 * rt.MAUNDS_PER_TONNE / 1e5
+        return gain
 
     def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
         for x in self._tax_effect(world, tick, instrument, ramp):
@@ -707,7 +722,14 @@ class Government(BaseEngine):
         recap = self._recap(world, tick, res)
         if recap:
             doc["recap"] = recap
-        doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0)
+        # T-0078 item 4 (E2): the ration subsidy, (economic cost - issue price) x the rationed quantity, annualised from the budget month. The canon
+        # head "food department (handling loss)" is the handling loss, not a subsidy, so nothing is replaced and nothing is counted twice.
+        rat = self._get(world, "~agriculture.ration", {}) or {}
+        ration_line = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+        if rat:
+            doc["ration"] = {"subsidy_lakh": ration_line, "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
+                             "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
+        doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]

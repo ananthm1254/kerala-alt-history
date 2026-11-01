@@ -54,9 +54,9 @@ food.ration.share:
 
 food.ration.issue_price:
   unit: "Rs per maund of rice"
-  default: 18.0
+  default: 17.86
   changes: []
-  note: "T-0078 item 4 (A-RT1, weak: Claude's placeholder, NEEDS-DATA): the issue price of rationed rice at the end of 1951; the engines carried no issue price before. The ration's cost to the budget is (procurement or import price - issue price) x the rationed quantity (kits/ration.py)"
+  note: "T-0078 item 4 (A-RT1, weak, NEEDS-DATA): the issue price of rationed rice at 1951-12 = 80% of that month's economic cost (import parity from the rice series, 3% open-market premium on the procured 30%, 5% handling = Rs 22.32 a maund; kits/ration.start_issue_price); the engines carried no issue price before. The ration's cost to the budget is (procurement or import price - issue price) x the rationed quantity (kits/ration.py)"
 
 tax.surcharge.yield_lakh:
   unit: "Rs lakh a year"
