@@ -14,3 +14,4 @@ Branch note: `build/1952` is locked by a stale worktree of the first run, so the
 - r2 continuation (builder 2): A recap leg fixed (one internal gov treasury -> industry_jv transfer; head added to non_consumption; I-3 closed 1953-08). B DONE: E1 deposits/market/ways-and-means/unfunded posted from the 1952-07 budget (A-DF6; tests/test_government_b.py, test_deficit_kit.py). Next: C ration, D J1 bust, E full suite + ensemble + report.
 - C DONE: E2 ration (kits/ration.py month_line, agriculture.ration, budget line, issue price default 17.86 = 0.8 x 1951-12 cost; A-RT1,4-7). Next: D, E.
 - D DONE: J1 bust distress (leaders.bust_push, sentiment.bust_hurts, A-J1l..n); gate_c digest extended (legs, ration, debt stocks, bust). Next: E full suite, ensemble, report.
+- E DONE: full suite 848 passed, 2 xdist-flaky (pass alone); 30-seed ensemble runs/_p1952_built2; report updated. Items A-E complete.
