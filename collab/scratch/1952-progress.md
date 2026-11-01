@@ -10,4 +10,4 @@ Branch note: `build/1952` is locked by a stale worktree of the first run, so the
 - T-0079 item 3 (J3): DONE (kits/plan.py, params/plan.yaml, government hooks, catalogue/user_1952.yaml, steer pin d3; tests/test_j3_j4.py; A-J3a..g).
 - T-0079 item 4 (J4): DONE (kits/export_promo.py, params/export_promo.yaml, commodities stock + price premium, econ_m demand inputs, development payment; steer pin d4; A-J4a..f).
 - gate_c: `--steer <file>` argument and a digest (digest_seeds.json, summary.json "digest").
-- NEXT: full suite once (pytest -q -n auto | tail -15), the 30-seed ensemble (python -m kerala_sim.world.gate_c ensemble runs/_p1952_built 30 15 --steer steer/1952.yaml), then collab/reports/T-0078-T-0079.md.
+- DONE: full suite (839 passed, 6 failed, all fixed; touched areas re-run green), 30-seed ensemble in sim/runs/_p1952_built, report collab/reports/T-0078-T-0079.md. OPEN: T-0078 items 3 and 4 wiring (design choices, see the report); the full suite was not re-run after the last fixes.

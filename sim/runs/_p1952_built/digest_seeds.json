@@ -1,0 +1,8522 @@
+[
+ {
+  "seed": 1952,
+  "mmp_trigger_january": {
+   "1952": 0.225,
+   "1953": 0.305,
+   "1954": 0.295,
+   "1955": 0.285,
+   "1956": 0.395
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.239,
+   "1953-01": 0.239,
+   "1953-12": 0.239,
+   "1954-01": 0.24,
+   "1954-12": 0.239,
+   "1955-01": 0.239,
+   "1955-12": 0.249,
+   "1956-01": 0.249,
+   "1956-12": 0.249
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.474,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 450.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 450.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.716,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 513.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 513.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.804,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4156.68,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.61,
+    "exposures_to_date": 0,
+    "cpk_line": 0.435,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.31,
+    "exposures_to_date": 0,
+    "cpk_line": 0.366,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.16,
+    "exposures_to_date": 0,
+    "cpk_line": 0.33,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.54,
+    "ussr_budget_lakh": 21.68,
+    "exposures_to_date": 1,
+    "cpk_line": 0.254,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 4.39,
+    "ussr_budget_lakh": 21.63,
+    "exposures_to_date": 1,
+    "cpk_line": 0.247,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0804,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0055
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.3947,
+     "industry": 0.214611,
+     "works": 0.390688
+    },
+    "fulfilment": 0.70719,
+    "departure": 0.0732
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1953,
+  "mmp_trigger_january": {
+   "1952": 0.205,
+   "1953": 0.29,
+   "1954": 0.26,
+   "1955": 0.34,
+   "1956": 0.35
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.237,
+   "1953-01": 0.237,
+   "1953-12": 0.237,
+   "1954-01": 0.237,
+   "1954-12": 0.238,
+   "1955-01": 0.238,
+   "1955-12": 0.239,
+   "1956-01": 0.24,
+   "1956-12": 0.258
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.638,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.654,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.226,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.405,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.27,
+    "exposures_to_date": 0,
+    "cpk_line": 0.396,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.11,
+    "exposures_to_date": 0,
+    "cpk_line": 0.285,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.62,
+    "exposures_to_date": 0,
+    "cpk_line": 0.244,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.67,
+    "exposures_to_date": 0,
+    "cpk_line": 0.22,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0251,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.416935,
+     "industry": 0.221187,
+     "works": 0.361878
+    },
+    "fulfilment": 0.54332,
+    "departure": 0.11417
+   },
+   "1953": {
+    "shares": {
+     "social": 0.416935,
+     "industry": 0.221187,
+     "works": 0.361878
+    },
+    "fulfilment": 0.68301,
+    "departure": 0.07925
+   },
+   "1954": {
+    "shares": {
+     "social": 0.416935,
+     "industry": 0.221187,
+     "works": 0.361878
+    },
+    "fulfilment": 0.73907,
+    "departure": 0.06523
+   },
+   "1955": {
+    "shares": {
+     "social": 0.416935,
+     "industry": 0.221187,
+     "works": 0.361878
+    },
+    "fulfilment": 0.73683,
+    "departure": 0.06579
+   },
+   "1956": {
+    "shares": {
+     "social": 0.395474,
+     "industry": 0.214813,
+     "works": 0.389713
+    },
+    "fulfilment": 0.69093,
+    "departure": 0.07727
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1954,
+  "mmp_trigger_january": {
+   "1952": 0.22,
+   "1953": 0.24,
+   "1954": 0.255,
+   "1955": 0.28,
+   "1956": 0.35
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.235,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.237,
+   "1954-12": 0.237,
+   "1955-01": 0.237,
+   "1955-12": 0.239,
+   "1956-01": 0.238,
+   "1956-12": 0.242
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.486,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.614,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.618,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.37,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.57,
+    "exposures_to_date": 0,
+    "cpk_line": 0.441,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.25,
+    "exposures_to_date": 0,
+    "cpk_line": 0.352,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.1,
+    "exposures_to_date": 0,
+    "cpk_line": 0.35,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.325,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.49,
+    "exposures_to_date": 0,
+    "cpk_line": 0.308,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0289,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.415105,
+     "industry": 0.222049,
+     "works": 0.362847
+    },
+    "fulfilment": 0.53628,
+    "departure": 0.11593
+   },
+   "1953": {
+    "shares": {
+     "social": 0.415105,
+     "industry": 0.222049,
+     "works": 0.362847
+    },
+    "fulfilment": 0.67597,
+    "departure": 0.08101
+   },
+   "1954": {
+    "shares": {
+     "social": 0.415105,
+     "industry": 0.222049,
+     "works": 0.362847
+    },
+    "fulfilment": 0.73203,
+    "departure": 0.06699
+   },
+   "1955": {
+    "shares": {
+     "social": 0.415105,
+     "industry": 0.222049,
+     "works": 0.362847
+    },
+    "fulfilment": 0.75241,
+    "departure": 0.0619
+   },
+   "1956": {
+    "shares": {
+     "social": 0.39249,
+     "industry": 0.215676,
+     "works": 0.391834
+    },
+    "fulfilment": 0.68002,
+    "departure": 0.08
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1955,
+  "mmp_trigger_january": {
+   "1952": 0.21,
+   "1953": 0.235,
+   "1954": 0.275,
+   "1955": 0.225,
+   "1956": 0.345
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.235,
+   "1953-01": 0.235,
+   "1953-12": 0.236,
+   "1954-01": 0.235,
+   "1954-12": 0.235,
+   "1955-01": 0.236,
+   "1955-12": 0.237,
+   "1956-01": 0.237,
+   "1956-12": 0.254
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.6,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.328,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.57,
+    "exposures_to_date": 0,
+    "cpk_line": 0.463,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.24,
+    "exposures_to_date": 0,
+    "cpk_line": 0.426,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.06,
+    "exposures_to_date": 0,
+    "cpk_line": 0.374,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.56,
+    "exposures_to_date": 0,
+    "cpk_line": 0.329,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.61,
+    "exposures_to_date": 0,
+    "cpk_line": 0.337,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0809,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0043
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.418325,
+     "industry": 0.220533,
+     "works": 0.361142
+    },
+    "fulfilment": 0.54865,
+    "departure": 0.11284
+   },
+   "1953": {
+    "shares": {
+     "social": 0.418325,
+     "industry": 0.220533,
+     "works": 0.361142
+    },
+    "fulfilment": 0.68835,
+    "departure": 0.07791
+   },
+   "1954": {
+    "shares": {
+     "social": 0.418325,
+     "industry": 0.220533,
+     "works": 0.361142
+    },
+    "fulfilment": 0.7444,
+    "departure": 0.0639
+   },
+   "1955": {
+    "shares": {
+     "social": 0.418325,
+     "industry": 0.220533,
+     "works": 0.361142
+    },
+    "fulfilment": 0.74216,
+    "departure": 0.06446
+   },
+   "1956": {
+    "shares": {
+     "social": 0.389988,
+     "industry": 0.218213,
+     "works": 0.3918
+    },
+    "fulfilment": 0.67162,
+    "departure": 0.08209
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1956,
+  "mmp_trigger_january": {
+   "1952": 0.22,
+   "1953": 0.24,
+   "1954": 0.325,
+   "1955": 0.265,
+   "1956": 0.305
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.237,
+   "1953-01": 0.239,
+   "1953-12": 0.239,
+   "1954-01": 0.239,
+   "1954-12": 0.239,
+   "1955-01": 0.24,
+   "1955-12": 0.23,
+   "1956-01": 0.231,
+   "1956-12": 0.237
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.45,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.632,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.69,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.358,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.435,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.29,
+    "exposures_to_date": 0,
+    "cpk_line": 0.383,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.15,
+    "exposures_to_date": 0,
+    "cpk_line": 0.307,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 18.21,
+    "exposures_to_date": 1,
+    "cpk_line": 0.301,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.51,
+    "exposures_to_date": 1,
+    "cpk_line": 0.293,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0804,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.399167,
+     "industry": 0.212922,
+     "works": 0.387911
+    },
+    "fulfilment": 0.70695,
+    "departure": 0.07326
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1957,
+  "mmp_trigger_january": {
+   "1952": 0.2,
+   "1953": 0.24,
+   "1954": 0.3,
+   "1955": 0.33,
+   "1956": 0.36
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.237,
+   "1953-01": 0.238,
+   "1953-12": 0.239,
+   "1954-01": 0.239,
+   "1954-12": 0.231,
+   "1955-01": 0.232,
+   "1955-12": 0.234,
+   "1956-01": 0.236,
+   "1956-12": 0.237
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.486,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.638,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.63,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 558.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 558.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.208,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.487,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.29,
+    "exposures_to_date": 0,
+    "cpk_line": 0.421,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 16.23,
+    "exposures_to_date": 1,
+    "cpk_line": 0.373,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 18.14,
+    "exposures_to_date": 1,
+    "cpk_line": 0.354,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.78,
+    "exposures_to_date": 1,
+    "cpk_line": 0.35,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0809,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0045
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.413539,
+     "industry": 0.222786,
+     "works": 0.363676
+    },
+    "fulfilment": 0.53024,
+    "departure": 0.11744
+   },
+   "1953": {
+    "shares": {
+     "social": 0.413539,
+     "industry": 0.222786,
+     "works": 0.363676
+    },
+    "fulfilment": 0.69494,
+    "departure": 0.07626
+   },
+   "1954": {
+    "shares": {
+     "social": 0.413539,
+     "industry": 0.222786,
+     "works": 0.363676
+    },
+    "fulfilment": 0.749,
+    "departure": 0.06275
+   },
+   "1955": {
+    "shares": {
+     "social": 0.413539,
+     "industry": 0.222786,
+     "works": 0.363676
+    },
+    "fulfilment": 0.74637,
+    "departure": 0.06341
+   },
+   "1956": {
+    "shares": {
+     "social": 0.392592,
+     "industry": 0.215662,
+     "works": 0.391746
+    },
+    "fulfilment": 0.67842,
+    "departure": 0.0804
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1958,
+  "mmp_trigger_january": {
+   "1952": 0.205,
+   "1953": 0.255,
+   "1954": 0.255,
+   "1955": 0.295,
+   "1956": 0.34
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.229,
+   "1954-01": 0.217,
+   "1954-12": 0.231,
+   "1955-01": 0.231,
+   "1955-12": 0.234,
+   "1956-01": 0.235,
+   "1956-12": 0.226
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.62,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.492,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.202,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.47,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.63,
+    "exposures_to_date": 1,
+    "cpk_line": 0.428,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.54,
+    "ussr_budget_lakh": 12.87,
+    "exposures_to_date": 3,
+    "cpk_line": 0.363,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.03,
+    "ussr_budget_lakh": 17.27,
+    "exposures_to_date": 3,
+    "cpk_line": 0.305,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.64,
+    "ussr_budget_lakh": 15.17,
+    "exposures_to_date": 4,
+    "cpk_line": 0.289,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0807,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0046
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.415391,
+     "industry": 0.221914,
+     "works": 0.362695
+    },
+    "fulfilment": 0.53738,
+    "departure": 0.11566
+   },
+   "1953": {
+    "shares": {
+     "social": 0.415391,
+     "industry": 0.221914,
+     "works": 0.362695
+    },
+    "fulfilment": 0.67707,
+    "departure": 0.08073
+   },
+   "1954": {
+    "shares": {
+     "social": 0.415391,
+     "industry": 0.221914,
+     "works": 0.362695
+    },
+    "fulfilment": 0.73313,
+    "departure": 0.06672
+   },
+   "1955": {
+    "shares": {
+     "social": 0.415391,
+     "industry": 0.221914,
+     "works": 0.362695
+    },
+    "fulfilment": 0.75351,
+    "departure": 0.06162
+   },
+   "1956": {
+    "shares": {
+     "social": 0.393282,
+     "industry": 0.215342,
+     "works": 0.391376
+    },
+    "fulfilment": 0.68112,
+    "departure": 0.07972
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1959,
+  "mmp_trigger_january": {
+   "1952": 0.17,
+   "1953": 0.255,
+   "1954": 0.26,
+   "1955": 0.285,
+   "1956": 0.365
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.219,
+   "1954-01": 0.22,
+   "1954-12": 0.228,
+   "1955-01": 0.229,
+   "1955-12": 0.227,
+   "1956-01": 0.227,
+   "1956-12": 0.249
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.674,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.804,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.448,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.51,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 15.59,
+    "exposures_to_date": 2,
+    "cpk_line": 0.428,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 2,
+    "cpk_line": 0.391,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.12,
+    "exposures_to_date": 3,
+    "cpk_line": 0.32,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 16.52,
+    "exposures_to_date": 3,
+    "cpk_line": 0.33,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0813,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412326,
+     "industry": 0.223356,
+     "works": 0.364318
+    },
+    "fulfilment": 0.52556,
+    "departure": 0.11861
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412326,
+     "industry": 0.223356,
+     "works": 0.364318
+    },
+    "fulfilment": 0.69026,
+    "departure": 0.07743
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412326,
+     "industry": 0.223356,
+     "works": 0.364318
+    },
+    "fulfilment": 0.74432,
+    "departure": 0.06392
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412326,
+     "industry": 0.223356,
+     "works": 0.364318
+    },
+    "fulfilment": 0.74169,
+    "departure": 0.06458
+   },
+   "1956": {
+    "shares": {
+     "social": 0.38218,
+     "industry": 0.230499,
+     "works": 0.38732
+    },
+    "fulfilment": 0.68566,
+    "departure": 0.07858
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 3,
+   "kerala_state_congress": 13,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1960,
+  "mmp_trigger_january": {
+   "1952": 0.14,
+   "1953": 0.225,
+   "1954": 0.29,
+   "1955": 0.3,
+   "1956": 0.275
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.235,
+   "1953-01": 0.236,
+   "1953-12": 0.236,
+   "1954-01": 0.236,
+   "1954-12": 0.237,
+   "1955-01": 0.236,
+   "1955-12": 0.227,
+   "1956-01": 0.228,
+   "1956-12": 0.235
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.74,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.702,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.388,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.57,
+    "exposures_to_date": 0,
+    "cpk_line": 0.525,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.24,
+    "exposures_to_date": 0,
+    "cpk_line": 0.484,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.08,
+    "exposures_to_date": 0,
+    "cpk_line": 0.405,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.68,
+    "exposures_to_date": 1,
+    "cpk_line": 0.387,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.67,
+    "exposures_to_date": 1,
+    "cpk_line": 0.342,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0807,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0066
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.415177,
+     "industry": 0.222014,
+     "works": 0.362808
+    },
+    "fulfilment": 0.53656,
+    "departure": 0.11586
+   },
+   "1953": {
+    "shares": {
+     "social": 0.415177,
+     "industry": 0.222014,
+     "works": 0.362808
+    },
+    "fulfilment": 0.67625,
+    "departure": 0.08094
+   },
+   "1954": {
+    "shares": {
+     "social": 0.415177,
+     "industry": 0.222014,
+     "works": 0.362808
+    },
+    "fulfilment": 0.73231,
+    "departure": 0.06692
+   },
+   "1955": {
+    "shares": {
+     "social": 0.415177,
+     "industry": 0.222014,
+     "works": 0.362808
+    },
+    "fulfilment": 0.75269,
+    "departure": 0.06183
+   },
+   "1956": {
+    "shares": {
+     "social": 0.393695,
+     "industry": 0.215084,
+     "works": 0.391221
+    },
+    "fulfilment": 0.68465,
+    "departure": 0.07884
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1961,
+  "mmp_trigger_january": {
+   "1952": 0.16,
+   "1953": 0.29,
+   "1954": 0.31,
+   "1955": 0.385,
+   "1956": 0.455
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.238,
+   "1953-01": 0.238,
+   "1953-12": 0.241,
+   "1954-01": 0.24,
+   "1954-12": 0.25,
+   "1955-01": 0.249,
+   "1955-12": 0.247,
+   "1956-01": 0.247,
+   "1956-12": 0.248
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.51,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.232,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.368,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.31,
+    "exposures_to_date": 0,
+    "cpk_line": 0.303,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 5.54,
+    "ussr_budget_lakh": 21.2,
+    "exposures_to_date": 1,
+    "cpk_line": 0.315,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 4.39,
+    "ussr_budget_lakh": 21.78,
+    "exposures_to_date": 1,
+    "cpk_line": 0.287,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.41,
+    "ussr_budget_lakh": 21.66,
+    "exposures_to_date": 1,
+    "cpk_line": 0.282,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0246,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.4153,
+     "industry": 0.221957,
+     "works": 0.362743
+    },
+    "fulfilment": 0.53703,
+    "departure": 0.11574
+   },
+   "1953": {
+    "shares": {
+     "social": 0.4153,
+     "industry": 0.221957,
+     "works": 0.362743
+    },
+    "fulfilment": 0.67672,
+    "departure": 0.08082
+   },
+   "1954": {
+    "shares": {
+     "social": 0.4153,
+     "industry": 0.221957,
+     "works": 0.362743
+    },
+    "fulfilment": 0.73278,
+    "departure": 0.06681
+   },
+   "1955": {
+    "shares": {
+     "social": 0.4153,
+     "industry": 0.221957,
+     "works": 0.362743
+    },
+    "fulfilment": 0.75316,
+    "departure": 0.06171
+   },
+   "1956": {
+    "shares": {
+     "social": 0.392767,
+     "industry": 0.215594,
+     "works": 0.391638
+    },
+    "fulfilment": 0.67914,
+    "departure": 0.08022
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1962,
+  "mmp_trigger_january": {
+   "1952": 0.225,
+   "1953": 0.285,
+   "1954": 0.275,
+   "1955": 0.295,
+   "1956": 0.285
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.238,
+   "1953-01": 0.238,
+   "1953-12": 0.238,
+   "1954-01": 0.239,
+   "1954-12": 0.239,
+   "1955-01": 0.238,
+   "1955-12": 0.238,
+   "1956-01": 0.238,
+   "1956-12": 0.242
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.674,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.732,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.388,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.387,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.28,
+    "exposures_to_date": 0,
+    "cpk_line": 0.384,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.13,
+    "exposures_to_date": 0,
+    "cpk_line": 0.307,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.62,
+    "exposures_to_date": 0,
+    "cpk_line": 0.323,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.5,
+    "exposures_to_date": 0,
+    "cpk_line": 0.294,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0807,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0044
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412335,
+     "industry": 0.223352,
+     "works": 0.364313
+    },
+    "fulfilment": 0.52559,
+    "departure": 0.1186
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412335,
+     "industry": 0.223352,
+     "works": 0.364313
+    },
+    "fulfilment": 0.6903,
+    "departure": 0.07743
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412335,
+     "industry": 0.223352,
+     "works": 0.364313
+    },
+    "fulfilment": 0.74435,
+    "departure": 0.06391
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412335,
+     "industry": 0.223352,
+     "works": 0.364313
+    },
+    "fulfilment": 0.74173,
+    "departure": 0.06457
+   },
+   "1956": {
+    "shares": {
+     "social": 0.386972,
+     "industry": 0.22074,
+     "works": 0.392288
+    },
+    "fulfilment": 0.68538,
+    "departure": 0.07866
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1963,
+  "mmp_trigger_january": {
+   "1952": 0.175,
+   "1953": 0.27,
+   "1954": 0.295,
+   "1955": 0.325,
+   "1956": 0.355
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.245,
+   "1953-01": 0.245,
+   "1953-12": 0.243,
+   "1954-01": 0.242,
+   "1954-12": 0.239,
+   "1955-01": 0.239,
+   "1955-12": 0.239,
+   "1956-01": 0.238,
+   "1956-12": 0.246
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.656,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 519.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 519.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.564,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.07,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 5.76,
+    "ussr_budget_lakh": 14.6,
+    "exposures_to_date": 1,
+    "cpk_line": 0.479,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 4.25,
+    "ussr_budget_lakh": 19.36,
+    "exposures_to_date": 1,
+    "cpk_line": 0.372,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 5.36,
+    "ussr_budget_lakh": 21.2,
+    "exposures_to_date": 1,
+    "cpk_line": 0.371,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.76,
+    "ussr_budget_lakh": 21.67,
+    "exposures_to_date": 1,
+    "cpk_line": 0.372,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.91,
+    "ussr_budget_lakh": 21.57,
+    "exposures_to_date": 1,
+    "cpk_line": 0.287,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0254,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.415521,
+     "industry": 0.221853,
+     "works": 0.362626
+    },
+    "fulfilment": 0.53788,
+    "departure": 0.11553
+   },
+   "1953": {
+    "shares": {
+     "social": 0.415521,
+     "industry": 0.221853,
+     "works": 0.362626
+    },
+    "fulfilment": 0.67758,
+    "departure": 0.08061
+   },
+   "1954": {
+    "shares": {
+     "social": 0.415521,
+     "industry": 0.221853,
+     "works": 0.362626
+    },
+    "fulfilment": 0.73363,
+    "departure": 0.06659
+   },
+   "1955": {
+    "shares": {
+     "social": 0.415521,
+     "industry": 0.221853,
+     "works": 0.362626
+    },
+    "fulfilment": 0.75401,
+    "departure": 0.0615
+   },
+   "1956": {
+    "shares": {
+     "social": 0.392981,
+     "industry": 0.215492,
+     "works": 0.391528
+    },
+    "fulfilment": 0.67996,
+    "departure": 0.08001
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1964,
+  "mmp_trigger_january": {
+   "1952": 0.185,
+   "1953": 0.205,
+   "1954": 0.275,
+   "1955": 0.3,
+   "1956": 0.39
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.22,
+   "1952-12": 0.23,
+   "1953-01": 0.231,
+   "1953-12": 0.234,
+   "1954-01": 0.235,
+   "1954-12": 0.237,
+   "1955-01": 0.237,
+   "1955-12": 0.237,
+   "1956-01": 0.238,
+   "1956-12": 0.243
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.48,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.638,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.702,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.352,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 8.56,
+    "exposures_to_date": 1,
+    "cpk_line": 0.438,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 15.97,
+    "exposures_to_date": 1,
+    "cpk_line": 0.401,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.52,
+    "exposures_to_date": 1,
+    "cpk_line": 0.359,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 20.84,
+    "exposures_to_date": 1,
+    "cpk_line": 0.378,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.13,
+    "exposures_to_date": 1,
+    "cpk_line": 0.313,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.08,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.413112,
+     "industry": 0.222986,
+     "works": 0.363902
+    },
+    "fulfilment": 0.52859,
+    "departure": 0.11785
+   },
+   "1953": {
+    "shares": {
+     "social": 0.413112,
+     "industry": 0.222986,
+     "works": 0.363902
+    },
+    "fulfilment": 0.6933,
+    "departure": 0.07668
+   },
+   "1954": {
+    "shares": {
+     "social": 0.413112,
+     "industry": 0.222986,
+     "works": 0.363902
+    },
+    "fulfilment": 0.74735,
+    "departure": 0.06316
+   },
+   "1955": {
+    "shares": {
+     "social": 0.413112,
+     "industry": 0.222986,
+     "works": 0.363902
+    },
+    "fulfilment": 0.74473,
+    "departure": 0.06382
+   },
+   "1956": {
+    "shares": {
+     "social": 0.394012,
+     "industry": 0.214906,
+     "works": 0.391082
+    },
+    "fulfilment": 0.68581,
+    "departure": 0.07855
+   }
+  },
+  "senate_1953": {
+   "communist_party": 8,
+   "community_lists": 10,
+   "independents": 3,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1965,
+  "mmp_trigger_january": {
+   "1952": 0.2,
+   "1953": 0.25,
+   "1954": 0.32,
+   "1955": 0.315,
+   "1956": 0.38
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.239,
+   "1954-01": 0.239,
+   "1954-12": 0.239,
+   "1955-01": 0.239,
+   "1955-12": 0.24,
+   "1956-01": 0.241,
+   "1956-12": 0.257
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 450.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 450.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.674,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 511.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 511.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.786,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4156.506,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.435,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.28,
+    "exposures_to_date": 0,
+    "cpk_line": 0.342,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.14,
+    "exposures_to_date": 0,
+    "cpk_line": 0.368,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.64,
+    "exposures_to_date": 0,
+    "cpk_line": 0.309,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.68,
+    "exposures_to_date": 0,
+    "cpk_line": 0.28,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0255,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.418043,
+     "industry": 0.220666,
+     "works": 0.361291
+    },
+    "fulfilment": 0.54757,
+    "departure": 0.11311
+   },
+   "1953": {
+    "shares": {
+     "social": 0.418043,
+     "industry": 0.220666,
+     "works": 0.361291
+    },
+    "fulfilment": 0.68727,
+    "departure": 0.07818
+   },
+   "1954": {
+    "shares": {
+     "social": 0.418043,
+     "industry": 0.220666,
+     "works": 0.361291
+    },
+    "fulfilment": 0.74332,
+    "departure": 0.06417
+   },
+   "1955": {
+    "shares": {
+     "social": 0.418043,
+     "industry": 0.220666,
+     "works": 0.361291
+    },
+    "fulfilment": 0.74108,
+    "departure": 0.06473
+   },
+   "1956": {
+    "shares": {
+     "social": 0.397462,
+     "industry": 0.213848,
+     "works": 0.38869
+    },
+    "fulfilment": 0.69858,
+    "departure": 0.07536
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1966,
+  "mmp_trigger_january": {
+   "1952": 0.21,
+   "1953": 0.245,
+   "1954": 0.265,
+   "1955": 0.365,
+   "1956": 0.44
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.237,
+   "1953-01": 0.237,
+   "1953-12": 0.226,
+   "1954-01": 0.228,
+   "1954-12": 0.239,
+   "1955-01": 0.238,
+   "1955-12": 0.24,
+   "1956-01": 0.24,
+   "1956-12": 0.243
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.656,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.552,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.274,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.409,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.26,
+    "exposures_to_date": 1,
+    "cpk_line": 0.402,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.42,
+    "ussr_budget_lakh": 16.1,
+    "exposures_to_date": 2,
+    "cpk_line": 0.369,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.1,
+    "ussr_budget_lakh": 19.24,
+    "exposures_to_date": 2,
+    "cpk_line": 0.367,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.67,
+    "ussr_budget_lakh": 20.38,
+    "exposures_to_date": 2,
+    "cpk_line": 0.317,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0807,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0045
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.409345,
+     "industry": 0.230635,
+     "works": 0.36002
+    },
+    "fulfilment": 0.53015,
+    "departure": 0.11746
+   },
+   "1953": {
+    "shares": {
+     "social": 0.409345,
+     "industry": 0.230635,
+     "works": 0.36002
+    },
+    "fulfilment": 0.69486,
+    "departure": 0.07629
+   },
+   "1954": {
+    "shares": {
+     "social": 0.409345,
+     "industry": 0.230635,
+     "works": 0.36002
+    },
+    "fulfilment": 0.74891,
+    "departure": 0.06277
+   },
+   "1955": {
+    "shares": {
+     "social": 0.409345,
+     "industry": 0.230635,
+     "works": 0.36002
+    },
+    "fulfilment": 0.74628,
+    "departure": 0.06343
+   },
+   "1956": {
+    "shares": {
+     "social": 0.38398,
+     "industry": 0.229751,
+     "works": 0.386269
+    },
+    "fulfilment": 0.69308,
+    "departure": 0.07673
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1967,
+  "mmp_trigger_january": {
+   "1952": 0.225,
+   "1953": 0.275,
+   "1954": 0.325,
+   "1955": 0.33,
+   "1956": 0.4
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.237,
+   "1953-01": 0.236,
+   "1953-12": 0.244,
+   "1954-01": 0.244,
+   "1954-12": 0.242,
+   "1955-01": 0.242,
+   "1955-12": 0.241,
+   "1956-01": 0.241,
+   "1956-12": 0.245
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.666,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 369.0,
+    "revenue_lakh": 3313.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 369.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.244,
+     "wm_cap_lakh": 331.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.399,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 5.15,
+    "ussr_budget_lakh": 19.3,
+    "exposures_to_date": 1,
+    "cpk_line": 0.355,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 21.2,
+    "exposures_to_date": 1,
+    "cpk_line": 0.311,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.5,
+    "ussr_budget_lakh": 21.7,
+    "exposures_to_date": 1,
+    "cpk_line": 0.276,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.82,
+    "ussr_budget_lakh": 21.57,
+    "exposures_to_date": 1,
+    "cpk_line": 0.258,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0812,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0049
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.413602,
+     "industry": 0.222756,
+     "works": 0.363642
+    },
+    "fulfilment": 0.53049,
+    "departure": 0.11738
+   },
+   "1953": {
+    "shares": {
+     "social": 0.413602,
+     "industry": 0.222756,
+     "works": 0.363642
+    },
+    "fulfilment": 0.69519,
+    "departure": 0.0762
+   },
+   "1954": {
+    "shares": {
+     "social": 0.413602,
+     "industry": 0.222756,
+     "works": 0.363642
+    },
+    "fulfilment": 0.74925,
+    "departure": 0.06269
+   },
+   "1955": {
+    "shares": {
+     "social": 0.413602,
+     "industry": 0.222756,
+     "works": 0.363642
+    },
+    "fulfilment": 0.74662,
+    "departure": 0.06335
+   },
+   "1956": {
+    "shares": {
+     "social": 0.391252,
+     "industry": 0.216269,
+     "works": 0.392479
+    },
+    "fulfilment": 0.7162,
+    "departure": 0.07095
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1968,
+  "mmp_trigger_january": {
+   "1952": 0.2,
+   "1953": 0.365,
+   "1954": 0.375,
+   "1955": 0.255,
+   "1956": 0.35
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.238,
+   "1953-01": 0.238,
+   "1953-12": 0.246,
+   "1954-01": 0.244,
+   "1954-12": 0.224,
+   "1955-01": 0.226,
+   "1955-12": 0.232,
+   "1956-01": 0.232,
+   "1956-12": 0.241
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.426,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.602,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.438,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 560.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 560.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.274,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.437,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 4.67,
+    "ussr_budget_lakh": 19.37,
+    "exposures_to_date": 1,
+    "cpk_line": 0.39,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.94,
+    "ussr_budget_lakh": 16.26,
+    "exposures_to_date": 3,
+    "cpk_line": 0.352,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.61,
+    "ussr_budget_lakh": 16.83,
+    "exposures_to_date": 3,
+    "cpk_line": 0.305,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.86,
+    "ussr_budget_lakh": 19.18,
+    "exposures_to_date": 3,
+    "cpk_line": 0.275,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0802,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.005
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.394833,
+     "industry": 0.214493,
+     "works": 0.390674
+    },
+    "fulfilment": 0.68894,
+    "departure": 0.07777
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1969,
+  "mmp_trigger_january": {
+   "1952": 0.185,
+   "1953": 0.295,
+   "1954": 0.28,
+   "1955": 0.305,
+   "1956": 0.25
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.237,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.238,
+   "1954-12": 0.229,
+   "1955-01": 0.23,
+   "1955-12": 0.234,
+   "1956-01": 0.234,
+   "1956-12": 0.237
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.716,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 520.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 520.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.696,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 372.0,
+    "revenue_lakh": 3309.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 372.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.136,
+     "wm_cap_lakh": 330.9,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.422,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.28,
+    "exposures_to_date": 0,
+    "cpk_line": 0.32,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.09,
+    "exposures_to_date": 1,
+    "cpk_line": 0.313,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.7,
+    "exposures_to_date": 1,
+    "cpk_line": 0.343,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.56,
+    "exposures_to_date": 1,
+    "cpk_line": 0.34,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "T. Damodaran Nair",
+     0.283
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "T. Damodaran Nair",
+     0.283
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0806,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0065
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.387337,
+     "industry": 0.219341,
+     "works": 0.393322
+    },
+    "fulfilment": 0.70198,
+    "departure": 0.0745
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1970,
+  "mmp_trigger_january": {
+   "1952": 0.14,
+   "1953": 0.26,
+   "1954": 0.255,
+   "1955": 0.27,
+   "1956": 0.335
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.236,
+   "1953-01": 0.236,
+   "1953-12": 0.236,
+   "1954-01": 0.237,
+   "1954-12": 0.237,
+   "1955-01": 0.237,
+   "1955-12": 0.239,
+   "1956-01": 0.24,
+   "1956-12": 0.259
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.486,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.684,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.352,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.57,
+    "exposures_to_date": 0,
+    "cpk_line": 0.423,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.24,
+    "exposures_to_date": 0,
+    "cpk_line": 0.364,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.1,
+    "exposures_to_date": 0,
+    "cpk_line": 0.34,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.261,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.67,
+    "exposures_to_date": 0,
+    "cpk_line": 0.214,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0804,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0043
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412092,
+     "industry": 0.224492,
+     "works": 0.363416
+    },
+    "fulfilment": 0.52746,
+    "departure": 0.11813
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412092,
+     "industry": 0.224492,
+     "works": 0.363416
+    },
+    "fulfilment": 0.69217,
+    "departure": 0.07696
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412092,
+     "industry": 0.224492,
+     "works": 0.363416
+    },
+    "fulfilment": 0.74622,
+    "departure": 0.06344
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412092,
+     "industry": 0.224492,
+     "works": 0.363416
+    },
+    "fulfilment": 0.7436,
+    "departure": 0.0641
+   },
+   "1956": {
+    "shares": {
+     "social": 0.387181,
+     "industry": 0.218768,
+     "works": 0.394051
+    },
+    "fulfilment": 0.68143,
+    "departure": 0.07964
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1971,
+  "mmp_trigger_january": {
+   "1952": 0.23,
+   "1953": 0.255,
+   "1954": 0.36,
+   "1955": 0.31,
+   "1956": 0.36
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.237,
+   "1953-01": 0.236,
+   "1953-12": 0.236,
+   "1954-01": 0.236,
+   "1954-12": 0.237,
+   "1955-01": 0.237,
+   "1955-12": 0.238,
+   "1956-01": 0.239,
+   "1956-12": 0.243
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 450.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 450.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 513.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 513.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.798,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4156.656,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.429,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.25,
+    "exposures_to_date": 0,
+    "cpk_line": 0.425,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.09,
+    "exposures_to_date": 0,
+    "cpk_line": 0.365,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.293,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.5,
+    "exposures_to_date": 0,
+    "cpk_line": 0.298,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0251,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.416897,
+     "industry": 0.221205,
+     "works": 0.361898
+    },
+    "fulfilment": 0.54317,
+    "departure": 0.11421
+   },
+   "1953": {
+    "shares": {
+     "social": 0.416897,
+     "industry": 0.221205,
+     "works": 0.361898
+    },
+    "fulfilment": 0.68287,
+    "departure": 0.07928
+   },
+   "1954": {
+    "shares": {
+     "social": 0.416897,
+     "industry": 0.221205,
+     "works": 0.361898
+    },
+    "fulfilment": 0.73892,
+    "departure": 0.06527
+   },
+   "1955": {
+    "shares": {
+     "social": 0.416897,
+     "industry": 0.221205,
+     "works": 0.361898
+    },
+    "fulfilment": 0.73668,
+    "departure": 0.06583
+   },
+   "1956": {
+    "shares": {
+     "social": 0.39466,
+     "industry": 0.215212,
+     "works": 0.390128
+    },
+    "fulfilment": 0.68781,
+    "departure": 0.07805
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1972,
+  "mmp_trigger_january": {
+   "1952": 0.225,
+   "1953": 0.235,
+   "1954": 0.28,
+   "1955": 0.325,
+   "1956": 0.355
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.238,
+   "1954-12": 0.238,
+   "1955-01": 0.238,
+   "1955-12": 0.239,
+   "1956-01": 0.239,
+   "1956-12": 0.239
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.656,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.45,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 560.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 560.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.286,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.435,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.27,
+    "exposures_to_date": 0,
+    "cpk_line": 0.386,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.12,
+    "exposures_to_date": 0,
+    "cpk_line": 0.39,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.62,
+    "exposures_to_date": 0,
+    "cpk_line": 0.357,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.47,
+    "exposures_to_date": 0,
+    "cpk_line": 0.332,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0815,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.005
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.414883,
+     "industry": 0.222153,
+     "works": 0.362964
+    },
+    "fulfilment": 0.53542,
+    "departure": 0.11614
+   },
+   "1953": {
+    "shares": {
+     "social": 0.414883,
+     "industry": 0.222153,
+     "works": 0.362964
+    },
+    "fulfilment": 0.70013,
+    "departure": 0.07497
+   },
+   "1954": {
+    "shares": {
+     "social": 0.414883,
+     "industry": 0.222153,
+     "works": 0.362964
+    },
+    "fulfilment": 0.75418,
+    "departure": 0.06145
+   },
+   "1955": {
+    "shares": {
+     "social": 0.414883,
+     "industry": 0.222153,
+     "works": 0.362964
+    },
+    "fulfilment": 0.75156,
+    "departure": 0.06211
+   },
+   "1956": {
+    "shares": {
+     "social": 0.385104,
+     "industry": 0.22484,
+     "works": 0.390055
+    },
+    "fulfilment": 0.68625,
+    "departure": 0.07844
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1973,
+  "mmp_trigger_january": {
+   "1952": 0.265,
+   "1953": 0.285,
+   "1954": 0.285,
+   "1955": 0.33,
+   "1956": 0.36
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.238,
+   "1953-01": 0.238,
+   "1953-12": 0.238,
+   "1954-01": 0.238,
+   "1954-12": 0.239,
+   "1955-01": 0.238,
+   "1955-12": 0.239,
+   "1956-01": 0.24,
+   "1956-12": 0.239
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.54,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.208,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.435,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.28,
+    "exposures_to_date": 0,
+    "cpk_line": 0.405,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.13,
+    "exposures_to_date": 0,
+    "cpk_line": 0.31,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.63,
+    "exposures_to_date": 0,
+    "cpk_line": 0.31,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.47,
+    "exposures_to_date": 0,
+    "cpk_line": 0.297,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0254,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.389968,
+     "industry": 0.216938,
+     "works": 0.393094
+    },
+    "fulfilment": 0.68899,
+    "departure": 0.07775
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1974,
+  "mmp_trigger_january": {
+   "1952": 0.23,
+   "1953": 0.28,
+   "1954": 0.42,
+   "1955": 0.325,
+   "1956": 0.27
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.239,
+   "1953-01": 0.239,
+   "1953-12": 0.239,
+   "1954-01": 0.241,
+   "1954-12": 0.238,
+   "1955-01": 0.237,
+   "1955-12": 0.227,
+   "1956-01": 0.227,
+   "1956-12": 0.25
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.716,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.708,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.406,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.425,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.3,
+    "exposures_to_date": 0,
+    "cpk_line": 0.388,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.82,
+    "ussr_budget_lakh": 18.16,
+    "exposures_to_date": 2,
+    "cpk_line": 0.294,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 4.85,
+    "ussr_budget_lakh": 16.67,
+    "exposures_to_date": 3,
+    "cpk_line": 0.272,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.58,
+    "ussr_budget_lakh": 14.2,
+    "exposures_to_date": 3,
+    "cpk_line": 0.261,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0245,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.391746,
+     "industry": 0.216011,
+     "works": 0.392243
+    },
+    "fulfilment": 0.69775,
+    "departure": 0.07556
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1975,
+  "mmp_trigger_january": {
+   "1952": 0.21,
+   "1953": 0.285,
+   "1954": 0.285,
+   "1955": 0.305,
+   "1956": 0.34
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.234,
+   "1952-12": 0.237,
+   "1953-01": 0.236,
+   "1953-12": 0.237,
+   "1954-01": 0.237,
+   "1954-12": 0.237,
+   "1955-01": 0.238,
+   "1955-12": 0.239,
+   "1956-01": 0.24,
+   "1956-12": 0.239
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.65,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.666,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.352,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.453,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.26,
+    "exposures_to_date": 0,
+    "cpk_line": 0.354,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.1,
+    "exposures_to_date": 0,
+    "cpk_line": 0.322,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.61,
+    "exposures_to_date": 0,
+    "cpk_line": 0.296,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.47,
+    "exposures_to_date": 0,
+    "cpk_line": 0.299,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0807,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.415519,
+     "industry": 0.221854,
+     "works": 0.362627
+    },
+    "fulfilment": 0.53787,
+    "departure": 0.11553
+   },
+   "1953": {
+    "shares": {
+     "social": 0.415519,
+     "industry": 0.221854,
+     "works": 0.362627
+    },
+    "fulfilment": 0.67757,
+    "departure": 0.08061
+   },
+   "1954": {
+    "shares": {
+     "social": 0.415519,
+     "industry": 0.221854,
+     "works": 0.362627
+    },
+    "fulfilment": 0.73362,
+    "departure": 0.06659
+   },
+   "1955": {
+    "shares": {
+     "social": 0.415519,
+     "industry": 0.221854,
+     "works": 0.362627
+    },
+    "fulfilment": 0.75401,
+    "departure": 0.0615
+   },
+   "1956": {
+    "shares": {
+     "social": 0.391563,
+     "industry": 0.216189,
+     "works": 0.392248
+    },
+    "fulfilment": 0.69522,
+    "departure": 0.07619
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1976,
+  "mmp_trigger_january": {
+   "1952": 0.165,
+   "1953": 0.265,
+   "1954": 0.295,
+   "1955": 0.325,
+   "1956": 0.335
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.238,
+   "1953-01": 0.238,
+   "1953-12": 0.239,
+   "1954-01": 0.24,
+   "1954-12": 0.239,
+   "1955-01": 0.238,
+   "1955-12": 0.238,
+   "1956-01": 0.238,
+   "1956-12": 0.241
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.614,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.69,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.442,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.436,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.3,
+    "exposures_to_date": 0,
+    "cpk_line": 0.398,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.15,
+    "exposures_to_date": 0,
+    "cpk_line": 0.358,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.63,
+    "exposures_to_date": 0,
+    "cpk_line": 0.343,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.5,
+    "exposures_to_date": 0,
+    "cpk_line": 0.315,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0806,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0046
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.413323,
+     "industry": 0.222887,
+     "works": 0.36379
+    },
+    "fulfilment": 0.52941,
+    "departure": 0.11765
+   },
+   "1953": {
+    "shares": {
+     "social": 0.413323,
+     "industry": 0.222887,
+     "works": 0.36379
+    },
+    "fulfilment": 0.69411,
+    "departure": 0.07647
+   },
+   "1954": {
+    "shares": {
+     "social": 0.413323,
+     "industry": 0.222887,
+     "works": 0.36379
+    },
+    "fulfilment": 0.74817,
+    "departure": 0.06296
+   },
+   "1955": {
+    "shares": {
+     "social": 0.413323,
+     "industry": 0.222887,
+     "works": 0.36379
+    },
+    "fulfilment": 0.74554,
+    "departure": 0.06361
+   },
+   "1956": {
+    "shares": {
+     "social": 0.394077,
+     "industry": 0.214876,
+     "works": 0.391046
+    },
+    "fulfilment": 0.68607,
+    "departure": 0.07848
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1977,
+  "mmp_trigger_january": {
+   "1952": 0.215,
+   "1953": 0.22,
+   "1954": 0.3,
+   "1955": 0.355,
+   "1956": 0.335
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.236,
+   "1954-12": 0.243,
+   "1955-01": 0.244,
+   "1955-12": 0.243,
+   "1956-01": 0.242,
+   "1956-12": 0.247
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.764,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.678,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.232,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.453,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.27,
+    "exposures_to_date": 0,
+    "cpk_line": 0.409,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 4.54,
+    "ussr_budget_lakh": 21.18,
+    "exposures_to_date": 1,
+    "cpk_line": 0.393,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 5.03,
+    "ussr_budget_lakh": 21.71,
+    "exposures_to_date": 1,
+    "cpk_line": 0.358,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.64,
+    "ussr_budget_lakh": 21.6,
+    "exposures_to_date": 1,
+    "cpk_line": 0.284,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0803,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0049
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.413796,
+     "industry": 0.222665,
+     "works": 0.36354
+    },
+    "fulfilment": 0.53123,
+    "departure": 0.11719
+   },
+   "1953": {
+    "shares": {
+     "social": 0.413796,
+     "industry": 0.222665,
+     "works": 0.36354
+    },
+    "fulfilment": 0.69594,
+    "departure": 0.07602
+   },
+   "1954": {
+    "shares": {
+     "social": 0.413796,
+     "industry": 0.222665,
+     "works": 0.36354
+    },
+    "fulfilment": 0.74999,
+    "departure": 0.0625
+   },
+   "1955": {
+    "shares": {
+     "social": 0.413796,
+     "industry": 0.222665,
+     "works": 0.36354
+    },
+    "fulfilment": 0.74737,
+    "departure": 0.06316
+   },
+   "1956": {
+    "shares": {
+     "social": 0.390842,
+     "industry": 0.216473,
+     "works": 0.392686
+    },
+    "fulfilment": 0.69431,
+    "departure": 0.07642
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1978,
+  "mmp_trigger_january": {
+   "1952": 0.155,
+   "1953": 0.21,
+   "1954": 0.245,
+   "1955": 0.35,
+   "1956": 0.295
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.238,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.238,
+   "1954-12": 0.239,
+   "1955-01": 0.24,
+   "1955-12": 0.24,
+   "1956-01": 0.241,
+   "1956-12": 0.246
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.722,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.762,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.412,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.6,
+    "exposures_to_date": 0,
+    "cpk_line": 0.436,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.29,
+    "exposures_to_date": 0,
+    "cpk_line": 0.358,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.14,
+    "exposures_to_date": 0,
+    "cpk_line": 0.289,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.65,
+    "exposures_to_date": 0,
+    "cpk_line": 0.251,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.56,
+    "exposures_to_date": 0,
+    "cpk_line": 0.265,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0811,
+   "1953": 0.0065,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.390745,
+     "industry": 0.216504,
+     "works": 0.392751
+    },
+    "fulfilment": 0.6939,
+    "departure": 0.07653
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1979,
+  "mmp_trigger_january": {
+   "1952": 0.2,
+   "1953": 0.205,
+   "1954": 0.26,
+   "1955": 0.345,
+   "1956": 0.38
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.237,
+   "1953-01": 0.237,
+   "1953-12": 0.237,
+   "1954-01": 0.238,
+   "1954-12": 0.246,
+   "1955-01": 0.246,
+   "1955-12": 0.244,
+   "1956-01": 0.244,
+   "1956-12": 0.263
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.468,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.632,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.45,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 560.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 560.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.268,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.413,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.27,
+    "exposures_to_date": 0,
+    "cpk_line": 0.359,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 5.15,
+    "ussr_budget_lakh": 21.17,
+    "exposures_to_date": 1,
+    "cpk_line": 0.336,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 21.72,
+    "exposures_to_date": 1,
+    "cpk_line": 0.321,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 5.5,
+    "ussr_budget_lakh": 21.78,
+    "exposures_to_date": 1,
+    "cpk_line": 0.284,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0252,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412697,
+     "industry": 0.224865,
+     "works": 0.362439
+    },
+    "fulfilment": 0.5316,
+    "departure": 0.1171
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412697,
+     "industry": 0.224865,
+     "works": 0.362439
+    },
+    "fulfilment": 0.69631,
+    "departure": 0.07592
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412697,
+     "industry": 0.224865,
+     "works": 0.362439
+    },
+    "fulfilment": 0.75036,
+    "departure": 0.06241
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412697,
+     "industry": 0.224865,
+     "works": 0.362439
+    },
+    "fulfilment": 0.74774,
+    "departure": 0.06307
+   },
+   "1956": {
+    "shares": {
+     "social": 0.390069,
+     "industry": 0.217682,
+     "works": 0.392248
+    },
+    "fulfilment": 0.69345,
+    "departure": 0.07664
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1980,
+  "mmp_trigger_january": {
+   "1952": 0.165,
+   "1953": 0.28,
+   "1954": 0.295,
+   "1955": 0.35,
+   "1956": 0.38
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.233,
+   "1952-12": 0.236,
+   "1953-01": 0.237,
+   "1953-12": 0.238,
+   "1954-01": 0.238,
+   "1954-12": 0.239,
+   "1955-01": 0.239,
+   "1955-12": 0.24,
+   "1956-01": 0.241,
+   "1956-12": 0.236
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.492,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 457.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 457.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.644,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 522.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 522.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.594,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3033.0,
+    "financing_primary": "loan",
+    "financing_mix": {
+     "loan": 0.7,
+     "tbill": 0.15,
+     "rbk_advance": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.37,
+     "wm_cap_lakh": 303.3,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.58,
+    "exposures_to_date": 0,
+    "cpk_line": 0.444,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 19.27,
+    "exposures_to_date": 0,
+    "cpk_line": 0.409,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.13,
+    "exposures_to_date": 0,
+    "cpk_line": 0.334,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 21.63,
+    "exposures_to_date": 0,
+    "cpk_line": 0.271,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 16.92,
+    "exposures_to_date": 1,
+    "cpk_line": 0.236,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0247,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 15.63,
+   "1953": 17.47,
+   "1954": 14.69,
+   "1955": 12.36,
+   "1956": 10.39
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.412224,
+     "industry": 0.223404,
+     "works": 0.364372
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.395195,
+     "industry": 0.214315,
+     "works": 0.39049
+    },
+    "fulfilment": 0.69032,
+    "departure": 0.07742
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ },
+ {
+  "seed": 1981,
+  "mmp_trigger_january": {
+   "1952": 0.175,
+   "1953": 0.22,
+   "1954": 0.26,
+   "1955": 0.21,
+   "1956": 0.275
+  },
+  "cpk_chance_january": {
+   "1952": 0.0,
+   "1953": 0.0,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "cpk_intention": {
+   "1952-01": 0.232,
+   "1952-12": 0.237,
+   "1953-01": 0.238,
+   "1953-12": 0.227,
+   "1954-01": 0.227,
+   "1954-12": 0.23,
+   "1955-01": 0.218,
+   "1955-12": 0.226,
+   "1956-01": 0.226,
+   "1956-12": 0.233
+  },
+  "deficits": {
+   "1952": {
+    "deficit_lakh": 38.0,
+    "revenue_lakh": 2725.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 38.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3732.372,
+     "wm_cap_lakh": 272.5,
+     "posted": false
+    }
+   },
+   "1953": {
+    "deficit_lakh": 285.0,
+    "revenue_lakh": 2680.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 285.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3657.468,
+     "wm_cap_lakh": 268.0,
+     "posted": false
+    }
+   },
+   "1954": {
+    "deficit_lakh": 458.0,
+    "revenue_lakh": 2806.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 458.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 3907.632,
+     "wm_cap_lakh": 280.6,
+     "posted": false
+    }
+   },
+   "1955": {
+    "deficit_lakh": 521.0,
+    "revenue_lakh": 2911.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 521.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4053.648,
+     "wm_cap_lakh": 291.1,
+     "posted": false
+    }
+   },
+   "1956": {
+    "deficit_lakh": 559.0,
+    "revenue_lakh": 3032.0,
+    "financing_primary": "tbill",
+    "financing_mix": {
+     "tbill": 0.7,
+     "rbk_advance": 0.15,
+     "loan": 0.15
+    },
+    "waterfall": {
+     "reserve": 559.0,
+     "market": 0.0,
+     "ways_and_means": 0.0,
+     "unfunded": 0.0,
+     "floor_lakh": 4157.124,
+     "wm_cap_lakh": 303.2,
+     "posted": false
+    }
+   }
+  },
+  "covert": {
+   "1952": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 14.59,
+    "exposures_to_date": 0,
+    "cpk_line": 0.441,
+    "cpk_chance": 0.0
+   },
+   "1953": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 18.58,
+    "exposures_to_date": 1,
+    "cpk_line": 0.376,
+    "cpk_chance": 0.0
+   },
+   "1954": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 15.42,
+    "exposures_to_date": 1,
+    "cpk_line": 0.374,
+    "cpk_chance": 0.0
+   },
+   "1955": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 13.37,
+    "exposures_to_date": 2,
+    "cpk_line": 0.343,
+    "cpk_chance": 0.0
+   },
+   "1956": {
+    "us_budget_lakh": 6.0,
+    "ussr_budget_lakh": 17.11,
+    "exposures_to_date": 2,
+    "cpk_line": 0.326,
+    "cpk_chance": 0.0
+   }
+  },
+  "leaders": {
+   "1952": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1953": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1954": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1955": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   },
+   "1956": {
+    "communist_party": [
+     "A. K. Gopalan",
+     0.8
+    ],
+    "kerala_state_congress": [
+     "Pattom A. Thanu Pillai",
+     0.5
+    ]
+   }
+  },
+  "boom_gap": {
+   "1952": 0.0804,
+   "1953": 0.0064,
+   "1954": 0.0,
+   "1955": 0.0,
+   "1956": 0.0
+  },
+  "export_stock_lakh": {
+   "1952": 14.17,
+   "1953": 16.24,
+   "1954": 13.66,
+   "1955": 11.48,
+   "1956": 9.66
+  },
+  "plan": {
+   "1952": {
+    "shares": {
+     "social": 0.411613,
+     "industry": 0.224556,
+     "works": 0.363832
+    },
+    "fulfilment": 0.52516,
+    "departure": 0.11871
+   },
+   "1953": {
+    "shares": {
+     "social": 0.411613,
+     "industry": 0.224556,
+     "works": 0.363832
+    },
+    "fulfilment": 0.68987,
+    "departure": 0.07753
+   },
+   "1954": {
+    "shares": {
+     "social": 0.411613,
+     "industry": 0.224556,
+     "works": 0.363832
+    },
+    "fulfilment": 0.74392,
+    "departure": 0.06402
+   },
+   "1955": {
+    "shares": {
+     "social": 0.411613,
+     "industry": 0.224556,
+     "works": 0.363832
+    },
+    "fulfilment": 0.7413,
+    "departure": 0.06468
+   },
+   "1956": {
+    "shares": {
+     "social": 0.387837,
+     "industry": 0.218411,
+     "works": 0.393752
+    },
+    "fulfilment": 0.68183,
+    "departure": 0.07954
+   }
+  },
+  "senate_1953": {
+   "communist_party": 9,
+   "community_lists": 10,
+   "independents": 2,
+   "kerala_state_congress": 14,
+   "loyalist": 3,
+   "muslim_league": 2
+  }
+ }
+]
