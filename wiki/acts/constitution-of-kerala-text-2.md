@@ -411,7 +411,7 @@ A local council may be dissolved or superseded only under a law that states the 
 
 (4) The Assembly may end a proclamation at any time by resolution.
 
-*Models: Ireland 1937, Art. 28.3.3 (a resolution of the Dáil); India 1950, Art. 352(2) (approval within two months); Weimar 1919, Art. 48(3) (the Reichstag may demand repeal). Crown and executive committee. Adopted November 1950 with the emergency question; 2 amendments moved, 1 adopted. Articles 189–190 were carried on a division (C30, 125–18, with 9 abstentions).*
+*Models: Ireland 1937, Art. 28.3.3 (a resolution of each House); India 1950, Art. 352(2) (approval within two months); Weimar 1919, Art. 48(3) (the Reichstag may demand repeal). Crown and executive committee. Adopted November 1950 with the emergency question; 2 amendments moved, 1 adopted. Articles 189–190 were carried on a division (C30, 125–18, with 9 abstentions).*
 
 ### Article 191. Detention and the freedoms in an emergency
 (1) While a proclamation is in force, and only then, Parliament may by law:

@@ -93,7 +93,7 @@ Thiruvananthapuram is the capital of the Kingdom and the seat of Parliament and 
 
 (4) In this Constitution, "the Maharaja" includes a reigning Rani.
 
-*Models: Norway 1814, Art. 4 (the king's religion); Sweden 1809, §4; Denmark 1849, §6. Kerala: the house's matrilineal custom; the reign of [[Gowri Lakshmi Bayi]] (1810–1815). Crown and executive committee. Adopted January 1950; 9 amendments moved, 1 adopted (the Rani clause). Carried on a division (C06, 113–16).*
+*Models: Norway 1814, Art. 4 (the king's religion); Sweden 1809, §2; Denmark 1849, §6. Kerala: the house's matrilineal custom; [[Gowri Lakshmi Bayi]], who reigned in her own right from 1810. Crown and executive committee. Adopted January 1950; 9 amendments moved, 1 adopted (the Rani clause). Carried on a division (C06, 113–16).*
 
 ### Article 9. The title
 The Maharaja bears the title *Sri Padmanabhadasa*, held since the kingdom was dedicated to Sri Padmanabha in 1750, and the other titles of the Travancore house as the law provides.
@@ -269,7 +269,7 @@ The Prime Minister keeps the Maharaja informed of every decision of the Council 
 ### Article 36. Private interests
 A minister may hold no other office of profit and may take part in no trade or profession while in office. Each minister declares his interests to the Speaker on taking office.
 
-*Model: Ireland 1937, Art. 28 *(to check the clause)*. Crown and executive committee. Adopted March 1950; 1 amendment moved, none adopted.*
+*Model: Westminster practice on ministers' interests. Crown and executive committee. Adopted March 1950; 1 amendment moved, none adopted.*
 
 ## Part IV. Parliament
 
@@ -372,12 +372,12 @@ When a seat falls vacant, a by-election is held within six months, unless the As
 ### Article 52. Qualification of senators
 A person who is a citizen, at least thirty years old and on an electoral roll of the division may be elected a senator for that division.
 
-*Model: Ceylon 1946 (a higher age for senators) *(to check)*. Drafting committee. Adopted January 1951; no amendment moved.*
+*Model: Italy 1948, Art. 58 (a higher age for senators). Drafting committee. Adopted January 1951; no amendment moved.*
 
 ### Article 53. The Chairman
 The Senate elects a Chairman and a Deputy Chairman from among its members. The Chairman votes only when the votes are equal.
 
-*Model: Ireland 1937, Art. 22 *(to check the clause)*. Drafting committee. Adopted January 1951; 7 amendments moved, 1 adopted.*
+*Model: Ireland 1937, Art. 15.9 and 15.11 (the chairman's election and casting vote). Drafting committee. Adopted January 1951; 7 amendments moved, 1 adopted.*
 
 ### Article 54. Quorum and voting in the Senate
 The quorum of the Senate is one-quarter of its members. Questions are decided by a majority of the senators present and voting.
@@ -600,7 +600,7 @@ Every person who is a citizen under the [[Kerala Citizenship Act 1947]] at the c
 ### Article 90. Acquisition and loss
 Parliament regulates by law the acquisition and loss of citizenship.
 
-*Models: India 1950, Art. 11; Ireland 1937, Art. 9.2. Drafting committee. Adopted April 1950; 1 amendment moved, none adopted.*
+*Models: India 1950, Art. 11; Ireland 1937, Art. 9.1.2°. Drafting committee. Adopted April 1950; 1 amendment moved, none adopted.*
 
 ### Article 91. No statelessness
 No citizen may be deprived of citizenship if that would leave him stateless, unless the citizenship was obtained by fraud.
@@ -759,7 +759,7 @@ Every person charged with an offence is presumed innocent until proved guilty. H
 ### Article 116. Compensation fixed by law
 No law under Article 115 may be called in question in any court on the ground that the compensation it provides is not adequate.
 
-*Model: India 1950, Art. 31(2). Fundamental rights committee. Adopted August 1950; 8 amendments moved, none adopted. A community-list amendment for full market compensation was lost (division C22, 1–150).*
+*Models: India 1950, Art. 31(4) and (6), which shielded named land laws from challenge; the bar on questioning adequacy is Kerala's own. Fundamental rights committee. Adopted August 1950; 8 amendments moved, none adopted. A community-list amendment for full market compensation was lost (division C22, 1–150).*
 
 ### Article 117. The protected land laws
 (1) No law in Schedule IV, and no law for agrarian reform, is void on the ground that it is inconsistent with Article 95, 103, 115 or 116. Laws for agrarian reform include laws on fixity of tenure, fair rent, ceilings on holdings, the homesteads of *kudikidappukar* and the transfer of the landlord's rights to the cultivator.
@@ -785,7 +785,7 @@ The State holds in trust for the people the backwaters, rivers, foreshore, reser
 
 (3) Nothing in this article limits Article 121.
 
-*Models: Norway 1814, Art. 2 (a public religion of the State); Denmark 1849, §4 (a national church supported by the State); Ireland 1937, Art. 44.2 (no religious discrimination). Kerala: the dedication of the kingdom to Sri Padmanabha in 1750; the Devaswoms. Minorities committee. Adopted October 1950 with the religion and education question (20 October); 1 amendment moved, none adopted. Carried on a division (C26, 133–22; two Congress members voted against). A CPK amendment to strike out clause (1) was lost (division C27, 19–132).*
+*Models: Norway 1814, Art. 2 (a public religion of the State); Denmark 1849, §3 (a national church supported by the State); Ireland 1937, Art. 44.2 (no religious discrimination). Kerala: the dedication of the kingdom to Sri Padmanabha in 1750; the Devaswoms. Minorities committee. Adopted October 1950 with the religion and education question (20 October); 1 amendment moved, none adopted. Carried on a division (C26, 133–22; two Congress members voted against). A CPK amendment to strike out clause (1) was lost (division C27, 19–132).*
 
 ### Article 121. Freedom of conscience and religion
 (1) Every person is free in conscience, and free to profess, practise and propagate any religion or none, subject to public order, health and morality.
@@ -799,7 +799,7 @@ The State holds in trust for the people the backwaters, rivers, foreshore, reser
 
 (2) The Hindu temples maintained by the State are administered by Devaswom Boards established by law. The Boards are independent of ministers in the conduct of worship. The grants the law provides for them are charged on the Consolidated Fund.
 
-*Models: India 1950, Art. 26; Denmark 1849, §4. Kerala: the separation of the Devaswoms from the land revenue, and the State's temples opened to all castes in 1925. Minorities committee. Adopted October 1950; 5 amendments moved, 1 adopted.*
+*Models: India 1950, Art. 26; Denmark 1849, §3. Kerala: the separation of the Devaswoms from the land revenue, and the State's temples opened to all castes in 1925. Minorities committee. Adopted October 1950; 5 amendments moved, 1 adopted.*
 
 ### Article 123. Educational institutions
 (1) Every religious or linguistic minority, and every community, may establish and administer schools and colleges of its choice.
@@ -903,7 +903,7 @@ English may be used for the text of Acts, in the proceedings of the Supreme Cour
 ### Article 140. Petitions and schooling in a minority language
 In a taluk of Schedule III, every person may address a public authority in a language of that taluk. Children whose mother tongue is such a language are taught in it at the primary stage, where there are enough pupils.
 
-*Model: India 1950, Art. 350. Language committee. Adopted April 1950; 2 amendments moved, 1 adopted.*
+*Model: India 1950, Art. 350 (representations in any language); the schooling clause is Kerala's own. Language committee. Adopted April 1950; 2 amendments moved, 1 adopted.*
 
 ### Article 141. Malayalam in the public services
 A knowledge of Malayalam is required for the public services. An officer serving in a taluk of Schedule III is allowed a period, which the law fixes, to acquire it.
@@ -921,7 +921,7 @@ This Constitution is enacted in Malayalam and in English. If the two texts confl
 *Model: Ireland 1937, Art. 25.5.4 (the Irish text prevails). Language committee. Adopted April 1950; 1 amendment moved, none adopted.*
 
 ## Notes
-The text is the English version; under Article 143 the Malayalam text prevails. The months adopted and the counts of amendments come from the Constituent Assembly's monthly totals, spread over the articles by simulation.[^run] The divisions C01–C41 were drawn with the legislature engine in the House of their month.[^div] *(to check)* marks a model citation still to be verified.
+The text is the English version; under Article 143 the Malayalam text prevails. The months adopted and the counts of amendments come from the Constituent Assembly's monthly totals, spread over the articles by simulation.[^run] The divisions C01–C41 were drawn with the legislature engine in the House of their month.[^div] The model citations were checked on 2026-11-01.
 
 ## References
 {{references}}
