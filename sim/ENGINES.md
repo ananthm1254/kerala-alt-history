@@ -673,3 +673,7 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-J1l | bust distress: the export sectors' wage bill (econ_m plantations + coconut_coir + cashew `wage_lakh`), trailing 3-month mean against the same mean a year earlier; the fall, 0..1, is the distress. Only active from 1952-01; nothing shows until a real fall (history filled flat). Employment is carried by the wage bill (no separate sector employment series is read) | mean 1-6 months; lag 12 | weak: Claude's judgement. NEEDS-DATA (R-1952-J1: coir, cashew and plantation wage cuts and layoffs in the 1952 bust, research/real/1952.md item 3) |
 | A-J1m | bust hurts: wages issue of workers 0.5 x distress (labourers 0.8x), jobs issue of workers and labourers 0.4 x distress; added to the same class grievance as the boom gap (`bust_hurts`, sentiment.py) | 0.2-1.0 | weak, NEEDS-DATA |
 | A-J1n | smallholders (class owner) feel the bust on the wages issue at 0.15 x distress | 0-0.3 | weak |
+
+## 1952 month run fixes (Claude, 2026-11-01)
+- **A-BK-5f** (weak): from 1952 a small bank failure's liabilities are the mean times a lognormal draw (sigma 0.6, mean 1); before, every failure had exactly the mean (Rs 7.1 lakh seven times in the first 1952 run). 1947-51 unchanged.
+- **Budget speech:** the legislature presents the government agent's budget (revenue and spending of `government.budget`) when one is made that month; before, the speech quoted econ's planning document (a Rs 152 lakh surplus against the agent's Rs 309 lakh deficit).

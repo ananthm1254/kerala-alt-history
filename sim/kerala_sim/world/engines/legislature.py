@@ -22,7 +22,7 @@ class LegislatureMonthly(BaseEngine):
     key = "legislature"
     cadence = frozenset({"M"})
     calendar_keys = ("legislature", "legislation")
-    reads = ("politics.approval", "politics.unrest", "econ.budget")
+    reads = ("politics.approval", "politics.unrest", "econ.budget", "government.budget")
     writes = ("legislature.stats", "legislature.constitution")
     handles = ("bill_introduced",)          # T-0069b (G01): the government's bills enter the Legislature's agenda
 
@@ -162,6 +162,13 @@ class LegislatureMonthly(BaseEngine):
             if budget is not None and str(y) not in self.leg.fiscal:
                 fiscal_data = {k: v for k, v in budget.items() if k != "year"}
                 self.leg.set_fiscal(y, fiscal_data)
+        try:                                     # the government agent's budget (from 1952-07) is the one the Finance Minister presents
+            gb = world.get("government.budget", self.key) or {}
+        except Exception:
+            gb = {}
+        if gb.get("label") == tick.label and gb.get("spending_lakh") is not None and str(y) in self.leg.fiscal:
+            self.leg.fiscal[str(y)].update({"revenue": round(float(gb["revenue_lakh"])), "expenditure": round(float(gb["spending_lakh"])), "unit": "lakh",
+                                            "source": "government budget"})
 
         r = self.leg.step((y, m), rng, [])
         r["events"] = house_events + r["events"]

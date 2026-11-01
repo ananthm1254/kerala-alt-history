@@ -11,6 +11,8 @@ import yaml
 
 from ... import paths
 from ...econ import monthly
+import numpy as np
+
 from .. import drivers
 from .. import fx
 from ..contract import BaseEngine, Result, Tick, labels, parse_label
@@ -268,7 +270,10 @@ class Money(BaseEngine):
                 runs.append((float(size) if size is not None else float(sb["run_share_default"]) * D, False))
         self.pending = []
         for _ in range(n_own):
-            failures.append((bk.mean_small_liabilities(bcfg, D, book), True))
+            liab = bk.mean_small_liabilities(bcfg, D, book)
+            if tick.year >= 1952:                     # A-BK-5f (weak, Claude 2026-11-01): sizes vary, lognormal with sigma 0.6 and mean 1 (they were all the mean)
+                liab *= float(np.exp(0.6 * float(rng.standard_normal()) - 0.18))
+            failures.append((liab, True))
         bus, ev_lines, posts = [], [], []
         loss_total = 0.0
         for liab, own in failures:

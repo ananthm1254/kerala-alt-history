@@ -1,0 +1,128 @@
+[
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-us_technical-1952",
+  "p": 0.4,
+  "text": "A US technical co-operation agreement (Point Four): talks only",
+  "options": {
+   "signed": 0.4,
+   "talks only": 0.4,
+   "none": 0.2
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-burma_rice_1952-1952",
+  "p": 0.3,
+  "text": "Burma's rice contract for 1952: about half",
+  "options": {
+   "most of the contract": 0.6,
+   "about half": 0.3,
+   "deliveries stop": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-ioc-1952",
+  "p": 0.35,
+  "text": "The Kerala Olympic Committee's application to the IOC: recognised after Helsinki",
+  "options": {
+   "recognised before Helsinki": 0.55,
+   "recognised after Helsinki": 0.35,
+   "refused": 0.1
+  }
+ },
+ {
+  "engine": "politics",
+  "id": "pol-byelection-1952-2",
+  "kind": "byelection",
+  "year": 1952,
+  "p": 1.0,
+  "text": "By-election in Nilambur: the sitting member died",
+  "shock": {
+   "id": "pol-byelection-1952-2",
+   "years": [
+    1952
+   ],
+   "engine": "politics",
+   "kind": "alternate",
+   "approved": false,
+   "reason": "By-election in Nilambur: the sitting member died",
+   "type": "byelection",
+   "seat": "Nilambur"
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-siam_rice_1952-1952",
+  "p": 0.65,
+  "text": "Rice contract with Siam for 1952: renewed",
+  "options": {
+   "renewed": 0.65,
+   "reduced": 0.25,
+   "spot only": 0.1
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-pakistan_legation-1952",
+  "p": 0.7,
+  "text": "Raising the Karachi trade commission to a legation: deferred",
+  "options": {
+   "agreed": 0.3,
+   "deferred": 0.7
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-japan_trade-1952",
+  "p": 0.45,
+  "text": "A trade arrangement with Japan once the peace treaty is in force: most-favoured-nation treatment within the year",
+  "options": {
+   "most-favoured-nation treatment within the year": 0.45,
+   "talks run into 1953": 0.45,
+   "nothing": 0.1
+  }
+ },
+ {
+  "engine": "government",
+  "kind": "fork",
+  "label": "1952-10",
+  "id": "industry.indo_norwegian_fisheries_project",
+  "importance": "major",
+  "reasons": [
+   "probability 0.54 under 0.6"
+  ],
+  "stop": false,
+  "prob": 0.541046
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-colombo_sengulam_1952-1952",
+  "p": 0.35,
+  "text": "Canada's Colombo Plan equipment grant for the hydro scheme, 1952 round (as Mayurakshi, Warsak): granted",
+  "options": {
+   "granted": 0.35,
+   "declined": 0.65
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-mahe_1952-1952",
+  "p": 0.2,
+  "text": "France's position on Mahe, after it withdrew its offer in October 1951: France ties Mahe to its talks with India",
+  "options": {
+   "silence": 0.7,
+   "France offers talks again": 0.1,
+   "France ties Mahe to its talks with India": 0.2
+  }
+ }
+]

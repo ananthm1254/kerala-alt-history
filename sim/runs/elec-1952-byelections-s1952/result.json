@@ -1,0 +1,4 @@
+{"run_id": "elec-1952-byelections-s1952", "method": "PoliticalWorld.byelection (FPTP, 200 Monte Carlo) on the politics state of the 1952 steering run's snapshot, rng seeded per seat; the World is not changed (each seat stays with the sitting party)",
+ "byelections": [
+  {"seat": "Nedumangad", "held": "1952-02", "snapshot": "1952-02", "seed": 19520201, "cause": "death of the sitting member (approved 2026-10-23)", "previous": "P00280 (Kerala State Congress)", "winner": "V. Sankaran Panicker", "party": "kerala_state_congress", "share": 0.30, "margin": 0.027, "p_win": 0.77, "turnout": 0.776},
+  {"seat": "Nilambur", "held": "1952-09", "snapshot": "1952-08", "seed": 19520902, "cause": "death of the sitting member (May 1952; alternate, for the user)", "previous": "P00358 (Communist Party of Kerala)", "winner": "E. Pocker Koya", "party": "communist_party", "share": 0.495, "margin": 0.322, "p_win": 0.94, "turnout": 0.748}]}
