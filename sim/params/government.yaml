@@ -97,6 +97,7 @@ financing:                       # L-1 (D12 4): the budget deficit is financed b
   costs: {tbill: 0.035, rbk_advance: 0.075, loan: 0.045}     # A-GV22 (weak): rate, with a 0.04 inflation penalty on RBK advances in rbk_advance
   temperature: 0.01
   primary_share: 0.70
+  market_capacity_share: 0.25     # A-DF5 (T-0078 item 3, weak, RECORD ONLY): the rupee market takes at most this share of a year's revenue in new loans before ways and means; read by the budget's `waterfall` record, not posted
 
 # T-0068b item 1 and 2: tax readers. A change of the named param raises or cuts revenue of the head by the entry's effect, posted as an
 # `add_to_revenue` ledger row for the next plan year (A-LG5: it carries forward with the head's buoyancy). Elasticity 1 (A-TX1, logged).

@@ -1,0 +1,19 @@
+# Export promotion (T-0079 item 4 = J4; the user's addition, approved 2026-10-31: a Kerala Export Promotion Board in 1952, Rs 15-25 lakh a year from the
+# Development Fund's industry account, goods first: coir goods, cashew kernels, tea, pepper). Every number is a logged assumption (sim/ENGINES.md A-J4*, weak:
+# Claude's judgement). NEEDS-DATA: the elasticities (research prompt R-1952-J4). Off until the board is in force.
+version: 1
+values:
+  board: "trade.kerala_export_promotion_board"
+  annual_lakh: 20.0               # A-J4a: the middle of the approved Rs 15-25 lakh a year, paid from the Development Fund's industry account (range 15-25)
+  half_life_months: 48            # A-J4b (weak): the promotion stock decays with this half-life (trade offices, fairs and marks fade without spending)
+  half_stock_lakh: 60.0           # A-J4c (weak): the stock at which an effect is half of its ceiling (saturating)
+  demand_ceiling:                 # A-J4d (weak): ceiling of the demand multiplier gain on Kerala's share of Western demand, by econ_m sector; larger for processed goods
+    coconut_coir: 0.080           # coir goods (processed: mats, matting, yarn)
+    cashew: 0.080                 # cashew kernels (processed)
+    plantations: 0.030            # tea and pepper (raw or lightly processed)
+  price_premium_ceiling:          # A-J4e (weak): ceiling of the price premium on goods that have a price in the commodities engine
+    tea: 0.030
+    pepper: 0.030
+  later:                          # A-J4f: rubber goods and seafood join when their capacity exists; neither is built here (no rubber-goods or processing-capacity engine to gate them): NEEDS-DATA
+    rubber_goods: {needs: "a rubber-goods factory capacity", ceiling: 0.06}
+    seafood: {needs: "freezing and canning capacity", ceiling: 0.06}

@@ -1,0 +1,24 @@
+# The planning board and the first five-year plan (T-0079 item 3 = J3; the user's addition, approved 2026-10-31: a Kerala Planning Board by statute in 1952, an
+# indicative plan 1953-08..1958-07, a mid-term review in 1956). Every number is a logged assumption (sim/ENGINES.md A-J3*, weak: Claude's judgement). Off until
+# the board (catalogue `planning.kerala_planning_board`) is in force.
+version: 1
+values:
+  board: "planning.kerala_planning_board"
+  first_plan: {start: "1953-08", end: "1958-07"}               # J3b (a), approved
+  review_year: 1956                                            # J3 "mid-term review (1956)"; the review runs in that year's budget pass
+  frame: {social: 0.30, industry: 0.30, works: 0.40}           # A-J3a: the Development Fund's 30/30/40 split is the frame (edu_health 0.30, industry_jv 0.30, and the rest)
+  sector_issues:                                               # A-J3b (weak): which salience stocks tilt each sector's share
+    social: [jobs, caste, language]
+    industry: [wages, jobs]
+    works: [land, prices]
+  tilt: 0.60                                                   # A-J3b: share_s ~ frame_s x (1 + tilt x (mean salience of the sector's issues - mean salience of all issues) / mean)
+  sector_heads:                                                # A-J3c: the spending heads each sector pulls on; the industry share is carried by the Development Fund (not a budget head)
+    social: ["schools and the university", "institutions (health, research, KIRI)", "malaria control (new)", "smallpox and cholera drive (new)"]
+    works: ["public works", "food department (handling loss)"]
+  tilt_cap: 0.30                                               # A-J3b: the salience tilt moves a share at most this far (relative)
+  anchor: 0.50                                                 # A-J3h (weak): the pulled sectors' split is blended this far with the budget's present split (an indicative plan starts near the structure it finds)
+  pull: 0.50                                                   # A-J3d (weak): priority of a head x (plan share / actual share)^pull within the pulled sectors
+  review_blend: 0.50                                           # A-J3e: the review blends the old shares with a fresh draft on the new salience
+  tolerance: 0.05                                              # A-J3f: departure (half the sum of absolute share gaps) tolerated without cost
+  departure_scale: 0.25                                        # A-J3f: the departure at which fulfilment reaches 0
+  approval_weight: 0.03                                        # A-J3g (weak): approval target = + weight x (fulfilment - 0.5), and - weight x excess departure

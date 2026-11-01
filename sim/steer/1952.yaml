@@ -16,6 +16,9 @@ elections:
 directives:
   # D2 (b): the state road transport corporation is pinned (canon has state transport from 1937). BUILD: the government engine honours force
   - {id: d2-transport-corporation, force: transport.state_road_transport_corporation, month: "1952-08", reason: "1952 proposal D2 (b)"}
+  # J3 (a) and J4 (approved 2026-10-31 as "a Kerala Planning Board by statute in 1952" and "an Export Promotion Board in 1952"): pinned so the approved options are taken in 1952 (T-0079)
+  - {id: d3-planning-board, force: planning.kerala_planning_board, month: "1952-03", reason: "1952 proposal J3 (a)"}
+  - {id: d4-export-promotion-board, force: trade.kerala_export_promotion_board, month: "1952-02", reason: "1952 proposal J4"}
 shocks: []
 proposals:
   # D1 (a) and D3 (a): the canon seed draws the government's other choices and the paddy levy; they come back with the month batch

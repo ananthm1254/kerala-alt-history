@@ -23,7 +23,7 @@ class Foreign(BaseEngine):
     phase = "decide"
     reads = ()
     writes = ("foreign.relations", "foreign.leverage", "foreign.menus")
-    handles = ("policy_adopted", "act_passed", "treaty_signed", "treaty_denounced", "border_incident", "aid_granted", "aid_refused")
+    handles = ("policy_adopted", "act_passed", "treaty_signed", "treaty_denounced", "border_incident", "aid_granted", "aid_refused", "covert_exposed")
 
     def __init__(self) -> None:
         self.cfg = fk.load_config()

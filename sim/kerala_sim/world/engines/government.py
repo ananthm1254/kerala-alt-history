@@ -21,6 +21,7 @@ from ..catalogue import Catalogue
 from ..contract import BaseEngine, Result, Tick
 from ..events import make_event
 from ..kits import agent as ag
+from ..kits import plan as plan_kit
 
 ACT_KINDS = ("act",)
 
@@ -40,7 +41,7 @@ class Government(BaseEngine):
     phase = "decide"
     reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
-    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap")
+    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
     posts = ("loan",)                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
@@ -62,6 +63,7 @@ class Government(BaseEngine):
         self.platforms: dict[str, list[str]] = {}
         self.pending_exec: list[dict] = []
         self.financing: dict = {}
+        self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
         self.tax_rows: list[dict] = []          # T-0068b: add_to_revenue rows from tax-param changes (persist; ids unique)
@@ -186,6 +188,9 @@ class Government(BaseEngine):
                 out[f"g_{i}"] = float((pw.griev[i] * W).sum() / tot)
                 out[f"m_{i}"] = sum(float(m.national(W)) * float(m.radicalism) for m in pw.movements if m.active and m.issue == i)
             out["tenant_share"] = float(W.sum(axis=(0, 1, 3))[1] / tot)
+        cv = getattr(pw, "covert", None)
+        if cv:                                                            # T-0079 J2 (A-J2j): public exposures of covert funding in the last 36 months
+            out["covert_exposed_36m"] = float(sum(1 for e in cv["exposures"] if e["label"] >= _add(tick.label, -36)))
         u = self._get(world, "~politics.unrest")
         if u is not None:
             out["unrest"] = float(u)
@@ -604,6 +609,44 @@ class Government(BaseEngine):
             self.tax_rows.append({"id": f"GT-{entry_id}-{x['param']}", "year": tick.year + 1, "kind": "add_to_revenue", "head": x["head"],
                                   "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 
+    def _waterfall_record(self, world, deficit_lakh, revenue) -> dict | None:
+        """T-0078 item 3 (E1), RECORD ONLY: how the planned deficit would be paid in the approved order (reserve to a six-month import floor, then
+        market loans up to a share of revenue, then ways and means up to its cap; kits/deficit.py). It is not posted: the ledger legs for the
+        reserve draw are a design question (collab/reports/T-0078-T-0079.md), so the financing that is posted is still the L-1 mix. A-DF5 (weak)."""
+        from ..kits import deficit as dk
+        sheet = self._get(world, "~rbk.sheet", {}) or {}
+        res_, cover = sheet.get("reserves"), sheet.get("cover_months")
+        if res_ is None or not cover or deficit_lakh <= 0:
+            return None
+        cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
+        wf = dk.waterfall(float(deficit_lakh), float(res_), float(res_) / float(cover), float(revenue), market_capacity_lakh=cap_share * float(revenue))
+        return {**wf, "posted": False}
+
+    # ------------------------------------------------------------------ T-0079 J3: the planning board and the plan
+    def _plan_pre(self, tick, heads) -> str | None:
+        """With the Planning Board in force: draft the first plan at the first budget after it (or review it in the review year). Returns a note, or None (no pull)."""
+        pc = plan_kit.cfg()
+        if pc["board"] not in self.in_force:
+            return None
+        if self.plan is None:
+            self.plan = {"id": "first", "start": pc["first_plan"]["start"], "end": pc["first_plan"]["end"], "drafted": tick.label, "reviewed": None,
+                         "shares": plan_kit.draft(self.salience, pc, heads), "fulfilment": None, "departure": None, "history": []}
+            return "drafted"
+        if tick.year >= int(pc["review_year"]) and self.plan["reviewed"] is None:
+            self.plan["shares"] = plan_kit.review(self.plan, self.salience, pc, heads)
+            self.plan["reviewed"] = tick.label
+            return "reviewed"
+        return "pull"
+
+    def _plan_post(self, tick, final_heads, note) -> dict:
+        pc = plan_kit.cfg()
+        dep = plan_kit.departure(final_heads, self.plan, pc)
+        self.plan["departure"], self.plan["fulfilment"] = round(dep, 5), round(plan_kit.fulfilment(dep, pc), 5)
+        self.plan["history"] = (self.plan["history"] + [{"label": tick.label, "note": note, "departure": round(dep, 5), "fulfilment": self.plan["fulfilment"],
+                                                         "shares": dict(self.plan["shares"])}])[-12:]
+        return {"id": self.plan["id"], "note": note, "shares": dict(self.plan["shares"]), "departure": self.plan["departure"], "fulfilment": self.plan["fulfilment"],
+                "period": [self.plan["start"], self.plan["end"]]}
+
     def _recap(self, world, tick, res) -> dict | None:
         """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
         development engine reads `government.recap` once)."""
@@ -633,16 +676,22 @@ class Government(BaseEngine):
         heads = {h: v for h, v in heads_all.items() if h in allowed}
         need = {h: v for h, v in heads.items()}
         save_w = float(ag.weights_for(self.family, self.cfg)["w_cost"]) * float(b.get("save_pressure", 0.0))      # A-GV24: the value of saving the room
+        plan_note = self._plan_pre(tick, heads)
+        if plan_note is not None:
+            prio = plan_kit.pull_priority(prio, heads, self.plan)
         delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]),
                             float(b.get("spend_weight", 1.0)), save_w)
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
+        if plan_note is not None:
+            doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note)
         recap = self._recap(world, tick, res)
         if recap:
             doc["recap"] = recap
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0)
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
+        doc["waterfall"] = self._waterfall_record(world, doc["deficit_lakh"], revenue)
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]
         if recap:
@@ -702,6 +751,9 @@ class Government(BaseEngine):
         if doc is not None:
             world.put("government.budget", doc, self.key)
             world.put("government.recap", doc.get("recap") or {}, self.key)
+        if self.plan is not None:
+            world.put("government.plan", {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
+                                          "term": plan_kit.approval_term(self.plan)}, self.key)
         world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
                                        "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec),
                                        "salience": dict(self.salience), "salience_inputs": self.salience_inputs, "promises": sorted(self.bias)}, self.key)
@@ -720,7 +772,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -735,3 +787,4 @@ class Government(BaseEngine):
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])
+            self.plan = d.get("plan")

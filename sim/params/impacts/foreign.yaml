@@ -8,3 +8,4 @@ by_kind:
   border_incident: {country_field: counterparty, delta: -0.08}
   aid_granted: {country_field: donor, delta: 0.05}
   aid_refused: {country_field: donor, delta: -0.05}
+  covert_exposed: {country_field: sponsor, delta: -0.12}      # T-0079 J2 (A-J2i, weak): an exposed covert programme sours the relation with its sponsor

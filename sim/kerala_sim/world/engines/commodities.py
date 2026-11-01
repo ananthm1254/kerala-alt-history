@@ -14,14 +14,35 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Commodities(BaseEngine):
     key = "commodities"
     cadence = frozenset({"M"})
-    reads = ("drivers.month",)
-    writes = ("commodities.month",)
+    reads = ("drivers.month", "~development.export_paid")
+    writes = ("commodities.month", "commodities.export_promotion")
     posts = ("tax:export_duty", "fund", "fund_release", "transfer:fund_release", "interest:fund_reserve")
 
     def __init__(self) -> None:
         self.cfg: dict | None = None
         self.state: dict | None = None
         self.history: dict[str, dict] = {}
+        self.promo_stock: float = 0.0          # T-0079 J4: the export-promotion stock (Rs lakh), built once the Export Promotion Board is in force
+        self.promo_on: bool = False
+
+    def _promo(self, world, tick: Tick) -> dict:
+        """J4: with the board in force, last month's payment (from the Development Fund's industry account) builds the stock; this month's multipliers and
+        price premia are published as commodities.export_promotion, with the spend the board asks of the Fund. Returns the price premia."""
+        from ..kits import export_promo as xp
+        pc = xp.cfg()
+        gov = world.by_key.get("government")
+        if tick.year < 1952 or gov is None or pc["board"] not in getattr(gov, "in_force", ()):
+            return {}
+        try:
+            paid = (world.get("~development.export_paid", self.key) or {}).get("paid_lakh")
+        except KeyError:
+            paid = None
+        self.promo_on = True
+        self.promo_stock = xp.step(self.promo_stock, float(paid or 0.0), pc)
+        out = xp.multipliers(self.promo_stock, pc)
+        out["spend_lakh"] = round(xp.monthly_spend(pc), 4)
+        world.put("commodities.export_promotion", out, self.key)
+        return out["premium"]
 
     def init(self, world, tick: Tick) -> None:
         self.cfg = commodity.load()
@@ -40,7 +61,10 @@ class Commodities(BaseEngine):
         elif self.state is None:
             self.state = commodity.new_state(self.cfg)
 
-        prices = world.get("drivers.month", self.key)["prices"]
+        prices = dict(world.get("drivers.month", self.key)["prices"])
+        for c_, prem in self._promo(world, tick).items():
+            if c_ in prices:
+                prices[c_] = prices[c_] * (1.0 + prem)
         self.state, out = commodity.month_step(self.cfg, self.state, tick.label, prices)
         self.history[tick.label] = out
         world.put("commodities.month", out, self.key)
@@ -168,6 +192,8 @@ class Commodities(BaseEngine):
             "state": self.state,
             "history": self.history,
         }
+        if self.promo_on:
+            data["promo_stock"] = self.promo_stock
         (folder / "commodities.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -177,5 +203,7 @@ class Commodities(BaseEngine):
             data = json.loads(p.read_text(encoding="utf-8"))
             self.state = data.get("state")
             self.history = data.get("history", {})
+            if "promo_stock" in data:
+                self.promo_stock, self.promo_on = float(data["promo_stock"]), True
         if self.cfg is None:
             self.cfg = commodity.load()

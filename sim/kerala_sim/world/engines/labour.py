@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year")
+    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour")
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -189,15 +189,21 @@ class Labour(BaseEngine):
                 continue
             if self.units[name]["W"] < floor:
                 self.units[name]["W"] = floor
+        try:                                                     # T-0079 J2: rival unions cut density, Soviet fronts raise militancy (absent before 1952)
+            cvl = world.get("~politics.covert_labour", self.key) or {}
+        except KeyError:
+            cvl = {}
+        dm, mm = float(cvl.get("density_mult", 1.0)), float(cvl.get("militancy_mult", 1.0))
         for name, u in self.cfg["units"].items():
             st = self.units[name]
             pi = cpi / (self._cpi_at(st["last"]) or cpi) - 1.0
             if not (tick.label >= st["next"] or pi >= p["trigger"]):
                 continue
             c = cap.get(u["sector"], 1.0)
-            d, o = bg.demand(p, pi, c, st["mil"]), bg.offer(p, pi, c)
-            b = bg.power(p, u["density"], st["mil"])
-            pf = bg.p_fail(p, d, o, u["density"], st["mil"])
+            dens, mil = u["density"] * dm, st["mil"] * mm
+            d, o = bg.demand(p, pi, c, mil), bg.offer(p, pi, c)
+            b = bg.power(p, dens, mil)
+            pf = bg.p_fail(p, d, o, dens, mil)
             struck = float(rng.random()) < pf
             w = bg.settle(p, d, o, b, struck)
             workers = u["density"] * u["share"] * float(emp_sector[sectors.index(u["sector"])]) if emp_sector is not None else 0.0
@@ -206,7 +212,7 @@ class Labour(BaseEngine):
                       "p_fail": round(pf, 4), "militancy": round(st["mil"], 3), "price_rise_pct": round(100 * pi, 2), "capacity": round(c, 3)}
             days = 0.0
             if struck:
-                days = bg.strike_days(p, d, o, u["density"])
+                days = bg.strike_days(p, d, o, dens)
                 persons = int(round(workers * p["strikers_share"], -2))
                 struck_now = True
                 bus.append(make_event("strike", self.key, tick, day=day, size={"persons": persons, "days": round(days, 1)}, sector=u["label"], **causes))

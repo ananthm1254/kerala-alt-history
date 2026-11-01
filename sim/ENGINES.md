@@ -636,4 +636,29 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-J1g | a defeated out-of-office party ousts its head with p = 0.10 + 0.6 x share of seats lost | | weak |
 | A-J1h | a rising rival takes over at 0.12 a year x (rival - leader charisma + 0.15)+; a rival gains 0.04 charisma a year | | weak |
 | A-J1i | a new unnamed leader's charisma ~ Beta(2, 3), mean 0.4 | | weak |
+| A-J2a | covert: the CPK's chance of a majority = 1 - `majority_risk` (Monte Carlo, 30 draws), computed each January and held for the year | mc 20-100 | the MMP trigger's measure; weak count |
+| A-J2b | cold-war temperature 0.70 (1952), 0.60 (1956), 0.50 (1960), interpolated | 0.3-1.0 | weak: Claude's judgement. NEEDS-DATA (R-1952-J2) |
+| A-J2c | the Soviet line 0.35 (1952), 0.25 (1956) (0 parliamentary, 1 agitational); the CPK line starts at 0.5 and follows it at 0.10 a month x spend/(spend+25) | | weak. NEEDS-DATA |
+| A-J2d | CPK line: radicalism of CPK-endorsed movements +0.04 a year per unit of (line-0.5)x2; vote penalty 0.30 x line among owners, middle class, business | | weak |
+| A-J2e | effect half-saturation: Rs 25 lakh a year | 10-60 | weak |
+| A-J2f | US budget starts at Rs 6 lakh a year, target = 6 + 110 x chance x temperature (max 120), 8% of the gap a month; USSR starts at 4, target = 4 + 40 x temperature x (0.5 + CPK support) (max 70), 6% a month | | weak ("both actors start low", J2 a). NEEDS-DATA |
+| A-J2g | spending splits: US party 35 / union 25 / press 25 / bodies 15; USSR press 45 / fronts 30 / party 25; US party money 60 Congress, 40 community lists | | weak |
+| A-J2h | effect ceilings: party utility 0.12, union density -10%, militancy +15%, press tone 0.04 approval, bodies 0.04 | | weak |
+| A-J2i | exposure hazard a month = 0.004 + 0.030 x (12-month spend / max); scandal -0.08 on the funded parties decaying 6% a month; the sponsor halves its target for 12 months; relation with the sponsor -0.12 (impacts/foreign.yaml) | | weak |
+| A-J2j | catalogue answers (opened by an exposure within 36 months): disclosure halves sponsored party effects, the foreign-contributions ban cuts party effects by 35% and the others by 50%, the counter-intelligence branch doubles the hazard (disclosure +50%) | | weak |
+| A-DF5 | the rupee market lends at most 25% of a year's revenue in new loans before ways and means; the budget document records the waterfall split (reserve, market, ways and means) as `waterfall` with `posted: false` | 10-40% | weak: Claude's judgement. RECORD ONLY: the ledger legs of the reserve draw are an open design question (T-0078 item 3) |
+| A-J3a | the first plan (1953-08..1958-07) is drafted at the first budget after the Planning Board is in force; its frame is the Development Fund's 30/30/40 (social 0.30, industry 0.30, works 0.40) | | J3 approved; frame from the Fund's accounts |
+| A-J3b | shares tilted by 0.6 x the relative salience of each sector's issues (social: jobs, caste, language; industry: wages, jobs; works: land, prices) | tilt 0.3-1.0 | weak: Claude's judgement. NEEDS-DATA (R-1952-J3) |
+| A-J3h | the plan's pulled-sector split starts half-way between the frame (tilted) and the budget's present split of those heads; the salience tilt is capped at +-30% | anchor 0.25-0.75 | weak: Claude's judgement |
+| A-J3c | budget heads each sector pulls on: social = schools, institutions, malaria, smallpox drive; works = public works, food department; industry is carried by the Development Fund (no budget head) | | weak |
+| A-J3d | the pull: a head's priority x (plan share / actual share)^0.5 among the pulled sectors | 0.25-1 | weak |
+| A-J3e | the 1956 mid-term review blends the old shares 50/50 with a fresh draft on that year's salience | | weak |
+| A-J3f | departure = half the sum of absolute share gaps; tolerated to 0.05; the fulfilment index = 1 - departure/0.25 (floor 0) | | weak |
+| A-J3g | approval target += 0.03 x (fulfilment - 0.5) - 0.03 x (departure - 0.05)+/0.25 | 0.01-0.08 | weak |
+| A-J4a | the Export Promotion Board costs Rs 20 lakh a year (the approved 15-25), paid monthly from the Development Fund's industry account (what it holds) | 15-25 | J4 approved (range); midpoint is Claude's |
+| A-J4b | promotion stock: built by the payments, half-life 48 months | 24-96 | weak: Claude's judgement. NEEDS-DATA (R-1952-J4) |
+| A-J4c | effect = S/(S + 60 lakh), saturating | 30-120 | weak |
+| A-J4d | demand-multiplier ceilings by econ_m sector: coconut_coir 0.08, cashew 0.08 (processed goods), plantations 0.03 (tea, pepper) | | weak. NEEDS-DATA (R-1952-J4) |
+| A-J4e | price-premium ceilings in the commodities engine: tea 0.03, pepper 0.03 | | weak |
+| A-J4f | rubber goods and seafood join when their capacity exists: not built (no such capacity engine); parameters listed in `params/export_promo.yaml` `later` | | NEEDS-DATA / design |
 | A-J1k | start leaders: A. K. Gopalan 0.8 and E. M. S. Namboodiripad 0.5 (user's J1), P. Krishna Pillai secretary; Pattom A. Thanu Pillai 0.5 (born 1885, batch prior); community lists 0.35, loyalists 0.30, Muslim League 0.40 | | user and weak. NEEDS-DATA (R-1952-J1) |

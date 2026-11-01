@@ -164,8 +164,8 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
 class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
-    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap")
-    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power")
+    reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap", "~commodities.export_promotion")
+    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power", "development.export_paid")
     posts = (
         "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
         "dev_deposit", "interest:overdraft", "interest:private_credit", "default:private_credit",
@@ -246,6 +246,16 @@ class Development(BaseEngine):
         self.state, out = devkit.month_step(
             self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng, strike_mult=strike_mult
         )
+        try:                                     # T-0079 J4: the Export Promotion Board's monthly spend is paid from the industry account (what the account holds, no more)
+            xs = float((world.get("~commodities.export_promotion", self.key) or {}).get("spend_lakh", 0.0))
+        except KeyError:
+            xs = 0.0
+        if xs > 0 and out.get("active") and tick.year >= 1952:
+            paid = min(xs, max(0.0, float(self.state["accounts"]["industry_jv"])))
+            self.state["accounts"]["industry_jv"] -= paid
+            out["accounts"]["industry_jv"] = self.state["accounts"]["industry_jv"]
+            out["spent_lakh"]["industry_jv"] = float(out["spent_lakh"].get("industry_jv", 0.0)) + paid
+            world.put("development.export_paid", {"paid_lakh": round(paid, 4)}, self.key)
         self.history[tick.label] = out
 
         if not out.get("active"):

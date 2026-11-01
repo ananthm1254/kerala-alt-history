@@ -1,0 +1,40 @@
+# Covert powers (T-0079 item 2 = J2; 1952 proposal J2, added by the user, approved 2026-10-31): two hidden actors, the United States (CIA and USIS)
+# and the Soviet Union. Every number is a logged assumption (sim/ENGINES.md A-J2*, weak: Claude's judgement). NEEDS-DATA: all of it (research prompt R-1952-J2).
+# Rupee lakh a year throughout. Off before `active_from`.
+version: 1
+values:
+  active_from: "1952-01"
+  mc: 30                              # A-J2a (weak): Monte Carlo draws for the CPK majority chance, each January (the MMP trigger's measure, politics.world.majority_risk)
+  cold_war: {1952: 0.70, 1956: 0.60, 1960: 0.50}   # A-J2b (weak): cold-war temperature 0..1, interpolated by year
+  soviet_line: {1952: 0.35, 1956: 0.25}            # A-J2c (weak): the Soviet line 0 = parliamentary .. 1 = agitational, interpolated by year
+  start_line: 0.50                    # A-J2c: the CPK's own line at the start
+  line_follow: 0.10                   # A-J2c: monthly pull of the CPK line toward the Soviet line, times spend/(spend + half)
+  line_noise: 0.01
+  line_radicalism: 0.04               # A-J2d (weak): radicalism nudge a year on CPK-endorsed movements, per unit of (line - 0.5)
+  line_penalty: 0.30                  # A-J2d (weak): vote-utility penalty on the CPK among owners, the middle class and business, per unit of line
+  half: 25.0                          # A-J2e (weak): lakh a year at which an effect is half of its ceiling
+  us:
+    start_lakh: 6.0                   # A-J2f (weak): "both actors start low in 1952" (J2 a)
+    max_lakh: 120.0
+    k_chance: 110.0                   # target = start + k_chance x chance x cold-war temperature
+    adjust: 0.08                      # monthly share of the gap to the target closed
+    split: {party: 0.35, union: 0.25, press: 0.25, bodies: 0.15}   # A-J2g (weak): Congress and community-list resources, rival unions, friendly papers, Catholic and NSS bodies
+    party_share: {kerala_state_congress: 0.6, community_lists: 0.4}
+  ussr:
+    start_lakh: 4.0
+    max_lakh: 70.0
+    k_temp: 40.0                      # target = start + k_temp x temperature x (0.5 + CPK support share)
+    adjust: 0.06
+    split: {press: 0.45, fronts: 0.30, party: 0.25}                # A-J2g (weak): the CPK's press, its fronts, the party
+  effects:                            # A-J2h (weak): ceilings at spend >> half
+    party_alpha_max: 0.12             # vote-utility resource effect of a sponsored party
+    union_density_cut: 0.10           # rival unions: share of organised density lost (US)
+    union_militancy_gain: 0.15        # Soviet fronts: militancy multiplier gain
+    press_tone: 0.04                  # approval target points at the ceiling (US papers help the government, Soviet papers hurt it)
+    bodies_alpha_max: 0.04            # Catholic and NSS bodies: extra utility for the community lists
+  exposure:                           # A-J2i (weak)
+    base: 0.004                       # monthly hazard with no spending
+    k: 0.030                          # plus this x (12-month spend / max) per month
+    scandal_alpha: -0.08              # utility hit on the funded parties, decaying
+    scandal_decay: 0.06               # monthly decay of the scandal stock
+    retreat_months: 12                # the exposed actor halves its target for this long

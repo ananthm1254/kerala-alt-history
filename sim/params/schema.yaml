@@ -115,6 +115,10 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   politics.approval: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "government approval rating percentage"}
   politics.intention: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "party voting intention distribution"}
   politics.unrest: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "public unrest and mobilization index"}
+  government.plan: {kind: blob, dims: [], unit: mixed, owner: government, lag: 0, canon_anchor: false, description: "T-0079 J3: the five-year plan's fulfilment, departure, shares and approval term (absent until the Planning Board is in force)"}
+  commodities.export_promotion: {kind: blob, dims: [], unit: mixed, owner: commodities, lag: 0, canon_anchor: false, description: "T-0079 J4: the export-promotion stock, its demand multipliers by econ_m sector, price premia and the board's monthly spend (absent until the board is in force)"}
+  development.export_paid: {kind: blob, dims: [], unit: Rs lakh, owner: development, lag: 0, canon_anchor: false, description: "T-0079 J4: what the industry account paid the Export Promotion Board this month"}
+  politics.covert_labour: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "T-0079 J2: density and militancy multipliers from covert funding (absent before 1952)"}
   politics.proposals_seen: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "count of political proposals reviewed"}
   legislature.stats: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "legislative votes and session statistics"}
   legislature.constitution: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "constitutional status and amendments in force"}

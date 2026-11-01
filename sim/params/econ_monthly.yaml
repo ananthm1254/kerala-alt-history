@@ -42,6 +42,10 @@ inputs:
   - {name: io_coconut_coir, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [coconut_coir], form: io_demand, params: {sector: coconut_coir}, assumption: A-IO-2}
   - {name: io_plantations, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [plantations], form: io_demand, params: {sector: plantations}, assumption: A-IO-2}
   - {name: io_cashew, multiplier: demand, channel: econ_m.sector_month, lag: 1, sectors: [cashew], form: io_demand, params: {sector: cashew}, assumption: A-IO-2}
+  # T-0079 J4 (A-J4d, weak): the Export Promotion Board's stock raises Kerala's share of Western demand (channel commodities.export_promotion, lag 1; absent until the board is in force)
+  - {name: promo_coir, multiplier: demand, channel: commodities.export_promotion, lag: 1, sectors: [coconut_coir], form: promo_sector, params: {sector: coconut_coir}, assumption: A-J4d}
+  - {name: promo_cashew, multiplier: demand, channel: commodities.export_promotion, lag: 1, sectors: [cashew], form: promo_sector, params: {sector: cashew}, assumption: A-J4d}
+  - {name: promo_plantations, multiplier: demand, channel: commodities.export_promotion, lag: 1, sectors: [plantations], form: promo_sector, params: {sector: plantations}, assumption: A-J4d}
   - {name: user_cost, multiplier: demand, channel: money.credit.user_cost_lag3, lag: 0, sectors: [construction_utilities, modern_mfg], form: relative_gap, params: {elasticity: -0.10, ref: 0.055, lo: 0.9, hi: 1.1}, assumption: A-BK-4}
   - {name: credit_supply, multiplier: demand, channel: money.credit.credit_index, lag: 0, sectors: [trade_transport_tourism, modern_mfg, construction_utilities], form: relative_gap, params: {elasticity: 0.3, ref: 1.0, lo: 0.7, hi: 1.05}, assumption: A-BK-5}
   - {name: india_growth, multiplier: demand, channel: money.credit.india_growth_factor, lag: 0, sectors: [modern_mfg, other_traditional, trade_transport_tourism], form: relative_gap, params: {elasticity: 0.5, ref: 1.0, lo: 0.9, hi: 1.1}, assumption: A-BK-8}

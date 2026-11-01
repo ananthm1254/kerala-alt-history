@@ -152,6 +152,10 @@ def step(st, dt: float, inp: dict, P: dict, rng):
     if gov:
         pid_gov = sum(st.PID.get(k, 0.0) for k in gov)
         tgt = tgt + 0.35 * (pid_gov - 0.3)
+    if inp.get("plan_term"):                                   # T-0079 J3
+        tgt = tgt + float(inp["plan_term"])
+    if inp.get("press_tone"):                                  # T-0079 J2: friendly and hostile papers (zero before 1952)
+        tgt = tgt + float(inp["press_tone"])
     for src in list(inp.get("events", [])) + list(inp.get("policy_effects", [])):
         if "approval" in src:
             tgt = tgt + src["approval"] * filt(st, src.get("target"))

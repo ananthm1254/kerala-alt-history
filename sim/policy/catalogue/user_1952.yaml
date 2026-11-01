@@ -1,0 +1,29 @@
+# The user's 1952 additions (T-0079 items 3 and 4 = J3 and J4, approved 2026-10-31): a planning board and an export promotion board. origin `user`.
+# Both are executive/institution entries the steering file pins in 1952 (directives d3-planning-board and d4-export-promotion-board), as the approved proposal
+# says "a 1952 statute" and "a board in 1952"; the options after that (plan shares, spending, goods) are the model's. Stances are weak (NEEDS-DATA: R-1952-J3, R-1952-J4).
+
+- id: planning.kerala_planning_board
+  title: "The Kerala Planning Board: an advisory expert board under the Prime Minister (statute, 1952)"
+  domain: spending
+  kind: institution
+  origin: user
+  real: {kerala: null, india: "Planning Commission, set up March 1950 (to check)"}
+  available: {from: "1952-01"}
+  cost: {setup_lakh: 2, annual_lakh: 6, lead_months: {draft: 3, implement: 3}}
+  importance: major
+  controversy: 0.2
+  stances: {class: {middle: 0.4, worker: 0.2, business: -0.1}}
+  evidence: ["timeline/1952/_year.md J3 (a), approved 2026-10-31: the Prime Minister chairs; a full-time deputy chairman (an economist); members for industry, agriculture and labour; advisory only"]
+
+- id: trade.kerala_export_promotion_board
+  title: "The Kerala Export Promotion Board: trade offices, fairs, quality marks (1952)"
+  domain: trade
+  kind: institution
+  origin: user
+  real: {kerala: null, india: null}
+  available: {from: "1952-01"}
+  cost: {setup_lakh: 4, annual_lakh: 0, lead_months: {draft: 3, implement: 3}}      # the running cost (Rs 15-25 lakh a year) is paid from the Development Fund's industry account, not the budget (A-J4a)
+  importance: normal
+  controversy: 0.2
+  stances: {class: {business: 0.5, worker: 0.1}}
+  evidence: ["timeline/1952/_year.md J4, approved 2026-10-31: Rs 15-25 lakh a year from the Development Fund's industry account; coir goods, cashew kernels, tea and pepper first"]

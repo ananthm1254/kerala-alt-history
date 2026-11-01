@@ -14,6 +14,7 @@ def test_force_directive_adopts_entry():
         for c in (w.state.get("government", {}).get("choices") or []):
             if c.get("by", "").startswith("directive:"):
                 forced.append((lbl, c["id"], c["by"], c["pass"]))
-    assert forced == [("1952-08", "transport.state_road_transport_corporation", "directive:d2-transport-corporation", "executive")]
+    assert ("1952-08", "transport.state_road_transport_corporation", "directive:d2-transport-corporation", "executive") in forced
+    assert "planning.kerala_planning_board" in w.by_key["government"].in_force and "trade.kerala_export_promotion_board" in w.by_key["government"].in_force   # adopted by choice or by the pins of J3 and J4
     gov = w.by_key["government"]
     assert "transport.state_road_transport_corporation" in gov.in_force
