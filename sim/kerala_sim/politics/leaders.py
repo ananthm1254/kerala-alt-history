@@ -70,6 +70,25 @@ def boom_start(history_retained: list, ration: float | None) -> dict:
     return {"retained": r, "wage": [0.0] * len(r), "ration": [float(ration or 0.0)] * len(r), "wage_fill": None, "gap": 0.0}
 
 
+# ------------------------------------------------------------------------------------------------ bust distress (A-J1l..n)
+def bust_push(boom: dict, export_wage: float | None) -> float:
+    """Append one month of the export sectors' wage bill (plantations, coir, cashew; Rs lakh) and return the distress: the year-on-year fall of the
+    trailing `avg_months` mean, 0..cap. Months before the first observation are filled flat, so nothing shows until a real fall."""
+    c = cfg()["bust"]
+    b = boom.setdefault("bust", {"wage": [], "distress": 0.0})
+    n = c["lag_months"] + c["avg_months"]
+    if export_wage is None:
+        return float(b["distress"])
+    w = float(export_wage)
+    if not b["wage"]:
+        b["wage"] = [w] * n
+    b["wage"] = (b["wage"] + [w])[-n:]
+    now = sum(b["wage"][-c["avg_months"]:]) / c["avg_months"]
+    then = sum(b["wage"][:c["avg_months"]]) / c["avg_months"]
+    b["distress"] = float(np.clip(1.0 - now / then, 0.0, c["cap"])) if then > 0 else 0.0
+    return b["distress"]
+
+
 def preload(pw, gap: float) -> None:
     """Set the grievance stocks to what a year of this gap would have built (A-J1d)."""
     from .sentiment import boom_hurts

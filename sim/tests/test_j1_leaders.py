@@ -64,3 +64,30 @@ def test_off_before_activation():
     w = ST.load_world(ST.load_file(paths.SIM / "steer" / "1952.yaml", 1952), 1952)
     assert not leaders.active("1951-12") and leaders.active("1952-01")
     assert w.by_key["politics"].pw.party("communist_party").charisma == 0.0
+
+
+def test_bust_distress_follows_a_year_on_year_fall_of_the_export_wage_bill():
+    from kerala_sim.politics import leaders as L
+    boom = {}
+    assert L.bust_push(boom, 900.0) == 0.0                       # the first month fills the history flat: no distress without a fall
+    for _ in range(12):
+        L.bust_push(boom, 900.0)
+    assert boom["bust"]["distress"] == 0.0
+    for _ in range(3):
+        d = L.bust_push(boom, 720.0)                             # a fifth off the wage bill for three months, a year on
+    assert abs(d - 0.2) < 1e-9
+    assert L.bust_push(boom, None) == d                          # a missing month leaves it
+    for _ in range(14):
+        d = L.bust_push(boom, 720.0)
+    assert d == 0.0                                              # a year later the comparison base has fallen too: the distress ends
+
+
+def test_bust_hurts_land_on_workers_labourers_and_smallholders():
+    import numpy as np
+    from types import SimpleNamespace
+    from kerala_sim.politics import sentiment as sn
+    st = SimpleNamespace(X=np.zeros((2, 3, len(sn.CLASSES), 4, 5)))
+    h = sn.bust_hurts(st, 0.5)
+    ki = {k: i for i, k in enumerate(sn.CLASSES)}
+    assert h["wages"][0, 0, ki["worker"], 0] > h["wages"][0, 0, ki["labourer"], 0] > h["wages"][0, 0, ki["owner"], 0] > 0
+    assert h["jobs"][0, 0, ki["worker"], 0] > 0 and h["jobs"][0, 0, ki["tenant"], 0] == 0

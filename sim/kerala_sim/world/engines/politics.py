@@ -439,6 +439,7 @@ class Politics(BaseEngine):
                                   "event": ev})
         if self.pw.boom:
             indicators_extra["boom_gap"] = round(self.pw.boom.get("gap", 0.0), 4)
+            indicators_extra["bust_distress"] = round((self.pw.boom.get("bust") or {}).get("distress", 0.0), 4)
         if self.pw.leaders:
             indicators_extra["charisma_cpk"] = round(float(self.pw.party("communist_party").charisma), 3)
             assumptions.extend(["A-J1a", "A-J1e"])
@@ -501,6 +502,12 @@ class Politics(BaseEngine):
         if first:
             leaders.preload(pw, gap)
         inp["boom_gap"] = gap
+        try:                                                    # A-J1l: the export sectors' wage bill (plantations, coir, cashew) for the bust distress
+            sm2 = (world.get("~econ_m.sector_month", self.key) or {}).get("sectors") or {}
+            ew = sum(float(sm2[s]["wage_lakh"]) for s in ("plantations", "coconut_coir", "cashew") if s in sm2) or None
+        except KeyError:
+            ew = None
+        inp["bust_distress"] = leaders.bust_push(pw.boom, ew)
         return []
 
     def _j2_pre(self, world, tick: Tick, inp: dict) -> None:

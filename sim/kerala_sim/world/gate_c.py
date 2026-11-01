@@ -61,6 +61,7 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
         bm = getattr(pol, "boom", None)
         if bm:
             dig.setdefault("boom_gap", {})[y] = round(bm.get("gap", 0.0), 4)
+            dig.setdefault("bust_distress", {})[y] = round((bm.get("bust") or {}).get("distress", 0.0), 4)
         com = w.by_key.get("commodities")
         if getattr(com, "promo_on", False):
             dig.setdefault("export_stock_lakh", {})[y] = round(com.promo_stock, 2)
@@ -81,7 +82,9 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
         fin = dict(getattr(gov, "financing", {}) or {})
         dig.setdefault("deficits", {})[y] = {"deficit_lakh": b.get("deficit_lakh"), "revenue_lakh": b.get("revenue_lakh"),
                                             "financing_primary": (fin.get("primary")), "financing_mix": {k: round(v, 3) for k, v in (fin.get("mix") or {}).items()},
-                                            "waterfall": b.get("waterfall")}
+                                            "waterfall": b.get("waterfall"), "ration": b.get("ration"), "service_lines": b.get("service_lines")}
+        if gov is not None:
+            dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2)}
 
 
 def run_seed(task: tuple) -> dict:
@@ -214,11 +217,13 @@ def summarise(results: list[dict]) -> dict:
 
 def summarise_digest(results: list) -> dict:
     """Means over seeds of the digest items (the report's headlines)."""
-    def mean_by(key, field=None):
+    def mean_by(key, field=None, sub=None):
         acc: dict = {}
         for r in results:
             for k, v in (r.get("digest", {}).get(key) or {}).items():
                 x = v if field is None else (v or {}).get(field)
+                if sub is not None:
+                    x = (x or {}).get(sub)
                 if isinstance(x, (int, float)):
                     acc.setdefault(k, []).append(float(x))
         return {k: [round(float(np.mean(v)), 4), round(min(v), 4), round(max(v), 4), len(v)] for k, v in sorted(acc.items())}
@@ -226,7 +231,12 @@ def summarise_digest(results: list) -> dict:
            "cpk_chance_of_majority": mean_by("cpk_chance_january"), "boom_gap": mean_by("boom_gap"), "export_stock_lakh": mean_by("export_stock_lakh"),
            "covert_us_budget_lakh": mean_by("covert", "us_budget_lakh"), "covert_ussr_budget_lakh": mean_by("covert", "ussr_budget_lakh"),
            "covert_exposures_to_date": mean_by("covert", "exposures_to_date"), "cpk_line": mean_by("covert", "cpk_line"),
-           "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh")}
+           "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh"),
+           "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
+           "ration_economic_cost_rs_maund": mean_by("deficits", "ration", "economic_cost_rs_maund"),
+           "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh")}
+    for leg in ("deposits", "market", "ways_and_means", "unfunded"):
+        out[f"deficit_leg_{leg}_lakh"] = mean_by("deficits", "waterfall", leg)
     sen: dict = {}
     for r in results:
         for p, n in (r.get("digest", {}).get("senate_1953") or {}).items():
