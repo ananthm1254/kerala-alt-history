@@ -39,10 +39,10 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~disasters.ledger", "~development.month",
+    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
-    posts = ("loan",)                 # L-1: treasury financing (loan, instrument gov_debt_dom)
+    posts = ("loan", "repay", "interest:market_loans", "interest:ways_means")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
     def __init__(self) -> None:
@@ -63,6 +63,8 @@ class Government(BaseEngine):
         self.platforms: dict[str, list[str]] = {}
         self.pending_exec: list[dict] = []
         self.financing: dict = {}
+        self.mkt: dict = {"stock": 0.0, "interest_annual": 0.0}       # T-0078 item 3: the rupee market-loan stock and its yearly interest
+        self.wm: dict = {"stock": 0.0}                                  # the RBK ways-and-means advance outstanding
         self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
@@ -463,29 +465,58 @@ class Government(BaseEngine):
 
     # ------------------------------------------------------------------ L-1 treasury financing
     def _finance(self, tick, res) -> None:
+        """T-0078 item 3 (E1, Claude's reading, A-DF6): the monthly posts of the year's financing plan, then the service of the debt stocks.
+        The deposit draw has no post (the treasury simply spends its cash); a market loan is bought by the banks, an advance by the RBK;
+        interest and amortisation on the opening stocks are paid from the month after the loan."""
+        from ..kits import deficit as dk
+        dc = {**dk.DEFAULTS, **((self.cfg.get("financing") or {}).get("deficit") or {})}
+        mk, wm = self.mkt, self.wm
+        if mk["stock"] > 1e-9:
+            interest, amort = mk["interest_annual"] / 12.0, mk["stock"] / float(dc["market_term_years"]) / 12.0
+            res.posts.append({"kind": "interest:market_loans", "frm": "gov", "to": "bank", "amount_lakh": round(interest, 6)})
+            res.posts.append({"kind": "repay", "frm": "gov", "to": "bank", "amount_lakh": round(amort, 6), "instrument": "gov_debt_dom", "direction": "decrease",
+                              "ref": "financing:market_amortisation"})
+            mk["interest_annual"] *= 1.0 - amort / mk["stock"]
+            mk["stock"] -= amort
+            mk["service_paid"] = mk.get("service_paid", 0.0) + interest
+        if wm["stock"] > 1e-9:
+            res.posts.append({"kind": "interest:ways_means", "frm": "gov", "to": "rbk", "amount_lakh": round(wm["stock"] * float(dc["wm_rate"]) / 12.0, 6)})
         f = self.financing
         if not f or f.get("left", 0) <= 0 or tick.label < f["start"]:
             return
-        for inst, share in f["mix"].items():
-            if share > 0:
-                res.posts.append({"kind": "loan", "frm": "rbk" if inst == "rbk_advance" else "bank", "to": "gov", "amount_lakh": round(f["monthly"] * share, 6),
-                                  "instrument": "gov_debt_dom", "direction": "increase", "ref": f"financing:{inst}"})
+        for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk")):
+            if amt > 0:
+                res.posts.append({"kind": "loan", "frm": frm, "to": "gov", "amount_lakh": round(amt, 6), "instrument": "gov_debt_dom", "direction": "increase",
+                                  "ref": f"financing:{inst}"})
+                if inst == "market":
+                    mk["interest_annual"] += amt * float(f["rate"])
+                    mk["stock"] += amt
+                else:
+                    wm["stock"] += amt
         f["left"] -= 1
 
-    def _plan_financing(self, tick, deficit_lakh, rng, res) -> dict:
-        import math
-        c = self.cfg["financing"]
-        names = list(c["costs"])
-        sc = [(n, -float(c["costs"][n]) / max(1e-9, float(c["temperature"]))) for n in names]
-        pick = ag.choose([(n, s_) for n, s_ in sc], 1, 1.0, 3, rng)[0]
-        res.draws.append(self._draw(tick, pick))
-        others = [n for n in names if n != pick["id"]]
-        mix = {pick["id"]: float(c["primary_share"]), **{n: (1 - float(c["primary_share"])) / len(others) for n in others}}
+    def _plan_financing(self, world, tick, deficit_lakh, revenue, spending, rng, res) -> dict:
+        """The year's plan (from the month after the budget, twelve monthly instalments): deposits, market loans, ways and means, unfunded."""
+        from ..kits import deficit as dk
+        dc = {**dk.DEFAULTS, **((self.cfg.get("financing") or {}).get("deficit") or {})}
+        sheet = self._get(world, "~rbk.sheet", {}) or {}
+        bank_rate = float((self._get(world, "~money.month", {}) or {}).get("bank_rate", 0.03))
+        rate = dk.loan_rate(bank_rate, dc)
+        cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
+        amort = self.mkt["stock"] / float(dc["market_term_years"])            # next year's principal falls due: gross borrowing need
+        service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"])
+        overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
+        need = max(0.0, float(deficit_lakh)) + amort + service + overdraft
+        wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
+                                   cap_share * float(revenue), self.wm["stock"], dc)
         m = tick.month + 1
         y = tick.year + (m - 1) // 12
         m = (m - 1) % 12 + 1
-        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "monthly": max(0.0, deficit_lakh) / 12.0, "mix": mix, "primary": pick["id"]}
-        return self.financing
+        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "rate": rate,
+                          "primary": "market" if wf["market"] >= wf["ways_and_means"] else "ways_and_means",
+                          "mix": {"market": wf["market"], "ways_and_means": wf["ways_and_means"]}}
+        return {**self.financing, "split": wf, "need_lakh": round(need, 4), "service_lines": {"overdraft_lakh": round(overdraft, 4), "market_interest_lakh": round(self.mkt["interest_annual"], 4),
+                "ways_means_interest_lakh": round(self.wm["stock"] * float(dc["wm_rate"]), 4), "market_amortisation_lakh": round(amort, 4)}}
 
     def _sync_bills(self, world, tick, choices) -> None:
         """G01: the Legislature owns the bill. A queued bill the Legislature has defeated, withdrawn or let lapse leaves the queue;
@@ -609,20 +640,6 @@ class Government(BaseEngine):
             self.tax_rows.append({"id": f"GT-{entry_id}-{x['param']}", "year": tick.year + 1, "kind": "add_to_revenue", "head": x["head"],
                                   "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 
-    def _waterfall_record(self, world, deficit_lakh, revenue) -> dict | None:
-        """T-0078 item 3 (E1), RECORD ONLY: how the planned deficit would be paid in the approved order (reserve to a six-month import floor, then
-        market loans up to a share of revenue, then ways and means up to its cap; kits/deficit.py). It is not posted: the ledger legs for the
-        reserve draw are a design question (collab/reports/T-0078-T-0079.md), so the financing that is posted is still the L-1 mix. A-DF5 (weak)."""
-        from ..kits import deficit as dk
-        sheet = self._get(world, "~rbk.sheet", {}) or {}
-        res_, cover = sheet.get("reserves_lakh"), sheet.get("cover_months")
-        if res_ is None or not cover or deficit_lakh <= 0:
-            return None
-        imports_m = float(sheet.get("imports_lakh") or float(res_) / float(cover))        # the month's imports, as the RBK sheet carries them
-        cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
-        wf = dk.waterfall(float(deficit_lakh), float(res_), imports_m, float(revenue), market_capacity_lakh=cap_share * float(revenue))
-        return {**wf, "posted": False}
-
     # ------------------------------------------------------------------ T-0079 J3: the planning board and the plan
     def _plan_pre(self, tick, heads) -> str | None:
         """With the Planning Board in force: draft the first plan at the first budget after it (or review it in the review year). Returns a note, or None (no pull)."""
@@ -692,7 +709,6 @@ class Government(BaseEngine):
             doc["recap"] = recap
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0)
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
-        doc["waterfall"] = self._waterfall_record(world, doc["deficit_lakh"], revenue)
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]
         if recap:
@@ -700,8 +716,10 @@ class Government(BaseEngine):
                          "head": "Development Fund industry recapitalisation (new)", "lakh": recap["amount_lakh"], "title": "B2: recapitalise the industry account",
                          "source": f"budget:{tick.year}"})
         self.ledger_rows = rows
-        fin = self._plan_financing(tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), rng, res)
-        doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"]}
+        fin = self._plan_financing(world, tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), revenue, doc["spending_lakh"], rng, res)
+        doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"], "rate": round(fin["rate"], 5)}
+        doc["waterfall"] = {**fin["split"], "need_lakh": fin["need_lakh"], "posted": True}
+        doc["service_lines"] = fin["service_lines"]
         res.bus.append(make_event("policy_adopted", self.key, tick, size={"budget_lakh": round(sum(max(0.0, d) for d in delta.values()), 2)},
                                   policy=f"budget:{tick.year}", title=f"Budget {tick.year}", instrument=[], new_params=[], politics=None))
         return doc
@@ -773,7 +791,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -785,6 +803,7 @@ class Government(BaseEngine):
             self.tax_rows = d.get("tax_rows", [])
             self.bank_failed_at = d.get("bank_failed_at")
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
+            self.mkt, self.wm = d.get("mkt", {"stock": 0.0, "interest_annual": 0.0}), d.get("wm", {"stock": 0.0})
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])

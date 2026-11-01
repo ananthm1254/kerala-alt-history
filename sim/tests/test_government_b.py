@@ -149,14 +149,28 @@ def test_budget_recapitalises_the_industry_account_and_plans_financing():
     b = w.put_log["government.budget"]
     assert b["recap"]["amount_lakh"] == 100.0 and w.put_log["government.recap"]["amount_lakh"] == 100.0
     assert any(x["kind"] == "set_head" for x in w.put_log["government.ledger_rows"])
-    assert g.financing["left"] == 12 and set(g.financing["mix"]) == {"tbill", "rbk_advance", "loan"} and abs(sum(g.financing["mix"].values()) - 1) < 1e-9
+    assert g.financing["left"] == 12 and set(g.financing["mix"]) == {"market", "ways_and_means"}
+    wf = b["waterfall"]                                  # no sheet in this stub world: no deposits, so the market takes up to 25% of revenue (200), ways and means 10% (80), the rest is unfunded
+    assert wf["deposits"] == 0 and wf["market"] == 200 and wf["ways_and_means"] == 80 and abs(wf["unfunded"] - (b["deficit_lakh"] + 100.0 - 280)) < 0.01 and wf["posted"]
     total = 0.0
     for m in range(8, 20):
         label = f"{1952 + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
-        rr = Government._finance.__get__(g)(T(label), (res := NS(posts=[]))) or res
-        total += sum(p["amount_lakh"] for p in res.posts)
-        assert all(p["kind"] == "loan" and p["instrument"] == "gov_debt_dom" and p["to"] == "gov" for p in res.posts)
-    assert abs(total - (b["deficit_lakh"] + 100.0)) < 0.01 and g.financing["left"] == 0
+        res = NS(posts=[])
+        Government._finance.__get__(g)(T(label), res)
+        loans = [p for p in res.posts if p["kind"] == "loan"]
+        total += sum(p["amount_lakh"] for p in loans)
+        assert all(p["instrument"] == "gov_debt_dom" and p["to"] == "gov" for p in loans)
+    assert abs(total - 280) < 0.01 and g.financing["left"] == 0 and abs(g.mkt["stock"] - 200 * (1 - 1 / 10 / 12 * 6.5 / 1)) < 20     # market stock, net of the amortisation of the months after each instalment
+    assert any(p["kind"] == "interest:market_loans" for p in res.posts) and any(p["kind"] == "repay" for p in res.posts)
+    g3, w3 = gov("1952-07")                              # a rich treasury and a cover above the floor: deposits pay the whole deficit
+    w3.vals = {**w.vals, "~rbk.sheet": {"gov_deposits_lakh": 5000.0, "cover_months": 8.0}}
+    g3.step(w3, T("1952-07"), [], np.random.default_rng(2))
+    wf3 = w3.put_log["government.budget"]["waterfall"]
+    assert wf3["deposits"] > 0 and wf3["market"] == 0 and wf3["ways_and_means"] == 0 and wf3["unfunded"] == 0
+    g4, w4 = gov("1952-07")                              # cover under the floor shuts the deposit draw
+    w4.vals = {**w.vals, "~rbk.sheet": {"gov_deposits_lakh": 5000.0, "cover_months": 4.0}}
+    g4.step(w4, T("1952-07"), [], np.random.default_rng(2))
+    assert w4.put_log["government.budget"]["waterfall"]["deposits"] == 0
     g2, w2 = gov("1952-07")
     w2.vals = {"~econ.budget": w.vals["~econ.budget"], "~development.month": {"accounts": {"industry_jv": 500.0}}}
     g2.step(w2, T("1952-07"), [], np.random.default_rng(2))

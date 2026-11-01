@@ -14,3 +14,11 @@ def test_wm_cap_leaves_overdraft():
 
 def test_rate():
     assert abs(D.loan_rate(0.035) - 0.045) < 1e-12
+
+
+def test_deposits_first_then_market_then_wm_then_unfunded():
+    r = D.waterfall_deposits(500, gov_deposits_lakh=400, cover_months=8, revenue_lakh=1000, spending_lakh=1200, market_capacity_lakh=150, wm_outstanding_lakh=0)
+    # buffer 100: 300 from deposits, 150 market, 50 ways and means (cap 100), nothing unfunded
+    assert (r["deposits"], r["market"], r["ways_and_means"], r["unfunded"]) == (300, 150, 50, 0)
+    low = D.waterfall_deposits(500, 400, 5.9, 1000, 1200, 150, 90)       # cover below six months: no deposit draw; the advance already uses 90 of its 100 cap
+    assert (low["deposits"], low["market"], low["ways_and_means"], low["unfunded"]) == (0, 150, 10, 340)
