@@ -42,7 +42,16 @@
   - Parity tests pass (4 passed)
 
 ## Item 5: Five-year plan headline outlay (B4)
-- **Status:** Pending
+- **Status:** Done
+- **Files created/modified:**
+  - `sim/params/plan.yaml` (`outlay_growth_rate: 0.04`, `projection_years: 5`)
+  - `sim/kerala_sim/world/kits/plan.py` (`compute_outlay` calculating 5-year public outlay and exact sector splits)
+  - `sim/kerala_sim/world/engines/government.py` (`outlay_lakh` and `outlay_by_sector_lakh` computed in `_plan_post`, attached to `plan` from 1953-07, recomputed at 1956 review, event wording emitted on bus)
+  - `sim/kerala_sim/world/gate_c.py` (added `outlay_lakh` and `outlay_by_sector_lakh` to digest `plan` entry, equalisation account, movements, TTNC seats in 1956)
+  - `sim/tests/test_t0081_plan_outlay.py` (4 tests: absent before 1953-07, present from 1953-07, sums to total, recomputed at 1956 review, event wording)
+- **Tests passing:**
+  - `sim/tests/test_t0081_plan_outlay.py` (4 passed)
+  - All T-0081 tests and parity tests pass (19 passed)
 
 ## Item 6: Ensemble
 - **Status:** Pending

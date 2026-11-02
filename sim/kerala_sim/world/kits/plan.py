@@ -113,3 +113,32 @@ def approval_term(plan: dict | None, c: dict | None = None) -> float:
     c = c or cfg()
     excess = max(0.0, float(plan.get("departure", 0.0)) - c["tolerance"])
     return float(c["approval_weight"] * (float(plan["fulfilment"]) - 0.5) - c["approval_weight"] * excess / c["departure_scale"])
+
+
+def compute_outlay(final_heads: dict, dev_spending_lakh: float = 0.0,
+                   shares: dict | None = None, c: dict | None = None) -> tuple[float, dict[str, float]]:
+    """T-0081 item 5 (B4): The plan's headline outlay over 5 years.
+    Projected from the budget pass's development and plan-sector spending with a logged weak growth rate.
+    Split by the plan's sector shares."""
+    c = c or cfg()
+    g = float(c.get("outlay_growth_rate", 0.04))
+    years = int(c.get("projection_years", 5))
+
+    plan_heads = sum(float(final_heads.get(h, 0.0)) for hs in c["sector_heads"].values() for h in hs)
+    base_annual = plan_heads + max(0.0, float(dev_spending_lakh))
+
+    factor = sum((1.0 + g) ** t for t in range(years))
+    total_outlay = round(base_annual * factor, 2)
+
+    sh = shares or c["frame"]
+    sectors = list(sh.keys())
+    by_sector = {}
+    running = 0.0
+    for s in sectors[:-1]:
+        val = round(total_outlay * float(sh[s]), 2)
+        by_sector[s] = val
+        running += val
+    by_sector[sectors[-1]] = round(total_outlay - running, 2)
+
+    return total_outlay, by_sector
+

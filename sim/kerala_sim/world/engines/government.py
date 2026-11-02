@@ -690,14 +690,23 @@ class Government(BaseEngine):
             return "reviewed"
         return "pull"
 
-    def _plan_post(self, tick, final_heads, note) -> dict:
+    def _plan_post(self, tick, final_heads, note, dev_spending_lakh: float = 0.0) -> dict:
         pc = plan_kit.cfg()
         dep = plan_kit.departure(final_heads, self.plan, pc)
         self.plan["departure"], self.plan["fulfilment"] = round(dep, 5), round(plan_kit.fulfilment(dep, pc), 5)
+        if tick.label >= "1953-07":
+            if "outlay_lakh" not in self.plan or note in ("drafted", "reviewed") or tick.label == "1953-07":
+                outlay, by_sec = plan_kit.compute_outlay(final_heads, dev_spending_lakh, self.plan["shares"], pc)
+                self.plan["outlay_lakh"] = outlay
+                self.plan["outlay_by_sector_lakh"] = by_sec
         self.plan["history"] = (self.plan["history"] + [{"label": tick.label, "note": note, "departure": round(dep, 5), "fulfilment": self.plan["fulfilment"],
                                                          "shares": dict(self.plan["shares"])}])[-12:]
-        return {"id": self.plan["id"], "note": note, "shares": dict(self.plan["shares"]), "departure": self.plan["departure"], "fulfilment": self.plan["fulfilment"],
-                "period": [self.plan["start"], self.plan["end"]]}
+        plan_doc = {"id": self.plan["id"], "note": note, "shares": dict(self.plan["shares"]), "departure": self.plan["departure"], "fulfilment": self.plan["fulfilment"],
+                    "period": [self.plan["start"], self.plan["end"]]}
+        if "outlay_lakh" in self.plan:
+            plan_doc["outlay_lakh"] = self.plan["outlay_lakh"]
+            plan_doc["outlay_by_sector_lakh"] = dict(self.plan["outlay_by_sector_lakh"])
+        return plan_doc
 
     def _recap(self, world, tick, res) -> dict | None:
         """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
@@ -736,11 +745,39 @@ class Government(BaseEngine):
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
-        if plan_note is not None:
-            doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note)
         recap = self._recap(world, tick, res)
         if recap:
             doc["recap"] = recap
+        if plan_note is not None:
+            dev_spent = 0.0
+            try:
+                dev_m = world.get("~development.month", self.key) or {}
+                dev_spent = 12.0 * sum(float(v) for v in (dev_m.get("spent_lakh") or {}).values())
+            except Exception:
+                dev_spent = 0.0
+            dev_spending_lakh = dev_spent + (float(recap["amount_lakh"]) if recap else 0.0)
+            doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note, dev_spending_lakh=dev_spending_lakh)
+            if self.plan is not None and "outlay_lakh" in self.plan and (plan_note in ("drafted", "reviewed") or tick.label == "1953-07"):
+                sec_text = ", ".join(f"{s}: Rs {amt} lakh" for s, amt in self.plan["outlay_by_sector_lakh"].items())
+                text = (
+                    f"First Five-Year Plan published: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                    if plan_note != "reviewed"
+                    else f"First Five-Year Plan reviewed: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                )
+                res.bus.append(make_event(
+                    "policy_adopted",
+                    self.key,
+                    tick,
+                    size={"budget_lakh": self.plan["outlay_lakh"]},
+                    policy=f"plan:{self.plan['id']}",
+                    title=f"First Five-Year Plan ({self.plan['start']}..{self.plan['end']})",
+                    instrument=[],
+                    new_params=[],
+                    politics=None,
+                    outlay_lakh=self.plan["outlay_lakh"],
+                    outlay_by_sector_lakh=dict(self.plan["outlay_by_sector_lakh"]),
+                    text=text,
+                ))
         # T-0078 item 4 (E2): the ration subsidy, (economic cost - issue price) x the rationed quantity, annualised from the budget month. The canon
         # head "food department (handling loss)" is the handling loss, not a subsidy, so nothing is replaced and nothing is counted twice.
         rat = self._get(world, "~agriculture.ration", {}) or {}
@@ -829,8 +866,12 @@ class Government(BaseEngine):
             world.put("government.budget", doc, self.key)
             world.put("government.recap", doc.get("recap") or {}, self.key)
         if self.plan is not None:
-            world.put("government.plan", {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
-                                          "term": plan_kit.approval_term(self.plan)}, self.key)
+            plan_put = {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
+                        "term": plan_kit.approval_term(self.plan)}
+            if "outlay_lakh" in self.plan:
+                plan_put["outlay_lakh"] = self.plan["outlay_lakh"]
+                plan_put["outlay_by_sector_lakh"] = dict(self.plan["outlay_by_sector_lakh"])
+            world.put("government.plan", plan_put, self.key)
         world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
                                        "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec),
                                        "salience": dict(self.salience), "salience_inputs": self.salience_inputs, "promises": sorted(self.bias)}, self.key)
