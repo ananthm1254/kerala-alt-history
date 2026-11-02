@@ -212,30 +212,39 @@ def test_canara_at_its_seed_essentially_never_escalates(world_0101):
 
 
 # ----------------------------------------------------------------------------------------------- answers
+def _last(pw, key):
+    return next(p for p in reversed(pw.proposals) if p["shock"]["movement"] == key)
+
+
 def test_demand_step_creates_proposal(world_0101):
     """Stepping up to autonomy and then transfer each emits a proposal for the user; none is approved or enacted."""
     pw = _pw(world_0101)
     m = _mov(pw, "tamil_taluk")
+    k = _mov(pw, "canara")
+    kd0 = k.demand
     d0, r0, u0, n0 = m.demand, m.radicalism, m.unmet_years, len(pw.proposals)
     m.demand, m.radicalism, m.unmet_years = "language_rights", 0.9, 5.0
     regional.step(pw, Tick(1953, 2), FixedRNG(0.0001))
     assert m.demand == "regional_autonomy"
-    p1 = pw.proposals[-1]
+    p1 = _last(pw, "tamil_taluk")
     assert p1["kind"] == "regional_demand" and p1["shock"]["approved"] is False and "regional autonomy" in p1["text"]
     regional.step(pw, Tick(1954, 2), FixedRNG(0.0001))
     assert m.demand == "transfer"
-    p2 = pw.proposals[-1]
+    p2 = _last(pw, "tamil_taluk")
     assert p2["shock"]["demand"] == "transfer" and p2["shock"]["target_state"] == "Madras" and p2["shock"]["approved"] is False
     regional.step(pw, Tick(1955, 2), FixedRNG(0.0001))
     assert m.demand == "transfer"                                   # the top of the ladder
     del pw.proposals[n0:]
     m.demand, m.radicalism, m.unmet_years = d0, r0, u0
+    k.demand = kd0
 
 
 def test_concession_falls_back_a_stage_and_stops_escalation(world_0101):
     pw = _pw(world_0101)
     m = _mov(pw, "tamil_taluk")
-    d0, c0, n0 = m.demand, m.conceded, len(pw.proposals)
+    k = _mov(pw, "canara")
+    d0, c0, kd0 = m.demand, m.conceded, k.demand
+    n0 = sum(p["shock"].get("movement") == "tamil_taluk" for p in pw.proposals)
     m.conceded = True
     m.demand = "transfer"
     regional.step(pw, Tick(1953, 3), FixedRNG(0.0))                  # a certain draw
@@ -244,8 +253,9 @@ def test_concession_falls_back_a_stage_and_stops_escalation(world_0101):
     assert m.demand == "language_rights"
     regional.step(pw, Tick(1953, 5), FixedRNG(0.0))                  # a certain draw cannot escalate a conceded movement
     assert m.demand == "language_rights"
-    assert len(pw.proposals) == n0
-    m.demand, m.conceded = d0, c0
+    assert sum(p["shock"].get("movement") == "tamil_taluk" for p in pw.proposals) == n0     # (Canara, unconceded, may draw its own)
+    m.demand, m.conceded, k.demand = d0, c0, kd0
+    pw.proposals[:] = [p for p in pw.proposals if p["kind"] != "regional_demand"]
 
 
 def test_concession_policy_co_opts_the_movement(world_0101):
