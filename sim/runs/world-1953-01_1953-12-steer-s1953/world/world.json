@@ -1811,21 +1811,21 @@
    "strike_mult": 0.7200000000000001
   },
   "politics": {
-   "approval": 33.8,
+   "approval": 33.9,
    "intention": {
-    "kerala_state_congress": 0.3137071847720026,
-    "communist_party": 0.22603732606772012,
-    "community_lists": 0.23345704316155477,
-    "loyalist": 0.0794255107562048,
-    "muslim_league": 0.06931644372656727,
-    "independents": 0.045596904818748375,
-    "ttnc": 0.032459586697201975
+    "kerala_state_congress": 0.3140521182596967,
+    "communist_party": 0.22519227115964485,
+    "community_lists": 0.23385853184440825,
+    "loyalist": 0.07940722603269859,
+    "muslim_league": 0.06923757678096118,
+    "independents": 0.04554934211117415,
+    "ttnc": 0.0327029338114163
    },
-   "unrest": 0.0221,
-   "proposals_seen": 2,
+   "unrest": 0.0228,
+   "proposals_seen": 3,
    "covert_labour": {
     "density_mult": 0.9943396226415094,
-    "militancy_mult": 1.021190942204052
+    "militancy_mult": 1.0211891804428592
    }
   },
   "legislature": {
@@ -2975,12 +2975,12 @@
     },
     "pending_exec": 0,
     "salience": {
-     "land": 0.280238,
-     "wages": 0.067524,
+     "land": 0.280292,
+     "wages": 0.067533,
      "prices": 0.247229,
      "caste": 0.560938,
      "religion": 0.151116,
-     "language": 0.076999,
+     "language": 0.085581,
      "industry": 0.130477,
      "crown": 0.043469,
      "finance": 0.021055,
@@ -2989,11 +2989,11 @@
     "salience_inputs": {
      "land": {
       "grievance": 0.12299,
-      "movement": 0.01575,
+      "movement": 0.01577,
       "orgs": 0.0,
       "extra": 0.0,
       "answered": 0.7,
-      "target": 0.1939
+      "target": 0.194
      },
      "wages": {
       "grievance": 0.04955,
@@ -3028,12 +3028,12 @@
       "target": 0.1455
      },
      "language": {
-      "grievance": 0.00773,
-      "movement": 0.00511,
+      "grievance": 0.00818,
+      "movement": 0.00582,
       "orgs": 0.0,
       "extra": 0.0,
       "answered": 0.2,
-      "target": 0.0819
+      "target": 0.0917
      },
      "industry": {
       "grievance": 0.04346,
@@ -4229,21 +4229,21 @@
     "national": {
      "travancore": 0.71986,
      "cochin": 0.67489,
-     "malabar": 0.58585,
+     "malabar": 0.58584,
      "canara": 0.3559
     },
     "grievance": {
-     "travancore": 0.02577,
-     "cochin": 0.02601,
-     "malabar": 0.02266,
+     "travancore": 0.02576,
+     "cochin": 0.02602,
+     "malabar": 0.02269,
      "canara": 0.36583
     },
     "fired": []
    },
    "pressure": {
-    "travancore": 0.28736,
-    "cochin": 0.33356,
-    "malabar": 0.42354,
+    "travancore": 0.28735,
+    "cochin": 0.33357,
+    "malabar": 0.42355,
     "canara": 0.87974
    }
   },
@@ -4688,7 +4688,7 @@
    "wage_mean": 484.4925710990594
   },
   "politics.approval": 33.8,
-  "politics.unrest": 0.0223,
+  "politics.unrest": 0.023,
   "agriculture.food": {
    "need_t": 129319.20402794033,
    "harvest_t": 0.0,
@@ -5127,7 +5127,7 @@
   "demography.N": "__array__",
   "politics.covert_labour": {
    "density_mult": 0.9943396226415094,
-   "militancy_mult": 1.021358057306692
+   "militancy_mult": 1.021356538479242
   },
   "community.pressure": {
    "org:nss": 14.767795,
@@ -5201,8 +5201,8 @@
   },
   "identity.pressure": {
    "travancore": 0.28775,
-   "cochin": 0.33414,
-   "malabar": 0.4246,
+   "cochin": 0.33415,
+   "malabar": 0.42461,
    "canara": 0.87121
   },
   "labour.month": {

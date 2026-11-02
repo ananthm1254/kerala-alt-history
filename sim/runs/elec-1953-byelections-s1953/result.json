@@ -1,0 +1,20 @@
+{
+ "run_id": "elec-1953-byelections-s1953",
+ "method": "PoliticalWorld.byelection (FPTP, 200 Monte Carlo) on the politics state of the 1953 steering run's snapshot, rng seeded per seat; the World is not changed (the seat stays with the sitting party)",
+ "byelections": [
+  {
+   "seat": "Thrithala",
+   "held": "1953-08",
+   "snapshot": "1953-07",
+   "seed": 19530801,
+   "cause": "death of the sitting member (April 1953; alternate, for the user)",
+   "previous": "P00119 (Communist Party of Kerala)",
+   "winner": "O. Karunakaran",
+   "party": "communist_party",
+   "share": 0.408,
+   "margin": 0.163,
+   "p_win": 0.88,
+   "turnout": 0.762
+  }
+ ]
+}

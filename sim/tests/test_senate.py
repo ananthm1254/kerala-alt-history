@@ -35,6 +35,8 @@ def test_senate_runs_in_world():
     assert len(leg.house.council) == 50                                   # 35 elected + 15 nominated (user 2026-11-03)
     noms = [m for m in leg.senate["members"] if m.get("kind") == "nominee"]
     assert len(noms) == 15 and len({m["party"] for m in noms}) == 1 and noms[0]["party"] in leg.house.gov
+    names = [m.get("name") for m in leg.senate["members"]]
+    assert all(names) and len(set(names)) == 50                          # A-SN10: every senator is a named person
     short = sum(S.class_sizes(S.load()).values()) + S.load()["nominated_short"]
     assert sum(1 for m in leg.senate["members"] if m["term_end"] == "1956-03") == short
 

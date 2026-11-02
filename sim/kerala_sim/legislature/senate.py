@@ -107,6 +107,43 @@ def class_sizes(C: dict) -> dict:
     return out
 
 
+def _name_members(members: list, pw, year: int, rng) -> None:
+    """A-SN10 (2026-11-03): give each new senator a person from the politicians registry. An elected senator is a member of his party
+    who sat or stood for a seat in his division and holds no Assembly seat; if none is left, a new person (◆). A nominee is a new
+    public figure (◆) of the appointing party's communities. Each is noted in the registry."""
+    import pandas as pd
+    from ..politics import candidates as cand
+    reg = getattr(pw, "reg", None)
+    if reg is None or members is None:
+        return
+    sitting = {v.get("pid") for v in (getattr(pw, "members", {}) or {}).values()}
+    taken = set(sitting) | {m.get("pid") for m in members if m.get("pid")}
+    seat_div = dict(zip(pw.E.seats["name"], pw.E.seats["division"])) if getattr(pw, "E", None) is not None else {}
+    for m in members:
+        if m.get("pid"):
+            continue
+        party, d = m["party"], m["division"]
+        pool = reg[(reg.party == party) & (reg.status == "active") & (~reg.pid.isin(taken))]
+        if d != "nominated":
+            in_div = pool[pool.seats.fillna("").map(lambda s: any(seat_div.get(x.split(":", 1)[-1]) == d for x in str(s).split(";") if x))]
+            pool = in_div if len(in_div) else pool.iloc[0:0]
+        if len(pool):
+            i = pool.index[int(rng.integers(len(pool)))]
+        else:
+            comms = reg[reg.party == party].community
+            comm = str(rng.choice(comms.to_numpy())) if len(comms) else "savarna"
+            region = "canara" if d == "canara" else ""
+            row = cand.new_person(reg, rng, comm, party, year, region)
+            reg = pd.concat([reg, pd.DataFrame([row])], ignore_index=True)
+            i = reg.index[-1]
+        kind = "nominated senator" if d == "nominated" else f"senator for {d.capitalize()}"
+        note = str(reg.at[i, "note"] or "")
+        reg.at[i, "note"] = (note + "; " if note else "") + f"{kind} {year}-{m['term_end'][:4]}"
+        m["pid"], m["name"] = reg.at[i, "pid"], reg.at[i, "name"]
+        taken.add(m["pid"])
+    pw.reg = reg
+
+
 def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict]:
     """Elect the senate (every seat at the first election) or the retiring half; update ``leg.senate`` and the
     House's council. Returns event dicts in the legislature's wording style."""
@@ -162,6 +199,7 @@ def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict
                     m["term_end"] = f"{year + 6}-{month:02d}"
             new += noms
             lots["nominated"] = {adv: seats_nom}
+    _name_members(new, pw, year, np.random.default_rng([year, month, 10]))      # its own stream: naming moves no other draw
     sen["members"] = keep + new
     sen["history"].append({"iso": iso, "first": first, "by_division": {d: dict(r) for d, r in lots.items()}})
     leg.senate = sen

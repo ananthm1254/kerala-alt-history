@@ -168,7 +168,10 @@ def step_month(pw, year: int, rng) -> list:
         gone = _gone(pw, head)
         if not gone and head.get("born"):
             r = _reg_row(pw, head.get("pid"))
-            if r is None or str(r.born).strip() in ("", "None"):
+            real = bool(head.get("real")) or (r is not None and str(r.real).strip().lower() in ("true", "1"))
+            # A-J1i (2026-11-03): a real person keeps his real death date (MONTHLY §9 item 6, the default); only a ◆ head without a
+            # registry birth year gets the life-table draw. A real head leaves by the registry (his real death), ouster or a rival.
+            if not real and (r is None or str(r.born).strip() in ("", "None")):
                 gone = rng.random() < 1 - (1 - cand.death_prob(year - int(head["born"]))) ** (1 / 12)
         if gone:
             out.append(_succeed(pw, key, "death or retirement", year, rng))

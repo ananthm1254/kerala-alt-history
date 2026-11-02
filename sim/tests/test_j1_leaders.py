@@ -91,3 +91,23 @@ def test_bust_hurts_land_on_workers_labourers_and_smallholders():
     ki = {k: i for i, k in enumerate(sn.CLASSES)}
     assert h["wages"][0, 0, ki["worker"], 0] > h["wages"][0, 0, ki["labourer"], 0] > h["wages"][0, 0, ki["owner"], 0] > 0
     assert h["jobs"][0, 0, ki["worker"], 0] > 0 and h["jobs"][0, 0, ki["tenant"], 0] == 0
+
+
+def test_real_heads_get_no_life_table_draw():
+    """A-J1i: a real party head (Pattom, no registry birth year) is never drawn out by the life table, even on a draw of 0."""
+    w = ST.load_world(ST.load_file(paths.SIM / "steer" / "1953.yaml", 1953), 1953)
+    step_month(w, Tick(1953, 1), canon_source=CanonSource())
+    pw = w.by_key["politics"].pw
+    head = pw.leaders["kerala_state_congress"]["head"]
+    assert head["name"] == "Pattom A. Thanu Pillai"
+
+    class Zero:
+        def random(self):
+            return 0.0
+
+        def __getattr__(self, name):
+            return getattr(np.random.default_rng(0), name)
+
+    out = leaders.step_month(pw, 1953, Zero())
+    assert not any(e.get("party") == "kerala_state_congress" and e.get("why") == "death or retirement" for e in out)
+    assert pw.leaders["kerala_state_congress"]["head"]["name"] == "Pattom A. Thanu Pillai"

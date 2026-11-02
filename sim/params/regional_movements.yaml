@@ -62,3 +62,12 @@ ttnc_party:
   short: "TTNC"
   founded: 1945
   # org and alpha are set in parties.make_ttnc from the 1951-52 and 1954 vote (A-RG8); the values live in parties.py.
+
+# A-RG13 (2026-11-03): dated correction of the high-range seats' language shares from 1953-01 (the base table, A-PO-G3, fell back to 98%
+# Malayalam there). Malayalam share of first languages; the rest is the "other" cell (mostly Tamil, some Telugu). Sources in
+# research/R-1953-highrange-language.md: 1951 Language Handbook, Travancore-Cochin (1955), Tables I-II, 10% sample, agreeing with the
+# SRC Report (1955) para 295. Udumbanchola had no taluk in 1951 and was settled mostly later: its 2011 share is a weak bound.
+language_corrections:
+  Devikulam: {malayalam: 0.186, other_language: tamil}        # 1951 Devikulam taluk: Tamil 71.9%, Malayalam 18.6%, other 9.2% [S]
+  Peerumade: {malayalam: 0.525, other_language: tamil}        # 1951 Peermade taluk: Tamil 44.3%, Malayalam 52.5% [S]
+  Udumbanchola: {malayalam: 0.867, other_language: tamil}     # 2011 sub-district: Tamil 12.6%, Malayalam 86.7% [S]; weak for 1953

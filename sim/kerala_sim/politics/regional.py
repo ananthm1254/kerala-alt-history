@@ -41,9 +41,32 @@ def keys(c: dict | None = None) -> tuple[str, str]:
     return c["movements"]["tamil_taluk"]["key"], c["movements"]["canara"]["key"]
 
 
-def ensure_seeded(pw, year: int, c: dict | None = None) -> None:
-    """Seed the two regional language movements and the TTNC party from 1953-01."""
+def correct_languages(pw, c: dict | None = None) -> list[str]:
+    """A-RG13 (2026-11-03): a dated correction of the seats' language shares from 1953-01, where the base table (A-PO-G3) fell back
+    to 98% Malayalam (the high ranges). Each seat in `language_corrections` gets its sourced Malayalam share and second language; its
+    electorate cells are re-split between the Malayalam and the other-language cell, adults per cell kept. Applied once (the seat
+    table records it), so 1947-52 replays are untouched. Returns the seats corrected."""
     c = c or cfg()
+    fix = c.get("language_corrections") or {}
+    seats = pw.E.seats
+    done = []
+    for s, name in enumerate(seats["name"]):
+        f = fix.get(name)
+        if not f or abs(float(seats.at[s, "malayalam"]) - float(f["malayalam"])) < 1e-9:
+            continue
+        tot = pw.E.W[s].sum(axis=-1)
+        pw.E.W[s, :, :, 0] = tot * float(f["malayalam"])
+        pw.E.W[s, :, :, 1] = tot * (1.0 - float(f["malayalam"]))
+        seats.at[s, "malayalam"] = float(f["malayalam"])
+        seats.at[s, "other_language"] = f["other_language"]
+        done.append(name)
+    return done
+
+
+def ensure_seeded(pw, year: int, c: dict | None = None) -> None:
+    """Seed the two regional language movements and the TTNC party from 1953-01 (after the language corrections, A-RG13)."""
+    c = c or cfg()
+    correct_languages(pw, c)
     existing = {m.key for m in pw.movements}
     S, C, K, L = pw.X.shape[:4]
 

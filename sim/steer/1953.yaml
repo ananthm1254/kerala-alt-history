@@ -22,7 +22,7 @@ proposals:
   # B: the Planning Board's people and the plan's presentation
   - {id: plan-deputy-chairman, item: B1, value: {name: P. J. Thomas, marker: "◇", born: "1895-02-25", from: "1953-01"}}
   - {id: plan-economic-division, item: B2, value: {name: K. N. Raj, marker: "◇", role: chief of the economic division, from: "1953-01"}}
-  - {id: plan-members, item: B3, value: "three ◆ members (industry from KIRI, agriculture department, a labour figure acceptable to the unions), named with the month pages"}
+  - {id: plan-members, item: B3, value: {industry: "V. Subramania Iyer (◆; director of research, KIRI)", agriculture: "M. A. Kunhi Moosa (◆; deputy director of agriculture, Malabar)", labour: "C. J. Varkey (◆; conciliation officer, labour department, acceptable to the unions)", from: "1953-01", note: "invented people, named by Claude for the 1953 pages (B3 a)"}}
   - {id: plan-headline-outlay, item: B4, value: {published: "1953-07", outlay: computed, basis: "five-year public outlay at the ensemble mean, split by the plan's sector shares", revised: "1956 mid-term review"}, build: T-0081}
   # C: food
   - {id: ration-issue-price, item: C1, value: {issue_price: budget_choice, ceylon_hartal_news: "1953-08"}}

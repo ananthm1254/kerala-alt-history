@@ -11,10 +11,10 @@
   "kind": "electoral_reform_mmp",
   "id": "mmp-reform-1953",
   "p": 1.0,
-  "risk": 0.39,
+  "risk": 0.365,
   "threshold": 0.35,
   "pressure": false,
-  "text": "The Congress, fearing defeat under first-past-the-post (chance of losing its majority 39% against a threshold of 35%), brings a bill for German-style MMP. The design (house size, split, threshold) is the user's (approved G4)."
+  "text": "The Congress, fearing defeat under first-past-the-post (chance of losing its majority 36% against a threshold of 35%), brings a bill for German-style MMP. The design (house size, split, threshold) is the user's (approved G4)."
  },
  {
   "engine": "negotiations",
@@ -59,6 +59,26 @@
   "text": "The IOC confirms recognition of the Kerala Olympic Committee: recognised",
   "options": {
    "recognised": 1.0
+  }
+ },
+ {
+  "engine": "politics",
+  "id": "pol-byelection-1953-3",
+  "kind": "byelection",
+  "year": 1953,
+  "p": 1.0,
+  "text": "By-election in Thrithala: the sitting member died",
+  "shock": {
+   "id": "pol-byelection-1953-3",
+   "years": [
+    1953
+   ],
+   "engine": "politics",
+   "kind": "alternate",
+   "approved": false,
+   "reason": "By-election in Thrithala: the sitting member died",
+   "type": "byelection",
+   "seat": "Thrithala"
   }
  },
  {
