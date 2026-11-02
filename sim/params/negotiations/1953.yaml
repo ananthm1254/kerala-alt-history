@@ -3,8 +3,6 @@
 # Drawn once at the first native month of 1953, in this order (A-NG1); each outcome comes back to the user as a proposal.
 year: "1953"
 seed_offset: 3
-facts:
-  ioc_recognised_month: "1953-02"
 menus:
   - key: burma_rice_1953
     title: "Burma's rice contract in the glut"
@@ -112,3 +110,13 @@ menus:
       "a small barter agreement":
         - {kind: fact, name: ussr_trade_status, value: "barter agreement (1953)"}
         - {kind: news, months: 3, approval: 0.003}
+  # E4 (approved 2026-11-02, month corrected at the fact-check): the IOC recognises Kerala at its first meeting after Helsinki,
+  # April 1953 (Executive Board 15-16 Apr, Session 17-20 Apr, Mexico City [W]). A one-option menu, last in the file so it shifts no other draw.
+  - key: ioc_recognition_1953
+    title: "The IOC confirms recognition of the Kerala Olympic Committee"
+    options:
+      "recognised": 1.0
+    month: "1953-04"
+    effects:
+      "recognised":
+        - {kind: fact, name: ioc_recognised_month, value: "1953-04"}

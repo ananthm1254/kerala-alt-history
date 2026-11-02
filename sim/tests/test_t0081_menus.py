@@ -9,7 +9,7 @@ from kerala_sim.world.runner import step_month
 def test_1953_menus_load_sum_and_resolve():
     mf = load("1953", folder=None)
     assert mf is not None
-    assert len(mf.menus) == 7
+    assert len(mf.menus) == 8
     keys = [
         "burma_rice_1953",
         "us_technical_1953",
@@ -18,6 +18,7 @@ def test_1953_menus_load_sum_and_resolve():
         "pakistan_legation_1953",
         "mahe_1953",
         "ussr_trade_1953",
+        "ioc_recognition_1953",
     ]
     for m in mf.menus:
         assert m.key in keys
@@ -31,3 +32,4 @@ def test_1953_menus_load_sum_and_resolve():
     out = w.by_key["negotiations"].outcomes
     for k in keys:
         assert k in out, f"Menu {k} not drawn/resolved"
+    assert w.state["effects"]["facts"].get("ioc_recognised_month") == "1953-04"
