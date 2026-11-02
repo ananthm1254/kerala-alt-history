@@ -11,6 +11,9 @@ from kerala_sim.world import World, labels, runner
 from kerala_sim.world.canon import CanonSource
 from kerala_sim.world.engines.politics import Politics
 
+# test_reports_written reads the run another test in this file writes: keep the file on one xdist worker
+pytestmark = pytest.mark.xdist_group("world_elections")
+
 
 @pytest.fixture(scope="module", autouse=True)
 def restore_wpi_anchors():

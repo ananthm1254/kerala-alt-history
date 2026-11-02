@@ -6,7 +6,7 @@ Full backtest output: `sim/backtests/REPORT.md`. Frozen parameters: `sim/params/
 ## How to run (from `sim/`)
 ```
 ../.venv/Scripts/python backtests/run_all.py        # all backtests -> REPORT.md, refreezes params
-../.venv/Scripts/python -m pytest tests -q          # unit tests
+../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup   # unit tests, parallel (pytest-xdist)
 PYTHONPATH=. ../.venv/Scripts/python -m kerala_sim.calibrate   # 1757 starting state (init-1757-s1757)
 ```
 Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/runs/<id>/`, row in
