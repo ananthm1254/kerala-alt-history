@@ -1,6 +1,6 @@
 ---
 period: 1953
-status: proposed (part 1)          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved (part 1)          # skeleton -> proposed (year proposal for the user) -> approved
 summary: "Year proposal for 1953, part 1: a quiet year at home (the senate's first election, the First Five-Year Plan, the ME 1129 budget at the rice-price peak) and a loud one next door (Stalin's death, the Korean armistice, Ceylon's hartal, Andhra and the States Reorganisation Commission)."
 sim_runs: [kickoff-1953-s1953, p1953-preview (sim/runs/_p1953_preview)]
 months: [1953/01, 1953/02, 1953/03, 1953/04, 1953/05, 1953/06, 1953/07, 1953/08, 1953/09, 1953/10, 1953/11, 1953/12]
@@ -12,8 +12,9 @@ months: [1953/01, 1953/02, 1953/03, 1953/04, 1953/05, 1953/06, 1953/07, 1953/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1953, part 1 (for the user)
-*Written 2026-11-01 by Claude. Nothing here is canon until approved. Each item has a recommendation, and "approve as
-recommended" takes all of them.*
+*Written 2026-11-01 by Claude. **Approved as recommended by the user on 2026-11-02** ("Approve as recommended"): B1–B4, C1–C2,
+D1–D3, E1–E6 and F1–F2 all take option (a). Settings in `sim/steer/1953.yaml`; builds in `collab/tasks/T-0081-1953-builds.md`
+(T-0081). Real-world facts stay pending until the fact-check of `research/real/1953.md`.*
 
 **The shape of the year.** 1953 is a quiet year at home and a loud one next door.
 - **At home.** The boom is over. Prices are flat, the reserves slide slowly, and the Pattom ministry has passed most
