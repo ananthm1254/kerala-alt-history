@@ -31,13 +31,15 @@ from __future__ import annotations
 import numpy as np
 import yaml
 
+from kerala_sim import yamlcache
+
 from ..paths import SIM
 
 OWNERS = ("eur", "kerala", "state", "mission", "outside", "coop")
 
 
 def load_params(path=None) -> dict:
-    return yaml.safe_load(open(path or SIM / "params" / "firms.yaml", encoding="utf-8"))
+    return yamlcache.load(path or SIM / "params" / "firms.yaml")
 
 
 def growth(sec: dict, y: int) -> float:

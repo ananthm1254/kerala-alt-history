@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from .. import paths
+from .. import paths, yamlcache
 from .errors import ParamError
 
 PARAMS_DIR = paths.SIM / "policy" / "params"
@@ -45,7 +45,7 @@ class ParamTree:
             return cls(params)
 
         for path_file in sorted(folder.glob("*.yaml"), key=lambda p: p.name):
-            data = yaml.safe_load(path_file.read_text(encoding="utf-8")) or {}
+            data = yamlcache.load(path_file) or {}
             for path, pdata in data.items():
                 if path in params:
                     raise ParamError(f"Duplicate param path across files: '{path}'")

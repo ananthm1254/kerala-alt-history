@@ -13,6 +13,11 @@ Canon runs use `kerala_sim.runlog.Run` (run id, seed, inputs, outputs in `sim/ru
 `sim/runs/LOG.md`). Narrative enters only as shocks (`sim/shocks/*.yaml`, see `kerala_sim/shocks.py`):
 `real.yaml` holds real-world shocks; alternate and policy shocks need user approval.
 
+**Speed (2026-11-02).** Parameter YAML is read through `kerala_sim.yamlcache.load` (parsed once per process, re-parsed when the file
+changes; callers get a deep copy), and `world.drivers.points` caches each series for the loaded table. Profiling one 1953 seed had found
+half its time re-parsing `drivers.yaml` and rebuilding price series every month. A year of the 1953 steer went from 11.2 s to 4.0 s with
+the identical World; the full suite from 4m47s to 2m49s. New loaders of parameter files should use `yamlcache.load`.
+
 ## Registry
 
 | Engine | Covers | Main data sources | Backtest result | Last changed |

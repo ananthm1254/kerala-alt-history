@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from ... import paths
+from ... import paths, yamlcache
 from ..canon import CanonSource
 from ..contract import BaseEngine, Result, Tick, labels
 from ..events import make_event
@@ -27,7 +27,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "labour.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load(paths.SIM / "params" / "labour.yaml")
 
 
 def add_months(label: str, k: int) -> str:

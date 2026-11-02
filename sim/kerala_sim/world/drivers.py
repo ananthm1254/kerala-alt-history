@@ -9,13 +9,13 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from .. import paths
+from .. import paths, yamlcache
 
 
 def config(path: Path | None = None) -> dict:
     """drivers.yaml (default paths.SIM / "params" / "drivers.yaml")."""
     p = Path(path) if path is not None else paths.SIM / "params" / "drivers.yaml"
-    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return yamlcache.load(p) or {}
 
 
 def overrides(path: Path | None = None) -> list[dict]:
@@ -23,7 +23,7 @@ def overrides(path: Path | None = None) -> list[dict]:
     p = Path(path) if path is not None else paths.SIM / "params" / "driver_overrides.yaml"
     if not p.is_file():
         return []
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    data = yamlcache.load(p) or {}
     return data.get("overrides", [])
 
 
@@ -64,12 +64,27 @@ def table() -> pd.DataFrame:
     return full
 
 
+_POINTS: dict[tuple, dict[str, float]] = {}
+_POINTS_TBL: list = [None]
+
+
 def points(series: str, unit: str, market: str | None = None) -> dict[str, float]:
+    """Cached `_points` (2026-11-02 profiling): built once per series for the table in use, rebuilt if the table is reloaded; callers get a copy."""
+    tbl = table()
+    if tbl is not _POINTS_TBL[0]:
+        _POINTS.clear()
+        _POINTS_TBL[0] = tbl
+    key = (series, unit, market)
+    if key not in _POINTS:
+        _POINTS[key] = _points(tbl, series, unit, market)
+    return dict(_POINTS[key])
+
+
+def _points(tbl: pd.DataFrame, series: str, unit: str, market: str | None = None) -> dict[str, float]:
     """The series' observations as {"YYYY-MM": value}, sorted by label. Rows filtered by series and unit (and market
     when given). Monthly rows at their label; "year" rows at f"{YYYY}-07" and "fiscal" rows at f"{YYYY}-10" (YYYY = the
     first year) **unless a monthly row exists at that label** (A-DR2). Raise ValueError if the filter matches no rows,
     or if two rows land on one label with different values."""
-    tbl = table()
     sub = tbl[(tbl["series"] == series) & (tbl["unit"] == unit)]
     if market is not None:
         sub = sub[sub["market"] == market]

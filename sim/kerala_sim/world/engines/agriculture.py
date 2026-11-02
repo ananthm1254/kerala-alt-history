@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from ... import paths
+from ... import paths, yamlcache
 from .. import drivers
 from ..contract import BaseEngine, Result, Tick, parse_label
 from ...monthly import economy_m as eco
@@ -16,13 +16,13 @@ from ..kits import ration as rt
 
 def rt_cfg() -> dict:
     """params/agriculture_v2.yaml `ration` (T-0078 item 4, A-RT4..A-RT6, weak)."""
-    return (yaml.safe_load((paths.SIM / "params" / "agriculture_v2.yaml").read_text(encoding="utf-8")) or {}).get("ration", {})
+    return (yamlcache.load(paths.SIM / "params" / "agriculture_v2.yaml") or {}).get("ration", {})
 
 
 def av2_impacts() -> dict:
     """params/impacts/agriculture.yaml (T-0053 item 6)."""
     from ... import paths as _p
-    return yaml.safe_load((_p.SIM / "params" / "impacts" / "agriculture.yaml").read_text(encoding="utf-8")) or {}
+    return yamlcache.load(_p.SIM / "params" / "impacts" / "agriculture.yaml") or {}
 
 
 # T-0053 item 5: unit values of the crops that feed econ_m's crop sectors, Rs lakh per unit at 1955-56 prices, from Table 2.7 of

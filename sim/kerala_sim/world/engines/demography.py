@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from ... import paths
+from ... import paths, yamlcache
 from ...politics import geography
 from ...politics.params import DEFAULTS as POLITICS_DEFAULTS
 from .. import amendments, crosswalk
@@ -37,11 +37,11 @@ APPROVED_WORLD = amendments.REAL_RUNS / amendments.APPROVED_1951_RUN / "world_ap
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "demography_v2.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load(paths.SIM / "params" / "demography_v2.yaml")
 
 
 def load_conditioning() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "conditioning.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load(paths.SIM / "params" / "conditioning.yaml")
 
 
 # ------------------------------------------------------------------------------------------------------- canon anchors

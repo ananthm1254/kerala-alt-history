@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from .. import paths
+from .. import paths, yamlcache
 from . import india_calendar
 from .params_tree import ParamTree
 
@@ -305,7 +305,7 @@ class Catalogue:
         for f in sorted(folder.glob("*.yaml"), key=lambda p: p.name):
             if f.name.startswith("_"):
                 continue
-            data = yaml.safe_load(f.read_text(encoding="utf-8")) or []
+            data = yamlcache.load(f) or []
             if isinstance(data, dict):
                 data = data.get("entries") or []
             for e in data:

@@ -22,6 +22,8 @@ from pathlib import Path
 
 import yaml
 
+from kerala_sim import yamlcache
+
 from .paths import CALENDAR, REGISTRIES
 
 SECTIONS = ("headlines", "world", "politics", "crown", "foreign", "economy", "finance", "society", "culture", "sport",
@@ -64,7 +66,7 @@ class Due:
 def load_items(directory: Path = CALENDAR) -> list[dict]:
     items: list[dict] = []
     for f in sorted(directory.glob("*.yaml")):
-        for it in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
+        for it in yamlcache.load(f) or []:
             it["_file"] = f.name
             items.append(it)
     _validate(items, directory)
@@ -72,7 +74,7 @@ def load_items(directory: Path = CALENDAR) -> list[dict]:
 
 
 def load_registries(directory: Path = REGISTRIES) -> dict:
-    return {f.stem: yaml.safe_load(f.read_text(encoding="utf-8")) or {} for f in sorted(directory.glob("*.yaml"))}
+    return {f.stem: yamlcache.load(f) or {} for f in sorted(directory.glob("*.yaml"))}
 
 
 @lru_cache(maxsize=None)

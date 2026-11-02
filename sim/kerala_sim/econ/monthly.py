@@ -15,6 +15,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from kerala_sim import yamlcache
+
 from ..paths import SIM
 from .state import SECTORS
 
@@ -362,7 +364,7 @@ MONEY_PATH = SIM / "params" / "money_v2.yaml"
 
 
 def money_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or MONEY_PATH).read_text(encoding="utf-8")) or {}
+    return yamlcache.load(Path(path or MONEY_PATH)) or {}
 
 
 def border_index(source: dict, base: dict, now: dict, border_map: dict) -> float | None:
