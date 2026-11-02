@@ -77,6 +77,8 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
                 if mov.key in ("tamil_taluk", "canara"):
                     dig.setdefault(f"mov_{mov.key}", {})[y] = {
                         "support": round(mov.national(pol.E.W), 4),
+                        "own_support": round(mov.own_support(pol), 4),
+                        "org": round(mov.org, 3),
                         "radicalism": round(mov.radicalism, 3),
                         "demand": mov.demand,
                     }
@@ -154,6 +156,7 @@ def run_seed(task: tuple) -> dict:
             if p.get("kind") == "general_election":
                 election = {"label": lbl, **{k: p["result"].get(k) for k in ("seats", "shares", "turnout", "house", "system", "government")}}
                 dig["ttnc_seats_1956"] = p["result"].get("seats", {}).get("ttnc", 0)
+                dig["ttnc_share_1956"] = (p["result"].get("shares") or {}).get("ttnc")
         if w.halt:
             halts.append(dict(w.halt))
             if str(w.halt.get("reason", "")).startswith("general election held"):
@@ -286,6 +289,7 @@ def summarise_digest(results: list) -> dict:
     for mov in ("tamil_taluk", "canara"):
         out[f"mov_{mov}_support"] = mean_by(f"mov_{mov}", "support")
         out[f"mov_{mov}_radicalism"] = mean_by(f"mov_{mov}", "radicalism")
+        out[f"mov_{mov}_own_support"] = mean_by(f"mov_{mov}", "own_support")
         dem_acc = {}
         for r in results:
             for y, d in (r.get("digest", {}).get(f"mov_{mov}") or {}).items():
@@ -297,6 +301,9 @@ def summarise_digest(results: list) -> dict:
     ttnc_seats = [r.get("digest", {}).get("ttnc_seats_1956") for r in results if r.get("digest", {}).get("ttnc_seats_1956") is not None]
     if ttnc_seats:
         out["ttnc_seats_1956_mean_min_max"] = [round(float(np.mean(ttnc_seats)), 2), min(ttnc_seats), max(ttnc_seats)]
+        sh = [r["digest"]["ttnc_share_1956"] for r in results if isinstance(r.get("digest", {}).get("ttnc_share_1956"), (int, float))]
+        if sh:
+            out["ttnc_vote_share_1956_mean_min_max"] = [round(float(np.mean(sh)), 4), round(min(sh), 4), round(max(sh), 4)]
     canon_seed = results[0]["seed"] if results else None
     for r in results:
         if r["seed"] == canon_seed:

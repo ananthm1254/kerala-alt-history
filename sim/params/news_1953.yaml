@@ -24,20 +24,24 @@ dated:
     title: "Andhra State formed (1 October 1953)"
     issue: language
     months: 6
+    # Reaches only the Tamil speakers of Travancore and the Kannada and Tulu speakers of Canara, the same cells as the
+    # `tamil` and `kannada` hazards in politics_news.yaml, and only for its `months` (A-RG6, weak: Claude's judgement).
+    target: {language: [other], division: [travancore, canara]}
     salience:
       identity: 0.05
     grievance:
-      language: 0.05
+      language: 0.15
 
   - id: src_announced
     label: "1953-12"
     title: "States Reorganisation Commission terms announced (22 December 1953)"
     issue: language
     months: 6
+    target: {language: [other], division: [travancore, canara]}   # as andhra_state (A-RG6)
     salience:
       identity: 0.05
     grievance:
-      language: 0.05
+      language: 0.12
 
   - id: cpi_madurai
     label: "1953-12"

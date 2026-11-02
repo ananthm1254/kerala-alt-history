@@ -292,6 +292,7 @@ class Politics(BaseEngine):
         except KeyError:
             pass
         if tick.label >= "1953-01":
+            inp["events"] = list(inp["events"]) + regional.events(tick)       # T-0081 r2: the bounded outside push (A-RG7)
             regional.step(self.pw, tick, rng, world=world)
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
         j1_events += self._j1_post(tick, rng)

@@ -89,7 +89,8 @@ def make_ttnc(contested_seats: list[str] | None = None) -> Party:
         rule="sticker",
         lang=[-5.0, 1.5],
         org={"travancore": 0.40, "cochin": 0.0, "malabar": 0.0, "canara": 0.0},
-        alpha=-1.5,
+        alpha=-0.17,       # A-RG8: fitted so that the TTNC takes 44.5% of the votes in its eleven seats on the 1953-01 state, the
+                           # share it took in the seats it contested in 1951-52 and 1954 (ENGINES.md); org is weak (0.40)
         alpha_div={"cochin": -50.0, "malabar": -50.0, "canara": -50.0},
         founded=1945,
         contested_seats=contested_seats,

@@ -61,6 +61,24 @@ class Movement:
     conceded: bool = False
     divisions: list | None = None        # restrict to these divisions (index list); None = everywhere
     seats: list | None = None            # restrict to these seat indices; None = everywhere
+    languages: list | None = None        # T-0081 r2: restrict to these language cells (index list); None = all languages
+
+    def target_mask(self, st) -> np.ndarray:
+        """(S, C, K, L) 0/1 mask of the movement's own target population (its seats or divisions, and its language cells)."""
+        S, C, K, L = st.G.shape[:4]
+        m = np.ones((S, C, K, L))
+        if self.seats is not None:
+            m = m * np.isin(np.arange(S), self.seats)[:, None, None, None]
+        elif self.divisions is not None:
+            m = m * np.isin(st.E.div, self.divisions)[:, None, None, None]
+        if self.languages is not None:
+            m = m * np.isin(np.arange(L), self.languages)[None, None, None, :]
+        return m
+
+    def own_support(self, st) -> float:
+        """T-0081 r2: support among the movement's own target population (adult-weighted mean over its target cells)."""
+        w = st.E.W * self.target_mask(st)
+        return float((self.support * w).sum() / max(w.sum(), 1e-9))
 
     @property
     def active(self) -> bool:
@@ -77,6 +95,8 @@ class Movement:
              "conceded": self.conceded, "divisions": self.divisions}
         if self.seats is not None:
             d["seats"] = list(self.seats)
+        if self.languages is not None:
+            d["languages"] = list(self.languages)
         return d
 
     @classmethod
@@ -111,6 +131,8 @@ def step(m: Movement, st, dt: float, P: dict, legitimacy: float = 1.0):
     elif m.divisions is not None:
         mask = np.isin(st.E.div, m.divisions)[:, None, None, None]
         S = np.where(mask, S, 0.0)
+    if m.languages is not None:                 # T-0081 r2: a language movement lives only in its own language cells
+        S = np.where(np.isin(np.arange(S.shape[3]), m.languages)[None, None, None, :], S, 0.0)
     m.support = S
     w = S * W
     g_sup = float((G * w).sum() / max(w.sum(), 1e-9))
