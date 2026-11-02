@@ -255,7 +255,7 @@ def summarise_digest(results: list) -> dict:
            "covert_us_budget_lakh": mean_by("covert", "us_budget_lakh"), "covert_ussr_budget_lakh": mean_by("covert", "ussr_budget_lakh"),
            "covert_exposures_to_date": mean_by("covert", "exposures_to_date"), "cpk_line": mean_by("covert", "cpk_line"),
            "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh"),
-           "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
+           "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_margin_lakh": mean_by("deficits", "ration", "margin_lakh"), "ration_econ_line_lakh": mean_by("deficits", "ration", "econ_line_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
            "ration_economic_cost_rs_maund": mean_by("deficits", "ration", "economic_cost_rs_maund"),
            "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh"), "debt_adhoc_bills_lakh": mean_by("debt_stocks", "adhoc_lakh"),
            "monetary_leak_to_date_lakh": mean_by("debt_stocks", "leaked_lakh"), "rbk_reserves_lakh": mean_by("rbk", "reserves_lakh"), "rbk_cover_months": mean_by("rbk", "cover_months")}

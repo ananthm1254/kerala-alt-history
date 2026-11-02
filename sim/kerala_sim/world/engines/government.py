@@ -524,7 +524,8 @@ class Government(BaseEngine):
         overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
         need = max(0.0, float(deficit_lakh)) + amort + service + overdraft
         wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
-                                   cap_share * float(revenue), self.wm["stock"], dc)
+                                   cap_share * float(revenue), self.wm["stock"], dc,
+                                   ring_fenced_lakh=float(getattr(self, "equalisation_account_lakh", 0.0)))   # T-0081 r2 (A-EQ4)
         m = tick.month + 1
         y = tick.year + (m - 1) // 12
         m = (m - 1) % 12 + 1
@@ -784,15 +785,22 @@ class Government(BaseEngine):
         annual_subsidy = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
         annual_margin = round(12.0 * float(rat.get("margin_lakh", 0.0)), 2)
         drawn = 0.0
+        econ_line = None
         if tick.label >= "1953-01":
+            # T-0081 r2 (A-EQ1): the margin is cash to the treasury (a negative ration line, so a cheap year lowers the deficit by the
+            # margin) and is credited to the ring-fenced account; in a dear year the account pays first. The economy's ledger sees the
+            # whole flow (subsidy - margin), whoever finances it; the deficit sees only what the account does not pay.
             from ..kits import ration as rt
             ration_line, drawn, self.equalisation_account_lakh = rt.equalisation_step(
                 self.equalisation_account_lakh, annual_subsidy, annual_margin
             )
+            econ_line = round(annual_subsidy - annual_margin, 2)
         else:
             ration_line = annual_subsidy
+        if econ_line is None:
+            econ_line = ration_line
         if rat:
-            doc["ration"] = {"subsidy_lakh": ration_line, "gross_subsidy_lakh": annual_subsidy,
+            doc["ration"] = {"subsidy_lakh": ration_line, "gross_subsidy_lakh": annual_subsidy, "econ_line_lakh": econ_line,
                              "drawn_from_account_lakh": drawn, "margin_lakh": annual_margin,
                              "equalisation_account_lakh": round(self.equalisation_account_lakh, 2),
                              "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
@@ -809,7 +817,7 @@ class Government(BaseEngine):
                          "source": f"budget:{tick.year}"})
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
-                         "head": RATION_HEAD, "lakh": ration_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
+                         "head": RATION_HEAD, "lakh": econ_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
         self.ledger_rows = rows
         fin = self._plan_financing(world, tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), revenue, doc["spending_lakh"], rng, res)
         doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"], "rate": round(fin["rate"], 5)}

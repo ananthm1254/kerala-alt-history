@@ -50,17 +50,20 @@ def service_lakh(stock_lakh: float, rate: float) -> float:
 
 
 def waterfall_deposits(deficit_lakh: float, gov_deposits_lakh: float, cover_months: float | None, revenue_lakh: float, spending_lakh: float,
-                       market_capacity_lakh: float, wm_outstanding_lakh: float = 0.0, cfg: dict | None = None) -> dict:
+                       market_capacity_lakh: float, wm_outstanding_lakh: float = 0.0, cfg: dict | None = None,
+                       ring_fenced_lakh: float = 0.0) -> dict:
     """Claude's reading of E1 (a) (T-0078 item 3, A-DF6): the reserves are the Reserve Bank's, so "the reserve first" is the government's own cash.
     (1) the treasury's deposits at the RBK, down to a working buffer, while the RBK's cover is at least `floor_months` (a monetary limit, not a
     claim on the reserves); (2) rupee market loans up to `market_capacity_lakh`; (3) RBK ways and means, the outstanding advance capped at
     `wm_cap_share` of revenue; (4) the rest: with `print_remainder` (the user's choice, 2026-11-01, A-DF7) the RBK takes ad hoc treasury bills
-    for it (`monetised`, money creation, no cap), otherwise it stays `unfunded` (the declared overdraft)."""
+    for it (`monetised`, money creation, no cap), otherwise it stays `unfunded` (the declared overdraft).
+    T-0081 r2 (A-EQ4): ``ring_fenced_lakh`` (the food price-equalisation account) is part of the deposits but is not available to the deficit:
+    the draw is from the deposits above the buffer AND above the ring-fenced balance."""
     c = {**DEFAULTS, **(cfg or {})}
     d = max(0.0, float(deficit_lakh))
     open_ = cover_months is None or float(cover_months) >= c["floor_months"]
     buffer = c["treasury_buffer_months"] * max(0.0, float(spending_lakh)) / 12.0
-    from_dep = min(d, max(0.0, float(gov_deposits_lakh) - buffer)) if open_ else 0.0
+    from_dep = min(d, max(0.0, float(gov_deposits_lakh) - max(0.0, float(ring_fenced_lakh)) - buffer)) if open_ else 0.0
     rest = d - from_dep
     market = min(rest, max(0.0, float(market_capacity_lakh)))
     room = max(0.0, c["wm_cap_share"] * max(0.0, float(revenue_lakh)) - max(0.0, float(wm_outstanding_lakh)))
@@ -72,11 +75,4 @@ def waterfall_deposits(deficit_lakh: float, gov_deposits_lakh: float, cover_mont
             "buffer_lakh": round(buffer, 6), "wm_room_lakh": round(room, 6), "deposit_draw_open": bool(open_)}
 
 
-def apply_equalisation_to_subsidy(subsidy_lakh: float, account_balance: float) -> tuple[float, float, float]:
-    """T-0081 item 4 (C2): Pay subsidy from food price-equalisation account first.
-    Returns (remaining_subsidy_lakh, drawn_lakh, new_account_balance)."""
-    bal = max(0.0, float(account_balance))
-    sub = max(0.0, float(subsidy_lakh))
-    drawn = min(sub, bal)
-    return round(sub - drawn, 6), round(drawn, 6), round(bal - drawn, 6)
 
