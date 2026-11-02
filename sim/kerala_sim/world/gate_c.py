@@ -281,6 +281,26 @@ def summarise_digest(results: list) -> dict:
             for party, (nm, _) in d.items():
                 lead.setdefault(y, {}).setdefault(party, {})[nm] = lead.setdefault(y, {}).setdefault(party, {}).get(nm, 0) + 1
     out["party_heads_by_year_seed_counts"] = lead
+    out["equalisation_account_lakh"] = mean_by("equalisation_account")
+    out["plan_outlay_lakh"] = mean_by("plan", "outlay_lakh")
+    for mov in ("tamil_taluk", "canara"):
+        out[f"mov_{mov}_support"] = mean_by(f"mov_{mov}", "support")
+        out[f"mov_{mov}_radicalism"] = mean_by(f"mov_{mov}", "radicalism")
+        dem_acc = {}
+        for r in results:
+            for y, d in (r.get("digest", {}).get(f"mov_{mov}") or {}).items():
+                dem = d.get("demand")
+                if dem:
+                    dem_acc.setdefault(y, {}).setdefault(dem, 0)
+                    dem_acc[y][dem] += 1
+        out[f"mov_{mov}_demand_counts"] = dem_acc
+    ttnc_seats = [r.get("digest", {}).get("ttnc_seats_1956") for r in results if r.get("digest", {}).get("ttnc_seats_1956") is not None]
+    if ttnc_seats:
+        out["ttnc_seats_1956_mean_min_max"] = [round(float(np.mean(ttnc_seats)), 2), min(ttnc_seats), max(ttnc_seats)]
+    canon_seed = results[0]["seed"] if results else None
+    for r in results:
+        if r["seed"] == canon_seed:
+            out["canon_seed_negotiations_1953"] = r.get("digest", {}).get("negotiations", {}).get("1953", {})
     return out
 
 

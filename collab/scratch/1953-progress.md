@@ -54,7 +54,16 @@
   - All T-0081 tests and parity tests pass (19 passed)
 
 ## Item 6: Ensemble
-- **Status:** Pending
+- **Status:** Done
+- **Run command:**
+  `cd sim; PYTHONPATH=. & C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe -m kerala_sim.world.gate_c ensemble runs/_p1953_built 30 15 --steer steer/1953.yaml`
+- **Output:** `sim/runs/_p1953_built/` (summary.json, digest_seeds.json, seeds.json, forks.json, chosen.json)
+- **Result:** 30 seeds ran cleanly from 1953-01 to 1956-12. The only halt across all 30 seeds was the 1956-02 general election. All digest metrics populated.
 
 ## Item 7: Full suite and final report
-- **Status:** Pending
+- **Status:** Done
+- **Test suite:** `pytest tests -q -n auto --dist loadgroup` (886 passed in 286s).
+- **Canon parity:** `pytest tests/test_canon_parity_B.py tests/test_parity_1951.py -q` (4 passed).
+- **Assumptions:** Logged A-RG1..A-RG11, A-EQ1..A-EQ3, A-PL1..A-PL3 in `sim/ENGINES.md`.
+- **Report:** Written to `collab/reports/T-0081.md`.
+
