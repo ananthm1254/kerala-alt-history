@@ -16,6 +16,11 @@ so in the commit message.*
 tweak to a parameter file or test. Work with more to build goes to Antigravity as a task: new modules, engines and
 multi-file features.
 
+**Longer builds go to a Sonnet subagent, not Gemini (user, 2026-11-02):** Gemini 3.8 Flash is not as good as Sonnet on
+long multi-item builds (new engines, a year's build batch such as T-0081). Those run as a Claude Code Sonnet subagent in
+a worktree, under the spawn cap. Antigravity keeps research sweeps, mechanical code, short single-module tasks and long
+sim runs.
+
 ## The board
 - `collab/tasks/T-NNNN-<slug>.md`: one file per task, written by Claude from `collab/tasks/_TEMPLATE.md`.
 - `collab/reports/T-NNNN.md`: the worker's report (what was done, files changed, commands and run ids, doubts).
@@ -89,8 +94,8 @@ what you have'), not re-run.
 ## Models (the task's `model:` line; `agy models` lists them)
 User direction, 2026-10-21: agy's Claude models may be used until their quota runs out, then fall back to Gemini.
 **Google gives Claude models on Antigravity much smaller limits than Gemini Flash**, so Gemini is the workhorse.
-- `gemini-3.8-flash-high`: default for almost everything: research, verification, data plumbing, code, sim runs,
-  bulk drafts. Tell it explicitly to cite as it goes (a URL fetched in the run for every `[S]`), or it tags from
+- `gemini-3.8-flash-high`: default for agy work: research, verification, data plumbing, short or mechanical code, sim
+  runs, bulk drafts (longer builds go to a Sonnet subagent; see the size rule above). Tell it explicitly to cite as it goes (a URL fetched in the run for every `[S]`), or it tags from
   memory (R-0001). Also tell it to copy the exact URL it opened, never a tidied or guessed one: T-0025 read the right
   CBSL file but cited a 404 path. Claude checks the dispatcher's UNSEEN list at review and lowers those lines to [W].
   **A fetched URL is not enough** (T-0026): Gemini adds details that the page it cites doesn't state, such as exact
