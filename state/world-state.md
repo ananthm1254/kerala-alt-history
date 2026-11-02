@@ -51,7 +51,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     30 seeds 1952-56): premises A1-A4 (prohibition, toddy, coir machines, nuclear), the 1956 election (B), the elected senate
     (C), the government's 1952 agenda from the decision layer (D), deficit financing and the ration (E), the 1952 menus (F).
     Real 1952 research T-0077 dispatched to agy; its *(to check)* facts wait on it. Method fix A-CT14 (tax-step churn).
-- **1953 proposal part 1 approved as recommended 2026-11-02** (`timeline/1953/_year.md`; steer `sim/steer/1953.yaml`, status approved). Next: the builds in `collab/tasks/T-0081-1953-builds.md` (T-0081: language movements D2/D3, food price-equalisation account C2, plan headline outlay B4, the 1953 menus E1, CGF and IOC facts E3/E4); the fact-check of `research/real/1953.md`; then the 1953 month run (seed 1953) and the month batch.
+- **1953 proposal part 1 approved as recommended 2026-11-02** (`timeline/1953/_year.md`; steer `sim/steer/1953.yaml`, status approved). Fact-check done 2026-11-02 (IOC recognition moved to April 1953). Builds T-0081 merged 2026-11-02 (a6241ec; ensemble `sim/runs/_p1953_built_r2`: TTNC about 9 of the 11 Tamil-taluk seats in 1956; the equalisation account turns 1955 into a small surplus). Next: the 1953 month run (seed 1953) and the month batch. Open data point: the seat table gives Devikulam and Peerumade only 2% non-Malayalam speakers.
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
