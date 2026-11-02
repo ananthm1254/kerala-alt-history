@@ -121,7 +121,7 @@ missing: the people, and how the plan is presented.
 
 | # | Question | Options | Evidence | Recommended |
 |---|---|---|---|---|
-| B1 | **Deputy chairman** (full-time, an economist) | (a) **P. J. Thomas** (◇, real, b. 1895 at Kuravilangad, Kottayam): Oxford D.Phil. (1924), taught in Ceylon (1924–27), professor of economics at Madras (1927–42), economic adviser to the Madras government (1942). In our history he became India's first economic adviser in the Finance Ministry. Here, a Travancore-born economist in a sovereign Kerala plausibly comes home. (b) a ◆ invented economist. (c) a civil servant from the Finance department | Sources: [Wikipedia](https://en.wikipedia.org/wiki/P._J._Thomas,_Parakunnel), [CDS](https://cds.edu/?p=142162) (search summaries; birth year 1893 or 1895) | **(a)** |
+| B1 | **Deputy chairman** (full-time, an economist) | (a) **P. J. Thomas** (◇, real, b. 25 February 1895 at Kuravilangad, Kottayam): Oxford D.Phil. (1924), taught in Ceylon (1924–27), professor of economics at Madras (1927–42), member of the Madras Legislative Council (1937–42). In our history he was Adviser in the Finance Department of the Government of India (1942–48). *(Corrected at the fact-check, 2026-11-02: not economic adviser to the Madras government; the "first economic adviser" title is unsourced.)* Here, a Travancore-born economist in a sovereign Kerala plausibly comes home. (b) a ◆ invented economist. (c) a civil servant from the Finance department | Sources: [Wikipedia](https://en.wikipedia.org/wiki/P._J._Thomas,_Parakunnel), [CDS](https://cds.edu/?p=142162) (checked 2026-11-02; [RAS](https://ras.org.in/the_intellectual_legacy_of_an_early_development_economist)) | **(a)** |
 | B2 | **The board's young economist** | (a) **K. N. Raj** (◇, real, b. 13 May 1924, Thrissur district) as chief of the board's economic division. In our history he drafted parts of India's First Plan and was assistant chief at India's Planning Commission (April 1950–September 1953). Here he does that work for Kerala. (b) leave him to his real Delhi career | [CDS biography](https://cds.edu/?p=146063), [Wikipedia](https://en.wikipedia.org/wiki/K._N._Raj) | **(a)**. It is the same job, in his own country |
 | B3 | **The members for industry, agriculture and labour** | (a) ◆ names I propose with the month pages (one from KIRI, one from the agriculture department, one a labour figure acceptable to the unions); (b) real people only, after research | No real 1953 Kerala figure is obvious for each seat, and research would cost a task | **(a)** |
 | B4 | **How the plan is presented** | (a) **a published plan in July 1953 with a headline outlay**: the engines' five-year public outlay at the ensemble mean, split by the plan's sector shares. It is revised at the 1956 mid-term review. (b) shares only, with no headline figure | India's First Plan had a headline public outlay of Rs 2,069 crore (1952.md). A plan without a figure reads oddly in an encyclopaedia | **(a)**. The figure is computed, not set |
@@ -137,7 +137,7 @@ Kerala's position differs.
 - **Its issue price was cut in 1952, not raised.** The ration costs it most in 1953, Rs 385 lakh at the world rice peak
   (A).
 - **The glut then does the work.** Asian rice moves from shortage to oversupply from 1953 [S], and Burma offered India
-  rice at £60, later £50, a ton [S]. By 1955 a maund of ration rice costs the state less than it charges.
+  rice at £60 a ton (August 1953) [S], later £50 [W]. By 1955 a maund of ration rice costs the state less than it charges.
 
 | # | Question | Options | Recommended |
 |---|---|---|---|
@@ -148,12 +148,12 @@ Kerala's position differs.
 This is the year your direction 4 starts to bite.
 - **What happened in real India** [S]:
   - Andhra State formed on 1 October 1953.
-  - Nehru set the States Reorganisation Commission's terms of reference on 22 December 1953 (Fazl Ali, Kunzru and K. M.
-    Panikkar).
+  - Nehru announced the States Reorganisation Commission on 22 December 1953 (Fazl Ali, Kunzru and K. M. Panikkar); the
+    Home Ministry's resolution followed on 29 December.
 - **Real Travancore-Cochin.**
-  - The A. J. John ministry fell on 23 September 1953 when the Travancore Tamil Nadu Congress withdrew support over the
-    Tamil taluks [S].
-  - The Marthandam firing came in August 1954 *(to check)*.
+  - The A. J. John ministry fell on 23 September 1953 when the Travancore Tamil Nadu Congress withdrew support over policy
+    toward the Tamil-speaking areas [C]; the Assembly was dissolved that night.
+  - The Marthandam and Puthukkadai firings came on 11 August 1954 [S].
 - **Here,** the same Tamil taluks of south Travancore and the high ranges are Kerala's, under the 1947 language
   settlement and the [[Kerala Official Languages Act 1952]]. The SRC has no power over them, but Madras's Tamil parties
   and the taluks' own leaders will look to it. Canara's Kannada and Tulu speakers will watch Mysore.
@@ -161,7 +161,7 @@ This is the year your direction 4 starts to bite.
 | # | Question | Options | Recommended |
 |---|---|---|---|
 | D1 | **Kerala's public position on the SRC** (December) | (a) **a statement that Kerala's frontiers are not a matter for an Indian commission, with an offer of talks under the Treaty of Friendship on minority rights on both sides of the border** (Malayalis in Madras's Nilgiris and Gudalur, Tamils and Kannadigas in Kerala); (b) silence; (c) offer a joint boundary commission | **(a)**. It holds sovereignty and gives India a channel |
-| D2 | **A Tamil-taluk movement in the engines** | (a) **build it**: a movement in the politics engine for the southern taluks and the high ranges, fed by the Andhra and SRC news, by the taluks' language grievance and by Madras's Tamil parties. Its party is the real Travancore Tamil Nadu Congress (◇: founded 1945 in our history *(to check)*). It can contest seats, call hartals and press for autonomy or a transfer, and the engines draw how far it goes; (b) leave it to the existing communal and hartal hazards | **(a)**. Without it the engines cannot produce the flashpoint you asked for |
+| D2 | **A Tamil-taluk movement in the engines** | (a) **build it**: a movement in the politics engine for the southern taluks and the high ranges, fed by the Andhra and SRC news, by the taluks' language grievance and by Madras's Tamil parties. Its party is the real Travancore Tamil Nadu Congress (◇: founded at Nagercoil in December 1945 as the All Travancore Tamilian Congress, renamed in 1946). It can contest seats, call hartals and press for autonomy or a transfer, and the engines draw how far it goes; (b) leave it to the existing communal and hartal hazards | **(a)**. Without it the engines cannot produce the flashpoint you asked for |
 | D3 | **Canara** | (a) **the same movement model for a Kannada and Tulu body in Canara**, weaker (identity 0.2 in Canara); (b) Tamil taluks only for now | **(a)**, both built together |
 
 ---
@@ -187,7 +187,7 @@ dry-dock loan (January 1954).
 | E1 | **The menus** | (a) as above; (b) change any weight | **(a)** |
 | E2 | **The coronation and the Prime Ministers' conference** (2 June; 3–9 June [S]) | (a) **the Maharaja at the coronation (approved F2 in 1952); Pattom at the Prime Ministers' conference with Nehru and Bogra**; (b) the Maharaja only | **(a)**. Kerala is a full member |
 | E3 | **The Commonwealth Games Federation** | (a) **apply** (the registry has it "undecided"); with the cgf menu above, Vancouver 1954 becomes possible; (b) not yet | **(a)** |
-| E4 | **The IOC recognition month** (left open in 1952) | (a) **February 1953**, at the first IOC executive meeting after Helsinki *(to check)*; (b) leave it undated | **(a)** |
+| E4 | **The IOC recognition month** (left open in 1952) | (a) **at the first IOC executive meeting after Helsinki**: April 1953 (Executive Board 15–16 April, Session 17–20 April, Mexico City [W]; drafted as February, corrected at the fact-check); (b) leave it undated | **(a)** |
 | E5 | **The Korean armistice** (27 July [S]) | (a) **the Red Cross team comes home; Kerala welcomes the armistice and offers nothing to the repatriation commission** (India chairs it); (b) offer medical staff to the commission | **(a)** |
 | E6 | **Atoms for Peace** (8 December [S]) | (a) **welcome it; no change to the no-programme premise (A4) until the Geneva conference of 1955**; (b) open an Atomic Energy Board now | **(a)** |
 
@@ -196,7 +196,7 @@ dry-dock loan (January 1954).
 ### F. Premises and open points carried from 1952
 | # | Question | Options | Recommended |
 |---|---|---|---|
-| F1 | **Malayalam cinema** | (a) **Kerala's own industry**: the real studios were already in Travancore (Udaya at Alappuzha, Merryland at Thiruvananthapuram *(to check dates)*), so they stay; processing and some shooting in Madras until a Kerala laboratory is a catalogue choice; the real films of 1953 (*Velakkaran*, *Thiramala*, *Sheriyo Thetto* *(to check)*) are made here; (b) the industry stays in Madras, as in our history | **(a)** |
+| F1 | **Malayalam cinema** | (a) **Kerala's own industry**: the real studios were already in Travancore (Udaya at Alappuzha, 1947; Merryland at Nemom, Thiruvananthapuram, 1950 or 1951), so they stay; processing and some shooting in Madras until a Kerala laboratory is a catalogue choice; the real films of 1953 (*Velakkaran*, *Thiramala*, *Sheriyo Thetto* at Udaya, *Genova*, *Lokaneethi*, *Ponkathir*) are Kerala productions; (b) the industry stays in Madras, as in our history | **(a)** |
 | F2 | **The Cold War and the CPK** | (a) **Stalin's death and the CPI's Madurai congress** (27 December 1953 to 4 January 1954 [S]) **reach the CPK as news events and through the covert-actor model (J2)**; the CPK's line is the engine's draw; (b) a pinned turn toward the Soviet line of peaceful coexistence | **(a)** |
 
 ---
@@ -257,9 +257,8 @@ dry-dock loan (January 1954).
    - the language movements for the Tamil taluks and Canara (D2, D3), with their news links to Andhra and the SRC;
    - the food price-equalisation account (C2);
    - the plan's headline outlay (B4).
-3. Fact-check `research/real/1953.md`. Its pages could not be opened here: en.wikipedia.org, niyamasabha.org and
-   archive.org failed to resolve, so the fact-checker needs those hosts allowed. Any item whose facts change comes back
-   to you.
+3. Fact-check `research/real/1953.md`: **done 2026-11-02** (corrections in B1, C, D, E4 and F1 above; E4 moves to April 1953,
+   the month of the first IOC meeting after Helsinki, which was the approved intent).
 4. The 1953 month run (seed 1953), then the pages `timeline/1953/01`–`12` for batch approval.
 
 ## The year in brief

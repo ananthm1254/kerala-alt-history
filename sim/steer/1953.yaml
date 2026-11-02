@@ -20,7 +20,7 @@ directives: []
 shocks: []
 proposals:
   # B: the Planning Board's people and the plan's presentation
-  - {id: plan-deputy-chairman, item: B1, value: {name: P. J. Thomas, marker: "◇", from: "1953-01", note: "fact-check pending (birth year 1893 or 1895)"}}
+  - {id: plan-deputy-chairman, item: B1, value: {name: P. J. Thomas, marker: "◇", born: "1895-02-25", from: "1953-01"}}
   - {id: plan-economic-division, item: B2, value: {name: K. N. Raj, marker: "◇", role: chief of the economic division, from: "1953-01"}}
   - {id: plan-members, item: B3, value: "three ◆ members (industry from KIRI, agriculture department, a labour figure acceptable to the unions), named with the month pages"}
   - {id: plan-headline-outlay, item: B4, value: {published: "1953-07", outlay: computed, basis: "five-year public outlay at the ensemble mean, split by the plan's sector shares", revised: "1956 mid-term review"}, build: T-0081}
@@ -35,10 +35,10 @@ proposals:
   - {id: menus-1953, item: E1, value: "the seven menus in timeline/1953/_year.md section E, written to params/negotiations/1953.yaml", build: T-0081}
   - {id: coronation, item: E2, value: "the Maharaja at the coronation (2 June); Pattom at the Prime Ministers' conference (3-9 June) with Nehru and Bogra"}
   - {id: cgf-application, item: E3, value: {apply: true, menu: cgf}, build: T-0081}
-  - {id: ioc-recognition-month, item: E4, value: {month: "1953-02", note: "to check"}, build: T-0081}
+  - {id: ioc-recognition-month, item: E4, value: {month: "1953-04", note: "first IOC meeting after Helsinki: Executive Board 15-16 Apr, Session 17-20 Apr 1953, Mexico City [W]; drafted as 1953-02, corrected at the fact-check 2026-11-02"}, build: T-0081}
   - {id: korean-armistice, item: E5, value: "the Red Cross team comes home; Kerala welcomes the armistice and offers nothing to the repatriation commission"}
   - {id: atoms-for-peace, item: E6, value: "welcomed; premise A4 (no programme) holds until the Geneva conference of 1955"}
   # F: premises carried from 1952
-  - {id: malayalam-cinema, item: F1, value: "Kerala's own industry (Udaya, Merryland); processing in Madras until a Kerala laboratory is chosen; the real 1953 films made here (to check)"}
+  - {id: malayalam-cinema, item: F1, value: "Kerala's own industry (Udaya 1947, Merryland 1950-51); processing in Madras until a Kerala laboratory is chosen; the real 1953 films are Kerala productions"}
   - {id: cold-war-cpk, item: F2, value: "Stalin's death and the CPI's Madurai congress reach the CPK as news and through J2; the CPK's line is the engine's draw"}
 decisions: []
