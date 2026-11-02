@@ -1,0 +1,107 @@
+[
+  {
+    "source": "dated:ceylon_hartal:1953-08",
+    "event": {
+      "grievance": {
+        "prices": 0.05
+      },
+      "salience": {
+        "econ": 0.04
+      }
+    },
+    "left": 1,
+    "id": "ceylon_hartal",
+    "issue": "prices"
+  },
+  {
+    "source": "hazard:kannada:1953-08",
+    "event": {
+      "grievance": {
+        "language": 0.15
+      },
+      "target": {
+        "language": [
+          "other"
+        ],
+        "division": [
+          "canara"
+        ]
+      }
+    },
+    "left": 2
+  },
+  {
+    "source": "dated:andhra_state:1953-10",
+    "event": {
+      "grievance": {
+        "language": 0.15
+      },
+      "salience": {
+        "identity": 0.05
+      },
+      "target": {
+        "language": [
+          "other"
+        ],
+        "division": [
+          "travancore",
+          "canara"
+        ]
+      }
+    },
+    "left": 3,
+    "id": "andhra_state",
+    "issue": "language"
+  },
+  {
+    "source": "bus:bank_failed:ev-1953-11-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 4
+  },
+  {
+    "source": "k7:ussr_trade_1953:1953-11",
+    "event": {
+      "approval": 0.003
+    },
+    "left": 1
+  },
+  {
+    "source": "dated:src_announced:1953-12",
+    "event": {
+      "grievance": {
+        "language": 0.12
+      },
+      "salience": {
+        "identity": 0.05
+      },
+      "target": {
+        "language": [
+          "other"
+        ],
+        "division": [
+          "travancore",
+          "canara"
+        ]
+      }
+    },
+    "left": 5,
+    "id": "src_announced",
+    "issue": "language"
+  },
+  {
+    "source": "dated:cpi_madurai:1953-12",
+    "event": {
+      "salience": {
+        "bloc": 0.04
+      }
+    },
+    "left": 5,
+    "id": "cpi_madurai",
+    "issue": "cold_war"
+  }
+]

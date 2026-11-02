@@ -119,8 +119,9 @@ def expected_support(house, bill: Bill, sq, P: dict) -> float:
     return ay / max(ay + no, 1e-9)
 
 
-def council_division(house, bill: Bill, sq, P: dict, rng, question: str) -> dict:
-    """The State Council: elected members follow their party's line; Crown nominees vote their own position."""
+def council_division(house, bill: Bill, sq, P: dict, rng, question: str, oppose_beyond: float | None = None) -> dict:
+    """The State Council: elected members follow their party's line; Crown nominees vote their own position. With `oppose_beyond`
+    (the Senate's conventions, A-SN8), a member on a "no" line votes no only if the bill costs him more than that utility, else abstains."""
     w = weights(bill, P)
     s = bill.vec()
     ln = lines(house, bill, sq, P)
@@ -134,6 +135,8 @@ def council_division(house, bill: Bill, sq, P: dict, rng, question: str) -> dict
             line = ln.get(c["party"], "free")
             if c["party"] == "crown_nominee" and P["state_council"].get("nominees") == "government"                     and bill.is_gov() and float(bill.shift.get("crown", 0.0)) > -0.05:
                 v = "aye"                                # appointed on the government's advice (Ceylon 1947)
+            elif line == "no" and oppose_beyond is not None:
+                v = "no" if utility(c["pos"], sq, s, w) < -oppose_beyond else "abstain"
             elif line in ("aye", "no", "abstain"):
                 v = line
             else:

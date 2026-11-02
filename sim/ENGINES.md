@@ -736,3 +736,10 @@ Parameters: `sim/params/negotiations/1953.yaml`, `sim/params/news_1953.yaml`, `s
 | A-PL2 | Outlay projection annual growth rate = 4% (`params/plan.yaml: outlay_growth_rate: 0.04`) | 0.02-0.08 | weak: Claude's judgement |
 | A-PL3 | Outlay sector allocation (`outlay_by_sector_lakh`): splits `outlay_lakh` using the plan's sector shares (`plan.shares`). Computed dynamically, never hand-tuned | | B4 approved |
 
+## Decisions after the first 1953 run (user and Claude, 2026-11-03)
+| Id | Assumption | Range | Source |
+|---|---|---|---|
+| A-SN8 | Senate conventions (user): money and routine bills pass the Senate without a division; on contested bills a senator on a party "no" line votes no only if the bill costs him more than 0.10 in utility (5 x the abstention band A-LG-V1), otherwise abstains. Amendment bills are always divided on | 0.05-0.20 | weak: Claude's judgement; models: House of Lords money-bill and Salisbury conventions, Seanad Éireann practice |
+| A-CT-M1 | Other backward classes (user: Kerala unlikely to follow India before Mandal, applied in India 1990): before 1990 the backward-classes commission needs caste grievance > 0.16 and SNDP or Dalit-body organisation > 2.0, twice the post-1990 condition | x1.5-x3 | weak: Claude's judgement |
+| A-GV29b | The government's `when` channels include `year` (so an entry can follow a dated outside event) | — | method |
+| A-MMP1 | MMP when enacted (user design 2026-11-03): 160 constituencies + 80 compensatory list seats, statewide Sainte-Laguë, 5% threshold or 3 constituencies; overhang kept, not compensated, as in the German law of 1953-56 (Claude's detail). Not built yet: the bill comes in 1956 after the election (user) and needs an Art. 200 amendment | — | user; Bundeswahlgesetz 1953/1956 |

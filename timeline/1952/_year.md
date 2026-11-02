@@ -84,6 +84,8 @@ the senate is made. The legislature engine has no senate, so it is a build eithe
 | C3 | **Terms and powers** | (a) **six-year terms, half renewed every three years**; a delay of six months on ordinary bills and one month on money bills; constitutional amendments need both houses; (b) a five-year term, elected with the Assembly | (a) is the Australian and Irish pattern of a revising house. (b) makes the senate a shadow of each general election | **(a)** |
 | C4 | **The first election** | (a) **March 1953**: the rolls are made in 1952, the State Council sits until then, and half the senators (by lot) retire in March 1956; (b) with the general election of February 1956, the State Council sitting until then; (c) late 1952 | (b) leaves the old council five years past the Constitution that abolished it. (a) gives a mid-term test of the ministry, which the engines will draw | **(a)** |
 
+*Revised by the user on 2026-11-03: the Senate has 50 seats, 35 elected by STV (Travancore 16, Malabar 11, Cochin 4, Canara 4) and 15 nominated by the Maharaja on the government's advice, voting with the party that appointed them. Art. 51 of the Constitution was revised to match (division C32 redrawn). The approved 1952 months are unaffected: the first Senate sits from March 1953.*
+
 ---
 
 ### D. What the government does in 1952 (the decision layer; not canon)

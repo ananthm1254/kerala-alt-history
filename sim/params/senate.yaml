@@ -5,11 +5,15 @@ values:
   active_from: "1952-01"            # the State Council passes every bill from here until the first senate sits (canon gives it no recorded votes)
   first_election: "1953-03"
   renewal_months: 36                # half renewed every three years
-  seats: {travancore: 18, cochin: 5, malabar: 13, canara: 4}      # C1 (a), approved
+  seats: {travancore: 16, cochin: 4, malabar: 11, canara: 4}      # elected by STV; user 2026-11-03 (50 seats: 35 elected + 15 nominated), revising C1 (a) T18 C5 M13 Ca4
+  nominated: 15                     # user 2026-11-03: nominated by the Maharaja on the government's advice; vote with the appointing party (A-SN9)
+  nominated_short: 7                # A-SN9 (weak): nominees of the first Senate who take the three-year term, by lot (7 of 15, the odd seat to the long term)
   delay_months: {ordinary: 6, money: 1}                           # C3 (a), approved
   amendments_need_both_houses: true
   tau: 0.6                          # A-SN1 (weak): transfer distance scale; weight = exp(-d / tau) on the party position axes
   within_party: 0.75                # A-SN2 (weak): share of an eliminated candidate's votes that stays in the party
   exhaust: 0.08                     # A-SN3 (weak): share of transferred votes that exhaust (no further preference)
   noise_sd: 0.015                   # A-SN4 (weak): SD of the log-share noise on each division party vote (senate turnout differs from the Assembly's)
+  conventions: true                 # A-SN8 (user 2026-11-03): money and routine bills pass without a division; parties oppose contested bills only when far from them
+  oppose_beyond: 0.10               # A-SN8 (weak): a senator on a party "no" line votes no only if the bill costs him more than this utility (5 x the abstention band A-LG-V1), else abstains
   min_share: 0.01                   # A-SN5 (weak): a party below this share of a division fields no slate

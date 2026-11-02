@@ -794,7 +794,9 @@
   kind: institution
   origin: transplant
   real: {kerala: "Kumara Pillai Commission, appointed Jul 1964, report 1965, applied 1966", india: null}
-  available: {from: "1952-01", requires: [community.chapter_reserved_seats], when: "g_caste > 0.08 and (org_sndp > 1.0 or org_dalit_bodies > 1.0)"}
+  # User 2026-11-03: Kerala is unlikely to follow India on other backward classes before Mandal (India applied it in 1990). Before 1990
+  # the commission needs twice the grievance and organisation (A-CT-M1, weak: Claude's judgement); from 1990 the original condition.
+  available: {from: "1952-01", requires: [community.chapter_reserved_seats], when: "(year >= 1990 and g_caste > 0.08 and (org_sndp > 1.0 or org_dalit_bodies > 1.0)) or (year < 1990 and g_caste > 0.16 and (org_sndp > 2.0 or org_dalit_bodies > 2.0))"}
   importance: normal
   controversy: 0.3
   stances: {community: {avarna: 0.5, bonded: 0.4}, orgs: {"org:sndp": 0.4}}

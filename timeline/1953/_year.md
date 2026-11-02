@@ -2,7 +2,7 @@
 period: 1953
 status: approved (part 1)          # skeleton -> proposed (year proposal for the user) -> approved
 summary: "Year proposal for 1953, part 1: a quiet year at home (the senate's first election, the First Five-Year Plan, the ME 1129 budget at the rice-price peak) and a loud one next door (Stalin's death, the Korean armistice, Ceylon's hartal, Andhra and the States Reorganisation Commission)."
-sim_runs: [kickoff-1953-s1953, p1953-preview (sim/runs/_p1953_preview)]
+sim_runs: [kickoff-1953-s1953, p1953-preview (sim/runs/_p1953_preview), p1953-built-r2 (sim/runs/_p1953_built_r2), world-1953-01_1953-12-steer-s1953]
 months: [1953/01, 1953/02, 1953/03, 1953/04, 1953/05, 1953/06, 1953/07, 1953/08, 1953/09, 1953/10, 1953/11, 1953/12]
 ---
 

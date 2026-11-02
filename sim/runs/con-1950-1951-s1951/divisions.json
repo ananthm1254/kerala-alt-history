@@ -2133,28 +2133,28 @@
   "id": "C32",
   "month": "1951-01",
   "article": "51",
-  "question": "Arts. 51-56, an elected Senate in place of the State Council",
+  "question": "Arts. 51-56, a Senate of 35 elected and 15 nominated members in place of the State Council",
   "mover": "government",
   "house": "old",
   "canon_bound": false,
   "major": true,
   "shift": {
-   "crown": -0.28,
-   "social": 0.15
+   "crown": -0.19,
+   "social": 0.1
   },
-  "reason": "the senate option less the status quo",
-  "result": "carried 117–16 (18 abstentions; rebels: M. Velayudhan Asan (KSC, abstain); O. R. Sreedharan Panicker (KSC, no); K. O. Vasudevan Unnithan (KSC, abstain); C. Kunhiraman (KSC, no); T. Prabhakaran (KSC, no); T. G. Shankara Alva (KSC, abstain) and 21 more)",
+  "reason": "A-CON7: two-thirds of the elected Senate's shift (user 2026-11-03)",
+  "result": "carried 131–13 (10 abstentions; rebels: S. Ayisha Saheb (KSC, no); M. G. Achuthan Kurup (KSC, abstain); C. R. Moideen Kutty (KSC, abstain); S. T. Raghavan Nambisan (KSC, no); P. R. Ahmed Sahib (KSC, no); M. T. Madhavan Unnithan (KSC, abstain) and 10 more)",
   "carried": true,
-  "ayes": 117,
-  "noes": 16,
-  "abstentions": 18,
-  "absent": 8,
+  "ayes": 131,
+  "noes": 13,
+  "abstentions": 10,
+  "absent": 5,
   "by_party": {
    "KSC": {
-    "aye": 105,
-    "no": 9,
-    "abstain": 18,
-    "absent": 7,
+    "aye": 118,
+    "no": 6,
+    "abstain": 10,
+    "absent": 5,
     "walkout": 0
    },
    "LIST": {
@@ -2165,10 +2165,10 @@
     "walkout": 0
    },
    "CPK": {
-    "aye": 12,
+    "aye": 13,
     "no": 0,
     "abstain": 0,
-    "absent": 1,
+    "absent": 0,
     "walkout": 0
    },
    "ML": {
@@ -2181,82 +2181,52 @@
   },
   "rebels": [
    {
-    "name": "M. Velayudhan Asan",
+    "name": "S. Ayisha Saheb",
     "party": "KSC",
-    "seat": "Irikkur",
-    "vote": "abstain"
-   },
-   {
-    "name": "O. R. Sreedharan Panicker",
-    "party": "KSC",
-    "seat": "Kannur",
+    "seat": "Kasaragod",
     "vote": "no"
    },
    {
-    "name": "K. O. Vasudevan Unnithan",
+    "name": "M. G. Achuthan Kurup",
     "party": "KSC",
-    "seat": "Thalassery",
+    "seat": "Udma",
     "vote": "abstain"
    },
    {
-    "name": "C. Kunhiraman",
+    "name": "C. R. Moideen Kutty",
     "party": "KSC",
-    "seat": "Kuthuparamba",
+    "seat": "Dharmadom",
+    "vote": "abstain"
+   },
+   {
+    "name": "S. T. Raghavan Nambisan",
+    "party": "KSC",
+    "seat": "Beypore",
     "vote": "no"
    },
    {
-    "name": "T. Prabhakaran",
+    "name": "P. R. Ahmed Sahib",
     "party": "KSC",
-    "seat": "Nadapuram",
+    "seat": "Kondotty",
     "vote": "no"
    },
    {
-    "name": "T. G. Shankara Alva",
+    "name": "M. T. Madhavan Unnithan",
     "party": "KSC",
-    "seat": "Mangalore",
+    "seat": "Kottakkal",
     "vote": "abstain"
    },
    {
-    "name": "K. Shankara Pai",
+    "name": "C. Chathu",
     "party": "KSC",
-    "seat": "Moodabidri",
+    "seat": "Alathur",
     "vote": "no"
    },
    {
-    "name": "O. E. Usman Saheb",
+    "name": "P. C. Ouseph Mathai",
     "party": "KSC",
-    "seat": "Belthangady",
-    "vote": "abstain"
-   },
-   {
-    "name": "N. Venkatesha Pai",
-    "party": "KSC",
-    "seat": "Puttur",
+    "seat": "Chittur",
     "vote": "no"
-   },
-   {
-    "name": "R. Joseph Pinto",
-    "party": "KSC",
-    "seat": "Kaup",
-    "vote": "abstain"
-   },
-   {
-    "name": "E. R. Venkatesha Shetty",
-    "party": "KSC",
-    "seat": "Karkal",
-    "vote": "abstain"
-   },
-   {
-    "name": "R. V. Kumaran",
-    "party": "KSC",
-    "seat": "Thrissur",
-    "vote": "abstain"
-   },
-   {
-    "name": "A. Kunhi Muhammad Kutty",
-    "party": "KSC",
-    "seat": "Nattika",
-    "vote": "abstain"
    },
    {
     "name": "Panampilly Govinda Menon",
@@ -2265,85 +2235,50 @@
     "vote": "no"
    },
    {
-    "name": "C. Raghavan Kurup",
-    "party": "KSC",
-    "seat": "Thrikkakara",
-    "vote": "abstain"
-   },
-   {
-    "name": "M. George Pothen",
-    "party": "KSC",
-    "seat": "Vypin",
-    "vote": "no"
-   },
-   {
-    "name": "N. Raghavan Panicker",
-    "party": "KSC",
-    "seat": "Changanassery",
-    "vote": "abstain"
-   },
-   {
-    "name": "C. S. Chathan",
-    "party": "KSC",
-    "seat": "Aroor",
-    "vote": "abstain"
-   },
-   {
-    "name": "N. A. Sukumaran Channar",
-    "party": "KSC",
-    "seat": "Alappuzha",
-    "vote": "abstain"
-   },
-   {
-    "name": "V. Thomas Pothen",
-    "party": "KSC",
-    "seat": "Kuttanad",
-    "vote": "abstain"
-   },
-   {
     "name": "A. Gopalan",
     "party": "KSC",
     "seat": "Haripad",
-    "vote": "no"
-   },
-   {
-    "name": "R. M. Seethi Moulavi",
-    "party": "KSC",
-    "seat": "Chengannur",
-    "vote": "no"
-   },
-   {
-    "name": "R. Parameswaran Warrier",
-    "party": "KSC",
-    "seat": "Chavara",
     "vote": "abstain"
    },
    {
-    "name": "K. N. Govindan Nambiar",
+    "name": "C. Kumaran Panicker",
     "party": "KSC",
-    "seat": "Punalur",
+    "seat": "Ranni",
     "vote": "abstain"
    },
    {
-    "name": "M. Kandan",
+    "name": "S. Padmanabhan Nambisan",
     "party": "KSC",
-    "seat": "Chirayinkeezhu",
+    "seat": "Pathanapuram",
     "vote": "abstain"
    },
    {
-    "name": "R. P. Divakaran",
+    "name": "P. A. John Chacko",
     "party": "KSC",
-    "seat": "Vamanapuram",
+    "seat": "Kundara",
     "vote": "abstain"
    },
    {
-    "name": "P. Murugan Chettiar",
+    "name": "G. E. Divakaran",
     "party": "KSC",
-    "seat": "Kanniyakumari",
+    "seat": "Kazhakkoottam",
+    "vote": "abstain"
+   },
+   {
+    "name": "O. Krishnan Unnithan",
+    "party": "KSC",
+    "seat": "Vattiyoorkavu",
+    "vote": "abstain"
+   },
+   {
+    "name": "P. Mani Gnanamuthu",
+    "party": "KSC",
+    "seat": "Kalkulam North",
     "vote": "abstain"
    }
   ],
-  "consistent_with_canon": true
+  "consistent_with_canon": true,
+  "redrawn": "2026-11-03, seed 1951032"
  },
  {
   "id": "C33",
@@ -2402,42 +2337,42 @@
   "id": "C34",
   "month": "1951-03",
   "article": "77",
-  "question": "Art. 77, the electoral system as the law provides; first past the post until then",
+  "question": "Art. 77, first past the post written into the Constitution: one member for each constituency, by a simple majority",
   "mover": "government",
   "house": "new",
   "canon_bound": false,
   "major": true,
   "shift": {
    "identity": 0.35,
-   "social": -0.05
+   "social": -0.1
   },
-  "reason": "the approved option less the status quo",
-  "result": "carried 89–25 (41 abstentions; rebels: O. Joseph Mathew (KSC, abstain); N. O. Chathan (KSC, abstain); O. E. Govindan Nambiar (KSC, abstain); N. A. Chadayan (KSC, abstain); A. Joseph Ponnappan (KSC, abstain); K. Varghese Ponnappan (KSC, no))",
+  "reason": "A-CON6: the status quo entrenched (user 2026-11-03)",
+  "result": "carried 84–63 (4 abstentions; rebels: V. T. Joseph Joseph (KSC, no); G. N. Thresia (KSC, no); N. Raghavan Panicker (KSC, abstain); C. Chacko Mathew (KSC, abstain); K. A. Kunhan (KSC, abstain); E. Mani Mathai (KSC, abstain) and 2 more)",
   "carried": true,
-  "ayes": 89,
-  "noes": 25,
-  "abstentions": 41,
-  "absent": 4,
+  "ayes": 84,
+  "noes": 63,
+  "abstentions": 4,
+  "absent": 8,
   "by_party": {
    "ML": {
     "aye": 0,
-    "no": 3,
+    "no": 4,
     "abstain": 0,
-    "absent": 1,
+    "absent": 0,
     "walkout": 0
    },
    "CPK": {
     "aye": 0,
-    "no": 0,
-    "abstain": 36,
-    "absent": 1,
+    "no": 34,
+    "abstain": 0,
+    "absent": 3,
     "walkout": 0
    },
    "KSC": {
-    "aye": 89,
-    "no": 1,
-    "abstain": 5,
-    "absent": 1,
+    "aye": 84,
+    "no": 4,
+    "abstain": 4,
+    "absent": 4,
     "walkout": 0
    },
    "LIST": {
@@ -2450,33 +2385,39 @@
   },
   "rebels": [
    {
-    "name": "O. Joseph Mathew",
+    "name": "V. T. Joseph Joseph",
     "party": "KSC",
-    "seat": "Thodupuzha",
+    "seat": "Pala",
+    "vote": "no"
+   },
+   {
+    "name": "G. N. Thresia",
+    "party": "KSC",
+    "seat": "Poonjar",
+    "vote": "no"
+   },
+   {
+    "name": "N. Raghavan Panicker",
+    "party": "KSC",
+    "seat": "Changanassery",
     "vote": "abstain"
    },
    {
-    "name": "N. O. Chathan",
+    "name": "C. Chacko Mathew",
     "party": "KSC",
-    "seat": "Peerumade",
+    "seat": "Kanjirappally North",
     "vote": "abstain"
    },
    {
-    "name": "O. E. Govindan Nambiar",
+    "name": "K. A. Kunhan",
     "party": "KSC",
-    "seat": "Adoor North",
+    "seat": "Adoor",
     "vote": "abstain"
    },
    {
-    "name": "N. A. Chadayan",
+    "name": "E. Mani Mathai",
     "party": "KSC",
-    "seat": "Kovalam",
-    "vote": "abstain"
-   },
-   {
-    "name": "A. Joseph Ponnappan",
-    "party": "KSC",
-    "seat": "Padmanabhapuram",
+    "seat": "Parassala",
     "vote": "abstain"
    },
    {
@@ -2484,9 +2425,16 @@
     "party": "KSC",
     "seat": "Vilavancode",
     "vote": "no"
+   },
+   {
+    "name": "M. O. Sivan Nadar",
+    "party": "KSC",
+    "seat": "Shencottah",
+    "vote": "no"
    }
   ],
-  "consistent_with_canon": true
+  "consistent_with_canon": true,
+  "redrawn": "2026-11-03, seed 1951034"
  },
  {
   "id": "C35",

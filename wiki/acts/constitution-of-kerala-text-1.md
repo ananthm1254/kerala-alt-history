@@ -358,19 +358,25 @@ When a seat falls vacant, a by-election is held within six months, unless the As
 ### Section C. The Senate
 
 ### Article 51. The Senate
-(1) There is an elected Senate. It replaces the State Council established by the Kerala Constitution Act.
+(1) There is a Senate. It replaces the State Council established by the Kerala Constitution Act.
 
-(2) A law, the Senate Act, fixes:
-- the number of senators and their distribution among the four divisions, in proportion to population;
+(2) The Senate has fifty members:
+- thirty-five elected in the four divisions, in proportion to population;
+- fifteen nominated by the Maharaja on the advice of the Prime Minister.
+
+(3) A law, the Senate Act, fixes:
+- the distribution of the elected senators among the divisions;
 - the method of their election;
-- their terms of office.
+- the terms of office of all senators.
 
-(3) The Senate is not subject to dissolution.
+(4) The Senate is not subject to dissolution.
 
-*Models: Australia 1901, s. 7 (a senate by divisions); Ireland 1937, Art. 18; Ceylon 1946 (a senate under a statute). Kerala: the State Council of 1932. Drafting committee. Adopted January 1951 with the State Council question (20 January); 8 amendments moved, 2 adopted. Carried on a division (C32, 117–16; 27 Congress members voted against or abstained). A community-list amendment to keep the State Council with a delaying power was lost (division C33, 7–147).*
+*Models: Australia 1901, s. 7 (a senate by divisions); Ireland 1937, Art. 18 (senators nominated by the head of government); Ceylon 1946 (a senate under a statute, half of it appointed). Kerala: the State Council of 1932. Drafting committee. Adopted January 1951 with the State Council question (20 January); 8 amendments moved, 2 adopted. Carried on a division (C32, 131–13, 10 abstentions; 16 Congress members voted against or abstained). A community-list amendment to keep the State Council with a delaying power was lost (division C33, 7–147).*
 
 ### Article 52. Qualification of senators
-A person who is a citizen, at least thirty years old and on an electoral roll of the division may be elected a senator for that division.
+(1) A person who is a citizen, at least thirty years old and on an electoral roll of the division may be elected a senator for that division.
+
+(2) A person who is a citizen and at least thirty years old may be nominated a senator.
 
 *Model: Italy 1948, Art. 58 (a higher age for senators). Drafting committee. Adopted January 1951; no amendment moved.*
 
@@ -513,11 +519,11 @@ No discussion may take place in Parliament on the conduct of a judge in the disc
 ## Part V. Elections and Representation
 
 ### Article 77. The electoral system
-(1) Members of the Popular Assembly are elected by the system the law provides.
+(1) Each constituency elects one member of the Popular Assembly by a simple majority of the votes cast.
 
-(2) Until Parliament provides otherwise, each constituency elects one member by a simple majority of the votes cast.
+(2) Subject to this Article, Parliament regulates elections by law.
 
-*Models: the Basic Law, Art. 38 (the system left to law); Ireland 1937, Art. 16.2 (the system written in, which the Assembly declined). Kerala: first past the post since 1905. Electoral system committee. Taken last, as agreed in 1949, and adopted in March 1951 by the new House with the electoral question (20 March); 18 amendments moved, none adopted. Carried on a division (C34, 89–25, 41 abstentions). A CPK amendment to write German-style mixed-member proportional voting into the Constitution was lost (division C35, 36–119).*
+*Models: Ireland 1937, Art. 16.2 (the system written into the Constitution); the Basic Law, Art. 38 (the system left to law), which the Assembly declined. Kerala: first past the post since 1905. Electoral system committee. Taken last, as agreed in 1949, and adopted in March 1951 by the new House with the electoral question (20 March); 18 amendments moved, none adopted. Carried on a division (C34, 84–63, 4 abstentions). A CPK amendment to write German-style mixed-member proportional voting into the Constitution was lost (division C35, 36–119).*
 
 ### Article 78. Constituencies
 The Delimitation Commission divides each division into constituencies. Within a division, constituency populations may differ from the average by no more than one-sixth.

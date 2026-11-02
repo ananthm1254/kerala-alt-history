@@ -66,7 +66,7 @@ The Assembly took the draft article by article from January 1950, at about twelv
 - property, compensation fixed by law and the land laws protected (20 August);
 - religion and education, a secular government with Hinduism as the religion of the State, aided schools regulated and minorities protected (20 October);
 - emergency powers, with the Assembly's approval needed within thirty days (20 November);
-- an elected Senate in place of the State Council (20 January 1951).
+- a Senate of thirty-five elected and fifteen nominated members in place of the State Council (20 January 1951).
 
 The general election of February 1951 returned a new House, in which the Congress held 97 of 160 seats. The new House sat as the constituent body and finished the remaining articles. It took the electoral chapter last, keeping first past the post with any change left to statute (20 March 1951). It passed the 200th article in May.[^w51]
 

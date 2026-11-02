@@ -108,7 +108,7 @@ def class_sizes(C: dict) -> dict:
 
 
 def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict]:
-    """Elect the senate (all 40 seats at the first election) or the retiring half; update ``leg.senate`` and the
+    """Elect the senate (every seat at the first election) or the retiring half; update ``leg.senate`` and the
     House's council. Returns event dicts in the legislature's wording style."""
     C = load()
     house = leg.house
@@ -140,6 +140,28 @@ def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict
             for m in mine:
                 m["term_end"] = f"{year + 6}-{month:02d}"
         new += mine
+    # A-SN9 (user 2026-11-03): nominated senators, on the advice of the government of the day: the party of the largest governing
+    # party; six-year terms by halves; they vote with the party that appointed them, even after it leaves office
+    n_nom = int(C.get("nominated", 0))
+    if n_nom:
+        gov = [k for k in (house.gov or []) if k in pos]
+        adv = max(gov, key=lambda k: sum(1 for m in house.members if m.party == k)) if gov else None
+        if first:
+            seats_nom = n_nom
+        else:
+            seats_nom = sum(1 for m in keep if m.get("kind") == "nominee" and m["term_end"] <= iso[:7])
+            keep = [m for m in keep if not (m.get("kind") == "nominee" and m["term_end"] <= iso[:7])]
+        if adv is not None and seats_nom:
+            noms = [{"party": adv, "pos": [float(x) for x in pos[adv]], "division": "nominated", "kind": "nominee"} for _ in range(seats_nom)]
+            if first:
+                order = list(rng.permutation(len(noms)))
+                for rank, j in enumerate(order):
+                    noms[j]["term_end"] = f"{year + 3}-{month:02d}" if rank < int(C["nominated_short"]) else f"{year + 6}-{month:02d}"
+            else:
+                for m in noms:
+                    m["term_end"] = f"{year + 6}-{month:02d}"
+            new += noms
+            lots["nominated"] = {adv: seats_nom}
     sen["members"] = keep + new
     sen["history"].append({"iso": iso, "first": first, "by_division": {d: dict(r) for d, r in lots.items()}})
     leg.senate = sen
@@ -148,8 +170,12 @@ def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict
     tot = house.council_seats()
     short = lambda k: house.parties.get(k, {}).get("short", k)
     txt = ", ".join(f"{short(k)} {v}" for k, v in sorted(tot.items(), key=lambda kv: -kv[1]))
-    text = (f"The first elections to the Senate are held by single transferable vote in the four divisions; the {len(house.council)} "
+    nom_txt = ""
+    if "nominated" in lots:
+        (k, v), = lots["nominated"].items()
+        nom_txt = f" The Maharaja nominates {v} senators on the advice of the government ({short(k)})."
+    text = (f"The first elections to the Senate are held by single transferable vote in the four divisions.{nom_txt} The {len(house.council)} "
             f"senators sit as: {txt}." if first else
-            f"The half of the Senate that retires this year is elected by single transferable vote; the Senate now stands: {txt}.")
+            f"The half of the Senate that retires this year is elected by single transferable vote.{nom_txt} The Senate now stands: {txt}.")
     return [{"date": "1 March", "iso": iso, "section": "politics", "marker": f"(S: {leg.run_id})", "run_id": leg.run_id,
              "importance": "high", "links": [], "text": text}]

@@ -185,7 +185,7 @@ class Government(BaseEngine):
         the electorate, a level); literacy; edu_spend_lakh; power_shortfall; reserve_cover_months; deficit_share (the baseline budget's gap over revenue);
         firms_<sector> (firm count over its 1952 count); density_<unit> and militancy_<unit>, union_organised (labour units); org_<id> (a community organisation's
         pressure); salience_<issue>; disaster_damage; bank_failed_recently; param.<name> (a param's value at the label, absent if it is not set)."""
-        out: dict = {}
+        out: dict = {"year": tick.year}           # 2026-11-03: lets a `when` follow a dated outside event (e.g. Mandal, 1990)
         pw = getattr(world.by_key.get("politics"), "pw", None)
         if pw is not None and getattr(pw, "E", None) is not None and getattr(pw, "griev", None):
             W = pw.E.W

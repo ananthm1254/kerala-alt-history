@@ -41,4 +41,11 @@ proposals:
   # F: premises carried from 1952
   - {id: malayalam-cinema, item: F1, value: "Kerala's own industry (Udaya 1947, Merryland 1950-51); processing in Madras until a Kerala laboratory is chosen; the real 1953 films are Kerala productions"}
   - {id: cold-war-cpk, item: F2, value: "Stalin's death and the CPI's Madurai congress reach the CPK as news and through J2; the CPK's line is the engine's draw"}
+  # From the first 1953 run (world-1953-01_1953-12-steer-s1953, user 2026-11-03)
+  - {id: senate-50, item: run, value: {seats: 50, elected: {travancore: 16, malabar: 11, cochin: 4, canara: 4}, nominated: 15, nominees: "on the government's advice; six-year terms by halves; vote with the appointing party"}, build: "Claude 2026-11-03"}
+  - {id: senate-conventions, item: run, value: "money and routine bills pass the Senate without a division; party lines only on contested bills, opposing only when far from the bill, otherwise abstaining (A-SN8)"}
+  - {id: mmp-reform-1953, item: run, value: {trigger_risk: 0.39, threshold: 0.35, bill: "1956, after the election, for 1961", needs: "Art. 200 amendment (Art. 77 amended in canon: FPTP written in)", design: {constituencies: 160, list_seats: 80, method: sainte_lague, threshold: 0.05, basic_mandates: 3, overhang: "kept, not compensated (German law 1953-56)"}}}
+  - {id: reserved-seats-1954, item: run, value: {act: "Delimitation and Representation of the People Act 1954", seats: {travancore: 7, malabar: 4, cochin: 2, canara: 1}, census: 1951, castes: "named in the Act (research the 1950 Scheduled Castes Orders for Travancore-Cochin and Madras)"}}
+  - {id: scheduled-tribes, item: run, value: "no reserved seats; reviewed at the 1961 lapse of Art. 84"}
+  - {id: obc-before-mandal, item: run, value: "backward-classes commission and posts quota stay engine choices, made hard before India applies the Mandal report (1990)"}
 decisions: []

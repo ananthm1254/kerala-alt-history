@@ -42,7 +42,7 @@ from . import votes as V
 from .house import House
 from .params import AXES, MONTHS, interp, load
 
-LINKS = {"assembly": "Popular Assembly of Kerala", "council": "State Council of Kerala",
+LINKS = {"assembly": "Popular Assembly of Kerala", "council": "State Council of Kerala", "senate": "Senate of Kerala",
          "crown": "Chithira Thirunal", "act1932": "Kerala Constitution Act"}
 SECTION_LAW, SECTION_POL, SECTION_DRAW = "law", "politics", "draws"
 
@@ -921,8 +921,16 @@ class Legislature:
             b.log(iso, "council", "State Council: returned without recommendations")
             self._to_assent(b, iso, rng)
             return
+        conv = sen_mode and bool(senate_cfg.get("conventions"))
+        if conv and b.kind != "constitutional" and (b.is_money() or b.routine):
+            # A-SN8 (user 2026-11-03): by convention the Senate passes money bills and routine bills without a division
+            b.log(iso, "council", "Senate: passed without a division")
+            self._to_assent(b, iso, rng)
+            return
         house_name = "Senate" if sen_mode else "State Council"
-        div = V.council_division(self.house, b, self.sq, P, rng, f"{house_name}: motion that the bill be passed")
+        hlink = f"{LINKS['senate']}|Senate" if sen_mode else f"{LINKS['council']}|State Council"
+        div = V.council_division(self.house, b, self.sq, P, rng, f"{house_name}: motion that the bill be passed",
+                                 oppose_beyond=float(senate_cfg["oppose_beyond"]) if conv else None)
         cs = f"{div['ayes']}–{div['noes']}"
         if not div["carried"] and sen_mode and b.kind == "constitutional":
             self._defeated(b, iso, div)          # amendments need both houses, with no override (C3)
@@ -934,23 +942,23 @@ class Legislature:
             b.stage = "council"
             b.status = "open"
             b.log(iso, "council", f"rejected by the {house_name} ({cs}); delayed to {until}")
-            self._ev(iso, SECTION_LAW, f"The [[{LINKS['council']}|{house_name}]] rejects the {self._lk(b)} ({cs}); "
+            self._ev(iso, SECTION_LAW, f"The [[{hlink}]] rejects the {self._lk(b)} ({cs}); "
                      f"under its delaying power the bill can be presented for assent after {fmt(until)} {until[:4]}.",
-                     "high", [b.link, LINKS["council"]])
+                     "high", [b.link, hlink])
             self._delayed_rejoin(b)
             return
         if b.controversy > 0.3 and rng.random() < P["council_amend"] * b.controversy * 2:
             acc = rng.random() < P["council_amend_accept"]
-            b.log(iso, "council", f"passed by the State Council with amendments ({cs}); Assembly "
+            b.log(iso, "council", f"passed by the {house_name} with amendments ({cs}); Assembly "
                   + ("agrees" if acc else "disagrees; the bill goes for assent as the Assembly passed it"))
             if not b.routine:
-                self._ev(iso, SECTION_LAW, f"The [[{LINKS['council']}|State Council]] passes the {self._lk(b)} "
+                self._ev(iso, SECTION_LAW, f"The [[{hlink}]] passes the {self._lk(b)} "
                          f"({cs}) with amendments, which the Assembly "
-                         + ("accepts." if acc else "rejects; the Council does not insist."), "medium", [b.link])
+                         + ("accepts." if acc else f"rejects; the {house_name} does not insist."), "medium", [b.link])
         else:
-            b.log(iso, "council", f"passed by the State Council ({cs})")
+            b.log(iso, "council", f"passed by the {house_name} ({cs})")
             if not b.routine and b.priority == 1:
-                self._ev(iso, SECTION_LAW, f"The [[{LINKS['council']}|State Council]] passes the {self._lk(b)} ({cs}).",
+                self._ev(iso, SECTION_LAW, f"The [[{hlink}]] passes the {self._lk(b)} ({cs}).",
                          "low", [b.link])
         self._to_assent(b, iso, rng)
 
