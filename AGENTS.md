@@ -21,6 +21,9 @@ Read its "Firm rules" section. Its "Subagents" and "Video pipeline" parts are fo
 5. Simulations: run them the way the task says. Use Python at
    `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`. Report every run id.
    Never hand-edit outputs, and never change parameters the task does not name.
+   Tests: run the full suite in parallel, from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup | tail -15`
+   (about 5 minutes; a serial run takes far longer). While working on one item, run only that item's tests and the
+   ones the task names.
 6. If something is unclear, or a test fails and the fix is outside your scope, stop. Write the question in the report
    with the first line `BLOCKED: <one line>`, and set `status: done`.
 

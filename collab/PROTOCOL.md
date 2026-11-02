@@ -114,6 +114,7 @@ User direction, 2026-10-21: agy's Claude models may be used until their quota ru
 3. **Real facts only, sourced.** Tag research lines `[S]` `[W]` `[C]` `[?]`; never guess a number.
 4. **Don't fudge simulations.** Change only logged assumptions or inputs the task names; report every run id; never
    hand-edit an output.
+   Run the full test suite in parallel (`pytest tests -q -n auto --dist loadgroup`, from `sim/`); task briefs say so too.
 5. **Don't delete work**; archive it.
 6. **When stuck or unsure, stop and write the question in the report** (status `done`, first line `BLOCKED:`). Do
    not improvise canon or redesign an engine.
