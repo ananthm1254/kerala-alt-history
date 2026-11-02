@@ -17,7 +17,17 @@
   - Integration verified via world step; parity suite passes (5 passed)
 
 ## Item 3: Regional language movements (D2, D3)
-- **Status:** Pending
+- **Status:** Done
+- **Files created/modified:**
+  - `sim/params/regional_movements.yaml` (parameters for Tamil-taluk and Canara movements, news boosts, demand ladder)
+  - `sim/kerala_sim/politics/parties.py` (added `contested_seats` to `Party`, `make_ttnc()`)
+  - `sim/kerala_sim/politics/movements.py` (added `seats` restriction to `Movement` and `step`)
+  - `sim/kerala_sim/politics/regional.py` (`ensure_seeded`, `step`, feeds, demand ladder, TTNC party and movement)
+  - `sim/kerala_sim/world/engines/politics.py` (call `regional.step`, record indicators, A-RG1)
+  - `sim/tests/test_t0081_regional.py` (6 tests: off before 1953, seeded 1953-01, TTNC 11 seats contest, news receptiveness boost, demand ladder proposal event, finite 1953-1956 run)
+- **Tests passing:**
+  - `sim/tests/test_t0081_regional.py` (6 passed)
+  - Parity tests + menus + regional tests (11 passed)
 
 ## Item 4: Food price-equalisation account (C2)
 - **Status:** Pending

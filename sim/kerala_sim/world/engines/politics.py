@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report
+from ...politics import covert, leaders, report, regional
 from ..events import make_event
 from ...politics.world import PoliticalWorld
 from .. import news
@@ -291,6 +291,8 @@ class Politics(BaseEngine):
             inp["plan_term"] = float((world.get("~government.plan", self.key) or {}).get("term", 0.0))
         except KeyError:
             pass
+        if tick.label >= "1953-01":
+            regional.step(self.pw, tick, rng, world=world)
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
         j1_events += self._j1_post(tick, rng)
         j2_events = self._j2_post(world, tick, rng)
@@ -313,6 +315,13 @@ class Politics(BaseEngine):
 
         indicators_extra = {}
         assumptions = ["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"]
+        if tick.label >= "1953-01":
+            assumptions.append("A-RG1")
+            for m in self.pw.movements:
+                if m.key in ("tamil_taluk", "canara"):
+                    indicators_extra[f"mov_{m.key}_sup"] = round(m.national(self.pw.E.W), 4)
+                    indicators_extra[f"mov_{m.key}_rad"] = round(m.radicalism, 3)
+                    indicators_extra[f"mov_{m.key}_demand"] = m.demand
         y = tick.year
         if self.pw.due(y) and y not in self._election_done_years:
             month, system, autonomous, cfg_entry = self._election_cfg(y, world)
