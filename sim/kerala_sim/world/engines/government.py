@@ -68,6 +68,7 @@ class Government(BaseEngine):
         self.financing: dict = {}
         self.mkt: dict = {"stock": 0.0, "interest_annual": 0.0}       # T-0078 item 3: the rupee market-loan stock and its yearly interest
         self.wm: dict = {"stock": 0.0}                                  # the RBK ways-and-means advance outstanding
+        self.equalisation_account_lakh: float = 0.0                     # T-0081 C2: food price-equalisation account stock
         self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
@@ -662,7 +663,10 @@ class Government(BaseEngine):
         gain = 0.0
         for x in instrument or []:
             if isinstance(x, dict) and x.get("param") == "food.ration.issue_price" and q > 0:
-                gain += float(x.get("delta") or 0.0) * q * 12.0 * rt.MAUNDS_PER_TONNE / 1e5
+                step_gain = float(x.get("delta") or 0.0) * q * 12.0 * rt.MAUNDS_PER_TONNE / 1e5
+                if step_gain < 0 and getattr(self, "equalisation_account_lakh", 0.0) > 0:
+                    step_gain = min(0.0, step_gain + self.equalisation_account_lakh)
+                gain += step_gain
         return gain
 
     def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
@@ -740,10 +744,23 @@ class Government(BaseEngine):
         # T-0078 item 4 (E2): the ration subsidy, (economic cost - issue price) x the rationed quantity, annualised from the budget month. The canon
         # head "food department (handling loss)" is the handling loss, not a subsidy, so nothing is replaced and nothing is counted twice.
         rat = self._get(world, "~agriculture.ration", {}) or {}
-        ration_line = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+        annual_subsidy = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+        annual_margin = round(12.0 * float(rat.get("margin_lakh", 0.0)), 2)
+        drawn = 0.0
+        if tick.label >= "1953-01":
+            from ..kits import ration as rt
+            ration_line, drawn, self.equalisation_account_lakh = rt.equalisation_step(
+                self.equalisation_account_lakh, annual_subsidy, annual_margin
+            )
+        else:
+            ration_line = annual_subsidy
         if rat:
-            doc["ration"] = {"subsidy_lakh": ration_line, "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
+            doc["ration"] = {"subsidy_lakh": ration_line, "gross_subsidy_lakh": annual_subsidy,
+                             "drawn_from_account_lakh": drawn, "margin_lakh": annual_margin,
+                             "equalisation_account_lakh": round(self.equalisation_account_lakh, 2),
+                             "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
                              "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
+        doc["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
         spending -= float(heads_all.get(RATION_HEAD, 0.0))          # A-RT8: last year's ration head is replaced by this year's line, not added to it
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
@@ -825,14 +842,16 @@ class Government(BaseEngine):
                           "gov_bills_in": sum(1 for c in choices if c["pass"] == "legislative"),
                           "gov_acts_passed": sum(1 for c in choices if c["pass"] == "vote" and c["passed"]),
                           "gov_forks": len(forks), "gov_in_force": len(self.in_force)}
-        res.assumptions = ["A-GV1", "A-GV2", "A-GV10", "A-GV11"]
+        if tick.label >= "1953-01":
+            res.indicators["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
+        res.assumptions = ["A-GV1", "A-GV2", "A-GV10", "A-GV11"] + (["A-EQ1"] if tick.label >= "1953-01" else [])
         return res
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -848,4 +867,5 @@ class Government(BaseEngine):
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])
+            self.equalisation_account_lakh = float(d.get("equalisation_account_lakh", 0.0))
             self.plan = d.get("plan")

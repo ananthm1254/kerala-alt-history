@@ -30,7 +30,16 @@
   - Parity tests + menus + regional tests (11 passed)
 
 ## Item 4: Food price-equalisation account (C2)
-- **Status:** Pending
+- **Status:** Done
+- **Files created/modified:**
+  - `sim/kerala_sim/world/kits/ration.py` (`margin_lakh`, `equalisation_step`, `month_line` margin reporting)
+  - `sim/kerala_sim/world/kits/deficit.py` (`apply_equalisation_to_subsidy`)
+  - `sim/kerala_sim/world/engines/agriculture.py` (`ration_margin_lakh` indicator)
+  - `sim/kerala_sim/world/engines/government.py` (`equalisation_account_lakh` tracking, `_ration_gain` price-cut offset, `_budget` equalisation step, A-EQ1)
+  - `sim/tests/test_t0081_equalisation.py` (4 tests: kit logic, month_line margin/subsidy, agent price cut gain, 1953-1956 I-3 closed single-seed run)
+- **Tests passing:**
+  - `sim/tests/test_t0081_equalisation.py` (4 passed)
+  - Parity tests pass (4 passed)
 
 ## Item 5: Five-year plan headline outlay (B4)
 - **Status:** Pending
