@@ -1,0 +1,64 @@
+# Regional language movements parameters (T-0081 item 3, D2/D3 approved; review round 2).
+# Logged assumptions in ENGINES.md under A-RG*. Off before active_from.
+active_from: "1953-01"
+
+movements:
+  tamil_taluk:
+    key: "tamil_taluk"
+    name: "Tamil Taluks Movement"
+    issue: "language"
+    division: "travancore"
+    division_idx: 0
+    languages: [1]          # the `other` language cell: Tamil speakers (A-RG1)
+    # Taluks: Shenkottai (5874), Vilavancode (5881), Kalkulam (5882), Thovala (5883), Agastheeswaram (5884), Devikulam (5664), Peerumade (5667)
+    taluk_ids: [5874, 5881, 5882, 5883, 5884, 5664, 5667]
+    seats:
+      - "Kanniyakumari"
+      - "Nagercoil"
+      - "Agastheeswaram North"
+      - "Padmanabhapuram"
+      - "Kalkulam North"
+      - "Vilavancode"
+      - "Killiyoor"
+      - "Colachel"
+      - "Shencottah"
+      - "Devikulam"
+      - "Peerumade"
+    seed_support: 0.48      # A-RG4: share of the Tamil speakers in the eleven seats who back the movement = TTNC voters / Tamil adults (ENGINES.md)
+    seed_radicalism: 0.20
+    seed_org: 0.25
+    party: "ttnc"
+    outside_push_start: "1953-10"
+    outside_push: 0.04      # A-RG7: bounded constant grievance event on Tamil speakers in the eleven seats
+
+  canara:
+    key: "canara"
+    name: "Canara Kannada and Tulu Movement"
+    issue: "language"
+    division: "canara"
+    division_idx: 3
+    languages: [1]          # Kannada and Tulu speakers: the non-Malayalam cell (A-RG2)
+    seed_support: 0.03      # A-RG4b: NEEDS-DATA; share of Kannada and Tulu speakers
+    seed_radicalism: 0.15
+    seed_org: 0.15
+    party: null
+
+demand_ladder:
+  stages:
+    - "language_rights"
+    - "regional_autonomy"
+    - "transfer"
+  hazard_base: 0.02         # per year at the reference strength (A-RG10)
+  hazard_radicalism_w: 0.08
+  hazard_unmet_w: 0.015
+  ref_support: 0.48         # A-RG10: reference support among the movement's own speakers (the Tamil movement's seed)
+  ref_org: 0.25             # A-RG10: reference organisation (the Tamil movement's seed)
+  mult_cap: 3.0             # A-RG10: cap on the strength multiplier
+  fallback_rate: 1.0        # A-RG12: per year, once language rights are conceded, that a raised demand falls back a stage
+
+ttnc_party:
+  key: "ttnc"
+  name: "Travancore Tamil Nadu Congress"
+  short: "TTNC"
+  founded: 1945
+  # org and alpha are set in parties.make_ttnc from the 1951-52 and 1954 vote (A-RG8); the values live in parties.py.
