@@ -1289,7 +1289,8 @@ class Legislature:
         return ks[int(rng.choice(len(ks), p=[w[k] / tot for k in ks]))]
 
     def _member_of(self, party: str, rng, backbench: bool = False) -> str:
-        ms = [m for m in self.house.members if m.party == party and not m.speaker and not (backbench and m.minister)]
+        ms = [m for m in self.house.members
+              if m.party == party and not m.speaker and not m.dead and not (backbench and m.minister)]
         if not ms:
             return "a member"
         wts = np.array([3.0 if m.real else 1.0 for m in ms])
@@ -1297,10 +1298,10 @@ class Legislature:
 
     def _leader_of(self, party: str, rng) -> str:
         ld = (self.house.parties.get(party) or {}).get("leader")
-        names = {m.name for m in self.house.members if m.party == party}
+        names = {m.name for m in self.house.members if m.party == party and not m.dead}
         if ld and ld in names:
             return ld
-        real = [m.name for m in self.house.members if m.party == party and m.real]
+        real = [m.name for m in self.house.members if m.party == party and m.real and not m.dead]
         return real[0] if real else self._member_of(party, rng)
 
     def _minister_for(self, portfolio: str) -> str:

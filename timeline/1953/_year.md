@@ -70,6 +70,9 @@ shown.
   The Congress has no majority of its own in the senate, and needs the community lists (24 together). Proportional
   voting gives the lists and the Loyalists seats that FPTP denied them in 1951. In practice the senate can delay
   ordinary bills by six months. This is a proposal from the senate engine; the March result comes back with the batch.
+
+  *Superseded (user, 2026-11-03):* the Senate has 50 seats, 35 elected and 15 nominated on the government's advice. The
+  March 1953 result is KSC 28 (13 elected + 15 nominated), LIST 10, CPK 6, IND 2, LOY 2, ML 2; see [[1953 Kerala Senate election]].
 - **The 1956 general election (FPTP, not canon):**
   - The Congress governs in all 30 seeds: alone in 23, with the community lists in 6, and with the CPK in 1.
   - Mean seats: Congress 91 (55–118), CPK 42 (25–62), lists 23, League 4.
@@ -260,6 +263,64 @@ dry-dock loan (January 1954).
 3. Fact-check `research/real/1953.md`: **done 2026-11-02** (corrections in B1, C, D, E4 and F1 above; E4 moves to April 1953,
    the month of the first IOC meeting after Helsinki, which was the approved intent).
 4. The 1953 month run (seed 1953), then the pages `timeline/1953/01`–`12` for batch approval.
+
+## The 1953 month batch (draft, for the user)
+Drafted 2026-11-03. Pages [[January 1953]] to [[December 1953]] (`timeline/1953/01`–`12`, status draft). Run
+`world-1953-01_1953-12-steer-s1953` (seed 1953, from the approved end-1952 World), the fourth run of the year after the user's
+decisions of 2026-11-03 (earlier runs archived as `_archive_world-1953-steer-s1953-r1`–`r3`). By-election
+`elec-1953-byelections-s1953`. The run had no halts.
+
+**What changed after the proposal (user, 2026-11-03; `state/decisions.md`):**
+- the Senate is 50 seats, 35 elected and 15 nominated on the government's advice, with conventions for money and routine bills;
+- first past the post is written into Art. 77, so MMP needs an amendment; the bill waits for 1956, after the election;
+- 14 reserved seats by an Act of 1954; no tribal seats before the 1961 review; other backward classes hard before Mandal;
+- the Constitution's text (Arts. 51, 52, 77, English and Malayalam) and the 1951 pages revised to match; divisions C32 and C34 redrawn.
+
+**Method fixes found by the run (Claude):** the high-range seats' languages corrected from 1953 (A-RG13; Devikulam 72% Tamil in
+1951) and the TTNC refitted to its real vote (A-RG8b); real party heads keep their real lifespans (A-J1i; a draft run had retired
+Pattom in November); every senator named from the politicians registry (A-SN10).
+
+### The year in brief
+- **Politics.** Pattom's government holds all year, with 97 of 160 seats:
+  - approval 33.2–33.9%; vote intention KSC 31.1–31.4%, CPK 22.5–23.2%;
+  - no-confidence notices in each session (p about 0.15), none drawn;
+  - **29 Acts**, among them three land Acts in March ([[Kerala Kudikidappukars (Protection from Eviction) Act 1953]],
+    [[Kerala Compensation for Tenants' Improvements Act 1953]], [[Malabar and Canara Tenancy (Amendment) Act 1953]]), the
+    [[Kerala Panchayats Act 1953]] (September) and the [[Kerala Municipalities Act 1953]] (December).
+- **The first [[Senate of Kerala]]** (March): KSC 28 (13 elected + 15 nominated), LIST 10, CPK 6, IND 2, LOY 2, ML 2.
+  [[E. M. S. Namboodiripad]], out of the Assembly since 1951, sits for Malabar. By convention it passes 19 bills without a
+  division; it divides on 3 and rejects none.
+- **By-election.** [[Thrithala]] (August): CPK hold, O. Karunakaran, 40.8%, after T. R. Kandan's death in April.
+- **Decisions by the government.** The graduated paddy procurement levy (January); the three land Acts (March); the First
+  Five-Year Plan published with the budget (July); the ration's issue price held at Rs 21.32 a maund.
+- **The [[First Five-Year Plan (Kerala)]]** (August 1953 – July 1958): headline public outlay Rs 7,990 lakh (social 3,294,
+  works 2,912, industry 1,785). The [[Kerala Planning Board]] under P. J. Thomas, with K. N. Raj.
+- **Budget ME 1129 (July):** revenue Rs 2,680 lakh, expenditure Rs 3,280 lakh, a **deficit of Rs 600 lakh**, the peak: the ration
+  subsidy (Rs 271 lakh) is the largest new item, with world rice at its peak.
+- **Economy.** CPI falls from 371 to 367; unemployment 4.7–7.1%; rice imports about 295,000 t; the Stabilisation Fund pays
+  growers down from Rs 452 lakh to Rs 305 lakh (November) as rubber stays near 0.55 of its 1949 price; reserve cover about 8.1–8.3
+  months.
+- **Language and the border.** The Tamil-taluk movement and the [[Travancore Tamil Nadu Congress]] in the south and the high
+  ranges stay at the language-rights stage; one Kannada-Tulu protest at Mangalore (August). Andhra and the SRC reach Kerala as news;
+  in December Kerala states that its frontiers are not for an Indian commission and offers talks on minorities (D1).
+- **Foreign.** Burma supplies most of its rice; Siam renews; Point Four talks only; the IOC confirms recognition (April); the
+  Commonwealth Games Federation admits Kerala (June); the Maharaja at the coronation and Pattom at the Prime Ministers'
+  conference; the Karachi legation deferred; the Korean medical team comes home; France silent on Mahé; a small barter agreement
+  with the Soviet Union (November); New Zealand declines the Calicut grant.
+- **Society.** A Syro-Malabar campaign ends in a riot (September; 40 arrests, 1 casualty); cholera in Travancore in December
+  (497 cases, 109 deaths); the Alwaye thorium plant (July), the Alwaye Polytechnic and the teacher training colleges (December)
+  open.
+
+### Decisions for you
+1. **Approve the batch as drafted**, including the draws below.
+2. **T. R. Kandan's death** (Thrithala, April; an alternate draw for a ◆ member) and the August by-election.
+3. **The menu outcomes** of the canon seed: as listed under Foreign.
+4. **The Syro-Malabar riot** (September), with no place or cause in the run.
+5. **E. M. S. Namboodiripad in the Senate**, drawn from the registry; the alternative is a ◆ senator in his place.
+6. **By-election winners in the World.** The World never seated the winners of Nedumangad (1952), Nilambur (1952) and
+   Thrithala (1953): the dead members kept their seats, and one was named as a mover in August (corrected on the page; the
+   engine now never names a dead member, A-LG-D2). All three were holds, so no seat count is wrong. Recommended: seat the
+   three winners when the 1953 World is approved, before the 1954 run.
 
 ## The year in brief
 <!-- At the close: one paragraph per domain that moved, with links to the months. -->

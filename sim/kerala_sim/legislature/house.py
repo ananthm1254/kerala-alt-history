@@ -31,6 +31,7 @@ class Member:
     real: bool = False
     minister: str = ""            # portfolio, if in the cabinet
     speaker: bool = False
+    dead: bool = False            # died in office: the seat keeps its party (by-elections are run outside the World), never named
 
     @property
     def x(self) -> np.ndarray:
@@ -80,7 +81,8 @@ class House:
             members.append(Member(pid=m["pid"], name=str(r["name"]) if r is not None else m["pid"], party=m["party"],
                                   seat=seat, community=m.get("community", ""), division=str(seats.division[s]),
                                   pos=[round(float(v), 4) for v in np.clip(pos, -1, 1)],
-                                  real=bool(r is not None and str(r.get("real")) == "True")))
+                                  real=bool(r is not None and str(r.get("real")) == "True"),
+                                  dead=bool(r is not None and str(r.get("status", "")).startswith("died"))))
         seats_by = {}
         for mb in members:
             seats_by[mb.party] = seats_by.get(mb.party, 0) + 1
@@ -203,7 +205,8 @@ class House:
 
     def to_dict(self) -> dict:
         d = {k: v for k, v in self.__dict__.items() if k != "members"}
-        d["members"] = [asdict(m) for m in self.members]
+        # `dead` is saved only when set, so Worlds saved before A-LG-D2 compare equal
+        d["members"] = [{k: v for k, v in asdict(m).items() if k != "dead" or v} for m in self.members]
         return d
 
     @classmethod

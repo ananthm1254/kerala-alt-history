@@ -63,6 +63,20 @@ def test_house_from_politics(pw):
 
 
 @needs_state
+def test_dead_member_is_never_named(pw):
+    """A member who died in office keeps the seat's party (the by-election is run outside the World) but is never
+    drawn as a mover or named as a leader (the 1953 run had O. Kunhiraman Channar, d. 1952, move a bill)."""
+    leg, _ = fresh(pw)
+    cpk = [m for m in leg.house.members if m.party == "communist_party" and not m.speaker and not m.minister]
+    for m in cpk[1:]:
+        m.dead = True
+    rng = np.random.default_rng(3)
+    assert {leg._member_of("communist_party", rng, backbench=True) for _ in range(20)} == {cpk[0].name}
+    cpk[0].dead = True
+    assert leg._member_of("communist_party", rng, backbench=True) == "a member"
+
+
+@needs_state
 def test_division_counts_and_lines(pw):
     leg, rng = fresh(pw)
     b = B.make({"title": "Test Bill, 1948", "shift": {"econ": 0.1}, "tags": ["land"], "controversy": 0.5})
