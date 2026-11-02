@@ -16,5 +16,6 @@ prices:                                                    # name -> one (series
   coffee:      {series: coffee,       unit: "US cents per lb",        market: New York}
   pepper:      {series: pepper_black, unit: "Rupees per 112 lb cwt",  market: Cochin}
   coconut_oil: {series: coconut_oil,  unit: "GBP per long ton",       market: London}
-  rice_export: {series: rice_export,  unit: "Baht per 60 kg",         market: Bangkok}
+  rice_export: {series: rice_export,  unit: "Baht per 60 kg",         market: Bangkok,
+                splice: {from: "1953-01", unit: "GBP per long ton"}}   # A-DR5 (2026-11-01, 1953 proposal G): the baht series ends 1955-09 on Thailand's exchange reform and misses the 1953 peak; from 1953 the sterling f.o.b. Bangkok series (UN MBS Table 47), ratio-linked at 1952-12
 # Not exposed yet: copra (no series covers 1950-51 and 1952-60 together), coir_yarn and cashew_kernels (two [?] rows each).

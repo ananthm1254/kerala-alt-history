@@ -1,0 +1,1932 @@
+[
+ {
+  "seed": 1953,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1953,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1953,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1953,
+  "month": "1954-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chirayinkeezhu: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1954,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "talks drag",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1954,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1954,
+  "month": "1953-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Moodabidri: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1954,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1955,
+  "month": "1953-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vattiyoorkavu: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1955,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1955,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1955,
+  "month": "1955-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vatakara: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1956,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1956,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1956,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1956,
+  "month": "1955-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thavanur: the sitting member died",
+  "id": "pol-byelection-1955-3",
+  "proposal": true
+ },
+ {
+  "seed": 1957,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1957,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1957,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1957,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manalur: the sitting member died",
+  "id": "pol-byelection-1955-3",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1953-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aroor: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1958,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1958,
+  "month": "1953-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kattakkada: the sitting member died",
+  "id": "pol-byelection-1953-4",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1958,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ollur: the sitting member died",
+  "id": "pol-byelection-1956-5",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1959,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1959,
+  "month": "1953-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thalassery: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1959,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kovalam: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1960,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1960,
+  "month": "1953-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1960,
+  "month": "1954-06",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 97/160)",
+  "id": "pol-government_fall-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1961,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1961,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1961,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 0.0,
+  "outcome": "party_split",
+  "text": "Communist Party of Kerala splits (supporter spread 0.21, 1 years out of office)",
+  "id": "pol-party_split-1955-3",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore City North: the sitting member died",
+  "id": "pol-byelection-1956-4",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalkulam North: the sitting member died",
+  "id": "pol-byelection-1956-5",
+  "proposal": true
+ },
+ {
+  "seed": 1962,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1962,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1962,
+  "month": "1953-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nenmara: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1962,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1962,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aluva: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1962,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chathannoor: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1962,
+  "month": "1955-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam: the sitting member died",
+  "id": "pol-byelection-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1963,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "talks drag",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1963,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1963,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1964,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1953-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ollur: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1954-07",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kottarakkara North: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Pathanapuram: the sitting member died",
+  "id": "pol-byelection-1956-5",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1965,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1965,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1965,
+  "month": "1954-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore City North: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1966,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1966,
+  "month": "1953-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalkulam North: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1966,
+  "month": "1955-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalpetta: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1967,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1967,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1967,
+  "month": "1953-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chavara: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1967,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1967,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kundapura: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1967,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chathannoor: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1968,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1968,
+  "month": "1953-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kondotty: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1968,
+  "month": "1954-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore City South: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1969,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1969,
+  "month": "1953-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore City North: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1969,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthukkad: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chavara: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1970,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1970,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1970,
+  "month": "1954-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vengara: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1971,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1971,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1971,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thrippunithura: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ettumanoor: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1954-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Idukki: the sitting member died",
+  "id": "pol-byelection-1954-5",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1954-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Punalur: the sitting member died",
+  "id": "pol-byelection-1954-6",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1972,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1972,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1972,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Elathur: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1954-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ernakulam: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vallikkunnu: the sitting member died",
+  "id": "pol-byelection-1956-5",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1973,
+  "month": "1953-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Alappuzha: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1973,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1973,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Peerumade: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kunnamkulam: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1974,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1953-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthukkad: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1954-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Tanur: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1975,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1975,
+  "month": "1953-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Azhikode: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1953-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vamanapuram: the sitting member died",
+  "id": "pol-byelection-1953-4",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1975,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 0.001,
+  "outcome": "party_split",
+  "text": "Loyalist Party splits (supporter spread 0.23, 1 years out of office)",
+  "id": "pol-party_split-1954-5",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Agastheeswaram North: the sitting member died",
+  "id": "pol-byelection-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "talks drag",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1976,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1954-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Alappuzha: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nattika: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1977,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1977,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1977,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1977,
+  "month": "1955-05",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 97/160)",
+  "id": "pol-government_fall-1955-3",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1978,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1978,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1978,
+  "month": "1954-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nadapuram: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Pala: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1979,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1979,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1979,
+  "month": "1953-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kundapura: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1979,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1979,
+  "month": "1955-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Angamaly: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed as asked",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1980,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1980,
+  "month": "1953-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Padmanabhapuram: the sitting member died",
+  "id": "pol-byelection-1953-3",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1981,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1981,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1981,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1981,
+  "month": "1954-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalpetta: the sitting member died",
+  "id": "pol-byelection-1954-3",
+  "proposal": true
+ },
+ {
+  "seed": 1981,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Padmanabhapuram: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1982,
+  "month": "1953-02",
+  "kind": "negotiation",
+  "id": "gov-industry.indo_norwegian_fisheries_project",
+  "outcome": "signed with conditions",
+  "probs": {
+   "refused": 0.0790959209040791,
+   "signed as asked": 0.33543266456733545,
+   "signed with conditions": 0.41134058865941137,
+   "talks drag": 0.17413082586917417
+  },
+  "negotiation": "india: answer to Kerala's request for the Indo-Norwegian fisheries project"
+ },
+ {
+  "seed": 1982,
+  "month": "1953-03",
+  "kind": "negotiation",
+  "id": "colombo_calicut_mc",
+  "negotiation": "A New Zealand Colombo Plan grant toward the Calicut Medical College (as for the All-India Medical Institute)",
+  "probs": {
+   "granted": 0.3,
+   "declined": 0.7
+  },
+  "draw": 0.810055704266261,
+  "outcome": "declined",
+  "mods": {}
+ },
+ {
+  "seed": 1982,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1982,
+  "month": "1955-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Padmanabhapuram: the sitting member died",
+  "id": "pol-byelection-1955-3",
+  "proposal": true
+ },
+ {
+  "seed": 1982,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthukkad: the sitting member died",
+  "id": "pol-byelection-1955-4",
+  "proposal": true
+ },
+ {
+  "seed": 1982,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Shencottah: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ }
+]

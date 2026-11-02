@@ -198,6 +198,14 @@ def price(name: str, label: str, cfg: dict | None = None, ovr: list | None = Non
     p_info = cfg["prices"][name]
     pts = points(p_info["series"], p_info["unit"], p_info.get("market"))
     val = interp(pts, label)
+    sp = p_info.get("splice")
+    if sp and label >= str(sp["from"]):
+        # A-DR5 (2026-11-01): from `from`, the price follows another unit/market of the series, ratio-linked at the month
+        # before `from`, so the level is continuous and the months before `from` are untouched
+        new_pts = points(sp.get("series", p_info["series"]), sp["unit"], sp.get("market", p_info.get("market")))
+        y, m = int(str(sp["from"])[:4]), int(str(sp["from"])[5:7])
+        anchor = f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+        val = interp(pts, anchor) / interp(new_pts, anchor) * interp(new_pts, label)
 
     applied: list[str] = []
     for o in ovr:
