@@ -9,7 +9,12 @@
   - `pytest -q tests/test_canon_parity_B.py tests/test_parity_1951.py tests/test_t0081_menus.py` (5 passed)
 
 ## Item 2: Scheduled news for 1953
-- **Status:** Pending
+- **Status:** Done
+- **Files created/modified:**
+  - `sim/params/news_1953.yaml` (5 dated events: Stalin's death, Ceylon hartal, Andhra State, SRC terms, CPI Madurai)
+  - `sim/kerala_sim/world/engines/politics.py` (load yearly news files into news_active)
+- **Tests passing:**
+  - Integration verified via world step; parity suite passes (5 passed)
 
 ## Item 3: Regional language movements (D2, D3)
 - **Status:** Pending

@@ -251,6 +251,21 @@ class Politics(BaseEngine):
             self.news_active += news.from_hazards(lagged, self._news_cfg, prev_label(tick.label))
         self._last_was_import = False
         self.news_active += news.dated_for(tick.label, self._news_cfg)
+        news_file = paths.SIM / "params" / f"news_{tick.year}.yaml"
+        if news_file.is_file():
+            if not hasattr(self, "_yearly_news"):
+                self._yearly_news = {}
+            if tick.year not in self._yearly_news:
+                self._yearly_news[tick.year] = news.load(news_file)
+            dated_items = news.dated_for(tick.label, self._yearly_news[tick.year])
+            entries = [e for e in self._yearly_news[tick.year].get("dated", []) if e.get("label") == tick.label]
+            for item, entry in zip(dated_items, entries):
+                if "id" in entry:
+                    item["id"] = entry["id"]
+                    item["source"] = f"dated:{entry['id']}:{tick.label}"
+                if "issue" in entry:
+                    item["issue"] = entry["issue"]
+            self.news_active += dated_items
         try:
             effects_news = world.get("effects.news", self.key) or []
         except KeyError:
