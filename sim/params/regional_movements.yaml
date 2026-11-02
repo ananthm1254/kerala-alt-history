@@ -1,0 +1,76 @@
+# Regional language movements parameters (T-0081 item 3, D2/D3 approved).
+# Logged assumptions in ENGINES.md under A-RG*.
+active_from: "1953-01"
+
+movements:
+  tamil_taluk:
+    key: "tamil_taluk"
+    name: "Tamil Taluks Movement"
+    issue: "language"
+    division: "travancore"
+    division_idx: 0
+    # Taluks: Shenkottai (5874), Vilavancode (5881), Kalkulam (5882), Thovala (5883), Agastheeswaram (5884), Devikulam (5664), Peerumade (5667)
+    taluk_ids: [5874, 5881, 5882, 5883, 5884, 5664, 5667]
+    seats:
+      - "Kanniyakumari"
+      - "Nagercoil"
+      - "Agastheeswaram North"
+      - "Padmanabhapuram"
+      - "Kalkulam North"
+      - "Vilavancode"
+      - "Killiyoor"
+      - "Colachel"
+      - "Shencottah"
+      - "Devikulam"
+      - "Peerumade"
+    seed_support: 0.05
+    seed_radicalism: 0.20
+    seed_org: 0.25
+    party: "ttnc"
+    outside_push_start: "1953-10"
+    outside_push: 0.04
+
+  canara:
+    key: "canara"
+    name: "Canara Kannada and Tulu Movement"
+    issue: "language"
+    division: "canara"
+    division_idx: 3
+    seed_support: 0.02
+    seed_radicalism: 0.15
+    seed_org: 0.15
+    identity_weight: 0.20
+    party: null
+
+news_receptiveness_boost:
+  andhra_state: 0.15
+  src_announced: 0.20
+
+demand_ladder:
+  stages:
+    - "language_rights"
+    - "regional_autonomy"
+    - "transfer"
+  hazard_base: 0.02
+  hazard_radicalism_w: 0.08
+  hazard_unmet_w: 0.015
+
+ttnc_party:
+  key: "ttnc"
+  name: "Travancore Tamil Nadu Congress"
+  short: "TTNC"
+  pos: [0.0, 0.0, -0.7, 0.0, 0.5, 0.0]
+  anchor: [0.0, 0.0, -0.7, 0.0, 0.5, 0.0]
+  rule: "sticker"
+  lang: [-5.0, 1.5]
+  org:
+    travancore: 0.40
+    cochin: 0.0
+    malabar: 0.0
+    canara: 0.0
+  alpha: -1.5
+  alpha_div:
+    cochin: -50.0
+    malabar: -50.0
+    canara: -50.0
+  founded: 1945

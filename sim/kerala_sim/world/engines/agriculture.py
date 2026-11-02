@@ -226,6 +226,7 @@ class Agriculture(BaseEngine):
             "rice_open_market_premium": round(food["open_market_premium"], 3),
             "agri_food_stress": round(float(rec["shortfall"]), 4),
             "ration_subsidy_lakh": rline["subsidy_lakh"],
+            "ration_margin_lakh": rline.get("margin_lakh", 0.0),
         }, posts=posts)
 
     def _taluk_w_all(self):

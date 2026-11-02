@@ -1,0 +1,122 @@
+# K7 menus for 1953 (T-0081 item 1). The seven menus of timeline/1953/_year.md section E, approved by the user 2026-11-02
+# ("Approve as recommended", E1 a, E3 a, E4 a). Base weights are Claude's (A-NG3, weak); the foreign engine scales them.
+# Drawn once at the first native month of 1953, in this order (A-NG1); each outcome comes back to the user as a proposal.
+year: "1953"
+seed_offset: 3
+menus:
+  - key: burma_rice_1953
+    title: "Burma's rice contract in the glut"
+    options:
+      "full contract at a lower price": 0.60
+      "most of it": 0.30
+      "about half": 0.10
+    month: "1953-03"
+    effects:
+      "full contract at a lower price":
+        - {kind: fact, name: burma_rice_contract, value: "full contract at a lower price"}
+        - {kind: import_cap, mult: 1.0, to: "1953-12"}
+      "most of it":
+        - {kind: fact, name: burma_rice_contract, value: "most of it"}
+        - {kind: import_cap, mult: 0.9, to: "1953-12"}
+      "about half":
+        - {kind: fact, name: burma_rice_contract, value: "about half"}
+        - {kind: import_cap, mult: 0.75, to: "1953-12"}
+
+  - key: us_technical_1953
+    title: "Point Four again, under Eisenhower"
+    options:
+      "signed": 0.45
+      "talks only": 0.35
+      "none": 0.20
+    month: "1953-04"
+    effects:
+      "signed":
+        - {kind: fact, name: us_point_four, value: "agreement signed (1953)"}
+        - {kind: news, months: 3, approval: 0.004}
+      "talks only":
+        - {kind: fact, name: us_point_four, value: "talks only (1953)"}
+      "none":
+        - {kind: fact, name: us_point_four, value: "none (1953)"}
+
+  - key: siam_rice_1953
+    title: "Rice contract with Siam for 1953"
+    options:
+      "renewed, cheaper": 0.70
+      "renewed": 0.25
+      "spot only": 0.05
+    month: "1953-06"
+    effects:
+      "renewed, cheaper":
+        - {kind: fact, name: siam_rice_contract, value: "renewed, cheaper"}
+        - {kind: import_cap, mult: 1.0, to: "1953-12"}
+      "renewed":
+        - {kind: fact, name: siam_rice_contract, value: "renewed"}
+      "spot only":
+        - {kind: fact, name: siam_rice_contract, value: "spot only"}
+        - {kind: import_cap, mult: 0.9, to: "1953-12"}
+
+  - key: cgf
+    title: "Kerala's application to the Commonwealth Games Federation (for Vancouver 1954)"
+    options:
+      "admitted": 0.75
+      "deferred": 0.25
+    month: "1953-06"
+    effects:
+      "admitted":
+        - {kind: fact, name: cgf_status, value: "admitted"}
+        - {kind: news, months: 3, approval: 0.005}
+      "deferred":
+        - {kind: fact, name: cgf_status, value: "deferred"}
+
+  - key: pakistan_legation_1953
+    title: "The Karachi legation, after Bogra replaces Nazimuddin"
+    options:
+      "agreed": 0.35
+      "deferred": 0.65
+    month: "1953-07"
+    effects:
+      "agreed":
+        - {kind: fact, name: pakistan_legation_status, value: "agreed (1953)"}
+      "deferred":
+        - {kind: fact, name: pakistan_legation_status, value: "deferred (1953)"}
+
+  - key: mahe_1953
+    title: "France and Mahé while it talks to India"
+    options:
+      "silence": 0.60
+      "France offers talks": 0.15
+      "France ties Mahé to India": 0.25
+    month: "1953-10"
+    effects:
+      "silence":
+        - {kind: fact, name: mahe_status, value: "silence (1953)"}
+      "France offers talks":
+        - {kind: fact, name: mahe_status, value: "talks offered (1953)"}
+      "France ties Mahé to India":
+        - {kind: fact, name: mahe_status, value: "tied to France-India talks (1953)"}
+
+  - key: ussr_trade_1953
+    title: "A Soviet trade offer after Stalin"
+    options:
+      "none": 0.55
+      "an offer, declined": 0.15
+      "a small barter agreement": 0.30
+    month: "1953-11"
+    effects:
+      "none":
+        - {kind: fact, name: ussr_trade_status, value: "none (1953)"}
+      "an offer, declined":
+        - {kind: fact, name: ussr_trade_status, value: "offer declined (1953)"}
+      "a small barter agreement":
+        - {kind: fact, name: ussr_trade_status, value: "barter agreement (1953)"}
+        - {kind: news, months: 3, approval: 0.003}
+  # E4 (approved 2026-11-02, month corrected at the fact-check): the IOC recognises Kerala at its first meeting after Helsinki,
+  # April 1953 (Executive Board 15-16 Apr, Session 17-20 Apr, Mexico City [W]). A one-option menu, last in the file so it shifts no other draw.
+  - key: ioc_recognition_1953
+    title: "The IOC confirms recognition of the Kerala Olympic Committee"
+    options:
+      "recognised": 1.0
+    month: "1953-04"
+    effects:
+      "recognised":
+        - {kind: fact, name: ioc_recognised_month, value: "1953-04"}

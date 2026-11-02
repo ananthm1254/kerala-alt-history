@@ -1,0 +1,48 @@
+# Scheduled news for 1953 (T-0081 item 2).
+# Real-world news events carrying an issue key and a small weak salience push (A-NW1, weak).
+dated:
+  - id: stalins_death
+    label: "1953-03"
+    title: "Death of Stalin (5 March 1953)"
+    issue: cold_war
+    months: 6
+    salience:
+      bloc: 0.04
+
+  - id: ceylon_hartal
+    label: "1953-08"
+    title: "Ceylon rice hartal (12 August 1953)"
+    issue: prices
+    months: 6
+    salience:
+      econ: 0.04
+    grievance:
+      prices: 0.05
+
+  - id: andhra_state
+    label: "1953-10"
+    title: "Andhra State formed (1 October 1953)"
+    issue: language
+    months: 6
+    salience:
+      identity: 0.05
+    grievance:
+      language: 0.05
+
+  - id: src_announced
+    label: "1953-12"
+    title: "States Reorganisation Commission terms announced (22 December 1953)"
+    issue: language
+    months: 6
+    salience:
+      identity: 0.05
+    grievance:
+      language: 0.05
+
+  - id: cpi_madurai
+    label: "1953-12"
+    title: "CPI Third Party Congress at Madurai (27 December 1953)"
+    issue: cold_war
+    months: 6
+    salience:
+      bloc: 0.04

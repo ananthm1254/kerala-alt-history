@@ -1,0 +1,1300 @@
+[
+ {
+  "seed": 1953,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 102,
+    "communist_party": 41,
+    "community_lists": 10,
+    "loyalist": 0,
+    "muslim_league": 7,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3438,
+    "communist_party": 0.2545,
+    "community_lists": 0.1911,
+    "loyalist": 0.0743,
+    "muslim_league": 0.0767,
+    "independents": 0.0517,
+    "ttnc": 0.0078
+   },
+   "turnout": 0.7723918207980823,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 102,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1954,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 82,
+    "communist_party": 41,
+    "community_lists": 34,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3076,
+    "communist_party": 0.2241,
+    "community_lists": 0.2544,
+    "loyalist": 0.1076,
+    "muslim_league": 0.0525,
+    "independents": 0.0466,
+    "ttnc": 0.0071
+   },
+   "turnout": 0.7784421739131822,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 82,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1955,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 78,
+    "communist_party": 36,
+    "community_lists": 43,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3272,
+    "communist_party": 0.2231,
+    "community_lists": 0.2734,
+    "loyalist": 0.0661,
+    "muslim_league": 0.0552,
+    "independents": 0.0466,
+    "ttnc": 0.0085
+   },
+   "turnout": 0.7763322040357918,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 121,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1956,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 128,
+    "communist_party": 18,
+    "community_lists": 8,
+    "loyalist": 0,
+    "muslim_league": 6,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3784,
+    "communist_party": 0.1886,
+    "community_lists": 0.2147,
+    "loyalist": 0.0949,
+    "muslim_league": 0.0606,
+    "independents": 0.0543,
+    "ttnc": 0.0086
+   },
+   "turnout": 0.7676147081479001,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 128,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1957,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 87,
+    "communist_party": 36,
+    "community_lists": 31,
+    "loyalist": 0,
+    "muslim_league": 6,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3246,
+    "communist_party": 0.1918,
+    "community_lists": 0.2643,
+    "loyalist": 0.0965,
+    "muslim_league": 0.0688,
+    "independents": 0.0454,
+    "ttnc": 0.0086
+   },
+   "turnout": 0.7760315845626906,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 87,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1958,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 97,
+    "communist_party": 34,
+    "community_lists": 24,
+    "loyalist": 0,
+    "muslim_league": 5,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3338,
+    "communist_party": 0.211,
+    "community_lists": 0.2427,
+    "loyalist": 0.0978,
+    "muslim_league": 0.0669,
+    "independents": 0.0384,
+    "ttnc": 0.0094
+   },
+   "turnout": 0.769455162752436,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 97,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1959,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 85,
+    "communist_party": 53,
+    "community_lists": 18,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3296,
+    "communist_party": 0.2773,
+    "community_lists": 0.2339,
+    "loyalist": 0.0591,
+    "muslim_league": 0.0567,
+    "independents": 0.0352,
+    "ttnc": 0.0082
+   },
+   "turnout": 0.77576982711415,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 85,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1960,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 44,
+    "communist_party": 74,
+    "community_lists": 36,
+    "loyalist": 0,
+    "muslim_league": 5,
+    "independents": 0,
+    "ttnc": 1
+   },
+   "shares": {
+    "kerala_state_congress": 0.2436,
+    "communist_party": 0.3175,
+    "community_lists": 0.2304,
+    "loyalist": 0.0825,
+    "muslim_league": 0.0697,
+    "independents": 0.0443,
+    "ttnc": 0.0119
+   },
+   "turnout": 0.7700706934901578,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "communist_party",
+     "kerala_state_congress"
+    ],
+    "type": "coalition",
+    "seats": 118,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1961,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 56,
+    "communist_party": 56,
+    "community_lists": 42,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 2
+   },
+   "shares": {
+    "kerala_state_congress": 0.2748,
+    "communist_party": 0.2484,
+    "community_lists": 0.2631,
+    "loyalist": 0.0944,
+    "muslim_league": 0.0698,
+    "independents": 0.0364,
+    "ttnc": 0.013
+   },
+   "turnout": 0.7725553902617518,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 98,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1962,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 76,
+    "communist_party": 48,
+    "community_lists": 32,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.33,
+    "communist_party": 0.213,
+    "community_lists": 0.2757,
+    "loyalist": 0.0595,
+    "muslim_league": 0.0646,
+    "independents": 0.0485,
+    "ttnc": 0.0087
+   },
+   "turnout": 0.7762668901130808,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 108,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1963,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 70,
+    "communist_party": 48,
+    "community_lists": 38,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3002,
+    "communist_party": 0.2384,
+    "community_lists": 0.2631,
+    "loyalist": 0.0764,
+    "muslim_league": 0.0681,
+    "independents": 0.0469,
+    "ttnc": 0.0069
+   },
+   "turnout": 0.7790125002806326,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 108,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1964,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 99,
+    "communist_party": 34,
+    "community_lists": 24,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3339,
+    "communist_party": 0.2076,
+    "community_lists": 0.2618,
+    "loyalist": 0.0809,
+    "muslim_league": 0.0541,
+    "independents": 0.0542,
+    "ttnc": 0.0074
+   },
+   "turnout": 0.7758098970129025,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 99,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1965,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 95,
+    "communist_party": 51,
+    "community_lists": 11,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3228,
+    "communist_party": 0.2537,
+    "community_lists": 0.2187,
+    "loyalist": 0.071,
+    "muslim_league": 0.0681,
+    "independents": 0.0539,
+    "ttnc": 0.0118
+   },
+   "turnout": 0.7685872705214114,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 95,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1966,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 89,
+    "communist_party": 36,
+    "community_lists": 32,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3293,
+    "communist_party": 0.2148,
+    "community_lists": 0.2465,
+    "loyalist": 0.0882,
+    "muslim_league": 0.062,
+    "independents": 0.0498,
+    "ttnc": 0.0095
+   },
+   "turnout": 0.768887192628193,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 89,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1967,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 72,
+    "communist_party": 39,
+    "community_lists": 43,
+    "loyalist": 0,
+    "muslim_league": 6,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3145,
+    "communist_party": 0.2253,
+    "community_lists": 0.2585,
+    "loyalist": 0.0783,
+    "muslim_league": 0.0686,
+    "independents": 0.0451,
+    "ttnc": 0.0097
+   },
+   "turnout": 0.7750351396037254,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 115,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1968,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 73,
+    "communist_party": 46,
+    "community_lists": 36,
+    "loyalist": 0,
+    "muslim_league": 5,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3059,
+    "communist_party": 0.2394,
+    "community_lists": 0.2396,
+    "loyalist": 0.0963,
+    "muslim_league": 0.0759,
+    "independents": 0.0331,
+    "ttnc": 0.0099
+   },
+   "turnout": 0.7748464525980528,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "type": "coalition",
+    "seats": 109,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1969,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 100,
+    "communist_party": 36,
+    "community_lists": 19,
+    "loyalist": 0,
+    "muslim_league": 5,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3434,
+    "communist_party": 0.2146,
+    "community_lists": 0.2296,
+    "loyalist": 0.0784,
+    "muslim_league": 0.0671,
+    "independents": 0.0565,
+    "ttnc": 0.0103
+   },
+   "turnout": 0.7771715859445775,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 100,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1970,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 96,
+    "communist_party": 37,
+    "community_lists": 24,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3504,
+    "communist_party": 0.2213,
+    "community_lists": 0.2565,
+    "loyalist": 0.0742,
+    "muslim_league": 0.0466,
+    "independents": 0.0417,
+    "ttnc": 0.0093
+   },
+   "turnout": 0.7763682357804786,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 96,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1971,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 90,
+    "communist_party": 44,
+    "community_lists": 23,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3404,
+    "communist_party": 0.2445,
+    "community_lists": 0.2385,
+    "loyalist": 0.0725,
+    "muslim_league": 0.0454,
+    "independents": 0.0474,
+    "ttnc": 0.0112
+   },
+   "turnout": 0.7700706994291843,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 90,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1972,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 100,
+    "communist_party": 46,
+    "community_lists": 11,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3452,
+    "communist_party": 0.2581,
+    "community_lists": 0.2206,
+    "loyalist": 0.0709,
+    "muslim_league": 0.0611,
+    "independents": 0.0357,
+    "ttnc": 0.0084
+   },
+   "turnout": 0.769760260571423,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 100,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1973,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 100,
+    "communist_party": 45,
+    "community_lists": 11,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3643,
+    "communist_party": 0.2287,
+    "community_lists": 0.2091,
+    "loyalist": 0.0863,
+    "muslim_league": 0.0676,
+    "independents": 0.0359,
+    "ttnc": 0.0081
+   },
+   "turnout": 0.769789384846291,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 100,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1974,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 83,
+    "communist_party": 35,
+    "community_lists": 39,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3228,
+    "communist_party": 0.1989,
+    "community_lists": 0.2668,
+    "loyalist": 0.104,
+    "muslim_league": 0.0562,
+    "independents": 0.0437,
+    "ttnc": 0.0076
+   },
+   "turnout": 0.7754791611932591,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 83,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1975,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 107,
+    "communist_party": 39,
+    "community_lists": 11,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3431,
+    "communist_party": 0.2173,
+    "community_lists": 0.1954,
+    "loyalist": 0.1147,
+    "muslim_league": 0.0582,
+    "independents": 0.0593,
+    "ttnc": 0.0122
+   },
+   "turnout": 0.7712500998362811,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 107,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1976,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 96,
+    "communist_party": 49,
+    "community_lists": 11,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 1
+   },
+   "shares": {
+    "kerala_state_congress": 0.3246,
+    "communist_party": 0.2693,
+    "community_lists": 0.2022,
+    "loyalist": 0.0772,
+    "muslim_league": 0.0511,
+    "independents": 0.0639,
+    "ttnc": 0.0118
+   },
+   "turnout": 0.7704849770673641,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 96,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1977,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 48,
+    "communist_party": 45,
+    "community_lists": 64,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.29,
+    "communist_party": 0.2305,
+    "community_lists": 0.3021,
+    "loyalist": 0.0661,
+    "muslim_league": 0.0626,
+    "independents": 0.0412,
+    "ttnc": 0.0076
+   },
+   "turnout": 0.7728048383325644,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "community_lists",
+     "kerala_state_congress"
+    ],
+    "type": "coalition",
+    "seats": 112,
+    "hung": true
+   }
+  }
+ },
+ {
+  "seed": 1978,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 82,
+    "communist_party": 24,
+    "community_lists": 47,
+    "loyalist": 0,
+    "muslim_league": 7,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3411,
+    "communist_party": 0.1916,
+    "community_lists": 0.2837,
+    "loyalist": 0.0541,
+    "muslim_league": 0.0716,
+    "independents": 0.0485,
+    "ttnc": 0.0093
+   },
+   "turnout": 0.7799665926642179,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 82,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1979,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 106,
+    "communist_party": 44,
+    "community_lists": 7,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3434,
+    "communist_party": 0.2586,
+    "community_lists": 0.1914,
+    "loyalist": 0.0855,
+    "muslim_league": 0.0578,
+    "independents": 0.054,
+    "ttnc": 0.0092
+   },
+   "turnout": 0.7757948418026881,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 106,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1980,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 123,
+    "communist_party": 23,
+    "community_lists": 10,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.402,
+    "communist_party": 0.2014,
+    "community_lists": 0.2224,
+    "loyalist": 0.0526,
+    "muslim_league": 0.0691,
+    "independents": 0.0435,
+    "ttnc": 0.0091
+   },
+   "turnout": 0.7737517402405719,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 123,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1981,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 105,
+    "communist_party": 40,
+    "community_lists": 14,
+    "loyalist": 0,
+    "muslim_league": 1,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3773,
+    "communist_party": 0.2426,
+    "community_lists": 0.2298,
+    "loyalist": 0.0571,
+    "muslim_league": 0.0539,
+    "independents": 0.0314,
+    "ttnc": 0.0079
+   },
+   "turnout": 0.7805460653385169,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 105,
+    "hung": false
+   }
+  }
+ },
+ {
+  "seed": 1982,
+  "last": "1956-12",
+  "halts": [
+   {
+    "label": "1956-02",
+    "engine": "politics",
+    "reason": "general election held in 1956-02: results are proposals for the user"
+   }
+  ],
+  "election": {
+   "label": "1956-02",
+   "seats": {
+    "kerala_state_congress": 96,
+    "communist_party": 31,
+    "community_lists": 29,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0,
+    "ttnc": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.3414,
+    "communist_party": 0.2089,
+    "community_lists": 0.2597,
+    "loyalist": 0.0827,
+    "muslim_league": 0.0625,
+    "independents": 0.0362,
+    "ttnc": 0.0086
+   },
+   "turnout": 0.7807886302787944,
+   "house": 160,
+   "system": "fptp",
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 96,
+    "hung": false
+   }
+  }
+ }
+]

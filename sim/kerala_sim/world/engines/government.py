@@ -68,6 +68,7 @@ class Government(BaseEngine):
         self.financing: dict = {}
         self.mkt: dict = {"stock": 0.0, "interest_annual": 0.0}       # T-0078 item 3: the rupee market-loan stock and its yearly interest
         self.wm: dict = {"stock": 0.0}                                  # the RBK ways-and-means advance outstanding
+        self.equalisation_account_lakh: float = 0.0                     # T-0081 C2: food price-equalisation account stock
         self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
@@ -662,7 +663,10 @@ class Government(BaseEngine):
         gain = 0.0
         for x in instrument or []:
             if isinstance(x, dict) and x.get("param") == "food.ration.issue_price" and q > 0:
-                gain += float(x.get("delta") or 0.0) * q * 12.0 * rt.MAUNDS_PER_TONNE / 1e5
+                step_gain = float(x.get("delta") or 0.0) * q * 12.0 * rt.MAUNDS_PER_TONNE / 1e5
+                if step_gain < 0 and getattr(self, "equalisation_account_lakh", 0.0) > 0:
+                    step_gain = min(0.0, step_gain + self.equalisation_account_lakh)
+                gain += step_gain
         return gain
 
     def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
@@ -686,14 +690,23 @@ class Government(BaseEngine):
             return "reviewed"
         return "pull"
 
-    def _plan_post(self, tick, final_heads, note) -> dict:
+    def _plan_post(self, tick, final_heads, note, dev_spending_lakh: float = 0.0) -> dict:
         pc = plan_kit.cfg()
         dep = plan_kit.departure(final_heads, self.plan, pc)
         self.plan["departure"], self.plan["fulfilment"] = round(dep, 5), round(plan_kit.fulfilment(dep, pc), 5)
+        if tick.label >= "1953-07":
+            if "outlay_lakh" not in self.plan or note in ("drafted", "reviewed") or tick.label == "1953-07":
+                outlay, by_sec = plan_kit.compute_outlay(final_heads, dev_spending_lakh, self.plan["shares"], pc)
+                self.plan["outlay_lakh"] = outlay
+                self.plan["outlay_by_sector_lakh"] = by_sec
         self.plan["history"] = (self.plan["history"] + [{"label": tick.label, "note": note, "departure": round(dep, 5), "fulfilment": self.plan["fulfilment"],
                                                          "shares": dict(self.plan["shares"])}])[-12:]
-        return {"id": self.plan["id"], "note": note, "shares": dict(self.plan["shares"]), "departure": self.plan["departure"], "fulfilment": self.plan["fulfilment"],
-                "period": [self.plan["start"], self.plan["end"]]}
+        plan_doc = {"id": self.plan["id"], "note": note, "shares": dict(self.plan["shares"]), "departure": self.plan["departure"], "fulfilment": self.plan["fulfilment"],
+                    "period": [self.plan["start"], self.plan["end"]]}
+        if "outlay_lakh" in self.plan:
+            plan_doc["outlay_lakh"] = self.plan["outlay_lakh"]
+            plan_doc["outlay_by_sector_lakh"] = dict(self.plan["outlay_by_sector_lakh"])
+        return plan_doc
 
     def _recap(self, world, tick, res) -> dict | None:
         """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
@@ -732,18 +745,59 @@ class Government(BaseEngine):
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
-        if plan_note is not None:
-            doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note)
         recap = self._recap(world, tick, res)
         if recap:
             doc["recap"] = recap
+        if plan_note is not None:
+            dev_spent = 0.0
+            try:
+                dev_m = world.get("~development.month", self.key) or {}
+                dev_spent = 12.0 * sum(float(v) for v in (dev_m.get("spent_lakh") or {}).values())
+            except Exception:
+                dev_spent = 0.0
+            dev_spending_lakh = dev_spent + (float(recap["amount_lakh"]) if recap else 0.0)
+            doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note, dev_spending_lakh=dev_spending_lakh)
+            if self.plan is not None and "outlay_lakh" in self.plan and (plan_note in ("drafted", "reviewed") or tick.label == "1953-07"):
+                sec_text = ", ".join(f"{s}: Rs {amt} lakh" for s, amt in self.plan["outlay_by_sector_lakh"].items())
+                text = (
+                    f"First Five-Year Plan published: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                    if plan_note != "reviewed"
+                    else f"First Five-Year Plan reviewed: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                )
+                res.bus.append(make_event(
+                    "policy_adopted",
+                    self.key,
+                    tick,
+                    size={"budget_lakh": self.plan["outlay_lakh"]},
+                    policy=f"plan:{self.plan['id']}",
+                    title=f"First Five-Year Plan ({self.plan['start']}..{self.plan['end']})",
+                    instrument=[],
+                    new_params=[],
+                    politics=None,
+                    outlay_lakh=self.plan["outlay_lakh"],
+                    outlay_by_sector_lakh=dict(self.plan["outlay_by_sector_lakh"]),
+                    text=text,
+                ))
         # T-0078 item 4 (E2): the ration subsidy, (economic cost - issue price) x the rationed quantity, annualised from the budget month. The canon
         # head "food department (handling loss)" is the handling loss, not a subsidy, so nothing is replaced and nothing is counted twice.
         rat = self._get(world, "~agriculture.ration", {}) or {}
-        ration_line = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+        annual_subsidy = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+        annual_margin = round(12.0 * float(rat.get("margin_lakh", 0.0)), 2)
+        drawn = 0.0
+        if tick.label >= "1953-01":
+            from ..kits import ration as rt
+            ration_line, drawn, self.equalisation_account_lakh = rt.equalisation_step(
+                self.equalisation_account_lakh, annual_subsidy, annual_margin
+            )
+        else:
+            ration_line = annual_subsidy
         if rat:
-            doc["ration"] = {"subsidy_lakh": ration_line, "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
+            doc["ration"] = {"subsidy_lakh": ration_line, "gross_subsidy_lakh": annual_subsidy,
+                             "drawn_from_account_lakh": drawn, "margin_lakh": annual_margin,
+                             "equalisation_account_lakh": round(self.equalisation_account_lakh, 2),
+                             "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
                              "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
+        doc["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
         spending -= float(heads_all.get(RATION_HEAD, 0.0))          # A-RT8: last year's ration head is replaced by this year's line, not added to it
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
@@ -812,8 +866,12 @@ class Government(BaseEngine):
             world.put("government.budget", doc, self.key)
             world.put("government.recap", doc.get("recap") or {}, self.key)
         if self.plan is not None:
-            world.put("government.plan", {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
-                                          "term": plan_kit.approval_term(self.plan)}, self.key)
+            plan_put = {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
+                        "term": plan_kit.approval_term(self.plan)}
+            if "outlay_lakh" in self.plan:
+                plan_put["outlay_lakh"] = self.plan["outlay_lakh"]
+                plan_put["outlay_by_sector_lakh"] = dict(self.plan["outlay_by_sector_lakh"])
+            world.put("government.plan", plan_put, self.key)
         world.put("government.state", {"in_force": len(self.in_force), "bills": len(self.bills), "family": self.family,
                                        "ministry_changes": self.ministry_changes, "platforms": self.platforms, "pending_exec": len(self.pending_exec),
                                        "salience": dict(self.salience), "salience_inputs": self.salience_inputs, "promises": sorted(self.bias)}, self.key)
@@ -825,14 +883,16 @@ class Government(BaseEngine):
                           "gov_bills_in": sum(1 for c in choices if c["pass"] == "legislative"),
                           "gov_acts_passed": sum(1 for c in choices if c["pass"] == "vote" and c["passed"]),
                           "gov_forks": len(forks), "gov_in_force": len(self.in_force)}
-        res.assumptions = ["A-GV1", "A-GV2", "A-GV10", "A-GV11"]
+        if tick.label >= "1953-01":
+            res.indicators["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
+        res.assumptions = ["A-GV1", "A-GV2", "A-GV10", "A-GV11"] + (["A-EQ1"] if tick.label >= "1953-01" else [])
         return res
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -848,4 +908,5 @@ class Government(BaseEngine):
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])
+            self.equalisation_account_lakh = float(d.get("equalisation_account_lakh", 0.0))
             self.plan = d.get("plan")

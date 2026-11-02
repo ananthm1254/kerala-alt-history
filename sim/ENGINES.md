@@ -704,3 +704,27 @@ Senate: `legislature/senate.py`, `params/senate.yaml`; a Senate division reuses 
 | A-ME2 | The sidereal zodiac uses the Lahiri ayanamsa, 23.853° at J2000 plus 50.29″ a year (linear) |
 | A-ME3 | A month begins on the sankranti's own day if the sankranti falls in the first three fifths of the daytime (sunrise to sunset at Thiruvananthapuram, NOAA equations), otherwise on the next day. A fixed 13:12 cutoff failed the 2023 anchor |
 | A-ME4 | Legacy: `legislature.engine.chingam_1` stays a fixed 17 August and `me_year` stays `year − 824`, because the approved 1947–52 runs depend on them (vote on account) |
+
+## 1953 builds (T-0081, Claude / Antigravity, 2026-11-02)
+Parameters: `sim/params/negotiations/1953.yaml`, `sim/params/news_1953.yaml`, `sim/params/regional_movements.yaml`, `sim/params/plan.yaml`. Modules: `politics/regional.py`, `world/kits/ration.py`, `world/kits/deficit.py`, `world/kits/plan.py`, `world/engines/politics.py`, `world/engines/government.py`. All new mechanisms are inactive before 1953-01 to preserve approved canon 1947–1952.
+
+| Id | Assumption | Range | Source / basis |
+|---|---|---|---|
+| A-RG1 | Tamil taluks picked by Tamil language share: Thovala, Agastheeswaram, Kalkulam, Vilavancode, Shenkottai (south Travancore) and Devikulam, Peerumade (high ranges), corresponding to 11 assembly seats in the 1951 delimitation (Kanniyakumari, Nagercoil, Agastheeswaram North, Padmanabhapuram, Kalkulam North, Vilavancode, Killiyoor, Colachel, Shencottah, Devikulam, Peerumade) | | 1951 Census / geography language shares |
+| A-RG2 | Canara movement: Canara division (Kasargod taluk in northern Kerala / Canara). Language identity weight 0.20 | 0.1-0.3 | D3 approved |
+| A-RG3 | Regional language movements use the existing `politics/movements.py` framework (support, radicalism, Bass diffusion, endorsements), seeded at 1953-01 | | D2/D3 approved |
+| A-RG4 | Regional starting support: Tamil taluks 0.05 (in those 11 seats, 0 elsewhere statewide), radicalism 0.20, org 0.25; Canara support 0.02, radicalism 0.15, org 0.15 | sup 0.01-0.10, rad 0.1-0.3 | weak: Claude's judgement |
+| A-RG5 | Grievances feeding movements: local language grievance in the taluks/division | | D2/D3 approved |
+| A-RG6 | News receptiveness boosts: Andhra State formation (1953-10) raises receptiveness by +0.15; States Reorganisation Commission (SRC) terms announcement (1953-12) raises receptiveness by +0.20 | 0.05-0.30 | weak: Claude's judgement |
+| A-RG7 | Outside push: Tamil parties in Madras State exert an outside push on the Tamil taluks movement from 1953-10 onwards (+0.04 support factor) | 0.01-0.10 | weak: Claude's judgement |
+| A-RG8 | Travancore Tamil Nadu Congress (TTNC) party added to `parties.py`, active 1953-01, sticker rule on language axis (-0.7), contesting only the 11 Tamil taluk seats, endorsed by Tamil taluks movement | | D2 approved; historical party |
+| A-RG9 | Unrest hazards: support × radicalism in those taluks raises local unrest hazards (hartals, agitations) using the existing movement unrest model | | D2/D3 approved |
+| A-RG10 | Demand ladder: 3 stages (`language_rights` -> `regional_autonomy` -> `transfer`). Hazard base 0.02, radicalism weight 0.08, unmet duration weight 0.015 per month | base 0.01-0.05 | weak: Claude's judgement |
+| A-RG11 | Escalated demands (`regional_autonomy` and `transfer`) emit user proposals (`proposal_made` on bus), never enacted automatically. Concession of language rights co-opts; repression raises radicalism | | D2/D3 approved |
+| A-EQ1 | Food price-equalisation account (`government.equalisation_account_lakh` stock, active from 1953-01): when economic cost of ration rice < issue price, the margin × quantity is credited to the account; when economic cost > issue price, ration subsidy is paid from the account first, and only the remainder falls on the budget deficit | | C2 approved |
+| A-EQ2 | Off before 1953-01: negative subsidy / trading surplus before 1953-01 is floored at zero so canon budgets replay unchanged | | C2 approved; canon parity |
+| A-EQ3 | Issue price cut step (`food.ration.issue_price`) by government agent includes equalisation account balance in its fiscal gain calculation, enabling spending the reserve to lower consumer prices | | C2 approved |
+| A-PL1 | First Five-Year Plan headline outlay (`outlay_lakh`): projected 5-year public outlay (development spending + pulled plan sectors) computed at publication (1953-07, ME 1129 budget) and recomputed at 1956 review | | B4 approved |
+| A-PL2 | Outlay projection annual growth rate = 4% (`params/plan.yaml: outlay_growth_rate: 0.04`) | 0.02-0.08 | weak: Claude's judgement |
+| A-PL3 | Outlay sector allocation (`outlay_by_sector_lakh`): splits `outlay_lakh` using the plan's sector shares (`plan.shares`). Computed dynamically, never hand-tuned | | B4 approved |
+

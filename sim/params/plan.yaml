@@ -22,3 +22,5 @@ values:
   tolerance: 0.05                                              # A-J3f: departure (half the sum of absolute share gaps) tolerated without cost
   departure_scale: 0.25                                        # A-J3f: the departure at which fulfilment reaches 0
   approval_weight: 0.03                                        # A-J3g (weak): approval target = + weight x (fulfilment - 0.5), and - weight x excess departure
+  outlay_growth_rate: 0.04                                     # A-J3i (weak): projected nominal growth rate of public plan outlay (4% per year)
+  projection_years: 5                                          # 5-year public outlay projection

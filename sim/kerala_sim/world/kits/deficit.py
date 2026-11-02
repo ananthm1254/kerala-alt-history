@@ -70,3 +70,13 @@ def waterfall_deposits(deficit_lakh: float, gov_deposits_lakh: float, cover_mont
     return {"deposits": round(from_dep, 6), "market": round(market, 6), "ways_and_means": round(wm, 6), "monetised": round(printed, 6),
             "unfunded": round(left - printed, 6),
             "buffer_lakh": round(buffer, 6), "wm_room_lakh": round(room, 6), "deposit_draw_open": bool(open_)}
+
+
+def apply_equalisation_to_subsidy(subsidy_lakh: float, account_balance: float) -> tuple[float, float, float]:
+    """T-0081 item 4 (C2): Pay subsidy from food price-equalisation account first.
+    Returns (remaining_subsidy_lakh, drawn_lakh, new_account_balance)."""
+    bal = max(0.0, float(account_balance))
+    sub = max(0.0, float(subsidy_lakh))
+    drawn = min(sub, bal)
+    return round(sub - drawn, 6), round(drawn, 6), round(bal - drawn, 6)
+

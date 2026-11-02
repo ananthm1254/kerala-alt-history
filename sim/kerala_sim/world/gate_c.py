@@ -67,7 +67,22 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
             dig.setdefault("export_stock_lakh", {})[y] = round(com.promo_stock, 2)
         gov = w.by_key.get("government")
         if getattr(gov, "plan", None):
-            dig.setdefault("plan", {})[y] = {"shares": gov.plan["shares"], "fulfilment": gov.plan["fulfilment"], "departure": gov.plan["departure"]}
+            plan_entry = {"shares": gov.plan["shares"], "fulfilment": gov.plan["fulfilment"], "departure": gov.plan["departure"]}
+            if "outlay_lakh" in gov.plan:
+                plan_entry["outlay_lakh"] = gov.plan["outlay_lakh"]
+                plan_entry["outlay_by_sector_lakh"] = dict(gov.plan.get("outlay_by_sector_lakh", {}))
+            dig.setdefault("plan", {})[y] = plan_entry
+        if pol:
+            for mov in getattr(pol, "movements", []):
+                if mov.key in ("tamil_taluk", "canara"):
+                    dig.setdefault(f"mov_{mov.key}", {})[y] = {
+                        "support": round(mov.national(pol.E.W), 4),
+                        "radicalism": round(mov.radicalism, 3),
+                        "demand": mov.demand,
+                    }
+        neg = w.by_key.get("negotiations")
+        if neg and getattr(neg, "outcomes", None):
+            dig.setdefault("negotiations", {})[y] = dict(neg.outcomes)
     if lbl == "1953-04":
         leg = getattr(w.by_key.get("legislature"), "leg", None)
         sen = getattr(leg, "senate", None) if leg is not None else None
@@ -84,6 +99,7 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
                                             "financing_primary": (fin.get("primary")), "financing_mix": {k: round(v, 3) for k, v in (fin.get("mix") or {}).items()},
                                             "waterfall": b.get("waterfall"), "ration": b.get("ration"), "service_lines": b.get("service_lines")}
         if gov is not None:
+            dig.setdefault("equalisation_account", {})[y] = getattr(gov, "equalisation_account_lakh", 0.0)
             dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2), "adhoc_lakh": round(gov.wm.get("adhoc", 0.0), 2), "leaked_lakh": round(gov.wm.get("leaked", 0.0), 2)}
             sh = w.state.get("rbk", {}).get("sheet") or {}
             dig.setdefault("rbk", {})[y] = {"reserves_lakh": sh.get("reserves_lakh"), "cover_months": sh.get("cover_months")}
@@ -137,6 +153,7 @@ def run_seed(task: tuple) -> dict:
         for p in (w.history[lbl].get("proposals") or []):
             if p.get("kind") == "general_election":
                 election = {"label": lbl, **{k: p["result"].get(k) for k in ("seats", "shares", "turnout", "house", "system", "government")}}
+                dig["ttnc_seats_1956"] = p["result"].get("seats", {}).get("ttnc", 0)
         if w.halt:
             halts.append(dict(w.halt))
             if str(w.halt.get("reason", "")).startswith("general election held"):
@@ -264,6 +281,26 @@ def summarise_digest(results: list) -> dict:
             for party, (nm, _) in d.items():
                 lead.setdefault(y, {}).setdefault(party, {})[nm] = lead.setdefault(y, {}).setdefault(party, {}).get(nm, 0) + 1
     out["party_heads_by_year_seed_counts"] = lead
+    out["equalisation_account_lakh"] = mean_by("equalisation_account")
+    out["plan_outlay_lakh"] = mean_by("plan", "outlay_lakh")
+    for mov in ("tamil_taluk", "canara"):
+        out[f"mov_{mov}_support"] = mean_by(f"mov_{mov}", "support")
+        out[f"mov_{mov}_radicalism"] = mean_by(f"mov_{mov}", "radicalism")
+        dem_acc = {}
+        for r in results:
+            for y, d in (r.get("digest", {}).get(f"mov_{mov}") or {}).items():
+                dem = d.get("demand")
+                if dem:
+                    dem_acc.setdefault(y, {}).setdefault(dem, 0)
+                    dem_acc[y][dem] += 1
+        out[f"mov_{mov}_demand_counts"] = dem_acc
+    ttnc_seats = [r.get("digest", {}).get("ttnc_seats_1956") for r in results if r.get("digest", {}).get("ttnc_seats_1956") is not None]
+    if ttnc_seats:
+        out["ttnc_seats_1956_mean_min_max"] = [round(float(np.mean(ttnc_seats)), 2), min(ttnc_seats), max(ttnc_seats)]
+    canon_seed = results[0]["seed"] if results else None
+    for r in results:
+        if r["seed"] == canon_seed:
+            out["canon_seed_negotiations_1953"] = r.get("digest", {}).get("negotiations", {}).get("1953", {})
     return out
 
 

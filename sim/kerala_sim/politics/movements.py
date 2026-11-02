@@ -60,6 +60,7 @@ class Movement:
     repression: float = 0.0
     conceded: bool = False
     divisions: list | None = None        # restrict to these divisions (index list); None = everywhere
+    seats: list | None = None            # restrict to these seat indices; None = everywhere
 
     @property
     def active(self) -> bool:
@@ -69,11 +70,14 @@ class Movement:
         return float((self.support * W).sum() / W.sum())
 
     def to_dict(self) -> dict:
-        return {"key": self.key, "name": self.name, "issue": self.issue,
-                "pos": [None if np.isnan(x) else float(x) for x in self.pos], "radicalism": self.radicalism,
-                "org": self.org, "demand": self.demand, "endorse": self.endorse, "status": self.status,
-                "founded": self.founded, "unmet_years": self.unmet_years, "repression": self.repression,
-                "conceded": self.conceded, "divisions": self.divisions}
+        d = {"key": self.key, "name": self.name, "issue": self.issue,
+             "pos": [None if np.isnan(x) else float(x) for x in self.pos], "radicalism": self.radicalism,
+             "org": self.org, "demand": self.demand, "endorse": self.endorse, "status": self.status,
+             "founded": self.founded, "unmet_years": self.unmet_years, "repression": self.repression,
+             "conceded": self.conceded, "divisions": self.divisions}
+        if self.seats is not None:
+            d["seats"] = list(self.seats)
+        return d
 
     @classmethod
     def from_dict(cls, d: dict, support: np.ndarray) -> "Movement":
@@ -101,7 +105,10 @@ def step(m: Movement, st, dt: float, P: dict, legitimacy: float = 1.0):
     if m.repression > 0:
         dS -= dt * 0.5 * m.repression * S
     S = np.clip(S + dS, 0.0, 0.95)
-    if m.divisions is not None:
+    if m.seats is not None:
+        mask = np.isin(np.arange(st.S), m.seats)[:, None, None, None]
+        S = np.where(mask, S, 0.0)
+    elif m.divisions is not None:
         mask = np.isin(st.E.div, m.divisions)[:, None, None, None]
         S = np.where(mask, S, 0.0)
     m.support = S
