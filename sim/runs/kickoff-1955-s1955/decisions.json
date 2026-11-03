@@ -1,0 +1,252 @@
+[
+ {
+  "seed": 1955,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kochi: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "highrange_exposed",
+  "text": "The High Range Colonisation Scheme's bias towards Malayali settlers is exposed. Decide the Government's response: (a) defend the scheme as open to all; (b) reopen the allotments with a quota for Tamil workers; (c) halt the scheme.",
+  "id": "pol-highrange_exposed-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "assembly_inquiry",
+  "text": "The Opposition and the TTNC demand an Assembly inquiry into the High Range Colonisation Scheme: (a) grant a committee of the House; (b) refuse.",
+  "id": "pol-assembly_inquiry-1955-7",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1955-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalpetta: the sitting member died",
+  "id": "pol-byelection-1955-8",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1955-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam North: the sitting member died",
+  "id": "pol-byelection-1955-9",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1955-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Udumbanchola: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nedumangad: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1955-07",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kothamangalam: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1967,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kongad: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kongad: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1955-10",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 97/160)",
+  "id": "pol-government_fall-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1955-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Paravur North: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1955-03",
+  "kind": "politics",
+  "p": 0.0,
+  "outcome": "party_split",
+  "text": "Community lists splits (supporter spread 0.21, 1 years out of office)",
+  "id": "pol-party_split-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1955-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Tanur: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ponnani: the sitting member died",
+  "id": "pol-byelection-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam North: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1955-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kongad: the sitting member died",
+  "id": "pol-byelection-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1955-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Peerumade: the sitting member died",
+  "id": "pol-byelection-1955-7",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1955-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chittur: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1955-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thalassery: the sitting member died",
+  "id": "pol-byelection-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kuttiady: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1955-10",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "highrange_exposed",
+  "text": "The High Range Colonisation Scheme's bias towards Malayali settlers is exposed. Decide the Government's response: (a) defend the scheme as open to all; (b) reopen the allotments with a quota for Tamil workers; (c) halt the scheme.",
+  "id": "pol-highrange_exposed-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1955-10",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "assembly_inquiry",
+  "text": "The Opposition and the TTNC demand an Assembly inquiry into the High Range Colonisation Scheme: (a) grant a committee of the House; (b) refuse.",
+  "id": "pol-assembly_inquiry-1955-6",
+  "proposal": true
+ },
+ {
+  "seed": 1981,
+  "month": "1955-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aroor: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ },
+ {
+  "seed": 1984,
+  "month": "1955-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam North: the sitting member died",
+  "id": "pol-byelection-1955-5",
+  "proposal": true
+ }
+]

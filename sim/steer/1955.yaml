@@ -1,0 +1,20 @@
+# 1955 steering file. DRAFT for the kickoff ensemble and the preview: the status quo from the approved end-1954 World, with no
+# menus, pins or shocks. The multi-year 1954 builds (params/first_plan_builds.yaml: the plan works, the land sales, the hidden
+# high-range items) keep running from their own parameters. The proposal (timeline/1955/_year.md) fills this file after the
+# user's approval.
+year: 1955
+status: draft
+seeds: {canon: 1955, ensemble: 30}
+start_from: world-1954-01_1954-12-steer-s1954/world_approved   # the approved 1954 batch (user 2026-11-03)
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: false}
+elections:
+  # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives: []
+shocks: []
+proposals: []
+decisions: []
