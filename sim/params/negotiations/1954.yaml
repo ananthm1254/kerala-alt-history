@@ -1,0 +1,122 @@
+# K7 menus for 1954. The menus of timeline/1954/_year.md section E, approved by the user 2026-11-03 ("approve as recommended",
+# E1 a, E4 a, E5 a, E6 a). Base weights are Claude's (A-NG3, weak); the foreign engine scales them.
+# Drawn once at the first native month of 1954, in this order (A-NG1); each outcome comes back to the user as a proposal.
+# The loan menus (E6) set facts that the T-0087 build reads (development kit finance; the plantation credit line).
+year: "1954"
+seed_offset: 4
+menus:
+  - key: burma_rice_1954
+    title: "Burma's rice contract for 1954, in the glut (Ceylon paid about £50 a ton)"
+    options:
+      "renewed": 0.70
+      "reduced": 0.30
+    month: "1954-03"
+    effects:
+      "renewed":
+        - {kind: fact, name: burma_rice_contract, value: "renewed (1954)"}
+        - {kind: import_cap, mult: 1.0, to: "1954-12"}
+      "reduced":
+        - {kind: fact, name: burma_rice_contract, value: "reduced (1954)"}
+        - {kind: import_cap, mult: 0.85, to: "1954-12"}
+
+  - key: ceylon_nationals_1954
+    title: "Talks with Ceylon on the registration of Kerala nationals, after the Nehru-Kotelawala pact"
+    options:
+      "talks agreed": 0.30
+      "deferred": 0.70
+    month: "1954-04"
+    effects:
+      "talks agreed":
+        - {kind: fact, name: ceylon_nationals_talks, value: "agreed (1954)"}
+        - {kind: news, months: 2, approval: 0.002}
+      "deferred":
+        - {kind: fact, name: ceylon_nationals_talks, value: "deferred (1954)"}
+
+  - key: siam_rice_1954
+    title: "Rice contract with Siam for 1954"
+    options:
+      "renewed": 0.75
+      "spot only": 0.25
+    month: "1954-06"
+    effects:
+      "renewed":
+        - {kind: fact, name: siam_rice_contract, value: "renewed (1954)"}
+      "spot only":
+        - {kind: fact, name: siam_rice_contract, value: "spot only (1954)"}
+        - {kind: import_cap, mult: 0.9, to: "1954-12"}
+
+  - key: london_loan_1954
+    title: "A Kerala sterling loan in London for the First Plan"
+    options:
+      "raised": 0.50
+      "smaller": 0.35
+      "not raised": 0.15
+    month: "1954-09"
+    effects:
+      "raised":
+        - {kind: fact, name: london_loan_1954, value: "raised"}
+      "smaller":
+        - {kind: fact, name: london_loan_1954, value: "smaller"}
+      "not raised":
+        - {kind: fact, name: london_loan_1954, value: "not raised"}
+
+  - key: colombo_transmission_1954
+    title: "Canada's Colombo Plan aid for the transmission line (Ottawa meeting, 4-8 October)"
+    options:
+      "granted": 0.40
+      "deferred": 0.60
+    month: "1954-10"
+    effects:
+      "granted":
+        - {kind: fact, name: colombo_transmission, value: "granted"}
+        - {kind: news, months: 2, approval: 0.002}
+      "deferred":
+        - {kind: fact, name: colombo_transmission, value: "deferred"}
+
+  - key: mahe_1954
+    title: "Mahé after France's settlement with India (de facto transfer 1 November; France tied Mahé to these talks in 1952)"
+    options:
+      "India cedes Mahé to Kerala after a local vote": 0.35
+      "India keeps Mahé as a Union enclave pending talks": 0.50
+      "joint administration": 0.15
+    month: "1954-10"
+    effects:
+      "India cedes Mahé to Kerala after a local vote":
+        - {kind: fact, name: mahe_status, value: "to India 1954-11, ceded to Kerala after a local vote"}
+        - {kind: news, months: 3, approval: 0.006}
+      "India keeps Mahé as a Union enclave pending talks":
+        - {kind: fact, name: mahe_status, value: "Indian Union enclave from 1954-11, talks pending"}
+        - {kind: news, months: 4, approval: -0.004, grievance: {india: 0.03}}
+      "joint administration":
+        - {kind: fact, name: mahe_status, value: "Indo-Kerala joint administration from 1954-11"}
+        - {kind: news, months: 2, approval: 0.002}
+
+  - key: wb_power_1954
+    title: "The World Bank on Neriamangalam and the transmission line"
+    options:
+      "approved": 0.25
+      "study first": 0.55
+      "declined": 0.20
+    month: "1954-11"
+    effects:
+      "approved":
+        - {kind: fact, name: wb_power_1954, value: "approved"}
+      "study first":
+        - {kind: fact, name: wb_power_1954, value: "study first"}
+      "declined":
+        - {kind: fact, name: wb_power_1954, value: "declined"}
+
+  - key: plantation_credit_1954
+    title: "The plantation credit line for the Plantation Finance Corporation (London banks or the Commonwealth Development Finance Company)"
+    options:
+      "arranged": 0.45
+      "partly": 0.35
+      "not arranged": 0.20
+    month: "1954-12"
+    effects:
+      "arranged":
+        - {kind: fact, name: plantation_credit_1954, value: "arranged"}
+      "partly":
+        - {kind: fact, name: plantation_credit_1954, value: "partly"}
+      "not arranged":
+        - {kind: fact, name: plantation_credit_1954, value: "not arranged"}

@@ -1,6 +1,6 @@
 ---
 period: 1954
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
 summary: ""
 sim_runs: []
 months: [1954/01, 1954/02, 1954/03, 1954/04, 1954/05, 1954/06, 1954/07, 1954/08, 1954/09, 1954/10, 1954/11, 1954/12]
@@ -12,7 +12,7 @@ months: [1954/01, 1954/02, 1954/03, 1954/04, 1954/05, 1954/06, 1954/07, 1954/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1954, part 1 (for the user)
-*Written 2026-11-03 by Claude. Awaiting the user's approval. Settings go to `sim/steer/1954.yaml`; builds to
+*Written 2026-11-03 by Claude. **Approved as recommended by the user on 2026-11-03** ("approve as recommended"): B1–B5, C1–C2, D1–D4 (with D3x), E1–E6 and F1–F5 take the recommended option (D1 (b), all others (a)); D13 merged under B4. Settings go to `sim/steer/1954.yaml`; builds to
 `collab/tasks/`. Real-world facts are from `research/real/1954.md` (agy T-0086, merged 2026-11-03). 40 of its 62 URLs
 were not seen being fetched in the worker's tool log, so every real fact here is **pending the fact-check**.*
 

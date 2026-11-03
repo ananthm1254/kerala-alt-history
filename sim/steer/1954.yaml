@@ -1,7 +1,8 @@
-# 1954 steering file. DRAFT for the kickoff ensemble and the preview: the status quo from the approved end-1953 World, with no
-# menus, pins or shocks. The proposal (timeline/1954/_year.md) fills it after the user's approval.
+# 1954 steering file. Proposal part 1 approved by the user 2026-11-03 ("approve as recommended"; timeline/1954/_year.md).
+# Items marked BUILD are recorded here and act only once their build is merged (collab/tasks/T-0087-1954-builds.md); the month run
+# waits for them. The kickoff (sim/runs/kickoff-1954-s1954) and preview (sim/runs/_p1954_preview) ran the draft of this file.
 year: 1954
-status: draft
+status: approved
 seeds: {canon: 1954, ensemble: 30}
 start_from: world-1953-01_1953-12-steer-s1953/world_approved   # the approved 1953 batch (user 2026-11-03), with the A-NG6 canon fix applied
 reseed: true
@@ -13,6 +14,32 @@ elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
 directives: []
-shocks: []
-proposals: []
+shocks:
+  # HIDDEN (user direction 2026-11-03; D3, D3x, D4). Never stated on a page unless the engines draw an exposure.
+  - {id: high-range-settlement, item: D3, hidden: true, value: {public_face: "High Range Colonisation Scheme (W-1E high-range sales)", from: "1954-08", acres: 50000, families_by_1958: 8000, plot_acres: 5, grant_rs: 2000, bias: "allotment and siting favour Malayali settlers from the midlands; colonies among the Tamil estate areas", pace: "real history, carried into the 1960s: Peermade clearly Malayalam by 1961, Devikulam about a third; the high ranges broadly Malayalam by 1971, Devikulam's estate core last", base: {Devikulam: 0.186, Peerumade: 0.525}}, build: T-0087}
+  - {id: high-range-settlement-exposure, item: D3x, hidden: true, value: {hazard_base_per_year: 0.05, rises_with: [ttnc_organisation, cpk_interest, scheme_scale], on_exposure: [news_shock, ttnc_escalation, madras_india_protest, assembly_inquiry_demand, user_decision]}, build: T-0087}
+  - {id: minority-practice-gap, item: D4, hidden: true, value: {groups: [tamil, kannada_tulu, adivasi], posts_parity: 0.85, pattas_and_complaints: slower, language_grievance_floor: true, assumption: A-RG14}, build: T-0087}
+proposals:
+  # B: the First Plan in the engines
+  - {id: plan-irrigation-kind, item: B1, value: {kind: irrigation_flood, effects: [rice_yield_on_irrigated_acres, kuttanad_flood_loss], projects: [tc_irrigation_batch (Peechi, Chalakudy, Wadakkanchery, Neyyar, Perinchani; provision Rs 578 lakh, Review 1957), malampuzha, thottappally_spillway, neriamangalam_investigation, transmission_line, rhc_batch_4, engineering_college], west_coast_canal: "waits for a transport build"}, build: T-0087}
+  - {id: plan-export-crops, item: B2, value: {land_sales_acres_per_year: 20000, from: "1954-08", total_acres: 100000, crops: {rubber: 62000, coffee: 12000, tea: 10000, cardamom: 10000, pepper_spices: 6000}, smallholder_share: 0.5, institutions: [Plantation Finance Corporation, commodity boards (rubber; tea and coffee; spices; coir; cashew), Export Promotion Board]}, build: T-0087}
+  - {id: plan-foreign-loans, item: B3, value: {menus: E6, debt_service_ceiling_of_exports: 0.05, on_breach: halt}, build: T-0087}
+  - {id: households-native, item: B4, value: {engine: households, native_from: "1954-01", class_shares_owner: households, deprivation_replaces: bust_distress}, build: "T-0083 (hh/T-0083)"}
+  - {id: growth-refit, item: B5, value: "research real T-C and Kerala state income 1950-60; refit the econ trend by a logged assumption if outside the real band"}
+  # C: food
+  - {id: ration-issue-price-1954, item: C1, value: {issue_price: government_choice, news: "India's rice decontrol (1954-07)"}}
+  - {id: pl480, item: C2, value: government_choice}
+  # D: language and the border
+  - {id: ttnc-liberation-day, item: D1, value: {month: "1954-08", call: scheduled, police_response: drawn, outcomes: [dispersal, lathi_charge, firing_with_deaths]}, build: T-0087}
+  - {id: src-ttnc-memoranda, item: D2, value: {month: "1954-05", ttnc: "memoranda to the SRC in Madras", kerala: "protest under the Treaty of Friendship; does not appear before the SRC"}}
+  # E: foreign relations (menus in params/negotiations/1954.yaml)
+  - {id: menus-1954, item: E1-E6, value: "mahe_1954, ceylon_nationals_1954, burma_rice_1954, siam_rice_1954, wb_power_1954, london_loan_1954, colombo_transmission_1954, plantation_credit_1954"}
+  - {id: colombo-powers, item: E2, value: "not invited; Kerala welcomes the conference"}
+  - {id: panchsheel-seato, item: E3, value: "welcomes Panchsheel and Geneva, regrets arms in the region; no part in SEATO"}
+  # F: sport, culture and honours
+  - {id: asian-games-1954, item: F1, value: {team: [football, athletics, swimming], results: drawn}}
+  - {id: commonwealth-games-1954, item: F2, value: {team: [athletics, boxing, weightlifting], results: drawn}}
+  - {id: fide, item: F3, value: {join: "1954", first_olympiad: 1956}}
+  - {id: kerala-sahitya-akademi, item: F4, value: {founded: "1954"}}
+  - {id: neelakuyil, item: F5, value: "a Kerala production; not eligible for India's awards"}
 decisions: []
