@@ -1,0 +1,622 @@
+[
+ {
+  "seed": 1954,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1954,
+  "month": "1954-09",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 97/160)",
+  "id": "pol-government_fall-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1955,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1955,
+  "month": "1954-01",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.20)",
+  "id": "pol-regional_demand-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1956,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1956,
+  "month": "1954-07",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puttur: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1957,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1958,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1959,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1960,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1960,
+  "month": "1954-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thodupuzha: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1962,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1963,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1964,
+  "month": "1954-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Killiyoor: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1966,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1967,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1967,
+  "month": "1954-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manalur: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1969,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1969,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aluva: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1954-10",
+  "kind": "politics",
+  "p": 0.0,
+  "outcome": "party_split",
+  "text": "Loyalist Party splits (supporter spread 0.22, 1 years out of office)",
+  "id": "pol-party_split-1954-5",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1954-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Muvattupuzha: the sitting member died",
+  "id": "pol-byelection-1954-6",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1970,
+  "month": "1954-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Tirurangadi: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1971,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manalur: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1972,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1973,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1974,
+  "month": "1954-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Udumbanchola: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1976,
+  "month": "1954-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nenmara: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1977,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1977,
+  "month": "1954-07",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.20)",
+  "id": "pol-regional_demand-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1979,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1980,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1981,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1982,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1982,
+  "month": "1954-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aluva: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1983,
+  "month": "1954-01",
+  "kind": "negotiation",
+  "id": "wb_cochin_dock",
+  "negotiation": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955)",
+  "probs": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  },
+  "draw": 0.27939718443879014,
+  "outcome": "approved",
+  "mods": {}
+ },
+ {
+  "seed": 1983,
+  "month": "1954-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Punalur: the sitting member died",
+  "id": "pol-byelection-1954-4",
+  "proposal": true
+ },
+ {
+  "seed": 1983,
+  "month": "1954-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ollur: the sitting member died",
+  "id": "pol-byelection-1954-5",
+  "proposal": true
+ }
+]
