@@ -68,7 +68,7 @@ high_range:                       # items 4-5 (D3, D3x, HIDDEN)
     cpk_ref: 0.20                 # A-HX1b (weak): the CPK's intention at which the factor is 1
     cpk_w: 0.5
     scale_w: 1.0                  # A-HX1c (weak): + w x (families settled / families_by_1958)
-    mult_cap: 4.0
+    mult_cap: 1.0                 # A-HX1d (user 2026-11-03): flat 5% a year; the rises above are kept but capped out (was 4.0)
   on_exposure:
     news_months: 12
     language_grievance: 0.20      # A-HX2 (weak): sized with the existing tamil hazard (0.18, politics_news.yaml)

@@ -48,3 +48,4 @@ Branch `builds/T-0087`. Ensemble `sim/runs/_p1954_built` (30 seeds, 1954 to the 
 - Weak, no source found: the transmission line's cost, the survey, the engineering college, land sale price.
 - Hidden items: nothing in indicators, events or month digests; the ensemble's `digest_seeds.json` carries a `hidden_1954` key for this comparison only (research record, not for pages).
 - The 1956 growth-refit fit is to the 2.3% trend, not the real 1954-55 jump (+7.3%).
+- **Update 2026-11-03 (user):** the exposure hazard is now a flat 5% a year (A-HX1d, mult_cap 1). The 6-of-30 figure above is from the rising hazard.

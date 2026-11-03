@@ -229,10 +229,14 @@ def test_hidden_items_leave_no_trace_in_indicators_or_events(world_1954_09):
 
 def test_exposure_hazard_rises_and_is_base_five_percent():
     assert fp.exposure_probability(1.0) == pytest.approx(1 - np.exp(-0.05 / 12))
-    lo = fp.exposure_multiplier(0.25, 0.2, 0.0)
+    assert fp.cfg()["high_range"]["hazard"]["mult_cap"] == 1.0           # A-HX1d: the user's flat 5% a year
+    assert fp.exposure_multiplier(5.0, 1.0, 1e6) == 1.0
+    import copy
+    c = copy.deepcopy(fp.cfg()); c["high_range"]["hazard"]["mult_cap"] = 4.0   # the rises still work if uncapped
+    lo = fp.exposure_multiplier(0.25, 0.2, 0.0, c)
     assert lo == 1.0
-    assert fp.exposure_multiplier(0.5, 0.2, 0.0) > lo and fp.exposure_multiplier(0.25, 0.4, 0.0) > lo and fp.exposure_multiplier(0.25, 0.2, 4000.0) > lo
-    assert fp.exposure_multiplier(5.0, 1.0, 1e6) == fp.cfg()["high_range"]["hazard"]["mult_cap"]
+    assert fp.exposure_multiplier(0.5, 0.2, 0.0, c) > lo and fp.exposure_multiplier(0.25, 0.4, 0.0, c) > lo and fp.exposure_multiplier(0.25, 0.2, 4000.0, c) > lo
+    assert fp.exposure_multiplier(5.0, 1.0, 1e6, c) == 4.0
 
 
 def test_exposure_unhides_and_fires_the_shocks():

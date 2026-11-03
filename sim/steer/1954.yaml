@@ -17,7 +17,7 @@ directives: []
 shocks:
   # HIDDEN (user direction 2026-11-03; D3, D3x, D4). Never stated on a page unless the engines draw an exposure.
   - {id: high-range-settlement, item: D3, hidden: true, value: {public_face: "High Range Colonisation Scheme (W-1E high-range sales)", from: "1954-08", acres: 50000, families_by_1958: 8000, plot_acres: 5, grant_rs: 2000, bias: "allotment and siting favour Malayali settlers from the midlands; colonies among the Tamil estate areas", pace: "real history, carried into the 1960s: Peermade clearly Malayalam by 1961, Devikulam about a third; the high ranges broadly Malayalam by 1971, Devikulam's estate core last", base: {Devikulam: 0.186, Peerumade: 0.525}}, build: T-0087}
-  - {id: high-range-settlement-exposure, item: D3x, hidden: true, value: {hazard_base_per_year: 0.05, rises_with: [ttnc_organisation, cpk_interest, scheme_scale], on_exposure: [news_shock, ttnc_escalation, madras_india_protest, assembly_inquiry_demand, user_decision]}, build: T-0087}
+  - {id: high-range-settlement-exposure, item: D3x, hidden: true, value: {hazard_base_per_year: 0.05, flat: true, rises_with: "none (user 2026-11-03: flat 5% a year, A-HX1d)", on_exposure: [news_shock, ttnc_escalation, madras_india_protest, assembly_inquiry_demand, user_decision]}, build: T-0087}
   - {id: minority-practice-gap, item: D4, hidden: true, value: {groups: [tamil, kannada_tulu, adivasi], posts_parity: 0.85, pattas_and_complaints: slower, language_grievance_floor: true, assumption: A-RG14}, build: T-0087}
 proposals:
   # B: the First Plan in the engines
