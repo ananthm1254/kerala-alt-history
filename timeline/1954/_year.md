@@ -221,8 +221,87 @@ exposure. The pages may show their visible effects: the colonies, the TTNC's com
 3. **Fact-check** `research/real/1954.md`, starting with every item this page uses.
 4. **The month run**, then the review.
 
-## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+## The 1954 month batch (draft, for the user)
+Drafted 2026-11-03. Pages [[January 1954]] to [[December 1954]] (`timeline/1954/01`–`12`, status draft). Run
+`world-1954-01_1954-12-steer-s1954` (seed 1954, from the approved end-1953 World), the third run of the year (earlier runs archived as
+`_archive_world-1954-steer-s1954-r1` and `-r2`; every draw is the same in all three). The Games: `games-1954-s1954`. The run had no
+halts, and no member of the Assembly died, so there are no by-elections. Wiki pages: [[Thottappally Spillway]], [[Plantation Finance
+Corporation]], [[Commodity boards of Kerala]], [[High Range Colonisation Scheme]], [[Kerala Sahitya Akademi]], [[Mahé]], and updates to
+[[Kerala Export Promotion Board]] and [[First Five-Year Plan (Kerala)]].
+
+**What changed after the proposal (user, 2026-11-03; `state/decisions.md`):**
+- proposal part 1 approved as recommended (B1–F5, with the hidden D3, D3x and D4), and the household model (D13) native from January;
+- the hidden settlement's exposure hazard held flat at 5% a year (A-HX1d);
+- population growth (2.75% a year against the real 2.2%) left as it is (A-DM-G1; the birth rate checks against the real 43.9).
+
+**Method fixes found by the builds and the run (Claude):**
+- the 1954 builds (T-0087): irrigation and flood control, the export-crops programme, the foreign-loan menus and debt check, the hidden
+  high-range items, the Liberation Day draw, the SRC news; the growth refit (A-EC-G3: real growth 2.6% instead of 1.6%);
+- a monthly language correction that undid the high-range settlement (fixed in the build);
+- finance answers worded as refusals when they were deferrals (A-DV-F1);
+- **a double count in the budget**: the 1953 recapitalisation of the Development Fund's industries (Rs 100 lakh) was carried into
+  ME 1130 and counted again, so the deficit read Rs 208 lakh instead of **Rs 108 lakh** (A-GV31); the budget speech now names the heads
+  its total is built from (A-GV32);
+- routine-bill numbering, which gave two Acts the same title and left an Ordinance unreplaced (A-LG-B4), and Ordinance dates out of
+  number order (A-LG-O4);
+- the Games: a small discrete run for Manila and Vancouver, which the World's sport engine does not cover (A-SPG1–6);
+- two canon clashes settled as small details of the approved Plan: the Plan's Export Promotion Board is the existing board of 1952,
+  and its coir board the Coir Export Board of 1946 (Claude's judgement, logged).
+
+### The year in brief
+- **Politics.** Pattom's government holds all year with 97 of 160 seats:
+  - approval falls slowly from 33.8% to 33.2%; vote intention KSC 31.0–31.3%, CPK 22.5–23.2%;
+  - no-confidence notices in each session (p about 0.15), none drawn;
+  - three sessions (February–March, the budget session, November–December); the Malabar evictions lead the opposition's business,
+    with walkouts and five days of disorder in the House ([[February 1954|February]], [[March 1954|March]],
+    [[November 1954|November]], [[December 1954|December]]);
+  - **36 Acts** and ten Ordinances, almost all routine: among them the [[Kerala Agriculturists' Debt Relief Act 1954]] and the
+    [[Kerala Buildings (Lease and Rent Control) Act 1954]] (August), both replacing June Ordinances.
+- **Budget ME 1130 (July):** revenue Rs 2,815 lakh, expenditure Rs 2,923 lakh, a **deficit of Rs 108 lakh**, down from Rs 600 lakh
+  as world rice fell; the ration subsidy is Rs 39 lakh (Rs 271 lakh a year earlier), and a Rs 100 lakh recapitalisation of the
+  Development Fund's industries is the largest new head.
+- **The First Plan's first full year.** Work begins on the Thottappally Spillway, Malampuzha, the five Travancore-Cochin
+  irrigation projects and the Sengulam–Alwaye–Trivandrum transmission line (January); Sengulam opens (October); the polytechnics at
+  Quilon and Calicut (May) and Trivandrum Medical College (November) open; the [[Thottappally Spillway]] opens on 5 December.
+- **Export crops.** From August Kerala sells 100,000 acres of Government land over five years (half to smallholders), with the
+  [[Plantation Finance Corporation]], four new commodity boards and the export board's wider programme; the London loan is raised
+  (September) and the plantation credit line arranged (December). The [[High Range Colonisation Scheme]] makes its first allotments
+  in October (2 colonies, 452 families).
+- **Economy.** Real growth 2.6% (with the refit), real income per head flat (−0.1%); income per head Rs 274, **1.17 times India's**,
+  because India's prices fell in 1954–55. CPI falls from 372 to 360 with the rice glut; the ration needs no subsidy from August;
+  rice imports about 295,000 t; unemployment 4.7–7.0%; reserve cover 7.6–8.1 months; strikes in coir (April, 168,400 workers) and
+  cashew (October, 47,000); a Rs 95 lakh run on the banks, met by the Reserve Bank (December).
+- **Language and the border.** The TTNC takes its case to the States Reorganisation Commission in Madras (May); Kerala protests and
+  does not appear. The TTNC's **Liberation Day** (11 August) passes without force. The Tamil-taluk movement's support stays small
+  (about 3%).
+- **Foreign.** The World Bank lends for the Cochin dry dock (January); Burma and Siam renew their rice contracts; Ceylon defers talks
+  on Kerala's nationals; Canada defers the transmission-line aid; the World Bank asks for a study before Neriamangalam; Kerala
+  welcomes Panchsheel and Geneva and stays out of SEATO; **Mahé passes to India as a Union enclave** (1 November).
+- **Society and culture.** Hindu-Muslim clashes at Kozhikode (August) and Kasaragod (October), without deaths; campaigns by the
+  Syro-Malabar hierarchy (March) and the NSS (December), each with a disturbance; the cholera outbreak ends (February); *Neelakuyil*
+  (October); the [[Kerala Sahitya Akademi]] is founded.
+- **Sport.** The Kerala Defence Force XI win the league; Malabar the inter-division championship; at Manila a swimming bronze and a
+  group exit in football; at Vancouver no medal; Kerala joins FIDE.
+
+### Decisions for the user
+1. **Approve the batch as drafted**, including the draws below. *Recommended: approve.*
+2. **The Government's answer to the TTNC after Liberation Day** (pol-liberation_day-1954-4): (a) an inquiry into the day;
+   (b) **talks on language rights** with the TTNC, in line with the offer of minority talks under the Treaty of Friendship;
+   (c) none. *Recommended: (b).* The day passed without force, so an inquiry has little to find, and talks give the movement a lawful
+   channel before the 1956 election.
+3. **The menu outcomes** of the canon seed, as listed under Foreign and Export crops (the Cochin dock loan, Burma, Ceylon, Siam, the
+   London loan, Canada, the World Bank, the plantation credit). *Recommended: accept.*
+4. **Mahé as an Indian Union enclave pending talks.** The pages have Kerala regret that it was not consulted and ask for talks on
+   Mahé's future, trade, roads and water. *Recommended: accept, and carry the talks as a 1955 menu.*
+5. **The Games results** (`games-1954-s1954`): a swimming bronze at Manila, a group exit in football, no medal at Vancouver.
+   *Recommended: accept.* The medallist's name and event are left open; I can propose a ◆ swimmer at approval.
+6. **The export board and the coir board** (Claude's judgement above). *Recommended: accept.*
+7. **Open details** left out of the pages rather than invented: the names of the two colonies, the Sahitya Akademi's founding month
+   and first president, the subjects of the Syro-Malabar and NSS campaigns, and whether the replacement bills for Ordinances 6 and 7
+   (September) passed. *Recommended: leave them open; fill them when a later year needs them.*
+8. **A small engine fault to fix before 1955:** private members' bills can repeat a title (a Kudikidappukar "(No. 2)" bill is
+   introduced three times in 1954). *Recommended: fix it before the 1955 run, from 1955 only.*
+
 
 ## Months
 - [[January 1954]]: timeline/1954/01.md
