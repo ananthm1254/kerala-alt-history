@@ -69,3 +69,23 @@ Rules:
 - Commit only on the T-0089 branches. Do not merge to main, and do not run `world run 1955` or `approve`.
 - Leave the canon steps to Claude, so it can review the merge: steps 2 and 4 (the run, its review, the pages, the
   batch).
+
+## Update: part A is committed (branch `worktree-agent-a2c6538c9f6190588`, commit aad17d5; report `collab/reports/T-0089A.md`)
+**Tests:**
+- The new file passes (15 tests).
+- The full suite (`-n auto`) failed through out-of-memory errors in the workers. Run serially, all but one pass.
+- `test_calendar.py::test_eligibility_follows_memberships` still fails, possibly also on main. Check it there, and run
+  with `-n 4`.
+
+**Ensemble** (`_p1955_built_A`):
+- The CPK in December 1955 has a median of 25.7% (23.7–27.4), inside the band, against 23.1% before.
+- The CPK has 49 seats in 1956, against 43 before.
+- The Act passes in July 1955 in all 30 seeds, introduced in July in 8 of them because March has no sittings. The 1956
+  election sees all 14 reserved seats.
+
+**Review points for Claude:**
+- **(i)** The CPK plateaus at 25.7% through 1956 and does not climb towards the real 30–35% by 1957. C1 (the
+  educated-unemployment grievance) and C4 (the cultural front) barely move it. Raise this with the user before the run:
+  either strengthen a logged channel or accept the plateau.
+- **(ii)** The builder set the movements' seed supports (0.4) after a few trial runs of 3–5 seeds. Check this is a
+  one-time choice and not tuning to the target.
