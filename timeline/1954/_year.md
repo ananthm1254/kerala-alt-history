@@ -13,8 +13,9 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1954, part 1 (for the user)
 *Written 2026-11-03 by Claude. **Approved as recommended by the user on 2026-11-03** ("approve as recommended"): B1–B5, C1–C2, D1–D4 (with D3x), E1–E6 and F1–F5 take the recommended option (D1 (b), all others (a)); D13 merged under B4. Settings go to `sim/steer/1954.yaml`; builds to
-`collab/tasks/`. Real-world facts are from `research/real/1954.md` (agy T-0086, merged 2026-11-03). 40 of its 62 URLs
-were not seen being fetched in the worker's tool log, so every real fact here is **pending the fact-check**.*
+`collab/tasks/`. Real-world facts are from `research/real/1954.md` (agy T-0086, merged 2026-11-03), **fact-checked 2026-11-03 (T-0088)**:
+the football result in F1 was corrected; the Thottappally date (5 December 1954), Mahé's dates and the colonisation scheme's
+figures were confirmed.*
 
 **The shape of the year.** 1954 is the first full year of the First Plan, and the year the language question turns
 violent next door.
@@ -112,7 +113,7 @@ yet. Its P3 queue comes here.
 ---
 
 ### D. Language, the border and the high ranges
-In our history, three things happened in 1954 (pending the fact-check):
+In our history, three things happened in 1954 (fact-checked 2026-11-03, T-0088; the death toll is disputed: 4, 7, 9 or 11 by source):
 - The TTNC demanded that the five southern taluks and the high ranges (Devikulam, Peermade) go to Madras. It held a
   "Liberation Day" on 11 August, and the police fired at Thoduvetty (Marthandam) and Puthukkada, killing 9 by one
   account, 4 or 7 by others. More than a thousand were arrested.
@@ -154,7 +155,7 @@ exposure. The pages may show their visible effects: the colonies, the TTNC's com
 
 | # | Question | Options | Recommended |
 |---|---|---|---|
-| F1 | **The 2nd Asian Games, Manila** (1–9 May) | (a) **a Kerala team** (football, athletics, swimming), with results drawn by the sport engine. India came 4th in the football and Burma beat them for bronze (R); (b) no team | **(a)** |
+| F1 | **The 2nd Asian Games, Manila** (1–9 May) | (a) **a Kerala team** (football, athletics, swimming), with results drawn by the sport engine. India went out in the football group stage, beating Japan 3–2 and losing 0–4 to Indonesia (R; corrected at the fact-check 2026-11-03, which found the draft's "4th, beaten by Burma" was Indonesia's result); (b) no team | **(a)** |
 | F2 | **The Commonwealth Games, Vancouver** (30 July – 7 August), after the CGF admitted Kerala in 1953 | (a) **a small team** (athletics, boxing, weightlifting), with results drawn; (b) none until 1958 | **(a)** |
 | F3 | **FIDE and the Chess Olympiad, Amsterdam** (4–25 September). India did not take part (R) | (a) **join FIDE in 1954; the first Olympiad team in 1956**; (b) join and send a team to Amsterdam; (c) not yet | **(a)** |
 | F4 | **Honours and academies.** India created the Bharat Ratna and Padma awards (2 January) and the Sahitya Akademi (12 March). The real Kerala Sahitya Akademi dates from 1956 | (a) **a Kerala Sahitya Akademi in 1954**, prompted by India's; the Maharaja's honours stay as they are; (b) the Akademi on its real date (1956); (c) also a new state order of merit | **(a)** |
