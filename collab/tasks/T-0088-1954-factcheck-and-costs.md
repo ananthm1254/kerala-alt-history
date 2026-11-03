@@ -1,4 +1,4 @@
-status: todo
+status: done
 runner: cli
 model: gemini-3.8-flash-high
 created: 2026-11-03 by Claude
