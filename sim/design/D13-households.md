@@ -145,11 +145,11 @@ hardship).
 
 | Need | Source | Status |
 |---|---|---|
-| D-HH-1 class shares 1951 | 1951 census livelihood classes I–VIII: Malabar is in `research/gemini/R-B-X-part2.md` (its totals do not add up, flagged); Travancore-Cochin census 1951 Part II-A | Malabar in hand (flagged); **T-C to find** |
-| D-HH-2 sector × class employment E | 1951 livelihood sub-classes; 1961 census industrial categories (B-IV) as a check | **to find** |
-| D-HH-3 the basket: γ, b by group | NSS rounds 1950s (Travancore-Cochin / Kerala consumer expenditure by fractile group); NSS 27th–28th rounds (1972–74) for the backtest | `nss_mpce_total_*` totals only in the digest; **group shares to find** |
-| ownership O, rent share | Kerala land reform studies; the agricultural census 1970–71; ILO/CDS Kerala studies (1975) | assumption first, weak |
-| wealth by class | NSS 1961–62 debt and investment survey (17th round) | to find, later (G-19) |
+| D-HH-1 class shares 1951 | 1951 census livelihood classes I–VIII: Malabar is in `research/gemini/R-B-X-part2.md` (its totals do not add up, flagged); Travancore-Cochin census 1951 Part II-A | R-HH-1 (2026-11-03): T-C district classes and Malabar rows, all [W], no URLs; Malabar conflicts with R-B-X. **Needs a verified table** |
+| D-HH-2 sector × class employment E | 1951 livelihood sub-classes; 1961 census industrial categories (B-IV) as a check | R-HH-1: 1951 SSP by industry and district, 1961 categories, [W] with arithmetic errors; **no sector × class cross-tab** |
+| D-HH-3 the basket: γ, b by group | NSS rounds 1950s (Travancore-Cochin / Kerala consumer expenditure by fractile group); NSS 27th–28th rounds (1972–74) for the backtest | R-HH-2: item shares by fractile, NSS 8th, 16th, 27th, 28th, 32nd; LES parameters (Radhakrishna–Murty, Ray); Panikar basket; all [W], some means do not add up |
+| ownership O, rent share | Kerala land reform studies; the agricultural census 1970–71; ILO/CDS Kerala studies (1975) | R-HH-3: NSS 8th ownership, 1970–71 census size classes, rent shares by region, [W] |
+| wealth by class | RBI All-India Rural Credit Survey 1951–52; All-India Rural Debt and Investment Survey 1961–62 | R-HH-3: indebtedness, assets by class, deposits by holder, [W] |
 
 **Backtest (real mode, BT-HH).** The checks are against values in the research, not ones made for this doc:
 - Kerala rural and urban poverty, 1973–74 and 1977–78 (Planning Commission series): head count within 5 points;
