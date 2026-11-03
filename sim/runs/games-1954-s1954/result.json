@@ -1,0 +1,50 @@
+{
+  "run": "games-1954-s1954",
+  "seed": 1954,
+  "manila": {
+    "lambda": 0.804,
+    "kerala_share_of_india_pop": 0.0526,
+    "athletics_swimming": {
+      "gold": 0,
+      "silver": 0,
+      "bronze": 1
+    },
+    "football": {
+      "group": [
+        "Kerala",
+        "Burma",
+        "Indonesia"
+      ],
+      "games": [
+        "Kerala 1-5 Burma",
+        "Kerala 0-3 Indonesia",
+        "Burma 1-2 Indonesia"
+      ],
+      "points": {
+        "Kerala": 0,
+        "Burma": 2,
+        "Indonesia": 4
+      },
+      "goal_difference": {
+        "Kerala": -7,
+        "Burma": 3,
+        "Indonesia": 4
+      },
+      "group_winner": "Indonesia",
+      "kerala_place": 3
+    },
+    "medal_sports": [
+      "swimming"
+    ]
+  },
+  "vancouver": {
+    "entrants": 4,
+    "sports": [
+      "athletics",
+      "boxing",
+      "weightlifting"
+    ],
+    "p_medal_each": 0.03,
+    "medals": 0
+  }
+}
