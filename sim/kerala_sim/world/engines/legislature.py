@@ -169,6 +169,12 @@ class LegislatureMonthly(BaseEngine):
         if gb.get("label") == tick.label and gb.get("spending_lakh") is not None and str(y) in self.leg.fiscal:
             self.leg.fiscal[str(y)].update({"revenue": round(float(gb["revenue_lakh"])), "expenditure": round(float(gb["spending_lakh"])), "unit": "lakh",
                                             "source": "government budget"})
+            if gb.get("speech_heads"):              # A-GV32: the speech names the heads the government's total is built from, not econ's January document
+                sh = {k: round(float(v)) for k, v in gb["speech_heads"].items()}
+                rest = round(float(gb["spending_lakh"])) - sum(sh.values())
+                if abs(rest) >= 1:
+                    sh["other heads (not itemised)"] = rest
+                self.leg.fiscal[str(y)]["heads"] = sh
 
         r = self.leg.step((y, m), rng, [])
         r["events"] = house_events + r["events"]

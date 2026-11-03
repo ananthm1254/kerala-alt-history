@@ -1890,11 +1890,11 @@
     "iso": "1954-02-24",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The [[Kerala Municipalities (Amendment) Act 1954|Kerala Municipalities (Amendment) Bill, 1954]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
+    "text": "The [[Kerala Municipalities (Second Amendment) Act 1954|Kerala Municipalities (Second Amendment) Bill, 1954]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Municipalities (Amendment) Act 1954"
+     "Kerala Municipalities (Second Amendment) Act 1954"
     ],
     "period": "1954-02"
    },
@@ -3441,7 +3441,7 @@
     "iso": "1954-03-24",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The February\u2013March session, 1954 ends; the Assembly is prorogued after 31 sittings (2045 question notices, 265 oral answers; 9 adjournment notices, 0 admitted; 14 divisions; 2 walkouts); questions led by land (44%), caste (21%), prices (10%). Pending into the next session: [[Kerala Municipalities (Amendment) Act 1954|Kerala Municipalities (Amendment) Bill, 1954]], [[Kerala Abkari (Amendment) Act 1954|Kerala Abkari (Amendment) Bill, 1954]].",
+    "text": "The February\u2013March session, 1954 ends; the Assembly is prorogued after 31 sittings (2045 question notices, 265 oral answers; 9 adjournment notices, 0 admitted; 14 divisions; 2 walkouts); questions led by land (44%), caste (21%), prices (10%). Pending into the next session: [[Kerala Municipalities (Second Amendment) Act 1954|Kerala Municipalities (Second Amendment) Bill, 1954]], [[Kerala Abkari (Amendment) Act 1954|Kerala Abkari (Amendment) Bill, 1954]].",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -7725,8 +7725,21 @@
     "period": "1954-06"
    },
    {
-    "date": "13 June",
-    "iso": "1954-06-13",
+    "date": "16 June",
+    "iso": "1954-06-16",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Agriculturists' Debt Relief Ordinance, 1954 (Ordinance 2 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Agriculturists' Debt Relief Ordinance, 1954"
+    ],
+    "period": "1954-06"
+   },
+   {
+    "date": "16 June",
+    "iso": "1954-06-16",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
     "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Buildings (Lease and Rent Control) Ordinance, 1954 (Ordinance 3 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
@@ -7738,8 +7751,8 @@
     "period": "1954-06"
    },
    {
-    "date": "13 June",
-    "iso": "1954-06-13",
+    "date": "16 June",
+    "iso": "1954-06-16",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
     "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Ports (Amendment) Ordinance, 1954 (Ordinance 4 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
@@ -7747,19 +7760,6 @@
     "importance": "low",
     "links": [
      "Kerala Ports (Amendment) Ordinance, 1954"
-    ],
-    "period": "1954-06"
-   },
-   {
-    "date": "16 June",
-    "iso": "1954-06-16",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Agriculturists' Debt Relief Ordinance, 1954 (Ordinance 2 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Agriculturists' Debt Relief Ordinance, 1954"
     ],
     "period": "1954-06"
    }
@@ -9190,7 +9190,7 @@
     "iso": "1954-07-12",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "Finance Minister [[T. M. Varghese]] presents the budget for ME 1130: revenue Rs 2,815 lakh, expenditure Rs 3,023 lakh, a deficit of Rs 208 lakh; general administration and police Rs 1,472 lakh; schools and the university Rs 499 lakh; institutions (health, research, KIRI) Rs 107 lakh; public works Rs 38 lakh; the Kerala Defence Force Rs 320 lakh; tenancy tribunals and the labour office Rs 9 lakh; food department (handling loss) Rs 183 lakh; foreign service, dues, Reserve Bank (8 missions) Rs 36 lakh; malaria control (new) Rs 17 lakh; the Korea medical team (new) Rs 2 lakh; smallpox and cholera drive (new) Rs 4 lakh; Development Fund projects: running costs (new) Rs 6 lakh; external debt service: Development Fund projects (new) Rs 7 lakh; Development Fund industry recapitalisation (new) Rs 100 lakh; Ration subsidy (new) Rs 385 lakh; interest Rs 25 lakh (figures: government budget). 30 demands for grants are laid.",
+    "text": "Finance Minister [[T. M. Varghese]] presents the budget for ME 1130: revenue Rs 2,815 lakh, expenditure Rs 2,923 lakh, a deficit of Rs 108 lakh; Development Fund projects: running costs (new) Rs 6 lakh; external debt service: Development Fund projects (new) Rs 7 lakh; interest Rs 25 lakh; general administration and police Rs 1,472 lakh; schools and the university Rs 499 lakh; institutions (health, research, KIRI) Rs 107 lakh; public works Rs 48 lakh; the Kerala Defence Force Rs 320 lakh; tenancy tribunals and the labour office Rs 9 lakh; food department (handling loss) Rs 233 lakh; foreign service, dues, Reserve Bank (8 missions) Rs 36 lakh; malaria control (new) Rs 17 lakh; the Korea medical team (new) Rs 2 lakh; smallpox and cholera drive (new) Rs 4 lakh; Ration subsidy (new) Rs 39 lakh; Development Fund industry recapitalisation (new) Rs 100 lakh; other heads (not itemised) Rs -1 lakh (figures: government budget). 30 demands for grants are laid.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "high",
     "links": [
@@ -9204,11 +9204,11 @@
     "iso": "1954-07-13",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The select committee on the [[Kerala Municipalities (Amendment) Act 1954|Kerala Municipalities (Amendment) Bill, 1954]] reports, recommending 1 changes; minutes of dissent by the LIST, ML members.",
+    "text": "The select committee on the [[Kerala Municipalities (Second Amendment) Act 1954|Kerala Municipalities (Second Amendment) Bill, 1954]] reports, recommending 1 changes; minutes of dissent by the LIST, ML members.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Municipalities (Amendment) Act 1954"
+     "Kerala Municipalities (Second Amendment) Act 1954"
     ],
     "period": "1954-07"
    },
@@ -10795,28 +10795,15 @@
     "period": "1954-08"
    },
    {
-    "date": "18 August",
-    "iso": "1954-08-18",
+    "date": "19 August",
+    "iso": "1954-08-19",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The [[Kerala Court Fees (Second Amendment) Act 1954|Kerala Court Fees (Second Amendment) Bill, 1954]] is introduced by [[T. M. Varghese]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
+    "text": "The [[Kerala Municipalities (Third Amendment) Act 1954|Kerala Municipalities (Third Amendment) Bill, 1954]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 9, CPK 4, LIST 2), to report at the next session.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Court Fees (Second Amendment) Act 1954"
-    ],
-    "period": "1954-08"
-   },
-   {
-    "date": "22 August",
-    "iso": "1954-08-22",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agricultural Income Tax (Amendment) Act 1954]] (Act 13 of 1954).",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Agricultural Income Tax (Amendment) Act 1954"
+     "Kerala Municipalities (Third Amendment) Act 1954"
     ],
     "period": "1954-08"
    },
@@ -10825,11 +10812,11 @@
     "iso": "1954-08-23",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "Private members' business: introduced, Kerala Land Ceiling (No. 2) Bill, 1954 ([[A. Seethi Moulavi]], CPK); Kerala Rice Procurement (Fair Price) (No. 2) Bill, 1954 ([[V. T. Joseph Joseph]], KSC); the Kerala Land Ceiling (No. 2) Bill, 1954 is debated and withdrawn on the minister's assurance; [[O. Karunakaran]] (CPK) moves a resolution urging reserved places for former slave castes in the services, which is negatived.",
+    "text": "Private members' business: introduced, Kerala Agricultural Workers' Wages Bill, 1954 ([[V. S. Kunhiraman]], CPK); Kerala Kudikidappukar (Protection from Eviction) (No. 2) Bill, 1954 ([[A. N. Kali Kannan]], CPK); [[V. E. Sankaran Nair]] (CPK) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "O. Karunakaran"
+     "V. E. Sankaran Nair"
     ],
     "period": "1954-08"
    },
@@ -10838,7 +10825,7 @@
     "iso": "1954-08-23",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The budget session, 1954 ends; the Assembly is prorogued after 30 sittings (1941 question notices, 245 oral answers; 10 adjournment notices, 0 admitted; 45 divisions; 3 walkouts); questions led by land (45%), caste (17%), prices (12%). Pending into the next session: [[Kerala Court Fees (Second Amendment) Act 1954|Kerala Court Fees (Second Amendment) Bill, 1954]].",
+    "text": "The budget session, 1954 ends; the Assembly is prorogued after 30 sittings (1963 question notices, 240 oral answers; 9 adjournment notices, 0 admitted; 49 divisions; 3 walkouts); questions led by land (46%), caste (17%), prices (11%). Pending into the next session: [[Kerala Industrial Disputes (Second Amendment) Act 1954|Kerala Industrial Disputes (Second Amendment) Bill, 1954]], [[Kerala Municipalities (Third Amendment) Act 1954|Kerala Municipalities (Third Amendment) Bill, 1954]].",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -10860,28 +10847,41 @@
     "period": "1954-08"
    },
    {
-    "date": "26 August",
-    "iso": "1954-08-26",
+    "date": "23 August",
+    "iso": "1954-08-23",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Municipalities (Second Amendment) Act 1954]] (Act 14 of 1954).",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Municipalities (Second Amendment) Act 1954"
-    ],
-    "period": "1954-08"
-   },
-   {
-    "date": "30 August",
-    "iso": "1954-08-30",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agriculturists' Debt Relief Act 1954]] (Act 15 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agriculturists' Debt Relief Act 1954]] (Act 13 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
      "Kerala Agriculturists' Debt Relief Act 1954"
+    ],
+    "period": "1954-08"
+   },
+   {
+    "date": "24 August",
+    "iso": "1954-08-24",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Buildings (Lease and Rent Control) Act 1954]] (Act 14 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Buildings (Lease and Rent Control) Act 1954"
+    ],
+    "period": "1954-08"
+   },
+   {
+    "date": "28 August",
+    "iso": "1954-08-28",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agricultural Income Tax (Second Amendment) Act 1954]] (Act 15 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Agricultural Income Tax (Second Amendment) Act 1954"
     ],
     "period": "1954-08"
    }
@@ -11206,24 +11206,24 @@
    "charisma_cpk": 0.8,
    "politics_growth_per_head": -0.0133,
    "leg_sittings": 16,
-   "leg_bills_introduced": 9,
+   "leg_bills_introduced": 10,
    "leg_bills_passed_assembly": 12,
    "leg_acts": 5,
    "leg_acts_major": 1,
    "leg_ordinances": 0,
    "leg_ordinances_lapsed": 0,
-   "leg_divisions": 21,
+   "leg_divisions": 25,
    "leg_walkouts": 1,
-   "leg_adjournment_notices": 7,
+   "leg_adjournment_notices": 6,
    "leg_adjournment_admitted": 0,
-   "leg_questions_notices": 1079,
-   "leg_questions_oral": 133,
-   "leg_calling_attention": 6,
+   "leg_questions_notices": 1101,
+   "leg_questions_oral": 128,
+   "leg_calling_attention": 2,
    "leg_no_confidence": 0,
    "leg_disorder": 0,
    "leg_suspensions": 0,
-   "leg_amendments_moved": 28,
-   "leg_amendments_adopted": 4,
+   "leg_amendments_moved": 22,
+   "leg_amendments_adopted": 2,
    "leg_cut_motions": 36,
    "leg_pmb_introduced": 3,
    "leg_resolutions": 2,
@@ -11737,7 +11737,7 @@
     "kind": "loan",
     "frm": "bank",
     "to": "gov",
-    "amount_lakh": 38.781891,
+    "amount_lakh": 30.448558,
     "instrument": "gov_debt_dom",
     "direction": "increase",
     "ref": "financing:market",
@@ -12291,37 +12291,11 @@
     "period": "1954-09"
    },
    {
-    "date": "2 September",
-    "iso": "1954-09-02",
+    "date": "1 September",
+    "iso": "1954-09-01",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Buildings (Lease and Rent Control) Act 1954]] (Act 16 of 1954).",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Buildings (Lease and Rent Control) Act 1954"
-    ],
-    "period": "1954-09"
-   },
-   {
-    "date": "3 September",
-    "iso": "1954-09-03",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Municipalities (Amendment) Act 1954]] (Act 17 of 1954).",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Municipalities (Amendment) Act 1954"
-    ],
-    "period": "1954-09"
-   },
-   {
-    "date": "3 September",
-    "iso": "1954-09-03",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Amendment) Act 1954]] (Act 18 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Amendment) Act 1954]] (Act 16 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -12330,24 +12304,11 @@
     "period": "1954-09"
    },
    {
-    "date": "6 September",
-    "iso": "1954-09-06",
+    "date": "2 September",
+    "iso": "1954-09-02",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agricultural Income Tax (Second Amendment) Act 1954]] (Act 19 of 1954).",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "Kerala Agricultural Income Tax (Second Amendment) Act 1954"
-    ],
-    "period": "1954-09"
-   },
-   {
-    "date": "12 September",
-    "iso": "1954-09-12",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Abkari (Amendment) Act 1954]] (Act 20 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Abkari (Amendment) Act 1954]] (Act 17 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -12356,11 +12317,11 @@
     "period": "1954-09"
    },
    {
-    "date": "12 September",
-    "iso": "1954-09-12",
+    "date": "3 September",
+    "iso": "1954-09-03",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Second Amendment) Act 1954]] (Act 21 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Second Amendment) Act 1954]] (Act 18 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -12369,28 +12330,93 @@
     "period": "1954-09"
    },
    {
-    "date": "14 September",
-    "iso": "1954-09-14",
+    "date": "4 September",
+    "iso": "1954-09-04",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Agricultural Income Tax (Second Amendment) Ordinance, 1954 (Ordinance 5 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agricultural Income Tax (Amendment) Act 1954]] (Act 19 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Agricultural Income Tax (Second Amendment) Ordinance, 1954"
+     "Kerala Agricultural Income Tax (Amendment) Act 1954"
     ],
     "period": "1954-09"
    },
    {
-    "date": "15 September",
-    "iso": "1954-09-15",
+    "date": "6 September",
+    "iso": "1954-09-06",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Industrial Disputes (Second Amendment) Act 1954]] (Act 22 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Stamp (Third Amendment) Act 1954]] (Act 20 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Industrial Disputes (Second Amendment) Act 1954"
+     "Kerala Stamp (Third Amendment) Act 1954"
+    ],
+    "period": "1954-09"
+   },
+   {
+    "date": "13 September",
+    "iso": "1954-09-13",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Municipalities (Second Amendment) Act 1954]] (Act 21 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Municipalities (Second Amendment) Act 1954"
+    ],
+    "period": "1954-09"
+   },
+   {
+    "date": "14 September",
+    "iso": "1954-09-14",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Court Fees (Second Amendment) Act 1954]] (Act 22 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Court Fees (Second Amendment) Act 1954"
+    ],
+    "period": "1954-09"
+   },
+   {
+    "date": "18 September",
+    "iso": "1954-09-18",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Abkari (Second Amendment) Ordinance, 1954 (Ordinance 5 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Abkari (Second Amendment) Ordinance, 1954"
+    ],
+    "period": "1954-09"
+   },
+   {
+    "date": "29 September",
+    "iso": "1954-09-29",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Legislature Members' Salaries and Allowances (Amendment) Ordinance, 1954 (Ordinance 6 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Legislature Members' Salaries and Allowances (Amendment) Ordinance, 1954"
+    ],
+    "period": "1954-09"
+   },
+   {
+    "date": "29 September",
+    "iso": "1954-09-29",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Legislature (Removal of Disqualifications) (No. 2) Ordinance, 1954 (Ordinance 7 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Legislature (Removal of Disqualifications) (No. 2) Ordinance, 1954"
     ],
     "period": "1954-09"
    }
@@ -12724,7 +12750,7 @@
    "leg_bills_passed_assembly": 0,
    "leg_acts": 7,
    "leg_acts_major": 0,
-   "leg_ordinances": 1,
+   "leg_ordinances": 3,
    "leg_ordinances_lapsed": 0,
    "leg_divisions": 0,
    "leg_walkouts": 0,
@@ -12742,7 +12768,7 @@
    "leg_pmb_introduced": 0,
    "leg_resolutions": 0,
    "rbk_cover_months": 7.5561,
-   "ledger_gov_net_lending_lakh": -95.25,
+   "ledger_gov_net_lending_lakh": -95.22,
    "ledger_rbk_reserves_lakh": 5122.92,
    "ledger_fund_lakh": 240.9
   },
@@ -13207,14 +13233,14 @@
     "kind": "interest:market_loans",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 3.502243,
+    "amount_lakh": 3.474466,
     "engine": "government"
    },
    {
     "kind": "repay",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 8.755609,
+    "amount_lakh": 8.686164,
     "instrument": "gov_debt_dom",
     "direction": "decrease",
     "ref": "financing:market_amortisation",
@@ -13246,7 +13272,7 @@
     "kind": "loan",
     "frm": "bank",
     "to": "gov",
-    "amount_lakh": 38.781891,
+    "amount_lakh": 30.448558,
     "instrument": "gov_debt_dom",
     "direction": "increase",
     "ref": "financing:market",
@@ -13910,15 +13936,41 @@
     "period": "1954-10"
    },
    {
-    "date": "4 October",
-    "iso": "1954-10-04",
+    "date": "2 October",
+    "iso": "1954-10-02",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Land Tax (Amendment) Ordinance, 1954 (Ordinance 6 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Land Tax (Amendment) Ordinance, 1954 (Ordinance 8 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
      "Kerala Land Tax (Amendment) Ordinance, 1954"
+    ],
+    "period": "1954-10"
+   },
+   {
+    "date": "31 October",
+    "iso": "1954-10-31",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Motor Vehicles Taxation (Amendment) Ordinance, 1954 (Ordinance 9 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Motor Vehicles Taxation (Amendment) Ordinance, 1954"
+    ],
+    "period": "1954-10"
+   },
+   {
+    "date": "31 October",
+    "iso": "1954-10-31",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] promulgates the Kerala Fisheries (Amendment) Ordinance, 1954 (Ordinance 10 of 1954) on the government's advice while the Assembly is not sitting; a replacement bill is listed for the next session.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Fisheries (Amendment) Ordinance, 1954"
     ],
     "period": "1954-10"
    }
@@ -14256,7 +14308,7 @@
    "leg_bills_passed_assembly": 0,
    "leg_acts": 0,
    "leg_acts_major": 0,
-   "leg_ordinances": 1,
+   "leg_ordinances": 3,
    "leg_ordinances_lapsed": 0,
    "leg_divisions": 0,
    "leg_walkouts": 0,
@@ -14274,7 +14326,7 @@
    "leg_pmb_introduced": 0,
    "leg_resolutions": 0,
    "rbk_cover_months": 7.6125,
-   "ledger_gov_net_lending_lakh": -57.67,
+   "ledger_gov_net_lending_lakh": -57.62,
    "ledger_rbk_reserves_lakh": 5142.6,
    "ledger_fund_lakh": 247.0
   },
@@ -14738,14 +14790,14 @@
     "kind": "interest:market_loans",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 3.602331,
+    "amount_lakh": 3.547007,
     "engine": "government"
    },
    {
     "kind": "repay",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 9.005828,
+    "amount_lakh": 8.867517,
     "instrument": "gov_debt_dom",
     "direction": "decrease",
     "ref": "financing:market_amortisation",
@@ -14777,7 +14829,7 @@
     "kind": "loan",
     "frm": "bank",
     "to": "gov",
-    "amount_lakh": 38.781891,
+    "amount_lakh": 30.448558,
     "instrument": "gov_debt_dom",
     "direction": "increase",
     "ref": "financing:market",
@@ -15447,8 +15499,8 @@
     "project": "tvm_medical_college"
    },
    {
-    "date": "10 November",
-    "iso": "1954-11-10",
+    "date": "5 November",
+    "iso": "1954-11-05",
     "section": "draws",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
     "text": "No-confidence notice in the November\u2013December session, 1954: p = 0.148, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
@@ -15460,11 +15512,11 @@
     "period": "1954-11"
    },
    {
-    "date": "10 November",
-    "iso": "1954-11-10",
+    "date": "5 November",
+    "iso": "1954-11-05",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the November\u2013December session, 1954 (11 sittings planned, 10 November \u2013 25 November). Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 97 of 160 seats.",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the November\u2013December session, 1954 (25 sittings planned, 5 November \u2013 10 December). Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 97 of 160 seats.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "medium",
     "links": [
@@ -15473,102 +15525,89 @@
     "period": "1954-11"
    },
    {
-    "date": "12 November",
-    "iso": "1954-11-12",
+    "date": "9 November",
+    "iso": "1954-11-09",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The select committee on the [[Kerala Court Fees (Second Amendment) Act 1954|Kerala Court Fees (Second Amendment) Bill, 1954]] reports, recommending 1 changes; minutes of dissent by the CPK, LIST, ML members.",
+    "text": "The select committee on the [[Kerala Municipalities (Third Amendment) Act 1954|Kerala Municipalities (Third Amendment) Bill, 1954]] reports, recommending 2 changes; minutes of dissent by the LIST, ML members.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Court Fees (Second Amendment) Act 1954"
+     "Kerala Municipalities (Third Amendment) Act 1954"
     ],
     "period": "1954-11"
    },
    {
-    "date": "16 November",
-    "iso": "1954-11-16",
+    "date": "10 November",
+    "iso": "1954-11-10",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The [[Community lists]] members walk out after the Speaker refused consent to its adjournment motion on evictions of tenants in Malabar and the land campaign (a calling-attention notice was the proper course).",
+    "text": "Disorderly scenes in the Assembly: Muslim League members crowd the well of the House over evictions of tenants in Malabar and the land campaign; the Speaker adjourns the House for half an hour.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
+    "importance": "medium",
     "links": [
-     "Community lists"
-    ],
-    "period": "1954-11"
-   },
-   {
-    "date": "16 November",
-    "iso": "1954-11-16",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[T. M. Varghese]] presents supplementary demands for grants for ME 1130 (8 demands); they are voted the same day after a short discussion.",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
-    "links": [
-     "T. M. Varghese"
+     "C. K. Ibrahim Saheb"
     ],
     "period": "1954-11"
    },
    {
     "date": "17 November",
     "iso": "1954-11-17",
-    "section": "law",
-    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The Assembly passes the [[Kerala Appropriation (No. 3) Act 1954|Kerala Appropriation (No. 3) Bill, 1954]] on a voice vote.",
-    "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "high",
-    "links": [
-     "Kerala Appropriation (No. 3) Act 1954"
-    ],
-    "period": "1954-11"
-   },
-   {
-    "date": "24 November",
-    "iso": "1954-11-24",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "Private members' business: introduced, Kerala Kudikidappukar (Protection from Eviction) (No. 3) Bill, 1954 ([[T. Bhaskaran Vaidyar]], LIST); Kerala Land Ceiling (No. 3) Bill, 1954 ([[C. K. Ibrahim Saheb]], ML); Kerala Unemployment Relief Bill, 1954 ([[P. Raghavan Kartha]], CPK); [[K. Ibrahim Haji]] (CPK) moves a resolution urging reserved places for former slave castes in the services, which is negatived.",
+    "text": "[[O. Mani Mathew]] (LIST) raises a question of privilege over a police report on a member's speech; the Speaker refers it to the Committee of Privileges.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "K. Ibrahim Haji"
+     "O. Mani Mathew"
     ],
     "period": "1954-11"
    },
    {
-    "date": "25 November",
-    "iso": "1954-11-25",
+    "date": "18 November",
+    "iso": "1954-11-18",
     "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "The November\u2013December session, 1954 ends; the Assembly is prorogued after 11 sittings (742 question notices, 99 oral answers; 6 adjournment notices, 0 admitted; 8 divisions; 1 walkouts); questions led by land (45%), caste (16%), prices (14%).",
+    "text": "Private members' business; [[A. N. Kali Kannan]] (CPK) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Popular Assembly of Kerala"
+     "A. N. Kali Kannan"
     ],
     "period": "1954-11"
    },
    {
-    "date": "25 November",
-    "iso": "1954-11-25",
-    "section": "draws",
+    "date": "22 November",
+    "iso": "1954-11-22",
+    "section": "politics",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "Disorderly scenes, November\u2013December session, 1954 (11 sittings): p = 0.036, fired 0 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "text": "The [[Communist Party of Kerala]] members walk out after the Speaker refused consent to its adjournment motion on evictions of tenants in Malabar and the land campaign (the minister had already made a statement).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
-    "links": [],
-    "probability": 0.0362,
-    "outcome": 0,
+    "links": [
+     "Communist Party of Kerala"
+    ],
     "period": "1954-11"
    },
    {
-    "date": "27 November",
-    "iso": "1954-11-27",
+    "date": "23 November",
+    "iso": "1954-11-23",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Motor Vehicles Taxation (Amendment) Act 1954]] (Act 23 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Land Tax (Amendment) Act 1954]] (Act 23 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Land Tax (Amendment) Act 1954"
+    ],
+    "period": "1954-11"
+   },
+   {
+    "date": "23 November",
+    "iso": "1954-11-23",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Motor Vehicles Taxation (Amendment) Act 1954]] (Act 24 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
@@ -15577,15 +15616,41 @@
     "period": "1954-11"
    },
    {
-    "date": "30 November",
-    "iso": "1954-11-30",
+    "date": "25 November",
+    "iso": "1954-11-25",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala District Boards (Amendment) Act 1954]] (Act 24 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Police (Second Amendment) Act 1954]] (Act 25 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala District Boards (Amendment) Act 1954"
+     "Kerala Police (Second Amendment) Act 1954"
+    ],
+    "period": "1954-11"
+   },
+   {
+    "date": "26 November",
+    "iso": "1954-11-26",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Abkari (Second Amendment) Act 1954]] (Act 26 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Abkari (Second Amendment) Act 1954"
+    ],
+    "period": "1954-11"
+   },
+   {
+    "date": "27 November",
+    "iso": "1954-11-27",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Fisheries (Amendment) Act 1954]] (Act 27 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Fisheries (Amendment) Act 1954"
     ],
     "period": "1954-11"
    }
@@ -15906,30 +15971,30 @@
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
    "politics_growth_per_head": -0.0133,
-   "leg_sittings": 11,
-   "leg_bills_introduced": 7,
-   "leg_bills_passed_assembly": 9,
-   "leg_acts": 2,
+   "leg_sittings": 17,
+   "leg_bills_introduced": 11,
+   "leg_bills_passed_assembly": 13,
+   "leg_acts": 5,
    "leg_acts_major": 0,
    "leg_ordinances": 0,
    "leg_ordinances_lapsed": 0,
-   "leg_divisions": 8,
+   "leg_divisions": 14,
    "leg_walkouts": 1,
    "leg_adjournment_notices": 6,
    "leg_adjournment_admitted": 0,
-   "leg_questions_notices": 742,
-   "leg_questions_oral": 99,
-   "leg_calling_attention": 7,
+   "leg_questions_notices": 1129,
+   "leg_questions_oral": 132,
+   "leg_calling_attention": 13,
    "leg_no_confidence": 0,
-   "leg_disorder": 0,
+   "leg_disorder": 1,
    "leg_suspensions": 0,
-   "leg_amendments_moved": 8,
-   "leg_amendments_adopted": 1,
+   "leg_amendments_moved": 16,
+   "leg_amendments_adopted": 2,
    "leg_cut_motions": 0,
-   "leg_pmb_introduced": 3,
+   "leg_pmb_introduced": 0,
    "leg_resolutions": 1,
    "rbk_cover_months": 7.6276,
-   "ledger_gov_net_lending_lakh": -31.38,
+   "ledger_gov_net_lending_lakh": -31.3,
    "ledger_rbk_reserves_lakh": 5136.19,
    "ledger_fund_lakh": 255.7
   },
@@ -16386,14 +16451,14 @@
     "kind": "interest:market_loans",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 3.701585,
+    "amount_lakh": 3.618944,
     "engine": "government"
    },
    {
     "kind": "repay",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 9.253961,
+    "amount_lakh": 9.047359,
     "instrument": "gov_debt_dom",
     "direction": "decrease",
     "ref": "financing:market_amortisation",
@@ -16425,7 +16490,7 @@
     "kind": "loan",
     "frm": "bank",
     "to": "gov",
-    "amount_lakh": 38.781891,
+    "amount_lakh": 30.448558,
     "instrument": "gov_debt_dom",
     "direction": "increase",
     "ref": "financing:market",
@@ -16983,24 +17048,76 @@
     "iso": "1954-12-01",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation (No. 3) Act 1954]] (Act 25 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Fisheries (Second Amendment) Act 1954]] (Act 28 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "high",
+    "importance": "low",
     "links": [
-     "Kerala Appropriation (No. 3) Act 1954"
+     "Kerala Fisheries (Second Amendment) Act 1954"
     ],
     "period": "1954-12"
    },
    {
-    "date": "4 December",
-    "iso": "1954-12-04",
+    "date": "2 December",
+    "iso": "1954-12-02",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Land Tax (Amendment) Act 1954]] (Act 26 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Agricultural Income Tax (Third Amendment) Act 1954]] (Act 29 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Land Tax (Amendment) Act 1954"
+     "Kerala Agricultural Income Tax (Third Amendment) Act 1954"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "3 December",
+    "iso": "1954-12-03",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[T. M. Varghese]] presents supplementary demands for grants for ME 1130 (7 demands); they are voted the same day after a short discussion.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "T. M. Varghese"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "3 December",
+    "iso": "1954-12-03",
+    "section": "politics",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "Private members' business: introduced, Kerala Places of Worship (Regulation) Bill, 1954 ([[G. K. Velayudhan]], CPK); Kerala Kudikidappukar (Protection from Eviction) (No. 2) Bill, 1954 ([[S. M. Raghavan Nambiar]], CPK); Kerala Temple Entry (Extension) Bill, 1954 ([[R. S. Bharathi]], LIST); [[V. S. Kunhiraman]] (CPK) moves a resolution urging a minimum wage for agricultural labourers, which is negatived.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "V. S. Kunhiraman"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "5 December",
+    "iso": "1954-12-05",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Abkari (Third Amendment) Act 1954]] (Act 30 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Abkari (Third Amendment) Act 1954"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "6 December",
+    "iso": "1954-12-06",
+    "section": "politics",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "Disorderly scenes in the Assembly: Communist Party of Kerala members crowd the well of the House over evictions of tenants in Malabar and the land campaign; the Speaker adjourns the House for half an hour and later suspends [[C. Kali Kannan]] for the rest of the day.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "medium",
+    "links": [
+     "C. Kali Kannan"
     ],
     "period": "1954-12"
    },
@@ -17009,63 +17126,128 @@
     "iso": "1954-12-06",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Court Fees (Second Amendment) Act 1954]] (Act 27 of 1954).",
+    "text": "The Assembly passes the [[Kerala Appropriation (No. 3) Act 1954|Kerala Appropriation (No. 3) Bill, 1954]] on a voice vote.",
     "run_id": "world-1954-01_1954-12-steer-s1954",
-    "importance": "low",
+    "importance": "high",
     "links": [
-     "Kerala Court Fees (Second Amendment) Act 1954"
+     "Kerala Appropriation (No. 3) Act 1954"
     ],
     "period": "1954-12"
    },
    {
-    "date": "8 December",
-    "iso": "1954-12-08",
+    "date": "7 December",
+    "iso": "1954-12-07",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1954]] (Act 28 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Industrial Disputes (Second Amendment) Act 1954]] (Act 31 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Irrigation (Amendment) Act 1954"
+     "Kerala Industrial Disputes (Second Amendment) Act 1954"
     ],
     "period": "1954-12"
    },
    {
-    "date": "8 December",
-    "iso": "1954-12-08",
+    "date": "7 December",
+    "iso": "1954-12-07",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Second Amendment) Act 1954]] (Act 29 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Municipalities (Third Amendment) Act 1954]] (Act 32 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Ports (Second Amendment) Act 1954"
+     "Kerala Municipalities (Third Amendment) Act 1954"
     ],
     "period": "1954-12"
    },
    {
-    "date": "13 December",
-    "iso": "1954-12-13",
+    "date": "7 December",
+    "iso": "1954-12-07",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Land Revenue (Second Amendment) Act 1954]] (Act 30 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Police (Amendment) Act 1954]] (Act 33 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Land Revenue (Second Amendment) Act 1954"
+     "Kerala Police (Amendment) Act 1954"
     ],
     "period": "1954-12"
    },
    {
-    "date": "16 December",
-    "iso": "1954-12-16",
+    "date": "9 December",
+    "iso": "1954-12-09",
     "section": "law",
     "marker": "(S: world-1954-01_1954-12-steer-s1954)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Prisons (Amendment) Act 1954]] (Act 31 of 1954).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Co-operative Societies (Amendment) Act 1954]] (Act 34 of 1954).",
     "run_id": "world-1954-01_1954-12-steer-s1954",
     "importance": "low",
     "links": [
-     "Kerala Prisons (Amendment) Act 1954"
+     "Kerala Co-operative Societies (Amendment) Act 1954"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "10 December",
+    "iso": "1954-12-10",
+    "section": "politics",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "Disorderly scenes in the Assembly: Communist Party of Kerala members crowd the well of the House over evictions of tenants in Malabar and the land campaign; the Speaker adjourns the House for half an hour.",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "medium",
+    "links": [
+     "A. V. Usman Haji"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "10 December",
+    "iso": "1954-12-10",
+    "section": "politics",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "The November\u2013December session, 1954 ends; the Assembly is prorogued after 25 sittings (1712 question notices, 219 oral answers; 8 adjournment notices, 0 admitted; 14 divisions; 1 walkouts); questions led by land (47%), caste (17%), prices (12%).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "10 December",
+    "iso": "1954-12-10",
+    "section": "draws",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "Disorderly scenes, November\u2013December session, 1954 (25 sittings): p = 0.036, fired 3 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0362,
+    "outcome": 3,
+    "period": "1954-12"
+   },
+   {
+    "date": "11 December",
+    "iso": "1954-12-11",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Entertainment Tax (Third Amendment) Act 1954]] (Act 35 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "low",
+    "links": [
+     "Kerala Entertainment Tax (Third Amendment) Act 1954"
+    ],
+    "period": "1954-12"
+   },
+   {
+    "date": "18 December",
+    "iso": "1954-12-18",
+    "section": "law",
+    "marker": "(S: world-1954-01_1954-12-steer-s1954)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation (No. 3) Act 1954]] (Act 36 of 1954).",
+    "run_id": "world-1954-01_1954-12-steer-s1954",
+    "importance": "high",
+    "links": [
+     "Kerala Appropriation (No. 3) Act 1954"
     ],
     "period": "1954-12"
    }
@@ -17388,30 +17570,30 @@
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
    "politics_growth_per_head": -0.0017,
-   "leg_sittings": 0,
+   "leg_sittings": 8,
    "leg_bills_introduced": 0,
-   "leg_bills_passed_assembly": 0,
-   "leg_acts": 7,
+   "leg_bills_passed_assembly": 1,
+   "leg_acts": 9,
    "leg_acts_major": 0,
    "leg_ordinances": 0,
    "leg_ordinances_lapsed": 0,
    "leg_divisions": 0,
    "leg_walkouts": 0,
-   "leg_adjournment_notices": 0,
+   "leg_adjournment_notices": 2,
    "leg_adjournment_admitted": 0,
-   "leg_questions_notices": 0,
-   "leg_questions_oral": 0,
-   "leg_calling_attention": 0,
+   "leg_questions_notices": 583,
+   "leg_questions_oral": 87,
+   "leg_calling_attention": 4,
    "leg_no_confidence": 0,
-   "leg_disorder": 0,
-   "leg_suspensions": 0,
+   "leg_disorder": 2,
+   "leg_suspensions": 1,
    "leg_amendments_moved": 0,
    "leg_amendments_adopted": 0,
    "leg_cut_motions": 0,
-   "leg_pmb_introduced": 0,
-   "leg_resolutions": 0,
+   "leg_pmb_introduced": 3,
+   "leg_resolutions": 1,
    "rbk_cover_months": 7.6345,
-   "ledger_gov_net_lending_lakh": -63.24,
+   "ledger_gov_net_lending_lakh": -63.13,
    "ledger_rbk_reserves_lakh": 5126.06,
    "ledger_fund_lakh": 265.6
   },
@@ -17877,14 +18059,14 @@
     "kind": "interest:market_loans",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 3.800011,
+    "amount_lakh": 3.690281,
     "engine": "government"
    },
    {
     "kind": "repay",
     "frm": "gov",
     "to": "bank",
-    "amount_lakh": 9.500028,
+    "amount_lakh": 9.225703,
     "instrument": "gov_debt_dom",
     "direction": "decrease",
     "ref": "financing:market_amortisation",
@@ -17916,7 +18098,7 @@
     "kind": "loan",
     "frm": "bank",
     "to": "gov",
-    "amount_lakh": 38.781891,
+    "amount_lakh": 30.448558,
     "instrument": "gov_debt_dom",
     "direction": "increase",
     "ref": "financing:market",

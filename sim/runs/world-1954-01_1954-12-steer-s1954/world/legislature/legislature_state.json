@@ -211,7 +211,7 @@
   "kerala_land_ceiling_bill_1953_community_lists_1953-11-17",
   "kerala_appropriation_no_2_bill_1953",
   "kerala_stamp_amendment_bill_1954",
-  "kerala_municipalities_amendment_bill_1954",
+  "kerala_municipalities_second_amendment_bill_1954",
   "kerala_land_revenue_amendment_bill_1954",
   "kerala_entertainment_tax_amendment_bill_1954",
   "kerala_stamp_second_amendment_bill_1954",
@@ -230,26 +230,31 @@
   "kerala_buildings_lease_and_rent_control_bill_1954",
   "kerala_ports_amendment_bill_1954",
   "kerala_entertainment_tax_second_amendment_bill_1954",
+  "kerala_stamp_third_amendment_bill_1954",
   "kerala_agricultural_income_tax_second_amendment_bill_1954",
   "kerala_industrial_disputes_second_amendment_bill_1954",
   "kerala_court_fees_second_amendment_bill_1954",
-  "kerala_municipalities_second_amendment_bill_1954",
+  "kerala_municipalities_third_amendment_bill_1954",
   "kerala_appropriation_no_2_bill_1954",
   "kerala_finance_bill_1954",
   "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_community_lists_1954-08-09",
-  "kerala_land_ceiling_no_2_bill_1954_communist_party_1954-08-23",
-  "kerala_rice_procurement_fair_price_no_2_bill_1954_kerala_state_congress_1954-08-23",
+  "kerala_agricultural_workers_wages_bill_1954_communist_party_1954-08-23",
+  "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-08-23",
+  "kerala_abkari_second_amendment_bill_1954",
   "kerala_land_tax_amendment_bill_1954",
-  "kerala_district_boards_amendment_bill_1954",
-  "kerala_irrigation_amendment_bill_1954",
   "kerala_motor_vehicles_taxation_amendment_bill_1954",
-  "kerala_ports_second_amendment_bill_1954",
-  "kerala_land_revenue_second_amendment_bill_1954",
-  "kerala_prisons_amendment_bill_1954",
-  "kerala_appropriation_no_3_bill_1954",
-  "kerala_kudikidappukar_protection_from_eviction_no_3_bill_195_community_lists_1954-11-24",
-  "kerala_land_ceiling_no_3_bill_1954_muslim_league_1954-11-24",
-  "kerala_unemployment_relief_bill_1954_communist_party_1954-11-24"
+  "kerala_fisheries_amendment_bill_1954",
+  "kerala_agricultural_income_tax_third_amendment_bill_1954",
+  "kerala_police_amendment_bill_1954",
+  "kerala_fisheries_second_amendment_bill_1954",
+  "kerala_co_operative_societies_amendment_bill_1954",
+  "kerala_abkari_third_amendment_bill_1954",
+  "kerala_police_second_amendment_bill_1954",
+  "kerala_entertainment_tax_third_amendment_bill_1954",
+  "kerala_places_of_worship_regulation_bill_1954_communist_party_1954-12-03",
+  "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-12-03",
+  "kerala_temple_entry_extension_bill_1954_community_lists_1954-12-03",
+  "kerala_appropriation_no_3_bill_1954"
  ],
  "session": null,
  "sessions": [
@@ -2482,24 +2487,25 @@
      "label": "ME 1130",
      "unit": "lakh",
      "revenue": 2815,
-     "expenditure": 3023,
+     "expenditure": 2923,
      "heads": {
+      "Development Fund projects: running costs (new)": 6,
+      "external debt service: Development Fund projects (new)": 7,
+      "interest": 25,
       "general administration and police": 1472,
       "schools and the university": 499,
       "institutions (health, research, KIRI)": 107,
-      "public works": 38,
+      "public works": 48,
       "the Kerala Defence Force": 320,
       "tenancy tribunals and the labour office": 9,
-      "food department (handling loss)": 183,
+      "food department (handling loss)": 233,
       "foreign service, dues, Reserve Bank (8 missions)": 36,
       "malaria control (new)": 17,
       "the Korea medical team (new)": 2,
       "smallpox and cholera drive (new)": 4,
-      "Development Fund projects: running costs (new)": 6,
-      "external debt service: Development Fund projects (new)": 7,
+      "Ration subsidy (new)": 39,
       "Development Fund industry recapitalisation (new)": 100,
-      "Ration subsidy (new)": 385,
-      "interest": 25
+      "other heads (not itemised)": -1
      },
      "source": "government budget"
     },
@@ -2555,21 +2561,21 @@
    "stats": {
     "walkouts": 3,
     "disorder": 0,
-    "divisions": 45,
-    "adj_notices": 10,
+    "divisions": 49,
+    "adj_notices": 9,
     "adj_admitted": 0,
-    "questions": 1941,
-    "oral": 245,
+    "questions": 1963,
+    "oral": 240,
     "topics": {
-     "land": 877,
-     "wages": 198,
-     "prices": 225,
-     "jobs": 72,
-     "caste": 339,
-     "language": 27,
-     "religion": 64,
-     "corruption": 109,
-     "crown": 21,
+     "land": 906,
+     "wages": 191,
+     "prices": 211,
+     "jobs": 66,
+     "caste": 342,
+     "language": 30,
+     "religion": 71,
+     "corruption": 110,
+     "crown": 27,
      "india": 9
     },
     "disorder_p": [
@@ -2612,6 +2618,9 @@
    "kind": "winter",
    "name": "November–December session, 1954",
    "dates": [
+    "1954-11-05",
+    "1954-11-08",
+    "1954-11-09",
     "1954-11-10",
     "1954-11-11",
     "1954-11-12",
@@ -2619,42 +2628,67 @@
     "1954-11-16",
     "1954-11-17",
     "1954-11-18",
+    "1954-11-19",
     "1954-11-22",
     "1954-11-23",
-    "1954-11-24",
-    "1954-11-25"
+    "1954-11-25",
+    "1954-11-26",
+    "1954-11-29",
+    "1954-11-30",
+    "1954-12-01",
+    "1954-12-02",
+    "1954-12-03",
+    "1954-12-06",
+    "1954-12-07",
+    "1954-12-08",
+    "1954-12-09",
+    "1954-12-10"
    ],
-   "i": 11,
+   "i": 25,
    "year": 1954,
    "address": false,
    "reserved": {
-    "4": "supplementary",
-    "5": "supp_appropriation"
+    "19": "supplementary",
+    "20": "supp_appropriation"
    },
    "budget": null,
    "nc_sitting": -1,
-   "privilege_sitting": -1,
+   "privilege_sitting": 8,
    "stats": {
     "walkouts": 1,
-    "disorder": 0,
-    "divisions": 8,
-    "adj_notices": 6,
+    "disorder": 3,
+    "divisions": 14,
+    "adj_notices": 8,
     "adj_admitted": 0,
-    "questions": 742,
-    "oral": 99,
+    "questions": 1712,
+    "oral": 219,
     "topics": {
-     "land": 337,
-     "wages": 55,
-     "prices": 104,
-     "jobs": 26,
-     "caste": 120,
-     "language": 12,
-     "religion": 36,
-     "corruption": 43,
-     "crown": 6,
-     "india": 3
+     "land": 802,
+     "wages": 161,
+     "prices": 213,
+     "jobs": 45,
+     "caste": 290,
+     "language": 19,
+     "religion": 54,
+     "corruption": 91,
+     "crown": 24,
+     "india": 13
     },
     "disorder_p": [
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
      0.0362,
      0.0362,
      0.0362,
@@ -2954,7 +2988,7 @@
   {
    "title": "Kerala Buildings (Lease and Rent Control) Ordinance, 1954",
    "no": "Ordinance 3 of 1954",
-   "iso": "1954-06-13",
+   "iso": "1954-06-16",
    "bill": "kerala_buildings_lease_and_rent_control_bill_1954",
    "status": "replaced",
    "lapse_iso": "1954-08-23",
@@ -2963,28 +2997,64 @@
   {
    "title": "Kerala Ports (Amendment) Ordinance, 1954",
    "no": "Ordinance 4 of 1954",
-   "iso": "1954-06-13",
+   "iso": "1954-06-16",
    "bill": "kerala_ports_amendment_bill_1954",
    "status": "replaced",
    "lapse_iso": "1954-08-23",
    "routine": true
   },
   {
-   "title": "Kerala Agricultural Income Tax (Second Amendment) Ordinance, 1954",
+   "title": "Kerala Abkari (Second Amendment) Ordinance, 1954",
    "no": "Ordinance 5 of 1954",
-   "iso": "1954-09-14",
-   "bill": "kerala_agricultural_income_tax_second_amendment_bill_1954",
+   "iso": "1954-09-18",
+   "bill": "kerala_abkari_second_amendment_bill_1954",
    "status": "replaced",
-   "lapse_iso": "",
+   "lapse_iso": "1954-12-17",
+   "routine": true
+  },
+  {
+   "title": "Kerala Legislature Members' Salaries and Allowances (Amendment) Ordinance, 1954",
+   "no": "Ordinance 6 of 1954",
+   "iso": "1954-09-29",
+   "bill": "kerala_legislature_members_salaries_and_allowances_amendment",
+   "status": "replaced",
+   "lapse_iso": "1954-12-17",
+   "routine": true
+  },
+  {
+   "title": "Kerala Legislature (Removal of Disqualifications) (No. 2) Ordinance, 1954",
+   "no": "Ordinance 7 of 1954",
+   "iso": "1954-09-29",
+   "bill": "kerala_legislature_removal_of_disqualifications_no_2_bill_19",
+   "status": "replaced",
+   "lapse_iso": "1954-12-17",
    "routine": true
   },
   {
    "title": "Kerala Land Tax (Amendment) Ordinance, 1954",
-   "no": "Ordinance 6 of 1954",
-   "iso": "1954-10-04",
+   "no": "Ordinance 8 of 1954",
+   "iso": "1954-10-02",
    "bill": "kerala_land_tax_amendment_bill_1954",
    "status": "replaced",
-   "lapse_iso": "1954-12-22",
+   "lapse_iso": "1954-12-17",
+   "routine": true
+  },
+  {
+   "title": "Kerala Motor Vehicles Taxation (Amendment) Ordinance, 1954",
+   "no": "Ordinance 9 of 1954",
+   "iso": "1954-10-31",
+   "bill": "kerala_motor_vehicles_taxation_amendment_bill_1954",
+   "status": "replaced",
+   "lapse_iso": "1954-12-17",
+   "routine": true
+  },
+  {
+   "title": "Kerala Fisheries (Amendment) Ordinance, 1954",
+   "no": "Ordinance 10 of 1954",
+   "iso": "1954-10-31",
+   "bill": "kerala_fisheries_amendment_bill_1954",
+   "status": "replaced",
+   "lapse_iso": "1954-12-17",
    "routine": true
   }
  ],
@@ -4619,173 +4689,218 @@
   {
    "no": 13,
    "year": 1954,
-   "title": "Kerala Agricultural Income Tax (Amendment) Act 1954",
-   "iso": "1954-08-22",
-   "bill": "kerala_agricultural_income_tax_amendment_bill_1954",
+   "title": "Kerala Agriculturists' Debt Relief Act 1954",
+   "iso": "1954-08-23",
+   "bill": "kerala_agriculturists_debt_relief_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 14,
    "year": 1954,
-   "title": "Kerala Municipalities (Second Amendment) Act 1954",
-   "iso": "1954-08-26",
-   "bill": "kerala_municipalities_second_amendment_bill_1954",
+   "title": "Kerala Buildings (Lease and Rent Control) Act 1954",
+   "iso": "1954-08-24",
+   "bill": "kerala_buildings_lease_and_rent_control_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 15,
    "year": 1954,
-   "title": "Kerala Agriculturists' Debt Relief Act 1954",
-   "iso": "1954-08-30",
-   "bill": "kerala_agriculturists_debt_relief_bill_1954",
+   "title": "Kerala Agricultural Income Tax (Second Amendment) Act 1954",
+   "iso": "1954-08-28",
+   "bill": "kerala_agricultural_income_tax_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 16,
    "year": 1954,
-   "title": "Kerala Buildings (Lease and Rent Control) Act 1954",
-   "iso": "1954-09-02",
-   "bill": "kerala_buildings_lease_and_rent_control_bill_1954",
+   "title": "Kerala Ports (Amendment) Act 1954",
+   "iso": "1954-09-01",
+   "bill": "kerala_ports_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 17,
    "year": 1954,
-   "title": "Kerala Municipalities (Amendment) Act 1954",
-   "iso": "1954-09-03",
-   "bill": "kerala_municipalities_amendment_bill_1954",
+   "title": "Kerala Abkari (Amendment) Act 1954",
+   "iso": "1954-09-02",
+   "bill": "kerala_abkari_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 18,
    "year": 1954,
-   "title": "Kerala Ports (Amendment) Act 1954",
+   "title": "Kerala Entertainment Tax (Second Amendment) Act 1954",
    "iso": "1954-09-03",
-   "bill": "kerala_ports_amendment_bill_1954",
+   "bill": "kerala_entertainment_tax_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 19,
    "year": 1954,
-   "title": "Kerala Agricultural Income Tax (Second Amendment) Act 1954",
-   "iso": "1954-09-06",
-   "bill": "kerala_agricultural_income_tax_second_amendment_bill_1954",
+   "title": "Kerala Agricultural Income Tax (Amendment) Act 1954",
+   "iso": "1954-09-04",
+   "bill": "kerala_agricultural_income_tax_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 20,
    "year": 1954,
-   "title": "Kerala Abkari (Amendment) Act 1954",
-   "iso": "1954-09-12",
-   "bill": "kerala_abkari_amendment_bill_1954",
+   "title": "Kerala Stamp (Third Amendment) Act 1954",
+   "iso": "1954-09-06",
+   "bill": "kerala_stamp_third_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 21,
    "year": 1954,
-   "title": "Kerala Entertainment Tax (Second Amendment) Act 1954",
-   "iso": "1954-09-12",
-   "bill": "kerala_entertainment_tax_second_amendment_bill_1954",
+   "title": "Kerala Municipalities (Second Amendment) Act 1954",
+   "iso": "1954-09-13",
+   "bill": "kerala_municipalities_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 22,
    "year": 1954,
-   "title": "Kerala Industrial Disputes (Second Amendment) Act 1954",
-   "iso": "1954-09-15",
-   "bill": "kerala_industrial_disputes_second_amendment_bill_1954",
+   "title": "Kerala Court Fees (Second Amendment) Act 1954",
+   "iso": "1954-09-14",
+   "bill": "kerala_court_fees_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 23,
    "year": 1954,
-   "title": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
-   "iso": "1954-11-27",
-   "bill": "kerala_motor_vehicles_taxation_amendment_bill_1954",
+   "title": "Kerala Land Tax (Amendment) Act 1954",
+   "iso": "1954-11-23",
+   "bill": "kerala_land_tax_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 24,
    "year": 1954,
-   "title": "Kerala District Boards (Amendment) Act 1954",
-   "iso": "1954-11-30",
-   "bill": "kerala_district_boards_amendment_bill_1954",
+   "title": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
+   "iso": "1954-11-23",
+   "bill": "kerala_motor_vehicles_taxation_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 25,
    "year": 1954,
-   "title": "Kerala Appropriation (No. 3) Act 1954",
-   "iso": "1954-12-01",
-   "bill": "kerala_appropriation_no_3_bill_1954",
-   "routine": false,
-   "kind": "appropriation"
+   "title": "Kerala Police (Second Amendment) Act 1954",
+   "iso": "1954-11-25",
+   "bill": "kerala_police_second_amendment_bill_1954",
+   "routine": true,
+   "kind": "government"
   },
   {
    "no": 26,
    "year": 1954,
-   "title": "Kerala Land Tax (Amendment) Act 1954",
-   "iso": "1954-12-04",
-   "bill": "kerala_land_tax_amendment_bill_1954",
+   "title": "Kerala Abkari (Second Amendment) Act 1954",
+   "iso": "1954-11-26",
+   "bill": "kerala_abkari_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 27,
    "year": 1954,
-   "title": "Kerala Court Fees (Second Amendment) Act 1954",
-   "iso": "1954-12-06",
-   "bill": "kerala_court_fees_second_amendment_bill_1954",
+   "title": "Kerala Fisheries (Amendment) Act 1954",
+   "iso": "1954-11-27",
+   "bill": "kerala_fisheries_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 28,
    "year": 1954,
-   "title": "Kerala Irrigation (Amendment) Act 1954",
-   "iso": "1954-12-08",
-   "bill": "kerala_irrigation_amendment_bill_1954",
+   "title": "Kerala Fisheries (Second Amendment) Act 1954",
+   "iso": "1954-12-01",
+   "bill": "kerala_fisheries_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 29,
    "year": 1954,
-   "title": "Kerala Ports (Second Amendment) Act 1954",
-   "iso": "1954-12-08",
-   "bill": "kerala_ports_second_amendment_bill_1954",
+   "title": "Kerala Agricultural Income Tax (Third Amendment) Act 1954",
+   "iso": "1954-12-02",
+   "bill": "kerala_agricultural_income_tax_third_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 30,
    "year": 1954,
-   "title": "Kerala Land Revenue (Second Amendment) Act 1954",
-   "iso": "1954-12-13",
-   "bill": "kerala_land_revenue_second_amendment_bill_1954",
+   "title": "Kerala Abkari (Third Amendment) Act 1954",
+   "iso": "1954-12-05",
+   "bill": "kerala_abkari_third_amendment_bill_1954",
    "routine": true,
    "kind": "government"
   },
   {
    "no": 31,
    "year": 1954,
-   "title": "Kerala Prisons (Amendment) Act 1954",
-   "iso": "1954-12-16",
-   "bill": "kerala_prisons_amendment_bill_1954",
+   "title": "Kerala Industrial Disputes (Second Amendment) Act 1954",
+   "iso": "1954-12-07",
+   "bill": "kerala_industrial_disputes_second_amendment_bill_1954",
    "routine": true,
    "kind": "government"
+  },
+  {
+   "no": 32,
+   "year": 1954,
+   "title": "Kerala Municipalities (Third Amendment) Act 1954",
+   "iso": "1954-12-07",
+   "bill": "kerala_municipalities_third_amendment_bill_1954",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 33,
+   "year": 1954,
+   "title": "Kerala Police (Amendment) Act 1954",
+   "iso": "1954-12-07",
+   "bill": "kerala_police_amendment_bill_1954",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 34,
+   "year": 1954,
+   "title": "Kerala Co-operative Societies (Amendment) Act 1954",
+   "iso": "1954-12-09",
+   "bill": "kerala_co_operative_societies_amendment_bill_1954",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 35,
+   "year": 1954,
+   "title": "Kerala Entertainment Tax (Third Amendment) Act 1954",
+   "iso": "1954-12-11",
+   "bill": "kerala_entertainment_tax_third_amendment_bill_1954",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 36,
+   "year": 1954,
+   "title": "Kerala Appropriation (No. 3) Act 1954",
+   "iso": "1954-12-18",
+   "bill": "kerala_appropriation_no_3_bill_1954",
+   "routine": false,
+   "kind": "appropriation"
   }
  ],
  "counters": {
@@ -4797,7 +4912,7 @@
    "1951": 19,
    "1952": 26,
    "1953": 29,
-   "1954": 31
+   "1954": 36
   },
   "ord": {
    "1947": 2,
@@ -4807,7 +4922,7 @@
    "1951": 5,
    "1952": 3,
    "1953": 4,
-   "1954": 6
+   "1954": 10
   }
  },
  "fiscal": {
@@ -4945,24 +5060,25 @@
    "label": "ME 1130",
    "unit": "lakh",
    "revenue": 2815,
-   "expenditure": 3023,
+   "expenditure": 2923,
    "heads": {
+    "Development Fund projects: running costs (new)": 6,
+    "external debt service: Development Fund projects (new)": 7,
+    "interest": 25,
     "general administration and police": 1472,
     "schools and the university": 499,
     "institutions (health, research, KIRI)": 107,
-    "public works": 38,
+    "public works": 48,
     "the Kerala Defence Force": 320,
     "tenancy tribunals and the labour office": 9,
-    "food department (handling loss)": 183,
+    "food department (handling loss)": 233,
     "foreign service, dues, Reserve Bank (8 missions)": 36,
     "malaria control (new)": 17,
     "the Korea medical team (new)": 2,
     "smallpox and cholera drive (new)": 4,
-    "Development Fund projects: running costs (new)": 6,
-    "external debt service: Development Fund projects (new)": 7,
+    "Ration subsidy (new)": 39,
     "Development Fund industry recapitalisation (new)": 100,
-    "Ration subsidy (new)": 385,
-    "interest": 25
+    "other heads (not itemised)": -1
    },
    "source": "government budget"
   }
@@ -5527,28 +5643,28 @@
    "resolutions": 4
   },
   "1954": {
-   "sittings": 72,
-   "bills_introduced": 25,
-   "bills_passed_assembly": 31,
-   "acts": 31,
+   "sittings": 86,
+   "bills_introduced": 30,
+   "bills_passed_assembly": 36,
+   "acts": 36,
    "acts_major": 1,
-   "ordinances": 6,
+   "ordinances": 10,
    "ordinances_lapsed": 0,
-   "divisions": 67,
+   "divisions": 77,
    "walkouts": 6,
-   "adjournment_notices": 25,
+   "adjournment_notices": 26,
    "adjournment_admitted": 0,
-   "questions_notices": 4728,
-   "questions_oral": 609,
-   "calling_attention": 43,
+   "questions_notices": 5720,
+   "questions_oral": 724,
+   "calling_attention": 49,
    "no_confidence": 0,
-   "disorder": 2,
-   "suspensions": 1,
-   "amendments_moved": 53,
-   "amendments_adopted": 7,
+   "disorder": 5,
+   "suspensions": 2,
+   "amendments_moved": 55,
+   "amendments_adopted": 6,
    "cut_motions": 205,
    "pmb_introduced": 11,
-   "resolutions": 6
+   "resolutions": 7
   }
  },
  "proposals": [
@@ -5993,41 +6109,48 @@
   ],
   "1954": [
    "Kerala Abkari (Amendment)",
+   "Kerala Abkari (Second Amendment)",
+   "Kerala Abkari (Third Amendment)",
    "Kerala Agrarian Relations",
    "Kerala Agrarian Relations (No. 2)",
    "Kerala Agricultural Income Tax (Amendment)",
    "Kerala Agricultural Income Tax (Second Amendment)",
+   "Kerala Agricultural Income Tax (Third Amendment)",
+   "Kerala Agricultural Workers' Wages",
    "Kerala Agriculturists' Debt Relief",
    "Kerala Buildings (Lease and Rent Control)",
+   "Kerala Co-operative Societies (Amendment)",
    "Kerala Court Fees (Amendment)",
    "Kerala Court Fees (Second Amendment)",
-   "Kerala District Boards (Amendment)",
    "Kerala Entertainment Tax (Amendment)",
    "Kerala Entertainment Tax (Second Amendment)",
+   "Kerala Entertainment Tax (Third Amendment)",
+   "Kerala Fisheries (Amendment)",
+   "Kerala Fisheries (Second Amendment)",
+   "Kerala Hindu Religious Endowments (Second Amendment)",
    "Kerala Industrial Disputes (Amendment)",
    "Kerala Industrial Disputes (Second Amendment)",
-   "Kerala Irrigation (Amendment)",
    "Kerala Kudikidappukar (Protection from Eviction)",
    "Kerala Kudikidappukar (Protection from Eviction) (No. 2)",
-   "Kerala Kudikidappukar (Protection from Eviction) (No. 3)",
    "Kerala Land Ceiling",
-   "Kerala Land Ceiling (No. 2)",
-   "Kerala Land Ceiling (No. 3)",
    "Kerala Land Revenue (Amendment)",
-   "Kerala Land Revenue (Second Amendment)",
    "Kerala Land Tax (Amendment)",
    "Kerala Legislature (Removal of Disqualifications)",
+   "Kerala Legislature (Removal of Disqualifications) (No. 2)",
+   "Kerala Legislature Members' Salaries and Allowances (Amendment)",
    "Kerala Motor Vehicles Taxation (Amendment)",
    "Kerala Municipalities (Amendment)",
    "Kerala Municipalities (Second Amendment)",
+   "Kerala Municipalities (Third Amendment)",
+   "Kerala Places of Worship (Regulation)",
+   "Kerala Police (Amendment)",
+   "Kerala Police (Second Amendment)",
    "Kerala Ports (Amendment)",
-   "Kerala Ports (Second Amendment)",
-   "Kerala Prisons (Amendment)",
    "Kerala Rice Procurement (Fair Price)",
-   "Kerala Rice Procurement (Fair Price) (No. 2)",
    "Kerala Stamp (Amendment)",
    "Kerala Stamp (Second Amendment)",
-   "Kerala Unemployment Relief"
+   "Kerala Stamp (Third Amendment)",
+   "Kerala Temple Entry (Extension)"
   ]
  },
  "closed_windows": [
@@ -10690,13 +10813,7 @@
    "session": "1954-budget",
    "n": 25,
    "business": "government",
-   "items": [
-    {
-     "adjournment_refused": "land",
-     "party": "communist_party",
-     "walkout": false
-    }
-   ]
+   "items": []
   },
   {
    "iso": "1954-08-17",
@@ -10704,6 +10821,11 @@
    "n": 26,
    "business": "government",
    "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "community_lists",
+     "walkout": false
+    },
     {
      "calling_attention": 1
     }
@@ -10721,13 +10843,7 @@
    "session": "1954-budget",
    "n": 28,
    "business": "government",
-   "items": [
-    {
-     "adjournment_refused": "land",
-     "party": "communist_party",
-     "walkout": false
-    }
-   ]
+   "items": []
   },
   {
    "iso": "1954-08-20",
@@ -10736,12 +10852,9 @@
    "business": "government",
    "items": [
     {
-     "adjournment_refused": "land",
-     "party": "community_lists",
+     "adjournment_refused": "wages",
+     "party": "communist_party",
      "walkout": false
-    },
-    {
-     "calling_attention": 3
     }
    ]
   },
@@ -10750,6 +10863,24 @@
    "session": "1954-budget",
    "n": 30,
    "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-05",
+   "session": "1954-winter",
+   "n": 1,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-08",
+   "session": "1954-winter",
+   "n": 2,
+   "business": "government",
    "items": [
     {
      "calling_attention": 1
@@ -10757,27 +10888,89 @@
    ]
   },
   {
-   "iso": "1954-11-10",
+   "iso": "1954-11-09",
    "session": "1954-winter",
-   "n": 1,
+   "n": 3,
    "business": "government",
    "items": [
     {
-     "adjournment_refused": "caste",
+     "adjournment_refused": "land",
+     "party": "muslim_league",
+     "walkout": false
+    },
+    {
+     "adjournment_refused": "land",
      "party": "communist_party",
      "walkout": false
     }
    ]
   },
   {
-   "iso": "1954-11-11",
+   "iso": "1954-11-10",
    "session": "1954-winter",
-   "n": 2,
+   "n": 4,
    "business": "government",
    "items": [
     {
-     "adjournment_refused": "caste",
-     "party": "muslim_league",
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-11",
+   "session": "1954-winter",
+   "n": 5,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-12",
+   "session": "1954-winter",
+   "n": 6,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-15",
+   "session": "1954-winter",
+   "n": 7,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-16",
+   "session": "1954-winter",
+   "n": 8,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-17",
+   "session": "1954-winter",
+   "n": 9,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-18",
+   "session": "1954-winter",
+   "n": 10,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-19",
+   "session": "1954-winter",
+   "n": 11,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "wages",
+     "party": "communist_party",
      "walkout": false
     },
     {
@@ -10786,77 +10979,101 @@
      "walkout": false
     },
     {
-     "calling_attention": 1
-    }
-   ]
-  },
-  {
-   "iso": "1954-11-12",
-   "session": "1954-winter",
-   "n": 3,
-   "business": "government",
-   "items": [
-    {
      "calling_attention": 2
     }
    ]
   },
   {
-   "iso": "1954-11-15",
+   "iso": "1954-11-22",
    "session": "1954-winter",
-   "n": 4,
+   "n": 12,
    "business": "government",
-   "items": [
-    {
-     "calling_attention": 2
-    }
-   ]
-  },
-  {
-   "iso": "1954-11-16",
-   "session": "1954-winter",
-   "n": 5,
-   "business": "supplementary",
    "items": [
     {
      "adjournment_refused": "land",
-     "party": "community_lists",
+     "party": "communist_party",
      "walkout": true
     }
    ]
   },
   {
-   "iso": "1954-11-17",
+   "iso": "1954-11-23",
    "session": "1954-winter",
-   "n": 6,
-   "business": "supp_appropriation",
+   "n": 13,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-25",
+   "session": "1954-winter",
+   "n": 14,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-26",
+   "session": "1954-winter",
+   "n": 15,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-11-29",
+   "session": "1954-winter",
+   "n": 16,
+   "business": "government",
    "items": [
     {
      "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1954-11-30",
+   "session": "1954-winter",
+   "n": 17,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1954-12-01",
+   "session": "1954-winter",
+   "n": 18,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "wages",
      "party": "community_lists",
      "walkout": false
     }
    ]
   },
   {
-   "iso": "1954-11-18",
+   "iso": "1954-12-02",
    "session": "1954-winter",
-   "n": 7,
+   "n": 19,
    "business": "government",
    "items": []
   },
   {
-   "iso": "1954-11-22",
+   "iso": "1954-12-03",
    "session": "1954-winter",
-   "n": 8,
-   "business": "government",
-   "items": []
-  },
-  {
-   "iso": "1954-11-23",
-   "session": "1954-winter",
-   "n": 9,
-   "business": "government",
+   "n": 20,
+   "business": "supplementary",
    "items": [
     {
      "calling_attention": 2
@@ -10864,20 +11081,45 @@
    ]
   },
   {
-   "iso": "1954-11-24",
+   "iso": "1954-12-06",
    "session": "1954-winter",
-   "n": 10,
+   "n": 21,
+   "business": "supp_appropriation",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1954-12-07",
+   "session": "1954-winter",
+   "n": 22,
    "business": "government",
    "items": []
   },
   {
-   "iso": "1954-11-25",
+   "iso": "1954-12-08",
    "session": "1954-winter",
-   "n": 11,
+   "n": 23,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-12-09",
+   "session": "1954-winter",
+   "n": 24,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1954-12-10",
+   "session": "1954-winter",
+   "n": 25,
    "business": "government",
    "items": [
     {
-     "adjournment_refused": "land",
+     "adjournment_refused": "caste",
      "party": "communist_party",
      "walkout": false
     }
@@ -42417,9 +42659,9 @@
    "introduced_iso": "1954-02-16",
    "passed_iso": "1954-02-17"
   },
-  "kerala_municipalities_amendment_bill_1954": {
-   "key": "kerala_municipalities_amendment_bill_1954",
-   "title": "Kerala Municipalities (Amendment) Bill, 1954",
+  "kerala_municipalities_second_amendment_bill_1954": {
+   "key": "kerala_municipalities_second_amendment_bill_1954",
+   "title": "Kerala Municipalities (Second Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
     "general"
@@ -42433,7 +42675,7 @@
    "clauses": 10,
    "sponsor": "C. Kesavan",
    "portfolio": "",
-   "link": "Kerala Municipalities (Amendment) Act 1954",
+   "link": "Kerala Municipalities (Second Amendment) Act 1954",
    "earliest": "1954-02",
    "canon_session": "",
    "routine": true,
@@ -42445,22 +42687,27 @@
    "committee_report_sitting": 1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 0,
+    "moved": 2,
     "adopted": 0,
-    "by": {},
-    "extension": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "community_lists": 1,
+     "muslim_league": 0
+    },
+    "extension": 1,
     "committee_report": 1,
     "government": 0
    },
    "divisions": [
     {
-     "iso": "1954-08-19",
-     "question": "motion that the bill be passed",
-     "bill": "kerala_municipalities_amendment_bill_1954",
-     "ayes": 96,
-     "noes": 24,
-     "abstentions": 34,
-     "absent": 5,
+     "iso": "1954-08-20",
+     "question": "motion to take into consideration",
+     "bill": "kerala_municipalities_second_amendment_bill_1954",
+     "ayes": 76,
+     "noes": 23,
+     "abstentions": 31,
+     "absent": 29,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -42476,6 +42723,67 @@
      "by_party": {
       "muslim_league": {
        "aye": 0,
+       "no": 3,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 31,
+       "absent": 6,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 76,
+       "no": 0,
+       "abstain": 0,
+       "absent": 20,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 20,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-08-20",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_municipalities_second_amendment_bill_1954",
+     "ayes": 93,
+     "noes": 25,
+     "abstentions": 37,
+     "absent": 4,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00083",
+       "name": "V. Ouseph Lobo",
+       "party": "kerala_state_congress",
+       "seat": "Mangalore City South",
+       "community": "christian",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
        "no": 4,
        "abstain": 0,
        "absent": 0,
@@ -42484,22 +42792,22 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
-       "abstain": 34,
-       "absent": 3,
+       "abstain": 36,
+       "absent": 1,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 96,
+       "aye": 93,
        "no": 0,
-       "abstain": 0,
-       "absent": 0,
+       "abstain": 1,
+       "absent": 2,
        "walkout": 0
       },
       "community_lists": {
        "aye": 0,
-       "no": 20,
+       "no": 21,
        "abstain": 0,
-       "absent": 2,
+       "absent": 1,
        "walkout": 0
       }
      }
@@ -42517,41 +42825,41 @@
      "text": "select committee reported with 1 changes"
     },
     {
-     "iso": "1954-08-19",
+     "iso": "1954-08-20",
      "stage": "considered",
-     "text": "taken into consideration"
+     "text": "taken into consideration (carried 76–23 (31 abstentions))"
     },
     {
-     "iso": "1954-08-19",
+     "iso": "1954-08-20",
      "stage": "clauses",
-     "text": "clause-by-clause: 0 amendments moved"
+     "text": "clause-by-clause: 2 amendments moved"
     },
     {
-     "iso": "1954-08-19",
+     "iso": "1954-08-20",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 96–24 (34 abstentions))"
+     "text": "passed by the Assembly (carried 93–25 (37 abstentions; rebels: V. Ouseph Lobo (KSC, abstain)))"
     },
     {
-     "iso": "1954-08-23",
+     "iso": "1954-08-24",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-03",
+     "iso": "1954-09-13",
      "stage": "act",
-     "text": "assented to (Act 17 of 1954)"
+     "text": "assented to (Act 21 of 1954)"
     }
    ],
    "dilution": 0.005,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 29,
+   "council_due": 34,
    "council_delay_until": "",
-   "assent_due": "1954-09-03",
-   "act_title": "Kerala Municipalities (Amendment) Act 1954",
-   "act_no": "Act 17 of 1954",
+   "assent_due": "1954-09-13",
+   "act_title": "Kerala Municipalities (Second Amendment) Act 1954",
+   "act_no": "Act 21 of 1954",
    "introduced_iso": "1954-02-24",
-   "passed_iso": "1954-08-19"
+   "passed_iso": "1954-08-20"
   },
   "kerala_land_revenue_amendment_bill_1954": {
    "key": "kerala_land_revenue_amendment_bill_1954",
@@ -43253,11 +43561,11 @@
     "adopted": 0,
     "by": {
      "kerala_state_congress": 0,
-     "communist_party": 0,
-     "community_lists": 1,
+     "communist_party": 1,
+     "community_lists": 0,
      "muslim_league": 0
     },
-    "extension": 0,
+    "extension": 1,
     "committee_report": 2,
     "government": 0
    },
@@ -43266,9 +43574,9 @@
      "iso": "1954-08-18",
      "question": "motion that the bill be passed",
      "bill": "kerala_abkari_amendment_bill_1954",
-     "ayes": 92,
-     "noes": 25,
-     "abstentions": 36,
+     "ayes": 89,
+     "noes": 26,
+     "abstentions": 38,
      "absent": 6,
      "walkout": 0,
      "lines": {
@@ -43279,7 +43587,17 @@
       "muslim_league": "no",
       "independents": "free"
      },
-     "rebels": [],
+     "rebels": [
+      {
+       "pid": "P00239",
+       "name": "R. M. Seethi Moulavi",
+       "party": "kerala_state_congress",
+       "seat": "Chengannur",
+       "community": "muslim",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
      "carried": true,
      "casting_vote": false,
      "by_party": {
@@ -43293,22 +43611,22 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
-       "abstain": 36,
-       "absent": 1,
+       "abstain": 37,
+       "absent": 0,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 92,
+       "aye": 89,
        "no": 0,
-       "abstain": 0,
-       "absent": 4,
+       "abstain": 1,
+       "absent": 6,
        "walkout": 0
       },
       "community_lists": {
        "aye": 0,
-       "no": 21,
+       "no": 22,
        "abstain": 0,
-       "absent": 1,
+       "absent": 0,
        "walkout": 0
       }
      }
@@ -43326,39 +43644,39 @@
      "text": "select committee reported with 2 changes"
     },
     {
-     "iso": "1954-08-17",
+     "iso": "1954-08-18",
      "stage": "considered",
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-08-17",
+     "iso": "1954-08-18",
      "stage": "clauses",
-     "text": "clause-by-clause: 1 amendments moved"
+     "text": "Clause-by-clause consideration of the [[Kerala Abkari (Amendment) Act 1954|Kerala Abkari (Amendment) Bill, 1954]]: 1 amendments moved (ministers 0; members: CPK 1), 0 adopted; 1 sought to go further than the bill; divisions on amendments: lost 0–80 (53 abstentions)"
     },
     {
      "iso": "1954-08-18",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 92–25 (36 abstentions))"
+     "text": "passed by the Assembly (carried 89–26 (38 abstentions; rebels: R. M. Seethi Moulavi (KSC, abstain)))"
     },
     {
-     "iso": "1954-08-26",
+     "iso": "1954-08-25",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-12",
+     "iso": "1954-09-02",
      "stage": "act",
-     "text": "assented to (Act 20 of 1954)"
+     "text": "assented to (Act 17 of 1954)"
     }
    ],
    "dilution": 0.01,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 30,
+   "council_due": 32,
    "council_delay_until": "",
-   "assent_due": "1954-09-12",
+   "assent_due": "1954-09-02",
    "act_title": "Kerala Abkari (Amendment) Act 1954",
-   "act_no": "Act 20 of 1954",
+   "act_no": "Act 17 of 1954",
    "introduced_iso": "1954-02-16",
    "passed_iso": "1954-08-18"
   },
@@ -44208,9 +44526,9 @@
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-08-22",
+     "iso": "1954-09-04",
      "stage": "act",
-     "text": "assented to (Act 13 of 1954)"
+     "text": "assented to (Act 19 of 1954)"
     }
    ],
    "dilution": 0.0,
@@ -44218,9 +44536,9 @@
    "ordinance": "Kerala Agricultural Income Tax (Amendment) Ordinance, 1954",
    "council_due": 26,
    "council_delay_until": "",
-   "assent_due": "1954-08-22",
+   "assent_due": "1954-09-04",
    "act_title": "Kerala Agricultural Income Tax (Amendment) Act 1954",
-   "act_no": "Act 13 of 1954",
+   "act_no": "Act 19 of 1954",
    "introduced_iso": "1954-08-09",
    "passed_iso": "1954-08-10"
   },
@@ -44419,9 +44737,9 @@
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-08-30",
+     "iso": "1954-08-23",
      "stage": "act",
-     "text": "assented to (Act 15 of 1954)"
+     "text": "assented to (Act 13 of 1954)"
     }
    ],
    "dilution": 0.01,
@@ -44429,9 +44747,9 @@
    "ordinance": "Kerala Agriculturists' Debt Relief Ordinance, 1954",
    "council_due": 26,
    "council_delay_until": "",
-   "assent_due": "1954-08-30",
+   "assent_due": "1954-08-23",
    "act_title": "Kerala Agriculturists' Debt Relief Act 1954",
-   "act_no": "Act 15 of 1954",
+   "act_no": "Act 13 of 1954",
    "introduced_iso": "1954-08-10",
    "passed_iso": "1954-08-13"
   },
@@ -44549,9 +44867,9 @@
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-02",
+     "iso": "1954-08-24",
      "stage": "act",
-     "text": "assented to (Act 16 of 1954)"
+     "text": "assented to (Act 14 of 1954)"
     }
    ],
    "dilution": 0.0,
@@ -44559,9 +44877,9 @@
    "ordinance": "Kerala Buildings (Lease and Rent Control) Ordinance, 1954",
    "council_due": 26,
    "council_delay_until": "",
-   "assent_due": "1954-09-02",
+   "assent_due": "1954-08-24",
    "act_title": "Kerala Buildings (Lease and Rent Control) Act 1954",
-   "act_no": "Act 16 of 1954",
+   "act_no": "Act 14 of 1954",
    "introduced_iso": "1954-08-10",
    "passed_iso": "1954-08-11"
   },
@@ -44733,9 +45051,9 @@
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-03",
+     "iso": "1954-09-01",
      "stage": "act",
-     "text": "assented to (Act 18 of 1954)"
+     "text": "assented to (Act 16 of 1954)"
     }
    ],
    "dilution": 0.0,
@@ -44743,9 +45061,9 @@
    "ordinance": "Kerala Ports (Amendment) Ordinance, 1954",
    "council_due": 27,
    "council_delay_until": "",
-   "assent_due": "1954-09-03",
+   "assent_due": "1954-09-01",
    "act_title": "Kerala Ports (Amendment) Act 1954",
-   "act_no": "Act 18 of 1954",
+   "act_no": "Act 16 of 1954",
    "introduced_iso": "1954-08-11",
    "passed_iso": "1954-08-12"
   },
@@ -44775,26 +45093,21 @@
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 6,
+    "moved": 0,
     "adopted": 0,
-    "by": {
-     "kerala_state_congress": 2,
-     "communist_party": 1,
-     "community_lists": 2,
-     "muslim_league": 1
-    },
+    "by": {},
     "extension": 0,
     "government": 0
    },
    "divisions": [
     {
-     "iso": "1954-08-17",
+     "iso": "1954-08-18",
      "question": "motion that the bill be passed",
      "bill": "kerala_entertainment_tax_second_amendment_bill_1954",
      "ayes": 93,
-     "noes": 55,
+     "noes": 57,
      "abstentions": 1,
-     "absent": 10,
+     "absent": 8,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -44806,21 +45119,12 @@
      },
      "rebels": [
       {
-       "pid": "P00346",
-       "name": "S. M. Raghavan Nambiar",
+       "pid": "P00156",
+       "name": "M. Karunakaran Channar",
        "party": "communist_party",
-       "seat": "Kozhikode North",
-       "community": "savarna",
+       "seat": "Chavakkad North",
+       "community": "avarna",
        "vote": "abstain",
-       "line": "no"
-      },
-      {
-       "pid": "P00389",
-       "name": "M. N. Kumaran",
-       "party": "communist_party",
-       "seat": "Palakkad",
-       "community": "bonded",
-       "vote": "aye",
        "line": "no"
       }
      ],
@@ -44835,24 +45139,24 @@
        "walkout": 0
       },
       "communist_party": {
-       "aye": 1,
-       "no": 30,
+       "aye": 0,
+       "no": 34,
        "abstain": 1,
-       "absent": 5,
+       "absent": 2,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 92,
+       "aye": 93,
        "no": 0,
        "abstain": 0,
-       "absent": 4,
+       "absent": 3,
        "walkout": 0
       },
       "community_lists": {
        "aye": 0,
-       "no": 21,
+       "no": 19,
        "abstain": 0,
-       "absent": 1,
+       "absent": 3,
        "walkout": 0
       }
      }
@@ -44860,46 +45164,193 @@
    ],
    "history": [
     {
-     "iso": "1954-08-16",
+     "iso": "1954-08-17",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-08-16",
+     "iso": "1954-08-17",
      "stage": "considered",
      "text": "taken into consideration"
     },
     {
      "iso": "1954-08-17",
      "stage": "clauses",
-     "text": "clause-by-clause: 6 amendments moved"
+     "text": "clause-by-clause: 0 amendments moved"
     },
     {
-     "iso": "1954-08-17",
+     "iso": "1954-08-18",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 93–55 (1 abstention; rebels: S. M. Raghavan Nambiar (CPK, abstain); M. N. Kumaran (CPK, aye)))"
+     "text": "passed by the Assembly (carried 93–57 (1 abstention; rebels: M. Karunakaran Channar (CPK, abstain)))"
     },
     {
-     "iso": "1954-08-23",
+     "iso": "1954-08-20",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-12",
+     "iso": "1954-09-03",
      "stage": "act",
-     "text": "assented to (Act 21 of 1954)"
+     "text": "assented to (Act 18 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 29,
+   "council_due": 28,
    "council_delay_until": "",
-   "assent_due": "1954-09-12",
+   "assent_due": "1954-09-03",
    "act_title": "Kerala Entertainment Tax (Second Amendment) Act 1954",
-   "act_no": "Act 21 of 1954",
-   "introduced_iso": "1954-08-16",
-   "passed_iso": "1954-08-17"
+   "act_no": "Act 18 of 1954",
+   "introduced_iso": "1954-08-17",
+   "passed_iso": "1954-08-18"
+  },
+  "kerala_stamp_third_amendment_bill_1954": {
+   "key": "kerala_stamp_third_amendment_bill_1954",
+   "title": "Kerala Stamp (Third Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.3941795352385773,
+   "controversy": 0.013436839629798213,
+   "clauses": 11,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Stamp (Third Amendment) Act 1954",
+   "earliest": "1954-07",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-08-13",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_stamp_third_amendment_bill_1954",
+     "ayes": 90,
+     "noes": 61,
+     "abstentions": 1,
+     "absent": 7,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00024",
+       "name": "K. Sukumaran Channar",
+       "party": "kerala_state_congress",
+       "seat": "Kalliasseri",
+       "community": "avarna",
+       "vote": "abstain",
+       "line": "aye"
+      },
+      {
+       "pid": "P00365",
+       "name": "K. Hassan Byari",
+       "party": "muslim_league",
+       "seat": "Moodabidri",
+       "community": "muslim",
+       "vote": "aye",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 1,
+       "no": 3,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 36,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 89,
+       "no": 0,
+       "abstain": 1,
+       "absent": 6,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 22,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1954-08-12",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-08-12",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1954-08-12",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1954-08-13",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 90–61 (1 abstention; rebels: K. Sukumaran Channar (KSC, abstain); K. Hassan Byari (ML, aye)))"
+    },
+    {
+     "iso": "1954-08-17",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-09-06",
+     "stage": "act",
+     "text": "assented to (Act 20 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 25,
+   "council_delay_until": "",
+   "assent_due": "1954-09-06",
+   "act_title": "Kerala Stamp (Third Amendment) Act 1954",
+   "act_no": "Act 20 of 1954",
+   "introduced_iso": "1954-08-12",
+   "passed_iso": "1954-08-13"
   },
   "kerala_agricultural_income_tax_second_amendment_bill_1954": {
    "key": "kerala_agricultural_income_tax_second_amendment_bill_1954",
@@ -44930,21 +45381,26 @@
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 0,
+    "moved": 3,
     "adopted": 0,
-    "by": {},
-    "extension": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 2,
+     "community_lists": 0,
+     "muslim_league": 1
+    },
+    "extension": 2,
     "government": 0
    },
    "divisions": [
     {
      "iso": "1954-08-16",
-     "question": "motion that the bill be passed",
+     "question": "motion to take into consideration",
      "bill": "kerala_agricultural_income_tax_second_amendment_bill_1954",
-     "ayes": 90,
-     "noes": 24,
-     "abstentions": 37,
-     "absent": 8,
+     "ayes": 79,
+     "noes": 22,
+     "abstentions": 28,
+     "absent": 30,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -44956,30 +45412,12 @@
      },
      "rebels": [
       {
-       "pid": "P00067",
-       "name": "O. G. Damodaran Kurup",
+       "pid": "P00182",
+       "name": "N. Antony Kurian",
        "party": "kerala_state_congress",
-       "seat": "Eranad",
-       "community": "savarna",
-       "vote": "no",
-       "line": "aye"
-      },
-      {
-       "pid": "P00208",
-       "name": "G. N. Thresia",
-       "party": "kerala_state_congress",
-       "seat": "Poonjar",
+       "seat": "Paravur",
        "community": "christian",
-       "vote": "abstain",
-       "line": "aye"
-      },
-      {
-       "pid": "P00307",
-       "name": "R. A. Murugan Pillai",
-       "party": "kerala_state_congress",
-       "seat": "Agastheeswaram North",
-       "community": "savarna",
-       "vote": "abstain",
+       "vote": "no",
        "line": "aye"
       }
      ],
@@ -44996,22 +45434,92 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
+       "abstain": 28,
+       "absent": 9,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 79,
+       "no": 1,
+       "abstain": 0,
+       "absent": 16,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 18,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-08-17",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_agricultural_income_tax_second_amendment_bill_1954",
+     "ayes": 88,
+     "noes": 28,
+     "abstentions": 35,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00180",
+       "name": "C. Raghavan Kurup",
+       "party": "kerala_state_congress",
+       "seat": "Thrikkakara",
+       "community": "savarna",
+       "vote": "no",
+       "line": "aye"
+      },
+      {
+       "pid": "P00297",
+       "name": "E. Mani Mathai",
+       "party": "kerala_state_congress",
+       "seat": "Parassala",
+       "community": "christian",
+       "vote": "no",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
        "abstain": 35,
        "absent": 2,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 90,
-       "no": 1,
-       "abstain": 2,
-       "absent": 3,
+       "aye": 88,
+       "no": 2,
+       "abstain": 0,
+       "absent": 6,
        "walkout": 0
       },
       "community_lists": {
        "aye": 0,
-       "no": 20,
+       "no": 22,
        "abstain": 0,
-       "absent": 2,
+       "absent": 0,
        "walkout": 0
       }
      }
@@ -45019,46 +45527,46 @@
    ],
    "history": [
     {
-     "iso": "1954-08-12",
+     "iso": "1954-08-13",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-08-12",
+     "iso": "1954-08-16",
      "stage": "considered",
-     "text": "taken into consideration"
-    },
-    {
-     "iso": "1954-08-13",
-     "stage": "clauses",
-     "text": "clause-by-clause: 0 amendments moved"
+     "text": "taken into consideration (carried 79–22 (28 abstentions; rebels: N. Antony Kurian (KSC, no)))"
     },
     {
      "iso": "1954-08-16",
-     "stage": "passed",
-     "text": "passed by the Assembly (carried 90–24 (37 abstentions; rebels: O. G. Damodaran Kurup (KSC, no); G. N. Thresia (KSC, abstain); R. A. Murugan Pillai (KSC, abstain)))"
+     "stage": "clauses",
+     "text": "clause-by-clause: 3 amendments moved"
     },
     {
-     "iso": "1954-08-18",
+     "iso": "1954-08-17",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 88–28 (35 abstentions; rebels: C. Raghavan Kurup (KSC, no); E. Mani Mathai (KSC, no)))"
+    },
+    {
+     "iso": "1954-08-20",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-06",
+     "iso": "1954-08-28",
      "stage": "act",
-     "text": "assented to (Act 19 of 1954)"
+     "text": "assented to (Act 15 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 26,
+   "council_due": 28,
    "council_delay_until": "",
-   "assent_due": "1954-09-06",
+   "assent_due": "1954-08-28",
    "act_title": "Kerala Agricultural Income Tax (Second Amendment) Act 1954",
-   "act_no": "Act 19 of 1954",
-   "introduced_iso": "1954-08-12",
-   "passed_iso": "1954-08-16"
+   "act_no": "Act 15 of 1954",
+   "introduced_iso": "1954-08-13",
+   "passed_iso": "1954-08-17"
   },
   "kerala_industrial_disputes_second_amendment_bill_1954": {
    "key": "kerala_industrial_disputes_second_amendment_bill_1954",
@@ -45088,26 +45596,21 @@
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 5,
-    "adopted": 2,
-    "by": {
-     "kerala_state_congress": 0,
-     "communist_party": 1,
-     "community_lists": 0,
-     "muslim_league": 2
-    },
-    "extension": 1,
-    "government": 2
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
    },
    "divisions": [
     {
      "iso": "1954-08-23",
-     "question": "motion that the bill be passed",
+     "question": "motion to take into consideration",
      "bill": "kerala_industrial_disputes_second_amendment_bill_1954",
-     "ayes": 91,
-     "noes": 26,
-     "abstentions": 38,
-     "absent": 4,
+     "ayes": 77,
+     "noes": 22,
+     "abstentions": 23,
+     "absent": 37,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -45119,20 +45622,72 @@
      },
      "rebels": [
       {
-       "pid": "P00115",
-       "name": "R. Joseph Pinto",
+       "pid": "P00301",
+       "name": "N. O. Mani Mathai",
        "party": "kerala_state_congress",
-       "seat": "Kaup",
+       "seat": "Neyyattinkara North",
        "community": "christian",
-       "vote": "abstain",
+       "vote": "no",
        "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
       },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 23,
+       "absent": 14,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 77,
+       "no": 1,
+       "abstain": 0,
+       "absent": 18,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 17,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-11-22",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_industrial_disputes_second_amendment_bill_1954",
+     "ayes": 91,
+     "noes": 26,
+     "abstentions": 37,
+     "absent": 5,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
       {
-       "pid": "P00313",
-       "name": "K. Varghese Ponnappan",
+       "pid": "P00158",
+       "name": "P. Achuthan Menon",
        "party": "kerala_state_congress",
-       "seat": "Vilavancode",
-       "community": "christian",
+       "seat": "Kodungallur",
+       "community": "savarna",
        "vote": "abstain",
        "line": "aye"
       }
@@ -45157,8 +45712,8 @@
       "kerala_state_congress": {
        "aye": 91,
        "no": 0,
-       "abstain": 2,
-       "absent": 3,
+       "abstain": 1,
+       "absent": 4,
        "walkout": 0
       },
       "community_lists": {
@@ -45173,46 +45728,46 @@
    ],
    "history": [
     {
-     "iso": "1954-08-19",
+     "iso": "1954-08-20",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-08-20",
+     "iso": "1954-08-23",
      "stage": "considered",
-     "text": "taken into consideration"
-    },
-    {
-     "iso": "1954-08-20",
-     "stage": "clauses",
-     "text": "clause-by-clause: 5 amendments moved"
+     "text": "taken into consideration (carried 77–22 (23 abstentions; rebels: N. O. Mani Mathai (KSC, no)))"
     },
     {
      "iso": "1954-08-23",
-     "stage": "passed",
-     "text": "passed by the Assembly (carried 91–26 (38 abstentions; rebels: R. Joseph Pinto (KSC, abstain); K. Varghese Ponnappan (KSC, abstain)))"
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
     },
     {
-     "iso": "1954-08-25",
+     "iso": "1954-11-22",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 91–26 (37 abstentions; rebels: P. Achuthan Menon (KSC, abstain)))"
+    },
+    {
+     "iso": "1954-11-26",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-09-15",
+     "iso": "1954-12-07",
      "stage": "act",
-     "text": "assented to (Act 22 of 1954)"
+     "text": "assented to (Act 31 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 32,
+   "council_due": 14,
    "council_delay_until": "",
-   "assent_due": "1954-09-15",
+   "assent_due": "1954-12-07",
    "act_title": "Kerala Industrial Disputes (Second Amendment) Act 1954",
-   "act_no": "Act 22 of 1954",
-   "introduced_iso": "1954-08-19",
-   "passed_iso": "1954-08-23"
+   "act_no": "Act 31 of 1954",
+   "introduced_iso": "1954-08-20",
+   "passed_iso": "1954-11-22"
   },
   "kerala_court_fees_second_amendment_bill_1954": {
    "key": "kerala_court_fees_second_amendment_bill_1954",
@@ -45236,31 +45791,25 @@
    "stage": "act",
    "status": "act",
    "hours_left": 0.0,
-   "select_committee": true,
-   "committee_report_sitting": 2,
+   "select_committee": false,
+   "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 1,
+    "moved": 0,
     "adopted": 0,
-    "by": {
-     "kerala_state_congress": 0,
-     "communist_party": 0,
-     "community_lists": 1,
-     "muslim_league": 0
-    },
+    "by": {},
     "extension": 0,
-    "committee_report": 1,
     "government": 0
    },
    "divisions": [
     {
-     "iso": "1954-11-15",
-     "question": "motion to take into consideration",
+     "iso": "1954-08-19",
+     "question": "motion that the bill be passed",
      "bill": "kerala_court_fees_second_amendment_bill_1954",
-     "ayes": 73,
-     "noes": 46,
+     "ayes": 91,
+     "noes": 60,
      "abstentions": 0,
-     "absent": 40,
+     "absent": 8,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -45276,91 +45825,30 @@
      "by_party": {
       "muslim_league": {
        "aye": 0,
-       "no": 3,
+       "no": 4,
        "abstain": 0,
-       "absent": 1,
-       "walkout": 0
-      },
-      "communist_party": {
-       "aye": 0,
-       "no": 29,
-       "abstain": 0,
-       "absent": 8,
-       "walkout": 0
-      },
-      "kerala_state_congress": {
-       "aye": 73,
-       "no": 0,
-       "abstain": 0,
-       "absent": 23,
-       "walkout": 0
-      },
-      "community_lists": {
-       "aye": 0,
-       "no": 14,
-       "abstain": 0,
-       "absent": 8,
-       "walkout": 0
-      }
-     }
-    },
-    {
-     "iso": "1954-11-15",
-     "question": "motion that the bill be passed",
-     "bill": "kerala_court_fees_second_amendment_bill_1954",
-     "ayes": 94,
-     "noes": 59,
-     "abstentions": 1,
-     "absent": 5,
-     "walkout": 0,
-     "lines": {
-      "kerala_state_congress": "aye",
-      "communist_party": "no",
-      "community_lists": "no",
-      "loyalist": "no",
-      "muslim_league": "no",
-      "independents": "free"
-     },
-     "rebels": [
-      {
-       "pid": "P00484",
-       "name": "E. Kumaraswamy Nadar",
-       "party": "community_lists",
-       "seat": "Nagercoil",
-       "community": "avarna",
-       "vote": "abstain",
-       "line": "no"
-      }
-     ],
-     "carried": true,
-     "casting_vote": false,
-     "by_party": {
-      "muslim_league": {
-       "aye": 0,
-       "no": 3,
-       "abstain": 0,
-       "absent": 1,
-       "walkout": 0
-      },
-      "communist_party": {
-       "aye": 0,
-       "no": 35,
-       "abstain": 0,
-       "absent": 2,
-       "walkout": 0
-      },
-      "kerala_state_congress": {
-       "aye": 94,
-       "no": 0,
-       "abstain": 0,
-       "absent": 2,
-       "walkout": 0
-      },
-      "community_lists": {
-       "aye": 0,
-       "no": 21,
-       "abstain": 1,
        "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 36,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 91,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 20,
+       "abstain": 0,
+       "absent": 2,
        "walkout": 0
       }
      }
@@ -45369,54 +45857,49 @@
    "history": [
     {
      "iso": "1954-08-18",
-     "stage": "committee",
-     "text": "introduced and referred to a select committee (KSC 9, CPK 4, LIST 2)"
+     "stage": "introduced",
+     "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-11-12",
-     "stage": "reported",
-     "text": "select committee reported with 1 changes"
-    },
-    {
-     "iso": "1954-11-15",
+     "iso": "1954-08-19",
      "stage": "considered",
-     "text": "taken into consideration (carried 73–46)"
+     "text": "taken into consideration"
     },
     {
-     "iso": "1954-11-15",
+     "iso": "1954-08-19",
      "stage": "clauses",
-     "text": "clause-by-clause: 1 amendments moved"
+     "text": "clause-by-clause: 0 amendments moved"
     },
     {
-     "iso": "1954-11-15",
+     "iso": "1954-08-19",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 94–59 (1 abstention; rebels: E. Kumaraswamy Nadar (LIST, abstain)))"
+     "text": "passed by the Assembly (carried 91–60)"
     },
     {
-     "iso": "1954-11-22",
+     "iso": "1954-08-25",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-06",
+     "iso": "1954-09-14",
      "stage": "act",
-     "text": "assented to (Act 27 of 1954)"
+     "text": "assented to (Act 22 of 1954)"
     }
    ],
-   "dilution": 0.005,
+   "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 7,
+   "council_due": 31,
    "council_delay_until": "",
-   "assent_due": "1954-12-06",
+   "assent_due": "1954-09-14",
    "act_title": "Kerala Court Fees (Second Amendment) Act 1954",
-   "act_no": "Act 27 of 1954",
+   "act_no": "Act 22 of 1954",
    "introduced_iso": "1954-08-18",
-   "passed_iso": "1954-11-15"
+   "passed_iso": "1954-08-19"
   },
-  "kerala_municipalities_second_amendment_bill_1954": {
-   "key": "kerala_municipalities_second_amendment_bill_1954",
-   "title": "Kerala Municipalities (Second Amendment) Bill, 1954",
+  "kerala_municipalities_third_amendment_bill_1954": {
+   "key": "kerala_municipalities_third_amendment_bill_1954",
+   "title": "Kerala Municipalities (Third Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
     "general"
@@ -45430,7 +45913,7 @@
    "clauses": 7,
    "sponsor": "C. Kesavan",
    "portfolio": "",
-   "link": "Kerala Municipalities (Second Amendment) Act 1954",
+   "link": "Kerala Municipalities (Third Amendment) Act 1954",
    "earliest": "1954-07",
    "canon_session": "",
    "routine": true,
@@ -45438,25 +45921,31 @@
    "stage": "act",
    "status": "act",
    "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
+   "select_committee": true,
+   "committee_report_sitting": 2,
    "committee_next_session": false,
    "amendments": {
-    "moved": 0,
+    "moved": 1,
     "adopted": 0,
-    "by": {},
-    "extension": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "community_lists": 0,
+     "muslim_league": 0
+    },
+    "extension": 1,
+    "committee_report": 2,
     "government": 0
    },
    "divisions": [
     {
-     "iso": "1954-08-19",
+     "iso": "1954-11-19",
      "question": "motion that the bill be passed",
-     "bill": "kerala_municipalities_second_amendment_bill_1954",
+     "bill": "kerala_municipalities_third_amendment_bill_1954",
      "ayes": 90,
-     "noes": 24,
-     "abstentions": 31,
-     "absent": 14,
+     "noes": 25,
+     "abstentions": 35,
+     "absent": 9,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -45480,8 +45969,8 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
-       "abstain": 31,
-       "absent": 6,
+       "abstain": 35,
+       "absent": 2,
        "walkout": 0
       },
       "kerala_state_congress": {
@@ -45493,9 +45982,9 @@
       },
       "community_lists": {
        "aye": 0,
-       "no": 20,
+       "no": 21,
        "abstain": 0,
-       "absent": 2,
+       "absent": 1,
        "walkout": 0
       }
      }
@@ -45503,46 +45992,51 @@
    ],
    "history": [
     {
-     "iso": "1954-08-18",
-     "stage": "introduced",
-     "text": "introduced (first reading)"
+     "iso": "1954-08-19",
+     "stage": "committee",
+     "text": "introduced and referred to a select committee (KSC 9, CPK 4, LIST 2)"
     },
     {
-     "iso": "1954-08-18",
+     "iso": "1954-11-09",
+     "stage": "reported",
+     "text": "select committee reported with 2 changes"
+    },
+    {
+     "iso": "1954-11-19",
      "stage": "considered",
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-08-18",
+     "iso": "1954-11-19",
      "stage": "clauses",
-     "text": "clause-by-clause: 0 amendments moved"
+     "text": "clause-by-clause: 1 amendments moved"
     },
     {
-     "iso": "1954-08-19",
+     "iso": "1954-11-19",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 90–24 (31 abstentions))"
+     "text": "passed by the Assembly (carried 90–25 (35 abstentions))"
     },
     {
-     "iso": "1954-08-23",
+     "iso": "1954-11-30",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-08-26",
+     "iso": "1954-12-07",
      "stage": "act",
-     "text": "assented to (Act 14 of 1954)"
+     "text": "assented to (Act 32 of 1954)"
     }
    ],
-   "dilution": 0.0,
+   "dilution": 0.005,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 29,
+   "council_due": 16,
    "council_delay_until": "",
-   "assent_due": "1954-08-26",
-   "act_title": "Kerala Municipalities (Second Amendment) Act 1954",
-   "act_no": "Act 14 of 1954",
-   "introduced_iso": "1954-08-18",
-   "passed_iso": "1954-08-19"
+   "assent_due": "1954-12-07",
+   "act_title": "Kerala Municipalities (Third Amendment) Act 1954",
+   "act_no": "Act 32 of 1954",
+   "introduced_iso": "1954-08-19",
+   "passed_iso": "1954-11-19"
   },
   "kerala_appropriation_no_2_bill_1954": {
    "key": "kerala_appropriation_no_2_bill_1954",
@@ -45852,12 +46346,12 @@
    "introduced_iso": "1954-08-09",
    "passed_iso": ""
   },
-  "kerala_land_ceiling_no_2_bill_1954_communist_party_1954-08-23": {
-   "key": "kerala_land_ceiling_no_2_bill_1954_communist_party_1954-08-23",
-   "title": "Kerala Land Ceiling (No. 2) Bill, 1954",
+  "kerala_agricultural_workers_wages_bill_1954_communist_party_1954-08-23": {
+   "key": "kerala_agricultural_workers_wages_bill_1954_communist_party_1954-08-23",
+   "title": "Kerala Agricultural Workers' Wages Bill, 1954",
    "kind": "private",
    "tags": [
-    "land"
+    "wages"
    ],
    "shift": {
     "econ": 0.148,
@@ -45868,64 +46362,15 @@
    },
    "priority": 3,
    "urgency": 0.1,
-   "controversy": 0.51574327808911,
+   "controversy": 0.5912510194100424,
    "clauses": 9,
-   "sponsor": "A. Seethi Moulavi",
+   "sponsor": "V. S. Kunhiraman",
    "portfolio": "",
-   "link": "Kerala Land Ceiling (No. 2) Act 1954",
+   "link": "Kerala Agricultural Workers' Wages Act 1954",
    "earliest": "",
    "canon_session": "",
    "routine": false,
    "notes": "private member's bill (communist_party)",
-   "stage": "introduced",
-   "status": "withdrawn",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 0,
-    "adopted": 0,
-    "by": {},
-    "extension": 0
-   },
-   "divisions": [],
-   "history": [],
-   "dilution": 0.0,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": -1,
-   "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "1954-08-23",
-   "passed_iso": ""
-  },
-  "kerala_rice_procurement_fair_price_no_2_bill_1954_kerala_state_congress_1954-08-23": {
-   "key": "kerala_rice_procurement_fair_price_no_2_bill_1954_kerala_state_congress_1954-08-23",
-   "title": "Kerala Rice Procurement (Fair Price) (No. 2) Bill, 1954",
-   "kind": "private",
-   "tags": [
-    "prices"
-   ],
-   "shift": {
-    "social": 0.033,
-    "identity": 0.056,
-    "india": 0.028,
-    "bloc": -0.012
-   },
-   "priority": 3,
-   "urgency": 0.1,
-   "controversy": 0.4776912019225068,
-   "clauses": 8,
-   "sponsor": "V. T. Joseph Joseph",
-   "portfolio": "",
-   "link": "Kerala Rice Procurement (Fair Price) (No. 2) Act 1954",
-   "earliest": "",
-   "canon_session": "",
-   "routine": false,
-   "notes": "private member's bill (kerala_state_congress)",
    "stage": "introduced",
    "status": "open",
    "hours_left": 0.0,
@@ -45951,28 +46396,78 @@
    "introduced_iso": "1954-08-23",
    "passed_iso": ""
   },
-  "kerala_land_tax_amendment_bill_1954": {
-   "key": "kerala_land_tax_amendment_bill_1954",
-   "title": "Kerala Land Tax (Amendment) Bill, 1954",
+  "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-08-23": {
+   "key": "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-08-23",
+   "title": "Kerala Kudikidappukar (Protection from Eviction) (No. 2) Bill, 1954",
+   "kind": "private",
+   "tags": [
+    "land"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.36407095012682367,
+   "clauses": 8,
+   "sponsor": "A. N. Kali Kannan",
+   "portfolio": "",
+   "link": "Kerala Kudikidappukar (Protection from Eviction) (No. 2) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1954-08-23",
+   "passed_iso": ""
+  },
+  "kerala_abkari_second_amendment_bill_1954": {
+   "key": "kerala_abkari_second_amendment_bill_1954",
+   "title": "Kerala Abkari (Second Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
-    "land",
+    "religion",
     "finance"
    ],
    "shift": {
-    "econ": 0.01
+    "social": 0.01
    },
    "priority": 1,
    "urgency": 0.8,
-   "controversy": 0.23188826926365064,
-   "clauses": 9,
+   "controversy": 0.11529447691632119,
+   "clauses": 10,
    "sponsor": "T. M. Varghese",
    "portfolio": "",
-   "link": "Kerala Land Tax (Amendment) Act 1954",
+   "link": "Kerala Abkari (Second Amendment) Act 1954",
    "earliest": "",
    "canon_session": "",
    "routine": true,
-   "notes": "replaces the Kerala Land Tax (Amendment) Ordinance, 1954",
+   "notes": "replaces the Kerala Abkari (Second Amendment) Ordinance, 1954",
    "stage": "act",
    "status": "act",
    "hours_left": 0.0,
@@ -45991,15 +46486,155 @@
     "extension": 2,
     "government": 0
    },
-   "divisions": [
+   "divisions": [],
+   "history": [
+    {
+     "iso": "1954-11-05",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-05",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1954-11-05",
+     "stage": "clauses",
+     "text": "clause-by-clause: 2 amendments moved"
+    },
+    {
+     "iso": "1954-11-08",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
     {
      "iso": "1954-11-10",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-11-26",
+     "stage": "act",
+     "text": "assented to (Act 26 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Abkari (Second Amendment) Ordinance, 1954",
+   "council_due": 3,
+   "council_delay_until": "",
+   "assent_due": "1954-11-26",
+   "act_title": "Kerala Abkari (Second Amendment) Act 1954",
+   "act_no": "Act 26 of 1954",
+   "introduced_iso": "1954-11-05",
+   "passed_iso": "1954-11-08"
+  },
+  "kerala_land_tax_amendment_bill_1954": {
+   "key": "kerala_land_tax_amendment_bill_1954",
+   "title": "Kerala Land Tax (Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "land",
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.01
+   },
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.13520866364196388,
+   "clauses": 10,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Land Tax (Amendment) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Land Tax (Amendment) Ordinance, 1954",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-11-08",
      "question": "motion to take into consideration",
      "bill": "kerala_land_tax_amendment_bill_1954",
      "ayes": 92,
      "noes": 25,
-     "abstentions": 34,
-     "absent": 8,
+     "abstentions": 36,
+     "absent": 6,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00255",
+       "name": "N. Sankaran Unnithan",
+       "party": "kerala_state_congress",
+       "seat": "Kunnathur",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 35,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 92,
+       "no": 0,
+       "abstain": 1,
+       "absent": 3,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 21,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-11-09",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_land_tax_amendment_bill_1954",
+     "ayes": 91,
+     "noes": 25,
+     "abstentions": 37,
+     "absent": 6,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -46023,15 +46658,15 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
-       "abstain": 34,
-       "absent": 3,
+       "abstain": 37,
+       "absent": 0,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 92,
+       "aye": 91,
        "no": 0,
        "abstain": 0,
-       "absent": 4,
+       "absent": 5,
        "walkout": 0
       },
       "community_lists": {
@@ -46046,66 +46681,66 @@
    ],
    "history": [
     {
-     "iso": "1954-11-10",
+     "iso": "1954-11-08",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-11-10",
+     "iso": "1954-11-08",
      "stage": "considered",
-     "text": "taken into consideration (carried 92–25 (34 abstentions))"
+     "text": "taken into consideration (carried 92–25 (36 abstentions; rebels: N. Sankaran Unnithan (KSC, abstain)))"
     },
     {
-     "iso": "1954-11-10",
+     "iso": "1954-11-08",
      "stage": "clauses",
-     "text": "clause-by-clause: 2 amendments moved"
+     "text": "clause-by-clause: 0 amendments moved"
     },
     {
-     "iso": "1954-11-11",
+     "iso": "1954-11-09",
      "stage": "passed",
-     "text": "passed by the Assembly (voice vote)"
+     "text": "passed by the Assembly (carried 91–25 (37 abstentions))"
     },
     {
-     "iso": "1954-11-16",
+     "iso": "1954-11-12",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-04",
+     "iso": "1954-11-23",
      "stage": "act",
-     "text": "assented to (Act 26 of 1954)"
+     "text": "assented to (Act 23 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "Kerala Land Tax (Amendment) Ordinance, 1954",
-   "council_due": 4,
+   "council_due": 5,
    "council_delay_until": "",
-   "assent_due": "1954-12-04",
+   "assent_due": "1954-11-23",
    "act_title": "Kerala Land Tax (Amendment) Act 1954",
-   "act_no": "Act 26 of 1954",
-   "introduced_iso": "1954-11-10",
-   "passed_iso": "1954-11-11"
+   "act_no": "Act 23 of 1954",
+   "introduced_iso": "1954-11-08",
+   "passed_iso": "1954-11-09"
   },
-  "kerala_district_boards_amendment_bill_1954": {
-   "key": "kerala_district_boards_amendment_bill_1954",
-   "title": "Kerala District Boards (Amendment) Bill, 1954",
+  "kerala_motor_vehicles_taxation_amendment_bill_1954": {
+   "key": "kerala_motor_vehicles_taxation_amendment_bill_1954",
+   "title": "Kerala Motor Vehicles Taxation (Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
-    "general"
+    "finance"
    ],
    "shift": {},
-   "priority": 3,
-   "urgency": 0.12459231561032386,
-   "controversy": 0.11329825411889788,
-   "clauses": 3,
-   "sponsor": "C. Kesavan",
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.0,
+   "clauses": 13,
+   "sponsor": "T. M. Varghese",
    "portfolio": "",
-   "link": "Kerala District Boards (Amendment) Act 1954",
-   "earliest": "1954-11",
+   "link": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
+   "earliest": "",
    "canon_session": "",
    "routine": true,
-   "notes": "routine",
+   "notes": "replaces the Kerala Motor Vehicles Taxation (Amendment) Ordinance, 1954",
    "stage": "act",
    "status": "act",
    "hours_left": 0.0,
@@ -46121,165 +46756,13 @@
    },
    "divisions": [
     {
-     "iso": "1954-11-18",
-     "question": "motion that the bill be passed",
-     "bill": "kerala_district_boards_amendment_bill_1954",
-     "ayes": 89,
-     "noes": 61,
-     "abstentions": 2,
-     "absent": 7,
-     "walkout": 0,
-     "lines": {
-      "kerala_state_congress": "aye",
-      "communist_party": "no",
-      "community_lists": "no",
-      "loyalist": "no",
-      "muslim_league": "no",
-      "independents": "free"
-     },
-     "rebels": [
-      {
-       "pid": "P00448",
-       "name": "C. Kali Kannan",
-       "party": "communist_party",
-       "seat": "Mavelikara",
-       "community": "bonded",
-       "vote": "abstain",
-       "line": "no"
-      },
-      {
-       "pid": "P00291",
-       "name": "O. Krishnan Unnithan",
-       "party": "kerala_state_congress",
-       "seat": "Vattiyoorkavu",
-       "community": "savarna",
-       "vote": "abstain",
-       "line": "aye"
-      }
-     ],
-     "carried": true,
-     "casting_vote": false,
-     "by_party": {
-      "muslim_league": {
-       "aye": 0,
-       "no": 4,
-       "abstain": 0,
-       "absent": 0,
-       "walkout": 0
-      },
-      "communist_party": {
-       "aye": 0,
-       "no": 35,
-       "abstain": 1,
-       "absent": 1,
-       "walkout": 0
-      },
-      "kerala_state_congress": {
-       "aye": 89,
-       "no": 0,
-       "abstain": 1,
-       "absent": 6,
-       "walkout": 0
-      },
-      "community_lists": {
-       "aye": 0,
-       "no": 22,
-       "abstain": 0,
-       "absent": 0,
-       "walkout": 0
-      }
-     }
-    }
-   ],
-   "history": [
-    {
-     "iso": "1954-11-17",
-     "stage": "introduced",
-     "text": "introduced (first reading)"
-    },
-    {
-     "iso": "1954-11-17",
-     "stage": "considered",
-     "text": "taken into consideration"
-    },
-    {
-     "iso": "1954-11-17",
-     "stage": "clauses",
-     "text": "clause-by-clause: 0 amendments moved"
-    },
-    {
-     "iso": "1954-11-18",
-     "stage": "passed",
-     "text": "passed by the Assembly (carried 89–61 (2 abstentions; rebels: C. Kali Kannan (CPK, abstain); O. Krishnan Unnithan (KSC, abstain)))"
-    },
-    {
-     "iso": "1954-11-23",
-     "stage": "council",
-     "text": "Senate: passed without a division"
-    },
-    {
-     "iso": "1954-11-30",
-     "stage": "act",
-     "text": "assented to (Act 24 of 1954)"
-    }
-   ],
-   "dilution": 0.0,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": 8,
-   "council_delay_until": "",
-   "assent_due": "1954-11-30",
-   "act_title": "Kerala District Boards (Amendment) Act 1954",
-   "act_no": "Act 24 of 1954",
-   "introduced_iso": "1954-11-17",
-   "passed_iso": "1954-11-18"
-  },
-  "kerala_irrigation_amendment_bill_1954": {
-   "key": "kerala_irrigation_amendment_bill_1954",
-   "title": "Kerala Irrigation (Amendment) Bill, 1954",
-   "kind": "government",
-   "tags": [
-    "land"
-   ],
-   "shift": {},
-   "priority": 3,
-   "urgency": 0.21403054878515304,
-   "controversy": 0.05913286519620664,
-   "clauses": 8,
-   "sponsor": "E. K. Padmanabhan Kartha",
-   "portfolio": "",
-   "link": "Kerala Irrigation (Amendment) Act 1954",
-   "earliest": "1954-11",
-   "canon_session": "",
-   "routine": true,
-   "notes": "routine",
-   "stage": "act",
-   "status": "act",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 1,
-    "adopted": 0,
-    "by": {
-     "kerala_state_congress": 0,
-     "communist_party": 1,
-     "community_lists": 0,
-     "muslim_league": 0
-    },
-    "extension": 0,
-    "government": 0
-   },
-   "divisions": [
-    {
-     "iso": "1954-11-17",
-     "question": "motion that the bill be passed",
-     "bill": "kerala_irrigation_amendment_bill_1954",
-     "ayes": 88,
-     "noes": 61,
+     "iso": "1954-11-09",
+     "question": "motion to take into consideration",
+     "bill": "kerala_motor_vehicles_taxation_amendment_bill_1954",
+     "ayes": 90,
+     "noes": 60,
      "abstentions": 0,
-     "absent": 10,
+     "absent": 9,
      "walkout": 0,
      "lines": {
       "kerala_state_congress": "aye",
@@ -46302,9 +46785,375 @@
       },
       "communist_party": {
        "aye": 0,
-       "no": 37,
+       "no": 34,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 90,
+       "no": 0,
+       "abstain": 0,
+       "absent": 6,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 22,
        "abstain": 0,
        "absent": 0,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-11-09",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_motor_vehicles_taxation_amendment_bill_1954",
+     "ayes": 93,
+     "noes": 60,
+     "abstentions": 0,
+     "absent": 6,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 35,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 93,
+       "no": 0,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 21,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1954-11-09",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-09",
+     "stage": "considered",
+     "text": "taken into consideration (carried 90–60)"
+    },
+    {
+     "iso": "1954-11-09",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1954-11-09",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 93–60)"
+    },
+    {
+     "iso": "1954-11-16",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-11-23",
+     "stage": "act",
+     "text": "assented to (Act 24 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Motor Vehicles Taxation (Amendment) Ordinance, 1954",
+   "council_due": 7,
+   "council_delay_until": "",
+   "assent_due": "1954-11-23",
+   "act_title": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
+   "act_no": "Act 24 of 1954",
+   "introduced_iso": "1954-11-09",
+   "passed_iso": "1954-11-09"
+  },
+  "kerala_fisheries_amendment_bill_1954": {
+   "key": "kerala_fisheries_amendment_bill_1954",
+   "title": "Kerala Fisheries (Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "jobs"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.04024704753365112,
+   "clauses": 13,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Fisheries (Amendment) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Fisheries (Amendment) Ordinance, 1954",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-11-10",
+     "question": "motion to take into consideration",
+     "bill": "kerala_fisheries_amendment_bill_1954",
+     "ayes": 94,
+     "noes": 59,
+     "abstentions": 0,
+     "absent": 6,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 36,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 94,
+       "no": 0,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 19,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-11-10",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_fisheries_amendment_bill_1954",
+     "ayes": 91,
+     "noes": 60,
+     "abstentions": 0,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 36,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 91,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 20,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1954-11-09",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-10",
+     "stage": "considered",
+     "text": "taken into consideration (carried 94–59)"
+    },
+    {
+     "iso": "1954-11-10",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1954-11-10",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 91–60)"
+    },
+    {
+     "iso": "1954-11-16",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-11-27",
+     "stage": "act",
+     "text": "assented to (Act 27 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Fisheries (Amendment) Ordinance, 1954",
+   "council_due": 7,
+   "council_delay_until": "",
+   "assent_due": "1954-11-27",
+   "act_title": "Kerala Fisheries (Amendment) Act 1954",
+   "act_no": "Act 27 of 1954",
+   "introduced_iso": "1954-11-09",
+   "passed_iso": "1954-11-10"
+  },
+  "kerala_agricultural_income_tax_third_amendment_bill_1954": {
+   "key": "kerala_agricultural_income_tax_third_amendment_bill_1954",
+   "title": "Kerala Agricultural Income Tax (Third Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "finance",
+    "land"
+   ],
+   "shift": {
+    "econ": 0.02
+   },
+   "priority": 3,
+   "urgency": 0.23746479166094975,
+   "controversy": 0.24876840988935478,
+   "clauses": 13,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Agricultural Income Tax (Third Amendment) Act 1954",
+   "earliest": "1954-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 7,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 3,
+     "community_lists": 3,
+     "muslim_league": 1
+    },
+    "extension": 3,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-11-16",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_agricultural_income_tax_third_amendment_bill_1954",
+     "ayes": 88,
+     "noes": 24,
+     "abstentions": 36,
+     "absent": 11,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 36,
+       "absent": 1,
        "walkout": 0
       },
       "kerala_state_congress": {
@@ -46336,52 +47185,54 @@
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-11-17",
+     "iso": "1954-11-16",
      "stage": "clauses",
-     "text": "clause-by-clause: 1 amendments moved"
+     "text": "clause-by-clause: 7 amendments moved"
     },
     {
-     "iso": "1954-11-17",
+     "iso": "1954-11-16",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 88–61)"
+     "text": "passed by the Assembly (carried 88–24 (36 abstentions))"
     },
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-23",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-08",
+     "iso": "1954-12-02",
      "stage": "act",
-     "text": "assented to (Act 28 of 1954)"
+     "text": "assented to (Act 29 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 7,
+   "council_due": 12,
    "council_delay_until": "",
-   "assent_due": "1954-12-08",
-   "act_title": "Kerala Irrigation (Amendment) Act 1954",
-   "act_no": "Act 28 of 1954",
+   "assent_due": "1954-12-02",
+   "act_title": "Kerala Agricultural Income Tax (Third Amendment) Act 1954",
+   "act_no": "Act 29 of 1954",
    "introduced_iso": "1954-11-15",
-   "passed_iso": "1954-11-17"
+   "passed_iso": "1954-11-16"
   },
-  "kerala_motor_vehicles_taxation_amendment_bill_1954": {
-   "key": "kerala_motor_vehicles_taxation_amendment_bill_1954",
-   "title": "Kerala Motor Vehicles Taxation (Amendment) Bill, 1954",
+  "kerala_police_amendment_bill_1954": {
+   "key": "kerala_police_amendment_bill_1954",
+   "title": "Kerala Police (Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
-    "finance"
+    "general"
    ],
-   "shift": {},
+   "shift": {
+    "crown": 0.01
+   },
    "priority": 3,
-   "urgency": 0.2712815863088893,
-   "controversy": 0.08115034150950909,
-   "clauses": 7,
-   "sponsor": "T. M. Varghese",
+   "urgency": 0.12433791782909326,
+   "controversy": 0.2055562291079664,
+   "clauses": 8,
+   "sponsor": "C. Kesavan",
    "portfolio": "",
-   "link": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
+   "link": "Kerala Police (Amendment) Act 1954",
    "earliest": "1954-11",
    "canon_session": "",
    "routine": true,
@@ -46399,27 +47250,278 @@
     "extension": 0,
     "government": 0
    },
-   "divisions": [],
+   "divisions": [
+    {
+     "iso": "1954-11-22",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_police_amendment_bill_1954",
+     "ayes": 87,
+     "noes": 62,
+     "abstentions": 0,
+     "absent": 10,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "abstain",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00317",
+       "name": "O. P. Muthu Chettiar",
+       "party": "kerala_state_congress",
+       "seat": "Colachel",
+       "community": "avarna",
+       "vote": "no",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 35,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 87,
+       "no": 1,
+       "abstain": 0,
+       "absent": 8,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 22,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
    "history": [
     {
-     "iso": "1954-11-11",
+     "iso": "1954-11-19",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-11-12",
+     "iso": "1954-11-22",
      "stage": "considered",
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-11-12",
+     "iso": "1954-11-22",
      "stage": "clauses",
      "text": "clause-by-clause: 0 amendments moved"
     },
     {
-     "iso": "1954-11-12",
+     "iso": "1954-11-22",
      "stage": "passed",
-     "text": "passed by the Assembly (voice vote)"
+     "text": "passed by the Assembly (carried 87–62 (rebels: O. P. Muthu Chettiar (KSC, no)))"
+    },
+    {
+     "iso": "1954-12-01",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-12-07",
+     "stage": "act",
+     "text": "assented to (Act 33 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 17,
+   "council_delay_until": "",
+   "assent_due": "1954-12-07",
+   "act_title": "Kerala Police (Amendment) Act 1954",
+   "act_no": "Act 33 of 1954",
+   "introduced_iso": "1954-11-19",
+   "passed_iso": "1954-11-22"
+  },
+  "kerala_fisheries_second_amendment_bill_1954": {
+   "key": "kerala_fisheries_second_amendment_bill_1954",
+   "title": "Kerala Fisheries (Second Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "jobs"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.3981358871194884,
+   "controversy": 0.011483296550682587,
+   "clauses": 4,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Fisheries (Second Amendment) Act 1954",
+   "earliest": "1954-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-11-11",
+     "question": "motion to take into consideration",
+     "bill": "kerala_fisheries_second_amendment_bill_1954",
+     "ayes": 76,
+     "noes": 45,
+     "abstentions": 0,
+     "absent": 38,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 26,
+       "abstain": 0,
+       "absent": 11,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 76,
+       "no": 0,
+       "abstain": 0,
+       "absent": 20,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 15,
+       "abstain": 0,
+       "absent": 7,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1954-11-11",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_fisheries_second_amendment_bill_1954",
+     "ayes": 91,
+     "noes": 59,
+     "abstentions": 1,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [
+      {
+       "pid": "P00131",
+       "name": "K. Kunhiraman",
+       "party": "communist_party",
+       "seat": "Kongad",
+       "community": "avarna",
+       "vote": "abstain",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 3,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 35,
+       "abstain": 1,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 91,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 21,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1954-11-10",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-11",
+     "stage": "considered",
+     "text": "taken into consideration (carried 76–45)"
+    },
+    {
+     "iso": "1954-11-11",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1954-11-11",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 91–59 (1 abstention; rebels: K. Kunhiraman (CPK, abstain)))"
     },
     {
      "iso": "1954-11-17",
@@ -46427,37 +47529,39 @@
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-11-27",
+     "iso": "1954-12-01",
      "stage": "act",
-     "text": "assented to (Act 23 of 1954)"
+     "text": "assented to (Act 28 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 5,
+   "council_due": 8,
    "council_delay_until": "",
-   "assent_due": "1954-11-27",
-   "act_title": "Kerala Motor Vehicles Taxation (Amendment) Act 1954",
-   "act_no": "Act 23 of 1954",
-   "introduced_iso": "1954-11-11",
-   "passed_iso": "1954-11-12"
+   "assent_due": "1954-12-01",
+   "act_title": "Kerala Fisheries (Second Amendment) Act 1954",
+   "act_no": "Act 28 of 1954",
+   "introduced_iso": "1954-11-10",
+   "passed_iso": "1954-11-11"
   },
-  "kerala_ports_second_amendment_bill_1954": {
-   "key": "kerala_ports_second_amendment_bill_1954",
-   "title": "Kerala Ports (Second Amendment) Bill, 1954",
+  "kerala_co_operative_societies_amendment_bill_1954": {
+   "key": "kerala_co_operative_societies_amendment_bill_1954",
+   "title": "Kerala Co-operative Societies (Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
-    "general"
+    "prices"
    ],
-   "shift": {},
+   "shift": {
+    "econ": 0.01
+   },
    "priority": 3,
-   "urgency": 0.2743865598440489,
-   "controversy": 0.0,
-   "clauses": 7,
+   "urgency": 0.32726028679322,
+   "controversy": 0.03891432220338434,
+   "clauses": 10,
    "sponsor": "C. Kesavan",
    "portfolio": "",
-   "link": "Kerala Ports (Second Amendment) Act 1954",
+   "link": "Kerala Co-operative Societies (Amendment) Act 1954",
    "earliest": "1954-11",
    "canon_session": "",
    "routine": true,
@@ -46480,69 +47584,7 @@
     "extension": 0,
     "government": 0
    },
-   "divisions": [
-    {
-     "iso": "1954-11-11",
-     "question": "motion that the bill be passed",
-     "bill": "kerala_ports_second_amendment_bill_1954",
-     "ayes": 95,
-     "noes": 58,
-     "abstentions": 1,
-     "absent": 5,
-     "walkout": 0,
-     "lines": {
-      "kerala_state_congress": "aye",
-      "communist_party": "no",
-      "community_lists": "no",
-      "loyalist": "no",
-      "muslim_league": "no",
-      "independents": "free"
-     },
-     "rebels": [
-      {
-       "pid": "P00353",
-       "name": "R. Madhavan Unnithan",
-       "party": "communist_party",
-       "seat": "Kondotty",
-       "community": "savarna",
-       "vote": "abstain",
-       "line": "no"
-      }
-     ],
-     "carried": true,
-     "casting_vote": false,
-     "by_party": {
-      "muslim_league": {
-       "aye": 0,
-       "no": 4,
-       "abstain": 0,
-       "absent": 0,
-       "walkout": 0
-      },
-      "communist_party": {
-       "aye": 0,
-       "no": 33,
-       "abstain": 1,
-       "absent": 3,
-       "walkout": 0
-      },
-      "kerala_state_congress": {
-       "aye": 95,
-       "no": 0,
-       "abstain": 0,
-       "absent": 1,
-       "walkout": 0
-      },
-      "community_lists": {
-       "aye": 0,
-       "no": 21,
-       "abstain": 0,
-       "absent": 1,
-       "walkout": 0
-      }
-     }
-    }
-   ],
+   "divisions": [],
    "history": [
     {
      "iso": "1954-11-11",
@@ -46555,138 +47597,55 @@
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-11-11",
+     "iso": "1954-11-12",
      "stage": "clauses",
      "text": "clause-by-clause: 1 amendments moved"
     },
     {
-     "iso": "1954-11-11",
+     "iso": "1954-11-12",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 95–58 (1 abstention; rebels: R. Madhavan Unnithan (CPK, abstain)))"
+     "text": "passed by the Assembly (voice vote)"
     },
     {
-     "iso": "1954-11-18",
+     "iso": "1954-11-19",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-08",
+     "iso": "1954-12-09",
      "stage": "act",
-     "text": "assented to (Act 29 of 1954)"
+     "text": "assented to (Act 34 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 6,
+   "council_due": 10,
    "council_delay_until": "",
-   "assent_due": "1954-12-08",
-   "act_title": "Kerala Ports (Second Amendment) Act 1954",
-   "act_no": "Act 29 of 1954",
+   "assent_due": "1954-12-09",
+   "act_title": "Kerala Co-operative Societies (Amendment) Act 1954",
+   "act_no": "Act 34 of 1954",
    "introduced_iso": "1954-11-11",
-   "passed_iso": "1954-11-11"
+   "passed_iso": "1954-11-12"
   },
-  "kerala_land_revenue_second_amendment_bill_1954": {
-   "key": "kerala_land_revenue_second_amendment_bill_1954",
-   "title": "Kerala Land Revenue (Second Amendment) Bill, 1954",
+  "kerala_abkari_third_amendment_bill_1954": {
+   "key": "kerala_abkari_third_amendment_bill_1954",
+   "title": "Kerala Abkari (Third Amendment) Bill, 1954",
    "kind": "government",
    "tags": [
-    "land",
+    "religion",
     "finance"
-   ],
-   "shift": {
-    "econ": 0.01
-   },
-   "priority": 3,
-   "urgency": 0.09455036725327291,
-   "controversy": 0.13239851952547874,
-   "clauses": 13,
-   "sponsor": "T. M. Varghese",
-   "portfolio": "",
-   "link": "Kerala Land Revenue (Second Amendment) Act 1954",
-   "earliest": "1954-11",
-   "canon_session": "",
-   "routine": true,
-   "notes": "routine",
-   "stage": "act",
-   "status": "act",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 2,
-    "adopted": 1,
-    "by": {
-     "kerala_state_congress": 0,
-     "communist_party": 1,
-     "community_lists": 1,
-     "muslim_league": 0
-    },
-    "extension": 1,
-    "government": 0
-   },
-   "divisions": [],
-   "history": [
-    {
-     "iso": "1954-11-18",
-     "stage": "introduced",
-     "text": "introduced (first reading)"
-    },
-    {
-     "iso": "1954-11-18",
-     "stage": "considered",
-     "text": "taken into consideration"
-    },
-    {
-     "iso": "1954-11-18",
-     "stage": "clauses",
-     "text": "clause-by-clause: 2 amendments moved"
-    },
-    {
-     "iso": "1954-11-22",
-     "stage": "passed",
-     "text": "passed by the Assembly (voice vote)"
-    },
-    {
-     "iso": "1954-11-24",
-     "stage": "council",
-     "text": "Senate: passed without a division"
-    },
-    {
-     "iso": "1954-12-13",
-     "stage": "act",
-     "text": "assented to (Act 30 of 1954)"
-    }
-   ],
-   "dilution": 0.01,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": 9,
-   "council_delay_until": "",
-   "assent_due": "1954-12-13",
-   "act_title": "Kerala Land Revenue (Second Amendment) Act 1954",
-   "act_no": "Act 30 of 1954",
-   "introduced_iso": "1954-11-18",
-   "passed_iso": "1954-11-22"
-  },
-  "kerala_prisons_amendment_bill_1954": {
-   "key": "kerala_prisons_amendment_bill_1954",
-   "title": "Kerala Prisons (Amendment) Bill, 1954",
-   "kind": "government",
-   "tags": [
-    "general"
    ],
    "shift": {
     "social": 0.01
    },
    "priority": 3,
-   "urgency": 0.06360594595154055,
-   "controversy": 0.040886577765696895,
-   "clauses": 9,
-   "sponsor": "C. Kesavan",
+   "urgency": 0.1620429841241845,
+   "controversy": 0.13079186222869982,
+   "clauses": 6,
+   "sponsor": "T. M. Varghese",
    "portfolio": "",
-   "link": "Kerala Prisons (Amendment) Act 1954",
+   "link": "Kerala Abkari (Third Amendment) Act 1954",
    "earliest": "1954-11",
    "canon_session": "",
    "routine": true,
@@ -46698,8 +47657,8 @@
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 1,
-    "adopted": 0,
+    "moved": 3,
+    "adopted": 2,
     "by": {
      "kerala_state_congress": 0,
      "communist_party": 1,
@@ -46707,16 +47666,16 @@
      "muslim_league": 0
     },
     "extension": 1,
-    "government": 0
+    "government": 2
    },
    "divisions": [
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-18",
      "question": "motion that the bill be passed",
-     "bill": "kerala_prisons_amendment_bill_1954",
-     "ayes": 93,
+     "bill": "kerala_abkari_third_amendment_bill_1954",
+     "ayes": 92,
      "noes": 26,
-     "abstentions": 35,
+     "abstentions": 36,
      "absent": 5,
      "walkout": 0,
      "lines": {
@@ -46741,15 +47700,15 @@
       "communist_party": {
        "aye": 0,
        "no": 0,
-       "abstain": 35,
-       "absent": 2,
+       "abstain": 36,
+       "absent": 1,
        "walkout": 0
       },
       "kerala_state_congress": {
-       "aye": 93,
+       "aye": 92,
        "no": 0,
        "abstain": 0,
-       "absent": 3,
+       "absent": 4,
        "walkout": 0
       },
       "community_lists": {
@@ -46764,34 +47723,117 @@
    ],
    "history": [
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-17",
      "stage": "introduced",
      "text": "introduced (first reading)"
     },
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-17",
      "stage": "considered",
      "text": "taken into consideration"
     },
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-17",
      "stage": "clauses",
-     "text": "Clause-by-clause consideration of the [[Kerala Prisons (Amendment) Act 1954|Kerala Prisons (Amendment) Bill, 1954]]: 1 amendments moved (ministers 0; members: CPK 1), 0 adopted; 1 sought to go further than the bill; divisions on amendments: lost 0–75 (40 abstentions)"
+     "text": "clause-by-clause: 3 amendments moved"
     },
     {
-     "iso": "1954-11-22",
+     "iso": "1954-11-18",
      "stage": "passed",
-     "text": "passed by the Assembly (carried 93–26 (35 abstentions))"
+     "text": "passed by the Assembly (carried 92–26 (36 abstentions))"
     },
     {
-     "iso": "1954-11-25",
+     "iso": "1954-11-29",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-16",
+     "iso": "1954-12-05",
      "stage": "act",
-     "text": "assented to (Act 31 of 1954)"
+     "text": "assented to (Act 30 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 15,
+   "council_delay_until": "",
+   "assent_due": "1954-12-05",
+   "act_title": "Kerala Abkari (Third Amendment) Act 1954",
+   "act_no": "Act 30 of 1954",
+   "introduced_iso": "1954-11-17",
+   "passed_iso": "1954-11-18"
+  },
+  "kerala_police_second_amendment_bill_1954": {
+   "key": "kerala_police_second_amendment_bill_1954",
+   "title": "Kerala Police (Second Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {
+    "crown": 0.01
+   },
+   "priority": 3,
+   "urgency": 0.29063926243311855,
+   "controversy": 0.12242742865776277,
+   "clauses": 10,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Police (Second Amendment) Act 1954",
+   "earliest": "1954-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 2,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "community_lists": 1,
+     "muslim_league": 0
+    },
+    "extension": 1,
+    "government": 0
+   },
+   "divisions": [],
+   "history": [
+    {
+     "iso": "1954-11-12",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-12",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1954-11-12",
+     "stage": "clauses",
+     "text": "clause-by-clause: 2 amendments moved"
+    },
+    {
+     "iso": "1954-11-15",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1954-11-19",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-11-25",
+     "stage": "act",
+     "text": "assented to (Act 25 of 1954)"
     }
    ],
    "dilution": 0.0,
@@ -46799,11 +47841,289 @@
    "ordinance": "",
    "council_due": 10,
    "council_delay_until": "",
-   "assent_due": "1954-12-16",
-   "act_title": "Kerala Prisons (Amendment) Act 1954",
-   "act_no": "Act 31 of 1954",
-   "introduced_iso": "1954-11-22",
-   "passed_iso": "1954-11-22"
+   "assent_due": "1954-11-25",
+   "act_title": "Kerala Police (Second Amendment) Act 1954",
+   "act_no": "Act 25 of 1954",
+   "introduced_iso": "1954-11-12",
+   "passed_iso": "1954-11-15"
+  },
+  "kerala_entertainment_tax_third_amendment_bill_1954": {
+   "key": "kerala_entertainment_tax_third_amendment_bill_1954",
+   "title": "Kerala Entertainment Tax (Third Amendment) Bill, 1954",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.18963285969027494,
+   "controversy": 0.046224887202525364,
+   "clauses": 5,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Entertainment Tax (Third Amendment) Act 1954",
+   "earliest": "1954-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1954-11-17",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_entertainment_tax_third_amendment_bill_1954",
+     "ayes": 92,
+     "noes": 59,
+     "abstentions": 0,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "community_lists": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 4,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 34,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 92,
+       "no": 0,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "community_lists": {
+       "aye": 0,
+       "no": 21,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1954-11-16",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1954-11-16",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1954-11-16",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1954-11-17",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 92–59)"
+    },
+    {
+     "iso": "1954-11-22",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1954-12-11",
+     "stage": "act",
+     "text": "assented to (Act 35 of 1954)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 11,
+   "council_delay_until": "",
+   "assent_due": "1954-12-11",
+   "act_title": "Kerala Entertainment Tax (Third Amendment) Act 1954",
+   "act_no": "Act 35 of 1954",
+   "introduced_iso": "1954-11-16",
+   "passed_iso": "1954-11-17"
+  },
+  "kerala_places_of_worship_regulation_bill_1954_communist_party_1954-12-03": {
+   "key": "kerala_places_of_worship_regulation_bill_1954_communist_party_1954-12-03",
+   "title": "Kerala Places of Worship (Regulation) Bill, 1954",
+   "kind": "private",
+   "tags": [
+    "religion"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.3131078180814042,
+   "clauses": 4,
+   "sponsor": "G. K. Velayudhan",
+   "portfolio": "",
+   "link": "Kerala Places of Worship (Regulation) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1954-12-03",
+   "passed_iso": ""
+  },
+  "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-12-03": {
+   "key": "kerala_kudikidappukar_protection_from_eviction_no_2_bill_195_communist_party_1954-12-03",
+   "title": "Kerala Kudikidappukar (Protection from Eviction) (No. 2) Bill, 1954",
+   "kind": "private",
+   "tags": [
+    "land"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.6655153848301589,
+   "clauses": 6,
+   "sponsor": "S. M. Raghavan Nambiar",
+   "portfolio": "",
+   "link": "Kerala Kudikidappukar (Protection from Eviction) (No. 2) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1954-12-03",
+   "passed_iso": ""
+  },
+  "kerala_temple_entry_extension_bill_1954_community_lists_1954-12-03": {
+   "key": "kerala_temple_entry_extension_bill_1954_community_lists_1954-12-03",
+   "title": "Kerala Temple Entry (Extension) Bill, 1954",
+   "kind": "private",
+   "tags": [
+    "caste"
+   ],
+   "shift": {
+    "econ": -0.037,
+    "social": -0.048,
+    "identity": -0.12,
+    "crown": 0.026,
+    "bloc": 0.013
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.5102359843029988,
+   "clauses": 9,
+   "sponsor": "R. S. Bharathi",
+   "portfolio": "",
+   "link": "Kerala Temple Entry (Extension) Act 1954",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (community_lists)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1954-12-03",
+   "passed_iso": ""
   },
   "kerala_appropriation_no_3_bill_1954": {
    "key": "kerala_appropriation_no_3_bill_1954",
@@ -46841,181 +48161,31 @@
    "divisions": [],
    "history": [
     {
-     "iso": "1954-11-17",
+     "iso": "1954-12-06",
      "stage": "passed",
      "text": "passed by the Assembly (voice vote)"
     },
     {
-     "iso": "1954-11-26",
+     "iso": "1954-12-13",
      "stage": "council",
      "text": "Senate: passed without a division"
     },
     {
-     "iso": "1954-12-01",
+     "iso": "1954-12-18",
      "stage": "act",
-     "text": "assented to (Act 25 of 1954)"
+     "text": "assented to (Act 36 of 1954)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": 11,
+   "council_due": 26,
    "council_delay_until": "",
-   "assent_due": "1954-12-01",
+   "assent_due": "1954-12-18",
    "act_title": "Kerala Appropriation (No. 3) Act 1954",
-   "act_no": "Act 25 of 1954",
-   "introduced_iso": "1954-11-17",
-   "passed_iso": "1954-11-17"
-  },
-  "kerala_kudikidappukar_protection_from_eviction_no_3_bill_195_community_lists_1954-11-24": {
-   "key": "kerala_kudikidappukar_protection_from_eviction_no_3_bill_195_community_lists_1954-11-24",
-   "title": "Kerala Kudikidappukar (Protection from Eviction) (No. 3) Bill, 1954",
-   "kind": "private",
-   "tags": [
-    "land"
-   ],
-   "shift": {
-    "econ": -0.037,
-    "social": -0.048,
-    "identity": -0.12,
-    "crown": 0.026,
-    "bloc": 0.013
-   },
-   "priority": 3,
-   "urgency": 0.1,
-   "controversy": 0.5249827562219105,
-   "clauses": 4,
-   "sponsor": "T. Bhaskaran Vaidyar",
-   "portfolio": "",
-   "link": "Kerala Kudikidappukar (Protection from Eviction) (No. 3) Act 1954",
-   "earliest": "",
-   "canon_session": "",
-   "routine": false,
-   "notes": "private member's bill (community_lists)",
-   "stage": "introduced",
-   "status": "open",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 0,
-    "adopted": 0,
-    "by": {},
-    "extension": 0
-   },
-   "divisions": [],
-   "history": [],
-   "dilution": 0.0,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": -1,
-   "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "1954-11-24",
-   "passed_iso": ""
-  },
-  "kerala_land_ceiling_no_3_bill_1954_muslim_league_1954-11-24": {
-   "key": "kerala_land_ceiling_no_3_bill_1954_muslim_league_1954-11-24",
-   "title": "Kerala Land Ceiling (No. 3) Bill, 1954",
-   "kind": "private",
-   "tags": [
-    "land"
-   ],
-   "shift": {
-    "econ": -0.052,
-    "social": -0.137,
-    "identity": -0.214,
-    "india": -0.047,
-    "bloc": -0.028
-   },
-   "priority": 3,
-   "urgency": 0.1,
-   "controversy": 0.3778768143705344,
-   "clauses": 4,
-   "sponsor": "C. K. Ibrahim Saheb",
-   "portfolio": "",
-   "link": "Kerala Land Ceiling (No. 3) Act 1954",
-   "earliest": "",
-   "canon_session": "",
-   "routine": false,
-   "notes": "private member's bill (muslim_league)",
-   "stage": "introduced",
-   "status": "open",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 0,
-    "adopted": 0,
-    "by": {},
-    "extension": 0
-   },
-   "divisions": [],
-   "history": [],
-   "dilution": 0.0,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": -1,
-   "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "1954-11-24",
-   "passed_iso": ""
-  },
-  "kerala_unemployment_relief_bill_1954_communist_party_1954-11-24": {
-   "key": "kerala_unemployment_relief_bill_1954_communist_party_1954-11-24",
-   "title": "Kerala Unemployment Relief Bill, 1954",
-   "kind": "private",
-   "tags": [
-    "jobs"
-   ],
-   "shift": {
-    "econ": 0.148,
-    "social": 0.138,
-    "identity": 0.061,
-    "crown": -0.169,
-    "bloc": -0.203
-   },
-   "priority": 3,
-   "urgency": 0.1,
-   "controversy": 0.6612768723828822,
-   "clauses": 3,
-   "sponsor": "P. Raghavan Kartha",
-   "portfolio": "",
-   "link": "Kerala Unemployment Relief Act 1954",
-   "earliest": "",
-   "canon_session": "",
-   "routine": false,
-   "notes": "private member's bill (communist_party)",
-   "stage": "introduced",
-   "status": "open",
-   "hours_left": 0.0,
-   "select_committee": false,
-   "committee_report_sitting": -1,
-   "committee_next_session": false,
-   "amendments": {
-    "moved": 0,
-    "adopted": 0,
-    "by": {},
-    "extension": 0
-   },
-   "divisions": [],
-   "history": [],
-   "dilution": 0.0,
-   "guillotined": false,
-   "ordinance": "",
-   "council_due": -1,
-   "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "1954-11-24",
-   "passed_iso": ""
+   "act_no": "Act 36 of 1954",
+   "introduced_iso": "1954-12-06",
+   "passed_iso": "1954-12-06"
   }
  }
 }

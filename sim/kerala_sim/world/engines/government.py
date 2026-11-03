@@ -36,6 +36,7 @@ def _add(label: str, n: int) -> str:
 
 
 RATION_HEAD = "Ration subsidy (new)"     # T-0078 item 4 / A-RT8: the ration's budget head in econ's ledger
+RECAP_HEAD = "Development Fund industry recapitalisation (new)"   # A-GV31: a one-off, as the ration head under A-RT8
 
 
 class Government(BaseEngine):
@@ -807,13 +808,17 @@ class Government(BaseEngine):
                              "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
         doc["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
         spending -= float(heads_all.get(RATION_HEAD, 0.0))          # A-RT8: last year's ration head is replaced by this year's line, not added to it
+        spending -= float(heads_all.get(RECAP_HEAD, 0.0))          # A-GV31: last year's recapitalisation was a one-off; this year's (if any) is added below
         doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
+        if tick.year >= 1954:                                       # A-GV32 from 1954; the approved 1952-53 speeches stay as they were
+            doc["speech_heads"] = {**{h: round(float(v), 2) for h, v in heads_all.items() if h not in heads and h not in (RATION_HEAD, RECAP_HEAD)},   # A-GV32: the heads the total is built from
+                                   **doc["heads"], **({RATION_HEAD: round(ration_line, 2)} if ration_line else {}), **({RECAP_HEAD: recap["amount_lakh"]} if recap else {})}
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]
         if recap:
             rows.append({"id": f"GB-{tick.year}-recap", "year": rows[0]["year"] if rows else tick.year + 1, "kind": "set_head",
-                         "head": "Development Fund industry recapitalisation (new)", "lakh": recap["amount_lakh"], "title": "B2: recapitalise the industry account",
+                         "head": RECAP_HEAD, "lakh": recap["amount_lakh"], "title": "B2: recapitalise the industry account",
                          "source": f"budget:{tick.year}"})
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",

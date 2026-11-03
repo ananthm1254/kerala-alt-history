@@ -1888,28 +1888,28 @@
     "electoral_label": null
    },
    "stats": {
-    "sittings": 72,
-    "bills_introduced": 25,
-    "bills_passed_assembly": 31,
-    "acts": 31,
+    "sittings": 86,
+    "bills_introduced": 30,
+    "bills_passed_assembly": 36,
+    "acts": 36,
     "acts_major": 1,
-    "ordinances": 6,
+    "ordinances": 10,
     "ordinances_lapsed": 0,
-    "divisions": 67,
+    "divisions": 77,
     "walkouts": 6,
-    "adjournment_notices": 25,
+    "adjournment_notices": 26,
     "adjournment_admitted": 0,
-    "questions_notices": 4728,
-    "questions_oral": 609,
-    "calling_attention": 43,
+    "questions_notices": 5720,
+    "questions_oral": 724,
+    "calling_attention": 49,
     "no_confidence": 0,
-    "disorder": 2,
-    "suspensions": 1,
-    "amendments_moved": 53,
-    "amendments_adopted": 7,
+    "disorder": 5,
+    "suspensions": 2,
+    "amendments_moved": 55,
+    "amendments_adopted": 6,
     "cut_motions": 205,
     "pmb_introduced": 11,
-    "resolutions": 6
+    "resolutions": 7
    }
   },
   "sport": {
@@ -2927,12 +2927,30 @@
      "ration_share": 0.45
     },
     "equalisation_account_lakh": 0.0,
-    "spending_lakh": 3022.8,
-    "deficit_lakh": 207.8,
+    "spending_lakh": 2922.8,
+    "deficit_lakh": 107.8,
+    "speech_heads": {
+     "Development Fund projects: running costs (new)": 6.0,
+     "external debt service: Development Fund projects (new)": 7.0,
+     "interest": 25.0,
+     "general administration and police": 1472.0,
+     "schools and the university": 499.0,
+     "institutions (health, research, KIRI)": 107.0,
+     "public works": 48.0,
+     "the Kerala Defence Force": 320.0,
+     "tenancy tribunals and the labour office": 9.0,
+     "food department (handling loss)": 233.0,
+     "foreign service, dues, Reserve Bank (8 missions)": 36.0,
+     "malaria control (new)": 17.0,
+     "the Korea medical team (new)": 2.0,
+     "smallpox and cholera drive (new)": 4.0,
+     "Ration subsidy (new)": 38.8,
+     "Development Fund industry recapitalisation (new)": 100.0
+    },
     "financing": {
      "primary": "market",
      "mix": {
-      "market": 465.3827,
+      "market": 365.3827,
       "ways_and_means": 0.0,
       "monetised": 0.0
      },
@@ -2941,14 +2959,14 @@
     },
     "waterfall": {
      "deposits": 0.0,
-     "market": 465.382694,
+     "market": 365.382694,
      "ways_and_means": 0.0,
      "monetised": 0.0,
      "unfunded": 0.0,
-     "buffer_lakh": 251.9,
+     "buffer_lakh": 243.566667,
      "wm_room_lakh": 13.5,
      "deposit_draw_open": true,
-     "need_lakh": 465.3827,
+     "need_lakh": 365.3827,
      "posted": true
     },
     "service_lines": {
@@ -4328,8 +4346,8 @@
     "reserves_lakh": 5126.059935,
     "securities_lakh": 1453.979046,
     "notes_lakh": 4709.327075,
-    "bank_balances_lakh": 1165.088869,
-    "gov_deposits_lakh": 440.070307,
+    "bank_balances_lakh": 1205.791379,
+    "gov_deposits_lakh": 399.367797,
     "fund_lakh": 265.552729,
     "backing_pct": 108.849,
     "net_lakh": 0.0,
@@ -4345,9 +4363,9 @@
      "firm": -2592.9288078425907,
      "se": 0.0,
      "coop": 0.0,
-     "bank": 7.762765525202942,
+     "bank": 7.653035525202943,
      "rbk": 0.974527,
-     "gov": -63.24437941190229,
+     "gov": -63.134649411902274,
      "row": 4.761996047037331
     },
     "opening_note": "",
@@ -4357,8 +4375,8 @@
      "se": 0.0,
      "coop": 0.0,
      "bank": 0.0,
-     "rbk": -0.0,
-     "gov": -0.0,
+     "rbk": 0.0,
+     "gov": 0.0,
      "row": 0.0
     },
     "negative_stocks": [
@@ -4390,11 +4408,11 @@
      }
     ],
     "legs": {
-     "interest:market_loans": 7.600022,
-     "repay": 29.740955,
+     "interest:market_loans": 7.380562,
+     "repay": 29.192305,
      "interest:ways_means": 0.974527,
      "import": 1968.953598,
-     "loan": 77.563782,
+     "loan": 60.897116,
      "bank_repay": 60.383946,
      "interest:bank_loans": 11.440245,
      "interest:bank_deposits": 7.949536,
@@ -4418,9 +4436,9 @@
      "owner_drift": {
       "gov_debt_dom": {
        "owner": "econ",
-       "ledger": 2202.777,
+       "ledger": 2161.799,
        "owner_value": 1248.823,
-       "diff": 953.954
+       "diff": 912.976
       }
      },
      "others": {
@@ -4619,7 +4637,7 @@
      }
     ],
     "indicators": {
-     "ledger_gov_net_lending_lakh": -63.24,
+     "ledger_gov_net_lending_lakh": -63.13,
      "ledger_rbk_reserves_lakh": 5126.06,
      "ledger_fund_lakh": 265.6
     }
@@ -4663,12 +4681,12 @@
       "deposits": 1298.1632021949192
      },
      "main": {
-      "gov_debt_dom": 1703.3451650000006,
+      "gov_debt_dom": 1662.3671830000005,
       "deposits": 6318.6314213513215,
       "loans": 2435.6695149473157
      },
      "at_rbk": {
-      "reserves": 1165.0888690398253
+      "reserves": 1205.7913790398259
      }
     },
     "rbk": {
@@ -4681,10 +4699,10 @@
       "fund": 265.55272922570686
      },
      "gov_treasury": {
-      "deposits": 440.07030682918787
+      "deposits": 399.36779682918774
      },
      "bank_balances": {
-      "reserves": 1165.0888690398253
+      "reserves": 1205.7913790398259
      }
     },
     "gov": {
@@ -4703,11 +4721,11 @@
      },
      "main": {
       "gov_debt_ext": 160.93440257893295,
-      "gov_debt_dom": 2202.776741000002,
+      "gov_debt_dom": 2161.7987590000007,
       "currency": -3502.3689001623084
      },
      "treasury": {
-      "deposits": 140.0703068291878
+      "deposits": 99.36779682918782
      }
     },
     "row": {
@@ -5871,8 +5889,8 @@
    "reserves_lakh": 5136.19238,
    "securities_lakh": 1454.953573,
    "notes_lakh": 4631.544301,
-   "bank_balances_lakh": 1321.632152,
-   "gov_deposits_lakh": 382.270679,
+   "bank_balances_lakh": 1354.385384,
+   "gov_deposits_lakh": 349.517447,
    "fund_lakh": 255.698821,
    "backing_pct": 110.896,
    "net_lakh": 0.0,
@@ -6440,12 +6458,12 @@
      "deposits": 1275.6427953614186
     },
     "main": {
-     "gov_debt_dom": 1674.0633020000005,
+     "gov_debt_dom": 1641.1443280000005,
      "deposits": 6537.380415217008,
      "loans": 2496.0534609908977
     },
     "at_rbk": {
-     "reserves": 1321.6321517835488
+     "reserves": 1354.3853837835493
     }
    },
    "rbk": {
@@ -6458,10 +6476,10 @@
      "fund": 255.69882090195955
     },
     "gov_treasury": {
-     "deposits": 382.2706790445423
+     "deposits": 349.5174470445422
     },
     "bank_balances": {
-     "reserves": 1321.6321517835488
+     "reserves": 1354.3853837835493
     }
    },
    "gov": {
@@ -6480,11 +6498,11 @@
     },
     "main": {
      "gov_debt_ext": 166.3048518982068,
-     "gov_debt_dom": 2173.494878000002,
+     "gov_debt_dom": 2140.5759040000007,
      "currency": -3400.808647953195
     },
     "treasury": {
-     "deposits": 82.27067904454219
+     "deposits": 49.517447044542195
     }
    },
    "row": {

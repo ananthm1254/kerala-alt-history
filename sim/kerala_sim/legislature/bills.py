@@ -14,6 +14,8 @@ status quo plus the shift (``votes.py``).
 """
 from __future__ import annotations
 
+import re
+
 from dataclasses import asdict, dataclass, field
 
 import numpy as np
@@ -162,7 +164,12 @@ def routine_bill(year: int, rng, used: set, sponsor: str = "", portfolio: str = 
     """One routine amendment bill, a simulated detail. Repeats in a year become '(Second Amendment)' etc."""
     i = int(rng.integers(len(ROUTINE)))
     base, tags, shift, c = ROUTINE[i]
-    n = sum(1 for u in used if u.startswith(base))
+    if year >= 1954:          # A-LG-B4: count every earlier amendment of the same Act ("(Second Amendment)", "(No. 2)" ...), not only the first
+        stem = base.replace(" (Amendment)", "")
+        pat = re.compile(re.escape(stem) + r"( \((Amendment|Second Amendment|Third Amendment|Fourth Amendment|Fifth Amendment)\)| \(No\. \d+\))?")
+        n = sum(1 for u in used if pat.fullmatch(u))
+    else:                     # the approved years 1947-53 keep their titles
+        n = sum(1 for u in used if u.startswith(base))
     title = base
     if n:
         title = base.replace("(Amendment)", f"({('Second', 'Third', 'Fourth', 'Fifth')[min(n - 1, 3)]} Amendment)") \
@@ -193,7 +200,12 @@ PMB_SUBJECTS = {
 def pmb(year: int, topic: str, rng, sponsor: str, party: str, party_pos: list | None, sq: np.ndarray, used: set) -> Bill:
     subjects = PMB_SUBJECTS.get(topic) or PMB_SUBJECTS["land"]
     base = subjects[int(rng.integers(len(subjects)))]
-    n = sum(1 for u in used if u.startswith(base))
+    if year >= 1954:          # A-LG-B4: count every earlier amendment of the same Act ("(Second Amendment)", "(No. 2)" ...), not only the first
+        stem = base.replace(" (Amendment)", "")
+        n = sum(1 for u in used if u == base or re.fullmatch(re.escape(stem) + r" \((Second|Third|Fourth|Fifth) Amendment\)| \(No\. \d+\)", u[len(stem):] and u) is not None
+                and u.startswith(stem))
+    else:                     # the approved years 1947-53 keep their titles
+        n = sum(1 for u in used if u.startswith(base))
     title = base if not n else f"{base} (No. {n + 1})"
     used.add(title)
     t = f"{title} Bill, {year}"

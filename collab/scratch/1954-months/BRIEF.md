@@ -26,12 +26,11 @@ politics, …, Indicators, Draws and decisions). Style: `canon/style-guide.md`.
 - The TTNC's memoranda go to the SRC as a foreign commission's business: Kerala does not appear before it.
 
 ## Fixed points (Claude's decisions for this draft)
-- **Acts.** The year has **31 Acts**. Use the run's titles with a wikilink each, with one fix: the run gives two Acts the same title.
-  Act 9 stays [[Kerala Municipalities (Amendment) Act 1954]]; **Act 17 is [[Kerala Municipalities (Third Amendment) Act 1954]]** (Act 14
-  is the Second Amendment). Describe an Act's content only from what the run says (its title and the bill history); routine Acts need a
+- **Acts.** The year has **36 Acts** and ten Ordinances (run r3, after the A-LG-B4 numbering fix; no two Acts share a title). Use the
+  run's titles with a wikilink each. Describe an Act's content only from what the run says (its title and the bill history); routine Acts need a
   line, not a paragraph. The Ordinances of May–June are replaced by the Acts of the same names in the budget session.
-- **The budget (12 July):** the run's speech line is authoritative: ME 1130, revenue Rs 2,815 lakh, expenditure Rs 3,023 lakh, a deficit
-  of Rs 208 lakh, presented by Finance Minister [[T. M. Varghese]]. Do not use any other budget figure.
+- **The budget (12 July):** the run's speech line is authoritative: ME 1130, revenue Rs 2,815 lakh, expenditure Rs 2,923 lakh, a deficit
+  of Rs 108 lakh (r3, after the A-GV31 fix), presented by Finance Minister [[T. M. Varghese]]. Do not use any other budget figure.
 - **Food.** The world rice glut: the ration subsidy falls month by month (Rs 21.6 lakh in January to nil by December; take each month's
   figure from its digest) and the consumer index falls about 2% over the year. India decontrols rice in July (R, research file);
   Kerala keeps its ration with a lower cost. Burma's rice contract is renewed (March) and Siam's (June).

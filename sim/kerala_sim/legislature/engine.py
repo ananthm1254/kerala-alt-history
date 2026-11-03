@@ -335,11 +335,20 @@ class Legislature:
         # string keys survive JSON
         s["reserved"] = {str(k): v for k, v in r.items()}
 
+    def _used_titles(self, y: int) -> set:
+        """The routine titles used in year y. From 1954 (A-LG-B4b) the year starts with the routine bills carried over from
+        earlier years and still open, since they take the year of assent: a 1953 '(Amendment)' bill passed in 1954 counts."""
+        if str(y) not in self.used_titles and y >= 1954:
+            carried = {b.title.rsplit(" Bill,", 1)[0] for b in self.bills.values()
+                       if b.routine and b.status == "open" and not b.title.endswith(str(y))}
+            self.used_titles[str(y)] = sorted(carried)
+        return set(self.used_titles.setdefault(str(y), []))
+
     def _routine_bills(self, s: dict, y: int, m: int, rng):
         """The stream of routine amendment bills a session brings (A-LG-B1): simulated details, sponsored by the
         minister whose portfolio fits (Finance for tax bills, else Home or Revenue)."""
         n = int(rng.poisson(self.P["routine_bills"].get(s["kind"], 0)))
-        used = set(self.used_titles.setdefault(str(y), []))
+        used = self._used_titles(y)
         for _ in range(n):
             b = B.routine_bill(y, rng, used)
             b.sponsor = self._minister_for("Finance" if "finance" in b.tags else ("Revenue" if "land" in b.tags
@@ -1205,7 +1214,7 @@ class Legislature:
     def _ordinance_month(self, y, m, rng):
         P = self.P
         n = int(rng.poisson(P["ordinance_background"]))
-        used = set(self.used_titles.setdefault(str(y), []))
+        used = self._used_titles(y)
         for _ in range(n):
             b = B.routine_bill(y, rng, used, sponsor=self._minister_for("Finance"))
             b.urgency = 0.7
@@ -1233,6 +1242,9 @@ class Legislature:
 
     def _promulgate(self, b, y, m, rng, routine: bool):
         day = int(rng.integers(1, _cal.monthrange(y, m)[1] + 1))
+        if y >= 1954:                # A-LG-O4: numbers follow dates; an Ordinance is not dated before an earlier-numbered one of the same month
+            same = [int(o["iso"][8:10]) for o in self.ordinances if o["iso"][:7] == f"{y:04d}-{m:02d}"]
+            day = max([day] + same)
         iso = f"{y:04d}-{m:02d}-{day:02d}"
         n = self.counters["ord"].get(str(y), 0) + 1
         self.counters["ord"][str(y)] = n
