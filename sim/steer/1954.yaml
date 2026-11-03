@@ -1,0 +1,18 @@
+# 1954 steering file. DRAFT for the kickoff ensemble and the preview: the status quo from the approved end-1953 World, with no
+# menus, pins or shocks. The proposal (timeline/1954/_year.md) fills it after the user's approval.
+year: 1954
+status: draft
+seeds: {canon: 1954, ensemble: 30}
+start_from: world-1953-01_1953-12-steer-s1953/world_approved   # the approved 1953 batch (user 2026-11-03), with the A-NG6 canon fix applied
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: false}
+elections:
+  # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives: []
+shocks: []
+proposals: []
+decisions: []
