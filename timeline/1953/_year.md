@@ -298,7 +298,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 - **Budget ME 1129 (July):** revenue Rs 2,680 lakh, expenditure Rs 3,280 lakh, a **deficit of Rs 600 lakh**, the peak: the ration
   subsidy (Rs 271 lakh) is the largest new item, with world rice at its peak.
 - **Economy.** CPI falls from 371 to 367; unemployment 4.7–7.1%; rice imports about 295,000 t; the Stabilisation Fund pays
-  growers down from Rs 452 lakh to Rs 287 lakh (December) as rubber falls to 0.58 of its 1949 price; reserve cover about 8.1–8.3
+  growers down from Rs 452 lakh to Rs 287 lakh (December) as rubber falls to 0.58 of its 36-month average (1.9 times its 1949 price over the year, from 4.4 in 1951); reserve cover about 8.1–8.3
   months.
 - **Language and the border.** The Tamil-taluk movement and the [[Travancore Tamil Nadu Congress]] in the south and the high
   ranges stay at the language-rights stage; one Kannada-Tulu protest at Mangalore (August). Andhra and the SRC reach Kerala as news;
@@ -365,14 +365,22 @@ From 1952 the annual engines run inside the World and close their year in Decemb
 *Method note:* the World indicator `econ_growth_per_head` is total real GDP growth, not growth per head (`econ.feeds.politics_inputs`);
 the politics engine reads it as growth. Logged as A-EC-G1 (open).
 
+*Why Kerala's lead over India narrows (Claude, 2026-11-03):* the Korean boom lifted Kerala from about 1.12 times India's income per
+head (1948) to 1.23 (1950–51), almost all of it through prices: plantations rose from 18.1% of GDP (1949) to 20.9% (1951), while real
+growth stayed near 1.7% a year. The bust then took nominal GDP down 5% from 1951 to 1953 (rubber 4.4 to 1.9 times its 1949 price, pepper
+1.6 to 1.1), while India's income rose with the 1953–54 harvest. Underneath, the econ engine's real growth (1.5–1.8% a year, 1949–53) is
+below Kerala's population growth (2.6%), so real income per head falls about 1% a year; India's real NNP grew about 3.8% a year in the
+1950s. Whether the sovereign trend is too low is an open calibration question (A-EC-G2).
+
 **Sport:** Alappuzha Coir Mills SC won the 1952–53 Kerala Football League ([[April 1953]]); Travancore won the inter-division
 championship at Thrissur, 4–2 over Canara ([[May 1953]]). FACT SC (Alwaye) lead the 1953–54 league after five rounds.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head, 1953 (current Rs) | 270 (1953; GDP over mean population) | about 273 (1953–54, NNP at factor cost per head) | not looked up | S; Economic Survey 2001–02, Table 1.1 (1993–94 base) |
-| Real income per head, 1953 | −1.2% | — | — | S |
+| Income per head, 1953 (current Rs) | 270 (1953; GDP over mean population) | 255.8 (1953–54, NNP at factor cost per head) | not looked up | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81) |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06** | 238.8, 247.5, 238.8, 255.8 (1950–51 to 1953–54) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1953 | −1.2% | +4.3% (1953–54, the record harvest) | — | S; same table (constant prices 1,145.5 to 1,195.1) |
 | Literacy | 62.6% (adults) | 18.3% (all ages, 1951 census, prior knowledge) | men 80.7% (1953 census; one secondary source, unchecked) | S; definitions differ |
 | Death rate, per 1,000 | 16.2 | about 23 (1951–61 census estimate, prior knowledge) | not found (searched 2026-11-03) | S |
 | Infant mortality | not modelled yet | — | not found | — |
