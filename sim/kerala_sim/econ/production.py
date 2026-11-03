@@ -243,7 +243,8 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     conv = tp["lambda"] * np.maximum(0.0, -core.gap) * (1 + tp["theta_h"] * drv.school_gap) * tp["rho"]   # no negative catch-up above the frontier
     eps = rng.normal(0.0, tp["sigma"], (D, S))
     eps[0] = 0.0
-    dlnA = np.where(act, gF + conv + eps, 0.0)
+    add = float(tp.get("trend_add", 0.0)) if year >= int(tp.get("trend_add_from", 9999)) else 0.0      # A-EC-G3 (T-0087 B5): a refit of the pre-plan trend from 1954, zero before
+    dlnA = np.where(act, gF + conv + eps + add, 0.0)
     lnA, gap = core.lnA + dlnA, core.gap + np.where(act, conv + eps, 0.0)
     # factors
     Ltot = drv.pop * drv.wpr / 100

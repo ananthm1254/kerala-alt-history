@@ -4,10 +4,14 @@
 version: 1
 active_from: "1954-01"            # nothing here acts before 1954-01
 
+growth_refit:                     # B5 (A-EC-G3): the econ engine of the World adds this to every active sector's TFP growth each year from `from`
+  trend_add: 0.010
+  from: 1954
+
 irrigation:                       # item 1 (B1); the project rows are in projects.yaml
   irrigated_uplift: 0.35          # A-IR2 (weak): rice yield on an irrigated acre against the same acre unirrigated (a stabilised first crop and part of a second)
   stabilised_uplift: 0.10         # A-IR2b (weak): rice yield uplift on an acre whose supply is stabilised
-  flood_prone_acres: 121000       # A-IR4: Kuttanad's protected acres in the Review of the First Five Year Plan (1957); the whole of it is the exposed area
+  flood_prone_acres: 125000       # A-IR4: the acres the Thottappally spillway protects in Kuttanad (The Hindu, T-0088); the whole of it is the exposed area
   flood_effect: 0.5               # A-IR4b (weak): the share of a flood's rice-arrival loss that full protection removes
 
 export_crops:                     # item 2 (B2, W-1E)
@@ -19,7 +23,7 @@ export_crops:                     # item 2 (B2, W-1E)
   proceeds_rs_per_acre: 200       # A-WE1 (weak): Plan A5; NEEDS-DATA (T-0088)
   planted_fraction: 0.9           # A-WE2 (weak): land cleared and planted; the rest is unusable or held back
   planting_lag_months: 12         # A-WE3 (weak): from sale to planting (clearing, nurseries); as the plantations engine's own decision lag (A-PL-2)
-  invest_rs_per_acre: 1200        # A-WE4 (weak): about Rs 1,200 lakh over the plan on 100,000 acres; NEEDS-DATA (T-0088 rubber planting costs)
+  invest_rs_per_acre: 1400        # A-WE4: Rs 1,400 an acre to bring rubber to maturity (Plantation Inquiry Commission 1956, T-0088); applied to every crop (weak)
   ha_per_acre: 0.404686
   pfc:                            # the Plantation Finance Corporation
     founded: "1954-08"

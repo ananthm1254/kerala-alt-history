@@ -53,6 +53,8 @@ tfp:
   sigma: 0.01              # sd of the yearly sector shock for draws > 0 (draw 0 is central)
   frontier_mult: {}        # sector multipliers on g_F (default 1)
   years_per_lit: 5.0       # A-MA2: years of schooling per literate adult
+  trend_add: 0.0           # A-EC-G3 (T-0087 B5): a yearly TFP addition to every active sector from trend_add_from. 0 here: the World's econ engine sets it (params/first_plan_builds.yaml growth_refit), so the standalone model and its fixtures do not move
+  trend_add_from: 9999
 
 # A-EC17 (C): factor movement. Each year labour shares move toward sectors whose value of marginal product has risen
 # relative to its 1960-61 level (the base-year gaps are kept as wedges: dualism is not arbitraged away in a year).

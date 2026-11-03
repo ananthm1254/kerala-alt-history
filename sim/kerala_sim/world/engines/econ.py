@@ -65,7 +65,12 @@ class EconAnnual(BaseEngine):
             mode = cfg.get("mode", "sovereign")
             seed = int(cfg.get("seed", 0))
             led = ledger.load() if cfg.get("ledger", False) else None
-            self.model = Model.new(mode=mode, seed=seed, ledger=led)
+            from ...econ import production as _prod
+            from ..kits import first_plan as _fp
+            par = _prod.load_params()
+            gr = _fp.cfg().get("growth_refit") or {}
+            par["tfp"]["trend_add"], par["tfp"]["trend_add_from"] = float(gr.get("trend_add", 0.0)), int(gr.get("from", 9999))     # A-EC-G3 (T-0087 B5): zero before 1954
+            self.model = Model.new(mode=mode, seed=seed, ledger=led, par=par)
             from ..kits import agent as _ag
             bcfg = _ag.load_config().get("budget") or {}
             if bcfg.get("baseline_eps_scale") is not None:      # T-0076 item 4 (A-GV30): the government's refit of E1's spending elasticity, for the plan years from baseline_eps_from only

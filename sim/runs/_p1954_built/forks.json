@@ -1,0 +1,914 @@
+[
+ {
+  "seed": 1954,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1955,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "money.state_financial_corporation",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.concessional_grain_imports_pl480",
+    "importance": "major",
+    "reasons": [
+     "probability 0.57 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.569992
+   }
+  ]
+ },
+ {
+  "seed": 1956,
+  "choices": [
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "defence.police_counter_intelligence_branch",
+   "trade.raw_rubber_statutory_price_revision",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1957,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1958,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1959,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "trade.raw_rubber_statutory_price_revision",
+   "money.state_financial_corporation",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "labour.state_insurance_extension",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "family.disaster_relief.relief",
+   "labour.plantation_da_indexation",
+   "family.disaster_relief.relief",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "labour.toddy_workers_welfare_board",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1960,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "trade.raw_rubber_statutory_price_revision",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1961,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1962,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "labour.provident_fund_extension",
+   "labour.plantation_da_indexation",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.328149
+   }
+  ]
+ },
+ {
+  "seed": 1963,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.concessional_grain_imports_pl480",
+    "importance": "major",
+    "reasons": [
+     "probability 0.31 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.305032
+   }
+  ]
+ },
+ {
+  "seed": 1964,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.29 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.293024
+   }
+  ]
+ },
+ {
+  "seed": 1965,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.328179
+   }
+  ]
+ },
+ {
+  "seed": 1966,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.toddy_workers_welfare_board",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "money.state_financial_corporation",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "labour.plantation_da_indexation",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.331065
+   }
+  ]
+ },
+ {
+  "seed": 1967,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "money.state_financial_corporation",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.331186
+   }
+  ]
+ },
+ {
+  "seed": 1968,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.32 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.323454
+   }
+  ]
+ },
+ {
+  "seed": 1969,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "money.state_financial_corporation",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1970,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1971,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "industry.travancore_cochin_chemicals",
+   "labour.toddy_workers_welfare_board",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1972,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "labour.toddy_workers_welfare_board",
+   "family.disaster_relief.relief",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.disaster_relief.relief"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1973,
+  "choices": [
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.326446
+   }
+  ]
+ },
+ {
+  "seed": 1974,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "labour.provident_fund_extension",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.330383
+   }
+  ]
+ },
+ {
+  "seed": 1975,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "defence.police_counter_intelligence_branch",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1976,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1977,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.universal_ration_cards"
+  ],
+  "forks": [
+   {
+    "label": "1956-12",
+    "id": "food.universal_ration_cards",
+    "importance": "major",
+    "reasons": [
+     "probability 0.33 under 0.6"
+    ],
+    "stop": false,
+    "prob": 0.332249
+   }
+  ]
+ },
+ {
+  "seed": 1978,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "money.state_financial_corporation",
+   "family.tax_rate_step.tax.excise.schedule.cut",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.tax_rate_step.tax.plantation.rs_per_acre.cut",
+   "family.disaster_relief.relief",
+   "family.tax_rate_step.tax.agri_income.schedule.cut",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1979,
+  "choices": [
+   "labour.provident_fund_extension",
+   "family.wage_floor_step.labour.min_wage.coir.raise",
+   "family.wage_floor_step.labour.min_wage.cashew.raise",
+   "family.wage_floor_step.labour.min_wage.plantations.raise",
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1980,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1981,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "defence.police_counter_intelligence_branch",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1982,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "family.disaster_relief.relief",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "constitution.party_funding_disclosure_law",
+   "foreign.foreign_contributions_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ },
+ {
+  "seed": 1983,
+  "choices": [
+   "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "industry.travancore_cochin_chemicals",
+   "family.disaster_relief.relief",
+   "trade.raw_rubber_statutory_price_revision",
+   "family.disaster_relief.relief",
+   "defence.police_counter_intelligence_branch",
+   "money.state_financial_corporation",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "foreign.foreign_contributions_law",
+   "constitution.party_funding_disclosure_law",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "family.disaster_relief.relief",
+   "food.concessional_grain_imports_pl480"
+  ],
+  "forks": []
+ }
+]

@@ -47,7 +47,7 @@ def test_projects_load_and_are_hidden_before_1954():
 def test_review_figures_are_in_the_batch_rows():
     p = {x["id"]: x for x in dk.load()["projects"]}
     assert p["tc_irrigation_batch"]["cost_lakh"] == 578.0 and p["tc_irrigation_batch"]["irrigated_acres"] == 109800 and p["tc_irrigation_batch"]["stabilised_acres"] == 56000
-    assert p["thottappally_spillway"]["protected_acres"] == 121000 and p["thottappally_spillway"]["kind"] == "flood_control"
+    assert p["thottappally_spillway"]["protected_acres"] == 125000 and p["thottappally_spillway"]["kind"] == "flood_control"
 
 
 def test_works_output_ramps_after_completion():
@@ -57,8 +57,8 @@ def test_works_output_ramps_after_completion():
         st["projects"].setdefault(p["id"], dk._fresh_project_state(p))
     assert dk.works_output(cfg, st, "1955-01", 36)["protected_acres"] == 0.0
     st["projects"]["thottappally_spillway"].update(status="open", done_label="1954-12")
-    assert dk.works_output(cfg, st, "1955-06", 36)["protected_acres"] == pytest.approx(121000 * 6 / 36)
-    assert dk.works_output(cfg, st, "1960-01", 36)["protected_acres"] == pytest.approx(121000)
+    assert dk.works_output(cfg, st, "1955-06", 36)["protected_acres"] == pytest.approx(125000 * 6 / 36)
+    assert dk.works_output(cfg, st, "1960-01", 36)["protected_acres"] == pytest.approx(125000)
     assert dk.works_output(dk.live_cfg(dk.load(), "1953-12"), st, "1953-12", 36) is None       # no key before 1954
 
 
@@ -67,8 +67,8 @@ def test_rice_yield_and_flood_loss_follow_the_acres():
     assert fp.rice_multiplier(None, 766800.0) == 1.0 and fp.flood_loss_factor(None) == 1.0
     m = fp.rice_multiplier(w, 766800.0)
     assert 1.01 < m < 1.05
-    assert fp.flood_loss_factor(w) == pytest.approx(0.5)
-    assert fp.flood_loss_factor({"protected_acres": 60500.0}) == pytest.approx(0.75)
+    assert fp.flood_loss_factor({"protected_acres": 125000.0}) == pytest.approx(0.5)
+    assert fp.flood_loss_factor({"protected_acres": 62500.0}) == pytest.approx(0.75)
 
 
 def test_thottappally_completes_in_december_1954(world_1954_09):
@@ -323,3 +323,12 @@ def test_src_news_1954_05():
     items = NEWS.dated_for("1954-05", cfg)
     assert len(items) == 1 and items[0]["event"]["grievance"]["language"] > 0 and items[0]["left"] == 6
     assert NEWS.dated_for("1954-04", cfg) == []
+
+
+# ---- B5: the growth refit (A-EC-G3)
+def test_growth_refit_starts_in_1954():
+    gr = fp.cfg()["growth_refit"]
+    assert gr["from"] == 1954 and 0.0 < gr["trend_add"] < 0.02
+    import yaml
+    tp = yaml.safe_load((paths.SIM / "params" / "econ_production.yaml").read_text(encoding="utf-8"))["tfp"]
+    assert tp["trend_add"] == 0.0                                  # the standalone model does not move

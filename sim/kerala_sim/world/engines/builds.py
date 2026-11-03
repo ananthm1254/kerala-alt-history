@@ -172,7 +172,7 @@ class Builds(BaseEngine):
             h = c["high_range"]
             fam = sum(fp.families_in(lb, c) for lb in nxt)
             if fam > 0:
-                self.ledger.append(_entry("BLD-1955-hrcs", 1955, "set_head", HRCS_HEAD, fam * float(h["grant_rs"]) / 1.0e5, "Grants to High Range Colonisation Scheme settlers", src))
+                self.ledger.append(_entry("BLD-1955-hrcs", 1955, "set_head", HRCS_HEAD, fam * float(h["grant_rs"]) / 1.0e5, "Interest-free loans to High Range Colonisation Scheme settlers (Rs 2,000 each; booked as spending, no repayment modelled)", src))
         drawn = pfc["year_drawn"].get(str(y), 0.0)
         if drawn > 0:
             p = e["pfc"]
