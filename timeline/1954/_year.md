@@ -1,8 +1,8 @@
 ---
 period: 1954
 status: approved          # skeleton -> proposed (year proposal for the user) -> approved
-summary: ""
-sim_runs: []
+summary: "The First Plan's first full year: the Thottappally Spillway and Sengulam open, export-crop land sales begin; the deficit falls to Rs 108 lakh in the rice glut; the TTNC's Liberation Day passes without force; Mahé passes to India as a Union enclave."
+sim_runs: [world-1954-01_1954-12-steer-s1954, games-1954-s1954]
 months: [1954/01, 1954/02, 1954/03, 1954/04, 1954/05, 1954/06, 1954/07, 1954/08, 1954/09, 1954/10, 1954/11, 1954/12]
 ---
 
@@ -196,6 +196,7 @@ exposure. The pages may show their visible effects: the colonies, the TTNC's com
 - **Ceylon:** the tea boom, the China rubber-rice pact's second year, and the first World Bank loan (July).
 - **Kerala:**
   - the Delimitation and Representation of the People Act 1954 (14 reserved seats, approved 1953);
+    *Note (2026-11-03, at approval): not enacted in 1954; the steering file did not carry it, so it was never introduced. Carried to 1955, before the December 1955 cutoff for the 1956 election.*
   - the ME 1130 budget (July);
   - Onam;
   - the Plan's first full year;
@@ -221,8 +222,8 @@ exposure. The pages may show their visible effects: the colonies, the TTNC's com
 3. **Fact-check** `research/real/1954.md`, starting with every item this page uses.
 4. **The month run**, then the review.
 
-## The 1954 month batch (draft, for the user)
-Drafted 2026-11-03. Pages [[January 1954]] to [[December 1954]] (`timeline/1954/01`–`12`, status draft). Run
+## The 1954 month batch (approved)
+Drafted and approved 2026-11-03 (user: "Approve as recommended"). Pages [[January 1954]] to [[December 1954]] (`timeline/1954/01`–`12`, status draft). Run
 `world-1954-01_1954-12-steer-s1954` (seed 1954, from the approved end-1953 World), the third run of the year (earlier runs archived as
 `_archive_world-1954-steer-s1954-r1` and `-r2`; every draw is the same in all three). The Games: `games-1954-s1954`. The run had no
 halts, and no member of the Assembly died, so there are no by-elections. Wiki pages: [[Thottappally Spillway]], [[Plantation Finance
@@ -283,16 +284,16 @@ Corporation]], [[Commodity boards of Kerala]], [[High Range Colonisation Scheme]
 - **Sport.** The Kerala Defence Force XI win the league; Malabar the inter-division championship; at Manila a swimming bronze and a
   group exit in football; at Vancouver no medal; Kerala joins FIDE.
 
-### Decisions for the user
+### Decisions for the user (all approved as recommended, 2026-11-03)
 1. **Approve the batch as drafted**, including the draws below. *Recommended: approve.*
 2. **The Government's answer to the TTNC after Liberation Day** (pol-liberation_day-1954-4): (a) an inquiry into the day;
    (b) **talks on language rights** with the TTNC, in line with the offer of minority talks under the Treaty of Friendship;
    (c) none. *Recommended: (b).* The day passed without force, so an inquiry has little to find, and talks give the movement a lawful
-   channel before the 1956 election.
+   channel before the 1956 election. *Approved: (b); written into [[August 1954]].*
 3. **The menu outcomes** of the canon seed, as listed under Foreign and Export crops (the Cochin dock loan, Burma, Ceylon, Siam, the
    London loan, Canada, the World Bank, the plantation credit). *Recommended: accept.*
 4. **Mahé as an Indian Union enclave pending talks.** The pages have Kerala regret that it was not consulted and ask for talks on
-   Mahé's future, trade, roads and water. *Recommended: accept, and carry the talks as a 1955 menu.*
+   Mahé's future, trade, roads and water. *Recommended: accept, and carry the talks as a 1955 menu.* *Approved; the Mahé talks go into the 1955 proposal.*
 5. **The Games results** (`games-1954-s1954`): a swimming bronze at Manila, a group exit in football, no medal at Vancouver.
    *Recommended: accept.* The medallist's name and event are left open; I can propose a ◆ swimmer at approval.
 6. **The export board and the coir board** (Claude's judgement above). *Recommended: accept.*
@@ -300,7 +301,7 @@ Corporation]], [[Commodity boards of Kerala]], [[High Range Colonisation Scheme]
    and first president, the subjects of the Syro-Malabar and NSS campaigns, and whether the replacement bills for Ordinances 6 and 7
    (September) passed. *Recommended: leave them open; fill them when a later year needs them.*
 8. **A small engine fault to fix before 1955:** private members' bills can repeat a title (a Kudikidappukar "(No. 2)" bill is
-   introduced three times in 1954). *Recommended: fix it before the 1955 run, from 1955 only.*
+   introduced three times in 1954). *Recommended: fix it before the 1955 run, from 1955 only.* *Approved; queued for the 1955 kickoff.*
 
 
 ## Months

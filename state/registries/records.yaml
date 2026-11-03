@@ -1,7 +1,7 @@
 # Champions, winners and national records, filled as the simulation produces them.
 # One list per competition or record: {season or date, winner or holder, value, run_id}.
 # Wiki "list of champions" and "national records" pages are built from this file.
-# Caught up to 1 January 1954 on 2026-11-03 from the approved month pages (no new canon).
+# Caught up to 1 January 1955 on 2026-11-03 from the approved month pages.
 
 football:              # league and cup winners, national-team results summary
   inter_division_championship:
@@ -11,16 +11,20 @@ football:              # league and cup winners, national-team results summary
     - {season: "1951", winner: Cochin, final: "Cochin 1-0 Travancore, Thiruvananthapuram (May)", source: timeline/1951/05.md, run_id: world-1951-03_1951-12-month-1951-s1951, status: approved 2026-10-23}
     - {season: "1952", winner: Travancore, final: "Travancore 2-0 Canara, Kannur (May)", source: timeline/1952/05.md, run_id: world-1952-01_1952-12-steer-s1952, status: approved 2026-11-01}
     - {season: "1953", winner: Travancore, final: "Travancore 4-2 Canara, Thrissur (May)", source: timeline/1953/05.md, run_id: world-1953-01_1953-12-steer-s1953, status: approved 2026-11-03}
+    - {season: "1954", winner: Malabar, final: "Malabar 1-0 Cochin, Thrissur (May)", source: timeline/1954/05.md, run_id: world-1954-01_1954-12-steer-s1954, status: approved 2026-11-03}
   kerala_football_league:      # first season 1948-49 (Oct 1948 - Apr 1949)
     - {season: "1948-49", winner: Thiruvananthapuram Police AC, value: "19 pts from 14 matches", source: timeline/1949/04.md, run_id: month-1949-s1949, status: approved 2026-10-22}
     - {season: "1949-50", winner: FACT SC (Alwaye), value: "22 pts (10-2-2)", source: timeline/1950/04.md, run_id: world-1947-08_1951-02-month-1950-s1950, status: approved 2026-10-22}
     - {season: "1950-51", winner: FACT SC (Alwaye), value: "19 pts (9-1-4)", source: timeline/1951/04.md, run_id: world-1951-03_1951-12-month-1951-s1951, status: approved 2026-10-23}
     - {season: "1951-52", winner: FACT SC (Alwaye), value: "22 pts", source: timeline/1952/04.md, run_id: world-1952-01_1952-12-steer-s1952, status: approved 2026-11-01}
     - {season: "1952-53", winner: Alappuzha Coir Mills SC, value: "19 pts", source: timeline/1953/04.md, run_id: world-1953-01_1953-12-steer-s1953, status: approved 2026-11-03}
+    - {season: "1953-54", winner: Kerala Defence Force XI, value: "20 pts", source: timeline/1954/04.md, run_id: world-1954-01_1954-12-steer-s1954, status: approved 2026-11-03}
 cricket: {}
 athletics_records: {} # event -> {holder, mark, date, venue, run_id}
 multi_sport:          # games -> {medals: {gold, silver, bronze}, run_id}
   asian_games_1951:   {venue: New Delhi, dates: "1951-03-04/11", medals: {gold: 0, silver: 0, bronze: 0}, football: "out in the first round", source: timeline/1951/03.md, run_id: world-1951-03_1951-12-month-1951-s1951, status: approved 2026-10-23}
   olympics_1952:      {note: "No Kerala team: the IOC recognised the Kerala Olympic Committee only after Helsinki (timeline/1952/05.md)"}
+  asian_games_1954:   {venue: Manila, dates: "1954-05-01/09", medals: {gold: 0, silver: 0, bronze: 1}, bronze: "swimming (medallist not yet named)", football: "group stage: lost 1-5 to Burma, 0-3 to Indonesia", source: timeline/1954/05.md, run_id: games-1954-s1954, status: approved 2026-11-03}
+  commonwealth_games_1954: {venue: Vancouver, dates: "1954-07-30/08-07", medals: {gold: 0, silver: 0, bronze: 0}, team: "4 (athletics, boxing, weightlifting)", source: timeline/1954/08.md, run_id: games-1954-s1954, status: approved 2026-11-03}
 boat_races: {}        # e.g. the August snake-boat race, from 1952 if it happens
 other: {}

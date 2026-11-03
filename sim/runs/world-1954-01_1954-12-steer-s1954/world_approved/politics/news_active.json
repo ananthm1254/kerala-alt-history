@@ -1,0 +1,67 @@
+[
+  {
+    "source": "bus:bank_failed:ev-1954-09-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 2
+  },
+  {
+    "source": "bus:strike:ev-1954-10-labour-0001",
+    "event": {
+      "grievance": {
+        "wages": 0.12
+      },
+      "approval": -0.015,
+      "target": {
+        "class": [
+          "worker",
+          "labourer"
+        ]
+      }
+    },
+    "left": 3
+  },
+  {
+    "source": "k7:mahe_1954:1954-10",
+    "event": {
+      "approval": -0.004,
+      "grievance": {
+        "india": 0.03
+      }
+    },
+    "left": 1
+  },
+  {
+    "source": "hazard:communal_minor:1954-10",
+    "event": {
+      "grievance": {
+        "religion": 0.12
+      },
+      "target": {
+        "community": [
+          "muslim",
+          "savarna"
+        ],
+        "division": [
+          "malabar",
+          "canara"
+        ]
+      }
+    },
+    "left": 2
+  },
+  {
+    "source": "bus:bank_failed:ev-1954-12-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 5
+  }
+]

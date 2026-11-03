@@ -20,7 +20,7 @@ india:
   their_mission: Thiruvananthapuram (assumed with the treaty; the form is not yet canon)
   treaties: ["Treaty of Friendship, 15 Aug 1947; working terms Dec 1947 (own tariff, free trade, semi-open border, Periyar lease, rupee legal tender to 15 Aug 1950, Malabar-Canara railway purchase); confirmed by an exchange of letters after India became a republic (Feb 1950)"]
   interests: [trade (most of Kerala's), the border and the travel permit, the rupee peg, the Periyar lease, the language border, UN sponsorship]
-  next: "1954: India's States Reorganisation Commission (announced 22 Dec 1953); Kerala's offer of talks on minorities under the Treaty of Friendship"
+  next: "1955: talks on Mahé (an Indian Union enclave from 1 Nov 1954; approved 2026-11-03); the SRC's report (Kerala protested the TTNC's memoranda, May 1954); the TTNC talks on language rights (after Liberation Day, Aug 1954)"
   record_1950_53:
     - "1950-02: the Treaty of Friendship binds the Republic as it bound the Dominion, confirmed by an exchange of letters (draw p 0.70; 1950/02)"
     - "1950-06: India accepts the end of the Indian rupee's legal tender in Kerala (Aug 1950) and the new dollar par, with a swap line between the Reserve Banks (1950/06)"
@@ -57,7 +57,7 @@ ceylon:
   mission: Colombo (1948, P7)
   treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: "TODO: no Ceylon decision is set for 1954 in canon"
+  next: "Talks on registering Kerala nationals, deferred by Ceylon (Apr 1954; approved 2026-11-03): ask again in 1955"
   policy_1949: "Talks on the status of long-resident Malayalis; Kerala takes back registrants"
   record_1950_53:
     - "1950-08: talks on the Malayalis stall again (1950/08)"
@@ -72,7 +72,7 @@ burma:
   mission: "Rangoon (May 1949)"
   treaties: ["standing rice contract"]
   interests: [Kerala's main rice supplier, Malayalis in Burma (returns drawn 1948)]
-  next: "the 1954 rice contract (the Asian rice market turning to glut)"
+  next: "the 1955 rice contract (1954 renewed in full, in the glut; approved 2026-11-03)"
   policy_1949: "Upgrade to a resident legation in Rangoon; standing rice contract"
   record_1950_53:
     - "1950-06: about half the contract arrives; the import cap cut to three-quarters (1950/06)"
@@ -86,7 +86,7 @@ siam:
   level: "TODO: not in canon"
   treaties: ["government-to-government rice contract, renewed yearly"]
   interests: [Kerala's second rice source]
-  next: "the 1954 rice contract"
+  next: "the 1955 rice contract (1954 renewed; approved 2026-11-03)"
   record_1950_53:
     - "1949: a Siamese contract of 60,000 t as second source (1949 entry under burma)"
     - "1950-04: renewed for about 60,000 t (1950/04)"
@@ -131,7 +131,7 @@ france:
   mission: Paris (1948, P7)
   treaties: []
   interests: [Mahé (France agreed in principle to a referendum, Jun 1948), the rare-earths plant's French technical partner (Nov 1951)]
-  next: "Mahé: France silent while it talks to India (Oct 1953); the next check is TODO in canon"
+  next: "Mahé passed to India on 1 Nov 1954 (de facto); de jure cession is India's business with France; Kerala's Mahé questions are now with India"
   record_1950_53:
     - "1950-06: France cancels the Mahé referendum promised for 1950 and offers talks on a transfer instead (draw p 0.10; 1950/06)"
     - "1951 policy (approved F1 a): accept talks for a treaty of cession"
@@ -173,7 +173,7 @@ canada:
   record_1950_53:
     - "1951-08: Sengulam starts on the Development Fund's money while Canada considers its share (1951/08)"
     - "1952-10: Canada's Colombo Plan equipment grant for Sengulam granted (draw p 0.35; 1952/10)"
-  note: "Resolved (user, 2026-11-03): the 1952 grant stands; the 1953/02 'decline' was an engine fault (A-NG6) and is removed. The approved World books the grant in 1954-01"
+  note: "1954: Canada paid its 15% of Sengulam (Jan); deferred its aid for the Sengulam-Alwaye-Trivandrum transmission line at Ottawa (Oct; approved 2026-11-03). Resolved (user, 2026-11-03): the 1952 grant stands; the 1953/02 'decline' was an engine fault (A-NG6) and is removed. The approved World books the grant in 1954-01"
 
 new_zealand:
   recognised: "TODO: not in canon"

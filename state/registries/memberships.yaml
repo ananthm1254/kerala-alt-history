@@ -27,4 +27,4 @@ fifa:          {name: FIFA, exists_from: 1904, status: member, since: "1950-06",
 afc:           {name: Asian Football Confederation, exists_from: 1954, status: undecided}
 icc:           {name: International Cricket Council (Imperial Cricket Conference to 1965; associates from 1965), exists_from: 1965, status: undecided, note: "Associate first; Test status like Ceylon (1981) is a later draw"}
 saf:           {name: South Asian Sports Federation (South Asian Games), exists_from: 1983, status: undecided}
-fide:          {name: FIDE (world chess federation), exists_from: 1924, status: undecided, note: "1952: no application and no Olympiad team that year (F4 a, timeline/1952/_year.md)"}
+fide:          {name: FIDE (world chess federation), exists_from: 1924, status: member, since: "1954-09", history: [{from: "1954-09", status: member}], note: "1952: no application (F4 a). Joined 1954 (F3 a, approved 2026-11-03; timeline/1954/09.md); no team at Amsterdam 1954; first Olympiad team planned for 1956"}
