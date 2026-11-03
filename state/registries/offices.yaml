@@ -1,27 +1,45 @@
 # Who holds each office, with dates. The single source for "who was PM in March 1953".
 # Each office has a `holders` list (newest last). Dates are ISO; use YYYY or YYYY-MM when the day is not in canon.
 # Updated at each month's close from the government, elections and crown engines.
+# Caught up to 1 January 1954 on 2026-11-03 from the approved month pages (timeline/1950-1953), the year files and
+# the approved World roster (sim/runs/world-1953-01_1953-12-steer-s1953/world_approved). No new canon; gaps are TODO.
 
 head_of_state:
   title: Maharaja of Travancore and Kerala
   holders:
-    - {name: Chithira Thirunal, from: "1924", full_powers: "1931-11-06", note: "Constitutional monarch of sovereign Kerala from 1947-08-15"}
+    - {name: Chithira Thirunal, from: "1924", full_powers: "1931-11-06", note: "Constitutional monarch of sovereign Kerala from 1947-08-15; constitutional monarchy with written reserve powers confirmed by the Constitution (chapter adopted 1950-02-20, timeline/1950/02.md)"}
 
 prime_minister:
   title: Prime Minister of Kerala
   holders:
-    - {name: Pattom A. Thanu Pillai, party: Kerala State Congress, from: "1946", note: "First PM after the 1946 universal-franchise election; month not fixed in canon"}
+    - {name: Pattom A. Thanu Pillai, party: Kerala State Congress, from: "1946", note: "First PM after the 1946 universal-franchise election; month not fixed in canon. Continued after the February 1951 general election (approved G1 a, timeline/1951/02.md); a CPK no-confidence motion lost 62-91 (1951-11-14, timeline/1951/11.md); in office at 1 Jan 1954 (state/world-state.md)"}
 
 legislature:
   assembly:
     seats: 160
-    system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated)
-    last_general_election: "1946-02"   # February 1946 (user 2026-10-20, D8)
+    system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated). FPTP written into the Constitution (Art. 77; chapter 1951-03-20, timeline/1951/03.md), so MMP needs an Art. 200 amendment; the MMP bill waits for 1956 (state/world-state.md, 1 Jan 1954)
+    last_general_election: "1951-02"   # February 1951: KSC 97, CPK 37, LIST 22, ML 4, LOY 0 (turnout 76%; timeline/1951/02.md). Polling day not in canon (TODO). Earlier: February 1946 (user 2026-10-20, D8)
     term_years: 5           # approved 2026-10-20 (D8); earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46
     term_status: approved
+    by_elections:           # seat changes in the 1951 House (state/world-state.md, 1 Jan 1953 and 1 Jan 1954)
+      - {seat: Nedumangad, date: "1952-02", winner: V. Sankaran Panicker, party: KSC, result: hold}
+      - {seat: Nilambur, date: "1952-09", winner: E. Pocker Koya, party: CPK, result: hold, cause: "death of O. Kunhiraman Channar (1952-05)"}
+      - {seat: Thrithala, date: "1953-08", winner: O. Karunakaran, party: CPK, result: hold, cause: "death of T. R. Kandan (1953-04)"}
   state_council:
-    seats: 37               # Kerala Constitution Act 1932 (real model: Sri Chitra State Council)
-    note: "How it is chosen after 1947 is open"
+    seats: 37               # Kerala Constitution Act 1932 (real model: Sri Chitra State Council). Kept because sim/kerala_sim/legislature/params.py reads it
+    note: "Superseded by the Senate of Kerala (below) under the Constitution in force 1951-09-25; the 1932 council is history after that"
+  senate:
+    seats: 50               # Constitution Art. 51 (chapter adopted 1951-01-20, carried 131-13; timeline/1951/01.md)
+    elected: 35             # single transferable vote by division: Travancore 16, Malabar 11, Cochin 4, Canara 4
+    nominated: 15           # by the Maharaja on the Prime Minister's advice (Art. 52); nominees vote with the advising party
+    first_election: "1953-03-01"   # timeline/1953/03.md; first sat March 1953
+    terms: "Half retire in March 1956 (25 seats: 18 elected, 7 nominated), the rest in March 1959"
+    composition_1953: {KSC: 28, LIST: 10, CPK: 6, IND: 2, LOY: 2, ML: 2}   # KSC 13 elected + 15 nominated
+
+constitution:
+  adopted: "1951-07-25"     # by the Constituent Assembly (the sitting Assembly), 120-29, no plebiscite (timeline/1951/07.md)
+  in_force: "1951-09-25"
+  articles: 215             # 17 Parts, 5 Schedules (wiki/acts/constitution-of-kerala*.md)
 
 fiscal_year:
   start_month: 8            # the Malayalam-era year from 1 Chingam (mid-August); budget in July (user 2026-10-20, D7)
@@ -29,21 +47,97 @@ fiscal_year:
   note: "The start month of Travancore's real budget year is not confirmed by a source"
 
 cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
-  - {office: "Prime Minister; Foreign Affairs; Defence", name: Pattom A. Thanu Pillai, from: "1947-08-15"}
-  - {office: Finance, name: T. M. Varghese, from: "1947-08-15"}
-  - {office: Home, name: C. Kesavan, from: "1947-08-15"}
-  - {office: Revenue and Land, name: K. Kelappan, from: "1947-08-15"}
-  - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); approved 2026-10-20"}
-  - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", note: "approved 2026-10-20"}
-  - {office: Education, name: A. J. John, from: "1947-08-15"}
-  - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15"}
-  - {office: Health, name: M. Mammu Haji, from: "1947-08-15"}
-  - {office: Public Works, name: N. P. Raman, from: "1947-08-15"}
+  - {office: "Prime Minister; Foreign Affairs; Defence", name: Pattom A. Thanu Pillai, from: "1947-08-15", seat: Thiruvananthapuram}
+  - {office: Finance, name: T. M. Varghese, from: "1947-08-15", seat: Kunnathunad}
+  - {office: Home, name: C. Kesavan, from: "1947-08-15", seat: Eravipuram}
+  - {office: Revenue and Land, name: K. Kelappan, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election and left the cabinet when the new House met (timeline/1951/03.md)"}
+  - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); approved 2026-10-20. Senator for Cochin (KSC) from 1953-03-01"}
+  - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", seat: Angamaly, note: "approved 2026-10-20"}
+  - {office: Education, name: A. J. John, from: "1947-08-15", seat: Vaikom}
+  - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15", seat: Tarur}
+  - {office: Health, name: M. Mammu Haji, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md)"}
+  - {office: Public Works, name: N. P. Raman, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md); nominated senator (KSC) from 1953-03-01"}
+  - {office: Revenue and Land, name: E. K. Padmanabhan Kartha, from: "1951-03-01", seat: Taliparamba, note: "Simulated member (◆), Claude's choice inside approved G1 (timeline/1951/_year.md); approved 2026-10-23"}
+  - {office: Public Works, name: E. Kesavan, from: "1951-03-01", seat: Balussery, note: "Simulated member (◆); approved 2026-10-23"}
+  - {office: Health, name: O. E. Usman Saheb, from: "1951-03-01", seat: Belthangady, note: "Simulated member (◆), Canara's first minister; approved 2026-10-23"}
+  # At 1 Jan 1954 the cabinet is these nine (the 1953 World roster, legislature_state.json); no change after 1951-03-01.
 
 speaker:
   title: Speaker of the Assembly
   holders:
-  - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949)"}
+  - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", seat: Nemom, note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949). Speaker in the approved 1953 roster. TODO: his election by the 1951 House is not recorded in the month pages (the 1951 year file left it to the engine)"}
+deputy_speaker: {holders: [], note: "TODO: not named in canon"}
+
+senate_presiding_officers:
+  note: "TODO: the Chairman and Deputy Chairman of the Senate (Art. 53) are not named in canon"
+
+senate:
+  title: Senator of Kerala
+  # The first Senate, elected and nominated 1 March 1953 (run world-1953-01_1953-12-steer-s1953, legislature state
+  # `senate.members`; table in collab/scratch/1953-months/senate-1953.md). term_to: end of term. marker: R real, ◆ invented.
+  holders:
+    - {name: A. Parameswaran Panicker, party: CPK, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: R. N. Ibrahim Sahib, party: CPK, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: C. M. Jacob Kurian, party: LIST, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: M. Kunhan, party: LIST, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: O. T. Ali, party: LIST, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: T. Chathu Vaidyar, party: LIST, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: T. P. Abraham Chacko, party: LIST, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: N. Sreekumar Nambisan, party: IND, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: O. Varghese Varkey, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: P. A. John Chacko, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: P. Govindan Nair, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: P. Velayudhan, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: T. Thomas Gnanamuthu, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: V. Thomas Pothen, party: KSC, seat: Travancore, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: A. K. Kumaran, party: LOY, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: G. O. Raghavan Vaidyar, party: LOY, seat: Travancore, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: G. P. Kunjan, party: LIST, seat: Cochin, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: O. S. Ouseph Joseph, party: LIST, seat: Cochin, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: P. C. Ouseph Mathai, party: KSC, seat: Cochin, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: Panampilly Govinda Menon, party: KSC, seat: Cochin, from: "1953-03-01", term_to: "1959-03", marker: R}
+    - {name: A. George Chacko, party: CPK, seat: Malabar, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: E. M. S. Namboodiripad, party: CPK, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: R}
+    - {name: O. Narayanan Nair, party: CPK, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: P. N. Vijayan Channar, party: CPK, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: O. Chathu, party: LIST, seat: Malabar, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: S. Thomas Varkey, party: LIST, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: M. Balakrishnan Kartha, party: IND, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: A. N. Mammu Sahib, party: KSC, seat: Malabar, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: C. R. Moideen Kutty, party: KSC, seat: Malabar, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: R. S. Kurian Kurian, party: KSC, seat: Malabar, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: S. Seethi Moulavi, party: ML, seat: Malabar, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: K. R. Varghese D'Souza, party: LIST, seat: Canara, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: R. K. Krishna Bhat, party: KSC, seat: Canara, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: S. Ayisha Saheb, party: KSC, seat: Canara, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: S. Muhammad Saheb, party: ML, seat: Canara, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: E. Sukumaran, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: G. Bhaskaran Asan, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: G. Mammu Sahib, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: K. R. Krishna Shetty, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: M. George Pothen, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: M. P. Parameswaran Panicker, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: M. R. Narayana Kamath, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: M. Ramachandran Unnithan, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: N. Abraham Devadoss, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: N. P. Raman, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆, note: "The former Public Works minister (1947-51); marked ◆ in the politicians registry"}
+    - {name: P. R. Ahmed Sahib, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: R. Kali Kannan, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: S. Kunhan, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1956-03", marker: ◆}
+    - {name: S. O. Raghavan Kurup, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+    - {name: T. K. Chadayan, party: KSC, seat: Nominated, from: "1953-03-01", term_to: "1959-03", marker: ◆}
+
+planning_board:
+  title: Kerala Planning Board
+  note: "Decided March 1952, in force May 1952 (approved J3a; timeline/1952/03.md, 1952/05.md). Advisory; the Prime Minister chairs. Team in office from January 1953 (approved B1-B3; timeline/1953/01.md, 1953/07.md). Drafted the First Five-Year Plan (Aug 1953 - Jul 1958)"
+  holders:
+    - {office: Chairman, name: Pattom A. Thanu Pillai, from: "1952-05", note: "ex officio as Prime Minister"}
+    - {office: Deputy chairman, name: P. J. Thomas, from: "1953-01", marker: ◇}
+    - {office: Chief of the economic division, name: K. N. Raj, from: "1953-01", marker: ◇}
+    - {office: Member (industry), name: V. Subramania Iyer, from: "1953-01", marker: ◆, note: "director of research, KIRI"}
+    - {office: Member (agriculture), name: M. A. Kunhi Moosa, from: "1953-01", marker: ◆, note: "deputy director of agriculture, Malabar"}
+    - {office: Member (labour), name: C. J. Varkey, from: "1953-01", marker: ◆, note: "conciliation officer"}
+
 state_council:
-  composition: "open for the user; the legislature engine's default (A-LG-K2): 22 elected by local bodies, 15 Crown nominees on the government's advice; 6-month delaying power"
-crown_reserve_powers: "open for the user; engine default (A-LG-K1): assent never refused for ordinary bills; 3% chance of returning a bill that cuts the Crown's powers"
+  composition: "Settled by the Constitution: replaced by the 50-seat Senate (legislature.senate above; chapter adopted 1951-01-20). The legislature engine's old default (A-LG-K2: 22 elected by local bodies, 15 Crown nominees, 6-month delaying power) applied only before 1953"
+crown_reserve_powers: "Constitution: constitutional monarchy with written reserve powers (chapter adopted 1950-02-20, timeline/1950/02.md). Engine default (A-LG-K1): assent never refused for ordinary bills; 3% chance of returning a bill that cuts the Crown's powers"

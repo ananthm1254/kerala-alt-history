@@ -2,6 +2,8 @@
 # Created 2026-10-22 for the 1949 proposal; the 1949 policies (approved 2026-10-22) are under `policy_1949` and take
 # effect in the month runs, which update level and mission when they happen. Entries hold approved canon only; proposals live in the year file until
 # approved. Change an entry only with an approved decision or a canon run, and log it in state/decisions.md.
+# Caught up to 1 January 1954 on 2026-11-03: `record_1950_53` lists the approved policies and outcomes of 1950-53 with
+# their month page (timeline/YYYY/MM.md); no new canon. Conflicts found between pages are marked TODO, not resolved.
 #
 # recognised: date Kerala recognised the state (or "undecided")
 # level:      none | non-resident (envoy accredited from another post) | trade (trade commissioner) | legation | embassy
@@ -9,43 +11,88 @@
 # mission:    Kerala's post in that country; their_mission: theirs in Kerala (Thiruvananthapuram, or a consulate in Kochi)
 # interests:  why the relationship matters to Kerala (trade, diaspora, security, religion)
 # next:       the next decision or check, with its year
+# record_1950_53: approved policy and outcomes, oldest first
 
 india:
   recognised: "1947-08-15"
   level: embassy
   mission: New Delhi (1948, P7)
   their_mission: Thiruvananthapuram (assumed with the treaty; the form is not yet canon)
-  treaties: ["Treaty of Friendship, 15 Aug 1947; working terms Dec 1947 (own tariff, free trade, semi-open border, Periyar lease, rupee legal tender to 15 Aug 1950, Malabar-Canara railway purchase)"]
+  treaties: ["Treaty of Friendship, 15 Aug 1947; working terms Dec 1947 (own tariff, free trade, semi-open border, Periyar lease, rupee legal tender to 15 Aug 1950, Malabar-Canara railway purchase); confirmed by an exchange of letters after India became a republic (Feb 1950)"]
   interests: [trade (most of Kerala's), the border and the travel permit, the rupee peg, the Periyar lease, the language border, UN sponsorship]
-  next: "1949: the devaluation; the linguistic-states report; the Indian rupee's legal tender ends Aug 1950"
+  next: "1954: India's States Reorganisation Commission (announced 22 Dec 1953); Kerala's offer of talks on minorities under the Treaty of Friendship"
+  record_1950_53:
+    - "1950-02: the Treaty of Friendship binds the Republic as it bound the Dominion, confirmed by an exchange of letters (draw p 0.70; 1950/02)"
+    - "1950-06: India accepts the end of the Indian rupee's legal tender in Kerala (Aug 1950) and the new dollar par, with a swap line between the Reserve Banks (1950/06)"
+    - "1950-06: no objection to a Kerala legation in Karachi after the Liaquat-Nehru pact (1950/06)"
+    - "1951-06: told in advance of Kerala's Mahé talks with France: no objection, Mahé is inside Kerala (1951/06)"
+    - "1951-09: told beforehand that Kerala will sign the Japanese peace treaty; Delhi notes the difference without protest (1951/09)"
+    - "1952: India's first general election watched as a neighbour; no Kerala seats (1952/01-05)"
+    - "1953-10: Andhra State formed (R); the Tamil-taluk and Kannada-Tulu movements treat it as news (1953/10)"
+    - "1953-12: after the SRC's announcement Kerala states its frontiers are not a matter for an Indian commission and offers talks on minorities on both sides under the Treaty of Friendship (approved D1; 1953/12)"
 
 pakistan:
   recognised: "1947-08-15"
-  level: "trade (non-resident minister: the Colombo envoy)"
-  mission: "Karachi trade commission (May 1949)"
-  their_mission: none
-  treaties: []
+  level: "TODO (conflict): legation from Jul 1950 per timeline/1950/07.md and 1950/_year.md (P1 a), but 1952/07 and 1953/07 draw 'raising the Karachi trade commission to a legation' and defer it"
+  mission: "Karachi trade commission (May 1949); a legation from Jul 1950 per 1950/07 (see level)"
+  their_mission: "none to 1950; a legation in Thiruvananthapuram from Jul 1950 per 1950/07 (same conflict)"
+  treaties: ["arrangement for Kerala's own goods under certificates of origin (Sep 1951)"]
   interests: [about 2,700 Malabar Muslims emigrated to Karachi (1947-48 draw), Kashmir at the UN, trade (no study yet), the Muslim League's ties, transit to India across the semi-open border]
-  next: "Pakistan asked for full legations (May 1949), deferred; the trade arrangement deferred after Indian objections (Nov 1949); first check: the Liaquat-Nehru pact (Apr 1950)"
+  next: "Settle the legation conflict (above); the emigrants' citizenship window closed Aug 1952 (policy_1949)"
   policy_1949: "Trade commissioner in Karachi, Colombo envoy accredited; Kashmir: back the UNCIP resolutions, no side on the merits; emigrants keep citizenship until they take Pakistan's or Aug 1952; no evacuee law; visa list shared with India; trade in Kerala goods under rules of origin"
+  record_1950_53:
+    - "1950 policy (approved P1 a, P2 a): legations after the Liaquat-Nehru pact (8 Apr 1950), the Colombo envoy's accreditation to Karachi ended; trade talks reopened, India consulted first"
+    - "1950-07: the Karachi trade commission becomes a legation, and Pakistan's in Thiruvananthapuram too (1950/07)"
+    - "1950-09: the trade talks are dropped; India's own trade war goes on (draw; 1950/09)"
+    - "1950-12: about 380 Malayalis came back from Pakistan on Kerala passports (1950/12)"
+    - "1951 policy (approved F5 a): reopen talks for Kerala's own goods after the India-Pakistan agreement of 25 Feb 1951, India told first"
+    - "1951-09: the arrangement for Kerala's own goods is signed under certificates of origin (draw p 0.50; 1951/09)"
+    - "1951-10: condolences on Liaquat Ali Khan's assassination (1951/10)"
+    - "1952-07: raising the Karachi trade commission to a legation deferred (draw: agreed 0.30, deferred 0.70; 1952/07)"
+    - "1953-07: after Bogra replaced Nazimuddin, the legation proposal deferred again (agreed 0.35, deferred 0.65; 1953/07)"
 
 ceylon:
   recognised: "1948-02-04"
   level: legation
   mission: Colombo (1948, P7)
-  treaties: []
+  treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: "Talks on Malayalis stalled (Aug 1949); Ceylon franchise act Nov 1949"
+  next: "TODO: no Ceylon decision is set for 1954 in canon"
   policy_1949: "Talks on the status of long-resident Malayalis; Kerala takes back registrants"
+  record_1950_53:
+    - "1950-08: talks on the Malayalis stall again (1950/08)"
+    - "1950-12: about 1,090 Malayalis returned from Ceylon under the registration scheme (1950/12)"
+    - "1951-08: the talks end in an exchange of letters (1951/08)"
+    - "1952-12: Ceylon's rice-rubber pact with China: Kerala makes no comment (approved F5 a; 1952/12)"
+    - "1953: the August hartal and Kotelawala's succession in October are real-world context (1953/10)"
 
 burma:
   recognised: "1948-01-04"
   level: legation
   mission: "Rangoon (May 1949)"
-  treaties: []
+  treaties: ["standing rice contract"]
   interests: [Kerala's main rice supplier, Malayalis in Burma (returns drawn 1948)]
-  next: "Deliveries in 1949: most of the contract, late (Karen war); a Siamese contract (60,000 t) as second source"
+  next: "the 1954 rice contract (the Asian rice market turning to glut)"
   policy_1949: "Upgrade to a resident legation in Rangoon; standing rice contract"
+  record_1950_53:
+    - "1950-06: about half the contract arrives; the import cap cut to three-quarters (1950/06)"
+    - "1950-12: about 940 Malayalis returned from Burma (1950/12)"
+    - "1951-04: about half the contract (1951/04)"
+    - "1952-04: the contract cut to about half; import cap stays at 75% of need (1952/04)"
+    - "1953-03: the contract filled in most part (1953/03)"
+
+siam:
+  recognised: "TODO: date not in canon (a government-to-government rice contract since 1949)"
+  level: "TODO: not in canon"
+  treaties: ["government-to-government rice contract, renewed yearly"]
+  interests: [Kerala's second rice source]
+  next: "the 1954 rice contract"
+  record_1950_53:
+    - "1949: a Siamese contract of 60,000 t as second source (1949 entry under burma)"
+    - "1950-04: renewed for about 60,000 t (1950/04)"
+    - "1951-06: renewed (1951/06)"
+    - "1952-06: renewed (1952/06)"
+    - "1953-06: renewed, not at the cheaper price (1953/06)"
 
 united_kingdom:
   recognised: "1947-08-15"
@@ -53,45 +100,98 @@ united_kingdom:
   mission: London (1948, P7)
   treaties: ["treaty relations replacing paramountcy (form not yet canon)"]
   interests: [the sterling area, the monazite plant partner (Oct 1948), tea and rubber estates (about half European-owned), the Commonwealth question]
-  next: "Commonwealth member since Oct 1949; devalued with sterling and India 19 Sep 1949"
+  next: "TODO: no UK decision is set for 1954 in canon"
   policy_1949: "Apply to the Commonwealth in May 1949 (K7 draw: admitted 1949-50); follow the September devaluation"
+  record_1950_53:
+    - "1950-01: Kerala a full participant at the Colombo conference of Commonwealth foreign ministers (1950/01)"
+    - "1951-12: no private word from Washington or London about the Communist Party (draw: none; 1951/12)"
+    - "1952-02: court mourning for George VI; Kerala recognises Elizabeth II as Head of the Commonwealth (approved F2 a; 1952/02)"
+    - "1953-06: the Maharaja at the coronation (2 Jun) and Pattom at the Commonwealth Prime Ministers' conference (3-9 Jun) (approved E2 a; 1953/06)"
 
 united_states:
   recognised: "1947-08-15"
   level: legation
   mission: Washington (1948, P7)
-  treaties: []
+  treaties: ["Point Four technical-aid agreement for public health and fisheries (Jul 1950)", "civil-use thorium purchase contract (Nov 1950)", "wheat loan with no monazite link (Jul 1951)"]
   interests: [the dollar market for pepper, cashew and coir; thorium interest]
-  next: "Point Four technical aid agreed in principle for 1950; asked to buy thorium (Oct 1949): civil-use sales only"
+  next: "TODO: no US decision is set for 1954 in canon; Atoms for Peace welcomed (Dec 1953), no atomic programme before the 1955 Geneva conference (approved E6)"
   policy_1949: "Point Four technical aid for public health and fisheries only; no military clause"
+  record_1950_53:
+    - "1950-07: the Point Four agreement signed for public health and fisheries (draw p 0.60; 1950/07)"
+    - "1950-11: the US accepts Kerala's civil-use-only terms with a civil-use thorium purchase contract (1950/11)"
+    - "1951-07: a US wheat loan with no link; the thorium contract unchanged (approved F3 a; 1951/07)"
+    - "1951-12: no private word about the Communist Party (1951/12)"
+    - "1952-03: a further technical co-operation agreement ends in talks only (1952/03)"
+    - "1953-04: Point Four again, under Eisenhower: talks only (draw; 1953/04)"
+    - "1953-12: Atoms for Peace welcomed (approved E6; 1953/12)"
 
 france:
   recognised: "1947-08-15"
   level: legation
   mission: Paris (1948, P7)
   treaties: []
-  interests: [Mahé (France agreed in principle to a referendum, Jun 1948)]
-  next: "Mahé: France named a referendum date in 1950 (Aug 1949)"
+  interests: [Mahé (France agreed in principle to a referendum, Jun 1948), the rare-earths plant's French technical partner (Nov 1951)]
+  next: "Mahé: France silent while it talks to India (Oct 1953); the next check is TODO in canon"
+  record_1950_53:
+    - "1950-06: France cancels the Mahé referendum promised for 1950 and offers talks on a transfer instead (draw p 0.10; 1950/06)"
+    - "1951 policy (approved F1 a): accept talks for a treaty of cession"
+    - "1951-10: France withdraws the offer; Mahé stays French (draw p 0.20; 1951/10)"
+    - "1951-11: a French firm wins the rare-earths plant tender, with supplier credit for 30% of the cost (approved D3; 1951/11)"
+    - "1952-10: France ties Mahé to its talks with India (1952/10)"
+    - "1953-07: the Alwaye rare-earths and thorium plant opens with its French technical partner (1953/07)"
+    - "1953-10: France's answer while it talks to India: silence (1953/10)"
 
 soviet_union:
   recognised: "1948"
   level: non-resident (the London envoy accredited, Mar 1949)
   mission: none
-  treaties: []
+  treaties: ["small barter agreement (Nov 1953)"]
   interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium]
-  next: "1949: whether to exchange envoys; the Soviet atomic test (Aug) raises thorium interest"
+  next: "TODO: whether to exchange resident envoys is still open in canon"
   policy_1949: "Non-resident: the London envoy accredited to Moscow"
   note: "Canon says only that Kerala 'opened relations with Moscow' in 1948 (timeline/1948/08.md); the level is set here as non-resident pending a decision"
+  record_1950_53:
+    - "1953-11: after Stalin's death and Malenkov's talk of peaceful coexistence, a small barter agreement (1953/11); it reaches the CPK as news, its line unchanged (approved F2)"
 
-# Not yet decided (no canon). The 1949 proposal raises the ones marked 1949.
-china: {recognised: "decided: early Jan 1950 (Dec 1949 cabinet record)", interests: [the civil war's end; the People's Republic (Oct 1949)], next: "1949-50: recognition of the People's Republic", policy_1949: "Recognise the People's Republic in early Jan 1950 (after India)"}
-indonesia: {recognised: "1949-12-27", interests: [Asian solidarity, the New Delhi conference (Jan 1949)], next: "1949: the New Delhi conference; recognition at the transfer of sovereignty (Dec)", policy_1949: "Attend the New Delhi conference (Jan 1949); recognise at the transfer of sovereignty (27 Dec 1949)"}
-israel: {recognised: undecided, interests: [the Cochin Jews' emigration, Arab and Muslim opinion in Malabar], next: "1949: recognition and the Cochin Jews' emigration", policy_1949: "Recognise with India (1950), no mission; Cochin Jews free to emigrate with their property's value"}
-holy_see: {recognised: "1949-10", level: "legation (the internuncio in New Delhi accredited)", interests: [Kerala's Catholics (Syro-Malabar and Latin)], next: "1949: diplomatic relations", policy_1949: "Diplomatic relations in 1949, nuncio in New Delhi accredited non-resident"}
-saudi_arabia: {recognised: "1949-08", level: "seasonal Hajj officer at Jeddah", interests: [the Hajj from Malabar], next: "1949: a Hajj arrangement", policy_1949: "Recognise; Kerala Hajj Committee; seasonal Hajj officer in Jeddah; sailings via Bombay by arrangement with India"}
+japan:
+  recognised: "TODO: date not in canon (peace treaty signed 1951-09-08)"
+  level: "TODO: not in canon"
+  treaties: ["Treaty of Peace with Japan, San Francisco, signed 8 Sep 1951 with a declaration against foreign bases and for Japan's early UN entry (approved F2 c; 1951/09); in force 28 Apr 1952", "most-favoured-nation treatment (Sep 1952; 1952/09)"]
+  interests: [trade]
+  next: "TODO"
+
+norway:
+  recognised: "TODO: not in canon"
+  level: "TODO: not in canon"
+  treaties: ["Kerala's own agreement for the Indo-Norwegian Fisheries Project at Neendakara and Sakthikulangara, in force Nov 1952 (fork p 0.54; 1952/10-11)"]
+  interests: [fisheries]
+
+canada:
+  recognised: "TODO: not in canon"
+  level: "TODO: not in canon"
+  interests: [Colombo Plan aid for the Sengulam hydro scheme]
+  record_1950_53:
+    - "1951-08: Sengulam starts on the Development Fund's money while Canada considers its share (1951/08)"
+    - "1952-10: Canada's Colombo Plan equipment grant for Sengulam granted (draw p 0.35; 1952/10)"
+    - "1953-02: Canada declines the Sengulam share; the Development Fund pays it (1953/02)"
+  note: "TODO (conflict): 1952/10 and the 1953 State section say the grant was made; 1953/02 says Canada declined. Not resolved here"
+
+new_zealand:
+  recognised: "TODO: not in canon"
+  interests: [Colombo Plan aid for the Calicut Medical College]
+  record_1950_53:
+    - "1952-08: the Calicut Medical College waits for New Zealand's aid (1952/08)"
+    - "1953-03: the grant is declined (draw p 0.70 declined; 1953/03)"
+
+# Not yet decided (no canon) when the file was made; the 1949 proposal raised the ones marked 1949. Short form.
+china: {recognised: "1950-01-06", level: "chargé d'affaires (exchanged May 1950; kept Jun 1951)", interests: [the civil war's end; the People's Republic (Oct 1949)], next: "TODO: no step after Jun 1951 in canon", policy_1949: "Recognise the People's Republic in early Jan 1950 (after India)", record_1950_53: ["1950-01-06: recognised (F6; 1950/01)", "1950-05: Beijing accepts relations at chargé level only, as with Britain (1950/05)", "1950-09: Kerala votes for India's resolution to seat the People's Republic at the UN; lost (P4 a; 1950/09)", "1951-06: chargé level kept (draw p 0.80; 1951/06)"]}
+indonesia: {recognised: "1949-12-27", interests: [Asian solidarity, the New Delhi conference (Jan 1949)], next: "TODO: nothing in canon 1950-53", policy_1949: "Attend the New Delhi conference (Jan 1949); recognise at the transfer of sovereignty (27 Dec 1949)"}
+israel: {recognised: "1950-09-17", level: none, interests: [the Cochin Jews' emigration, Arab and Muslim opinion in Malabar], next: "TODO: nothing further in canon", policy_1949: "Recognise with India (1950), no mission; Cochin Jews free to emigrate with their property's value", record_1950_53: ["1950-09-17: recognised the same day as India, without a mission (approved F7; 1950/09)"]}
+holy_see: {recognised: "1949-10", level: "legation (the internuncio in New Delhi accredited)", interests: [Kerala's Catholics (Syro-Malabar and Latin)], next: "TODO: nothing in canon 1950-53", policy_1949: "Diplomatic relations in 1949, nuncio in New Delhi accredited non-resident"}
+saudi_arabia: {recognised: "1949-08", level: "seasonal Hajj officer at Jeddah", interests: [the Hajj from Malabar], next: "the yearly Hajj", policy_1949: "Recognise; Kerala Hajj Committee; seasonal Hajj officer in Jeddah; sailings via Bombay by arrangement with India", record_1950_53: ["1950-09: about 300 pilgrims made the Hajj (draw; 1950/09)", "1951-53: TODO, pilgrim numbers not in the month pages"]}
 nepal: {recognised: undecided}
 afghanistan: {recognised: undecided}
 netherlands: {recognised: undecided, interests: [historic ties; Indonesia]}
 portugal: {recognised: undecided, interests: [Goa, Malayalis in Goa]}
-malaya_singapore: {recognised: "British colonies (no recognition question)", mission: "trade and welfare commissioner, Singapore (Jun 1949)", interests: [Malayali estate workers and clerks; the Emergency], next: "a trade and welfare commissioner in Singapore", policy_1949: "A trade and welfare commissioner in Singapore"}
+malaya_singapore: {recognised: "British colonies (no recognition question)", mission: "trade and welfare commissioner, Singapore (Jun 1949)", interests: [Malayali estate workers and clerks; the Emergency], next: "TODO: nothing set in canon", policy_1949: "A trade and welfare commissioner in Singapore", record_1950_53: ["1950-12: about 1,920 Malayalis returned from Malaya, many from estates hit by the Emergency (1950/12)"]}
 gulf_protectorates: {recognised: "British-protected (no recognition question yet)", interests: [future labour markets (arc D)], next: "1960s"}

@@ -5,23 +5,24 @@
 # status: member | applied | observer | none | undecided
 # exists_from: the year the body exists in our history (the planner never asks before it does)
 # Change a status only with an approved decision; record it in state/decisions.md and note it here.
+# Caught up to 1 January 1954 on 2026-11-03 from the approved month pages (no new canon).
 
 un:            {name: United Nations, exists_from: 1945, status: member, since: "1948-11-22", note: "Applied Dec 1947 with India's sponsorship; Security Council Aug 1948; admitted by the General Assembly in Paris (D2 draw; month-1947-1948-s1948)"}
-commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: member, since: "1949-10", note: "Applied May 1949 after the London Declaration (F5); Assembly endorsed Aug 1949 (132-16); admitted Oct 1949 keeping its own Maharaja (draw p 0.45; month-1949-s1949)"}
+commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: member, since: "1949-10", note: "Applied May 1949 after the London Declaration (F5); Assembly endorsed Aug 1949 (132-16); admitted Oct 1949 keeping its own Maharaja (draw p 0.45; month-1949-s1949). Full participant at the Colombo conference of foreign ministers, Jan 1950 (timeline/1950/01.md); recognised Elizabeth II as Head of the Commonwealth, Feb 1952 (F2 a, timeline/1952/02.md); the Maharaja at the coronation and Pattom at the Prime Ministers' conference, Jun 1953 (E2 a, timeline/1953/06.md)"}
 nam:           {name: Non-Aligned Movement, exists_from: 1961, status: undecided, note: "Fits armed neutrality"}
 saarc:         {name: South Asian Association for Regional Cooperation, exists_from: 1985, status: undecided}
 iaea:          {name: International Atomic Energy Agency, exists_from: 1957, status: undecided, note: "Monazite and thorium"}
-who:           {name: World Health Organization, exists_from: 1948, status: member, since: "1949-06", note: "Admitted at the 2nd World Health Assembly, Rome (draw p 0.94; month-1949-s1949)"}
-imf:           {name: International Monetary Fund and World Bank, exists_from: 1945, status: member, since: "1949-09", note: "Par value that of the Indian rupee (draw p 0.61; month-1949-s1949)"}
-gatt:          {name: GATT / WTO, exists_from: 1948, status: applied, since: "1948-01", note: "Not reached at Annecy 1949 (draw p 0.36); next Torquay 1950-51"}
-colombo_plan:  {name: Colombo Plan, exists_from: 1951, status: undecided}
+who:           {name: World Health Organization, exists_from: 1948, status: member, since: "1949-06", note: "Admitted at the 2nd World Health Assembly, Rome (draw p 0.94; month-1949-s1949). No change in canon to 1953"}
+imf:           {name: International Monetary Fund and World Bank, exists_from: 1945, status: member, since: "1949-09", note: "Par value that of the Indian rupee (draw p 0.61; month-1949-s1949); peg 1:1 kept to 1953 (US$0.21). The World Bank refused a loan for the Sengulam hydro scheme, Dec 1951 (timeline/1951/12.md)"}
+gatt:          {name: GATT / WTO, exists_from: 1948, status: applied, since: "1948-01", note: "Not reached at Annecy 1949 (draw p 0.36); not admitted at Torquay, which closed 21 Apr 1951 (draw p 0.45; timeline/1951/04.md). TODO: canon to 1953 does not say whether the application stands or a new one is made"}
+colombo_plan:  {name: Colombo Plan, exists_from: 1951, status: member, since: "1950-05", note: "Joined from the start (P5 a, approved 2026-10-22): at the Colombo conference Jan 1950 and the first Consultative Committee, Sydney, May 1950, as a member (timeline/1950/01.md, 1950/05.md); the Plan began 1 Jul 1951; first year technical aid and scholarships (Dec 1951); Canada's equipment grant for Sengulam granted (Oct 1952, timeline/1952/10.md) but Canada declines the Sengulam share (Feb 1953, timeline/1953/02.md): TODO, the two pages conflict; New Zealand declined the Calicut Medical College grant (Mar 1953)"}
 
 # Sport
-ioc:           {name: International Olympic Committee (a Kerala National Olympic Committee), exists_from: 1894, status: applied, since: "1948-01", note: "Kerala Olympic Association formed Jan 1948; not recognised before London (D4 draw); first Games Helsinki 1952"}
-asian_games:   {name: Asian Games Federation (Olympic Council of Asia from 1982), exists_from: 1949, status: member, since: "1949-02-13", note: "Founding member at Patiala House, New Delhi (H2, approved 2026-10-22)"}
-cgf:           {name: Commonwealth Games Federation, exists_from: 1930, status: undecided, note: "Open since Kerala joined the Commonwealth (Oct 1949)"}
-fifa:          {name: FIFA, exists_from: 1904, status: applied, since: "1948-01", note: "Approved draw (p 0.70): admitted at the 1950 congress"}
+ioc:           {name: International Olympic Committee (a Kerala National Olympic Committee), exists_from: 1894, status: member, since: "1953-04", note: "Kerala Olympic Association formed Jan 1948; not recognised before London (D4 draw); the IOC decided in May 1952 to recognise it after Helsinki, so no 1952 team (timeline/1952/05.md); recognition of the Kerala Olympic Committee confirmed at the Mexico City meetings, 15-20 Apr 1953 (E4 a, timeline/1953/04.md)"}
+asian_games:   {name: Asian Games Federation (Olympic Council of Asia from 1982), exists_from: 1949, status: member, since: "1949-02-13", note: "Founding member at Patiala House, New Delhi (H2, approved 2026-10-22). First Asian Games, New Delhi, Mar 1951: football out in the first round, no medal (timeline/1951/03.md)"}
+cgf:           {name: Commonwealth Games Federation, exists_from: 1930, status: member, since: "1953-06", note: "Applied 1953 (E3 a); admitted Jun 1953 (draw p 0.75; timeline/1953/06.md); Vancouver 1954 possible"}
+fifa:          {name: FIFA, exists_from: 1904, status: member, since: "1950-06", note: "Applied Jan 1948; the Kerala Football Association admitted at the Rio de Janeiro congress, 22-23 Jun 1950 (the 1949 draw, p 0.70; timeline/1950/06.md, 1950/_year.md)"}
 afc:           {name: Asian Football Confederation, exists_from: 1954, status: undecided}
 icc:           {name: International Cricket Council (Imperial Cricket Conference to 1965; associates from 1965), exists_from: 1965, status: undecided, note: "Associate first; Test status like Ceylon (1981) is a later draw"}
 saf:           {name: South Asian Sports Federation (South Asian Games), exists_from: 1983, status: undecided}
-fide:          {name: FIDE (world chess federation), exists_from: 1924, status: undecided}
+fide:          {name: FIDE (world chess federation), exists_from: 1924, status: undecided, note: "1952: no application and no Olympiad team that year (F4 a, timeline/1952/_year.md)"}
