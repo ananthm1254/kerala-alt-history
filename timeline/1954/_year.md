@@ -266,8 +266,9 @@ From 1952 the annual engines run inside the World and close their year in Decemb
 *Why the growth gap narrows (Claude, 2026-11-03):* real growth rises from 1.4% to 2.6%, mostly from the growth refit (A-EC-G3: productivity
 +1 point a year from 1954, fitted to Kerala's real state income, about 2.3% a year 1950–51 to 1960–61, T-0088). It still falls just short of the
 population's 2.75%, so real income per head is flat (−0.1%). The population engine's growth is above real Kerala's 1951–61 rate (about 2.2% a
-year): births at 43.4 per 1,000 are the main reason. That is a calibration question for the demography engine, not for 1954, and it is logged
-as an open point (A-DM-G1).
+year): births at 43.4 per 1,000 are the main reason. Checked against K. C. Zachariah (1998, *Demography India*, Table 2): Kerala's real birth rate in 1951–61 was about 43.9, so the
+birth rate is right; the gap is a death rate below the real decade average (19.7) and no net emigration (real −0.2% a year). Kept as an
+alternate outcome of Kerala's health spending (user, 2026-11-03; A-DM-G1).
 
 **Sport:** the Kerala Defence Force XI won the 1953–54 Kerala Football League ([[April 1954]]); Malabar won the inter-division championship at
 Thrissur, 1–0 over Cochin ([[May 1954]]); Mangalore Sporting lead the 1954–55 league in December. At Manila Kerala won a swimming bronze
