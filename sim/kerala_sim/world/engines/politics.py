@@ -8,6 +8,7 @@ from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
 from ...politics import covert, leaders, report, regional
+from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
 from .. import news
@@ -304,6 +305,7 @@ class Politics(BaseEngine):
         if u_in is not None:
             inp["unemployment"] = u_in
         j1_events = self._j1_pre(world, tick, inp)
+        self._hh_pre(world, tick, inp)
         self._j2_pre(world, tick, inp)
         try:                                                    # T-0079 J3: the plan's fulfilment index enters approval (absent until the Planning Board is in force)
             inp["plan_term"] = float((world.get("~government.plan", self.key) or {}).get("term", 0.0))
@@ -555,6 +557,44 @@ class Politics(BaseEngine):
         inp["bust_distress"] = leaders.bust_push(pw.boom, ew)
         return []
 
+    # ------------------------------------------------------------------ T-0084 (D13): the household cells
+    def _hh_pre(self, world, tick: Tick, inp: dict) -> None:
+        """From the household engine's native month: D-HH-4 its class shares replace the electorate's (applied to W as a ratio against what was applied
+        before), D-HH-5 its `deprivation` replaces `bust_distress` (`boom_gap` stays). Reads the engine's published values of the month (`Households.pub`, set before this phase); nothing is read while the engine is in shadow."""
+        from .households import config as hh_config
+        if world.mode_of("households", tick.year) != "native" or self.pw is None:
+            return
+        cfg = hh_config()["politics"]
+        pub = getattr(world.by_key.get("households"), "pub", None) or {}       # households runs in `social`, before this engine: this month's values
+        if tick.label >= cfg["class_shares_from"] and pub.get("class_share") is not None:
+            self._hh_apply_classes(pub["class_share"])
+        if tick.label >= cfg["handover_from"]:
+            dep = pub.get("deprivation")
+            if dep is None:
+                dep = [[[0.0] * len(CLASSES) for _ in range(len(COMMUNITIES))] for _ in range(4)]
+            inp["deprivation"] = dep
+            inp["bust_distress"] = 0.0
+
+    def _hh_apply_classes(self, target) -> None:
+        import numpy as np
+        W, div = self.pw.E.W, self.pw.E.div
+        tgt = np.asarray(target, float)                                 # (4, C, K)
+        if getattr(self, "_hh_applied", None) is None:
+            base = np.zeros_like(tgt)
+            for d in range(4):
+                Wd = W[div == d].sum(axis=(0, 3))
+                base[d] = Wd / np.maximum(Wd.sum(axis=1, keepdims=True), 1e-300)
+            self._hh_applied = base
+        f = np.where(self._hh_applied > 0, tgt / np.maximum(self._hh_applied, 1e-300), 1.0)
+        if np.allclose(f, 1.0, atol=1e-12):
+            return
+        for s in range(W.shape[0]):
+            tot = W[s].sum(axis=(1, 2))                                  # (C,)
+            W[s] *= f[div[s]][:, :, None]
+            new = W[s].sum(axis=(1, 2))
+            W[s] *= (tot / np.maximum(new, 1e-300))[:, None, None]
+        self._hh_applied = tgt.copy()
+
     def _j2_pre(self, world, tick: Tick, inp: dict) -> None:
         """J2: set up the hidden actors at the activation month; the press tone goes to approval."""
         pw = self.pw
@@ -609,6 +649,8 @@ class Politics(BaseEngine):
         )
         if getattr(self, "_u0", None) is not None:          # no file in the approved 1949-51 saves (the steer parity test lists the files)
             (folder / "u0.json").write_text(json.dumps({"u0": self._u0}), encoding="utf-8")
+        if getattr(self, "_hh_applied", None) is not None:      # T-0084: no file before the household engine is native
+            (folder / "hh_classes.json").write_text(json.dumps(self._hh_applied.tolist()), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
@@ -633,6 +675,10 @@ class Politics(BaseEngine):
         p_news = folder / "news_active.json"
         if p_news.is_file():
             self.news_active = json.loads(p_news.read_text(encoding="utf-8"))
+        p_hh = folder / "hh_classes.json"
+        if p_hh.is_file():
+            import numpy as np
+            self._hh_applied = np.array(json.loads(p_hh.read_text(encoding="utf-8")))
         p_mmp = folder / "mmp_trigger.json"
         if p_mmp.is_file():
             data = json.loads(p_mmp.read_text(encoding="utf-8"))

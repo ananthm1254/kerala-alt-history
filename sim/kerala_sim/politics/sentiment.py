@@ -99,6 +99,9 @@ def hurts(st, inp: dict, P: dict) -> dict:
     if inp.get("bust_distress"):                               # T-0079 J1 (A-J1l..n): the same class grievance, from the bust in the export sectors' wages
         for iss, v in bust_hurts(st, float(inp["bust_distress"])).items():
             h[iss] += v
+    if inp.get("deprivation") is not None:                    # T-0084 (D13, A-HH-10): hardship from the household cells, by division x community x class
+        for iss, v in deprivation_hurts(st, inp["deprivation"]).items():
+            h[iss] += v
     for ev in inp.get("events", []):
         m = filt(st, ev.get("target"))
         for iss, size in ev.get("grievance", {}).items():
@@ -139,6 +142,27 @@ def bust_hurts(st, distress: float) -> dict:
     j[:, :, ki["worker"], :] = c["k_jobs"] * distress
     j[:, :, ki["labourer"], :] = c["k_jobs"] * distress
     return {"wages": w, "jobs": j}
+
+
+def deprivation_hurts(st, dep) -> dict:
+    """T-0084 (D13, A-HH-10): ``dep`` is the deprived share above its baseline, (division, community, class), from the household cells. It hurts on the
+    same lines as the bust distress it replaces from 1954-01 (workers and labourers on wages and jobs, smallholders a little on wages), cell by cell,
+    plus `prices` and `land` terms whose coefficients are 0 until set (params/households.yaml politics)."""
+    from ..world.engines.households import config
+    c = config()["politics"]
+    S, C, K, L, _ = st.X.shape
+    d = np.asarray(dep, float)[st.E.div] * float(c["gain"])           # (S, C, K)
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    w, j, pr, ld = (np.zeros((S, C, K, L)) for _ in range(4))
+    def put(arr, cls, coef):
+        arr[:, :, ki[cls], :] += (coef * d[:, :, ki[cls]])[..., None]
+    put(w, "worker", c["k_wages"]); put(w, "labourer", 0.8 * c["k_wages"]); put(w, "owner", c["k_small"])
+    put(j, "worker", c["k_jobs"]); put(j, "labourer", c["k_jobs"])
+    for cls in ("labourer", "worker", "tenant"):
+        put(pr, cls, c["k_prices"])
+    for cls in ("owner", "tenant"):
+        put(ld, cls, c["k_land"])
+    return {"wages": w, "jobs": j, "prices": pr, "land": ld}
 
 
 def salience(st, P: dict, events: list | None = None) -> np.ndarray:

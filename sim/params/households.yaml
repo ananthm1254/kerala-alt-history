@@ -1,0 +1,165 @@
+# Household cells v2 (T-0083/T-0084, D13). Assumptions A-HH-n are in sim/ENGINES.md. R-HH-1..3 (research/gemini/) were accepted by the user
+# on 2026-11-03 without a source check ("user-accepted"). Change a number here, never an output.
+active_from: "1952-01"
+division_order: [travancore, cochin, malabar, canara, islands]
+settlement_order: [rural, town, city]
+community_order: [savarna, avarna, dalit, christian, muslim]       # politics calls dalit "bonded"
+class_order: [owner, tenant, labourer, worker, middle, business]
+goods: [rice, other_food, clothing, fuel_light, housing_services, other]
+food_goods: [rice, other_food]
+tol: 1.0e-6                      # HH-1/2/3 absolute tolerance, Rs lakh (strict raise from the native month)
+
+# A-HH-3 (weak): log-sd of income inside a cell, by class (econ's single sigma is 0.55; the mixture of cells adds the between-cell spread)
+sigma: {owner: 0.62, tenant: 0.50, labourer: 0.42, worker: 0.45, middle: 0.50, business: 0.70}
+
+# A-HH-7 (weak): subsistence basket, Rs per head per month at 1952 prices = Radhakrishna-Murty committed expenditure (R-HH-2, rural, 1960-61
+# prices: rice and cereals 3.82; pulses, milk, oil, meat, veg, sugar and tapioca 4.00; clothing 0.45; fuel 0.72; misc 1.15 split 0.65/0.50)
+# times 0.80 (1952 prices to 1960-61: about +25%; no Kerala 1952 index in the sources, NEEDS-DATA). Total 8.11 against the 8th-round (1954-55)
+# T-C rural all-class mean MPCE of Rs 14.85-16.5 (R-HH-2 [!] mean does not match its classes).
+gamma_1960: {rice: 3.82, other_food: 4.00, clothing: 0.45, fuel_light: 0.72, housing_services: 0.65, other: 0.50}
+price_1952_to_1960: 0.80
+# A-HH-7b: settlement price wedge on the basket (towns and cities cost more; transport wedge of the division's towns is not read yet)
+settlement_price: {rural: 1.00, town: 1.06, city: 1.12}
+# A-HH-8: marginal propensity to spend on the excess over the floor, by class (calibrated so that econ's consumption scale kappa is about 1)
+beta: {owner: 0.85, tenant: 0.93, labourer: 0.96, worker: 0.93, middle: 0.90, business: 0.80}
+# A-HH-7c: marginal budget shares of the excess (sum 1) by class group (R-HH-2: Radhakrishna-Murty and Ray; Engel's law: food falls with income)
+b_low: {rice: 0.30, other_food: 0.25, clothing: 0.08, fuel_light: 0.06, housing_services: 0.12, other: 0.19}   # labourer, tenant, worker
+b_high: {rice: 0.10, other_food: 0.22, clothing: 0.14, fuel_light: 0.04, housing_services: 0.20, other: 0.30} # owner, middle, business
+b_group: {owner: high, tenant: low, labourer: low, worker: low, middle: high, business: high}
+# A-HH-13: share of rice bought on the open market (the rice price index moves with the open-market premium by this share)
+rice_open_share: 0.5
+calories_per_rs_rice_kg: 3440.0   # kcal per kg (Panikar basket, R-HH-2: 320 g = 1,100 kcal)
+rice_rs_per_kg_1952: 0.45         # NEEDS-DATA (weak); only converts unmet Rs to kcal
+
+# A-HH-17: income tax exemption, Rs per head per month (the tail of the cell lognormal above it carries the direct tax)
+tax_exemption: 45.0
+# A-EC38: retained profit as share of private sector value (econ_labour_households.yaml households.retained_profit_share)
+retained_share_of_value: 0.03
+
+# Poverty line: the old engine's own line (econ households.poverty_line x survey_ratio, base-year Rs) moved with Kerala CPI from the engine's first month (A-HH-18)
+poverty_line_scale: 1.0
+
+# A-HH-5 (weak): deposits per head relative weights by class (AIRDIS 1961-62: cultivators Rs 6,025 vs non-cultivators 1,480 of assets, financial assets 1.2%;
+# top 10% hold 54.6%, lowest 30% 2.1%; R-HH-3); the memo starts as these shares of the ledger's household deposits
+wealth_weight: {owner: 5.0, tenant: 0.8, labourer: 0.15, worker: 0.6, middle: 2.5, business: 6.0}
+settlement_wealth: {rural: 1.0, town: 1.6, city: 2.4}
+
+# A-HH-1/A-HH-2 (weak): sector x class wage matrix E (rows sum to 1), and surplus matrix O. Unlisted sectors fall back to `default`.
+E:
+  rice_food: {labourer: 0.45, tenant: 0.30, owner: 0.25}
+  plantations: {worker: 0.45, labourer: 0.25, middle: 0.10, tenant: 0.10, owner: 0.10}
+  coconut_coir: {labourer: 0.30, worker: 0.30, tenant: 0.20, owner: 0.20}
+  cashew: {labourer: 0.35, worker: 0.40, tenant: 0.10, owner: 0.15}
+  fisheries: {labourer: 0.50, worker: 0.10, owner: 0.20, tenant: 0.20}
+  forestry_mining: {labourer: 0.50, tenant: 0.25, owner: 0.25}
+  other_traditional: {labourer: 0.30, worker: 0.30, tenant: 0.20, owner: 0.20}
+  modern_mfg: {worker: 0.60, middle: 0.20, labourer: 0.10, owner: 0.10}
+  construction_utilities: {labourer: 0.40, worker: 0.20, tenant: 0.20, owner: 0.20}
+  trade_transport_tourism: {labourer: 0.15, worker: 0.25, middle: 0.20, business: 0.10, tenant: 0.10, owner: 0.20}
+  finance_realestate: {middle: 0.85, business: 0.10, owner: 0.05}
+  public_admin_edu_health: {middle: 0.65, worker: 0.20, labourer: 0.10, owner: 0.05}
+  it_business: {middle: 0.80, worker: 0.20}
+  default: {labourer: 0.5, worker: 0.5}
+O:
+  rice_food: {owner: 0.60, tenant: 0.35, business: 0.05}
+  plantations: {owner: 0.30, business: 0.60, middle: 0.10}
+  coconut_coir: {owner: 0.55, tenant: 0.25, business: 0.20}
+  cashew: {business: 0.80, owner: 0.20}
+  fisheries: {owner: 0.30, worker: 0.20, business: 0.50}
+  forestry_mining: {business: 0.70, owner: 0.30}
+  other_traditional: {owner: 0.30, worker: 0.10, tenant: 0.10, business: 0.50}
+  modern_mfg: {business: 0.90, middle: 0.10}
+  construction_utilities: {business: 0.60, owner: 0.20, worker: 0.20}
+  trade_transport_tourism: {business: 0.60, owner: 0.15, middle: 0.15, tenant: 0.10}
+  finance_realestate: {owner: 0.30, business: 0.40, middle: 0.30}
+  public_admin_edu_health: {business: 1.0}      # unused: the public sector's surplus is the government's, not households' (A-HH-2b)
+  it_business: {business: 1.0}
+  default: {business: 1.0}
+# A-HH-4: rent. Share of a tenant's gross surplus paid to the owner cells of the same division (R-HH-3: Travancore 33-45% of gross, Cochin 50-65%,
+# Malabar verumpattam 50-75%; the tenant row of O is the tenant's gross share, so the rent paid is this share of it) -- taken at the low end (weak)
+rent_share: {travancore: 0.35, cochin: 0.50, malabar: 0.55, canara: 0.40, islands: 0.35}
+
+# A-HH-2: which sectors' posts go to which flow rule; transfers by class (need weights); remittances (A-HH-6)
+transfer_weight: {owner: 0.7, tenant: 1.0, labourer: 1.5, worker: 1.0, middle: 1.2, business: 0.5}
+remit_class: {owner: 1.2, tenant: 1.0, labourer: 0.3, worker: 0.8, middle: 1.5, business: 1.5}
+remit_community: {savarna: 1.0, avarna: 1.2, dalit: 0.2, christian: 1.6, muslim: 1.8}
+remit_division: {travancore: 1.3, cochin: 1.0, malabar: 1.2, canara: 0.6, islands: 1.0}
+
+# A-HH-1 (R-HH-1 Q2, SSP by district, user-accepted [W]): share of each sector's flow by division (Trivandrum, Quilon, Kottayam -> travancore;
+# Trichur -> cochin). Order: travancore, cochin, malabar, canara, islands. Unlisted sectors: population shares.
+sector_division:
+  rice_food: [0.472, 0.122, 0.277, 0.128, 0.001]               # class I-III persons (Malabar: mean of R-HH-1 and R-B-X, A-HH-14)
+  plantations: [0.632, 0.054, 0.222, 0.089, 0.003]
+  coconut_coir: [0.666, 0.120, 0.187, 0.026, 0.001]
+  cashew: [0.699, 0.030, 0.075, 0.196, 0.000]
+  fisheries: [0.449, 0.102, 0.305, 0.144, 0.000]
+  forestry_mining: [0.430, 0.133, 0.281, 0.155, 0.001]
+  other_traditional: [0.187, 0.132, 0.489, 0.191, 0.001]
+  construction_utilities: [0.459, 0.146, 0.278, 0.116, 0.001]
+  trade_transport_tourism: [0.427, 0.141, 0.338, 0.095, 0.001]
+  public_admin_edu_health: [0.505, 0.143, 0.252, 0.100, 0.000]
+# settlement weights of a sector's flow (rural, town, city)
+sector_settlement:
+  default: [1.0, 1.0, 1.0]
+  rice_food: [1.0, 0.10, 0.03]
+  plantations: [1.0, 0.10, 0.03]
+  coconut_coir: [1.0, 0.30, 0.10]
+  cashew: [0.5, 1.0, 0.4]
+  fisheries: [1.0, 0.4, 0.2]
+  forestry_mining: [1.0, 0.1, 0.05]
+  modern_mfg: [0.2, 1.0, 1.5]
+  construction_utilities: [0.3, 1.0, 1.5]
+  trade_transport_tourism: [0.3, 1.0, 1.5]
+  finance_realestate: [0.1, 1.0, 2.0]
+  public_admin_edu_health: [0.3, 1.0, 1.5]
+  it_business: [0.0, 0.5, 2.0]
+# community weights of a sector's flow (access to the work); A-HH-2, weak, mild
+sector_community:
+  default: {savarna: 1.0, avarna: 1.0, dalit: 1.0, christian: 1.0, muslim: 1.0}
+  rice_food: {savarna: 0.8, avarna: 1.0, dalit: 1.8, christian: 0.8, muslim: 1.0}
+  plantations: {savarna: 0.7, avarna: 1.2, dalit: 1.4, christian: 1.2, muslim: 0.5}
+  coconut_coir: {savarna: 0.4, avarna: 2.0, dalit: 1.0, christian: 0.6, muslim: 0.8}
+  public_admin_edu_health: {savarna: 1.4, avarna: 0.8, dalit: 0.3, christian: 1.0, muslim: 0.6}
+  finance_realestate: {savarna: 1.3, avarna: 0.8, dalit: 0.1, christian: 1.3, muslim: 0.8}
+
+# A-HH-15: settlement tilt of the class shares (relative; renormalised so the settlement-weighted mean equals the politics class share)
+class_settlement_tilt:
+  rural: {owner: 1.3, tenant: 1.3, labourer: 1.2, worker: 0.8, middle: 0.4, business: 0.5}
+  town: {owner: 0.6, tenant: 0.5, labourer: 0.6, worker: 1.3, middle: 2.0, business: 2.0}
+  city: {owner: 0.3, tenant: 0.2, labourer: 0.4, worker: 1.8, middle: 3.0, business: 3.0}
+# D-HH-1: blend of the class shares toward the 1951 livelihood-class anchor (R-HH-1). 0 keeps the politics shares as the start (A-HH-16, weak);
+# the anchor itself is in `anchor_1951` and is reported as a distance. A user decision to move it.
+anchor_weight: 0.0
+# 1951 census livelihood classes mapped to the six classes, persons by division (R-HH-1 Q1 [W], user-accepted; Malabar = mean of R-HH-1 and
+# R-B-X-part2 (A-HH-14), Canara R-HH-1). Owner = I + IV; tenant = II; labourer = III; worker = V + VII + 0.4 VIII; middle = 0.6 VIII; business = VI.
+anchor_1951:
+  travancore: {owner: 0.358, tenant: 0.077, labourer: 0.183, worker: 0.249, middle: 0.072, business: 0.060}
+  cochin:     {owner: 0.216, tenant: 0.128, labourer: 0.216, worker: 0.286, middle: 0.086, business: 0.068}
+  malabar:    {owner: 0.103, tenant: 0.259, labourer: 0.202, worker: 0.253, middle: 0.093, business: 0.090}
+  canara:     {owner: 0.238, tenant: 0.271, labourer: 0.195, worker: 0.186, middle: 0.063, business: 0.047}
+
+# January class transitions (A-HH-8, A-HH-9; T-0084)
+transitions:
+  labourer_to_worker_cap: 0.05      # of the labourer pool in a year
+  worker_growth_sectors: [plantations, coconut_coir, cashew, other_traditional, modern_mfg, construction_utilities, trade_transport_tourism, forestry_mining, fisheries]
+  white_collar_sectors: [public_admin_edu_health, finance_realestate, it_business]
+  middle_from: {labourer: 0.2, worker: 0.6, business: 0.2}
+  middle_cap: 0.05
+  distress_months: 3                # unmet need on this many months in the year starts distress sales (A-HH-8)
+  distress_rate: 0.04               # share of an owner cell that sells up, per year, when its deprived streak holds
+  distress_to: {tenant: 0.5, labourer: 0.5}
+  tenant_to_owner: {}               # policy id -> annual share of tenants; empty until the catalogue has tenancy reform (A-HH-8)
+
+# Politics input (A-HH-10): deprivation is the deprived share above its baseline, by (division, community, class). The coefficients are set so that the
+# 1952 bust (peak bust_distress, which the same kinds of cells feel) gives the same grievance on wages and jobs as bust_distress does now.
+# baseline_deprived is the engine's deprived share by division at 1952-01 (the 1951 level in effect), filled from the shadow replay.
+politics:
+  gain: 2.0                         # A-HH-10: 2.00 = mean 1953 bust_distress (0.0231) / mean 1953 hh_deprivation_wl (0.0116) of the shadow replay (tools_make_hh_baseline.py, baseline 1952)
+  k_wages: 0.5
+  k_jobs: 0.4
+  k_small: 0.15
+  k_prices: 0.0
+  k_land: 0.0
+  cap: 1.0
+  handover_from: "1954-01"          # D-HH-5: bust_distress stops, deprivation starts; boom_gap stays
+  class_shares_from: "1954-01"      # D-HH-4: households owns the class shares

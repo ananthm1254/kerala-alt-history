@@ -1,0 +1,517 @@
+"""Household cells v2 (T-0083/T-0084, sim/design/D13-households.md). Phase `social`.
+
+450 cells = division (5) x settlement (3) x community (5) x class (6). Each month the engine reads the flows econ_m and the other engines already
+post (wages by sector, public wages, transfers, remittances, direct tax, interest; surplus by sector from econ_m.sector_month), spreads them over the
+cells with the sector x class matrices E and O (params/households.yaml), spends them by a Linear Expenditure System with a subsistence floor
+(kits/les.py), and keeps a memo split of the ledger's household deposits. It posts nothing and creates no money.
+
+Invariants, checked every month and written to households.month["checks"]:
+  HH-1  sum of cell income = econ's household income of the month (posts to households less direct tax, plus surplus after retained profit)
+  HH-2  sum of cell consumption = econ's consumption of the month (the plan's C scaled by the month's output); the discretionary part of the cells
+        is scaled by kappa to meet it (kappa near 1 is the calibration check); the floor-protected part is not scaled
+  HH-3  sum of the deposits memo = the ledger's household deposits (the memo is rescaled to the ledger each month; the drift before rescaling is reported)
+Modes (params/world_modes.yaml): off to 1951, shadow 1952-53 (records nothing reads), native from 1954-01. A native violation raises.
+
+Outputs: households.month (checks, aggregates), households.class_share (division x community x class, read by politics from `class_shares_from`),
+households.deprivation (the deprived share above its baseline by division x community x class, politics input from `handover_from`),
+households.econ_view (econ's 15 cells derived from the cells: quintile x Hindu/Christian/Muslim, Rs lakh a month).
+"""
+from __future__ import annotations
+
+import functools
+import json
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from ... import paths
+from ..contract import BaseEngine, Result, Tick
+from ..kits import les
+
+PARAMS = paths.SIM / "params" / "households.yaml"
+BASELINE = paths.SIM / "params" / "households_baseline.json"
+
+
+class HouseholdInvariantError(RuntimeError):
+    pass
+
+
+@functools.lru_cache(maxsize=None)
+def config() -> dict:
+    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+
+
+def _vec(d: dict, order) -> np.ndarray:
+    return np.array([float(d.get(k, 0.0)) for k in order])
+
+
+def _ipf(rows: np.ndarray, cols: np.ndarray, seed: np.ndarray, iters: int = 60) -> np.ndarray:
+    x = seed.astype(float).copy()
+    for _ in range(iters):
+        x *= (rows / np.maximum(x.sum(1), 1e-300))[:, None]
+        x *= (cols / np.maximum(x.sum(0), 1e-300))[None, :]
+    return x
+
+
+class Households(BaseEngine):
+    key = "households"
+    cadence = frozenset({"M"})
+    phase = "social"
+    after = ("econ_m", "demography", "money", "agriculture")
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food")
+    writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
+    posts = ()
+
+    def __init__(self) -> None:
+        self.cfg = config()
+        c = self.cfg
+        self.D, self.U, self.C, self.K = (len(c["division_order"]), len(c["settlement_order"]), len(c["community_order"]), len(c["class_order"]))
+        self.cs: np.ndarray | None = None          # (D, U, C, K) class share inside each (division, settlement, community)
+        self.dep: np.ndarray | None = None         # (D, U, C, K) deposits memo, Rs lakh
+        self.unmet_months = np.zeros((self.D, self.U, self.C, self.K))
+        self.base_m: np.ndarray | None = None      # (12, D, C, K) baseline deprived share (3-month mean) by calendar month
+        self.base_cap: dict = {}                   # captured while no baseline file exists
+        self.ring: list = []
+        self.refs: dict = {}
+        self.emp_prev: dict | None = None
+        self.last_transition: dict = {}
+        self.pub: dict = {}                        # this month's values for politics (D-HH-4/5), set before the opinion phase
+
+    # ------------------------------------------------------------------ inputs
+    def _pop(self, world, year: int):
+        dem = world.by_key.get("demography")
+        core = getattr(dem, "core", None)
+        if core is None or core.N is None:
+            return None
+        from ..crosswalk import slot_division
+        sd = slot_division(year)
+        n_slot = core.N.sum(axis=(2, 3))                         # (80, 3, 5)
+        out = np.zeros((self.D, self.U, self.C))
+        for d in range(self.D):
+            out[d] = n_slot[sd == d].sum(axis=0)
+        return out
+
+    def _politics_base(self, world):
+        pol = world.by_key.get("politics")
+        pw = getattr(pol, "pw", None)
+        if pw is None:
+            return None
+        W, div = pw.E.W, pw.E.div
+        base = np.zeros((self.D, self.C, self.K))
+        for d in range(4):
+            Wd = W[div == d].sum(axis=(0, 3))
+            base[d] = Wd / np.maximum(Wd.sum(axis=1, keepdims=True), 1e-300)
+        base[4] = base[2]                                         # A-HH-19: the Islands take Malabar's class mix (no seats in politics)
+        w = float(self.cfg["anchor_weight"])
+        if w > 0:
+            for d, name in enumerate(self.cfg["division_order"][:4]):
+                a = _vec(self.cfg["anchor_1951"][name], self.cfg["class_order"])
+                base[d] = (1 - w) * base[d] + w * a[None, :]
+        return base
+
+    def _init_classes(self, base, N) -> None:
+        cfg = self.cfg
+        tilt = np.array([_vec(cfg["class_settlement_tilt"][u], cfg["class_order"]) for u in cfg["settlement_order"]])      # (U, K)
+        self.cs = np.zeros((self.D, self.U, self.C, self.K))
+        for d in range(self.D):
+            for c in range(self.C):
+                pi = N[d, :, c]
+                if pi.sum() <= 0:
+                    self.cs[d, :, c, :] = base[d, c][None, :]
+                    continue
+                pi = pi / pi.sum()
+                x = _ipf(pi, base[d, c], pi[:, None] * base[d, c][None, :] * tilt)
+                self.cs[d, :, c, :] = x / np.maximum(x.sum(1, keepdims=True), 1e-300)
+
+    # ------------------------------------------------------------------ weights
+    def _sector_weights(self, which: str, P: np.ndarray, sectors) -> np.ndarray:
+        """(S, D, U, C, K) allocation weights of each sector's flow, summing to 1 over the cells (E: wages, O: surplus)."""
+        cfg = self.cfg
+        mat = cfg[which]
+        D, U, C, K = self.D, self.U, self.C, self.K
+        out = np.zeros((len(sectors), D, U, C, K))
+        popd = P.sum(axis=(1, 2, 3))
+        popd = popd / max(popd.sum(), 1e-300)
+        for i, s in enumerate(sectors):
+            lam = np.array(cfg["sector_division"].get(s, popd), float)
+            uw = np.array(cfg["sector_settlement"].get(s, cfg["sector_settlement"]["default"]), float)
+            cw = _vec(cfg["sector_community"].get(s, cfg["sector_community"]["default"]), cfg["community_order"])
+            row = _vec(mat.get(s, mat["default"]), cfg["class_order"])
+            w = uw[None, :, None, None] * cw[None, None, :, None] * row[None, None, None, :] * P
+            dsum = w.reshape(D, -1).sum(axis=1)
+            lam = np.where(dsum > 0, lam, 0.0)                         # a division with nobody to receive the flow gives its share to the others
+            if lam.sum() <= 0 or dsum.sum() <= 0:
+                w = row[None, None, None, :] * P
+                dsum = w.reshape(D, -1).sum(axis=1)
+                lam = np.where(dsum > 0, 1.0, 0.0)
+            w = w / np.maximum(dsum, 1e-300)[:, None, None, None] * (lam / lam.sum())[:, None, None, None]
+            out[i] = w / w.sum()
+        return out
+
+    # ------------------------------------------------------------------ prices
+    def _prices(self, world, first: bool):
+        cfg = self.cfg
+        money = world.get("money.month", self.key)
+        cpi = float(money["cpi_kerala"])
+        try:
+            prem = float(world.get("agriculture.food", self.key).get("open_market_premium", 0.0))
+        except KeyError:
+            prem = 0.0
+        if "cpi_ref" not in self.refs:
+            self.refs["cpi_ref"], self.refs["prem_ref"] = cpi, prem
+        idx = cpi / self.refs["cpi_ref"]
+        rice = idx * (1.0 + float(cfg["rice_open_share"]) * (prem - self.refs["prem_ref"]))
+        p = np.array([rice if g == "rice" else idx for g in cfg["goods"]])
+        return p, idx
+
+    def _poverty_line(self, world, year: int, idx: float):
+        """The old engine's line in the month's money: its base-year line x survey ratio x its CPI at the first month, moved with Kerala CPI."""
+        if "line0" not in self.refs:
+            econ = world.by_key["econ"]
+            model = getattr(econ, "model", None)
+            if model is None:
+                return None
+            from ...econ import households as eh
+            states = econ.states
+            ys = [y for y in states if y < year] or list(states)
+            cpi_e = float(np.mean(states[max(ys)]["cpi"])) if ys else 1.0
+            self.refs["line0"] = eh.poverty_line(model.lpar) * float(model.survey) * cpi_e * float(self.cfg["poverty_line_scale"]) / 12.0
+        return self.refs["line0"] * idx
+
+    # ------------------------------------------------------------------ the month
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        cfg = self.cfg
+        if tick.label < cfg["active_from"]:
+            return Result()
+        year = tick.year
+        native = world.mode_of(self.key, year) == "native"
+        try:
+            smonth = world.get("econ_m.sector_month", self.key)
+        except KeyError:
+            return Result()
+        sectors_m = (smonth or {}).get("sectors")
+        if not sectors_m:
+            return Result()
+        N3 = self._pop(world, year)
+        base = self._politics_base(world) if self.cs is None else None
+        if N3 is None or (self.cs is None and base is None):
+            return Result()
+        D, U, C, K = self.D, self.U, self.C, self.K
+        if self.cs is None:
+            self._init_classes(base, N3)
+        if tick.month == 1:
+            self._january(world, tick, N3)
+        sectors = list(sectors_m.keys())
+        P = N3[..., None] * self.cs                                   # persons by cell
+        Pf = P.reshape(-1)
+        sig = np.broadcast_to(_vec(cfg["sigma"], cfg["class_order"]), P.shape)
+        first = self.dep is None
+
+        # ---- income map
+        Ew = self._sector_weights("E", P, sectors)
+        Ow = self._sector_weights("O", P, sectors)
+        posts = getattr(world, "month_record", {}).get("posts", [])
+        wage = np.zeros(P.shape)
+        other_inc = np.zeros(P.shape)
+        tax_total = 0.0
+        inc_total_posts = 0.0
+        unclassified: dict = {}
+        popw = P / max(P.sum(), 1e-300)
+        tw = P * _vec(cfg["transfer_weight"], cfg["class_order"])
+        tw = tw / tw.sum()
+        rw = (P * _vec(cfg["remit_class"], cfg["class_order"]) * _vec(cfg["remit_community"], cfg["community_order"])[None, None, :, None]
+              * _vec(cfg["remit_division"], cfg["division_order"])[:, None, None, None])
+        rw = rw / rw.sum()
+        if self.dep is None:
+            ww = (P * _vec(cfg["wealth_weight"], cfg["class_order"]) * _vec(cfg["settlement_wealth"], cfg["settlement_order"])[None, :, None, None])
+            self._wealth_shape = ww / ww.sum()
+        dw = (self.dep / self.dep.sum()) if (self.dep is not None and self.dep.sum() > 0) else self._wealth_shape
+        sidx = {s: i for i, s in enumerate(sectors)}
+        for p in posts:
+            kind, amt = p.get("kind", ""), float(p.get("amount_lakh", 0.0))
+            if p.get("to") == "hh" and p.get("frm") != "hh":
+                if kind.startswith("wage:"):
+                    s = p.get("sector") or ("public_admin_edu_health" if kind == "wage:public" else None)
+                    w = Ew[sidx[s]] if s in sidx else Ew[sidx.get("modern_mfg", 0)]
+                    wage += amt * w
+                elif kind.startswith("transfer:remittance"):
+                    other_inc += amt * rw
+                elif kind.startswith("transfer:"):
+                    other_inc += amt * tw
+                elif kind.startswith("interest:"):
+                    other_inc += amt * dw
+                else:
+                    unclassified[kind] = unclassified.get(kind, 0.0) + amt
+                    continue
+                inc_total_posts += amt
+            elif p.get("frm") == "hh" and kind.startswith("tax:"):
+                tax_total += amt
+        value = {s: float(v["value_lakh"]) for s, v in sectors_m.items()}
+        surplus = {s: float(v["surplus_lakh"]) for s, v in sectors_m.items() if s != "public_admin_edu_health"}      # A-HH-2b
+        retained = float(cfg["retained_share_of_value"]) * sum(v for s, v in value.items() if s != "public_admin_edu_health")
+        surp_total = sum(max(v, 0.0) for v in surplus.values())
+        keep = max(0.0, 1.0 - retained / surp_total) if surp_total > 0 else 0.0
+        surp = np.zeros(P.shape)
+        for s, v in surplus.items():
+            surp += max(v, 0.0) * keep * Ow[sidx[s]]
+        # rent: a share of the tenants' gross surplus goes to the owner cells of the same division
+        ti, oi = cfg["class_order"].index("tenant"), cfg["class_order"].index("owner")
+        rent = np.zeros(P.shape)
+        for d in range(D):
+            rs = float(cfg["rent_share"][cfg["division_order"][d]])
+            pay = rs * surp[d, :, :, ti]
+            owner_pop = P[d, :, :, oi]
+            if owner_pop.sum() > 0:
+                rent[d, :, :, ti] -= pay
+                rent[d, :, :, oi] += pay.sum() * owner_pop / owner_pop.sum()
+        pre = wage + other_inc + surp + rent                         # before direct tax, Rs lakh
+        # direct tax on the tail above the exemption
+        y_pre = pre.reshape(-1) * 1e5 / np.maximum(Pf, 1e-9)
+        sg = sig.reshape(-1)
+        t = float(cfg["tax_exemption"]) * 1.0
+        with np.errstate(all="ignore"):
+            mu = les.mu_of(np.maximum(y_pre, 1e-9), sg)
+            a = (np.log(t) - mu) / sg
+            from scipy.special import ndtr
+            tail = y_pre * (1 - ndtr(a - sg)) - t * (1 - ndtr(a))
+        tail = np.maximum(np.nan_to_num(tail), 0.0) * Pf
+        if tax_total > 0:
+            share = tail / tail.sum() if tail.sum() > 0 else pre.reshape(-1) / max(pre.sum(), 1e-300)
+        else:
+            share = np.zeros_like(tail)
+        income = (pre.reshape(-1) - tax_total * share)
+        Y = income.reshape(P.shape)
+
+        # ---- HH-1
+        econ_total = inc_total_posts - tax_total + keep * surp_total
+        hh1 = float(Y.sum() - econ_total)
+
+        # ---- prices, the floor, the LES
+        p, idx = self._prices(world, first)
+        gam = np.array([float(cfg["gamma_1960"][g]) for g in cfg["goods"]]) * float(cfg["price_1952_to_1960"])        # (G,)
+        sp = _vec(cfg["settlement_price"], cfg["settlement_order"])
+        s_u = (gam * p).sum() * sp                                     # (U,) subsistence cost per head per month
+        s_cell = np.broadcast_to(s_u[None, :, None, None], P.shape).reshape(-1)
+        y = income * 1e5 / np.maximum(Pf, 1e-9)
+        beta = np.broadcast_to(_vec(cfg["beta"], cfg["class_order"]), P.shape).reshape(-1)
+        if first:
+            self.dep = (self._wealth_shape * self._ledger_deposits(world, default=0.0)).copy()
+        dep_head = self.dep.reshape(-1) / np.maximum(Pf, 1e-9) * 1e5
+        sp_ = les.les_split(s_cell, y, sg, beta, dep_head)
+        # HH-2: scale the discretionary part to econ's consumption
+        c_econ = self._econ_consumption(world, year, sum(value.values()))
+        prot = sp_["protected"] * Pf / 1e5
+        disc = sp_["disc"] * Pf / 1e5
+        kappa, clipped = 1.0, False
+        if c_econ is not None:
+            if disc.sum() > 0:
+                kappa = (c_econ - prot.sum()) / disc.sum()
+                if kappa < 0:
+                    kappa, clipped = 0.0, True
+            else:
+                clipped = True
+        cons = prot + kappa * disc                                     # Rs lakh by cell
+        hh2 = float(cons.sum() - c_econ) if c_econ is not None else 0.0
+        if clipped:
+            hh2 = 0.0 if c_econ is None else hh2
+        # deposits memo: saving = income - consumption; the draw is inside consumption
+        sav = (income - cons).reshape(P.shape)
+        depn = np.maximum(self.dep + sav, 0.0)
+        overdraft = float(np.maximum(-(self.dep + sav), 0.0).sum())
+        led = self._ledger_deposits(world)
+        hh3_drift = None
+        if led is not None and led > 0 and depn.sum() > 0:
+            hh3_drift = float(depn.sum() - led)
+            depn = depn * (led / depn.sum())
+        self.dep = depn
+        hh3 = float(self.dep.sum() - led) if (led is not None and led > 0) else 0.0
+        # unmet need and the streak
+        unmet = sp_["unmet"] * Pf / 1e5                                # Rs lakh
+        self.unmet_months += ((unmet.reshape(P.shape) / np.maximum(s_cell.reshape(P.shape) * P / 1e5, 1e-12)) > 0.01).astype(float)
+        checks = {"HH-1": hh1, "HH-2": hh2, "HH-3": hh3, "hh3_drift_before_rescale": hh3_drift, "kappa": kappa, "kappa_clipped": clipped,
+                  "overdraft_lakh": overdraft, "unclassified_posts": unclassified}
+        tol = float(cfg["tol"])
+        bad = [k for k in ("HH-1", "HH-2", "HH-3") if abs(checks[k]) > tol * max(1.0, abs(econ_total) * 1e-3)]
+        if bad and native:
+            raise HouseholdInvariantError(f"{tick.label}: {bad} {checks}")
+
+        # ---- aggregates: deprived, poverty, Gini, food share, the 15-cell view
+        Fshare = sp_["F"]
+        deprived = float((Fshare * Pf).sum())
+        Chead = np.where(Pf > 0, cons * 1e5 / np.maximum(Pf, 1e-9), 0.0)
+        elas = np.clip(beta * y / np.maximum(Chead, 1e-9), 0.3, 1.0)
+        sgc = sg * elas
+        z = self._poverty_line(world, year, idx)
+        live = Pf > 1.0
+        pov = None
+        if z is not None:
+            pov = float((Pf[live] * les.cdf(z, np.maximum(Chead[live], 1e-9), sgc[live])).sum() / Pf[live].sum())
+        gini = les.gini_mixture(Pf[live], np.maximum(Chead[live], 1e-9), sgc[live])
+        shares_b = np.array([[float(cfg["b_low" if cfg["b_group"][k] == "low" else "b_high"][g]) for g in cfg["goods"]] for k in cfg["class_order"]])    # (K, G)
+        cls_index = np.tile(np.arange(K), D * U * C)
+        extra = np.maximum(Chead - s_cell, 0.0)
+        food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
+        spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+        food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+        view = self._econ_view(Pf, y, sg, income, np.tile(np.repeat(np.arange(C), K), D * U))
+        # ---- shares for politics, deprivation by (D, C, K)
+        pdck = P.sum(axis=1)                                           # (D, C, K) persons
+        class_share = (self.cs * N3[..., None]).sum(axis=1) / np.maximum(N3.sum(axis=1)[..., None], 1e-300)
+        dep_dck = (Fshare.reshape(P.shape) * P).sum(axis=1) / np.maximum(pdck, 1e-300)
+        # deprivation (A-HH-11): the 3-month mean of the deprived share against the same months of the baseline year (1952 replay, params/households_baseline.json),
+        # so the harvest season does not read as hardship; with no baseline file the first 12 months are captured and read as 0
+        self.ring = (self.ring + [dep_dck])[-3:]
+        cur = np.mean(self.ring, axis=0)
+        if self.base_m is None:
+            self.base_m = self._load_baseline()
+        if self.base_m is not None:
+            deprivation = np.clip(cur - self.base_m[tick.month - 1], 0.0, 1.0)
+        else:
+            self.base_cap[str(tick.month)] = cur.tolist()
+            deprivation = np.zeros_like(cur)
+        self.pub = {"class_share": class_share[:4].tolist(), "deprivation": deprivation[:4].tolist()}
+        world.put("households.class_share", class_share[:4].tolist(), self.key)
+        world.put("households.deprivation", deprivation[:4].tolist(), self.key)
+        world.put("households.econ_view", view.tolist(), self.key)
+        world.put("households.month", {
+            "label": tick.label, "active": True, "checks": checks, "persons": float(Pf.sum()), "deprived_persons": deprived,
+            "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
+            "subsistence_rs_head": float(s_u[0]), "income_lakh": float(Y.sum()), "consumption_lakh": float(cons.sum()),
+            "deprived_by_division_pct": [100 * float((Fshare.reshape(P.shape) * P)[d].sum() / max(P[d].sum(), 1e-9)) for d in range(D)],
+            "deprived_by_class_pct": [100 * float((Fshare.reshape(P.shape) * P)[..., k].sum() / max(P[..., k].sum(), 1e-9)) for k in range(K)],
+            "income_head_by_class": [float(Y[..., k].sum() * 1e5 / max(P[..., k].sum(), 1e-9)) for k in range(K)],
+            "income_head_by_division": [float(Y[d].sum() * 1e5 / max(P[d].sum(), 1e-9)) for d in range(D)],
+            "income_head_by_community": [float(Y[:, :, c].sum() * 1e5 / max(P[:, :, c].sum(), 1e-9)) for c in range(C)],
+            "persons_by_division": [float(P[d].sum()) for d in range(D)],
+            "class_share_by_division": [[float(P[d, ..., k].sum() / max(P[d].sum(), 1e-9)) for k in range(K)] for d in range(D)],
+            "class_pop_share": [float(P[..., k].sum() / P.sum()) for k in range(K)],
+            "income_by_source_lakh": {"wage": float(wage.sum()), "other": float(other_inc.sum()), "surplus": float(surp.sum()), "tax": float(tax_total)},
+            "transition": self.last_transition,
+        }, self.key)
+        wl = [cfg["class_order"].index("worker"), cfg["class_order"].index("labourer")]
+        dep_wl = float((deprivation[:4][:, :, wl] * pdck[:4][:, :, wl]).sum() / max(pdck[:4][:, :, wl].sum(), 1e-9))
+        ind = {"hh_check_1": round(abs(hh1), 9), "hh_check_2": round(abs(hh2), 9), "hh_check_3": round(abs(hh3), 9), "hh_deprivation_wl": round(dep_wl, 5), "hh_deprived_k": round(deprived / 1000, 2), "hh_deprived_pct": round(100 * deprived / Pf.sum(), 3), "hh_unmet_lakh": round(float(unmet.sum()), 3),
+               "hh_gini": round(gini, 4), "hh_food_share_pct": round(100 * food_share, 2), "hh_kappa": round(kappa, 4),
+               "hh_deprivation_max": round(float(deprivation.max()), 4)}
+        if pov is not None:
+            ind["hh_poverty_pct"] = round(100 * pov, 3)
+        return Result(indicators=ind, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
+
+    # ------------------------------------------------------------------ helpers
+    def _ledger_deposits(self, world, default=None):
+        led = getattr(world.by_key.get("ledger"), "ledger", None)
+        if led is None:
+            return default
+        v = abs(led.balance("hh", "deposits", "main"))
+        return v if v > 0 else default
+
+    def _econ_consumption(self, world, year: int, value_month: float):
+        try:
+            view = world.by_key["econ"].plan_view(world, year, replan=True)
+        except Exception:
+            return None
+        if view is None:
+            return None
+        core = view.plan.core
+        c_annual = float(np.asarray(core.macro["C"], float)[0]) * 100.0                  # Rs lakh
+        v_annual = float((core.P * core.Y)[0].sum()) * 100.0
+        return c_annual / 12.0 * (value_month * 12.0 / max(v_annual, 1e-300))
+
+    def _load_baseline(self):
+        if BASELINE.is_file():
+            return np.array(json.loads(BASELINE.read_text(encoding="utf-8"))["deprived_3m"], float)      # (12, D, C, K)
+        return None
+
+    def _econ_view(self, Pf, y, sg, income, comm_idx) -> np.ndarray:
+        """Econ's cells derived from the cells: (quintile, Hindu/Christian/Muslim), Rs lakh. Quintiles are of the pooled income-per-head
+        distribution (a mixture of the 450 lognormals); a quintile's income of a cell is its lognormal share between the quintile bounds."""
+        live = Pf > 1.0
+        w, ym, s = Pf[live], np.maximum(y[live], 1e-9), sg[live]
+        inc, ci = income[live], comm_idx[live]
+        bounds = les.mixture_quantiles([0.2, 0.4, 0.6, 0.8], w, ym, s)
+        edges = [0.0] + list(bounds) + [np.inf]
+        grp = np.array([0, 0, 0, 1, 2])
+        out = np.zeros((5, 3))
+        for q in range(5):
+            sh = les.income_share_in_band(edges[q], edges[q + 1], ym, s)
+            for c in range(self.C):
+                out[q, grp[c]] += float((inc * sh)[ci == c].sum())
+        return out
+
+    # ------------------------------------------------------------------ January transitions (T-0084)
+    def _january(self, world, tick: Tick, N3) -> None:
+        cfg = self.cfg["transitions"]
+        self.unmet_prev = self.unmet_months.copy()
+        D, U, C, K = self.D, self.U, self.C, self.K
+        ko = {k: i for i, k in enumerate(self.cfg["class_order"])}
+        g_w = g_m = 0.0
+        try:
+            from ...econ import pipeline
+            econ = world.by_key["econ"]
+            y = tick.year
+            if (y - 1) in econ.states and (y - 2) in econ.states:
+                df = pipeline.annual({y - 2: econ.states[y - 2], y - 1: econ.states[y - 1]})
+                a, b = df[df["year"] == y - 2].iloc[0], df[df["year"] == y - 1].iloc[0]
+                def tot(r, ss): return sum(float(r[f"emp_{s}"]) for s in ss)
+                w0, w1 = tot(a, cfg["worker_growth_sectors"]), tot(b, cfg["worker_growth_sectors"])
+                m0, m1 = tot(a, cfg["white_collar_sectors"]), tot(b, cfg["white_collar_sectors"])
+                g_w = w1 / w0 - 1.0 if w0 > 0 else 0.0
+                g_m = m1 / m0 - 1.0 if m0 > 0 else 0.0
+        except Exception:
+            g_w = g_m = 0.0
+        cs = self.cs
+        moved = {"labourer_to_worker": 0.0, "to_middle": 0.0, "distress_sales": 0.0}
+        for d in range(D):
+            for u in range(U):
+                for c in range(C):
+                    r = cs[d, u, c]
+                    # labourer <-> worker
+                    f = g_w * r[ko["worker"]]
+                    f = float(np.clip(f, -cfg["labourer_to_worker_cap"] * r[ko["worker"]], cfg["labourer_to_worker_cap"] * r[ko["labourer"]]))
+                    r[ko["labourer"]] -= f
+                    r[ko["worker"]] += f
+                    moved["labourer_to_worker"] += f * N3[d, u, c]
+                    # any -> middle
+                    fm = min(max(g_m, 0.0) * r[ko["middle"]], cfg["middle_cap"] * r[ko["middle"]] + 1e-12)
+                    for src, wt in cfg["middle_from"].items():
+                        take = min(fm * wt, r[ko[src]] * 0.5)
+                        r[ko[src]] -= take
+                        r[ko["middle"]] += take
+                        moved["to_middle"] += take * N3[d, u, c]
+                    # distress sales
+                    if self.unmet_prev[d, u, c, ko["owner"]] >= cfg["distress_months"]:
+                        sell = cfg["distress_rate"] * r[ko["owner"]]
+                        r[ko["owner"]] -= sell
+                        for dst, wt in cfg["distress_to"].items():
+                            r[ko[dst]] += sell * wt
+                        moved["distress_sales"] += sell * N3[d, u, c]
+                    cs[d, u, c] = np.maximum(r, 0.0) / max(np.maximum(r, 0.0).sum(), 1e-300)
+        self.unmet_months[:] = 0.0
+        self.last_transition = {k: round(v, 1) for k, v in moved.items()} | {"g_workers": round(g_w, 5), "g_white_collar": round(g_m, 5)}
+
+    # ------------------------------------------------------------------ persistence
+    def save(self, folder) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        if self.cs is None:
+            return
+        data = {"cs": self.cs.tolist(), "dep": None if self.dep is None else self.dep.tolist(), "unmet_months": self.unmet_months.tolist(),
+                "base_cap": self.base_cap, "ring": [r.tolist() for r in self.ring], "refs": self.refs, "last_transition": self.last_transition}
+        (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def load(self, folder) -> None:
+        p = Path(folder) / "households.json"
+        if not p.is_file():
+            return
+        d = json.loads(p.read_text(encoding="utf-8"))
+        self.cs = np.array(d["cs"])
+        self.dep = None if d["dep"] is None else np.array(d["dep"])
+        self.unmet_months = np.array(d["unmet_months"])
+        self.base_cap = d.get("base_cap", {})
+        self.ring = [np.array(r) for r in d.get("ring", [])]
+        self.refs = d["refs"]
+        self.last_transition = d.get("last_transition", {})
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()

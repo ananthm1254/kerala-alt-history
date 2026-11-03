@@ -33,6 +33,7 @@
 - {key: sport,       module: kerala_sim.world.engines.sport,       class: Sport,            enabled: true, phase: social}
 - {key: people,      module: kerala_sim.world.engines.people,      class: People,           enabled: true, phase: social}
 - {key: flows,       module: kerala_sim.world.engines.flows,       class: Flows,            enabled: true, phase: social}
+- {key: households, module: kerala_sim.world.engines.households, class: Households, enabled: true, phase: social}   # T-0083/84: D13 household cells, shadow 1952-53, native from 1954-01
 - {key: econ,        module: kerala_sim.world.engines.econ,        class: EconAnnual,         enabled: true, phase: public}
 - {key: politics,    module: kerala_sim.world.engines.politics,    class: Politics,           enabled: true, phase: opinion}
 - {key: legislature, module: kerala_sim.world.engines.legislature, class: LegislatureMonthly, enabled: true, phase: opinion}

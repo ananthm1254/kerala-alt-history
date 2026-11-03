@@ -58,6 +58,15 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
         ld = getattr(pol, "leaders", None)
         if ld:
             dig.setdefault("leaders", {})[y] = {k: [d["head"].get("name") or "(unnamed)", round(d["head"]["charisma"], 3)] for k, d in ld.items() if k in ("communist_party", "kerala_state_congress")}
+        try:                                                              # T-0084: poverty and Gini of the old (econ) engine and of the household cells
+            ey = w.state["econ"]["year"]
+            dig.setdefault("econ_poverty_pct", {})[y] = round(float(ey["poverty_pct"]), 3)
+            dig.setdefault("econ_gini", {})[y] = round(float(ey["gini"]), 4)
+        except (KeyError, TypeError):
+            pass
+        for k in ("hh_poverty_pct", "hh_gini", "hh_deprived_k", "hh_deprived_pct", "hh_food_share_pct", "hh_unmet_lakh", "hh_kappa", "hh_deprivation_wl"):
+            if ind.get(k) is not None:
+                dig.setdefault(k, {})[y] = ind[k]
         bm = getattr(pol, "boom", None)
         if bm:
             dig.setdefault("boom_gap", {})[y] = round(bm.get("gap", 0.0), 4)
@@ -255,7 +264,9 @@ def summarise_digest(results: list) -> dict:
            "covert_us_budget_lakh": mean_by("covert", "us_budget_lakh"), "covert_ussr_budget_lakh": mean_by("covert", "ussr_budget_lakh"),
            "covert_exposures_to_date": mean_by("covert", "exposures_to_date"), "cpk_line": mean_by("covert", "cpk_line"),
            "plan_fulfilment": mean_by("plan", "fulfilment"), "plan_departure": mean_by("plan", "departure"), "deficit_lakh": mean_by("deficits", "deficit_lakh"),
-           "bust_distress": mean_by("bust_distress"), "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_margin_lakh": mean_by("deficits", "ration", "margin_lakh"), "ration_econ_line_lakh": mean_by("deficits", "ration", "econ_line_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
+           "bust_distress": mean_by("bust_distress"), "econ_poverty_pct": mean_by("econ_poverty_pct"), "econ_gini": mean_by("econ_gini"),
+           **{k: mean_by(k) for k in ("hh_poverty_pct", "hh_gini", "hh_deprived_k", "hh_deprived_pct", "hh_food_share_pct", "hh_unmet_lakh", "hh_kappa", "hh_deprivation_wl")},
+           "ration_subsidy_lakh": mean_by("deficits", "ration", "subsidy_lakh"), "ration_margin_lakh": mean_by("deficits", "ration", "margin_lakh"), "ration_econ_line_lakh": mean_by("deficits", "ration", "econ_line_lakh"), "ration_issue_price": mean_by("deficits", "ration", "issue_price"),
            "ration_economic_cost_rs_maund": mean_by("deficits", "ration", "economic_cost_rs_maund"),
            "debt_market_loans_lakh": mean_by("debt_stocks", "market_loans_lakh"), "debt_ways_means_lakh": mean_by("debt_stocks", "ways_means_lakh"), "debt_adhoc_bills_lakh": mean_by("debt_stocks", "adhoc_lakh"),
            "monetary_leak_to_date_lakh": mean_by("debt_stocks", "leaked_lakh"), "rbk_reserves_lakh": mean_by("rbk", "reserves_lakh"), "rbk_cover_months": mean_by("rbk", "cover_months")}
