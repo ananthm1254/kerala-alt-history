@@ -3,6 +3,10 @@ politics:
   union: 0.37          # A-L2: organised share of modern workers (1949 value, held until the labour engine, P3)
   lang_status: 0.7     # as in 1947-49
   food_premium_weight: 0.5
+  # A-EC-G1 (user, 2026-11-03): from this year approval and the wage grievance read real growth PER HEAD (econ's total real
+  # growth less natural population growth, population.vitals) against a neutral 0. Before it (the approved 1950-53 runs) they
+  # read total real growth against a neutral 0.02; 1947-49 fed per head against 0.02. Approved years re-run unchanged.
+  growth_per_head_from: 1954
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:

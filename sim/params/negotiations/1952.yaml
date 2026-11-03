@@ -57,13 +57,13 @@ menus:
       "spot only": [{kind: import_cap, mult: 0.9, to: "1952-12"}]
 
   - key: pakistan_legation
-    title: "Raising the Karachi trade commission to a legation"
+    title: "Raising the Karachi legation to an embassy"   # a legation since Jul 1950 (timeline/1950/07.md); read so by the user, 2026-11-03
     options:
       "agreed": 0.30
       "deferred": 0.70
     month: "1952-07"
     effects:
-      "agreed": [{kind: registry, registry: foreign_relations, item: Pakistan, field: level, value: "legation (1952)"}]
+      "agreed": [{kind: registry, registry: foreign_relations, item: Pakistan, field: level, value: "embassy (1952)"}]
 
   - key: japan_trade
     title: "A trade arrangement with Japan once the peace treaty is in force"

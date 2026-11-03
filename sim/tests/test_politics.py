@@ -130,3 +130,37 @@ def test_redelimit_maps_state():
     assert pw.X.shape[0] == 170
     after = pw.intention()
     assert max(abs(before[k] - after[k]) for k in before) < 0.05      # new seat mixes and FPTP viability differ
+
+
+@needs_state
+def test_growth_neutral_point_a_ec_g1():
+    """A-EC-G1: per-head growth against a neutral 0 equals total growth against the old neutral 0.02 when they differ by 0.02;
+    without growth_neutral the old behaviour (neutral 0.02) is unchanged."""
+    from kerala_sim.politics import sentiment
+    from kerala_sim.politics.params import load
+    pw = PoliticalWorld.load(STATE_DIR)
+    P = load()
+    old = sentiment.hurts(pw, {"growth": 0.015}, P)["wages"]
+    new = sentiment.hurts(pw, {"growth": -0.005, "growth_neutral": 0.0}, P)["wages"]
+    assert np.allclose(old, new)
+    assert np.allclose(sentiment.hurts(pw, {}, P)["wages"], sentiment.hurts(pw, {"growth": 0.02}, P)["wages"])
+
+
+def test_growth_per_head_from_vitals():
+    """A-EC-G1: the World politics engine turns econ's total real growth into growth per head with the population engine's
+    natural growth (birth less death rate); 2.5% when the rates are missing."""
+    from kerala_sim.world.engines.politics import Politics
+
+    class W:
+        def __init__(self, vit):
+            self.vit = vit
+
+        def get(self, path, reader):
+            assert path == "~population.vitals"
+            if self.vit is None:
+                raise KeyError(path)
+            return self.vit
+
+    eng = Politics()
+    assert abs(eng._growth_per_head(W({"cbr": 43.4, "cdr": 16.2}), 0.0142) - (1.0142 / 1.0272 - 1)) < 1e-12
+    assert abs(eng._growth_per_head(W(None), 0.02) - (1.02 / 1.025 - 1)) < 1e-12

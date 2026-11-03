@@ -69,7 +69,8 @@ def hurts(st, inp: dict, P: dict) -> dict:
     h = {i: z() for i in ISSUES}
     ci = {c: i for i, c in enumerate(COMMUNITIES)}
     ki = {k: i for i, k in enumerate(CLASSES)}
-    growth, infl = inp.get("growth", 0.02), inp.get("inflation", 0.04)
+    g0 = inp.get("growth_neutral", 0.02)                      # A-EC-G1: 0 for per-head growth (World from 1954), 0.02 before
+    growth, infl = inp.get("growth", g0), inp.get("inflation", 0.04)
     food, unemp = inp.get("food", 0.0), inp.get("unemployment", 0.10)
     union = inp.get("union", 0.3)
     burden = inp.get("tenancy_burden", {"travancore": 0.30, "cochin": 0.35, "malabar": 0.60, "canara": 0.45})
@@ -77,7 +78,7 @@ def hurts(st, inp: dict, P: dict) -> dict:
     b = np.array([burden.get(DIVS[d], 0.3) for d in st.E.div])[:, None, None]
     h["land"][:, :, ki["tenant"], :] = b
     h["land"][:, :, ki["labourer"], :] = 0.6 * b
-    w = np.clip(0.25 + 4 * (0.02 - growth) + 3 * max(0.0, infl - 0.05), 0, 1) * (0.5 + union)
+    w = np.clip(0.25 + 4 * (g0 - growth) + 3 * max(0.0, infl - 0.05), 0, 1) * (0.5 + union)
     h["wages"][:, :, ki["worker"], :] = w
     h["wages"][:, :, ki["labourer"], :] = 0.8 * w
     pr = np.clip(6 * max(0.0, infl - 0.03) + 2 * max(food, 0.0), 0, 1)
@@ -161,8 +162,9 @@ def step(st, dt: float, inp: dict, P: dict, rng):
     for i in ISSUES:
         st.griev[i] = st.griev[i] + (hu[i] - st.griev[i]) * a
     # 2. approval
-    growth, infl = inp.get("growth", 0.02), inp.get("inflation", 0.04)
-    tgt = (P["approval_base"] + P["econ_growth_w"] * (growth - 0.02) * ECON_W[None, None, :, None]
+    g0 = inp.get("growth_neutral", 0.02)
+    growth, infl = inp.get("growth", g0), inp.get("inflation", 0.04)
+    tgt = (P["approval_base"] + P["econ_growth_w"] * (growth - g0) * ECON_W[None, None, :, None]
            - P["inflation_w"] * (infl - 0.04) * POOR[None, None, :, None] - P["food_w"] * max(inp.get("food", 0.0), 0)
            - P["jobs_w"] * (inp.get("unemployment", 0.1) - 0.1) * st.E.lit
            - P["cost_of_ruling"] * st.years_in_power - 0.15 * st.griev["corruption"])

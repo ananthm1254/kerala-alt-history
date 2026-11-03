@@ -221,11 +221,11 @@
         "fund_first": true,
         "finance": {
           "0": "refused",
-          "1": "refused"
+          "1": "pending"
         },
         "finance_wait": {
           "0": 5,
-          "1": 18
+          "1": 0
         },
         "_stalled_run": 0
       },

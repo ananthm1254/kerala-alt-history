@@ -130,12 +130,14 @@ class Negotiations(BaseEngine):
                 continue
             self.outcomes[k] = r["outcome"]
             menu = self._menus.get(k)
-            if menu is None:
-                mf = load(y, folder=self.FOLDER)
+            yy = tick.year
+            while menu is None and yy >= 1947:                 # A-NG6: a menu carried over from an earlier year's file (e.g. 1951's
+                mf = load(str(yy), folder=self.FOLDER)         # Sengulam grant, due 1952-10) keeps its effects after a save and load
                 if mf:
                     for m in mf.menus:
-                        self._menus[m.key] = m
+                        self._menus.setdefault(m.key, m)
                 menu = self._menus.get(k)
+                yy -= 1
             resolved.append({
                 "key": k,
                 "outcome": r["outcome"],

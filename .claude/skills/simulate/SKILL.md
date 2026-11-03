@@ -123,5 +123,7 @@ Then the next year starts at phase 1.
 - An India comparison against the wrong national-accounts series: use one series for every year.
 - An indicator whose name did not match its content (`econ_growth_per_head` is total growth, A-EC-G1). Check what a
   number is before writing it in prose.
+- A carried-over menu lost its effects after a World save and load, so Canada's 1952 Sengulam grant never reached the
+  development engine, which then had Canada decline in 1953 (A-NG6). Check facts against draws.
 - Writers' meta phrasing ("the run records", "the digest", "the user's decision") and one hidden-actor mention in the
   pages.

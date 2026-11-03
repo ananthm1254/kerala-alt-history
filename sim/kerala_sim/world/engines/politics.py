@@ -92,6 +92,7 @@ class Politics(BaseEngine):
         "~commodities.month",
         "~econ_m.sector_month",
         "~government.plan",
+        "~population.vitals",
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen", "politics.covert_labour")
@@ -216,8 +217,22 @@ class Politics(BaseEngine):
             self._u0 = u
         return float(self._impacts()["unemployment_default"]) * u / self._u0
 
+    def _growth_per_head(self, world, growth_total: float) -> float:
+        """A-EC-G1: econ's total real growth less natural population growth, from the population engine's annual birth and death
+        rates (last month's). 2.5% a year when the rates are missing."""
+        try:
+            vit = world.get("~population.vitals", self.key) or {}
+        except KeyError:
+            vit = {}
+        pg = (float(vit["cbr"]) - float(vit["cdr"])) / 1000.0 if vit.get("cbr") is not None and vit.get("cdr") is not None else 0.025
+        return (1.0 + float(growth_total)) / (1.0 + pg) - 1.0
+
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         growth = world.get("econ.politics_inputs", self.key)["growth"]
+        growth_neutral = None
+        gpf = _load_adapters().get("politics", {}).get("growth_per_head_from")
+        if gpf is not None and tick.year >= int(gpf):              # A-EC-G1: per head, neutral 0
+            growth, growth_neutral = self._growth_per_head(world, growth), 0.0
         cpi = world.get("money.month", self.key)["cpi_kerala"]
         self.cpi_hist.append(cpi)
         infl_yoy = cpi / self.cpi_hist[-13] - 1 if len(self.cpi_hist) >= 13 else 0.0
@@ -282,6 +297,9 @@ class Politics(BaseEngine):
             "events": events,
             "policy_effects": list(self.pw.policies_in_force),
         }
+        if growth_neutral is not None:
+            inp["growth_neutral"] = growth_neutral
+            self._growth_in = round(float(growth), 4)
         u_in = self._unemployment_in(world, tick)
         if u_in is not None:
             inp["unemployment"] = u_in
@@ -485,6 +503,8 @@ class Politics(BaseEngine):
             "news_active": len(events),
             **indicators_extra,
         }
+        if getattr(self, "_growth_in", None) is not None and growth_neutral is not None:
+            indicators["politics_growth_per_head"] = self._growth_in          # A-EC-G1: the growth approval reads (from 1954)
 
         return Result(
             draws=res_draws,

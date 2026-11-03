@@ -129,6 +129,10 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     for acc in devkit.ACCOUNTS:
         if reimb[acc] > 0:
             posts.append(_leg("dev_deposit:reimbursed", bank, "gov", reimb[acc], "deposits", "increase", fund_sub, acc))
+            # A-DV-L1: the external loan or grant lands in the treasury at the RBK (its pay rule); the treasury pays the Fund's
+            # account at the banks, which hold the matching reserves at the RBK (the ledger's own payer and settlement legs)
+            posts.append(_leg("dev_deposit:reimbursed_treasury", "gov", "rbk", reimb[acc], "deposits", "decrease", "treasury", "gov_treasury"))
+            posts.append(_leg("dev_deposit:reimbursed_reserves", bank, "rbk", reimb[acc], "reserves", "increase", "at_rbk", "bank_balances"))
     recap = float(out.get("recap_lakh", 0.0))
     if recap > 0:
         posts.append(_leg("dev_deposit:recap", "gov", "gov", recap, "deposits", "transfer", "treasury", "industry_jv"))   # internal transfer; the head is non_consumption

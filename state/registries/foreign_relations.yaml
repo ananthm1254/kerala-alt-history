@@ -33,12 +33,12 @@ india:
 
 pakistan:
   recognised: "1947-08-15"
-  level: "TODO (conflict): legation from Jul 1950 per timeline/1950/07.md and 1950/_year.md (P1 a), but 1952/07 and 1953/07 draw 'raising the Karachi trade commission to a legation' and defer it"
-  mission: "Karachi trade commission (May 1949); a legation from Jul 1950 per 1950/07 (see level)"
-  their_mission: "none to 1950; a legation in Thiruvananthapuram from Jul 1950 per 1950/07 (same conflict)"
+  level: legation   # from Jul 1950 (1950/07); raising it to an embassy deferred in 1952 and 1953 (the menus read so by the user, 2026-11-03)
+  mission: "Karachi trade commission (May 1949); a legation from Jul 1950 (1950/07)"
+  their_mission: "none to 1950; a legation in Thiruvananthapuram from Jul 1950 (1950/07)"
   treaties: ["arrangement for Kerala's own goods under certificates of origin (Sep 1951)"]
   interests: [about 2,700 Malabar Muslims emigrated to Karachi (1947-48 draw), Kashmir at the UN, trade (no study yet), the Muslim League's ties, transit to India across the semi-open border]
-  next: "Settle the legation conflict (above); the emigrants' citizenship window closed Aug 1952 (policy_1949)"
+  next: "Raising the legations to embassies, deferred in 1952 and 1953; the emigrants' citizenship window closed Aug 1952 (policy_1949)"
   policy_1949: "Trade commissioner in Karachi, Colombo envoy accredited; Kashmir: back the UNCIP resolutions, no side on the merits; emigrants keep citizenship until they take Pakistan's or Aug 1952; no evacuee law; visa list shared with India; trade in Kerala goods under rules of origin"
   record_1950_53:
     - "1950 policy (approved P1 a, P2 a): legations after the Liaquat-Nehru pact (8 Apr 1950), the Colombo envoy's accreditation to Karachi ended; trade talks reopened, India consulted first"
@@ -48,8 +48,8 @@ pakistan:
     - "1951 policy (approved F5 a): reopen talks for Kerala's own goods after the India-Pakistan agreement of 25 Feb 1951, India told first"
     - "1951-09: the arrangement for Kerala's own goods is signed under certificates of origin (draw p 0.50; 1951/09)"
     - "1951-10: condolences on Liaquat Ali Khan's assassination (1951/10)"
-    - "1952-07: raising the Karachi trade commission to a legation deferred (draw: agreed 0.30, deferred 0.70; 1952/07)"
-    - "1953-07: after Bogra replaced Nazimuddin, the legation proposal deferred again (agreed 0.35, deferred 0.65; 1953/07)"
+    - "1952-07: raising the Karachi legation to an embassy deferred (draw: agreed 0.30, deferred 0.70; 1952/07, as read by the user 2026-11-03)"
+    - "1953-07: after Bogra replaced Nazimuddin, the embassy proposal deferred again (agreed 0.35, deferred 0.65; 1953/07)"
 
 ceylon:
   recognised: "1948-02-04"
@@ -173,8 +173,7 @@ canada:
   record_1950_53:
     - "1951-08: Sengulam starts on the Development Fund's money while Canada considers its share (1951/08)"
     - "1952-10: Canada's Colombo Plan equipment grant for Sengulam granted (draw p 0.35; 1952/10)"
-    - "1953-02: Canada declines the Sengulam share; the Development Fund pays it (1953/02)"
-  note: "TODO (conflict): 1952/10 and the 1953 State section say the grant was made; 1953/02 says Canada declined. Not resolved here"
+  note: "Resolved (user, 2026-11-03): the 1952 grant stands; the 1953/02 'decline' was an engine fault (A-NG6) and is removed. The approved World books the grant in 1954-01"
 
 new_zealand:
   recognised: "TODO: not in canon"

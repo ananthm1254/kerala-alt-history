@@ -151,7 +151,7 @@ answer on Sengulam and Canada's grant (October).
 | mahe_1952 | France, after it withdrew its offer in October 1951 | silence 0.70 · France offers talks again 0.10 · France ties Mahé to its talks with India 0.20 | Oct |
 | ioc | The Kerala Olympic Committee's application | recognised before Helsinki 0.55 · recognised after 0.35 · refused 0.10 | May |
 | us_technical | A US technical co-operation agreement (Point Four) | signed 0.40 · talks only 0.40 · none 0.20 | Mar |
-| pakistan_legation | Raising the Karachi trade commission to a legation | agreed 0.30 · deferred 0.70 | Jul |
+| pakistan_legation | Raising the Karachi legation to an embassy (read so by the user, 2026-11-03: a legation since July 1950) | agreed 0.30 · deferred 0.70 | Jul |
 
 | # | Question | Options | Recommended |
 |---|---|---|---|
@@ -370,7 +370,7 @@ The run had no halts.
   - Japan: most-favoured-nation treatment within the year.
   - Canada's Colombo Plan grant for Sengulam: **granted** (Oct).
   - Mahé: France ties it to its talks with India.
-  - Karachi legation: deferred.
+  - Karachi embassy: deferred (the menu read as raising the 1950 legation to an embassy; user, 2026-11-03).
 - **Sport.**
   - The IOC recognises the Kerala Olympic Committee only after Helsinki, so Kerala does not compete in 1952.
   - FACT SC win the 1951–52 Kerala Football League; Travancore win the inter-division championship.

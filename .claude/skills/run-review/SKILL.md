@@ -45,8 +45,9 @@ as a sceptical historian would. In 1953 the review found:
 6. **Draws.**
    - Is every alternate event (death, riot, failure) recorded with its p, and is it plausible for its place?
    - Is anything major that should stop for the user mid-year (an election, a crisis)?
-7. **Hidden items.** Covert actors must never reach a digest or page unless exposed.
-8. **Continuity.** Compare against approved canon: the previous "State at 1 January", earlier pages, the Constitution.
+7. **Menus and facts.** Every negotiation draw with effects has its fact in `effects.facts`, carried-over menus included (A-NG6). No two engines decide the same thing (the development kit timed out Canada's Sengulam share that a menu had granted). An outcome drawn in one year must not be drawn again later.
+8. **Hidden items.** Covert actors must never reach a digest or page unless exposed.
+9. **Continuity.** Compare against approved canon: the previous "State at 1 January", earlier pages, the Constitution.
 
 ## Triage each finding
 - **Method fault**:

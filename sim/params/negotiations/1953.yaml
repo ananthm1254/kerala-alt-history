@@ -69,7 +69,7 @@ menus:
         - {kind: fact, name: cgf_status, value: "deferred"}
 
   - key: pakistan_legation_1953
-    title: "The Karachi legation, after Bogra replaces Nazimuddin"
+    title: "Raising the Karachi legation to an embassy, after Bogra replaces Nazimuddin"   # read so by the user, 2026-11-03
     options:
       "agreed": 0.35
       "deferred": 0.65

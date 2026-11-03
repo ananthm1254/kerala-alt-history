@@ -910,7 +910,9 @@
     "siam_rice_contract": "renewed",
     "cgf_status": "admitted",
     "pakistan_legation_status": "deferred (1953)",
-    "ussr_trade_status": "barter agreement (1953)"
+    "ussr_trade_status": "barter agreement (1953)",
+    "colombo_sengulam": "granted",
+    "colombo_calicut_mc": "declined"
    },
    "news": [],
    "import_cap_mult": 0.9,

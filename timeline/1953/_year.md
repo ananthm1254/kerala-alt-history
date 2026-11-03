@@ -180,7 +180,7 @@ dry-dock loan (January 1954).
 | burma_rice_1953 | Burma's rice contract in the glut | full contract at a lower price 0.60 · most of it 0.30 · about half 0.10 | Mar |
 | siam_rice_1953 | Siam's rice | renewed, cheaper 0.70 · renewed 0.25 · spot only 0.05 | Jun |
 | us_technical_1953 | Point Four again, under Eisenhower | signed 0.45 · talks only 0.35 · none 0.20 | Apr |
-| pakistan_legation_1953 | The Karachi legation, after Bogra replaces Nazimuddin (17 April [S]) | agreed 0.35 · deferred 0.65 | Jul |
+| pakistan_legation_1953 | Raising the Karachi legation to an embassy, after Bogra replaces Nazimuddin (17 April [S]) | agreed 0.35 · deferred 0.65 | Jul |
 | mahe_1953 | France and Mahé while it talks to India | silence 0.60 · France offers talks 0.15 · France ties Mahé to India 0.25 | Oct |
 | ussr_trade_1953 | A Soviet trade offer after Stalin (Malenkov's "peaceful coexistence" [S]) | none 0.55 · an offer, declined 0.15 · a small barter agreement 0.30 | Nov |
 | cgf | Kerala's application to the Commonwealth Games Federation (for Vancouver 1954) | admitted 0.75 · deferred 0.25 | Jun |
@@ -305,7 +305,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
   in December Kerala states that its frontiers are not for an Indian commission and offers talks on minorities (D1).
 - **Foreign.** Burma supplies most of its rice; Siam renews; Point Four talks only; the IOC confirms recognition (April); the
   Commonwealth Games Federation admits Kerala (June); the Maharaja at the coronation and Pattom at the Prime Ministers'
-  conference; the Karachi legation deferred; the Korean medical team comes home; France silent on Mahé; a small barter agreement
+  conference; the Karachi embassy deferred; the Korean medical team comes home; France silent on Mahé; a small barter agreement
   with the Soviet Union (November); New Zealand declines the Calicut grant.
 - **Society.** A Syro-Malabar campaign ends in a riot (September; 40 arrests, 1 casualty); cholera in Travancore in December
   (497 cases, 109 deaths); the Alwaye thorium plant (July), the Alwaye Polytechnic and the teacher training colleges (December)

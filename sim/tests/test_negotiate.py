@@ -286,3 +286,42 @@ menus:
 """, encoding="utf-8")
     with pytest.raises(ValueError):
         load("1961", folder=tmp_path)
+
+
+def test_carried_over_menu_keeps_its_effects(tmp_path, monkeypatch):
+    """A-NG6: a menu from an earlier year's file that falls due after a save and load (1951's Sengulam grant, due 1952-10,
+    resolved in the 1952 run) still applies its effects; before the fix its menu was looked up only in the current year's file."""
+    from kerala_sim.world.contract import Tick
+    (tmp_path / "1951.yaml").write_text(
+        """
+year: "1951"
+menus:
+  - key: grant_1952
+    title: "A grant decided in 1952"
+    options: {granted: 0.5, declined: 0.5}
+    canon: true
+    month: "1952-10"
+    effects:
+      "granted": [{kind: fact, name: the_grant, value: "granted"}]
+""",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(Negotiations, "FOLDER", tmp_path)
+
+    class W:
+        def __init__(self):
+            self.state = {}
+
+        def put(self, path, value, key):
+            self.state[path] = value
+
+        def get(self, path, reader):
+            raise KeyError(path)
+
+    eng = Negotiations()
+    eng.drawn_years = {"1951", "1952"}                          # as after loading the approved end-1951 World
+    eng.pending = {"1952-10": [("grant_1952", True, {"outcome": "granted", "probs": {"granted": 0.5, "declined": 0.5}})]}
+    w = W()
+    eng.step(w, Tick(1952, 10), [], np.random.default_rng(0))
+    resolved = w.state["negotiations.resolved"]
+    assert resolved and resolved[0]["effects"] == [{"kind": "fact", "name": "the_grant", "value": "granted"}]

@@ -192,8 +192,15 @@ def test_posts_carry_sector_and_the_trade_flows_are_posted(year1952):
 def test_exports_remittances_and_imports_keep_the_ledger_reserves_with_money(year1952):
     """The ledger's RBK reserves follow money's owner figure within a lakh: the exports and remittances refill what the
     rice and other imports spend (T-0052 review note)."""
-    for lbl in ("1952-01", "1952-06", "1952-12"):
-        drift = year1952.history[lbl]["indicators"]["ledger_rbk_reserves_lakh"] - 4900.0
+    ext = 0.0
+    for lbl in sorted(year1952.history):
+        if not lbl.startswith("1952"):
+            continue
+        # A-NG6: external development finance (Canada's Sengulam grant, Nov 1952) adds foreign exchange the trade flows did not earn
+        ext += float(year1952.history[lbl]["indicators"].get("dev_external_secured_lakh") or 0.0)
+        if lbl not in ("1952-01", "1952-06", "1952-12"):
+            continue
+        drift = year1952.history[lbl]["indicators"]["ledger_rbk_reserves_lakh"] - 4900.0 - ext
         assert abs(drift) < 140.0, (lbl, drift)   # T-0079 J4: the export-promotion demand lift adds about 3 lakh by December 1952 (123 with it, under 120 without); T-0060: the plantations supply response lifts exports (about 2% of the 4,900 lakh reserves by December 1952; was 25)
 
 
