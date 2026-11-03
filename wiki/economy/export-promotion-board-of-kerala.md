@@ -36,6 +36,9 @@ The board began with coir goods, cashew kernels, tea and pepper (option J4b). Ru
 ## Context
 The kingdom's export prices are tracked against 36-month averages, the base of the Commodity Stabilisation Fund from August 1952. In September rubber stood at 0.75 of its average, pepper at 0.89 and tea at 1.01.[^sep]
 
+## Under the First Plan
+The [[First Five-Year Plan (Kerala)|First Five-Year Plan]], approved in 1953, made export promotion part of its answer to the kingdom's shortage of capital. From 1 August 1954 the board took on the Plan's export programme: it works with the new [[Commodity boards of Kerala|commodity boards]] for rubber, tea and coffee, spices and cashew, and with the Coir Export Board, and the Plan provides trade offices in London and New York alongside the missions.[^aug54][^plan]
+
 ## Notes
 The board exists only in this history (alternate, ◆).
 
@@ -52,4 +55,6 @@ The board exists only in this history (alternate, ◆).
 [^feb]: Timeline, [[February 1952]].
 [^apr]: Timeline, [[April 1952]]; simulation run `world-1952-01_1952-12-steer-s1952`.
 [^yr]: Timeline, 1952 year file, section J4.
+[^aug54]: Timeline, [[August 1954]]; simulation run `world-1954-01_1954-12-steer-s1954`.
+[^plan]: [[First Five-Year Plan (Kerala)]]; `canon/proposals/first-five-year-plan-1953.md` (W-1E).
 [^sep]: Timeline, [[September 1952]]; simulation run `world-1952-01_1952-12-steer-s1952`.

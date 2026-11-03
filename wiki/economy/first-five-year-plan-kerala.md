@@ -225,6 +225,8 @@ capital.[^doc]
 - trade offices in London and New York;
 - export warehouses at Cochin.
 
+*Note (2026-11-03):* in 1954 the Plan's Export Promotion Board was the existing [[Kerala Export Promotion Board]] (1952), which took on the programme, and its coir board was the existing Coir Export Board (1946). New boards were created for rubber, tea and coffee, spices and cashew ([[Commodity boards of Kerala]], [[August 1954]]).
+
 **Safeguards.** Reserved forests, steep slopes, adivasi lands and the catchments of the hydro-electric schemes are not
 sold. In the Tamil-majority taluks of Devikulam and Peermade, the taluks' own people, estate workers included, may buy
 on the same terms.
