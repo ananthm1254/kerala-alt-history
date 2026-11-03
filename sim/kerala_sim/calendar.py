@@ -129,6 +129,12 @@ def month_span(year: int, month: int) -> tuple[dt.date, dt.date]:
     return dt.date(year, month, 1), dt.date(year, month, _pycal.monthrange(year, month)[1])
 
 
+def _ym(v) -> tuple[int, int]:
+    """(year, month) of a registry date "YYYY", "YYYY-MM" or "YYYY-MM-DD"; a bare year counts as January."""
+    v = str(v)
+    return int(v[:4]), int(v[5:7]) if len(v) >= 7 else 1
+
+
 def _fmt(r: dict) -> str:
     s, e = r["_start"], r["_end"]
     if len(r["start"].strip()) == 7:
@@ -176,6 +182,11 @@ def _rule_hits(item: dict, year: int, month: int, regs: dict) -> list[tuple[str,
     if kind == "term":
         node = _get(regs, v)
         last = str(node["last_general_election"])
+        if node.get("general_elections"):                # dated list: the last election before the planned month
+            past = [str(e) for e in node["general_elections"] if _ym(e) < (year, month)]
+            if not past:
+                return []
+            last = max(past, key=_ym)
         due_y = int(last[:4]) + int(node["term_years"])
         status = " (term length proposed)" if node.get("term_status") == "proposed" else ""
         if len(last) >= 7:
@@ -189,7 +200,17 @@ def _rule_hits(item: dict, year: int, month: int, regs: dict) -> list[tuple[str,
     raise ValueError(f"{item['id']}: unknown rule {kind}")
 
 
-def _eligibility(item: dict, year: int, regs: dict) -> str | None:
+def _status(body: dict, year: int, month: int) -> str:
+    """A body's status in a month: from its dated `history` [{from, status}] when it has one (undecided before the
+    first entry), else its single `status`."""
+    hist = body.get("history")
+    if not hist:
+        return body.get("status", "undecided")
+    past = [h for h in hist if _ym(h["from"]) <= (year, month)]
+    return max(past, key=lambda h: _ym(h["from"]))["status"] if past else "undecided"
+
+
+def _eligibility(item: dict, year: int, regs: dict, month: int = 1) -> str | None:
     """OK, a 'needs decision …' or 'context only …' string, HIDDEN, or None when the body does not exist yet."""
     mem = regs.get("memberships", {})
     undecided, absent = [], []
@@ -202,7 +223,7 @@ def _eligibility(item: dict, year: int, regs: dict) -> str | None:
         body = mem[key]
         if year < int(body.get("exists_from", 0)):
             return None
-        st = body.get("status", "undecided")
+        st = _status(body, year, month)
         if st in ("undecided", "applied"):
             undecided.append(f"{key} ({st})")
         elif st != "member":
@@ -226,7 +247,7 @@ def due(year: int, month: int, items: list[dict] | None = None, regs: dict | Non
         hits = _rule_hits(it, year, month, regs)
         if not hits:
             continue
-        el = _eligibility(it, year, regs)
+        el = _eligibility(it, year, regs, month)
         if el is None or (el == HIDDEN and not show_hidden):
             continue
         out.extend(Due(it, when, el, note) for when, note in hits)

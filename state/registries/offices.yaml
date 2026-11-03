@@ -19,6 +19,7 @@ legislature:
     seats: 160
     system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated). FPTP written into the Constitution (Art. 77; chapter 1951-03-20, timeline/1951/03.md), so MMP needs an Art. 200 amendment; the MMP bill waits for 1956 (state/world-state.md, 1 Jan 1954)
     last_general_election: "1951-02"   # February 1951: KSC 97, CPK 37, LIST 22, ML 4, LOY 0 (turnout 76%; timeline/1951/02.md). Polling day not in canon (TODO). Earlier: February 1946 (user 2026-10-20, D8)
+    general_elections: ["1946-02", "1951-02"]   # dated list, oldest first: sim/kerala_sim/calendar.py counts the term from the last one before the month it plans, so re-simulating any month sees the election then in force (last_general_election is the latest, for display and legislature params)
     term_years: 5           # approved 2026-10-20 (D8); earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46
     term_status: approved
     by_elections:           # seat changes in the 1951 House (state/world-state.md, 1 Jan 1953 and 1 Jan 1954)

@@ -28,12 +28,35 @@ def test_census_every_ten_years_in_march():
 
 
 def test_term_rule_counts_from_the_last_election():
-    regs = copy.deepcopy(REGS)                          # pinned: the live registry moves on with canon
-    regs["offices"]["legislature"]["assembly"]["last_general_election"] = "1946-02"
-    assert "general-election" in ids(1951, 2, regs)    # February 1946 + 5 (user 2026-10-20, D8)
-    assert "general-election" not in ids(1951, 1, regs)
+    assert "general-election" in ids(1951, 2)          # February 1946 + 5 (user 2026-10-20, D8)
+    assert "general-election" not in ids(1951, 1)
+    regs = copy.deepcopy(REGS)
+    del regs["offices"]["legislature"]["assembly"]["general_elections"]
     regs["offices"]["legislature"]["assembly"]["last_general_election"] = "1951-11"
     assert "general-election" in ids(1956, 11, regs) and "general-election" not in ids(1956, 1, regs)
+
+
+def test_term_rule_uses_the_election_in_force_in_the_planned_month():
+    # the registry's dated list: re-simulating 1951-02 still sees the 1946 election, and 1956-02 is due after 1951's
+    assert REGS["offices"]["legislature"]["assembly"]["general_elections"][:2] == ["1946-02", "1951-02"]
+    assert "general-election" in ids(1951, 2) and "general-election" in ids(1956, 2)
+    assert "general-election" not in ids(1951, 3) and "general-election" not in ids(1956, 3)
+    regs = copy.deepcopy(REGS)
+    regs["offices"]["legislature"]["assembly"]["general_elections"] = ["1951-02"]
+    assert "general-election" not in ids(1951, 2, regs)            # no election before the month: nothing due
+
+
+def test_membership_status_is_the_one_in_force_in_the_planned_month():
+    def olympics(year, month, regs=REGS):
+        return [d for d in cal.due(year, month, ITEMS, regs) if d.item["id"] == "olympics"][0].eligibility
+    assert olympics(1952, 7).startswith(cal.DECIDE)                # applied Jan 1948, recognised Apr 1953
+    assert olympics(1956, 11) == cal.OK
+    regs = copy.deepcopy(REGS)
+    regs["memberships"]["ioc"]["history"] = [{"from": "1953-04", "status": "member"}]
+    assert "ioc (undecided)" in olympics(1948, 7, regs)            # before the first entry: undecided
+    del regs["memberships"]["ioc"]["history"]
+    regs["memberships"]["ioc"]["status"] = "member"                # no history: the single status, every month
+    assert olympics(1948, 7, regs) == cal.OK
 
 
 def test_real_events_fall_in_their_months():
@@ -49,10 +72,10 @@ def test_month_only_rows_cover_the_whole_month():
 
 
 def test_eligibility_follows_memberships():
-    regs = copy.deepcopy(REGS)                          # pinned: the live registry moves on with canon
-    regs["memberships"]["ioc"]["status"] = "applied"
-    d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
+    d = [d for d in cal.due(1948, 7, ITEMS, REGS) if d.item["id"] == "olympics"][0]
     assert d.eligibility.startswith(cal.DECIDE)
+    regs = copy.deepcopy(REGS)
+    del regs["memberships"]["ioc"]["history"]
     regs["memberships"]["ioc"]["status"] = "member"
     d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
     assert d.eligibility == cal.OK
