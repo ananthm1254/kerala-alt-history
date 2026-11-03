@@ -18,7 +18,7 @@ is canon until approved. The decisions are in Part D.*
 capital starved country, so raising said capital through foreign debt, and aggressive export promotion should be in the
 plan, and for the export promotion expansion of commodity cash crops in the high and mid ranges should be prioritised
 with land sales." It is written in as W-1E, with its effects on A1–A5, Part C and P2. The figures and safeguards inside
-W-1E are Claude's (◆) and the user may revise them.*
+W-1E are Claude's (◆); the user kept them as drafted (2026-11-03).*
 
 ## What is fixed, and what this adds
 
@@ -685,7 +685,7 @@ proportion of the population.
 | P4 | **Family planning** | (a) a pilot, Rs 10 lakh (S-9), as India's First Plan made a small provision (R); (b) none in the first plan | **(a)**. With a 2.6% growth rate the Board would raise it, and it costs little |
 | P5 | **Land ceilings** | (a) the Board recommends an inquiry; legislation is the cabinet's choice in a later year proposal; (b) it is silent | **(a)**. It records the Board's view without committing the government. Travancore-Cochin did this in our history (R) |
 | P6 | **The food head** | (a) shown as its own head, W-3 Food, with an aim to cut handling losses 40%; (b) folded into "works" without comment | **(a)**. It is honest about what the canon outlay contains |
-| P7 | **Capital from abroad and export crops** (the user's direction, 2026-11-03) | written in as W-1E, A5 and A1 objective 6 | Approved in principle by the user. The figures and safeguards are Claude's: 100,000 acres, half to smallholders, Rs 1,000 lakh of plan borrowing plus a Rs 500 lakh credit line, the 5% debt-service ceiling, closed catchments and the high-range terms. The user may revise them |
+| P7 | **Capital from abroad and export crops** (the user's direction, 2026-11-03) | written in as W-1E, A5 and A1 objective 6 | Approved in principle by the user. The figures and safeguards are Claude's: 100,000 acres, half to smallholders, Rs 1,000 lakh of plan borrowing plus a Rs 500 lakh credit line, the 5% debt-service ceiling, closed catchments and the high-range terms. **The user kept them as drafted (2026-11-03)** |
 
 **Decided 2026-11-03.** The user approved P1–P6 as recommended and added P7. P7 raises the outlook: P2's 3.0% becomes
 **3.2%** a year, with income per head about 1.6% higher by 1957–58 instead of level. The outlay and its three sector
