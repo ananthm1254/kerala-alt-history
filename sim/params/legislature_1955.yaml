@@ -1,0 +1,8 @@
+# T-0089 part A (1955 builds, legislature). Logged as A-LG-P1 (the pinned bill) and A-LG-B9 (private members' bill titles) in sim/ENGINES.md.
+pinned_bill:                  # A-LG-P1 (weak): the fields of a bill the steering file pins (B1, the Delimitation and Representation of the People Bill)
+  tags: [caste]               #   an issue tag (axis weights, params/legislature.yaml axis_weights)
+  shift: {social: 0.04}       #   a small push toward the social-equality pole (SC reservation); it should pass on the House's ordinary votes
+  urgency: 0.6
+  controversy: 0.15           #   low: no leave division, no select committee (committees are barred for a pinned bill anyway)
+  clauses: 25
+  portfolio: Home

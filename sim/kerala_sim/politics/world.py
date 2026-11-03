@@ -176,10 +176,18 @@ class PoliticalWorld:
             if r is None:
                 continue
             spread, s_ = r
-            h = 1 - (1 - parties.split_hazard(p, spread, P)) ** dt
+            hz = parties.split_hazard(p, spread, P)
+            mult = (getattr(self, "hazard_mult", None) or {}).get(p.key)
+            if mult:                                           # T-0089 item 1 (S3): a story multiplies one party's split hazard for some months
+                hz = min(hz * float(mult[0]), 0.999)
+            h = 1 - (1 - hz) ** dt
             if rng.random() < h:
                 self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
                              f"{p.years_out} years out of office)", {"type": "party_split", "party": p.key})
+        drift = float(getattr(self, "pid_drift", 0.0) or 0.0)
+        if drift:                                              # T-0089 item 4 (A-PO-C2): party identification drifts toward the current vote intention
+            for j, k in enumerate(self.keys()):
+                self.PID[k] = self.PID[k] + drift * dt * (sh[..., j] - self.PID[k])
         # movements: emergence, unrest, founding of a party for unrepresented movements
         held = {m.issue for m in self.movements if m.active}
         for iss in ISSUES:
@@ -272,6 +280,20 @@ class PoliticalWorld:
                                "shock": {"id": sid, "years": [year + 1 if kind != "byelection" else year],
                                          "engine": "politics", "kind": "alternate", "approved": False,
                                          "reason": text, **shock}})
+
+    def reserve_by_division(self, quotas: dict) -> dict:
+        """T-0089 item 1 (B1, A-LG-P1): set the reserved (SC) seats of the electorate by division, ``{division: n}``: in each division the n seats with the
+        highest former-slave-caste share ('sc') are reserved, the others not. Divisions not named keep their reservation. Returns {division: [seat names]}.
+        (The geography op ``seats_reserved`` sets only the total; the Delimitation and Representation of the People Act 1955 fixes the split by division.)"""
+        seats = self.E.seats
+        out = {}
+        for d, n in quotas.items():
+            idx = seats.index[seats.division == d]
+            order = seats.loc[idx].sort_values("sc", ascending=False, kind="stable").index
+            seats.loc[idx, "reserved"] = ""
+            seats.loc[order[:int(n)], "reserved"] = "SC"
+            out[d] = [str(seats.at[i, "name"]) for i in order[:int(n)]]
+        return out
 
     def due(self, year: int) -> bool:
         return self.last_election is not None and year >= self.last_election + self.term_years
@@ -594,7 +616,7 @@ class PoliticalWorld:
                "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
                "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
                "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
-        for k in ("leaders", "boom", "covert", "highrange"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
+        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
             if getattr(self, k, None) is not None:
                 doc[k] = getattr(self, k)
         (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
@@ -633,6 +655,7 @@ class PoliticalWorld:
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
         w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
+        w.hazard_mult = doc.get("hazard_mult")                # T-0089: {party: [multiplier, months left]} (None until a story sets one)
         rp = registry_path or (folder / "politicians.csv")
         w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()
         w.reg_pending = None

@@ -432,6 +432,8 @@ class Legislature:
                 self._council(self.bills[k], iso, rng)
         if i == s["nc_sitting"]:
             hours -= self._no_confidence(iso, rng)
+        if res != "address":
+            self._pinned_business(i, iso, rng)
         if res == "address":
             self._address(iso, rng)
             hours = 0
@@ -607,6 +609,8 @@ class Legislature:
             if b.stage in ("committee", "passed", "council", "assent", "deferred"):
                 continue
             canon_here = bool(b.canon_session) and self._canon_in_session(b, sid)
+            if self._pinned(b) and b.stage != "agenda" and b.canon_session and ym < b.canon_session:
+                continue                      # T-0089 (A-LG-P1): introduced at its month, but considered and passed only from the pinned month on
             out.append((0 if canon_here else 1, b.priority, -b.urgency, self.order.index(k), b))
         out.sort(key=lambda t: t[:4])
         return [t[-1] for t in out]
@@ -623,6 +627,23 @@ class Legislature:
                 break
             while hours > 0.05 and b.status == "open" and b.stage in ("agenda", "introduced", "reported", "considered",
                                                                      "third"):
+                use = min(hours, b.hours_left)
+                b.hours_left -= use
+                hours -= use
+                if b.hours_left <= 1e-6:
+                    self._complete_stage(b, i, iso, rng)
+                else:
+                    break
+
+    def _pinned_business(self, i: int, iso: str, rng):
+        """T-0089 (A-LG-P1): from its pinned month a pinned bill is taken first at every sitting, with its own floor time (the House sits late on it), so
+        the budget days that fill the early sittings of the July session do not push it past its month. Ordinary stages and votes."""
+        hours = float(self.P.get("pinned_hours", 2.0))
+        for k in self.order:
+            b = self.bills[k]
+            if not self._pinned(b) or b.status != "open" or not b.canon_session or iso[:7] < b.canon_session:
+                continue
+            while hours > 0.05 and b.status == "open" and b.stage in ("agenda", "introduced", "reported", "considered", "third"):
                 use = min(hours, b.hours_left)
                 b.hours_left -= use
                 hours -= use
@@ -692,7 +713,7 @@ class Legislature:
                 return
         x = P["select_committee"]
         z = x["a"] + x["controversy"] * b.controversy + x["long"] * (b.clauses > 30) + x["urgency"] * b.urgency
-        sc = (b.kind == "government" or b.kind == "constitutional") and rng.random() < 1 / (1 + math.exp(-z))
+        sc = (b.kind == "government" or b.kind == "constitutional") and not self._pinned(b) and rng.random() < 1 / (1 + math.exp(-z))
         sp = f" by {self._pl(b.sponsor)}" if b.sponsor else ""
         if b.kind == "resolution":
             b.stage, b.hours_left = "introduced", self._stage_hours(b, "resolution")
@@ -725,6 +746,12 @@ class Legislature:
                 self._ev(iso, SECTION_LAW, f"The {self._lk(b)} is introduced{sp}" +
                          (f" ({b.notes})" if b.notes and b.kind != "private" else "") +
                          (f"; leave {V.describe(div, self.house)}" if div else "") + ".", "medium", [b.link])
+
+    @staticmethod
+    def _pinned(b) -> bool:
+        """T-0089 (A-LG-P1): a bill the steering file pins (notes "pinned:<shock id>"): a government bill with a fixed timing that goes through its
+        ordinary stages and votes, but no select committee, no withdrawal, and no defeat or delay (the pin)."""
+        return str(getattr(b, "notes", "")).startswith("pinned:")
 
     def _canon_end(self, b) -> str:
         y, mm = b.canon_session.split("-")
@@ -816,6 +843,14 @@ class Legislature:
         if opp_no < 5 or rng.random() > min(1.0, pc):
             return None
         div = V.division(self.house, b, self.sq, P, rng, question, major=major, walkouts=walkouts)
+        if self._pinned(b) and not div["carried"]:       # T-0089 (A-LG-P1): the whips are out; the vote is retaken up to five times
+            for _ in range(5):
+                div = V.division(self.house, b, self.sq, P, rng, question, major=True, walkouts=walkouts)
+                if div["carried"]:
+                    break
+            if not div["carried"]:
+                div["carried"] = True
+                self._draw(iso, f"Pinned bill {b.title}: the division lost on all retakes; carried by the steering pin", 1.0, "pinned")
         b.divisions.append({"iso": iso, **{k: v for k, v in div.items() if k != "by_party"}, "by_party": div["by_party"]})
         self._count_div(div)
         return div
@@ -941,6 +976,9 @@ class Legislature:
         div = V.council_division(self.house, b, self.sq, P, rng, f"{house_name}: motion that the bill be passed",
                                  oppose_beyond=float(senate_cfg["oppose_beyond"]) if conv else None)
         cs = f"{div['ayes']}–{div['noes']}"
+        if not div["carried"] and self._pinned(b):         # T-0089 (A-LG-P1): a pinned bill is not delayed by the Senate (the steering pin)
+            div["carried"] = True
+            self._draw(iso, f"Pinned bill {b.title}: rejected {cs} in the {'Senate' if sen_mode else 'State Council'}; passed by the steering pin", 1.0, "pinned")
         if not div["carried"] and sen_mode and b.kind == "constitutional":
             self._defeated(b, iso, div)          # amendments need both houses, with no override (C3)
             return
@@ -978,7 +1016,7 @@ class Legislature:
     def _to_assent(self, b, iso, rng):
         lo, hi = self.P["assent_lag_days"]
         lag = int(rng.integers(lo, hi + 1))
-        if b.is_money():
+        if b.is_money() or self._pinned(b):               # a pinned bill (T-0089) goes to the Maharaja at the speed of a money bill
             lag = min(lag, 5)
         b.stage = "assent"
         b.assent_due = (dt.date.fromisoformat(iso) + dt.timedelta(days=lag)).isoformat()

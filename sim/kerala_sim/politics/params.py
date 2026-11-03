@@ -122,3 +122,14 @@ def interp(table: dict, year: float) -> float:
         if a <= year <= b:
             return table[a] + (table[b] - table[a]) * (year - a) / (b - a)
     return table[ks[-1]]
+
+
+_C = None
+
+
+def c_params() -> dict:
+    """The T-0089 (1955 builds) politics constants, sim/params/politics_1955.yaml (A-PO-C1..C5, G3). Cached."""
+    global _C
+    if _C is None:
+        _C = yaml.safe_load((SIM / "params" / "politics_1955.yaml").read_text(encoding="utf-8"))
+    return _C

@@ -1,0 +1,24 @@
+# T-0089 part A (1955 builds, politics). Every value here is a logged assumption in sim/ENGINES.md (A-PO-C1..C5, A-PO-B1, A-LG-B9, A-LG-P1).
+# Nothing here acts before 1955-01 (bridge_from); the approved 1947-54 runs reproduce.
+bridge_from: 1955            # A-PO-B1: the steering-shock bridge applies a steering file's politics and legislature shocks from this year (or with `bridge: true`)
+
+c1:                          # A-PO-C1 (weak): the educated-unemployment grievance, `jobs`, in young literate cells
+  coef: 2.0                  #   group-level hurt = coef x unemployment (labour engine, relative to its handover level x 0.10) x school-leaver index;
+                             #   the cell-mean rise is that times (young share x literacy)
+  leavers_ref_dlit: 0.008    #   the school-leaver index = (year-on-year rise of adult literacy, society engine) / this, clipped 0..2. Kerala's literacy
+                             #   rose ~0.8 points a year 1951-61 (census 47.2 -> 55.1 per cent)
+c2:                          # A-PO-C2 (weak): party identification drifts between elections
+  pid_drift: 0.15            #   per year (weak; a half-life of 4.6 years for the gap to intention), towards the cell's current vote intention: PID <- PID + drift x dt x (intention - PID)
+c3:                          # A-PO-C3 (weak): movement seed support, as a share of the movement's TARGET group (the cell weight of the target, A-PO-C5, is applied on top)
+  seed_support:
+    agri-labour-1955: 0.4    #   agricultural labourers' unions: sympathy, not membership (movement support is the share of adults who back it); the left's
+                             #   labour organising in Kuttanad, Palakkad and Ernad. WEAK: chosen once so that the whole-left CPK reaches the 25-28 per cent band
+                             #   of the T-0089 yardstick by December 1955 (real left about a third of the vote by 1954); not tuned seed by seed
+    students-1955: 0.4       #   Kerala Students' Federation: the same reading, of the young literate group (weight applied on top, A-PO-C5)
+                             #   (the Raksha Samithi's seed is the steering file's own range [0.005, 0.01], read as its midpoint)
+c4:                          # A-PO-C4 (weak): the cultural front's salience size (KPAC, reading rooms): salience added on the econ axis in young literate cells for 12 months
+  salience_econ: 0.12
+c5:                          # A-PO-C5 (weak): the electorate's young share (the cells carry no age); see sentiment.young_share
+  young_share: 0.28          #   replacement (A-PO-S8, 0.028 a year) x a 10-year first cohort
+raksha_party_hazard:         # recorded, NOT applied: the founding hazard of a Raksha party after the February 1956 election (the founding comes to the user)
+  note: "After the 1956 election the movement's support may found a party (the engine's founding hazard, A-PO-P4, already covers it once the movement exists); no extra hazard is applied in 1955."

@@ -28,7 +28,7 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge",
 }
 SEED_KEYS = {"canon", "ensemble"}
 AUTONOMY_KEYS = {"autonomous", "stop_at", "list_from"}
@@ -136,6 +136,11 @@ def validate(data, year: int | None = None) -> dict:
         for x in data.get(name) or []:
             if not (isinstance(x, dict) and "id" in x):
                 raise SteerError(f"each {name} item is a mapping with an id")
+    if "bridge" in data and not isinstance(data["bridge"], bool):
+        raise SteerError("bridge must be true or false")
+    if bridge_active(data):
+        for sh in data.get("shocks") or []:
+            _validate_bridged(sh)
 
     for dec in data.get("decisions") or []:
         if not isinstance(dec, dict):
@@ -149,6 +154,82 @@ def validate(data, year: int | None = None) -> dict:
         if "value" in dec and not isinstance(dec["value"], dict):
             raise SteerError(f"decision {dec['proposal']}: value must be a mapping of overrides")
     return data
+
+
+# ---------------------------------------------------------------------------------------------- the shock bridge (T-0089 item 1, A-PO-B1)
+BRIDGE_FROM = 1955                     # A-PO-B1: the first year whose politics and legislature shocks the World applies (params/politics_1955.yaml)
+BRIDGE_TYPES = ("reposition", "movement_spawn", "event", "story", "pinned_bill")
+BRIDGE_ENGINES = ("politics", "legislature")
+
+
+def bridge_active(steer: dict) -> bool:
+    """True when the World applies this steering file's politics and legislature shocks: year >= 1955, or `bridge: true`. The earlier years' files carry
+    shocks that earlier builds already consumed by hand, so they stay recorded only."""
+    return bool(steer.get("bridge")) or int(steer.get("year", 0)) >= BRIDGE_FROM
+
+
+def _bridge_label(sh: dict) -> str | None:
+    """The month a bridged shock acts: value.label; a story with p 1.0 and a window acts at the window's start; a pinned bill at its `introduce` month."""
+    v = sh.get("value") or {}
+    if v.get("type") == "pinned_bill":
+        return v.get("introduce")
+    if v.get("label"):
+        return v["label"]
+    if v.get("type") == "story" and v.get("p") == 1.0 and isinstance(v.get("window"), list) and v["window"]:
+        return v["window"][0]
+    return None
+
+
+def is_bridged(sh: dict) -> bool:
+    """Whether the bridge carries this shock: a politics or legislature engine, a bridged type, and (for a story) a `party_split_hazard_mult`. The stories
+    without one (S1, S5, S8 are dated news; S2, S4, S6 are menus; S7 is named from other draws) are skipped."""
+    v = sh.get("value")
+    if sh.get("engine") not in BRIDGE_ENGINES or not isinstance(v, dict) or v.get("type") not in BRIDGE_TYPES:
+        return False
+    if v["type"] == "story" and "party_split_hazard_mult" not in v:
+        return False
+    return True
+
+
+def _validate_bridged(sh: dict) -> None:
+    if not is_bridged(sh):
+        return
+    v, t = sh["value"], sh["value"]["type"]
+    where = f"shock {sh['id']}"
+    lab = _bridge_label(sh)
+    if not _is_label(lab):
+        raise SteerError(f"{where}: needs a YYYY-MM label ({'introduce' if t == 'pinned_bill' else 'label, or a story window'})")
+    need = {"reposition": ("party", "pos"), "movement_spawn": ("key", "issue"), "event": ("months",), "story": ("months", "party_split_hazard_mult"),
+            "pinned_bill": ("title", "pass_by", "effect")}[t]
+    for k in need:
+        if k not in v:
+            raise SteerError(f"{where}: {t} needs '{k}'")
+    if t == "pinned_bill":
+        if sh.get("engine") != "legislature":
+            raise SteerError(f"{where}: a pinned_bill belongs to the legislature engine")
+        if not _is_label(v["pass_by"]) or v["pass_by"] < v["introduce"]:
+            raise SteerError(f"{where}: pass_by must be a YYYY-MM label not before introduce")
+        r = (v["effect"] or {}).get("reserved_sc_seats")
+        if not (isinstance(r, dict) and all(isinstance(n, int) and n >= 0 for n in r.values())):
+            raise SteerError(f"{where}: effect.reserved_sc_seats must map divisions to seat counts")
+    elif sh.get("engine") != "politics":
+        raise SteerError(f"{where}: a {t} belongs to the politics engine")
+    if t == "story" and not all(isinstance(m, (int, float)) and m > 0 for m in v["party_split_hazard_mult"].values()):
+        raise SteerError(f"{where}: party_split_hazard_mult must map parties to positive numbers")
+    if t in ("event", "movement_spawn") and v.get("target"):
+        from . import news
+        news._validate_spec({"months": 1, "target": v["target"]})
+
+
+def bridged(steer: dict, engine: str | None = None) -> list[dict]:
+    """The shocks the World applies from this steering file (empty before the bridge year): [{id, item, engine, label, value}] in file order."""
+    if not bridge_active(steer):
+        return []
+    out = []
+    for sh in steer.get("shocks") or []:
+        if is_bridged(sh) and (engine is None or sh["engine"] == engine):
+            out.append({"id": sh["id"], "item": sh.get("item"), "engine": sh["engine"], "label": _bridge_label(sh), "value": sh["value"]})
+    return out
 
 
 def load_file(path: Path, year: int | None = None) -> dict:
@@ -351,4 +432,4 @@ def write_approval(steer: dict, run_id: str) -> None:
 
 
 __all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end",
-           "approve", "resolve_decisions", "run_id_for", "pins_of", "apply_pins"]
+           "approve", "resolve_decisions", "run_id_for", "pins_of", "apply_pins", "bridge_active", "bridged", "is_bridged"]

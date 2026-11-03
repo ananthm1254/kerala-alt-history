@@ -28,6 +28,7 @@ class LegislatureMonthly(BaseEngine):
 
     def __init__(self) -> None:
         self.leg: Legislature | None = None
+        self.pinned_done: list[str] = []          # T-0089: the pinned bills whose effect is applied (saved only when non-empty)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         world.put(
@@ -122,6 +123,65 @@ class LegislatureMonthly(BaseEngine):
         self.leg.add_agenda([d])
         return Result()
 
+    # ------------------------------------------------------------------ T-0089 item 1: the pinned bill (B1)
+    def _pinned_shocks(self, world) -> list[dict]:
+        from .. import steer as S
+        steer = getattr(world, "steer", None)
+        return [sh for sh in S.bridged(steer, "legislature") if sh["value"]["type"] == "pinned_bill"] if steer else []
+
+    def _pinned_pre(self, world, tick: Tick) -> list[dict]:
+        """At the `introduce` month the named bill enters the agenda as a government bill with a fixed timing (canon_session = pass_by): notes "pinned:<id>",
+        priority 1, low controversy, no committee (engine._pinned). It then goes through its ordinary stages and votes."""
+        draws = []
+        for sh in self._pinned_shocks(world):
+            v = sh["value"]
+            if sh["label"] != tick.label or f"pinned-{sh['id']}" in self.leg.bills:
+                continue
+            c = self._pin_cfg()
+            title = v["title"]
+            if title.rsplit(" ", 1)[-1].isdigit():
+                title = title.rsplit(" ", 1)[0]
+            title = f"{title.replace(' Act', ' Bill')}, {tick.year}"
+            d = {"key": f"pinned-{sh['id']}", "title": title, "kind": "government", "tags": list(c["tags"]), "shift": dict(c["shift"]), "priority": 1,
+                 "urgency": float(c["urgency"]), "controversy": float(c["controversy"]), "clauses": int(c["clauses"]), "earliest": sh["label"],
+                 "canon_session": v["pass_by"], "portfolio": c["portfolio"], "sponsor": self.leg._minister_for(c["portfolio"]),
+                 "link": v["title"], "notes": f"pinned:{sh['id']}"}
+            self.leg.add_agenda([d])
+            draws.append({"kind": "steer", "p": 1.0, "outcome": "pinned_bill_introduced", "id": sh["id"], "label": tick.label, "proposal": False,
+                          "text": f"{sh['id']}: the {title} is on the agenda from {sh['label']}, to pass by {v['pass_by']} (pinned)"})
+        return draws
+
+    @staticmethod
+    def _pin_cfg() -> dict:
+        p = paths.SIM / "params" / "legislature_1955.yaml"
+        return yaml.safe_load(p.read_text(encoding="utf-8"))["pinned_bill"]
+
+    def _pinned_post(self, world, tick: Tick):
+        """When a pinned bill has become an Act, apply its effect once: the reserved SC seats by division on the politics world (the February 1956 election
+        reads the electorate's seats). Returns (events, draws, indicators)."""
+        events, draws, ind = [], [], {}
+        for sh in self._pinned_shocks(world):
+            key = f"pinned-{sh['id']}"
+            b = self.leg.bills.get(key)
+            if b is None or b.status != "act" or sh["id"] in self.pinned_done:
+                continue
+            pw = getattr(world.by_key.get("politics"), "pw", None)
+            quotas = (sh["value"].get("effect") or {}).get("reserved_sc_seats") or {}
+            if pw is None:
+                continue
+            seats = pw.reserve_by_division(quotas)
+            self.pinned_done.append(sh["id"])
+            n = int((pw.E.seats.reserved == "SC").sum())
+            ind["reserved_sc_seats"] = n
+            iso = f"{tick.year}-{tick.month:02d}-01"
+            txt = (f"The {b.act_title} reserves {n} Assembly seats for the Scheduled Castes at the next general election "
+                   f"({', '.join(f'{d.capitalize()} {len(s)}' for d, s in seats.items())}).")
+            events.append({"date": f"1 {MN[tick.month]}", "iso": iso, "period": iso[:7], "section": "politics", "marker": f"(S: {self.leg.run_id})", "text": txt,
+                           "run_id": self.leg.run_id, "importance": "high", "links": [b.link]})
+            draws.append({"kind": "steer", "p": 1.0, "outcome": "pinned_bill_enacted", "id": sh["id"], "label": tick.label, "proposal": False,
+                          "text": f"{sh['id']}: {b.act_title} assented ({b.act_no}); reserved SC seats now {n}: {quotas}"})
+        return events, draws, ind
+
     def _catalogue_acts(self, world, tick: Tick) -> list:
         """G01: an act whose bill carries a catalogue id is posted once as `act_passed` (the params and politics handlers apply it)."""
         from ..catalogue import Catalogue
@@ -176,8 +236,12 @@ class LegislatureMonthly(BaseEngine):
                     sh["other heads (not itemised)"] = rest
                 self.leg.fiscal[str(y)]["heads"] = sh
 
+        steer_draws = self._pinned_pre(world, tick)
         r = self.leg.step((y, m), rng, [])
-        r["events"] = house_events + r["events"]
+        pinned_events, pinned_draws, pinned_ind = self._pinned_post(world, tick)
+        steer_draws += pinned_draws
+        r["events"] = house_events + r["events"] + pinned_events
+        r["indicators"] = {**r["indicators"], **pinned_ind}
         for e in r["events"]:
             e["period"] = e["iso"][:7]
 
@@ -218,6 +282,7 @@ class LegislatureMonthly(BaseEngine):
 
         return Result(
             bus=self._catalogue_acts(world, tick),
+            draws=steer_draws,
             events=r["events"],
             proposals=[{"engine": "legislature", **p} for p in r["proposals"]],
             indicators=r["indicators"],
@@ -236,9 +301,16 @@ class LegislatureMonthly(BaseEngine):
         folder.mkdir(parents=True, exist_ok=True)
         if self.leg is not None:
             self.leg.save(folder / "legislature_state.json")
+        if self.pinned_done:
+            import json
+            (folder / "pinned_done.json").write_text(json.dumps(self.pinned_done), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         folder = Path(folder)
         p = folder / "legislature_state.json"
         if p.is_file():
             self.leg = Legislature.load(p)
+        p_pin = folder / "pinned_done.json"
+        if p_pin.is_file():
+            import json
+            self.pinned_done = json.loads(p_pin.read_text(encoding="utf-8"))

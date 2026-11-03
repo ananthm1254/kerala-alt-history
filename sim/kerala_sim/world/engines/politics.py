@@ -207,6 +207,111 @@ class Politics(BaseEngine):
         self.news_active.append({"source": f"bus:{event['kind']}:{event.get('id', '')}", "event": news.event_of(spec), "left": int(spec["months"])})
         return Result(assumptions=[spec.get("assumption", "A-PO-I1")])
 
+    # ------------------------------------------------------------------ T-0089 part A: the steering-shock bridge and the C inputs
+    @staticmethod
+    def _c() -> dict:
+        from ...politics.params import c_params
+        return c_params()
+
+    def _resolve_size(self, value, where: str) -> float:
+        """A steering-file size that is a number, or an A-PO-C* reference string ("A-PO-C4 (weak)") resolved from params/politics_1955.yaml."""
+        if isinstance(value, (int, float)):
+            return float(value)
+        if isinstance(value, str) and "A-PO-C4" in value:
+            return float(self._c()["c4"]["salience_econ"])
+        raise ValueError(f"{where}: cannot resolve the size {value!r}")
+
+    def _seed_support(self, v: dict) -> float:
+        ss = v.get("seed_support")
+        if isinstance(ss, (int, float)):
+            return float(ss)
+        if isinstance(ss, (list, tuple)) and ss:
+            return float(sum(ss) / len(ss))
+        return float(self._c()["c3"]["seed_support"][v["key"]])          # A-PO-C3 (a string reference in the file)
+
+    def _bridge(self, world, tick: Tick) -> list[dict]:
+        """T-0089 item 1 (A-PO-B1): apply the steering file's `engine: politics` shocks whose month is this one (from 1955, or `bridge: true`).
+        Every applied shock writes a draw record {kind: steer, id, label, outcome} for run-review."""
+        from .. import steer as S
+        steer = getattr(world, "steer", None)
+        if not steer or self.pw is None:
+            return []
+        draws = []
+        for sh in S.bridged(steer, "politics"):
+            if sh["label"] != tick.label:
+                continue
+            v, t, sid = sh["value"], sh["value"]["type"], sh["id"]
+            base = {"id": sid, "engine": "politics", "years": [tick.year]}
+            if t == "reposition":
+                self.pw.apply_shock({**base, "type": "reposition", "party": v["party"], "pos": dict(v["pos"])}, tick.year, None, force=True)
+                out = f"{v['party']} repositioned on {', '.join(f'{k} to {x}' for k, x in v['pos'].items())}"
+            elif t == "movement_spawn":
+                target = dict(v.get("target") or {})
+                if v.get("language"):
+                    target["language"] = list(v["language"])
+                pos = None
+                if v.get("pos"):
+                    from ...politics.params import AXES
+                    pos = [float(v["pos"][a]) if a in v["pos"] else float("nan") for a in AXES]
+                support = self._seed_support(v)
+                spawn = {**base, "type": "movement_spawn", "key": v["key"], "name": v.get("name"), "issue": v["issue"],
+                         "divisions": v.get("divisions"), "endorse": dict(v.get("endorse") or {}), "radicalism": v.get("radicalism"),
+                         "seed_support": support, "pos": pos, "target_groups": target or None}
+                self.pw.apply_shock({k: x for k, x in spawn.items() if x is not None}, tick.year, None, force=True)
+                if v.get("language"):                                # a language movement lives only in its language's cells
+                    mv = next((m for m in self.pw.movements if m.key == v["key"]), None)
+                    if mv is not None:
+                        mv.languages = [("malayalam", "other").index(x) for x in v["language"]]
+                out = f"{v.get('name') or v['key']} spawned on {v['issue']} (seed support {support:.4f} of its target)"
+                if v.get("party_later"):
+                    out += f"; recorded, NOT applied: {v['party_later']}"
+            elif t == "event":
+                ev = {}
+                for k in ("grievance", "approval", "salience"):
+                    if k in v:
+                        ev[k] = ({a: self._resolve_size(x, sid) for a, x in v[k].items()} if isinstance(v[k], dict) else float(v[k]))
+                if v.get("target"):
+                    ev["target"] = dict(v["target"])
+                self.news_active.append({"source": f"steer:{sid}:{tick.label}", "event": ev, "left": int(v["months"])})
+                out = f"opinion event for {int(v['months'])} months: {json.dumps({k: x for k, x in ev.items() if k != 'target'})}"
+            else:                                                  # story with a party_split_hazard_mult (S3)
+                if getattr(self.pw, "hazard_mult", None) is None:
+                    self.pw.hazard_mult = {}
+                for party, mult in v["party_split_hazard_mult"].items():
+                    self.pw.hazard_mult[party] = [float(mult), int(v["months"])]
+                out = f"split hazard of {', '.join(v['party_split_hazard_mult'])} multiplied by {', '.join(str(x) for x in v['party_split_hazard_mult'].values())} for {int(v['months'])} months"
+            draws.append({"kind": "steer", "p": 1.0, "outcome": t, "text": f"{sid}: {out}", "id": sid, "label": tick.label, "item": sh.get("item"), "proposal": False})
+        return draws
+
+    def _hazard_countdown(self) -> None:
+        hm = getattr(self.pw, "hazard_mult", None)
+        if not hm:
+            return
+        for party in list(hm):
+            hm[party][1] -= 1
+            if hm[party][1] <= 0:
+                del hm[party]
+        if not hm:
+            self.pw.hazard_mult = None
+
+    def _school_leavers(self, world, tick: Tick) -> float:
+        """A-PO-C1: the school-leaver index = the year-on-year rise of adult literacy (society engine) over leavers_ref_dlit, clipped 0..2; 1.0 until two years are known."""
+        lit = getattr(world.by_key.get("society"), "literacy", None) or {}
+        ys = sorted(int(k) for k in lit if int(k) <= tick.year)[-2:]
+        if len(ys) < 2:
+            return 1.0
+        d = float(lit[ys[1]] if ys[1] in lit else lit[str(ys[1])]) - float(lit[ys[0]] if ys[0] in lit else lit[str(ys[0])])
+        return float(min(2.0, max(0.0, d / float(self._c()["c1"]["leavers_ref_dlit"]))))
+
+    def _c_inputs(self, world, tick: Tick, inp: dict, u_in) -> None:
+        """T-0089 from 1955: A-PO-C1 (the educated-unemployment grievance input `edu_unemp`) and A-PO-C2 (the party-identification drift rate on the political world)."""
+        c = self._c()
+        if tick.year < c["bridge_from"] or self.pw is None:
+            return
+        if u_in is not None:
+            inp["edu_unemp"] = float(c["c1"]["coef"]) * float(u_in) * self._school_leavers(world, tick)
+        self.pw.pid_drift = float(c["c2"]["pid_drift"])
+
     def _unemployment_in(self, world, tick: Tick) -> float | None:
         """T-0059 item 1 (L03, A-PO-L03): labour's unemployment relative to its level at the handover, times the default 0.10; None before labour publishes (the default stays)."""
         if tick.year < 1952:
@@ -290,6 +395,7 @@ class Politics(BaseEngine):
         except KeyError:
             effects_news = []
         self.news_active += effects_news
+        bridge_draws = self._bridge(world, tick)                  # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
         events = self._active_news_tick()
 
         inp = {
@@ -307,6 +413,7 @@ class Politics(BaseEngine):
         u_in = self._unemployment_in(world, tick)
         if u_in is not None:
             inp["unemployment"] = u_in
+        self._c_inputs(world, tick, inp, u_in)                    # T-0089 items 3 and 4 (A-PO-C1, A-PO-C2), from 1955
         j1_events = self._j1_pre(world, tick, inp)
         self._hh_pre(world, tick, inp)
         self._j2_pre(world, tick, inp)
@@ -320,6 +427,7 @@ class Politics(BaseEngine):
         if tick.label >= highrange.cfg()["active_from"]:
             inp["events"] = list(inp["events"]) + highrange.gap_events(tick.label)    # T-0087 item 6 (D4, A-RG14, hidden): inputs only, nothing is named
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+        self._hazard_countdown()                                  # T-0089 (S3): a story's split-hazard multiplier runs its months
         j1_events += self._j1_post(tick, rng)
         j2_events = self._j2_post(world, tick, rng)
         hr = highrange.step(self.pw, tick, rng)                             # T-0087 items 4, 5, 7: the settlement, its exposure, the Liberation Day
@@ -518,6 +626,9 @@ class Politics(BaseEngine):
             indicators["politics_growth_per_head"] = self._growth_in          # A-EC-G1: the growth approval reads (from 1954)
 
         res_draws.extend(hr["draws"])
+        res_draws.extend(bridge_draws)
+        if tick.year >= self._c()["bridge_from"]:
+            assumptions.extend(["A-PO-B1", "A-PO-C1", "A-PO-C2", "A-PO-C5"])
         if hr["draws"]:
             assumptions.extend(["A-HX1", "A-RG15", "A-LD5"])
         return Result(

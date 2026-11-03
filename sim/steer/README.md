@@ -17,8 +17,9 @@ settings in `world_adapters.yaml` and elsewhere. Design: `sim/design/D6-steering
 | `autonomy` | `autonomous` (true: a due election is run and not halted on); `stop_at`, `list_from` (D6 §6, recorded only) |
 | `elections` | `"YYYY": {month, system, cutoff, mmp_rule}`; replaces `world_adapters.yaml` politics.elections when the World carries the steering object |
 | `directives` | the user's steering: `pin` (a menu's outcome, for `rollback`), `forbid`, `bias`, `set_param`, `force` (the last four are validated but not yet applied) |
-| `shocks`, `proposals` | alternate events and the user's ideas (recorded; not yet applied) |
+| `shocks`, `proposals` | alternate events and the user's ideas. From 1955 (or with `bridge: true`) the World applies the `engine: politics` and `engine: legislature` shocks of types `reposition`, `movement_spawn`, `event`, `story` (with a `party_split_hazard_mult`) and `pinned_bill` in the month of their label (A-PO-B1, T-0089); the rest are recorded only |
 | `decisions` | `{target, run, proposal, approved: true, value}`: the proposals the user approved, applied by `approve` through the target engine's `apply_decision`; `value` overrides keys of the proposal's shock value |
+| `bridge` | true: the World applies the file's politics and legislature shocks even before 1955 (default: from 1955 only) |
 
 ## Files
 - `1950.yaml`: the 1950 settings; its start is the 1947–49 canon (not a saved World yet).
