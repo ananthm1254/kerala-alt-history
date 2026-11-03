@@ -239,15 +239,55 @@ exposure. The pages may show their visible effects: the colonies, the TTNC's com
 - [[December 1954]]: timeline/1954/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+From 1952 the annual engines run inside the World and close their year in December; figures from
+`world-1954-01_1954-12-steer-s1954` (S, r3), against 1953 from `world-1953-01_1953-12-steer-s1953`.
+
+| Engine | 1953 | 1954 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 18.95 | **19.47** | +2.75%; mean for the year 19.23 M |
+| Birth rate / death rate, per 1,000 | 43.4 / 16.2 | **43.4 / 15.5** | population engine (births 823,676, deaths 294,757); the cholera outbreak ended in February |
+| Adult literacy | 62.6% | **62.9%** | Travancore 66.1%, Cochin 64.5%, Malabar 60.1%, Canara 54.0% |
+| Urban share | 13.1% | **13.3%** | |
+| GDP, current prices (Rs crore) | 505.7 | **527.1** | +4.2%; the econ engine's price level is unchanged (0.979) |
+| Real growth (total, chained) | 1.42% | **2.62%** | with the growth refit from 1954 (A-EC-G3, approved B5) |
+| Real income per head | −1.2% | **−0.1%** | real growth less population growth (2.75%) |
+| Income per head, current prices | Rs 270 | **Rs 274** | GDP over mean population |
+| Poverty headcount | 44.1% | **42.9%** | econ engine; the household cells (D13, native from 1954) give 40.6% in December |
+| Workers (thousand) | 6,170 | **6,338** | |
+| Tax / GDP | 5.17% | **5.21%** | |
+| Overall budget balance / GDP | −1.04% | **−1.14%** | the general government with the Development Fund's works; debt 2.4% of GDP. The ME 1130 budget's own deficit is Rs 108 lakh ([[July 1954]]) |
+| Exports / imports, % of GDP | 12.6 / 14.5 | **13.0 / 14.9** | current account −0.44% of GDP |
+| Plantations, % of GDP | 19.7 | **20.2** | tea at 1.61 times its trailing price, rubber 1.02, pepper 0.38 (December) |
+| Rice harvest (t) | 1,119,934 | **1,113,051** | −0.6%: virippu 479,035, mundakan 478,628, puncha 155,388; the irrigation works are not yet finished |
+| Rubber / tea / coffee output (t, December) | 1,514 / 2,177 / 345 | **1,623 / 2,251 / 357** | the land sales' first plantings bear from the 1960s |
+| Teachers / hospital beds / road miles | 27,331 / 7,000 / 7,503 | **27,357 / 7,008 / 7,724** | Plan pipeline: 1,177 teachers, 592 beds, 8 dispensaries, 956 road miles |
+| Development projects open / jobs | 7 / 953 | **12 / 1,532** | Sengulam, two polytechnics, Trivandrum Medical College and the Thottappally Spillway opened; the Fund's external debt Rs 166 lakh |
+
+*Why the growth gap narrows (Claude, 2026-11-03):* real growth rises from 1.4% to 2.6%, mostly from the growth refit (A-EC-G3: productivity
++1 point a year from 1954, fitted to Kerala's real state income, about 2.3% a year 1950–51 to 1960–61, T-0088). It still falls just short of the
+population's 2.75%, so real income per head is flat (−0.1%). The population engine's growth is above real Kerala's 1951–61 rate (about 2.2% a
+year): births at 43.4 per 1,000 are the main reason. That is a calibration question for the demography engine, not for 1954, and it is logged
+as an open point (A-DM-G1).
+
+**Sport:** the Kerala Defence Force XI won the 1953–54 Kerala Football League ([[April 1954]]); Malabar won the inter-division championship at
+Thrissur, 1–0 over Cochin ([[May 1954]]); Mangalore Sporting lead the 1954–55 league in December. At Manila Kerala won a swimming bronze
+and went out of the football in the group; at Vancouver its four entrants won no medal (run `games-1954-s1954`).
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1954 (current Rs) | 274 (1954; GDP over mean population) | 233.8 (1954–55, NNP at factor cost per head) | about 566 (1954, national income per head; Ceylon rupee) | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81); Central Bank of Ceylon, Annual Report 1954, Part IV, Table 2 |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17** | 238.8, 247.5, 238.8, 255.8, 233.8 (1950–51 to 1954–55) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1954 | −0.1% | +2.1% (1954–55; constant prices 1,195.1 to 1,220.5) | +2.4% nominal (553 to 566) | S; same tables |
+| Literacy | 62.9% (adults) | 18.3% (all ages, 1951 census, prior knowledge) | men 80.7% (1953 census; one secondary source, unchecked) | S; definitions differ |
+| Death rate, per 1,000 | 15.5 | about 23 (1951–61 census estimate, prior knowledge) | not found | S |
+| Infant mortality | not modelled yet | — | not found | — |
+
+*Why Kerala's ratio to India rises again:* not from Kerala's growth but from India's prices. India's wholesale prices fell 6.8% in 1954–55
+after the record harvests (104.6 to 97.5, base 1952–53), and its income per head at current prices fell from Rs 255.8 to 233.8, while its
+real income per head rose 2.1%. Kerala's nominal income per head rose (Rs 270 to 274) because its price level held: the rice glut lowered
+its consumer index about 3% over the year, but tea's boom kept export prices up. On real income per head India still gains about 2 points a
+year on Kerala.
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
