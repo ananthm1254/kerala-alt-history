@@ -1,0 +1,44 @@
+# Scheduled news for 1955 (timeline/1955/_year.md, approved 2026-11-03). Same pattern as news_1953.yaml and news_1954.yaml: a dated
+# item with an issue key and a small weak push (A-NW2, weak). The certain stories of the slate (S1, S5, S8; state/registries/stories.yaml)
+# are here; the drawn ones (S2, S4, S6) and the TTNC talks are menus in params/negotiations/1955.yaml. S3 (the CPK's split hazard)
+# and the B2 and B3 movements need the T-0089 bridge. The hidden items (D3, D3x, D4) are not here.
+dated:
+  - id: S1_bandung_speech
+    label: "1955-04"
+    title: "Pattom at Bandung: a speech for armed neutrality and against blocs (S1; F1 attended)"
+    issue: crown
+    months: 3
+    approval: 0.005
+    salience:
+      bloc: 0.03
+
+  - id: src_report_1955
+    label: "1955-10"
+    title: "The States Reorganisation Commission reports in New Delhi; the TTNC claims the southern taluks and the high ranges (E2)"
+    issue: language
+    months: 6
+    target: {language: [other], division: [travancore, canara]}
+    salience:
+      identity: 0.05
+    grievance:
+      language: 0.08
+
+  - id: S5_not_one_inch
+    label: "1955-10"
+    title: "'Not one inch': Pattom answers the SRC report in the Assembly, and the House resolves that Kerala's frontiers are not for an Indian commission (S5, E2)"
+    issue: india
+    months: 2
+    approval: 0.01
+    target: {language: [malayalam]}
+    salience:
+      india: 0.05
+
+  - id: S8_cpk_manifesto
+    label: "1955-12"
+    title: "The CPK's election manifesto: land to the tiller, a ceiling, the ration margin back to the people (S8)"
+    issue: land
+    months: 3
+    salience:
+      econ: 0.03
+    grievance:
+      land: 0.05

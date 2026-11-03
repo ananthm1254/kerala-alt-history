@@ -1,9 +1,10 @@
-# 1955 steering file. DRAFT for the kickoff ensemble and the preview: the status quo from the approved end-1954 World, with no
-# menus, pins or shocks. The multi-year 1954 builds (params/first_plan_builds.yaml: the plan works, the land sales, the hidden
-# high-range items) keep running from their own parameters. The proposal (timeline/1955/_year.md) fills this file after the
-# user's approval.
+# 1955 steering file. Proposal part 1 approved by the user 2026-11-03 ("Approve as recommended"; timeline/1955/_year.md).
+# Items marked BUILD act only once their build is merged (collab/tasks/T-0089-1955-builds.md); the month run waits for them.
+# The kickoff (sim/runs/kickoff-1955-s1955) and preview (sim/runs/_p1955_preview) ran the draft of this file (status quo).
+# The multi-year 1954 builds (params/first_plan_builds.yaml: the plan works, the land sales, the hidden high-range items D3/D3x/D4)
+# keep running from their own parameters.
 year: 1955
-status: draft
+status: approved
 seeds: {canon: 1955, ensemble: 30}
 start_from: world-1954-01_1954-12-steer-s1954/world_approved   # the approved 1954 batch (user 2026-11-03)
 reseed: true
@@ -15,6 +16,42 @@ elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
 directives: []
-shocks: []
-proposals: []
+shocks:
+  # B: politics (applied by the steering-shock bridge, T-0089 item 1)
+  - {id: delimitation-act-1955, item: B1, engine: legislature, value: {type: pinned_bill, title: "Delimitation and Representation of the People Act 1955", introduce: "1955-03", pass_by: "1955-07", effect: {reserved_sc_seats: {travancore: 7, malabar: 4, cochin: 2, canara: 1}}, note: "approved for 1954 (2026-11-03), never introduced; carried with a dated note on the 1954 pages"}, build: T-0089}
+  - {id: cpk-india-axis, item: B2x, engine: politics, value: {type: reposition, party: communist_party, pos: {india: -0.2}, label: "1955-01", reason: "soft anti-Indian: Nehru's government jailed Indian communists 1948-51; the CPK suspects New Delhi's hand in the TTNC"}, build: T-0089}
+  - {id: agri-labour-unions, item: B2, engine: politics, value: {type: movement_spawn, key: agri-labour-1955, name: "Agricultural labourers' unions (Kuttanad, Palakkad, Ernad)", issue: wages, label: "1955-03", divisions: [travancore, cochin, malabar], target: {class: [labourer]}, endorse: {communist_party: 1.0}, seed_support: "A-PO-C3 (weak)", radicalism: 0.4}, build: T-0089}
+  - {id: cpk-cultural-front, item: B2, engine: politics, value: {type: event, label: "1955-01", months: 12, target: {age: young, literate: true}, salience: {econ: "A-PO-C4 (weak)"}, what: "KPAC touring Ningalenne Communistakki; the reading-room movement"}, build: T-0089}
+  - {id: students-federation, item: B2, engine: politics, value: {type: movement_spawn, key: students-1955, name: "Kerala Students' Federation", issue: jobs, label: "1955-06", target: {age: young, literate: true}, endorse: {communist_party: 0.8}, seed_support: "A-PO-C3 (weak)", radicalism: 0.3}, build: T-0089}
+  - {id: kerala-raksha-samithi, item: B3, engine: politics, value: {type: movement_spawn, key: raksha-1955, name: "Kerala Raksha Samithi (Kerala Defence League)", issue: india, label: "1955-10", after: "the SRC report and S5", divisions: [travancore, cochin, malabar], language: [malayalam], seed_support: [0.005, 0.01], pos: {india: -0.8, bloc: 0.8, crown: 0.5, econ: 0.3}, founders: "fictional (◆), Loyalist and lawyers' circles in Trivandrum", party_later: "founding hazard after the 1956 election; the founding comes to the user", growth_later: "the immigration channel, built in the Gulf era (user 2026-11-03)"}, build: T-0089}
+  # S: the story slate (state/registries/stories.yaml); certain items as dated news, drawn ones with their own seed
+  - {id: S1-bandung-speech, item: S1, engine: politics, value: {type: story, label: "1955-04", p: 1.0, needs: "F1 attended", months: 3, approval: 0.005, salience: {bloc: 0.03}}, build: T-0089}
+  - {id: S2-dock-contract, item: S2, engine: politics, value: {type: story, window: ["1955-02", "1955-06"], p: 0.35, months: 6, grievance: {corruption: 0.15}, approval: -0.015, actor: "a minister drawn from the cabinet roster", then: {resignation_p: 0.4}}, build: T-0089}
+  - {id: S3-soviet-visit-cpk, item: S3, engine: politics, value: {type: story, window: ["1955-11", "1955-12"], p: 1.0, months: 6, party_split_hazard_mult: {communist_party: 2.0}, lines: "Gopalan's mass line against Namboodiripad's parliamentary line"}, build: T-0089}
+  - {id: S4-kuttanad-strike, item: S4, engine: politics, value: {type: story, window: ["1955-06", "1955-08"], p: 0.5, months: 4, grievance: {wages: 0.10, land: 0.05}, target: {class: [labourer], division: [travancore]}, strike: {sector: agriculture, workers: "drawn"}}, build: T-0089}
+  - {id: S5-not-one-inch, item: S5, engine: politics, value: {type: story, label: "1955-10", p: 1.0, months: 2, approval: 0.01, salience: {india: 0.05}, target: {language: [malayalam]}}, build: T-0089}
+  - {id: S6-fee-strike, item: S6, engine: politics, value: {type: story, window: ["1955-07", "1955-09"], p: 0.4, months: 3, grievance: {jobs: 0.08}, target: {age: young, literate: true}, police_response: drawn}, build: T-0089}
+  - {id: S7-private-industry, item: S7, engine: politics, value: {type: story, p: "from the C1 and C2 draws", note: "named in the pages from the engines' draws; no effect beyond C1 and C2"}}
+  - {id: S8-cpk-manifesto, item: S8, engine: politics, value: {type: story, label: "1955-12", p: 1.0, months: 3, salience: {econ: 0.03}, grievance: {land: 0.05}, what: "land to the tiller, a ceiling, the ration margin back to the people"}, build: T-0089}
+  # The hidden 1954 items (D3, D3x, D4) continue from params/first_plan_builds.yaml; not restated here.
+proposals:
+  # B: politics
+  - {id: cpk-growth-channels, item: B2, value: {A-PO-C1: "jobs grievance in young literate cells from unemployment x school-leavers", A-PO-C2: "party identification drifts between elections", calibration: "under real-like conditions the CPK can reach the real left's band (30-35%) by 1957; not pinned"}, build: T-0089}
+  - {id: soviet-turn-split, item: B2y, value: "S3: the CPK's split hazard doubled for six months; any split comes to the user"}
+  - {id: senate-1956-half, item: B4, value: "drawn as in 1953, same conventions"}
+  # C: economy
+  - {id: light-manufacturing, item: C1, value: {sector: light_mfg, start_units: "about 1,100 (A-FI-L1, weak: 1948-49 and 1959 factory counts less cashew, coir, tea)", entry: "Poisson against credit, power, strikes, market size (income per head)", competition: "free trade with India (Treaty)", government: "no programme"}, build: T-0089}
+  - {id: exchanges, item: C2, value: {act: "Securities and Forward Contracts Act 1955", commodity: "Cochin Commodity Exchange (pepper, rubber; later coconut oil, coir yarn)", stock: "Cochin Stock Exchange (brokers' association formalised; KIRI minority stakes and business-group companies list)", founded_by: "traders and brokers; the RBK licenses", engine: "exchange kit: listings, capitalisation, index, issues lower listed firms' hurdle, futures damp growers' price shocks, crash hazard"}, build: T-0089}
+  - {id: plan-1955, item: C3, value: "no new schemes; mid-term review 1956"}
+  # D: food and money
+  - {id: ration-margin, item: D1, value: government_choice}
+  - {id: pl480-1955, item: D2, value: "government_choice after the G4 precondition check"}
+  # E: language and the border
+  - {id: ttnc-talks, item: E1, value: {from: "1955-03", outcomes: [tamil_medium_order, stalled, walkout_after_src], drawn: true}, build: T-0089}
+  - {id: src-report-1955, item: E2, value: "news (October) plus an Assembly resolution: Kerala's frontiers are not for an Indian commission"}
+  # F: foreign and sport (menus in params/negotiations/1955.yaml)
+  - {id: menus-1955, item: F1-F4, value: "bandung_1955, mahe_talks_1955, soviet_visit_1955, ceylon_nationals_1955"}
+  - {id: sport-1955, item: F5, value: "league and inter-division drawn; Melbourne 1956 planned"}
+  # S: the story layer (standing method from 1955)
+  - {id: story-layer, item: S, value: "each year's proposal carries a story slate; state/registries/stories.yaml; effects as politics events"}
 decisions: []

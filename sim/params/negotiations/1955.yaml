@@ -1,0 +1,112 @@
+# K7 menus for 1955. The menus of timeline/1955/_year.md sections E1, F2-F4 and the drawn stories S2, S4, S6, approved by the
+# user 2026-11-03 ("Approve as recommended"). Base weights are Claude's (A-NG3, weak); the foreign engine scales the foreign ones.
+# Drawn once at the first native month of 1955, in this order (A-NG1); each outcome comes back to the user as a proposal.
+# F1 (Bandung) is not a menu: Kerala is invited and attends (approved). The certain stories (S1, S5, S8) are dated news in
+# params/news_1955.yaml. Stories are recorded in state/registries/stories.yaml.
+year: "1955"
+seed_offset: 5
+menus:
+  - key: ttnc_talks_1955
+    title: "Talks on language rights with the TTNC (offered after the 1954 Liberation Day)"
+    options:
+      "a Tamil-medium schools and courts order": 0.35
+      "talks stall": 0.40
+      "the TTNC walks out after the SRC report": 0.25
+    month: "1955-03"
+    effects:
+      "a Tamil-medium schools and courts order":
+        - {kind: fact, name: ttnc_talks_1955, value: "Tamil-medium schools and courts order"}
+        - {kind: news, months: 6, grievance: {language: -0.08}, target: {language: [other], division: [travancore]}}
+      "talks stall":
+        - {kind: fact, name: ttnc_talks_1955, value: "stalled"}
+        - {kind: news, months: 6, grievance: {language: 0.05}, target: {language: [other], division: [travancore]}}
+      "the TTNC walks out after the SRC report":
+        - {kind: fact, name: ttnc_talks_1955, value: "TTNC walked out (October)"}
+        - {kind: news, months: 4, grievance: {language: 0.10}, target: {language: [other], division: [travancore]}}
+
+  - key: story_dock_contract_1955
+    title: "S2: the Cochin dock contract affair (a contract under the World Bank loan steered to a business group tied to a minister)"
+    options:
+      "exposed": 0.35
+      "nothing comes out": 0.65
+    month: "1955-04"
+    effects:
+      "exposed":
+        - {kind: fact, name: story_dock_contract_1955, value: "exposed; the minister is drawn from the cabinet roster; resignation drawn at 40%"}
+        - {kind: news, months: 6, approval: -0.015, grievance: {corruption: 0.15}}
+      "nothing comes out":
+        - {kind: fact, name: story_dock_contract_1955, value: "not exposed"}
+
+  - key: mahe_talks_1955
+    title: "Talks with India on Mahé (an Indian Union enclave since 1 November 1954)"
+    options:
+      "India agrees to talks on a future vote": 0.25
+      "India declines; Mahé stays Indian": 0.45
+      "a customs and transit agreement only": 0.30
+    month: "1955-05"
+    effects:
+      "India agrees to talks on a future vote":
+        - {kind: fact, name: mahe_talks_1955, value: "talks on a future vote agreed"}
+        - {kind: news, months: 3, approval: 0.004}
+      "India declines; Mahé stays Indian":
+        - {kind: fact, name: mahe_talks_1955, value: "declined; Kerala protests"}
+        - {kind: news, months: 4, approval: -0.003, grievance: {india: 0.04}}
+      "a customs and transit agreement only":
+        - {kind: fact, name: mahe_talks_1955, value: "customs and transit agreement"}
+        - {kind: news, months: 2, approval: 0.001}
+
+  - key: ceylon_nationals_1955
+    title: "Talks with Ceylon on the registration of Kerala nationals (deferred in 1954)"
+    options:
+      "talks agreed": 0.35
+      "deferred": 0.65
+    month: "1955-06"
+    effects:
+      "talks agreed":
+        - {kind: fact, name: ceylon_nationals_talks, value: "agreed (1955)"}
+        - {kind: news, months: 2, approval: 0.002}
+      "deferred":
+        - {kind: fact, name: ceylon_nationals_talks, value: "deferred (1955)"}
+
+  - key: story_kuttanad_strike_1955
+    title: "S4: the agricultural labourers' strike in Kuttanad at harvest, the first test of the new union"
+    options:
+      "strike": 0.50
+      "no strike": 0.50
+    month: "1955-07"
+    effects:
+      "strike":
+        - {kind: fact, name: story_kuttanad_strike_1955, value: "strike at the harvest; workers drawn"}
+        - {kind: news, months: 4, grievance: {wages: 0.10, land: 0.05}, target: {class: [labourer], division: [travancore]}}
+      "no strike":
+        - {kind: fact, name: story_kuttanad_strike_1955, value: "no strike"}
+
+  - key: story_fee_strike_1955
+    title: "S6: a students' fee strike in Trivandrum and Ernakulam, led by the students' federation"
+    options:
+      "strike, dispersed peacefully": 0.25
+      "strike, lathi charge": 0.15
+      "no strike": 0.60
+    month: "1955-08"
+    effects:
+      "strike, dispersed peacefully":
+        - {kind: fact, name: story_fee_strike_1955, value: "strike, dispersed peacefully"}
+        - {kind: news, months: 3, grievance: {jobs: 0.08}, target: {class: [middle], division: [travancore, cochin]}}
+      "strike, lathi charge":
+        - {kind: fact, name: story_fee_strike_1955, value: "strike, lathi charge"}
+        - {kind: news, months: 3, approval: -0.006, grievance: {jobs: 0.08}, target: {class: [middle], division: [travancore, cochin]}}
+      "no strike":
+        - {kind: fact, name: story_fee_strike_1955, value: "no strike"}
+
+  - key: soviet_visit_1955
+    title: "Khrushchev and Bulganin in India (18-30 Nov, 7-14 Dec 1955): a call at Trivandrum from the Coimbatore leg?"
+    options:
+      "a day in Trivandrum": 0.40
+      "no visit; a message only": 0.60
+    month: "1955-11"
+    effects:
+      "a day in Trivandrum":
+        - {kind: fact, name: soviet_visit_1955, value: "a day in Trivandrum; a Soviet trade offer"}
+        - {kind: news, months: 2, approval: 0.003}
+      "no visit; a message only":
+        - {kind: fact, name: soviet_visit_1955, value: "no visit; a message"}

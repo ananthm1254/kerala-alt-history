@@ -12,7 +12,7 @@ months: [1955/01, 1955/02, 1955/03, 1955/04, 1955/05, 1955/06, 1955/07, 1955/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1955, part 1 (for the user)
-*Written 2026-11-03 by Claude. Not yet approved. Settings go to `sim/steer/1955.yaml`; builds to `collab/tasks/`. Real-world
+*Written 2026-11-03 by Claude. **Approved as recommended by the user on 2026-11-03** ("Approve as recommended"): every item takes the recommended option (B3 (b), D2 (a) after G4, all others (a)), with the story slate S1–S8. Settings go to `sim/steer/1955.yaml`; builds to `collab/tasks/`. Real-world
 facts are from `research/real/1955.md` and `research/R-1955-ideas.md` (researched, **pending the fact-check**).*
 
 **The shape of the year.** 1955 is the last year before the February 1956 general election, and it ends with the December
