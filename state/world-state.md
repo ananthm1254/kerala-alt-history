@@ -66,6 +66,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     - external plan loans (the development kit has `external_loan_lakh`);
     - the debt-service ceiling;
     - research on real 1950s state-land prices and planting costs.
+- **1954 cycle started 2026-11-03:** draft steer `sim/steer/1954.yaml`, kickoff `sim/runs/kickoff-1954-s1954`, preview `sim/runs/_p1954_preview`, real world `research/real/1954.md` (agy T-0086, researched, fact-check pending). **Proposal part 1 written** in `timeline/1954/_year.md` (B–F, with hidden D3/D4 from the user's settlement direction), awaiting the user. The D13 household build runs in its own session (B4).
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).

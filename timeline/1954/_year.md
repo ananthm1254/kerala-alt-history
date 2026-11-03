@@ -1,6 +1,6 @@
 ---
 period: 1954
-status: skeleton          # skeleton -> proposed (year proposal for the user) -> approved
+status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
 summary: ""
 sim_runs: []
 months: [1954/01, 1954/02, 1954/03, 1954/04, 1954/05, 1954/06, 1954/07, 1954/08, 1954/09, 1954/10, 1954/11, 1954/12]
@@ -11,19 +11,214 @@ months: [1954/01, 1954/02, 1954/03, 1954/04, 1954/05, 1954/06, 1954/07, 1954/08,
 <!-- The year file: written as the year proposal at kickoff (sim/MONTHLY.md §2), completed as the year overview at
 the close. The month files hold the detail; this page summarises and links them. -->
 
-## Year proposal (for the user)
-<!-- Written before the months are simulated. Approval is per year (user, 2026-10-20). -->
-### Decision points
-<!-- Each: the question, the options, the evidence (sim and real), the recommended option. -->
-### Alternate events needing approval
-<!-- ◆ events and policy shocks the year is expected to need, with their reasons. -->
-### Scheduled big events
-- Jan: Year kickoff: demography, macro, firms, education annual runs
-- May: Asian Games (2nd Asian Games, Manila: 1 May – 9 May 1954)
-- Jun–Jul: FIFA World Cup finals (qualifiers in the 1-2 years before: research dates per edition) (FIFA World Cup, Switzerland: 16 Jun – 4 Jul 1954)
-- Jun–Sep: South-west monsoon (onset about 1 June)
-- Jul: The budget and the economic survey
-- Aug: India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20) (Tamil agitation in south Travancore-Cochin; Marthandam firing, Travancore-Cochin: 11 Aug 1954)
+## Year proposal 1954, part 1 (for the user)
+*Written 2026-11-03 by Claude. Awaiting the user's approval. Settings go to `sim/steer/1954.yaml`; builds to
+`collab/tasks/`. Real-world facts are from `research/real/1954.md` (agy T-0086, merged 2026-11-03). 40 of its 62 URLs
+were not seen being fetched in the worker's tool log, so every real fact here is **pending the fact-check**.*
+
+**The shape of the year.** 1954 is the first full year of the First Plan, and the year the language question turns
+violent next door.
+- **At home.**
+  - The rice glut lowers the cost of the ration, and prices fall about 2%.
+  - Sengulam is finished, taking supply to 86.5 MW.
+  - The Plan's first schemes and the export-crops programme start (B).
+  - There is no election until February 1956, and the ensembles show the Congress losing ground towards it.
+- **On the border.**
+  - In our history the Travancore Tamil Nadu Congress (TTNC) held a "Liberation Day" on 11 August, and the police fired
+    at Marthandam and Puthukkada.
+  - India's States Reorganisation Commission (SRC) toured the south.
+  - Pattom's government began colonising the high ranges.
+
+  All three have their causes here too (D). Your hidden direction on settlement (D3, D4) starts this year.
+- **Outside.**
+  - Panchsheel and Geneva;
+  - US arms for Pakistan and SEATO;
+  - the Colombo Powers;
+  - France leaves India, and Mahé is caught in it (E1);
+  - the tea and coffee boom, while rubber and coconut stay weak.
+
+**Where the evidence comes from.**
+- **Two 30-seed ensembles** from the approved end-1953 World (`world-1953-01_1953-12-steer-s1953/world_approved`, with the
+  Sengulam canon fix), under the draft steer `sim/steer/1954.yaml` (the status quo: no menus, pins or shocks).
+  - `sim/runs/kickoff-1954-s1954` gives the indicator bands for 1954.
+  - `sim/runs/_p1954_preview` runs to the February 1956 election.
+- **Both ensembles ran on the old household engine.** The D13 household cells are being built now, in their own session.
+  Poverty, Gini and the grievance figures will move once the cells run native (B4).
+- **Real world:** `research/real/1954.md`, with Claude's correlation table.
+
+---
+
+### A. What the ensembles show (not canon)
+These are medians across 30 seeds. As in 1953 the runs are nearly deterministic: weather, harvests and output barely vary
+between seeds, and only the political draws do.
+
+**Politics.**
+- **Approval is flat:** 33.2% in December 1954 (32.5–33.4). Vote intention is Congress 31%, CPK 23%.
+- **The MMP trigger is above its threshold all year.** The risk measure is 0.40 in January 1954, 0.46 in 1955 and 0.50 in
+  1956, against 0.35. The approved course (the bill after the 1956 election) stands, so nothing new is asked.
+- **The 1956 election (FPTP, not canon) is less safe than last year's preview showed.**
+  - The Congress governs in all 30 seeds, but alone in only 15. It governs with the community lists in 12, and in 3
+    other combinations.
+  - Mean seats: Congress 74 (18–121), CPK 41 (19–57), community lists 30 (5–71), TTNC 10 (7–11), League 5.
+  - In the weakest seeds (18 and 29 Congress seats) the community lists take 69–71 seats on 28–30% of the vote.
+  - The canon seed gives the Congress 91 seats and a majority.
+- **The government's agenda is quiet in 1954.** No new executive choices. About 27 Acts pass (20–33), mostly finance and
+  routine ones, including the Delimitation and Representation of the People Act 1954 (approved in 1953).
+- **Forks before 1956:**
+  - concessional grain on the PL 480 model (63% of seeds);
+  - universal ration cards (27%);
+  - state control in an Education Act (20%).
+
+**Money and food.**
+- **The rice glut does the work.** The ration's economic cost falls from Rs 21.52 a maund (1954) to Rs 19.01 (1955), and
+  the issue price stays at Rs 21.32.
+  - The subsidy is Rs 39 lakh in 1954.
+  - From 1955 the ration earns about Rs 449 lakh a year into the food price-equalisation account (approved C2, 1953).
+- **The budget.** The deficit is Rs 209 lakh in 1954, all financed by market loans. In 1955 there is a surplus of about Rs
+  145 lakh, thanks to the equalisation margin.
+- **Reserves and prices.**
+  - Market loans outstanding are Rs 1,020 lakh at the end of 1954.
+  - Reserve cover is 7.6 months.
+  - The consumer index falls about 2%.
+- **Power.** Sengulam's units come in during 1954, taking supply to **86.5 MW**, the Plan's 1957–58 target, three years
+  early.
+- **Growth.** National income is Rs 521 crore at current prices (December 1954), and real growth is **1.6%**: still the
+  A-EC-G2 trend, against the Plan's 3.2% (B5).
+- **Plan fulfilment** is 0.37 in 1954 and 0.61 in 1955.
+
+---
+
+### B. The First Plan in the engines, and the economy
+The Plan document is approved (2026-11-03, with your P7). It is text only, so the engines build none of its new schemes
+yet. Its P3 queue comes here.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| B1 | **The Plan's works schemes into the pipeline** (W-2, I-1, W-5, S-6, S-3) | (a) **build an irrigation and flood-control project kind** in the development kit, which raises rice yields on irrigated acres and cuts flood losses in Kuttanad. Then add: (i) the six Travancore-Cochin irrigation projects as one batch (provision Rs 578 lakh, R, the *Review* 1957); (ii) Malampuzha; (iii) the **Thottappally Spillway** for Kuttanad, which in our history was commissioned 5 December 1954 (pending the fact-check); (iv) the Neriamangalam investigation, with construction later; (v) the transmission line; (vi) a second batch of rural health centres; (vii) an engineering college. The West Coast Canal waits for a transport build. Costs come from research; where none is found, a logged unit cost. (b) Only the projects of existing kinds (health centres, college, Neriamangalam), with irrigation deferred to 1955. (c) Keep the plan text only | **(a)**. Without irrigation, the Plan's rice target (1.25 Mt) has nothing to reach it with, and the 1956 review would find a plan the engines never ran |
+| B2 | **The export-crops programme (W-1E, your P7)** | (a) **build it**: (i) state land sales in the high and mid ranges, about 20,000 acres a year from 1954-08, as a planting push into the plantations engine (rubber, tea, coffee; cardamom and pepper are recorded as acres only, not modelled); (ii) a **Plantation Finance Corporation** with a foreign credit line; (iii) Kerala's own **commodity boards** (rubber, tea and coffee, spices, coir, cashew) with the earmarked cess. In our history India's Rubber Board sat at Kottayam and its Tea and Coir Boards were set up in 1954; (iv) an **Export Promotion Board**. (b) Land sales and the planting push only, with the institutions later. (c) Text only | **(a)**. The board and corporation are small institutions, but they give the engines the levers the Plan promises |
+| B3 | **Borrowing abroad** (the Plan's Rs 1,000 lakh) | (a) **menus with the lenders** (E6), with the debt-service ceiling (5% of export earnings) written into the fiscal rules as a check that halts the run for you; (b) borrowing as a budget assumption only | **(a)**. Ceylon's first World Bank loan (Aberdeen-Laksapana hydro, July 1954) is the precedent |
+| B4 | **The D13 household cells** (approved design; you asked to bring it into 1954) | (a) **native from 1954-01**: households owns the class shares (D-HH-4), and deprivation replaces `bust_distress` (D-HH-5). This happens after the shadow check over 1952–53 shows politics within the approved band. (b) Shadow through 1954, native in 1955 | **(a)**, as you asked. The build is running now. If the shadow check fails, I bring it back to you before the run |
+| B5 | **The growth trend (A-EC-G2)** | (a) **research the real Travancore-Cochin and Kerala state income for 1950–60**, and refit the econ engine's trend (total factor productivity) to it through a logged assumption, if the engine is outside the real band. (b) Leave it: the Plan's 3.2% is the Board's hope, and the review in 1956 will find it missed. (c) Pin growth to the Plan target (not allowed: it would fudge an output) | **(a)**. A research task before the run. The 1954 figures are not final until it is settled |
+
+---
+
+### C. Food and money
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| C1 | **India decontrols rice** (10 July 1954; pending the fact-check) while Kerala's ration earns a margin from 1955 | (a) **left to the government agent**: it sets the issue price by salience, cost and votes. India's decontrol and falling Indian prices reach Kerala as news (prices salience). The margin goes to the equalisation account. (b) Pin a cut in the issue price to cost in the ME 1130 budget (July 1954). (c) Follow India: end statutory rationing and keep only fair-price shops | **(a)**. In the ensemble the agent cuts by Re 1 in 1956. A ration that earns money in a glut is a quiet tax, and the CPK will say so. That makes it a real political choice, not a canon fix |
+| C2 | **US surplus grain (PL 480)** | (a) **left to the agent** (a fork in 63% of seeds before 1956); (b) forbid it under armed neutrality; (c) a menu with the US in 1954 | **(a)**. Kerala is short of rice, not wheat, and in a glut it needs no aid. PL 480's date and terms are to be researched before it can be drawn |
+
+---
+
+### D. Language, the border and the high ranges
+In our history, three things happened in 1954 (pending the fact-check):
+- The TTNC demanded that the five southern taluks and the high ranges (Devikulam, Peermade) go to Madras. It held a
+  "Liberation Day" on 11 August, and the police fired at Thoduvetty (Marthandam) and Puthukkada, killing 9 by one
+  account, 4 or 7 by others. More than a thousand were arrested.
+- The SRC took memoranda (the TTNC claimed nine taluks), and in 1955 rejected the high ranges' transfer. Among its
+  reasons were the High Range Colonisation Scheme and the migrant character of the Tamil estate labour.
+- Pattom's ministry began that scheme in 1954: 50,000 acres in Devikulam and Peermade, 40,000 of them for 8,000 landless
+  families in five-acre plots, with Rs 2,000 a family. The first colony, Kallar Pattom, opened on 20 January 1955.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| D1 | **A Liberation Day** | (a) **leave it to the movement engine**: the TTNC calls mass action when its support and organisation allow, with the SRC and Madras news feeding it, and the police response is drawn (dispersal, lathi charge, firing with deaths), shaped by police restraint (P3); (b) **schedule the call for August 1954, as in our history**, with the response still drawn; (c) forbid it | **(b)**. Its causes are all present here: the TTNC is real and organised, the SRC is touring, and the high-range settlement begins. The outcome stays a draw, not a pin |
+| D2 | **The SRC and the TTNC's memoranda** (India's commission has no power over Kerala) | (a) **the TTNC submits memoranda in Madras (May–June). Kerala protests under the Treaty of Friendship and repeats its 1953 statement; it does not appear before the SRC**; (b) ignore it; (c) let Kerala appear to rebut the claims | **(a)**. It is consistent with D1 of 1953, and it gives the engines the news shock |
+
+**D3 and D4 are hidden** (your direction of 2026-11-03). They are never stated on a page unless the engines draw an
+exposure. The pages may show their visible effects: the colonies, the TTNC's complaints, and minority grievances.
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| D3 | **The high-range settlement** (hidden). The public face is the **High Range Colonisation Scheme**: about 50,000 acres from August 1954, within the Plan's W-1E high-range sales, for landless families, with the real scheme's terms. The hidden part is the allotment and the siting, which favour Malayali settlers from the midlands, and colonies placed among the Tamil estate areas. From the base of Devikulam 19% Malayalam and Peermade 53% (1951 census, A-RG13) | (a) **Like our history, carried on**: about 8,000 families (about 40,000 people) by 1958. Peermade is clearly Malayalam-majority by 1961 and Devikulam about a third. Later waves in the 1960s, through the Plan's sales and roads, take the high ranges as a whole to a large Malayalam majority by 1971, with Devikulam's estate core the last. (b) **Faster**: twice the scale, with estate-labour pressure (labour contracts not renewed, a resettlement grant to return to Madras). Devikulam is Malayalam-majority by 1961, with more forest cleared and a higher risk of exposure. (c) **Light**: the colonies only, with no bias in allotment | **(a)**. It is your "same as real life" and keeps the 1956 SRC-style arguments plausible |
+| D3x | **Exposure** of D3 | (a) **a yearly hazard**, base about 5%, rising with the TTNC's organisation, the CPK's interest and the size of the scheme. On exposure come a news shock, TTNC escalation, a protest from Madras and India, an inquiry demand in the Assembly, and a decision for you. (b) never exposed | **(a)**. A secret this size leaks sometimes. The draw decides when |
+| D4 | **Bias in practice** (hidden; your direction): minorities are equal in law but not in practice | (a) **a standing gap, moderate**: Tamil, Kannada and Tulu speakers (and the adivasis, through the same term) get public posts below parity (about 0.85 of their share), slower land pattas and police complaints, and a floor on their language grievance. This feeds the movements and the vote. (b) strong (0.70); (c) mild (0.95) | **(a)**. It produces the grievance without pinning any event. Its size is a logged assumption (A-RG14, weak) to refine when research on 1950s minority representation is in |
+
+---
+
+### E. Foreign relations: the 1954 menus
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| E1 | **Mahé**. In our history: the liberation movement (April–May); the handover to a people's council under I. K. Kumaran (16 July); the Kizhur vote of 170 to 8 (18 October); de facto transfer to India (1 November); the treaty of cession in 1956. **Here France tied Mahé to its talks with India (October 1952, canon), so its October 1954 settlement with India covers Mahé.** | (a) **a menu in October 1954**: India takes Mahé on 1 November with the rest; then, under the Treaty of Friendship, India agrees to cede it to Kerala after a local vote 0.35 · India keeps it as a Union enclave pending talks 0.50 · joint administration 0.15. Mahé's own movement is pro-Kerala, as its people are Malayalis, so its local vote, if held, leans to Kerala. (b) France hands Mahé to Kerala directly in a parallel agreement. (c) Mahé becomes an Indian enclave inside Kerala, with no menu | **(a)**. It follows from canon (tied to India), and the "Union enclave" branch is the flashpoint with India your direction 4 asks for |
+| E2 | **The Colombo Powers conference** (28 April – 2 May; five prime ministers) | (a) **Kerala is not invited**; it welcomes the conference and its Indochina line; (b) Kerala asks to attend | **(a)** |
+| E3 | **Panchsheel, US arms for Pakistan, SEATO** | (a) **a statement welcoming Panchsheel and Geneva and regretting arms in the region; no part in SEATO** (armed neutrality); (b) silence | **(a)** |
+| E4 | **Kerala's nationals in Ceylon**, after the Nehru–Kotelawala pact (18 January) | (a) **a menu**: Ceylon agrees to talks on the registration of Kerala nationals 0.30 · it defers 0.70 (April); (b) no menu | **(a)**. Malayalis in Ceylon are many in our history, and the pact covers only India's people |
+| E5 | **Rice in the glut** | (a) **menus**: Burma's contract at about £50 a ton (the price Ceylon paid in 1954) renewed 0.70 · reduced 0.30 (March); Siam renewed 0.75 · spot only 0.25 (June) | **(a)** |
+| E6 | **The Plan's foreign loans** (B3) | (a) **menus**: the World Bank on Neriamangalam and the transmission line: approved 0.25 · study first 0.55 · declined 0.20 (November); a sterling loan in London: raised 0.50 · smaller 0.35 · not raised 0.15 (September); Canada's Colombo Plan aid for the transmission line at the Ottawa meeting (4–8 October): granted 0.40 · deferred 0.60; the plantation credit line (from London banks or the Commonwealth Development Finance Company): arranged 0.45 · partly 0.35 · not 0.20 (December) | **(a)**. The weights are mine (weak, A-NG). The foreign engine scales them |
+
+---
+
+### F. Sport, culture and honours
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| F1 | **The 2nd Asian Games, Manila** (1–9 May) | (a) **a Kerala team** (football, athletics, swimming), with results drawn by the sport engine. India came 4th in the football and Burma beat them for bronze (R); (b) no team | **(a)** |
+| F2 | **The Commonwealth Games, Vancouver** (30 July – 7 August), after the CGF admitted Kerala in 1953 | (a) **a small team** (athletics, boxing, weightlifting), with results drawn; (b) none until 1958 | **(a)** |
+| F3 | **FIDE and the Chess Olympiad, Amsterdam** (4–25 September). India did not take part (R) | (a) **join FIDE in 1954; the first Olympiad team in 1956**; (b) join and send a team to Amsterdam; (c) not yet | **(a)** |
+| F4 | **Honours and academies.** India created the Bharat Ratna and Padma awards (2 January) and the Sahitya Akademi (12 March). The real Kerala Sahitya Akademi dates from 1956 | (a) **a Kerala Sahitya Akademi in 1954**, prompted by India's; the Maharaja's honours stay as they are; (b) the Akademi on its real date (1956); (c) also a new state order of merit | **(a)** |
+| F5 | ***Neelakuyil*** (P. Bhaskaran and Ramu Kariat, written by Uroob; released 22 October), which won a national award in our history | (a) **a Kerala production (premise F1, 1953), not eligible for India's awards**. It is shown in India and praised there; Kerala has no film award yet; (b) a Kerala film prize begins with it | **(a)** |
+
+---
+
+### G. Engine faults found while preparing this (method, not canon)
+- **There is no irrigation in the development kit.** Its project kinds are hydro, fertiliser, minerals, chemicals,
+  shipyard, colleges, health centres and schools. The Plan's W-2 has nothing to run on. B1 is the build.
+- **Cardamom and pepper are not modelled** in the plantations engine; it has rubber, tea and coffee only. W-1E records their
+  acres, but their output stays in the econ engine's other-crops sector (weak).
+- **The growth trend** (A-EC-G2) is still open: 1.6% in 1954 (B5).
+- **The ensembles are nearly deterministic** (carried from gate C). Seat bands come from the political draws only.
+- **The real-world file's sourcing.** 40 of 62 URLs were not in the worker's fetch log. The fact-checker will open them
+  in phase 3.
+
+### H. Scheduled 1954 events that need no decision
+- **World**, through prices and diplomacy:
+  - Castle Bravo (1 March);
+  - Dien Bien Phu (7 May);
+  - the Geneva conference (26 April – 21 July);
+  - *Brown* (17 May);
+  - the Guatemala coup (June);
+  - Nasser and the Suez agreement (19 October);
+  - the Algerian war (1 November);
+  - the Paris agreements (23 October).
+- **India**, a neighbour:
+  - Trombay (3 January) and the Department of Atomic Energy (3 August);
+  - Kamaraj in Madras (13 April);
+  - Dadra and Nagar Haveli (July–August) and the Goa satyagraha (15 August);
+  - Kidwai's death (24 October).
+- **Pakistan:**
+  - the United Front's East Bengal landslide (March) and its dismissal (30 May);
+  - the US defence agreement (19 May);
+  - SEATO (8 September);
+  - the Constituent Assembly dissolved (24 October).
+- **Ceylon:** the tea boom, the China rubber-rice pact's second year, and the first World Bank loan (July).
+- **Kerala:**
+  - the Delimitation and Representation of the People Act 1954 (14 reserved seats, approved 1953);
+  - the ME 1130 budget (July);
+  - Onam;
+  - the Plan's first full year;
+  - Sengulam's units commissioned.
+
+### I. After approval
+1. **Record the decisions:**
+   - the steer `sim/steer/1954.yaml`: menus E, pins D1 and D2, the hidden D3 and D4 as hidden shocks, and the decisions;
+   - `params/negotiations/1954.yaml`;
+   - `state/decisions.md`.
+2. **Builds** (Sonnet in a worktree, or here):
+   - the irrigation and flood-control kind and the B1 projects;
+   - W-1E: land sales and the planting push, the Plantation Finance Corporation, the commodity boards, the Export
+     Promotion Board;
+   - the debt-service check;
+   - the high-range settlement (D3: settlers into the Devikulam and Peermade cells, demography moves, the exposure
+     hazard);
+   - the minority-gap term (D4, A-RG14);
+   - Mahé's menu;
+   - the Liberation Day schedule.
+
+   Separately: merge D13 after its shadow check (B4), and the growth research and refit (B5).
+3. **Fact-check** `research/real/1954.md`, starting with every item this page uses.
+4. **The month run**, then the review.
 
 ## The year in brief
 <!-- At the close: one paragraph per domain that moved, with links to the months. -->
