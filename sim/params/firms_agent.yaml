@@ -4,10 +4,10 @@ active_from: "1952-01"
 decision_month: 1                 # large firms decide investment yearly, in January
 # A-FI1: expected return on capital by sector (annual share), a flat prior until econ_m profit rates are wired
 sectors:
-  modern_mfg:    {firms: 12, ret: 0.14, capex_lakh: 15.0, entry_per_year: 0.8}
-  plantations:   {firms: 30, ret: 0.12, capex_lakh: 5.0,  entry_per_year: 0.5}
-  cashew:        {firms: 20, ret: 0.11, capex_lakh: 4.0,  entry_per_year: 0.6}
-  coconut_coir:  {firms: 25, ret: 0.10, capex_lakh: 3.0,  entry_per_year: 0.6}
+  modern_mfg:    {firms: 12, ret: 0.14, capex_lakh: 15.0, entry_per_year: 0.8, export_share: 0.10}
+  plantations:   {firms: 30, ret: 0.12, capex_lakh: 5.0,  entry_per_year: 0.5, export_share: 0.80}
+  cashew:        {firms: 20, ret: 0.11, capex_lakh: 4.0,  entry_per_year: 0.6, export_share: 0.85}
+  coconut_coir:  {firms: 25, ret: 0.10, capex_lakh: 3.0,  entry_per_year: 0.6, export_share: 0.60}
 # A-FI2: hurdle = base + sum of risk premiums (each beta x channel)
 hurdle:
   base: 0.10
@@ -39,3 +39,24 @@ strike_sector_keywords: {coir: coconut_coir, cashew: cashew, plantation: plantat
 # other firms and nets out); posted as wage:firms_agent (L-1b)
 wage_share: 0.6
 sales_share_of_wages: 0.8      # A-FI8 (T-0075a item 7, weak): households spend this share of the firms' wages on the firms' goods (the sales receipts that no engine posted)
+
+# ---- T-0089 B (1955 builds). Everything below acts from 1955-01 only (nothing is read or drawn before).
+# A-FI-X1 (weak): the hook for an export-linked credit scheme (user, 2026-11-03; not built, off). export_share per sector is the share of output sold abroad (weak,
+# order of magnitude only). When `from` is set and a sector is in eligible_sectors, the lending rate in its hurdle is cut by rate_discount x export_share from that month.
+export_credit: {from: null, rate_discount: 0.0, eligible_sectors: []}
+# C1: the light-manufacturing sector (tiles, plywood, matches, soap, beedi, sawmill goods, oil, rubber goods, hosiery, aluminium ware)
+light_mfg:
+  active_from: "1955-01"
+  start_units: 1100            # A-FI-L1 (weak): 600-665 registered Travancore factories 1948-49 and 2,273 Kerala factories in 1959 (1,968 under 100 workers), less cashew/coir/tea, plus Malabar and Cochin (research/R-1955-ideas.md B)
+  jobs_per_unit: 30            # A-FI-L2 (weak): 20-40 workers a small unit
+  ret: 0.17                    # A-FI-L3 (weak): expected return on capital, set so that the net growth at the 1955 conditions is about 12% a year (A-FI-L7)
+  treaty_competition: 0.02     # A-FI-L4 (weak): free trade with India (the Treaty) lowers the return by this; Kerala's tariff cannot be used against India
+  market_k: 0.10               # A-FI-L5 (weak): return rises by this x (income per head index - 1), the index from econ.year gdp_crore over the working-age population, 1.0 at 1955-01
+  entry_rate: 0.15             # A-FI-L6 (weak): entries a year per existing unit at gap_ref
+  entry_k: 8.0                 # A-FI-L6: Poisson rate x exp(entry_k x (gap - gap_ref)); gentler than the large sectors' 20 (many small firms, noisy)
+  gap_ref: -0.03               # A-FI-L7: the mean return-minus-hurdle gap over 1955-59 in the first 10-seed run (-0.0297); the hurdle falls from 0.30 (Jan 1955) to 0.12-0.17 as credit and power ease, so a reference taken at January 1955 (-0.08) gave 24% a year. Re-centred once, not tuned per seed
+  exit_rate: 0.03              # A-FI-L8 (weak): small and steady, a year per unit
+  wage_rs_per_job_year: 700.0  # A-FI-L9 (weak): annual earnings of a small-factory worker, for the wage post on jobs added since 1955-01
+  strike_sector: modern_mfg    # the strike climate is that of modern manufacturing (A-FI6 matches unit labels to sectors; there is no light-industry unit)
+  export_share: 0.15           # A-FI-X1 (weak)
+  issue_relief_mult: 0.6       # A-FI-L10: a new share issue lowers the light hurdle by this x the large sectors' (A-EX7)

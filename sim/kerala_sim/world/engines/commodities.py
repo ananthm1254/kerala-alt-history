@@ -14,7 +14,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Commodities(BaseEngine):
     key = "commodities"
     cadence = frozenset({"M"})
-    reads = ("drivers.month", "~development.export_paid")
+    reads = ("drivers.month", "~development.export_paid", "~exchanges.hedge")
     writes = ("commodities.month", "commodities.export_promotion")
     posts = ("tax:export_duty", "fund", "fund_release", "transfer:fund_release", "interest:fund_reserve")
 
@@ -62,6 +62,9 @@ class Commodities(BaseEngine):
             self.state = commodity.new_state(self.cfg)
 
         prices = dict(world.get("drivers.month", self.key)["prices"])
+        if tick.year >= 1955:      # T-0089 C2 (A-EX8): hedging on the Cochin exchanges damps the price move around its 12-month mean
+            from .exchanges import damp_prices
+            prices = damp_prices(world, prices, self.key)
         for c_, prem in self._promo(world, tick).items():
             if c_ in prices:
                 prices[c_] = prices[c_] * (1.0 + prem)

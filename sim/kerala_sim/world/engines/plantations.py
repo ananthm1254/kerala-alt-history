@@ -85,7 +85,7 @@ class Plantations(BaseEngine):
     key = "plantations"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("drivers.month", "~money.month", "~commodities.month", "~builds.plantings")
+    reads = ("drivers.month", "~money.month", "~commodities.month", "~builds.plantings", "~exchanges.hedge")
     writes = ("plantations.output", "plantations.index", "plantations.value", "plantations.farm_income", "plantations.labour_demand",
               "plantations.area")
 
@@ -146,6 +146,9 @@ class Plantations(BaseEngine):
         if self.last is None and tick.label > f"{config()['start_year']}-01":
             self._replay(world, tick.label)
         d = world.get("drivers.month", self.key)
+        if tick.year >= 1955:      # T-0089 C2 (A-EX8): the growers' price move is damped by hedging (rubber)
+            from .exchanges import damp_prices
+            d = {**d, "prices": damp_prices(world, d["prices"], self.key)}
         rec = self._advance(tick.label, d["prices"], d["wpi_india"])
         self._plant_sales(world, tick, rec)
         cfg = config()

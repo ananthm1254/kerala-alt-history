@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour")
+    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light")
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -316,6 +316,10 @@ class Labour(BaseEngine):
         if self.emp_sector is None:
             return 0.0, 0.0, 0.0
         emp = float(np.sum(self.emp_sector)) / 1000.0
+        try:        # T-0089 C1 (A-FI-L2): the jobs of the light-manufacturing units added since 1955-01 (thousand); the opening workforce is already in the plan's workers
+            emp += max(0.0, float((world.get("~firms_agent.light", self.key) or {}).get("extra_jobs_k", 0.0)))
+        except KeyError:
+            pass
         wa = self._working_age(world)
         if self.lf_ref is None:
             try:
