@@ -9,6 +9,7 @@
   - **[S]**: Claude opened the source on 2026-11-03 and found the figure.
   - **[W]**: unverified intake.
   - **[!]**: conflict within the doc or with another source, or the quote is not found in the cited source.
+- **Accepted by the user, 2026-11-03** ("You can trust it on my words"): the [W] figures may be used for D13 without a source check, cited as R-HH (user-accepted). Figures tagged [!] (internal conflicts, sums that miss their totals) still need a choice, logged as an A-HH assumption when the build uses them.
 
 ## Check, 2026-11-03
 Downloads are in `C:\Users\anant\AppData\Local\Temp\claude\C--Users-anant-OneDrive-Documents-Claude-kerala-alt-history\89eac08d-3794-494f-99ee-e9617d7e2a33\scratchpad\dl_rhh\`.
