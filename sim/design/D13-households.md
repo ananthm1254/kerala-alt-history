@@ -1,8 +1,8 @@
 # D13. Household cells v2: income from work and property, a subsistence floor, deprivation
 
 *Drafted 2026-11-03 by Claude, at the user's request ("Yes, design it"), after comparing two Gemini Argon outputs
-(`econ_exploration.txt`: an SFC/Leontief engine and "pop" cohorts) with the engines. Status: **DRAFT for the user's
-approval.** It builds the cells D1 §2.3 and D5 §6.5 planned and never got.*
+(`econ_exploration.txt`: an SFC/Leontief engine and "pop" cohorts) with the engines. Status: **Approved by the user 2026-11-03** ("Approve, research can be done later"; T-0082 deferred, timing open). Was a draft for the user's
+approval. It builds the cells D1 §2.3 and D5 §6.5 planned and never got.*
 
 ## 1. Why
 

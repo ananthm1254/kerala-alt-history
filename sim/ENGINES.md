@@ -211,7 +211,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | Trade & pepper 1790–1947 | 1790 | data gap D-2: 19th-century pepper/coffee/coir price series |
 | Fiscal v3 | 1947 | sovereign currency, central bank, customs autonomy |
 | Migration engine | 1947 | emigration is a logged rate (A-AE10), not a model; the Gulf era needs one |
-| Household cells v2 (`D13-households.md`) | 1954-01 (shadow 1952-53) | **draft for approval**: 450 cells, income from econ_m and labour flows, LES with a floor, deprivation to politics; replaces `bust_distress` if approved |
+| Household cells v2 (`D13-households.md`) | 1954-01 (shadow 1952-53) | **approved 2026-11-03** (research deferred): 450 cells, income from econ_m and labour flows, LES with a floor, deprivation to politics; replaces `bust_distress` if approved |
 
 ## Assumption register
 | Id | Assumption | Where |
