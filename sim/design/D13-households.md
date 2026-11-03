@@ -164,7 +164,7 @@ These were not checked here. Any figure above is only a target to look up.
 
 | Task | Content | Done when | Who |
 |---|---|---|---|
-| T-0082 | Research packet D-HH-1..3 | sourced table in `research/households-1951-1974.md` | `researcher` (Sonnet) |
+| T-0082 | Research packet D-HH-1..3 (Gemini prompts R-HH-1..3 in `research/gemini/PROMPTS-households.md`, run by the user) | condensed files in `research/gemini/R-HH-*` | the user (Gemini), then a Haiku `scout` for intake |
 | T-0083 | `world/engines/households.py` + kit `world/kits/les.py`: cells, income map, LES, deprived share, deposits memo, HH-1..3, tests | invariants hold over a 1952–53 replay; flat inputs reproduce econ's 15-cell view to 1e-9 | Sonnet subagent (a longer build) |
 | T-0084 | Class transitions, the politics input `deprivation`, `bust_distress` handover, the econ 15-cell view derived | 1952–53 shadow: politics' seat results within the ensemble band of the approved runs | Claude |
 | T-0085 | BT-HH in real mode, `sim-validator` review | backtest report in `backtests/REPORT_households.md` | Claude + `sim-validator` |
