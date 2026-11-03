@@ -169,7 +169,7 @@ class House:
 
     # ------------------------------------------------------------------------------------------------ queries
     def voting(self) -> list:
-        return [m for m in self.members if not m.speaker]
+        return [m for m in self.members if not m.speaker and not m.dead]       # a dead member's seat is vacant (A-LG-D2)
 
     def seats(self) -> dict:
         out = {}

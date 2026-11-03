@@ -264,8 +264,8 @@ dry-dock loan (January 1954).
    the month of the first IOC meeting after Helsinki, which was the approved intent).
 4. The 1953 month run (seed 1953), then the pages `timeline/1953/01`–`12` for batch approval.
 
-## The 1953 month batch (draft, for the user)
-Drafted 2026-11-03. Pages [[January 1953]] to [[December 1953]] (`timeline/1953/01`–`12`, status draft). Run
+## The 1953 month batch (approved)
+Drafted and approved 2026-11-03 (user: "Approve as recommended"). Pages [[January 1953]] to [[December 1953]] (`timeline/1953/01`–`12`, status approved). Run
 `world-1953-01_1953-12-steer-s1953` (seed 1953, from the approved end-1952 World), the fourth run of the year after the user's
 decisions of 2026-11-03 (earlier runs archived as `_archive_world-1953-steer-s1953-r1`–`r3`). By-election
 `elec-1953-byelections-s1953`. The run had no halts.
@@ -298,7 +298,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 - **Budget ME 1129 (July):** revenue Rs 2,680 lakh, expenditure Rs 3,280 lakh, a **deficit of Rs 600 lakh**, the peak: the ration
   subsidy (Rs 271 lakh) is the largest new item, with world rice at its peak.
 - **Economy.** CPI falls from 371 to 367; unemployment 4.7–7.1%; rice imports about 295,000 t; the Stabilisation Fund pays
-  growers down from Rs 452 lakh to Rs 305 lakh (November) as rubber stays near 0.55 of its 1949 price; reserve cover about 8.1–8.3
+  growers down from Rs 452 lakh to Rs 287 lakh (December) as rubber falls to 0.58 of its 1949 price; reserve cover about 8.1–8.3
   months.
 - **Language and the border.** The Tamil-taluk movement and the [[Travancore Tamil Nadu Congress]] in the south and the high
   ranges stay at the language-rights stage; one Kannada-Tulu protest at Mangalore (August). Andhra and the SRC reach Kerala as news;
@@ -311,7 +311,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
   (497 cases, 109 deaths); the Alwaye thorium plant (July), the Alwaye Polytechnic and the teacher training colleges (December)
   open.
 
-### Decisions for you
+### Decisions for the user (all approved as recommended, 2026-11-03)
 1. **Approve the batch as drafted**, including the draws below.
 2. **T. R. Kandan's death** (Thrithala, April; an alternate draw for a ◆ member) and the August by-election.
 3. **The menu outcomes** of the canon seed: as listed under Foreign.
@@ -320,10 +320,9 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 6. **By-election winners in the World.** The World never seated the winners of Nedumangad (1952), Nilambur (1952) and
    Thrithala (1953): the dead members kept their seats, and one was named as a mover in August (corrected on the page; the
    engine now never names a dead member, A-LG-D2). All three were holds, so no seat count is wrong. Recommended: seat the
-   three winners when the 1953 World is approved, before the 1954 run.
-
-## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+   three winners when the 1953 World is approved, before the 1954 run. *Done on approval:* `periods/seat_byelections_1953.py`
+   reproduced each winner from its by-election seed and seated V. Sankaran Panicker (Nedumangad), E. Pocker Koya (Nilambur) and
+   O. Karunakaran (Thrithala) in `world_approved`; dead members no longer vote either.
 
 ## Months
 - [[January 1953]]: timeline/1953/01.md
@@ -340,15 +339,43 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 - [[December 1953]]: timeline/1953/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+From 1952 the annual engines run inside the World and close their year in December; figures from
+`world-1953-01_1953-12-steer-s1953` (S), against 1952 from `world-1952-01_1952-12-steer-s1952`.
+
+| Engine | 1952 | 1953 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 18.45 | **18.95** | +2.7%; mean for the year 18.72 M |
+| Birth rate / death rate, per 1,000 | 43.4 / 17.7 | **43.4 / 16.2** | population engine (births 801,900, deaths 300,100); malaria control and health centres cut the death rate |
+| Adult literacy | — | **62.6%** | Travancore 65.9%, Cochin 64.3%, Malabar 59.9%, Canara 53.8%; men 65–72%, women 48–59% by division |
+| Urban share | 12.8% | **13.1%** | |
+| GDP, current prices (Rs crore) | 512.1 | **505.7** | nominal fall: the econ engine's price level fell 1.5% |
+| Real growth (chained) | 1.27% | **1.42%** | total, not per head (see the note below) |
+| Real income per head | — | **−1.2%** | real growth less population growth (2.64%) |
+| Income per head, current prices | Rs 281 | **Rs 270** | GDP over mean population |
+| Poverty headcount | 42.8% | **44.1%** | 40.9% in 1951: the commodity bust |
+| Workers (thousand) | 6,001 | **6,170** | plantations 15.0% of workers |
+| Tax / GDP | 5.19% | **5.17%** | |
+| Overall budget balance / GDP | −0.10% | **−1.04%** | debt 2.2% of GDP (1.1% in 1952) |
+| Exports / imports, % of GDP | 13.0 / — | **12.6 / 14.5** | current account −0.19% of GDP |
+| Rice harvest (t) | 1,059,098 | **1,119,934** | +5.7%: virippu 447,542, mundakan 491,124, puncha 181,268 |
+| Rubber, tea, coffee output (t, December) | 1,519 / 2,149 / 335 | **1,514 / 2,177 / 345** | rubber planted 67,100 ha (39,100 bearing) |
+| Teachers / hospital beds / road miles | 27,300 / 7,000 / 7,500 | **27,331 / 7,000 / 7,503** | Plan pipeline: 1,119 teachers, 576 beds, 1,004 road miles |
+| Development projects open / jobs | 3 / 417 | **7 / 953** | |
+
+*Method note:* the World indicator `econ_growth_per_head` is total real GDP growth, not growth per head (`econ.feeds.politics_inputs`);
+the politics engine reads it as growth. Logged as A-EC-G1 (open).
+
+**Sport:** Alappuzha Coir Mills SC won the 1952–53 Kerala Football League ([[April 1953]]); Travancore won the inter-division
+championship at Thrissur, 4–2 over Canara ([[May 1953]]). FACT SC (Alwaye) lead the 1953–54 league after five rounds.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1953 (current Rs) | 270 (1953; GDP over mean population) | about 273 (1953–54, NNP at factor cost per head) | not looked up | S; Economic Survey 2001–02, Table 1.1 (1993–94 base) |
+| Real income per head, 1953 | −1.2% | — | — | S |
+| Literacy | 62.6% (adults) | 18.3% (all ages, 1951 census, prior knowledge) | men 80.7% (1953 census; one secondary source, unchecked) | S; definitions differ |
+| Death rate, per 1,000 | 16.2 | about 23 (1951–61 census estimate, prior knowledge) | not found (searched 2026-11-03) | S |
+| Infant mortality | not modelled yet | — | not found | — |
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
