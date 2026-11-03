@@ -32,66 +32,38 @@ Every simulated item belongs to one layer. The planner works out which items are
 | **T** triggered | hazards drawn every month from the state | no-confidence and dissolution, party splits, strikes, protests, epidemics, disasters, bank runs, foundings, the crown |
 | **L** storyline | open threads with a check cadence | memberships, tenancy reform, Mahé, the peg, MMP, the Canara border, Tamil taluks, monazite, defence |
 
-**Annual engines feed monthly files.** Demography, macro, firms, fiscal and education run **once a year at the
-kickoff**. Simulating them monthly would add noise without changing any answer. Each produces annual totals plus a
-monthly or quarterly path, which the month files cite:
-- births and deaths follow a real seasonal profile;
-- output is spread by Denton interpolation;
-- rice follows the crop calendar.
-
-Truly monthly engines (prices, money, opinion, hazards) run twelve times.
+**Annual engines.** In 1947–49 demography, macro, firms, fiscal and education ran once a year at the kickoff and fed the
+month files. Since 1952 they run **inside the World** (`sim/kerala_sim/world/`) and close their year in December. Their
+output reaches the year page only through skill `year-annual` (`tools/year_annual.py`). Truly monthly engines (prices,
+money, opinion, hazards) run every month.
 
 ## 2. The work cycle
-**Approval is per year** (user, 2026-10-20):
-- At kickoff I write a **year proposal**. It sets out the decision points, the alternate events that need
-  approval, and the big scheduled events.
-- I then simulate all twelve months, and the user approves the year as one batch.
-- An **election, a crisis, or any draw that would set major canon stops for the user mid-year.**
-- The user may also order a block of years run autonomously, taking the recommended options, as was done for
-  1888–1947.
+**The year cycle is in the skill `simulate` (`.claude/skills/simulate/SKILL.md`), rewritten 2026-11-03.** It covers:
+- the kickoff, with ensembles and the preview;
+- the year proposal;
+- builds and the fact-check;
+- the steering run and its review;
+- month pages and annual figures;
+- wiki pages and the batch;
+- approval.
 
-### Year kickoff
-1. Run `python tools/month_plan.py --year YYYY`. It prints the schedule, the big events and the decision points the
-   calendar raises. It also writes `timeline/YYYY/_year.md` and `research/real/YYYY.md` as skeletons.
-2. **Research the real year** into `research/real/YYYY.md`, following §3 and `research/real/LOOKUP.md`. Fill in the
-   correlation table.
-3. **Run the annual engines** for the year, with seeds `s<year>`. Write their summary into `_year.md`.
-4. **Write the year proposal**, using the "Year proposal" section of `_year.md`:
-   - each decision point, with its options, the evidence for each and the recommended option;
-   - every ◆ event or policy shock the year needs, with its cause;
-   - the scheduled big events.
+Its constituent skills are `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual` and `year-approve`.
+`python tools/year_status.py YYYY` tells any session where a year stands. The first cycle (1947–51: one run per engine per
+year, a skeleton per month filled by hand) is archived in `.claude/archive/commands/simulate.md` and in git history.
 
-   **Stop for the user.**
-
-### Each month (twelve times)
-1. Run `python tools/month_plan.py YYYY-MM`. It writes `timeline/YYYY/MM.md` with only the sections that have
-   something due. Each due item is a `<!-- due: … -->` task.
-2. Run the M engines, then the due S, A and D event engines, then the T hazard draws. Use one seed per engine per
-   year, and carry the generator across months so the draws can be reproduced.
-3. Fill each section from the run outputs and the correlated real events, following §4.
-4. Append the month's row to `state/indicators.csv`.
-5. Update the registries: offices (who holds what from when), memberships and records. When something happens,
-   update the storylines and set each one's next check.
-6. Set `status: draft` and delete the finished `due:` comments.
-
-### Year close
-- Complete `_year.md`: the year in brief, links to the months, and progress against the neighbours (continuing the
-  premise's target).
-- Add a "State at 1 January YYYY+1" section to `state/world-state.md`.
-- Update `state/storylines.md` and `state/decisions.md`.
-- **Write the wiki pages** for elections, acts, companies, tournaments, institutions and people (the style guide's
-  Wikipedia format).
-- Run `/audit` for continuity and `/factcheck` on `research/real/YYYY.md` and the real items in the month files.
-- After approval: set `status: approved` on the year and its months, rebuild the wiki, and commit.
+Still true from that design:
+- **approval is per year** (user, 2026-10-20);
+- an election, a crisis or a major canon draw stops for the user mid-year;
+- the user may order a block of years run autonomously, taking the recommended options.
 
 ### Run ids and seeds
-There is **one run per engine per year** (`money-1948-s1948`), and **one per discrete event**
-(`elec-1951-gen-s1951`, `sport-1948-olympics-s1948`). With about 950 months this keeps `sim/runs/` usable. A month
-file cites the year run plus the month, for example `(S: money-1948-s1948, Jul)`.
+- One World steering run per year, `world-YYYY-01_YYYY-12-steer-sYYYY`, with the canon seed YYYY. Superseded runs are archived as
+  `_archive_world-YYYY-steer-sYYYY-rN`.
+- One run per discrete event, e.g. `elec-1953-byelections-s1953`.
+- A month file cites the run and the month: `(S: world-1953-01_1953-12-steer-s1953, Jul)`.
 
 ### The first month
-`timeline/1947/08.md` covers **15–31 August 1947**. Everything up to independence day is in `timeline/1947.md`;
-the planner adds a note saying so.
+`timeline/1947/08.md` covers **15–31 August 1947**. Everything up to independence day is in `timeline/1947.md`.
 
 ## 3. Real-world lookup and correlation
 **Lookup.** For each year, gather what really happened into `research/real/YYYY.md`, month by month. The list of

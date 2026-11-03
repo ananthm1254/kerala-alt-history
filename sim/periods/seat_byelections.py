@@ -1,18 +1,22 @@
-"""Seat the by-election winners of 1952 and 1953 in the approved end-1953 World (A-LG-D2; user, 2026-11-03: "Approve as
-recommended", decision 6 of the 1953 batch).
+"""Seat the by-election winners in an approved World (A-LG-D2). First used for 1953 (user, 2026-11-03: "Approve as recommended",
+decision 6 of the 1953 batch), which seated the 1952 and 1953 winners; run it at every year's approval, after `world approve`.
 
 By-elections are run outside the World on a snapshot (elec-1952-byelections-s1952, elec-1953-byelections-s1953), so the World
 kept the dead members in Nedumangad, Nilambur and Thrithala. Each winner is reproduced here by re-running the same
 PoliticalWorld.byelection on the same snapshot with the same seed (the registry row: community, sex, birth year); the name must
 match result.json. If it does not (the 1952 run was rebuilt after its by-elections), the winner gets a new registry row with
 the result's name and party and the dead member's community. Then, in world_approved: the politics state's member and registry,
-and the legislature's House entry. All three were holds, so no party's seat count changes.
+and the legislature's House entry. Every elec-*-byelections-s* run of that year or before is read; a seat whose member is no longer
+dead (already seated, or changed at an election) is skipped, so a second run changes nothing. A by-election that changed the
+seat's party stops the script: the World's seat counts would change, which needs its own handling.
 
-Usage (from sim/):  PYTHONPATH=. ../.venv/Scripts/python periods/seat_byelections_1953.py
+Usage (from sim/):  PYTHONPATH=. ../.venv/Scripts/python periods/seat_byelections.py YEAR
 """
 from __future__ import annotations
 
 import json
+import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -23,9 +27,20 @@ from kerala_sim.politics.world import PoliticalWorld
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
-APPROVED = RUNS / "world-1953-01_1953-12-steer-s1953" / "world_approved"
-BYELECTIONS = [("world-1952-01_1952-12-steer-s1952", "elec-1952-byelections-s1952"),
-               ("world-1953-01_1953-12-steer-s1953", "elec-1953-byelections-s1953")]
+
+
+def steer_run(y: int) -> str:
+    return f"world-{y}-01_{y}-12-steer-s{y}"
+
+
+def byelection_runs(year: int) -> list[tuple[str, str]]:
+    """(steering run, by-election run) for every by-election run of `year` or before, oldest first."""
+    out = []
+    for d in sorted(RUNS.glob("elec-*-byelections-s*")):
+        m = re.match(r"elec-(\d{4})-byelections-s\d+$", d.name)
+        if m and int(m.group(1)) <= year and (d / "result.json").is_file():
+            out.append((steer_run(int(m.group(1))), d.name))
+    return out
 
 
 def reproduce(steer_run: str, b: dict) -> dict | None:
@@ -37,20 +52,23 @@ def reproduce(steer_run: str, b: dict) -> dict | None:
     return pw.reg.set_index("pid").loc[pid].to_dict()
 
 
-def main():
+def main(year: int):
+    APPROVED = RUNS / steer_run(year) / "world_approved"
     pw = PoliticalWorld.load(APPROVED / "politics")
     reg = pw.reg.copy()
     leg_p = APPROVED / "legislature" / "legislature_state.json"
     leg = json.loads(leg_p.read_text(encoding="utf-8"))
     log = []
-    for steer_run, elec in BYELECTIONS:
+    for srun, elec in byelection_runs(year):
         for b in json.loads((RUNS / elec / "result.json").read_text(encoding="utf-8"))["byelections"]:
-            seat, year = b["seat"], int(b["held"][:4])
+            seat, year_b = b["seat"], int(b["held"][:4])
             dead = pw.members[seat]
             dead_row = reg.set_index("pid").loc[dead["pid"]]
-            assert str(dead_row["status"]).startswith("died"), (seat, dead_row["name"], dead_row["status"])
-            assert dead["party"] == b["party"], (seat, "not a hold")
-            row = reproduce(steer_run, b)
+            if not str(dead_row["status"]).startswith("died"):
+                log.append(f"{seat}: skipped, held by {dead_row['name']} ({dead['pid']}, {dead_row['status']})")
+                continue
+            assert dead["party"] == b["party"], (seat, "the by-election changed the party: handle the seat counts first")
+            row = reproduce(srun, b)
             how = "reproduced"
             if row is None:
                 how = "new row (snapshot changed since the by-election)"
@@ -67,16 +85,19 @@ def main():
             i = reg.index[reg.pid == pid][0]
             reg.at[i, "status"] = "active"
             reg.at[i, "party"] = b["party"]
-            reg.at[i, "first_elected"] = reg.at[i, "first_elected"] or year
+            reg.at[i, "first_elected"] = reg.at[i, "first_elected"] or year_b
             reg.at[i, "terms"] = int(reg.at[i, "terms"] or 0) + 1
             seats = str(reg.at[i, "seats"] or "")
-            reg.at[i, "seats"] = (seats + ";" if seats else "") + f"{year}:{seat}"
+            reg.at[i, "seats"] = (seats + ";" if seats else "") + f"{year_b}:{seat}"
             reg.at[i, "note"] = f"by-election {b['held']} ({elec})"
             pw.members[seat] = {"pid": pid, "party": b["party"], "community": str(reg.at[i, "community"])}
             for m in leg["house"]["members"]:
                 if m["seat"] == seat:
                     m.update({"pid": pid, "name": b["winner"], "real": False, "community": str(reg.at[i, "community"])})
             log.append(f"{seat}: {dead_row['name']} ({dead['pid']}) -> {b['winner']} ({pid}), {how}")
+    if not any("->" in x for x in log):
+        print("\n".join(log) or "no by-elections to seat")
+        return
     pw.reg = reg
     seats_csv = (APPROVED / "politics" / "seats.csv").read_bytes()          # unchanged: keep it byte-identical (float repr)
     pw.save(APPROVED / "politics")
@@ -86,4 +107,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(int(sys.argv[1]))

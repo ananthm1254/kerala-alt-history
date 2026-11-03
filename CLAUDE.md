@@ -76,6 +76,11 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
   - Opus: `architect` (engine design/build, hard causality), `sim-validator`. Use sparingly.
 - Prefer one well-briefed agent over several overlapping ones; small tasks stay inline.
 
+## The year cycle (1952 onward)
+- Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
+  `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`.
+- `python tools/year_status.py YYYY` shows where a year stands.
+
 ## Conventions in use (change them if you find better ones)
 - Event markers: (R) real · (◇) real but altered · (◆) alternate · (S) simulation output with run id.
 - Wikilinks: `[[Page Title]]`.

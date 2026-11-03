@@ -320,7 +320,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 6. **By-election winners in the World.** The World never seated the winners of Nedumangad (1952), Nilambur (1952) and
    Thrithala (1953): the dead members kept their seats, and one was named as a mover in August (corrected on the page; the
    engine now never names a dead member, A-LG-D2). All three were holds, so no seat count is wrong. Recommended: seat the
-   three winners when the 1953 World is approved, before the 1954 run. *Done on approval:* `periods/seat_byelections_1953.py`
+   three winners when the 1953 World is approved, before the 1954 run. *Done on approval:* `periods/seat_byelections.py 1953`
    reproduced each winner from its by-election seed and seated V. Sankaran Panicker (Nedumangad), E. Pocker Koya (Nilambur) and
    O. Karunakaran (Thrithala) in `world_approved`; dead members no longer vote either.
 
@@ -346,7 +346,7 @@ From 1952 the annual engines run inside the World and close their year in Decemb
 |---|---:|---:|---|
 | Population, December (M) | 18.45 | **18.95** | +2.7%; mean for the year 18.72 M |
 | Birth rate / death rate, per 1,000 | 43.4 / 17.7 | **43.4 / 16.2** | population engine (births 801,900, deaths 300,100); malaria control and health centres cut the death rate |
-| Adult literacy | — | **62.6%** | Travancore 65.9%, Cochin 64.3%, Malabar 59.9%, Canara 53.8%; men 65–72%, women 48–59% by division |
+| Adult literacy | 62.4% | **62.6%** | Travancore 65.9%, Cochin 64.3%, Malabar 59.9%, Canara 53.8%; men 65–72%, women 48–59% by division |
 | Urban share | 12.8% | **13.1%** | |
 | GDP, current prices (Rs crore) | 512.1 | **505.7** | nominal fall: the econ engine's price level fell 1.5% |
 | Real growth (chained) | 1.27% | **1.42%** | total, not per head (see the note below) |

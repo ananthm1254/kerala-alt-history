@@ -1,0 +1,127 @@
+---
+name: simulate
+description: Simulate the next period of Independent Kerala's history — from 1952 a full year cycle on the World engine (kickoff ensembles, real-world research, the year proposal, builds, the steering run and its review, month pages, annual figures, wiki pages, the batch for approval, and the approval itself). Use for "/simulate 1954", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates the constituent skills year-research, year-proposal, run-review, month-pages, year-annual and year-approve.
+argument-hint: <year, e.g. 1954> (or a month to resume, e.g. 1954-07)
+---
+
+# Simulating a year (1952 onward)
+
+The method that produced the approved years 1952 and 1953. It is a guide, not a cage (CLAUDE.md, "How to work"): improve
+it, and update this file and its constituent skills when you do. Earlier eras used other methods, now finished:
+- 1757–1947: autonomous annual/decadal runs (`timeline/1757.md`–`1947.md`);
+- 1947–51: period scripts (`sim/periods/y1947_1948.py`, `y1949.py`, the 1950–51 World runs).
+
+`sim/MONTHLY.md` keeps the calendar layers, the real-world lookup and the month-file rules; this skill owns the cycle.
+
+## Firm points
+- **The year is the unit of approval.** Two stops for the user each year: the **proposal** (phase 2) and the **batch**
+  (phase 6). Stop mid-year too for an election, a crisis or any draw that would set major canon.
+- **Canon is the user's.** Engines and Claude propose. Record every user decision in `state/decisions.md` and in the
+  steering file. Never change approved canon silently.
+- **Don't fudge.** A result that looks wrong is fixed by a logged assumption (`sim/ENGINES.md`), a test, and a rerun
+  with the old run archived (`sim/runs/_archive_world-YYYY-steer-sYYYY-rN`). Never edit an output.
+- **Resumable.**
+  - `python tools/year_status.py YYYY` says which phase the year is in.
+  - Keep the world-state status line current.
+  - Commit at the end of each phase, staging only this cycle's files. Never stage the user's own uncommitted edits.
+- **Agents** (CLAUDE.md caps):
+  - Haiku `scout`: mechanical work.
+  - `researcher`: real-world research.
+  - `fact-checker`: before real facts become canon.
+  - `writer`: pages from a brief.
+  - Sonnet: longer builds. Antigravity: research and mechanical code (`collab/PROTOCOL.md`).
+  - Small code changes stay inline.
+- **Tests** from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup` (about 3 minutes; must pass
+  before every commit that touches code).
+
+## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
+| Step | Command |
+|---|---|
+| Skeletons (year page, real-world file, schedule) | `python ../tools/month_plan.py --year YYYY`; months `python ../tools/month_plan.py YYYY-MM` |
+| Kickoff ensemble (bands) | `-m kerala_sim.world kickoff YYYY --mc 30` → `runs/kickoff-YYYY-sYYYY` |
+| Preview to the next election (choices, senate, election) | `-m kerala_sim.world.gate_c ensemble runs/_pYYYY_preview 30 15 --steer steer/YYYY.yaml` |
+| Generated proposal section | `-m kerala_sim.world propose YYYY [--write]` |
+| The steering run | `-m kerala_sim.world run YYYY` → `runs/world-YYYY-01_YYYY-12-steer-sYYYY` |
+| Checks / diff / rollback | `-m kerala_sim.world check RUN`; `diff A B`; `rollback YYYY-MM --run RUN --with ID` |
+| By-elections | `periods/byelections_YYYY.py` (copy the 1953 one; one row per death the run drew) |
+| Month digests | `python ../tools/month_digest.py RUN` → `collab/scratch/YYYY-months/` |
+| Annual table | `python ../tools/year_annual.py YYYY` |
+| Approve | `-m kerala_sim.world approve YYYY`, then `periods/seat_byelections.py YYYY` |
+| Where am I | `python ../tools/year_status.py YYYY` |
+
+## The cycle
+Run `tools/year_status.py` first; start at the first unfinished phase.
+
+**Phase 1: Kickoff** (deterministic, then research)
+1. Check the previous year is approved (`world_approved` exists, its winners are seated). Check that no open `A-` item
+   in `sim/ENGINES.md` blocks the year, and fix or raise it.
+2. Write the draft steering file `sim/steer/YYYY.yaml`, copying the last year's. It sets:
+   - `start_from` the previous `world_approved`;
+   - `status: draft`;
+   - the status quo, with no menus, pins or shocks.
+3. Run the skeletons, then the kickoff ensemble and the preview to the next general election.
+4. Real world: **skill `year-research`** → `research/real/YYYY.md`. It needs search-level facts with sources, the
+   correlation table, and each real event's fate in this world.
+
+**Phase 2: Proposal** (judgement) → **skill `year-proposal`**: proposal part 1 in `timeline/YYYY/_year.md`. Commit.
+**Stop for the user.**
+
+**Phase 3: After the proposal**
+1. Record the decisions:
+   - `state/decisions.md`;
+   - the steering file: `status: approved`, proposals, pins, decisions, engine_state;
+   - negotiation menus in `sim/params/negotiations/YYYY.yaml`.
+2. Fact-check `research/real/YYYY.md` with the `fact-checker` agent. Corrections that change a decision go back to the user.
+3. Builds the proposal needs: a task in `collab/tasks/` (template `_TEMPLATE.md`).
+   - Who: Sonnet for long builds, Antigravity for mechanical ones.
+   - Review each build, then run the full test suite and a short ensemble to see the effect.
+   - Merge, and update `collab/BOARD.md`.
+
+**Phase 4: The run**
+1. Run the steering run with the canon seed. Read `summary.md` and the halts.
+2. **Skill `run-review`**: hunt anomalies, decide fix versus canon proposal versus accept, archive and rerun. Mid-year
+   stops for the user's decisions go here. Loop until the run is clean.
+3. Run the discrete events the run drew: by-elections and any event run, each with its own seed and run id.
+4. If canon changed (the user's decisions), bring every document that states it into line: Constitution pages and
+   their PDFs, earlier year pages with a dated note, wiki pages. Ask the user before any change to approved text
+   beyond a dated note.
+5. Write `sim/runs/LOG.md` rows. Commit.
+
+**Phase 5: Pages** (judgement)
+1. **Skill `month-pages`**: digests, the writers' brief with the fixed points, the twelve drafts and their review.
+2. **Skill `year-annual`**: the "Annual engines" and "Progress against neighbours" sections, with comparators
+   sourced from one consistent series.
+
+**Phase 6: Wiki and the batch**
+1. Wiki pages for every new institution, election, Act, party, plan or organisation the year created.
+   - Use one `writer` with a page list, or the `article` command.
+   - Review them for meta phrasing (run, digest, user, engine), hidden items, sourcing to timeline pages and run ids,
+     and TODOs for anything unsourced.
+2. In `_year.md`, write "## The YYYY month batch (draft, for the user)":
+   - what changed after the proposal;
+   - method fixes;
+   - the year in brief, by domain;
+   - "Decisions for you" (numbered, each with a recommendation).
+3. Update the world-state status line. Commit and push. **Stop for the user.**
+
+**Phase 7: Approval** → **skill `year-approve`**:
+- pages approved;
+- `world approve`;
+- by-election winners seated;
+- indicators;
+- registries;
+- "State at 1 January YYYY+1";
+- decisions;
+- tests, commit, push.
+Then the next year starts at phase 1.
+
+## Things that went wrong before (check for them)
+- Annual engine output never reached the year page (1950–53): phase 5 step 2 exists for this.
+- A dead member named as a bill mover. By-elections ran outside the World and its winners were never seated (A-LG-D2).
+- A real party head killed by the life table (A-J1i).
+- A data gap that made the high ranges Malayalam-speaking (A-RG13). Check the regional data when a movement misbehaves.
+- An India comparison against the wrong national-accounts series: use one series for every year.
+- An indicator whose name did not match its content (`econ_growth_per_head` is total growth, A-EC-G1). Check what a
+  number is before writing it in prose.
+- Writers' meta phrasing ("the run records", "the digest", "the user's decision") and one hidden-actor mention in the
+  pages.
