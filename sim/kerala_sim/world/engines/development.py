@@ -80,7 +80,10 @@ def event_text(ev: dict) -> str:
         return f"{n}: {src} agrees to provide {round(100 * ev['share'])}% of the cost."
     elif kind == "finance refused":
         src = devkit.SOURCE_NAMES[ev["source"]]
-        return f"{n}: {src} declines, and the Development Fund pays that share."
+        v = ev.get("outcome")
+        if v is None or v in REFUSALS:
+            return f"{n}: {src} declines, and the Development Fund pays that share."
+        return f"{n}: {src} makes no commitment ({v}), and the Development Fund pays that share."
     elif kind == "waiting for finance":
         src = devkit.SOURCE_NAMES[ev["source"]]
         return f"{n}: waiting for {src}."
@@ -91,6 +94,9 @@ def event_text(ev: dict) -> str:
         return f"{n}: a strike stops work for the month."
     else:
         raise ValueError(f"Unknown event kind: {kind}")
+
+
+REFUSALS = ("refused", "declined", "not raised", "not arranged", "not granted")   # A-DV-F1: answers that are a refusal; any other is "no commitment"
 
 
 FUND_BANK = ("bank", "development_fund")   # the Fund's accounts are the bank's liability (ledger_opening.yaml, 1952-01)

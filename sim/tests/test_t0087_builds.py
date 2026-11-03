@@ -336,3 +336,14 @@ def test_growth_refit_starts_in_1954():
     import yaml
     tp = yaml.safe_load((paths.SIM / "params" / "econ_production.yaml").read_text(encoding="utf-8"))["tfp"]
     assert tp["trend_add"] == 0.0                                  # the standalone model does not move
+
+
+def test_finance_answer_wording_and_silent_leg():
+    from kerala_sim.world.engines import development as dev
+    base = {"kind": "finance refused", "name": "Line", "source": "world_bank"}
+    assert "declines" in dev.event_text({**base, "outcome": "declined"})
+    assert "declines" in dev.event_text({**base, "outcome": None})
+    assert "makes no commitment (study first)" in dev.event_text({**base, "outcome": "study first"})
+    tl = {p["id"]: p for p in dk.load()["projects"]}["transmission_line"]
+    legs = [f for f in tl["finance"] if f["fact"] == "london_loan_1954"]
+    assert [f.get("silent_on", []) for f in legs] == [[], ["raised"]]

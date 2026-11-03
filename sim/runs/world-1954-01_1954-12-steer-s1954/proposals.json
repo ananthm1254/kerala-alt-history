@@ -1,0 +1,149 @@
+[
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-wb_cochin_dock-1954",
+  "p": 0.35,
+  "text": "A World Bank loan for the Cochin dry dock (the Bank lent for ports: Bangkok 1950, Karachi 1955): approved",
+  "options": {
+   "approved": 0.35,
+   "refused": 0.25,
+   "no answer before the dock must start": 0.4
+  }
+ },
+ {
+  "engine": "econ",
+  "kind": "ledger_effect_too_late",
+  "id": "late-DEV-1952-debt",
+  "p": 1.0,
+  "text": "Ledger entry DEV-1952-debt for year 1952 arrived too late (model at 1953)"
+ },
+ {
+  "engine": "econ",
+  "kind": "ledger_effect_too_late",
+  "id": "late-DEV-1953-running",
+  "p": 1.0,
+  "text": "Ledger entry DEV-1953-running for year 1953 arrived too late (model at 1953)"
+ },
+ {
+  "engine": "econ",
+  "kind": "ledger_effect_too_late",
+  "id": "late-DEV-1953-debt",
+  "p": 1.0,
+  "text": "Ledger entry DEV-1953-debt for year 1953 arrived too late (model at 1953)"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-burma_rice_1954-1954",
+  "p": 0.7,
+  "text": "Burma's rice contract for 1954, in the glut (Ceylon paid about \u00a350 a ton): renewed",
+  "options": {
+   "renewed": 0.7,
+   "reduced": 0.3
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-ceylon_nationals_1954-1954",
+  "p": 0.7,
+  "text": "Talks with Ceylon on the registration of Kerala nationals, after the Nehru-Kotelawala pact: deferred",
+  "options": {
+   "talks agreed": 0.3,
+   "deferred": 0.7
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-siam_rice_1954-1954",
+  "p": 0.75,
+  "text": "Rice contract with Siam for 1954: renewed",
+  "options": {
+   "renewed": 0.75,
+   "spot only": 0.25
+  }
+ },
+ {
+  "engine": "politics",
+  "id": "pol-liberation_day-1954-4",
+  "kind": "liberation_day",
+  "year": 1954,
+  "p": 0.609,
+  "text": "Liberation Day, 1954-08: dispersal. Decide the Government's response to the TTNC (an inquiry, talks on language rights, or none).",
+  "shock": {
+   "id": "pol-liberation_day-1954-4",
+   "years": [
+    1955
+   ],
+   "engine": "politics",
+   "kind": "alternate",
+   "approved": false,
+   "reason": "Liberation Day, 1954-08: dispersal. Decide the Government's response to the TTNC (an inquiry, talks on language rights, or none).",
+   "movement": "tamil_taluk",
+   "label": "1954-08",
+   "outcome": "dispersal",
+   "deaths": 0
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-london_loan_1954-1954",
+  "p": 0.5,
+  "text": "A Kerala sterling loan in London for the First Plan: raised",
+  "options": {
+   "raised": 0.5,
+   "smaller": 0.35,
+   "not raised": 0.15
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-colombo_transmission_1954-1954",
+  "p": 0.6,
+  "text": "Canada's Colombo Plan aid for the transmission line (Ottawa meeting, 4-8 October): deferred",
+  "options": {
+   "granted": 0.4,
+   "deferred": 0.6
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-mahe_1954-1954",
+  "p": 0.5,
+  "text": "Mah\u00e9 after France's settlement with India (de facto transfer 1 November; France tied Mah\u00e9 to these talks in 1952): India keeps Mah\u00e9 as a Union enclave pending talks",
+  "options": {
+   "India cedes Mah\u00e9 to Kerala after a local vote": 0.35,
+   "India keeps Mah\u00e9 as a Union enclave pending talks": 0.5,
+   "joint administration": 0.15
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-wb_power_1954-1954",
+  "p": 0.55,
+  "text": "The World Bank on Neriamangalam and the transmission line: study first",
+  "options": {
+   "approved": 0.25,
+   "study first": 0.55,
+   "declined": 0.2
+  }
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-plantation_credit_1954-1954",
+  "p": 0.45,
+  "text": "The plantation credit line for the Plantation Finance Corporation (London banks or the Commonwealth Development Finance Company): arranged",
+  "options": {
+   "arranged": 0.45,
+   "partly": 0.35,
+   "not arranged": 0.2
+  }
+ }
+]

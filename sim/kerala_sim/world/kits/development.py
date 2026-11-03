@@ -420,13 +420,15 @@ def month_step(
                             })
                         elif v in refused or st_wait.get(k, 0) >= wait_max:
                             st_fin[k] = "refused"
-                            events.append({
-                                "kind": "finance refused",
-                                "id": pid,
-                                "name": p["name"],
-                                "label": label,
-                                "source": entry["source"],
-                            })
+                            if v not in entry.get("silent_on", []):   # A-DV-F1: a leg the other leg of the same answer replaces ends silently
+                                events.append({
+                                    "kind": "finance refused",
+                                    "id": pid,
+                                    "name": p["name"],
+                                    "label": label,
+                                    "source": entry["source"],
+                                    "outcome": v,
+                                })
                         else:
                             st_wait[k] = st_wait.get(k, 0) + 1
                             if st_wait[k] == 1:
@@ -569,13 +571,15 @@ def month_step(
                     })
                 elif v in refused or st_wait.get(k, 0) >= wait_max:
                     st_fin[k] = "refused"
-                    events.append({
-                        "kind": "finance refused",
-                        "id": pid,
-                        "name": p["name"],
-                        "label": label,
-                        "source": entry["source"],
-                    })
+                    if v not in entry.get("silent_on", []):   # A-DV-F1: a leg the other leg of the same answer replaces ends silently
+                        events.append({
+                            "kind": "finance refused",
+                            "id": pid,
+                            "name": p["name"],
+                            "label": label,
+                            "source": entry["source"],
+                            "outcome": v,
+                        })
                 else:
                     st_wait[k] = st_wait.get(k, 0) + 1
 
