@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report, regional
+from ...politics import covert, leaders, report, regional, highrange
 from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
@@ -70,6 +70,9 @@ def _load_trigger() -> dict:
     if p.is_file():
         return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
     return {}
+
+
+MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 class Politics(BaseEngine):
@@ -314,9 +317,15 @@ class Politics(BaseEngine):
         if tick.label >= "1953-01":
             inp["events"] = list(inp["events"]) + regional.events(tick)       # T-0081 r2: the bounded outside push (A-RG7)
             regional.step(self.pw, tick, rng, world=world)
+        if tick.label >= highrange.cfg()["active_from"]:
+            inp["events"] = list(inp["events"]) + highrange.gap_events(tick.label)    # T-0087 item 6 (D4, A-RG14, hidden): inputs only, nothing is named
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
         j1_events += self._j1_post(tick, rng)
         j2_events = self._j2_post(world, tick, rng)
+        hr = highrange.step(self.pw, tick, rng)                             # T-0087 items 4, 5, 7: the settlement, its exposure, the Liberation Day
+        self.news_active += hr["news"]
+        hr_events = [{"date": f"1 {MONTHS[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "society", "marker": "S", "importance": "high",
+                      "text": t, "run_id": getattr(world, "run_id", ""), "engine": self.key} for t in hr["events"]]
 
         props_seen = world.get("politics.proposals_seen", self.key)
         new_props = self.pw.proposals[props_seen:]
@@ -508,7 +517,11 @@ class Politics(BaseEngine):
         if getattr(self, "_growth_in", None) is not None and growth_neutral is not None:
             indicators["politics_growth_per_head"] = self._growth_in          # A-EC-G1: the growth approval reads (from 1954)
 
+        res_draws.extend(hr["draws"])
+        if hr["draws"]:
+            assumptions.extend(["A-HX1", "A-RG15", "A-LD5"])
         return Result(
+            events=hr_events,
             draws=res_draws,
             indicators=indicators,
             proposals=res_proposals,

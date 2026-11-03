@@ -70,6 +70,7 @@ class PoliticalWorld:
         self.leaders: dict | None = None       # T-0079 J1: party heads and rivals (None before 1952-01)
         self.boom: dict | None = None          # T-0079 J1: the boom-gap histories
         self.covert: dict | None = None        # T-0079 J2: the hidden actors' state (None before 1952-01)
+        self.highrange: dict | None = None     # T-0087: the hidden high-range settlement, exposure and Liberation Day state (None before 1954-01)
         rng = np.random.default_rng(seed)
         self.X = np.clip(self.prior() + rng.normal(0, 0.05, self.prior().shape), -1, 1)
         self.sal = np.broadcast_to(np.array(self.P["salience0"], float) / sum(self.P["salience0"]), self.X.shape).copy()
@@ -593,7 +594,7 @@ class PoliticalWorld:
                "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
                "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
                "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
-        for k in ("leaders", "boom", "covert"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
+        for k in ("leaders", "boom", "covert", "highrange"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
             if getattr(self, k, None) is not None:
                 doc[k] = getattr(self, k)
         (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
@@ -631,6 +632,7 @@ class PoliticalWorld:
         w.seat_err = {f[len("seaterr__"):]: arr[f] for f in arr.files if f.startswith("seaterr__")}
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
+        w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
         rp = registry_path or (folder / "politicians.csv")
         w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()
         w.reg_pending = None

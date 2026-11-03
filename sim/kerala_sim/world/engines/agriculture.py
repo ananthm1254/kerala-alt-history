@@ -13,6 +13,7 @@ from ...monthly import economy_m as eco
 from ..kits import crops as ck
 from . import agriculture_v2 as av2
 from ..kits import ration as rt
+from ..kits import first_plan as fp
 
 def rt_cfg() -> dict:
     """params/agriculture_v2.yaml `ration` (T-0078 item 4, A-RT4..A-RT6, weak)."""
@@ -73,7 +74,7 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N")
+    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
     posts = ("import",)
@@ -85,6 +86,8 @@ class Agriculture(BaseEngine):
         self._ratio: dict[tuple[str, int, int], float] = {}  # v2: (division, year, month) -> rain ratio, from climate.month by_div
         self._pending_loss = 0.0                            # the arrival loss of the bus events handled this month
         self._pending_log: list[dict] = []
+        self._irr_mult = 1.0                                # T-0087 item 1 (A-IR2): rice yield multiplier from the finished irrigation works
+        self._flood_left = 1.0                              # A-IR4: the share of a flood's arrival loss left after Kuttanad's protection
 
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
         """T-0053 item 6: a bus flood or drought takes a share of the month's rice arrivals (v2 only; the legacy path ignores them)."""
@@ -93,7 +96,7 @@ class Agriculture(BaseEngine):
         imp = av2_impacts()
         kind = event.get("kind")
         if kind == "flood":
-            self._pending_loss = max(self._pending_loss, float(imp["flood"]["rice_arrival_loss"]))
+            self._pending_loss = max(self._pending_loss, float(imp["flood"]["rice_arrival_loss"]) * self._flood_left)
         elif kind == "drought" and event.get("irrigation_failure"):
             self._pending_loss += float(imp["drought"]["extra_arrival_loss_irrigation_failure"])
         self._pending_log.append({"id": event.get("id"), "kind": kind})
@@ -118,7 +121,7 @@ class Agriculture(BaseEngine):
         return v if v is not None else ck.table_ratio(d, y, mo)
 
     def _v2_tonnes(self, season: str, y: int) -> float:
-        return ck.rice_season_by_division(season, y, ratio_at=self._ratio_at)["total"]
+        return ck.rice_season_by_division(season, y, ratio_at=self._ratio_at)["total"] * self._irr_mult
 
     def _need_t(self, world, pop: float) -> float:
         """Rice need of the month (t): by single age from demography's array when it has one (A-AG-v2-3), else the legacy per head."""
@@ -136,6 +139,12 @@ class Agriculture(BaseEngine):
         import numpy as np
         y, m = tick.year, tick.month
         pop = float(world.get("population.total", self.key))
+        try:                                                  # T-0087 item 1: the works finished so far (published from 1954-01)
+            works = world.get("~development.irrigation", self.key)
+        except KeyError:
+            works = None
+        self._irr_mult = fp.rice_multiplier(works, ck.crop_table()["rice"]["area_ha"])
+        self._flood_left = fp.flood_loss_factor(works)
         need = self._need_t(world, pop)
         tap = ck.tapioca_month_rice_eq()
         # the handover month: the twin's stock (F12 rules) replaces the legacy stock of December 1951. The difference is posted by the
@@ -178,7 +187,7 @@ class Agriculture(BaseEngine):
                 n_months = len(eco.CROPS[season]["harvest"])
                 taluk_out.setdefault("rice", np.zeros(76))
                 for d, t in split.items():
-                    taluk_out["rice"] += t / n_months * self._taluk_w_div(d)
+                    taluk_out["rice"] += t / n_months * self._taluk_w_div(d) * self._irr_mult
         value["rice"] = float(taluk_out.get("rice", np.zeros(76)).sum()) * UNIT_VALUE_LAKH["rice"]
         for crop in ("cashew", "coconut"):
             c = ck.params()["crops"][crop]

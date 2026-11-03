@@ -36,6 +36,7 @@ risk:                                   # delay and overrun draws by kind (logno
   default: {delay_median: 1.2, delay_sigma: 0.2, overrun_median: 1.15, overrun_sigma: 0.15}
   hydro:   {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}   # Poringalkuthu: work from 1946,
                                         # first power May 1957 (Trichur gazetteer); hydro runs late
+  flood_control: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}   # T-0087: the Thottappally spillway is built to its real December 1954 date (A-IR7, weak: no delay or overrun draw)
 loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead
 
 plant_strikes:                      # H6 (a), approved 2026-10-22; A-51s (Claude, weak): the base rate
@@ -43,3 +44,5 @@ plant_strikes:                      # H6 (a), approved 2026-10-22; A-51s (Claude
   base_pa: 0.25                     # strikes a year in one new plant before the World's multipliers (weak)
 overdraft:                          # part 3 (b), approved by the user 2026-10-22 (timeline/1951/_year.md); A-51u
   industry_jv: {limit_lakh: 300.0, rate_pa: 0.05}   # a bank loan against the Fund's later transfers (rate: Claude, weak)
+irrigation:                         # T-0087 item 1 (B1), A-IR3 (weak): the acres of a finished irrigation or flood-control project come into use linearly over this many months
+  ramp_months: 36

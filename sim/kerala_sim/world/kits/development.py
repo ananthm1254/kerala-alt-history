@@ -16,6 +16,8 @@ ACCOUNTS = ("edu_health", "industry_jv", "private_credit")
 HEALTH_KINDS = ("medical_college", "health_centre")
 EDUCATION_KINDS = ("polytechnic", "college", "school", "scholarship")
 INDUSTRY_KINDS = ("fertiliser", "minerals", "chemicals", "shipyard")
+IRRIGATION_KINDS = ("irrigation", "flood_control")      # T-0087 item 1 (B1): works that put acres under supply or protect them from floods
+WORKS_KINDS = ("transmission", "study")                 # T-0087 item 1: the transmission line, a survey; no output beyond what other engines read
 SOURCE_NAMES = {
     "world_bank": "the World Bank",
     "colombo_canada": "Canada under the Colombo Plan",
@@ -26,6 +28,7 @@ SOURCE_NAMES = {
     "us_eximbank": "the US Export-Import Bank",
     "partner": "the foreign partner",
     "supplier_credit": "the plant's suppliers",
+    "london_market": "the London market",
 }
 FINANCE_KINDS = ("loan", "grant", "equity", "supplier_credit")
 DEBT_KINDS = ("loan", "supplier_credit")
@@ -56,7 +59,7 @@ def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
             raise ValueError(f"Account share for '{a}' cannot be negative: {share}")
 
     seen_ids = set()
-    valid_kinds = HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + ("hydro",)
+    valid_kinds = HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + IRRIGATION_KINDS + WORKS_KINDS + ("hydro",)
     for p in projects:
         pid = p.get("id")
         if pid in seen_ids:
@@ -99,6 +102,49 @@ def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
     return data
 
 
+def live_cfg(cfg: dict, label: str) -> dict:
+    """T-0087: a project with `active_from` after `label` does not exist yet (it is not in the state, the month's output or any total), so a run before
+    the 1954 projects were added reproduces the approved months exactly. Returns cfg itself when nothing is filtered."""
+    projs = cfg.get("projects", [])
+    keep = [p for p in projs if str(p.get("active_from", "")) <= label]
+    if len(keep) == len(projs):
+        return cfg
+    out = dict(cfg)
+    out["projects"] = keep
+    return out
+
+
+def _fresh_project_state(p: dict) -> dict:
+    return {"status": "planned", "start_label": None, "months_total": None, "months_done": 0, "cost_actual": None, "fund_need": None,
+            "fund_paid": 0.0, "stalled_months": 0, "wait_loan_months": 0, "wait_budget_months": 0, "opened_label": None,
+            "fund_covers_loan": False, "fund_first": False,
+            "finance": {str(i): "pending" for i, _ in enumerate(p.get("finance", []))},
+            "finance_wait": {str(i): 0 for i, _ in enumerate(p.get("finance", []))}}
+
+
+def _months_between(a: str, b: str) -> int:
+    return (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7])
+
+
+def works_output(cfg: dict, state: dict, label: str, ramp_months: int) -> dict | None:
+    """T-0087 item 1: the acres in use from the irrigation and flood-control projects, or None when cfg has none (so the output is absent before 1954).
+    A project counts from the month after it completes (status "complete" or "open"), linearly over `ramp_months` (A-IR3)."""
+    ps = [p for p in cfg.get("projects", []) if p.get("kind") in IRRIGATION_KINDS]
+    if not ps:
+        return None
+    tot = {"irrigated_acres": 0.0, "protected_acres": 0.0, "stabilised_acres": 0.0}
+    by = {}
+    for p in ps:
+        st = state["projects"].get(p["id"], {})
+        if st.get("status") not in ("complete", "open") or not st.get("done_label"):
+            continue
+        frac = min(1.0, max(0.0, _months_between(st["done_label"], label) / float(max(1, ramp_months))))
+        by[p["id"]] = frac
+        for k in tot:
+            tot[k] += float(p.get(k, 0.0) or 0.0) * frac
+    return {**tot, "by_project": by}
+
+
 def new_state(cfg: dict) -> dict:
     """{"accounts": {a: 0.0 for a in ACCOUNTS},
         "projects": {p["id"]: {"status": "planned", "start_label": None, "months_total": None, "months_done": 0,
@@ -132,6 +178,7 @@ def new_state(cfg: dict) -> dict:
                 "finance_wait": {str(i): 0 for i, _ in enumerate(p.get("finance", []))},
             }
             for p in cfg.get("projects", [])
+            if "active_from" not in p                      # T-0087: the later projects join the state in their first month (month_step)
         },
         "private": {
             "outstanding": 0.0,
@@ -239,7 +286,11 @@ def month_step(
     if label < cfg.get("act_from", "1951-08"):
         return copy.deepcopy(state), {"label": label, "active": False}
 
+    cfg = live_cfg(cfg, label)
     st = copy.deepcopy(state)
+    for p in cfg.get("projects", []):                      # T-0087: a World saved before a project existed gets its fresh record
+        if p["id"] not in st["projects"]:
+            st["projects"][p["id"]] = _fresh_project_state(p)
     if "loans" not in st:
         st["loans"] = []
     if "debt_paid" not in st:
@@ -555,6 +606,7 @@ def month_step(
                 pst["_stalled_run"] = 0
                 if pst["months_done"] >= pst["months_total"]:
                     pst["status"] = "complete"
+                    pst["done_label"] = label
                     events.append({"kind": "complete", "id": pid, "name": p["name"], "label": label})
             else:
                 if p.get("priority"):
@@ -680,6 +732,8 @@ def month_step(
             skipped.append("finance.terms")
             break
 
+    works = works_output(cfg, st, label, int((cfg.get("irrigation") or {}).get("ramp_months", 36)))
+
     out = {
         "label": label,
         "active": True,
@@ -705,6 +759,8 @@ def month_step(
         "overdraft_interest_lakh": {a: float(overdraft_interest[a]) for a in ACCOUNTS},
         "skipped": sorted(list(set(skipped))),
     }
+    if works is not None:
+        out["works"] = works
 
     return st, out
 

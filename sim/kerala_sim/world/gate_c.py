@@ -114,6 +114,49 @@ def _digest_month(w, lbl: str, dig: dict) -> None:
             dig.setdefault("debt_stocks", {})[y] = {"market_loans_lakh": round(gov.mkt["stock"], 2), "ways_means_lakh": round(gov.wm["stock"], 2), "adhoc_lakh": round(gov.wm.get("adhoc", 0.0), 2), "leaked_lakh": round(gov.wm.get("leaked", 0.0), 2)}
             sh = w.state.get("rbk", {}).get("sheet") or {}
             dig.setdefault("rbk", {})[y] = {"reserves_lakh": sh.get("reserves_lakh"), "cover_months": sh.get("cover_months")}
+    _digest_1954(w, lbl, dig)
+
+
+
+
+def _digest_1954(w, lbl: str, dig: dict) -> None:
+    """T-0087 items for the 1954 comparison (collab/notes/1954-builds.md): rice output, plantation area, external debt, the high-range seats' Malayalam shares, and the hidden
+    items' draws. The hidden items go under the key "hidden_1954" in the run record only; no month digest or page reads this dict."""
+    if lbl < "1954-01":
+        return
+    y, m = lbl[:4], lbl[5:]
+    try:
+        out = w.get("agriculture.output", "digest")
+        dig.setdefault("rice_output_t", {})[y] = dig.get("rice_output_t", {}).get(y, 0.0) + float(sum(out.get("rice", [])))
+    except Exception:
+        pass
+    pol = getattr(w.by_key.get("politics"), "pw", None)
+    if m == "12":
+        try:
+            area = w.get("plantations.area", "digest")
+            dig.setdefault("plantation_planted_ha", {})[y] = {c: round(v["planted_ha"], 1) for c, v in area.items()}
+            dig.setdefault("plantation_new_ha_w1e", {})[y] = {c: round(v, 1) for c, v in w.by_key["plantations"].new_ha.items()}
+        except Exception:
+            pass
+        ind = w.history[lbl]["indicators"]
+        dig.setdefault("ext_debt", {})[y] = {"dev_debt_outstanding_lakh": ind.get("dev_debt_outstanding_lakh"), "pfc_drawn_lakh": ind.get("pfc_drawn_lakh")}
+        irr = None
+        try:
+            irr = w.get("development.irrigation", "digest")
+        except Exception:
+            pass
+        dig.setdefault("works_acres", {})[y] = irr
+    if m == "01" and y >= "1955":
+        ind = w.history[lbl]["indicators"]
+        dig.setdefault("debt_service_ratio", {})[str(int(y) - 1)] = ind.get("ext_debt_service_ratio")
+    if pol is not None and m in ("12", "01") and (m == "12" or y == "1956"):
+        names = list(pol.E.seats["name"])
+        sh = {n: round(float(pol.E.seats.at[names.index(n), "malayalam"]), 4) for n in ("Devikulam", "Peerumade")}
+        dig.setdefault("hidden_1954", {}).setdefault("malayalam_share", {})[lbl] = sh
+    if pol is not None and getattr(pol, "highrange", None) and m == "12":
+        hr = pol.highrange
+        dig.setdefault("hidden_1954", {})["state_" + y] = {"exposed": hr.get("exposed"), "liberation": (hr.get("liberation") or {}).get("outcome"),
+                                                            "deaths": (hr.get("liberation") or {}).get("deaths"), "families": round(sum(hr["settled"].values()))}
 
 
 def run_seed(task: tuple) -> dict:

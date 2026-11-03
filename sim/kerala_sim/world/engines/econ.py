@@ -48,7 +48,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows")
+    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -172,6 +172,7 @@ class EconAnnual(BaseEngine):
         effects_ledger = self._ledger_read(world, pre, "effects.ledger")
         dev_ledger = self._ledger_read(world, pre, "development.ledger")
         dis_ledger = self._ledger_read(world, pre, "disasters.ledger")            # relief and repair after a flood (T-0055 X02)
+        bld_ledger = self._ledger_read(world, pre, "builds.ledger")               # T-0087: the land sales, the export cess and the High Range Colonisation Scheme's grants
         gov_ledger = []
         if self._wire_government(y):         # T-0069b item 5: the agent's budget (government.ledger_rows) from the ME 1128 budget
             gov_ledger = self._ledger_read(world, pre, "government.ledger_rows")
@@ -183,7 +184,7 @@ class EconAnnual(BaseEngine):
         proposals = []
         existing_ids = {e.id for e in self.model.ledger}
         entry_fields = {f.name for f in dataclasses.fields(ledger.Entry)}
-        for entry in effects_ledger + dev_ledger + dis_ledger + gov_ledger:
+        for entry in effects_ledger + dev_ledger + dis_ledger + bld_ledger + gov_ledger:
             if entry["id"] not in existing_ids:
                 if entry["year"] > self.model.core.year:
                     kwargs = {k: entry[k] for k in entry_fields if k in entry}

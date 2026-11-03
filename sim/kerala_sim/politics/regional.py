@@ -54,6 +54,8 @@ def correct_languages(pw, c: dict | None = None) -> list[str]:
         f = fix.get(name)
         if not f or abs(float(seats.at[s, "malayalam"]) - float(f["malayalam"])) < 1e-9:
             continue
+        if name in ((getattr(pw, "highrange", None) or {}).get("settled") or {}):
+            continue          # T-0087: the settlement has moved this seat's cells since the correction; it is not undone
         tot = pw.E.W[s].sum(axis=-1)
         pw.E.W[s, :, :, 0] = tot * float(f["malayalam"])
         pw.E.W[s, :, :, 1] = tot * (1.0 - float(f["malayalam"]))

@@ -1,0 +1,14 @@
+# Scheduled news for 1954 (T-0087 item 8, D2 of timeline/1954/_year.md, approved 2026-11-03). Same pattern as news_1953.yaml: a real-world item with an issue key and a small
+# weak salience and grievance push (A-NW2, weak, sized with the 1953 SRC item), reaching only the Tamil speakers of Travancore and the Kannada and Tulu speakers of Canara
+# (A-RG6). The Liberation Day (D1) and the hidden items (D3, D3x, D4) are not here: they are drawn or silent (politics/highrange.py).
+dated:
+  - id: ttnc_src_memoranda
+    label: "1954-05"
+    title: "The TTNC lays its memoranda before the States Reorganisation Commission in Madras, and Kerala protests under the Treaty of Friendship"
+    issue: language
+    months: 6
+    target: {language: [other], division: [travancore, canara]}
+    salience:
+      identity: 0.05
+    grievance:
+      language: 0.10

@@ -1,0 +1,95 @@
+# The 1954 builds (collab/tasks/T-0087-1954-builds.md; proposal approved by the user 2026-11-03, timeline/1954/_year.md).
+# Every number is a logged assumption (sim/ENGINES.md: A-IR*, A-WE*, A-FL*, A-HR*, A-RG14/15, A-LD*) unless a source is named.
+# NEEDS-DATA marks a weak unit cost waiting on agy T-0088 (research/real-1954-build-data.md).
+version: 1
+active_from: "1954-01"            # nothing here acts before 1954-01
+
+irrigation:                       # item 1 (B1); the project rows are in projects.yaml
+  irrigated_uplift: 0.35          # A-IR2 (weak): rice yield on an irrigated acre against the same acre unirrigated (a stabilised first crop and part of a second)
+  stabilised_uplift: 0.10         # A-IR2b (weak): rice yield uplift on an acre whose supply is stabilised
+  flood_prone_acres: 121000       # A-IR4: Kuttanad's protected acres in the Review of the First Five Year Plan (1957); the whole of it is the exposed area
+  flood_effect: 0.5               # A-IR4b (weak): the share of a flood's rice-arrival loss that full protection removes
+
+export_crops:                     # item 2 (B2, W-1E)
+  from: "1954-08"
+  acres_per_year: 20000
+  total_acres: 100000
+  split_acres: {rubber: 62000, coffee: 12000, tea: 10000, cardamom: 10000, pepper_spices: 6000}   # the approved split (steer: plan-export-crops)
+  smallholder_share: 0.5
+  proceeds_rs_per_acre: 200       # A-WE1 (weak): Plan A5; NEEDS-DATA (T-0088)
+  planted_fraction: 0.9           # A-WE2 (weak): land cleared and planted; the rest is unusable or held back
+  planting_lag_months: 12         # A-WE3 (weak): from sale to planting (clearing, nurseries); as the plantations engine's own decision lag (A-PL-2)
+  invest_rs_per_acre: 1200        # A-WE4 (weak): about Rs 1,200 lakh over the plan on 100,000 acres; NEEDS-DATA (T-0088 rubber planting costs)
+  ha_per_acre: 0.404686
+  pfc:                            # the Plantation Finance Corporation
+    founded: "1954-08"
+    line_lakh: 400.0              # A-WE5 (weak): the credit line when "arranged"; "partly" is half; NEEDS-DATA
+    partly_share: 0.5
+    lend_share_of_invest: 0.4     # A-WE5b (weak): the share of buyers' planting investment the Corporation lends
+    rate_pct: 6.0                 # A-WE5c (weak): interest the Corporation pays abroad (as the Fund's World Bank loans, 4.75%, plus a margin)
+    maturity_years: 10
+    grace_years: 2
+    fact: plantation_credit_1954
+  boards:                         # institution records (item 2 iii)
+    - {key: rubber_board, name: "Kerala Rubber Board", founded: "1954-08"}
+    - {key: tea_coffee_board, name: "Kerala Tea and Coffee Board", founded: "1954-08"}
+    - {key: spices_board, name: "Kerala Spices Board", founded: "1954-08"}
+    - {key: coir_board, name: "Kerala Coir Board", founded: "1954-08"}
+    - {key: cashew_board, name: "Kerala Cashew Board", founded: "1954-08"}
+  export_promotion_board: {key: export_promotion_board, name: "Kerala Export Promotion Board", catalogue: "trade.kerala_export_promotion_board"}
+  cess_rate: 0.003                # A-WE6 (weak): the earmarked export cess, a share of the plantation crops' value; it funds the boards (a revenue entry and a spending entry of equal size)
+
+foreign_finance:                  # item 3 (B3)
+  debt_service_ceiling: 0.05      # of export earnings; the run halts for the user above it (approved, steer: plan-foreign-loans)
+  pfc_service_in_check: true      # the Corporation's line is counted in the check (guaranteed external borrowing)
+  exports_from: "econ_m.sector_month"
+
+high_range:                       # items 4-5 (D3, D3x, HIDDEN)
+  from: "1954-08"
+  seats: {Devikulam: 0.4, Peerumade: 0.6}   # A-HR1 (weak): the split of settler families; Peermade settles first (real history), Devikulam's estate core last
+  families_by_1958: 8000          # user direction 2026-11-03 (Pattom's High Range Colonisation Scheme, 1954)
+  until: "1958-12"
+  later_families_per_month: 80    # A-HR2 (weak): the 1960s continuation; about half the early pace
+  persons_per_family: 5.0         # A-HR2b (weak)
+  adults_share: 0.55              # A-HR2c (weak): adults among settlers
+  plot_acres: 5
+  grant_rs: 2000
+  acres_total: 50000
+  families_per_colony: 160        # A-HR2d (weak): for the public count of colonies
+  settler_class: tenant           # A-HR3 (weak): five-acre allottees are small cultivators; the politics class "tenant" is the nearest smallholder cell
+  hazard:                         # D3x
+    base_per_year: 0.05
+    ttnc_org_ref: 0.25            # the TTNC movement's seed organisation (A-RG4)
+    ttnc_org_w: 0.6               # A-HX1 (weak): hazard x (1 + w x (org/ref - 1)) for org above ref
+    cpk_ref: 0.20                 # A-HX1b (weak): the CPK's intention at which the factor is 1
+    cpk_w: 0.5
+    scale_w: 1.0                  # A-HX1c (weak): + w x (families settled / families_by_1958)
+    mult_cap: 4.0
+  on_exposure:
+    news_months: 12
+    language_grievance: 0.20      # A-HX2 (weak): sized with the existing tamil hazard (0.18, politics_news.yaml)
+    india_grievance: 0.08         # A-HX2b (weak): Madras and India protest, on Tamil speakers
+    approval: -0.03
+    ttnc_org_gain: 0.10
+    ttnc_radicalism_gain: 0.08
+
+practice_gap:                     # item 6 (D4, A-RG14, HIDDEN); a constant input the grievance relaxes toward (as A-RG7)
+  posts_parity: 0.85              # A-RG14a: public posts for Tamil, Kannada, Tulu speakers and adivasis at 0.85 of parity
+  jobs_grievance_per_shortfall: 0.4   # A-RG14b (weak): jobs grievance on the other-language cells = 0.4 x (1 - 0.85)
+  language_floor: 0.06            # A-RG14c (weak): a floor input to the language grievance of the other-language cells of Travancore and Canara
+  patta_land_grievance: 0.05      # A-RG14d (weak): slower pattas, on the other-language cells of the high-range seats
+  patta_seats: [Devikulam, Peerumade, Udumbanchola]
+  divisions: [travancore, canara]
+
+liberation_day:                   # item 7 (D1)
+  month: "1954-08"
+  restraint_fallback: 0.6         # P3 (hazards.yaml firing: "police restraint (P3)", rule 0.6, a multiplier on the firing hazard); read from there when present
+  base_weights: {dispersal: 0.55, lathi_charge: 0.30, firing: 0.15}   # A-LD5 (weak): before P3 and radicalism; the firing base is the hazard catalogue's own 0.15 (A-HZ3)
+  radicalism_ref: 0.5             # A-RG15 (weak): force outcomes are weighted by 0.5 + radicalism / 0.5
+  org_gain: 0.05                  # A-LD1 (weak): mass action builds the movement's organisation
+  repression: {dispersal: 0.0, lathi_charge: 0.3, firing: 0.6}   # A-LD2 (weak): the movement's repression term by outcome
+  deaths: {low: 2, high: 9}       # A-LD3 (weak): deaths in a firing, uniform
+  news:                           # A-LD4 (weak): the grievance the outcome adds on Tamil speakers
+    dispersal: {months: 3, language: 0.04}
+    lathi_charge: {months: 6, language: 0.10}
+    firing: {months: 12, language: 0.20, approval: -0.04}

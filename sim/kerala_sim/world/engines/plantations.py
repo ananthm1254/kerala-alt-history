@@ -22,6 +22,7 @@ from ... import paths
 from .. import drivers
 from ..contract import BaseEngine, Result, Tick
 from ..kits import commodity, crops as ck, vintage as vt
+from ..kits.first_plan import cfg as fp_cfg
 
 CROPS = ("rubber", "tea", "coffee")
 PRICE_NAME = {"rubber": "rubber", "tea": "tea", "coffee": "coffee"}
@@ -84,7 +85,7 @@ class Plantations(BaseEngine):
     key = "plantations"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("drivers.month", "~money.month", "~commodities.month")
+    reads = ("drivers.month", "~money.month", "~commodities.month", "~builds.plantings")
     writes = ("plantations.output", "plantations.index", "plantations.value", "plantations.farm_income", "plantations.labour_demand",
               "plantations.area")
 
@@ -94,6 +95,7 @@ class Plantations(BaseEngine):
         self.unit_value: dict[str, float] = {}        # Rs per tonne at 1949 prices (A-PL-6)
         self.history: dict[str, dict] = {}
         self._cpi0: float | None = None
+        self.new_ha: dict[str, float] = {}            # T-0087 item 2 (W-1E): hectares planted from the land sales, by crop (A-WE2)
 
     # ---- set-up
     def _build(self) -> None:
@@ -145,6 +147,7 @@ class Plantations(BaseEngine):
             self._replay(world, tick.label)
         d = world.get("drivers.month", self.key)
         rec = self._advance(tick.label, d["prices"], d["wpi_india"])
+        self._plant_sales(world, tick, rec)
         cfg = config()
         label = tick.label
         rel = {c: real_rel(d["prices"], d["wpi_india"], c) for c in CROPS}
@@ -171,6 +174,22 @@ class Plantations(BaseEngine):
         for c in CROPS:
             ind[f"{c}_output_t"] = round(q[c], 1)
         return Result(indicators=ind, assumptions=["A-PL-1", "A-PL-2", "A-PL-3", "A-PL-4", "A-PL-5", "A-PL-6", "A-PL-7"])
+
+    def _plant_sales(self, world, tick: Tick, rec: dict) -> None:
+        """T-0087 item 2 (A-WE3): the hectares the builds engine published last month (the land sales after their planting lag) are planted now, in the area
+        only, not the no-response stock: they are policy, so the price-induced index (P01) rises with them. The record's area is brought up to date."""
+        try:
+            pl = world.get("~builds.plantings", self.key)
+        except KeyError:
+            return
+        if not pl or not pl.get("ha"):
+            return
+        for c in CROPS:
+            ha = float(pl["ha"].get(c, 0.0))
+            if ha > 0.0:
+                vt.plant(self.models[c].area, tick.year, ha)
+                self.new_ha[c] = self.new_ha.get(c, 0.0) + ha
+                rec[c]["area_ha"] = float(self.models[c].area.sum())
 
     # ---- D04
     @staticmethod
@@ -214,8 +233,14 @@ class Plantations(BaseEngine):
         for c in CROPS:
             ten = cfg["tenure"][c]
             gate = value[c] * cfg["farm_gate"] - float(duty.get(c, 0.0))
-            est_share = ten["estate"]
             planted = rec[c]["area_ha"]
+            new = min(planted, self.new_ha.get(c, 0.0))
+            if new > 0.0 and planted > 0.0:             # T-0087 item 2: the sold land is half smallholders, half estates (steer plan-export-crops), by area
+                sm = float(fp_cfg()["export_crops"]["smallholder_share"])
+                w_new = new / planted
+                ten = {"small": ten["small"] * (1 - w_new) + sm * w_new, "medium": ten["medium"] * (1 - w_new),
+                       "estate": ten["estate"] * (1 - w_new) + (1.0 - sm) * w_new}
+            est_share = ten["estate"]
             tau = rec[c]["tau"]
             est_days = planted * est_share * cfg["workers_per_ha"][c] * cfg["days"] / 12.0 * tau
             wage = est_days * cfg["wage_rs_day"][c] * wage_idx * 1.0e-5
@@ -237,6 +262,7 @@ class Plantations(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         data = {"last": self.last, "unit_value": self.unit_value, "cpi0": self._cpi0,
+                **({"new_ha": self.new_ha} if self.new_ha else {}),
                 "models": {c: m.to_dict() for c, m in (self.models or {}).items()}}
         (folder / "plantations.json").write_text(json.dumps(data), encoding="utf-8")
 
@@ -251,6 +277,7 @@ class Plantations(BaseEngine):
         self.last = d["last"]
         self.unit_value = d["unit_value"]
         self._cpi0 = d.get("cpi0")
+        self.new_ha = {k: float(v) for k, v in (d.get("new_ha") or {}).items()}
 
 
 if __name__ == "__main__":
