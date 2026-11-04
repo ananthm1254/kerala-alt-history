@@ -75,6 +75,8 @@ class EconAnnual(BaseEngine):
                 par["tfp"]["frontier_smooth_from"], par["tfp"]["frontier_smooth_window"] = int(fs["from"]), int(fs.get("window", 11))
                 par["tfp"]["trend_add_steps"] = [[int(fs["from"]), float(fs["trend_add"])]]
             self.model = Model.new(mode=mode, seed=seed, ledger=led, par=par)
+            rf = cfg.get("realised_from")                      # A-EC-G5 (T-0091): 1956 in world_adapters.yaml; 9999 (the standalone default) leaves the plan
+            self.model.pp["realised_from"] = 9999 if rf is None else int(rf)
             from ..kits import agent as _ag
             bcfg = _ag.load_config().get("budget") or {}
             if bcfg.get("baseline_eps_scale") is not None:      # T-0076 item 4 (A-GV30): the government's refit of E1's spending elasticity, for the plan years from baseline_eps_from only

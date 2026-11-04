@@ -15,6 +15,7 @@ and the household communities run once (draw 0) and are broadcast (A-EC39).
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from dataclasses import dataclass, field
 
@@ -32,6 +33,7 @@ PARAMS = SIM / "params" / "econ_pipeline.yaml"
 IX = {s: j for j, s in enumerate(SECTORS)}
 H, F, SE, B, G, W = range(6)
 FSVC = "foreign service, dues, Reserve Bank (5 missions)"
+CROP_SECTORS = ("rice_food", "cashew", "coconut_coir")   # A-EC-G5 (T-0091): the sectors econ_m's harvest index moves
 
 
 class PlanError(Exception):
@@ -376,13 +378,54 @@ class Model:
         self._open_plan = year
         return self.last_plan
 
+    def _crop_scaled(self, core, realised: dict):
+        """A-EC-G5 (T-0091): the year's realised farm output scales the planned real output of the crop sectors.
+
+        ``realised`` is econ_m's ``year_totals`` of the months that were posted: ``output`` is (D, S) real output in the
+        plan's own units. For each crop sector  ratio_s = realised output_s / planned output_s  and the sector's Y is
+        multiplied by it. The other sectors, TFP, capital, prices and the planned budget are left alone. Nominal income
+        moves by the crop value added, and the demand residual C with it (the plan's own closure: C = Yn (1 + remittances
+        - current account) - G - I), so GDP, real growth, income per head and poverty follow the harvest and next year is
+        measured from the realised level. Returns (core, Yn); the plan is returned unchanged when the realised sums do
+        not match the plan's shape or do not cover the twelve months."""
+        Y = np.array(core.Y, dtype=float, copy=True)
+        try:
+            real = np.asarray(realised["output"], dtype=float)
+        except (KeyError, TypeError, ValueError):
+            return core, np.asarray(core.macro["Yn"], float)
+        if real.shape != Y.shape or int(np.asarray(realised.get("months", 12), float).max()) < 12:
+            return core, np.asarray(core.macro["Yn"], float)
+        for s in CROP_SECTORS:
+            j = IX[s]
+            ok = Y[:, j] > 0.0
+            Y[ok, j] *= np.maximum(real[ok, j], 0.0) / Y[ok, j]
+        d = (core.P * (Y - core.Y)).sum(axis=1)
+        if not np.any(d):
+            return core, np.asarray(core.macro["Yn"], float)
+        mac = dict(core.macro)
+        dm = self.par["demand"]
+        drv = mac.get("drv")
+        remit = getattr(drv, "remit_gdp", None) if drv is not None else None
+        ca = getattr(drv, "ca_gdp", None) if drv is not None else None
+        remit = dm["remittances_gdp"] if remit is None else remit
+        ca = dm["current_account_gdp"] if ca is None else ca
+        mac["Yn"] = np.asarray(mac["Yn"], float) + d
+        mac["C"] = np.asarray(mac["C"], float) + (1.0 + remit - ca) * d
+        mac["yrel"] = Y.sum(axis=1) / np.asarray(mac["pop"], float) / self.cal.y0
+        return dataclasses.replace(core, Y=Y, macro=mac), mac["Yn"]
+
     def close(self, plan: Plan, realised: dict | None = None) -> EconState:
         """December: the year's accounts (external, labour, households, SAM and stock-flow checks), then the overrides
-        for next year. `realised` (from econ.monthly.year_totals) is kept in the state's meta; the annual accounts use
-        the planned year (the monthly multipliers are 1.0 until phase B wires them)."""
+        for next year. `realised` (from econ.monthly.year_totals) is kept in the state's meta; from model year
+        `realised_from` (params/econ_pipeline.yaml; A-EC-G5, 1956 in the World) its crop sector output also scales the
+        year's volumes, so the annual accounts follow the harvest. Before that year (the default 9999) the annual
+        accounts use the planned year."""
         core, fs, fr, year, Y, pop = plan.core, plan.fs, plan.fr, plan.year, plan.Y, plan.pop
         mac = core.macro
         self._open_plan = None
+        if realised is not None and year >= int(self.pp.get("realised_from", 9999)):
+            core, Y = self._crop_scaled(core, realised)
+            mac = core.macro
         s = self._assemble(core, fs, firm_row=fr)
         if fr:
             self.firm_row = fr

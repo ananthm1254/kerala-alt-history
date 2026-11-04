@@ -18,3 +18,6 @@ econ:
   mode: sovereign
   seed: 1949           # the seed the approved 1949 run used for E1 (feeds.run_canon(1949, seed=1949)); A-WO2
   ledger: true         # apply sim/params/policy_ledger.yaml (A-LG1, A-LG2)
+  # A-EC-G5 (T-0091): from this model year the year's realised farm output (econ_m) scales the crop sectors' planned
+  # output in the annual accounts. Approved 1950-55 reproduce exactly (the standalone default is 9999).
+  realised_from: 1956

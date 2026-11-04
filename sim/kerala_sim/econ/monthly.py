@@ -123,9 +123,12 @@ def run_year(plan, model, flat: bool = False, profiles: np.ndarray | None = None
 
 
 def year_totals(months: list[dict]) -> dict:
-    """Sums over the twelve months (D-arrays kept as lists) for close(): output, value and the flows."""
+    """Sums over the twelve months (D-arrays kept as lists) for close(): output, value and the flows. ``months`` is how many
+    months the sums cover (A-EC-G5, T-0091: close() scales the crop sectors only on a full year)."""
     keys = [k for k in months[0] if k not in ("month", "utilisation", "scale")]
-    return {k: np.sum([mo[k] for mo in months], axis=0).tolist() for k in keys}
+    out = {k: np.sum([mo[k] for mo in months], axis=0).tolist() for k in keys}
+    out["months"] = len(months)
+    return out
 
 
 def posts_for(month: dict, draw: int = 0) -> list[dict]:
