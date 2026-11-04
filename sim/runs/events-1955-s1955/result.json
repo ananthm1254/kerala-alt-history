@@ -1,0 +1,14 @@
+{
+ "run_id": "events-1955-s1955",
+ "seed": 19550401,
+ "S2": {
+  "minister": "E. Kesavan",
+  "office": "Public Works",
+  "candidates": [
+   "E. Kesavan"
+  ],
+  "resignation_p": 0.4,
+  "draw": 0.368,
+  "resigns": true
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "run_id": "elec-1955-byelections-s1955",
+ "method": "PoliticalWorld.byelection (FPTP, 200 Monte Carlo) on the politics state of the 1955 steering run's snapshot, rng seeded per seat; the World is not changed (the seat stays with the sitting party)",
+ "byelections": [
+  {
+   "seat": "Kochi",
+   "held": "1955-06",
+   "snapshot": "1955-05",
+   "seed": 19550601,
+   "cause": "death of the sitting member (February 1955; alternate, for the user)",
+   "previous": "P00188 (Kerala State Congress)",
+   "winner": "P. C. Balakrishnan Warrier",
+   "party": "community_lists",
+   "share": 0.366,
+   "margin": 0.035,
+   "p_win": 0.2,
+   "turnout": 0.784
+  }
+ ]
+}
