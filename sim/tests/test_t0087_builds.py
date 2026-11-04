@@ -347,3 +347,16 @@ def test_finance_answer_wording_and_silent_leg():
     tl = {p["id"]: p for p in dk.load()["projects"]}["transmission_line"]
     legs = [f for f in tl["finance"] if f["fact"] == "london_loan_1954"]
     assert [f.get("silent_on", []) for f in legs] == [[], ["raised"]]
+
+
+def test_frontier_smoothed_from_1956_only():
+    # A-EC-G4: India's yearly TFP swings no longer pass into Kerala from 1956; the approved years keep the raw series
+    from kerala_sim.econ import drivers as D, production as P
+    gr = fp.cfg()["growth_refit"]["frontier_smooth"]
+    assert gr["from"] == 1956 and gr["window"] == 11 and -0.01 < gr["trend_add"] < 0.0
+    par = P.load_params()
+    raw = {y: D.drivers(y, par).g_india for y in (1955, 1958)}
+    par["tfp"]["frontier_smooth_from"] = 1956
+    sm = {y: D.drivers(y, par).g_india for y in (1955, 1958)}
+    assert sm[1955] == raw[1955]                                    # before `from`, unchanged
+    assert raw[1958] > 0.05 and 0.005 < sm[1958] < 0.025            # the 1958 jump is smoothed away

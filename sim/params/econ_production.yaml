@@ -55,6 +55,9 @@ tfp:
   years_per_lit: 5.0       # A-MA2: years of schooling per literate adult
   trend_add: 0.0           # A-EC-G3 (T-0087 B5): a yearly TFP addition to every active sector from trend_add_from. 0 here: the World's econ engine sets it (params/first_plan_builds.yaml growth_refit), so the standalone model and its fixtures do not move
   trend_add_from: 9999
+  trend_add_steps: []      # A-EC-G4: [[from, trend_add], ...] replacing trend_add from each year; the World sets it (growth_refit)
+  frontier_smooth_from: 9999   # A-EC-G4: from this year the frontier's TFP growth is its centred mean over frontier_smooth_window years. The World sets it (growth_refit)
+  frontier_smooth_window: 11
 
 # A-EC17 (C): factor movement. Each year labour shares move toward sectors whose value of marginal product has risen
 # relative to its 1960-61 level (the base-year gaps are kept as wedges: dualism is not arbitraged away in a year).

@@ -35,6 +35,15 @@ def _trend(s: pd.Series, year: float, cap: float) -> float:
     return float(min(cap, s.iloc[-1] + slope * (year - y1)))
 
 
+def _smooth_growth(s: pd.Series, year: int, window: int) -> float:
+    """A-EC-G4: the mean yearly log growth of `s` over the `window` years centred on `year`, from the years the series
+    has (PWT rtfpna for India starts in 1954, so the early windows are shorter)."""
+    g = np.log(s.dropna().sort_index()).diff().dropna()
+    h = window // 2
+    part = g[(g.index >= year - h) & (g.index <= year + h)]
+    return float(part.mean()) if len(part) else 0.0
+
+
 @lru_cache(maxsize=None)
 def _ser(name: str, region: str) -> pd.Series:
     return inputs.series(name, region)
@@ -101,6 +110,10 @@ def drivers(year: int, params: dict, years_per_lit: float = 5.0, over: dict | No
     tf_i, tf_w = _ser("rtfpna", "IND"), _ser("rtfpna", "USA")
     g_i = np.log(_interp(tf_i, year) / _interp(tf_i, year - 1))
     g_w = np.log(_interp(tf_w, year) / _interp(tf_w, year - 1))
+    tp = params.get("tfp") or {}
+    if year >= int(tp.get("frontier_smooth_from", 9999)):     # A-EC-G4: the frontier's trend, not its harvest years
+        w = int(tp.get("frontier_smooth_window", 11))
+        g_i, g_w = _smooth_growth(tf_i, year, w), _smooth_growth(tf_w, year, w)
     lit_k = _trend(_ser("literacy_rate_persons", "KERALA"), year, 95.0)
     lit_i = _trend(_india_lit(), year, 95.0)
     wpr = _ser("work_participation_rate", "KERALA")

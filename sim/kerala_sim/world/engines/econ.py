@@ -70,6 +70,10 @@ class EconAnnual(BaseEngine):
             par = _prod.load_params()
             gr = _fp.cfg().get("growth_refit") or {}
             par["tfp"]["trend_add"], par["tfp"]["trend_add_from"] = float(gr.get("trend_add", 0.0)), int(gr.get("from", 9999))     # A-EC-G3 (T-0087 B5): zero before 1954
+            fs = gr.get("frontier_smooth") or {}
+            if fs:                                                                       # A-EC-G4: from 1956, approved years unchanged
+                par["tfp"]["frontier_smooth_from"], par["tfp"]["frontier_smooth_window"] = int(fs["from"]), int(fs.get("window", 11))
+                par["tfp"]["trend_add_steps"] = [[int(fs["from"]), float(fs["trend_add"])]]
             self.model = Model.new(mode=mode, seed=seed, ledger=led, par=par)
             from ..kits import agent as _ag
             bcfg = _ag.load_config().get("budget") or {}

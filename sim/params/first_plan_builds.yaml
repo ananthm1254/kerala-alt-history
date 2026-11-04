@@ -7,6 +7,10 @@ active_from: "1954-01"            # nothing here acts before 1954-01
 growth_refit:                     # B5 (A-EC-G3): the econ engine of the World adds this to every active sector's TFP growth each year from `from`
   trend_add: 0.010
   from: 1954
+  frontier_smooth:               # A-EC-G4: from 1956 the frontier (India's PWT TFP) is its centred 11-year mean, not its yearly swings
+    from: 1956
+    window: 11
+    trend_add: -0.0065            # replaces 0.010 from 1956: the 1956-61 mean is 2.3% a year (the A-EC-G3 target), one seed
 
 irrigation:                       # item 1 (B1); the project rows are in projects.yaml
   irrigated_uplift: 0.35          # A-IR2 (weak): rice yield on an irrigated acre against the same acre unirrigated (a stabilised first crop and part of a second)

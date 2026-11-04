@@ -244,6 +244,9 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     eps = rng.normal(0.0, tp["sigma"], (D, S))
     eps[0] = 0.0
     add = float(tp.get("trend_add", 0.0)) if year >= int(tp.get("trend_add_from", 9999)) else 0.0      # A-EC-G3 (T-0087 B5): a refit of the pre-plan trend from 1954, zero before
+    for y0, v in tp.get("trend_add_steps") or []:                                                       # A-EC-G4: the refit with the smoothed frontier, from its year
+        if year >= int(y0):
+            add = float(v)
     dlnA = np.where(act, gF + conv + eps + add, 0.0)
     lnA, gap = core.lnA + dlnA, core.gap + np.where(act, conv + eps, 0.0)
     # factors
