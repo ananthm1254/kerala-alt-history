@@ -24,7 +24,7 @@ def test_unset_premise_params_keep_an_entry_closed():
     assert "tax.end_prohibition_unify_abkari" not in cat.available("1960-01", inf, ctx)                                  # canon does not say Kerala is dry
     assert "tax.end_prohibition_unify_abkari" in cat.available("1960-01", inf, dict(ctx, **{"param.excise.prohibition": 1.0}))
     assert "labour.coir_defibring_machine_ban" not in cat.available("1960-01", inf, ctx)
-    short = {"food_stock_months": 1.0, "cpi_rise_12m": 0.0}
+    short = {"food_stock_months": 1.0, "cpi_rise_12m": 0.0, "year": 1956, "rice_open_market_premium": 0.1}     # T-0089 G4: the entry now reads year and the premium too
     assert "food.concessional_grain_imports_pl480" not in cat.available("1955-12", inf, short)     # a mirror opens on its India date
     assert "food.concessional_grain_imports_pl480" in cat.available("1956-01", inf, short)
 

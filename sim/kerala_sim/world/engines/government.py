@@ -204,6 +204,9 @@ class Government(BaseEngine):
         food = (self._get(world, "~agriculture.food", {}) or {}).get("stock_months")
         if food is not None:
             out["food_stock_months"] = float(food)
+        prem = (self._get(world, "~agriculture.food", {}) or {}).get("open_market_premium")
+        if prem is not None:                                              # T-0089 G4 (A-GV33): the rice open-market premium, for the PL 480 entry
+            out["rice_open_market_premium"] = float(prem)
         lab = self._get(world, "~labour.month", {}) or {}
         if lab.get("active"):
             out["unemployment"] = float(lab["unemployment_rate"])

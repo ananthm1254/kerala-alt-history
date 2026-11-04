@@ -30,7 +30,9 @@
   origin: mirror
   mirror: IND-1956-01-PL480
   real: {kerala: null, india: "PL-480 Title I from 1956; 0.44 Mt in 1955 to 5.14 Mt in 1960"}
-  available: {when: "food_stock_months < 2.0 or cpi_rise_12m > 0.08"}
+  # T-0089 G4 (A-GV33): to 1954 the condition is the old one (the approved runs reproduce); from 1955 it needs a low stock WITH a scarcity premium on the open market (the stock dips under 2 months every November in a glut), or a large premium,
+  # not a general price rise (the 1955 preview chose PL 480 in 73% of the seeds that reached the fork while Kerala had a rice glut)
+  available: {when: "(year < 1955 and (food_stock_months < 2.0 or cpi_rise_12m > 0.08)) or (food_stock_months < 2.0 and rice_open_market_premium > 0.05) or rice_open_market_premium > 0.25"}
   importance: major
   evidence: ["research/real-1955-1975-kerala-india.md section 2"]
 

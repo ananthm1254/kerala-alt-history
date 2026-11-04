@@ -29,7 +29,8 @@ class FirmsAgent(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     reads = ("~development.power", "~money.credit", "~community.tension")
-    writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle")
+    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N")
+    writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle", "firms_agent.light")
     handles = ("strike",)
     POST_LEDGER = True                   # False: the report of T-0069b compares the MISSING-FLOW with and without the L-1b posts
     posts = ("wage:firms_agent", "gov_purchase:firms_agent", "sales:firms_agent")      # L-1b: legs in params/ledger_legs.yaml
@@ -39,6 +40,7 @@ class FirmsAgent(BaseEngine):
         self.n = {s: float(v["firms"]) for s, v in self.cfg["sectors"].items()}
         self.annual: dict[str, float] = {s: 0.0 for s in self.cfg["sectors"]}
         self.cat = None
+        self.light: dict | None = None          # T-0089 C1: {"n": units, "ref": income-per-head reference}, created at 1955-01
         self.strikes: list[dict] = []          # {label, sector, person_days}: from the labour engine's `strike` bus items
 
     def handle(self, world, tick: Tick, event: dict, rng) -> Result:
@@ -102,6 +104,68 @@ class FirmsAgent(BaseEngine):
                 n += 1
         return n * float(c["state_capex_lakh_per_entry"])
 
+    def _credit_for(self, sector: str, label: str, risks: dict, export_share: float) -> dict:
+        """A-FI-X1 hook: the lending rate in the hurdle, cut for the exported share when the export-credit block is on (off by default)."""
+        ec = self.cfg.get("export_credit") or {}
+        if ec.get("from") and label >= ec["from"] and sector in (ec.get("eligible_sectors") or []):
+            r = dict(risks)
+            r["credit"] = max(0.0, r["credit"] - float(ec["rate_discount"]) * float(export_share))
+            return r
+        return risks
+
+    def _income_index(self, world) -> float | None:
+        """A-FI-L5: income per head from the econ engine's published GDP over the working-age population, relative to its value at the first light_mfg month."""
+        try:
+            g = (world.get("~econ.year", self.key) or {}).get("gdp_crore")
+            N = world.get("~demography.N", self.key)
+        except KeyError:
+            return None
+        if not g:
+            return None
+        import numpy as np
+        pop = float(np.asarray(N, float).sum())
+        return float(g) / pop if pop > 0 else None
+
+    def _light_step(self, world, tick: Tick, risks: dict, strike: float, res: Result, rng) -> None:
+        """C1: the light-manufacturing sector. Entry Poisson against the hurdle, exit small and steady, jobs reach labour (labour.py reads firms_agent.light)."""
+        c = self.cfg["light_mfg"]
+        if tick.label < c["active_from"]:
+            return
+        inc = self._income_index(world)
+        if self.light is None:
+            self.light = {"n": float(c["start_units"]), "ref": inc, "entries": 0, "exits": 0, "wage_ref_jobs": float(c["start_units"]) * float(c["jobs_per_unit"])}
+        L = self.light
+        if L["ref"] is None and inc is not None:
+            L["ref"] = inc
+        idx = (inc / L["ref"]) if (inc and L["ref"]) else 1.0
+        ret = float(c["ret"]) - float(c["treaty_competition"]) + float(c["market_k"]) * (idx - 1.0)
+        rk = self._credit_for("light_mfg", tick.label, risks, c["export_share"])
+        relief = 0.0
+        try:
+            ex = world.get("~exchanges.month", self.key) or {}
+            relief = float(ex.get("hurdle_relief_light", 0.0))
+        except KeyError:
+            pass
+        hurdle = self.hurdle(rk, strike) - relief
+        gap = ret - hurdle
+        units = int(round(L["n"]))
+        lam = L["n"] * float(c["entry_rate"]) * math.exp(float(c["entry_k"]) * (gap - float(c["gap_ref"]))) / 12.0
+        k = int(rng.poisson(lam))
+        ex_n = int(rng.binomial(units, float(c["exit_rate"]) / 12.0)) if units > 0 else 0
+        L["n"] = max(0.0, L["n"] + k - ex_n)
+        L["entries"], L["exits"] = k, ex_n
+        jobs = L["n"] * float(c["jobs_per_unit"])
+        extra = (jobs - L["wage_ref_jobs"]) / 1000.0
+        world.put("firms_agent.light", {"label": tick.label, "units": round(L["n"], 3), "jobs_k": round(jobs / 1000.0, 4), "extra_jobs_k": round(extra, 5),
+                                        "gap": round(gap, 5), "hurdle": round(hurdle, 5), "ret": round(ret, 5), "income_index": round(idx, 5)}, self.key)
+        if extra > 0:       # the jobs added since 1955-01 are paid out of new wages (the opening workforce is already in the household incomes)
+            w = extra * 1000.0 * float(c["wage_rs_per_job_year"]) / 1.0e5 / 12.0
+            res.posts.append({"kind": "wage:firms_agent", "frm": "firm", "to": "hh", "amount_lakh": round(w, 6)})
+            res.posts.append({"kind": "sales:firms_agent", "frm": "hh", "to": "firm", "amount_lakh": round(w * float(self.cfg.get("sales_share_of_wages", 0.8)), 6)})
+        res.indicators.update({"firms_light_units": round(L["n"], 1), "firms_light_jobs": round(jobs, 0), "firms_light_entries": k})
+        res.draws.append({"engine": self.key, "label": tick.label, "what": "light_mfg entry", "p": round(lam, 4), "value": k})
+        res.assumptions += ["A-FI-L1", "A-FI-L2", "A-FI-L3", "A-FI-L4", "A-FI-L5", "A-FI-L6", "A-FI-L7", "A-FI-L8", "A-FI-L9"]
+
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()      # off in the approved years: nothing to import
 
@@ -111,7 +175,14 @@ class FirmsAgent(BaseEngine):
         if tick.label < c["active_from"]:
             return res
         risks = self.risks(world, tick)
-        hurdles = {sec: self.hurdle(risks, self.strike_risk(sec, tick.label)) for sec in c["sectors"]}
+        relief = 0.0
+        if tick.label >= c["light_mfg"]["active_from"]:        # T-0089: new issues on the exchange lower the large sectors' hurdle (A-EX7); nothing before 1955
+            try:
+                relief = float((world.get("~exchanges.month", self.key) or {}).get("hurdle_relief_large", 0.0))
+            except KeyError:
+                relief = 0.0
+        hurdles = {sec: self.hurdle(self._credit_for(sec, tick.label, risks, v.get("export_share", 0.0)), self.strike_risk(sec, tick.label)) - relief
+                   for sec, v in c["sectors"].items()}
         hurdle = sum(hurdles.values()) / len(hurdles)
         if tick.month == int(c["decision_month"]):
             for s, v in c["sectors"].items():
@@ -147,15 +218,17 @@ class FirmsAgent(BaseEngine):
             res.posts.append({"kind": "gov_purchase:firms_agent", "frm": "gov", "to": "firm", "amount_lakh": round(state / 12.0, 6)})
         res.indicators = {"firms_hurdle": round(hurdle, 5), "firms_spend_lakh": round(sum(spend.values()), 4), "firms_entries": entries}
         res.assumptions = ["A-FI1", "A-FI2", "A-FI3", "A-FI4", "A-FI5"]
+        self._light_step(world, tick, risks, self.strike_risk(c["light_mfg"]["strike_sector"], tick.label), res, rng)
         return res
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "firms_agent.json").write_text(json.dumps({"n": self.n, "annual": self.annual, "strikes": self.strikes}), encoding="utf-8")
+        (folder / "firms_agent.json").write_text(json.dumps({"n": self.n, "annual": self.annual, "strikes": self.strikes, "light": self.light}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "firms_agent.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.n, self.annual, self.strikes = d["n"], d["annual"], d.get("strikes", [])
+            self.light = d.get("light")

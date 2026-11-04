@@ -25,6 +25,7 @@
 - {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}
 - {key: development, module: kerala_sim.world.engines.development, class: Development, enabled: true, phase: public}
 - {key: builds, module: kerala_sim.world.engines.builds, class: Builds, enabled: true, phase: decide}   # T-0087: W-1E land sales, institutions, the debt-service check; native from 1954-01
+- {key: exchanges, module: kerala_sim.world.engines.exchanges, class: Exchanges, enabled: true, phase: market}   # T-0089 C2: the exchange kit, native from 1955-01
 - {key: festivals,   module: kerala_sim.world.engines.festivals,   class: Festivals,        enabled: true, phase: exo}
 - {key: hazards,     module: kerala_sim.world.engines.hazards,     class: Hazards,          enabled: true, phase: social}
 - {key: disasters,   module: kerala_sim.world.engines.disasters,   class: Disasters,        enabled: true, phase: decide}   # T-0055: floods and landslides by taluk

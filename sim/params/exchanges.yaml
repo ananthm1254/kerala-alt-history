@@ -1,0 +1,37 @@
+# T-0089 B / C2: the exchange kit. Native from 1955-01; every number is weak unless a source is named (ENGINES.md A-EX*).
+active_from: "1955-01"
+# A-EX1 (canon, user-approved 2026-11-03): the founding months are fixed canon, not draws
+founding:
+  act: {label: "1955-07", title: "Securities and Forward Contracts Act 1955"}
+  commodity_exchange: {label: "1955-10", title: "Cochin Commodity Exchange"}
+  stock_exchange: {label: "1956-01", title: "Cochin Stock Exchange"}
+# A-EX2 (weak): listings at opening, 25-40 companies: KIRI minority stakes and the large business groups (canon: 469 groups in 1947; KIRI holds 53.5% of modern capital)
+listings_start: 32
+cap_per_listing_lakh: 80.0       # A-EX2 (weak): average market value of a listed company at the opening index of 100, Rs lakh
+# A-EX3 (weak): share index, monthly log return = (beta_gap x (mean large-sector gap (ret - hurdle) - gap_ref) - beta_rate x (lending rate - rate_ref)) / 12 + noise
+index:
+  start: 100.0
+  beta_gap: 4.0
+  gap_ref: -0.034             # the large sectors' mean (ret - hurdle) over 1956-59 in the first 10-seed run (-0.034; the 1955 mean was -0.134 while the hurdle was falling); a first value of -0.16 at January 1955 gave an index of 676 by 1959. Re-centred once
+  drift_year: 0.05            # A-EX3 (weak): the index's drift at gap_ref and rate_ref, a year (nominal growth of earnings)
+  beta_rate: 3.0
+  rate_ref: 0.07
+  sigma_month: 0.035
+# A-EX4 (weak): new issues a year (Poisson, rising with the index over 100); a share of them are new listings
+issues:
+  per_year: 2.0
+  index_k: 1.5
+  new_listing_share: 0.5
+# A-EX7 (weak): hurdle relief from new issues in the last 12 months
+relief: {per_issue_large: 0.002, cap_large: 0.008, light_mult: 0.6}
+# A-EX5 (weak): crash hazard a month = base + k x max(0, ln(index / mean of the last 24 months)); the fall is uniform in [lo, hi]
+crash: {base: 0.002, k: 0.10, min_history: 12, window: 24, fall_lo: 0.15, fall_hi: 0.40, cap: 0.25}
+# A-EX6 (weak): commodity futures. Open interest as a share of the crop ramps to max_share over ramp_months from the contract's start; crop in tonnes a year
+# (order of magnitude, NEEDS-DATA); hedging damps the grower's price move away from its 12-month mean by hedge_k x open-interest share (A-EX8).
+# coir_yarn has no price series in drivers.yaml: open interest is recorded, no damping.
+commodities:
+  pepper:      {from: "1955-10", crop_t: 20000, price: pepper}
+  rubber:      {from: "1955-10", crop_t: 20000, price: rubber}
+  coconut_oil: {from: "1957-01", crop_t: 60000, price: coconut_oil}
+  coir_yarn:   {from: "1957-01", crop_t: 80000, price: null}
+futures: {max_share: 0.25, ramp_months: 48, hedge_k: 1.0, ema_months: 12}
