@@ -326,8 +326,114 @@ Congress (soft-Western, pro-Indian) and the CPK (pro-Soviet, soft anti-Indian).
 - Sep–Oct: India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20) (States Reorganisation Commission reports, India: 30 Sep – 10 Oct 1955)
 - Nov–Dec: Cold War event: its effect on the Communist Party of Kerala (user 2026-10-20) (Khrushchev and Bulganin tour India, India: Nov 1955 (month only))
 
-## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+## The 1955 month batch (draft, for the user)
+Drafted 2026-11-04. Pages [[January 1955]] to [[December 1955]] (`timeline/1955/01`–`12`, status draft). Run
+`world-1955-01_1955-12-steer-s1955` (seed 1955, from the approved end-1954 World), the second run of the year (r1 archived as
+`_archive_world-1955-steer-s1955-r1`; every draw is the same in both). Discrete runs: `elec-1955-byelections-s1955` (Kochi) and
+`events-1955-s1955` (the dock-contract minister). Builds: T-0089 A (politics) and B (economy), merged before the run. Wiki pages:
+[[Delimitation and Representation of the People Act 1955]], [[Securities and Forward Contracts Act 1955]], [[Cochin Commodity Exchange]],
+[[Agricultural labourers' unions (Kerala)]], [[Kerala Students' Federation]], [[Kerala Raksha Samithi]], [[1955 Kerala by-elections]], and
+a 1955 section on the [[High Range Colonisation Scheme]].
+
+**What changed after the proposal:**
+- **The High Range exposure (mid-year decision, user, 2026-11-04).** The run drew the exposure in February (p 0.0042 a month). The
+  Government defends the scheme as open to all and grants a committee of the House, which has not reported by December. Settlement
+  continues at the approved pace. In the model, the committee eases the Tamil cells' language grievance a little for six months (A-HX2).
+- **The fact-check** (`research/real/1955.md`, 2026-11-04) changed no decision. Bandung, the Soviet leaders' route and the SRC's dates
+  were confirmed; Avadi, the Untouchability Act and the SBI date were corrected. Still open: the SRC report's publication day, and
+  Panampilly's swearing-in (void here anyway).
+- **Small details inside approved items (Claude):**
+  - the Securities and Forward Contracts Act passes the legislature as Act 9 (assent 18 July) and comes into force on 1 August, so that
+    the approved "Act, July 1955" has an Act number (A-LG-P2);
+  - the Assembly does not sit in October, so S5 ("Not one inch") is a public speech in Trivandrum, and the frontiers resolution (E2) is
+    adopted in the November session;
+  - the dock-contract minister is drawn only from the simulated (◆) ministers able to let a port contract, so that no real person is
+    cast in an invented scandal. That leaves E. Kesavan (Public Works).
+
+**Method fixes found by the run review (Claude):**
+- **Unemployment no longer climbs within a year and falls back each February** (A-LB-12). Since 1952 the labour force grew month by
+  month against a yearly employment figure, so the monthly rate rose about 0.2 points a month (4.7% to 7.0%) and reset in February.
+  From February 1955 the force is counted when the year's employment arrives, and the rate holds at about 4.7%. Decision 5 below.
+- **By-elections follow Article 50.** Kochi (vacant in February) is filled in June. Kalpetta (November) and Kollam North (December) are
+  not filled, because the Assembly's term ends with the February 1956 election.
+- The T-0089 builds: the steering-shock bridge, the CPK's channels (A-PO-C1–C5), the pinned delimitation Act, unique bill titles (G3),
+  light manufacturing, the exchanges, and the PL 480 check (G4: no PL 480 grain in a glut).
+- Logged open: approval barely moves (A-PO-S1; Decision 6).
+
+### The year in brief
+- **Politics.** Pattom's government holds all year:
+  - **seats** 97 of 160 in January, 96 from February (S. Mani Joseph, Kochi), 95 in November and 94 in December (two more KSC members
+    die), still a majority;
+  - the January no-confidence motion lost 60–94 ([[January 1955]]);
+  - **approval** flat at 33.0–33.3%;
+  - **vote intention** KSC 31.0% to 29.2%, **CPK 22.9% to 26.5%**;
+  - **the Kochi by-election** (June) is a Community lists gain, won by P. C. Balakrishnan Warrier ([[June 1955]]);
+  - Public Works Minister E. Kesavan resigns in May over the Cochin dock contract ([[April 1955|April]], [[May 1955|May]]);
+  - **31 Acts** and 7 Ordinances, among them the **[[Delimitation and Representation of the People Act 1955]]** (Act 8, 13 July: 14
+    reserved Scheduled Caste seats for the 1956 election), the [[Securities and Forward Contracts Act 1955]] (Act 9) and the
+    [[Kerala Agriculturists' Debt Relief Act 1955]] (Act 18, September).
+- **The CPK's year.** A sharper line towards New Delhi (January); the agricultural labourers' unions of Kuttanad, Palakkad and Ernad
+  (March); the [[Kerala Students' Federation]] (June) and its peaceful fee strike (August); no harvest strike in Kuttanad; the Soviet
+  leaders' praise of non-alignment sharpens the Gopalan–Namboodiripad quarrel, without a split; the election manifesto (December).
+- **Language and the border.** The High Range allotments' bias is exposed (February); the Government defends the scheme and grants a
+  committee of the House. The talks on language rights with the TTNC open in March and fail when the **TTNC walks out after the SRC
+  report** (October). Pattom answers the report ("Not one inch", October), and the House resolves that Kerala's frontiers are not for an
+  Indian commission (November). The **[[Kerala Raksha Samithi]]** is founded (October). Tamil-taluk movement support stays about 2.5%.
+- **Budget ME 1131 (July):** revenue Rs 2,957 lakh, expenditure Rs 2,674 lakh, **a surplus of Rs 283 lakh**, the first since the
+  Plan began. The ration makes a margin of about Rs 449 lakh in the world rice glut, which the CPK calls a hidden tax on rice; the
+  issue price is cut by Rs 1 a maund (from September).
+- **Economy.** Real growth 1.6%; real income per head −1.2% (population +2.8%); income per head Rs 274, **1.18 times India's**. The rice
+  harvest is up 6.9%, to 1.19 Mt; imports 312,000 t, almost all in January–April; stocks are down to 1.5 months in November. CPI 363 to
+  362. Unemployment 4.7% on the new returns. Private light manufacturing grows from 1,107 to 1,221 units. The
+  [[Cochin Commodity Exchange]] opens (1 October). Reserve cover is 7.4–7.5 months. Three small banks fail, with runs met by the Reserve
+  Bank (March, October, November). There are no strikes in coir or cashew. Minimum wages are raised (coir, plantations, cashew), the
+  provident fund is extended, and the Government decides to draft an Agricultural Workers Bill (June).
+- **The Plan.** Neriamangalam begins (January); Malampuzha (August), the FACT expansion (September) and the Kerala Titanium expansion
+  (October) open; the third and fourth batches of rural health centres open (January, November). The [[High Range Colonisation Scheme]]
+  reaches 14 colonies and 2,264 families.
+- **Foreign.** Kerala attends **Bandung** (April), where Pattom speaks for armed neutrality. India declines talks on **Mahé** (May).
+  Ceylon agrees to talks on Kerala's nationals (June). **Khrushchev and Bulganin spend a day in Trivandrum** (end of November), with a
+  Soviet trade offer. Kerala welcomes Ceylon into the UN (December).
+- **Society.** Hindu-Muslim clash at Mangalore (February, no deaths); NSS campaigns with disturbances (May, August); cholera in
+  Travancore (August, 205 deaths) and Canara (November, 176); floods in ten taluks (September, about 70 dead) and a landslide at
+  Sulthanbathery (17 dead).
+- **Sport.** Alappuzha Coir Mills SC win the 1954–55 league; Malabar the inter-division title (2–1 against Canara); the first Olympic
+  team is planned for Melbourne 1956.
+
+### Decisions for you
+1. **Approve the batch as drafted**, including the draws below. *Recommended: approve.*
+2. **Who takes Public Works after E. Kesavan resigns** (May; `events-1955-s1955`, resignation drawn at 40%, draw 0.368):
+   (a) **the Prime Minister holds it until the February 1956 election**; (b) another sitting minister adds it; (c) a new minister from
+   the KSC benches. *Recommended: (a).* It is nine months to the election, and a new appointment would reopen the affair.
+3. **The draws of the year**:
+   - three KSC members die;
+   - the Kochi by-election is a Community lists gain (p_win 0.20, an upset);
+   - S2 is exposed (35%), and Kesavan resigns (40%);
+   - the TTNC walks out after the SRC report (25%);
+   - India declines on Mahé (45%);
+   - Ceylon agrees to talks (35%);
+   - the fee strike is dispersed peacefully (25%), and there is no Kuttanad strike (50%);
+   - the Soviet day in Trivandrum (40%).
+   *Recommended: accept.*
+4. **The Agricultural Workers Bill.** In June the Government decides to draft it (job preference, an eight-hour day, a provident fund,
+   tribunals). It mirrors the real Kerala Act of 1974, about nineteen years early, and comes before the House no earlier than December
+   1956. (a) **Accept** it as the Government's answer to the new agricultural labourers' unions, as a 1957 item. (b) Strike it, and gate
+   the mirror to a later year. *Recommended: (a).* The unions and the CPK's rise give a Congress government a reason to move early.
+5. **The unemployment series of 1952–54.** The approved month pages of those years quote a monthly rate that climbs and resets each
+   February (A-LB-12). (a) **Add a dated note to each of the 1952–54 year pages**, saying the monthly figures came from a counting method
+   and that the annual rate was about 5.1%, and leave the month pages as they are. (b) Leave them. *Recommended: (a).*
+6. **Approval barely moves** (A-PO-S1): 33–34% since 1952, through a scandal, a resignation and a by-election loss. (a) **Before the 1956
+   election run, let news act on approval directly** (a jump that decays) and test it against the 1952–55 events. (b) Leave it.
+   *Recommended: (a).* It decides how the February 1956 result reads.
+7. **The CPK's plateau** (builder A's review point). The CPK ends 1955 at 26.5% and, in the 30-seed ensemble, stays at about 25.7%
+   through 1956 (49 of 160 seats in February 1956). It does not climb towards the real left's 30–35% of 1957. A-LB-12's lower
+   unemployment also weakens the educated-unemployment channel (A-PO-C1). (a) **Accept the plateau for the 1956 election**, and revisit
+   the CPK's growth in the 1956 proposal. (b) Strengthen a logged channel now and rerun. *Recommended: (a).* The 1956 election should
+   come from the engines as they stand.
+8. **Open details** left out of the pages rather than invented: the committee's chairman and members; the days of Pattom's speech, the
+   frontiers resolution and the Soviet visit; the content of the trade offer; the Raksha Samithi's founders; the SRC report's
+   publication day; the Olympic committee's president. *Recommended: leave them open.*
+
 
 ## Months
 - [[January 1955]]: timeline/1955/01.md

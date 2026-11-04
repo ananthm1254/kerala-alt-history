@@ -5,7 +5,7 @@ status: altered-real
 date: 1954-08-01
 tags: [land, high-ranges, first-five-year-plan, devikulam, peerumade]
 related: [first-five-year-plan-kerala, plantation-finance-corporation, pattom-thanu-pillai]
-sim_runs: [world-1954-01_1954-12-steer-s1954]
+sim_runs: [world-1954-01_1954-12-steer-s1954, world-1955-01_1955-12-steer-s1955]
 aliases: [High Range Colonisation, high-range colonisation scheme]
 ---
 
@@ -23,6 +23,8 @@ aliases: [High Range Colonisation, high-range colonisation scheme]
 | Plot | five acres a family |
 | Grant | Rs 2,000 a family, to clear and plant |
 | First allotments | October 1954: 2 colonies, 2,264 acres, 452 families |
+| Allotted by October 1955 | 14 colonies, 11,320 acres, 2,264 families (October 1955; no later figure in the sources) |
+| Inquiry | Committee of the House, appointed March 1955; not reported by December 1955 |
 | Programme | [[First Five-Year Plan (Kerala)]], sale of Government land |
 
 </div>
@@ -34,6 +36,17 @@ The government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] treated land fo
 
 ## Allotments
 Each family receives five acres on permanent lease and a grant of Rs 2,000 to clear the land, build and plant.[^plan] The first two colonies were allotted in October 1954: 2,264 acres to 452 families.[^oct]
+
+## 1955
+**Allotments.** The allotments went on through the year, in five-acre plots with a grant of Rs 2,000 a family. The scheme stood at five colonies, 4,528 acres and 905 families on 1 January; eight colonies, 6,792 acres and 1,358 families on 1 April; eleven colonies, 9,056 acres and 1,811 families on 1 July; and, in October, fourteen colonies, 11,320 acres and 2,264 families.[^y55m] The July budget for ME 1131 carried the scheme as a new head of Rs 36 lakh.[^y55m]
+
+**The February disclosure.** On 1 February 1955 documents and questions in the [[Popular Assembly of Kerala|Assembly]] showed that the scheme's allotments and sites favoured Malayali settlers over the Tamil estate workers of Devikulam and Peerumade. By then 1,056 families had been settled.[^feb55]
+
+**Protests and the demand.** Madras and Delhi protested. The [[Travancore Tamil Nadu Congress]] (TTNC) demanded an inquiry, and the Opposition demanded an inquiry by the House.[^feb55] The talks on language rights with the TTNC, opened in March, made little progress through the summer, and the TTNC walked out of them in October after the report of India's States Reorganisation Commission, in which it claimed the high ranges.[^oct55]
+
+**The Government's answer.** The Government of [[Pattom Thanu Pillai]] defended the scheme as open to all, and granted a **committee of the House** to inquire. The committee was appointed before the February–March session ended on 17 March, and it sat through the year. It had **not reported by December 1955**; the allotments continued meanwhile.[^mar55][^oct55][^dec55]
+
+<!-- TODO: the committee's chairman and members, and the day on which it was granted, are not in the sources. The numbers of Tamil and Malayali families among the settlers are not given. -->
 
 ## Notes
 The scheme is real but altered (◇). In our history Pattom A. Thanu Pillai's ministry in Travancore-Cochin launched it in 1954 with the same figures: about 50,000 acres in Devikulam and Peermade, 8,000 families, five-acre plots and Rs 2,000 a family. Its first large colony, Kallar Pattom, was opened on 20 January 1955.[^real] Here it is part of the Kingdom of Kerala's First Plan.
@@ -52,4 +65,9 @@ The scheme is real but altered (◇). In our history Pattom A. Thanu Pillai's mi
 [^oct]: Timeline, [[October 1954]]; simulation run `world-1954-01_1954-12-steer-s1954`.
 [^aug]: Timeline, [[August 1954]]; simulation run `world-1954-01_1954-12-steer-s1954`.
 [^plan]: Timeline, 1954 year file; [[First Five-Year Plan (Kerala)]].
+[^y55m]: Timeline, [[January 1955]], [[April 1955]], [[July 1955]] and [[October 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
+[^feb55]: Timeline, [[February 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
+[^mar55]: Timeline, [[March 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
+[^oct55]: Timeline, [[October 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
+[^dec55]: Timeline, [[December 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
 [^real]: `research/real/1954.md`, Checks for the 1954 proposal, item 12 (Onmanorama; The Hindu, 2025).
