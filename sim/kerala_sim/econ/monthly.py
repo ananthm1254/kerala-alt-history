@@ -212,7 +212,7 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
         out[k] = flows[k] / 12.0 * rel
     # trade and remittances
     ecal = model.ecal
-    ex = external.exports(ecal, value * 12.0) / 12.0                                 # (D, C)
+    ex = external.exports(ecal, value * 12.0, plan.year) / 12.0                      # (D, C); the year: A-EC-G6 lines from 1956
     out["export_by_commodity"] = ex
     out["export"] = ex.sum(axis=1)
     by_sector = np.zeros_like(value)
@@ -220,7 +220,7 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
         by_sector[:, j] += ex[:, c]
     out["export_by_sector"] = by_sector
     mac = core.macro
-    X_year = external.exports(ecal, va).sum(axis=1)
+    X_year = external.exports(ecal, va, plan.year).sum(axis=1)
     M_year = X_year + (np.asarray(mac["C"]) + np.asarray(mac["G"]) + np.asarray(mac["I"])) - np.asarray(mac["Yn"])
     drv = mac.get("drv")
     remit_year = np.asarray(drv.remit_gdp) * np.asarray(mac["Yn"]) if drv is not None and drv.remit_gdp is not None else np.zeros_like(M_year)

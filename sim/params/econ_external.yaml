@@ -60,6 +60,14 @@ partners_extra:
   traditional_mfg: [0.60, 0.25, 0.00, 0.15]
   manufactures: [0.65, 0.10, 0.05, 0.20]
 
+# A-EC-G6b (B), T-0092 review: rubber from 1956. India produced 23,730 t of natural rubber in 1955-56 and consumed
+# 28,445 t, importing 4,428 t (Ansari 2019, Tables 1-2, from the Rubber Board; research/real-trade-1950s.md S1, checked
+# 2026-11-05): all of Travancore-Cochin's rubber was taken by Indian manufacturers, so in a sovereign Kerala almost all
+# of it is an export to India. 5% kept for estate use and local works; Ceylon and overseas a small allowance (no observed
+# foreign export). The 0.15 above stays for 1948-55, so the approved years reproduce.
+late:
+  rubber: {from: 1956, export_share: 0.95, partners: [0.95, 0.02, 0.00, 0.03]}
+
 # A-EC-G6 (C): the manufactured-export hook. No policy is on: multiplier 1.0 and export_share_slope 0.0 reproduce the
 # row above. A later export-credit policy raises the manufactures line by setting `multiplier` (applied to the line's
 # export share) and/or `export_share_slope` (added to the export share per year after active_from, a linear ramp). The

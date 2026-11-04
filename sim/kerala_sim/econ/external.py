@@ -48,6 +48,9 @@ class ExternalCal:
     active_from: np.ndarray      # (C,) first model year the line exports (0 = always; A-EC-G6)
     slope: np.ndarray            # (C,) export-share ramp per year after active_from (0 = flat)
     mult: np.ndarray             # (C,) policy multiplier on the export share (1 = off)
+    late_from: np.ndarray = None   # (C,) A-EC-G6b: from this model year a line takes its `late` export share and partners
+    share_late: np.ndarray = None  # (C,)
+    partner_late: np.ndarray = None  # (C, P)
 
 
 @dataclass
@@ -95,8 +98,22 @@ def calibrate(mode: str, par: dict | None = None) -> ExternalCal:
                       for k in COMMODITIES])
     mult = np.array([float(pol.get("multiplier", 1.0)) if policy(k) else 1.0 for k in COMMODITIES])
     assert np.allclose(partner.sum(axis=1), 1.0), "partner shares must sum to 1 for every commodity"
+    late = par.get("late") or {}                       # A-EC-G6b: {commodity: {from, export_share, partners}}; old rows untouched
+    late_from = np.array([int(late[k]["from"]) if k in late else 9999 for k in COMMODITIES])
+    share_late = np.array([c[k]["sector_share"] * float(late[k]["export_share"]) if k in late else share[i]
+                           for i, k in enumerate(COMMODITIES)])
+    partner_late = np.array([late[k]["partners"] if k in late else partner[i] for i, k in enumerate(COMMODITIES)], dtype=float)
+    assert np.allclose(partner_late.sum(axis=1), 1.0), "late partner shares must sum to 1"
     return ExternalCal(mode, par, 1948 if mode == "sovereign" else 1960, share, sector, partner,
-                       active_from, slope, mult)
+                       active_from, slope, mult, late_from, share_late, partner_late)
+
+
+def partners_for(cal: ExternalCal, year: int | None = None) -> np.ndarray:
+    """(C, P) partner shares in `year` (A-EC-G6b: a `late` row's partners from its `from` year)."""
+    yr = int(cal.year if year is None else year)
+    if cal.late_from is None:
+        return cal.partner
+    return np.where((yr >= cal.late_from)[:, None], cal.partner_late, cal.partner)
 
 
 def exports(cal: ExternalCal, va: np.ndarray, year: int | None = None) -> np.ndarray:
@@ -109,7 +126,8 @@ def exports(cal: ExternalCal, va: np.ndarray, year: int | None = None) -> np.nda
     yr = int(cal.year if year is None else year)
     live = np.maximum(yr - cal.active_from, 0)
     factor = np.where(yr >= cal.active_from, cal.mult * (1.0 + cal.slope * live), 0.0)
-    return va[:, cal.sector] * cal.share * factor
+    share = cal.share if cal.late_from is None else np.where(yr >= cal.late_from, cal.share_late, cal.share)
+    return va[:, cal.sector] * share * factor
 
 
 def reserves_1948() -> float:
@@ -173,7 +191,7 @@ def step(cal: ExternalCal, prev: ExternalState, year: int, ctx: dict, rng: np.ra
     if cal.mode == "sovereign":
         target = peg["cover_target_months"] * M / 12
         ca_next = ca_next + peg["kappa"] * (target - R) / np.maximum(ctx["Y"], 1e-9)
-    return ExternalState(year, R, N, ex, ex @ cal.partner, X, M, ctx["remit"], ctx["ct"], fi, CA, KA, dR, settle, cover, hz,
+    return ExternalState(year, R, N, ex, ex @ partners_for(cal, year), X, M, ctx["remit"], ctx["ct"], fi, CA, KA, dR, settle, cover, hz,
                          crisis, ca_next, proposals)
 
 

@@ -116,3 +116,18 @@ def test_world_exposure_reads_only_the_old_rows():
     assert x["coconut_coir"] == pytest.approx(0.27020833333333334)
     assert x["cashew"] == pytest.approx(0.765)
     assert x["fisheries"] == pytest.approx(0.06)
+
+
+def test_rubber_late_share_from_1956_only():
+    # A-EC-G6b: rubber's export share is 0.15 to 1955 and 0.95 from 1956, with its India-heavy partners
+    from kerala_sim.econ import external as E
+    from kerala_sim.econ.state import COMMODITIES
+    cal = E.calibrate("sovereign")
+    k = COMMODITIES.index("rubber")
+    va = np.ones((1, len(SECTORS)))
+    r55, r56 = E.exports(cal, va, 1955)[0, k], E.exports(cal, va, 1956)[0, k]
+    assert r56 / r55 == pytest.approx(0.95 / 0.15)
+    assert E.partners_for(cal, 1955)[k, 0] == pytest.approx(0.85)
+    assert E.partners_for(cal, 1956)[k, 0] == pytest.approx(0.95)
+    others = [i for i in range(len(COMMODITIES)) if i != k]
+    np.testing.assert_array_equal(E.partners_for(cal, 1956)[others], cal.partner[others])
