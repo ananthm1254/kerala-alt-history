@@ -174,7 +174,12 @@ def step(cal: ExternalCal, prev: ExternalState, year: int, ctx: dict, rng: np.ra
     else:
         dR, settle = np.zeros_like(bal), bal
         R, N = prev.reserves, prev.notes
-    cover = np.where(M > 0, R / np.maximum(M / 12, 1e-9), np.inf) if cal.mode == "sovereign" else np.full_like(bal, np.inf)
+    xp = ex @ partners_for(cal, year)
+    Mc = M                                                   # the imports the reserves must cover
+    cb = peg.get("cover_basis") or {}
+    if year >= int(cb.get("from", 9999)):                    # A-EC-G7: trade with India is in rupees at the 1:1 peg; imports
+        Mc = np.maximum(M - xp[:, PARTNERS.index("india")], 0.0)   # from India taken as equal to exports to India
+    cover = np.where(Mc > 0, R / np.maximum(Mc / 12, 1e-9), np.inf) if cal.mode == "sovereign" else np.full_like(bal, np.inf)
     hz = np.where(cover < peg["hazard_floor_months"],
                   np.minimum(0.9, peg["hazard_base"] + peg["hazard_slope"] * (peg["hazard_floor_months"] - cover)), 0.0)
     crisis = cover < peg["crisis_cover_months"]
@@ -189,9 +194,9 @@ def step(cal: ExternalCal, prev: ExternalState, year: int, ctx: dict, rng: np.ra
     F = ctx["ct"] + ctx["other_net"] + borrow + fdi - fi
     ca_next = -F / np.maximum(ctx["Y"], 1e-9)
     if cal.mode == "sovereign":
-        target = peg["cover_target_months"] * M / 12
+        target = peg["cover_target_months"] * Mc / 12
         ca_next = ca_next + peg["kappa"] * (target - R) / np.maximum(ctx["Y"], 1e-9)
-    return ExternalState(year, R, N, ex, ex @ partners_for(cal, year), X, M, ctx["remit"], ctx["ct"], fi, CA, KA, dR, settle, cover, hz,
+    return ExternalState(year, R, N, ex, xp, X, M, ctx["remit"], ctx["ct"], fi, CA, KA, dR, settle, cover, hz,
                          crisis, ca_next, proposals)
 
 

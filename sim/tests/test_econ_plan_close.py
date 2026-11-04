@@ -26,10 +26,10 @@ def test_plan_close_equals_advance():
         for k in sa.a:
             np.testing.assert_allclose(sa[k], sb[k], rtol=1e-9, atol=0.0, err_msg=f"{year} {k}")
     # and the single-step year itself is the pre-refactor figure (taken from the old advance(), 2026-10-24; 1501.037 before
-    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM; refreshed 2026-11-05 with the fixture)
-    assert float(sa["sam"].sum()) == pytest.approx(1617.3420108248315, rel=1e-9)
-    assert float(sa["revenue"].sum()) == pytest.approx(31.57604930475127, rel=1e-9)
-    assert float(sa["reserves"].sum()) == pytest.approx(37.64031074599256, rel=1e-9)
+    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM, and A-EC-G7's cover basis; refreshed 2026-11-05 with the fixture)
+    assert float(sa["sam"].sum()) == pytest.approx(1620.6280629710373, rel=1e-9)
+    assert float(sa["revenue"].sum()) == pytest.approx(31.58260946587493, rel=1e-9)
+    assert float(sa["reserves"].sum()) == pytest.approx(25.13042942911826, rel=1e-9)
 
 
 def test_month_sums_equal_year():

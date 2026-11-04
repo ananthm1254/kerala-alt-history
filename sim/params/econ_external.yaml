@@ -92,4 +92,8 @@ peg:
   crisis_cover_months: 1.5
   hazard_floor_months: 4.0
   hazard_slope: 0.20
+  # A-EC-G7 (C, user 2026-11-05): from 1956 the cover and its target count imports from outside India only. Trade with
+  # India is in rupees at the 1:1 peg and needs no foreign reserves; with no import table by partner, imports from India
+  # are taken as equal to exports to India (balanced trade with India). Before 1956 total imports, so 1948-55 reproduce.
+  cover_basis: {from: 1956}
   hazard_base: 0.10

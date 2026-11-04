@@ -131,3 +131,17 @@ def test_rubber_late_share_from_1956_only():
     assert E.partners_for(cal, 1956)[k, 0] == pytest.approx(0.95)
     others = [i for i in range(len(COMMODITIES)) if i != k]
     np.testing.assert_array_equal(E.partners_for(cal, 1956)[others], cal.partner[others])
+
+
+def test_cover_counts_non_india_imports_from_1956():
+    # A-EC-G7: from 1956 reserve cover is measured against imports less exports to India (rupee trade at the peg)
+    from kerala_sim.econ.pipeline import Model
+    m = Model.new(mode="sovereign", seed=0)
+    while m.core.year < 1955:
+        m.advance()
+    ex = m._ex_last                                       # 1955: total imports
+    assert float(ex.cover_months[0]) == pytest.approx(float(ex.reserves[0]) / (float(ex.M[0]) / 12))
+    m.advance()
+    ex = m._ex_last                                       # 1956: imports less exports to India
+    x_india = float(ex.exports_partner[0, PARTNERS.index("india")])
+    assert float(ex.cover_months[0]) == pytest.approx(float(ex.reserves[0]) / ((float(ex.M[0]) - x_india) / 12))
