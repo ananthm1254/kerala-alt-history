@@ -2,6 +2,9 @@
 of Kerala balance sheet and the crisis proposal.
 
 Exports (A-EC28, A-EC29): X_c = sector_share_c x export_share_c x VA_s, split over four partners by fixed shares.
+    A-EC-G6 (T-0092): lines listed under `extra_commodities` are zero before their `active_from` model year (1956), so
+    1948-55 is unchanged; the manufactures line carries the `manufactured_export` hook (a multiplier and a linear
+    export-share ramp), off in the canon.
 Imports (A-EC32): the residual that closes absorption in production.py:  M = X + (C + G + I) - Y   (a small open economy
     imports what it absorbs beyond its income; with remittances and capital inflows absorption exceeds income).
 Balance of payments:   CA = X - M + remittances + central transfers - foreign interest
@@ -42,6 +45,9 @@ class ExternalCal:
     share: np.ndarray            # (C,) value share of the sector's VA
     sector: np.ndarray           # (C,) sector index
     partner: np.ndarray          # (C, P)
+    active_from: np.ndarray      # (C,) first model year the line exports (0 = always; A-EC-G6)
+    slope: np.ndarray            # (C,) export-share ramp per year after active_from (0 = flat)
+    mult: np.ndarray             # (C,) policy multiplier on the export share (1 = off)
 
 
 @dataclass
@@ -69,17 +75,41 @@ class ExternalState:
 
 def calibrate(mode: str, par: dict | None = None) -> ExternalCal:
     par = par or load_params()
-    c = par["commodities"]
+    c = {**par["commodities"], **(par.get("extra_commodities") or {})}
+    p = {**par["partners"], **(par.get("partners_extra") or {})}
+    missing = [k for k in COMMODITIES if k not in c]
+    unknown = [k for k in c if k not in COMMODITIES]
+    if missing or unknown:
+        raise ValueError(f"econ_external.yaml commodities do not match COMMODITIES: missing {missing}, unknown {unknown}")
+    pol = par.get("manufactured_export") or {}
+
+    def policy(k: str) -> bool:
+        return c[k].get("policy") == "manufactured_export"
+
     share = np.array([c[k]["sector_share"] * c[k]["export_share"] for k in COMMODITIES])
     sector = np.array([IX[c[k]["sector"]] for k in COMMODITIES])
-    partner = np.array([par["partners"][k] for k in COMMODITIES], dtype=float)
+    partner = np.array([p[k] for k in COMMODITIES], dtype=float)
+    active_from = np.array([int(c[k].get("active_from", 0) or 0) for k in COMMODITIES])
+    slope = np.array([float(c[k]["export_share_slope"]) if "export_share_slope" in c[k]
+                      else (float(pol.get("export_share_slope", 0.0)) if policy(k) else 0.0)
+                      for k in COMMODITIES])
+    mult = np.array([float(pol.get("multiplier", 1.0)) if policy(k) else 1.0 for k in COMMODITIES])
     assert np.allclose(partner.sum(axis=1), 1.0), "partner shares must sum to 1 for every commodity"
-    return ExternalCal(mode, par, 1948 if mode == "sovereign" else 1960, share, sector, partner)
+    return ExternalCal(mode, par, 1948 if mode == "sovereign" else 1960, share, sector, partner,
+                       active_from, slope, mult)
 
 
-def exports(cal: ExternalCal, va: np.ndarray) -> np.ndarray:
-    """(D, C) export value, Rs crore, from sector value added (D, S)."""
-    return va[:, cal.sector] * cal.share
+def exports(cal: ExternalCal, va: np.ndarray, year: int | None = None) -> np.ndarray:
+    """(D, C) export value, Rs crore, from sector value added (D, S).
+
+    A line is zero before its ``active_from`` year (A-EC-G6), and its policy multiplier and ramp apply from then.
+    ``year`` defaults to the calibration year (1948 sovereign, 1960 real), which is what the base year needs; a caller
+    stepping a year should pass it, and ``step`` does.
+    """
+    yr = int(cal.year if year is None else year)
+    live = np.maximum(yr - cal.active_from, 0)
+    factor = np.where(yr >= cal.active_from, cal.mult * (1.0 + cal.slope * live), 0.0)
+    return va[:, cal.sector] * cal.share * factor
 
 
 def reserves_1948() -> float:
@@ -107,7 +137,7 @@ def step(cal: ExternalCal, prev: ExternalState, year: int, ctx: dict, rng: np.ra
     par = cal.par
     fin = par["finance"][cal.mode]
     peg = par["peg"]
-    ex = exports(cal, ctx["va"])
+    ex = exports(cal, ctx["va"], year)
     X = ex.sum(axis=1)
     M = X + (ctx["C"] + ctx["G"] + ctx["I"]) - ctx["Y"]
     fi = fin["interest_external_share"] * ctx["interest"]

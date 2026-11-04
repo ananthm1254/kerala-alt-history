@@ -27,6 +27,47 @@ partners:
   cashew: [0.10, 0.00, 0.00, 0.90]
   fish: [0.60, 0.40, 0.00, 0.00]
 
+# A-EC-G6 (C), T-0092 Part B: export coverage. The eight rows above are untouched; these eight cover what exported
+# nothing, and are zero before model year 1956 (`active_from`), so the approved 1948-55 runs reproduce exactly.
+# Values are grade C and come from research/real-trade-1950s.md where it found anything: coffee went to Indian curing
+# yards (S3, 1948-49 administration report); mineral sands were mined for export, ilmenite 291,007 t in 1948-49, while
+# monazite exports were banned from September 1947 (S3, S6, S7); ginger, arecanut and cardamom were in the customs list
+# of main exports (S3); Cochin Port shipped coir, cashew and pepper in 1956 (S5), but no source gives these commodities'
+# output, so the share of output is judgement. sector_share + the old rows' sector_share should stay <= 1 per sector:
+# plantations 0.78, coconut_coir 1.00, cashew 1.00, fisheries 1.00, forestry_mining 0.70, other_traditional 0.60,
+# modern_mfg 0.35.
+# These rows are read by external.py, not by prices.world_exposure (A-EC50 still sees only `commodities`), which keeps
+# the 1948-55 price block unchanged; see the T-0092 report for the follow-up.
+extra_commodities:
+  coffee: {sector: plantations, sector_share: 0.02, export_share: 0.30, active_from: 1956}
+  cardamom: {sector: plantations, sector_share: 0.04, export_share: 0.70, active_from: 1956}
+  spices_other: {sector: plantations, sector_share: 0.05, export_share: 0.45, active_from: 1956}   # ginger, turmeric, arecanut, minor spices
+  coconut_other: {sector: coconut_coir, sector_share: 0.40, export_share: 0.30, active_from: 1956}   # nuts, punnac, other coconut products: the 40% the old rows miss
+  timber: {sector: forestry_mining, sector_share: 0.45, export_share: 0.20, active_from: 1956}
+  mineral_sands: {sector: forestry_mining, sector_share: 0.25, export_share: 0.85, active_from: 1956}
+  traditional_mfg: {sector: other_traditional, sector_share: 0.60, export_share: 0.25, active_from: 1956}   # handloom, tiles, coir products
+  manufactures: {sector: modern_mfg, sector_share: 0.35, export_share: 0.10, active_from: 1956, policy: manufactured_export}
+# Partner rows for the new lines (same four partners, rows sum to 1). They live in their own block so the old rows stay
+# byte-identical; external.py reads both. prices.world_exposure only looks up the keys it iterates over `commodities`,
+# so it cannot see them (that is what keeps A-EC50 and the 1948-55 prices unchanged).
+partners_extra:
+  coffee: [0.90, 0.00, 0.00, 0.10]
+  cardamom: [0.30, 0.05, 0.05, 0.60]
+  spices_other: [0.50, 0.10, 0.05, 0.35]
+  coconut_other: [0.80, 0.10, 0.00, 0.10]
+  timber: [0.80, 0.05, 0.00, 0.15]
+  mineral_sands: [0.10, 0.00, 0.00, 0.90]
+  traditional_mfg: [0.60, 0.25, 0.00, 0.15]
+  manufactures: [0.65, 0.10, 0.05, 0.20]
+
+# A-EC-G6 (C): the manufactured-export hook. No policy is on: multiplier 1.0 and export_share_slope 0.0 reproduce the
+# row above. A later export-credit policy raises the manufactures line by setting `multiplier` (applied to the line's
+# export share) and/or `export_share_slope` (added to the export share per year after active_from, a linear ramp). The
+# hook reaches only rows tagged `policy: manufactured_export`.
+manufactured_export:
+  multiplier: 1.0
+  export_share_slope: 0.0
+
 # A-EC30 (C): finance. Share of the state's borrowing that comes from outside Kerala (the Centre in real mode;
 # foreign lenders and India in sovereign mode), foreign direct investment, and the share of interest paid out.
 finance:

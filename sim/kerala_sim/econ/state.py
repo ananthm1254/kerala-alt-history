@@ -3,7 +3,7 @@
 Axes (symbols are used in the dims tuples; sizes live in ``Dims``):
 
     D draws (first, 1 = canon) . R regions (1 or 5) . S sectors (13) . H household cells (15 per region:
-    5 quintiles x 3 communities) . I institutions (6) . C export commodities (8) . P trading partners (4)
+    5 quintiles x 3 communities) . I institutions (6) . C export commodities (16) . P trading partners (4)
 
 Equations kept by the accounts (``accounts.py``):  SAM row sums = column sums;
 NFA_t = NFA_{t-1} + saving - investment + valuation;  sum_R x[R] = national total.
@@ -23,7 +23,12 @@ SECTORS = ("rice_food", "plantations", "coconut_coir", "cashew", "fisheries", "f
            "finance_realestate", "public_admin_edu_health", "it_business")
 REGIONS5 = ("Travancore", "Cochin", "Malabar", "Canara", "Islands")
 INSTITUTIONS = ("households", "firms", "state_enterprises", "banks", "government", "rest_of_world")
-COMMODITIES = ("pepper", "coconut_oil", "copra", "coir", "rubber", "tea", "cashew", "fish")
+# T-0092 Part B: the eight original lines first (indices unchanged: econ_m and saved arrays index by position), then
+# the lines that exported nothing before 1956. The new lines are gated by `active_from` in econ_external.yaml, so
+# 1948-55 is numerically unchanged (A-EC-G6).
+COMMODITIES = ("pepper", "coconut_oil", "copra", "coir", "rubber", "tea", "cashew", "fish",
+               "coffee", "cardamom", "spices_other", "coconut_other", "timber", "mineral_sands",
+               "traditional_mfg", "manufactures")
 PARTNERS = ("india", "ceylon", "gulf", "rest_of_world")
 QUINTILES, COMMUNITIES = 5, ("Hindu", "Christian", "Muslim")
 

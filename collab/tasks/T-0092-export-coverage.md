@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: cli
 model: opencode/deepseek-v4.1-flash-free
 created: 2026-11-04 by Claude
