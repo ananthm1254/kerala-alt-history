@@ -273,6 +273,7 @@ Corporation]], [[Commodity boards of Kerala]], [[High Range Colonisation Scheme]
   because India's prices fell in 1954–55. CPI falls from 372 to 360 with the rice glut; the ration needs no subsidy from August;
   rice imports about 295,000 t; unemployment 4.7–7.0%; reserve cover 7.6–8.1 months; strikes in coir (April, 168,400 workers) and
   cashew (October, 47,000); a Rs 95 lakh run on the banks, met by the Reserve Bank (December).
+  *Note (2026-11-04, A-LB-12): the monthly unemployment figures of 1954 came from a counting method that let the labour force grow each month against a yearly employment figure, so the rate climbed through the year and fell back each February. The year's rate from the economic accounts is 5.1%. The month pages are left as approved.*
 - **Language and the border.** The TTNC takes its case to the States Reorganisation Commission in Madras (May); Kerala protests and
   does not appear. The TTNC's **Liberation Day** (11 August) passes without force. The Tamil-taluk movement's support stays small
   (about 3%).

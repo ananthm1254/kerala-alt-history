@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1955** (approved 2026-11-03; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1956** (approved 2026-11-04; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -66,7 +66,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     - external plan loans (the development kit has `external_loan_lakh`);
     - the debt-service ceiling;
     - research on real 1950s state-land prices and planting costs.
-- **1954 approved 2026-11-03** (user: "Approve as recommended"): months `timeline/1954/01`–`12` approved; run `world-1954-01_1954-12-steer-s1954` (r3) with `world_approved`; Games `games-1954-s1954`; indicators appended; registries and storylines updated; State at 1 January 1955 written. Next: the 1955 kickoff (carry the delimitation Act, the TTNC talks and a Mahé menu; fix repeated private members' bill titles first). **1955 proposal part 1 written 2026-11-03** (`timeline/1955/_year.md`; kickoff `kickoff-1955-s1955`, preview `_p1955_preview`), with the user's five new ideas (communist growth B2, a nationalist current B3, private light manufacturing C1, stock and commodity exchanges C2, a story-event layer S); **approved as recommended 2026-11-03**; builds T-0089 (A, B) merged 2026-11-04; research fact-checked; steering run `world-1955-01_1955-12-steer-s1955` (r2; r1 archived) reviewed, with the user's mid-year decision on the High Range exposure (defend; committee of the House) and fixes A-LB-12, A-LG-P2; Kochi by-election (LIST gain) and the S2 minister draw; **1955 month batch drafted 2026-11-04** (`timeline/1955/01`–`12`, status draft; eight decisions in `_year.md`), waiting for the user.
+- **1954 approved 2026-11-03** (user: "Approve as recommended"): months `timeline/1954/01`–`12` approved; run `world-1954-01_1954-12-steer-s1954` (r3) with `world_approved`; Games `games-1954-s1954`; indicators appended; registries and storylines updated; State at 1 January 1955 written. Next: the 1955 kickoff (carry the delimitation Act, the TTNC talks and a Mahé menu; fix repeated private members' bill titles first). **1955 proposal part 1 written 2026-11-03** (`timeline/1955/_year.md`; kickoff `kickoff-1955-s1955`, preview `_p1955_preview`), with the user's five new ideas (communist growth B2, a nationalist current B3, private light manufacturing C1, stock and commodity exchanges C2, a story-event layer S); **approved as recommended 2026-11-03**; builds T-0089 (A, B) merged 2026-11-04; research fact-checked; steering run `world-1955-01_1955-12-steer-s1955` (r2; r1 archived) reviewed, with the user's mid-year decision on the High Range exposure (defend; committee of the House) and fixes A-LB-12, A-LG-P2; Kochi by-election (LIST gain) and the S2 minister draw; **1955 month batch approved 2026-11-04** (user: "Approve as recommended"): months `timeline/1955/01`–`12` approved; `world_approved` built, the Kochi winner seated (Kalpetta and Kollam North vacant under Art. 50); indicators appended; State at 1 January 1956 written. Next: the 1956 kickoff (T-0090 approval-responds-to-news before the election run; the February 1956 general election on the 14-seat map; the Senate half in March; the CPK's growth and export-linked credit as proposal items).
 - **Long-range directions 1949–2025 approved 2026-10-22** (canon directions, not events): `canon/premise.md` §"Long-range
   directions", detail in `canon/long-range-outline.md`; research in `research/real-*` dated 2026-10-21 (review:
   `research/_briefs/R-0001-review.md`; `[W]` lines are guidance only).
@@ -96,6 +96,61 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1956 (approved 2026-11-04; monthly batch 1955, run world-1955-01_1955-12-steer-s1955)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). **96 of 160** in the approved World, after the Kochi
+  by-election (June) went to P. C. Balakrishnan Warrier (Community lists). Two KSC seats are vacant until the general election, so 94
+  of the 158 filled seats are the Government's: Kalpetta (V. G. Sreedharan Channar died in November) and Kollam North (V. Kumaran died
+  in December), not filled under Art. 50. Public Works is held by the PM since E. Kesavan resigned (May) over the Cochin dock contract.
+  Approval **33.2%** (33.0–33.3% all year); vote intention **KSC 29.2%, CPK 26.5%** (31.0% and 22.9% in January). A no-confidence
+  motion was lost 60–94 (January). **31 Acts** and 7 Ordinances in 1955, among them the [[Delimitation and Representation of the People
+  Act 1955]] (Act 8), the [[Securities and Forward Contracts Act 1955]] (Act 9, in force 1 Aug) and the [[Kerala Agriculturists' Debt
+  Relief Act 1955]] (Act 18). The Government will bring an Agricultural Workers Bill no earlier than December 1956.
+- **The general election, February 1956:** first past the post (Art. 77), on the new map with **14 Scheduled Caste seats** (Travancore
+  7, Malabar 4, Cochin 2, Canara 1). The 1955 ensemble gives about KSC 76, CPK 49 and LIST 21 seats (means). The CPK's plateau is
+  accepted for the election (user 2026-11-04). The MMP bill waits until after the election.
+- **Senate of Kerala:** unchanged: KSC 28 (13 + 15), LIST 10, CPK 6, IND 2, LOY 2, ML 2. 25 seats (18 elected, 7 nominated) retire
+  in **March 1956**, drawn as in 1953 (approved B4).
+- **Planning:** [[First Five-Year Plan (Kerala)]], second full year. Opened: Malampuzha (Aug), the FACT expansion (Sep), the Kerala
+  Titanium expansion (Oct), the third and fourth batches of rural health centres (Jan, Nov). Neriamangalam under way from January
+  (World Bank share awaited). The [[High Range Colonisation Scheme]] has 14 colonies and 2,264 families (Oct). The Plan's mid-term
+  review is due in 1956.
+- **Money and budget:** ME 1131 budget (Jul): revenue Rs 2,957 lakh, expenditure Rs 2,674 lakh, **a surplus of Rs 283 lakh**. The
+  ration margin is about Rs 449 lakh in the rice glut (the food price-equalisation account holds Rs 449 lakh); the issue price was cut
+  by Rs 1 a maund from September. RBK reserves Rs 51.8 crore, cover **7.5 months**; notes Rs 46.4 crore; peg 1:1 (US$0.21). Three
+  small banks failed (Mar, Oct, Nov), and the runs were met by the Reserve Bank. Overall balance −0.49% of GDP (with the Development
+  Fund's works); debt 1.8% of GDP.
+- **Economy:** GDP Rs 541 crore (current prices; Rs 274 a head); real growth **1.6%**, real income per head **−1.2%** with population
+  +2.8%; poverty 43.2%. Income per head **1.18 times India's**. Rice harvest 1.19 Mt (+6.9%); imports about 312,000 t (almost all
+  January–April); stocks 2.39 months (1.5 in November). Consumer index 362.0 (Dec; 363.4 in Jan). Unemployment **4.7%** on the new
+  returns (A-LB-12), 4.6% in December. Private light manufacturing 1,221 units (1,107 in January). The [[Cochin Commodity Exchange]]
+  opened 1 Oct (pepper and rubber futures); the **Cochin Stock Exchange opens in January 1956** (fixed canon). No strikes in coir or
+  cashew. Minimum wages raised (coir, plantations, cashew); the provident fund extended to plantations, cashew and coir.
+- **Language and the border:** the High Range allotments' bias was exposed (Feb); the Government defended the scheme and granted a
+  committee of the House, which has not reported. The TTNC walked out of the language-rights talks after the SRC report (Oct). Pattom's
+  "Not one inch" speech (Oct), and the Assembly's resolution that Kerala's frontiers are not for an Indian commission (Nov). The
+  **[[Kerala Raksha Samithi]]** was founded (Oct) as a movement; a party after the election would come to the user. Tamil-taluk
+  movement support about 2.5%; Canara quiet.
+- **The CPK:** a sharper line towards New Delhi; the [[Agricultural labourers' unions (Kerala)]] (Mar) and the [[Kerala Students'
+  Federation]] (Jun, with a peaceful fee strike in Aug); the election manifesto (Dec). After the Soviet leaders' visit, its split hazard
+  is doubled to May 1956 (the Gopalan–Namboodiripad quarrel); there was no split in 1955.
+- **Foreign:** Kerala attended **Bandung** (Apr). India declined talks on Mahé (May). Ceylon agreed to talks on Kerala nationals (Jun).
+  **Khrushchev and Bulganin spent a day in Trivandrum** (end of November), with a Soviet trade offer (content open). Ceylon was
+  admitted to the UN (Dec), and Kerala welcomed it.
+- **Society and sport:** population **20.02 M** (Dec 1955); birth rate 43.4, death rate 15.3; adult literacy 63.1%. Cholera in
+  Travancore (Aug, 205 deaths) and Canara (Nov, 176). Floods in ten taluks (Sep, about 70 dead) and a landslide at Sulthanbathery
+  (17 dead). A Hindu-Muslim clash at Mangalore (Feb); NSS campaigns with disturbances (May, Aug). Alappuzha Coir Mills SC won the
+  1954–55 league; Malabar the inter-division title; the first Olympic team is planned for Melbourne 1956.
+- **Hidden (never on a page unless exposed):** the settlement's aim stays hidden; only the allotments' bias is public. The minority
+  practice gap (D4) continues.
+- **Gaps (method):**
+  - A-PO-S1: approval barely moves. News is to act on approval directly before the 1956 election run (T-0090, user 2026-11-04).
+  - A-EC-G2: the growth trend is below population growth, so real income per head fell again.
+  - A-DM-G1: population growth is above the real 2.2%; left as is by the user.
+  - The CPK's growth is a 1956 proposal item.
+  - Export-linked credit for small firms from 1956 (user direction).
+  - Two old test-fixture failures (`test_calendar` chess 1950, and `test_world_elections::test_reports_written`, which is
+    intermittent).
 
 ## State at 1 January 1955 (approved 2026-11-03; monthly batch 1954, run world-1954-01_1954-12-steer-s1954)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 97 of 160). Approval **33.2%** (Dec; 33.2–33.8% all year); vote intention KSC 31.0%, CPK 23.1%. No-confidence notices each session, none drawn; the Malabar evictions led the opposition's business (five days of disorder in the House). **36 Acts** in 1954, almost all routine, among them the [[Kerala Agriculturists' Debt Relief Act 1954]] and the [[Kerala Buildings (Lease and Rent Control) Act 1954]]; ten Ordinances (the replacement bills for Ordinances 6 and 7 of September are open). No member died; no by-elections.

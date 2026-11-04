@@ -59,7 +59,8 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
   - {office: Health, name: M. Mammu Haji, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md)"}
   - {office: Public Works, name: N. P. Raman, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md); nominated senator (KSC) from 1953-03-01"}
   - {office: Revenue and Land, name: E. K. Padmanabhan Kartha, from: "1951-03-01", seat: Taliparamba, note: "Simulated member (◆), Claude's choice inside approved G1 (timeline/1951/_year.md); approved 2026-10-23"}
-  - {office: Public Works, name: E. Kesavan, from: "1951-03-01", seat: Balussery, note: "Simulated member (◆); approved 2026-10-23"}
+  - {office: Public Works, name: E. Kesavan, from: "1951-03-01", to: "1955-05", seat: Balussery, note: "Simulated member (◆); approved 2026-10-23; resigned May 1955 over the Cochin dock contract (S2)"}
+  - {office: Public Works, name: Pattom A. Thanu Pillai, from: "1955-05", note: "Held by the Prime Minister after E. Kesavan resigned over the Cochin dock contract (S2, events-1955-s1955; approved 2026-11-04), to the February 1956 election"}
   - {office: Health, name: O. E. Usman Saheb, from: "1951-03-01", seat: Belthangady, note: "Simulated member (◆), Canara's first minister; approved 2026-10-23"}
   # At 1 Jan 1954 the cabinet is these nine (the 1953 World roster, legislature_state.json); no change after 1951-03-01.
 

@@ -360,6 +360,7 @@ The run had no halts.
   year's service).
 - **Economy: the commodity bust.**
   - CPI falls from 384 to 367; unemployment rises from 4.7% to 6.9%.
+    *Note (2026-11-04, A-LB-12): the monthly unemployment figures of 1952 came from a counting method that let the labour force grow each month against a yearly employment figure, so the rate climbed through the year and fell back each February. The year's rate from the economic accounts is 5.0%. The month pages are left as approved.*
   - Rubber falls from 3.5 to 2.5 times its 1949 price by July.
   - From August the Stabilisation Fund measures against the 36-month average (approved B2 c). It pays rubber and pepper
     growers from October; the Fund holds Rs 463 lakh in December.

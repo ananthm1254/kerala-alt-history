@@ -300,6 +300,7 @@ Pattom in November); every senator named from the politicians registry (A-SN10).
 - **Economy.** CPI falls from 371 to 367; unemployment 4.7–7.1%; rice imports about 295,000 t; the Stabilisation Fund pays
   growers down from Rs 452 lakh to Rs 287 lakh (December) as rubber falls to 0.58 of its 36-month average (1.9 times its 1949 price over the year, from 4.4 in 1951); reserve cover about 8.1–8.3
   months.
+  *Note (2026-11-04, A-LB-12): the monthly unemployment figures of 1953 came from a counting method that let the labour force grow each month against a yearly employment figure, so the rate climbed through the year and fell back each February. The year's rate from the economic accounts is 5.1%. The month pages are left as approved.*
 - **Language and the border.** The Tamil-taluk movement and the [[Travancore Tamil Nadu Congress]] in the south and the high
   ranges stay at the language-rights stage; one Kannada-Tulu protest at Mangalore (August). Andhra and the SRC reach Kerala as news;
   in December Kerala states that its frontiers are not for an Indian commission and offers talks on minorities (D1).

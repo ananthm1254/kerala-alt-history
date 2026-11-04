@@ -52,6 +52,9 @@ def status(y: int) -> list[tuple[str, bool, str]]:
         reg = {r["pid"]: r for r in csv.DictReader((wa / "politicians.csv").open(encoding="utf-8"))}
         mem = json.loads((wa / "state.json").read_text(encoding="utf-8"))["members"]
         dead = [s for s, m in mem.items() if str(reg.get(m["pid"], {}).get("status", "")).startswith("died")]
+        vacant = {v["seat"] for r in RUNS.glob(f"elec-{y}-byelections-s*/result.json")       # seats left vacant under Art. 50 (1955)
+                  for v in json.loads(r.read_text(encoding="utf-8")).get("vacant", [])}
+        dead = [s for s in dead if s not in vacant]
     return [
         ("previous year approved (world_approved)", prev.is_dir(), str(prev.relative_to(ROOT))),
         ("steering file", steer.is_file(), f"status {st.group(1) if st else '-'}"),

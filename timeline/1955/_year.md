@@ -326,8 +326,8 @@ Congress (soft-Western, pro-Indian) and the CPK (pro-Soviet, soft anti-Indian).
 - Sep–Oct: India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20) (States Reorganisation Commission reports, India: 30 Sep – 10 Oct 1955)
 - Nov–Dec: Cold War event: its effect on the Communist Party of Kerala (user 2026-10-20) (Khrushchev and Bulganin tour India, India: Nov 1955 (month only))
 
-## The 1955 month batch (draft, for the user)
-Drafted 2026-11-04. Pages [[January 1955]] to [[December 1955]] (`timeline/1955/01`–`12`, status draft). Run
+## The 1955 month batch (approved)
+Drafted and approved 2026-11-04 (user: "Approve as recommended"). Pages [[January 1955]] to [[December 1955]] (`timeline/1955/01`–`12`, status draft). Run
 `world-1955-01_1955-12-steer-s1955` (seed 1955, from the approved end-1954 World), the second run of the year (r1 archived as
 `_archive_world-1955-steer-s1955-r1`; every draw is the same in both). Discrete runs: `elec-1955-byelections-s1955` (Kochi) and
 `events-1955-s1955` (the dock-contract minister). Builds: T-0089 A (politics) and B (economy), merged before the run. Wiki pages:
@@ -400,11 +400,11 @@ a 1955 section on the [[High Range Colonisation Scheme]].
 - **Sport.** Alappuzha Coir Mills SC win the 1954–55 league; Malabar the inter-division title (2–1 against Canara); the first Olympic
   team is planned for Melbourne 1956.
 
-### Decisions for you
+### Decisions for the user (all approved as recommended, 2026-11-04)
 1. **Approve the batch as drafted**, including the draws below. *Recommended: approve.*
 2. **Who takes Public Works after E. Kesavan resigns** (May; `events-1955-s1955`, resignation drawn at 40%, draw 0.368):
    (a) **the Prime Minister holds it until the February 1956 election**; (b) another sitting minister adds it; (c) a new minister from
-   the KSC benches. *Recommended: (a).* It is nine months to the election, and a new appointment would reopen the affair.
+   the KSC benches. *Recommended: (a).* It is nine months to the election, and a new appointment would reopen the affair. *Approved: (a); written into [[May 1955]] and the later months.*
 3. **The draws of the year**:
    - three KSC members die;
    - the Kochi by-election is a Community lists gain (p_win 0.20, an upset);
@@ -414,22 +414,22 @@ a 1955 section on the [[High Range Colonisation Scheme]].
    - Ceylon agrees to talks (35%);
    - the fee strike is dispersed peacefully (25%), and there is no Kuttanad strike (50%);
    - the Soviet day in Trivandrum (40%).
-   *Recommended: accept.*
+   *Recommended: accept.* *Approved.*
 4. **The Agricultural Workers Bill.** In June the Government decides to draft it (job preference, an eight-hour day, a provident fund,
    tribunals). It mirrors the real Kerala Act of 1974, about nineteen years early, and comes before the House no earlier than December
    1956. (a) **Accept** it as the Government's answer to the new agricultural labourers' unions, as a 1957 item. (b) Strike it, and gate
-   the mirror to a later year. *Recommended: (a).* The unions and the CPK's rise give a Congress government a reason to move early.
+   the mirror to a later year. *Recommended: (a).* The unions and the CPK's rise give a Congress government a reason to move early. *Approved: a 1957 item.*
 5. **The unemployment series of 1952–54.** The approved month pages of those years quote a monthly rate that climbs and resets each
    February (A-LB-12). (a) **Add a dated note to each of the 1952–54 year pages**, saying the monthly figures came from a counting method
-   and that the annual rate was about 5.1%, and leave the month pages as they are. (b) Leave them. *Recommended: (a).*
+   and that the annual rate was about 5.1%, and leave the month pages as they are. (b) Leave them. *Recommended: (a).* *Approved; the notes were added to the 1952, 1953 and 1954 year pages on 2026-11-04.*
 6. **Approval barely moves** (A-PO-S1): 33–34% since 1952, through a scandal, a resignation and a by-election loss. (a) **Before the 1956
    election run, let news act on approval directly** (a jump that decays) and test it against the 1952–55 events. (b) Leave it.
-   *Recommended: (a).* It decides how the February 1956 result reads.
+   *Recommended: (a).* It decides how the February 1956 result reads. *Approved: a build before the 1956 election run (collab/BOARD.md).*
 7. **The CPK's plateau** (builder A's review point). The CPK ends 1955 at 26.5% and, in the 30-seed ensemble, stays at about 25.7%
    through 1956 (49 of 160 seats in February 1956). It does not climb towards the real left's 30–35% of 1957. A-LB-12's lower
    unemployment also weakens the educated-unemployment channel (A-PO-C1). (a) **Accept the plateau for the 1956 election**, and revisit
    the CPK's growth in the 1956 proposal. (b) Strengthen a logged channel now and rerun. *Recommended: (a).* The 1956 election should
-   come from the engines as they stand.
+   come from the engines as they stand. *Approved; the CPK's growth is a 1956 proposal item.*
 8. **Open details** left out of the pages rather than invented: the committee's chairman and members; the days of Pattom's speech, the
    frontiers resolution and the Soviet visit; the content of the trade offer; the Raksha Samithi's founders; the SRC report's
    publication day; the Olympic committee's president. *Recommended: leave them open.*

@@ -8,7 +8,8 @@ match result.json. If it does not (the 1952 run was rebuilt after its by-electio
 the result's name and party and the dead member's community. Then, in world_approved: the politics state's member and registry,
 and the legislature's House entry. Every elec-*-byelections-s* run of that year or before is read; a seat whose member is no longer
 dead (already seated, or changed at an election) is skipped, so a second run changes nothing. A by-election that changed the
-seat's party stops the script: the World's seat counts would change, which needs its own handling.
+seat's party (first in 1955: Kochi, KSC to Community lists) moves one seat in the House's party counts and in the Government's
+seats (pw.gov) when a governing party loses or gains it.
 
 Usage (from sim/):  PYTHONPATH=. ../.venv/Scripts/python periods/seat_byelections.py YEAR
 """
@@ -67,7 +68,7 @@ def main(year: int):
             if not str(dead_row["status"]).startswith("died"):
                 log.append(f"{seat}: skipped, held by {dead_row['name']} ({dead['pid']}, {dead_row['status']})")
                 continue
-            assert dead["party"] == b["party"], (seat, "the by-election changed the party: handle the seat counts first")
+            gain = dead["party"] != b["party"]
             row = reproduce(srun, b)
             how = "reproduced"
             if row is None:
@@ -94,6 +95,17 @@ def main(year: int):
             for m in leg["house"]["members"]:
                 if m["seat"] == seat:
                     m.update({"pid": pid, "name": b["winner"], "real": False, "community": str(reg.at[i, "community"])})
+                    if gain:
+                        m.update({"party": b["party"], "minister": ""})
+            if gain:                                     # the seat changes hands: the House's counts and the Government's seats
+                parties = leg["house"]["parties"]
+                parties[dead["party"]]["seats"] -= 1
+                parties[b["party"]]["seats"] += 1
+                if dead["party"] in pw.gov.get("parties", []):
+                    pw.gov["seats"] -= 1
+                if b["party"] in pw.gov.get("parties", []):
+                    pw.gov["seats"] += 1
+                how += f"; {dead['party']} to {b['party']} (House counts and Government seats moved)"
             log.append(f"{seat}: {dead_row['name']} ({dead['pid']}) -> {b['winner']} ({pid}), {how}")
     if not any("->" in x for x in log):
         print("\n".join(log) or "no by-elections to seat")

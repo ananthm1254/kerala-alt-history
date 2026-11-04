@@ -16,5 +16,19 @@
    "p_win": 0.2,
    "turnout": 0.784
   }
+ ],
+ "vacant": [
+  {
+   "seat": "Kalpetta",
+   "since": "1955-11",
+   "member": "V. G. Sreedharan Channar (P00040, KSC)",
+   "rule": "Constitution Art. 50: no by-election when the Assembly's term ends within six months (general election 1956-02)"
+  },
+  {
+   "seat": "Kollam North",
+   "since": "1955-12",
+   "member": "V. Kumaran (P00272, KSC)",
+   "rule": "Constitution Art. 50: no by-election when the Assembly's term ends within six months (general election 1956-02)"
+  }
  ]
 }
