@@ -129,6 +129,8 @@ class Labour(BaseEngine):
         self.lf_wa: float | None = None
         self.m52 = 1.0
         self.emp_sector: list | None = None
+        self.emp_year: int | None = None           # A-LB-12: the year of the plan whose workers emp_sector holds, and the working-age
+        self.wa_emp: float | None = None           #   population when it arrived (set only from labour_force.sync_from)
         self.cap_hist: dict[str, deque] = {}
         self.canon = None
 
@@ -176,6 +178,8 @@ class Labour(BaseEngine):
         view = world.by_key["econ"].plan_view(world, tick.year)
         if view is not None:                                    # the plan's workers by sector; kept (and saved) because a World loaded mid-year has no published plan
             self.emp_sector = (np.asarray(view.plan.core.L, float)[0] * 1000.0).tolist()
+            if tick.label >= self.cfg["labour_force"].get("sync_from", "9999") and view.year != self.emp_year:
+                self.emp_year, self.wa_emp = view.year, self._working_age(world)
         sectors = self._sector_names()
         emp_sector = np.asarray(self.emp_sector) if self.emp_sector is not None else None
         self._late_units(world, tick, sectors, emp_sector)
@@ -297,7 +301,7 @@ class Labour(BaseEngine):
                     wsum += sh * self.units[n]["W"]
             idx[s] = wsum + (1.0 - org) * cpi_rel if org > 0.0 else cpi_rel
             gap[s] = idx[s] / cpi_rel
-        U, lf, emp = self._unemployment(world, view)
+        U, lf, emp = self._unemployment(world, view, tick.label)
         return {"label": tick.label, "active": True, "unemployment_rate": U, "labour_force_k": lf, "employed_k": emp,
                 "wage_index": {n: round(self.units[n]["W"], 6) for n in self.units}, "sector_wage_index": idx, "real_wage_gap": gap,
                 "agri_wage_index": self.agri_w, "agri_tightness": tight, "striking": bool(struck_now), "cpi_rel": cpi_rel}
@@ -310,9 +314,11 @@ class Labour(BaseEngine):
         lo, hi = self.cfg["labour_force"]["working_ages"]
         return float(N.sum(axis=(0, 1, 3, 4))[lo:hi].sum())
 
-    def _unemployment(self, world, view) -> tuple[float, float, float]:
+    def _unemployment(self, world, view, label: str = "") -> tuple[float, float, float]:
         """A-LB-7: the force is fixed at the handover at employed / (1 - U0), U0 = econ's rate at the last close, then moves with the working-age population;
-        employed = the plan's workers."""
+        employed = the plan's workers. A-LB-12 (from labour_force.sync_from): the plan's workers are a yearly figure, so the force is counted at the working-age
+        population of the month the plan arrived, not month by month; before, the force grew each month against a fixed employment and the rate climbed
+        about 0.2 points a month and fell back each February (1952-54)."""
         if self.emp_sector is None:
             return 0.0, 0.0, 0.0
         emp = float(np.sum(self.emp_sector)) / 1000.0
@@ -328,6 +334,8 @@ class Labour(BaseEngine):
                 u0 = 0.0
             self.lf_ref, self.lf_wa = emp / max(1.0 - u0, 1e-6), wa
         lf = self.lf_ref * ((wa / self.lf_wa) if (wa and self.lf_wa) else 1.0)
+        if self.wa_emp and self.lf_wa and label >= self.cfg["labour_force"].get("sync_from", "9999"):
+            lf = self.lf_ref * self.wa_emp / self.lf_wa
         return bg.unemployment_rate(lf, emp), lf, emp
 
     # ---- persistence
@@ -337,6 +345,8 @@ class Labour(BaseEngine):
         d = {"units": self.units, "cpi": self.cpi, "cpi_base": self.cpi_base, "offsets": self.offsets, "clashes": self.clashes, "agri_w": self.agri_w,
              "agri_d": list(self.agri_d), "wa_ref": self.wa_ref, "lf_ref": self.lf_ref, "lf_wa": self.lf_wa, "m52": self.m52, "emp_sector": self.emp_sector,
              "cap_hist": {k: list(v) for k, v in self.cap_hist.items()}}
+        if self.wa_emp is not None:
+            d["emp_year"], d["wa_emp"] = self.emp_year, self.wa_emp
         (folder / "labour.json").write_text(json.dumps(d), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -350,3 +360,4 @@ class Labour(BaseEngine):
         self.wa_ref, self.lf_ref, self.lf_wa, self.m52 = d["wa_ref"], d["lf_ref"], d["lf_wa"], d["m52"]
         self.cap_hist = {k: deque(v, maxlen=12) for k, v in d["cap_hist"].items()}
         self.emp_sector = d.get("emp_sector")
+        self.emp_year, self.wa_emp = d.get("emp_year"), d.get("wa_emp")

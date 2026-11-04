@@ -210,7 +210,7 @@ def _validate_bridged(sh: dict) -> None:
         if not _is_label(v["pass_by"]) or v["pass_by"] < v["introduce"]:
             raise SteerError(f"{where}: pass_by must be a YYYY-MM label not before introduce")
         r = (v["effect"] or {}).get("reserved_sc_seats")
-        if not (isinstance(r, dict) and all(isinstance(n, int) and n >= 0 for n in r.values())):
+        if r is not None and not (isinstance(r, dict) and all(isinstance(n, int) and n >= 0 for n in r.values())):   # A-LG-P2: an Act with no seat effect
             raise SteerError(f"{where}: effect.reserved_sc_seats must map divisions to seat counts")
     elif sh.get("engine") != "politics":
         raise SteerError(f"{where}: a {t} belongs to the politics engine")

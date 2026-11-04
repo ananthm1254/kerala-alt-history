@@ -2,7 +2,7 @@
 active_from: "1955-01"
 # A-EX1 (canon, user-approved 2026-11-03): the founding months are fixed canon, not draws
 founding:
-  act: {label: "1955-07", title: "Securities and Forward Contracts Act 1955"}
+  act: {label: "1955-08", title: "Securities and Forward Contracts Act 1955"}   # in force; the Act itself is passed in July by the legislature (pinned bill, A-LG-P2)
   commodity_exchange: {label: "1955-10", title: "Cochin Commodity Exchange"}
   stock_exchange: {label: "1956-01", title: "Cochin Stock Exchange"}
 # A-EX2 (weak): listings at opening, 25-40 companies: KIRI minority stakes and the large business groups (canon: 469 groups in 1947; KIRI holds 53.5% of modern capital)

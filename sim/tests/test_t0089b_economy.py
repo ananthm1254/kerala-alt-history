@@ -159,10 +159,10 @@ def test_exchange_founding_months_and_listings():
         ev[lb] = [e["text"] for e in r.events]
         if lb == "1955-12":
             assert r.indicators["exch_listings"] == 0 and r.indicators["exch_futures_oi_t"] > 0
-    assert "Securities and Forward Contracts Act 1955" in ev["1955-07"][0]
+    assert "Securities and Forward Contracts Act 1955 comes into force" in ev["1955-08"][0]      # A-LG-P2: passed by the legislature in July, in force in August
     assert "Commodity Exchange" in ev["1955-10"][0]
     assert "Stock Exchange opens" in ev["1956-01"][0] and "32" in ev["1956-01"][0]
-    assert ev["1955-08"] == [] and ev["1955-11"] == []
+    assert ev["1955-07"] == [] and ev["1955-11"] == []
     assert w.d["exchanges.month"]["listings"] >= 32
 
 

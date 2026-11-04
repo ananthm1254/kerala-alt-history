@@ -45,9 +45,9 @@ def test_bridge_does_nothing_before_1955():
     s54 = ST.load_file(paths.SIM / "steer" / "1954.yaml", 1954)
     assert ST.bridge_active(s54) is False and ST.bridged(s54) == []
     s55 = ST.load_file(paths.SIM / "steer" / "1955.yaml", 1955)
-    assert ST.bridge_active(s55) and len(ST.bridged(s55)) == 7
+    assert ST.bridge_active(s55) and len(ST.bridged(s55)) == 9
     forced = {**s54, "bridge": True, "shocks": s55["shocks"]}              # the bridge: true switch
-    assert len(ST.bridged(forced)) == 7
+    assert len(ST.bridged(forced)) == 9
 
 
 def test_stories_without_a_split_multiplier_are_skipped():
@@ -234,3 +234,21 @@ def test_g3_titles_are_unique_from_1955_and_old_years_unchanged():
     for y in (1952, 1953, 1954):
         t = B.pmb(y, "jobs", rng, "A", "ksc", None, np.zeros(6), set()).title
         assert t == f"{B.PMB_SUBJECTS['jobs'][0]} Bill, {y}"
+
+
+# ---- the 1955 run review (2026-11-04)
+def test_securities_act_is_a_pinned_bill_with_an_act_number(run):
+    """A-LG-P2: C2's Act goes through the legislature (Finance, no seat effect), so it carries an Act number; the exchanges engine has it in force in August."""
+    leg = run["w"].by_key["legislature"].leg
+    b = leg.bills["pinned-securities-act-1955"]
+    assert b.status == "act" and b.act_title == "Securities and Forward Contracts Act 1955" and b.act_no
+    assert b.passed_iso[:7] <= "1955-07"
+    assert (run["w"].by_key["politics"].pw.E.seats.reserved == "SC").sum() == 14       # no seat effect of its own
+
+
+def test_unemployment_does_not_climb_within_the_year(run):
+    """A-LB-12: from 1955-02 the force is counted when the plan's workers arrive; within 1955 the rate moves only with the light-manufacturing jobs
+    (before, it climbed about 0.2 points a month, 4.7 to 6.7 in 1954)."""
+    u = [run["ind"][f"1955-{m:02d}"]["labour_unemployment_pct"] for m in range(2, 13)]
+    assert max(u) - min(u) < 0.5
+    assert u[-1] <= u[0] + 0.05                                              # the new jobs push it down, never up

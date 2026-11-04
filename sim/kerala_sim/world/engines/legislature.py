@@ -137,7 +137,7 @@ class LegislatureMonthly(BaseEngine):
             v = sh["value"]
             if sh["label"] != tick.label or f"pinned-{sh['id']}" in self.leg.bills:
                 continue
-            c = self._pin_cfg()
+            c = {**self._pin_cfg(), **{k: v[k] for k in self.PIN_KEYS if k in v}}     # A-LG-P2: a shock may set its own bill fields
             title = v["title"]
             if title.rsplit(" ", 1)[-1].isdigit():
                 title = title.rsplit(" ", 1)[0]
@@ -150,6 +150,8 @@ class LegislatureMonthly(BaseEngine):
             draws.append({"kind": "steer", "p": 1.0, "outcome": "pinned_bill_introduced", "id": sh["id"], "label": tick.label, "proposal": False,
                           "text": f"{sh['id']}: the {title} is on the agenda from {sh['label']}, to pass by {v['pass_by']} (pinned)"})
         return draws
+
+    PIN_KEYS = ("tags", "shift", "urgency", "controversy", "clauses", "portfolio")
 
     @staticmethod
     def _pin_cfg() -> dict:
@@ -167,6 +169,11 @@ class LegislatureMonthly(BaseEngine):
                 continue
             pw = getattr(world.by_key.get("politics"), "pw", None)
             quotas = (sh["value"].get("effect") or {}).get("reserved_sc_seats") or {}
+            if not quotas:                                         # A-LG-P2: a pinned bill with no seat effect (the Securities Act)
+                self.pinned_done.append(sh["id"])
+                draws.append({"kind": "steer", "p": 1.0, "outcome": "pinned_bill_enacted", "id": sh["id"], "label": tick.label, "proposal": False,
+                              "text": f"{sh['id']}: {b.act_title} assented ({b.act_no})"})
+                continue
             if pw is None:
                 continue
             seats = pw.reserve_by_division(quotas)

@@ -78,7 +78,7 @@ class Exchanges(BaseEngine):
         res = Result(assumptions=["A-EX1", "A-EX2", "A-EX3", "A-EX4", "A-EX5", "A-EX6", "A-EX7", "A-EX8"])
         f = c["founding"]
         if label == f["act"]["label"]:
-            res.events.append(self._event(world, tick, f"Kerala enacts the {f['act']['title']}, regulating share dealing and forward contracts and providing for the licensing of exchanges by the Reserve Bank."))
+            res.events.append(self._event(world, tick, f"The {f['act']['title']} comes into force: share dealing and forward contracts are regulated, and the Reserve Bank begins licensing exchanges."))
         if label == f["commodity_exchange"]["label"]:
             res.events.append(self._event(world, tick, "The Cochin Commodity Exchange opens at Mattancherry, with futures in pepper and rubber."))
         stock_on = label >= f["stock_exchange"]["label"]

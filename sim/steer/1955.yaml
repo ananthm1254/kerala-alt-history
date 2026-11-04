@@ -19,6 +19,8 @@ directives: []
 shocks:
   # B: politics (applied by the steering-shock bridge, T-0089 item 1)
   - {id: delimitation-act-1955, item: B1, engine: legislature, value: {type: pinned_bill, title: "Delimitation and Representation of the People Act 1955", introduce: "1955-03", pass_by: "1955-07", effect: {reserved_sc_seats: {travancore: 7, malabar: 4, cochin: 2, canara: 1}}, note: "approved for 1954 (2026-11-03), never introduced; carried with a dated note on the 1954 pages"}, build: T-0089}
+  - {id: securities-act-1955, item: C2, engine: legislature, value: {type: pinned_bill, title: "Securities and Forward Contracts Act 1955", introduce: "1955-03", pass_by: "1955-07", portfolio: Finance, tags: [prices], shift: {econ: 0.02}, controversy: 0.2, clauses: 30, effect: {}, note: "C2's Act (approved 2026-11-03): passed by the legislature so that it carries an Act number; in force 1 August (A-LG-P2)"}}
+  - {id: highrange-committee-1955, item: HX, engine: politics, value: {type: event, label: "1955-03", months: 6, target: {language: [other], division: [travancore]}, grievance: {language: -0.02}, what: "after the exposure (run r1, Feb 1955) the Government defends the scheme as open to all and grants a committee of the House (user 2026-11-04); the committee sits through 1955; settlement continues at the approved pace"}}
   - {id: cpk-india-axis, item: B2x, engine: politics, value: {type: reposition, party: communist_party, pos: {india: -0.2}, label: "1955-01", reason: "soft anti-Indian: Nehru's government jailed Indian communists 1948-51; the CPK suspects New Delhi's hand in the TTNC"}, build: T-0089}
   - {id: agri-labour-unions, item: B2, engine: politics, value: {type: movement_spawn, key: agri-labour-1955, name: "Agricultural labourers' unions (Kuttanad, Palakkad, Ernad)", issue: wages, label: "1955-03", divisions: [travancore, cochin, malabar], target: {class: [labourer]}, endorse: {communist_party: 1.0}, seed_support: "A-PO-C3 (weak)", radicalism: 0.4}, build: T-0089}
   - {id: cpk-cultural-front, item: B2, engine: politics, value: {type: event, label: "1955-01", months: 12, target: {age: young, literate: true}, salience: {econ: "A-PO-C4 (weak)"}, what: "KPAC touring Ningalenne Communistakki; the reading-room movement"}, build: T-0089}
@@ -54,4 +56,6 @@ proposals:
   - {id: sport-1955, item: F5, value: "league and inter-division drawn; Melbourne 1956 planned"}
   # S: the story layer (standing method from 1955)
   - {id: story-layer, item: S, value: "each year's proposal carries a story slate; state/registries/stories.yaml; effects as politics events"}
+# user 2026-11-04 (mid-year): pol-highrange_exposed-1955-6 (a) defend the scheme as open to all; pol-assembly_inquiry-1955-7 (a) grant a committee of the House.
+# Applied as the shock highrange-committee-1955 (state/decisions.md); settlement continues at the approved pace.
 decisions: []

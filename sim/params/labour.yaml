@@ -46,7 +46,7 @@ cost_push: {omega: 0.5, push_from: "1952-01", sectors: [trade_transport_tourism,
 # Labour force (A-LB-7): labour owns the rule. Participation: the level is econ's own rate (A-EC43), moved by the working-age share (15-59) of demography.N
 # (A-EC43b); demography.act is not used (it classes everyone aged 15+ as occupied and is the electorate's class table). Unemployment = 1 - employed / force,
 # employed = the plan's workers by sector (econ_m employment).
-labour_force: {working_ages: [15, 60]}
+labour_force: {working_ages: [15, 60], sync_from: "1955-02"}   # A-LB-12: from this month the force is counted when the plan's workers arrive
 # T-0078 item 7 (A2, approved 2026-10-31): the toddy tappers, a unit from 1952-01 once `labour.toddy.workforce_k` (policy/params/premises_1952.yaml) is above zero.
 # share = workforce / the coconut sector's workers in the plan. Weak (A-LB-11); the tapper count itself is NEEDS-DATA (A-PR2, T-0077 is researching it).
 late_units:
