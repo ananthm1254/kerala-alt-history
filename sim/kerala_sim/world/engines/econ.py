@@ -58,6 +58,7 @@ class EconAnnual(BaseEngine):
         self.replanned: PlanView | None = None   # the plan of a year re-made after a load (T-0051 item 1); not in World.state
         self.losses: list[dict] = []             # the capital destroyed by disasters (disasters.capital, T-0055 X01), replayed when the model is rebuilt
         self._applied: set[str] = set()          # ids of the losses already taken from the model's capital stock
+        self.crop_ratio: dict = {}               # A-EC-G5b: year -> the crop sectors' realised/planned ratios, kept so a rebuilt model replays them
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
         if self.model is None:
@@ -77,6 +78,7 @@ class EconAnnual(BaseEngine):
             self.model = Model.new(mode=mode, seed=seed, ledger=led, par=par)
             rf = cfg.get("realised_from")                      # A-EC-G5 (T-0091): 1956 in world_adapters.yaml; 9999 (the standalone default) leaves the plan
             self.model.pp["realised_from"] = 9999 if rf is None else int(rf)
+            self.model.crop_ratio = self.crop_ratio             # A-EC-G5b: shared, so a close records and a rebuild replays
             from ..kits import agent as _ag
             bcfg = _ag.load_config().get("budget") or {}
             if bcfg.get("baseline_eps_scale") is not None:      # T-0076 item 4 (A-GV30): the government's refit of E1's spending elasticity, for the plan years from baseline_eps_from only
@@ -365,8 +367,12 @@ class EconAnnual(BaseEngine):
         }
 
     def save(self, folder: Path) -> None:
-        """Pickle is not allowed; save only econ.year etc. (already in World state)."""
-        pass
+        """Pickle is not allowed; save only econ.year etc. (already in World state), and the crop ratios (A-EC-G5b)."""
+        if self.crop_ratio:
+            import json
+            folder = Path(folder)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "crop_ratio.json").write_text(json.dumps({str(y): v for y, v in self.crop_ratio.items()}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         """A loaded World rebuilds the econ model by re-running from 1948 (deterministic) at the next January."""
@@ -375,3 +381,9 @@ class EconAnnual(BaseEngine):
         self.pending = None
         self.losses = []
         self._applied = set()
+        p = Path(folder) / "crop_ratio.json"
+        if p.is_file():                                          # A-EC-G5b: the realised harvests of the years before the load
+            import json
+            self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
+        else:
+            self.crop_ratio = {}

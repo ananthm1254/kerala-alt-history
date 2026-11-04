@@ -378,7 +378,7 @@ class Model:
         self._open_plan = year
         return self.last_plan
 
-    def _crop_scaled(self, core, realised: dict):
+    def _crop_scaled(self, core, realised: dict, year: int):
         """A-EC-G5 (T-0091): the year's realised farm output scales the planned real output of the crop sectors.
 
         ``realised`` is econ_m's ``year_totals`` of the months that were posted: ``output`` is (D, S) real output in the
@@ -393,12 +393,21 @@ class Model:
             real = np.asarray(realised["output"], dtype=float)
         except (KeyError, TypeError, ValueError):
             return core, np.asarray(core.macro["Yn"], float)
-        if real.shape != Y.shape or int(np.asarray(realised.get("months", 12), float).max()) < 12:
-            return core, np.asarray(core.macro["Yn"], float)
-        for s in CROP_SECTORS:
-            j = IX[s]
-            ok = Y[:, j] > 0.0
-            Y[ok, j] *= np.maximum(real[ok, j], 0.0) / Y[ok, j]
+        store = getattr(self, "crop_ratio", None)
+        if store is not None and year in store:            # a year replayed after a World load: its ratios as realised (A-EC-G5b)
+            ratio = np.asarray(store[year], float)
+        else:
+            if real.shape != Y.shape or int(np.asarray(realised.get("months", 12), float).max()) < 12:
+                return core, np.asarray(core.macro["Yn"], float)
+            ratio = np.ones((Y.shape[0], len(CROP_SECTORS)))
+            for k, s in enumerate(CROP_SECTORS):
+                j = IX[s]
+                ok = Y[:, j] > 0.0
+                ratio[ok, k] = np.maximum(real[ok, j], 0.0) / Y[ok, j]
+            if store is not None:
+                store[year] = ratio.tolist()
+        for k, s in enumerate(CROP_SECTORS):
+            Y[:, IX[s]] *= ratio[:, k]
         d = (core.P * (Y - core.Y)).sum(axis=1)
         if not np.any(d):
             return core, np.asarray(core.macro["Yn"], float)
@@ -424,7 +433,7 @@ class Model:
         mac = core.macro
         self._open_plan = None
         if realised is not None and year >= int(self.pp.get("realised_from", 9999)):
-            core, Y = self._crop_scaled(core, realised)
+            core, Y = self._crop_scaled(core, realised, year)
             mac = core.macro
         s = self._assemble(core, fs, firm_row=fr)
         if fr:

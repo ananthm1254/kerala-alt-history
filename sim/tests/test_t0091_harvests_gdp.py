@@ -118,3 +118,26 @@ def test_world_sets_realised_from_1956():
     eng._ensure_model(1949)
     assert int(eng.model.pp["realised_from"]) == 1956
     assert int(Model.new(mode="sovereign", seed=0).pp["realised_from"]) == 9999
+
+
+def test_rebuilt_model_replays_the_realised_harvest(tmp_path):
+    # A-EC-G5b: a World load rebuilds the econ model from 1948 with flat months; the stored crop ratios make the
+    # replayed year the realised one, so next year's growth is measured from the harvest actually reaped
+    from kerala_sim.world.engines.econ import EconAnnual
+    store: dict = {}
+    _, t = _pair(1954)
+    t.crop_ratio, t.pp["realised_from"] = store, 1955
+    plan_t, realised = _year(t)
+    realised["output"][0][J] *= 1.1
+    s_live = t.close(plan_t, realised)
+    assert store[1955][0][0] == pytest.approx(1.1, rel=1e-12)
+    eng = EconAnnual()
+    eng.crop_ratio = store
+    eng.save(tmp_path)
+    eng2 = EconAnnual()
+    eng2.load(tmp_path)
+    r = Model.new(mode="sovereign", seed=0)
+    r.crop_ratio, r.pp["realised_from"] = eng2.crop_ratio, 1955
+    while r.core.year < 1955:
+        r.advance()
+    np.testing.assert_allclose(r.states[1955]["gdp"], s_live["gdp"], rtol=1e-12)
