@@ -344,15 +344,48 @@ Congress (soft-Western, pro-Indian) and the CPK (pro-Soviet, soft anti-Indian).
 - [[December 1955]]: timeline/1955/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: `world-1955-01_1955-12-steer-s1955` against `world-1954-01_1954-12-steer-s1954`
+
+| Engine | 1954 | 1955 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 19.47 | **20.02** | mean for the year 19.77 M |
+| Birth rate / death rate, per 1,000 | 43.4 / 15.5 | **43.4 / 15.3** | births 846,677, deaths 298,903 |
+| Adult literacy | 62.9% | **63.1%** | Canara 54.2%, Cochin 64.8%, Malabar 60.3%, Travancore 66.4% |
+| Urban share | 13.3% | **13.6%** | |
+| GDP, current prices (Rs crore) | 527.1 | **540.9** | econ price level 0.979 to 0.982 |
+| Real growth (total, chained) | 2.62% | **1.60%** | |
+| Real income per head | −0.1% | **-1.2%** | population growth 2.80% |
+| Income per head, current prices (Rs) | 274 | **274** | GDP over mean population |
+| Poverty headcount | 42.9% | **43.2%** | |
+| Workers (thousand) | 6,338 | **6,502** | |
+| Tax / GDP | 5.21% | **5.34%** | |
+| Overall budget balance / GDP | -1.14% | **-0.49%** | the general government with the Development Fund's works; debt 1.8% of GDP. The ME 1131 budget's own account shows a surplus of Rs 283 lakh ([[July 1955]]) |
+| Exports / imports, % of GDP | 13.0 / 14.9 | **13.2 / 15.2** | current account -0.39% |
+| Plantations, % of GDP | 20.2 | **20.5** | |
+| Rice harvest (t) | 1,113,051 | **1,190,177** | virippu 465,640, mundakan 548,100, puncha 176,437 |
+| Rubber / tea / coffee output (t, December) | 1,623 / 2,251 / 357 | **1,803 / 2,224 / 356** | |
+| Teachers / hospital beds / road miles | 27,357 / 7,008 / 7,724 | **27,438 / 7,016 / 8,008** | pipeline: teachers 1,236, beds 622, dispensaries 8, roads 840 |
+| Development projects open / jobs | 12 / 1,532 | **17 / 2,507** | |
+
+Sport (state at December): inter-division final Malabar 2–1 Canara at Thrissur; league 1955–56 led by FACT SC (Alwaye).
+
+*Reading the table:* real growth is total real GDP growth (chained); real income per head is that less population growth (A-EC-G1). Growth slows from 2.6% to 1.6% while population grows 2.8%, so real income per head falls 1.2%, after −1.2% in 1953 and −0.1% in 1954. The rice harvest is up 6.9% (1.11 to 1.19 Mt), unemployment is 4.7% on the new returns (A-LB-12), and private light manufacturing adds about 110 units. The growth trend below the population's is the open model question A-EC-G2, with the population growth above the real 2.2% (A-DM-G1, left as is by the user).
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1955 (current Rs) | 274 (1955; GDP over mean population) | 233.1 (1955–56, NNP at factor cost per head) | per head not found; GNP about Rs 5,100 million (1955), +6.8% on 1954 | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81); Central Bank of Ceylon, Annual Report 1955 |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1 (1950–51 to 1955–56) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1955 | −1.2% | +0.7% (1955–56; constant prices 1,220.5 to 1,228.7) | not found | S; same table |
+| Literacy | 63.1% (adults) | 18.3% (all ages, 1951 census; no 1955 figure) | not found for 1955 | S; definitions differ |
+| Death rate, per 1,000 | 15.3 | not found for 1955 (27.4 in 1951) | not found for 1955 | S; research/real/1955.md |
+| Infant mortality | not modelled yet | not found for 1955 (146 in 1951) | not found | — |
+
+*Why the ratio barely moves:* India's income per head at current prices was flat (Rs 233.8 to 233.1) as its wholesale prices fell again
+after the good harvests (97.5 to 92.4, base 1952–53; one RBI table seen only in a search snippet, unchecked), while its real income per head
+rose 0.7%. Kerala's nominal income per head held at Rs 274: its price level rose a little (econ 0.979 to 0.982) and real income per head
+fell 1.2%. On real income per head India gains about 2 points on Kerala again, as in 1953 and 1954. The cause is the model's growth trend,
+not a 1955 event (A-EC-G2, open).
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.

@@ -65,6 +65,7 @@ between seeds, and only the political draws do.
   - The canon seed gives the Congress 91 seats and a majority.
 - **The government's agenda is quiet in 1954.** No new executive choices. About 27 Acts pass (20–33), mostly finance and
   routine ones, including the Delimitation and Representation of the People Act 1954 (approved in 1953).
+  *Note (2026-11-04): carried to 1955 and passed as the [[Delimitation and Representation of the People Act 1955]] (Act 8 of 1955, assent 13 July 1955; `timeline/1955/07.md`).*
 - **Forks before 1956:**
   - concessional grain on the PL 480 model (63% of seeds);
   - universal ration cards (27%);
