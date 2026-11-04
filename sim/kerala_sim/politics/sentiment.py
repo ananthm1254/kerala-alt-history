@@ -60,7 +60,29 @@ def filt(st, target: dict | None) -> np.ndarray:
         m *= np.isin(np.array(["malayalam", "other"]), target["language"])[None, None, None, :]
     if target.get("seats"):
         m *= np.isin(st.E.seats.name.to_numpy(), target["seats"])[:, None, None, None]
+    if target.get("age") or "literate" in target:                  # T-0089 item 2 (A-PO-C5): cells carry no age, so a weight, not a 0/1 mask
+        m = m * age_literacy_weight(st, target)
     return m
+
+
+def young_share(P: dict | None = None) -> float:
+    """A-PO-C5 (weak): the share of the adult electorate that is young (the cohort inside its first ten years of political life). The cells carry no
+    age; the generational replacement of step 4(f) (``replacement`` = A-PO-S8, 2.8% of adults a year, a ~35-year political life) renews exactly this
+    cohort, so the young share is replacement x 10 years = 0.28 (Kerala 1951: aged 21-30 about 0.27 of those 21+). Read from params/politics_1955.yaml."""
+    from .params import c_params
+    return float(c_params()["c5"]["young_share"])
+
+
+def age_literacy_weight(st, target: dict) -> np.ndarray:
+    """T-0089 item 2 (A-PO-C5): the (S, C, K, L) weight of the target ``{age: young, literate: true}``. ``age: young`` weights a cell by the young share
+    of its adults; ``literate: true`` by the cell's literacy (``literate: false`` by 1 - literacy). An event of size x on 'young literate' then moves a
+    cell's mean by x times (young share x literacy), the share of the cell's adults it reaches."""
+    w = np.ones(st.E.lit.shape)
+    if target.get("age"):
+        w = w * (young_share() if target["age"] == "young" else 1.0 - young_share())
+    if "literate" in target:
+        w = w * (st.E.lit if target["literate"] else 1.0 - st.E.lit)
+    return w
 
 
 def hurts(st, inp: dict, P: dict) -> dict:
@@ -84,6 +106,8 @@ def hurts(st, inp: dict, P: dict) -> dict:
     pr = np.clip(6 * max(0.0, infl - 0.03) + 2 * max(food, 0.0), 0, 1)
     h["prices"] += pr * POOR[None, None, :, None]
     h["jobs"] += unemp * st.E.lit * np.array([0.6, 0.6, 0.6, 0.8, 1.2, 0.6])[None, None, :, None]
+    if inp.get("edu_unemp"):                                   # T-0089 item 3 (A-PO-C1): educated unemployment, in young literate cells only
+        h["jobs"] += float(inp["edu_unemp"]) * age_literacy_weight(st, {"age": "young", "literate": True})
     gap = inp.get("lit_gap", 0.2)
     caste = inp.get("caste_discrimination", 0.25)
     h["caste"][:, ci["bonded"]] += 0.6 * gap + caste

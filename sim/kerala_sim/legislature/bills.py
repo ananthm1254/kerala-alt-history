@@ -197,8 +197,39 @@ PMB_SUBJECTS = {
 }
 
 
+# T-0089 item 6 (G3, A-LG-B9): from 1955 a private member's bill draws its subject WITHOUT replacement from this larger pool (a subject already
+# used in the year is not drawn again until the topic's pool is spent; then "(No. n)"). Titles are simulated details (S), generic in the Kerala
+# Acts style, not canon. 1947-54 keep PMB_SUBJECTS and replay unchanged.
+PMB_POOL_1955 = {
+    "land": ["Kerala Agrarian Relations", "Kerala Kudikidappukar (Protection from Eviction)", "Kerala Land Ceiling", "Kerala Tenants' Fixity of Tenure",
+             "Kerala Waste Lands (Assignment to the Landless)", "Kerala Land Reforms (Fair Rent)", "Kerala Homestead Rights", "Kerala Forest Cultivators' Settlement"],
+    "wages": ["Kerala Agricultural Workers' Wages", "Kerala Coir Workers' Welfare Fund", "Kerala Minimum Wages (Plantations)", "Kerala Cashew Workers' Hours of Work",
+              "Kerala Head-load Workers' Regulation", "Kerala Beedi Workers' Welfare", "Kerala Toddy Tappers' Protection"],
+    "prices": ["Kerala Rice Procurement (Fair Price)", "Kerala Hoarding Prevention", "Kerala Ration Shops (Regulation)", "Kerala Weights and Measures (Enforcement)",
+               "Kerala Cooperative Stores", "Kerala Black-marketing (Special Courts)", "Kerala Essential Foods (Price Display)"],
+    "jobs": ["Kerala Unemployment Relief", "Kerala Employment Exchanges", "Kerala Apprentices' Training", "Kerala Graduates' Employment Guarantee",
+             "Kerala Village Industries (Protection)", "Kerala Local Recruitment (Preference)"],
+    "caste": ["Kerala Removal of Social Disabilities", "Kerala Temple Entry (Extension)", "Kerala Scheduled Castes' Scholarships", "Kerala Public Wells and Roads (Access)",
+              "Kerala Reservation in Services (Review)", "Kerala Untouchability (Offences)"],
+    "language": ["Kerala Minority Taluks (Official Languages)", "Kerala Tamil Schools (Protection)", "Kerala Kannada Schools (Protection)", "Kerala Official Language (Use in Courts)",
+                 "Kerala Court Language (Translation of Records)", "Kerala Textbooks (Minority Languages)"],
+    "religion": ["Kerala Places of Worship (Regulation)", "Kerala Religious Endowments (Management)", "Kerala Minority Schools (Aid)", "Kerala Festival Processions (Regulation)",
+                 "Kerala Burial Grounds (Provision)", "Kerala Devaswom (Accounts)"],
+    "corruption": ["Kerala Public Servants (Inquiries)", "Kerala Ministers' Assets (Declaration)", "Kerala Contractors (Blacklisting)", "Kerala Government Contracts (Publication)",
+                   "Kerala Public Accounts (Audit Reports)", "Kerala Police (Complaints Authority)"],
+    "crown": ["Kerala Civil List (Limitation)", "Kerala Crown Lands (Accountability)", "Kerala Royal Household (Audit)", "Kerala Reserve Powers (Regulation)",
+              "Kerala Ceremonial Expenditure (Limitation)", "Kerala Palace Estates (Public Use)"],
+    "india": ["Kerala Indian Residents (Registration)", "Kerala Indian Capital (Disclosure)", "Kerala Indian Employment in Services (Preference)", "Kerala Border Trade (Regulation)",
+              "Kerala Indian Newspapers (Registration)", "Kerala Indian Land Purchases (Restriction)"],
+}
+
+
 def pmb(year: int, topic: str, rng, sponsor: str, party: str, party_pos: list | None, sq: np.ndarray, used: set) -> Bill:
-    subjects = PMB_SUBJECTS.get(topic) or PMB_SUBJECTS["land"]
+    if year >= 1955:          # A-LG-B9 (G3): without replacement, from the larger pool
+        pool = PMB_POOL_1955.get(topic) or PMB_POOL_1955["land"]
+        subjects = [x for x in pool if x not in used] or pool
+    else:
+        subjects = PMB_SUBJECTS.get(topic) or PMB_SUBJECTS["land"]
     base = subjects[int(rng.integers(len(subjects)))]
     if year >= 1954:          # A-LG-B4: count every earlier amendment of the same Act ("(Second Amendment)", "(No. 2)" ...), not only the first
         stem = base.replace(" (Amendment)", "")

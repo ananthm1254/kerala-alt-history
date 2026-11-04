@@ -42,6 +42,12 @@ def _validate_spec(spec: dict, is_dated: bool = False) -> None:
                 allowed = DIVS
             elif k == "language":
                 allowed = ("malayalam", "other")
+            elif k == "age":                       # T-0089 item 2 (A-PO-C5): cells carry no age; a weight by the young share
+                allowed = ("young", "old")
+            elif k == "literate":                  # weight by the cell's literacy (true) or its complement (false)
+                if not isinstance(v, bool):
+                    raise ValueError(f"Target 'literate' must be true or false, got {v!r}")
+                continue
             else:
                 raise ValueError(f"Unknown target key: '{k}'")
 
