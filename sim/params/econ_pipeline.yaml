@@ -28,3 +28,9 @@ literacy:
 feedback:
   external_to_production: true
   fiscal_to_production: true       # sovereign only: government consumption and investment from fiscal.py
+
+# A-EC-G5 (T-0091): from this model year a year's realised farm output (econ_m's harvests and floods; Model.close's
+# `realised`) scales the planned real output of the crop sectors (rice_food, cashew, coconut_coir) before the annual
+# accounts are assembled, so GDP, real growth, income per head and poverty follow the harvest. 9999: the standalone model
+# and its fixtures keep the plan (the World sets 1956 in params/world_adapters.yaml).
+realised_from: 9999
