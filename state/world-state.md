@@ -149,7 +149,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - A-DM-G1: population growth is above the real 2.2%; left as is by the user.
   - The CPK's growth is a 1956 proposal item.
   - Export-linked credit for small firms from 1956 (user direction).
-  - 1956 builds (user 2026-11-04): T-0091, harvests into annual GDP (A-EC-G5); T-0092, export coverage and real trade shares, rubber first (A-EC-G6). Done: A-EC-G4, the TFP frontier smoothed from 1956 (b9e5b5c).
+  - 1956 builds (user 2026-11-04/05): done: A-EC-G4 (TFP frontier smoothed), T-0091 (harvests in GDP, A-EC-G5/G5b), T-0092 (export coverage, rubber 0.95, A-EC-G6/G6b), A-EC-G7 (cover on non-India imports), all from 1956. Next, before the 1956 proposal: T-0093, trade surpluses into RBK reserves (user).
   - Two old test-fixture failures (`test_calendar` chess 1950, and `test_world_elections::test_reports_written`, which is
     intermittent).
 
