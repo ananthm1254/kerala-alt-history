@@ -269,3 +269,52 @@ board saving has a clear rule.
 
 **Decision the user will be asked in the 1956 proposal:** how much cover the RBK is told to build (the policy part of
 the surplus).
+
+## 7. Status and handoff (2026-11-10, Claude)
+Branch `builds/T-0087`, nothing pushed. Every change below takes effect from January 1956 only (native mode); 1952–55
+are unchanged. Full suite on the merged branch: 1053 passed, one known failure
+(`test_calendar.py::test_eligibility_follows_memberships`).
+
+**Done**
+| Task | What | Assumptions added |
+|---|---|---|
+| T-0094 | National accounts from the ledger's posts (`world/accounts.py`, engine `accounts`); `tools/year_annual.py` prints them | — |
+| T-0095 | Households' consumption and owners' drawings posted (`consumption:<good>`, `profit:drawings`) | A-FL-1, A-FL-2 (weak) |
+| T-0096 | Money stock re-based once at 1956-01 (`rebase:money_stock`); the households' memo no longer rescaled | A-FL-3 (weak, no source found) |
+| T-0097 | Read-only: posted government deficit 1,804 against a budget deficit 55 in 1955, head by head | — |
+| T-0098 | Research: real trade, reserves and money targets (`research/real-trade-targets-1950s.md`) | — |
+| T-0099 | Ration sales and home procurement posted (`sales:ration`, `trade:ration_procurement`) | A-RT9 (weak) |
+| T-0100 | Read-only: deposit accounts, holder against issuer; three gaps from the Development Fund's postings | — |
+| T-0101 | Development Fund bank-side legs; the three gaps squared inside the re-basing (`rebase:deposit_accounts`) | — |
+
+**What was checked and what was not**
+- Only January 1956 has been run with the new behaviour (the run halts on the unset 1956 election). Later months
+  rest on unit tests. The first full 1956 run is the real test: watch `acc_*`, `hh_money_drift_lakh`,
+  `ration_sales_lakh`, the ledger's `i3_gaps`, `overdrafts` and `negative_stocks`.
+- January 1956: government posted balance +43 lakh (was −284); households' posted balance equals the cells' saving;
+  deposit gaps zero; I-3 zero. Treasury deposits are still overdrawn (−473); `gov/industry_jv` −25 is older.
+- The prediction in §6 that unmet need rises at the switch did not show in month one (1.22, unchanged).
+
+**Open in phase 1** (board row T-0102)
+1. The treasury's notes: it now receives notes for the ration and pays wages in notes, while the money engine owns
+   notes in issue. Settle with the phase 2 closure.
+2. Bank deposits from the ledger: apply the ledger's monthly *changes* to the money engine's deposit base, not the
+   level (8,452 against 6,652 would be a 27% jump).
+3. Public debt from the ledger (2,418 against econ's 958 lakh): a published series, so the user decides.
+4. T-0097's two unexplained items: interest posted 74 against a budget 28; about 150 lakh of budget spending with no
+   post. Step 3 of T-0103.
+5. The budget deficit for 1955 was quoted as 265 lakh (0.49% of GDP) in §2 and found as 55 in the saved state: not
+   reconciled.
+
+**Phase 2** started as T-0103 (`collab/tasks/T-0103-commodity-balances.md`): one long Sonnet session, step by step
+(inventory, a read-only balances module, the two budget items), in the worktree `C:\Users\anant\kerala-oc\T-0103`,
+branch `sn/T-0103`. The closure (item 4 of phase 2) is not specified yet.
+
+**How work was dispatched** (see the memory notes `lean-dispatch-briefs`, `opencode-dispatch-method`): a task file
+with checked facts and named line ranges; one worker kept alive for several steps; the worker commits on its own
+branch; Claude reviews the diff, runs the full suite on the merged branch and records the review in the task file.
+opencode's free limit ran out on 2026-11-10. Worktrees and branches of T-0094 to T-0101 in
+`C:\Users\anant\kerala-oc\` can be removed once this branch is merged to main.
+
+**Decisions waiting for the user** (§5, unchanged): the published-series switch (poverty, Gini, debt) at January
+1956; the phase 6 research; the reserve cover the RBK is told to build (for the 1956 proposal).
