@@ -6,6 +6,11 @@
     "KERALA_MAX_CONCURRENT_HAIKU": "5",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
+  "permissions": {
+    "allow": [
+      "Bash(opencode run *)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
