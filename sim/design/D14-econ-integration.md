@@ -337,3 +337,11 @@ missing items and sent to the same worker or a new one; then step 3.
    a currency board that devalues, what limits the build-up (home prices, the neighbours' response, imports
    squeezed), and how the surplus is sterilised (the Stabilisation Fund). These go to the user as options in the
    1956 proposal, with sourced sizes from Japan, Korea and Ceylon.
+
+**T-0103 step 2 (merged 2026-11-10; module tests pass; report not reviewed in detail by Claude).**
+`world/balances.py` and `params/commodity_balances.yaml` exist, read-only, imported by nothing. Finding that bears on
+user decision 1: the only real Kerala total in the files is goods exports of Rs 53.09 crore in 1955-56 (1958 budget
+speech), about 9.8% of simulated GDP; the sim already exports 1.39 times that. Lines already coded to switch on in
+1956 (rubber's `late` share, eight other lines) take exports to about 22.8% of GDP, still under Ceylon's 34%. Half
+the economy has no export line. So "Ceylon's order" is not supported by the real Kerala record and would be an
+alternate-history premise (a more open, export-led Kerala), to be put to the user as such. Step 3 not started.
