@@ -326,3 +326,14 @@ user before phase 2 is built. Only rice has an import by good; the other 6,667 l
 coffee and rice have physical output; home use has no source before 1956. Coconut oil and copra export but are not
 on the phase 2 goods list. Next: step 2 (the read-only balances module), to be scoped from the report's list of 11
 missing items and sent to the same worker or a new one; then step 3.
+
+**User decisions, 2026-11-10** (logged in `state/decisions.md`)
+1. Trade should be of Ceylon's order; the 1955 shares are too low or miss flows. Phase 2 must find what is missing
+   (T-0103 step 2 onward) and takes Ceylon's ranges as its target.
+2. Poverty, Gini and public debt switch to the new series at January 1956, with the break stated.
+3. Reserve cover: as much as possible. An undervalued peg (devaluation later if needed), capital controls, large
+   reserves; loosened only in a later period. For the closure this means the "cover the RBK is told to build" term
+   is large and standing, and the exchange rate becomes a policy parameter. To be worked out before the build:
+   a currency board that devalues, what limits the build-up (home prices, the neighbours' response, imports
+   squeezed), and how the surplus is sterilised (the Stabilisation Fund). These go to the user as options in the
+   1956 proposal, with sourced sizes from Japan, Korea and Ceylon.
