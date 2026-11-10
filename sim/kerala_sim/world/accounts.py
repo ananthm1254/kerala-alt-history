@@ -53,6 +53,7 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "dev_deposit:": ("financial_other",),
     "fund": ("financial_other",),
     "fund_release": ("financial_other",),
+    "rebase:": ("financial_other",),         # T-0096: the money-stock re-basing (financial transfers and their capital posts)
 }
 
 GOV_DEBT = ("gov_debt_dom", "gov_debt_ext")     # the instruments of the government's own borrowing

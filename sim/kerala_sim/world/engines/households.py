@@ -11,7 +11,8 @@ Invariants, checked every month and written to households.month["checks"]:
   HH-1  sum of cell income = econ's household income of the month (posts to households less direct tax, plus surplus after retained profit)
   HH-2  sum of cell consumption = econ's consumption of the month (the plan's C scaled by the month's output); the discretionary part of the cells
         is scaled by kappa to meet it (kappa near 1 is the calibration check); the floor-protected part is not scaled
-  HH-3  sum of the deposits memo = the ledger's household deposits (the memo is rescaled to the ledger each month; the drift before rescaling is reported)
+  HH-3  sum of the deposits memo = the ledger's household deposits (the memo is rescaled to the ledger each month; the drift before rescaling is reported).
+        From `memo_from` (1956-01, native, T-0096) the memo is the households' money (notes and deposits) and is not rescaled: HH-3 is 0.0 and the drift is reported
 Modes (params/world_modes.yaml): off to 1951, shadow 1952-53 (records nothing reads), native from 1954-01. A native violation raises.
 
 Outputs: households.month (checks, aggregates), households.class_share (division x community x class, read by politics from `class_shares_from`),
@@ -30,6 +31,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import les
+from ..ledger import load_leg_spec, rebase_hh_money
 
 PARAMS = paths.SIM / "params" / "households.yaml"
 BASELINE = paths.SIM / "params" / "households_baseline.json"
@@ -61,6 +63,27 @@ def flows_on(cfg: dict, label: str, native: bool) -> bool:
     only when the engine is native, so an approved year (a replay) never posts them."""
     flow_from = cfg.get("flow_posts_from")
     return bool(flow_from) and label >= str(flow_from) and bool(native)
+
+
+def memo_on(cfg: dict, label: str, native: bool) -> bool:
+    """T-0096: is the savings memo the households' money (notes and deposits together), not rescaled? From `memo_from`
+    (params/households.yaml) and only when the engine is native, so an approved year (a replay) is untouched."""
+    memo_from = cfg.get("memo_from")
+    return bool(memo_from) and label >= str(memo_from) and bool(native)
+
+
+def update_memo(dep: np.ndarray, sav: np.ndarray, led, memo: bool):
+    """T-0096: the memo after the month's saving, and the drift before any rescale (None when there is no rescale target).
+    Before the switch (`memo` false) the memo is rescaled to the ledger's household deposits `led`, as before; from it
+    the memo is only floored at zero and `led` (the household money at the last close) is used for the drift alone."""
+    depn = np.maximum(dep + sav, 0.0)
+    if memo:
+        return depn, (float(dep.sum() - led) if led is not None else None)
+    drift = None
+    if led is not None and led > 0 and depn.sum() > 0:
+        drift = float(depn.sum() - led)
+        depn = depn * (led / depn.sum())
+    return depn, drift
 
 
 def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
@@ -335,6 +358,18 @@ class Households(BaseEngine):
         beta = np.broadcast_to(_vec(cfg["beta"], cfg["class_order"]), P.shape).reshape(-1)
         if first:
             self.dep = (self._wealth_shape * self._ledger_deposits(world, default=0.0)).copy()
+        # T-0096: from `memo_from` the memo is the households' money (notes and deposits together) and is not rescaled
+        memo = memo_on(cfg, tick.label, native)
+        memo_drift_start = None
+        if memo:
+            lg = getattr(world.by_key.get("ledger"), "ledger", None)
+            if lg is not None:
+                held = lg.balance("hh", "currency", "main") + lg.balance("hh", "deposits", "main")
+                memo_drift_start = float(self.dep.sum() - held)
+                if tick.label == str(cfg["memo_from"]):
+                    rcfg = load_leg_spec().get("rebase")
+                    if rcfg and self.dep.sum() > 0:
+                        self.dep = self.dep * (rebase_hh_money(lg, rcfg) / self.dep.sum())
         dep_head = self.dep.reshape(-1) / np.maximum(Pf, 1e-9) * 1e5
         sp_ = les.les_split(s_cell, y, sg, beta, dep_head)
         # HH-2: scale the discretionary part to econ's consumption
@@ -355,15 +390,15 @@ class Households(BaseEngine):
             hh2 = 0.0 if c_econ is None else hh2
         # deposits memo: saving = income - consumption; the draw is inside consumption
         sav = (income - cons).reshape(P.shape)
-        depn = np.maximum(self.dep + sav, 0.0)
         overdraft = float(np.maximum(-(self.dep + sav), 0.0).sum())
         led = self._ledger_deposits(world)
-        hh3_drift = None
-        if led is not None and led > 0 and depn.sum() > 0:
-            hh3_drift = float(depn.sum() - led)
-            depn = depn * (led / depn.sum())
-        self.dep = depn
-        hh3 = float(self.dep.sum() - led) if (led is not None and led > 0) else 0.0
+        if memo:
+            self.dep, _ = update_memo(self.dep, sav, None, True)
+            hh3_drift, hh3 = memo_drift_start, 0.0
+        else:
+            depn, hh3_drift = update_memo(self.dep, sav, led, False)
+            self.dep = depn
+            hh3 = float(self.dep.sum() - led) if (led is not None and led > 0) else 0.0
         # unmet need and the streak
         unmet = sp_["unmet"] * Pf / 1e5                                # Rs lakh
         self.unmet_months += ((unmet.reshape(P.shape) / np.maximum(s_cell.reshape(P.shape) * P / 1e5, 1e-12)) > 0.01).astype(float)
@@ -452,6 +487,9 @@ class Households(BaseEngine):
                "hh_deprivation_max": round(float(deprivation.max()), 4)}
         if pov is not None:
             ind["hh_poverty_pct"] = round(100 * pov, 3)
+        if memo:                                               # T-0096: the memo is the households' money from the switch month
+            ind["hh_money_drift_lakh"] = None if memo_drift_start is None else round(memo_drift_start, 3)
+            ind["hh_money_lakh"] = round(float(self.dep.sum()), 1)
         if flows is not None:                                  # T-0095: the two flow indicators, from the switch month only
             ind["hh_saving_lakh"] = round(flows["saving_lakh"], 3)
             ind["hh_cons_posted_lakh"] = round(flows["consumption_posted_lakh"], 3)

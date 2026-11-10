@@ -6,7 +6,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
-from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners
+from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners, rebase_posts
 
 
 OPENING = paths.SIM / "params" / "ledger_opening.yaml"
@@ -73,7 +73,7 @@ class LedgerEngine(BaseEngine):
     after = ("rbk",)                 # T-0056: the RBK sheet reads the month's reserves before the ledger closes it
     reads = ("agriculture.food", "~econ_m.sector_month", "~econ_m.inputs_applied")
     writes = ("ledger.month", "ledger.balances")
-    posts = ()
+    posts = ("rebase:money_stock",)
 
     def __init__(self) -> None:
         self.ledger: Ledger | None = None
@@ -158,7 +158,24 @@ class LedgerEngine(BaseEngine):
             return Result()
 
         posts = getattr(world, "month_record", {}).get("posts", [])
-        self.ledger.apply(posts, label=tick.label)
+        # T-0096 (D14 phase 1 item 4, A-FL-3): once, in the declared month and only when the engine is native, the money stock is
+        # re-based; the posts are applied with the month's and returned so the month record carries them.
+        rebase: list[dict] = []
+        rebase_block = None
+        cfg = (self.leg_spec or {}).get("rebase")
+        if cfg and tick.label == str(cfg["month"]) and world.mode_of(self.key, tick.year) == "native":
+            rebase = rebase_posts(self.ledger, cfg)
+            accts = (("hh", "currency"), ("firm", "currency"), ("gov", "currency"), ("hh", "deposits"), ("firm", "deposits"))
+
+            def _five() -> dict:
+                return {f"{i}.{k}": round(self.ledger.balance(i, k, sub="main"), 6) for i, k in accts}
+            before = _five()
+            rebase_block = {"month": tick.label, "assumption": cfg.get("assumption"), "before": before}
+        self.ledger.apply(list(posts) + rebase, label=tick.label)
+        if rebase_block is not None:
+            rebase_block["after"] = _five()
+            rebase_block["moved"] = [{"instrument": p.get("instrument") or "capital", "frm": p["frm"], "to": p["to"],
+                                      "amount_lakh": p["amount_lakh"]} for p in rebase]
 
         food = world.get("agriculture.food", self.key)
         rice = self.ledger.physical("rice")
@@ -216,11 +233,12 @@ class LedgerEngine(BaseEngine):
             "i6": totals["i6"],
             "totals_failures": totals["failures"],
             "indicators": indicators,
+            "rebase": rebase_block,
         }
         world.put("ledger.month", ledger_month, self.key)
         world.put("ledger.balances", self.ledger.to_plain()["balances"], self.key)
 
-        return Result(indicators=indicators)
+        return Result(indicators=indicators, posts=rebase)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         world.put("ledger.month", {"label": tick.label, "active": False}, self.key)

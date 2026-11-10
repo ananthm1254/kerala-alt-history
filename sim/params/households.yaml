@@ -15,6 +15,11 @@ tol: 1.0e-6                      # HH-1/2/3 absolute tolerance, Rs lakh (strict 
 # kinds post nothing before it. The month is native 1956-01, the first year that is not yet approved.
 flow_posts_from: "1956-01"
 
+# T-0096 (D14 phase 1 item 5): from this month the deposits memo is the households' money, notes and deposits together, and is
+# not rescaled to the ledger. In this month it is first scaled to the households' money after the re-basing (params/ledger_legs.yaml
+# `rebase`, A-FL-3); afterwards it moves by saving alone. Native months only.
+memo_from: "1956-01"
+
 # A-FL-1 (weak: no source; Claude's judgement, M-1 2026-11-10). The sector that sells each good of the basket. It is a
 # label in this phase: it selects the `sector` of the `consumption:<good>` posts and drives nothing else (no price, no
 # output, no import). Each row sums to 1 (tested). Goods and sectors are the ones of `goods` and of econ_m's 12 sectors.
