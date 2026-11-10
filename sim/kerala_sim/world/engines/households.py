@@ -3,13 +3,16 @@
 450 cells = division (5) x settlement (3) x community (5) x class (6). Each month the engine reads the flows econ_m and the other engines already
 post (wages by sector, public wages, transfers, remittances, direct tax, interest; surplus by sector from econ_m.sector_month), spreads them over the
 cells with the sector x class matrices E and O (params/households.yaml), spends them by a Linear Expenditure System with a subsistence floor
-(kits/les.py), and keeps a memo split of the ledger's household deposits. It posts nothing and creates no money.
+(kits/les.py), and keeps a memo split of the ledger's household deposits. From `flow_posts_from` (params/households.yaml,
+1956-01) and in a native month it posts the cells' consumption and the profit drawings (T-0095, D14 phase 1); before that it
+posts nothing and creates no money.
 
 Invariants, checked every month and written to households.month["checks"]:
   HH-1  sum of cell income = econ's household income of the month (posts to households less direct tax, plus surplus after retained profit)
   HH-2  sum of cell consumption = econ's consumption of the month (the plan's C scaled by the month's output); the discretionary part of the cells
         is scaled by kappa to meet it (kappa near 1 is the calibration check); the floor-protected part is not scaled
-  HH-3  sum of the deposits memo = the ledger's household deposits (the memo is rescaled to the ledger each month; the drift before rescaling is reported)
+  HH-3  sum of the deposits memo = the ledger's household deposits (the memo is rescaled to the ledger each month; the drift before rescaling is reported).
+        From `memo_from` (1956-01, native, T-0096) the memo is the households' money (notes and deposits) and is not rescaled: HH-3 is 0.0 and the drift is reported
 Modes (params/world_modes.yaml): off to 1951, shadow 1952-53 (records nothing reads), native from 1954-01. A native violation raises.
 
 Outputs: households.month (checks, aggregates), households.class_share (division x community x class, read by politics from `class_shares_from`),
@@ -28,6 +31,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import les
+from ..ledger import load_leg_spec, rebase_hh_money
 
 PARAMS = paths.SIM / "params" / "households.yaml"
 BASELINE = paths.SIM / "params" / "households_baseline.json"
@@ -54,6 +58,63 @@ def _ipf(rows: np.ndarray, cols: np.ndarray, seed: np.ndarray, iters: int = 60) 
     return x
 
 
+def flows_on(cfg: dict, label: str, native: bool) -> bool:
+    """T-0095: may the month post the consumption and profit flows? From `flow_posts_from` (params/households.yaml), and
+    only when the engine is native, so an approved year (a replay) never posts them."""
+    flow_from = cfg.get("flow_posts_from")
+    return bool(flow_from) and label >= str(flow_from) and bool(native)
+
+
+def memo_on(cfg: dict, label: str, native: bool) -> bool:
+    """T-0096: is the savings memo the households' money (notes and deposits together), not rescaled? From `memo_from`
+    (params/households.yaml) and only when the engine is native, so an approved year (a replay) is untouched."""
+    memo_from = cfg.get("memo_from")
+    return bool(memo_from) and label >= str(memo_from) and bool(native)
+
+
+def update_memo(dep: np.ndarray, sav: np.ndarray, led, memo: bool):
+    """T-0096: the memo after the month's saving, and the drift before any rescale (None when there is no rescale target).
+    Before the switch (`memo` false) the memo is rescaled to the ledger's household deposits `led`, as before; from it
+    the memo is only floored at zero and `led` (the household money at the last close) is used for the drift alone."""
+    depn = np.maximum(dep + sav, 0.0)
+    if memo:
+        return depn, (float(dep.sum() - led) if led is not None else None)
+    drift = None
+    if led is not None and led > 0 and depn.sum() > 0:
+        drift = float(depn.sum() - led)
+        depn = depn * (led / depn.sum())
+    return depn, drift
+
+
+def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
+    """T-0095 (D14 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
+
+    `cons_total` is the cells' consumption of the month, `good_totals` the spending by good (any scale: only the shares are
+    used), `drawings` the profit and mixed income the cells receive after the retained share, `already_paid` what households
+    have already posted this month as current payments other than tax (the firms' agent's sales, the monetary leak), and
+    `bridge` the goods-to-sector table (params/households.yaml, A-FL-1).
+
+    Consumption posted is `c = max(cons_total - already_paid, 0)`: the cells' spending that no post covers yet. It is split
+    over the goods by their shares of `good_totals` and each good over its bridge row, as `consumption:<good>` from `hh` to
+    `firm` with the selling `sector` (a label in this phase). A zero post is left out; a zero basket posts no consumption.
+    A positive `drawings` is one `profit:drawings` post from `firm` to `hh`.
+    """
+    out: list[dict] = []
+    total_goods = float(sum(float(v) for v in good_totals.values()))
+    c = max(float(cons_total) - float(already_paid), 0.0)
+    if c > 0.0 and total_goods > 0.0:
+        for good, amount in good_totals.items():
+            share = float(amount) / total_goods
+            for sector, weight in (bridge.get(good) or {}).items():
+                amt = round(c * share * float(weight), 6)
+                if amt == 0.0:
+                    continue
+                out.append({"kind": "consumption:" + good, "frm": "hh", "to": "firm", "sector": sector, "amount_lakh": amt})
+    if float(drawings) > 0.0:
+        out.append({"kind": "profit:drawings", "frm": "firm", "to": "hh", "amount_lakh": round(float(drawings), 6)})
+    return out
+
+
 class Households(BaseEngine):
     key = "households"
     cadence = frozenset({"M"})
@@ -61,7 +122,7 @@ class Households(BaseEngine):
     after = ("econ_m", "demography", "money", "agriculture")
     reads = ("econ_m.sector_month", "money.month", "agriculture.food")
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
-    posts = ()
+    posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
     def __init__(self) -> None:
         self.cfg = config()
@@ -297,6 +358,18 @@ class Households(BaseEngine):
         beta = np.broadcast_to(_vec(cfg["beta"], cfg["class_order"]), P.shape).reshape(-1)
         if first:
             self.dep = (self._wealth_shape * self._ledger_deposits(world, default=0.0)).copy()
+        # T-0096: from `memo_from` the memo is the households' money (notes and deposits together) and is not rescaled
+        memo = memo_on(cfg, tick.label, native)
+        memo_drift_start = None
+        if memo:
+            lg = getattr(world.by_key.get("ledger"), "ledger", None)
+            if lg is not None:
+                held = lg.balance("hh", "currency", "main") + lg.balance("hh", "deposits", "main")
+                memo_drift_start = float(self.dep.sum() - held)
+                if tick.label == str(cfg["memo_from"]):
+                    rcfg = load_leg_spec().get("rebase")
+                    if rcfg and self.dep.sum() > 0:
+                        self.dep = self.dep * (rebase_hh_money(lg, rcfg) / self.dep.sum())
         dep_head = self.dep.reshape(-1) / np.maximum(Pf, 1e-9) * 1e5
         sp_ = les.les_split(s_cell, y, sg, beta, dep_head)
         # HH-2: scale the discretionary part to econ's consumption
@@ -317,15 +390,15 @@ class Households(BaseEngine):
             hh2 = 0.0 if c_econ is None else hh2
         # deposits memo: saving = income - consumption; the draw is inside consumption
         sav = (income - cons).reshape(P.shape)
-        depn = np.maximum(self.dep + sav, 0.0)
         overdraft = float(np.maximum(-(self.dep + sav), 0.0).sum())
         led = self._ledger_deposits(world)
-        hh3_drift = None
-        if led is not None and led > 0 and depn.sum() > 0:
-            hh3_drift = float(depn.sum() - led)
-            depn = depn * (led / depn.sum())
-        self.dep = depn
-        hh3 = float(self.dep.sum() - led) if (led is not None and led > 0) else 0.0
+        if memo:
+            self.dep, _ = update_memo(self.dep, sav, None, True)
+            hh3_drift, hh3 = memo_drift_start, 0.0
+        else:
+            depn, hh3_drift = update_memo(self.dep, sav, led, False)
+            self.dep = depn
+            hh3 = float(self.dep.sum() - led) if (led is not None and led > 0) else 0.0
         # unmet need and the streak
         unmet = sp_["unmet"] * Pf / 1e5                                # Rs lakh
         self.unmet_months += ((unmet.reshape(P.shape) / np.maximum(s_cell.reshape(P.shape) * P / 1e5, 1e-12)) > 0.01).astype(float)
@@ -354,6 +427,21 @@ class Households(BaseEngine):
         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+        # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
+        flow_on = flows_on(cfg, tick.label, native)
+        res_posts: list[dict] = []
+        flows = None
+        if flow_on:
+            already_paid = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts
+                                     if p.get("frm") == "hh" and not str(p.get("kind", "")).startswith("tax:")
+                                     and "instrument" not in p and not p.get("capital")))
+            good_totals = {g: float((spend_g[:, i] * Pf).sum()) for i, g in enumerate(cfg["goods"])}
+            res_posts = flow_posts(float(cons.sum()), good_totals, float(surp.sum()), already_paid, cfg["goods_to_sector"])
+            flows = {"consumption_posted_lakh": round(float(sum(p["amount_lakh"] for p in res_posts
+                                                               if p["kind"].startswith("consumption:"))), 3),
+                     "already_paid_lakh": round(already_paid, 3),
+                     "drawings_lakh": round(float(surp.sum()), 3),
+                     "saving_lakh": round(float(sav.sum()), 3)}
         view = self._econ_view(Pf, y, sg, income, np.tile(np.repeat(np.arange(C), K), D * U))
         # ---- shares for politics, deprivation by (D, C, K)
         pdck = P.sum(axis=1)                                           # (D, C, K) persons
@@ -374,7 +462,7 @@ class Households(BaseEngine):
         world.put("households.class_share", class_share[:4].tolist(), self.key)
         world.put("households.deprivation", deprivation[:4].tolist(), self.key)
         world.put("households.econ_view", view.tolist(), self.key)
-        world.put("households.month", {
+        month = {
             "label": tick.label, "active": True, "checks": checks, "persons": float(Pf.sum()), "deprived_persons": deprived,
             "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
             "subsistence_rs_head": float(s_u[0]), "income_lakh": float(Y.sum()), "consumption_lakh": float(cons.sum()),
@@ -388,7 +476,10 @@ class Households(BaseEngine):
             "class_pop_share": [float(P[..., k].sum() / P.sum()) for k in range(K)],
             "income_by_source_lakh": {"wage": float(wage.sum()), "other": float(other_inc.sum()), "surplus": float(surp.sum()), "tax": float(tax_total)},
             "transition": self.last_transition,
-        }, self.key)
+        }
+        if flows is not None:                                  # T-0095: from the switch month only
+            month["flows"] = flows
+        world.put("households.month", month, self.key)
         wl = [cfg["class_order"].index("worker"), cfg["class_order"].index("labourer")]
         dep_wl = float((deprivation[:4][:, :, wl] * pdck[:4][:, :, wl]).sum() / max(pdck[:4][:, :, wl].sum(), 1e-9))
         ind = {"hh_check_1": round(abs(hh1), 9), "hh_check_2": round(abs(hh2), 9), "hh_check_3": round(abs(hh3), 9), "hh_deprivation_wl": round(dep_wl, 5), "hh_deprived_k": round(deprived / 1000, 2), "hh_deprived_pct": round(100 * deprived / Pf.sum(), 3), "hh_unmet_lakh": round(float(unmet.sum()), 3),
@@ -396,7 +487,13 @@ class Households(BaseEngine):
                "hh_deprivation_max": round(float(deprivation.max()), 4)}
         if pov is not None:
             ind["hh_poverty_pct"] = round(100 * pov, 3)
-        return Result(indicators=ind, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
+        if memo:                                               # T-0096: the memo is the households' money from the switch month
+            ind["hh_money_drift_lakh"] = None if memo_drift_start is None else round(memo_drift_start, 3)
+            ind["hh_money_lakh"] = round(float(self.dep.sum()), 1)
+        if flows is not None:                                  # T-0095: the two flow indicators, from the switch month only
+            ind["hh_saving_lakh"] = round(flows["saving_lakh"], 3)
+            ind["hh_cons_posted_lakh"] = round(flows["consumption_posted_lakh"], 3)
+        return Result(indicators=ind, posts=res_posts, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
 
     # ------------------------------------------------------------------ helpers
     def _ledger_deposits(self, world, default=None):

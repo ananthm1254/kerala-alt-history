@@ -29,6 +29,11 @@ cash_share:
   low_high: [0.6079, 0.6143]
   weak: true
 
+# A-FL-2 (weak, T-0095): a household pays the same share of a purchase in notes (`cash_share`) as it receives. There is
+# no source for the split of payments; the stock ratio above stands in for it, as it does for the receipts (A-LD2). The
+# notes move from the household to the seller; the rest of the purchase is paid from the household's deposits. Weak
+# for the same reasons as A-LD2 (an India stock ratio, not a Kerala payment split).
+
 sides:                       # sub-accounts whose side the default (by institution and instrument) would get wrong
   - {institution: rbk, sub: gov_treasury, instrument: deposits, side: liability}
   - {institution: rbk, sub: bank_balances, instrument: reserves, side: liability}
@@ -115,3 +120,20 @@ rules:
   - {kind: "bank_failure_loss", type: own, why: "the post carries its own deposit leg and a capital transfer"}
   # T-0075a item 7: the sales receipts of the firms (households buy the firms' goods with the wages the firms paid): the other side of the MISSING-FLOW
   - {kind: "sales:firms_agent", type: pay, cash: true, why: "T-0075a item 7: households pay firms for goods, from the wages the firms paid"}
+  # T-0095 (D14 phase 1): the cells' consumption and the profits they draw. The consumption is a household purchase paid to
+  # the selling firm: part of it in notes (`cash_payer: true`, A-FL-2), the rest from deposits. The profit drawings run the
+  # other way and keep `cash: true`, so the household receives them in the same A-LD2 split as its wages.
+  - {kind: "consumption:", type: pay, cash_payer: true, why: "T-0095: a household buys the goods the cells consume; the payee is a firm"}
+  - {kind: "profit:", type: pay, cash: true, why: "T-0095: the firms pay the households the profit drawings the cells count as income"}
+  - {kind: "rebase:", type: own, engine_legs: ["rebase:money_stock"], why: "T-0096: the re-basing posts are the financial transfers and capital posts themselves; no leg is added"}
+
+# T-0096 (D14 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).
+# Until 1956 household spending was never posted, so the books show households holding the money stock and the firms and the
+# treasury overdrawn by the same amounts. In the month below the ledger engine posts one declared correction
+# (`rebase:money_stock`, with capital posts so I-3 stays at zero) that moves the artefact out of the households' holdings.
+rebase:
+  month: "1956-01"
+  assumption: A-FL-3
+  hh_deposit_share: 0.50      # households' share of the deposits households and firms hold together
+  firm_notes_share: 0.15      # firms' share of the notes in issue (tills and wage cash); households hold the rest
+  weak: true

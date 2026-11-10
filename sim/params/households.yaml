@@ -9,6 +9,28 @@ goods: [rice, other_food, clothing, fuel_light, housing_services, other]
 food_goods: [rice, other_food]
 tol: 1.0e-6                      # HH-1/2/3 absolute tolerance, Rs lakh (strict raise from the native month)
 
+# ----------------------------------------------------------------------------------------------------------- flow posts (T-0095)
+# D14 phase 1 item 1: from this month the engine posts the cells' consumption (`consumption:<good>`, hh to firm) and the
+# profit drawings the cells already count as income (`profit:drawings`, firm to hh). Approved years are untouched: the two
+# kinds post nothing before it. The month is native 1956-01, the first year that is not yet approved.
+flow_posts_from: "1956-01"
+
+# T-0096 (D14 phase 1 item 5): from this month the deposits memo is the households' money, notes and deposits together, and is
+# not rescaled to the ledger. In this month it is first scaled to the households' money after the re-basing (params/ledger_legs.yaml
+# `rebase`, A-FL-3); afterwards it moves by saving alone. Native months only.
+memo_from: "1956-01"
+
+# A-FL-1 (weak: no source; Claude's judgement, M-1 2026-11-10). The sector that sells each good of the basket. It is a
+# label in this phase: it selects the `sector` of the `consumption:<good>` posts and drives nothing else (no price, no
+# output, no import). Each row sums to 1 (tested). Goods and sectors are the ones of `goods` and of econ_m's 12 sectors.
+goods_to_sector:
+  rice:             {rice_food: 0.80, trade_transport_tourism: 0.20}
+  other_food:       {rice_food: 0.40, fisheries: 0.15, coconut_coir: 0.15, plantations: 0.05, trade_transport_tourism: 0.25}
+  clothing:         {other_traditional: 0.50, modern_mfg: 0.30, trade_transport_tourism: 0.20}
+  fuel_light:       {forestry_mining: 0.50, construction_utilities: 0.20, modern_mfg: 0.10, trade_transport_tourism: 0.20}
+  housing_services: {finance_realestate: 0.80, construction_utilities: 0.20}
+  other:            {trade_transport_tourism: 0.50, modern_mfg: 0.20, other_traditional: 0.20, finance_realestate: 0.10}
+
 # A-HH-3 (weak): log-sd of income inside a cell, by class (econ's single sigma is 0.55; the mixture of cells adds the between-cell spread)
 sigma: {owner: 0.62, tenant: 0.50, labourer: 0.42, worker: 0.45, middle: 0.50, business: 0.70}
 

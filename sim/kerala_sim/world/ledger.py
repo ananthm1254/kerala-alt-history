@@ -140,7 +140,12 @@ class Ledger:
         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
         cash = 0.0
+        cash_payer = False                                          # T-0095: the notes come from the household
         if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
+            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row", "gov"):
+            # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
+            cash_payer = True
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
         dep = amount - cash
         legs: list[dict] = []
@@ -154,7 +159,8 @@ class Ledger:
             direction = "decrease" if out_issuer == "bank" else "increase"
             legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
         if cash > 0.0:
-            legs.append(self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+            legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
+                        else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
         return legs
 
     def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
@@ -655,3 +661,57 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
             "I-5/I-6 failed in " + label + ": " + "; ".join(
                 f"{f['check']} {f['pair'][0]}~{f['pair'][1]} rel={f['rel']:.3g}" for f in unknown))
     return result
+
+
+# ------------------------------------------------------------------------------------ T-0096: the money-stock re-basing
+def _rebase_targets(ledger: "Ledger", cfg: dict) -> dict:
+    """T-0096 (D14 phase 1 item 4, A-FL-3): the holdings the re-basing sets, from the notes in issue (rbk currency) and the
+    deposits households and firms hold together. Reads balances only through `ledger.balance(..., sub="main")`."""
+    n = ledger.balance("rbk", "currency", sub="main")
+    dsum = ledger.balance("hh", "deposits", sub="main") + ledger.balance("firm", "deposits", sub="main")
+    firm_c = float(cfg["firm_notes_share"]) * n
+    hh_d = float(cfg["hh_deposit_share"]) * dsum
+    return {"N": n, "Dsum": dsum, "firm_currency": firm_c, "gov_currency": 0.0, "hh_currency": n - firm_c,
+            "hh_deposits": hh_d, "firm_deposits": dsum - hh_d}
+
+
+def rebase_hh_money(ledger: "Ledger", cfg: dict) -> float:
+    """The households' notes plus deposits (Rs lakh) once `rebase_posts` has been applied: (1 - firm_notes_share) x N
+    + hh_deposit_share x Dsum."""
+    t = _rebase_targets(ledger, cfg)
+    return float(t["hh_currency"] + t["hh_deposits"])
+
+
+def rebase_posts(ledger: "Ledger", cfg: dict) -> list[dict]:
+    """T-0096: the posts that move the pre-1956 artefact out of the money stock, once. Households hand notes and
+    deposits to the firms and the government's notes to zero; each financial transfer has a capital post of the same
+    amount so I-3 stays at zero. A transfer that would be negative is posted the other way round."""
+    t = _rebase_targets(ledger, cfg)
+    cur_firm = t["firm_currency"] - ledger.balance("firm", "currency", sub="main")
+    cur_gov = t["gov_currency"] - ledger.balance("gov", "currency", sub="main")
+    dep_firm = t["firm_deposits"] - ledger.balance("firm", "deposits", sub="main")
+    kind = "rebase:money_stock"
+    out: list[dict] = []
+
+    def move(instrument: str, who: str, amount: float) -> float:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return 0.0
+        frm, to = ("hh", who) if amount > 0 else (who, "hh")
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": abs(amount), "instrument": instrument,
+                    "direction": "transfer", "engine": "ledger"})
+        return amount
+
+    def capital(who: str, amount: float) -> None:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return
+        frm, to = ("hh", who) if amount > 0 else (who, "hh")
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": abs(amount), "capital": True, "engine": "ledger"})
+
+    a = move("currency", "firm", cur_firm)
+    b = move("currency", "gov", cur_gov)
+    c = move("deposits", "firm", dep_firm)
+    capital("firm", a + c)
+    capital("gov", b)
+    return out

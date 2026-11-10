@@ -12,6 +12,7 @@ government   the budget: revenue and spending by kind, net lending, borrowing an
 external     the balance of payments: trade, remittances, interest abroad, grants, current and capital accounts
 stocks       reserves, notes and bank/debt stocks, from `rbk.sheet` and `ledger.balances`
 welfare      poverty, Gini, the deprived share, unemployment and population, from the published channels
+expenditure  GDP by spending: consumption, government, exports and imports, against output, and what is not posted yet
 financial_other  financial legs that belong to no report block above
 unclassified every post of a kind the table does not know
 
@@ -36,6 +37,8 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "tax:": ("income", "government"),
     "gov_purchase:": ("government",),
     "sales:firms_agent": ("income",),        # T-0075a: a household payment (the firms' agent's sales receipt)
+    "consumption:": ("income", "expenditure"),   # T-0095: the cells' consumption, a household payment to a firm
+    "profit:": ("income",),                  # T-0095: the profit drawings the firms pay the households
     "aid_grant": ("external",),
     # --- financial legs: the budget's financing, the balance of payments' capital account, or financial_other
     "loan": ("government", "external"),
@@ -50,6 +53,7 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "dev_deposit:": ("financial_other",),
     "fund": ("financial_other",),
     "fund_release": ("financial_other",),
+    "rebase:": ("financial_other",),         # T-0096: the money-stock re-basing (financial transfers and their capital posts)
 }
 
 GOV_DEBT = ("gov_debt_dom", "gov_debt_ext")     # the instruments of the government's own borrowing
@@ -61,6 +65,8 @@ SOURCES = {
     "income": "posts wage:*, transfer:*, interest:* to hh, tax:* from hh, and every current post to/from hh",
     "government": "current posts to/from gov; loan and repay of instrument gov_debt_dom and gov_debt_ext",
     "external": "every post touching row: export, import, transfer:remittance, interest:*, aid_grant, loans and repayments",
+    "expenditure": "consumption: posts and every current hh payment (consumption), gov_purchase:* and wage:public (government), "
+                   "export and import (external), and econ_m.sector_month for output",
     "stocks": "rbk.sheet (reserves, notes, cover, backing) and ledger.balances (debt, deposits, loans)",
     "welfare": "households.month (poverty, Gini, persons, deprived), labour.month (unemployment) and indicators[demog_pop_m]",
     "financial_other": "financial legs that belong to no report block and do not touch row",
@@ -136,6 +142,9 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
     remittances_income = 0.0
     interest_received = 0.0
     direct_tax = 0.0
+    consumption: dict[str, float] = {}
+    consumption_total = 0.0
+    drawings = 0.0
     receipts = payments = 0.0
     for p in current:
         kind = p.get("kind", "")
@@ -155,6 +164,12 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
             interest_received += amount
         elif kind.startswith("tax:") and p.get("frm") == "hh":
             direct_tax += amount
+        elif kind.startswith("consumption:"):
+            consumption[kind] = consumption.get(kind, 0.0) + amount
+        elif kind.startswith("profit:") and p.get("to") == "hh":
+            drawings += amount
+        if p.get("frm") == "hh" and not kind.startswith("tax:"):
+            consumption_total += amount
         if p.get("to") == "hh":
             receipts += amount
         if p.get("frm") == "hh":
@@ -168,6 +183,9 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "remittances": remittances_income,
         "interest_received": interest_received,
         "direct_tax": direct_tax,
+        "consumption": consumption,
+        "consumption_total": consumption_total,
+        "drawings": drawings,
         "household_receipts": receipts,
         "household_payments": payments,
         "household_balance": receipts - payments,
@@ -248,6 +266,27 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "residual": None if reserves_change is None else reserves_change - overall,
     }
 
+    # ---- expenditure (T-0095, D14 phase 1 item 8: GDP by spending beside output)
+    consumption_by_sector: dict[str, float] = {}
+    for p in current:
+        if p.get("kind", "").startswith("consumption:"):
+            sector = p.get("sector")
+            consumption_by_sector[sector] = consumption_by_sector.get(sector, 0.0) + _amt(p)
+    government_exp = sum(_amt(p) for p in current if p.get("kind", "").startswith("gov_purchase:"))
+    government_exp += sum(_amt(p) for p in current if p.get("kind") == "wage:public")
+    posted_demand = consumption_total + government_exp + exports - imports
+    output_total = None if output is None else output["total"]
+    expenditure = {
+        "consumption": consumption_total,
+        "consumption_by_sector": consumption_by_sector,
+        "government": government_exp,
+        "exports": exports,
+        "imports": imports,
+        "posted_demand": posted_demand,
+        "output": output_total,
+        "not_posted": None if output_total is None else output_total - posted_demand,
+    }
+
     # ---- stocks (rbk.sheet and ledger.balances)
     sheet = _channel(channels, "rbk.sheet") or {}
     balances = _channel(channels, "ledger.balances") or {}
@@ -292,17 +331,23 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         elif not is_current(p) and not touches_row(p) and not is_gov_debt(p):
             financial_other[kind] = financial_other.get(kind, 0.0) + amount
 
+    # ---- gaps: what is still not posted (T-0095: the consumption line goes once a month posts a `consumption:` kind)
+    gaps = list(GAPS)
+    if consumption:
+        gaps = [g for g in gaps if not g.startswith("household consumption")]
+
     return {
         "label": label,
         "output": output,
         "income": income,
         "government": government,
         "external": external,
+        "expenditure": expenditure,
         "stocks": stocks,
         "welfare": welfare,
         "unclassified": unclassified,
         "financial_other": financial_other,
-        "gaps": list(GAPS),
+        "gaps": gaps,
         "sources": dict(SOURCES),
     }
 
@@ -341,7 +386,7 @@ def year_accounts(months: list[dict]) -> dict:
         if lab:
             out["label"] = str(lab).split("-")[0]
             break
-    for block in ("output", "income", "government", "external", "unclassified", "financial_other"):
+    for block in ("output", "income", "government", "external", "expenditure", "unclassified", "financial_other"):
         out[block] = {}
         for m in months:
             _merge_sum(out[block], m.get(block) or {})
