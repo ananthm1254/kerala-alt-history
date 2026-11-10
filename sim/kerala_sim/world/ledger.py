@@ -140,7 +140,12 @@ class Ledger:
         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
         cash = 0.0
+        cash_payer = False                                          # T-0095: the notes come from the household
         if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
+            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row", "gov"):
+            # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
+            cash_payer = True
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
         dep = amount - cash
         legs: list[dict] = []
@@ -154,7 +159,8 @@ class Ledger:
             direction = "decrease" if out_issuer == "bank" else "increase"
             legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
         if cash > 0.0:
-            legs.append(self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+            legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
+                        else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
         return legs
 
     def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
