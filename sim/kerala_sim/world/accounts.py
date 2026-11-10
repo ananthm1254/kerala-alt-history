@@ -39,6 +39,8 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "sales:firms_agent": ("income",),        # T-0075a: a household payment (the firms' agent's sales receipt)
     "consumption:": ("income", "expenditure"),   # T-0095: the cells' consumption, a household payment to a firm
     "profit:": ("income",),                  # T-0095: the profit drawings the firms pay the households
+    "sales:ration": ("income", "government"),   # T-0099: households pay the food department (the treasury) for the ration
+    "trade:": ("government",),               # T-0099: the food department's purchase of home-grown rice (not government consumption)
     "aid_grant": ("external",),
     # --- financial legs: the budget's financing, the balance of payments' capital account, or financial_other
     "loan": ("government", "external"),

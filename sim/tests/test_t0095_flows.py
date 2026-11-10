@@ -120,11 +120,11 @@ def test_delta_after_agrees_with_apply(kind, frm, to):
         assert led.balance(inst, instr) - before[key] == pytest.approx(delta), key
 
 
-def test_cash_payer_does_not_fire_for_gov_or_a_household_payee():
-    """A household paying the government or a household pays deposits only: exactly as before."""
+def test_cash_payer_fires_for_gov_but_not_for_a_household_payee():
+    """T-0099: a household may pay the treasury in notes (the ration sale); a household paying a household pays deposits only."""
     led = _ledger()
     led.apply([_post("consumption:rice", "hh", "gov", 100.0, sector="rice_food")], LABEL)
-    assert led.balance("hh", "currency") == pytest.approx(300.0)
+    assert led.balance("hh", "currency") == pytest.approx(300.0 - 60.79)
     led2 = _ledger()
     led2.apply([_post("consumption:rice", "hh", "hh", 100.0, sector="rice_food")], LABEL)
     assert led2.balance("hh", "currency") == pytest.approx(300.0)
