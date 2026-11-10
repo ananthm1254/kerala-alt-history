@@ -6,7 +6,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
-from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners, rebase_posts
+from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners, rebase_posts, deposit_gaps, square_deposit_posts
 
 
 OPENING = paths.SIM / "params" / "ledger_opening.yaml"
@@ -73,7 +73,7 @@ class LedgerEngine(BaseEngine):
     after = ("rbk",)                 # T-0056: the RBK sheet reads the month's reserves before the ledger closes it
     reads = ("agriculture.food", "~econ_m.sector_month", "~econ_m.inputs_applied")
     writes = ("ledger.month", "ledger.balances")
-    posts = ("rebase:money_stock",)
+    posts = ("rebase:money_stock", "rebase:deposit_accounts")
 
     def __init__(self) -> None:
         self.ledger: Ledger | None = None
@@ -165,6 +165,8 @@ class LedgerEngine(BaseEngine):
         cfg = (self.leg_spec or {}).get("rebase")
         if cfg and tick.label == str(cfg["month"]) and world.mode_of(self.key, tick.year) == "native":
             rebase = rebase_posts(self.ledger, cfg)
+            gaps_before = deposit_gaps(self.ledger)
+            rebase = rebase + square_deposit_posts(self.ledger)
             accts = (("hh", "currency"), ("firm", "currency"), ("gov", "currency"), ("hh", "deposits"), ("firm", "deposits"))
 
             def _five() -> dict:
@@ -174,6 +176,8 @@ class LedgerEngine(BaseEngine):
         self.ledger.apply(list(posts) + rebase, label=tick.label)
         if rebase_block is not None:
             rebase_block["after"] = _five()
+            rebase_block["deposit_gaps_before"] = gaps_before
+            rebase_block["deposit_gaps_after"] = deposit_gaps(self.ledger)
             rebase_block["moved"] = [{"instrument": p.get("instrument") or "capital", "frm": p["frm"], "to": p["to"],
                                       "amount_lakh": p["amount_lakh"]} for p in rebase]
 

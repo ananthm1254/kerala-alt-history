@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: subagent (Sonnet)
 created: 2026-11-10 by Claude
 
