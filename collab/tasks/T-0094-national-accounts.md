@@ -149,4 +149,8 @@ change the rule to make a test pass.
 - `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-11-10 (user approved) from `oc/T-0094` (f8af7a9). Claude's review: only the scope files changed; 13 new
+tests pass; full suite 1011 passed with the one known calendar failure; January 1956 ran end to end in the worktree
+(government net lending equal to the ledger's, current account 26.12 against a reserves rise of 26.11). Accepted
+departure: `repayments` is keyed by the lender repaid (`to`). Known limit: the first native month has no previous
+reserves, so January 1956 has no reserves change or residual.
