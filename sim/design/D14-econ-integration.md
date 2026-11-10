@@ -345,3 +345,11 @@ speech), about 9.8% of simulated GDP; the sim already exports 1.39 times that. L
 1956 (rubber's `late` share, eight other lines) take exports to about 22.8% of GDP, still under Ceylon's 34%. Half
 the economy has no export line. So "Ceylon's order" is not supported by the real Kerala record and would be an
 alternate-history premise (a more open, export-led Kerala), to be put to the user as such. Step 3 not started.
+
+**User, 2026-11-10 (settles the question above).** The real Kerala figure (Rs 53 crore) counts only exports abroad;
+real data cannot show Kerala's trade with the rest of India, which for a sovereign Kerala is foreign trade and a
+large part of the total. So the real record is a floor, not the target, and Ceylon's order stands as the guide.
+Next step for phase 2: size the India trade (rice, cloth, fuel, machinery, consumer goods in; coconut products,
+coir, pepper, rubber, tea, fish, timber out) from sourced figures (coastal and rail-borne trade statistics, the
+NCAER survey, State Income estimates), check how much of it the sim's partner split already counts (A-EC-G7), and
+add what is missing from 1956-01.
