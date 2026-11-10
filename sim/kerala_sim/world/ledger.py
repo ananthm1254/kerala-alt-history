@@ -715,3 +715,42 @@ def rebase_posts(ledger: "Ledger", cfg: dict) -> list[dict]:
     capital("firm", a + c)
     capital("gov", b)
     return out
+
+
+# ------------------------------------------------------------------------------------ T-0101: the deposit accounts squared
+def deposit_gaps(ledger: "Ledger") -> dict:
+    """T-0101: holders less issuer, Rs lakh. `main`: hh + firm + se deposits less the banks' `main` liability; `treasury`: the
+    government's treasury account less the RBK's `gov_treasury`; `development_fund`: the government's other deposit
+    sub-accounts less the banks' `development_fund` liability."""
+    main = (ledger.balance("hh", "deposits", sub="main") + ledger.balance("firm", "deposits", sub="main")
+            + ledger.balance("se", "deposits", sub="main") - ledger.balance("bank", "deposits", sub="main"))
+    treasury = ledger.balance("gov", "deposits", sub="treasury") - ledger.balance("rbk", "deposits", sub="gov_treasury")
+    fund = sum(float(v.get("deposits", 0.0)) for sub, v in ledger._balances.get("gov", {}).items()
+               if sub != "treasury" and "deposits" in v) - ledger.balance("bank", "deposits", sub="development_fund")
+    return {"main": float(main), "treasury": float(treasury), "development_fund": float(fund)}
+
+
+def square_deposit_posts(ledger: "Ledger") -> list[dict]:
+    """T-0101: the posts that square the three deposit gaps once (kind `rebase:deposit_accounts`). Only issuer-side
+    liabilities and the settlement in reserves move, so no institution's net financial assets change."""
+    g = deposit_gaps(ledger)
+    kind = "rebase:deposit_accounts"
+    out: list[dict] = []
+
+    def post(instrument: str, direction: str, frm: str, frm_sub: str, to: str, to_sub: str, amount: float) -> None:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return
+        if amount < 0:
+            if direction == "transfer":
+                frm, frm_sub, to, to_sub = to, to_sub, frm, frm_sub
+            else:
+                direction = "decrease"
+            amount = -amount
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": amount, "instrument": instrument,
+                    "direction": direction, "engine": "ledger", "sub": {"frm_sub": frm_sub, "to_sub": to_sub}})
+
+    post("deposits", "transfer", "bank", "development_fund", "bank", "main", -g["development_fund"])
+    post("deposits", "transfer", "rbk", "gov_treasury", "bank", "main", -g["treasury"])
+    post("reserves", "increase", "bank", "at_rbk", "rbk", "bank_balances", -g["treasury"])
+    return out

@@ -10,6 +10,7 @@ from pathlib import Path
 from ..contract import BaseEngine, Result, Tick
 from ..kits import development as devkit
 from ..kits.capacity import power_shortfall
+from ..ledger import load_leg_spec
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 LEDGER_HEAD = "Development Fund projects: running costs (new)"
@@ -115,11 +116,12 @@ def _leg(kind: str, frm: str, to: str, amount: float, instrument: str, direction
     }
 
 
-def account_posts(out: dict, proj_map: dict) -> list[dict]:
+def account_posts(out: dict, proj_map: dict, bank_legs: bool = False) -> list[dict]:
     """The ledger legs of the Fund's three accounts (T-0048 item 5). Each account is a sub-account of gov's deposits
     (sub = account name); the bank holds the Fund's deposits as its liability. Every amount is read from the month output:
     credits, reimbursements (the "repaid" events), project spending, overdraft interest, and the private credit line.
-    Current flows (interest) go with their financial legs."""
+    Current flows (interest) go with their financial legs. T-0101: with `bank_legs` (native, from the re-basing month) the
+    spending, private lending, private receipts and the recapitalisation also move the banks' side."""
     posts: list[dict] = []
     bank, fund_sub = FUND_BANK
     for acc in devkit.ACCOUNTS:
@@ -142,10 +144,15 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     recap = float(out.get("recap_lakh", 0.0))
     if recap > 0:
         posts.append(_leg("dev_deposit:recap", "gov", "gov", recap, "deposits", "transfer", "treasury", "industry_jv"))   # internal transfer; the head is non_consumption
+        if bank_legs:
+            posts.append(_leg("dev_deposit:recap_issuer", "rbk", bank, recap, "deposits", "transfer", "gov_treasury", fund_sub))
+            posts.append(_leg("dev_deposit:recap_reserves", bank, "rbk", recap, "reserves", "increase", "at_rbk", "bank_balances"))
     for acc in devkit.ACCOUNTS:
         spent = float(out.get("spent_lakh", {}).get(acc, 0.0))
         if spent > 0:
             posts.append(_leg("dev_deposit:spend", "gov", "firm", spent, "deposits", "transfer", acc, "main"))
+            if bank_legs:
+                posts.append(_leg("dev_deposit:spend_bank", bank, bank, spent, "deposits", "transfer", fund_sub, "main"))
     for acc in devkit.ACCOUNTS:
         interest = float(out.get("overdraft_interest_lakh", {}).get(acc, 0.0))
         if interest > 0:
@@ -160,6 +167,8 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     if lent > 0:
         posts.append(_leg("loan:private_credit", "gov", "firm", lent, "loans", "increase", PRIVATE_ACCOUNT, "main"))
         posts.append(_leg("dev_deposit:private_lend", "gov", "firm", lent, "deposits", "transfer", PRIVATE_ACCOUNT, "main"))
+        if bank_legs:
+            posts.append(_leg("dev_deposit:private_lend_bank", bank, bank, lent, "deposits", "transfer", fund_sub, "main"))
     if repaid > 0:
         posts.append(_leg("repay:private_credit", "gov", "firm", repaid, "loans", "decrease", PRIVATE_ACCOUNT, "main"))
     if interest > 0:
@@ -167,6 +176,8 @@ def account_posts(out: dict, proj_map: dict) -> list[dict]:
     receipts = repaid + interest
     if receipts > 0:
         posts.append(_leg("dev_deposit:private_receipts", "firm", "gov", receipts, "deposits", "transfer", "main", PRIVATE_ACCOUNT))
+        if bank_legs:
+            posts.append(_leg("dev_deposit:private_receipts_bank", bank, bank, receipts, "deposits", "transfer", "main", fund_sub))
     if defaults > 0:
         # a write-off: the line's loan stock falls with no cash; the net worth moves gov to firm (capital, D2 section 3)
         posts.append(_leg("default:private_credit", "gov", "firm", defaults, "loans", "decrease", PRIVATE_ACCOUNT, "main"))
@@ -431,7 +442,8 @@ class Development(BaseEngine):
                     "direction": "decrease",
                 })
 
-        posts.extend(account_posts(out, proj_map))
+        bank_legs = tick.label >= str(load_leg_spec()["rebase"]["month"]) and world.mode_of(self.key, tick.year) == "native"
+        posts.extend(account_posts(out, proj_map, bank_legs))
 
         return Result(
             indicators=indicators,
