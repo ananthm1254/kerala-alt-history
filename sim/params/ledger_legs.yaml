@@ -125,6 +125,9 @@ rules:
   # other way and keep `cash: true`, so the household receives them in the same A-LD2 split as its wages.
   - {kind: "consumption:", type: pay, cash_payer: true, why: "T-0095: a household buys the goods the cells consume; the payee is a firm"}
   - {kind: "profit:", type: pay, cash: true, why: "T-0095: the firms pay the households the profit drawings the cells count as income"}
+  # T-0099: the food department's trading account (A-RT9): households pay the treasury for the ration (part in notes); the treasury pays growers for home rice
+  - {kind: "sales:ration", type: pay, cash_payer: true, why: "T-0099: households buy the ration from the food department (the treasury)"}
+  - {kind: "trade:", type: pay, why: "T-0099: the food department buys home-grown rice for the ration from the growers (firms)"}
   - {kind: "rebase:", type: own, engine_legs: ["rebase:money_stock"], why: "T-0096: the re-basing posts are the financial transfers and capital posts themselves; no leg is added"}
 
 # T-0096 (D14 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).

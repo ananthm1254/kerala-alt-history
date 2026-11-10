@@ -15,6 +15,21 @@ from . import agriculture_v2 as av2
 from ..kits import ration as rt
 from ..kits import first_plan as fp
 
+def ration_trading_posts(quantity_t: float, imports_t: float, issue_price: float, economic_cost_rs_maund: float) -> list[dict]:
+    """T-0099 (A-RT9, weak): the food department's trading account. Households pay the issue price for the ration; the department buys
+    the rationed tonnes not imported from home growers at the economic cost. Rs lakh, rounded to 6; a zero post is left out."""
+    q = max(0.0, float(quantity_t))
+    sale = round(q * rt.MAUNDS_PER_TONNE * float(issue_price) / 1e5, 6)
+    buy_t = max(0.0, q - float(imports_t))
+    proc = round(buy_t * rt.MAUNDS_PER_TONNE * float(economic_cost_rs_maund) / 1e5, 6)
+    out = []
+    if sale > 0:
+        out.append({"kind": "sales:ration", "frm": "hh", "to": "gov", "amount_lakh": sale})
+    if proc > 0:
+        out.append({"kind": "trade:ration_procurement", "frm": "gov", "to": "firm", "sector": "rice_food", "amount_lakh": proc})
+    return out
+
+
 def rt_cfg() -> dict:
     """params/agriculture_v2.yaml `ration` (T-0078 item 4, A-RT4..A-RT6, weak)."""
     return (yamlcache.load(paths.SIM / "params" / "agriculture_v2.yaml") or {}).get("ration", {})
@@ -77,7 +92,7 @@ class Agriculture(BaseEngine):
     reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
-    posts = ("import",)
+    posts = ("import", "sales:ration", "trade:ration_procurement")
     handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
 
     def __init__(self) -> None:
@@ -229,7 +244,15 @@ class Agriculture(BaseEngine):
         issue = float(world.param("food.ration.issue_price", tick.label))
         rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
         world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
+        tp_from = rt_cfg().get("trading_posts_from")
+        extra: dict = {}
+        if tp_from and tick.label >= str(tp_from) and world.mode_of(self.key, tick.year) == "native":
+            tp = ration_trading_posts(rline["quantity_t"], float(food.get("imports_t", 0.0)), rline["issue_price"], rline["economic_cost_rs_maund"])
+            posts = posts + tp
+            extra = {"ration_sales_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "sales:ration"), 3),
+                     "ration_procurement_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "trade:ration_procurement"), 3)}
         return Result(indicators={
+            **extra,
             "rice_stock_months": round(food["stock_months"], 2),
             "rice_imports_t": round(food["imports_t"]),
             "rice_open_market_premium": round(food["open_market_premium"], 3),

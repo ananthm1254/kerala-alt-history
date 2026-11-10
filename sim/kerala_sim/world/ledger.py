@@ -143,7 +143,7 @@ class Ledger:
         cash_payer = False                                          # T-0095: the notes come from the household
         if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
-        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row", "gov"):
+        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row"):
             # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
             cash_payer = True
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
