@@ -68,4 +68,4 @@ of Kerala (1962); Snodgrass, "Ceylon: An Export Economy in Transition" (1966) st
 - `AGENTS.md` (your rules, hard limit 4); `sim/design/D14-econ-integration.md` section 6, "Phase 2".
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-11-10 (user approved). The opencode worker wrote the file and then hit its free usage limit; Claude wrote the report. Claude read sections 1 and 6 to 9; sources were not re-opened. Not found: a Travancore-Cochin trade total, a source for A-FL-3.

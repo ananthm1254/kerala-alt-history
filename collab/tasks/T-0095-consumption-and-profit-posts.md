@@ -163,4 +163,4 @@ If a fact does not hold when you read the code, **stop and report it** (`BLOCKED
 - `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-11-10 (user approved), with T-0096. Claude's review: only the scope files changed; full suite 1029 passed with the one known calendar failure; January 1956 check run: consumption posted 4,615 lakh, drawings 1,982, households' posted balance equal to the cells' saving (147.6). Built by opencode (deepseek-v4.1-flash-free).

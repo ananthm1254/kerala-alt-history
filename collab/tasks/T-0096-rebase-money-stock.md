@@ -146,4 +146,4 @@ If a fact does not hold when you read the code, **stop and report it** (`BLOCKED
 - `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-11-10 (user approved). opencode stopped on its free usage limit with nothing built; a Sonnet subagent built it from this file. Claude's review: only the scope files changed; full suite 1038 passed with the one known calendar failure; January 1956: households' money from 124,171 to 8,240 lakh, firms no longer overdrawn, I-3 gaps zero, published household figures unchanged. Known: unmet need does not move in the first month (the draw does not bind yet); the treasury's notes run negative again (-83 in the month) because it pays wages partly in notes and receives none.
