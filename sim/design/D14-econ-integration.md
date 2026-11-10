@@ -318,3 +318,11 @@ opencode's free limit ran out on 2026-11-10. Worktrees and branches of T-0094 to
 
 **Decisions waiting for the user** (§5, unchanged): the published-series switch (poverty, Gini, debt) at January
 1956; the phase 6 research; the reserve cover the RBK is told to build (for the 1956 proposal).
+
+**T-0103 step 1 (merged, report only; `collab/reports/T-0103.md`; not reviewed in detail by Claude).** 1955: exports
+posted 7,373 lakh (13.6% of GDP), imports 8,308 (15.4%), balance −935, remittances 1,000. Ceylon's real shares were
+34–42% and 28–39% of income, so the simulated Kerala trades far less than its closest comparator: a finding for the
+user before phase 2 is built. Only rice has an import by good; the other 6,667 lakh is one post. Only rubber, tea,
+coffee and rice have physical output; home use has no source before 1956. Coconut oil and copra export but are not
+on the phase 2 goods list. Next: step 2 (the read-only balances module), to be scoped from the report's list of 11
+missing items and sent to the same worker or a new one; then step 3.
