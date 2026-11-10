@@ -43,6 +43,7 @@
 - {key: econ_m,      module: kerala_sim.world.engines.econ_m,      class: EconMonthly,         enabled: true, phase: market}
 - {key: rbk,         module: kerala_sim.world.engines.rbk,         class: RBK,                enabled: true, phase: close}   # T-0056: the RBK sheet, before the ledger
 - {key: ledger,      module: kerala_sim.world.engines.ledger,      class: LedgerEngine,       enabled: true, phase: close}
+- {key: accounts,    module: kerala_sim.world.engines.accounts,    class: Accounts,           enabled: true, phase: close}   # T-0094: the national accounts, native from 1956-01
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
 - {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}
