@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: subagent (Sonnet)
 created: 2026-11-10 by Claude
 
@@ -51,4 +51,4 @@ State only what the data shows; mark anything else "not established".
 The report exists. No tests, no simulation runs, no commits, no other file touched.
 
 ## Review
-<!-- Claude fills this in -->
+Accepted 2026-11-10 (Claude). The three gaps sum to zero at every date and all grow after the opening sheet; the cause is the Development Fund's holder-only postings. Fixed by T-0101.

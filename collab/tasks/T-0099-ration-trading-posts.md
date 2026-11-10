@@ -82,4 +82,4 @@ If a fact does not hold, the run raises, an I-3 gap exceeds 0.01, or `acc_hh_bal
 `hh_saving_lakh` by more than 1% of consumption: stop, write `BLOCKED: <why>` in the report, commit, report back.
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-11-10 (user: take the recommended steps). Built by a Sonnet subagent (9cee3fb). Claude's review: in scope; January 1956: ration sales 334.8 lakh, procurement 7.4, the government's posted balance from -284 to +43, households' balance still equal to the cells' saving. Claude changed one T-0095 test to follow the rule change (a household may pay the treasury in notes).

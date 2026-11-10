@@ -86,4 +86,4 @@ If a fact does not hold, the run raises, an I-3 gap exceeds 0.01, or a gap is no
 stop, write `BLOCKED: <why>` in the report, commit, report back.
 
 ## Review
-<!-- Claude fills this in -->
+Merged 2026-11-10 (user: take the recommended steps). Built by a Sonnet subagent (c98a90b). Claude's review: in scope; January 1956: the three gaps (+1,778.8, -500.0, -1,278.8) are zero at the close, I-3 gaps zero; full suite on the merged branch 1053 passed with the one known calendar failure. Only January was run.
