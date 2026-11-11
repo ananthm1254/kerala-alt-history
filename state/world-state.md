@@ -4,6 +4,7 @@
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
+- **Framework review 2026-11-11 (proposals only, nothing changed):** `collab/reviews/framework-review-2026-11.md`: token savings, robustness, links between engines, the event and proposal stages, the redesign question, and a suggested order. Read its section 2 before the 1956 kickoff.
 - **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
   checked. Heavy files are in `C:\Users\anant\kerala-video`.
 - **First video made (2026-10-18), approved by the user:** *The Wars for Kerala, 1757–1799* (12:15.6, 1080p30;
@@ -152,6 +153,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
   - 1956 builds (user 2026-11-04/05): done: A-EC-G4 (TFP frontier smoothed), T-0091 (harvests in GDP, A-EC-G5/G5b), T-0092 (export coverage, rubber 0.95, A-EC-G6/G6b), A-EC-G7 (cover on non-India imports), all from 1956. Next, before the 1956 proposal: T-0093, trade surpluses into RBK reserves (user).
   - Two old test-fixture failures (`test_calendar` chess 1950, and `test_world_elections::test_reports_written`, which is
     intermittent).
+  - **To raise with the user before the 1956 kickoff (found 2026-11-11, not canon):** after each year's load the econ model is rebuilt from 1948 without the earlier years' demography inputs, so each year's published growth carries a jump (1953 1.42% against 1.84% on a consistent history, 1954 2.62% against 2.86%, 1955 1.60% against 1.70%) and next year's base is not the approved year. Check script and decisions: `collab/reviews/framework-review-2026-11.md` section 3 (R1); suggested id A-EC-G8.
 
 ## State at 1 January 1955 (approved 2026-11-03; monthly batch 1954, run world-1954-01_1954-12-steer-s1954)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC, 97 of 160). Approval **33.2%** (Dec; 33.2–33.8% all year); vote intention KSC 31.0%, CPK 23.1%. No-confidence notices each session, none drawn; the Malabar evictions led the opposition's business (five days of disorder in the House). **36 Acts** in 1954, almost all routine, among them the [[Kerala Agriculturists' Debt Relief Act 1954]] and the [[Kerala Buildings (Lease and Rent Control) Act 1954]]; ten Ordinances (the replacement bills for Ordinances 6 and 7 of September are open). No member died; no by-elections.
