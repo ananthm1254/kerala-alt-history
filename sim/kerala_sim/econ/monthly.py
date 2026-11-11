@@ -210,6 +210,9 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
     rel = float(release[m - 1])
     for k in ("wage_public", "gov_purchase", "transfer"):
         out[k] = flows[k] / 12.0 * rel
+    fs_from = int((load() or {}).get("foreign_service_from", 9999))          # A-FL-4 (T-0104): the foreign service head, posted to the rest of the world
+    if plan.year >= fs_from:
+        out["foreign_service"] = sum(np.asarray(v, float) for k, v in plan.fs.spend.items() if k.startswith("foreign service")) / 12.0 * rel
     # trade and remittances
     ecal = model.ecal
     ex = external.exports(ecal, value * 12.0, plan.year) / 12.0                      # (D, C); the year: A-EC-G6 lines from 1956
@@ -248,6 +251,8 @@ def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
     add("tax:indirect", "firm", "gov", mo["tax_indirect"][draw])
     add("gov_purchase:budget", "gov", "firm", mo["gov_purchase"][draw])
     add("transfer:other", "gov", "hh", mo["transfer"][draw])
+    if "foreign_service" in mo:
+        add("import", "gov", "row", mo["foreign_service"][draw], ref="foreign_service")          # A-FL-4: paid in foreign exchange (ledger_legs: import)
     for j, s in enumerate(SECTORS):
         add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
     add("import", "firm", "row", mo["import_other"][draw])
