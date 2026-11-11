@@ -364,6 +364,7 @@ class EconMonthly(BaseEngine):
             "active": True,
             "output_value_crore": float(mo["output_value"][0]),
             "utilisation": [round(float(u), 6) for u in mo["utilisation"]],
+            "import_other_plan_lakh": float(mo["import_other"][0]) * monthly.LAKH_PER_CRORE,
         }, self.key)
         indicators = {
             "econ_m_output_value_lakh": round(float(mo["output_value"][0]) * monthly.LAKH_PER_CRORE, 1),

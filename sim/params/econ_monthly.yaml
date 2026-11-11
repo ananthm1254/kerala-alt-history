@@ -75,3 +75,7 @@ foreign_service_from: 1956
 # against the year's price in the plan and, for rubber, tea and coffee, the crop's tonnes against its no-response tonnes (divided by the
 # plantations index the sector value already carries). Published as trade.exports, one post per commodity and partner (fields good, partner).
 trade_by_commodity_from: 1956
+
+# A-TR-3 (T-0105 step 3): from this year econ_m no longer posts the plan's single non-rice `import`; the imports engine posts them by good
+# (params/imports_by_good.yaml, `from`), and the plan's M is a check value.
+imports_by_good_from: 1956

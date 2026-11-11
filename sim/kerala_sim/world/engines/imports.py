@@ -1,0 +1,70 @@
+"""Imports by good (T-0105 step 3, A-TR-3, D15 phase 2).
+
+From 1956-01 the non-rice imports are posted by good and partner as content x driver (params/imports_by_good.yaml): household consumption by
+category (the month households posts), sector value added (econ_m.sector_month) and investment (the plan I). The plan M, the absorption
+residual that used to be posted as one `import`, is only a check value (imports.month `plan_lakh`). The difference moves the current account and so the
+Reserve Bank reserves: that is the point. Runs after households in the social phase, so the month consumption is known."""
+from __future__ import annotations
+
+import yaml
+
+from ... import paths
+from ..contract import BaseEngine, Result, Tick
+
+PARTNERS = ("india", "ceylon", "gulf", "rest_of_world")
+
+
+def load_cfg() -> dict:
+    return yaml.safe_load((paths.SIM / "params" / "imports_by_good.yaml").read_text(encoding="utf-8"))
+
+
+class ImportsByGood(BaseEngine):
+    key = "imports"
+    cadence = frozenset({"M"})
+    phase = "social"
+    after = ("households", "econ_m")
+    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan")
+    writes = ("imports.month",)
+    posts = ("import",)
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        return Result()
+
+    def drivers(self, world, tick: Tick) -> dict[str, float]:
+        """The month drivers, Rs lakh: consumption by category, sector value added, investment."""
+        out: dict[str, float] = {}
+        for p in (getattr(world, "month_record", None) or {}).get("posts", []):
+            k = p.get("kind", "")
+            if k.startswith("consumption:") and p.get("frm") == "hh" and "instrument" not in p:
+                out[k] = out.get(k, 0.0) + float(p["amount_lakh"])
+        try:
+            for s, d in world.get("econ_m.sector_month", self.key)["sectors"].items():
+                out[f"sector:{s}"] = float(d["value_lakh"])
+        except KeyError:
+            pass
+        view = world.by_key["econ"].plan_view(world, tick.year)
+        if view is not None:
+            out["investment"] = float(view.plan.core.macro["I"][0]) * 100.0 / 12.0
+        return out
+
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        cfg = load_cfg()
+        if tick.label < str(cfg["from"]) or not cfg.get("content"):
+            return Result()
+        drv = self.drivers(world, tick)
+        posts, lines = [], {}
+        for good, g in cfg["goods"].items():
+            amt = float(cfg["content"][good]) * sum(drv.get(d, 0.0) for d in g["driver"].split("+"))
+            if amt <= 0.0:
+                continue
+            lines[good] = round(amt, 4)
+            for partner, share in zip(PARTNERS, g["partners"]):
+                if share > 0:
+                    posts.append({"kind": "import", "frm": "firm", "to": "row", "amount_lakh": amt * share, "good": good, "partner": partner})
+        try:
+            plan = float(world.get("econ_m.month", self.key).get("import_other_plan_lakh", 0.0))
+        except KeyError:
+            plan = 0.0
+        total = sum(lines.values())
+        world.put("imports.month", {"label": tick.label, "goods_lakh": lines, "total_lakh": round(total, 4), "plan_lakh": round(plan, 4)}, self.key)
+        return Result(posts=posts, indicators={"imports_goods_lakh": round(total, 1)}, assumptions=["A-TR-3"])

@@ -1,0 +1,22 @@
+# T-0105 step 3 (A-TR-3, weak): imports by good from 1956-01, replacing the single non-rice `import` post of econ_m (the plan M stays as a check
+# value, published as imports.month plan_lakh). Rice is posted by agriculture (A-TR-2b).
+# Each good is content x its driver: `driver` is a household consumption category (the month posts consumption:<category>), a sector value added
+# (econ_m.sector_month), or investment (the plan I over twelve). `content` is the share of the driver bought abroad, set ONCE (tools/calibrate_imports.py)
+# so that with the January 1956 plan the goods sum to the plan non-rice imports in the mix of `target_share`:
+#   the Kerala sea mix where it has a line (Statistical Abstract of Kerala 1959-60, imports by sea 59.4 crore: cotton and piece goods about 16%, raw cashew
+#   about 9%, sugar about 7%, kerosene about 4%; research/real-kerala-india-trade-1950s.md); the rest on the Ceylon 1951-55 mix (research/real-trade-targets-1950s.md
+#   section 2: food 41-44%, textiles 9-14%, fuel 8-10%, machinery and transport 10-11.5%, other 16-18%).
+# partners: india, ceylon, gulf, rest_of_world (rows sum to 1); no import table by partner exists for Kerala, so these are judgement (weak).
+from: "1956-01"
+goods:
+  sugar:          {driver: "consumption:other_food", target_share: 0.07, partners: [0.90, 0.00, 0.00, 0.10]}
+  other_food:     {driver: "consumption:other_food", target_share: 0.27, partners: [0.60, 0.05, 0.00, 0.35]}
+  cloth:          {driver: "consumption:clothing",   target_share: 0.16, partners: [0.80, 0.00, 0.00, 0.20]}
+  kerosene_fuel:  {driver: "consumption:fuel_light", target_share: 0.04, partners: [0.30, 0.00, 0.00, 0.70]}
+  fuel_inputs:    {driver: "sector:trade_transport_tourism", target_share: 0.05, partners: [0.30, 0.00, 0.00, 0.70]}
+  raw_cashew:     {driver: "sector:cashew",          target_share: 0.09, partners: [0.00, 0.00, 0.00, 1.00]}
+  machinery:      {driver: "investment",             target_share: 0.11, partners: [0.40, 0.00, 0.00, 0.60]}
+  intermediates:  {driver: "sector:modern_mfg+sector:construction_utilities", target_share: 0.07, partners: [0.60, 0.00, 0.00, 0.40]}
+  other_consumer: {driver: "consumption:other",      target_share: 0.14, partners: [0.55, 0.00, 0.00, 0.45]}
+# Contents (fraction of the driver), filled by tools/calibrate_imports.py from the January 1956 plan:
+content: {sugar: 0.063651, other_food: 0.245509, cloth: 0.489566, kerosene_fuel: 0.190351, fuel_inputs: 0.083274, raw_cashew: 0.525562, machinery: 0.294402, intermediates: 0.651252, other_consumer: 0.216841}

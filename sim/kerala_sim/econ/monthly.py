@@ -221,6 +221,8 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
         ex = ex * np.asarray(export_factor, float)[None, :]
         out["export_by_cp"] = ex[:, :, None] * external.partners_for(ecal, plan.year)[None, :, :]       # (D, C, P)
         out["export_sector_idx"] = [int(j) for j in ecal.sector]
+    if plan.year >= int((load() or {}).get("imports_by_good_from", 9999)):
+        out["imports_by_good"] = True                                             # A-TR-3: the imports engine posts the non-rice imports from here on
     out["export_by_commodity"] = ex
     out["export"] = ex.sum(axis=1)
     by_sector = np.zeros_like(value)
@@ -266,7 +268,8 @@ def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
     else:
         for j, s in enumerate(SECTORS):
             add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
-    add("import", "firm", "row", mo["import_other"][draw])
+    if not mo.get("imports_by_good"):
+        add("import", "firm", "row", mo["import_other"][draw])
     add("transfer:remittance", "row", "hh", mo["remittance"][draw])
     return rows
 
