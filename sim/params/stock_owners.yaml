@@ -16,7 +16,8 @@ version: 1
 # engine carries Rs 20.62 crore at 1951 (econ.year["reserves"]); it is listed, not changed.
 stocks:
   rbk_notes:
-    owner: money
+    owner: money                 # until 1956-01; from `ledger_owner_from` the RBK's ledger currency is the owner (A-RB-4): the money engine reads it
+    ledger_owner_from: 1956
     ledger: {institution: rbk, instrument: currency, sub: main}
     getter: money_notes          # money.month.rbk_notes_crore x 100
     unit: Rs lakh

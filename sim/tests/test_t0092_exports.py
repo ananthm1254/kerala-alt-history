@@ -129,8 +129,10 @@ def test_rubber_late_share_from_1956_only():
     assert r56 / r55 == pytest.approx(0.95 / 0.15)
     assert E.partners_for(cal, 1955)[k, 0] == pytest.approx(0.85)
     assert E.partners_for(cal, 1956)[k, 0] == pytest.approx(0.95)
-    others = [i for i in range(len(COMMODITIES)) if i != k]
+    moved = ("rubber", "coconut_oil", "copra", "pepper")                      # A-TR-2 (T-0105): the port tables move these partner rows from 1956
+    others = [i for i, g in enumerate(COMMODITIES) if g not in moved]
     np.testing.assert_array_equal(E.partners_for(cal, 1956)[others], cal.partner[others])
+    np.testing.assert_array_equal(E.partners_for(cal, 1955), cal.partner)
 
 
 def test_cover_counts_non_india_imports_from_1956():

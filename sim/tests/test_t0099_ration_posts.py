@@ -64,10 +64,14 @@ def _closed(led, label="1956-01"):
 
 def test_sale_moves_notes_and_deposits():
     led = _ledger()
+    before_rbk, before_gov_dep = led.balance("rbk", "currency"), led.balance("rbk", "deposits", sub="gov_treasury")
     led.apply([{"kind": "sales:ration", "frm": "hh", "to": "gov", "amount_lakh": 100.0}], "1956-01")
     assert led.balance("hh", "currency") == pytest.approx(300.0 - 100.0 * CASH)
     assert led.balance("hh", "deposits") == pytest.approx(5000.0 - 100.0 * (1 - CASH))
-    assert led.balance("gov", "currency") == pytest.approx(100.0 * CASH)
+    # A-RB-3 (T-0105): from 1956-01 the treasury holds no notes: the notes are retired at the Reserve Bank and the treasury is credited there
+    assert led.balance("gov", "currency") == pytest.approx(0.0)
+    assert led.balance("rbk", "currency") == pytest.approx(before_rbk - 100.0 * CASH)
+    assert led.balance("rbk", "deposits", sub="gov_treasury") == pytest.approx(before_gov_dep + 100.0)
 
 
 def test_sale_and_procurement_close():

@@ -23,6 +23,8 @@ The two identities this module is built around (checked on the approved 1955 run
 """
 from __future__ import annotations
 
+from . import balances as goods_balances
+
 # -------------------------------------------------------------------------------------------------- the kind table
 # One line per post kind, or per longest prefix (a trailing ":"). `_blocks` returns the report blocks a kind feeds;
 # a kind absent here is `unclassified`. A new post kind is one line.
@@ -253,7 +255,12 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
     reserves_change = None
     if reserves is not None and prev_reserves_lakh is not None:
         reserves_change = float(reserves) - float(prev_reserves_lakh)
+    live = goods_balances.live_goods(posts, channels)
     external = {
+        "exports_by_good": {g: c["exports"] for g, c in live["goods"].items() if c["exports"]},
+        "imports_by_good": {g: c["imports"] for g, c in live["goods"].items() if c["imports"]},
+        "exports_by_partner": live["by_partner"]["exports"],
+        "imports_by_partner": live["by_partner"]["imports"],
         "exports_by_sector": exports_by_sector,
         "exports": exports,
         "imports_by_payer": imports_by_payer,
@@ -346,6 +353,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "income": income,
         "government": government,
         "external": external,
+        "goods_balance": live["goods"],
         "expenditure": expenditure,
         "stocks": stocks,
         "welfare": welfare,

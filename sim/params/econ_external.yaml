@@ -53,8 +53,8 @@ extra_commodities:
 partners_extra:
   coffee: [0.90, 0.00, 0.00, 0.10]
   cardamom: [0.30, 0.05, 0.05, 0.60]
-  spices_other: [0.50, 0.10, 0.05, 0.35]
-  coconut_other: [0.80, 0.10, 0.00, 0.10]
+  spices_other: [0.65, 0.05, 0.00, 0.30]             # A-TR-2: ginger two-thirds India, arecanut only India, turmeric and the rest abroad
+  coconut_other: [0.98, 0.02, 0.00, 0.00]            # A-TR-2: nuts, punnac and the rest of the coconut line go to India
   timber: [0.80, 0.05, 0.00, 0.15]
   mineral_sands: [0.10, 0.00, 0.00, 0.90]
   traditional_mfg: [0.60, 0.25, 0.00, 0.15]
@@ -67,6 +67,11 @@ partners_extra:
 # foreign export). The 0.15 above stays for 1948-55, so the approved years reproduce.
 late:
   rubber: {from: 1956, export_share: 0.95, partners: [0.95, 0.02, 0.00, 0.03]}
+  # A-TR-2 (T-0105 step 2, weak: shares, not values, are taken from the port tables of research/real-kerala-india-trade-1950s.md): coconuts, coconut oil,
+  # copra and arecanut went only to Indian ports; pepper one-third to India. Export shares as in the rows above; only the partners move, from 1956.
+  coconut_oil: {from: 1956, export_share: 0.35, partners: [0.98, 0.02, 0.00, 0.00]}
+  copra: {from: 1956, export_share: 0.10, partners: [0.98, 0.02, 0.00, 0.00]}
+  pepper: {from: 1956, export_share: 0.85, partners: [0.33, 0.00, 0.00, 0.67]}
 
 # A-EC-G6 (C): the manufactured-export hook. No policy is on: multiplier 1.0 and export_share_slope 0.0 reproduce the
 # row above. A later export-credit policy raises the manufactures line by setting `multiplier` (applied to the line's

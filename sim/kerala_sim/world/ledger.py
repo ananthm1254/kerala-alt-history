@@ -136,7 +136,23 @@ class Ledger:
             return self._leg(kind, "rbk", "gov", amount, "deposits", "increase", "gov_treasury", "treasury"), "rbk"
         return self._leg(kind, "bank", who, amount, "deposits", "increase"), "bank"
 
-    def _pay_legs(self, post: dict, rule: dict) -> list[dict]:
+    label_hint: str | None = None          # the month being closed or sheeted (set by the ledger and rbk engines), for rules that start in a given month
+
+    def _cash_via_rbk(self, label: str | None) -> bool:
+        """A-RB-3 (T-0105 step 6): from `cash_via_rbk_from` the treasury holds no notes. What households pay it in notes goes back to the Reserve Bank
+        (the notes are retired) and the treasury is credited in its deposit there; what it pays out in notes is issued by the Reserve Bank against that deposit."""
+        start = (self._legs or {}).get("cash_via_rbk_from")
+        lbl = label or self.label_hint
+        return bool(start and lbl and lbl >= str(start))
+
+    def currency_board(self, label: str | None) -> bool:
+        """A-RB-4 (T-0105 8b): from `currency_board_from` the notes in issue are the RBK's ledger currency alone (backed by reserves, fiduciary 0): the money engine
+        keeps no price-level rule for them, so they change only through the posted flows (the treasury's cash legs, a run)."""
+        start = (self._legs or {}).get("currency_board_from")
+        lbl = label or self.label_hint
+        return bool(start and lbl and lbl >= str(start))
+
+    def _pay_legs(self, post: dict, rule: dict, label: str | None = None) -> list[dict]:
         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
         cash = 0.0
@@ -159,8 +175,15 @@ class Ledger:
             direction = "decrease" if out_issuer == "bank" else "increase"
             legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
         if cash > 0.0:
-            legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
-                        else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+            if cash_payer and payee == "gov" and self._cash_via_rbk(label):
+                legs.append(self._leg(kind, "hh", "rbk", cash, "currency", "decrease"))
+                legs.append(self._payee_leg(kind, "gov", cash)[0])
+            elif (not cash_payer) and payer == "gov" and self._cash_via_rbk(label):
+                legs.append(self._payer_leg(kind, "gov", cash)[0])
+                legs.append(self._leg(kind, "hh", "rbk", cash, "currency", "increase"))
+            else:
+                legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
+                            else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
         return legs
 
     def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
@@ -185,7 +208,7 @@ class Ledger:
             return []
         typ = rule.get("type")
         if typ == "pay":
-            return self._pay_legs(post, rule)
+            return self._pay_legs(post, rule, label)
         if typ == "legs":
             return self._explicit_legs(post, rule)
         return []                                             # own, leg, open
@@ -304,6 +327,7 @@ class Ledger:
         """
         if label not in self._posts_by_label:
             self._posts_by_label[label] = []
+        self.label_hint = label
         if self._legs is not None:
             with_legs: list[dict] = []
             for p in posts:

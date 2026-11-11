@@ -19,7 +19,7 @@ from pathlib import Path
 from ..accounts import month_accounts, year_accounts
 from ..contract import BaseEngine, Result, Tick
 
-CHANNELS = ("econ_m.sector_month", "households.month", "labour.month", "rbk.sheet", "ledger.balances")
+CHANNELS = ("econ_m.sector_month", "households.month", "labour.month", "rbk.sheet", "ledger.balances", "agriculture.food", "plantations.output")
 
 
 class Accounts(BaseEngine):

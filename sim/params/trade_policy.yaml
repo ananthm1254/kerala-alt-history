@@ -1,0 +1,24 @@
+# T-0105 step 5 (A-TR-5, weak): trade policy. Everything is zero or off, so nothing changes until a year's proposal sets a value.
+# Read by the `imports` engine (kerala_sim/world/engines/imports.py) from 1956-01.
+#
+# tariff:  {good: rate}   ad valorem on the import good. The home price rises by the rate, the quantity bought falls by (1 + rate) ** -elasticity,
+#          and the duty (rate x the value that still comes in) is paid by the importing firms to the treasury as `tax:tariff`.
+# quota:   {good: lakh}   a cap on the good's value imported in a month (a licence ceiling); the part above it is not bought.
+# export_duty: {good: rate}  an extra duty on the good's exports (`tax:export_duty` firm -> gov, ref trade_policy), beside the windfall duty of the
+#          commodities engine, whose rule and rate stay in params/commodities (the windfall is a price-triggered duty on three goods; this is a fixed one on any export good).
+#          Exports are not reduced (no supply response is built; the elasticity of exports to a duty is not established).
+# elasticity: price elasticity of the quantity imported, by good (positive numbers). WEAK: no source in research/real-trade-targets-1950s.md
+#          or real-kerala-india-trade-1950s.md; food and fuel low, manufactures and machinery higher.
+tariff: {}
+quota: {}
+export_duty: {}
+elasticity:
+  sugar: 0.4
+  other_food: 0.5
+  cloth: 0.8
+  kerosene_fuel: 0.3
+  fuel_inputs: 0.2
+  raw_cashew: 0.3
+  machinery: 0.6
+  intermediates: 0.5
+  other_consumer: 1.0

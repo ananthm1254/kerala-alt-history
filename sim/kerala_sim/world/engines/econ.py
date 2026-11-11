@@ -49,7 +49,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
+    reads = ("~rbk.sheet", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -62,6 +62,8 @@ class EconAnnual(BaseEngine):
         self.crop_ratio: dict = {}               # A-EC-G5b: year -> the crop sectors' realised/planned ratios, kept so a rebuilt model replays them
         self.replay_labour: dict = {}            # A-EC-G8: year -> {pop, wpr, literacy} the year was planned with (replay.json), put back on a rebuilt model
         self._plan_year: int | None = None       # the year make_plan is planning (the gate of the replay)
+        self.replay_ca: dict = {}                # A-RB-1: year -> the planned current account / GDP the year was planned with (the closure on the RBK sheet's reserves)
+        self.replay_interest: dict = {}          # A-FL-5b: year -> the budget interest (Rs crore) the year was planned with, from the government's debt service
         self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
         self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
 
@@ -100,6 +102,10 @@ class EconAnnual(BaseEngine):
             nxt = self.model.core.year + 1
             if nxt in self.replay_debt and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
                 self._set_debt(self.replay_debt[nxt])      # A-FL-5: the debt that year was planned with
+            if nxt in self.replay_ca and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
+                self.model.ov["ca_gdp"] = np.full(self.model.D, self.replay_ca[nxt])
+            if nxt in self.replay_interest and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
+                self.model.policy.setdefault("fiscal", {})["interest_crore"] = self.replay_interest[nxt]
             s = self.model.advance()
             self.states[self.model.core.year] = s
             self._apply_losses(self.model.core.year)          # a rebuilt model replays the losses of the years it closes (T-0055 X01)
@@ -256,6 +262,7 @@ class EconAnnual(BaseEngine):
                     })
 
         self._debt_from_ledger(world, y)
+        self._closure_from_rbk(world, y)
         split = world.mode_of("econ_m", y) == "native"
         if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
             self._labour_from_demography(world, y, pre)
@@ -282,6 +289,11 @@ class EconAnnual(BaseEngine):
             return
         if self.model is None or self.model.core.year != y - 1:
             return
+        if y in self.replay_debt:                    # decided in January of the year (live, or loaded from the store): a re-plan after a load takes it, not the later ledger
+            self._set_debt(self.replay_debt[y])
+            if y in self.replay_interest:
+                self.model.policy.setdefault("fiscal", {})["interest_crore"] = self.replay_interest[y]
+            return
         val = None
         try:
             b = world.get("~ledger.balances", self.key)
@@ -298,6 +310,33 @@ class EconAnnual(BaseEngine):
         crore = abs(val) / 100.0
         self._set_debt(crore)
         self.replay_debt[y] = crore
+        if y >= int(_load_adapters().get("econ", {}).get("interest_from_government_from", 9999)):
+            gov, dev = world.by_key.get("government"), world.by_key.get("development")
+            if gov is not None and hasattr(gov, "debt_service_lakh"):         # A-FL-5b: the service has one owner, the government's stocks
+                lakh = gov.debt_service_lakh(y) + float(getattr(dev, "interest_due", {}).get(y, 0.0))
+                self.model.policy.setdefault("fiscal", {})["interest_crore"] = lakh / 100.0
+                self.replay_interest[y] = lakh / 100.0
+
+    def _closure_from_rbk(self, world, y: int) -> None:
+        """A-RB-1 (T-0105 step 6): from the reserve policy's year the planned current account of the year is the currency-board rule on the RBK sheet's
+        reserves at the December close (`~rbk.sheet`, Rs lakh / 100), not the annual model's own `R` (which becomes a check value); kept in the replay store."""
+        import yaml
+        pol = yaml.safe_load((paths.SIM / "params" / "reserve_policy.yaml").read_text(encoding="utf-8"))
+        if y < int(pol["from"]) or self.model is None or self.model.core.year != y - 1 or getattr(self.model, "_ex_last", None) is None:
+            return
+        if y in self.replay_ca:                      # as for the debt: January's decision stands for a re-plan after a load
+            self.model.ov["ca_gdp"] = np.full(self.model.D, self.replay_ca[y])
+            return
+        try:
+            sheet = world.get("~rbk.sheet", self.key)
+        except (KeyError, ShadowLeak):
+            sheet = None
+        if not sheet or not sheet.get("active") or sheet.get("reserves_lakh") is None:
+            return
+        from ...econ import external
+        ca = external.closure_ca(self.model._ex_last, float(sheet["reserves_lakh"]) / 100.0, pol, y)
+        self.model.ov["ca_gdp"] = ca
+        self.replay_ca[y] = float(ca[0])
 
     def _set_debt(self, crore: float) -> None:
         """Put the public debt (Rs crore) on the fiscal state and keep the government's net financial assets at minus the debt (the model's
@@ -452,11 +491,11 @@ class EconAnnual(BaseEngine):
         """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
         per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
         years = set(self.crop_ratio) | set(self.replay_labour)
-        if years or self.replay_ledger or self.replay_debt:
+        if years or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
-            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y)} for y in sorted(years | set(self.replay_debt))}
+            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y)} for y in sorted(years | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca))}
             if self.replay_ledger:
                 store["ledger"] = sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"]))
             (folder / "replay.json").write_text(json.dumps(store), encoding="utf-8")
@@ -474,6 +513,8 @@ class EconAnnual(BaseEngine):
         self._plan_year = None
         self.replay_ledger = {}
         self.replay_debt = {}
+        self.replay_interest = {}
+        self.replay_ca = {}
         p = Path(folder) / "crop_ratio.json"
         if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
@@ -483,6 +524,10 @@ class EconAnnual(BaseEngine):
                 if y == "ledger":
                     self.replay_ledger = {e["id"]: e for e in v}
                     continue
+                if v.get("ca") is not None:
+                    self.replay_ca[int(y)] = v["ca"]
+                if v.get("interest") is not None:
+                    self.replay_interest[int(y)] = v["interest"]
                 if v.get("debt") is not None:
                     self.replay_debt[int(y)] = v["debt"]
                 if v.get("crop_ratio") is not None:

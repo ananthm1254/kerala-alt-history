@@ -34,6 +34,12 @@ cash_share:
 # notes move from the household to the seller; the rest of the purchase is paid from the household's deposits. Weak
 # for the same reasons as A-LD2 (an India stock ratio, not a Kerala payment split).
 
+# A-RB-3 (T-0105 step 6, T-0102 item 1): from this month the government holds no notes. A household's note payment to the treasury retires the notes at the
+# Reserve Bank and credits the treasury's deposit there; the notes the treasury pays out are issued against that deposit. Notes in issue are the RBK's figure only.
+cash_via_rbk_from: "1956-01"
+# A-RB-4 (T-0105 8b): from this month the notes in issue have one owner, the RBK's ledger currency (fiduciary 0): the money engine no longer sets them by the price level.
+currency_board_from: "1956-01"
+
 sides:                       # sub-accounts whose side the default (by institution and instrument) would get wrong
   - {institution: rbk, sub: gov_treasury, instrument: deposits, side: liability}
   - {institution: rbk, sub: bank_balances, instrument: reserves, side: liability}
