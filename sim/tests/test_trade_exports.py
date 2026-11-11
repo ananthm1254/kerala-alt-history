@@ -65,3 +65,22 @@ def test_posts_by_good_and_partner_and_published_total():
     assert sum(p["amount_lakh"] for p in posts) == pytest.approx(t["total_lakh"], rel=1e-6)
     com = w.get("commodities.month", "econ")["export_value_lakh"]
     assert com["rubber"] == pytest.approx(w.history["1956-02"]["posts"] and t["lines"]["rubber"]["lakh"], rel=0.15)     # last month's line at this month's price
+
+
+def test_partner_rows_follow_the_port_tables_from_1956():
+    from kerala_sim.econ import external
+    cal = external.calibrate("sovereign")
+    p55, p56 = external.partners_for(cal, 1955), external.partners_for(cal, 1956)
+    i = {g: COMMODITIES.index(g) for g in ("coconut_oil", "copra", "pepper", "coconut_other", "rubber")}
+    assert p56[i["coconut_oil"]][0] >= 0.95 and p56[i["copra"]][0] >= 0.95 and p56[i["coconut_other"]][0] >= 0.95
+    assert p56[i["pepper"]][0] == pytest.approx(0.33)
+    assert p55[i["coconut_oil"]][0] == pytest.approx(0.70) and p55[i["pepper"]][0] == pytest.approx(0.20)       # 1955 unchanged
+
+
+def test_rice_import_split_from_1956():
+    from kerala_sim.world.engines.agriculture import rice_import_posts
+    old = rice_import_posts("1955-06", 100.0)
+    assert old == [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": 100.0}]
+    new = rice_import_posts("1956-06", 100.0)
+    assert sum(p["amount_lakh"] for p in new) == pytest.approx(100.0)
+    assert {(p["frm"], p["partner"]) for p in new} == {("gov", "rest_of_world"), ("firm", "india")}
