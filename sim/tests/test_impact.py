@@ -22,5 +22,5 @@ def test_no_change_is_zero_and_override_moves_something():
     assert all(r["diff"] in (0.0, None) and r["sd"] in (0.0, None) for r in res["rows"])
     assert any(r["base"] is not None for r in res["rows"])
     res = I.impact(paths.RUNS / W1955, "1956-01", "1956-02", 2, STEER,
-                   override=I.parse_override("world_adapters.yaml=econ: {mode: sovereign}"))      # same value: still no change
+                   override=[I.parse_override("world_adapters.yaml=econ: {mode: sovereign}")])      # same value: still no change
     assert all(r["diff"] in (0.0, None) for r in res["rows"])

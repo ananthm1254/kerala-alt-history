@@ -462,6 +462,8 @@ class Development(BaseEngine):
             "revenue": {str(k): v for k, v in self.revenue.items()},
             "interest_due": {str(k): v for k, v in self.interest_due.items()},
         }
+        if getattr(self, "_recap_done", None) is not None:      # T-0104 step 4b: without it a loaded World applied the budget's recapitalisation again
+            data["recap_done"], data["recap_amt"] = self._recap_done, getattr(self, "_recap_amt", 0.0)
         (folder / "development.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -474,6 +476,8 @@ class Development(BaseEngine):
             self.ledger = data.get("ledger", [])
             self.revenue = {int(k): float(v) for k, v in data.get("revenue", {}).items()}
             self.interest_due = {int(k): float(v) for k, v in data.get("interest_due", {}).items()}
+            if "recap_done" in data:
+                self._recap_done, self._recap_amt = data["recap_done"], float(data.get("recap_amt", 0.0))
             if "interest_due" not in data and self.state:
                 # a World saved before T-0048 item 8: rebuild what the kit computed (T-0052 item 7). Kept apart from
                 # `interest_due` so that re-saving the World unrun reproduces the saved files (test_approve_1951_parity)

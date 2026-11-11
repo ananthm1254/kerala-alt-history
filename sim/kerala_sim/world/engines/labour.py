@@ -175,7 +175,7 @@ class Labour(BaseEngine):
             self.cpi_base = cpi
         cpi_rel = cpi / self.cpi_base
         p = self.cfg["bargain"]
-        view = world.by_key["econ"].plan_view(world, tick.year)
+        view = world.by_key["econ"].plan_view(world, tick.year, replan=tick.year >= 1956)      # T-0104 step 4b: a World loaded mid-year re-makes the plan (the saved workers were last year's until the first monthly update)
         if view is not None:                                    # the plan's workers by sector; kept (and saved) because a World loaded mid-year has no published plan
             self.emp_sector = (np.asarray(view.plan.core.L, float)[0] * 1000.0).tolist()
             if tick.label >= self.cfg["labour_force"].get("sync_from", "9999") and view.year != self.emp_year:
@@ -347,6 +347,9 @@ class Labour(BaseEngine):
              "cap_hist": {k: list(v) for k, v in self.cap_hist.items()}}
         if self.wa_emp is not None:
             d["emp_year"], d["wa_emp"] = self.emp_year, self.wa_emp
+        late = {n: self.cfg["units"][n] for n in (self.cfg.get("late_units") or {}) if n in self.cfg["units"]}
+        if late:                                         # T-0104 step 4b: units opened after the handover (A-LB-11) live in cfg, not in self.units
+            d["late_cfg"] = late
         (folder / "labour.json").write_text(json.dumps(d), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -355,6 +358,8 @@ class Labour(BaseEngine):
             return
         d = json.loads(p.read_text(encoding="utf-8"))
         self.units, self.cpi, self.cpi_base = d["units"], d["cpi"], d["cpi_base"]
+        for n, u in (d.get("late_cfg") or {}).items():
+            self.cfg["units"][n] = u
         self.offsets, self.clashes, self.agri_w = d["offsets"], d["clashes"], d["agri_w"]
         self.agri_d = deque(d["agri_d"], maxlen=int(self.cfg["bargain"]["agri_window"]))
         self.wa_ref, self.lf_ref, self.lf_wa, self.m52 = d["wa_ref"], d["lf_ref"], d["lf_wa"], d["m52"]

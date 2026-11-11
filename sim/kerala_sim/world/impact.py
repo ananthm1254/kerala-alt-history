@@ -118,8 +118,8 @@ def run_arm(task: tuple) -> dict:
     from . import steer as S
     from .canon import CanonSource
     from .. import paths
-    if override:
-        _install_override(*override)
+    for ov in override or ():                         # a list of (params file, mapping)
+        _install_override(*ov)
     pub: dict[str, str] = {}
     orig_merge = R._merge_result_into_record
 
@@ -168,6 +168,8 @@ def impact(from_dir: Path, first: str, last: str, seeds: int, steer_file: Path, 
     root = Path(root) if root is not None else paths.RUNS
     canon = S.load_file(Path(steer_file))["seeds"]["canon"] if seed0 is None else seed0
     seed_list = [canon + i for i in range(seeds)]
+    if override is not None and override and not isinstance(override[0], tuple):
+        override = [override]                           # one (file, mapping) pair
     tasks = [(str(from_dir), str(steer_file), s, last, str(root), ov) for ov in (None, override) for s in seed_list]
     procs = procs if procs is not None else max(1, min(len(tasks), (os.cpu_count() or 2) - 1))
     if procs <= 1:

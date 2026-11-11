@@ -177,11 +177,11 @@ def cmd_diff(args):
 def cmd_impact(args):
     from . import impact as I
     first, last = args.months
-    override = I.parse_override(args.override) if args.override else None
+    override = [I.parse_override(o) for o in args.override] if args.override else None
     if args.ref:
         raise SystemExit("impact --ref is not built; use --override")
     res = I.impact(Path(args.from_world), first, last, args.seeds, Path(args.steer), override=override, procs=args.procs)
-    txt = I.report(res, title=args.override or "no change")
+    txt = I.report(res, title="; ".join(args.override) if args.override else "no change")
     print(txt)
     if args.out:
         Path(args.out).write_text(txt, encoding="utf-8")
@@ -322,7 +322,7 @@ def main(argv=None):
     p_imp.add_argument("--months", nargs=2, required=True, metavar=("FIRST", "LAST"))
     p_imp.add_argument("--seeds", type=int, default=5)
     p_imp.add_argument("--steer", required=True, help="Steering file (a scratch one for years without a canon file)")
-    p_imp.add_argument("--override", default=None, help="<params file>=<yaml snippet or file>; omitted: no change")
+    p_imp.add_argument("--override", action="append", default=None, help="<params file>=<yaml snippet or file>, repeatable; omitted: no change")
     p_imp.add_argument("--ref", default=None, help="not built")
     p_imp.add_argument("--procs", type=int, default=None)
     p_imp.add_argument("--out", default=None)

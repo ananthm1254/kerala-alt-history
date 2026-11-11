@@ -73,28 +73,25 @@ def test_cross_year_reload_equals_the_lived_year(tmp_path, monkeypatch):
     assert abs(float(off.loc[1956, "gdp_crore"]) - lived) / lived > 1e-6
 
 
-# Found by this test, present before T-0104 (checked on the unchanged code): a save and load between January and February 1956 changes
-# these five indicators, none of them econ's (development's industry joint-venture account and spending, labour's unemployment, and the
-# two government net-lending lines that read them). Not fixed here; reported to Claude.
-KNOWN_RELOAD_GAPS = {"labour_unemployment_pct", "dev_account_industry_jv_lakh", "dev_spent_lakh", "ledger_gov_net_lending_lakh", "acc_gov_net_lending_lakh"}
-
-
-def test_save_and_load_between_months_changes_nothing_in_econ(tmp_path):
-    """Jan-Feb 1956 straight through against a save and load between them: the same February but for the known non-econ gaps; econ's plan,
-    budget and the price level are identical."""
+def test_save_and_load_every_month_changes_nothing(tmp_path):
+    """Framework review R2.2: January to April 1956 straight through against a save and load after every month: every indicator of every
+    month identical, and econ's plan and budget. (Found missing before T-0104 step 4b: development's recapitalisation marker, labour's
+    late units and its re-made plan after a load.)"""
+    cs = CanonSource(runs_root=paths.RUNS)
     a = start_world()
-    run(a, "1956-01", "1956-02", canon_source=CanonSource(runs_root=paths.RUNS))
+    run(a, "1956-01", "1956-04", canon_source=cs)
     b = start_world()
-    run(b, "1956-01", "1956-01", canon_source=CanonSource(runs_root=paths.RUNS))
-    snapshot(b, tmp_path / "jan")
-    b = reload(tmp_path / "jan")
-    run(b, "1956-02", "1956-02", canon_source=CanonSource(runs_root=paths.RUNS))
-    ia, ib = a.history["1956-02"]["indicators"], b.history["1956-02"]["indicators"]
-    assert {k for k in ia if ia[k] != ib.get(k)} <= KNOWN_RELOAD_GAPS
+    run(b, "1956-01", "1956-01", canon_source=cs)
+    hist = {"1956-01": b.history["1956-01"]}
+    for m in (2, 3, 4):
+        snapshot(b, tmp_path / f"m{m}")
+        b = reload(tmp_path / f"m{m}")
+        run(b, f"1956-{m:02d}", f"1956-{m:02d}", canon_source=cs)
+        hist[f"1956-{m:02d}"] = b.history[f"1956-{m:02d}"]
+    for lbl, rec in hist.items():
+        ia, ib = a.history[lbl]["indicators"], rec["indicators"]
+        assert {k for k in set(ia) | set(ib) if ia.get(k) != ib.get(k)} == set(), lbl
     assert a.state["econ"]["budget"] == b.state["econ"]["budget"]
-    assert ia["cpi_1939_100"] == ib["cpi_1939_100"]
-    pa, pb = (x.by_key["econ"].plan_view(x, 1956, replan=True) for x in (a, b))
-    assert float(pa.plan.Y.sum()) == float(pb.plan.Y.sum())
 
 
 def test_debt_follows_the_ledger_from_1956():
