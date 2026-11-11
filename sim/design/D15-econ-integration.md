@@ -394,9 +394,11 @@ All from 1956-01; 1947-55 replay unchanged (the econ fixture differs only in 195
   rule did not fire); currency share 40.5% (Ceylon 36-41).
 
 **Open, for the 1956 run review or phase 3**
-1. Money / GDP 15.0% (Ceylon 18.7-23.7% for context only: comparators are guides, not targets, user 2026-11-11); notes fall 27% in 1956. Cause: the treasury's posted surplus
-   (+802 lakh net lending) sits at the RBK, so it withdraws notes. The posted government flows do not yet follow the
-   budget (a phase 3 item: the months sum to the year).
+1. ~~Money / GDP 15.0%; notes fall 27%.~~ Fixed by T-0105 step 9 (A-FL-6 to 9): the food department now pays for the
+   private rice from India, budget heads are posted in full, state-enterprise revenue is posted. 1956 treasury net lending
+   -47 lakh (was +802; -215 without the Stabilisation Fund's own +168), within 49 lakh of the budget. Money / GDP 17.2%,
+   currency share 36.1%, deposits 6,121 lakh, cover 10.3 months on non-India imports. The budget's own +81 is the ration
+   line (forecast 449 at the old issue price; outturn 103 under cost recovery): a fiscal result, left as is.
 2. Rubber's export value is about 5 times the real one (plantation unit values, T-0103): India exports look high.
 3. Deposits are seasonal (a mid-year dip to about 3,850 lakh).
 4. Phase 3 next (demand-led months, realised years for all sectors), then 4-7.
