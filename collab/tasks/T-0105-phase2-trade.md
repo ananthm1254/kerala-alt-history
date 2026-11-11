@@ -76,15 +76,23 @@ research file has them). Test: a cloth tariff lowers cloth imports.
 1. `external.step` takes reserves from the RBK sheet at the December close (via the replay store), not its own `R`;
    econ's `reserves` and `notes` become check values (`stock_owners.yaml`).
 2. `ca_next = (money demand growth + cover build - capital inflow) / Y`: money demand = `k x` nominal GDP (`k` from
-   the research file's money over income for Ceylon/India, 1955), cover build = `kappa x (target - R)` with
-   `reserve_policy.cover_target_months` and `kappa` as policy parameters (the user sets them in the 1956 proposal;
-   default the current 4.0 and 0.20 so nothing moves until then). The peg (`reserve_policy.peg_rate`, 1.0 = par with
-   the Indian rupee) is a parameter that scales import and export prices; a devaluation is a parameter change from a
-   month.
-3. The treasury's notes (T-0102 item 1): the government receives and pays through its deposit at the RBK, not in notes;
+   the research file section 8: money over income 18.7-23.7%, Ceylon), cover build = `min(kappa x (target - R),
+   cap x Y)`. User decision 2026-11-11 (`state/decisions.md`), in `params/reserve_policy.yaml`: target 9 months of
+   non-India imports (12 from 1961), `kappa` 0.25, `cap` 0.02 of GDP.
+3. **The RBK's policy rule** (new, in the `rbk` engine or a small `rbk_policy` step in the decide phase; monthly
+   review, decisions published as `rbk.policy` and as events): the peg `peg_rate` (1.0 = par with the Indian rupee)
+   scales import and export prices from the month after a change.
+   - cover under 4 months: tighten (the money engine's bank rate +1 point; import licences: a quota cut on consumer
+     imports of step 5), once a quarter while it lasts;
+   - cover under 4 months for two quarters after tightening, or Kerala's CPI up 10% more than its partners' (India's
+     WPI as the proxy) since the last setting: devalue by 10%, or 20% if cover is under 3 months;
+   - cover over 15 months: no revaluation; ease licences and report the sterilised share (Stabilisation Fund, RBK
+     securities).
+   A devaluation of 20% or more writes a `run_review_flag`. Tests for each branch on synthetic sheets.
+4. The treasury's notes (T-0102 item 1): the government receives and pays through its deposit at the RBK, not in notes;
    households' note payments to the government move notes back to the RBK. Notes in issue = the RBK's figure only.
-4. Sterilisation: the Stabilisation Fund's share of the windfall (already built) is reported beside the reserve gain.
-5. Tests: the change in RBK reserves equals the overall balance each month (already true; kept); a rubber boom raises
+5. Sterilisation: the Stabilisation Fund's share of the windfall (already built) is reported beside the reserve gain.
+6. Tests: the change in RBK reserves equals the overall balance each month (already true; kept); a rubber boom raises
    reserves and notes; a higher cover target raises next year's planned surplus; reload test passes.
 
 ## Step 7. Close
