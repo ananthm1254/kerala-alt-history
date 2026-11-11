@@ -252,7 +252,7 @@ def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
     add("gov_purchase:budget", "gov", "firm", mo["gov_purchase"][draw])
     add("transfer:other", "gov", "hh", mo["transfer"][draw])
     if "foreign_service" in mo:
-        add("import", "gov", "row", mo["foreign_service"][draw], ref="foreign_service")          # A-FL-4: paid in foreign exchange (ledger_legs: import)
+        add("services:foreign", "gov", "row", mo["foreign_service"][draw])          # A-FL-4: a current payment for services, in foreign exchange (ledger_legs: services:)
     for j, s in enumerate(SECTORS):
         add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
     add("import", "firm", "row", mo["import_other"][draw])

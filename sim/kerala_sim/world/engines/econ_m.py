@@ -64,7 +64,7 @@ class EconMonthly(BaseEngine):
     phase = "market"
     reads = BASE_READS
     writes = ("econ_m.month", "econ_m.sector_month", "econ_m.inputs_applied")
-    posts = ("wage:", "tax:", "gov_purchase:", "transfer:", "export", "import")
+    posts = ("wage:", "tax:", "gov_purchase:", "transfer:", "services:", "export", "import")
 
     def __init__(self, inputs: list | None = None, impacts: dict | None = None, cfg: dict | None = None) -> None:
         self._year: int | None = None

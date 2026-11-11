@@ -19,6 +19,6 @@ def test_switch_is_1956():
 def test_foreign_service_posts_in_1956():
     w = S.load_world(S.load_file(STEER), 1956, runs_root=paths.RUNS)
     run(w, "1956-01", "1956-03", canon_source=CanonSource(runs_root=paths.RUNS))
-    posts = [p for r in w.history.values() for p in r["posts"] if p.get("ref") == "foreign_service"]
-    assert len(posts) == 3 and all(p["frm"] == "gov" and p["to"] == "row" and p["kind"] == "import" for p in posts)
+    posts = [p for r in w.history.values() for p in r["posts"] if p["kind"] == "services:foreign"]
+    assert len(posts) == 3 and all(p["frm"] == "gov" and p["to"] == "row" and True for p in posts)
     assert 2.0 < posts[0]["amount_lakh"] < 5.0          # about 36 lakh a year

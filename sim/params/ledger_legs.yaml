@@ -64,6 +64,7 @@ overdraft_ok:
 # engine, then a rule naming the instrument. `cash: true` applies the A-LD2 split when the payee is a household.
 rules:
   - {kind: "import", type: pay, why: "paid in foreign exchange: gov treasury and rbk reserves fall"}
+  - {kind: "services:", type: pay, why: "T-0104 A-FL-4: services bought abroad (foreign service, dues), paid in foreign exchange: gov treasury and rbk reserves fall; a current-account item, not trade"}
   - {kind: "export", type: pay, why: "T-0051: exports by sector, paid by the rest of the world in foreign exchange (rbk reserves rise)"}
   - {kind: "tax:", type: pay}
   - {kind: "wage:", type: pay, cash: true}
