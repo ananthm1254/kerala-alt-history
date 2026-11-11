@@ -375,3 +375,28 @@ Where its items and this plan meet, one build serves both; nothing is built twic
 | R5 | a switch registry | each new gate here is a `_from` parameter, as now | not built here; the gates added are listed in the task reports so R5 can collect them |
 | D1 | save econ's arrays, no rebuild | T-0104 step 1 is review option (a), the small step | D1 later; the replay store is then retired |
 | X5 | politics sees growth once a year | phase 3 (realised months) | not here |
+
+## 9. Status, 2026-11-11: phases 0-2 built (Claude)
+Branch `builds/T-0087` (rebased on main 2026-11-11), nothing pushed. Full suite 1098 passed, the one known failure.
+All from 1956-01; 1947-55 replay unchanged (the econ fixture differs only in 1956-60, checked).
+- **T-0104 (phase 1 finished; review X3, R1, R2.2):** `world impact`; econ replay store (A-EC-G8, revised 1952-55
+  estimates in `params/econ_revised_1952_1955.json`, dated notes on the 1953-55 year pages); public debt from the
+  ledger (A-FL-5) with interest owned by the government engine (A-FL-5b); deposits from the ledger's flows (A-BK-9b);
+  foreign service posted as `services:foreign` (A-FL-4); three save/load gaps fixed (development recap, labour).
+- **T-0105 (phase 2, absorbs T-0093):** exports by good with prices and volumes, partner on every post (A-TR-1);
+  India trade from the port tables (A-TR-2, research `real-kerala-india-trade-1950s.md`); imports by nine goods from
+  an `imports` engine (A-TR-3); live balances in `accounts`; trade policy settings, all off (A-TR-5); the closure on
+  the RBK's reserves with the user's reserve policy and an `rbk_policy` engine (A-RB-1 to 3); the ration price reset
+  to cost (A-RT9b), notes from the RBK (A-RB-4), loans without the same-month multiplier (A-BK-9c), price exposure
+  sees the 1956 lines (A-TR-6). Reports: `collab/reports/T-0104.md`, `T-0105.md`.
+- **1956 with everything on (10 seeds, test steering, not canon):** exports 23.6% of GDP, imports 25.0%, balance
+  -1.4%; import mix food 41%, textiles 14%, fuel 8%, machinery 10%; cover 10.2 months on non-India imports (the RBK
+  rule did not fire); currency share 40.5% (Ceylon 36-41).
+
+**Open, for the 1956 run review or phase 3**
+1. Money / GDP 15.0% against Ceylon's 18.7-23.7%; notes fall 27% in 1956. Cause: the treasury's posted surplus
+   (+802 lakh net lending) sits at the RBK, so it withdraws notes. The posted government flows do not yet follow the
+   budget (a phase 3 item: the months sum to the year).
+2. Rubber's export value is about 5 times the real one (plantation unit values, T-0103): India exports look high.
+3. Deposits are seasonal (a mid-year dip to about 3,850 lakh).
+4. Phase 3 next (demand-led months, realised years for all sectors), then 4-7.
