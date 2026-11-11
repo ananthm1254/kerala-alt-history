@@ -306,8 +306,10 @@ are unchanged. Full suite on the merged branch: 1053 passed, one known failure
 3. Public debt from the ledger (2,418 against econ's 958 lakh): a published series, so the user decides.
 4. T-0097's two unexplained items: interest posted 74 against a budget 28; about 150 lakh of budget spending with no
    post. Step 3 of T-0103.
-5. The budget deficit for 1955 was quoted as 265 lakh (0.49% of GDP) in §2 and found as 55 in the saved state: not
-   reconciled.
+5. ~~The budget deficit for 1955 was quoted as 265 lakh (0.49% of GDP) in §2 and found as 55 in the saved state: not
+   reconciled.~~ Settled by T-0104 step 2: 55 is `econ.budget`'s revenue-account deficit; the posted treasury net
+   lending is −1,804, of which 1,554.9 is rice imports (−249 without them, the source of the "265"). Quote 55 and
+   −1,804 with their names; the 265 is dropped.
 
 **Phase 2** started as T-0103 (`collab/tasks/T-0103-commodity-balances.md`): one long Sonnet session, step by step
 (inventory, a read-only balances module, the two budget items), in the worktree `C:\Users\anant\kerala-oc\T-0103`,
