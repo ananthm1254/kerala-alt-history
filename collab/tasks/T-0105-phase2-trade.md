@@ -1,0 +1,93 @@
+status: draft (sent to the T-0104 worker after T-0104 closes)
+runner: the same Sonnet session as T-0104; worktree C:\Users\anant\kerala-oc\T-0104, branch sn/T-0104
+created: 2026-11-11 by Claude
+
+# T-0105: D15 phase 2: trade from commodity balances, surpluses into the RBK's reserves (absorbs T-0093)
+
+## Goal
+From **1956-01**, exports and imports come from goods (volumes, prices, home use), not from shares of value added and
+the absorption residual; the RBK sheet is the only reserve figure; the planned current account follows a currency-board
+rule with the user's reserve policy. 1947-55 replay bit for bit. Design: `sim/design/D15-econ-integration.md` section 6
+"Phase 2" and the user decisions in section 7 (trade of Ceylon's order; trade with India is foreign trade; maximum
+reserve cover, an undervalued peg). Use `world impact` (T-0104 step 0) for every step's check, and the replay store
+(T-0104 step 1) for any per-year value econ must keep across a load. Same rules as T-0104 (scratch steering, scratch
+runs root, commit per step, report in `collab/reports/T-0105.md`).
+
+## Checked facts
+- Exports: `econ/external.py` `exports()` 119-130 (VA x share, `late` rows, `active_from`); monthly in
+  `econ/monthly.py` 214-222 (`export_by_commodity`, by sector), posted by `sector_posts` 233-256 as `export` row->firm
+  by sector. Physical output: `plantations.output` (tonnes: rubber, tea, coffee); agriculture rice harvests, coconut and
+  cashew `value`. Prices: `commodities.month` (`rel` by good), `drivers.month["prices"]`.
+- Imports: `monthly.py` 223-230: `import_other = M_year/12 - rice` (firm->row, no good); rice posted by agriculture
+  (gov->row, tonnes x landed cost). 1955: imports 8,308 = firm 6,667 + rice 1,555 + hh monetary leak 86.
+- Read-only balances: `world/balances.py`, `params/commodity_balances.yaml` (22 goods), tests `test_t0103_balances.py`.
+- Closure: `external.step` 150-200: `ca_next = -F/Y + kappa (target - R)/Y`, with econ's own `R`; target
+  `peg.cover_target_months` 4.0, `kappa` 0.20 (`params/econ_external.yaml` 88-99); cover on non-India imports from
+  1956 (A-EC-G7). `pipeline.close` uses `ex.ca_next` as next year's `ca_gdp`. The RBK sheet: `world/engines/rbk.py`
+  (reserves = ledger balance + this month's legs; cover over a 12-month import window).
+- Open ends from the framework review X3: `prices.world_exposure` (`econ/prices.py` 25-38) reads only the base
+  `commodities` block, not `extra_commodities` or `late`; the commodities engine's export values are its own; the
+  export cess (`builds.ledger`) and the Stabilisation Fund were not checked after A-EC-G6.
+
+## Step 1. Exports by commodity, published once
+1. A monthly export line per commodity from 1956-01: `X_c = B_c x (V_c / V_c,ref) x (p_c / p_c,ref)`, where `B_c` is
+   the line's planned value for the month (today's rule, so 1956 starts continuous), `V_c` the physical volume where
+   an engine gives one (plantations tonnes; agriculture's coconut, cashew), `p_c` the price from `commodities.month`
+   / drivers, refs the 1955 monthly means. Lines with no volume use `V_c / V_c,ref = 1`. **A-TR-1** (weak: the
+   level stays the plan's; the T-0103 finding that sim plantation unit values are 2-4x the real ones is logged, not
+   fixed here).
+2. Publish `trade.exports` (by commodity and partner, Rs lakh, tonnes where known). The export posts carry `good`
+   and `partner`. `prices.world_exposure`, the commodities engine and the export cess read it (or the same yaml
+   view incl. `extra_commodities` and `late`): one source for export values.
+3. Test: continuity (with 1955 volumes and prices the 1956 lines equal the plan's); a 10% rubber price rise raises
+   rubber exports about 10% in the month; approved 1955 unchanged.
+
+## Step 2. Trade with India (sized from `research/real-kerala-india-trade-1950s.md`; Claude adds the numbers here)
+(to be filled by Claude when the research is in)
+
+## Step 3. Imports by good
+1. From 1956-01 the single `import` post is replaced by posts by good (`good` field; partner split by a yaml table):
+   rice (agriculture, as now); other food = the cells' `consumption:other_food` x import content; cloth = the cells'
+   clothing x import content; fuel = the cells' fuel_light x content + a fuel input on transport and power output;
+   machinery = investment x capital-goods content; intermediates = modern_mfg and construction output x input content;
+   raw cashew nuts = cashew processing x raw-nut content; other consumer goods = the cells' "other" x content.
+2. Calibration: the contents are set (one-off, logged) so that with the January 1956 plan the sum equals the plan's
+   non-rice imports and the mix is inside Ceylon's 1951-55 mix (`research/real-trade-targets-1950s.md` section 2:
+   food 41-44%, textiles 9-14%, fuel 8-10%, machinery and transport 10-11.5%, other 16-18%). **A-TR-3** (weak).
+3. From then on the posted imports are the behavioural sum; the plan's `M` becomes a check value. The difference
+   moves the current account and so the RBK's reserves (that is the point).
+4. Test: rice harvest failure raises rice imports by the shortfall x landed cost; a 10% rise in cell incomes raises
+   cloth and other-consumer imports by about the income elasticity; balances close (step 4).
+
+## Step 4. Commodity balances live
+`balances.py` from read-only to the monthly accounts: home use by user (the cells' posts, government purchases split
+by a yaml table, investment x content, intermediates), output where an engine gives it, so for every good:
+output + imports - home use - exports = 0 (import goods by construction; export goods: exports = output less home use
+where output is known, else stated as `residual_complete: false`). `accounts` publishes the monthly balance of payments
+by good and partner.
+
+## Step 5. Trade policy parameters
+`params/trade_policy.yaml`: tariff by import good (raises the home price; home use falls by a price elasticity),
+export duty by good (the windfall duty moves here and keeps its rule), quotas/licences (a cap on an import good's
+monthly value). All zero / off by default; the 1956 proposal sets them. **A-TR-5** (weak elasticities, sourced if the
+research file has them). Test: a cloth tariff lowers cloth imports.
+
+## Step 6. The closure: one reserve figure, the currency-board rule (user decision 3, 2026-11-10)
+1. `external.step` takes reserves from the RBK sheet at the December close (via the replay store), not its own `R`;
+   econ's `reserves` and `notes` become check values (`stock_owners.yaml`).
+2. `ca_next = (money demand growth + cover build - capital inflow) / Y`: money demand = `k x` nominal GDP (`k` from
+   the research file's money over income for Ceylon/India, 1955), cover build = `kappa x (target - R)` with
+   `reserve_policy.cover_target_months` and `kappa` as policy parameters (the user sets them in the 1956 proposal;
+   default the current 4.0 and 0.20 so nothing moves until then). The peg (`reserve_policy.peg_rate`, 1.0 = par with
+   the Indian rupee) is a parameter that scales import and export prices; a devaluation is a parameter change from a
+   month.
+3. The treasury's notes (T-0102 item 1): the government receives and pays through its deposit at the RBK, not in notes;
+   households' note payments to the government move notes back to the RBK. Notes in issue = the RBK's figure only.
+4. Sterilisation: the Stabilisation Fund's share of the windfall (already built) is reported beside the reserve gain.
+5. Tests: the change in RBK reserves equals the overall balance each month (already true; kept); a rubber boom raises
+   reserves and notes; a higher cover target raises next year's planned surplus; reload test passes.
+
+## Step 7. Close
+Full suite; `world impact` 10 seeds 1956-01 to 1956-12, all of T-0105 on against off; the trade, cover and notes
+against the target table (`research/real-trade-targets-1950s.md` section 8 and the India-trade file); new gates
+listed; open questions. Stop and report.
