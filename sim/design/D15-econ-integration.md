@@ -394,7 +394,7 @@ All from 1956-01; 1947-55 replay unchanged (the econ fixture differs only in 195
   rule did not fire); currency share 40.5% (Ceylon 36-41).
 
 **Open, for the 1956 run review or phase 3**
-1. Money / GDP 15.0% against Ceylon's 18.7-23.7%; notes fall 27% in 1956. Cause: the treasury's posted surplus
+1. Money / GDP 15.0% (Ceylon 18.7-23.7% for context only: comparators are guides, not targets, user 2026-11-11); notes fall 27% in 1956. Cause: the treasury's posted surplus
    (+802 lakh net lending) sits at the RBK, so it withdraws notes. The posted government flows do not yet follow the
    budget (a phase 3 item: the months sum to the year).
 2. Rubber's export value is about 5 times the real one (plantation unit values, T-0103): India exports look high.
