@@ -239,6 +239,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
             imports_by_payer[p.get("frm")] = imports_by_payer.get(p.get("frm"), 0.0) + _amt(p)
     exports = sum(exports_by_sector.values())
     imports = sum(imports_by_payer.values())
+    services_paid = sum(_amt(p) for p in current if p.get("kind", "").startswith("services:") and p.get("to") == "row")      # A-FL-4: current account, not trade
     remittances_ext = _row_net(p for p in current if p.get("kind") == "transfer:remittance")
     interest_paid_abroad = sum(_amt(p) for p in current if p.get("kind", "").startswith("interest:") and p.get("to") == "row")
     grants = _row_net(p for p in current if p.get("kind") == "aid_grant")
@@ -258,6 +259,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "imports_by_payer": imports_by_payer,
         "imports": imports,
         "trade_balance": exports - imports,
+        "services_paid": services_paid,
         "remittances": remittances_ext,
         "interest_paid_abroad": interest_paid_abroad,
         "grants": grants,

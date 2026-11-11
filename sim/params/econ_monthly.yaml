@@ -65,3 +65,8 @@ inputs:
 #    Elasticity 0.3 (low-high 0.15 to 0.6). Sectors that live on working capital.
 #  - india_growth (A-BK-8, WD01): `money.credit.india_growth_factor` ((1 + g) / (1 + g_ref), India's real growth against its 1950-58 trend,
 #    [S] RBI). Elasticity 0.5 (low-high 0.25 to 1.0). Sectors that sell to India.
+
+# A-FL-4 (T-0104 step 2): from this year the budget's "foreign service, dues, Reserve Bank" head (a non_consumption head: payments abroad,
+# so it is left out of the government purchases and transfers econ_m posts) is posted as an import-kind payment gov -> row, 1/12 a month
+# on the release weights, so the treasury and the RBK's reserves pay it. Before it (approved 1952-55) the head had no post.
+foreign_service_from: 1956
