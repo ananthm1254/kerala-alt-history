@@ -39,6 +39,10 @@ cash_share:
 cash_via_rbk_from: "1956-01"
 # A-RB-4 (T-0105 8b): from this month the notes in issue have one owner, the RBK's ledger currency (fiduciary 0): the money engine no longer sets them by the price level.
 currency_board_from: "1956-01"
+# A-FL-10 (T-0108 step 2, weak): from this month the treasury pays the growers for the ration rice (`trade:` posts, gov -> firm) in notes at the same cash_share it pays
+# households. The treasury took in notes on the ration (about 310 lakh a month) and paid them out only to households (wages), so the notes in issue ran down by about
+# 100 lakh a month into deposits and went negative in 1959 (T-0108 multi-year check). Growers are paid in cash in the 1950s; no source for the split (the stock ratio stands in, as in A-LD2).
+cash_firm_from: "1956-01"
 
 sides:                       # sub-accounts whose side the default (by institution and instrument) would get wrong
   - {institution: rbk, sub: gov_treasury, instrument: deposits, side: liability}
@@ -134,7 +138,7 @@ rules:
   - {kind: "profit:", type: pay, cash: true, why: "T-0095: the firms pay the households the profit drawings the cells count as income"}
   # T-0099: the food department's trading account (A-RT9): households pay the treasury for the ration (part in notes); the treasury pays growers for home rice
   - {kind: "sales:ration", type: pay, cash_payer: true, why: "T-0099: households buy the ration from the food department (the treasury)"}
-  - {kind: "trade:", type: pay, why: "T-0099: the food department buys home-grown rice for the ration from the growers (firms)"}
+  - {kind: "trade:", type: pay, cash_firm: true, why: "T-0099: the food department buys home-grown rice for the ration from the growers (firms)"}
   - {kind: "rebase:", type: own, engine_legs: ["rebase:money_stock"], why: "T-0096: the re-basing posts are the financial transfers and capital posts themselves; no leg is added"}
 
 # T-0096 (D15 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).

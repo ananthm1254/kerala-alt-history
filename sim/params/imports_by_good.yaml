@@ -19,4 +19,4 @@ goods:
   intermediates:  {driver: "sector:modern_mfg+sector:construction_utilities", target_share: 0.07, partners: [0.60, 0.00, 0.00, 0.40]}
   other_consumer: {driver: "consumption:other",      target_share: 0.14, partners: [0.55, 0.00, 0.00, 0.45]}
 # Contents (fraction of the driver), filled by tools/calibrate_imports.py from the January 1956 plan:
-content: {sugar: 0.063651, other_food: 0.245509, cloth: 0.489566, kerosene_fuel: 0.190351, fuel_inputs: 0.083274, raw_cashew: 0.525562, machinery: 0.294402, intermediates: 0.651252, other_consumer: 0.216841}
+content: {sugar: 0.049459, other_food: 0.190771, cloth: 0.377882, kerosene_fuel: 0.147782, fuel_inputs: 0.060551, raw_cashew: 0.416135, machinery: 0.230899, intermediates: 0.475241, other_consumer: 0.167045}
