@@ -13,7 +13,7 @@ tiers) and §8 step 1 only; the user approved §9 U1-U7 (all kinds in the regist
 ## Rules
 - Python: `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`, from `sim/`.
   Full suite: `python -m pytest tests -q -n auto --dist loadgroup -p no:cacheprovider | tail -5`; one known failure
-  (`test_calendar.py::test_eligibility_follows_memberships`). Approved runs are read-only and untracked: read them
+  (`test_calendar.py::test_eligibility_follows_memberships`). **Always parallel (`-n auto --dist loadgroup`), never single-core, and do not deselect the calendar test.** Targeted test files may run alone. Approved runs are read-only and untracked: read them
   from `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs/` or set `KSIM_RUNS` (paths.py).
 - New state is plain JSON (framework review R2: `World.save` silently skips anything else). Output through `| tail`.
 - §2's "lacks" column was written from reading; confirm each importer's source against the code before using it.
