@@ -1,0 +1,40 @@
+# Named agencies (T-0110 step 3; D14 5.4). Source: research/real-kerala-departments-1956.md (R-ACT-3, status THIN): heads of department
+# of the 1962 Kerala list (the nearest enumerated set; which existed in 1956 is not established), plus the statutory bodies it names.
+# Founding year, staff and budget are NOT FOUND for almost all; they stay null and the agency opens at the capability prior in
+# params/actors.yaml. `domain` is a mapping to catalogue domains (weak). tier A: the bodies the cabinet or the Constitution names.
+source: research/real-kerala-departments-1956.md
+agencies:
+  - {id: board-of-revenue, name: "Board of Revenue", domain: land, tier: A}
+  - {id: public-instruction, name: "Department of Public Instruction", domain: education, tier: A}
+  - {id: collegiate-education, name: "Department of Collegiate Education", domain: education}
+  - {id: pwd, name: "Public Works Department (Chief Engineers)", domain: works, tier: A}
+  - {id: forests, name: "Forest Department", domain: environment}
+  - {id: agriculture, name: "Department of Agriculture", domain: agriculture, tier: A}
+  - {id: public-relations, name: "Public Relations Department", domain: general}
+  - {id: transport, name: "State Transport Department", domain: transport, founded: 1937}
+  - {id: police, name: "Kerala Police (Inspector-General)", domain: order, tier: A}
+  - {id: health-services, name: "Department of Health Services", domain: health, tier: A}
+  - {id: cooperation, name: "Registrar of Co-operative Societies", domain: finance}
+  - {id: registration, name: "Registration Department", domain: general}
+  - {id: stationery, name: "Stationery Department", domain: general}
+  - {id: labour, name: "Labour Department", domain: labour}
+  - {id: local-fund-audit, name: "Local Fund Audit", domain: finance}
+  - {id: prisons, name: "Prisons Department", domain: order}
+  - {id: animal-husbandry, name: "Animal Husbandry Department", domain: agriculture}
+  - {id: government-presses, name: "Government Presses", domain: general}
+  - {id: harijan-welfare, name: "Harijan Welfare Department", domain: welfare}
+  - {id: local-bodies, name: "Local Bodies Department", domain: local_government}
+  - {id: industries, name: "Department of Industries and Commerce", domain: industry, tier: A}
+  - {id: fisheries, name: "Fisheries Department", domain: fisheries}
+  - {id: statistics, name: "Department of Statistics", domain: general}
+  - {id: indigenous-medicine, name: "Department of Indigenous Medicine", domain: health}
+  - {id: insurance, name: "State Insurance Department", domain: finance}
+  - {id: endowments, name: "Hindu Religious and Charitable Endowments", domain: religion}
+  - {id: tourism, name: "Tourist Department", domain: general}
+  - {id: museums, name: "Museums and Zoos", domain: culture}
+  - {id: psc, name: "Public Service Commission", domain: administration, founded: 1949, tier: A}
+  - {id: devaswom-board, name: "Travancore Devaswom Board", domain: religion}
+  - {id: electricity-department, name: "Electricity Department", domain: power, tier: A}
+  - {id: secretariat, name: "Secretariat", domain: administration}
+  - {id: rbk, name: "Reserve Bank of Kerala", domain: money, founded: 1950, tier: A}
+  - {id: development-fund, name: "Kerala Development Fund", domain: development, tier: A}

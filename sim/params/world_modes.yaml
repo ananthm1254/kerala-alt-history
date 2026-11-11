@@ -59,6 +59,9 @@ rules:
   - {years: "1955-", engines: [exchanges], mode: native}
   - {years: "1947-1955", engines: [accounts], mode: "off"}   # T-0094: the national accounts, native from 1956-01
   - {years: "1956-", engines: [accounts], mode: native}
+  - {years: "1947-1955", engines: [actors], mode: "off"}   # T-0110: named entities, casting from 1956-01 (user U2); 1947-55 by import only
+  - {years: "1956-", engines: [actors], mode: native}
+  - {years: "1956-", engines: [people], mode: "off"}   # T-0110: the named-people deaths are folded into actors from 1956-01
   - {years: "1947-1955", engines: [imports], mode: "off"}   # T-0105: imports by good, native from 1956-01
   - {years: "1956-", engines: [imports], mode: native}
   - {years: "1947-1955", engines: [rbk_policy], mode: "off"}   # T-0105: the RBK reserve-policy rule, native from 1956-01

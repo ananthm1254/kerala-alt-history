@@ -1,0 +1,38 @@
+# Named firms (T-0110 step 3; D14 5.3). Source: research/real-kerala-large-firms-1947-1960.md (R-ACT-1, status PARTIAL).
+# `workers` are mostly 1960-64 gazetteer counts used as upper-bound proxies for 1956 (weak); null = not found (a size is drawn from
+# the sector's Zipf law). `status: existing` firms are back-filled at activation; `candidate` firms are founded only if the sector's
+# aggregate has an entry event near their real year (a candidate is never founded alone). sector = a firms_agent sector, or light_mfg.
+source: research/real-kerala-large-firms-1947-1960.md
+firms:
+  - {id: sitaram-spinning, name: "Sitaram Spinning and Weaving Mills", sector: modern_mfg, founded: 1909, workers: null, owner: private, state_from: "1953-11", status: existing, place: Trichur}
+  - {id: alagappa-textiles, name: "Alagappa Textiles", sector: modern_mfg, founded: 1943, workers: 1694, owner: private, status: existing, place: Alagappanagar}
+  - {id: travancore-rayons, name: "Travancore Rayons Ltd", sector: modern_mfg, founded: 1950, workers: 1500, owner: private, status: existing, place: Perumbavoor}
+  - {id: tomco, name: "Tata Oil Mills Co. Ltd (TOMCO)", sector: modern_mfg, founded: 1917, workers: 1200, owner: private, status: existing, place: Ernakulam}
+  - {id: fact, name: "Fertilisers and Chemicals Travancore (FACT)", sector: modern_mfg, founded: 1944, workers: 2300, owner: state_partnered, status: existing, place: Udyogamandal}
+  - {id: baliapatam-tiles, name: "Baliapatam Tile Works", sector: light_mfg, founded: null, workers: 1050, owner: private, status: existing, place: Cannanore}
+  - {id: chakola-spinning, name: "Chakola Spinning and Weaving Mills Ltd", sector: modern_mfg, founded: null, workers: 630, owner: private, status: existing, place: Alwaye}
+  - {id: western-india-plywoods, name: "Western India Plywoods Ltd", sector: light_mfg, founded: 1945, workers: 683, owner: private, status: existing, place: Baliapatam}
+  - {id: chonadam-cashew, name: "Chonadam Cashew Factory (Peirce Leslie & Co. Ltd)", sector: cashew, founded: 1949, workers: 800, owner: foreign, status: existing, place: Tellicherry}
+  - {id: asoka-textiles, name: "Asoka Textiles (Pvt) Ltd", sector: modern_mfg, founded: null, workers: 674, owner: private, status: existing, place: Alwaye}
+  - {id: alind, name: "Aluminium Industries Ltd (ALIND)", sector: modern_mfg, founded: 1946, workers: 700, owner: private, status: existing, place: Kundara}
+  - {id: indal-alupuram, name: "Indian Aluminium Co. Ltd, Alupuram smelter", sector: modern_mfg, founded: 1941, workers: 850, owner: private, status: existing, place: Alwaye}
+  - {id: tcc, name: "Travancore-Cochin Chemicals Ltd", sector: modern_mfg, founded: 1951, workers: 493, owner: state_partnered, status: existing, place: Eloor}
+  - {id: punalur-paper, name: "Punalur Paper Mills Ltd", sector: modern_mfg, founded: 1931, workers: null, owner: private, status: existing, place: Punalur}
+  - {id: govt-ceramic-concerns, name: "Government Ceramic Concerns", sector: light_mfg, founded: 1940, workers: 300, owner: state, status: existing, place: Kundara}
+  - {id: indian-rare-earths, name: "Indian Rare Earths Ltd", sector: modern_mfg, founded: 1952, workers: 328, owner: central, status: existing, place: Udyogamandal}
+  - {id: hindustan-insecticides, name: "Hindustan Insecticides Ltd", sector: modern_mfg, founded: null, workers: 270, owner: central, status: existing, place: Udyogamandal, note: "founded after 1954 per the file; year NOT FOUND"}
+  - {id: travancore-ogale-glass, name: "Travancore Ogale Glass Mfg Co. Ltd", sector: modern_mfg, founded: null, workers: 431, owner: private, status: existing, place: Manjummel}
+  - {id: darragh-smail, name: "Darragh Smail & Co. Ltd", sector: coconut_coir, founded: 1859, workers: 416, owner: foreign, status: existing, place: Alleppey}
+  - {id: kathayee-cotton, name: "Kathayee Cotton Mills (Pvt) Ltd", sector: modern_mfg, founded: null, workers: 258, owner: private, status: existing, place: Alwaye}
+  - {id: cochin-mahalakshmi, name: "Cochin Mahalakshmi Cotton Mills", sector: modern_mfg, founded: 1947, workers: 300, owner: private, state_from: "1957-08", status: existing, place: Trichur}
+  - {id: vanaja-textiles, name: "Vanaja Textiles", sector: modern_mfg, founded: 1947, workers: 275, owner: private, status: existing, place: Trichur}
+  - {id: travancore-chemical-mfg, name: "Travancore Chemical and Manufacturing Co. Ltd", sector: modern_mfg, founded: 1943, workers: 180, owner: private, status: existing, place: Manjummel}
+  - {id: electrical-allied, name: "Electrical and Allied Industries Ltd", sector: modern_mfg, founded: 1946, workers: 196, owner: private, closed: 1952, state_from: "1955-03", status: existing, place: Kundara}
+  - {id: forest-industries, name: "Forest Industries (Travancore) Ltd", sector: light_mfg, founded: 1946, workers: 167, owner: state, status: existing, place: Quilon}
+  - {id: travancore-titanium, name: "Travancore Titanium Products Ltd", sector: modern_mfg, founded: 1946, workers: 300, owner: state_partnered, status: existing, place: Kochuveli}
+  - {id: harrisons-crosfield, name: "Harrisons & Crosfield Ltd (Quilon)", sector: plantations, founded: 1900, workers: null, owner: foreign, status: existing, place: Quilon}
+  - {id: hopkins-williams, name: "Hopkins & Williams (Travancore)", sector: modern_mfg, founded: 1932, workers: null, owner: private, status: existing, place: Chavara}
+  - {id: kerala-govt-ceramics, name: "Kerala Government Ceramics", sector: light_mfg, founded: 1957, workers: 275, owner: state, status: candidate, place: Kundara}
+  - {id: premier-tyres, name: "Premier Tyres Ltd", sector: modern_mfg, founded: 1962, workers: null, owner: private, status: candidate, place: Kalamasseri}
+# Factory anchors for the size backtest (SA60 Table 11.1, calendar 1959, 2,258 working factories; firms_agent.yaml cites 2,273 with 1,968 under 100 workers)
+anchors_1959: {factories_total: 2273, under_100_workers: 1968}

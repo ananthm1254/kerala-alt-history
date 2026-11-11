@@ -118,6 +118,8 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   effects.ledger: {kind: blob, dims: [], unit: mixed, owner: effects, lag: 0, canon_anchor: false, description: "financial ledger entries from effects"}
   sport.league: {kind: blob, dims: [], unit: mixed, owner: sport, lag: 0, canon_anchor: false, description: "football league table and standings"}
   sport.championship: {kind: blob, dims: [], unit: mixed, owner: sport, lag: 0, canon_anchor: false, description: "football championship tournament results"}
+  actors.month: {kind: blob, dims: [], unit: mixed, owner: actors, lag: 0, canon_anchor: false, description: "T-0110 D14: the named entities this month: totals, named and residual workers by sector (the sum rule), entity count"}
+  actors.mod: {kind: blob, dims: [], unit: mixed, owner: actors, lag: 0, canon_anchor: false, description: "T-0110 D14 5.5: the feedback channels A-NE1 to 7 as modifiers read by the owner engines with a one-month lag; neutral (1 or 0) while a channel is off"}
   people.alive: {kind: blob, dims: [], unit: mixed, owner: people, lag: 0, canon_anchor: false, description: "list of notable living individuals"}
   flows.year: {kind: blob, dims: [], unit: mixed, owner: flows, lag: 0, canon_anchor: false, description: "yearly inter-regional migration flows"}
   econ.year: {kind: blob, dims: [], unit: mixed, owner: econ, lag: 0, canon_anchor: false, description: "annual macroeconomic state and accounts"}

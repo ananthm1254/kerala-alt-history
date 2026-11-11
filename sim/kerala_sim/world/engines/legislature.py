@@ -87,6 +87,16 @@ class LegislatureMonthly(BaseEngine):
                 mb.minister = a["portfolio"]
                 ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
                    f"minister for {a['portfolio']}.")
+        actors = world.by_key.get("actors")                  # T-0110 step 2: ministers chosen by the appointment rule (read by role id); inert before 1956-01
+        roles = actors.cabinet_roles(world, tick) if actors is not None and hasattr(actors, "cabinet_roles") else {}
+        for portfolio, name in sorted(roles.items()):
+            if any(mb.minister == portfolio for mb in house.members):
+                continue
+            mb = next((x for x in house.members if x.name == name and not x.minister), None)
+            if mb is not None:
+                mb.minister = portfolio
+                ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
+                   f"minister for {portfolio}.")
         return out
 
     def _senate_election(self, world, tick: Tick, rng) -> list[dict]:
