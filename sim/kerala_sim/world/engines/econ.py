@@ -62,6 +62,7 @@ class EconAnnual(BaseEngine):
         self.crop_ratio: dict = {}               # A-EC-G5b: year -> the crop sectors' realised/planned ratios, kept so a rebuilt model replays them
         self.replay_labour: dict = {}            # A-EC-G8: year -> {pop, wpr, literacy} the year was planned with (replay.json), put back on a rebuilt model
         self._plan_year: int | None = None       # the year make_plan is planning (the gate of the replay)
+        self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
         self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
@@ -96,6 +97,9 @@ class EconAnnual(BaseEngine):
                 self.model.plan()          # econ_m is native: the year is closed at December (close_year)
                 self.pending = year
                 return
+            nxt = self.model.core.year + 1
+            if nxt in self.replay_debt and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
+                self._set_debt(self.replay_debt[nxt])      # A-FL-5: the debt that year was planned with
             s = self.model.advance()
             self.states[self.model.core.year] = s
             self._apply_losses(self.model.core.year)          # a rebuilt model replays the losses of the years it closes (T-0055 X01)
@@ -251,6 +255,7 @@ class EconAnnual(BaseEngine):
                         "text": f"Ledger entry {entry['id']} for year {entry['year']} arrived too late (model at {self.model.core.year})",
                     })
 
+        self._debt_from_ledger(world, y)
         split = world.mode_of("econ_m", y) == "native"
         if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
             self._labour_from_demography(world, y, pre)
@@ -268,6 +273,42 @@ class EconAnnual(BaseEngine):
             else:
                 self.replanned = view
         return proposals
+
+    def _debt_from_ledger(self, world, y: int) -> None:
+        """A-FL-5 (T-0104 step 3, D15 phase 1 item 7): from `debt_from_ledger_from` (1956) the public debt the year is planned with, so
+        the interest it pays and the debt ratio, is the ledger's domestic government debt at the end of the year before (Rs lakh / 100 =
+        crore), not econ's own running figure (958 lakh against the ledger's 2,418 at end-1955). The value is kept in the replay store."""
+        if y < int(_load_adapters().get("econ", {}).get("debt_from_ledger_from", 9999)):
+            return
+        if self.model is None or self.model.core.year != y - 1:
+            return
+        val = None
+        try:
+            b = world.get("~ledger.balances", self.key)
+            if b:
+                val = float(b.get("gov", {}).get("main", {}).get("gov_debt_dom", 0.0))
+        except (KeyError, ShadowLeak):
+            pass
+        if val is None:
+            led = world.by_key.get("ledger")
+            L = getattr(led, "ledger", None)
+            if L is None:
+                return
+            val = float(L.balance("gov", "gov_debt_dom", sub="main"))
+        crore = abs(val) / 100.0
+        self._set_debt(crore)
+        self.replay_debt[y] = crore
+
+    def _set_debt(self, crore: float) -> None:
+        """Put the public debt (Rs crore) on the fiscal state and keep the government's net financial assets at minus the debt (the model's
+        invariant): the change goes to the government and the household counterpart as at the model's start."""
+        from ...econ.pipeline import G, H
+        m = self.model
+        old = np.asarray(m.fs.debt, float)
+        new = np.full_like(old, crore)
+        m.nfa[:, G] -= new - old
+        m.nfa[:, H] += new - old
+        m.fs.debt = new
 
     def _labour_from_demography(self, world, y: int, pre: str) -> None:
         """T-0051 item 7 (H03, A-EC43b weak): from the v2 year econ's population and workers come from the World's
@@ -411,11 +452,11 @@ class EconAnnual(BaseEngine):
         """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
         per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
         years = set(self.crop_ratio) | set(self.replay_labour)
-        if years or self.replay_ledger:
+        if years or self.replay_ledger or self.replay_debt:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
-            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y)} for y in sorted(years)}
+            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y)} for y in sorted(years | set(self.replay_debt))}
             if self.replay_ledger:
                 store["ledger"] = sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"]))
             (folder / "replay.json").write_text(json.dumps(store), encoding="utf-8")
@@ -432,6 +473,7 @@ class EconAnnual(BaseEngine):
         self.replay_labour = {}
         self._plan_year = None
         self.replay_ledger = {}
+        self.replay_debt = {}
         p = Path(folder) / "crop_ratio.json"
         if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
@@ -441,6 +483,8 @@ class EconAnnual(BaseEngine):
                 if y == "ledger":
                     self.replay_ledger = {e["id"]: e for e in v}
                     continue
+                if v.get("debt") is not None:
+                    self.replay_debt[int(y)] = v["debt"]
                 if v.get("crop_ratio") is not None:
                     self.crop_ratio[int(y)] = v["crop_ratio"]
                 if v.get("ext_labour") is not None:

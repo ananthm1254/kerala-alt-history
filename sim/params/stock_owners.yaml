@@ -26,7 +26,8 @@ stocks:
     getter: money_reserves       # money.month.rbk_reserves_crore x 100
     unit: Rs lakh
   gov_debt_dom:
-    owner: econ
+    owner: econ                  # until 1956-01; from `ledger_owner_from` the ledger owns it (A-FL-5): econ plans with the ledger's figure
+    ledger_owner_from: 1956
     ledger: {institution: gov, instrument: gov_debt_dom, sub: main}
     getter: econ_debt_dom        # econ.year: debt_gdp_pct x gdp_crore
     unit: Rs lakh

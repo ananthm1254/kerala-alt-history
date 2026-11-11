@@ -108,6 +108,8 @@ class LedgerEngine(BaseEngine):
         for name, spec in self.owners["stocks"].items():
             owner = _getter_values(world, spec["getter"])
             led = spec["ledger"]
+            if spec.get("ledger_owner_from") and world.tick is not None and world.tick.year >= int(spec["ledger_owner_from"]):
+                continue                                   # A-FL-5: the ledger is the owner; there is no other figure to drift from
             if owner is None:
                 continue
             if "physical" in led:

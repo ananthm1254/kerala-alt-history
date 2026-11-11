@@ -95,3 +95,17 @@ def test_save_and_load_between_months_changes_nothing_in_econ(tmp_path):
     assert ia["cpi_1939_100"] == ib["cpi_1939_100"]
     pa, pb = (x.by_key["econ"].plan_view(x, 1956, replan=True) for x in (a, b))
     assert float(pa.plan.Y.sum()) == float(pb.plan.Y.sum())
+
+
+def test_debt_follows_the_ledger_from_1956():
+    """A-FL-5: econ plans 1956 with the ledger's end-1955 domestic debt (not its own 958 lakh), and 1957 with the ledger's end-1956 debt."""
+    w = start_world()
+    e, led = w.by_key["econ"], w.by_key["ledger"]
+    cs = CanonSource(runs_root=paths.RUNS)
+    run(w, "1956-01", "1956-01", canon_source=cs)
+    assert e.replay_debt[1956] * 100 > 2000                 # the ledger's 2,418 lakh, not econ's 958
+    assert float(e.model.last_plan.fs.interest[0]) > 0.5     # interest follows the debt it is paid on
+    run(w, "1956-02", "1956-12", canon_source=cs)
+    end_1956 = abs(float(led.ledger.balance("gov", "gov_debt_dom", sub="main")))
+    run(w, "1957-01", "1957-01", canon_source=cs)
+    assert e.replay_debt[1957] * 100 == pytest.approx(end_1956, rel=1e-9)
