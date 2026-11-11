@@ -14,7 +14,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Commodities(BaseEngine):
     key = "commodities"
     cadence = frozenset({"M"})
-    reads = ("drivers.month", "~development.export_paid", "~exchanges.hedge")
+    reads = ("drivers.month", "~development.export_paid", "~exchanges.hedge", "~econ_m.exports")
     writes = ("commodities.month", "commodities.export_promotion")
     posts = ("tax:export_duty", "fund", "fund_release", "transfer:fund_release", "interest:fund_reserve")
 
@@ -68,7 +68,14 @@ class Commodities(BaseEngine):
         for c_, prem in self._promo(world, tick).items():
             if c_ in prices:
                 prices[c_] = prices[c_] * (1.0 + prem)
-        self.state, out = commodity.month_step(self.cfg, self.state, tick.label, prices)
+        trade = None
+        if tick.year >= 1956:                                         # A-TR-1: last month's exports by commodity from econ_m (econ_m.exports)
+            try:
+                te = world.get("~econ_m.exports", self.key)
+                trade = {g: l["lakh"] for g, l in te["lines"].items()} if te else None
+            except KeyError:
+                trade = None
+        self.state, out = commodity.month_step(self.cfg, self.state, tick.label, prices, trade_lakh=trade)
         self.history[tick.label] = out
         world.put("commodities.month", out, self.key)
 

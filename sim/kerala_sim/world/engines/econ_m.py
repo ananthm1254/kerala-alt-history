@@ -63,7 +63,7 @@ class EconMonthly(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     reads = BASE_READS
-    writes = ("econ_m.month", "econ_m.sector_month", "econ_m.inputs_applied")
+    writes = ("econ_m.month", "econ_m.sector_month", "econ_m.inputs_applied", "econ_m.exports")
     posts = ("wage:", "tax:", "gov_purchase:", "transfer:", "services:", "export", "import")
 
     def __init__(self, inputs: list | None = None, impacts: dict | None = None, cfg: dict | None = None) -> None:
@@ -270,6 +270,44 @@ class EconMonthly(BaseEngine):
                 out[s] = out.get(s, 0.0) + float(amt)
         return out
 
+    PRICE_SERIES = {"rubber": "rubber", "tea": "tea", "coffee": "coffee", "pepper": "pepper", "coconut_oil": "coconut_oil"}
+    VOLUME_CROPS = ("rubber", "tea", "coffee")                  # plantations.output tonnes
+
+    def _export_factor(self, world, tick: Tick):
+        """A-TR-1 (T-0105 step 1): from `trade_by_commodity_from` (1956) each export line is the plan's value times the month's price against the
+        plan's year price (the mean of the year's monthly world-price series, which the annual plan carries) and, for the plantation crops, the crop's
+        tonnes over its no-response tonnes divided by the sector index the sector value already carries (so a crop is not counted twice).
+        Lines with no series or no engine volume keep factor 1. Returns ((C,) factors, detail) or (None, None)."""
+        cfg = self._config()
+        if tick.year < int(cfg.get("trade_by_commodity_from", 9999)):
+            return None, None
+        from .. import drivers
+        if getattr(self, "_pref_year", None) != tick.year:
+            self._pref_year = tick.year
+            self._pref = {}
+            for lbl in (f"{tick.year}-{m:02d}" for m in range(1, 13)):
+                for g, name in self.PRICE_SERIES.items():
+                    self._pref.setdefault(g, []).append(float(drivers.month(lbl)["prices"][name]))
+        prices = world.get("drivers.month", self.key)["prices"]
+        f = np.ones(len(COMMODITIES))
+        detail = {}
+        try:
+            out = world.get("plantations.output", self.key)
+            index = float(world.get("plantations.index", self.key).get("plantations", 1.0))
+        except KeyError:
+            out, index = None, 1.0
+        for i, g in enumerate(COMMODITIES):
+            pf = vf = 1.0
+            if g in self.PRICE_SERIES:
+                pf = float(prices[self.PRICE_SERIES[g]]) / (sum(self._pref[g]) / 12.0)
+            if out is not None and g in self.VOLUME_CROPS and float(out["base_tonnes"][g]) > 0:
+                vf = float(out["tonnes"][g]) / float(out["base_tonnes"][g]) / max(index, 1e-9)
+            f[i] = pf * vf
+            detail[g] = {"price_factor": round(pf, 6), "volume_factor": round(vf, 6)}
+            if out is not None and g in self.VOLUME_CROPS:
+                detail[g]["tonnes"] = round(float(out["tonnes"][g]), 3)
+        return f, detail
+
     def _step_v2(self, world, tick: Tick) -> Result:
         y, m = tick.year, tick.month
         view = world.by_key["econ"].plan_view(world, y, replan=True)
@@ -292,10 +330,18 @@ class EconMonthly(BaseEngine):
             applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
-        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows)
+        xf, xdetail = self._export_factor(world, tick)
+        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf)
         overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
         applied.update(out_applied)
-        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides)
+        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides, export_factor=xf)
+        if "export_by_cp" in mo:
+            from ...econ.state import PARTNERS
+            lines = {}
+            for c, g in enumerate(COMMODITIES):
+                lines[g] = {"lakh": round(float(mo["export_by_commodity"][0][c]) * monthly.LAKH_PER_CRORE, 4),
+                            "by_partner": {p: round(float(mo["export_by_cp"][0][c][k]) * monthly.LAKH_PER_CRORE, 4) for k, p in enumerate(PARTNERS)}, **xdetail[g]}
+            world.put("econ_m.exports", {"label": tick.label, "total_lakh": round(float(mo["export"][0]) * monthly.LAKH_PER_CRORE, 4), "lines": lines}, self.key)
         self._months[m - 1] = mo
         self._posted.add(m - 1)
         posts = monthly.sector_posts(mo)
