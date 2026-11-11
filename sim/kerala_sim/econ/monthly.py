@@ -173,7 +173,8 @@ def _head_flows(plan, model) -> dict[str, np.ndarray]:
 
 
 def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = None, release: np.ndarray | None = None,
-                 rice_import_lakh: float = 0.0, flows: dict | None = None, overrides: dict | None = None) -> dict:
+                 rice_import_lakh: float = 0.0, flows: dict | None = None, overrides: dict | None = None,
+                 export_factor: np.ndarray | None = None) -> dict:
     """One month (1..12) of the planned year, by sector. `mult` maps a multiplier name (power, labour_days, damage,
     demand) to a scalar or an (S,) array. Returns arrays (D, S) 'utilisation', 'output', 'value', 'wage' and the flows
     (D,) 'wage_public', 'tax_direct', 'tax_indirect', 'gov_purchase', 'transfer', 'export', 'import_other', 'remittance'
@@ -210,9 +211,26 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
     rel = float(release[m - 1])
     for k in ("wage_public", "gov_purchase", "transfer"):
         out[k] = flows[k] / 12.0 * rel
+    hf = int((load() or {}).get("heads_in_full_from", 9999))
+    if plan.year >= hf:                                    # A-FL-7 (T-0105 step 9): the budget's consumption heads are posted in full, wages and purchases in the model's own split
+        nc = set(model.fcal.par["non_consumption"])
+        heads_c = sum(np.maximum(np.asarray(v, float), 0.0) for k, v in plan.fs.spend.items() if k not in nc and not k.startswith("Ration"))
+        gsh = float(model.par["demand"]["govt_wage_share"])
+        out["wage_public"] = gsh * heads_c / 12.0 * rel
+        out["gov_purchase"] = (1.0 - gsh) * heads_c / 12.0 * rel
+        out["soe_receipts"] = (np.asarray(plan.fs.head[fiscal.SOE], float) + np.asarray(plan.fs.head.get(fiscal.LEASE, 0.0), float)) / 12.0     # A-FL-8: the state enterprises' surplus and the lease, revenue heads that had no post
+    fs_from = int((load() or {}).get("foreign_service_from", 9999))          # A-FL-4 (T-0104): the foreign service head, posted to the rest of the world
+    if plan.year >= fs_from:
+        out["foreign_service"] = sum(np.asarray(v, float) for k, v in plan.fs.spend.items() if k.startswith("foreign service")) / 12.0 * rel
     # trade and remittances
     ecal = model.ecal
     ex = external.exports(ecal, value * 12.0, plan.year) / 12.0                      # (D, C); the year: A-EC-G6 lines from 1956
+    if export_factor is not None:                                                   # A-TR-1 (T-0105): the month's price and volume against the plan's, by commodity
+        ex = ex * np.asarray(export_factor, float)[None, :]
+        out["export_by_cp"] = ex[:, :, None] * external.partners_for(ecal, plan.year)[None, :, :]       # (D, C, P)
+        out["export_sector_idx"] = [int(j) for j in ecal.sector]
+    if plan.year >= int((load() or {}).get("imports_by_good_from", 9999)):
+        out["imports_by_good"] = True                                             # A-TR-3: the imports engine posts the non-rice imports from here on
     out["export_by_commodity"] = ex
     out["export"] = ex.sum(axis=1)
     by_sector = np.zeros_like(value)
@@ -247,10 +265,21 @@ def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
     add("tax:direct", "hh", "gov", mo["tax_direct"][draw])
     add("tax:indirect", "firm", "gov", mo["tax_indirect"][draw])
     add("gov_purchase:budget", "gov", "firm", mo["gov_purchase"][draw])
+    if "soe_receipts" in mo:
+        add("tax:state_enterprises", "firm", "gov", mo["soe_receipts"][draw])               # A-FL-8
     add("transfer:other", "gov", "hh", mo["transfer"][draw])
-    for j, s in enumerate(SECTORS):
-        add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
-    add("import", "firm", "row", mo["import_other"][draw])
+    if "foreign_service" in mo:
+        add("services:foreign", "gov", "row", mo["foreign_service"][draw])          # A-FL-4: a current payment for services, in foreign exchange (ledger_legs: services:)
+    if "export_by_cp" in mo:                              # from 1956: one post per commodity and partner (A-TR-1)
+        from .state import COMMODITIES, PARTNERS
+        for c, g in enumerate(COMMODITIES):
+            for p, partner in enumerate(PARTNERS):
+                add("export", "row", "firm", mo["export_by_cp"][draw][c][p], sector=SECTORS[mo["export_sector_idx"][c]], good=g, partner=partner)
+    else:
+        for j, s in enumerate(SECTORS):
+            add("export", "row", "firm", mo["export_by_sector"][draw][j], sector=s)
+    if not mo.get("imports_by_good"):
+        add("import", "firm", "row", mo["import_other"][draw])
     add("transfer:remittance", "row", "hh", mo["remittance"][draw])
     return rows
 

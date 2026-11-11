@@ -78,7 +78,7 @@ def new_state(cfg: dict) -> dict:
     }
 
 
-def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, dict]:
+def month_step(cfg: dict, state: dict, label: str, prices: dict, trade_lakh: dict | None = None) -> tuple[dict, dict]:
     """One month. Returns (new_state, out); never changes `state` in place (copy.deepcopy first).
     If label < cfg["start"]: out = {"label": label, "active": False}; new_state equals state.
     Else, for each commodity c in cfg["commodities"] in YAML order:
@@ -131,6 +131,8 @@ def month_step(cfg: dict, state: dict, label: str, prices: dict) -> tuple[dict, 
         rel = float(prices[price_name]) / base_p
         base_crore = float(c_info["base_crore"])
         B = base_crore * 100.0 / 12.0
+        if trade_lakh and c in trade_lakh and rel > 0:               # A-TR-1 (T-0105): from 1956 the export value is trade.exports', the one source
+            B = float(trade_lakh[c]) / rel
         export_value = B * rel
         duty = rate * B * max(0.0, rel - 1.0)
 

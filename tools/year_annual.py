@@ -6,6 +6,12 @@ comparison with the neighbours (skill year-annual).
 Real growth here is total real GDP growth; income per head is GDP over the year's mean population, and real income per head
 is real growth less population growth (A-EC-G1).
 
+A second table, "National accounts", comes from the accounts engine (T-0094, D15 phase 0): the World's `accounts.year`
+from 1956, and for an earlier year the same accounts rebuilt here from the run's `months.json` posts (flows only: no stocks
+or welfare, which need the engine's channels). Where the econ engine holds its own figure for the same thing (reserves,
+public debt, poverty, Gini) the note column shows it; the main table above still prints econ's figures until the user
+decides the switch (D15 section 5).
+
 Usage:  python tools/year_annual.py YYYY [--run RUN_ID] [--prev RUN_ID]
 """
 from __future__ import annotations
@@ -13,10 +19,35 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "sim" / "runs"
+sys.path.insert(0, str(ROOT / "sim"))
+from kerala_sim.world import accounts as natacc  # noqa: E402
+
+
+def year_accounts(rdir: Path, S: dict, year: int) -> tuple[dict | None, str]:
+    """The year's national accounts and where they came from: the World's `accounts.year`, else rebuilt from the posts."""
+    got = (S.get("accounts") or {}).get("year")
+    if got and str(got.get("label")) == str(year) and got.get("months") == 12:
+        return got, "accounts.year"
+    mj = rdir / "months.json"
+    if not mj.is_file():
+        return None, "none"
+    data = json.loads(mj.read_text(encoding="utf-8"))
+    months, prev = [], None
+    for label in sorted(k for k in data if k.startswith(str(year))):
+        rec = dict(data[label])
+        rec["label"] = label
+        months.append(natacc.month_accounts(rec, prev_reserves_lakh=prev))
+        prev = (rec.get("indicators") or {}).get("ledger_rbk_reserves_lakh")
+    if len(months) != 12:
+        return None, "none"
+    out = natacc.year_accounts(months)
+    out["stocks"]["reserves_lakh"] = prev        # the ledger's December figure, from the month record
+    return out, "months.json posts"
 
 
 def steer_run(y: int) -> str:
@@ -39,7 +70,9 @@ def load(run: str, year: int) -> dict | None:
     cap = ((S.get("capacity") or {}).get("stocks") or {})
     plant = ((S.get("plantations") or {}).get("output") or {}).get("tonnes") or {}
     last = rows[-1] if rows else {}
-    return {"pop_dec": pops[-1] if pops else None, "pop_mean": sum(pops) / len(pops) if pops else None,
+    acc, acc_src = year_accounts(rdir, S, year)
+    return {"acc": acc, "acc_src": acc_src,
+            "pop_dec": pops[-1] if pops else None, "pop_mean": sum(pops) / len(pops) if pops else None,
             "cbr": vit.get("cbr"), "cdr": vit.get("cdr"), "births": vit.get("births"), "deaths": vit.get("deaths"),
             "literacy": (S.get("society") or {}).get("literacy"), "lit_rows": lit, "econ": e, "rice": rice,
             "urban": last.get("urban_share_pct"), "plant": plant, "cap": cap.get("stocks", {}),
@@ -95,6 +128,51 @@ def table(y: int, a: dict, b: dict | None) -> str:
     return "\n".join(lines)
 
 
+def accounts_table(y: int, a: dict, b: dict | None) -> str:
+    """The national accounts of the year (Rs lakh), with the econ engine's own figure in the note where the two differ."""
+    b = b or {}
+    A, B = a.get("acc"), b.get("acc") or {}
+    if not A:
+        return ""
+    ea = a["econ"]
+    gdp_lakh = ea.get("gdp_crore") * 100 if ea.get("gdp_crore") else None
+
+    def g(acc, *path):
+        cur = acc
+        for part in path:
+            cur = cur.get(part) if isinstance(cur, dict) else None
+        return cur
+
+    def row(name, path, fmt="{:,.0f}", note=""):
+        return f"| {name} | {f(g(B, *path), fmt)} | **{f(g(A, *path), fmt)}** | {note} |"
+
+    def pct(x):
+        return f"{f(100 * x / gdp_lakh, '{:.1f}')}% of GDP" if x is not None and gdp_lakh else ""
+
+    debt = (g(A, "stocks", "debt_domestic") or 0) + (g(A, "stocks", "debt_external") or 0)
+    lines = [f"National accounts (Rs lakh; {y}: {a.get('acc_src')}; {y - 1}: {b.get('acc_src', '—')})", "",
+             f"| Account | {y - 1} | {y} | Note |", "|---|---:|---:|---|",
+             row("Exports", ("external", "exports"), note=pct(g(A, "external", "exports"))),
+             row("Imports", ("external", "imports"), note=pct(g(A, "external", "imports"))),
+             row("Trade balance", ("external", "trade_balance")),
+             row("Remittances", ("external", "remittances")),
+             row("Current account", ("external", "current_account"), note=f"econ: {f(ea.get('ca_gdp_pct'), '{:.2f}')}% of GDP; accounts: {pct(g(A, 'external', 'current_account'))}"),
+             row("Capital account", ("external", "capital_account")),
+             row("Change in reserves", ("external", "reserves_change"), note="from the second month the accounts cover"),
+             row("Government revenue", ("government", "revenue_total"), note=pct(g(A, "government", "revenue_total"))),
+             row("Government spending", ("government", "spending_total"), note=pct(g(A, "government", "spending_total"))),
+             row("Government net lending", ("government", "net_lending"), note=f"econ overall balance {f(ea.get('overall_gdp_pct'), '{:.2f}')}% of GDP; accounts: {pct(g(A, 'government', 'net_lending'))}"),
+             row("Household balance (receipts less payments posted)", ("income", "household_balance"), note="consumption is not posted (D15 phase 1)"),
+             row("RBK reserves, December", ("stocks", "reserves_lakh"), note=f"econ: {f(ea.get('reserves') * 100 if ea.get('reserves') is not None else None, '{:,.0f}')}"),
+             row("Public debt, domestic", ("stocks", "debt_domestic")),
+             row("Public debt, external", ("stocks", "debt_external"), note=(f"total {pct(debt)}; econ: {f(ea.get('debt_gdp_pct'))}% of GDP" if debt else "")),
+             row("Bank deposits / loans", ("stocks", "bank_deposits"), note=f"loans {f(g(A, 'stocks', 'bank_loans'), '{:,.0f}')}"),
+             row("Poverty, cells (December, %)", ("welfare", "december", "poverty_pct"), "{:.1f}", f"year mean {f(g(A, 'welfare', 'mean', 'poverty_pct'))}; econ: {f(ea.get('poverty_pct'))}"),
+             row("Gini, cells (December)", ("welfare", "december", "gini"), "{:.3f}", f"econ: {f(ea.get('gini'), '{:.3f}')}"),
+             row("Unemployment, labour engine (year mean, %)", ("welfare", "mean", "unemployment_pct"), "{:.1f}", f"econ: {f(ea.get('unemployment_pct'))}")]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("year", type=int)
@@ -107,6 +185,9 @@ def main():
     prev = load(a.prev or steer_run(a.year - 1), a.year - 1)
     print(f"Source: `{a.run or steer_run(a.year)}` against `{a.prev or steer_run(a.year - 1)}`\n")
     print(table(a.year, cur, prev))
+    acc = accounts_table(a.year, cur, prev)
+    if acc:
+        print("\n" + acc)
 
 
 if __name__ == "__main__":

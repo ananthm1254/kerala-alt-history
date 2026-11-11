@@ -22,7 +22,7 @@ from .state import SECTORS
 S = len(SECTORS)
 
 
-def world_exposure(params: dict) -> dict:
+def world_exposure(params: dict, year: int | None = None) -> dict:
     """{sector: share of its output sold to the rest of the world}: sum over the sector's commodities of
     sector_share x export_share x (1 - India's share of that commodity's exports), over the sector's covered share
     (econ_external.yaml, A-EC28/29). Sales to India are interstate and priced at India's domestic level (A-EC50)."""
@@ -30,11 +30,22 @@ def world_exposure(params: dict) -> dict:
     from ..paths import SIM
     ext = yaml.safe_load((SIM / "params" / "econ_external.yaml").read_text(encoding="utf-8"))
     num, den = {}, {}
+    late = ext.get("late") or {}
     for c, d in ext["commodities"].items():
         s = d["sector"]
-        row = ext["partners"][c]
-        num[s] = num.get(s, 0.0) + d["sector_share"] * d["export_share"] * (1.0 - row[0])
+        row, xs = ext["partners"][c], d["export_share"]
+        if year is not None and c in late and year >= int(late[c]["from"]):              # T-0105 8d: the `late` rows (1956) once they are in force
+            row, xs = late[c]["partners"], late[c]["export_share"]
+        num[s] = num.get(s, 0.0) + d["sector_share"] * xs * (1.0 - row[0])
         den[s] = den.get(s, 0.0) + d["sector_share"]
+    if year is not None:
+        for c, d in (ext.get("extra_commodities") or {}).items():                        # and the lines that start in 1956 (A-EC-G6)
+            if year < int(d.get("active_from", 0)):
+                continue
+            s = d["sector"]
+            row = (late.get(c) or {}).get("partners") or ext["partners_extra"][c]
+            num[s] = num.get(s, 0.0) + d["sector_share"] * d["export_share"] * (1.0 - row[0])
+            den[s] = den.get(s, 0.0) + d["sector_share"]
     return {s: num[s] / den[s] for s in num}
 
 
@@ -46,7 +57,7 @@ def traded(drv: Drivers, base: Drivers, params: dict, mode: str = "real") -> np.
     border prices to producers (real mode: boards, floors, duties and lags damp it; sovereign mode: 1, no Indian controls)."""
     out = np.full(S, np.nan)
     dom = drv.deflator_india / base.deflator_india
-    x = world_exposure(params)
+    x = world_exposure(params, int(drv.year))
     phi = params.get("passthrough", {}).get(mode, 1.0)
     for j, s in enumerate(SECTORS):
         src = params["price_source"].get(s)

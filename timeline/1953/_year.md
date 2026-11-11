@@ -363,6 +363,8 @@ From 1952 the annual engines run inside the World and close their year in Decemb
 | Teachers / hospital beds / road miles | 27,300 / 7,000 / 7,500 | **27,331 / 7,000 / 7,503** | Plan pipeline: 1,119 teachers, 576 beds, 1,004 road miles |
 | Development projects open / jobs | 3 / 417 | **7 / 953** | |
 
+*Revised estimate (published in 1956; note 2026-11-11, A-EC-G8): the statistics office's revised national accounts put 1953's real growth at **1.84%** (preliminary 1.42%) and real income per head at **−0.8%** (preliminary −1.2%); national income Rs 505.6 crore (505.7), poverty 44.2% (44.1%). The preliminary figures in the table are those known during the year and stay as approved.*
+
 *Method note:* the World indicator `econ_growth_per_head` is total real GDP growth, not growth per head (`econ.feeds.politics_inputs`);
 the politics engine reads it as growth. Logged as A-EC-G1 (open).
 

@@ -74,6 +74,10 @@ class ExternalState:
     crisis: np.ndarray
     ca_next: np.ndarray          # next year's CA surplus / GDP (driver for production.py)
     proposals: list = field(default_factory=list)
+    need: np.ndarray = None      # -F / Y: the current account the year's financing inflows need (A-RB-1, T-0105)
+    Mc: np.ndarray = None        # the imports the reserves must cover (outside India from 1956, A-EC-G7)
+    Y: np.ndarray = None         # nominal GDP of the year, Rs crore
+    Y_prev: np.ndarray = None    # and of the year before
 
 
 def calibrate(mode: str, par: dict | None = None) -> ExternalCal:
@@ -197,7 +201,25 @@ def step(cal: ExternalCal, prev: ExternalState, year: int, ctx: dict, rng: np.ra
         target = peg["cover_target_months"] * Mc / 12
         ca_next = ca_next + peg["kappa"] * (target - R) / np.maximum(ctx["Y"], 1e-9)
     return ExternalState(year, R, N, ex, xp, X, M, ctx["remit"], ctx["ct"], fi, CA, KA, dR, settle, cover, hz,
-                         crisis, ca_next, proposals)
+                         crisis, ca_next, proposals, need=-F / np.maximum(ctx["Y"], 1e-9), Mc=Mc, Y=ctx["Y"],
+                         Y_prev=prev.Y if getattr(prev, "Y", None) is not None else ctx["Y"])
+
+
+def closure_ca(state: ExternalState, reserves_crore: float, pol: dict, year: int) -> np.ndarray:
+    """A-RB-1 (T-0105 step 6): next year's planned current account / GDP under the currency-board rule, with the Reserve Bank's own reserves
+    (the RBK sheet at the December close) in place of the annual model's:
+        ca = -F/Y + (money-demand growth + cover build) / Y
+    money-demand growth = k x the change of nominal GDP (the public wants more notes as incomes grow: a wish to run a surplus the RBK must back with
+    foreign exchange); cover build = kappa x (target - reserves), the target being `target_months` of the imports the reserves must cover, limited to
+    plus or minus `cap_share_gdp` of GDP. `state` is the annual model's external state of the year just closed."""
+    c = pol["closure"]
+    months = float(c["target_months_from_1961"] if year >= 1961 else c["target_months"])
+    Y = np.maximum(np.asarray(state.Y, float), 1e-9)
+    target = months * np.asarray(state.Mc, float) / 12.0
+    cap = float(c["cap_share_gdp"]) * Y
+    build = np.clip(float(c["kappa"]) * (target - float(reserves_crore)), -cap, cap)
+    dmoney = float(c["money_income_k"]) * (Y - np.asarray(state.Y_prev, float))
+    return np.asarray(state.need, float) + (dmoney + build) / Y
 
 
 def bop_identity(s: ExternalState, prev: ExternalState) -> float:

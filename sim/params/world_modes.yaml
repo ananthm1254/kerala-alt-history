@@ -57,6 +57,12 @@ rules:
   - {years: "1947-", engines: [econ_m], mode: shadow}   # the monthly economy block stays in shadow until phase B (T-0045)
   - {years: "1947-1954", engines: [exchanges], mode: "off"}   # T-0089 C2: the exchange kit, native from 1955-01
   - {years: "1955-", engines: [exchanges], mode: native}
+  - {years: "1947-1955", engines: [accounts], mode: "off"}   # T-0094: the national accounts, native from 1956-01
+  - {years: "1956-", engines: [accounts], mode: native}
+  - {years: "1947-1955", engines: [imports], mode: "off"}   # T-0105: imports by good, native from 1956-01
+  - {years: "1956-", engines: [imports], mode: native}
+  - {years: "1947-1955", engines: [rbk_policy], mode: "off"}   # T-0105: the RBK reserve-policy rule, native from 1956-01
+  - {years: "1956-", engines: [rbk_policy], mode: native}
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}

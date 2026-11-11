@@ -1,0 +1,79 @@
+{
+ "note": "approved econ.year figures against the model rebuilt with the replay (A-EC-G8); growth_per_head is the politics input",
+ "approved": {
+  "1952": {
+   "gdp_crore": 512.0626262126448,
+   "real_growth_pct": 1.2739365104476486,
+   "growth_per_head": 0.012739365104476486,
+   "income_per_head_rs": 284.12587359926147,
+   "poverty_pct": 42.77661470195595,
+   "gini": 0.30277539996182856,
+   "unemployment_pct": 4.9592769108865875
+  },
+  "1953": {
+   "gdp_crore": 505.65404923430765,
+   "real_growth_pct": 1.422046416167233,
+   "growth_per_head": 0.01422046416167233,
+   "income_per_head_rs": 273.6090764315042,
+   "poverty_pct": 44.1479140595553,
+   "gini": 0.3023242862947635,
+   "unemployment_pct": 5.133491106144998
+  },
+  "1954": {
+   "gdp_crore": 527.0549341105018,
+   "real_growth_pct": 2.615261874529584,
+   "growth_per_head": 0.02615261874529584,
+   "income_per_head_rs": 277.9769714886268,
+   "poverty_pct": 42.90272158053777,
+   "gini": 0.30257723060121,
+   "unemployment_pct": 5.132223530135136
+  },
+  "1955": {
+   "gdp_crore": 540.8955616915214,
+   "real_growth_pct": 1.5981281298467875,
+   "growth_per_head": 0.015981281298467875,
+   "income_per_head_rs": 278.00102793815074,
+   "poverty_pct": 43.16812213329272,
+   "gini": 0.3030682326638565,
+   "unemployment_pct": 5.1983437312356475
+  }
+ },
+ "rebuilt_with_replay": {
+  "1952": {
+   "gdp_crore": 512.0626262126448,
+   "real_growth_pct": 1.2739365104476486,
+   "growth_per_head": 0.012739365104476486,
+   "income_per_head_rs": 284.12587359926147,
+   "poverty_pct": 42.77661470195595,
+   "gini": 0.30277539996182856,
+   "unemployment_pct": 4.9592769108865875
+  },
+  "1953": {
+   "gdp_crore": 505.6013069086581,
+   "real_growth_pct": 1.840867092462517,
+   "growth_per_head": 0.01840867092462517,
+   "income_per_head_rs": 273.5805375934752,
+   "poverty_pct": 44.174039849868976,
+   "gini": 0.30235177317856476,
+   "unemployment_pct": 5.131378442047215
+  },
+  "1954": {
+   "gdp_crore": 526.965672091392,
+   "real_growth_pct": 2.8574312195345453,
+   "growth_per_head": 0.028574312195345453,
+   "income_per_head_rs": 277.9298933111253,
+   "poverty_pct": 42.946033664896824,
+   "gini": 0.30260367057538917,
+   "unemployment_pct": 5.139144600538181
+  },
+  "1955": {
+   "gdp_crore": 540.7982015990385,
+   "real_growth_pct": 1.7040144123838141,
+   "growth_per_head": 0.01704014412383814,
+   "income_per_head_rs": 277.9509883229139,
+   "poverty_pct": 43.227449050687916,
+   "gini": 0.3030645142486479,
+   "unemployment_pct": 5.194285164703373
+  }
+ }
+}

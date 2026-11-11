@@ -48,3 +48,11 @@ border_map:
 # A-BK-9 (weak): the deposit base of the credit rule moves with prices with this elasticity (nominal deposits of the public). India's scheduled
 # banks' deposits fell 2.5% from December 1951 to December 1952 (869.28 to 847.52 crore, R-B1 [W]) against a CPI path of about -4%: a check.
 deposit_elasticity: {value: 0.5, low_high: [0.0, 1.0], assumption: A-BK-9, weak: true}
+# A-BK-9b (T-0104 step 4, D15 phase 1 item 6): from this year the deposit base moves by the ledger's monthly CHANGE in household and firm deposits
+# (the level of the ledger's stock, 8,452 against the engine's 6,652 at end-1955, would be a 27% jump), from the engine's own level at the end of
+# 1955; the price elasticity of A-BK-9 is not used from then. The first month has no earlier ledger reading, so it moves by 0.
+deposit_from_ledger: {from: 1956, assumption: A-BK-9b}
+# A-BK-9c (T-0105 step 8c, weak): from this year loans move toward the engine's own loan-deposit ratio of the turn of 1955-56 (loans over deposits in the first month it runs)
+# applied to LAST month's deposits, at `speed` of the gap a month (the same 0.25 as A-BK-1b). So a deposit fall cannot reach the loans in the month it happens, and
+# credit created this month cannot raise the deposits the same month's loans are set on.
+loans_follow_deposits: {from: 1956, speed: 0.25, assumption: A-BK-9c}

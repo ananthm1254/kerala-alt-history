@@ -15,6 +15,28 @@ from . import agriculture_v2 as av2
 from ..kits import ration as rt
 from ..kits import first_plan as fp
 
+def private_rice_share(label: str) -> float:
+    """The private (overland, India) share of the rice imports from `rice_private.from` (A-TR-2b); 0 before it."""
+    import yaml
+    cfg = (yaml.safe_load((paths.SIM / "params" / "trade_india.yaml").read_text(encoding="utf-8")) or {}).get("rice_private") or {}
+    return float(cfg["share"]) if cfg and label >= str(cfg["from"]) else 0.0
+
+
+def ration_trading_posts(quantity_t: float, imports_t: float, issue_price: float, economic_cost_rs_maund: float) -> list[dict]:
+    """T-0099 (A-RT9, weak): the food department's trading account. Households pay the issue price for the ration; the department buys
+    the rationed tonnes not imported from home growers at the economic cost. Rs lakh, rounded to 6; a zero post is left out."""
+    q = max(0.0, float(quantity_t))
+    sale = round(q * rt.MAUNDS_PER_TONNE * float(issue_price) / 1e5, 6)
+    buy_t = max(0.0, q - float(imports_t))      # `imports_t` here is the department's OWN imports: the tonnes it pays for abroad (A-FL-6: the privately imported tonnes are bought from the importers)
+    proc = round(buy_t * rt.MAUNDS_PER_TONNE * float(economic_cost_rs_maund) / 1e5, 6)
+    out = []
+    if sale > 0:
+        out.append({"kind": "sales:ration", "frm": "hh", "to": "gov", "amount_lakh": sale})
+    if proc > 0:
+        out.append({"kind": "trade:ration_procurement", "frm": "gov", "to": "firm", "sector": "rice_food", "amount_lakh": proc})
+    return out
+
+
 def rt_cfg() -> dict:
     """params/agriculture_v2.yaml `ration` (T-0078 item 4, A-RT4..A-RT6, weak)."""
     return (yamlcache.load(paths.SIM / "params" / "agriculture_v2.yaml") or {}).get("ration", {})
@@ -58,6 +80,21 @@ def rice_price_index(label: str) -> float:
     return float(drivers.price(RICE_SERIES, label)[0]) / _rice_price_1948()
 
 
+def rice_import_posts(label: str, cost_lakh: float) -> list[dict]:
+    """The rice import post(s) of a month. Before params/trade_india.yaml rice_private.from: one government post as always. After: the private
+    share (overland trade from India, A-TR-2b) is its own post, firm -> row, partner India; the rest is the government's overseas rice."""
+    if cost_lakh <= 0:
+        return []
+    import yaml
+    cfg = (yaml.safe_load((paths.SIM / "params" / "trade_india.yaml").read_text(encoding="utf-8")) or {}).get("rice_private") or {}
+    if not cfg or label < str(cfg["from"]):
+        return [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh}]
+    share = float(cfg["share"])
+    out = [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh * (1.0 - share), "good": "rice", "partner": "rest_of_world"},
+           {"kind": "import", "frm": "firm", "to": "row", "amount_lakh": cost_lakh * share, "good": "rice", "partner": "india"}]
+    return [p for p in out if p["amount_lakh"] > 0]
+
+
 def landed_cost_lakh_per_tonne(label: str) -> float:
     """A-FB4 indexed (T-0052 item 4): the 1948 landed cost moved with the drivers' rice price index. It changes the
     import post's amount only; the tonnage and agriculture's indicators do not depend on it."""
@@ -77,7 +114,7 @@ class Agriculture(BaseEngine):
     reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
-    posts = ("import",)
+    posts = ("import", "sales:ration", "trade:ration_procurement")
     handles = ("flood", "drought")                          # T-0053 item 6 (params/impacts/agriculture.yaml)
 
     def __init__(self) -> None:
@@ -217,7 +254,7 @@ class Agriculture(BaseEngine):
         # T-0053 regression found in T-0056: the v2 path dropped the rice import post (A-FB4, T-0052), so the government's outlay and the RBK's
         # reserves never saw the imports. Same post as the legacy path.
         cost_lakh = float(food.get("imports_t", 0.0)) * landed_cost_lakh_per_tonne(tick.label)
-        posts = [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh}] if cost_lakh > 0 else []
+        posts = rice_import_posts(tick.label, cost_lakh)
         # T-0078 item 4 (E2): the ration. Quantity = ration share x the month's need while rationing; economic cost = import parity (the world
         # rice series, as the import post prices it) plus a handling margin, the procured share at the domestic price; the subsidy line is
         # (economic cost - issue price) x quantity. The budget (government engine) reads it as a line in the deficit; no cash post is added
@@ -227,9 +264,20 @@ class Agriculture(BaseEngine):
         except Exception:
             share = self.fs.ration_share
         issue = float(world.param("food.ration.issue_price", tick.label))
+        rp_from = rt_cfg().get("repricing_from")
+        if rp_from and tick.label >= str(rp_from):          # A-RT9b (T-0105 8a): cost recovery, as A-RT1 intended: the issue price is re-set each January to that month's economic cost
+            issue = rt.start_issue_price(landed_cost_lakh_per_tonne(f"{tick.year}-01") * 1e5, rt_cfg())
         rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
         world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
+        tp_from = rt_cfg().get("trading_posts_from")
+        extra: dict = {}
+        if tp_from and tick.label >= str(tp_from) and world.mode_of(self.key, tick.year) == "native":
+            tp = ration_trading_posts(rline["quantity_t"], float(food.get("imports_t", 0.0)) * (1.0 - private_rice_share(tick.label)), rline["issue_price"], rline["economic_cost_rs_maund"])
+            posts = posts + tp
+            extra = {"ration_sales_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "sales:ration"), 3),
+                     "ration_procurement_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "trade:ration_procurement"), 3)}
         return Result(indicators={
+            **extra,
             "rice_stock_months": round(food["stock_months"], 2),
             "rice_imports_t": round(food["imports_t"]),
             "rice_open_market_premium": round(food["open_market_premium"], 3),
@@ -283,14 +331,7 @@ class Agriculture(BaseEngine):
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)
         imports_t = float(food.get("imports_t", 0.0))
         cost_lakh = imports_t * landed_cost_lakh_per_tonne(tick.label)  # A-FB4, indexed to the rice price (T-0052)
-        posts: list[dict] = []
-        if cost_lakh > 0:
-            posts.append({
-                "kind": "import",
-                "frm": "gov",
-                "to": "row",
-                "amount_lakh": cost_lakh,
-            })
+        posts: list[dict] = rice_import_posts(tick.label, cost_lakh)
         return Result(
             indicators={
                 "rice_stock_months": round(food["stock_months"], 2),

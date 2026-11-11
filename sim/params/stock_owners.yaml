@@ -3,6 +3,10 @@
 # ledger error and shows in ledger.month["owner_conflicts"]["owner_drift"]). Another engine that holds its own, different
 # figure is listed under `others`; the difference by month is written to ledger.month["owner_conflicts"]["others"] and
 # is not corrected: that engine keeps its number (canon owns 1947-51).
+#
+# T-0094 (D15 phase 0): from 1956-01 the `accounts` engine publishes the ledger's own figure for reserves, notes, public
+# debt and bank deposits and loans in accounts.month["stocks"] (read-only: it changes no owner here). Making the ledger
+# the owner of `gov_debt_dom` in place of econ is D15 phase 1 (T-0095), because it changes what econ pays interest on.
 version: 1
 
 # A-LD3 (decision, not weak): the notes and reserves have one owner, `money`, because (1) the ledger's opening sheets
@@ -12,7 +16,8 @@ version: 1
 # engine carries Rs 20.62 crore at 1951 (econ.year["reserves"]); it is listed, not changed.
 stocks:
   rbk_notes:
-    owner: money
+    owner: money                 # until 1956-01; from `ledger_owner_from` the RBK's ledger currency is the owner (A-RB-4): the money engine reads it
+    ledger_owner_from: 1956
     ledger: {institution: rbk, instrument: currency, sub: main}
     getter: money_notes          # money.month.rbk_notes_crore x 100
     unit: Rs lakh
@@ -22,7 +27,8 @@ stocks:
     getter: money_reserves       # money.month.rbk_reserves_crore x 100
     unit: Rs lakh
   gov_debt_dom:
-    owner: econ
+    owner: econ                  # until 1956-01; from `ledger_owner_from` the ledger owns it (A-FL-5): econ plans with the ledger's figure
+    ledger_owner_from: 1956
     ledger: {institution: gov, instrument: gov_debt_dom, sub: main}
     getter: econ_debt_dom        # econ.year: debt_gdp_pct x gdp_crore
     unit: Rs lakh

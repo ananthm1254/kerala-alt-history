@@ -1,0 +1,7 @@
+# T-0105 step 2 (A-TR-2b, weak): trade with India is foreign trade (user, 2026-11-10); rice that came overland from Tanjore and Andhra was paid for by
+# private traders, not by the government. Research file: 2.4-3.6 lakh t a year by rail and road against the Centre's overseas rice; the sim's government
+# imports about 3.1 lakh t (1955), so the quantity is already in agriculture's balance as imports: from `from` a share of each month's rice import is
+# posted as private trade (firm -> row, partner India, good rice) at the same landed cost; the rest stays the government's overseas rice.
+rice_private:
+  from: "1956-01"
+  share: 0.45               # 3.0 of about 6.6 lakh t (mid of the range over the sim's total imports plus the inflow)

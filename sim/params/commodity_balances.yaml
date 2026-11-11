@@ -1,0 +1,51 @@
+# Commodity balances (T-0103, D15 phase 2, part 1): the goods map read by kerala_sim/world/balances.py. Read-only: no engine
+# reads this file yet. output + imports = home use + exports, per good, stated from posts and indicators; a cell with no source is
+# None and is never counted as zero. Change a number here, never an output.
+#
+# Export weights are NOT repeated here: balances.load_spec reads `commodities` and `extra_commodities` (and `late`) of
+# econ_external.yaml, so a line's weight = sector_share x export_share, gated by `active_from`. The sector's posted exports are
+# split over its live lines in those proportions (a derived split: the engines post exports by sector, not by line).
+#
+# A-CB1 (weak): "output" of an export good would be its sector's value added x `sector_share`. The module does NOT compute it
+#   (the posts and indicators carry no sector value added), so `output` is None unless a good has both a physical output
+#   indicator AND a `unit_value_lakh_per_t`. Step 1 of the report derived it from state.econ.year `va_*` read as percent of GDP.
+# A-CB2 (weak): rice output = harvest tonnes x UNIT_VALUE_LAKH["rice"] (0.004764 lakh per tonne, agriculture.py). The harvest
+#   is in world state (`agriculture.harvests`), not in months.json, so the monthly indicators do not carry it: output stays None.
+#   The unit value is listed so a later step can supply tonnes.
+
+# Posts that carry trade, by `kind` (and `engine` where it matters). Everything else is ignored by the balance.
+posts:
+  export: {kind: export, by: sector}                     # econ_m: row -> firm, one post per live sector
+  import_good: {kind: import, engine: agriculture, good: rice, tonnes_indicator: rice_imports_t}   # gov -> row, rice only
+  import_other: {kind: import}                           # econ_m's residual (no good) and the household monetary leak: `unmapped`
+  consumption_prefix: "consumption:"                     # hh -> firm from 1956-01, one per basket good (T-0095)
+  remittance: {kind: "transfer:remittance"}              # row -> hh; reported in totals, not a good
+
+home_use_users: [households, intermediate, investment, government]   # only households has a source (consumption posts, 1956-01 on)
+
+# One row per good. export_line: ExternalCal commodity (COMMODITIES); sector: the line's sector; basket_good: the households
+# good whose `consumption:<good>` post is home use of this good (only where the good IS the basket good); indicator: physical
+# output per month (tonnes); unit_value_lakh_per_t: value of a tonne (None = no source); notes: where no mapping exists.
+goods:
+  rubber:        {export_line: rubber,        sector: plantations,    basket_good: null, indicator: rubber_output_t, unit_value_lakh_per_t: null}
+  tea:           {export_line: tea,           sector: plantations,    basket_good: null, indicator: tea_output_t,    unit_value_lakh_per_t: null}
+  coffee:        {export_line: coffee,        sector: plantations,    basket_good: null, indicator: coffee_output_t, unit_value_lakh_per_t: null, notes: "live 1956"}
+  pepper:        {export_line: pepper,        sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null}
+  cardamom:      {export_line: cardamom,      sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
+  spices_other:  {export_line: spices_other,  sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D15 name"}
+  coir:          {export_line: coir,          sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null}
+  coconut_oil:   {export_line: coconut_oil,   sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D15 name; live in 1955"}
+  copra:         {export_line: copra,         sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D15 name; live in 1955"}
+  coconut_other: {export_line: coconut_other, sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D15 name"}
+  cashew:        {export_line: cashew,        sector: cashew,         basket_good: null, indicator: null, unit_value_lakh_per_t: 0.006786, unit_value_source: "agriculture.py UNIT_VALUE_LAKH; the output tonnes are in crop_table, not in an indicator"}
+  fish:          {export_line: fish,          sector: fisheries,      basket_good: null, indicator: null, unit_value_lakh_per_t: null}
+  timber:        {export_line: timber,        sector: forestry_mining, basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
+  mineral_sands: {export_line: mineral_sands, sector: forestry_mining, basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
+  traditional_mfg: {export_line: traditional_mfg, sector: other_traditional, basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
+  manufactures:  {export_line: manufactures,  sector: modern_mfg,     basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
+  rice:          {export_line: null,          sector: rice_food,      basket_good: rice, indicator: null, unit_value_lakh_per_t: 0.004764, unit_value_source: "agriculture.py UNIT_VALUE_LAKH (A-CB2)", notes: "import with tonnes; no export line"}
+  other_food:    {export_line: null,          sector: null,           basket_good: other_food, indicator: null, unit_value_lakh_per_t: null, notes: "no import line, no producer mapping"}
+  cloth:         {export_line: null,          sector: null,           basket_good: clothing, indicator: null, unit_value_lakh_per_t: null, notes: "no import line (clothing basket good)"}
+  fuel:          {export_line: null,          sector: null,           basket_good: fuel_light, indicator: null, unit_value_lakh_per_t: null, notes: "no import line"}
+  machinery:     {export_line: null,          sector: null,           basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "no import line; investment good"}
+  intermediates: {export_line: null,          sector: null,           basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "no import line; econ_io `sales` is shares, not Rs"}

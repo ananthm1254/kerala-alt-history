@@ -21,3 +21,14 @@ econ:
   # A-EC-G5 (T-0091): from this model year the year's realised farm output (econ_m) scales the crop sectors' planned
   # output in the annual accounts. Approved 1950-55 reproduce exactly (the standalone default is 9999).
   realised_from: 1956
+  # A-EC-G8 (T-0104, framework review R1): a model rebuilt to plan a year at or after replay_plan_from replays the demography inputs
+  # (pop, wpr, literacy) that each year from replay_inputs_from was planned with (the replay store, econ/replay.json; 1952-55 seeded
+  # from params/econ_replay_1952_1955.json), so the rebuilt past is the past the World lived. Plan years before 1956 rebuild as before
+  # (approved 1952-55 replay bit for bit); the restated 1953-55 figures are tools/econ_revised_1952_1955.py. 9999 switches it off.
+  replay_inputs_from: 1952
+  replay_plan_from: 1956
+  # A-FL-5 (T-0104 step 3): from this plan year the public debt econ plans with is the ledger's domestic government debt at the end of the year before.
+  debt_from_ledger_from: 1956
+  # A-FL-5b (T-0104 0b): from this plan year the budget's interest line is the government's planned debt service (its stocks, plus development's
+  # external interest due), not econ's rate x debt: the service has one owner.
+  interest_from_government_from: 1956

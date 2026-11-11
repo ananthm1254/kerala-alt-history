@@ -136,11 +136,32 @@ class Ledger:
             return self._leg(kind, "rbk", "gov", amount, "deposits", "increase", "gov_treasury", "treasury"), "rbk"
         return self._leg(kind, "bank", who, amount, "deposits", "increase"), "bank"
 
-    def _pay_legs(self, post: dict, rule: dict) -> list[dict]:
+    label_hint: str | None = None          # the month being closed or sheeted (set by the ledger and rbk engines), for rules that start in a given month
+
+    def _cash_via_rbk(self, label: str | None) -> bool:
+        """A-RB-3 (T-0105 step 6): from `cash_via_rbk_from` the treasury holds no notes. What households pay it in notes goes back to the Reserve Bank
+        (the notes are retired) and the treasury is credited in its deposit there; what it pays out in notes is issued by the Reserve Bank against that deposit."""
+        start = (self._legs or {}).get("cash_via_rbk_from")
+        lbl = label or self.label_hint
+        return bool(start and lbl and lbl >= str(start))
+
+    def currency_board(self, label: str | None) -> bool:
+        """A-RB-4 (T-0105 8b): from `currency_board_from` the notes in issue are the RBK's ledger currency alone (backed by reserves, fiduciary 0): the money engine
+        keeps no price-level rule for them, so they change only through the posted flows (the treasury's cash legs, a run)."""
+        start = (self._legs or {}).get("currency_board_from")
+        lbl = label or self.label_hint
+        return bool(start and lbl and lbl >= str(start))
+
+    def _pay_legs(self, post: dict, rule: dict, label: str | None = None) -> list[dict]:
         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
         cash = 0.0
+        cash_payer = False                                          # T-0095: the notes come from the household
         if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
+            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row"):
+            # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
+            cash_payer = True
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
         dep = amount - cash
         legs: list[dict] = []
@@ -154,7 +175,15 @@ class Ledger:
             direction = "decrease" if out_issuer == "bank" else "increase"
             legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
         if cash > 0.0:
-            legs.append(self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+            if cash_payer and payee == "gov" and self._cash_via_rbk(label):
+                legs.append(self._leg(kind, "hh", "rbk", cash, "currency", "decrease"))
+                legs.append(self._payee_leg(kind, "gov", cash)[0])
+            elif (not cash_payer) and payer == "gov" and self._cash_via_rbk(label):
+                legs.append(self._payer_leg(kind, "gov", cash)[0])
+                legs.append(self._leg(kind, "hh", "rbk", cash, "currency", "increase"))
+            else:
+                legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
+                            else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
         return legs
 
     def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
@@ -179,7 +208,7 @@ class Ledger:
             return []
         typ = rule.get("type")
         if typ == "pay":
-            return self._pay_legs(post, rule)
+            return self._pay_legs(post, rule, label)
         if typ == "legs":
             return self._explicit_legs(post, rule)
         return []                                             # own, leg, open
@@ -298,6 +327,7 @@ class Ledger:
         """
         if label not in self._posts_by_label:
             self._posts_by_label[label] = []
+        self.label_hint = label
         if self._legs is not None:
             with_legs: list[dict] = []
             for p in posts:
@@ -655,3 +685,96 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
             "I-5/I-6 failed in " + label + ": " + "; ".join(
                 f"{f['check']} {f['pair'][0]}~{f['pair'][1]} rel={f['rel']:.3g}" for f in unknown))
     return result
+
+
+# ------------------------------------------------------------------------------------ T-0096: the money-stock re-basing
+def _rebase_targets(ledger: "Ledger", cfg: dict) -> dict:
+    """T-0096 (D15 phase 1 item 4, A-FL-3): the holdings the re-basing sets, from the notes in issue (rbk currency) and the
+    deposits households and firms hold together. Reads balances only through `ledger.balance(..., sub="main")`."""
+    n = ledger.balance("rbk", "currency", sub="main")
+    dsum = ledger.balance("hh", "deposits", sub="main") + ledger.balance("firm", "deposits", sub="main")
+    firm_c = float(cfg["firm_notes_share"]) * n
+    hh_d = float(cfg["hh_deposit_share"]) * dsum
+    return {"N": n, "Dsum": dsum, "firm_currency": firm_c, "gov_currency": 0.0, "hh_currency": n - firm_c,
+            "hh_deposits": hh_d, "firm_deposits": dsum - hh_d}
+
+
+def rebase_hh_money(ledger: "Ledger", cfg: dict) -> float:
+    """The households' notes plus deposits (Rs lakh) once `rebase_posts` has been applied: (1 - firm_notes_share) x N
+    + hh_deposit_share x Dsum."""
+    t = _rebase_targets(ledger, cfg)
+    return float(t["hh_currency"] + t["hh_deposits"])
+
+
+def rebase_posts(ledger: "Ledger", cfg: dict) -> list[dict]:
+    """T-0096: the posts that move the pre-1956 artefact out of the money stock, once. Households hand notes and
+    deposits to the firms and the government's notes to zero; each financial transfer has a capital post of the same
+    amount so I-3 stays at zero. A transfer that would be negative is posted the other way round."""
+    t = _rebase_targets(ledger, cfg)
+    cur_firm = t["firm_currency"] - ledger.balance("firm", "currency", sub="main")
+    cur_gov = t["gov_currency"] - ledger.balance("gov", "currency", sub="main")
+    dep_firm = t["firm_deposits"] - ledger.balance("firm", "deposits", sub="main")
+    kind = "rebase:money_stock"
+    out: list[dict] = []
+
+    def move(instrument: str, who: str, amount: float) -> float:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return 0.0
+        frm, to = ("hh", who) if amount > 0 else (who, "hh")
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": abs(amount), "instrument": instrument,
+                    "direction": "transfer", "engine": "ledger"})
+        return amount
+
+    def capital(who: str, amount: float) -> None:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return
+        frm, to = ("hh", who) if amount > 0 else (who, "hh")
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": abs(amount), "capital": True, "engine": "ledger"})
+
+    a = move("currency", "firm", cur_firm)
+    b = move("currency", "gov", cur_gov)
+    c = move("deposits", "firm", dep_firm)
+    capital("firm", a + c)
+    capital("gov", b)
+    return out
+
+
+# ------------------------------------------------------------------------------------ T-0101: the deposit accounts squared
+def deposit_gaps(ledger: "Ledger") -> dict:
+    """T-0101: holders less issuer, Rs lakh. `main`: hh + firm + se deposits less the banks' `main` liability; `treasury`: the
+    government's treasury account less the RBK's `gov_treasury`; `development_fund`: the government's other deposit
+    sub-accounts less the banks' `development_fund` liability."""
+    main = (ledger.balance("hh", "deposits", sub="main") + ledger.balance("firm", "deposits", sub="main")
+            + ledger.balance("se", "deposits", sub="main") - ledger.balance("bank", "deposits", sub="main"))
+    treasury = ledger.balance("gov", "deposits", sub="treasury") - ledger.balance("rbk", "deposits", sub="gov_treasury")
+    fund = sum(float(v.get("deposits", 0.0)) for sub, v in ledger._balances.get("gov", {}).items()
+               if sub != "treasury" and "deposits" in v) - ledger.balance("bank", "deposits", sub="development_fund")
+    return {"main": float(main), "treasury": float(treasury), "development_fund": float(fund)}
+
+
+def square_deposit_posts(ledger: "Ledger") -> list[dict]:
+    """T-0101: the posts that square the three deposit gaps once (kind `rebase:deposit_accounts`). Only issuer-side
+    liabilities and the settlement in reserves move, so no institution's net financial assets change."""
+    g = deposit_gaps(ledger)
+    kind = "rebase:deposit_accounts"
+    out: list[dict] = []
+
+    def post(instrument: str, direction: str, frm: str, frm_sub: str, to: str, to_sub: str, amount: float) -> None:
+        amount = round(amount, 6)
+        if abs(amount) < 1e-9:
+            return
+        if amount < 0:
+            if direction == "transfer":
+                frm, frm_sub, to, to_sub = to, to_sub, frm, frm_sub
+            else:
+                direction = "decrease"
+            amount = -amount
+        out.append({"kind": kind, "frm": frm, "to": to, "amount_lakh": amount, "instrument": instrument,
+                    "direction": direction, "engine": "ledger", "sub": {"frm_sub": frm_sub, "to_sub": to_sub}})
+
+    post("deposits", "transfer", "bank", "development_fund", "bank", "main", -g["development_fund"])
+    post("deposits", "transfer", "rbk", "gov_treasury", "bank", "main", -g["treasury"])
+    post("reserves", "increase", "bank", "at_rbk", "rbk", "bank_balances", -g["treasury"])
+    return out

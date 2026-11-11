@@ -31,7 +31,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
+    reads = ("~rbk_policy.policy", "agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
     writes = ("money.month", "money.credit")
     posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
     handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them
@@ -244,6 +244,10 @@ class Money(BaseEngine):
 
         # the rate
         rate = self._bank_rate(label, cfg)
+        try:                                                  # A-RB-2 (T-0105): the Reserve Bank's tightening adds to the bank rate
+            rate += float(world.get("~rbk_policy.policy", self.key).get("bank_rate_add", 0.0)) / 100.0
+        except (KeyError, AttributeError):
+            pass
         self.ms.bank_rate = rate
         lend, dep_rate = bk.lending_rate(rate, bcfg), bk.deposit_rate(rate, bcfg)
         v["ucc"].append(lend)
@@ -254,6 +258,12 @@ class Money(BaseEngine):
         # rule because the households' spending is not posted yet (MISSING-FLOW: it sums firms' overdrafts against households' balances). The
         # loans are the ledger's (money posts every change to them).
         D = v["dep"] * (cpi / v["cpi_prev"]) ** float(cfg["deposit_elasticity"]["value"])
+        dfl = cfg.get("deposit_from_ledger") or {}
+        if tick.year >= int(dfl.get("from", 9999)):               # A-BK-9b: the ledger's flows, not the price rule
+            led_dep = self._ledger_bal(world, "hh", "deposits") + self._ledger_bal(world, "firm", "deposits")
+            prev_dep = v.get("ledger_dep_prev")
+            D = v["dep"] + (0.0 if prev_dep is None else led_dep - float(prev_dep))
+            v["ledger_dep_prev"] = led_dep
         L = v["loans"]
         bk.decay_panic(book, bcfg)
         sb = bcfg["small_banks"]
@@ -299,7 +309,14 @@ class Money(BaseEngine):
         if loss_total > 0.0:
             posts.append({"kind": "bank_failure_loss", "frm": "bank", "to": "hh", "amount_lakh": loss_total, "instrument": "deposits", "direction": "decrease"})
             posts.append({"kind": "bank_failure_loss", "frm": "hh", "to": "bank", "amount_lakh": loss_total, "capital": True})
-        L1 = bk.next_loans(L, D_eff, bcfg, book.panic)
+        lfd = cfg.get("loans_follow_deposits") or {}
+        if tick.year >= int(lfd.get("from", 9999)):               # A-BK-9c (T-0105 8c): loans follow LAST month's deposits toward the opening loan-deposit ratio
+            if v.get("cd_ref") is None:
+                v["cd_ref"] = float(L) / max(float(v["dep"]), 1e-9)               # the engine's own ratio at the turn of 1955-56
+            tgt = float(v["cd_ref"]) * float(v["dep"]) * max(0.0, 1.0 - float(bcfg["panic_k"]["value"]) * book.panic)
+            L1 = L + float(lfd.get("speed", bcfg["adjust_per_month"]["value"])) * (tgt - L)
+        else:
+            L1 = bk.next_loans(L, D_eff, bcfg, book.panic)
         if L1 - L > 1e-9:
             posts.append({"kind": "bank_credit", "frm": "bank", "to": "firm", "amount_lakh": L1 - L, "instrument": "loans", "direction": "increase"})
         elif L - L1 > 1e-9:
@@ -315,10 +332,18 @@ class Money(BaseEngine):
         prev_notes = float(self.ms.notes_kerala_crore)
         e = float(cfg["note_elasticity"]["value"])
         target = v["notes0"] * (cpi / v["cpi0"]) ** e
+        prev_run = float(v.get("run_out_crore", 0.0))
         v["run_out_crore"] = run_total / 100.0
         notes = target + v["run_out_crore"]
         self.ms.notes_kerala_crore = notes
         delta_lakh = (notes - prev_notes) * 100.0
+        _L = getattr(world.by_key.get("ledger"), "ledger", None)
+        if _L is not None and _L.currency_board(tick.label):      # A-RB-4 (T-0105 8b): notes in issue have one owner, the RBK's ledger currency; no price-level rule
+            notes = self._ledger_bal(world, "rbk", "currency") / 100.0
+            self.ms.notes_kerala_crore = notes
+            delta_lakh = (v["run_out_crore"] - prev_run) * 100.0   # the only issue the engine still makes: the cash a run takes out, and its return
+        elif _L is not None and _L._cash_via_rbk(tick.label):       # A-RB-3 (T-0105): notes in issue are the Reserve Bank's own figure, the ledger's: the public holds what the price level asks, so the
+            delta_lakh = notes * 100.0 - self._ledger_bal(world, "rbk", "currency")      # notes the treasury's receipts retire are issued again to the public
         if abs(delta_lakh) > 1e-9:
             posts.append({"kind": "currency" if delta_lakh > 0 else "repay", "frm": "rbk", "to": "hh", "amount_lakh": abs(delta_lakh),
                           "instrument": "currency", "direction": "increase" if delta_lakh > 0 else "decrease"})

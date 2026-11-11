@@ -65,3 +65,21 @@ inputs:
 #    Elasticity 0.3 (low-high 0.15 to 0.6). Sectors that live on working capital.
 #  - india_growth (A-BK-8, WD01): `money.credit.india_growth_factor` ((1 + g) / (1 + g_ref), India's real growth against its 1950-58 trend,
 #    [S] RBI). Elasticity 0.5 (low-high 0.25 to 1.0). Sectors that sell to India.
+
+# A-FL-4 (T-0104 step 2): from this year the budget's "foreign service, dues, Reserve Bank" head (a non_consumption head: payments abroad,
+# so it is left out of the government purchases and transfers econ_m posts) is posted as an import-kind payment gov -> row, 1/12 a month
+# on the release weights, so the treasury and the RBK's reserves pay it. Before it (approved 1952-55) the head had no post.
+foreign_service_from: 1956
+
+# A-FL-7 / A-FL-8 (T-0105 step 9, weak): from this year econ_m posts the budget's consumption heads in full (not the macro G, which was
+# 167 lakh below the heads in 1956) and the state-enterprise surplus plus the Periyar lease as a revenue post (tax:state_enterprises).
+heads_in_full_from: 1956
+
+# A-TR-1 (T-0105 step 1, weak: the level stays the plan's): from this year each export line is the plan's value times the month's world price
+# against the year's price in the plan and, for rubber, tea and coffee, the crop's tonnes against its no-response tonnes (divided by the
+# plantations index the sector value already carries). Published as trade.exports, one post per commodity and partner (fields good, partner).
+trade_by_commodity_from: 1956
+
+# A-TR-3 (T-0105 step 3): from this year econ_m no longer posts the plan's single non-rice `import`; the imports engine posts them by good
+# (params/imports_by_good.yaml, `from`), and the plan's M is a check value.
+imports_by_good_from: 1956
