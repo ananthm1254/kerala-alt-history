@@ -515,6 +515,34 @@ class Government(BaseEngine):
                     wm["stock"] += amt
         f["left"] -= 1
 
+    def debt_service_lakh(self, year: int) -> float:
+        """A-FL-5b: the debt service the government's own stocks will cost in `year`, Rs lakh: a dry run of `_finance` over the twelve months from
+        the stocks now (market loans, ways and means, ad hoc bills) and the instalments the financing plan still has to draw. This is the figure
+        econ's budget interest line takes from 1956. The July budget's new plan is not known in January and is left out."""
+        import copy
+        from ..kits import deficit as dk
+        dc = {**dk.DEFAULTS, **((self.cfg.get("financing") or {}).get("deficit") or {})}
+        mk, wm, f = copy.deepcopy(self.mkt), copy.deepcopy(self.wm), copy.deepcopy(self.financing)
+        total = 0.0
+        for m in range(1, 13):
+            label = f"{year}-{m:02d}"
+            if mk["stock"] > 1e-9:
+                interest, amort = mk["interest_annual"] / 12.0, mk["stock"] / float(dc["market_term_years"]) / 12.0
+                total += interest
+                mk["interest_annual"] *= 1.0 - amort / mk["stock"]
+                mk["stock"] -= amort
+            if wm["stock"] > 1e-9:
+                total += wm["stock"] * float(dc["wm_rate"]) / 12.0
+            if wm.get("adhoc", 0.0) > 1e-9:
+                total += wm["adhoc"] * float(dc["adhoc_rate"]) / 12.0
+            if f and f.get("left", 0) > 0 and label >= f["start"]:
+                mk["interest_annual"] += f.get("market_m", 0.0) * float(f["rate"])
+                mk["stock"] += f.get("market_m", 0.0)
+                wm["adhoc"] = wm.get("adhoc", 0.0) + f.get("adhoc_m", 0.0)
+                wm["stock"] += f.get("wm_m", 0.0)
+                f["left"] -= 1
+        return total
+
     def _plan_financing(self, world, tick, deficit_lakh, revenue, spending, rng, res) -> dict:
         """The year's plan (from the month after the budget, twelve monthly instalments): deposits, market loans, ways and means, unfunded."""
         from ..kits import deficit as dk

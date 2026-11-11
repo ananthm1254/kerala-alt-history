@@ -29,3 +29,6 @@ econ:
   replay_plan_from: 1956
   # A-FL-5 (T-0104 step 3): from this plan year the public debt econ plans with is the ledger's domestic government debt at the end of the year before.
   debt_from_ledger_from: 1956
+  # A-FL-5b (T-0104 0b): from this plan year the budget's interest line is the government's planned debt service (its stocks, plus development's
+  # external interest due), not econ's rate x debt: the service has one owner.
+  interest_from_government_from: 1956

@@ -226,6 +226,8 @@ def step(cal: FiscalCal, fs: FiscalState, year: int, va: np.ndarray, pop: float,
     else:
         rate = real_rate(par, year)
     interest = rate * fs.debt
+    if pol.get("interest_crore") is not None:                      # A-FL-5b (T-0104): the government's planned debt service, one owner
+        interest = np.full_like(gdp, float(pol["interest_crore"]))
     # spending
     spend = {}
     if cal.mode == "real":

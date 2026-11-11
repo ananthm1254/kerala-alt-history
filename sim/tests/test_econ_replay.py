@@ -106,3 +106,16 @@ def test_debt_follows_the_ledger_from_1956():
     end_1956 = abs(float(led.ledger.balance("gov", "gov_debt_dom", sub="main")))
     run(w, "1957-01", "1957-01", canon_source=cs)
     assert e.replay_debt[1957] * 100 == pytest.approx(end_1956, rel=1e-9)
+
+
+def test_budget_interest_is_the_governments_service():
+    """A-FL-5b: the 1956 budget's interest line is the government's planned debt service; it is within 5 percent of the interest posted in 1956."""
+    w = start_world()
+    e = w.by_key["econ"]
+    cs = CanonSource(runs_root=paths.RUNS)
+    run(w, "1956-01", "1956-01", canon_source=cs)
+    planned = float(e.model.last_plan.fs.interest[0]) * 100.0
+    run(w, "1956-02", "1956-12", canon_source=cs)
+    posted = sum(p["amount_lakh"] for r in w.history.values() for p in r["posts"]
+                 if p["kind"].startswith("interest:") and p["frm"] == "gov" and "instrument" not in p)
+    assert planned == pytest.approx(posted, rel=0.05)
