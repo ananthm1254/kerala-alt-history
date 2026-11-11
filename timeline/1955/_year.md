@@ -473,6 +473,8 @@ Source: `world-1955-01_1955-12-steer-s1955` against `world-1954-01_1954-12-steer
 | Teachers / hospital beds / road miles | 27,357 / 7,008 / 7,724 | **27,438 / 7,016 / 8,008** | pipeline: teachers 1,236, beds 622, dispensaries 8, roads 840 |
 | Development projects open / jobs | 12 / 1,532 | **17 / 2,507** | |
 
+*Revised estimate (published in 1956; note 2026-11-11, A-EC-G8): the revised national accounts put 1955's real growth at **1.70%** (preliminary 1.60%) and real income per head at **−1.1%** (preliminary −1.2%); national income Rs 540.8 crore (540.9), poverty 43.2% (43.2%). The preliminary figures in the table are those known during the year and stay as approved.*
+
 Sport (state at December): inter-division final Malabar 2–1 Canara at Thrissur; league 1955–56 led by FACT SC (Alwaye).
 
 *Reading the table:* real growth is total real GDP growth (chained); real income per head is that less population growth (A-EC-G1). Growth slows from 2.6% to 1.6% while population grows 2.8%, so real income per head falls 1.2%, after −1.2% in 1953 and −0.1% in 1954. The rice harvest is up 6.9% (1.11 to 1.19 Mt), unemployment is 4.7% on the new returns (A-LB-12), and private light manufacturing adds about 110 units. The growth trend below the population's is the open model question A-EC-G2, with the population growth above the real 2.2% (A-DM-G1, left as is by the user).

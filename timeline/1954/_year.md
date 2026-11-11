@@ -345,6 +345,8 @@ From 1952 the annual engines run inside the World and close their year in Decemb
 | Teachers / hospital beds / road miles | 27,331 / 7,000 / 7,503 | **27,357 / 7,008 / 7,724** | Plan pipeline: 1,177 teachers, 592 beds, 8 dispensaries, 956 road miles |
 | Development projects open / jobs | 7 / 953 | **12 / 1,532** | Sengulam, two polytechnics, Trivandrum Medical College and the Thottappally Spillway opened; the Fund's external debt Rs 166 lakh |
 
+*Revised estimate (published in 1956; note 2026-11-11, A-EC-G8): the revised national accounts put 1954's real growth at **2.86%** (preliminary 2.62%) and real income per head at **+0.1%** (preliminary −0.1%); national income Rs 527.0 crore (527.1), poverty 43.0% (42.9%). The preliminary figures in the table are those known during the year and stay as approved.*
+
 *Why the growth gap narrows (Claude, 2026-11-03):* real growth rises from 1.4% to 2.6%, mostly from the growth refit (A-EC-G3: productivity
 +1 point a year from 1954, fitted to Kerala's real state income, about 2.3% a year 1950–51 to 1960–61, T-0088). It still falls just short of the
 population's 2.75%, so real income per head is flat (−0.1%). The population engine's growth is above real Kerala's 1951–61 rate (about 2.2% a
