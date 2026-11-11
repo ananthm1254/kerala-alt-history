@@ -236,6 +236,12 @@ def cmd_check(args):
         out_file = safe_out(folder, "check.md")
 
     out_file.write_text(md, encoding="utf-8")
+    if (folder / "months.json").is_file():                 # the mechanical run review (T-0107): review.md beside check.md
+        from .review import review as run_review
+        rmd, rc = run_review(folder, rules=rules)
+        review_file = out_file.with_name(out_file.name.replace("check.md", "review.md") if out_file.name.endswith("check.md") else "review.md")
+        review_file.write_text(rmd, encoding="utf-8")
+        print("review: " + ", ".join(f"{k} {v}" for k, v in rc.items()))
 
     n_errors = sum(1 for f in findings if f.get("severity") == "error")
     n_warnings = sum(1 for f in findings if f.get("severity") == "warn")

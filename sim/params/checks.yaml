@@ -9,3 +9,9 @@
 - {id: intention-sum,   kind: sum,        prefix: intention_, at_most: 1.000001, severity: error}
 - {id: pop-agree,       kind: agree,      a: population_m, b: econ_population_m, rel_tol: 0.005, severity: warn}
 - {id: office-dead,     kind: registry,   severity: error}
+# T-0107 (review.md, kerala_sim/world/review.py). jump: a December-to-January level change above the limit against the previous
+# approved run is a finding; `default` unless the column is listed. flat_ok: indicator columns that are flat or annual by
+# design, so section 3 of review.md does not list them. Started from the 1955 run: `annual` are the constant-all-year columns that are
+# blank in some months or differ from the previous December (published or changed once a year; 14 in 1955); `flat` stays EMPTY on purpose: Claude sorts the monthly flat ones.
+- {id: jump, kind: jump, severity: warn, default: 0.5, columns: {cpi_1939_100: 0.15, population_m: 0.03}}
+- {id: flat-ok, kind: flat_ok, annual: [ext_debt_service_ratio, cbr, cdr, adult_literacy, firms_spend_lakh, dev_debt_outstanding_lakh, rice_price_spread, travel_hours_trivandrum_mangalore, travel_hours_max_from_trivandrum, ksc_majority_risk, mmp_fear_threshold, reserved_sc_seats, econ_gdp_crore, econ_growth_per_head], flat: []}
