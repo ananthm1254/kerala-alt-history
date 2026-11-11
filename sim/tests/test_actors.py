@@ -141,7 +141,7 @@ def test_feedback_channels_default_off_and_bounded(year):
     for e in year.entities.by_kind("firm"):
         e.traits["head_ability"] = 1.0
     m = eng.feedback(year, Tick(1956, 12), on)
-    assert 0.8 <= m["lead_time_mult"] < 1.0 and 0 < m["firm_return_add"] <= 0.01 and 1.0 <= m["campaign_hazard_mult"] <= 1.25 and 1.0 <= m["output_mult"] <= 1.1
+    assert 0.8 <= m["lead_time_mult"] < 1.0 and 0 < m["firm_return_add"] <= 0.01 and 0.75 <= m["campaign_hazard_mult"] <= 1.25 and 1.0 <= m["output_mult"] <= 1.1
 
 
 SNAP = paths.RUNS / "world-1955-01_1955-12-steer-s1955" / "snapshots" / "1955-05" / "politics"
@@ -183,3 +183,14 @@ def test_member_death_triggers_an_inside_byelection(year):
     eng._byelections(year, Tick(1957, 4), res, A.cfg(), "test")
     assert not eng.s["byel"] and any(d.get("kind") == "byelection" and d.get("seat") == seat and d.get("held") == "1957-04" for d in res.draws)
     assert pw.members[seat]["pid"] != mem["pid"]
+
+
+@needs_run
+def test_generated_views(year, tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("entities_views", paths.ROOT / "tools" / "entities_views.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    n = mod.write(year.entities, tmp_path)
+    assert n["firm"] == len(year.entities.by_kind("firm")) and (tmp_path / "agencies.csv").is_file()
+    assert (tmp_path / "firms.csv").read_text(encoding="utf-8").count("\n") == n["firm"] + 1

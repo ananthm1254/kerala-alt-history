@@ -207,6 +207,15 @@ class Registry:
         return out
 
 
+def mod(world, key: str, neutral: float) -> float:
+    """A feedback modifier published by the `actors` engine last month (D14 5.5), or `neutral` when it is absent or off. Owners call
+    this and change nothing if the answer equals `neutral`, so a World without `actors` (every approved year) is bit-identical."""
+    try:
+        return float((((getattr(world, "state", None) or {}).get("actors") or {}).get("mod") or {}).get(key, neutral))
+    except (TypeError, ValueError):
+        return neutral
+
+
 # --- tiers (D14 4.4): rules, thresholds in params/entities.yaml
 def apply_tiers(reg: Registry, cfg: dict | None = None) -> dict:
     """Assign tiers by rule. A: kinds/subtypes in `tier_a`, plus anyone holding a tier-A office; B: living persons with a
