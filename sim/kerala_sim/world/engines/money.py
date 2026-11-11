@@ -254,6 +254,12 @@ class Money(BaseEngine):
         # rule because the households' spending is not posted yet (MISSING-FLOW: it sums firms' overdrafts against households' balances). The
         # loans are the ledger's (money posts every change to them).
         D = v["dep"] * (cpi / v["cpi_prev"]) ** float(cfg["deposit_elasticity"]["value"])
+        dfl = cfg.get("deposit_from_ledger") or {}
+        if tick.year >= int(dfl.get("from", 9999)):               # A-BK-9b: the ledger's flows, not the price rule
+            led_dep = self._ledger_bal(world, "hh", "deposits") + self._ledger_bal(world, "firm", "deposits")
+            prev_dep = v.get("ledger_dep_prev")
+            D = v["dep"] + (0.0 if prev_dep is None else led_dep - float(prev_dep))
+            v["ledger_dep_prev"] = led_dep
         L = v["loans"]
         bk.decay_panic(book, bcfg)
         sb = bcfg["small_banks"]
