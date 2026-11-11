@@ -18,14 +18,29 @@ def load_cfg() -> dict:
     return yaml.safe_load((paths.SIM / "params" / "imports_by_good.yaml").read_text(encoding="utf-8"))
 
 
+def load_policy() -> dict:
+    return yaml.safe_load((paths.SIM / "params" / "trade_policy.yaml").read_text(encoding="utf-8")) or {}
+
+
+def apply_policy(good: str, amt: float, pol: dict) -> tuple[float, float]:
+    """(value still imported, duty) for one import good after the tariff and the quota (A-TR-5)."""
+    t = float((pol.get("tariff") or {}).get(good, 0.0))
+    if t:
+        amt *= (1.0 + t) ** -float((pol.get("elasticity") or {}).get(good, 0.5))
+    q = (pol.get("quota") or {}).get(good)
+    if q is not None:
+        amt = min(amt, float(q))
+    return amt, amt * t
+
+
 class ImportsByGood(BaseEngine):
     key = "imports"
     cadence = frozenset({"M"})
     phase = "social"
     after = ("households", "econ_m")
-    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan")
+    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports")
     writes = ("imports.month",)
-    posts = ("import",)
+    posts = ("import", "tax:tariff", "tax:export_duty")
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -52,15 +67,26 @@ class ImportsByGood(BaseEngine):
         if tick.label < str(cfg["from"]) or not cfg.get("content"):
             return Result()
         drv = self.drivers(world, tick)
+        pol = load_policy()
         posts, lines = [], {}
         for good, g in cfg["goods"].items():
             amt = float(cfg["content"][good]) * sum(drv.get(d, 0.0) for d in g["driver"].split("+"))
+            amt, duty = apply_policy(good, amt, pol)                               # A-TR-5: zero by default
+            if duty > 0.0:
+                posts.append({"kind": "tax:tariff", "frm": "firm", "to": "gov", "amount_lakh": duty, "good": good})
             if amt <= 0.0:
                 continue
             lines[good] = round(amt, 4)
             for partner, share in zip(PARTNERS, g["partners"]):
                 if share > 0:
                     posts.append({"kind": "import", "frm": "firm", "to": "row", "amount_lakh": amt * share, "good": good, "partner": partner})
+        for good, rate in (pol.get("export_duty") or {}).items():                    # A-TR-5: a fixed duty on an export good
+            try:
+                base = float(world.get("econ_m.exports", self.key)["lines"][good]["lakh"])
+            except KeyError:
+                continue
+            if rate and base > 0:
+                posts.append({"kind": "tax:export_duty", "frm": "firm", "to": "gov", "amount_lakh": base * float(rate), "good": good, "ref": "trade_policy"})
         try:
             plan = float(world.get("econ_m.month", self.key).get("import_other_plan_lakh", 0.0))
         except KeyError:

@@ -65,3 +65,30 @@ def test_year_total_near_the_plan_and_no_single_import_post():
     posts = [p for p in w.history["1956-03"]["posts"] if p["kind"] == "import"]
     assert not [p for p in posts if p.get("engine") == "econ_m"]            # the plan's single post is gone
     assert {p["good"] for p in posts if p.get("engine") == "imports"} == set(I.load_cfg()["goods"]) | set()
+
+
+def test_trade_policy_is_off_by_default():
+    pol = I.load_policy()
+    assert not pol["tariff"] and not pol["quota"] and not pol["export_duty"]
+    assert I.apply_policy("cloth", 100.0, pol) == (100.0, 0.0)
+
+
+def test_a_cloth_tariff_lowers_cloth_imports_and_pays_duty(monkeypatch):
+    e = I.ImportsByGood()
+    base = [cons("clothing", 300)]
+    a = e.step(FakeWorld(base), Tick(1956, 3), [], None)
+    pol = {**I.load_policy(), "tariff": {"cloth": 0.20}}
+    monkeypatch.setattr(I, "load_policy", lambda: pol)
+    b = e.step(FakeWorld(base), Tick(1956, 3), [], None)
+
+    def good(res, g):
+        return sum(p["amount_lakh"] for p in res.posts if p.get("good") == g and p["kind"] == "import")
+
+    assert good(b, "cloth") == pytest.approx(good(a, "cloth") * 1.2 ** -pol["elasticity"]["cloth"])
+    duty = sum(p["amount_lakh"] for p in b.posts if p["kind"] == "tax:tariff")
+    assert duty == pytest.approx(0.20 * good(b, "cloth"))
+    assert good(b, "sugar") == good(a, "sugar")
+
+
+def test_a_quota_caps_the_good():
+    assert I.apply_policy("cloth", 100.0, {"quota": {"cloth": 60.0}}) == (60.0, 0.0)
