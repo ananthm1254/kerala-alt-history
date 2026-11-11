@@ -174,6 +174,19 @@ def cmd_diff(args):
     )
 
 
+def cmd_impact(args):
+    from . import impact as I
+    first, last = args.months
+    override = I.parse_override(args.override) if args.override else None
+    if args.ref:
+        raise SystemExit("impact --ref is not built; use --override")
+    res = I.impact(Path(args.from_world), first, last, args.seeds, Path(args.steer), override=override, procs=args.procs)
+    txt = I.report(res, title=args.override or "no change")
+    print(txt)
+    if args.out:
+        Path(args.out).write_text(txt, encoding="utf-8")
+
+
 def cmd_coupling(args, folder: Path):
     """check --coupling: the interaction matrix against the engines of a saved World (a folder holding world.json, or
     a run folder with world_approved / world inside)."""
@@ -304,6 +317,16 @@ def main(argv=None):
     p_rerun.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
     # diff
+    p_imp = sub.add_parser("impact", help="What a params override does to the headline indicators: N seeds from a saved World, baseline against changed")
+    p_imp.add_argument("--from", dest="from_world", required=True, help="Saved World folder to start from")
+    p_imp.add_argument("--months", nargs=2, required=True, metavar=("FIRST", "LAST"))
+    p_imp.add_argument("--seeds", type=int, default=5)
+    p_imp.add_argument("--steer", required=True, help="Steering file (a scratch one for years without a canon file)")
+    p_imp.add_argument("--override", default=None, help="<params file>=<yaml snippet or file>; omitted: no change")
+    p_imp.add_argument("--ref", default=None, help="not built")
+    p_imp.add_argument("--procs", type=int, default=None)
+    p_imp.add_argument("--out", default=None)
+
     p_diff = sub.add_parser("diff", help="Diff two runs, or a run against a reference (--ref YEAR)")
     p_diff.add_argument("a", nargs="?", help="Run A id or path (with --ref: the run)")
     p_diff.add_argument("b", nargs="?", help="Run B id or path")
@@ -365,6 +388,8 @@ def main(argv=None):
         cmd_rerun(args)
     elif args.subcommand == "diff":
         cmd_diff(args)
+    elif args.subcommand == "impact":
+        cmd_impact(args)
     elif args.subcommand == "check":
         cmd_check(args)
     elif args.subcommand == "approve":
