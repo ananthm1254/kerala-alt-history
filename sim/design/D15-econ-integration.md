@@ -356,3 +356,20 @@ Next step for phase 2: size the India trade (rice, cloth, fuel, machinery, consu
 coir, pepper, rubber, tea, fish, timber out) from sourced figures (coastal and rail-borne trade statistics, the
 NCAER survey, State Income estimates), check how much of it the sim's partner split already counts (A-EC-G7), and
 add what is missing from 1956-01.
+
+## 8. The framework review (2026-11-11) and this plan: one build for each overlap
+The review (`collab/reviews/framework-review-2026-11.md`) was written on main without this branch's T-0094 to T-0103.
+Where its items and this plan meet, one build serves both; nothing is built twice.
+
+| Review item | What it asks | In this plan | Who builds it |
+|---|---|---|---|
+| R1 (canon decision inside) | econ's rebuild after a load loses each year's demography inputs (`ext_labour`) | phase 1 (debt from the ledger) and phase 2 (reserves from the RBK) put two more per-year inputs on the model; they would be lost the same way | **T-0104 step 1**: one per-year replay store saved with econ (`replay.json`: crop ratios, labour inputs, debt, reserves), replacing `crop_ratio.json`; seeded once for 1952-55 from the approved Worlds' `econ.check.labour`. On from 1956 (the review's recommendation); the approved 1953-55 growth figures are untouched. The user's R1 decision still stands (note on the year pages or restate) |
+| R1.2, R2.2 | a cross-year reload test | needed by every phase 1-2 change | T-0104 step 1 (the test: load 1955 approved, plan January 1956, compare the rebuilt 1955 with the saved `econ.year`; and Jan-Feb 1956 with and without a save) |
+| R2.1 | no silent skip of non-plain state in `World.save` | new state in T-0104/5 is plain JSON | not built here (R2.1 is project-wide); T-0104 adds no non-plain state |
+| X1 | one canonical source per measure, a manifest | phase 0 built the owner table (`params/stock_owners.yaml`) and the `accounts` engine; poverty, Gini, debt switch at 1956-01 (user, 2026-11-10) | X1's `indicators.yaml` manifest, when built, extends `stock_owners.yaml` rather than starting again. Reserves: phase 2. Export values (the commodities engine against the accounts): phase 2, T-0105 |
+| X3 | `world impact`: seeds with and without a change, a table by reading engine | the check every phase 1-2 step needs (the review names T-0093 as the change that needs it most) | **T-0104 step 0**, built first and used for every later step |
+| X3 open ends of A-EC-G6/G6b | `prices.world_exposure` and the commodities engine do not see the 1956 export lines; export cess, Stabilisation Fund, RBK not checked | phase 2 exports by commodity | T-0105: exports by commodity are published once and read by commodities, prices and builds |
+| X3 open end of A-EC-G7 | two covers (econ's peg rule, the RBK's) | phase 2 item 4 | T-0105: the RBK sheet is the only reserve figure |
+| R5 | a switch registry | each new gate here is a `_from` parameter, as now | not built here; the gates added are listed in the task reports so R5 can collect them |
+| D1 | save econ's arrays, no rebuild | T-0104 step 1 is review option (a), the small step | D1 later; the replay store is then retired |
+| X5 | politics sees growth once a year | phase 3 (realised months) | not here |
