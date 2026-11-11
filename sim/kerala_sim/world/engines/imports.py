@@ -38,7 +38,8 @@ class ImportsByGood(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("households", "econ_m")
-    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports")
+    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports", "~rbk_policy.policy")
+    CONSUMER = ("sugar", "other_food", "cloth", "kerosene_fuel", "other_consumer")
     writes = ("imports.month",)
     posts = ("import", "tax:tariff", "tax:export_duty")
 
@@ -68,10 +69,19 @@ class ImportsByGood(BaseEngine):
             return Result()
         drv = self.drivers(world, tick)
         pol = load_policy()
+        try:                                                  # A-RB-2: the RBK's peg (effective) and licence cut, set in the decide phase of earlier months
+            rp = world.get("~rbk_policy.policy", self.key) or {}
+        except KeyError:
+            rp = {}
+        peg, cut = float(rp.get("peg_rate", 1.0)), float(rp.get("licence_cut", 0.0))
         posts, lines = [], {}
         for good, g in cfg["goods"].items():
             amt = float(cfg["content"][good]) * sum(drv.get(d, 0.0) for d in g["driver"].split("+"))
             amt, duty = apply_policy(good, amt, pol)                               # A-TR-5: zero by default
+            if peg != 1.0:                                                         # a lower peg: the rupee price of imports rises by the peg, the quantity falls by the elasticity
+                amt *= peg ** (1.0 - float((pol.get("elasticity") or {}).get(good, 0.5)))
+            if cut and good in self.CONSUMER:
+                amt *= 1.0 - cut                                                   # import licences cut on consumer goods
             if duty > 0.0:
                 posts.append({"kind": "tax:tariff", "frm": "firm", "to": "gov", "amount_lakh": duty, "good": good})
             if amt <= 0.0:

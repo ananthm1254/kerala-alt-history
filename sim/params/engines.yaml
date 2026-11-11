@@ -44,6 +44,7 @@
 - {key: rbk,         module: kerala_sim.world.engines.rbk,         class: RBK,                enabled: true, phase: close}   # T-0056: the RBK sheet, before the ledger
 - {key: ledger,      module: kerala_sim.world.engines.ledger,      class: LedgerEngine,       enabled: true, phase: close}
 - {key: imports,     module: kerala_sim.world.engines.imports,     class: ImportsByGood,      enabled: true, phase: social}   # T-0105: imports by good, native from 1956-01
+- {key: rbk_policy,  module: kerala_sim.world.engines.rbk_policy,  class: RBKPolicy,         enabled: true, phase: decide}   # T-0105: the RBK reserve-policy rule, native from 1956-01
 - {key: accounts,    module: kerala_sim.world.engines.accounts,    class: Accounts,           enabled: true, phase: close}   # T-0094: the national accounts, native from 1956-01
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}

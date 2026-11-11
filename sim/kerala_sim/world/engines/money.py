@@ -31,7 +31,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
+    reads = ("~rbk_policy.policy", "agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
     writes = ("money.month", "money.credit")
     posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
     handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them
@@ -244,6 +244,10 @@ class Money(BaseEngine):
 
         # the rate
         rate = self._bank_rate(label, cfg)
+        try:                                                  # A-RB-2 (T-0105): the Reserve Bank's tightening adds to the bank rate
+            rate += float(world.get("~rbk_policy.policy", self.key).get("bank_rate_add", 0.0)) / 100.0
+        except (KeyError, AttributeError):
+            pass
         self.ms.bank_rate = rate
         lend, dep_rate = bk.lending_rate(rate, bcfg), bk.deposit_rate(rate, bcfg)
         v["ucc"].append(lend)
@@ -325,6 +329,8 @@ class Money(BaseEngine):
         notes = target + v["run_out_crore"]
         self.ms.notes_kerala_crore = notes
         delta_lakh = (notes - prev_notes) * 100.0
+        if tick.year >= 1956:       # A-RB-3 (T-0105): notes in issue are the Reserve Bank's own figure, the ledger's: the public holds what the price level asks, so the
+            delta_lakh = notes * 100.0 - self._ledger_bal(world, "rbk", "currency")      # notes the treasury's receipts retire are issued again to the public
         if abs(delta_lakh) > 1e-9:
             posts.append({"kind": "currency" if delta_lakh > 0 else "repay", "frm": "rbk", "to": "hh", "amount_lakh": abs(delta_lakh),
                           "instrument": "currency", "direction": "increase" if delta_lakh > 0 else "decrease"})

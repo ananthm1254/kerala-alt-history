@@ -26,7 +26,7 @@ from ..contract import BaseEngine, Result, Tick
 
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
-BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month")
+BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy")
 
 
 def load_impacts(path=None) -> dict:
@@ -289,6 +289,10 @@ class EconMonthly(BaseEngine):
                 for g, name in self.PRICE_SERIES.items():
                     self._pref.setdefault(g, []).append(float(drivers.month(lbl)["prices"][name]))
         prices = world.get("drivers.month", self.key)["prices"]
+        try:                                                  # A-RB-2: a devaluation raises the rupee price of what is sold abroad (and to India: the peg is against the rupee)
+            peg = float((world.get("~rbk_policy.policy", self.key) or {}).get("peg_rate", 1.0))
+        except KeyError:
+            peg = 1.0
         f = np.ones(len(COMMODITIES))
         detail = {}
         try:
@@ -302,7 +306,7 @@ class EconMonthly(BaseEngine):
                 pf = float(prices[self.PRICE_SERIES[g]]) / (sum(self._pref[g]) / 12.0)
             if out is not None and g in self.VOLUME_CROPS and float(out["base_tonnes"][g]) > 0:
                 vf = float(out["tonnes"][g]) / float(out["base_tonnes"][g]) / max(index, 1e-9)
-            f[i] = pf * vf
+            f[i] = pf * vf * peg
             detail[g] = {"price_factor": round(pf, 6), "volume_factor": round(vf, 6)}
             if out is not None and g in self.VOLUME_CROPS:
                 detail[g]["tonnes"] = round(float(out["tonnes"][g]), 3)
