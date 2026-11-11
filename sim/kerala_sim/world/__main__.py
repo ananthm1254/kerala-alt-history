@@ -223,6 +223,11 @@ def cmd_check(args):
 
     rules = load_rules(Path(args.rules)) if args.rules else None
     findings = check(folder, rules=rules)
+    for sub in (folder, folder / "world_approved", folder / "world"):        # the entity registry rules (T-0106), if the run has one
+        if (sub / "entities").is_dir():
+            from .entities import Registry, check_registry
+            findings += check_registry(Registry.load(sub))
+            break
     md = check_report_md(findings, folder.name)
 
     if args.out:
