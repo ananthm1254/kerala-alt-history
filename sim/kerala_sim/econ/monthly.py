@@ -211,6 +211,14 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
     rel = float(release[m - 1])
     for k in ("wage_public", "gov_purchase", "transfer"):
         out[k] = flows[k] / 12.0 * rel
+    hf = int((load() or {}).get("heads_in_full_from", 9999))
+    if plan.year >= hf:                                    # A-FL-7 (T-0105 step 9): the budget's consumption heads are posted in full, wages and purchases in the model's own split
+        nc = set(model.fcal.par["non_consumption"])
+        heads_c = sum(np.maximum(np.asarray(v, float), 0.0) for k, v in plan.fs.spend.items() if k not in nc and not k.startswith("Ration"))
+        gsh = float(model.par["demand"]["govt_wage_share"])
+        out["wage_public"] = gsh * heads_c / 12.0 * rel
+        out["gov_purchase"] = (1.0 - gsh) * heads_c / 12.0 * rel
+        out["soe_receipts"] = (np.asarray(plan.fs.head[fiscal.SOE], float) + np.asarray(plan.fs.head.get(fiscal.LEASE, 0.0), float)) / 12.0     # A-FL-8: the state enterprises' surplus and the lease, revenue heads that had no post
     fs_from = int((load() or {}).get("foreign_service_from", 9999))          # A-FL-4 (T-0104): the foreign service head, posted to the rest of the world
     if plan.year >= fs_from:
         out["foreign_service"] = sum(np.asarray(v, float) for k, v in plan.fs.spend.items() if k.startswith("foreign service")) / 12.0 * rel
@@ -257,6 +265,8 @@ def sector_posts(mo: dict, draw: int = 0) -> list[dict]:
     add("tax:direct", "hh", "gov", mo["tax_direct"][draw])
     add("tax:indirect", "firm", "gov", mo["tax_indirect"][draw])
     add("gov_purchase:budget", "gov", "firm", mo["gov_purchase"][draw])
+    if "soe_receipts" in mo:
+        add("tax:state_enterprises", "firm", "gov", mo["soe_receipts"][draw])               # A-FL-8
     add("transfer:other", "gov", "hh", mo["transfer"][draw])
     if "foreign_service" in mo:
         add("services:foreign", "gov", "row", mo["foreign_service"][draw])          # A-FL-4: a current payment for services, in foreign exchange (ledger_legs: services:)
