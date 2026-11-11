@@ -25,7 +25,7 @@ def load_spec(path=None, external_path=None) -> dict:
     spec["_lines"] = {k: {"sector": v["sector"], "w": float(v["sector_share"]) * float(v["export_share"]),
                           "active_from": int(v.get("active_from", 0) or 0),
                           "late_from": int(late[k]["from"]) if k in late else None,
-                          "w_late": float(v["sector_share"]) * float(late[k]["export_share"]) if k in late else None}
+                          "w_late": float(late[k].get("sector_share", v["sector_share"])) * float(late[k]["export_share"]) if k in late else None}
                       for k, v in lines.items()}
     return spec
 
