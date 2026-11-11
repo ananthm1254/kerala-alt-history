@@ -1,6 +1,6 @@
 # D14. Named entities: people, organisations, firms, institutions and agencies
 
-*Status: **proposed 2026-11-11**, for the user's approval. Nothing is built and no canon changes. Asked by the user:
+*Status: **approved by the user 2026-11-11**, with U1 to U7 as recommended (§9). Nothing is built yet and no canon changes. Asked by the user:
 "a design for simulating important people, institutions, companies and agencies, and anything else like that".
 Written so that a builder (Opus or the collab protocol) can work from it without this session's context.*
 
@@ -213,7 +213,7 @@ One set of rules for `org`, `firm`, `institution` and `agency`, with params by s
 ## 6. Real, altered and invented
 - **Real people:** P-2 applies. Birth, family and community are real. Education and career are drawn, with the
   real field as the strongest prior.
-- **Proposed safeguard (decision U4):** the engine draws public careers only. Invented scandals, crimes and private
+- **Safeguard (U4, approved 2026-11-11):** the engine draws public careers only. Invented scandals, crimes and private
   misfortunes happen only to ◆ generated people. For real people alive today the engine draws nothing beyond public
   office and public work. A real person's page always states which parts are real.
 - **Real bodies:** a body that exists at activation in approved canon is `real` or `altered-real`. One founded later
@@ -238,7 +238,7 @@ no number.
 
 | Step | Scope | Gate |
 |---|---|---|
-| 0 | The user's decisions (§9). Research briefs R-ACT-1 to 4 (§10) | approved |
+| 0 | The user's decisions (§9): done 2026-11-11. Research briefs R-ACT-1 to 4 (§10) | approved |
 | 1 | `world.entities`, the record, ids, save and load, `world check` rules. Importers: `politicians.csv`, `params/people`, `offices.yaml`, `cabinet.yaml`, `community.yaml` orgs, `leaders.yaml`, `wiki/_meta/entities.yaml`, bodies named in approved canon | load and save round trip; every imported key resolves; all other channels bit-identical |
 | 2 | `names` kit; the `vacancy` item; the appointment rule; `people` folded in; `legislature` and `leaders` read roles by id | 1952 to 1955 replay with the same office holders as approved canon (pins where a draw would differ) |
 | 3 | Casting handlers for firms, strikes, campaigns, projects and acts; opening size distributions; founding with candidates; Gibrat sizes; lifecycle hazards; generated registries and wiki infoboxes | sums rule holds every month; determinism; firm-size backtest |
@@ -255,8 +255,8 @@ no number.
 **Cost control.** Tier A is about 150 records a month and tier B about 2,000 a year: negligible run time. The cost
 is research and review, so steps 1 to 3 use importers and generated lists, and only tier A is reviewed by hand.
 
-## 9. Decisions for the user
-| Id | Question | Recommendation |
+## 9. Decisions (approved by the user 2026-11-11: "Approve U1 to U7 as recommended")
+| Id | Question | Decided |
 |---|---|---|
 | U1 | Scope: all kinds of §4.1, or people and firms first? | All kinds in the registry (step 1 is cheap); behaviour in the order people, agencies, firms, institutions, orgs |
 | U2 | Activation: from which month, and are 1947 to 1955 back-filled? | Casting from 1956-01. Back-fill 1947 to 1955 by import only (what canon already names), no new draws in approved years |

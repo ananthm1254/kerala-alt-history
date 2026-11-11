@@ -4,7 +4,7 @@
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
-- **Named-entities design proposed 2026-11-11 (nothing built, not canon):** `sim/design/D14-named-entities.md`: people, firms, institutions, agencies and organisations as individual entities. Awaits the user's decisions U1 to U7 (its section 9).
+- **Named-entities design approved 2026-11-11 (nothing built yet, not canon):** `sim/design/D14-named-entities.md`: people, firms, institutions, agencies and organisations as individual entities. U1 to U7 decided as recommended (its section 9). Next: research briefs R-ACT-1 to 4 and build step 1 (registry and importers), after or beside the framework review's R1 fix.
 - **Framework review 2026-11-11 (proposals only, nothing changed):** `collab/reviews/framework-review-2026-11.md`: token savings, robustness, links between engines, the event and proposal stages, the redesign question, and a suggested order. Read its section 2 before the 1956 kickoff.
 - **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
   checked. Heavy files are in `C:\Users\anant\kerala-video`.
