@@ -329,7 +329,8 @@ class Money(BaseEngine):
         notes = target + v["run_out_crore"]
         self.ms.notes_kerala_crore = notes
         delta_lakh = (notes - prev_notes) * 100.0
-        if tick.year >= 1956:       # A-RB-3 (T-0105): notes in issue are the Reserve Bank's own figure, the ledger's: the public holds what the price level asks, so the
+        _L = getattr(world.by_key.get("ledger"), "ledger", None)
+        if _L is not None and _L._cash_via_rbk(tick.label):       # A-RB-3 (T-0105): notes in issue are the Reserve Bank's own figure, the ledger's: the public holds what the price level asks, so the
             delta_lakh = notes * 100.0 - self._ledger_bal(world, "rbk", "currency")      # notes the treasury's receipts retire are issued again to the public
         if abs(delta_lakh) > 1e-9:
             posts.append({"kind": "currency" if delta_lakh > 0 else "repay", "frm": "rbk", "to": "hh", "amount_lakh": abs(delta_lakh),
