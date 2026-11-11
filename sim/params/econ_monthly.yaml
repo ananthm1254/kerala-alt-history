@@ -71,6 +71,10 @@ inputs:
 # on the release weights, so the treasury and the RBK's reserves pay it. Before it (approved 1952-55) the head had no post.
 foreign_service_from: 1956
 
+# A-FL-7 / A-FL-8 (T-0105 step 9, weak): from this year econ_m posts the budget's consumption heads in full (not the macro G, which was
+# 167 lakh below the heads in 1956) and the state-enterprise surplus plus the Periyar lease as a revenue post (tax:state_enterprises).
+heads_in_full_from: 1956
+
 # A-TR-1 (T-0105 step 1, weak: the level stays the plan's): from this year each export line is the plan's value times the month's world price
 # against the year's price in the plan and, for rubber, tea and coffee, the crop's tonnes against its no-response tonnes (divided by the
 # plantations index the sector value already carries). Published as trade.exports, one post per commodity and partner (fields good, partner).

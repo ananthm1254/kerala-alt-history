@@ -178,3 +178,30 @@ def test_notes_have_one_owner_and_loans_follow_last_months_deposits():
     assert issued == pytest.approx(0.0, abs=1e-6)             # no price-level issue of notes: the only money posts are the cash a bank run takes out and its return
     sheet = w.get("rbk.sheet", "econ")
     assert sheet["notes_lakh"] == pytest.approx(w.get("money.month", "econ")["rbk_notes_crore"] * 100.0, rel=0.05)
+
+
+def test_1956_posted_net_lending_equals_the_budget_balance():
+    """T-0105 step 9 (A-FL-6..8): the year's posted government flows against the budget's own balance (the plan made in January, the one the
+    1955 speech set up). Compared like with like: the Stabilisation Fund's accumulation (its own account) is taken out of the posted figure,
+    the intra-government recapitalisation (treasury to Development Fund) out of the budget's spending, and the ration head, a forecast made
+    under the pre-1956 issue price, is replaced by the food account's outturn. What is left (tax outturn against the plan, state
+    enterprises' capex, Fund projects against the capital items) is within 60 lakh (about 0.1% of GDP)."""
+    import collections
+    w = S.load_world(S.load_file(STEER), 1956, runs_root=paths.RUNS)
+    run(w, "1956-01", "1956-12", canon_source=CanonSource(runs_root=paths.RUNS))
+    t = collections.defaultdict(float)
+    for r in w.history.values():
+        for p in r["posts"]:
+            if p.get("engine") in ("commodities", "agriculture"):
+                t[p["kind"] + "/" + str(p.get("frm"))] += p["amount_lakh"]
+    nl = sum(r["indicators"]["ledger_gov_net_lending_lakh"] for r in w.history.values())
+    fund_net = t["fund/gov"] - t["transfer:fund_release/gov"]      # the windfall duty placed in the Fund less what it pays growers
+    margin = t["sales:ration/hh"] - t["trade:ration_procurement/gov"] - t["import/gov"]
+    fs = w.by_key["econ"].plan_view(w, 1956).plan.fs
+    spend = {k: float(v[0]) * 100.0 for k, v in fs.spend.items()}
+    bal = float((fs.revenue - fs.rev_spend - fs.capital)[0]) * 100.0
+    ration = spend["Ration subsidy (new)"]
+    recap = spend["Development Fund industry recapitalisation (new)"]
+    budget = bal + recap + ration + margin
+    assert nl - fund_net == pytest.approx(budget, abs=60.0)
+    assert margin > 0 and abs(margin + ration) > 25.0        # the food account earns a margin, and the stale forecast differs from it (reported, not tuned)

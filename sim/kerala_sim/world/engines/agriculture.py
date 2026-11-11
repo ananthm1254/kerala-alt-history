@@ -15,12 +15,19 @@ from . import agriculture_v2 as av2
 from ..kits import ration as rt
 from ..kits import first_plan as fp
 
+def private_rice_share(label: str) -> float:
+    """The private (overland, India) share of the rice imports from `rice_private.from` (A-TR-2b); 0 before it."""
+    import yaml
+    cfg = (yaml.safe_load((paths.SIM / "params" / "trade_india.yaml").read_text(encoding="utf-8")) or {}).get("rice_private") or {}
+    return float(cfg["share"]) if cfg and label >= str(cfg["from"]) else 0.0
+
+
 def ration_trading_posts(quantity_t: float, imports_t: float, issue_price: float, economic_cost_rs_maund: float) -> list[dict]:
     """T-0099 (A-RT9, weak): the food department's trading account. Households pay the issue price for the ration; the department buys
     the rationed tonnes not imported from home growers at the economic cost. Rs lakh, rounded to 6; a zero post is left out."""
     q = max(0.0, float(quantity_t))
     sale = round(q * rt.MAUNDS_PER_TONNE * float(issue_price) / 1e5, 6)
-    buy_t = max(0.0, q - float(imports_t))
+    buy_t = max(0.0, q - float(imports_t))      # `imports_t` here is the department's OWN imports: the tonnes it pays for abroad (A-FL-6: the privately imported tonnes are bought from the importers)
     proc = round(buy_t * rt.MAUNDS_PER_TONNE * float(economic_cost_rs_maund) / 1e5, 6)
     out = []
     if sale > 0:
@@ -265,7 +272,7 @@ class Agriculture(BaseEngine):
         tp_from = rt_cfg().get("trading_posts_from")
         extra: dict = {}
         if tp_from and tick.label >= str(tp_from) and world.mode_of(self.key, tick.year) == "native":
-            tp = ration_trading_posts(rline["quantity_t"], float(food.get("imports_t", 0.0)), rline["issue_price"], rline["economic_cost_rs_maund"])
+            tp = ration_trading_posts(rline["quantity_t"], float(food.get("imports_t", 0.0)) * (1.0 - private_rice_share(tick.label)), rline["issue_price"], rline["economic_cost_rs_maund"])
             posts = posts + tp
             extra = {"ration_sales_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "sales:ration"), 3),
                      "ration_procurement_lakh": round(sum(p["amount_lakh"] for p in tp if p["kind"] == "trade:ration_procurement"), 3)}
