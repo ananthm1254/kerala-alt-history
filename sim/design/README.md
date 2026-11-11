@@ -27,6 +27,7 @@ a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 | `D9-urban.md` | **Approved 2026-10-24**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
 | `D10-coverage-gaps.md` | **Approved 2026-10-24**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
 | `D13-households.md` | **Approved 2026-11-03** (research T-0082 deferred): household cells v2 (division × settlement × community × class), income from posted flows, a subsistence-floor LES, the deprived share into politics; tasks T-0082 to T-0085 |
+| `D14-named-entities.md` | **Proposed 2026-11-11** (awaiting the user): one registry and an `actors` engine for people, offices, organisations, firms, institutions and agencies; casting first, feedback later; tiers; decisions U1 to U7 |
 
 ## Glossary
 | Term | Meaning |
