@@ -145,6 +145,13 @@ class Ledger:
         lbl = label or self.label_hint
         return bool(start and lbl and lbl >= str(start))
 
+    def currency_board(self, label: str | None) -> bool:
+        """A-RB-4 (T-0105 8b): from `currency_board_from` the notes in issue are the RBK's ledger currency alone (backed by reserves, fiduciary 0): the money engine
+        keeps no price-level rule for them, so they change only through the posted flows (the treasury's cash legs, a run)."""
+        start = (self._legs or {}).get("currency_board_from")
+        lbl = label or self.label_hint
+        return bool(start and lbl and lbl >= str(start))
+
     def _pay_legs(self, post: dict, rule: dict, label: str | None = None) -> list[dict]:
         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])

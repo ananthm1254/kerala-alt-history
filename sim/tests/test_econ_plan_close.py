@@ -26,10 +26,10 @@ def test_plan_close_equals_advance():
         for k in sa.a:
             np.testing.assert_allclose(sa[k], sb[k], rtol=1e-9, atol=0.0, err_msg=f"{year} {k}")
     # and the single-step year itself is the pre-refactor figure (taken from the old advance(), 2026-10-24; 1501.037 before
-    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM, and A-EC-G7's cover basis; refreshed 2026-11-05 with the fixture; refreshed again 2026-11-11, T-0105 A-TR-2: coconut oil, copra and pepper take India-heavy partners from 1956, so exports to India, the cover basis and the 1957-60 standalone years move; 1949-55 unchanged)
-    assert float(sa["sam"].sum()) == pytest.approx(1621.1117549697462, rel=1e-9)
-    assert float(sa["revenue"].sum()) == pytest.approx(31.583232356890605, rel=1e-9)
-    assert float(sa["reserves"].sum()) == pytest.approx(23.952341419724863, rel=1e-9)
+    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM, and A-EC-G7's cover basis; refreshed 2026-11-05 with the fixture; refreshed again 2026-11-11 (T-0105 step 8d: world_exposure year-aware, 1956+ standalone years move) and, T-0105 A-TR-2: coconut oil, copra and pepper take India-heavy partners from 1956, so exports to India, the cover basis and the 1957-60 standalone years move; 1949-55 unchanged)
+    assert float(sa["sam"].sum()) == pytest.approx(1615.5390679445695, rel=1e-9)
+    assert float(sa["revenue"].sum()) == pytest.approx(31.47616462034928, rel=1e-9)
+    assert float(sa["reserves"].sum()) == pytest.approx(23.917035066907026, rel=1e-9)
 
 
 def test_month_sums_equal_year():

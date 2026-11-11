@@ -49,4 +49,8 @@ adult_equivalent: {child_0_14: 0.6, adult_15_59: 1.0, elderly_60_plus: 0.8}
 ration: {handling_margin: 0.05, procured_share: 0.30, start_cost_share: 1.0, start_premium: 0.03,
          # T-0099, A-RT9 (weak, Claude 2026-11-10): the food department sells the ration at the issue price and buys whatever it rations
          # beyond the month's imports from home growers at the kit's economic cost; stocks carried between months are ignored.
-         trading_posts_from: "1956-01"}
+         trading_posts_from: "1956-01",
+         # T-0105 8a, A-RT9b (weak): the issue price was fixed at the 1951-12 economic cost (A-RT1: cost recovery) and never moved, while the world price of rice
+         # fell, so by 1956 the ration sold above its cost (issue 22.32 against about 19.7) and the food account made a margin of +474 lakh. From this month the price is
+         # re-set each January to that month's economic cost (the cost-recovery rule A-RT1 stated), so the account earns the handling margin only.
+         repricing_from: "1956-01"}

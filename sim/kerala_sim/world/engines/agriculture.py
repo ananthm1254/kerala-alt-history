@@ -257,6 +257,9 @@ class Agriculture(BaseEngine):
         except Exception:
             share = self.fs.ration_share
         issue = float(world.param("food.ration.issue_price", tick.label))
+        rp_from = rt_cfg().get("repricing_from")
+        if rp_from and tick.label >= str(rp_from):          # A-RT9b (T-0105 8a): cost recovery, as A-RT1 intended: the issue price is re-set each January to that month's economic cost
+            issue = rt.start_issue_price(landed_cost_lakh_per_tonne(f"{tick.year}-01") * 1e5, rt_cfg())
         rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
         world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
         tp_from = rt_cfg().get("trading_posts_from")

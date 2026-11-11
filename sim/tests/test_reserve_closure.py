@@ -140,3 +140,41 @@ def test_a_rubber_boom_raises_reserves(monkeypatch):
     r0, f0 = reserves(1.0)
     r1, f1 = reserves(1.5)
     assert r1 > r0 + 100.0
+
+
+# ---- step 8 (T-0105): the food account, the currency-board link, the loan rule, world exposure
+def test_world_exposure_is_year_aware_and_1955_is_unchanged():
+    from kerala_sim.econ import prices
+    old, x55, x56 = prices.world_exposure({}), prices.world_exposure({}, 1955), prices.world_exposure({}, 1956)
+    assert x55 == old                                              # 1955 and before: the eight base rows only
+    assert "forestry_mining" not in old and "forestry_mining" in x56      # the lines that start in 1956 (A-EC-G6) are in
+    assert x56["coconut_coir"] != old["coconut_coir"] or x56["plantations"] != old["plantations"]       # and the `late` partners are in force
+
+
+def test_ration_issue_price_is_reset_to_january_cost():
+    from kerala_sim.world.kits import ration as rt
+    from kerala_sim.world.engines.agriculture import landed_cost_lakh_per_tonne, rt_cfg
+    assert rt_cfg()["repricing_from"] == "1956-01"
+    issue = rt.start_issue_price(landed_cost_lakh_per_tonne("1956-01") * 1e5, rt_cfg())
+    cost_jan = rt.economic_cost_rs_maund(landed_cost_lakh_per_tonne("1956-01") * 1e5, rt_cfg()["start_premium"], rt_cfg())
+    assert issue == pytest.approx(cost_jan)                        # cost recovery in the year's first month, not the 1951-12 price (22.32)
+    assert issue < 22.32
+
+
+@needs_world
+def test_notes_have_one_owner_and_loans_follow_last_months_deposits():
+    w = S.load_world(S.load_file(STEER), 1956, runs_root=paths.RUNS)
+    m, led = w.by_key["money"], w.by_key["ledger"].ledger
+    assert led.currency_board("1956-01") and not led.currency_board("1955-12")
+    dep0, loans0 = m.v2["dep"], m.v2["loans"]
+    run(w, "1956-01", "1956-01", canon_source=CanonSource(runs_root=paths.RUNS))
+    ref = m.v2["cd_ref"]
+    assert ref == pytest.approx(loans0 / dep0)
+    # the target is the opening ratio on LAST month's deposits (so the opening loans, less any panic), reached 25% of the gap a month: loans cannot move more than a quarter
+    assert 0.75 * loans0 <= m.v2["loans"] <= loans0 * (1 + 1e-9)
+    run(w, "1956-02", "1956-06", canon_source=CanonSource(runs_root=paths.RUNS))
+    notes = [r["posts"] for r in w.history.values()]
+    issued = sum(p["amount_lakh"] * (1 if p["kind"] == "currency" else -1) for ps in notes for p in ps if p["kind"] in ("currency", "repay") and p.get("engine") == "money")
+    assert issued == pytest.approx(0.0, abs=1e-6)             # no price-level issue of notes: the only money posts are the cash a bank run takes out and its return
+    sheet = w.get("rbk.sheet", "econ")
+    assert sheet["notes_lakh"] == pytest.approx(w.get("money.month", "econ")["rbk_notes_crore"] * 100.0, rel=0.05)
