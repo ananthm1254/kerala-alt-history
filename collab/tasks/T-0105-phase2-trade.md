@@ -43,7 +43,36 @@ runs root, commit per step, report in `collab/reports/T-0105.md`).
    rubber exports about 10% in the month; approved 1955 unchanged.
 
 ## Step 2. Trade with India (sized from `research/real-kerala-india-trade-1950s.md`; Claude adds the numbers here)
-(to be filled by Claude when the research is in)
+Facts (research file, read its tables only if a figure below is not enough; Rs crore, 1955-56):
+- Kerala's ports (Statistical Abstract of Kerala 1959-60, Tables 28.2-28.3): exports by sea to foreign ports about
+  51-56 (= the 1958 budget speech's 53.09, so that figure excludes India); **to other Indian ports 26.7**; imports by
+  sea 59.4 (no foreign/coastal split): cotton 9.3 (raw 5.2, piece goods 4.0), raw cashew 5.1, sugar 4.0, kerosene 2.2,
+  rice 1.4. Rubber 99.8% to India (6.5, 21,384 t). Coconuts, coconut oil, copra, arecanut go only to India. Cashew
+  kernels, tea, coir, lemongrass oil, cardamom mostly abroad; ginger two-thirds India, pepper one-third.
+- Rice: need about 14 lakh t, output 7 lakh t (1957 speech); private trade inflow from Tanjore and Andhra 2.4-3.6 lakh
+  t a year by rail and road; the Centre's rice came from overseas.
+- Derived (weak, the researcher's): all routes, outward to India about 35 (27-50), inward about 70 (45-100). With
+  foreign trade: exports about 90, imports about 95, against a state income of about 368 (1957-58): **about 24% and
+  26% of income**. The sim's GDP is larger than the real state income (A-MA8b rescale), so compare **shares**, not
+  rupees.
+
+Build:
+1. Check what the sim already counts as trade with India: 1956 export lines × the partner shares (rubber 0.95 from
+   1956; the eight lines from 1956). T-0103 put 1956 exports at about 22.8% of GDP at 1955 value added. State the 1956
+   share by good to India and abroad against the facts above (rubber, coconut products, arecanut, pepper, ginger, tea,
+   cashew, coir).
+2. Close the gaps by good, from 1956-01, through the partner and export-share rows of `econ_external.yaml` (`late`
+   rows; no new mechanism): coconut products and arecanut to India; pepper and ginger split. **A-TR-2** (weak:
+   shares, not values, are taken from the port tables). Target: 1956 exports 22-30% of GDP.
+3. Rice imports by private trade from India (2.4-3.6 lakh t a year at the market price) are a rice import line of
+   their own (partner India), beside the government's overseas rice; agriculture's rice balance must count both
+   (need - output - stock change = government imports + private imports). Check against agriculture before adding;
+   if its balance already holds the private inflow as "other supply", post it, and do not add a second quantity.
+4. Imports target for step 3 below: 24-32% of GDP in 1956. Calibrate the import contents to **Kerala's own sea mix**
+   where it has a line (cotton and cloth about 16%, raw cashew about 9%, sugar about 7%, kerosene about 4%) plus
+   overland rice, and to Ceylon's mix for the rest (machinery, other).
+5. Ceylon's band (exports 34-42%, imports 28-39%) stays the outer guide (user, 2026-11-10). The real all-routes
+   estimate (about 24-26%) is the floor the 1956 shares must reach.
 
 ## Step 3. Imports by good
 1. From 1956-01 the single `import` post is replaced by posts by good (`good` field; partner split by a yaml table):
@@ -52,7 +81,7 @@ runs root, commit per step, report in `collab/reports/T-0105.md`).
    machinery = investment x capital-goods content; intermediates = modern_mfg and construction output x input content;
    raw cashew nuts = cashew processing x raw-nut content; other consumer goods = the cells' "other" x content.
 2. Calibration: the contents are set (one-off, logged) so that with the January 1956 plan the sum equals the plan's
-   non-rice imports and the mix is inside Ceylon's 1951-55 mix (`research/real-trade-targets-1950s.md` section 2:
+   non-rice imports at the step 2 target, the Kerala mix of step 2 item 4 where it has a line, and otherwise Ceylon's 1951-55 mix (`research/real-trade-targets-1950s.md` section 2:
    food 41-44%, textiles 9-14%, fuel 8-10%, machinery and transport 10-11.5%, other 16-18%). **A-TR-3** (weak).
 3. From then on the posted imports are the behavioural sum; the plan's `M` becomes a check value. The difference
    moves the current account and so the RBK's reserves (that is the point).
