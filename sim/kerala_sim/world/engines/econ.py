@@ -39,6 +39,7 @@ class PlanView:
 
 class EconAnnual(BaseEngine):
     WIRE_OVERRIDE = None
+    SEED_PATH = None                  # tests: another seed file for the replay store (A-EC-G8)
     """Annual economic engine adapter wrapping kerala_sim.econ.pipeline.Model.
 
     A-WO2: After handover the econ engine's own fiscal state is used; canon budget
@@ -59,6 +60,9 @@ class EconAnnual(BaseEngine):
         self.losses: list[dict] = []             # the capital destroyed by disasters (disasters.capital, T-0055 X01), replayed when the model is rebuilt
         self._applied: set[str] = set()          # ids of the losses already taken from the model's capital stock
         self.crop_ratio: dict = {}               # A-EC-G5b: year -> the crop sectors' realised/planned ratios, kept so a rebuilt model replays them
+        self.replay_labour: dict = {}            # A-EC-G8: year -> {pop, wpr, literacy} the year was planned with (replay.json), put back on a rebuilt model
+        self._plan_year: int | None = None       # the year make_plan is planning (the gate of the replay)
+        self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
         if self.model is None:
@@ -79,6 +83,7 @@ class EconAnnual(BaseEngine):
             rf = cfg.get("realised_from")                      # A-EC-G5 (T-0091): 1956 in world_adapters.yaml; 9999 (the standalone default) leaves the plan
             self.model.pp["realised_from"] = 9999 if rf is None else int(rf)
             self.model.crop_ratio = self.crop_ratio             # A-EC-G5b: shared, so a close records and a rebuild replays
+            self._replay_inputs(cfg, year)
             from ..kits import agent as _ag
             bcfg = _ag.load_config().get("budget") or {}
             if bcfg.get("baseline_eps_scale") is not None:      # T-0076 item 4 (A-GV30): the government's refit of E1's spending elasticity, for the plan years from baseline_eps_from only
@@ -94,6 +99,36 @@ class EconAnnual(BaseEngine):
             s = self.model.advance()
             self.states[self.model.core.year] = s
             self._apply_losses(self.model.core.year)          # a rebuilt model replays the losses of the years it closes (T-0055 X01)
+
+    def _replay_inputs(self, cfg: dict, year: int) -> None:
+        """A-EC-G8 (T-0104 R1): a model rebuilt to plan a year at or after `replay_plan_from` (1956) gets the demography inputs each
+        earlier year was planned with (from `replay_inputs_from`, 1952) put back before it advances, so the rebuilt past is the past the
+        World lived (the January 1956 rebuild had put 541.04 on 1955's GDP against the saved 540.90). Years the World's own store lacks
+        come from params/econ_replay_1952_1955.json. Earlier plan years rebuild as they did, so approved 1952-55 replays hold."""
+        plan_y = self._plan_year if self._plan_year is not None else year + 1
+        if plan_y < int(cfg.get("replay_plan_from", 9999)):
+            return
+        first = int(cfg.get("replay_inputs_from", 9999))
+        p = self.SEED_PATH or paths.SIM / "params" / "econ_replay_1952_1955.json"
+        if p.is_file():
+            import json
+            for y, v in json.loads(p.read_text(encoding="utf-8")).items():
+                if y == "ledger":
+                    for ent in v:
+                        self.replay_ledger.setdefault(ent["id"], ent)
+                else:
+                    self.replay_labour.setdefault(int(y), v["ext_labour"])
+        for y, v in sorted(self.replay_labour.items()):
+            if first <= y <= year and y not in self.model.ext_labour:
+                self.model.ext_labour[y] = dict(v)
+        # the ledger entries the model took in for the years being re-run go in before it advances: they were in the model the
+        # World lived (the January intake put them in before each year); a rebuild that took them after the advance dropped them
+        existing = {e.id for e in self.model.ledger}
+        fields = {f.name for f in dataclasses.fields(ledger.Entry)}
+        for ent in sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"])):
+            if ent["year"] <= year and ent["id"] not in existing:
+                self.model.ledger.append(ledger.Entry(**{k: ent[k] for k in fields if k in ent}))
+                existing.add(ent["id"])
 
     def _apply_losses(self, year: int) -> None:
         """T-0055 X01 (A-DS-11): the capital a disaster destroyed in `year` comes out of the model's capital stock K (Rs crore = lakh / 100) as the
@@ -191,6 +226,7 @@ class EconAnnual(BaseEngine):
             gov_ledger = self._ledger_read(world, pre, "government.ledger_rows")
         self.losses = self._ledger_read(world, pre, "disasters.capital") or self.losses
 
+        self._plan_year = y
         if self.model is None:
             self._ensure_model(y - 1)
 
@@ -202,6 +238,9 @@ class EconAnnual(BaseEngine):
                 if entry["year"] > self.model.core.year:
                     kwargs = {k: entry[k] for k in entry_fields if k in entry}
                     self.model.ledger.append(ledger.Entry(**kwargs))
+                    lp = getattr(self.model, "last_plan", None)
+                    if lp is None or lp.year < entry["year"]:       # an entry that arrives after its own year's plan is inert (entries_for(year) acts at plan): not replayed
+                        self.replay_ledger[entry["id"]] = kwargs
                     existing_ids.add(entry["id"])
                 else:
                     proposals.append({
@@ -252,6 +291,7 @@ class EconAnnual(BaseEngine):
         if prev and prev.get("year") == y:
             # a re-plan of the year after a load: the January figures, as saved, so the plan is the same plan
             self.model.ext_labour[y] = {"pop": prev["pop_thousand"], "wpr": prev["wpr_pct"], "literacy": prev["literacy"]}
+            self.replay_labour[y] = dict(self.model.ext_labour[y])
             return
         dem = world.by_key.get("demography")
         if dem is None:
@@ -286,6 +326,7 @@ class EconAnnual(BaseEngine):
         own_ref = float(prev["own_lit_ref"]) if prev and prev.get("own_lit_ref") is not None else own_lit
         lit = min(max(own_ref + lit_dem - lit_ref, 0.0), 1.0)       # econ's level frozen at the handover; only demography's change moves it
         self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
+        self.replay_labour[y] = dict(self.model.ext_labour[y])
         check = dict(world.get("econ.check", self.key) or {}) if "check" in world.state.get("econ", {}) else {}
         check["labour"] = {
             "year": y, "pop_thousand": pop_k, "wpr_pct": wpr, "literacy": lit,
@@ -367,23 +408,40 @@ class EconAnnual(BaseEngine):
         }
 
     def save(self, folder: Path) -> None:
-        """Pickle is not allowed; save only econ.year etc. (already in World state), and the crop ratios (A-EC-G5b)."""
-        if self.crop_ratio:
+        """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
+        per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
+        years = set(self.crop_ratio) | set(self.replay_labour)
+        if years or self.replay_ledger:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / "crop_ratio.json").write_text(json.dumps({str(y): v for y, v in self.crop_ratio.items()}), encoding="utf-8")
+            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y)} for y in sorted(years)}
+            if self.replay_ledger:
+                store["ledger"] = sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"]))
+            (folder / "replay.json").write_text(json.dumps(store), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
-        """A loaded World rebuilds the econ model by re-running from 1948 (deterministic) at the next January."""
+        """A loaded World rebuilds the econ model by re-running from 1948 (deterministic) at the next January, replaying the store."""
+        import json
         self.model = None
         self.states = {}
         self.pending = None
         self.losses = []
         self._applied = set()
+        self.crop_ratio = {}
+        self.replay_labour = {}
+        self._plan_year = None
+        self.replay_ledger = {}
         p = Path(folder) / "crop_ratio.json"
-        if p.is_file():                                          # A-EC-G5b: the realised harvests of the years before the load
-            import json
+        if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
-        else:
-            self.crop_ratio = {}
+        p = Path(folder) / "replay.json"
+        if p.is_file():
+            for y, v in json.loads(p.read_text(encoding="utf-8")).items():
+                if y == "ledger":
+                    self.replay_ledger = {e["id"]: e for e in v}
+                    continue
+                if v.get("crop_ratio") is not None:
+                    self.crop_ratio[int(y)] = v["crop_ratio"]
+                if v.get("ext_labour") is not None:
+                    self.replay_labour[int(y)] = v["ext_labour"]
