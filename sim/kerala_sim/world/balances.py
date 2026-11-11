@@ -152,3 +152,43 @@ def year_balances(months, spec) -> dict:
     totals["trade_balance"] = totals["exports"] - totals["imports"]
     return {"goods": out, "totals": totals, "unmapped": unmapped, "n_months": len(months),
             "unmapped_lakh": sum(u["amount_lakh"] for u in unmapped)}
+
+
+# ---------------------------------------------------------------------------------------------- live balances (T-0105 step 4)
+def live_goods(posts, channels: dict | None = None) -> dict:
+    """The month's balance of every good that trades, from the posts that now carry `good` and `partner` (1956 on): exports (econ_m), imports (the
+    imports engine, agriculture's rice), home use, output where an engine gives it. For each good
+        output + imports - home_use - exports = residual
+    with `complete` true only when every term is known: an import good is complete by construction (it is bought for the use that drives it: home use =
+    imports); rice closes in tonnes through agriculture.food (harvest - handling loss + imports - consumption - clamped = change of stock); an export good
+    has exports and, for the plantation crops, output tonnes, but no value of output (`complete` false: the unit values of the sim are 2-5x the real ones,
+    T-0103, so output is not turned into rupees). Also the month's exports and imports by partner. Rs lakh; tonnes where known."""
+    channels = channels or {}
+    goods: dict[str, dict] = {}
+    by_partner = {"exports": {}, "imports": {}}
+
+    def cell(g):
+        return goods.setdefault(g, {"output": None, "output_t": None, "imports": 0.0, "home_use": None, "exports": 0.0, "complete": False,
+                                    "partners": {"exports": {}, "imports": {}}})
+
+    for p in posts or []:
+        if p.get("kind") not in ("export", "import") or not p.get("good"):
+            continue
+        amt, part = float(p["amount_lakh"]), p.get("partner")
+        side = "exports" if p["kind"] == "export" else "imports"
+        c = cell(p["good"])
+        c[side] += amt
+        c["partners"][side][part] = c["partners"][side].get(part, 0.0) + amt
+        by_partner[side][part] = by_partner[side].get(part, 0.0) + amt
+    food = channels.get("agriculture.food") or {}
+    pl = channels.get("plantations.output") or {}
+    for g, c in goods.items():
+        if c["exports"] == 0.0 and c["imports"] > 0.0:
+            c["home_use"], c["complete"] = c["imports"], True                       # an import good: by construction
+        if g == "rice" and food:
+            c["tonnes"] = {"harvest": food.get("harvest_t"), "losses": food.get("losses_t"), "imports": food.get("imports_t"),
+                           "consumption": food.get("consumption_t"), "clamped": food.get("clamped_t"), "stock": food.get("stock_t")}
+            c["complete"] = True                                                    # closes through the stock identity of agriculture's ledger (I-4)
+        if g in (pl.get("tonnes") or {}):
+            c["output_t"] = float(pl["tonnes"][g])
+    return {"goods": goods, "by_partner": by_partner}
