@@ -1,7 +1,7 @@
 # Real 1950s targets for trade, reserves and money (T-0098)
 
-Purpose: a target table of real figures for the trade and reserves rebuild (D14 phase 2, T-0093) and the
-validation table of D14 phase 7. The simulated Kerala is an independent commodity exporter on a currency board,
+Purpose: a target table of real figures for the trade and reserves rebuild (D15 phase 2, T-0093) and the
+validation table of D15 phase 7. The simulated Kerala is an independent commodity exporter on a currency board,
 so **Ceylon** is the closest comparator, **India** the neighbour, and **Travancore-Cochin / Kerala** the territory.
 Research only: no code, no simulation.
 

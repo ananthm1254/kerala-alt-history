@@ -158,7 +158,7 @@ class LedgerEngine(BaseEngine):
             return Result()
 
         posts = getattr(world, "month_record", {}).get("posts", [])
-        # T-0096 (D14 phase 1 item 4, A-FL-3): once, in the declared month and only when the engine is native, the money stock is
+        # T-0096 (D15 phase 1 item 4, A-FL-3): once, in the declared month and only when the engine is native, the money stock is
         # re-based; the posts are applied with the month's and returned so the month record carries them.
         rebase: list[dict] = []
         rebase_block = None

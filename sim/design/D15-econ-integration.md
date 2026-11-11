@@ -1,4 +1,7 @@
-# D14. Economy, households and trade: review and integration plan (proposed, 2026-11-10)
+# D15. Economy, households and trade: review and integration plan (proposed, 2026-11-10)
+
+*Numbered D14 until 2026-11-11; renumbered D15 because the approved named-entities design is D14. Commits and run
+notes before that date say "D14" for this plan.*
 
 *Status: **proposed**, not approved. Nothing here is built. Asked by the user: "review the simulation engine for
 economics, households, trade and provide a plan to make it more integrated, detailed and realistic."*

@@ -1,4 +1,4 @@
-"""T-0094: the national accounts module and engine (D14 phase 0).
+"""T-0094: the national accounts module and engine (D15 phase 0).
 
 The fixture is the committed 1955 run (`months.json`, read only). The facts it checks are the ones the task file
 states: the current-flow rule, the government and balance-of-payments identities, and the 1955 trade totals.

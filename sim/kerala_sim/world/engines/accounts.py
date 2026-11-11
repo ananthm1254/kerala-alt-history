@@ -1,4 +1,4 @@
-"""The national accounts engine (T-0094, D14 phase 0, section 6): publishes one set of accounts from the month's posts.
+"""The national accounts engine (T-0094, D15 phase 0, section 6): publishes one set of accounts from the month's posts.
 
 Phase `close`, after the `ledger`. It posts nothing and changes no other engine's state: it reads the month's posts and
 the five published channels, calls `world.accounts.month_accounts`, and writes `accounts.month` every month and

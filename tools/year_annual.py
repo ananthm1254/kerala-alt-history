@@ -6,11 +6,11 @@ comparison with the neighbours (skill year-annual).
 Real growth here is total real GDP growth; income per head is GDP over the year's mean population, and real income per head
 is real growth less population growth (A-EC-G1).
 
-A second table, "National accounts", comes from the accounts engine (T-0094, D14 phase 0): the World's `accounts.year`
+A second table, "National accounts", comes from the accounts engine (T-0094, D15 phase 0): the World's `accounts.year`
 from 1956, and for an earlier year the same accounts rebuilt here from the run's `months.json` posts (flows only: no stocks
 or welfare, which need the engine's channels). Where the econ engine holds its own figure for the same thing (reserves,
 public debt, poverty, Gini) the note column shows it; the main table above still prints econ's figures until the user
-decides the switch (D14 section 5).
+decides the switch (D15 section 5).
 
 Usage:  python tools/year_annual.py YYYY [--run RUN_ID] [--prev RUN_ID]
 """
@@ -162,7 +162,7 @@ def accounts_table(y: int, a: dict, b: dict | None) -> str:
              row("Government revenue", ("government", "revenue_total"), note=pct(g(A, "government", "revenue_total"))),
              row("Government spending", ("government", "spending_total"), note=pct(g(A, "government", "spending_total"))),
              row("Government net lending", ("government", "net_lending"), note=f"econ overall balance {f(ea.get('overall_gdp_pct'), '{:.2f}')}% of GDP; accounts: {pct(g(A, 'government', 'net_lending'))}"),
-             row("Household balance (receipts less payments posted)", ("income", "household_balance"), note="consumption is not posted (D14 phase 1)"),
+             row("Household balance (receipts less payments posted)", ("income", "household_balance"), note="consumption is not posted (D15 phase 1)"),
              row("RBK reserves, December", ("stocks", "reserves_lakh"), note=f"econ: {f(ea.get('reserves') * 100 if ea.get('reserves') is not None else None, '{:,.0f}')}"),
              row("Public debt, domestic", ("stocks", "debt_domestic")),
              row("Public debt, external", ("stocks", "debt_external"), note=(f"total {pct(debt)}; econ: {f(ea.get('debt_gdp_pct'))}% of GDP" if debt else "")),

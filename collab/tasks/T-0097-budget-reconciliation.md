@@ -2,7 +2,7 @@ status: done
 runner: subagent (Sonnet)
 created: 2026-11-10 by Claude
 
-# T-0097: Why the posted government deficit is seven times the budget's (read-only; before D14 phase 1 part c)
+# T-0097: Why the posted government deficit is seven times the budget's (read-only; before D15 phase 1 part c)
 
 ## Goal
 For 1955 the annual model's budget shows an overall deficit of 0.49% of GDP (about Rs 265 lakh). The ledger's posts

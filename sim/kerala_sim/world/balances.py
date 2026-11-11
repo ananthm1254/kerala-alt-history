@@ -1,4 +1,4 @@
-"""Commodity balances (T-0103, D14 phase 2 part 1): output + imports = home use + exports, per traded good, stated from what a month's
+"""Commodity balances (T-0103, D15 phase 2 part 1): output + imports = home use + exports, per traded good, stated from what a month's
 posts and indicators already carry. Pure and read-only: no engine imports this yet and nothing is posted or changed.
 
 A cell is a number or None. None means "no source", never zero; a residual is only given when every cell it needs is known

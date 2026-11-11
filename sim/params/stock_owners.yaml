@@ -4,9 +4,9 @@
 # figure is listed under `others`; the difference by month is written to ledger.month["owner_conflicts"]["others"] and
 # is not corrected: that engine keeps its number (canon owns 1947-51).
 #
-# T-0094 (D14 phase 0): from 1956-01 the `accounts` engine publishes the ledger's own figure for reserves, notes, public
+# T-0094 (D15 phase 0): from 1956-01 the `accounts` engine publishes the ledger's own figure for reserves, notes, public
 # debt and bank deposits and loans in accounts.month["stocks"] (read-only: it changes no owner here). Making the ledger
-# the owner of `gov_debt_dom` in place of econ is D14 phase 1 (T-0095), because it changes what econ pays interest on.
+# the owner of `gov_debt_dom` in place of econ is D15 phase 1 (T-0095), because it changes what econ pays interest on.
 version: 1
 
 # A-LD3 (decision, not weak): the notes and reserves have one owner, `money`, because (1) the ledger's opening sheets

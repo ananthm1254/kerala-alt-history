@@ -3,14 +3,14 @@ runner: cli
 model: opencode/deepseek-v4.1-flash-free
 created: 2026-11-10 by Claude
 
-# T-0095: Consumption and profit posts (D14 phase 1, part a)
+# T-0095: Consumption and profit posts (D15 phase 1, part a)
 
 ## Goal
 Households receive wages in the ledger and never pay for what they consume, so their balances pile up and firms run
-an overdraft (D14 finding F2). From **January 1956** the `households` engine posts the cells' consumption (households
+an overdraft (D15 finding F2). From **January 1956** the `households` engine posts the cells' consumption (households
 to firms) and the profits the cells already count as income (firms to households), the ledger lets a household pay
 part of a purchase in notes, and the national accounts show spending beside output. **No approved year changes: every
-new behaviour is switched on by a month in `params/households.yaml`.** Design: `sim/design/D14-econ-integration.md`
+new behaviour is switched on by a month in `params/households.yaml`.** Design: `sim/design/D15-econ-integration.md`
 section 6, "Phase 1", items 1, 2, 3 and 8. Items 4 to 7 are later tasks (T-0096, T-0097): do not start them.
 
 ## Scope (the only files you may create or change; one path per bullet)
@@ -160,7 +160,7 @@ If a fact does not hold when you read the code, **stop and report it** (`BLOCKED
 - No other `kerala_sim.world` command (`approve`, `kickoff`, a steering run).
 
 ## Context to read first
-- `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
+- `AGENTS.md` (your rules); `sim/design/D15-econ-integration.md` sections 2 and 6.
 
 ## Review
 Merged 2026-11-10 (user approved), with T-0096. Claude's review: only the scope files changed; full suite 1029 passed with the one known calendar failure; January 1956 check run: consumption posted 4,615 lakh, drawings 1,982, households' posted balance equal to the cells' saving (147.6). Built by opencode (deepseek-v4.1-flash-free).

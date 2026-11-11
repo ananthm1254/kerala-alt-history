@@ -3,10 +3,10 @@ runner: cli
 model: opencode/deepseek-v4.1-flash-free
 created: 2026-11-10 by Claude
 
-# T-0098: Real 1950s targets for trade, reserves and money (research for D14 phase 2)
+# T-0098: Real 1950s targets for trade, reserves and money (research for D15 phase 2)
 
 ## Goal
-The simulation's trade and reserves are about to be rebuilt (D14 phase 2, task T-0093). Before that, it needs a
+The simulation's trade and reserves are about to be rebuilt (D15 phase 2, task T-0093). Before that, it needs a
 **target table of real figures** to be checked against: how large trade, reserves and the money stock really were in
 economies like the simulated Kerala in 1950–56. Find them and write them down with sources. **Research only: no code,
 no simulation.** Kerala in this project is an independent commodity exporter with a currency board, so **Ceylon** is
@@ -65,7 +65,7 @@ of Kerala (1962); Snodgrass, "Ceylon: An Export Economy in Transition" (1966) st
   sources could not be opened.
 
 ## Context to read first
-- `AGENTS.md` (your rules, hard limit 4); `sim/design/D14-econ-integration.md` section 6, "Phase 2".
+- `AGENTS.md` (your rules, hard limit 4); `sim/design/D15-econ-integration.md` section 6, "Phase 2".
 
 ## Review
 Merged 2026-11-10 (user approved). The opencode worker wrote the file and then hit its free usage limit; Claude wrote the report. Claude read sections 1 and 6 to 9; sources were not re-opened. Not found: a Travancore-Cochin trade total, a source for A-FL-3.

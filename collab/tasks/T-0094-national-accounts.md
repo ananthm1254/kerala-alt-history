@@ -3,14 +3,14 @@ runner: cli
 model: opencode/deepseek-v4.1-flash-free
 created: 2026-11-10 by Claude
 
-# T-0094: National accounts from the month's posts (D14 phase 0)
+# T-0094: National accounts from the month's posts (D15 phase 0)
 
 ## Goal
 The same economic number is held by two engines in several places (reserves, public debt, poverty, unemployment), and
 no single module says which one is published. Build a **read-only** national-accounts module that turns one month's
 ledger posts and a few published channels into one set of accounts (output, incomes, the budget, the balance of
 payments, stocks, welfare), and an `accounts` engine that publishes it from January 1956. **This task changes no
-engine's behaviour and no approved year.** Design: `sim/design/D14-econ-integration.md`, section 6, "Phase 0".
+engine's behaviour and no approved year.** Design: `sim/design/D15-econ-integration.md`, section 6, "Phase 0".
 
 ## Scope (the only files you may create or change; one path per bullet, or the dispatcher's scope check misreads it)
 - `sim/kerala_sim/world/accounts.py`
@@ -87,8 +87,8 @@ change the rule to make a test pass.
      - `unclassified`: `{kind: amount}` for every post whose kind your mapping does not place in a block above.
        Financial legs that belong to no block (`currency`, `bank_credit`, `bank_repay`, `dev_deposit:*`, `fund`,
        `fund_release`, private-credit loans) go to a `financial_other` dict instead, not to `unclassified`.
-     - `gaps`: the fixed list `["household consumption is not posted (D14 phase 1)", "private investment is not posted
-       (D14 phase 5)"]`.
+     - `gaps`: the fixed list `["household consumption is not posted (D15 phase 1)", "private investment is not posted
+       (D15 phase 5)"]`.
      - `sources`: `{block: "the post kinds or the channel it was built from"}`.
    - `year_accounts(months) -> dict`: `months` is the list of `month_accounts` results of one year, in order. Flows
      (every number in `income`, `government`, `external`, `output`) are summed, including the nested dicts. `stocks` are
@@ -146,7 +146,7 @@ change the rule to make a test pass.
   The fixture is read only.
 
 ## Context to read first
-- `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
+- `AGENTS.md` (your rules); `sim/design/D15-econ-integration.md` sections 2 and 6.
 
 ## Review
 Merged 2026-11-10 (user approved) from `oc/T-0094` (f8af7a9). Claude's review: only the scope files changed; 13 new

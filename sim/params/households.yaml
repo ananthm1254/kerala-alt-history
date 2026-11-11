@@ -10,12 +10,12 @@ food_goods: [rice, other_food]
 tol: 1.0e-6                      # HH-1/2/3 absolute tolerance, Rs lakh (strict raise from the native month)
 
 # ----------------------------------------------------------------------------------------------------------- flow posts (T-0095)
-# D14 phase 1 item 1: from this month the engine posts the cells' consumption (`consumption:<good>`, hh to firm) and the
+# D15 phase 1 item 1: from this month the engine posts the cells' consumption (`consumption:<good>`, hh to firm) and the
 # profit drawings the cells already count as income (`profit:drawings`, firm to hh). Approved years are untouched: the two
 # kinds post nothing before it. The month is native 1956-01, the first year that is not yet approved.
 flow_posts_from: "1956-01"
 
-# T-0096 (D14 phase 1 item 5): from this month the deposits memo is the households' money, notes and deposits together, and is
+# T-0096 (D15 phase 1 item 5): from this month the deposits memo is the households' money, notes and deposits together, and is
 # not rescaled to the ledger. In this month it is first scaled to the households' money after the re-basing (params/ledger_legs.yaml
 # `rebase`, A-FL-3); afterwards it moves by saving alone. Native months only.
 memo_from: "1956-01"

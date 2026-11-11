@@ -4,7 +4,7 @@
 post (wages by sector, public wages, transfers, remittances, direct tax, interest; surplus by sector from econ_m.sector_month), spreads them over the
 cells with the sector x class matrices E and O (params/households.yaml), spends them by a Linear Expenditure System with a subsistence floor
 (kits/les.py), and keeps a memo split of the ledger's household deposits. From `flow_posts_from` (params/households.yaml,
-1956-01) and in a native month it posts the cells' consumption and the profit drawings (T-0095, D14 phase 1); before that it
+1956-01) and in a native month it posts the cells' consumption and the profit drawings (T-0095, D15 phase 1); before that it
 posts nothing and creates no money.
 
 Invariants, checked every month and written to households.month["checks"]:
@@ -87,7 +87,7 @@ def update_memo(dep: np.ndarray, sav: np.ndarray, led, memo: bool):
 
 
 def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
-    """T-0095 (D14 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
+    """T-0095 (D15 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
 
     `cons_total` is the cells' consumption of the month, `good_totals` the spending by good (any scale: only the shares are
     used), `drawings` the profit and mixed income the cells receive after the retained share, `already_paid` what households
@@ -427,7 +427,7 @@ class Households(BaseEngine):
         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
-        # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
+        # ---- T-0095 (D15 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
         flow_on = flows_on(cfg, tick.label, native)
         res_posts: list[dict] = []
         flows = None

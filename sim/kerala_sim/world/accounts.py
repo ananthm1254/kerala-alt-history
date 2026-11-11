@@ -1,4 +1,4 @@
-"""The national accounts of one month, built from the month's ledger posts (T-0094, D14 phase 0, section 6).
+"""The national accounts of one month, built from the month's ledger posts (T-0094, D15 phase 0, section 6).
 
 Pure functions on plain dicts: no World, no random draws, no file reads, no imports from the engines. Money is in
 Rs lakh. `is_current` is the rule that separates a current flow from a financial leg; every post is placed by the
@@ -60,7 +60,7 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
 
 GOV_DEBT = ("gov_debt_dom", "gov_debt_ext")     # the instruments of the government's own borrowing
 
-GAPS = ["household consumption is not posted (D14 phase 1)", "private investment is not posted (D14 phase 5)"]
+GAPS = ["household consumption is not posted (D15 phase 1)", "private investment is not posted (D15 phase 5)"]
 
 SOURCES = {
     "output": "econ_m.sector_month.sectors[*].value_lakh",
@@ -268,7 +268,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "residual": None if reserves_change is None else reserves_change - overall,
     }
 
-    # ---- expenditure (T-0095, D14 phase 1 item 8: GDP by spending beside output)
+    # ---- expenditure (T-0095, D15 phase 1 item 8: GDP by spending beside output)
     consumption_by_sector: dict[str, float] = {}
     for p in current:
         if p.get("kind", "").startswith("consumption:"):

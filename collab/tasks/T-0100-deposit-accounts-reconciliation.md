@@ -5,7 +5,7 @@ created: 2026-11-10 by Claude
 # T-0100: Do the ledger's deposit accounts agree, holder against issuer? (read-only; before "bank deposits from the ledger")
 
 ## Goal
-D14 phase 1 wants the banks' deposit base taken from the ledger. After the re-basing of January 1956 the ledger shows
+D15 phase 1 wants the banks' deposit base taken from the ledger. After the re-basing of January 1956 the ledger shows
 households and firms holding Rs 8,452 lakh of deposits (`hh/main` + `firm/main`) while the banks' own deposit
 liability (`bank/main/deposits`) is Rs 6,652 lakh; the treasury's account is −597 on its own side (`gov/treasury`)
 and +2.7 on the Reserve Bank's (`rbk/gov_treasury`). The instrument balances in total (check I-2), so the

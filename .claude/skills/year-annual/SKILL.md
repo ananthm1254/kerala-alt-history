@@ -24,9 +24,9 @@ pages missed it until the user asked.
      `accounts.year` from 1956, and for earlier years the flows rebuilt from `months.json` (no stocks or welfare).
      Its note column shows the econ engine's own figure where the two engines hold the same thing (reserves, public
      debt, the budget balance, the current account, poverty, Gini, unemployment). The main table and the published
-     series stay on econ's figures until the user decides the switch (`sim/design/D14-econ-integration.md` section 5).
+     series stay on econ's figures until the user decides the switch (`sim/design/D15-econ-integration.md` section 5).
      Paste the table under "Annual engines", and when the two figures differ enough to change a sentence, say which
-     one the sentence uses. The household balance is not saving: consumption is not posted yet (D14 phase 1).
+     one the sentence uses. The household balance is not saving: consumption is not posted yet (D15 phase 1).
 3. **Neighbours** (`## Progress against neighbours`): income per head (current prices), Kerala/India for each year
    so far, real income per head, literacy, death rate, infant mortality.
    - **One series for India across all years**, naming the table and base. Example: Economic Survey 1999–2000,

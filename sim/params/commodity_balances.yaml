@@ -1,4 +1,4 @@
-# Commodity balances (T-0103, D14 phase 2, part 1): the goods map read by kerala_sim/world/balances.py. Read-only: no engine
+# Commodity balances (T-0103, D15 phase 2, part 1): the goods map read by kerala_sim/world/balances.py. Read-only: no engine
 # reads this file yet. output + imports = home use + exports, per good, stated from posts and indicators; a cell with no source is
 # None and is never counted as zero. Change a number here, never an output.
 #
@@ -32,11 +32,11 @@ goods:
   coffee:        {export_line: coffee,        sector: plantations,    basket_good: null, indicator: coffee_output_t, unit_value_lakh_per_t: null, notes: "live 1956"}
   pepper:        {export_line: pepper,        sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null}
   cardamom:      {export_line: cardamom,      sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}
-  spices_other:  {export_line: spices_other,  sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D14 name"}
+  spices_other:  {export_line: spices_other,  sector: plantations,    basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D15 name"}
   coir:          {export_line: coir,          sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null}
-  coconut_oil:   {export_line: coconut_oil,   sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D14 name; live in 1955"}
-  copra:         {export_line: copra,         sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D14 name; live in 1955"}
-  coconut_other: {export_line: coconut_other, sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D14 name"}
+  coconut_oil:   {export_line: coconut_oil,   sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D15 name; live in 1955"}
+  copra:         {export_line: copra,         sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "not a D15 name; live in 1955"}
+  coconut_other: {export_line: coconut_other, sector: coconut_coir,   basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956; not a D15 name"}
   cashew:        {export_line: cashew,        sector: cashew,         basket_good: null, indicator: null, unit_value_lakh_per_t: 0.006786, unit_value_source: "agriculture.py UNIT_VALUE_LAKH; the output tonnes are in crop_table, not in an indicator"}
   fish:          {export_line: fish,          sector: fisheries,      basket_good: null, indicator: null, unit_value_lakh_per_t: null}
   timber:        {export_line: timber,        sector: forestry_mining, basket_good: null, indicator: null, unit_value_lakh_per_t: null, notes: "live 1956"}

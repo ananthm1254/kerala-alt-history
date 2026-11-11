@@ -35,7 +35,7 @@ checked by `python tools/year_status.py YYYY`.
    reserves are `ledger_rbk_reserves_lakh / 100`, and the source string names the run and the approval date.
    From 1956 the run's own `indicators.csv` also carries the accounts engine's `acc_*` columns (T-0094: trade
    balance, current account, government net lending, household balance, balance-of-payments residual). They are not
-   columns of `state/indicators.csv`; adding them is the user's decision (D14 section 5).
+   columns of `state/indicators.csv`; adding them is the user's decision (D15 section 5).
 8. **Registries** (`state/registries/`): offices (ministers, Speaker, senators, boards), memberships, foreign
    relations (each country's `next`), records (league and tournament winners). Update `state/storylines.md`: what
    moved, and each storyline's next check.

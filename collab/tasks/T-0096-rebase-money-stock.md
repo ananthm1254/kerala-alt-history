@@ -3,7 +3,7 @@ runner: cli
 model: opencode/deepseek-v4.1-flash-free
 created: 2026-11-10 by Claude
 
-# T-0096: Re-base the money stock at January 1956; the cells' money memo (D14 phase 1, part b)
+# T-0096: Re-base the money stock at January 1956; the cells' money memo (D15 phase 1, part b)
 
 ## Goal
 Until 1956 household spending was never posted, so the ledger shows households holding Rs 729 crore of notes and
@@ -11,7 +11,7 @@ Rs 514 crore of deposits while firms and the treasury are overdrawn by the same 
 are Rs 47 crore. T-0095 (already on this branch) posts consumption and profits from January 1956. This task makes
 **one declared correction in January 1956** that moves the artefact out of the books, and stops the households engine
 from rescaling its savings memo to the old artefact. **No approved year changes: everything is switched on by the
-month `1956-01` in a parameter.** Design: `sim/design/D14-econ-integration.md` section 6, "Phase 1", items 4 and 5.
+month `1956-01` in a parameter.** Design: `sim/design/D15-econ-integration.md` section 6, "Phase 1", items 4 and 5.
 Items 6 and 7 (banks, public debt) are T-0097: do not start them.
 
 ## Scope (the only files you may create or change; one path per bullet)
@@ -52,7 +52,7 @@ If a fact does not hold when you read the code, **stop and report it** (`BLOCKED
 
 2. **Parameters** (`params/ledger_legs.yaml`), a new top-level section with a comment block:
    ```yaml
-   # T-0096 (D14 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).
+   # T-0096 (D15 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).
    rebase:
      month: "1956-01"
      assumption: A-FL-3
@@ -143,7 +143,7 @@ If a fact does not hold when you read the code, **stop and report it** (`BLOCKED
 - No other `kerala_sim.world` command.
 
 ## Context to read first
-- `AGENTS.md` (your rules); `sim/design/D14-econ-integration.md` sections 2 and 6.
+- `AGENTS.md` (your rules); `sim/design/D15-econ-integration.md` sections 2 and 6.
 
 ## Review
 Merged 2026-11-10 (user approved). opencode stopped on its free usage limit with nothing built; a Sonnet subagent built it from this file. Claude's review: only the scope files changed; full suite 1038 passed with the one known calendar failure; January 1956: households' money from 124,171 to 8,240 lakh, firms no longer overdrawn, I-3 gaps zero, published household figures unchanged. Known: unmet need does not move in the first month (the draw does not bind yet); the treasury's notes run negative again (-83 in the month) because it pays wages partly in notes and receives none.

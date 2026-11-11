@@ -1,4 +1,4 @@
-"""T-0095: consumption and profit posts (D14 phase 1, items 1, 2, 3 and 8).
+"""T-0095: consumption and profit posts (D15 phase 1, items 1, 2, 3 and 8).
 
 The ledger's `cash_payer` rule (a household pays part of a purchase in notes, A-FL-2), the two new leg rules, the pure
 `flow_posts` function and the goods-to-sector bridge (A-FL-1), the accounts' `expenditure` block and the consumption gap,

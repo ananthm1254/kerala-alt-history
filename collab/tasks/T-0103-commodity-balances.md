@@ -2,10 +2,10 @@ status: open
 runner: subagent (Sonnet), one long session, step by step
 created: 2026-11-10 by Claude
 
-# T-0103: Commodity balances (D14 phase 2, part 1): what each traded good's balance is today, then a read-only build
+# T-0103: Commodity balances (D15 phase 2, part 1): what each traded good's balance is today, then a read-only build
 
 ## Goal
-D14 phase 2 replaces "imports = whatever absorption leaves over" with a balance per traded good:
+D15 phase 2 replaces "imports = whatever absorption leaves over" with a balance per traded good:
 **output + imports = home use + exports**. Before any behaviour changes, the simulation must be able to *state* those
 balances from what the engines already compute, and show where they do not close. This task is done in steps in one
 worker session. **Stop after each step, commit, and report back; wait for the go-ahead before the next step.**
@@ -29,7 +29,7 @@ code that builds the `export`, `import` and remittance posts (grep `"kind"`); `s
 `plantations` and `commodities` in `months.json` (list keys by prefix; do not read those engines).
 
 Produce for the calendar year 1955:
-1. **The goods list** phase 2 should use: export goods and import goods (D14 names: rubber, tea, coffee, pepper,
+1. **The goods list** phase 2 should use: export goods and import goods (D15 names: rubber, tea, coffee, pepper,
    cardamom, coir, cashew, fish, timber, mineral sands; rice, other food, cloth, fuel, machinery, intermediates),
    and for each which export line (`ExternalCal` commodity index), sector, household basket good and physical
    engine indicator it maps to. Say where no mapping exists.

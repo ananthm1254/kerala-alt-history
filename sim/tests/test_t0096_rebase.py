@@ -1,4 +1,4 @@
-"""T-0096: the money-stock re-basing in January 1956 and the households' money memo (D14 phase 1 items 4 and 5).
+"""T-0096: the money-stock re-basing in January 1956 and the households' money memo (D15 phase 1 items 4 and 5).
 
 Pure tests on a hand-built Ledger with the January 1956 balances of the T-0095 check run; no World is run here (the one allowed
 month is step 8 of the task, reported in collab/reports/T-0096.md). The memo update was factored into `update_memo` and the switch

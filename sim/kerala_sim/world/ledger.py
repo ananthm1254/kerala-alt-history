@@ -665,7 +665,7 @@ def check_totals(world, label: str, ledger: "Ledger | None" = None, strict: bool
 
 # ------------------------------------------------------------------------------------ T-0096: the money-stock re-basing
 def _rebase_targets(ledger: "Ledger", cfg: dict) -> dict:
-    """T-0096 (D14 phase 1 item 4, A-FL-3): the holdings the re-basing sets, from the notes in issue (rbk currency) and the
+    """T-0096 (D15 phase 1 item 4, A-FL-3): the holdings the re-basing sets, from the notes in issue (rbk currency) and the
     deposits households and firms hold together. Reads balances only through `ledger.balance(..., sub="main")`."""
     n = ledger.balance("rbk", "currency", sub="main")
     dsum = ledger.balance("hh", "deposits", sub="main") + ledger.balance("firm", "deposits", sub="main")
