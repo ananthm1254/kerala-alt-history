@@ -17,7 +17,7 @@ from kerala_sim.world.runner import make_world, run, snapshot
 from kerala_sim.world.state import World
 
 W1955 = "world-1955-01_1955-12-steer-s1955/world_approved"
-STEER = paths.ROOT / "collab" / "scratch" / "T-0104" / "steer-1956.yaml"
+STEER = paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml"
 pytestmark = pytest.mark.skipif(not ((paths.RUNS / W1955).is_dir() and STEER.is_file()), reason="needs the approved 1955 World and the scratch 1956 steering file")
 
 

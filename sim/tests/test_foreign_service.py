@@ -8,7 +8,7 @@ from kerala_sim.world.canon import CanonSource
 from kerala_sim.world.runner import run
 
 W1955 = "world-1955-01_1955-12-steer-s1955/world_approved"
-STEER = paths.ROOT / "collab" / "scratch" / "T-0104" / "steer-1956.yaml"
+STEER = paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml"
 
 
 def test_switch_is_1956():

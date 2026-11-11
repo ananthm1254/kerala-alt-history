@@ -1,0 +1,18 @@
+# TEST FIXTURE, NOT CANON: a minimal 1956 steering file so tests can run 1956 months (T-0104). The 1956 election and every
+# decision here are placeholders; the canon 1956 steering file is written at the 1956 proposal.
+# NOT CANON. Scratch steering for T-0104 checks only: the minimum to run 1956-01..1956-12 from the approved 1955 World.
+year: 1956
+status: draft
+seeds: {canon: 1956, ensemble: 5}
+start_from: world-1955-01_1955-12-steer-s1955/world_approved
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: true}   # NOT CANON: lets a check run past the election result
+elections:
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}   # placeholder, NOT CANON
+directives: []
+shocks: []
+proposals: []
+decisions: []

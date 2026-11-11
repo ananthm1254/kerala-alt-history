@@ -8,7 +8,7 @@ from kerala_sim.world.contract import Tick
 from kerala_sim.world.runner import step_month
 
 W1955 = "world-1955-01_1955-12-steer-s1955/world_approved"
-STEER = paths.ROOT / "collab" / "scratch" / "T-0104" / "steer-1956.yaml"
+STEER = paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml"
 
 
 @pytest.mark.skipif(not ((paths.RUNS / W1955).is_dir() and STEER.is_file()), reason="needs the approved 1955 World and the scratch steering file")
