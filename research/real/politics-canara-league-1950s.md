@@ -1,6 +1,7 @@
 ---
-status: researched
+status: fact-checked
 date: 2026-11-12
+fact_checked: "2026-11-12 (fact-checker; applied by Claude): South Canara 1951 religion and mother-tongue shares confirmed against Wikipedia (citing the Madras 1951 Census Handbook p.147; no primary scan; one Tulu Nadu page gives Hindu 76.58 / Muslim 14.31, likely a transcription error); League 1952 Madras 13 contested, 5 won, 0.93% confirmed; its Malabar 1952 count unconfirmable (the 'League won 4' mirror is probably a misread of Congress's 4); Kerala 1957 League 8 of 19, 4.72% from one secondary source, kept [?] - and consistent with the 14 independent winners, since League candidates ran as independents; 1960 11 of 12, 4.96% confirmed against Wikipedia only."
 topic: South Canara identity politics, SRC, Muslim League, party splits (1946-65)
 ---
 
