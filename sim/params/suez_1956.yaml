@@ -1,0 +1,26 @@
+# T-0112 step 3 (C3): the Suez Canal closure, 1956-11 to 1957-04. A dated freight and export-receipts shock on the goods sold to Europe.
+# Read by kerala_sim/world/kits/suez.py, applied by the monthly economy (`econ_m._export_factor`) as a factor on each good's monthly export value. Nothing before `start`.
+# Sources (R-0112, research/real/export-credit-and-suez-1956.md and research/real/1956.md): the Canal was blocked on 31 October 1956, partly reopened about 9-10 April 1957 and
+# fully on 24 April 1957; Europe-India and Far East freight rates were up 15% in early November, Cape cargo rates up 25% in November and more by December on other routes;
+# the Canal saved 16-18 days (4,000-5,000 miles) on Europe-Asia voyages. India shipped 365 million lb of tea in 1956 but only about 300 million lb reached the UK, held on the way:
+# a sanity check, not a target.
+start: "1956-11"
+end: "1957-04"          # inclusive: the shock is on for labels start..end and off from 1957-05
+goods: [pepper, coir, cashew, rubber, tea]
+
+# Freight rise on Europe routes by month, a fraction of the usual freight cost.
+freight_rise:
+  "1956-11": 0.15       # R-0112
+  "1956-12": 0.25       # R-0112 (weak: Cape cargo rates +25% in November, more by December on other routes)
+  "1957-01": 0.25
+  "1957-02": 0.25
+  "1957-03": 0.25
+  "1957-04": 0.15       # R-0112: as the Canal reopens
+
+# A-TR-6 (weak, Claude): the usual freight cost as a share of the export value (FOB/CIF gap on a bulk cargo from Cochin to Europe); the rise comes off the producer's net price.
+freight_share_of_value: 0.08
+# A-TR-7 (weak, Claude): the share of "rest of the world" exports (the econ model's partner list is india, ceylon, gulf, rest_of_world) that go to Europe.
+europe_share_of_row: 0.6
+# A-TR-8: the extra voyage time in months, 17 days / 30.4 (R-0112). Receipts slip by this much: in the first closure month a share (Europe's share x delay) of the
+# month's Europe receipts has not arrived; in steady state the lag nets out; in the month after the end the delayed receipts arrive on top of the normal ones.
+delay_months: 0.559

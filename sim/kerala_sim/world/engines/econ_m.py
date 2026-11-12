@@ -275,7 +275,7 @@ class EconMonthly(BaseEngine):
     PRICE_SERIES = {"rubber": "rubber", "tea": "tea", "coffee": "coffee", "pepper": "pepper", "coconut_oil": "coconut_oil"}
     VOLUME_CROPS = ("rubber", "tea", "coffee")                  # plantations.output tonnes
 
-    def _export_factor(self, world, tick: Tick):
+    def _export_factor(self, world, tick: Tick, view=None):
         """A-TR-1 (T-0105 step 1): from `trade_by_commodity_from` (1956) each export line is the plan's value times the month's price against the
         plan's year price (the mean of the year's monthly world-price series, which the annual plan carries) and, for the plantation crops, the crop's
         tonnes over its no-response tonnes divided by the sector index the sector value already carries (so a crop is not counted twice).
@@ -310,6 +310,15 @@ class EconMonthly(BaseEngine):
                 vf = float(out["tonnes"][g]) / float(out["base_tonnes"][g]) / max(index, 1e-9)
             f[i] = pf * vf * peg
             detail[g] = {"price_factor": round(pf, 6), "volume_factor": round(vf, 6)}
+            if view is not None:                              # T-0112 C3 (A-TR-6..8): the Suez closure's freight and receipts delay on the goods sold to Europe
+                from ..kits import suez
+                if suez.active(tick.label) and g in suez.cfg()["goods"]:
+                    from ...econ import external
+                    from ...econ.state import PARTNERS
+                    sf, sd = suez.factor(tick.label, g, suez.europe_share(external.partners_for(view.ecal, tick.year)[i], PARTNERS))
+                    f[i] *= sf
+                    detail[g]["suez_factor"] = round(sf, 6)
+                    detail[g]["suez"] = sd
             if out is not None and g in self.VOLUME_CROPS:
                 detail[g]["tonnes"] = round(float(out["tonnes"][g]), 3)
         return f, detail
@@ -354,7 +363,7 @@ class EconMonthly(BaseEngine):
             applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
-        xf, xdetail = self._export_factor(world, tick)
+        xf, xdetail = self._export_factor(world, tick, view)
         base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value)
         overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
         applied.update(out_applied)
