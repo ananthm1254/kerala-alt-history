@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 
 from . import candidates as cand
+from . import community
 from . import election, electorate, geography, government, movements, parties, sentiment, systems, vote
 from .params import AXES, CLASSES, COMMUNITIES, DIVS, ISSUES, load, load_policies
 
@@ -185,6 +186,8 @@ class PoliticalWorld:
             if rng.random() < h:
                 self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
                              f"{p.years_out} years out of office)", {"type": "party_split", "party": p.key})
+        if y >= 1956:                                          # T-0111 (A-PO-L2): community-based parties grow their organisation toward a ceiling
+            community.grow_org(self, dt, sh, voters)
         drift = float(getattr(self, "pid_drift", 0.0) or 0.0)
         if drift:                                              # T-0089 item 4 (A-PO-C2): party identification drifts toward the current vote intention
             for j, k in enumerate(self.keys()):

@@ -1,0 +1,21 @@
+# T-0111 step 2 (A-PO-L1..L3): organisation growth of community-based parties, and the dated refit of the Muslim League's intercept. From `from_year`.
+from_year: 1956
+
+# A-PO-L2: a party with a base community grows its organisation, in each division where it already has at least `min_org`, toward `ceiling`:
+#   d org / dt = rate x min(cap, G / griev_ref) x S x (ceiling - org)
+# G = the base community's religion grievance in the division, S = the party's support among that community there (intention). Placeholders, weak.
+ceiling: 0.75           # NEEDS-DATA (R-0111): the League's attainable organisation
+rate: 0.5               # per year at G = griev_ref and S = 1
+griev_ref: 0.045        # the Muslim religion grievance in Malabar and Canara on the 1955-12 state (0.046 and 0.045)
+griev_cap: 3.0
+min_org: 0.15
+base_community:         # party key -> community
+  muslim_league: muslim
+
+# A-PO-L3: dated refit at 1956-01 of a party's intercept `alpha` to a share of one community in one division (once)
+refit:
+  muslim_league:
+    community: muslim
+    division: malabar
+    target: 0.35        # R-0111: of Malabar Muslims (1952 Madras 5 of 13 contested; 1957 Kerala 8 of 19; 1960 11 of 12; vote 4.72% in 1957)
+    from: "1956-01"

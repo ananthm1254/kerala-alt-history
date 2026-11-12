@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report, regional, highrange, wings
+from ...politics import covert, leaders, report, regional, highrange, wings, community
 from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
@@ -439,6 +439,7 @@ class Politics(BaseEngine):
         if tick.label >= "1956-01":                                # T-0111 (A-RG16..18, A-PO-W2): the dated corrections and the seeded wings, once each
             regional.dated_corrections(self.pw, tick.label)
             wings.seed_wings(self.pw, tick.label)
+            community.seed(self.pw, tick.label)                    # T-0111 (A-PO-L1, A-PO-L3): the League's base community and its dated refit
         bridge_draws = self._bridge(world, tick)                # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
         events = self._active_news_tick()
 

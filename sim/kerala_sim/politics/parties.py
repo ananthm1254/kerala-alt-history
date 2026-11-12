@@ -45,7 +45,8 @@ class Party:
     alpha_div: dict = field(default_factory=dict)
     charisma: float = 0.0                       # T-0079 J1: the head's charisma, 0..1 (set by politics/leaders.py; saved only when non-zero)
     contested_seats: list | None = None         # T-0081: restrict party organisation and contest to these seat names
-    wings: dict | None = None                   # T-0111 (A-PO-W1): {name: {"pos": [6], "share": s, "label": str}}; None = no wings (saved only when set)
+    base_community: str | None = None           # T-0111 (A-PO-L1): the community a party draws on (org growth, community.py); saved only when set
+    wings: dict | None = None                 # T-0111 (A-PO-W1): {name: {"pos": [6], "share": s, "label": str}}; None = no wings (saved only when set)
 
     def org_seat(self, st) -> np.ndarray:
         base = np.array([self.org.get(DIVS[d], 0.0) for d in st.E.div]) * st.seat_org.get(self.key, 1.0)
@@ -62,6 +63,8 @@ class Party:
             d["charisma"] = round(float(self.charisma), 4)
         if self.contested_seats is not None:
             d["contested_seats"] = list(self.contested_seats)
+        if self.base_community:
+            d["base_community"] = self.base_community
         if self.wings:
             d["wings"] = {n: {**w, "pos": [round(float(x), 4) for x in w["pos"]]} for n, w in self.wings.items()}
         d["pos"] = None if self.pos is None else [round(float(x), 4) for x in self.pos]

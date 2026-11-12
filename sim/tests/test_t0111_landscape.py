@@ -114,3 +114,30 @@ def test_wing_split_names_breakaway(pw):
     new = pw.party("kerala_state_congress_socialist")
     assert np.allclose(new.pos, soc) and abs(new.org["malabar"] - 0.2 * org0["malabar"]) < 1e-9
     assert ksc.wings is None and new.wings is None
+
+
+# ---------------------------------------------------------------------------------------------------- step 2
+def test_league_refit_gated_and_hits_target(pw):
+    from kerala_sim.politics import community
+    assert community.seed(pw, "1955-12") == []
+    a0 = pw.party("muslim_league").alpha
+    assert community.share_of(pw, "muslim_league", "muslim", "malabar") < 0.34
+    done = community.seed(pw, "1956-01")
+    assert len(done) == 1 and pw.party("muslim_league").alpha > a0 and pw.party("muslim_league").base_community == "muslim"
+    assert abs(community.share_of(pw, "muslim_league", "muslim", "malabar") - 0.35) < 0.005
+    assert community.seed(pw, "1956-02") == []                       # once
+
+
+def test_league_org_grows_only_from_1956_and_only_with_a_base(pw):
+    from kerala_sim.politics import community
+    community.seed(pw, "1956-01")
+    org0, ksc0 = dict(pw.party("muslim_league").org), dict(pw.party("kerala_state_congress").org)
+    pw.year = 1955.0
+    community.grow_org(pw, 1.0)
+    assert pw.party("muslim_league").org == org0                      # gated on the year
+    pw.year = 1956.0
+    community.grow_org(pw, 1.0)
+    L = pw.party("muslim_league").org
+    assert L["malabar"] > org0["malabar"] and L["canara"] > org0["canara"] and L["malabar"] < 0.75
+    assert L["travancore"] == org0["travancore"]                      # below min_org: no organisation to grow
+    assert pw.party("kerala_state_congress").org == ksc0
