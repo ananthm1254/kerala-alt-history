@@ -17,6 +17,9 @@ elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
 directives: []
-shocks: []
+shocks:
+  # User 2026-11-12 ("build as recommended"): the Canara Nadu Congress founded in January 1956 after the States Reorganisation
+  # report, contesting the February election with a weak organisation. Needs T-0111 (party_found bridged to the World).
+  - {id: canara-nadu-congress, item: P1, engine: politics, value: {type: party_found, label: "1956-01", from_movement: canara, key: canara_nadu_congress, name: "Canara Nadu Congress", short: CNC}, build: T-0111}
 proposals: []
 decisions: []
