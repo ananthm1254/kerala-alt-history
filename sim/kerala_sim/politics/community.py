@@ -23,17 +23,24 @@ def cfg() -> dict:
     return _CFG
 
 
-def share_of(pw, party_key: str, community: str, division: str) -> float:
-    """Expected vote share of a party among one community's cells in one division (every active party standing), no errors."""
+def contested_mask(pw, party_key: str) -> np.ndarray:
+    """(S,) bool: the seats the party's contest rule (A-PO-L4) lets it stand in."""
+    cr = pw.party(party_key).contest_rule
+    return np.isin(pw.E.div, [DIVS.index(d) for d in cr["divisions"]]) & (pw.E.comm_share[:, COMMUNITIES.index(cr["community"])] >= cr["min_share"])
+
+
+def share_of(pw, party_key: str, community: str, division: str | None = None) -> float:
+    """Expected vote share of a party among one community's cells in one division (every active party standing), no errors; with ``division`` None, in the
+    seats the party contests (its contest rule)."""
     sh, voters = pw.intention_cells()
     j = pw.keys().index(party_key)
-    m = pw.E.div == DIVS.index(division)
+    m = pw.E.div == DIVS.index(division) if division else contested_mask(pw, party_key)
     c = COMMUNITIES.index(community)
     v = voters[m][:, c]
     return float((v * sh[m][:, c][..., j]).sum() / v.sum())
 
 
-def refit_alpha(pw, party_key: str, community: str, division: str, target: float, lo: float = -9.0, hi: float = 3.0, iters: int = 30) -> float:
+def refit_alpha(pw, party_key: str, community: str, division: str | None, target: float, lo: float = -9.0, hi: float = 3.0, iters: int = 30) -> float:
     """The party's intercept `alpha` at which it takes ``target`` of the community's votes in the division (bisection on a copy)."""
     def at(a: float) -> float:
         w = pw.copy()
@@ -58,13 +65,18 @@ def seed(pw, label: str) -> list[str]:
     for pk, comm in (c.get("base_community") or {}).items():
         if any(p.key == pk for p in pw.parties):
             pw.party(pk).base_community = comm
+    for pk, cr in (c.get("contest") or {}).items():
+        if any(p.key == pk for p in pw.parties):
+            pw.party(pk).contest_rule = dict(cr)
+            done.append(f"{pk} stands in {int(contested_mask(pw, pk).sum())} seats (Muslim share >= {cr['min_share']})")
     for pk, r in (c.get("refit") or {}).items():
         if label >= r["from"] and any(p.key == pk for p in pw.parties):
-            before = share_of(pw, pk, r["community"], r["division"])
+            dv = None if r.get("scope") == "contested" else r["division"]
+            before = share_of(pw, pk, r["community"], dv)
             a0 = pw.party(pk).alpha
-            a1 = refit_alpha(pw, pk, r["community"], r["division"], float(r["target"]))
+            a1 = refit_alpha(pw, pk, r["community"], dv, float(r["target"]))
             pw.party(pk).alpha = a1
-            done.append(f"{pk} intercept refitted {a0:.3f} -> {a1:.3f} (share of {r['division']} {r['community']}s {before:.3f} -> {r['target']})")
+            done.append(f"{pk} intercept refitted {a0:.3f} -> {a1:.3f} (share of {r['community']}s in {'its contested seats' if dv is None else dv} {before:.3f} -> {r['target']})")
     return done
 
 

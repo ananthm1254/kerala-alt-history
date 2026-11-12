@@ -121,10 +121,11 @@ def test_league_refit_gated_and_hits_target(pw):
     from kerala_sim.politics import community
     assert community.seed(pw, "1955-12") == []
     a0 = pw.party("muslim_league").alpha
-    assert community.share_of(pw, "muslim_league", "muslim", "malabar") < 0.34
     done = community.seed(pw, "1956-01")
-    assert len(done) == 1 and pw.party("muslim_league").alpha > a0 and pw.party("muslim_league").base_community == "muslim"
-    assert abs(community.share_of(pw, "muslim_league", "muslim", "malabar") - 0.35) < 0.005
+    assert len(done) == 2 and pw.party("muslim_league").alpha > a0 and pw.party("muslim_league").base_community == "muslim"
+    n = int(community.contested_mask(pw, "muslim_league").sum())
+    assert 18 <= n <= 22                                                         # the real League stood in 13-19 seats
+    assert abs(community.share_of(pw, "muslim_league", "muslim") - 0.55) < 0.005     # of Muslim voters in the seats it contests
     assert community.seed(pw, "1956-02") == []                       # once
 
 

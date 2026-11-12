@@ -22,7 +22,8 @@ def pw(pw0):
 
 def test_campaign_window_gate_and_length():
     assert [campaign.window(f"1956-{m:02d}", "1956-03") for m in range(1, 5)] == [True, True, True, False]
-    assert not campaign.window("1955-12", "1956-02")                      # before the 1956 gate
+    assert campaign.window("1955-12", "1956-02") and not campaign.window("1955-11", "1956-02")     # gated on the election's year: a February election keeps December
+    assert not campaign.window("1954-12", "1955-02")                       # before the 1956 gate
     assert campaign.window("1956-01", "1956-02") and not campaign.window("1956-01", None)
     assert not campaign.window("carried", "1956-03")
 
@@ -55,7 +56,7 @@ def test_momentum_and_sigma():
     P = {"sigma_nat": 0.122, "sigma_div": 0.075, "sigma_comm": 0.1, "sigma_seat": 0.3}
     assert campaign.sigma_for(1955, P) == (0.122, 0.075)
     sn, sd = campaign.sigma_for(1956, P)
-    assert sn < 0.122 and sd < 0.075 and abs(sn - 0.122) < 0.01              # the campaign adds little, so the cut is small
+    assert sn < 0.122 and sd < 0.075 and abs(sn ** 2 + 0.0587 ** 2 - 0.122 ** 2) < 2e-4      # sigma_nat^2 + measured campaign SD^2 = the old fitted variance
     old = election.draw_errors(np.random.default_rng(3), 5, 3, P)
     same = election.draw_errors(np.random.default_rng(3), 5, 3, P, year=1955)
     assert np.allclose(old["nat"], same["nat"])

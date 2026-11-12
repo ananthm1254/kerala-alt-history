@@ -70,6 +70,7 @@ class PoliticalWorld:
         self.seat_err: dict = {}
         self.early_due = False
         self.wing_bump: dict | None = None
+        self.camp_G = None                              # T-0111 (A-PO-K6): the campaign's transient approval kick, (S,C,K,L) or None
         self.lists_dissolved: dict | None = None        # T-0111 step 6 (A-PO-D1): {party, into, to_parties, drift, year} once the community lists have dissolved
         self.leaders: dict | None = None       # T-0079 J1: party heads and rivals (None before 1952-01)
         self.boom: dict | None = None          # T-0079 J1: the boom-gap histories
@@ -180,7 +181,7 @@ class PoliticalWorld:
             if r is None:
                 continue
             spread, s_ = r
-            hz = parties.split_hazard(p, spread, P)
+            hz = parties.split_hazard(p, spread, P, h0=wings.cfg()["split_h0"] if y >= FOUND_REGIONAL_FROM else None)     # T-0111 (A-PO-W5): a higher base rate from 1956
             wing = None
             if y >= FOUND_REGIONAL_FROM and p.wings:           # T-0111 (A-PO-W4): wing tension and the bump after a defeat or a leader loss
                 hz = min(0.5, hz + wings.hazard(self, p))
@@ -732,6 +733,8 @@ class PoliticalWorld:
         arr.update({f"griev__{k}": v for k, v in self.griev.items()})
         arr.update({f"mov__{m.key}": m.support for m in self.movements})
         arr.update({f"seaterr__{k}": v for k, v in (getattr(self, "seat_err", None) or {}).items()})
+        if getattr(self, "camp_G", None) is not None:
+            arr["campG"] = self.camp_G
         arr.update({f"candcomm__{k}": np.asarray(v) for k, v in (self.cand_comm or {}).items()})   # T-0054: the last contest's candidates
         np.savez_compressed(folder / "state_arrays.npz", **arr)
         self.E.seats.to_csv(folder / "seats.csv", index=False)
@@ -781,6 +784,7 @@ class PoliticalWorld:
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
         w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
+        w.camp_G = arr["campG"] if "campG" in arr.files else None
         w.lists_dissolved = doc.get("lists_dissolved")      # T-0111 step 6
         w.wing_bump = doc.get("wing_bump")                   # T-0111: {party: year of the last defeat or leader loss} (None until one is noted)
         w.hazard_mult = doc.get("hazard_mult")                # T-0089: {party: [multiplier, months left]} (None until a story sets one)

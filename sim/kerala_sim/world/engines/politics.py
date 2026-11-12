@@ -132,8 +132,6 @@ class Politics(BaseEngine):
 
     def _campaign_election(self, world, tick: Tick) -> str | None:
         """T-0111 (A-PO-K1): the election month whose campaign window holds this month (from 1956), else None. The month comes from the steer's `elections`."""
-        if tick.year < campaign.cfg()["from_year"]:
-            return None
         for yy in (tick.year, tick.year + 1):
             month = self._election_cfg(yy, world)[0]
             if month and campaign.window(tick.label, month):
@@ -150,7 +148,7 @@ class Politics(BaseEngine):
 
     def _campaign_news(self, world, tick: Tick, camp_label: str | None, rng) -> list[dict]:
         """Tag starts (from 1956) and, in the campaign window, draw the month's campaign events into the news (A-PO-K3). Returns the drawn events."""
-        if tick.year < campaign.cfg()["from_year"] or self.pw is None:
+        if self.pw is None or (tick.year < campaign.cfg()["from_year"] and camp_label is None):
             return []
         self._tag_news_start(tick)
         if camp_label is None:
@@ -159,6 +157,7 @@ class Politics(BaseEngine):
         for n, e in enumerate(evs):
             e["id"] = f"campaign-{tick.label}-{e['kind']}-{n + 1}"
             self.news_active.append({"source": f"campaign:{e['kind']}:{tick.label}", "event": e["event"], "left": int(e["months"]), "start": tick.label})
+            campaign.kick(self.pw, e["event"], float(campaign.cfg()["campaign_news_mult"]))      # A-PO-K6: the event also lands at once as a transient shift of approval
         return evs
 
     def _active_news_tick(self, camp_label: str | None = None) -> list[dict]:
@@ -520,6 +519,7 @@ class Politics(BaseEngine):
         if tick.label >= highrange.cfg()["active_from"]:
             inp["events"] = list(inp["events"]) + highrange.gap_events(tick.label)    # T-0087 item 6 (D4, A-RG14, hidden): inputs only, nothing is named
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+        campaign.decay(self.pw, 1 / 12)                           # A-PO-K6: the transient fades
         self._hazard_countdown()                                  # T-0089 (S3): a story's split-hazard multiplier runs its months
         if camp_label is not None:                                # T-0111 (A-PO-K4): late momentum = momentum_k x the change in each party's expected share over the month
             now = self.pw.intention()

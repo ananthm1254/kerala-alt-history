@@ -45,6 +45,7 @@ class Party:
     alpha_div: dict = field(default_factory=dict)
     charisma: float = 0.0                       # T-0079 J1: the head's charisma, 0..1 (set by politics/leaders.py; saved only when non-zero)
     contested_seats: list | None = None         # T-0081: restrict party organisation and contest to these seat names
+    contest_rule: dict | None = None            # T-0111 (A-PO-L4): {community, divisions, min_share}: stands only in those divisions' seats with that community share; saved only when set
     base_community: str | None = None           # T-0111 (A-PO-L1): the community a party draws on (org growth, community.py); saved only when set
     wings: dict | None = None                 # T-0111 (A-PO-W1): {name: {"pos": [6], "share": s, "label": str}}; None = no wings (saved only when set)
 
@@ -63,6 +64,8 @@ class Party:
             d["charisma"] = round(float(self.charisma), 4)
         if self.contested_seats is not None:
             d["contested_seats"] = list(self.contested_seats)
+        if self.contest_rule:
+            d["contest_rule"] = self.contest_rule
         if self.base_community:
             d["base_community"] = self.base_community
         if self.wings:
@@ -162,8 +165,8 @@ def adapt(p: Party, st, j: int, shares, voters, rng, P, dt: float = 1.0, largest
     return spread, sup
 
 
-def split_hazard(p: Party, spread: float, P: dict) -> float:
+def split_hazard(p: Party, spread: float, P: dict, h0: float | None = None) -> float:
     if p.pos is None:
         return 0.0
-    h = P["split_h0"] * np.exp(P["split_k"] * (spread - 0.35)) * (1.5 if p.years_out >= 4 else 1.0)
+    h = (P["split_h0"] if h0 is None else h0) * np.exp(P["split_k"] * (spread - 0.35)) * (1.5 if p.years_out >= 4 else 1.0)
     return float(min(0.5, h))

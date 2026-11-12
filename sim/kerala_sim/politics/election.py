@@ -76,6 +76,10 @@ def contest(st, rng=None) -> np.ndarray:
             ld = getattr(st, "lists_dissolved", None)
             stand[:, j] = (np.asarray(st.seat_org[p.key]) > 0) if (ld and ld["into"] == p.key and p.key in st.seat_org) else True    # T-0111 (A-PO-D1)
             continue
+        if getattr(p, "contest_rule", None):                              # T-0111 (A-PO-L4): a community party stands only where its community is large
+            cr = p.contest_rule
+            stand[:, j] = np.isin(st.E.div, [DIVS.index(d) for d in cr["divisions"]]) & (st.E.comm_share[:, COMMUNITIES.index(cr["community"])] >= cr["min_share"])
+            continue
         org = p.org_seat(st)
         stand[:, j] = (seat_sh[:, j] >= 0.03) | (org >= 0.15)
     return stand

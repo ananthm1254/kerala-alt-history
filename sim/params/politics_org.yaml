@@ -12,10 +12,17 @@ min_org: 0.15
 base_community:         # party key -> community
   muslim_league: muslim
 
+# A-PO-L4: from 1956 the League stands only in Malabar and Canara seats whose Muslim adult share is at least `min_share` (the real League stood in 13 seats in 1952 and 19 in 1957, all
+# with high Muslim shares). 0.36 gives 21 seats on the 1955-12 state (0.35 gives 21, 0.40 gives 18, 0.30 gives 24).
+contest:
+  muslim_league: {community: muslim, divisions: [malabar, canara], min_share: 0.36}
+
 # A-PO-L3: dated refit at 1956-01 of a party's intercept `alpha` to a share of one community in one division (once)
 refit:
   muslim_league:
     community: muslim
-    division: malabar
-    target: 0.35        # R-0111: of Malabar Muslims (1952 Madras 5 of 13 contested; 1957 Kerala 8 of 19; 1960 11 of 12; vote 4.72% in 1957)
+    scope: contested    # the share of the community's voters in the seats the party contests (was: of Malabar's Muslims, target 0.35)
+    # Derivation (user, 2026-11-12): 1957 Kerala, the League took 4.72% of the statewide vote from 19 of 126 seats. If those 19 seats hold about 15% of the votes, it took about
+    # 0.0472 / 0.15 = 31% of all votes there, i.e. about 0.31 / 0.57 = 0.55 of the Muslim vote in the seats it contests (Muslims about 57% of adults there). R-0111: 1952 Madras 5 of 13; 1957 8 of 19; 1960 11 of 12.
+    target: 0.55
     from: "1956-01"

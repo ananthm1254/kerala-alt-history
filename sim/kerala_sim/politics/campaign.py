@@ -33,7 +33,7 @@ def _idx(label: str) -> int:
 def window(label: str, election_label: str | None, c: dict | None = None) -> bool:
     """True when ``label`` is inside the campaign window of the election held in ``election_label`` (from `from_year`)."""
     c = c or cfg()
-    if not election_label or not label[:4].isdigit() or label < f"{c['from_year']}-01":
+    if not election_label or not label[:4].isdigit() or int(election_label[:4]) < int(c["from_year"]):     # gated on the election's year, not the month (T-0111 7b)
         return False
     return _idx(election_label) - int(c["campaign_months"]) <= _idx(label) <= _idx(election_label)
 
@@ -52,6 +52,29 @@ def momentum(prev: dict | None, now: dict, c: dict | None = None) -> dict:
     if not prev:
         return {}
     return {k: float(c["momentum_k"]) * (v - prev.get(k, v)) for k, v in now.items()}
+
+
+def kick(pw, event: dict, mult: float = 1.0, c: dict | None = None) -> None:
+    """A-PO-K6: a campaign event's approval effect also lands at once as a transient shift of the approval the vote reads (``pw.camp_G``, (S,C,K,L)):
+    kick_gain x approval x mult on the event's target cells. The slow approval of the sentiment step (A-PO-S1) is unchanged; the transient fades with
+    time constant ``kick_tau`` (``decay``)."""
+    c = c or cfg()
+    if "approval" not in event:
+        return
+    from . import sentiment
+    if getattr(pw, "camp_G", None) is None:
+        pw.camp_G = np.zeros_like(pw.G)
+    pw.camp_G = pw.camp_G + float(c["kick_gain"]) * float(event["approval"]) * mult * sentiment.filt(pw, event.get("target"))
+
+
+def decay(pw, dt: float, c: dict | None = None) -> None:
+    """The transient fades: camp_G x exp(-dt / kick_tau); dropped when negligible."""
+    if getattr(pw, "camp_G", None) is None:
+        return
+    c = c or cfg()
+    pw.camp_G = pw.camp_G * float(np.exp(-dt / float(c["kick_tau"])))
+    if float(np.abs(pw.camp_G).max()) < 1e-6:
+        pw.camp_G = None
 
 
 def _pick_party(pw, who: str, rng, intention: dict) -> str | None:
@@ -103,7 +126,7 @@ def draw_events(pw, label: str, rng, intention: dict, c: dict | None = None) -> 
         div = ["travancore", "cochin", "malabar", "canara"][int(rng.integers(0, 4))]
         comms = list(spec["communities"])
         out.append({"kind": "communal_incident", "p": float(spec["p"]), "months": int(spec["months"]), "party": None,
-                    "event": {"grievance": {"religion": float(spec["size"])}, "salience": {"identity": 0.03},
+                    "event": {"grievance": {"religion": float(spec["size"])}, "salience": {"identity": 0.03}, "approval": float(spec.get("approval", 0.0)),
                               "target": {"community": comms, "division": [div]}},
                     "text": spec["text"].format(division=div.title())})
     spec = c["events"]["strike"]

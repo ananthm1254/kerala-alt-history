@@ -56,11 +56,13 @@ def run(pw0, election: str, seed: int, with_campaign: bool):
         if with_campaign and win:
             for n, e in enumerate(campaign.draw_events(pw, lab, rng_e, pw.intention())):
                 news.append({"event": e["event"], "left": int(e["months"]), "start": lab})
+                campaign.kick(pw, e["event"], float(c["campaign_news_mult"]))
         evs = [({**it["event"], "mult": float(c["campaign_news_mult"])} if (with_campaign and win and campaign.window(it["start"], election)) else it["event"]) for it in news]
         for it in news:
             it["left"] -= 1
         news = [it for it in news if it["left"] > 0]
         pw.step(1 / 12, {"events": evs, "policy_effects": list(pw.policies_in_force)}, rng, auto=False, legitimacy=pw.legitimacy())
+        campaign.decay(pw, 1 / 12)
         if with_campaign and win:
             now = pw.intention()
             mom = campaign.momentum(prev, now)
@@ -70,7 +72,7 @@ def run(pw0, election: str, seed: int, with_campaign: bool):
     return keys, nat, div, np.array([mom.get(k, 0.0) for k in keys])
 
 
-def main(reps: int = 100, election: str = "1956-03") -> dict:
+def main(reps: int = 100, election: str = "1956-02") -> dict:
     pw0 = prepared()
     keys, base_nat, _, _ = run(pw0, election, 0, False)
     big = [i for i, k in enumerate(keys) if base_nat[i] >= 0.05]
@@ -97,4 +99,4 @@ def main(reps: int = 100, election: str = "1956-03") -> dict:
 if __name__ == "__main__":
     import json
     a = sys.argv[1:]
-    print(json.dumps(main(int(a[0]) if a else 100, a[1] if len(a) > 1 else "1956-03"), indent=1))
+    print(json.dumps(main(int(a[0]) if a else 100, a[1] if len(a) > 1 else "1956-02"), indent=1))
