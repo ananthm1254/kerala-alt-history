@@ -124,7 +124,10 @@ class Households(BaseEngine):
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
     posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
+    pov_ring: list = []                                       # T-0112 G5: the last twelve monthly poverty headcounts (percent), from 1956
+
     def __init__(self) -> None:
+        self.pov_ring = []
         self.cfg = config()
         c = self.cfg
         self.D, self.U, self.C, self.K = (len(c["division_order"]), len(c["settlement_order"]), len(c["community_order"]), len(c["class_order"]))
@@ -493,6 +496,9 @@ class Households(BaseEngine):
                "hh_deprivation_max": round(float(deprivation.max()), 4)}
         if pov is not None:
             ind["hh_poverty_pct"] = round(100 * pov, 3)
+            if tick.year >= 1956:                              # T-0112 G5: the 12-month mean of the monthly headcount (the December value is that year's annual figure)
+                self.pov_ring = (self.pov_ring + [100 * pov])[-12:]
+                ind["hh_poverty_pct_12m"] = round(sum(self.pov_ring) / len(self.pov_ring), 3)
         if memo:                                               # T-0096: the memo is the households' money from the switch month
             ind["hh_money_drift_lakh"] = None if memo_drift_start is None else round(memo_drift_start, 3)
             ind["hh_money_lakh"] = round(float(self.dep.sum()), 1)
@@ -609,6 +615,8 @@ class Households(BaseEngine):
             return
         data = {"cs": self.cs.tolist(), "dep": None if self.dep is None else self.dep.tolist(), "unmet_months": self.unmet_months.tolist(),
                 "base_cap": self.base_cap, "ring": [r.tolist() for r in self.ring], "refs": self.refs, "last_transition": self.last_transition}
+        if self.pov_ring:                                      # T-0112 G5: saved only once it exists, so earlier saves are unchanged
+            data["pov_ring"] = self.pov_ring
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -623,6 +631,7 @@ class Households(BaseEngine):
         self.ring = [np.array(r) for r in d.get("ring", [])]
         self.refs = d["refs"]
         self.last_transition = d.get("last_transition", {})
+        self.pov_ring = list(d.get("pov_ring", []))
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()

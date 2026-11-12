@@ -310,6 +310,16 @@ class EconMonthly(BaseEngine):
                 vf = float(out["tonnes"][g]) / float(out["base_tonnes"][g]) / max(index, 1e-9)
             f[i] = pf * vf * peg
             detail[g] = {"price_factor": round(pf, 6), "volume_factor": round(vf, 6)}
+            view = getattr(self, "_view_now", None)           # set by _step_v2 (so a test can replace _export_factor(world, tick))
+            if view is not None:                              # T-0112 C3 (A-TR-6..8): the Suez closure's freight and receipts delay on the goods sold to Europe
+                from ..kits import suez
+                if suez.active(tick.label) and g in suez.cfg()["goods"]:
+                    from ...econ import external
+                    from ...econ.state import PARTNERS
+                    sf, sd = suez.factor(tick.label, g, suez.europe_share(external.partners_for(view.ecal, tick.year)[i], PARTNERS))
+                    f[i] *= sf
+                    detail[g]["suez_factor"] = round(sf, 6)
+                    detail[g]["suez"] = sd
             if out is not None and g in self.VOLUME_CROPS:
                 detail[g]["tonnes"] = round(float(out["tonnes"][g]), 3)
         return f, detail
@@ -354,6 +364,7 @@ class EconMonthly(BaseEngine):
             applied.setdefault(log["kind"], {})[log["sector"]] = round(log["factor"], 6)
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
+        self._view_now = view
         xf, xdetail = self._export_factor(world, tick)
         base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value)
         overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
@@ -398,6 +409,13 @@ class EconMonthly(BaseEngine):
             posted = [self._months[i] for i in sorted(self._posted)]
             realised = monthly.year_totals(posted)
             indicators.update(world.by_key["econ"].close_year(world, y, realised))
+        if "export_by_cp" in mo:                           # T-0112: the exports indicator, from the 1956 trade lines (A-TR-1): the month's total, to the rest of the world, and by good to it
+            from ...econ.state import PARTNERS
+            k_row = PARTNERS.index("rest_of_world")
+            indicators["export_total_lakh"] = round(float(mo["export"][0]) * monthly.LAKH_PER_CRORE, 2)
+            indicators["export_row_lakh"] = round(float(mo["export_by_cp"][0][:, k_row].sum()) * monthly.LAKH_PER_CRORE, 2)
+            for c, g in enumerate(COMMODITIES):
+                indicators[f"export_row_{g}_lakh"] = round(float(mo["export_by_cp"][0][c][k_row]) * monthly.LAKH_PER_CRORE, 3)
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM2b", "A-EM3"])
 
     # ---- the event inputs

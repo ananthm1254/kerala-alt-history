@@ -167,7 +167,9 @@ def accounts_table(y: int, a: dict, b: dict | None) -> str:
              row("Public debt, domestic", ("stocks", "debt_domestic")),
              row("Public debt, external", ("stocks", "debt_external"), note=(f"total {pct(debt)}; econ: {f(ea.get('debt_gdp_pct'))}% of GDP" if debt else "")),
              row("Bank deposits / loans", ("stocks", "bank_deposits"), note=f"loans {f(g(A, 'stocks', 'bank_loans'), '{:,.0f}')}"),
-             row("Poverty, cells (December, %)", ("welfare", "december", "poverty_pct"), "{:.1f}", f"year mean {f(g(A, 'welfare', 'mean', 'poverty_pct'))}; econ: {f(ea.get('poverty_pct'))}"),
+             (row("Poverty, cells (12-month mean, %)", ("welfare", "annual", "poverty_pct"), "{:.1f}", f"December {f(g(A, 'welfare', 'december', 'poverty_pct'))}; series break from 1955 (the year page uses the mean); econ: {f(ea.get('poverty_pct'))}")
+              if g(A, "welfare", "annual", "poverty_pct") is not None else
+              row("Poverty, cells (December, %)", ("welfare", "december", "poverty_pct"), "{:.1f}", f"year mean {f(g(A, 'welfare', 'mean', 'poverty_pct'))}; econ: {f(ea.get('poverty_pct'))}")),
              row("Gini, cells (December)", ("welfare", "december", "gini"), "{:.3f}", f"econ: {f(ea.get('gini'), '{:.3f}')}"),
              row("Unemployment, labour engine (year mean, %)", ("welfare", "mean", "unemployment_pct"), "{:.1f}", f"econ: {f(ea.get('unemployment_pct'))}")]
     return "\n".join(lines)

@@ -414,6 +414,12 @@ def year_accounts(months: list[dict]) -> dict:
         "mean": {k: _mean_skip_none(welfare_months, k) for k in keys},
         "december": dict(welfare_months[-1]) if welfare_months else {},
     }
+    if out["label"] and str(out["label"]).isdigit() and int(out["label"]) >= 1956:       # T-0112 G5: from 1956 the year page uses the 12-month mean
+        out["welfare"]["annual"] = {
+            "poverty_pct": out["welfare"]["mean"].get("poverty_pct"),
+            "basis": "the 12-month mean of the monthly headcount",
+            "series_break": "to 1955 the year's figure was a single December-like reading that swung between 41% and 60% within a year; from 1956 it is the mean of the twelve monthly headcounts, so the series breaks between 1955 and 1956",
+        }
     out["gaps"] = list(last.get("gaps") or GAPS)
     out["sources"] = dict(last.get("sources") or SOURCES)
     return out

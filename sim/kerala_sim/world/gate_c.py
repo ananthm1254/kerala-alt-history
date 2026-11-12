@@ -178,7 +178,7 @@ def run_seed(task: tuple) -> dict:
         y = int(lbl[:4])
         step_month(w, Tick(y, int(lbl[5:])), canon_source=src)
         _digest_month(w, lbl, dig)
-        Y = per_year.setdefault(str(y), {"exec": 0, "bills": 0, "acts_passed": 0, "by_kind": {}, "by_domain": {}, "budget": None, "cpi": None, "approval": None})
+        Y = per_year.setdefault(str(y), {"exec": 0, "bills": 0, "acts_passed": 0, "gov_votes_passed": 0, "by_kind": {}, "by_domain": {}, "budget": None, "cpi": None, "approval": None})
         st = w.state
         gs = st.get("government", {}).get("state") or {}
         for iss, v in (gs.get("salience") or {}).items():            # T-0076 item 6: the mean salience of each issue over the year's months
@@ -195,13 +195,14 @@ def run_seed(task: tuple) -> dict:
                 Y["by_domain"][e.get("domain")] = Y["by_domain"].get(e.get("domain"), 0) + 1
                 chosen.append({"id": c["id"], "label": lbl, "prob": c.get("prob"), "pass": c["pass"], "importance": e.get("importance")})
             elif c["pass"] == "vote" and c.get("passed"):
-                Y["acts_passed"] += 1
+                Y["gov_votes_passed"] += 1          # T-0112 G6: the government agent's own bills that passed a vote (a part of the Acts)
         for f in (st.get("government", {}).get("forks") or []):
             forks.append({"label": lbl, **f})
         b = st.get("government", {}).get("budget") or {}
         if b.get("label") == lbl:
             Y["budget"] = {k: b.get(k) for k in ("envelope_lakh", "spending_lakh", "revenue_lakh", "deficit_lakh", "heads", "delta")}
         ind = w.history[lbl]["indicators"]
+        Y["acts_passed"] += int(ind.get("leg_acts") or 0)             # T-0112 G6: the Acts the House passed in the month (the legislature engine's `leg_acts`), not only the government agent's votes
         Y["cpi"] = ind.get("cpi_1939_100")
         Y["approval"] = ind.get("govt_approval_pct")
         for p in (w.history[lbl].get("proposals") or []):
@@ -235,7 +236,7 @@ def summarise(results: list[dict]) -> dict:
             for k, v in x["by_domain"].items():
                 doms[k] = doms.get(k, 0) + v
         bud = [x["budget"] for x in rows if x["budget"]]
-        out["years"][y] = {"executive": stat("exec"), "bills_introduced": stat("bills"), "acts_passed": stat("acts_passed"),
+        out["years"][y] = {"executive": stat("exec"), "bills_introduced": stat("bills"), "acts_passed": stat("acts_passed"), "gov_votes_passed": stat("gov_votes_passed"),
                            "by_kind_mean": {k: round(v / len(rows), 2) for k, v in sorted(kinds.items(), key=lambda kv: str(kv[0]))},
                            "by_domain_mean": {k: round(v / len(rows), 2) for k, v in sorted(doms.items(), key=lambda kv: str(kv[0]))},
                            "deficit_lakh_mean": round(float(np.mean([b["deficit_lakh"] for b in bud])), 1) if bud else None,
