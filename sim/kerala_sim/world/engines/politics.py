@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report, regional, highrange
+from ...politics import covert, leaders, report, regional, highrange, wings
 from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
@@ -274,6 +274,24 @@ class Politics(BaseEngine):
                     ev["target"] = dict(v["target"])
                 self.news_active.append({"source": f"steer:{sid}:{tick.label}", "event": ev, "left": int(v["months"])})
                 out = f"opinion event for {int(v['months'])} months: {json.dumps({k: x for k, x in ev.items() if k != 'target'})}"
+            elif t == "party_found":                               # T-0111 (A-PO-B2): a founding the user approved
+                spec = {**base, "type": "party_found"}
+                for k in ("from_movement", "party", "key", "name", "short", "pid_from"):
+                    if k in v:
+                        spec[k] = v[k]
+                before = {q.key for q in self.pw.parties}
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                new = [q for q in self.pw.parties if q.key not in before]
+                out = f"party founded: {new[0].name} ({new[0].short})" if new else "party_found: nothing founded (the party already exists)"
+            elif t == "party_split":                               # T-0111 (A-PO-B2): a split the user approved
+                spec = {**base, "type": "party_split", "party": v["party"]}
+                for k in ("wing", "key", "name", "short", "pos", "fraction", "leader"):
+                    if k in v:
+                        spec[k] = v[k]
+                before = {q.key for q in self.pw.parties}
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                new = [q for q in self.pw.parties if q.key not in before]
+                out = f"{v['party']} splits: {new[0].name} ({new[0].short}) breaks away" if new else "party_split: nothing split"
             else:                                                  # story with a party_split_hazard_mult (S3)
                 if getattr(self.pw, "hazard_mult", None) is None:
                     self.pw.hazard_mult = {}
@@ -282,6 +300,29 @@ class Politics(BaseEngine):
                 out = f"split hazard of {', '.join(v['party_split_hazard_mult'])} multiplied by {', '.join(str(x) for x in v['party_split_hazard_mult'].values())} for {int(v['months'])} months"
             draws.append({"kind": "steer", "p": 1.0, "outcome": t, "text": f"{sid}: {out}", "id": sid, "label": tick.label, "item": sh.get("item"), "proposal": False})
         return draws
+
+    FOUND_SPLIT_FROM = 1956
+
+    def _apply_drawn_foundings(self, world, tick: Tick, new_props: list, res_draws: list) -> None:
+        """T-0111 (A-PO-B3): a drawn `party_found` or `party_split` (from 1956) is, in an autonomous run, applied at once as an unapproved draw (so
+        ensembles show its effect; the draw record says so); in a run that is not autonomous the run halts for the user, like the other major draws,
+        and the proposal stays unapplied."""
+        if tick.year < self.FOUND_SPLIT_FROM:
+            return
+        major = [p for p in new_props if p["kind"] in ("party_found", "party_split")]
+        if not major:
+            return
+        autonomous = self._election_cfg(tick.year, world)[2]
+        for p in major:
+            if autonomous:
+                self.pw.apply_shock({**p["shock"], "years": [tick.year]}, tick.year, None, force=True)
+                p["applied_unapproved"] = True
+                for d in res_draws:
+                    if d.get("id") == p["id"]:
+                        d["text"] += " (applied as an unapproved draw: autonomous run)"
+                        d["applied_unapproved"] = True
+            elif not world.halt:
+                world.halt = {"label": tick.label, "engine": self.key, "reason": f"{p['kind']} drawn: {p['text']} (a proposal for the user)"}
 
     def _hazard_countdown(self) -> None:
         hm = getattr(self.pw, "hazard_mult", None)
@@ -395,7 +436,10 @@ class Politics(BaseEngine):
         except KeyError:
             effects_news = []
         self.news_active += effects_news
-        bridge_draws = self._bridge(world, tick)                  # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
+        if tick.label >= "1956-01":                                # T-0111 (A-RG16..18, A-PO-W2): the dated corrections and the seeded wings, once each
+            regional.dated_corrections(self.pw, tick.label)
+            wings.seed_wings(self.pw, tick.label)
+        bridge_draws = self._bridge(world, tick)                # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
         events = self._active_news_tick()
 
         inp = {
@@ -450,6 +494,7 @@ class Politics(BaseEngine):
                 "proposal": True,
             })
         world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+        self._apply_drawn_foundings(world, tick, new_props, res_draws)             # T-0111 (A-PO-B3): drawn foundings and splits, from 1956
 
         indicators_extra = {}
         assumptions = ["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"]

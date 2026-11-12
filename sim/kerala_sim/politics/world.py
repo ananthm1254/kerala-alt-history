@@ -36,7 +36,8 @@ from . import election, electorate, geography, government, movements, parties, s
 from .params import AXES, CLASSES, COMMUNITIES, DIVS, ISSUES, load, load_policies
 
 LEGIT_K = (0.4, 0.5)      # A-PO-G7: legitimacy multiplier = 1 + 0.4 (approval - 0.5) - 0.5 unrest, clipped 0.7-1.3
-LANG_OFFSET = [0.0, 0.0, -0.25, 0.0, -0.05, 0.0]   # A-PO-I6: Kannada/Tulu/Tamil speakers lean to community identity
+FOUND_REGIONAL_FROM = 1956  # T-0111 (A-PO-F1): the first year a regional movement is tested on its own people; wings (A-PO-W1) act from the same year
+LANG_OFFSET =[0.0, 0.0, -0.25, 0.0, -0.05, 0.0]   # A-PO-I6: Kannada/Tulu/Tamil speakers lean to community identity
 
 
 class PoliticalWorld:
@@ -209,11 +210,17 @@ class PoliticalWorld:
                              f"{m.national(W):.1%}, radicalism {m.radicalism:.2f})",
                              {"type": "event", "movement": m.key})
             rep = max((m.endorse.get(p.key, 0) for p in self.parties if p.active), default=0)
-            if rep < 0.3 and m.national(W) > P["found_theta"]:
-                h = 1 - np.exp(-P["found_h0"] * (m.national(W) - P["found_theta"]) / P["found_theta"] * dt)
+            regional = y >= FOUND_REGIONAL_FROM and (m.seats is not None or m.divisions is not None or m.languages is not None)
+            if regional:                      # T-0111 (A-PO-F1): a regional movement is tested on its own target population, against a regional threshold
+                sup_m, theta = m.own_support(self), P.get("found_theta_regional", 0.10)
+            else:
+                sup_m, theta = m.national(W), P["found_theta"]
+            if rep < 0.3 and sup_m > theta:
+                h = 1 - np.exp(-P["found_h0"] * (sup_m - theta) / theta * dt)
                 if rng.random() < h:
-                    self.propose("party_found", y, h, f"{m.name} founds a party (support {m.national(W):.1%}, "
-                                 "no party represents it)", {"type": "party_found", "from_movement": m.key})
+                    self.propose("party_found", y, h, f"{m.name} founds a party (support {sup_m:.1%}"
+                                 f"{' of its own people' if regional else ''}, no party represents it)",
+                                 {"type": "party_found", "from_movement": m.key})
         # government
         if self.gov.get("parties"):
             h = 1 - (1 - government.fall_hazard(self.gov, self.approval(), self.unrest(), self.parties, P)) ** dt
@@ -378,6 +385,9 @@ class PoliticalWorld:
             p = parties.Party.from_dict(sh["party"]) if isinstance(sh.get("party"), dict) else None
             if p is None:
                 mv = next(m for m in self.movements if m.key == sh["from_movement"])
+                if year >= FOUND_REGIONAL_FROM and (mv.seats is not None or mv.divisions is not None or mv.languages is not None):
+                    self.found_from_movement(mv, year, sh)           # T-0111 (A-PO-F2): a regional movement's party, on its own seats
+                    return
                 pos = np.where(np.isnan(mv.pos), 0.0, mv.pos)
                 p = parties.Party(key=sh.get("key", mv.key + "_party"), name=sh.get("name", mv.name + " party"),
                                   short=sh.get("short", mv.key[:4].upper()), pos=pos, anchor=pos.copy(), founded=year,
@@ -388,16 +398,29 @@ class PoliticalWorld:
         elif t == "party_split":
             old = self.party(sh["party"])
             new = copy.deepcopy(old)
-            new.key = sh.get("key", old.key + "_split")
-            new.name = sh.get("name", old.name + " (dissidents)")
-            new.short = sh.get("short", old.short + "-D")
+            wing = sh.get("wing") if old.wings and sh.get("wing") in (old.wings or {}) else None     # T-0111 (A-PO-W3): a named wing breaks away
+            suffix = "_" + wing if wing else "_split"
+            default_key = old.key + suffix
+            while any(q.key == default_key for q in self.parties):                 # a second split of the same party
+                default_key += "2"
+            new.key = sh.get("key", default_key)
+            lab = old.wings[wing]["label"] if wing else None
+            new.name = sh.get("name", f"{old.name} ({lab})" if wing else old.name + " (dissidents)")
+            new.short = sh.get("short", f"{old.short}-{lab.split()[0][:1].upper()}" if wing else old.short + "-D")
+            new.wings = None
+            frac = sh.get("fraction", old.wings[wing]["share"] if wing else 0.3)
+            if wing:
+                new.pos = np.array(old.wings[wing]["pos"], float)
+                new.anchor = new.pos.copy()
+                rest = {k: dict(v) for k, v in old.wings.items() if k != wing}
+                tot = sum(v["share"] for v in rest.values())
+                old.wings = ({k: {**v, "share": v["share"] / tot} for k, v in rest.items()} if len(rest) > 1 else None)
             if "pos" in sh:
                 new.pos = np.array(sh["pos"], float)
                 new.anchor = new.pos.copy()
             new.founded = year
             new.in_gov = sh.get("in_gov", False)
             new.leader = sh.get("leader", "")
-            frac = sh.get("fraction", 0.3)
             new.org = {d: v * frac for d, v in old.org.items()}
             old.org = {d: v * (1 - frac) for d, v in old.org.items()}
             self._add_party(new, {old.key: frac})
@@ -462,6 +485,42 @@ class PoliticalWorld:
             self.early_due = True
         else:
             raise ValueError(f"unknown politics shock type {t!r} ({sh['id']})")
+
+    def movement_seat_names(self, mv) -> list[str] | None:
+        """Names of the seats a movement lives in: its seats, else the seats of its divisions; None when it is not seat-bound."""
+        names = self.E.seats["name"].to_numpy()
+        if mv.seats is not None:
+            return [str(names[i]) for i in mv.seats]
+        if mv.divisions is not None:
+            return [str(n) for n in names[np.isin(self.E.div, mv.divisions)]]
+        return None
+
+    def found_from_movement(self, mv, year: int, sh: dict | None = None, alpha: float | None = None):
+        """T-0111 (A-PO-F2): found a party from a regional movement (seats, divisions or languages). Its organisation and its contest are
+        limited to the movement's seats; the movement endorses it at 1.0; party identification moves from every party in proportion to the
+        movement's support in the cell (the share of that party's identifiers who back the movement), unless the shock gives ``pid_from``.
+        A movement with a party config in regional_movements.yaml (`movements.<m>.party`) gets that party (`regional.party_cfg`)."""
+        from . import regional
+        sh = sh or {}
+        seats = self.movement_seat_names(mv)
+        cfgp = regional.party_cfg(mv.key)
+        if cfgp:
+            p = parties.make_regional({**cfgp, **{k: sh[k] for k in ("key", "name", "short") if k in sh}}, contested_seats=seats)
+            if alpha is not None:
+                p.alpha = alpha
+        else:
+            pos = np.where(np.isnan(mv.pos), 0.0, mv.pos)
+            divs = sorted({DIVS[d] for d in (mv.divisions if mv.divisions is not None else np.unique(self.E.div[[self.E.seats["name"].tolist().index(n) for n in seats]]))}) if seats else list(DIVS)
+            p = parties.Party(key=sh.get("key", mv.key + "_party"), name=sh.get("name", mv.name + " party"),
+                              short=sh.get("short", mv.key[:4].upper()), pos=pos, anchor=pos.copy(), rule="sticker",
+                              org={d: (0.1 if d in divs else 0.0) for d in DIVS}, contested_seats=seats)
+        if any(q.key == p.key for q in self.parties):
+            return None
+        p.founded = year
+        mv.endorse[p.key] = 1.0
+        pid_from = sh.get("pid_from") or {q.key: mv.support for q in self.parties if q.active and q.key in self.PID}
+        self._add_party(p, pid_from)
+        return p
 
     def _add_party(self, p: parties.Party, pid_from: dict):
         self.parties.append(p)

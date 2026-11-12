@@ -41,7 +41,28 @@ movements:
     seed_support: 0.03      # A-RG4b: NEEDS-DATA; share of Kannada and Tulu speakers
     seed_radicalism: 0.15
     seed_org: 0.15
-    party: null
+    # T-0111 (A-RG16): from 1956-01 the Canara movement has a party, founded by the user's steer shock (party_found, from_movement: canara).
+    party:
+      key: "canara_nadu_congress"
+      name: "Canara Nadu Congress"
+      short: "CNC"
+      founded: 1956
+      rule: "sticker"
+      pos: [0.0, 0.0, -0.6, 0.0, 0.3, 0.0]     # NEEDS-DATA (R-0111): axes econ, social, identity, crown, india, bloc; modelled on the TTNC (A-RG8)
+      lang: [-5.0, 1.5]                         # as the TTNC: Malayalam speakers turn away, Kannada and Tulu speakers lean in
+      org: {canara: 0.40}                       # NEEDS-DATA (R-0111): weak, as the TTNC's 0.40
+      alpha_div: {travancore: -50.0, cochin: -50.0, malabar: -50.0}
+      alpha: -1.812                             # A-RG17: fitted by regional.fit_regional_alpha to fit_target on the 1955-12 state (after the 1956-01 corrections)
+      fit_target: 0.15                          # R-0111: share of Canara's non-Malayalam vote; low end (Ekikarana centred elsewhere, Tulu separatism marginal)
+      wings:                                    # A-PO-W2: the party's two wings; shares from the 1951 mother tongues (Tulu 39.9, Kannada 17.2, Konkani 13.6% of the district), positions NEEDS-DATA (R-0111)
+        kannada_unification:
+          label: "unification wing"
+          share: 0.30
+          pos: {identity: -0.4, india: 0.5}     # nearer transfer to Mysore
+        autonomy:
+          label: "autonomy wing"
+          share: 0.70
+          pos: {identity: -0.9, social: -0.3, india: 0.0}   # Tulu, Konkani, Catholic and Beary voters: nearer staying
 
 demand_ladder:
   stages:
@@ -55,6 +76,21 @@ demand_ladder:
   ref_org: 0.25             # A-RG10: reference organisation (the Tamil movement's seed)
   mult_cap: 3.0             # A-RG10: cap on the strength multiplier
   fallback_rate: 1.0        # A-RG12: per year, once language rights are conceded, that a raised demand falls back a stage
+
+# T-0111 (A-RG16): dated corrections at 1956-01, each applied once (the World's applied_shocks records it). 1953-55 states are untouched.
+corrections_from: "1956-01"
+canara_reseed_support: 0.10   # R-0111 (research/real/politics-canara-league-1950s.md): the Canara movement's support among Kannada and Tulu speakers (A-RG4b held 0.03); low end, the sentiment was weak
+
+# T-0111 (A-RG18): the Canara division's community mix at the 1951 census (whole South Canara district incl. Kasaragod: Muslim 24.31%, Christian 8.85%;
+# R-0111), replacing the 2011 mix of the seat table (about 28% Muslim). Division-level: every Canara seat's Muslim and Christian cells are scaled so the
+# division totals match; the difference goes to the three Hindu communities (savarna, avarna, bonded) in proportion to their cells; each seat's adults and
+# relative pattern are kept. Seats moved by the high-range settlement are skipped.
+community_corrections:
+  canara: {muslim: 0.2431, christian: 0.0885}
+# R-0111: Kasaragod taluk ~72% Malayalam-speaking (SRC report para 306); the seat table has 0.55. Applied at 1956-01 with the corrections above.
+language_corrections_1956:
+  Kasaragod: {malayalam: 0.72, other_language: kannada_tulu}
+  Manjeshwaram: {malayalam: 0.72, other_language: kannada_tulu}
 
 ttnc_party:
   key: "ttnc"

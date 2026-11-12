@@ -81,6 +81,7 @@ DEFAULTS = {
     "party_anchor": 0.5,              # A-PO-P3: weight of activists' anchor in the Aggregator target
     "org_growth": 0.06, "org_decay": 0.03,
     "split_h0": 0.01, "split_k": 4.0, "found_h0": 0.15, "found_theta": 0.08,   # A-PO-P4
+    "found_theta_regional": 0.10,   # T-0111 (A-PO-F1): from 1956 a regional movement founds a party above this support among its own people (weak)
     # ---------------------------------------------------------------- government (A-PO-G*)
     "fall_h0": 0.03, "fall_margin": 2.0, "fall_range": 1.5, "fall_approval": 2.0, "fall_unrest": 3.0,   # A-PO-G1
     "term_years": 5,                  # A-PO-G5: Assembly term; read from state/registries/offices.yaml when present
