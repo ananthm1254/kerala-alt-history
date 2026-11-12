@@ -23,6 +23,11 @@ shocks:
   # User 2026-11-12: the Travancore Tamil Nadu Congress (real, 1945) renames itself the Tamizh Makkal Katchi at a January 1956
   # convention after the States Reorganisation report, to speak for Tamils across the Kingdom; key stays ttnc. Needs T-0111.
   - {id: tmk-rename, item: P2, engine: politics, value: {type: party_rename, label: "1956-01", party: ttnc, name: "Tamizh Makkal Katchi", short: TMK}, build: T-0111}
+  # User 2026-11-12: the League is styled the Kerala Muslim League (the name already used in the pages' prose); key unchanged.
+  - {id: kml-name, item: P3, engine: politics, value: {type: party_rename, label: "1956-01", party: muslim_league, name: "Kerala Muslim League", short: KML}, build: T-0111}
+  # User 2026-11-12: from the 1956 election the community lists no longer stand as a party; their candidates stand as
+  # independents (non-party), and their voters drift toward the established parties. Shares are logged assumptions (A-PO-*).
+  - {id: lists-dissolve, item: P4, engine: politics, value: {type: lists_dissolve, label: "1956-01", party: community_lists, into: independents, to_parties: 0.5, drift: 0.15}, build: T-0111}
   - {id: kannada-janata-vedike, item: P1, engine: politics, value: {type: party_found, label: "1956-01", from_movement: canara, key: kannada_janata_vedike, name: "Kannada Janata Vedike", short: KJV}, build: T-0111}
 proposals: []
 decisions: []
