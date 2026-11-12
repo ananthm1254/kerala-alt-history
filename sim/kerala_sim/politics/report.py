@@ -29,6 +29,8 @@ def results(res: dict, pw=None) -> str:
     """Party results: votes, share, seats (and MC range, contested, MMP columns when present)."""
     rows = []
     for k, v in sorted(res["parties"].items(), key=lambda x: -x[1]["seats"] * 1e9 - x[1]["votes"]):
+        if not v.get("contested") and not v.get("votes") and not v.get("seats"):
+            continue                                   # a party that stood nowhere (the dissolved lists, 1956) has no row
         name = v.get("name", k)
         r = {"Party": f"[[{name}]]", "Votes": v["votes"], "%": v["share"], "Seats": v["seats"],
              "Contested": v.get("contested", "")}

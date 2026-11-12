@@ -212,7 +212,7 @@ def on_election(pw, seats_before: dict, seats_after: dict, year: int, rng) -> li
     for key in sorted(pw.leaders):
         p = pw.party(key)
         before, after = seats_before.get(key, 0), seats_after.get(key, 0)
-        if p.in_gov or after >= before or before <= 0:
+        if not p.active or p.in_gov or after >= before or before <= 0:   # a dissolved party (lists, 1956) has no head to oust
             continue
         h = min(0.9, c["ouster_base"] + c["ouster_k"] * (before - after) / before)
         if rng.random() < h:
