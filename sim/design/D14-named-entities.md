@@ -281,3 +281,9 @@ is research and review, so steps 1 to 3 use importers and generated lists, and o
 - Bound sizes in §5.5 and the tier caps are starting priors, not fitted values.
 - The bus item names for firm entry, campaigns and project completion are to be confirmed or added in step 3; where
   an engine does not emit one today, adding it must not change that engine's numbers.
+
+## 12. Status, 2026-11-12 (Claude)
+Steps 1-5 built and merged (T-0106, T-0110; reports in `collab/reports/`). Feedback channels A-NE1 to 7 are off (U3).
+Not done: the simulated sides of the ministry-duration and 1959 firm-size backtests (multi-year ensembles), Ceylon
+ministry data, agency budgets linked to ledger heads, failure hazards for non-firm bodies. Choices taken for the user's
+review: `collab/reviews/choices-to-review-2026-11-12.md` items 1-10.

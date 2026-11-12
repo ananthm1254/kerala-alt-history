@@ -424,3 +424,9 @@ Switches in `params/phase34.yaml`: `shadow_from: 1956` (both blocks compute and 
 3. Employment elasticities and participation rates are not sourced (A-LB-P4-1, -3); the agriculture wage share is the plan's own (about 50% of value) against 16% in the 1957-58 Kerala accounts (hired wages only): reported, not changed.
 4. Large firms add output at 0.7 x capex without extra jobs (their jobs are not counted in employment); light units' extra jobs are.
 5. Live 1957 growth falls to 0.8% (1.8% in shadow) because the cells' own spending replaces the plan's scaled consumption and the year closes on the realised months; later years run higher (3.1-3.5%).
+
+## 11. Status, 2026-11-12 (Claude)
+Merged to main: T-0108 (section 9 items 2-3: rubber's share A-TR-7, growers paid in notes A-FL-10; `tools/multi_year.py`,
+a five-year check) and T-0109 (phases 3-4 as section 10, shadow 1956, live 1957). Reports `collab/reports/T-0108.md`,
+`T-0109.md`. Choices taken for the user's review: `collab/reviews/choices-to-review-2026-11-12.md` items 11-19. Next:
+phases 5-7, and the export lines once the user rules on item 11.
