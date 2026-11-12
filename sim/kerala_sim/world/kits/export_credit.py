@@ -42,20 +42,28 @@ def takeup(label: str, c: dict | None = None) -> float:
     return a + (b - a) * min(1.0, (k - f0) / max(f1 - f0, 1))
 
 
-def compute(label: str, lending_rate: float, bank_rate: float, export_share: dict, exports_lakh: dict, c: dict | None = None) -> dict:
-    """{active, by_sector: {s: cost cut on the credit rate}, takeup: {s}, financed_fraction: {s}, outstanding_lakh, demand_lakh, scale, exports_financed_lakh}.
-    ``export_share`` {sector: x_s}; ``exports_lakh`` {sector: the sector's exports in the month, Rs lakh}."""
+def ceiling(label: str, row_annual_lakh: float, c: dict | None = None) -> float:
+    """The ceiling on the RBK's refinance outstanding, Rs lakh: ceiling_share x the previous year's rest-of-world exports, at phase_first_share for the first months."""
+    c = c or cfg()
+    phase = float(c["phase_first_share"]) if months_since(label, c["from"]) < int(c["phase_first_months"]) else 1.0
+    return float(c["ceiling_share"]) * float(row_annual_lakh) * phase
+
+
+def compute(label: str, lending_rate: float, bank_rate: float, export_share: dict, exports_lakh: dict, row_annual_lakh: float = 0.0, c: dict | None = None) -> dict:
+    """{active, by_sector: {s: cost cut on the credit rate}, takeup: {s}, financed_fraction: {s}, outstanding_lakh, demand_lakh, scale, ceiling_lakh, exports_financed_lakh}.
+    ``export_share`` {sector: x_s}; ``exports_lakh`` {sector: the sector's exports in the month, Rs lakh}; ``row_annual_lakh`` the previous year's rest-of-world exports."""
     c = c or cfg()
     if label < c["from"]:
-        return {"active": False, "by_sector": {}, "takeup": {}, "financed_fraction": {}, "outstanding_lakh": 0.0, "demand_lakh": 0.0, "scale": 1.0, "exports_financed_lakh": 0.0}
+        return {"active": False, "by_sector": {}, "takeup": {}, "financed_fraction": {}, "outstanding_lakh": 0.0, "demand_lakh": 0.0, "scale": 1.0, "ceiling_lakh": 0.0, "exports_financed_lakh": 0.0}
     t = takeup(label, c)
     take = {s: min(1.0, t * float(x) / float(c["ref_export_share"])) for s, x in export_share.items()}
     fs, lm = float(c["financed_share"]), float(c["loan_months"])
     demand = {s: fs * take[s] * float(exports_lakh.get(s, 0.0)) * lm for s in take}
     total = sum(demand.values())
-    scale = min(1.0, float(c["ceiling_lakh"]) / total) if total > 0 else 1.0
+    cap = ceiling(label, row_annual_lakh, c)
+    scale = min(1.0, cap / total) if total > 0 else 1.0
     gap = max(0.0, float(lending_rate) - float(bank_rate)) * float(c["gap_cut"])
     frac = {s: fs * take[s] * scale for s in take}
     return {"active": True, "by_sector": {s: gap * frac[s] * float(export_share[s]) for s in take}, "takeup": take, "financed_fraction": frac,
-            "outstanding_lakh": total * scale, "demand_lakh": total, "scale": scale,
+            "outstanding_lakh": total * scale, "demand_lakh": total, "scale": scale, "ceiling_lakh": cap,
             "exports_financed_lakh": sum(frac[s] * float(exports_lakh.get(s, 0.0)) for s in take)}

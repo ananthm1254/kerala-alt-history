@@ -30,7 +30,7 @@ class FirmsAgent(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     reads = ("~development.power", "~money.credit", "~community.tension")
-    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N", "~money.month", "~econ_m.sector_month")
+    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N", "~money.month", "~econ_m.sector_month", "~econ_m.exports")
     writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle", "firms_agent.light")
     handles = ("strike",)
     POST_LEDGER = True                   # False: the report of T-0069b compares the MISSING-FLOW with and without the L-1b posts
@@ -41,6 +41,8 @@ class FirmsAgent(BaseEngine):
         self.n = {s: float(v["firms"]) for s, v in self.cfg["sectors"].items()}
         self.annual: dict[str, float] = {s: 0.0 for s in self.cfg["sectors"]}
         self.cat = None
+        self.row_ring: list = []                # T-0112 A-FI-X4: the last twelve months' rest-of-world exports (Rs lakh), from the trade lines (1956 on)
+        self.row_label = None
         self.light: dict | None = None          # T-0089 C1: {"n": units, "ref": income-per-head reference}, created at 1955-01
         self.strikes: list[dict] = []          # {label, sector, person_days}: from the labour engine's `strike` bus items
 
@@ -135,7 +137,16 @@ class FirmsAgent(BaseEngine):
         shares = {s: float(v.get("export_share", 0.0)) for s, v in self.cfg["sectors"].items()}
         shares["light_mfg"] = float(self.cfg["light_mfg"]["export_share"])
         exports = {s: float((sm.get(s) or {}).get("export_lakh", 0.0)) for s in self.cfg["sectors"]}
-        return xcr.compute(tick.label, risks["credit"], bank, shares, exports)
+        try:                                                         # A-FI-X4: last month's rest-of-world exports join the trailing twelve
+            lines = (world.get("~econ_m.exports", self.key) or {}).get("lines") or {}
+            row = sum(float(v["by_partner"].get("rest_of_world", 0.0)) for v in lines.values())
+            if lines and (not self.row_ring or self.row_label != tick.label):
+                self.row_ring = (self.row_ring + [row])[-12:]
+                self.row_label = tick.label
+        except KeyError:
+            pass
+        row_annual = 12.0 * sum(self.row_ring) / len(self.row_ring) if self.row_ring else 0.0
+        return xcr.compute(tick.label, risks["credit"], bank, shares, exports, row_annual)
 
     def _income_index(self, world) -> float | None:
         """A-FI-L5: income per head from the econ engine's published GDP over the working-age population, relative to its value at the first light_mfg month."""
@@ -245,7 +256,7 @@ class FirmsAgent(BaseEngine):
         xc = self._xc
         if xc.get("active"):                                       # T-0112 C1: refinance outstanding, firms using it, exports financed
             units = {**{s: float(n) for s, n in self.n.items()}, "light_mfg": float((self.light or {}).get("n", 0.0))}
-            res.indicators.update({"xc_refinance_lakh": round(xc["outstanding_lakh"], 2), "xc_demand_lakh": round(xc["demand_lakh"], 2), "xc_scale": round(xc["scale"], 4),
+            res.indicators.update({"xc_refinance_lakh": round(xc["outstanding_lakh"], 2), "xc_demand_lakh": round(xc["demand_lakh"], 2), "xc_scale": round(xc["scale"], 4), "xc_ceiling_lakh": round(xc["ceiling_lakh"], 2),
                                    "xc_firms_using": round(sum(xc["takeup"].get(s, 0.0) * n for s, n in units.items()), 1),
                                    "xc_exports_financed_lakh": round(xc["exports_financed_lakh"], 2), "xc_takeup": round(max(xc["takeup"].values(), default=0.0), 4)})
             res.assumptions += ["A-FI-X2", "A-FI-X3", "A-FI-X4", "A-FI-X5"]
@@ -256,7 +267,7 @@ class FirmsAgent(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "firms_agent.json").write_text(json.dumps({"n": self.n, "annual": self.annual, "strikes": self.strikes, "light": self.light}), encoding="utf-8")
+        (folder / "firms_agent.json").write_text(json.dumps({"n": self.n, "annual": self.annual, "strikes": self.strikes, "light": self.light, **({"row_ring": self.row_ring} if self.row_ring else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "firms_agent.json"
@@ -264,3 +275,4 @@ class FirmsAgent(BaseEngine):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.n, self.annual, self.strikes = d["n"], d["annual"], d.get("strikes", [])
             self.light = d.get("light")
+            self.row_ring = list(d.get("row_ring", []))

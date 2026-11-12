@@ -409,6 +409,13 @@ class EconMonthly(BaseEngine):
             posted = [self._months[i] for i in sorted(self._posted)]
             realised = monthly.year_totals(posted)
             indicators.update(world.by_key["econ"].close_year(world, y, realised))
+        if "export_by_cp" in mo:                           # T-0112: the exports indicator, from the 1956 trade lines (A-TR-1): the month's total, to the rest of the world, and by good to it
+            from ...econ.state import PARTNERS
+            k_row = PARTNERS.index("rest_of_world")
+            indicators["export_total_lakh"] = round(float(mo["export"][0]) * monthly.LAKH_PER_CRORE, 2)
+            indicators["export_row_lakh"] = round(float(mo["export_by_cp"][0][:, k_row].sum()) * monthly.LAKH_PER_CRORE, 2)
+            for c, g in enumerate(COMMODITIES):
+                indicators[f"export_row_{g}_lakh"] = round(float(mo["export_by_cp"][0][c][k_row]) * monthly.LAKH_PER_CRORE, 3)
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM2b", "A-EM3"])
 
     # ---- the event inputs
