@@ -148,8 +148,10 @@
    rule: {storyline: annual}, engine: defence, importance: medium, status: approved}
 - {id: sl-cold-war, title: "Storyline: the Cold War and the Communist Party of Kerala (user 2026-10-20)", section: politics, layer: L,
    rule: {storyline: quarterly}, until: 1991, engine: politics, importance: high, status: approved}
-- {id: sl-nationalist-right, title: "Storyline: the Loyalists as the seed of a later Hindu nationalist party, reformed under the influence of India's movement (RSS, Jana Sangh) (user 2026-11-12, revised the same day); watch the RSS question, the Kerala Raksha Samithi and communal tension", section: politics, layer: L,
-   rule: {storyline: annual}, engine: politics, importance: medium, status: approved}
+- {id: sl-nationalist-right, title: "Storyline: the Loyalists as the seed of a later Hindu nationalist party, reformed under the influence of India's movement (RSS, Jana Sangh) (user 2026-11-12, revised the same day); watch the RSS question and communal tension", section: politics, layer: L,
+   rule: {storyline: annual}, from: 1956, engine: politics, importance: medium, status: approved}
+- {id: sl-malayali-nativism, title: "Storyline: the Kerala Raksha Samithi (1955), an ultranationalist, nativist Malayali ethnic movement across caste and religion, separate from the Loyalists and the Hindu nationalist line; its influence grows later (user 2026-11-12)", section: politics, layer: L,
+   rule: {storyline: annual}, from: 1956, engine: politics, importance: medium, status: approved}
 - {id: sl-india-relations, title: "Storyline: relations with India: friendship with sovereignty, a minor military (user 2026-10-20)", section: foreign, layer: L,
    rule: {storyline: annual}, engine: foreign, importance: high, status: approved}
 - {id: sl-trade-policy, title: "Storyline: outward policy: limited engagement through trade, not isolation (user 2026-10-20)", section: economy, layer: L,
