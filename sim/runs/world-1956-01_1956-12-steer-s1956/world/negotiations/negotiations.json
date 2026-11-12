@@ -92,7 +92,12 @@
     "ceylon_nationals_1955": "talks agreed",
     "story_kuttanad_strike_1955": "no strike",
     "story_fee_strike_1955": "strike, dispersed peacefully",
-    "soviet_visit_1955": "a day in Trivandrum"
+    "soviet_visit_1955": "a day in Trivandrum",
+    "soviet_trade_offer_1956": "a small barter of rubber, pepper and cashew for machinery",
+    "highrange_committee_1956": "the scheme is open to all, with small fixes to the allotment rules",
+    "afc_application_1956": "admitted at the next congress",
+    "ceylon_sinhala_only_1956": "the talks stall; some nationals come home",
+    "story_contract_affair_1956": "nothing comes out"
   },
   "drawn_years": [
     "1950",
@@ -103,90 +108,7 @@
     "1955",
     "1956"
   ],
-  "pending": {
-    "1956-05": [
-      [
-        "highrange_committee_1956",
-        true,
-        {
-          "negotiation": "E3: the High Range committee of the House reports (sat through 1955)",
-          "probs": {
-            "the scheme is open to all, with small fixes to the allotment rules": 0.55,
-            "the allotment rules are changed; the Tamizh Makkal Katchi claims a win": 0.45
-          },
-          "draw": 0.2179233602814058,
-          "outcome": "the scheme is open to all, with small fixes to the allotment rules",
-          "mods": {}
-        }
-      ]
-    ],
-    "1956-07": [
-      [
-        "ceylon_sinhala_only_1956",
-        true,
-        {
-          "negotiation": "F1: Ceylon's Official Language Act (Sinhala Only) and the riots: the talks on Kerala nationals",
-          "probs": {
-            "the talks go on, with a note of concern": 0.45,
-            "the talks stall; some nationals come home": 0.35,
-            "an agreement on registration": 0.2
-          },
-          "draw": 0.7406544731378688,
-          "outcome": "the talks stall; some nationals come home",
-          "mods": {}
-        }
-      ]
-    ],
-    "1956-04": [
-      [
-        "soviet_trade_offer_1956",
-        true,
-        {
-          "negotiation": "F2: the Soviet trade offer from the November 1955 visit",
-          "probs": {
-            "a small barter of rubber, pepper and cashew for machinery": 0.35,
-            "declined under armed neutrality": 0.3,
-            "a trade agreement without credit": 0.35
-          },
-          "draw": 0.32880177888483064,
-          "outcome": "a small barter of rubber, pepper and cashew for machinery",
-          "mods": {}
-        }
-      ]
-    ],
-    "1956-06": [
-      [
-        "afc_application_1956",
-        true,
-        {
-          "negotiation": "F6: Kerala applies to join the Asian Football Confederation",
-          "probs": {
-            "admitted at the next congress": 0.55,
-            "deferred": 0.45
-          },
-          "draw": 0.2569402167445035,
-          "outcome": "admitted at the next congress",
-          "mods": {}
-        }
-      ]
-    ],
-    "1956-08": [
-      [
-        "story_contract_affair_1956",
-        true,
-        {
-          "negotiation": "S7: a contract affair in the new ministry (a minister drawn from the cabinet roster)",
-          "probs": {
-            "exposed": 0.2,
-            "nothing comes out": 0.8
-          },
-          "draw": 0.5574653642311436,
-          "outcome": "nothing comes out",
-          "mods": {}
-        }
-      ]
-    ]
-  },
+  "pending": {},
   "seen_runs": [
     "1947-08..1948-12",
     "1949-01..1949-12"

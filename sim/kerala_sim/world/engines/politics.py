@@ -661,7 +661,7 @@ class Politics(BaseEngine):
                         res_proposals.append({"engine": "politics", **p})
                     world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
                     indicators_extra = {"election_held": 1, **{f"seats_{k}": v for k, v in seats.items()}}
-                    if not autonomous:
+                    if not autonomous and not cfg_entry.get("accepted"):     # A-PO-E4: an election the user accepted (steer elections."YYYY".accepted) runs on
                         world.halt = {
                             "label": tick.label,
                             "engine": self.key,

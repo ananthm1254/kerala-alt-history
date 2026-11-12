@@ -1,11 +1,11 @@
 {
  "seed": 1956,
  "run_id": "world-run",
- "tick": "1956-02",
+ "tick": "1956-10",
  "halt": {
-  "label": "1956-02",
+  "label": "1956-10",
   "engine": "politics",
-  "reason": "general election held in 1956-02: results are proposals for the user"
+  "reason": "party_split drawn: Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away (a proposal for the user)"
  },
  "ledger": [],
  "state": {
@@ -454,16 +454,16 @@
   },
   "drivers": {
    "month": {
-    "label": "1956-02",
-    "wpi_india": 378.4,
+    "label": "1956-10",
+    "wpi_india": 414.0,
     "inr_usd": 4.7619,
     "prices": {
-     "rubber": 117.89090909090908,
+     "rubber": 94.8,
      "tea": 2.31,
-     "coffee": 55.891666666666666,
+     "coffee": 54.325,
      "pepper": 163.0,
-     "coconut_oil": 103.33333333333333,
-     "rice_export": 67.59090909090908
+     "coconut_oil": 115.75,
+     "rice_export": 66.98863636363636
     },
     "units": {
      "rubber": "Straits cents per lb",
@@ -478,37 +478,37 @@
   },
   "climate": {
    "month": {
-    "rain_mm": 11.7,
-    "normal_mm": 15.408695652173915,
-    "ratio": 0.7593115124153498,
+    "rain_mm": 353.3,
+    "normal_mm": 305.9804347826087,
+    "ratio": 1.1546489900604613,
     "flood": false,
     "drought": false,
     "by_div": {
      "travancore": {
-      "rain_mm": 11.7,
-      "normal_mm": 15.408695652173915,
-      "ratio": 0.7593115124153498
+      "rain_mm": 353.3,
+      "normal_mm": 305.9804347826087,
+      "ratio": 1.1546489900604613
      },
      "cochin": {
-      "rain_mm": 11.7,
-      "normal_mm": 15.408695652173915,
-      "ratio": 0.7593115124153498
+      "rain_mm": 353.3,
+      "normal_mm": 305.9804347826087,
+      "ratio": 1.1546489900604613
      },
      "malabar": {
-      "rain_mm": 11.7,
-      "normal_mm": 15.408695652173915,
-      "ratio": 0.7593115124153498
+      "rain_mm": 353.3,
+      "normal_mm": 305.9804347826087,
+      "ratio": 1.1546489900604613
      },
      "canara": {
-      "rain_mm": 0.8,
-      "normal_mm": 1.7695652173913048,
-      "ratio": 0.452088452088452
+      "rain_mm": 288.5,
+      "normal_mm": 180.02608695652177,
+      "ratio": 1.6025455248031684
      }
     }
    }
   },
   "population": {
-   "total": 20112300.585452612,
+   "total": 20501473.624508977,
    "groups": {
     "jan": {
      "travancore": {
@@ -738,35 +738,35 @@
   },
   "commodities": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
     "rel": {
-     "rubber": 1.351272707070482,
-     "pepper": 0.595653078871676,
-     "tea": 0.9959781476542034
+     "rubber": 1.0109091845058313,
+     "pepper": 0.787244571542899,
+     "tea": 0.9736263610755442
     },
     "export_value_lakh": {
-     "rubber": 112.7476,
-     "pepper": 102.8036,
-     "tea": 145.1253
+     "rubber": 83.8019,
+     "pepper": 100.922,
+     "tea": 144.2819
     },
     "duty_lakh": {
-     "rubber": 14.65476008671952,
+     "rubber": 0.45217236278554834,
      "pepper": 0.0,
      "tea": 0.0
     },
     "release_lakh": {
      "rubber": 0.0,
      "pepper": 0.0,
-     "tea": 0.0
+     "tea": 1.954157614287923
     },
     "fund_lakh": {
-     "rubber": 228.58527940436508,
+     "rubber": 240.4524889484749,
      "pepper": 0.0,
-     "tea": 48.13799309728052
+     "tea": 38.014400721713905
     },
     "transfer_lakh": {
-     "rubber": 10.258332060703664,
+     "rubber": 0.3165206539498838,
      "pepper": 0.0,
      "tea": 0.0
     },
@@ -776,14 +776,14 @@
      "tea": 0.0
     },
     "base_price": {
-     "rubber": 87.27645202020203,
-     "pepper": 275.2361111111111,
-     "tea": 2.332777777777778
+     "rubber": 94.49791666666665,
+     "pepper": 208.25694444444446,
+     "tea": 2.386388888888889
     },
-    "duty_total_lakh": 14.65476008671952,
-    "release_total_lakh": 0.0,
-    "fund_total_lakh": 276.7232725016456,
-    "transfer_total_lakh": 10.258332060703664,
+    "duty_total_lakh": 0.45217236278554834,
+    "release_total_lakh": 1.954157614287923,
+    "fund_total_lakh": 278.4668896701888,
+    "transfer_total_lakh": 0.3165206539498838,
     "interest_total_lakh": 0.0,
     "base_kind": "moving",
     "skipped": [
@@ -792,16 +792,16 @@
     "first_release": []
    },
    "export_promotion": {
-    "x": 0.193306,
-    "stock": 14.3776,
+    "x": 0.19411,
+    "stock": 14.4518,
     "mult": {
-     "coconut_coir": 1.015464,
-     "cashew": 1.015464,
-     "plantations": 1.005799
+     "coconut_coir": 1.015529,
+     "cashew": 1.015529,
+     "plantations": 1.005823
     },
     "premium": {
-     "tea": 0.005799,
-     "pepper": 0.005799
+     "tea": 0.005823,
+     "pepper": 0.005823
     },
     "spend_lakh": 1.6667
    }
@@ -903,7 +903,12 @@
     "ceylon_nationals_1955": "talks agreed",
     "story_kuttanad_strike_1955": "no strike",
     "story_fee_strike_1955": "strike, dispersed peacefully",
-    "soviet_visit_1955": "a day in Trivandrum"
+    "soviet_visit_1955": "a day in Trivandrum",
+    "soviet_trade_offer_1956": "a small barter of rubber, pepper and cashew for machinery",
+    "highrange_committee_1956": "the scheme is open to all, with small fixes to the allotment rules",
+    "afc_application_1956": "admitted at the next congress",
+    "ceylon_sinhala_only_1956": "the talks stall; some nationals come home",
+    "story_contract_affair_1956": "nothing comes out"
    },
    "resolved": []
   },
@@ -944,7 +949,12 @@
     "mahe_talks_1955": "declined; Kerala protests",
     "story_kuttanad_strike_1955": "no strike",
     "story_fee_strike_1955": "strike, dispersed peacefully",
-    "soviet_visit_1955": "a day in Trivandrum; a Soviet trade offer"
+    "soviet_visit_1955": "a day in Trivandrum; a Soviet trade offer",
+    "soviet_trade_1956": "barter agreement (rubber, pepper, cashew for machinery)",
+    "highrange_committee_1956": "reported: open to all, small fixes",
+    "afc_1956": "admitted (too late for the 1956 Asian Cup)",
+    "ceylon_nationals_1956": "talks stalled; some nationals return (S4)",
+    "story_contract_affair_1956": "not exposed"
    },
    "news": [],
    "import_cap_mult": 1.0,
@@ -952,20 +962,20 @@
   },
   "agriculture": {
    "food": {
-    "need_t": 136890.98281070282,
+    "need_t": 139195.39381767248,
     "harvest_t": 0.0,
-    "imports_t": 60000.0,
-    "stock_t": 511454.4066827618,
-    "consumption_t": 97020.98281070282,
+    "imports_t": 504.996682790661,
+    "stock_t": 347988.48454418115,
+    "consumption_t": 138690.39713488182,
     "clamped_t": 0.0,
     "losses_t": 0.0,
-    "tapioca_sub_t": 39870.0,
+    "tapioca_sub_t": 504.99668279064645,
     "handover_t": 0.0,
-    "stock_months": 3.736216923725481,
+    "stock_months": 2.4999999999999996,
     "shortfall": 0.0,
-    "open_market_premium": 0.03287287378324066
+    "open_market_premium": 0.00027209773377207067
    },
-   "stock_t": 511454.4066827618,
+   "stock_t": 347988.48454418115,
    "harvests": {
     "virippu-1947": {
      "crop": "virippu",
@@ -1200,84 +1210,6 @@
     }
    },
    "output": {
-    "cashew": [
-     257.1832010821915,
-     217.14255741155105,
-     131.8332563731233,
-     150.96801483608917,
-     200.88968768201937,
-     180.99283313223359,
-     163.14878804151314,
-     90.04199559536089,
-     321.18696972069665,
-     263.68630582701013,
-     209.9180304969652,
-     81.22999828401109,
-     31.820289363304763,
-     324.53227762228715,
-     84.11371448928071,
-     23.702142212910974,
-     252.64478176387368,
-     350.4781880756742,
-     28.149954998623706,
-     255.3658070377737,
-     185.54903580251232,
-     214.10162102441987,
-     165.20565227963593,
-     172.53964802192021,
-     243.4759225505454,
-     312.64464467995595,
-     427.39053281551264,
-     379.30111193893777,
-     341.1488883042422,
-     342.25868435835565,
-     43.62494532885756,
-     116.41362689138724,
-     488.68566227189194,
-     251.2577632667423,
-     228.9942013523158,
-     300.6514340127965,
-     89.11444596378456,
-     191.27093673379827,
-     104.0063049692648,
-     19.58384864385018,
-     211.5044778151317,
-     119.13102426258156,
-     127.67260125620997,
-     308.9225405098154,
-     196.88180495386254,
-     126.2357355144837,
-     251.2909570792563,
-     206.42241253734767,
-     197.37002513632538,
-     163.7044370339787,
-     194.10625774110733,
-     139.19207426939465,
-     77.02679265594611,
-     138.73193907622024,
-     85.98170599615837,
-     104.25206108759971,
-     158.9751604205303,
-     122.64030437150917,
-     96.47557928402185,
-     142.46031456513182,
-     207.7321060291148,
-     196.78109405646745,
-     103.7867730020458,
-     143.36743040608158,
-     277.59923858201256,
-     400.1107937092684,
-     116.10049290385754,
-     313.7607001352646,
-     379.8093897105304,
-     66.52907964448367,
-     339.5274671420157,
-     37.059092973366354,
-     43.8333529506839,
-     81.46265455703842,
-     36.296334914808135,
-     76.01808845912926
-    ],
     "coconut": [
      4670579.515845305,
      3943420.784861209,
@@ -1366,11 +1298,10 @@
    },
    "value": {
     "rice": 0.0,
-    "cashew": 96.53085,
     "coconut": 411.7833333333333
    },
    "labour_demand": {
-    "label": "1956-02",
+    "label": "1956-10",
     "person_days_by_taluk": [
      61313.40925389762,
      51767.57437107075,
@@ -1865,42 +1796,42 @@
     ]
    ],
    "ration": {
-    "label": "1956-02",
+    "label": "1956-10",
     "ration_share": 0.45,
-    "quantity_t": 61600.942,
-    "economic_cost_rs_maund": 18.636,
+    "quantity_t": 62637.927,
+    "economic_cost_rs_maund": 18.2911,
     "issue_price": 18.6702,
     "subsidy_lakh": 0.0,
-    "margin_lakh": 0.564327
+    "margin_lakh": 6.364215
    }
   },
   "money": {
    "month": {
-    "wpi_india": 378.4,
-    "cpi_kerala": 369.6790302251033,
+    "wpi_india": 414.0,
+    "cpi_kerala": 376.7865611960705,
     "bank_rate": 0.03,
     "peg_inr_per_krs": 1.0,
-    "rbk_notes_crore": 46.263443383223866,
-    "rbk_reserves_crore": 50.28083926043653,
+    "rbk_notes_crore": 49.06387418685777,
+    "rbk_reserves_crore": 54.35952170151592,
     "cpi_quintile": [
-     369.7751195585696,
-     369.7284636365746,
-     369.69677367599854,
-     369.6645476632977,
-     369.61074959213454
+     376.73720333492395,
+     376.7583600030303,
+     376.7755739946106,
+     376.79641977035647,
+     376.84316396866524
     ]
    },
    "credit": {
-    "label": "1956-02",
+    "label": "1956-10",
     "user_cost_lag3": 0.055,
     "lending_rate": 0.055,
-    "credit_index": 0.8693698185034185,
-    "india_growth_factor": 0.9944344315078233,
-    "bank_loans_lakh": 2127.559435699481,
-    "bank_deposits_lakh": 4564.049362102369,
-    "small_open": 123,
-    "panic": 0.1992120194489031,
-    "failed_total": 13
+    "credit_index": 0.7890150999162869,
+    "india_growth_factor": 1.013730463096855,
+    "bank_loans_lakh": 1859.9545843622918,
+    "bank_deposits_lakh": 4396.3293049664435,
+    "small_open": 121,
+    "panic": 0.15134138356466048,
+    "failed_total": 15
    }
   },
   "hazards": {
@@ -1909,21 +1840,21 @@
    "strike_mult": 0.7200000000000001
   },
   "politics": {
-   "approval": 32.3,
+   "approval": 31.9,
    "intention": {
-    "kerala_state_congress": 0.3566506607530993,
-    "communist_party": 0.31493415211194664,
-    "loyalist": 0.08970256892922496,
-    "muslim_league": 0.10141035362431697,
-    "independents": 0.09031480113753908,
-    "ttnc": 0.04113679959318948,
-    "kannada_janata_vedike": 0.0058506638506834715
+    "kerala_state_congress": 0.37215596750853547,
+    "communist_party": 0.30334027387128926,
+    "loyalist": 0.08842943017022058,
+    "muslim_league": 0.10443063599832153,
+    "independents": 0.08294668014933952,
+    "ttnc": 0.042734929318733454,
+    "kannada_janata_vedike": 0.005962082983560222
    },
-   "unrest": 0.0486,
-   "proposals_seen": 9,
+   "unrest": 0.0408,
+   "proposals_seen": 11,
    "covert_labour": {
-    "density_mult": 0.9946685248791592,
-    "militancy_mult": 1.0187424165087933
+    "density_mult": 0.9956049262299282,
+    "militancy_mult": 1.0185344727714278
    }
   },
   "legislature": {
@@ -1934,189 +1865,189 @@
     "electoral_label": null
    },
    "stats": {
-    "sittings": 6,
-    "bills_introduced": 2,
-    "bills_passed_assembly": 2,
-    "acts": 1,
-    "acts_major": 0,
-    "ordinances": 1,
+    "sittings": 39,
+    "bills_introduced": 15,
+    "bills_passed_assembly": 18,
+    "acts": 18,
+    "acts_major": 1,
+    "ordinances": 7,
     "ordinances_lapsed": 0,
-    "divisions": 3,
-    "walkouts": 0,
-    "adjournment_notices": 2,
+    "divisions": 57,
+    "walkouts": 1,
+    "adjournment_notices": 14,
     "adjournment_admitted": 0,
-    "questions_notices": 365,
-    "questions_oral": 44,
-    "calling_attention": 1,
+    "questions_notices": 2765,
+    "questions_oral": 327,
+    "calling_attention": 15,
     "no_confidence": 0,
-    "disorder": 0,
+    "disorder": 3,
     "suspensions": 0,
-    "amendments_moved": 2,
-    "amendments_adopted": 0,
-    "cut_motions": 0,
-    "pmb_introduced": 0,
-    "resolutions": 0
+    "amendments_moved": 40,
+    "amendments_adopted": 8,
+    "cut_motions": 227,
+    "pmb_introduced": 3,
+    "resolutions": 2
    }
   },
   "sport": {
    "league": {
-    "season": "1955\u201356",
+    "season": "1956\u201357",
     "table": [
-     [
-      "Alappuzha Coir Mills SC",
-      {
-       "P": 9,
-       "W": 5,
-       "D": 3,
-       "L": 1,
-       "GF": 16,
-       "GA": 6,
-       "Pts": 13
-      }
-     ],
      [
       "FACT SC (Alwaye)",
       {
-       "P": 9,
-       "W": 5,
-       "D": 3,
-       "L": 1,
-       "GF": 14,
-       "GA": 7,
-       "Pts": 13
-      }
-     ],
-     [
-      "Kollam Cashew Workers' Club",
-      {
-       "P": 9,
-       "W": 5,
-       "D": 3,
-       "L": 1,
-       "GF": 7,
-       "GA": 2,
-       "Pts": 13
+       "P": 2,
+       "W": 2,
+       "D": 0,
+       "L": 0,
+       "GF": 6,
+       "GA": 1,
+       "Pts": 4
       }
      ],
      [
       "Kerala Defence Force XI",
       {
-       "P": 9,
-       "W": 3,
-       "D": 3,
-       "L": 3,
-       "GF": 14,
-       "GA": 12,
-       "Pts": 9
-      }
-     ],
-     [
-      "Kozhikode United",
-      {
-       "P": 9,
-       "W": 3,
-       "D": 3,
-       "L": 3,
-       "GF": 10,
-       "GA": 12,
-       "Pts": 9
+       "P": 2,
+       "W": 2,
+       "D": 0,
+       "L": 0,
+       "GF": 6,
+       "GA": 1,
+       "Pts": 4
       }
      ],
      [
       "Mangalore Sporting",
       {
-       "P": 9,
-       "W": 3,
-       "D": 2,
-       "L": 4,
-       "GF": 15,
-       "GA": 16,
-       "Pts": 8
+       "P": 2,
+       "W": 1,
+       "D": 1,
+       "L": 0,
+       "GF": 4,
+       "GA": 3,
+       "Pts": 3
       }
      ],
      [
       "Titanium SC (Kochuveli)",
       {
-       "P": 9,
+       "P": 2,
        "W": 1,
-       "D": 4,
-       "L": 4,
-       "GF": 11,
-       "GA": 16,
-       "Pts": 6
+       "D": 0,
+       "L": 1,
+       "GF": 2,
+       "GA": 4,
+       "Pts": 2
+      }
+     ],
+     [
+      "Kollam Cashew Workers' Club",
+      {
+       "P": 2,
+       "W": 0,
+       "D": 1,
+       "L": 1,
+       "GF": 2,
+       "GA": 4,
+       "Pts": 1
+      }
+     ],
+     [
+      "Alappuzha Coir Mills SC",
+      {
+       "P": 2,
+       "W": 0,
+       "D": 1,
+       "L": 1,
+       "GF": 1,
+       "GA": 3,
+       "Pts": 1
+      }
+     ],
+     [
+      "Kozhikode United",
+      {
+       "P": 2,
+       "W": 0,
+       "D": 1,
+       "L": 1,
+       "GF": 2,
+       "GA": 5,
+       "Pts": 1
       }
      ],
      [
       "Thiruvananthapuram Police AC",
       {
-       "P": 9,
+       "P": 2,
        "W": 0,
-       "D": 1,
-       "L": 8,
-       "GF": 5,
-       "GA": 21,
-       "Pts": 1
+       "D": 0,
+       "L": 2,
+       "GF": 1,
+       "GA": 3,
+       "Pts": 0
       }
      ]
     ],
     "results": [
      {
-      "date": "February 1956",
-      "home": "FACT SC (Alwaye)",
-      "away": "Kollam Cashew Workers' Club",
-      "score": "0\u20130"
+      "date": "October 1956",
+      "home": "Titanium SC (Kochuveli)",
+      "away": "Thiruvananthapuram Police AC",
+      "score": "1\u20130"
      },
      {
-      "date": "February 1956",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "Kerala Defence Force XI",
+      "date": "October 1956",
+      "home": "Alappuzha Coir Mills SC",
+      "away": "FACT SC (Alwaye)",
       "score": "0\u20132"
      },
      {
-      "date": "February 1956",
-      "home": "Kozhikode United",
+      "date": "October 1956",
+      "home": "Kollam Cashew Workers' Club",
+      "away": "Mangalore Sporting",
+      "score": "2\u20132"
+     },
+     {
+      "date": "October 1956",
+      "home": "Kerala Defence Force XI",
+      "away": "Kozhikode United",
+      "score": "4\u20131"
+     },
+     {
+      "date": "October 1956",
+      "home": "FACT SC (Alwaye)",
+      "away": "Titanium SC (Kochuveli)",
+      "score": "4\u20131"
+     },
+     {
+      "date": "October 1956",
+      "home": "Mangalore Sporting",
       "away": "Thiruvananthapuram Police AC",
       "score": "2\u20131"
      },
      {
-      "date": "February 1956",
-      "home": "Alappuzha Coir Mills SC",
-      "away": "Mangalore Sporting",
-      "score": "2\u20130"
-     },
-     {
-      "date": "February 1956",
-      "home": "Kollam Cashew Workers' Club",
-      "away": "Titanium SC (Kochuveli)",
-      "score": "2\u20130"
-     },
-     {
-      "date": "February 1956",
-      "home": "FACT SC (Alwaye)",
-      "away": "Kozhikode United",
-      "score": "3\u20131"
-     },
-     {
-      "date": "February 1956",
-      "home": "Kerala Defence Force XI",
+      "date": "October 1956",
+      "home": "Kozhikode United",
       "away": "Alappuzha Coir Mills SC",
-      "score": "0\u20133"
+      "score": "1\u20131"
      },
      {
-      "date": "February 1956",
-      "home": "Thiruvananthapuram Police AC",
-      "away": "Mangalore Sporting",
-      "score": "0\u20133"
+      "date": "October 1956",
+      "home": "Kerala Defence Force XI",
+      "away": "Kollam Cashew Workers' Club",
+      "score": "2\u20130"
      }
     ]
    },
    "championship": {
     "semis": [
-     "Travancore 1\u20132 Malabar",
-     "Cochin 2\u20133 Canara"
+     "Travancore 2\u20131 Malabar",
+     "Cochin 2\u20131 Canara"
     ],
-    "final": "Malabar 2\u20131 Canara",
-    "champion": "Malabar",
+    "final": "Travancore 0\u20131 Cochin",
+    "champion": "Cochin",
     "venue": "Thrissur"
    }
   },
@@ -2268,27 +2199,27 @@
   },
   "development": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
     "credited": {
-     "edu_health": 4.396428026015856,
-     "industry_jv": 4.396428026015856,
-     "private_credit": 1.465476008671952
+     "edu_health": 0.1356517088356645,
+     "industry_jv": 0.1356517088356645,
+     "private_credit": 0.04521723627855483
     },
     "accounts": {
-     "edu_health": 103.95491503947596,
-     "industry_jv": -32.16918887647676,
-     "private_credit": 111.10857044192694
+     "edu_health": 50.898187428103924,
+     "industry_jv": -13.452779354123958,
+     "private_credit": 107.80192333158772
     },
     "private": {
-     "outstanding": 95.48412208864073,
-     "capital": 130.1928907980245,
+     "outstanding": 104.06247777581335,
+     "capital": 148.2065178740545,
      "lent": 2.5,
-     "repaid": 1.1202906275739846,
-     "defaults": 0.23585065843662834,
-     "interest": 0.39210171965089463,
-     "output_lakh_pa": 42.96365396334809,
-     "jobs": 1301.9289079802452
+     "repaid": 1.2236443105519679,
+     "defaults": 0.25760932853725643,
+     "interest": 0.4282755086931888,
+     "output_lakh_pa": 48.90815089843799,
+     "jobs": 1482.065178740545
     },
     "projects": {
      "tvm_medical_college": "open",
@@ -2298,7 +2229,7 @@
      "rhc_batch_1": "open",
      "rhc_batch_2": "open",
      "rhc_batch_3": "open",
-     "calicut_medical_college": "building",
+     "calicut_medical_college": "open",
      "teacher_training": "open",
      "school_buildings": "running",
      "scholarships_abroad": "running",
@@ -2310,13 +2241,38 @@
      "tc_irrigation_batch": "building",
      "malampuzha": "open",
      "thottappally_spillway": "open",
-     "neriamangalam_investigation": "building",
+     "neriamangalam_investigation": "open",
      "transmission_line": "building",
      "hydro_neriamangalam": "building",
      "rhc_batch_4": "open",
      "engineering_college": "building"
     },
-    "events": [],
+    "events": [
+     {
+      "kind": "complete",
+      "id": "calicut_medical_college",
+      "name": "Calicut Medical College",
+      "label": "1956-10"
+     },
+     {
+      "kind": "complete",
+      "id": "neriamangalam_investigation",
+      "name": "Neriamangalam hydro-electric investigation",
+      "label": "1956-10"
+     },
+     {
+      "kind": "open",
+      "id": "calicut_medical_college",
+      "name": "Calicut Medical College",
+      "label": "1956-10"
+     },
+     {
+      "kind": "open",
+      "id": "neriamangalam_investigation",
+      "name": "Neriamangalam hydro-electric investigation",
+      "label": "1956-10"
+     }
+    ],
     "power": {
      "supply_mw": 86.5,
      "base_load_mw": 44.07984230400002,
@@ -2332,7 +2288,7 @@
     "jobs": 1250.0,
     "cdr_cut_per_1000": 1.2,
     "education_running_lakh": 6.0,
-    "running_total_lakh": 39.49999999999999,
+    "running_total_lakh": 61.99999999999999,
     "spent_lakh": {
      "edu_health": 8.115492144435224,
      "industry_jv": 11.31164242789336,
@@ -2343,7 +2299,7 @@
     "debt_outstanding_lakh": 155.56664917530225,
     "strikes": [],
     "overdraft_lakh": {
-     "industry_jv": 32.16918887647676
+     "industry_jv": 13.452779354123958
     },
     "skipped": []
    },
@@ -2455,8 +2411,8 @@
     "paid_lakh": 0.0
    },
    "irrigation": {
-    "irrigated_acres": 8792.3,
-    "protected_acres": 48611.1,
+    "irrigated_acres": 20515.4,
+    "protected_acres": 76388.9,
     "stabilised_acres": 0.0
    }
   },
@@ -2763,6 +2719,18 @@
      ],
      "note": "R-C-P2 row 7 [W]: 6.25% each side (later 8%)"
     },
+    "labour.plantations.da_indexed": {
+     "unit": "bool",
+     "default": null,
+     "changes": [
+      {
+       "from": "1956-07",
+       "value": true,
+       "by": "policy:labour.plantation_da_indexation"
+      }
+     ],
+     "note": "R-C-P2 row 2 [S]: DA indexed quarterly to the CPI (tea +1 paisa, rubber +2 paise per 5 points)"
+    },
     "labour.plantations.housing_share_per_year": {
      "unit": "share",
      "default": null,
@@ -2823,6 +2791,18 @@
      ],
      "note": "R-C-P1 [!]: a flag only; the row's plot sizes and rent are not used"
     },
+    "money.sfc.lending_rate": {
+     "unit": "share",
+     "default": null,
+     "changes": [
+      {
+       "from": "1956-06",
+       "value": 0.075,
+       "by": "policy:money.state_financial_corporation"
+      }
+     ],
+     "note": "R-C-X2 Part 4 row 3 [W]: 6.5-8.5%; midpoint"
+    },
     "science.nuclear_programme": {
      "unit": "0 = none, 1 = an atomic energy board",
      "default": 0,
@@ -2875,55 +2855,55 @@
   },
   "labour": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
-    "unemployment_rate": 0.04425271373290507,
+    "unemployment_rate": 0.04360300230403402,
     "labour_force_k": 6972.326172360118,
-    "employed_k": 6663.781818202224,
+    "employed_k": 6668.311818202224,
     "wage_index": {
-     "coir": 1.209109,
-     "cashew": 1.20956,
-     "plantations": 1.20868,
-     "textiles": 1.0,
+     "coir": 1.218972,
+     "cashew": 1.238466,
+     "plantations": 1.23066,
+     "textiles": 1.022382,
      "transport": 1.02011,
      "ports": 1.0,
      "public": 1.0,
      "toddy": 1.0
     },
     "sector_wage_index": {
-     "rice_food": 0.9636752054381329,
-     "plantations": 1.0739273629909731,
-     "coconut_coir": 1.0376849379098645,
-     "cashew": 1.0497348835347864,
-     "fisheries": 0.9636752054381329,
-     "forestry_mining": 0.9636752054381329,
-     "other_traditional": 0.9636752054381329,
-     "modern_mfg": 0.9680341807855569,
-     "construction_utilities": 0.9636752054381329,
-     "trade_transport_tourism": 0.9681510573748746,
-     "finance_realestate": 0.9636752054381329,
-     "public_admin_edu_health": 0.9738461479154557,
-     "it_business": 0.9636752054381329
+     "rice_food": 0.9820503563018704,
+     "plantations": 1.0939244790036406,
+     "coconut_coir": 1.053314323412729,
+     "cashew": 1.071795969324995,
+     "fisheries": 0.9820503563018704,
+     "forestry_mining": 0.9820503563018704,
+     "other_traditional": 0.9820503563018704,
+     "modern_mfg": 0.986890146849168,
+     "construction_utilities": 0.9820503563018704,
+     "trade_transport_tourism": 0.9848724446608756,
+     "finance_realestate": 0.9820503563018704,
+     "public_admin_edu_health": 0.9870762565373468,
+     "it_business": 0.9820503563018704
     },
     "real_wage_gap": {
      "rice_food": 1.0,
-     "plantations": 1.1144080048243166,
-     "coconut_coir": 1.0767994569685782,
-     "cashew": 1.0893036135110756,
+     "plantations": 1.1139189268491865,
+     "coconut_coir": 1.0725665101117816,
+     "cashew": 1.0913859584156984,
      "fisheries": 1.0,
      "forestry_mining": 1.0,
      "other_traditional": 1.0,
-     "modern_mfg": 1.0045232826608237,
+     "modern_mfg": 1.0049282508949162,
      "construction_utilities": 1.0,
-     "trade_transport_tourism": 1.0046445647988906,
+     "trade_transport_tourism": 1.00287366970634,
      "finance_realestate": 1.0,
-     "public_admin_edu_health": 1.0105543262085888,
+     "public_admin_edu_health": 1.005117762244293,
      "it_business": 1.0
     },
-    "agri_wage_index": 0.9335486993737261,
-    "agri_tightness": 0.9015237786543602,
+    "agri_wage_index": 0.9598839885207864,
+    "agri_tightness": 0.8881728388622878,
     "striking": false,
-    "cpi_rel": 0.9636752054381329
+    "cpi_rel": 0.9820503563018704
    },
    "offsets": {
     "offsets": {
@@ -2970,384 +2950,368 @@
   },
   "government": {
    "budget": {
-    "year": 1955,
-    "label": "1955-07",
+    "year": 1956,
+    "label": "1956-07",
     "family": "congress",
-    "envelope_lakh": 578.64,
+    "envelope_lakh": 959.36,
     "heads": {
-     "general administration and police": 1520.0,
-     "schools and the university": 513.0,
-     "institutions (health, research, KIRI)": 110.0,
-     "public works": 58.0,
-     "the Kerala Defence Force": 328.0,
+     "general administration and police": 1712.0,
+     "schools and the university": 533.0,
+     "institutions (health, research, KIRI)": 114.0,
+     "public works": 79.0,
+     "the Kerala Defence Force": 338.0,
      "tenancy tribunals and the labour office": 9.0,
-     "food department (handling loss)": 306.0,
-     "foreign service, dues, Reserve Bank (8 missions)": 36.0,
-     "malaria control (new)": 17.0,
+     "food department (handling loss)": 350.0,
+     "foreign service, dues, Reserve Bank (8 missions)": 37.0,
+     "malaria control (new)": 18.0,
      "the Korea medical team (new)": 2.0,
      "smallpox and cholera drive (new)": 4.0
     },
     "delta": {
-     "general administration and police": 30.0,
+     "general administration and police": 140.0,
      "public works": 20.0,
-     "food department (handling loss)": 100.0
+     "food department (handling loss)": 90.0
     },
-    "revenue_lakh": 2957.0,
-    "by": "budget:1955",
+    "revenue_lakh": 3077.0,
+    "by": "budget:1956",
     "recap": {
-     "label": "1955-07",
+     "label": "1956-07",
      "amount_lakh": 100.0,
-     "account_lakh": -143.899
+     "account_lakh": -67.995
     },
     "plan": {
      "id": "first",
-     "note": "pull",
+     "note": "reviewed",
      "shares": {
-      "social": 0.412224,
-      "industry": 0.223404,
-      "works": 0.364372
+      "social": 0.407689,
+      "industry": 0.219886,
+      "works": 0.372424
      },
-     "departure": 0.10808,
-     "fulfilment": 0.56768,
+     "departure": 0.08669,
+     "fulfilment": 0.65325,
      "period": [
       "1953-08",
       "1958-07"
      ],
-     "outlay_lakh": 7990.47,
+     "outlay_lakh": 7751.44,
      "outlay_by_sector_lakh": {
-      "social": 3293.86,
-      "industry": 1785.1,
-      "works": 2911.51
+      "social": 3160.18,
+      "industry": 1704.43,
+      "works": 2886.83
      }
     },
     "ration": {
-     "subsidy_lakh": -449.24,
+     "subsidy_lakh": -82.55,
      "gross_subsidy_lakh": 0.0,
-     "econ_line_lakh": -449.24,
+     "econ_line_lakh": -82.55,
      "drawn_from_account_lakh": 0.0,
-     "margin_lakh": 449.24,
-     "equalisation_account_lakh": 449.24,
-     "issue_price": 21.32,
-     "economic_cost_rs_maund": 19.0141,
-     "quantity_t_month": 60578.205,
+     "margin_lakh": 82.55,
+     "equalisation_account_lakh": 531.79,
+     "issue_price": 18.6702,
+     "economic_cost_rs_maund": 18.257,
+     "quantity_t_month": 62118.925,
      "ration_share": 0.45
     },
-    "equalisation_account_lakh": 449.24,
-    "spending_lakh": 2673.76,
-    "deficit_lakh": -283.24,
+    "equalisation_account_lakh": 531.79,
+    "spending_lakh": 3393.45,
+    "deficit_lakh": 316.45,
     "speech_heads": {
-     "Development Fund projects: running costs (new)": 32.0,
-     "external debt service: Development Fund projects (new)": 14.0,
+     "external debt service: Development Fund projects (new)": 13.0,
+     "Development Fund projects: running costs (new)": 40.0,
      "Commodity boards and export cess (new)": 9.0,
-     "High Range Colonisation Scheme (new)": 36.0,
-     "interest": 28.0,
-     "general administration and police": 1520.0,
-     "schools and the university": 513.0,
-     "institutions (health, research, KIRI)": 110.0,
-     "public works": 58.0,
-     "the Kerala Defence Force": 328.0,
+     "High Range Colonisation Scheme (new)": 38.0,
+     "interest": 79.0,
+     "general administration and police": 1712.0,
+     "schools and the university": 533.0,
+     "institutions (health, research, KIRI)": 114.0,
+     "public works": 79.0,
+     "the Kerala Defence Force": 338.0,
      "tenancy tribunals and the labour office": 9.0,
-     "food department (handling loss)": 306.0,
-     "foreign service, dues, Reserve Bank (8 missions)": 36.0,
-     "malaria control (new)": 17.0,
+     "food department (handling loss)": 350.0,
+     "foreign service, dues, Reserve Bank (8 missions)": 37.0,
+     "malaria control (new)": 18.0,
      "the Korea medical team (new)": 2.0,
      "smallpox and cholera drive (new)": 4.0,
-     "Ration subsidy (new)": -449.24,
+     "Ration subsidy (new)": -82.55,
      "Development Fund industry recapitalisation (new)": 100.0
     },
     "financing": {
      "primary": "market",
      "mix": {
-      "market": 402.8835,
-      "ways_and_means": 0.0,
-      "monetised": 0.0
+      "market": 769.25,
+      "ways_and_means": 39.7,
+      "monetised": 108.7507
      },
-     "start": "1955-08",
+     "start": "1956-08",
      "rate": 0.04
     },
     "waterfall": {
      "deposits": 0.0,
-     "market": 402.883537,
-     "ways_and_means": 0.0,
-     "monetised": 0.0,
+     "market": 769.25,
+     "ways_and_means": 39.7,
+     "monetised": 108.750653,
      "unfunded": 0.0,
-     "buffer_lakh": 222.813333,
-     "wm_room_lakh": 27.7,
+     "buffer_lakh": 282.7875,
+     "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 402.8835,
+     "need_lakh": 917.7007,
      "posted": true
     },
     "service_lines": {
-     "overdraft_lakh": 213.1097,
-     "market_interest_lakh": 50.8799,
+     "overdraft_lakh": 274.6018,
+     "market_interest_lakh": 61.4156,
      "ways_means_interest_lakh": 9.38,
-     "market_amortisation_lakh": 127.1997
+     "market_amortisation_lakh": 153.539
     }
    },
    "choices": [
     {
-     "label": "1956-02",
+     "label": "1956-10",
      "pass": "executive",
      "id": "family.disaster_relief.relief",
-     "score": 0.540456,
-     "prob": 0.625357,
+     "score": 1.542889,
+     "prob": 0.970244,
      "slot": 0,
      "alternatives": [
       {
-       "id": "industry.travancore_cochin_chemicals",
-       "prob": 0.235325
-      },
-      {
        "id": "labour.cashew_corporation",
-       "prob": 0.138823
+       "prob": 0.029652
       },
       {
        "id": "industry.state_industrial_development_corporation",
-       "prob": 0.000496
+       "prob": 0.000104
       }
      ],
      "importance": "normal",
-     "fork": false
-    },
-    {
-     "label": "1956-02",
-     "pass": "executive",
-     "id": "industry.travancore_cochin_chemicals",
-     "score": 0.051778,
-     "prob": 0.62813,
-     "slot": 1,
-     "alternatives": [
-      {
-       "id": "labour.cashew_corporation",
-       "prob": 0.370547
-      },
-      {
-       "id": "industry.state_industrial_development_corporation",
-       "prob": 0.001323
-      }
-     ],
-     "importance": "minor",
      "fork": false
     }
    ],
    "forks": [],
    "ledger_rows": [
     {
-     "id": "GB-1955-01",
-     "year": 1956,
+     "id": "GB-1956-01",
+     "year": 1957,
      "kind": "add_to_head",
      "head": "food department (handling loss)",
-     "lakh": 100.0,
-     "title": "Budget 1955: food department (handling loss)",
-     "source": "budget:1955"
+     "lakh": 90.0,
+     "title": "Budget 1956: food department (handling loss)",
+     "source": "budget:1956"
     },
     {
-     "id": "GB-1955-02",
-     "year": 1956,
+     "id": "GB-1956-02",
+     "year": 1957,
      "kind": "add_to_head",
      "head": "general administration and police",
-     "lakh": 30.0,
-     "title": "Budget 1955: general administration and police",
-     "source": "budget:1955"
+     "lakh": 140.0,
+     "title": "Budget 1956: general administration and police",
+     "source": "budget:1956"
     },
     {
-     "id": "GB-1955-03",
-     "year": 1956,
+     "id": "GB-1956-03",
+     "year": 1957,
      "kind": "add_to_head",
      "head": "public works",
      "lakh": 20.0,
-     "title": "Budget 1955: public works",
-     "source": "budget:1955"
+     "title": "Budget 1956: public works",
+     "source": "budget:1956"
     },
     {
-     "id": "GB-1955-recap",
-     "year": 1956,
+     "id": "GB-1956-recap",
+     "year": 1957,
      "kind": "set_head",
      "head": "Development Fund industry recapitalisation (new)",
      "lakh": 100.0,
      "title": "B2: recapitalise the industry account",
-     "source": "budget:1955"
+     "source": "budget:1956"
     },
     {
-     "id": "GB-1955-ration",
-     "year": 1956,
+     "id": "GB-1956-ration",
+     "year": 1957,
      "kind": "set_head",
      "head": "Ration subsidy (new)",
-     "lakh": -449.24,
+     "lakh": -82.55,
      "title": "E2: the ration subsidy",
-     "source": "budget:1955"
+     "source": "budget:1956"
     }
    ],
    "state": {
-    "in_force": 83,
-    "bills": 1,
+    "in_force": 87,
+    "bills": 3,
     "family": "congress",
     "ministry_changes": 0,
     "platforms": {
      "kerala_state_congress": [
-      "planning.kerala_planning_board",
-      "language.official_languages_legislation_act",
-      "family.ration_issue_price_step.food.ration.issue_price.cut",
-      "family.ration_issue_price_step.food.ration.issue_price.raise",
-      "trade.kerala_export_promotion_board",
-      "money.cooperative_societies_code"
+      "family.disaster_relief.relief",
+      "trade.raw_rubber_statutory_price_revision",
+      "constitution.party_funding_disclosure_law",
+      "foreign.foreign_contributions_law",
+      "defence.police_counter_intelligence_branch",
+      "money.state_financial_corporation"
      ],
      "communist_party": [
-      "health.health_service_expansion",
-      "planning.kerala_planning_board",
-      "land.fair_rent_revision_1954",
-      "land.kudikidappu_homestead_protection_1955",
-      "land.stay_of_eviction_proceedings",
-      "labour.plantation_welfare_rules"
-     ],
-     "community_lists": [
-      "planning.kerala_planning_board",
-      "health.health_service_expansion",
-      "family.ration_issue_price_step.food.ration.issue_price.cut",
-      "money.cooperative_societies_code",
-      "trade.kerala_export_promotion_board",
-      "family.ration_issue_price_step.food.ration.issue_price.raise"
+      "family.disaster_relief.relief",
+      "trade.raw_rubber_statutory_price_revision",
+      "money.state_financial_corporation",
+      "labour.cashew_corporation",
+      "constitution.party_funding_disclosure_law",
+      "defence.police_counter_intelligence_branch"
      ],
      "loyalist": [
-      "planning.kerala_planning_board",
-      "health.health_service_expansion",
-      "family.ration_issue_price_step.food.ration.issue_price.cut",
-      "money.cooperative_societies_code",
-      "language.official_languages_legislation_act",
-      "trade.kerala_export_promotion_board"
+      "family.disaster_relief.relief",
+      "labour.cashew_corporation",
+      "trade.raw_rubber_statutory_price_revision",
+      "money.state_financial_corporation",
+      "constitution.party_funding_disclosure_law",
+      "defence.police_counter_intelligence_branch"
      ],
      "muslim_league": [
-      "planning.kerala_planning_board",
-      "health.health_service_expansion",
-      "family.ration_issue_price_step.food.ration.issue_price.cut",
-      "money.cooperative_societies_code",
-      "trade.kerala_export_promotion_board",
-      "family.ration_issue_price_step.food.ration.issue_price.raise"
+      "family.disaster_relief.relief",
+      "labour.cashew_corporation",
+      "trade.raw_rubber_statutory_price_revision",
+      "money.state_financial_corporation",
+      "constitution.party_funding_disclosure_law",
+      "defence.police_counter_intelligence_branch"
+     ],
+     "ttnc": [
+      "family.disaster_relief.relief",
+      "labour.cashew_corporation",
+      "money.state_financial_corporation",
+      "trade.raw_rubber_statutory_price_revision",
+      "constitution.party_funding_disclosure_law",
+      "defence.police_counter_intelligence_branch"
+     ],
+     "kannada_janata_vedike": [
+      "family.disaster_relief.relief",
+      "labour.cashew_corporation",
+      "money.state_financial_corporation",
+      "trade.raw_rubber_statutory_price_revision",
+      "constitution.party_funding_disclosure_law",
+      "defence.police_counter_intelligence_branch"
      ]
     },
-    "pending_exec": 2,
+    "pending_exec": 1,
     "salience": {
-     "land": 0.220778,
-     "wages": 0.208008,
-     "prices": 0.159301,
-     "caste": 0.384638,
-     "religion": 0.104685,
-     "language": 0.114394,
-     "industry": 0.298747,
-     "crown": 0.04671,
-     "finance": 0.021847,
-     "governance": 0.287759
+     "land": 0.381721,
+     "wages": 0.157397,
+     "prices": 0.226459,
+     "caste": 0.327649,
+     "religion": 0.092693,
+     "language": 0.115367,
+     "industry": 0.38807,
+     "crown": 0.047963,
+     "finance": 0.005081,
+     "governance": 0.319243
     },
     "salience_inputs": {
      "land": {
-      "grievance": 0.09681,
-      "movement": 0.01104,
+      "grievance": 0.09132,
+      "movement": 0.0097,
       "orgs": 0.0,
       "extra": 0.0,
-      "answered": 0.5,
-      "target": 0.2442
+      "answered": 0.0,
+      "target": 0.4498
      },
      "wages": {
-      "grievance": 0.03377,
-      "movement": 0.02399,
+      "grievance": 0.02877,
+      "movement": 0.01752,
       "orgs": 0.0,
       "extra": 0.0,
-      "answered": 0.5,
-      "target": 0.2063
+      "answered": 0.7,
+      "target": 0.1076
      },
      "prices": {
-      "grievance": 0.04302,
+      "grievance": 0.03641,
       "movement": 0,
       "orgs": 0.0,
-      "extra": 0.10905,
+      "extra": 0.32035,
       "answered": 0.0,
-      "target": 0.187
+      "target": 0.2495
      },
      "caste": {
       "grievance": 0.08845,
       "movement": 0,
-      "orgs": 0.08927,
+      "orgs": 0.03843,
       "extra": 0.0,
       "answered": 0.0,
-      "target": 0.3216
+      "target": 0.3064
      },
      "religion": {
-      "grievance": 0.02554,
+      "grievance": 0.02469,
       "movement": 0,
-      "orgs": 0.03376,
+      "orgs": 0.01453,
       "extra": 0.0,
       "answered": 0.0,
-      "target": 0.0953
+      "target": 0.0867
      },
      "language": {
-      "grievance": 0.00479,
-      "movement": 0.00697,
+      "grievance": 0.00406,
+      "movement": 0.00668,
       "orgs": 0.0,
       "extra": 0.0,
       "answered": 0.0,
-      "target": 0.1205
+      "target": 0.1137
      },
      "industry": {
-      "grievance": 0.05123,
-      "movement": 0.00735,
+      "grievance": 0.05242,
+      "movement": 0.00728,
       "orgs": 0.0,
-      "extra": 0.44309,
-      "answered": 0.0,
-      "target": 0.4583
+      "extra": 0.43676,
+      "answered": 0.1,
+      "target": 0.4127
      },
      "crown": {
-      "grievance": 0.01305,
-      "movement": 0.00043,
+      "grievance": 0.01304,
+      "movement": 0.00049,
       "orgs": 0.0,
       "extra": 0.0,
-      "answered": 0.0,
-      "target": 0.0499
+      "answered": 0.2,
+      "target": 0.0407
      },
      "finance": {
       "grievance": 0.0,
       "movement": 0,
       "orgs": 0.0,
       "extra": 0.0,
-      "answered": 0.2,
+      "answered": 0.6,
       "target": 0.0
      },
      "governance": {
-      "grievance": 0.13436,
+      "grievance": 0.14408,
       "movement": 0,
       "orgs": 0.0,
       "extra": 0.0,
       "answered": 0.3,
-      "target": 0.3135
+      "target": 0.3362
      }
     },
     "promises": [
-     "family.ration_issue_price_step.food.ration.issue_price.cut",
-     "family.ration_issue_price_step.food.ration.issue_price.raise",
-     "language.official_languages_legislation_act",
-     "money.cooperative_societies_code",
-     "planning.kerala_planning_board",
-     "trade.kerala_export_promotion_board"
+     "constitution.party_funding_disclosure_law",
+     "defence.police_counter_intelligence_branch",
+     "family.disaster_relief.relief",
+     "foreign.foreign_contributions_law",
+     "money.state_financial_corporation",
+     "trade.raw_rubber_statutory_price_revision"
     ]
    },
    "recap": {
-    "label": "1955-07",
+    "label": "1956-07",
     "amount_lakh": 100.0,
-    "account_lakh": -143.899
+    "account_lakh": -67.995
    },
    "plan": {
-    "fulfilment": 0.56768,
-    "departure": 0.10808,
+    "fulfilment": 0.65325,
+    "departure": 0.08669,
     "shares": {
-     "social": 0.412224,
-     "industry": 0.223404,
-     "works": 0.364372
+     "social": 0.407689,
+     "industry": 0.219886,
+     "works": 0.372424
     },
-    "term": -0.0049391999999999995,
-    "outlay_lakh": 7990.47,
+    "term": 0.0001946999999999999,
+    "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3293.86,
-     "industry": 1785.1,
-     "works": 2911.51
+     "social": 3160.18,
+     "industry": 1704.43,
+     "works": 2886.83
     }
    }
   },
@@ -3355,41 +3319,41 @@
    "relations": {
     "india": 0.6,
     "britain": 0.4,
-    "usa": 0.13605,
+    "usa": 0.16069,
     "france": 0.2,
     "pakistan": 0.1,
     "ceylon": 0.2,
     "burma": 0.2,
     "siam": 0.1,
     "china": 0.0,
-    "ussr": 0.0,
-    "japan": 0.1391
+    "ussr": -0.12,
+    "japan": 0.14145
    },
    "leverage": {
     "india": 0.63,
     "britain": 0.24,
-    "usa": 0.23299,
+    "usa": 0.22991,
     "france": 0.045,
     "pakistan": 0.0475,
     "ceylon": 0.045,
     "burma": 0.18,
     "siam": 0.095,
     "china": 0.02,
-    "ussr": 0.02,
-    "japan": 0.04652
+    "ussr": 0.0212,
+    "japan": 0.04646
    },
    "menus": []
   },
   "disasters": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
     "native": true,
     "ratios": {
-     "travancore": 0.759,
-     "cochin": 0.759,
-     "malabar": 0.759,
-     "canara": 0.452
+     "travancore": 1.155,
+     "cochin": 1.155,
+     "malabar": 1.155,
+     "canara": 1.603
     },
     "flood": null,
     "flood_taluks": [],
@@ -3427,7 +3391,7 @@
   "health": {
    "mort_mult": "__array__",
    "month": {
-    "month": "1956-02",
+    "month": "1956-10",
     "cases": {
      "cholera": {
       "travancore": 0.0,
@@ -3438,8 +3402,8 @@
      "smallpox": {
       "travancore": 0.0,
       "cochin": 0.0,
-      "malabar": 1.2402616369336297,
-      "canara": 4.832170946902253
+      "malabar": 0.0,
+      "canara": 0.0
      }
     },
     "deaths": {
@@ -3452,16 +3416,16 @@
      "smallpox": {
       "travancore": 0.0,
       "cochin": 0.0,
-      "malabar": 0.3094581496668276,
-      "canara": 1.238337631419781
+      "malabar": 0.0,
+      "canara": 0.0
      }
     },
     "malaria": {
      "r": {
-      "travancore": 0.09329969824664375,
-      "cochin": 0.09329969824664375,
-      "malabar": 0.09329969824664375,
-      "canara": 0.09329969824664375
+      "travancore": 0.09488405883679657,
+      "cochin": 0.09488405883679657,
+      "malabar": 0.09488405883679657,
+      "canara": 0.09488405883679657
      },
      "r0": {
       "travancore": 0.09999999999999998,
@@ -3471,12 +3435,12 @@
      }
     },
     "transmission": {
-     "rain_ratio": 0.47311547975524026,
+     "rain_ratio": 0.7808999990484258,
      "cholera_beta": {
-      "travancore": 5.571454623950672,
-      "cochin": 5.571454623950672,
-      "malabar": 5.571454623950672,
-      "canara": 5.571454623950672
+      "travancore": 7.157852257316242,
+      "cochin": 7.157852257316242,
+      "malabar": 7.157852257316242,
+      "canara": 7.157852257316242
      }
     },
     "new_outbreaks": [],
@@ -3486,335 +3450,335 @@
   },
   "plantations": {
    "output": {
-    "label": "1956-02",
+    "label": "1956-10",
     "tonnes": {
-     "rubber": 1871.4419873742106,
-     "tea": 2224.095641015766,
-     "coffee": 364.1862495411934
+     "rubber": 1781.8660397354995,
+     "tea": 2212.421300194866,
+     "coffee": 358.6728563112282
     },
     "base_tonnes": {
-     "rubber": 1626.9354048216728,
-     "tea": 2218.19482809733,
-     "coffee": 346.87993534439266
+     "rubber": 1621.9953734424228,
+     "tea": 2216.733737752294,
+     "coffee": 346.04919807120797
     },
     "tau": {
-     "rubber": 1.1771833076935345,
-     "tea": 1.0026550476532239,
-     "coffee": 1.0501021909964967
+     "rubber": 1.1276631666302548,
+     "tea": 0.9980693306769353,
+     "coffee": 1.0382796070405438
     },
     "rel_price": {
-     "rubber": 3.1118957983392352,
-     "tea": 1.042881072632813,
-     "coffee": 1.627514442338624
+     "rubber": 2.303934463626127,
+     "tea": 0.9532033765320204,
+     "coffee": 1.4458668894531264
     },
     "planted_new_ha": {
-     "rubber": 402.4763663268832,
-     "tea": 8.676191325004007,
-     "coffee": 43.549324545853025
+     "rubber": 522.3225507104303,
+     "tea": 8.499397127777959,
+     "coffee": 42.56380343503305
     },
     "replanted_ha": {
-     "rubber": 51.43728440606663,
-     "tea": 3.7415547592512977,
-     "coffee": 13.775110782496649
+     "rubber": 63.724010776889,
+     "tea": 3.6402283488887965,
+     "coffee": 13.161498090262741
     }
    },
    "index": {
-    "plantations": 1.0428552051740265
+    "plantations": 1.0259534868256184
    },
    "value": {
-    "rubber": 154.40116310148375,
-    "tea": 123.53871579504828,
-    "coffee": 27.900437306871975
+    "rubber": 108.84145136272984,
+    "tea": 112.3228827804677,
+    "coffee": 24.411217418000025
    },
    "farm_income": {
-    "label": "1956-02",
+    "label": "1956-10",
     "by_crop": {
      "rubber": {
-      "gate_lakh": 124.5713077068938,
-      "small": 32.01853273273846,
-      "medium": 23.789957200876845,
-      "estate_gross": 68.76281777327851,
-      "estate_wages": 14.181158544638196,
-      "estate_surplus": 54.58165922864032,
-      "duty_lakh": 6.669680929367388,
-      "estate_person_days": 1043666.9112954714
+      "gate_lakh": 91.4226136406469,
+      "small": 24.240392906469406,
+      "medium": 16.876138336289284,
+      "estate_gross": 50.306082397888225,
+      "estate_wages": 14.944584758363565,
+      "estate_surplus": 35.36149763952466,
+      "duty_lakh": 1.0926200176734668,
+      "estate_person_days": 1079272.1793249212
      },
      "tea": {
-      "gate_lakh": 105.00790842579103,
-      "small": 7.831679947403069,
-      "medium": 3.116670297592496,
-      "estate_gross": 94.05955818079548,
-      "estate_wages": 31.114847771325305,
-      "estate_surplus": 62.944710409470176,
+      "gate_lakh": 95.47445036339754,
+      "small": 7.687649252549382,
+      "medium": 2.794156460173213,
+      "estate_gross": 84.99264465067495,
+      "estate_wages": 31.876545175821118,
+      "estate_surplus": 53.116099474853826,
       "duty_lakh": 0.0,
-      "estate_person_days": 2306263.680938835
+      "estate_person_days": 2318512.5583186815
      },
      "coffee": {
-      "gate_lakh": 23.71537171084118,
-      "small": 3.5216036480573885,
-      "medium": 1.3893470345605337,
-      "estate_gross": 18.80442102822326,
-      "estate_wages": 7.802885186862477,
-      "estate_surplus": 11.001535841360782,
+      "gate_lakh": 20.74953480530002,
+      "small": 3.2965624886692235,
+      "medium": 1.1797008189967977,
+      "estate_gross": 16.273271497634,
+      "estate_wages": 8.166390971396131,
+      "estate_surplus": 8.106880526237868,
       "duty_lakh": 0.0,
-      "estate_person_days": 578357.6652938278
+      "estate_person_days": 593975.2855552203
      }
     },
-    "smallholder_total_lakh": 71.66779086122878,
-    "estate_wages_total_lakh": 53.09889150282598,
+    "smallholder_total_lakh": 56.074600263147296,
+    "estate_wages_total_lakh": 54.987520905580816,
     "taluk_smallholder_lakh": [
-     1.0977870021513456,
-     0.9268734355014191,
-     0.5627305154019339,
-     0.6444072697216543,
-     0.857498028936521,
-     0.772568265963899,
-     0.6964009242247506,
-     0.3843444361700983,
-     1.3709872150905966,
-     1.4677137433960699,
-     1.1684322300345702,
-     0.4521371881014459,
-     0.1771160465496508,
-     1.806390675268313,
-     0.46818834363359874,
-     0.13192933840348925,
-     1.1488319013711485,
-     1.5937021156146687,
-     0.12800409372716148,
-     1.161205007268167,
-     0.8437326514735264,
-     0.9735675941964013,
-     0.7512267710443329,
-     0.7845760775862387,
-     1.1071390633480893,
-     1.4216645960132017,
-     1.943439619114599,
-     1.7247663481459257,
-     1.5512797187614749,
-     1.556326207757131,
-     0.19837230968896383,
-     0.5293586014063785,
-     2.222162178221229,
-     1.1425248203929803,
-     1.0412874626020339,
-     1.3671288050180215,
-     0.4052231662235357,
-     1.0646399769452108,
-     0.5789132003820442,
-     0.10900635781224223,
-     1.1772626109856934,
-     0.66309943941401,
-     0.710643015499636,
-     1.7195047612694085,
-     1.0958708304897071,
-     0.7026452258915167,
-     1.3987195510196146,
-     1.148975146342258,
-     1.098588330245171,
-     0.9112011006264228,
-     1.0804217582414197,
-     0.7747619647378391,
-     0.4287415754727117,
-     0.7722007898420696,
-     0.4785858377264097,
-     0.5802811122698934,
-     0.8848773055392648,
-     0.6826325684824515,
-     0.5369961597859805,
-     0.7929534335125624,
-     1.1562650779580625,
-     1.0953102599748565,
-     0.5776912556762259,
-     0.7980025633201897,
-     1.5451550141947854,
-     2.2270709469207848,
-     0.6462310908244171,
-     1.746434613969739,
-     2.1140705786774237,
-     0.3703098809907871,
-     1.8898559340116812,
-     0.2062759380097887,
-     0.24398238787211013,
-     0.4534321844735121,
-     0.20203032319895947,
-     0.42312699109736435
+     0.8243023443768659,
+     0.6959673819485868,
+     0.4225410595946065,
+     0.48387020626413224,
+     0.6438750269093351,
+     0.5801032728363602,
+     0.5229110140124776,
+     0.28859516387272643,
+     1.0294419348154094,
+     1.1727328919085507,
+     0.9336009247668586,
+     0.36126673510239254,
+     0.14151929448652026,
+     1.443342593237804,
+     0.37409193220257114,
+     0.1054142030417401,
+     0.8771726268202561,
+     1.2168463196871895,
+     0.09773552336455017,
+     0.8866199182722598,
+     0.6442188673066381,
+     0.7433523067814255,
+     0.5735874493981087,
+     0.5990507907164369,
+     0.8453387125594933,
+     1.0854897628224727,
+     1.4838829194512155,
+     1.3169183641650717,
+     1.1844553621943528,
+     1.1883085299234664,
+     0.1514640738741586,
+     0.40418347921165343,
+     1.6966971693287014,
+     0.872356953802659,
+     0.7950587529432996,
+     1.0438498127254496,
+     0.30940180956020136,
+     0.850668820553168,
+     0.46256332660425437,
+     0.08709827908116281,
+     0.9406565772986003,
+     0.5298298300372875,
+     0.5678181065152059,
+     1.3739189950405932,
+     0.8756229026136546,
+     0.5614277112639467,
+     1.1176051402508482,
+     0.9180543223525521,
+     0.8777942397434765,
+     0.7280680627649564,
+     0.8632787822042369,
+     0.6190504405480444,
+     0.34257316860857273,
+     0.6170040101349522,
+     0.3823997397508267,
+     0.46365631580009137,
+     0.7070348194111534,
+     0.5454371942413269,
+     0.4290707654971226,
+     0.6335857911095799,
+     0.923879124787008,
+     0.8751749954628512,
+     0.461586968131729,
+     0.6376201476914155,
+     1.2346100296443547,
+     1.779474617458242,
+     0.5163516791974501,
+     1.3954364906544552,
+     1.6891850434639712,
+     0.2958850658656303,
+     1.5100330188745634,
+     0.1648186360602121,
+     0.1949468502229599,
+     0.36230146333005786,
+     0.16142630417162945,
+     0.338087002419156
     ],
     "taluk_estate_wages_lakh": [
-     0.3974640941721074,
-     0.33558323220424835,
-     0.20374186807542227,
-     0.23331370405725319,
-     0.31046521470713706,
-     0.2797155963913691,
-     0.2521384949768688,
-     0.13915551274797922,
-     0.496378797070508,
-     1.3799450587289979,
-     1.0985604580939068,
-     0.4250995682199894,
-     0.16652457903151924,
-     1.698369247877223,
-     0.44019087118226463,
-     0.12404001764678735,
-     0.5905733929963577,
-     0.8192652595394452,
-     0.06580232657158003,
-     0.5969339642189919,
-     0.43373278037267393,
-     0.5004762809333919,
-     0.38617881567863943,
-     0.40332250144765613,
-     0.5691405960958381,
-     0.7308269235631777,
-     0.9990528018713687,
-     0.8866406940256101,
-     0.7974574225367237,
-     0.8000516420437955,
-     0.10197610970735685,
-     0.2721243246912351,
-     1.1423341011108574,
-     0.5873311482356282,
-     0.5352886433075985,
-     0.7027920238626004,
-     0.20831073711631404,
-     1.0009749395079706,
-     0.5442944265492332,
-     0.10248782196792203,
-     1.106862785857086,
-     0.6234463627410507,
-     0.668146852321437,
-     1.6166790761830372,
-     1.0303382007178146,
-     0.6606273272777173,
-     1.3150766909840794,
-     1.080266900089635,
-     1.0328931950936064,
-     0.8567116455613505,
-     1.0158129767040072,
-     0.7284315144841165,
-     0.40310300370717267,
-     0.7260234968050152,
-     0.4499665993588908,
-     0.5455805378627694,
-     0.8319620027096954,
-     0.6418114186389008,
-     0.5048840079254759,
-     0.745535140827914,
-     1.087120896760965,
-     1.0298111520916653,
-     0.5431455536396341,
-     0.7502823347274509,
-     1.4527553730434999,
-     2.093893010452597,
-     0.6075867345336685,
-     1.641998534649192,
-     1.9876500182522416,
-     0.3481655007803944,
-     1.7768433181083463,
-     0.19394072084700986,
-     0.2293923403496841,
-     0.42631712433591834,
-     0.189948992074399,
-     0.39782416919299124
+     0.41783864452108493,
+     0.3527856853593186,
+     0.214185953491349,
+     0.24527368202789862,
+     0.3263800841039124,
+     0.2940541985082247,
+     0.26506345734742487,
+     0.14628881369866534,
+     0.521823849696315,
+     1.4246400873219829,
+     1.134141723286344,
+     0.4388681144648362,
+     0.17191814218402893,
+     1.7533777147833145,
+     0.454448209508461,
+     0.12805754870741073,
+     0.6154874551879259,
+     0.8538269683289283,
+     0.06857827834319047,
+     0.6221163549009626,
+     0.45203032914963565,
+     0.521589486059882,
+     0.40247024218884647,
+     0.42033715534756144,
+     0.5931504894893345,
+     0.7616577527892378,
+     1.0411990684212356,
+     0.924044718071552,
+     0.8310991410019004,
+     0.8338028008374805,
+     0.10627809684296582,
+     0.28360422275233477,
+     1.190524864826487,
+     0.6121084323593609,
+     0.557870450595161,
+     0.7324401664946525,
+     0.21709858079710662,
+     1.0333955081814632,
+     0.5619235740313996,
+     0.10580729914878027,
+     1.142712955071764,
+     0.6436391616011508,
+     0.6897874549526206,
+     1.6690416808234236,
+     1.0637098158051157,
+     0.6820243800771819,
+     1.3576706985742357,
+     1.115255655389815,
+     1.066347563871686,
+     0.8844596716527482,
+     1.0487141344361333,
+     0.7520246765176006,
+     0.41615910341392803,
+     0.7495386655746811,
+     0.46454056366059804,
+     0.5632513411931659,
+     0.8589084128324548,
+     0.6625990431359159,
+     0.5212366916990997,
+     0.7696822720673777,
+     1.1223316461001562,
+     1.0631656966055645,
+     0.5607374902870508,
+     0.7745832227891404,
+     1.4998086542781865,
+     2.1617120930898643,
+     0.6272658560326889,
+     1.6951812110112352,
+     2.0520279975324134,
+     0.3594422301791745,
+     1.8343934809976234,
+     0.20022226518007558,
+     0.23682212688073928,
+     0.44012510599529175,
+     0.19610124833871248,
+     0.4107092927742433
     ]
    },
    "labour_demand": {
-    "label": "1956-02",
+    "label": "1956-10",
     "person_days_by_taluk": [
-     29325.65714173793,
-     24759.969402108163,
-     15032.462695887789,
-     17214.329022357437,
-     22906.714277932086,
-     20637.948929842445,
-     18603.257915226197,
-     10267.158508317803,
-     36623.77213126277,
-     102144.7222500221,
-     81316.39166142778,
-     31466.236318443574,
-     12326.292822587538,
-     125714.75509480182,
-     32583.307566839747,
-     9181.548982891174,
-     43641.4901930082,
-     60541.0897505224,
-     4862.5820665247,
-     44111.51612022811,
-     32051.469140833735,
-     36983.600963415825,
-     28537.38281651779,
-     29804.246517512816,
-     42057.674858902,
-     54005.77878330779,
-     73826.81572218343,
-     65519.91947473207,
-     58929.56014900026,
-     59121.26469668056,
-     7535.70926914784,
-     20109.119693045097,
-     84414.8467607578,
-     43401.898645866524,
-     39556.123513815844,
-     51934.08910874051,
-     15393.499095574727,
-     74093.02749302695,
-     40289.142433912595,
-     7586.236888710069,
-     81930.93711599802,
-     46148.03695056193,
-     49456.805704612205,
-     119667.97819924579,
-     76266.52138806424,
-     48900.20398182312,
-     97343.10977697202,
-     79962.28673566206,
-     76455.64427322173,
-     63414.53417342826,
-     75191.35179118461,
-     53919.128341003925,
-     29838.03166029159,
-     53740.8847975751,
-     33306.915389540234,
-     40384.341501493414,
-     61582.54428449891,
-     47507.43421201509,
-     37371.94929015907,
-     55185.15349997979,
-     80469.6254748872,
-     76227.50879463543,
-     40204.10187124001,
-     55536.5448827511,
-     107534.20445117701,
-     154991.76479601153,
-     44974.09360551039,
-     121542.14633093096,
-     147127.5669711271,
-     25771.510357817348,
-     131523.4733889705,
-     14355.659262357129,
-     16979.81868414559,
-     31556.360871228248,
-     14060.18805921278,
-     29447.287781146486
+     30251.749681584282,
+     25541.879346676156,
+     15507.181863846909,
+     17757.9506574674,
+     23630.099165870102,
+     21289.68711423439,
+     19190.741370033702,
+     10591.391273299574,
+     37780.33622760565,
+     103477.04539225165,
+     82377.04078814365,
+     31876.6656967066,
+     12487.070636885506,
+     127354.51360452246,
+     33008.30744706287,
+     9301.308378403335,
+     44630.022139613015,
+     61912.417838449335,
+     4972.72536581372,
+     45110.694716219434,
+     32777.473249337076,
+     37821.32375636202,
+     29183.788667048037,
+     30479.348345996368,
+     43010.33149400021,
+     55229.07426181839,
+     75499.08139264342,
+     67004.02401042283,
+     60264.385164118314,
+     60460.432049075665,
+     7706.402096545198,
+     20564.615303913575,
+     86326.94399716536,
+     44385.00355738526,
+     40452.1170191778,
+     53110.45833845201,
+     15742.180260189169,
+     75059.45877828887,
+     40814.65325486226,
+     7685.1878550118245,
+     82999.60205707065,
+     46749.96817366715,
+     50101.894802996736,
+     121228.86566583873,
+     77261.30260812519,
+     49538.03305404143,
+     98612.8031594162,
+     81005.27361522641,
+     77452.89231477937,
+     64241.68069232682,
+     76172.10905284429,
+     54622.42167731283,
+     30227.22357568275,
+     54441.85321691687,
+     33741.353637471904,
+     40911.09405004352,
+     62385.79527094522,
+     48127.09671277247,
+     37859.40974638933,
+     55904.960216332154,
+     81519.22981963556,
+     77221.78115452311,
+     40728.50346689461,
+     56260.934967298446,
+     108936.82522311334,
+     157013.39753967174,
+     45560.71251632158,
+     123127.47948124864,
+     149046.62316921196,
+     26107.660664006286,
+     133238.99782804647,
+     14542.907087167738,
+     17201.29469274812,
+     31967.965787734596,
+     14243.581909846946,
+     29831.38303465046
     ]
    },
    "area": {
     "rubber": {
-     "planted_ha": 80306.7743969975,
-     "base_planted_ha": 62108.84083333335,
-     "bearing_ha": 44524.297222143716
+     "planted_ha": 86967.04759812973,
+     "base_planted_ha": 63632.984166666676,
+     "bearing_ha": 44069.952780281674
     },
     "tea": {
-     "planted_ha": 34181.56980260816,
-     "base_planted_ha": 33832.386450000005,
-     "bearing_ha": 33396.92244169388
+     "planted_ha": 34735.22216093558,
+     "base_planted_ha": 33898.62705000001,
+     "bearing_ha": 33367.698547557244
     },
     "coffee": {
-     "planted_ha": 18522.67186972763,
-     "base_planted_ha": 17529.92966666667,
-     "bearing_ha": 16235.034523133056
+     "planted_ha": 19451.64243053669,
+     "base_planted_ha": 17734.360333333338,
+     "bearing_ha": 16126.904449297792
     }
    }
   },
@@ -3988,26 +3952,26 @@
   },
   "migration": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "moved": {
-     "rural_to_town": 3932.0113023332565,
-     "town_to_city": 3438.488257242
+     "rural_to_town": 4000.916706402907,
+     "town_to_city": 3518.2981408778164
     },
-    "factor": 1.0086745266413732,
-    "urban_share": 0.1364186635045639,
-    "town_share": 0.06781106775413813,
-    "city_share": 0.06860759575042577
+    "factor": 1.010678550748019,
+    "urban_share": 0.1382406860539515,
+    "town_share": 0.0680458551302263,
+    "city_share": 0.0701948309237252
    }
   },
   "firms_agent": {
    "spend": {
-    "label": "1956-02",
+    "label": "1956-10",
     "lakh": {
      "modern_mfg": 3.75,
      "plantations": 1.6667,
      "cashew": 0.3333,
      "coconut_coir": 0.0,
-     "state_enterprises": 0.0
+     "state_enterprises": 0.8333
     }
    },
    "stock": {
@@ -4017,19 +3981,19 @@
     "coconut_coir": 16.0
    },
    "hurdle": {
-    "label": "1956-02",
-    "hurdle": 0.15098,
+    "label": "1956-10",
+    "hurdle": 0.13516,
     "by_sector": {
-     "modern_mfg": 0.15098,
-     "plantations": 0.15098,
-     "cashew": 0.15098,
-     "coconut_coir": 0.15098
+     "modern_mfg": 0.13559,
+     "plantations": 0.13498,
+     "cashew": 0.13494,
+     "coconut_coir": 0.13514
     },
     "risks": {
      "power": 0.0,
      "credit": 0.055,
      "policy": 0.0,
-     "riot": 0.23482
+     "riot": 0.10108
     },
     "strike_risk": {
      "modern_mfg": 0.0,
@@ -4039,55 +4003,55 @@
     }
    },
    "light": {
-    "label": "1956-02",
-    "units": 1254.0,
-    "jobs_k": 37.62,
-    "extra_jobs_k": 4.62,
-    "gap": -0.00121,
-    "hurdle": 0.15098,
-    "ret": 0.14977,
-    "income_index": 0.99769
+    "label": "1956-10",
+    "units": 1410.0,
+    "jobs_k": 42.3,
+    "extra_jobs_k": 9.3,
+    "gap": 0.01167,
+    "hurdle": 0.13637,
+    "ret": 0.14804,
+    "income_index": 0.98038
    }
   },
   "econ_m": {
    "sector_month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "sectors": {
      "rice_food": {
-      "utilisation": 1.152595,
-      "value_lakh": 1068.05,
+      "utilisation": 0.847405,
+      "value_lakh": 810.691,
       "demand": 1.0,
-      "wage_lakh": 534.025,
+      "wage_lakh": 405.346,
       "export_lakh": 0.0,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 534.025
+      "surplus_lakh": 405.346
      },
      "plantations": {
-      "utilisation": 1.004147,
-      "value_lakh": 1005.421,
-      "demand": 1.004147,
-      "wage_lakh": 452.439,
-      "export_lakh": 412.654,
-      "export_duty_lakh": 6.67,
-      "surplus_lakh": 546.312
+      "utilisation": 1.003824,
+      "value_lakh": 988.807,
+      "demand": 1.003824,
+      "wage_lakh": 444.963,
+      "export_lakh": 384.034,
+      "export_duty_lakh": 1.093,
+      "surplus_lakh": 542.751
      },
      "coconut_coir": {
-      "utilisation": 1.01532,
-      "value_lakh": 767.613,
-      "demand": 1.01532,
-      "wage_lakh": 422.187,
-      "export_lakh": 278.813,
+      "utilisation": 1.01571,
+      "value_lakh": 767.908,
+      "demand": 1.01571,
+      "wage_lakh": 422.349,
+      "export_lakh": 284.984,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 345.426
+      "surplus_lakh": 345.559
      },
      "cashew": {
-      "utilisation": 1.014553,
-      "value_lakh": 173.388,
-      "demand": 1.014553,
-      "wage_lakh": 130.041,
-      "export_lakh": 147.38,
+      "utilisation": 1.014431,
+      "value_lakh": 173.367,
+      "demand": 1.014431,
+      "wage_lakh": 130.026,
+      "export_lakh": 147.362,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 43.347
+      "surplus_lakh": 43.342
      },
      "fisheries": {
       "utilisation": 1.0,
@@ -4099,58 +4063,58 @@
       "surplus_lakh": 17.997
      },
      "forestry_mining": {
-      "utilisation": 0.989667,
-      "value_lakh": 89.381,
-      "demand": 0.989667,
-      "wage_lakh": 35.752,
-      "export_lakh": 27.038,
+      "utilisation": 0.987172,
+      "value_lakh": 89.155,
+      "demand": 0.987172,
+      "wage_lakh": 35.662,
+      "export_lakh": 26.969,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 53.628
+      "surplus_lakh": 53.493
      },
      "other_traditional": {
-      "utilisation": 0.997217,
-      "value_lakh": 283.675,
-      "demand": 0.997217,
-      "wage_lakh": 212.756,
-      "export_lakh": 42.551,
+      "utilisation": 1.006865,
+      "value_lakh": 286.42,
+      "demand": 1.006865,
+      "wage_lakh": 214.815,
+      "export_lakh": 42.963,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 70.919
+      "surplus_lakh": 71.605
      },
      "modern_mfg": {
-      "utilisation": 0.949481,
-      "value_lakh": 54.631,
-      "demand": 0.949481,
-      "wage_lakh": 32.779,
-      "export_lakh": 1.912,
+      "utilisation": 0.931891,
+      "value_lakh": 53.619,
+      "demand": 0.931891,
+      "wage_lakh": 32.172,
+      "export_lakh": 1.877,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 21.853
+      "surplus_lakh": 21.448
      },
      "construction_utilities": {
-      "utilisation": 0.960811,
-      "value_lakh": 61.436,
-      "demand": 0.960811,
-      "wage_lakh": 39.933,
+      "utilisation": 0.936705,
+      "value_lakh": 59.894,
+      "demand": 0.936705,
+      "wage_lakh": 38.931,
       "export_lakh": 0.0,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 21.502
+      "surplus_lakh": 20.963
      },
      "trade_transport_tourism": {
-      "utilisation": 0.953495,
-      "value_lakh": 648.908,
-      "demand": 0.953495,
-      "wage_lakh": 454.236,
+      "utilisation": 0.93754,
+      "value_lakh": 638.05,
+      "demand": 0.93754,
+      "wage_lakh": 446.635,
       "export_lakh": 0.0,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 194.672
+      "surplus_lakh": 191.415
      },
      "finance_realestate": {
-      "utilisation": 0.993655,
-      "value_lakh": 140.675,
-      "demand": 0.993655,
-      "wage_lakh": 56.27,
+      "utilisation": 0.992231,
+      "value_lakh": 140.473,
+      "demand": 0.992231,
+      "wage_lakh": 56.189,
       "export_lakh": 0.0,
       "export_duty_lakh": 0.0,
-      "surplus_lakh": 84.405
+      "surplus_lakh": 84.284
      },
      "public_admin_edu_health": {
       "utilisation": 1.0,
@@ -4173,7 +4137,7 @@
     }
    },
    "inputs_applied": {
-    "label": "1956-02",
+    "label": "1956-10",
     "applied": {
      "power_modern_mfg": {
       "modern_mfg": 1.0
@@ -4197,112 +4161,112 @@
       "public_admin_edu_health": 1.0
      },
      "io_trade_transport_tourism": {
-      "trade_transport_tourism": 0.995155
+      "trade_transport_tourism": 0.994068
      },
      "io_modern_mfg": {
-      "modern_mfg": 0.990966
+      "modern_mfg": 0.988078
      },
      "io_forestry_mining": {
-      "forestry_mining": 0.989667
+      "forestry_mining": 0.987172
      },
      "io_finance_realestate": {
-      "finance_realestate": 0.993655
+      "finance_realestate": 0.992231
      },
      "io_coconut_coir": {
-      "coconut_coir": 0.99968
+      "coconut_coir": 1.0
      },
      "io_plantations": {
-      "plantations": 0.99829
+      "plantations": 0.997945
      },
      "io_cashew": {
-      "cashew": 0.998925
+      "cashew": 0.998741
      },
      "promo_coir": {
-      "coconut_coir": 1.015645
+      "coconut_coir": 1.01571
      },
      "promo_cashew": {
-      "cashew": 1.015645
+      "cashew": 1.01571
      },
      "promo_plantations": {
-      "plantations": 1.005867
+      "plantations": 1.005891
      },
      "user_cost": {
       "construction_utilities": 1.0,
       "modern_mfg": 1.0
      },
      "credit_supply": {
-      "trade_transport_tourism": 0.960811,
-      "modern_mfg": 0.960811,
-      "construction_utilities": 0.960811
+      "trade_transport_tourism": 0.936705,
+      "modern_mfg": 0.936705,
+      "construction_utilities": 0.936705
      },
      "india_growth": {
-      "modern_mfg": 0.997217,
-      "other_traditional": 0.997217,
-      "trade_transport_tourism": 0.997217
+      "modern_mfg": 1.006865,
+      "other_traditional": 1.006865,
+      "trade_transport_tourism": 1.006865
      },
      "crop_value_output": {
-      "rice_food": 1.001753,
+      "rice_food": 1.034215,
       "coconut_coir": 1.0,
       "cashew": 1.0
      },
      "plantation_output": {
-      "plantations": 1.042855
+      "plantations": 1.025953
      }
     },
     "events": []
    },
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
-    "output_value_crore": 48.26631178232785,
+    "output_value_crore": 45.41839217809543,
     "utilisation": [
-     1.152595,
-     1.004147,
-     1.01532,
-     1.014553,
+     0.847405,
+     1.003824,
+     1.01571,
+     1.014431,
      1.0,
-     0.989667,
-     0.997217,
-     0.949481,
-     0.960811,
-     0.953495,
-     0.993655,
+     0.987172,
+     1.006865,
+     0.931891,
+     0.936705,
+     0.93754,
+     0.992231,
      1.0,
      1.0
     ],
-    "import_other_plan_lakh": 648.746191360197
+    "import_other_plan_lakh": 928.9988398832799
    },
    "exports": {
-    "label": "1956-02",
-    "total_lakh": 915.7465,
+    "label": "1956-10",
+    "total_lakh": 893.5881,
     "lines": {
      "pepper": {
-      "lakh": 102.5529,
+      "lakh": 100.8583,
       "by_partner": {
-       "india": 33.8425,
+       "india": 33.2833,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 68.7105
+       "rest_of_world": 67.5751
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "coconut_oil": {
-      "lakh": 50.4477,
+      "lakh": 56.5313,
       "by_partner": {
-       "india": 49.4387,
-       "ceylon": 1.009,
+       "india": 55.4007,
+       "ceylon": 1.1306,
        "gulf": 0.0,
        "rest_of_world": 0.0
       },
-      "price_factor": 0.93886,
+      "price_factor": 1.051675,
       "volume_factor": 1.0
      },
      "copra": {
-      "lakh": 11.5142,
+      "lakh": 11.5186,
       "by_partner": {
-       "india": 11.2839,
-       "ceylon": 0.2303,
+       "india": 11.2882,
+       "ceylon": 0.2304,
        "gulf": 0.0,
        "rest_of_world": 0.0
       },
@@ -4310,47 +4274,47 @@
       "volume_factor": 1.0
      },
      "coir": {
-      "lakh": 124.7371,
+      "lakh": 124.7851,
       "by_partner": {
-       "india": 18.7106,
+       "india": 18.7178,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 106.0265
+       "rest_of_world": 106.0673
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "rubber": {
-      "lakh": 108.1614,
+      "lakh": 83.0386,
       "by_partner": {
-       "india": 102.7533,
-       "ceylon": 2.1632,
+       "india": 78.8866,
+       "ceylon": 1.6608,
        "gulf": 0.0,
-       "rest_of_world": 3.2448
+       "rest_of_world": 2.4912
       },
-      "price_factor": 1.140713,
-      "volume_factor": 1.103017,
-      "tonnes": 1871.442
+      "price_factor": 0.917285,
+      "volume_factor": 1.070774,
+      "tonnes": 1781.866
      },
      "tea": {
-      "lakh": 145.0003,
+      "lakh": 144.2878,
       "by_partner": {
-       "india": 43.5001,
+       "india": 43.2863,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 101.5002
+       "rest_of_world": 101.0014
       },
       "price_factor": 1.0,
-      "volume_factor": 0.961457,
-      "tonnes": 2224.096
+      "volume_factor": 0.972807,
+      "tonnes": 2212.421
      },
      "cashew": {
-      "lakh": 147.38,
+      "lakh": 147.3623,
       "by_partner": {
-       "india": 14.738,
+       "india": 14.7362,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 132.642
+       "rest_of_world": 132.6261
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
@@ -4367,44 +4331,44 @@
       "volume_factor": 1.0
      },
      "coffee": {
-      "lakh": 6.1656,
+      "lakh": 5.9143,
       "by_partner": {
-       "india": 5.5491,
+       "india": 5.3229,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 0.6166
+       "rest_of_world": 0.5914
       },
-      "price_factor": 1.015212,
-      "volume_factor": 1.006747,
-      "tonnes": 364.186
+      "price_factor": 0.986755,
+      "volume_factor": 1.01026,
+      "tonnes": 358.673
      },
      "cardamom": {
-      "lakh": 28.1518,
+      "lakh": 27.6866,
       "by_partner": {
-       "india": 8.4455,
-       "ceylon": 1.4076,
-       "gulf": 1.4076,
-       "rest_of_world": 16.8911
+       "india": 8.306,
+       "ceylon": 1.3843,
+       "gulf": 1.3843,
+       "rest_of_world": 16.612
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "spices_other": {
-      "lakh": 22.622,
+      "lakh": 22.2482,
       "by_partner": {
-       "india": 14.7043,
-       "ceylon": 1.1311,
+       "india": 14.4613,
+       "ceylon": 1.1124,
        "gulf": 0.0,
-       "rest_of_world": 6.7866
+       "rest_of_world": 6.6744
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "coconut_other": {
-      "lakh": 92.1135,
+      "lakh": 92.149,
       "by_partner": {
-       "india": 90.2713,
-       "ceylon": 1.8423,
+       "india": 90.306,
+       "ceylon": 1.843,
        "gulf": 0.0,
        "rest_of_world": 0.0
       },
@@ -4412,45 +4376,45 @@
       "volume_factor": 1.0
      },
      "timber": {
-      "lakh": 8.0443,
+      "lakh": 8.024,
       "by_partner": {
-       "india": 6.4354,
-       "ceylon": 0.4022,
+       "india": 6.4192,
+       "ceylon": 0.4012,
        "gulf": 0.0,
-       "rest_of_world": 1.2066
+       "rest_of_world": 1.2036
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "mineral_sands": {
-      "lakh": 18.9934,
+      "lakh": 18.9455,
       "by_partner": {
-       "india": 1.8993,
+       "india": 1.8946,
        "ceylon": 0.0,
        "gulf": 0.0,
-       "rest_of_world": 17.094
+       "rest_of_world": 17.051
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "traditional_mfg": {
-      "lakh": 42.5513,
+      "lakh": 42.963,
       "by_partner": {
-       "india": 25.5308,
-       "ceylon": 10.6378,
+       "india": 25.7778,
+       "ceylon": 10.7407,
        "gulf": 0.0,
-       "rest_of_world": 6.3827
+       "rest_of_world": 6.4444
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
      },
      "manufactures": {
-      "lakh": 1.9121,
+      "lakh": 1.8767,
       "by_partner": {
-       "india": 1.2429,
-       "ceylon": 0.1912,
-       "gulf": 0.0956,
-       "rest_of_world": 0.3824
+       "india": 1.2198,
+       "ceylon": 0.1877,
+       "gulf": 0.0938,
+       "rest_of_world": 0.3753
       },
       "price_factor": 1.0,
       "volume_factor": 1.0
@@ -4460,55 +4424,55 @@
   },
   "capacity_state": {
    "index": {
-    "constitution": 1.00998,
-    "community": 1.00998,
-    "social": 1.00998,
-    "foreign": 1.00998,
-    "defence": 1.00998,
-    "tax": 1.00998,
-    "land": 1.00998,
-    "trade": 1.00998,
-    "money": 1.00998,
-    "education": 1.00261,
-    "language": 1.00261,
-    "media": 1.00261,
-    "science": 1.00261,
-    "health": 1.00335,
-    "transport": 1.42145,
-    "power": 1.42145,
-    "industry": 1.42145,
-    "spending": 1.42145,
-    "food": 1.30735,
-    "labour": 1.30735
+    "constitution": 1.01966,
+    "community": 1.01966,
+    "social": 1.01966,
+    "foreign": 1.01966,
+    "defence": 1.01966,
+    "tax": 1.01966,
+    "land": 1.01966,
+    "trade": 1.01966,
+    "money": 1.01966,
+    "education": 1.008,
+    "language": 1.008,
+    "media": 1.008,
+    "science": 1.008,
+    "health": 1.00777,
+    "transport": 1.5,
+    "power": 1.5,
+    "industry": 1.5,
+    "spending": 1.5,
+    "food": 1.40635,
+    "labour": 1.40635
    },
    "staff": {
-    "label": "1956-02",
+    "label": "1956-10",
     "stock": {
-     "administration": 1.01535,
-     "revenue": 1.01535,
-     "education": 1.00814,
-     "health": 1.00891,
-     "works": 1.42898,
-     "food": 1.31428
+     "administration": 1.02519,
+     "revenue": 1.02519,
+     "education": 1.01343,
+     "health": 1.01317,
+     "works": 1.63401,
+     "food": 1.41734
     },
     "corruption": {
-     "administration": 0.30899,
-     "revenue": 0.30899,
-     "education": 0.30933,
-     "health": 0.30936,
-     "works": 0.30896,
-     "food": 0.30897
+     "administration": 0.30917,
+     "revenue": 0.30917,
+     "education": 0.3091,
+     "health": 0.30905,
+     "works": 0.31629,
+     "food": 0.31318
     }
    }
   },
   "capacity": {
    "stocks": {
-    "label": "1956-02",
+    "label": "1956-10",
     "stocks": {
-     "teachers": 27459.29,
-     "beds": 7019.298,
-     "dispensaries": 241.145,
-     "roads": 8033.341
+     "teachers": 27551.686,
+     "beds": 7033.995,
+     "dispensaries": 241.79,
+     "roads": 8135.491
     },
     "units": {
      "teachers": "teachers",
@@ -4518,17 +4482,17 @@
     },
     "relief_excluded_lakh": 10.119,
     "pipeline": {
-     "teachers": 1241.7073,
-     "beds": 625.9398,
-     "dispensaries": 8.2286,
-     "roads": 866.2601
+     "teachers": 1240.0381,
+     "beds": 635.8218,
+     "dispensaries": 8.2038,
+     "roads": 959.088
     }
    },
    "index": {
-    "teachers": 1.0058348103356671,
-    "beds": 1.0027568281025354,
-    "dispensaries": 1.0047691336104045,
-    "roads": 1.0711120699714287
+    "teachers": 1.009219254086873,
+    "beds": 1.004856474221662,
+    "dispensaries": 1.0074596945960574,
+    "roads": 1.084732094226432
    }
   },
   "transport": {
@@ -4727,9 +4691,9 @@
   },
   "community": {
    "pressure": {
-    "org:nss": 0.803454,
+    "org:nss": 0.34586,
     "org:sndp": 0.0,
-    "org:church-syro-malabar": 0.253219,
+    "org:church-syro-malabar": 0.109002,
     "org:church-latin": 0.0,
     "org:church-orthodox": 0.0,
     "org:muslim-league": 0.0,
@@ -4749,9 +4713,9 @@
     "org:kerala-brahmana-sabha": "Loyalist"
    },
    "tension": {
-    "savarna": 0.160691,
+    "savarna": 0.069172,
     "avarna": 0.0,
-    "christian": 0.050644,
+    "christian": 0.0218,
     "muslim": 0.0,
     "bonded": 0.0
    },
@@ -4759,62 +4723,62 @@
   },
   "identity": {
    "state": {
-    "label": "1956-02",
+    "label": "1956-10",
     "national": {
-     "travancore": 0.73053,
-     "cochin": 0.69076,
-     "malabar": 0.61444,
-     "canara": 0.30344
+     "travancore": 0.73288,
+     "cochin": 0.6946,
+     "malabar": 0.62207,
+     "canara": 0.28582
     },
     "grievance": {
-     "travancore": 0.03496,
-     "cochin": 0.03557,
-     "malabar": 0.03055,
-     "canara": 0.54752
+     "travancore": 0.03583,
+     "cochin": 0.03646,
+     "malabar": 0.03127,
+     "canara": 0.57933
     },
     "fired": []
    },
    "pressure": {
-    "travancore": 0.2789,
-    "cochin": 0.32024,
-    "malabar": 0.39734,
-    "canara": 1.07795
+    "travancore": 0.27669,
+    "cochin": 0.31654,
+    "malabar": 0.38974,
+    "canara": 1.12793
    }
   },
   "rbk": {
    "sheet": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
-    "reserves_lakh": 4929.068953,
-    "securities_lakh": 1440.335668,
-    "notes_lakh": 4616.899881,
-    "bank_balances_lakh": 1845.479622,
-    "gov_deposits_lakh": -369.697499,
-    "fund_lakh": 276.722618,
-    "backing_pct": 106.761,
+    "reserves_lakh": 5632.519402,
+    "securities_lakh": 1469.60051,
+    "notes_lakh": 4993.969934,
+    "bank_balances_lakh": 1981.15952,
+    "gov_deposits_lakh": -151.475777,
+    "fund_lakh": 278.466235,
+    "backing_pct": 112.786,
     "net_lakh": 0.0,
-    "imports_lakh": 1100.435,
-    "cover_months": 5.0225,
-    "imports_nonindia_lakh": 528.904,
-    "cover_nonindia_months": 9.1522
+    "imports_lakh": 782.695,
+    "cover_months": 6.6226,
+    "imports_nonindia_lakh": 362.215,
+    "cover_nonindia_months": 12.596
    }
   },
   "ledger": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "net_lending": {
-     "hh": 175.23841488899143,
-     "firm": -285.6269261619561,
+     "hh": 160.85840411186177,
+     "firm": 49.36121433010957,
      "se": 0.0,
      "coop": 0.0,
-     "bank": 7.10253285255118,
-     "rbk": 0.974527,
-     "gov": 3.2964786809798796,
-     "row": 99.01497273943374
+     "bank": 6.624886250794916,
+     "rbk": 1.008929,
+     "gov": -21.28620216441784,
+     "row": -196.56723152834715
     },
     "opening_note": "",
     "i3_gaps": {
-     "hh": 0.0,
+     "hh": -0.0,
      "firm": 0.0,
      "se": 0.0,
      "coop": 0.0,
@@ -4828,7 +4792,7 @@
       "institution": "gov",
       "sub": "industry_jv",
       "instrument": "deposits",
-      "amount_lakh": -32.17
+      "amount_lakh": -13.45
      }
     ],
     "overdrafts": [
@@ -4836,67 +4800,70 @@
       "institution": "rbk",
       "sub": "gov_treasury",
       "instrument": "deposits",
-      "amount_lakh": -369.7
+      "amount_lakh": -151.48
      },
      {
       "institution": "gov",
       "sub": "treasury",
       "instrument": "deposits",
-      "amount_lakh": -369.7
+      "amount_lakh": -151.48
      }
     ],
     "legs": {
-     "interest:market_loans": 9.379992,
-     "repay": 23.44998,
-     "interest:ways_means": 0.974527,
-     "import": 3145.870832,
-     "loan": 67.147256,
-     "sales:ration": 737.310551,
-     "trade:ration_procurement": 341.70172,
-     "bank_repay": 39.583827,
-     "interest:bank_loans": 9.93274,
-     "interest:bank_deposits": 7.606749,
-     "wage:firms_agent": 8.554454,
-     "sales:firms_agent": 9.832,
-     "tax:export_duty": 43.96428,
-     "fund": 24.913092,
-     "wage:private": 3324.913503,
+     "interest:market_loans": 10.917204,
+     "repay": 27.29301,
+     "interest:ways_means": 1.008929,
+     "import": 2346.78814,
+     "loan": 140.579221,
+     "sales:ration": 749.722373,
+     "trade:ration_procurement": 731.242293,
+     "bank_credit": 8.765776,
+     "interest:bank_loans": 8.484615,
+     "interest:bank_deposits": 7.327216,
+     "wage:firms_agent": 12.354888,
+     "sales:firms_agent": 14.2,
+     "gov_purchase:firms_agent": 2.499999,
+     "tax:export_duty": 1.356517,
+     "fund": 0.768693,
+     "fund_release": 1.954158,
+     "transfer:fund_release": 4.67454,
+     "wage:private": 3125.382489,
      "wage:public": 358.444681,
-     "tax:direct": 84.224276,
-     "tax:indirect": 664.67694,
+     "tax:direct": 79.403,
+     "tax:indirect": 659.338847,
      "gov_purchase:budget": 299.690381,
      "tax:state_enterprises": 20.020396,
      "services:foreign": 6.166504,
-     "export": 2747.239421,
+     "export": 2680.764386,
      "transfer:remittance": 266.271789,
-     "consumption:rice": 1374.650862,
-     "consumption:other_food": 1607.192756,
-     "consumption:clothing": 489.988309,
-     "consumption:fuel_light": 308.537261,
-     "consumption:housing_services": 708.474641,
-     "consumption:other": 976.183558,
-     "profit:drawings": 2511.641952
+     "consumption:rice": 1299.463363,
+     "consumption:other_food": 1534.847364,
+     "consumption:clothing": 448.780743,
+     "consumption:fuel_light": 292.144227,
+     "consumption:housing_services": 648.393973,
+     "consumption:other": 881.021367,
+     "profit:drawings": 2334.37308
     },
     "missing_legs": {},
     "owner_conflicts": {
      "owner_drift": {},
      "others": {
       "rbk_reserves|econ": {
-       "ledger": 4929.069,
+       "ledger": 5632.519,
        "other": 2266.418,
-       "diff": 2662.651,
+       "diff": 3366.102,
        "owner": "money"
       },
       "rbk_notes|econ": {
-       "ledger": 4616.9,
+       "ledger": 4993.97,
        "other": 2266.418,
-       "diff": 2350.482,
+       "diff": 2727.552,
        "owner": "money"
       }
      }
     },
     "econ_m_inputs": {
-     "label": "1956-01",
+     "label": "1956-09",
      "applied": {
       "power_modern_mfg": {
        "modern_mfg": 1.0
@@ -4920,56 +4887,56 @@
        "public_admin_edu_health": 1.0
       },
       "io_trade_transport_tourism": {
-       "trade_transport_tourism": 0.995725
+       "trade_transport_tourism": 0.994058
       },
       "io_modern_mfg": {
-       "modern_mfg": 0.992341
+       "modern_mfg": 0.988197
       },
       "io_forestry_mining": {
-       "forestry_mining": 0.990926
+       "forestry_mining": 0.987264
       },
       "io_finance_realestate": {
-       "finance_realestate": 0.994449
+       "finance_realestate": 0.992197
       },
       "io_coconut_coir": {
-       "coconut_coir": 0.999581
+       "coconut_coir": 1.0
       },
       "io_plantations": {
-       "plantations": 0.998482
+       "plantations": 0.997917
       },
       "io_cashew": {
-       "cashew": 0.99905
+       "cashew": 0.998731
       },
       "promo_coir": {
-       "coconut_coir": 1.015828
+       "coconut_coir": 1.014412
       },
       "promo_cashew": {
-       "cashew": 1.015828
+       "cashew": 1.014412
       },
       "promo_plantations": {
-       "plantations": 1.005935
+       "plantations": 1.005405
       },
       "user_cost": {
        "construction_utilities": 1.0,
        "modern_mfg": 1.0
       },
       "credit_supply": {
-       "trade_transport_tourism": 0.954113,
-       "modern_mfg": 0.954113,
-       "construction_utilities": 0.954113
+       "trade_transport_tourism": 0.937314,
+       "modern_mfg": 0.937314,
+       "construction_utilities": 0.937314
       },
       "india_growth": {
-       "modern_mfg": 0.995994,
-       "other_traditional": 0.995994,
-       "trade_transport_tourism": 0.995994
+       "modern_mfg": 1.005673,
+       "other_traditional": 1.005673,
+       "trade_transport_tourism": 1.005673
       },
       "crop_value_output": {
-       "rice_food": 1.001753,
+       "rice_food": 1.034215,
        "coconut_coir": 1.0,
        "cashew": 1.0
       },
       "plantation_output": {
-       "plantations": 1.045134
+       "plantations": 1.027126
       }
      },
      "events": []
@@ -4977,12 +4944,12 @@
     "i5": {
      "population": {
       "values": {
-       "demography": 20057618.341336,
-       "population": 20112300.585453
+       "demography": 20411700.441287,
+       "population": 20501473.624509
       },
       "diffs": {
        "demography~population": {
-        "rel": 0.0027188458070500176,
+        "rel": 0.004378864898504815,
         "fail": true
        }
       }
@@ -5002,22 +4969,22 @@
        "demography",
        "population"
       ],
-      "rel": 0.0027188458070500176,
+      "rel": 0.004378864898504815,
       "known": true
      }
     ],
     "indicators": {
-     "ledger_gov_net_lending_lakh": 3.3,
-     "ledger_rbk_reserves_lakh": 4929.07,
-     "ledger_fund_lakh": 276.7
+     "ledger_gov_net_lending_lakh": -21.29,
+     "ledger_rbk_reserves_lakh": 5632.52,
+     "ledger_fund_lakh": 278.5
     },
     "rebase": null
    },
    "balances": {
     "hh": {
      "main": {
-      "currency": 4102.032403692745,
-      "deposits": 4374.391784254154
+      "currency": 4549.4604155699335,
+      "deposits": 5145.3510232778
      },
      "coop": {
       "deposits": 106.26,
@@ -5029,9 +4996,9 @@
     },
     "firm": {
      "main": {
-      "loans": 2210.8978037964835,
-      "deposits": 3581.8986577443284,
-      "currency": 514.8674768133274
+      "loans": 1951.8713081464668,
+      "deposits": 2916.4975285122746,
+      "currency": 444.5095175602528
      },
      "equity": {
       "equity": 2500.0
@@ -5049,59 +5016,59 @@
     },
     "bank": {
      "development_fund": {
-      "deposits": 182.89515032374882
+      "deposits": 145.24818512439046
      },
      "main": {
-      "gov_debt_dom": 1962.9074150000015,
-      "deposits": 7956.2904417470545,
-      "loans": 2127.559435699481
+      "gov_debt_dom": 2222.0982720000015,
+      "deposits": 8061.848551538648,
+      "loans": 1859.9545843622918
      },
      "at_rbk": {
-      "reserves": 1845.47962201519
+      "reserves": 1981.159520449135
      }
     },
     "rbk": {
      "main": {
-      "currency": 4616.899880933938,
-      "reserves": 4929.068953304214,
-      "gov_debt_dom": 499.4315759999998
+      "currency": 4993.969933558053,
+      "reserves": 5632.519401679937,
+      "gov_debt_dom": 536.5442369999996
      },
      "stabilisation_fund": {
-      "fund": 276.7226177285697
+      "fund": 278.4662348971131
      },
      "gov_treasury": {
-      "deposits": -369.6974993734692
+      "deposits": -151.47577722433667
      },
      "bank_balances": {
-      "reserves": 1845.47962201519
+      "reserves": 1981.159520449135
      }
     },
     "gov": {
      "stabilisation_fund": {
-      "fund": 276.7226177285697
+      "fund": 278.4662348971131
      },
      "edu_health": {
-      "deposits": 103.95667376931922
+      "deposits": 50.89994615794727
      },
      "industry_jv": {
-      "deposits": -32.1681479052586
+      "deposits": -13.451738382905807
      },
      "private_credit": {
-      "deposits": 111.10662420824345,
-      "loans": 95.48412208864073
+      "deposits": 107.79997709790422,
+      "loans": 104.06247777581336
      },
      "main": {
       "gov_debt_ext": 155.5639532596591,
-      "gov_debt_dom": 2462.338991000001,
+      "gov_debt_dom": 2758.6425090000007,
       "currency": 4.280827852198854e-07
      },
      "treasury": {
-      "deposits": -369.6974993734692
+      "deposits": -151.47577722433667
      }
     },
     "row": {
      "main": {
-      "reserves": 4929.068953304214,
+      "reserves": 5632.519401679937,
       "gov_debt_ext": 155.5639532596591
      }
     }
@@ -5109,7 +5076,7 @@
   },
   "builds": {
    "plantings": {
-    "label": "1956-02",
+    "label": "1956-10",
     "ha": {
      "rubber": 376.35798000000005,
      "tea": 60.702900000000014,
@@ -5174,7 +5141,7 @@
     "pfc": {
      "fact": "arranged",
      "line_lakh": 400.0,
-     "drawn_lakh": 58.800000000000026
+     "drawn_lakh": 126.00000000000007
     }
    },
    "debt_check": {
@@ -5191,475 +5158,475 @@
    "class_share": [
     [
      [
-      0.5821582758753667,
-      0.16651031448850379,
-      0.06617213607631582,
-      0.028480865891991693,
-      0.11808390609792928,
-      0.038594501569892685
+      0.5812976970116653,
+      0.16622915347474643,
+      0.0660927217003175,
+      0.028558611097128254,
+      0.11897169698653093,
+      0.03885011972961155
      ],
      [
-      0.2529033554203732,
-      0.2770696873809163,
-      0.27063837150644543,
-      0.08981006665107213,
-      0.06735728471125023,
-      0.042221234329942625
+      0.2525449793069673,
+      0.2766132429544453,
+      0.27033856438276027,
+      0.09008872961729845,
+      0.0678942977707785,
+      0.042520185967750146
      ],
      [
-      0.06184056649138311,
-      0.12323604132216937,
-      0.6978096162967097,
-      0.0815592073424246,
-      0.027958293669039277,
-      0.00759627487827398
+      0.0617719021058914,
+      0.12306172995180206,
+      0.6973070838862816,
+      0.08193382979311291,
+      0.028256563240481255,
+      0.0076688910224308885
      ],
      [
-      0.47245307821928423,
-      0.15573935228256464,
-      0.17671937997141743,
-      0.04919241322356239,
-      0.08503750454857723,
-      0.06085827175459411
+      0.47173014313432865,
+      0.15547086683637606,
+      0.1764952594514223,
+      0.049319917731962426,
+      0.08570897518717267,
+      0.061274837658737764
      ],
      [
-      0.26689556405777914,
-      0.3296613417244035,
-      0.18594366143738567,
-      0.04921975955570707,
-      0.058101785362014435,
-      0.11017788786271031
+      0.2665007480909984,
+      0.32910922260789416,
+      0.18571554131668694,
+      0.049336202651494604,
+      0.05849974600981991,
+      0.11083853932310603
      ]
     ],
     [
      [
-      0.4968323843256958,
-      0.22867627386743214,
-      0.06278502233822124,
-      0.027671553285044517,
-      0.14223644568369678,
-      0.041798320499909544
+      0.4961164169725256,
+      0.22830048951915533,
+      0.06271028071605747,
+      0.02773430112627856,
+      0.14311226764215157,
+      0.04202624402383169
      ],
      [
-      0.20359837892146296,
-      0.37393913931635303,
-      0.2162663354390246,
-      0.08546111421023178,
-      0.0785432706015213,
-      0.042191761511406446
+      0.2033333957290514,
+      0.3733611325778882,
+      0.21605124615986857,
+      0.08571339269198301,
+      0.07908630297853503,
+      0.04245452986267377
      ],
      [
-      0.051381974008376,
-      0.1889679026801394,
-      0.6313457577027023,
-      0.08714491777594811,
-      0.03322908950932312,
-      0.007930358323511095
+      0.05132660527625028,
+      0.18870384874335144,
+      0.6309259202875941,
+      0.08752220458017733,
+      0.03352623963577356,
+      0.007995181476853378
      ],
      [
-      0.4683507553130322,
-      0.22393985524021168,
-      0.06338137800733451,
-      0.05225616314805457,
-      0.12496823124738346,
-      0.06710361704398372
+      0.4677615807447535,
+      0.22361218025099952,
+      0.06331479738922437,
+      0.0523530236461324,
+      0.1255677772370298,
+      0.06739064073186049
      ],
      [
-      0.207477261276193,
-      0.43868905720587636,
-      0.13504370771287627,
-      0.046621469114005124,
-      0.0655577347213697,
-      0.1066107699696794
+      0.2071725358662796,
+      0.4379468191227588,
+      0.13488667391971387,
+      0.04674816128925232,
+      0.06599580541845775,
+      0.10725000438353761
      ]
     ],
     [
      [
-      0.3697302179466663,
-      0.31856708558237934,
-      0.0852453160417461,
-      0.032293587279877044,
-      0.15214902845267303,
-      0.04201476469665809
+      0.36922151751125304,
+      0.31808073007047377,
+      0.08513870107463016,
+      0.03233282777507477,
+      0.15301540504966527,
+      0.042210818518902876
      ],
      [
-      0.12424773634779566,
-      0.41474581734572763,
-      0.26895922046442494,
-      0.08364269439822218,
-      0.07282917965912783,
-      0.035575351784701635
+      0.12410824718395433,
+      0.414194730613919,
+      0.2687054505525142,
+      0.08383324811883702,
+      0.07336142102068581,
+      0.0357969025100895
      ],
      [
-      0.031181816817832105,
-      0.1842423532177034,
-      0.6673699528147189,
-      0.0791864566044791,
-      0.03204527856949781,
-      0.005974141975768648
+      0.031155244442681012,
+      0.18403519493550163,
+      0.6669693685975613,
+      0.07946979210677885,
+      0.0323471071451747,
+      0.006023292772302624
      ],
      [
-      0.28534772324536084,
-      0.26286946021349905,
-      0.2475828727377472,
-      0.04685158722957512,
-      0.09266606276426928,
-      0.06468229380954847
+      0.2849891488348917,
+      0.2624968233517955,
+      0.24730085893908152,
+      0.04691642553554077,
+      0.09327265769472275,
+      0.06502408564396771
      ],
      [
-      0.1482662682489087,
-      0.5009385766589569,
-      0.16026145873380515,
-      0.044364522765514704,
-      0.06422859245264681,
-      0.08194058114016774
+      0.14808056537263256,
+      0.5002212154319532,
+      0.1600858231957449,
+      0.04444997236579644,
+      0.06471188804187435,
+      0.08245053559199854
      ]
     ],
     [
      [
-      0.5028071041697747,
-      0.25123741728015797,
-      0.06135094606057648,
-      0.030399219487016117,
-      0.11623435429385809,
-      0.03797095870861666
+      0.5021259798585704,
+      0.2508447246344483,
+      0.06128264384466889,
+      0.030475627812425344,
+      0.11706306183429586,
+      0.03820796201559115
      ],
      [
-      0.20162992311359798,
-      0.38683016858283864,
-      0.2260110409765554,
-      0.08748234051438894,
-      0.06137538665417811,
-      0.03667114015844097
+      0.2013835247338939,
+      0.38626233873757243,
+      0.22580058335826433,
+      0.08776037137742107,
+      0.061863027985964714,
+      0.03693015380688348
      ],
      [
-      0.07057319416118503,
-      0.25527680391434077,
-      0.5433628220456722,
-      0.0937171291982114,
-      0.028826269076281195,
-      0.008243781604309395
+      0.0705023471031859,
+      0.2549436236851534,
+      0.543010362951208,
+      0.09411757302745948,
+      0.029109647780897134,
+      0.008316445452096083
      ],
      [
-      0.5003291933806219,
-      0.235946388482915,
-      0.07744905327786378,
-      0.045616469291560116,
-      0.08484167266948095,
-      0.055817222897558375
+      0.49977286270913635,
+      0.23562324553523145,
+      0.07738484798447674,
+      0.045742415403528094,
+      0.08535343203568982,
+      0.05612319633193748
      ],
      [
-      0.2369507965619125,
-      0.47527142174967263,
-      0.10273269151570902,
-      0.04741297836352009,
-      0.05488030677504769,
-      0.08275180503413841
+      0.23666114604814723,
+      0.47457919530521414,
+      0.1026342679422827,
+      0.047548870422773525,
+      0.05528461297424043,
+      0.08329190730734201
      ]
     ]
    ],
    "deprivation": [
     [
      [
-      0.0,
-      0.0,
-      0.0,
-      0.001308033851938395,
-      0.0,
-      0.0
+      0.013574877027482647,
+      0.047543889539238604,
+      0.02880299023354245,
+      0.02411567826399527,
+      0.020015543695420857,
+      0.024801524769073227
      ],
      [
-      0.0005893826013667197,
-      0.0011633102597220502,
-      0.0026214457781703823,
-      0.004500397015180544,
-      0.0,
-      0.002822034384089983
+      0.004562232442952686,
+      0.018859522632514183,
+      0.008897114607648872,
+      0.009285731388623776,
+      0.023547373407514477,
+      0.02293426232927962
      ],
      [
-      0.0011215165056570643,
-      0.001016127490435198,
-      0.0038601955189939557,
-      0.008052883201292552,
-      0.005697391226729909,
-      0.0053291647146741505
+      0.006194886086706252,
+      0.019832555746622682,
+      0.011596330553631493,
+      0.017097104336459373,
+      0.0613165745424154,
+      0.029464905336437114
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0022955076604845304,
-      0.0,
-      0.0
+      0.007639944052923359,
+      0.037949850018569764,
+      0.016569559005828217,
+      0.012715521976337206,
+      0.019930755935940292,
+      0.01897020853048359
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.004663791956871596,
-      0.0,
-      0.0
+      0.010851494520030855,
+      0.03598663742899666,
+      0.024015580453541907,
+      0.029879008611186267,
+      0.027436379039045222,
+      0.02747265223730659
      ]
     ],
     [
      [
-      0.0,
-      0.0,
-      0.0,
-      0.011464927467332742,
-      0.0,
-      0.0016126321207718952
+      0.01943755986008619,
+      0.05493936462939136,
+      0.04727901062590101,
+      0.049817869907606976,
+      0.017542649247263342,
+      0.0371465447554965
      ],
      [
-      0.0007652804753371586,
-      0.0013535342417473478,
-      0.004090959449298798,
-      0.0078004646417113715,
-      0.0,
-      0.004424434354500739
+      0.0075219786321057,
+      0.03111216073166244,
+      0.017162921538045654,
+      0.0220798795888036,
+      0.023188437778795007,
+      0.034610557012834886
      ],
      [
-      0.0013017646501144939,
-      0.0009172523410309191,
-      0.005802530706201653,
-      0.013227747511661808,
-      0.01331168937768401,
-      0.006501164840483548
+      0.008755824897347914,
+      0.028632087923976632,
+      0.01955921439022832,
+      0.03914258712450387,
+      0.05400533784152317,
+      0.04130451570368088
      ],
      [
-      0.0,
-      0.0,
-      0.0012499113912153997,
-      0.00850419128833843,
-      0.0,
-      0.0020412589638264533
+      0.014307344788935542,
+      0.05062063958940244,
+      0.03773371508593906,
+      0.03701229515882813,
+      0.018958259381941178,
+      0.03277964554601717
      ],
      [
-      0.0,
-      0.0,
-      0.0025109429571839176,
-      0.014909805116495006,
-      0.0,
-      0.004457213232054946
+      0.014797259168584133,
+      0.045421075544865464,
+      0.03776936604658698,
+      0.05173180795478255,
+      0.02197222218066408,
+      0.03837707500719337
      ]
     ],
     [
      [
-      0.0,
-      0.0,
-      0.0,
-      0.008989473886221788,
-      0.0,
-      0.0
+      0.0075501970401021,
+      0.047979269245889244,
+      0.04991225428625817,
+      0.04647428287102806,
+      0.03058619093080836,
+      0.015585406480137856
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0028774057136426237,
-      0.0,
-      0.0
+      0.0030068290747838605,
+      0.040679324403917305,
+      0.0249169350008209,
+      0.020569933356320742,
+      0.022472473671951376,
+      0.0129138855555724
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.004414175237996587,
-      0.0,
-      0.0011111375828704653
+      0.0029558820342486048,
+      0.03543065087693764,
+      0.0202786195187184,
+      0.026389181058549024,
+      0.040942782223678614,
+      0.01875483183989326
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.002220990949671778,
-      0.0,
-      0.0
+      0.004152645697529607,
+      0.04467271695909791,
+      0.03780311723003771,
+      0.02912549841564252,
+      0.026298050155787317,
+      0.009415071230412297
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.011902710989179638,
-      0.0,
-      0.0
+      0.007102293999533989,
+      0.04430901135506793,
+      0.04675633477142779,
+      0.053561430071315586,
+      0.030616830207447543,
+      0.019274918612920924
      ]
     ],
     [
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      0.005503770100030531,
+      0.03046714722024385,
+      0.006506713199917788,
+      0.007776420928193802,
+      0.01680761387293314,
+      0.014409246754206885
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      0.003090549177276976,
+      0.019715205000642014,
+      0.0035092706104937364,
+      0.0038684661107910075,
+      0.017501472781169425,
+      0.01442676326016732
      ],
      [
-      4.4811254478744136e-05,
-      0.0,
-      0.0006850411728753919,
-      0.0005532456631294428,
-      0.0,
-      0.0020079702981258343
+      0.0027042987607745978,
+      0.01211788392169482,
+      0.0030561978197696966,
+      0.004822861188866,
+      0.04502971250390564,
+      0.017693868996345084
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.001544459801436679
+      0.003982355385284627,
+      0.027279118012948023,
+      0.005372195108668251,
+      0.004196604811271534,
+      0.011007716702120862,
+      0.01427764305520806
      ],
      [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      0.00559968200442941,
+      0.025228533081589732,
+      0.006850832084728014,
+      0.012010792779241476,
+      0.02232691619336638,
+      0.017489087600556674
      ]
     ]
    ],
    "econ_view": [
     [
-     146.79957302440258,
-     51.72674090318702,
-     79.44441595363419
+     135.89909577523,
+     47.451754776672345,
+     75.32531838189672
     ],
     [
-     276.54907645700115,
-     103.84312745184076,
-     95.89745386264087
+     259.22396072305395,
+     96.22583719872605,
+     89.55958938278533
     ],
     [
-     423.4856622749253,
-     161.35554633416976,
-     98.98899597442274
+     398.4268501704004,
+     151.12842027976632,
+     91.38939055491983
     ],
     [
-     634.6930755226753,
-     248.60524148272856,
-     109.94069093606726
+     596.6368735880344,
+     235.6900985238845,
+     101.46466374618777
     ],
     [
-     1231.1717090338636,
-     560.0311446551345,
-     194.37356502229804
+     1158.9032067597527,
+     534.5650332210615,
+     180.35751302949006
     ]
    ],
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "active": true,
     "checks": {
-     "HH-1": -9.094947017729282e-13,
-     "HH-2": 0.0,
+     "HH-1": 0.0,
+     "HH-2": -9.094947017729282e-13,
      "HH-3": 0.0,
-     "hh3_drift_before_rescale": 0.022264873008680297,
-     "kappa": 1.0403221383386119,
+     "hh3_drift_before_rescale": 2.6056496377186704,
+     "kappa": 1.0439471043472652,
      "kappa_clipped": false,
-     "overdraft_lakh": 0.0,
+     "overdraft_lakh": 0.25648682879516904,
      "unclassified_posts": {
-      "bank_failure_loss": 0.6140340290985774
+      "bank_failure_loss": 4.0820389860793105
      }
     },
     "shadow_free": {
-     "cons_free_lakh": 4140.604904580327,
-     "saving_free_lakh": 276.30111430866464,
-     "income_lakh": 4416.906018888991
+     "cons_free_lakh": 3892.7941518201924,
+     "saving_free_lakh": 259.453454291669,
+     "income_lakh": 4152.247606111861
     },
-    "persons": 20057618.34133572,
-    "deprived_persons": 2769051.8617768697,
-    "unmet_need_lakh": 2.0283242984661793,
-    "poverty_pct": 46.32780512048999,
-    "gini": 0.3492857977510718,
-    "food_share_pct": 54.56228133612724,
-    "subsistence_rs_head": 8.058618613555582,
-    "income_lakh": 4416.906018888991,
-    "consumption_lakh": 4241.6676025813695,
+    "persons": 20411700.44128699,
+    "deprived_persons": 3558251.103843526,
+    "unmet_need_lakh": 37.765293952124125,
+    "poverty_pct": 52.4013151098958,
+    "gini": 0.3549057932729375,
+    "food_share_pct": 55.52408395280831,
+    "subsistence_rs_head": 8.163100897685911,
+    "income_lakh": 4152.247606111861,
+    "consumption_lakh": 3991.389202759722,
     "deprived_by_division_pct": [
-     8.183262759724855,
-     15.002230534212057,
-     22.75195754236667,
-     7.793998328110928,
+     10.50550599790031,
+     19.02670252081218,
+     28.170502318136805,
+     11.00124193683162,
      0.0
     ],
     "deprived_by_class_pct": [
-     3.8218755657793784,
-     29.28440554187153,
-     7.559306383460218,
-     6.959375816379216,
-     19.525134572654657,
-     9.877546709341447
+     5.327654713826427,
+     37.10216031171195,
+     10.6369361758124,
+     7.898190897903365,
+     21.024145096890205,
+     11.01061772830071
     ],
     "income_head_by_class": [
-     32.10235838246108,
-     13.120964408090058,
-     19.05600411680282,
-     20.327768406535956,
-     22.533632117181828,
-     28.26575553554906
+     29.365673513142898,
+     11.758185030879376,
+     17.452736460962193,
+     19.86983790339691,
+     21.949052988070324,
+     27.346308107435473
     ],
     "income_head_by_division": [
-     24.978600103026192,
-     20.20313812057856,
-     17.68782460082287,
-     25.357704266083136,
+     23.18758393344953,
+     18.511052319593457,
+     16.3225604200841,
+     23.077543496729948,
      0.0
     ],
     "income_head_by_community": [
-     21.59299925555903,
-     23.592690095106928,
-     21.708530762460867,
-     24.095117769312747,
-     16.868596278346462
+     19.87435648141353,
+     21.99130906359869,
+     19.50917712280393,
+     22.394841773417568,
+     15.405137898873452
     ],
     "persons_by_division": [
-     9269342.877297292,
-     2354375.2706703767,
-     6685205.63462071,
-     1748694.558747344,
+     9438041.092569126,
+     2397683.221822457,
+     6797457.599733783,
+     1778518.5271616245,
      0.0
     ],
     "class_share_by_division": [
      [
-      0.3738018486055481,
-      0.2011004276283181,
-      0.23683479774948044,
-      0.06067888167464373,
-      0.07839370701868618,
-      0.04919033732332361
+      0.3732467131306153,
+      0.20076634279821845,
+      0.2365861874391753,
+      0.0608658103395359,
+      0.07901005605884803,
+      0.04952489023360702
      ],
      [
-      0.3405416714254705,
-      0.27788625471893874,
-      0.1661709078853377,
-      0.0605598765014309,
-      0.10176362068060074,
-      0.05307766878822141
+      0.3400954589995076,
+      0.2774570944998606,
+      0.16602127461207908,
+      0.06072404935820119,
+      0.10235147850658009,
+      0.053350644023771404
      ],
      [
-      0.1709721373367066,
-      0.39983363789324067,
-      0.23834219984098845,
-      0.06030772839445278,
-      0.08057719916688127,
-      0.04996709736773027
+      0.1707412009929232,
+      0.3993486324621216,
+      0.238069748213028,
+      0.06043116176245223,
+      0.08112050369327013,
+      0.050288752876204997
      ],
      [
-      0.30515669346183094,
-      0.35734834782717284,
-      0.155502952786314,
-      0.05852675203925068,
-      0.07325912703960108,
-      0.0502061268458304
+      0.304740571641358,
+      0.3568801545295077,
+      0.15533922692493227,
+      0.058702570979021595,
+      0.07378854757171675,
+      0.05054892835346373
      ],
      [
       0.0,
@@ -5671,18 +5638,18 @@
      ]
     ],
     "class_pop_share": [
-     0.2963098627612049,
-     0.2899736371500658,
-     0.22195184547022107,
-     0.06035357703931628,
-     0.08141698863232265,
-     0.049994088946869394
+     0.2959455453674272,
+     0.2895088821272016,
+     0.22171201801358248,
+     0.06051592452272859,
+     0.08199973670203005,
+     0.05031789326703022
     ],
     "income_by_source_lakh": {
-     "wage": 2544.4058953965155,
-     "other": 96.36401204453395,
-     "surplus": 1804.2108700000003,
-     "tax": 28.074758552057933
+     "wage": 2403.8049466113275,
+     "other": 98.03863623026203,
+     "surplus": 1676.87169,
+     "tax": 26.467666729727867
     },
     "transition": {
      "labourer_to_worker": 1135.8,
@@ -5692,52 +5659,52 @@
      "g_white_collar": 0.00055
     },
     "flows": {
-     "consumption_posted_lakh": 3925.743,
-     "already_paid_lakh": 315.924,
-     "drawings_lakh": 1804.211,
-     "saving_lakh": 175.238
+     "consumption_posted_lakh": 3666.871,
+     "already_paid_lakh": 324.518,
+     "drawings_lakh": 1676.872,
+     "saving_lakh": 160.858
     }
    }
   },
   "exchanges": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "listings": 32,
-    "index": 106.878,
-    "cap_lakh": 2736.09,
-    "issues_12m": 0,
-    "hurdle_relief_large": 0.0,
-    "hurdle_relief_light": 0.0
+    "index": 114.342,
+    "cap_lakh": 2927.17,
+    "issues_12m": 1,
+    "hurdle_relief_large": 0.002,
+    "hurdle_relief_light": 0.0012
    },
    "hedge": {
     "pepper": {
-     "damp": 0.02604,
+     "damp": 0.06771,
      "ref": 163.0
     },
     "rubber": {
-     "damp": 0.02604,
-     "ref": 119.65303
+     "damp": 0.06771,
+     "ref": 104.66699
     }
    }
   },
   "rbk_policy": {
    "policy": {
-    "label": "1956-02",
+    "label": "1956-10",
     "peg_rate": 1.0,
     "peg_set": 1.0,
     "bank_rate_add": 0.0,
     "licence_cut": 0.0,
-    "cover_nonindia_months": 9.1716,
-    "price_ratio": 0.9745460933396478,
+    "cover_nonindia_months": 11.9051,
+    "price_ratio": 0.9077290699892222,
     "decisions": [],
-    "sterilised_fund_lakh": 272.32619,
-    "reserves_lakh": 5028.083926,
-    "sterilised_share": 0.0542
+    "sterilised_fund_lakh": 280.284741,
+    "reserves_lakh": 5435.95217,
+    "sterilised_share": 0.0516
    }
   },
   "actors": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "sectors": {
      "modern_mfg": {
       "total": 30000.0,
@@ -5770,10 +5737,10 @@
       "firms": 4
      }
     },
-    "entities": 738
+    "entities": 740
    },
    "mod": {
-    "label": "1956-02",
+    "label": "1956-10",
     "on": {
      "A-NE1": false,
      "A-NE2": false,
@@ -5794,68 +5761,68 @@
   },
   "imports": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "goods_lakh": {
-     "sugar": 57.1009,
-     "other_food": 220.2469,
-     "cloth": 133.0061,
-     "kerosene_fuel": 32.7536,
-     "fuel_inputs": 39.292,
-     "raw_cashew": 72.1528,
+     "sugar": 54.5306,
+     "other_food": 210.3329,
+     "cloth": 121.8204,
+     "kerosene_fuel": 31.0133,
+     "fuel_inputs": 38.6346,
+     "raw_cashew": 72.1441,
      "machinery": 88.1952,
-     "intermediates": 55.1598,
-     "other_consumer": 117.1371
+     "intermediates": 53.946,
+     "other_consumer": 105.7181
     },
-    "total_lakh": 815.0444,
-    "plan_lakh": 648.7462
+    "total_lakh": 776.3352,
+    "plan_lakh": 928.9988
    }
   },
   "phase3": {
    "shadow": {
-    "label": "1956-02",
+    "label": "1956-10",
     "live": false,
     "gross": {
-     "trade_transport_tourism": 1174.643,
-     "construction_utilities": 449.965,
-     "finance_realestate": 481.982,
-     "other_traditional": 361.241,
-     "modern_mfg": 345.368
+     "trade_transport_tourism": 1108.157,
+     "construction_utilities": 439.121,
+     "finance_realestate": 441.022,
+     "other_traditional": 333.607,
+     "modern_mfg": 321.745
     },
     "uses": {
      "trade_transport_tourism": {
-      "consumption": 928.789,
+      "consumption": 863.343,
       "government": 19.979,
       "investment": 57.295,
       "exports": 0.0,
-      "intermediate": 168.58
+      "intermediate": 167.54
      },
      "construction_utilities": {
-      "consumption": 142.631,
+      "consumption": 131.787,
       "government": 39.959,
       "investment": 267.375,
       "exports": 0.0,
       "intermediate": 0.0
      },
      "finance_realestate": {
-      "consumption": 465.892,
+      "consumption": 425.133,
       "government": 0.0,
       "investment": 0.0,
       "exports": 0.0,
-      "intermediate": 16.091
+      "intermediate": 15.889
      },
      "other_traditional": {
-      "consumption": 308.7,
+      "consumption": 280.655,
       "government": 9.99,
       "investment": 0.0,
-      "exports": 42.551,
+      "exports": 42.963,
       "intermediate": 0.0
      },
      "modern_mfg": {
-      "consumption": 261.617,
+      "consumption": 238.239,
       "government": 9.99,
       "investment": 57.295,
-      "exports": 1.912,
-      "intermediate": 14.555
+      "exports": 1.877,
+      "intermediate": 14.344
      }
     },
     "index": {
@@ -5873,12 +5840,12 @@
      "modern_mfg": 1.0
     },
     "closure": 0.0,
-    "saving_free_lakh": 276.30111430866464,
-    "cons_free_lakh": 4140.604904580327,
-    "saving_rate_pct": 5.924
+    "saving_free_lakh": 259.453454291669,
+    "cons_free_lakh": 3892.7941518201924,
+    "saving_rate_pct": 5.563
    },
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "live": false,
     "mult": {
      "trade_transport_tourism": 1.0,
@@ -5891,304 +5858,309 @@
   },
   "phase4": {
    "shadow": {
-    "label": "1956-02",
+    "label": "1956-10",
     "live": false,
     "employment": {
-     "rice_food": 1383217.6,
-     "plantations": 1035663.0,
-     "coconut_coir": 963588.6,
-     "cashew": 256222.7,
+     "rice_food": 1234909.5,
+     "plantations": 1035521.7,
+     "coconut_coir": 963473.8,
+     "cashew": 256142.9,
      "fisheries": 58557.2,
-     "forestry_mining": 149411.1,
-     "other_traditional": 501763.8,
-     "modern_mfg": 105907.5,
-     "construction_utilities": 77878.7,
-     "trade_transport_tourism": 540915.3,
+     "forestry_mining": 149333.1,
+     "other_traditional": 503226.6,
+     "modern_mfg": 105493.7,
+     "construction_utilities": 77408.9,
+     "trade_transport_tourism": 539083.8,
      "finance_realestate": 0.0,
      "public_admin_edu_health": 1699446.1,
      "it_business": 0.0
     },
     "wage_lakh_year": {
-     "rice_food": 0.004452,
-     "plantations": 0.00506,
-     "coconut_coir": 0.005272,
-     "cashew": 0.006114,
-     "fisheries": 0.003757,
-     "forestry_mining": 0.002938,
-     "other_traditional": 0.005187,
-     "modern_mfg": 0.003846,
-     "construction_utilities": 0.006356,
-     "trade_transport_tourism": 0.01042,
+     "rice_food": 0.004578,
+     "plantations": 0.005155,
+     "coconut_coir": 0.005351,
+     "cashew": 0.006242,
+     "fisheries": 0.003828,
+     "forestry_mining": 0.002994,
+     "other_traditional": 0.005286,
+     "modern_mfg": 0.003921,
+     "construction_utilities": 0.006477,
+     "trade_transport_tourism": 0.0106,
      "finance_realestate": 0.0,
      "public_admin_edu_health": 0.0,
      "it_business": 0.0
     },
     "bill_lakh": {
-     "rice_food": 513.193,
-     "plantations": 436.74,
-     "coconut_coir": 423.324,
-     "cashew": 130.541,
-     "fisheries": 18.332,
-     "forestry_mining": 36.585,
-     "other_traditional": 216.886,
-     "modern_mfg": 33.942,
-     "construction_utilities": 41.247,
-     "trade_transport_tourism": 469.704,
+     "rice_food": 471.094,
+     "plantations": 444.811,
+     "coconut_coir": 429.648,
+     "cashew": 133.243,
+     "fisheries": 18.682,
+     "forestry_mining": 37.263,
+     "other_traditional": 221.666,
+     "modern_mfg": 34.467,
+     "construction_utilities": 41.78,
+     "trade_transport_tourism": 476.199,
      "finance_realestate": 0.0,
      "public_admin_edu_health": 0.0,
      "it_business": 0.0
     },
     "old_bill_lakh": {
-     "rice_food": 534.025,
-     "plantations": 452.439,
-     "coconut_coir": 422.187,
-     "cashew": 130.041,
+     "rice_food": 405.346,
+     "plantations": 444.963,
+     "coconut_coir": 422.349,
+     "cashew": 130.025,
      "fisheries": 17.996,
-     "forestry_mining": 35.752,
-     "other_traditional": 212.756,
-     "modern_mfg": 32.779,
-     "construction_utilities": 39.933,
-     "trade_transport_tourism": 454.236,
-     "finance_realestate": 56.27,
+     "forestry_mining": 35.662,
+     "other_traditional": 214.815,
+     "modern_mfg": 32.171,
+     "construction_utilities": 38.931,
+     "trade_transport_tourism": 446.635,
+     "finance_realestate": 56.189,
      "public_admin_edu_health": 0.0,
      "it_business": 0.0
     },
     "surplus_lakh": {
-     "rice_food": 554.857,
-     "plantations": 568.681,
-     "coconut_coir": 344.289,
-     "cashew": 42.847,
-     "fisheries": 17.661,
-     "forestry_mining": 52.796,
-     "other_traditional": 66.789,
-     "modern_mfg": 20.689,
-     "construction_utilities": 20.189,
-     "trade_transport_tourism": 179.204,
-     "finance_realestate": 140.675,
+     "rice_food": 339.597,
+     "plantations": 543.996,
+     "coconut_coir": 338.26,
+     "cashew": 40.124,
+     "fisheries": 17.311,
+     "forestry_mining": 51.892,
+     "other_traditional": 64.754,
+     "modern_mfg": 19.152,
+     "construction_utilities": 18.114,
+     "trade_transport_tourism": 161.851,
+     "finance_realestate": 140.473,
      "it_business": 0.0
     },
     "wage_factor": {
-     "rice_food": 0.96099,
-     "plantations": 0.9653,
-     "coconut_coir": 1.00269,
-     "cashew": 1.00385,
-     "fisheries": 1.01865,
-     "forestry_mining": 1.02328,
-     "other_traditional": 1.01941,
-     "modern_mfg": 1.03548,
-     "construction_utilities": 1.0329,
-     "trade_transport_tourism": 1.03405,
+     "rice_food": 1.1622,
+     "plantations": 0.99966,
+     "coconut_coir": 1.01728,
+     "cashew": 1.02475,
+     "fisheries": 1.03808,
+     "forestry_mining": 1.04489,
+     "other_traditional": 1.03189,
+     "modern_mfg": 1.07137,
+     "construction_utilities": 1.07318,
+     "trade_transport_tourism": 1.06619,
      "finance_realestate": 0.5,
      "public_admin_edu_health": 1.0,
      "it_business": 1.0
     },
     "extra_lakh": {
-     "modern_mfg": 4.69
+     "modern_mfg": 9.975
     },
-    "employed_k": 6776.592,
+    "employed_k": 6631.147,
     "labour_force_k": 6972.326,
-    "unemployment_rate": 0.02807,
-    "nonfarm_share": 0.45408,
+    "unemployment_rate": 0.04893,
+    "nonfarm_share": 0.46417,
     "growth": {
-     "worker": 0.00045,
+     "worker": -0.0,
      "middle": 0.0
     },
-    "agri_wage_share": 0.48368,
-    "wage_bill_lakh": 2320.493,
-    "old_wage_bill_lakh": 2388.415
+    "agri_wage_share": 0.52402,
+    "wage_bill_lakh": 2308.853,
+    "old_wage_bill_lakh": 2245.083
    },
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "live": false,
     "wage_factor": {},
     "extra_lakh": {},
-    "employed_k": 6776.5917436610935,
+    "employed_k": 6631.147394592339,
     "labour_force_k": 6972.326172360118,
-    "unemployment_rate": 0.02807304533097721,
+    "unemployment_rate": 0.04893327841148465,
     "growth": {
-     "worker": 0.0004506154808285867,
+     "worker": -1.1456179014324164e-06,
      "middle": 0.0
     },
-    "nonfarm_share": 0.45408490784518085
+    "nonfarm_share": 0.4641671720729973
    }
   },
   "accounts": {
    "month": {
-    "label": "1956-02",
+    "label": "1956-10",
     "output": {
      "by_sector": {
-      "rice_food": 1068.05,
-      "plantations": 1005.421,
-      "coconut_coir": 767.613,
-      "cashew": 173.388,
+      "rice_food": 810.691,
+      "plantations": 988.807,
+      "coconut_coir": 767.908,
+      "cashew": 173.367,
       "fisheries": 35.993,
-      "forestry_mining": 89.381,
-      "other_traditional": 283.675,
-      "modern_mfg": 54.631,
-      "construction_utilities": 61.436,
-      "trade_transport_tourism": 648.908,
-      "finance_realestate": 140.675,
+      "forestry_mining": 89.155,
+      "other_traditional": 286.42,
+      "modern_mfg": 53.619,
+      "construction_utilities": 59.894,
+      "trade_transport_tourism": 638.05,
+      "finance_realestate": 140.473,
       "public_admin_edu_health": 497.46,
       "it_business": 0.0
      },
-     "total": 4826.631
+     "total": 4541.837
     },
     "income": {
      "wages_private_by_sector": {
-      "rice_food": 534.0252443416305,
-      "plantations": 452.4393405063683,
-      "coconut_coir": 422.1870806576727,
-      "cashew": 130.04118132569218,
+      "rice_food": 405.34571939811303,
+      "plantations": 444.9632831346804,
+      "coconut_coir": 422.34945465198666,
+      "cashew": 130.02555413426407,
       "fisheries": 17.996581356128296,
-      "forestry_mining": 35.7522444126787,
-      "other_traditional": 212.75645456215187,
-      "modern_mfg": 32.778779112458274,
-      "construction_utilities": 39.93316378733161,
-      "trade_transport_tourism": 454.23562849367636,
-      "finance_realestate": 56.27000615763599
+      "forestry_mining": 35.6621364725571,
+      "other_traditional": 214.81486029519868,
+      "modern_mfg": 32.17152188667017,
+      "construction_utilities": 38.931254466892526,
+      "trade_transport_tourism": 446.6350325971173,
+      "finance_realestate": 56.18935753462875
      },
-     "wages_private": 2388.415704713425,
+     "wages_private": 2245.084755928237,
      "wages_public": 149.84519068309058,
-     "wages_other": 6.145,
-     "transfers": {},
-     "remittances": 88.7572631076967,
-     "interest_received": 7.60674893683728,
-     "direct_tax": 28.074758552057933,
-     "consumption": {
-      "consumption:rice": 987.4656,
-      "consumption:other_food": 1154.509558,
-      "consumption:clothing": 351.97781,
-      "consumption:fuel_light": 221.634409,
-      "consumption:housing_services": 508.925107,
-      "consumption:other": 701.230916
+     "wages_other": 8.875,
+     "transfers": {
+      "transfer:fund_release": 1.954157614287923
      },
-     "consumption_total": 4241.667604,
-     "drawings": 1804.21087,
-     "household_receipts": 4444.980777441049,
-     "household_payments": 4269.742362552058,
-     "household_balance": 175.23841488899143
+     "remittances": 88.7572631076967,
+     "interest_received": 7.327215508277405,
+     "direct_tax": 26.467666729727867,
+     "consumption": {
+      "consumption:rice": 933.455472,
+      "consumption:other_food": 1102.5410270000002,
+      "consumption:clothing": 322.3768,
+      "consumption:fuel_light": 209.85865,
+      "consumption:housing_services": 465.766808,
+      "consumption:other": 632.8721840000001
+     },
+     "consumption_total": 3991.3892020000008,
+     "drawings": 1676.87169,
+     "household_receipts": 4178.7152728415895,
+     "household_payments": 4017.8568687297284,
+     "household_balance": 160.8584041118611
     },
     "government": {
      "revenue": {
-      "sales:ration": 308.227311,
-      "tax:export_duty": 14.65476008671952,
-      "tax:direct": 28.074758552057933,
-      "tax:indirect": 221.55898015514475,
+      "sales:ration": 313.415983,
+      "tax:export_duty": 0.45217236278554834,
+      "tax:direct": 26.467666729727867,
+      "tax:indirect": 219.7796155432609,
       "tax:state_enterprises": 6.673465353249158,
-      "interest:private_credit": 0.39210171965089463
+      "interest:private_credit": 0.4282755086931888
      },
      "spending": {
-      "interest:market_loans": 4.689996,
-      "interest:ways_means": 0.974527,
-      "import": 155.43554006968643,
-      "trade:ration_procurement": 142.845918,
+      "interest:market_loans": 5.458602,
+      "interest:ways_means": 1.008929,
+      "import": 1.2965833819908303,
+      "trade:ration_procurement": 305.69052,
+      "gov_purchase:firms_agent": 0.833333,
+      "transfer:fund_release": 1.954157614287923,
       "wage:public": 149.84519068309058,
       "gov_purchase:budget": 99.89679378872705,
       "services:foreign": 3.083252236123481,
       "gov_purchase:development": 19.427134572328583,
-      "interest:overdraft": 0.08654583588623815
+      "interest:overdraft": 0.008884385586019073
      },
-     "revenue_total": 579.5813768668222,
-     "spending_total": 576.2848981858424,
-     "net_lending": 3.296478680979817,
+     "revenue_total": 567.2171784977166,
+     "spending_total": 588.5033806621344,
+     "net_lending": -21.286202164417773,
      "borrowing": {
-      "bank": 33.573628
+      "bank": 64.104167,
+      "rbk": 12.370887
      },
      "repayments": {
-      "bank": 11.72499
+      "bank": 13.646505
      }
     },
     "external": {
      "exports_by_good": {
-      "pepper": 102.55291718144346,
-      "coconut_oil": 50.44769824457313,
-      "copra": 11.514193108845618,
-      "coir": 124.73709201249422,
-      "rubber": 108.16137757520646,
-      "tea": 145.00028750610693,
-      "cashew": 147.38000550245113,
+      "pepper": 100.85834417719423,
+      "coconut_oil": 56.53129244859174,
+      "copra": 11.518621490508723,
+      "coir": 124.78506614717787,
+      "rubber": 83.03855211926438,
+      "tea": 144.28777929176638,
+      "cashew": 147.36229468549928,
       "fish": 5.398974406838487,
-      "coffee": 6.165613768584252,
-      "cardamom": 28.151781187062912,
-      "spices_other": 22.621967025318416,
-      "coconut_other": 92.11354487076494,
-      "timber": 8.044254992852709,
-      "mineral_sands": 18.99337984423556,
-      "traditional_mfg": 42.551290912430375,
-      "manufactures": 1.9120954482267325
+      "coffee": 5.91432855065805,
+      "cardamom": 27.686604283935658,
+      "spices_other": 22.24816415673402,
+      "coconut_other": 92.14897192406978,
+      "timber": 8.023980706325348,
+      "mineral_sands": 18.945510001045957,
+      "traditional_mfg": 42.962972059039735,
+      "manufactures": 1.87667211005576
      },
      "imports_by_good": {
-      "rice": 282.61007285397534,
-      "sugar": 57.100888229122,
-      "other_food": 220.246942889218,
-      "cloth": 133.00607879842,
-      "kerosene_fuel": 32.753576230838,
-      "fuel_inputs": 39.292028308,
-      "raw_cashew": 72.15281537999999,
+      "rice": 2.3574243308924188,
+      "sugar": 54.530576654393016,
+      "other_food": 210.332854261817,
+      "cloth": 121.82038993760001,
+      "kerosene_fuel": 31.0133310143,
+      "fuel_inputs": 38.63456555,
+      "raw_cashew": 72.14407654499999,
       "machinery": 88.19524599864911,
-      "intermediates": 55.159797147000006,
-      "other_consumer": 117.13711836322
+      "intermediates": 53.946031633000004,
+      "other_consumer": 105.71813397628001
      },
      "exports_by_partner": {
-      "india": 431.5849779958899,
-      "rest_of_world": 461.4840432878658,
-      "ceylon": 21.174258471915167,
-      "gulf": 1.5031938317644824
+      "india": 412.54603341471665,
+      "rest_of_world": 458.7132451187898,
+      "ceylon": 20.85068620549935,
+      "gulf": 1.4781638196995712
      },
      "imports_by_partner": {
-      "rest_of_world": 515.1107829421339,
-      "india": 571.5314341118475,
-      "ceylon": 11.0123471444609
+      "rest_of_world": 347.69654270831154,
+      "india": 420.4794444805292,
+      "ceylon": 10.516642713090853
      },
      "exports_by_sector": {
-      "plantations": 412.6539442437224,
-      "coconut_coir": 278.8125282366779,
-      "cashew": 147.38000550245113,
+      "plantations": 384.03377257955276,
+      "coconut_coir": 284.9839520103481,
+      "cashew": 147.36229468549928,
       "fisheries": 5.398974406838487,
-      "forestry_mining": 27.037634837088266,
-      "other_traditional": 42.551290912430375,
-      "modern_mfg": 1.9120954482267325
+      "forestry_mining": 26.969490707371307,
+      "other_traditional": 42.962972059039735,
+      "modern_mfg": 1.87667211005576
      },
-     "exports": 915.7464735874353,
+     "exports": 893.5881285587054,
      "imports_by_payer": {
-      "hh": 2.780893,
-      "gov": 155.43554006968643,
-      "firm": 942.2190241287558
+      "hh": 4.002278,
+      "gov": 1.2965833819908303,
+      "firm": 777.3960465199407
      },
-     "imports": 1100.4354571984422,
-     "trade_balance": -184.68898361100696,
+     "imports": 782.6949079019315,
+     "trade_balance": 110.8932206567739,
      "services_paid": 3.083252236123481,
      "remittances": 88.7572631076967,
      "interest_paid_abroad": 0,
      "grants": 0.0,
-     "current_account": -99.01497273943374,
+     "current_account": 196.56723152834715,
      "capital_account": 0.0,
-     "overall": -99.01497273943374,
-     "reserves_change": -99.01497300000028,
-     "residual": -2.60566537235718e-07
+     "overall": 196.56723152834715,
+     "reserves_change": 196.56723200000033,
+     "residual": 4.7165318051156646e-07
     },
     "goods_balance": {
      "rice": {
       "output": null,
       "output_t": null,
-      "imports": 282.61007285397534,
-      "home_use": 282.61007285397534,
+      "imports": 2.3574243308924188,
+      "home_use": 2.3574243308924188,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "rest_of_world": 155.43554006968643,
-        "india": 127.17453278428889
+        "rest_of_world": 1.2965833819908303,
+        "india": 1.0608409489015884
        }
       },
       "tonnes": {
        "harvest": 0.0,
        "losses": 0.0,
-       "imports": 60000.0,
-       "consumption": 97020.98281070282,
+       "imports": 504.996682790661,
+       "consumption": 138690.39713488182,
        "clamped": 0.0,
-       "stock": 511454.4066827618
+       "stock": 347988.48454418115
       }
      },
      "pepper": {
@@ -6196,12 +6168,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 102.55291718144346,
+      "exports": 100.85834417719423,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 33.84246266987635,
-        "rest_of_world": 68.71045451156712
+        "india": 33.283253578474095,
+        "rest_of_world": 67.57509059872014
        },
        "imports": {}
       }
@@ -6211,12 +6183,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 50.44769824457313,
+      "exports": 56.53129244859174,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 49.43874427968167,
-        "ceylon": 1.0089539648914627
+        "india": 55.40066659961991,
+        "ceylon": 1.1306258489718348
        },
        "imports": {}
       }
@@ -6226,12 +6198,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 11.514193108845618,
+      "exports": 11.518621490508723,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 11.283909246668705,
-        "ceylon": 0.23028386217691232
+        "india": 11.288249060698549,
+        "ceylon": 0.23037242981017447
        },
        "imports": {}
       }
@@ -6241,43 +6213,43 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 124.73709201249422,
+      "exports": 124.78506614717787,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 18.71056380187413,
-        "rest_of_world": 106.02652821062009
+        "india": 18.71775992207668,
+        "rest_of_world": 106.06730622510119
        },
        "imports": {}
       }
      },
      "rubber": {
       "output": null,
-      "output_t": 1871.4419873742106,
+      "output_t": 1781.8660397354995,
       "imports": 0.0,
       "home_use": null,
-      "exports": 108.16137757520646,
+      "exports": 83.03855211926438,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 102.75330869644613,
-        "ceylon": 2.163227551504129,
-        "rest_of_world": 3.2448413272561933
+        "india": 78.88662451330116,
+        "ceylon": 1.6607710423852875,
+        "rest_of_world": 2.491156563577931
        },
        "imports": {}
       }
      },
      "tea": {
       "output": null,
-      "output_t": 2224.095641015766,
+      "output_t": 2212.421300194866,
       "imports": 0.0,
       "home_use": null,
-      "exports": 145.00028750610693,
+      "exports": 144.28777929176638,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 43.50008625183207,
-        "rest_of_world": 101.50020125427484
+        "india": 43.28633378752991,
+        "rest_of_world": 101.00144550423647
        },
        "imports": {}
       }
@@ -6287,12 +6259,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 147.38000550245113,
+      "exports": 147.36229468549928,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 14.738000550245111,
-        "rest_of_world": 132.642004952206
+        "india": 14.736229468549928,
+        "rest_of_world": 132.62606521694934
        },
        "imports": {}
       }
@@ -6314,15 +6286,15 @@
      },
      "coffee": {
       "output": null,
-      "output_t": 364.1862495411934,
+      "output_t": 358.6728563112282,
       "imports": 0.0,
       "home_use": null,
-      "exports": 6.165613768584252,
+      "exports": 5.91432855065805,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 5.5490523917258265,
-        "rest_of_world": 0.6165613768584253
+        "india": 5.322895695592245,
+        "rest_of_world": 0.591432855065805
        },
        "imports": {}
       }
@@ -6332,14 +6304,14 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 28.151781187062912,
+      "exports": 27.686604283935658,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 8.445534356118873,
-        "ceylon": 1.4075890593531457,
-        "gulf": 1.4075890593531457,
-        "rest_of_world": 16.891068712237747
+        "india": 8.305981285180698,
+        "ceylon": 1.3843302141967833,
+        "gulf": 1.3843302141967833,
+        "rest_of_world": 16.611962570361396
        },
        "imports": {}
       }
@@ -6349,13 +6321,13 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 22.621967025318416,
+      "exports": 22.24816415673402,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 14.70427856645697,
-        "ceylon": 1.131098351265921,
-        "rest_of_world": 6.786590107595525
+        "india": 14.461306701877113,
+        "ceylon": 1.112408207836701,
+        "rest_of_world": 6.674449247020206
        },
        "imports": {}
       }
@@ -6365,12 +6337,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 92.11354487076494,
+      "exports": 92.14897192406978,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 90.27127397334964,
-        "ceylon": 1.8422708974152986
+        "india": 90.30599248558839,
+        "ceylon": 1.8429794384813958
        },
        "imports": {}
       }
@@ -6380,13 +6352,13 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 8.044254992852709,
+      "exports": 8.023980706325348,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 6.435403994282167,
-        "ceylon": 0.4022127496426354,
-        "rest_of_world": 1.206638248927906
+        "india": 6.419184565060279,
+        "ceylon": 0.40119903531626744,
+        "rest_of_world": 1.2035971059488022
        },
        "imports": {}
       }
@@ -6396,12 +6368,12 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 18.99337984423556,
+      "exports": 18.945510001045957,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 1.8993379844235558,
-        "rest_of_world": 17.094041859812002
+        "india": 1.894551000104596,
+        "rest_of_world": 17.05095900094136
        },
        "imports": {}
       }
@@ -6411,13 +6383,13 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 42.551290912430375,
+      "exports": 42.962972059039735,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 25.530774547458222,
-        "ceylon": 10.637822728107594,
-        "rest_of_world": 6.3826936368645555
+        "india": 25.77778323542384,
+        "ceylon": 10.740743014759936,
+        "rest_of_world": 6.44444580885596
        },
        "imports": {}
       }
@@ -6427,14 +6399,14 @@
       "output_t": null,
       "imports": 0.0,
       "home_use": null,
-      "exports": 1.9120954482267325,
+      "exports": 1.87667211005576,
       "complete": false,
       "partners": {
        "exports": {
-        "india": 1.242862041347376,
-        "ceylon": 0.19120954482267324,
-        "gulf": 0.09560477241133662,
-        "rest_of_world": 0.3824190896453465
+        "india": 1.219836871536244,
+        "ceylon": 0.187667211005576,
+        "gulf": 0.093833605502788,
+        "rest_of_world": 0.375334422011152
        },
        "imports": {}
       }
@@ -6442,90 +6414,90 @@
      "sugar": {
       "output": null,
       "output_t": null,
-      "imports": 57.100888229122,
-      "home_use": 57.100888229122,
+      "imports": 54.530576654393016,
+      "home_use": 54.530576654393016,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 51.3907994062098,
-        "rest_of_world": 5.7100888229122
+        "india": 49.07751898895371,
+        "rest_of_world": 5.453057665439302
        }
       }
      },
      "other_food": {
       "output": null,
       "output_t": null,
-      "imports": 220.246942889218,
-      "home_use": 220.246942889218,
+      "imports": 210.332854261817,
+      "home_use": 210.332854261817,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 132.1481657335308,
-        "ceylon": 11.0123471444609,
-        "rest_of_world": 77.0864300112263
+        "india": 126.19971255709021,
+        "ceylon": 10.516642713090853,
+        "rest_of_world": 73.61649899163595
        }
       }
      },
      "cloth": {
       "output": null,
       "output_t": null,
-      "imports": 133.00607879842,
-      "home_use": 133.00607879842,
+      "imports": 121.82038993760001,
+      "home_use": 121.82038993760001,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 106.404863038736,
-        "rest_of_world": 26.601215759684
+        "india": 97.45631195008,
+        "rest_of_world": 24.36407798752
        }
       }
      },
      "kerosene_fuel": {
       "output": null,
       "output_t": null,
-      "imports": 32.753576230838,
-      "home_use": 32.753576230838,
+      "imports": 31.0133310143,
+      "home_use": 31.0133310143,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 9.8260728692514,
-        "rest_of_world": 22.9275033615866
+        "india": 9.30399930429,
+        "rest_of_world": 21.709331710009998
        }
       }
      },
      "fuel_inputs": {
       "output": null,
       "output_t": null,
-      "imports": 39.292028308,
-      "home_use": 39.292028308,
+      "imports": 38.63456555,
+      "home_use": 38.63456555,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 11.787608492399999,
-        "rest_of_world": 27.5044198156
+        "india": 11.590369664999999,
+        "rest_of_world": 27.044195884999997
        }
       }
      },
      "raw_cashew": {
       "output": null,
       "output_t": null,
-      "imports": 72.15281537999999,
-      "home_use": 72.15281537999999,
+      "imports": 72.14407654499999,
+      "home_use": 72.14407654499999,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "rest_of_world": 72.15281537999999
+        "rest_of_world": 72.14407654499999
        }
       }
      },
@@ -6547,90 +6519,91 @@
      "intermediates": {
       "output": null,
       "output_t": null,
-      "imports": 55.159797147000006,
-      "home_use": 55.159797147000006,
+      "imports": 53.946031633000004,
+      "home_use": 53.946031633000004,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 33.095878288200005,
-        "rest_of_world": 22.063918858800005
+        "india": 32.3676189798,
+        "rest_of_world": 21.578412653200004
        }
       }
      },
      "other_consumer": {
       "output": null,
       "output_t": null,
-      "imports": 117.13711836322,
-      "home_use": 117.13711836322,
+      "imports": 105.71813397628001,
+      "home_use": 105.71813397628001,
       "exports": 0.0,
       "complete": true,
       "partners": {
        "exports": {},
        "imports": {
-        "india": 64.425415099771,
-        "rest_of_world": 52.711703263449
+        "india": 58.14497368695401,
+        "rest_of_world": 47.573160289326005
        }
       }
      }
     },
     "expenditure": {
-     "consumption": 4241.667604,
+     "consumption": 3991.3892020000008,
      "consumption_by_sector": {
-      "rice_food": 1251.776303,
-      "trade_transport_tourism": 951.458411,
-      "fisheries": 173.176434,
-      "coconut_coir": 173.176434,
-      "plantations": 57.725478,
-      "other_traditional": 316.235088,
-      "modern_mfg": 268.002967,
-      "forestry_mining": 110.817204,
-      "construction_utilities": 146.11190299999998,
-      "finance_realestate": 477.263178
+      "rice_food": 1187.780789,
+      "trade_transport_tourism": 885.209533,
+      "fisheries": 165.381154,
+      "coconut_coir": 165.381154,
+      "plantations": 55.127051,
+      "other_traditional": 287.762837,
+      "modern_mfg": 244.273342,
+      "forestry_mining": 104.929325,
+      "construction_utilities": 135.125092,
+      "finance_realestate": 435.900664
      },
-     "government": 269.1691190441462,
-     "exports": 915.7464735874353,
-     "imports": 1100.4354571984422,
-     "posted_demand": 4326.14773943314,
-     "output": 4826.631,
-     "not_posted": 500.48326056686074
+     "government": 270.0024520441462,
+     "exports": 893.5881285587054,
+     "imports": 782.6949079019315,
+     "posted_demand": 4372.284874700921,
+     "output": 4541.837,
+     "not_posted": 169.5521252990793
     },
     "stocks": {
-     "reserves_lakh": 4929.068953,
-     "notes_lakh": 4616.899881,
-     "cover_months": 5.0225,
-     "backing_pct": 106.761,
-     "debt_domestic": 2462.338991000001,
+     "reserves_lakh": 5632.519402,
+     "notes_lakh": 4993.969934,
+     "cover_months": 6.6226,
+     "backing_pct": 112.786,
+     "debt_domestic": 2758.6425090000007,
      "debt_external": 155.5639532596591,
-     "bank_deposits": 7956.2904417470545,
-     "bank_loans": 2127.559435699481
+     "bank_deposits": 8061.848551538648,
+     "bank_loans": 1859.9545843622918
     },
     "welfare": {
-     "poverty_pct": 46.32780512048999,
-     "gini": 0.3492857977510718,
-     "deprived_pct": 13.805486846213801,
-     "unemployment_pct": 4.4252713732905065,
+     "poverty_pct": 52.4013151098958,
+     "gini": 0.3549057932729375,
+     "deprived_pct": 17.432408995412306,
+     "unemployment_pct": 4.360300230403402,
      "population_m": null
     },
     "unclassified": {
      "services:foreign": 3.083252236123481
     },
     "financial_other": {
-     "bank_failure_loss": 1.2280680581971548,
-     "bank_repay": 39.58382688282154,
-     "fund": 24.913092147423182,
-     "dev_deposit:credit": 10.258332060703665,
+     "bank_failure_loss": 8.164077972158621,
+     "bank_credit": 8.765775601644236,
+     "fund": 0.7686930167354321,
+     "fund_release": 1.954157614287923,
+     "dev_deposit:credit": 0.3165206539498838,
      "dev_deposit:spend": 19.427134572328583,
      "dev_deposit:spend_bank": 19.427134572328583,
-     "dev_deposit:overdraft": 0.08654583588623815,
+     "dev_deposit:overdraft": 0.008884385586019073,
      "loan:private_credit": 2.5,
      "dev_deposit:private_lend": 2.5,
      "dev_deposit:private_lend_bank": 2.5,
-     "repay:private_credit": 1.1202906275739846,
-     "dev_deposit:private_receipts": 1.5123923472248793,
-     "dev_deposit:private_receipts_bank": 1.5123923472248793,
-     "default:private_credit": 0.47170131687325667
+     "repay:private_credit": 1.2236443105519679,
+     "dev_deposit:private_receipts": 1.6519198192451567,
+     "dev_deposit:private_receipts_bank": 1.6519198192451567,
+     "default:private_credit": 0.5152186570745129
     },
     "gaps": [
      "private investment is not posted (D15 phase 5)"
@@ -6652,18 +6625,18 @@
  "shadow": {},
  "lag": {
   "money.month": {
-   "wpi_india": 376.0,
-   "cpi_kerala": 368.7682417197227,
+   "wpi_india": 410.1857142857143,
+   "cpi_kerala": 375.799834975538,
    "bank_rate": 0.03,
    "peg_inr_per_krs": 1.0,
-   "rbk_notes_crore": 46.355538308107356,
-   "rbk_reserves_crore": 51.77285991156808,
+   "rbk_notes_crore": 48.286907033304416,
+   "rbk_reserves_crore": 53.41679851494797,
    "cpi_quintile": [
-    368.80087473663053,
-    368.78295038864985,
-    368.77291686015246,
-    368.7650246594379,
-    368.75958403747507
+    375.7604757937574,
+    375.7773556862638,
+    375.791066862931,
+    375.80772036550513,
+    375.84539948613207
    ]
   },
   "econ.year": {
@@ -6719,21 +6692,21 @@
    "gini": 0.3030682326638565,
    "wage_mean": 473.7068161585926
   },
-  "politics.approval": 33.0,
-  "politics.unrest": 0.0498,
+  "politics.approval": 31.8,
+  "politics.unrest": 0.0417,
   "agriculture.food": {
-   "need_t": 136603.60640692644,
-   "harvest_t": 272392.08898385795,
-   "imports_t": 60000.0,
-   "stock_t": 548475.3894934646,
-   "consumption_t": 96733.60640692644,
+   "need_t": 138906.82428464925,
+   "harvest_t": 231832.42056101726,
+   "imports_t": 6413.458540258434,
+   "stock_t": 486173.8849962724,
+   "consumption_t": 132493.36574439082,
    "clamped_t": 0.0,
-   "losses_t": 13619.604449192899,
-   "tapioca_sub_t": 39870.0,
+   "losses_t": 11591.621028050864,
+   "tapioca_sub_t": 6413.458540258449,
    "handover_t": 0.0,
-   "stock_months": 4.0150871848845595,
+   "stock_months": 3.5,
    "shortfall": 0.0,
-   "open_market_premium": 0.032942029265281746
+   "open_market_premium": 0.003462820440943156
   },
   "econ.budget": {
    "year": 1956,
@@ -6764,27 +6737,27 @@
    "source": "econ engine"
   },
   "development.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "active": true,
    "credited": {
-    "edu_health": 2.000904278810216,
-    "industry_jv": 2.000904278810216,
-    "private_credit": 0.6669680929367389
+    "edu_health": 0.32778600530204005,
+    "industry_jv": 0.32778600530204005,
+    "private_credit": 0.1092620017673467
    },
    "accounts": {
-    "edu_health": 107.67397915789535,
-    "industry_jv": -25.167428638713012,
-    "private_credit": 110.63070208603011
+    "edu_health": 58.87802786370348,
+    "industry_jv": -2.267904249480242,
+    "private_credit": 108.604786276064
    },
    "private": {
-    "outstanding": 94.34026337465134,
-    "capital": 127.92874145646113,
+    "outstanding": 103.04373141490257,
+    "capital": 145.96412720259175,
     "lent": 2.5,
-    "repaid": 1.106509197284956,
-    "defaults": 0.23294930469156963,
-    "interest": 0.3872782190497346,
-    "output_lakh_pa": 42.21648468063217,
-    "jobs": 1279.2874145646113
+    "repaid": 1.2113702580108743,
+    "defaults": 0.2550253174759735,
+    "interest": 0.423979590303806,
+    "output_lakh_pa": 48.16816197685528,
+    "jobs": 1459.6412720259175
    },
    "projects": {
     "tvm_medical_college": "open",
@@ -6839,10 +6812,9 @@
    "debt_outstanding_lakh": 155.56664917530225,
    "strikes": [],
    "overdraft_lakh": {
-    "industry_jv": 25.167428638713012
+    "industry_jv": 2.267904249480242
    },
-   "skipped": [],
-   "recap_lakh": 100.0
+   "skipped": []
   },
   "society.literacy": 0.6333578928611039,
   "development.education": {
@@ -6852,64 +6824,64 @@
    "cdr_cut_per_1000": 1.2
   },
   "climate.month": {
-   "rain_mm": 7.9,
-   "normal_mm": 16.69782608695652,
-   "ratio": 0.47311547975524026,
+   "rain_mm": 178.4,
+   "normal_mm": 228.45434782608692,
+   "ratio": 0.7808999990484258,
    "flood": false,
    "drought": false,
    "by_div": {
     "travancore": {
-     "rain_mm": 7.9,
-     "normal_mm": 16.69782608695652,
-     "ratio": 0.47311547975524026
+     "rain_mm": 178.4,
+     "normal_mm": 228.45434782608692,
+     "ratio": 0.7808999990484258
     },
     "cochin": {
-     "rain_mm": 7.9,
-     "normal_mm": 16.69782608695652,
-     "ratio": 0.47311547975524026
+     "rain_mm": 178.4,
+     "normal_mm": 228.45434782608692,
+     "ratio": 0.7808999990484258
     },
     "malabar": {
-     "rain_mm": 7.9,
-     "normal_mm": 16.69782608695652,
-     "ratio": 0.47311547975524026
+     "rain_mm": 178.4,
+     "normal_mm": 228.45434782608692,
+     "ratio": 0.7808999990484258
     },
     "canara": {
-     "rain_mm": 0.0,
-     "normal_mm": 2.678260869565217,
-     "ratio": 0.0
+     "rain_mm": 267.6,
+     "normal_mm": 269.65000000000003,
+     "ratio": 0.9923975523827183
     }
    }
   },
   "commodities.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "active": true,
    "rel": {
-    "rubber": 1.4168550580854617,
-    "pepper": 0.5759870754818248,
-    "tea": 0.9990194639914008
+    "rubber": 1.026471727379185,
+    "pepper": 0.7613188371938047,
+    "tea": 0.9760022039514625
    },
    "export_value_lakh": {
-    "rubber": 45.339361858734776,
-    "pepper": 41.75906297243229,
-    "tea": 106.56207615908276
+    "rubber": 84.7352,
+    "pepper": 101.0733,
+    "tea": 144.3457
    },
    "duty_lakh": {
-    "rubber": 6.669680929367388,
+    "rubber": 1.0926200176734668,
     "pepper": 0.0,
     "tea": 0.0
    },
    "release_lakh": {
     "rubber": 0.0,
     "pepper": 0.0,
-    "tea": 0.0
+    "tea": 1.7745752289590329
    },
    "fund_lakh": {
-    "rubber": 224.18885137834923,
+    "rubber": 240.31683723963923,
     "pepper": 0.0,
-    "tea": 48.13799309728052
+    "tea": 39.96855833600183
    },
    "transfer_lakh": {
-    "rubber": 4.668776650557171,
+    "rubber": 0.7648340123714268,
     "pepper": 0.0,
     "tea": 0.0
    },
@@ -6919,14 +6891,14 @@
     "tea": 0.0
    },
    "base_price": {
-    "rubber": 86.15536616161616,
-    "pepper": 284.65277777777777,
-    "tea": 2.3258333333333336
+    "rubber": 93.72986111111112,
+    "pepper": 215.36342592592592,
+    "tea": 2.3807407407407406
    },
-   "duty_total_lakh": 6.669680929367388,
-   "release_total_lakh": 0.0,
-   "fund_total_lakh": 272.32684447562974,
-   "transfer_total_lakh": 4.668776650557171,
+   "duty_total_lakh": 1.0926200176734668,
+   "release_total_lakh": 1.7745752289590329,
+   "fund_total_lakh": 280.2853955756411,
+   "transfer_total_lakh": 0.7648340123714268,
    "interest_total_lakh": 0.0,
    "base_kind": "moving",
    "skipped": [
@@ -6971,7 +6943,12 @@
    "mahe_talks_1955": "declined; Kerala protests",
    "story_kuttanad_strike_1955": "no strike",
    "story_fee_strike_1955": "strike, dispersed peacefully",
-   "soviet_visit_1955": "a day in Trivandrum; a Soviet trade offer"
+   "soviet_visit_1955": "a day in Trivandrum; a Soviet trade offer",
+   "soviet_trade_1956": "barter agreement (rubber, pepper, cashew for machinery)",
+   "highrange_committee_1956": "reported: open to all, small fixes",
+   "afc_1956": "admitted (too late for the 1956 Asian Cup)",
+   "ceylon_nationals_1956": "talks stalled; some nationals return (S4)",
+   "story_contract_affair_1956": "not exposed"
   },
   "hazards.strike_mult": 0.7200000000000001,
   "hazards.outcomes": {},
@@ -6982,43 +6959,43 @@
    "electoral_label": null
   },
   "econ_m.sector_month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "sectors": {
     "rice_food": {
-     "utilisation": 1.610382,
-     "value_lakh": 1492.257,
+     "utilisation": 1.457786,
+     "value_lakh": 1394.629,
      "demand": 1.0,
-     "wage_lakh": 746.129,
+     "wage_lakh": 697.315,
      "export_lakh": 0.0,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 746.129
+     "surplus_lakh": 697.315
     },
     "plantations": {
-     "utilisation": 1.004408,
-     "value_lakh": 1007.879,
-     "demand": 1.004408,
-     "wage_lakh": 453.545,
-     "export_lakh": 417.769,
-     "export_duty_lakh": 7.879,
-     "surplus_lakh": 546.454
+     "utilisation": 1.003311,
+     "value_lakh": 989.431,
+     "demand": 1.003311,
+     "wage_lakh": 445.244,
+     "export_lakh": 384.921,
+     "export_duty_lakh": 1.752,
+     "surplus_lakh": 542.436
     },
     "coconut_coir": {
-     "utilisation": 1.015403,
-     "value_lakh": 767.676,
-     "demand": 1.015403,
-     "wage_lakh": 422.222,
-     "export_lakh": 278.184,
+     "utilisation": 1.014412,
+     "value_lakh": 766.927,
+     "demand": 1.014412,
+     "wage_lakh": 421.81,
+     "export_lakh": 283.685,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 345.454
+     "surplus_lakh": 345.117
     },
     "cashew": {
-     "utilisation": 1.014863,
-     "value_lakh": 173.441,
-     "demand": 1.014863,
-     "wage_lakh": 130.081,
-     "export_lakh": 147.425,
+     "utilisation": 1.013124,
+     "value_lakh": 173.144,
+     "demand": 1.013124,
+     "wage_lakh": 129.858,
+     "export_lakh": 147.173,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 43.36
+     "surplus_lakh": 43.286
     },
     "fisheries": {
      "utilisation": 1.0,
@@ -7030,58 +7007,58 @@
      "surplus_lakh": 17.997
     },
     "forestry_mining": {
-     "utilisation": 0.990926,
-     "value_lakh": 89.494,
-     "demand": 0.990926,
-     "wage_lakh": 35.798,
-     "export_lakh": 27.072,
+     "utilisation": 0.987264,
+     "value_lakh": 89.164,
+     "demand": 0.987264,
+     "wage_lakh": 35.665,
+     "export_lakh": 26.972,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 53.697
+     "surplus_lakh": 53.498
     },
     "other_traditional": {
-     "utilisation": 0.995994,
-     "value_lakh": 283.327,
-     "demand": 0.995994,
-     "wage_lakh": 212.495,
-     "export_lakh": 42.499,
+     "utilisation": 1.005673,
+     "value_lakh": 286.081,
+     "demand": 1.005673,
+     "wage_lakh": 214.56,
+     "export_lakh": 42.912,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 70.832
+     "surplus_lakh": 71.52
     },
     "modern_mfg": {
-     "utilisation": 0.943012,
-     "value_lakh": 54.259,
-     "demand": 0.943012,
-     "wage_lakh": 32.555,
-     "export_lakh": 1.899,
+     "utilisation": 0.931505,
+     "value_lakh": 53.597,
+     "demand": 0.931505,
+     "wage_lakh": 32.158,
+     "export_lakh": 1.876,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 21.704
+     "surplus_lakh": 21.439
     },
     "construction_utilities": {
-     "utilisation": 0.954113,
-     "value_lakh": 61.007,
-     "demand": 0.954113,
-     "wage_lakh": 39.655,
+     "utilisation": 0.937314,
+     "value_lakh": 59.933,
+     "demand": 0.937314,
+     "wage_lakh": 38.957,
      "export_lakh": 0.0,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 21.353
+     "surplus_lakh": 20.977
     },
     "trade_transport_tourism": {
-     "utilisation": 0.946228,
-     "value_lakh": 643.962,
-     "demand": 0.946228,
-     "wage_lakh": 450.774,
+     "utilisation": 0.93703,
+     "value_lakh": 637.703,
+     "demand": 0.93703,
+     "wage_lakh": 446.392,
      "export_lakh": 0.0,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 193.189
+     "surplus_lakh": 191.311
     },
     "finance_realestate": {
-     "utilisation": 0.994449,
-     "value_lakh": 140.787,
-     "demand": 0.994449,
-     "wage_lakh": 56.315,
+     "utilisation": 0.992197,
+     "value_lakh": 140.469,
+     "demand": 0.992197,
+     "wage_lakh": 56.187,
      "export_lakh": 0.0,
      "export_duty_lakh": 0.0,
-     "surplus_lakh": 84.472
+     "surplus_lakh": 84.281
     },
     "public_admin_edu_health": {
      "utilisation": 1.0,
@@ -7104,7 +7081,7 @@
    }
   },
   "agriculture.labour_demand": {
-   "label": "1956-01",
+   "label": "1956-09",
    "person_days_by_taluk": [
     61313.40925389762,
     51767.57437107075,
@@ -7186,13 +7163,13 @@
   },
   "demography.N": "__array__",
   "politics.covert_labour": {
-   "density_mult": 0.9945804095339748,
-   "militancy_mult": 1.0187792853465414
+   "density_mult": 0.9955178055730518,
+   "militancy_mult": 1.018586632687032
   },
   "community.pressure": {
-   "org:nss": 0.892726,
+   "org:nss": 0.384289,
    "org:sndp": 0.0,
-   "org:church-syro-malabar": 0.281354,
+   "org:church-syro-malabar": 0.121114,
    "org:church-latin": 0.0,
    "org:church-orthodox": 0.0,
    "org:muslim-league": 0.0,
@@ -7203,7 +7180,7 @@
   "foreign.relations": {
    "india": 0.6,
    "britain": 0.4,
-   "usa": 0.13252,
+   "usa": 0.15793,
    "france": 0.2,
    "pakistan": 0.1,
    "ceylon": 0.2,
@@ -7211,32 +7188,32 @@
    "siam": 0.1,
    "china": 0.0,
    "ussr": 0.0,
-   "japan": 0.13876
+   "japan": 0.14119
   },
   "rbk.sheet": {
-   "label": "1956-01",
+   "label": "1956-09",
    "active": true,
-   "reserves_lakh": 5028.083926,
-   "securities_lakh": 1441.310195,
-   "notes_lakh": 4626.344338,
-   "bank_balances_lakh": 1470.033028,
-   "gov_deposits_lakh": 100.690565,
-   "fund_lakh": 272.32619,
-   "backing_pct": 108.684,
+   "reserves_lakh": 5435.95217,
+   "securities_lakh": 1458.238552,
+   "notes_lakh": 4906.387419,
+   "bank_balances_lakh": 1921.046415,
+   "gov_deposits_lakh": -213.527853,
+   "fund_lakh": 280.284741,
+   "backing_pct": 110.793,
    "net_lakh": 0.0,
-   "imports_lakh": 1155.124,
-   "cover_months": 5.9554,
-   "imports_nonindia_lakh": 548.224,
-   "cover_nonindia_months": 9.1716
+   "imports_lakh": 884.339,
+   "cover_months": 5.8643,
+   "imports_nonindia_lakh": 402.656,
+   "cover_nonindia_months": 11.9051
   },
   "agriculture.ration": {
-   "label": "1956-01",
+   "label": "1956-09",
    "ration_share": 0.45,
-   "quantity_t": 61471.623,
-   "economic_cost_rs_maund": 18.6865,
+   "quantity_t": 62508.071,
+   "economic_cost_rs_maund": 18.2806,
    "issue_price": 18.6702,
-   "subsidy_lakh": 0.269051,
-   "margin_lakh": 0.0
+   "subsidy_lakh": 0.0,
+   "margin_lakh": 6.525996
   },
   "disasters.ledger": [
    {
@@ -7250,83 +7227,83 @@
    }
   ],
   "capacity_state.index": {
-   "constitution": 1.00693,
-   "community": 1.00693,
-   "social": 1.00693,
-   "foreign": 1.00693,
-   "defence": 1.00693,
-   "tax": 1.00693,
-   "land": 1.00693,
-   "trade": 1.00693,
-   "money": 1.00693,
-   "education": 1.00042,
-   "language": 1.00042,
-   "media": 1.00042,
-   "science": 1.00042,
-   "health": 1.00136,
-   "transport": 1.38049,
-   "power": 1.38049,
-   "industry": 1.38049,
-   "spending": 1.38049,
-   "food": 1.28616,
-   "labour": 1.28616
+   "constitution": 1.0194,
+   "community": 1.0194,
+   "social": 1.0194,
+   "foreign": 1.0194,
+   "defence": 1.0194,
+   "tax": 1.0194,
+   "land": 1.0194,
+   "trade": 1.0194,
+   "money": 1.0194,
+   "education": 1.00809,
+   "language": 1.00809,
+   "media": 1.00809,
+   "science": 1.00809,
+   "health": 1.00794,
+   "transport": 1.5,
+   "power": 1.5,
+   "industry": 1.5,
+   "spending": 1.5,
+   "food": 1.39889,
+   "labour": 1.39889
   },
   "identity.pressure": {
-   "travancore": 0.27918,
-   "cochin": 0.32071,
-   "malabar": 0.39831,
-   "canara": 1.0713
+   "travancore": 0.27696,
+   "cochin": 0.31699,
+   "malabar": 0.39068,
+   "canara": 1.12199
   },
   "labour.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "active": true,
-   "unemployment_rate": 0.04430864915393384,
+   "unemployment_rate": 0.04367614862384073,
    "labour_force_k": 6972.326172360118,
-   "employed_k": 6663.3918182022235,
+   "employed_k": 6667.801818202223,
    "wage_index": {
-    "coir": 1.209109,
+    "coir": 1.218972,
     "cashew": 1.20956,
-    "plantations": 1.20868,
-    "textiles": 1.0,
-    "transport": 1.020021,
+    "plantations": 1.23066,
+    "textiles": 1.022382,
+    "transport": 1.02011,
     "ports": 1.0,
     "public": 1.0,
     "toddy": 1.0
    },
    "sector_wage_index": {
-    "rice_food": 0.9460313940430072,
-    "plantations": 1.064223266723654,
-    "coconut_coir": 1.0255186477623557,
-    "cashew": 1.0382664061279547,
-    "fisheries": 0.9460313940430072,
-    "forestry_mining": 0.9460313940430072,
-    "other_traditional": 0.9460313940430072,
-    "modern_mfg": 0.9525076267578463,
-    "construction_utilities": 0.9460313940430072,
-    "trade_transport_tourism": 0.9520898453446096,
-    "finance_realestate": 0.9460313940430072,
-    "public_admin_edu_health": 0.9611426037109652,
-    "it_business": 0.9460313940430072
+    "rice_food": 0.9784710285170737,
+    "plantations": 1.0919558487220022,
+    "coconut_coir": 1.0508461979387222,
+    "cashew": 1.059352168536098,
+    "fisheries": 0.9784710285170737,
+    "forestry_mining": 0.9784710285170737,
+    "other_traditional": 0.9784710285170737,
+    "modern_mfg": 0.9837403383985468,
+    "construction_utilities": 0.9784710285170737,
+    "trade_transport_tourism": 0.9816152563767107,
+    "finance_realestate": 0.9784710285170737,
+    "public_admin_edu_health": 0.9844991405322929,
+    "it_business": 0.9784710285170737
    },
    "real_wage_gap": {
     "rice_food": 1.0,
-    "plantations": 1.124934408545932,
-    "coconut_coir": 1.0840217927437352,
-    "cashew": 1.0974967772377695,
+    "plantations": 1.1159817888291705,
+    "coconut_coir": 1.0739676161197507,
+    "cashew": 1.0826607407493751,
     "fisheries": 1.0,
     "forestry_mining": 1.0,
     "other_traditional": 1.0,
-    "modern_mfg": 1.0068456847791931,
+    "modern_mfg": 1.0053852487482016,
     "construction_utilities": 1.0,
-    "trade_transport_tourism": 1.0064040700337762,
+    "trade_transport_tourism": 1.0032134092558695,
     "finance_realestate": 1.0,
-    "public_admin_edu_health": 1.015973264484784,
+    "public_admin_edu_health": 1.006160746552052,
     "it_business": 1.0
    },
-   "agri_wage_index": 0.9270100054693373,
-   "agri_tightness": 0.9032574005719772,
+   "agri_wage_index": 0.9578046542171206,
+   "agri_tightness": 0.8897935057307195,
    "striking": false,
-   "cpi_rel": 0.9460313940430072
+   "cpi_rel": 0.9784710285170737
   },
   "firms_agent.stock": {
    "modern_mfg": 10.0,
@@ -7342,10 +7319,10 @@
   },
   "foreign.menus": [],
   "capacity.index": {
-   "teachers": 1.0054585937942082,
-   "beds": 1.0025365555174783,
-   "dispensaries": 1.0044691001237205,
-   "roads": 1.06941258665555
+   "teachers": 1.0087981422555952,
+   "beds": 1.0045654480823356,
+   "dispensaries": 1.0071240467189122,
+   "roads": 1.08303117918411
   },
   "agriculture.mort_mult": [
    [
@@ -7764,8 +7741,8 @@
   "ledger.balances": {
    "hh": {
     "main": {
-     "currency": 4032.3390672251016,
-     "deposits": 4269.460739861905
+     "currency": 4487.245576859781,
+     "deposits": 5050.789496862172
     },
     "coop": {
      "deposits": 106.26,
@@ -7777,9 +7754,9 @@
    },
    "firm": {
     "main": {
-     "loans": 2249.3377719653154,
-     "deposits": 3826.5919075605852,
-     "currency": 594.0052706694187
+     "loans": 1942.0867861839117,
+     "deposits": 2882.4618590531963,
+     "currency": 419.141841398128
     },
     "equity": {
      "equity": 2500.0
@@ -7797,137 +7774,137 @@
    },
    "bank": {
     "development_fund": {
-     "deposits": 193.1381063240351
+     "deposits": 165.21576360911
     },
     "main": {
-     "gov_debt_dom": 1941.0587770000013,
-     "deposits": 8096.0526471710655,
-     "loans": 2167.1432625823027
+     "gov_debt_dom": 2171.6406100000017,
+     "deposits": 7933.251355663946,
+     "loans": 1851.1888087606476
     },
     "at_rbk": {
-     "reserves": 1970.033027675014
+     "reserves": 1921.0464154239153
     }
    },
    "rbk": {
     "main": {
-     "currency": 4626.344338322387,
-     "reserves": 5028.083926043653,
-     "gov_debt_dom": 499.4315759999998
+     "currency": 4906.3874186857765,
+     "reserves": 5435.952170151591,
+     "gov_debt_dom": 524.1733499999997
     },
     "stabilisation_fund": {
-     "fund": 272.32618970255385
+     "fund": 280.28474080256535
     },
     "gov_treasury": {
-     "deposits": -399.30943465629355
+     "deposits": -213.5278527606426
     },
     "bank_balances": {
-     "reserves": 1970.033027675014
+     "reserves": 1921.0464154239153
     }
    },
    "gov": {
     "stabilisation_fund": {
-     "fund": 272.32618970255385
+     "fund": 280.28474080256535
     },
     "edu_health": {
-     "deposits": 107.67573788773859
+     "deposits": 58.879786593546825
     },
     "industry_jv": {
-     "deposits": -25.166387667494856
+     "deposits": -2.266863278262093
     },
     "private_credit": {
-     "deposits": 110.62875585234661,
-     "loans": 94.34026337465134
+     "deposits": 108.6028400423805,
+     "loans": 103.04373141490258
     },
     "main": {
      "gov_debt_ext": 155.5639532596591,
-     "gov_debt_dom": 2440.490353000001,
+     "gov_debt_dom": 2695.813960000001,
      "currency": 4.280827852198854e-07
     },
     "treasury": {
-     "deposits": -399.30943465629355
+     "deposits": -213.5278527606426
     }
    },
    "row": {
     "main": {
-     "reserves": 5028.083926043653,
+     "reserves": 5435.952170151591,
      "gov_debt_ext": 155.5639532596591
     }
    }
   },
   "money.credit": {
-   "label": "1956-01",
+   "label": "1956-09",
    "user_cost_lag3": 0.055,
    "lending_rate": 0.055,
-   "credit_index": 0.8470440371356955,
-   "india_growth_factor": 0.9919874033005016,
-   "bank_loans_lakh": 2167.1432625823027,
-   "bank_deposits_lakh": 4771.498842820098,
-   "small_open": 124,
-   "panic": 0.22909182616934026,
-   "failed_total": 12
+   "credit_index": 0.7910463781197327,
+   "india_growth_factor": 1.011345353107513,
+   "bank_loans_lakh": 1851.1888087606476,
+   "bank_deposits_lakh": 4364.374001756494,
+   "small_open": 122,
+   "panic": 0.14167027831934628,
+   "failed_total": 14
   },
   "community.tension": {
-   "savarna": 0.178545,
+   "savarna": 0.076858,
    "avarna": 0.0,
-   "christian": 0.056271,
+   "christian": 0.024223,
    "muslim": 0.0,
    "bonded": 0.0
   },
   "commodities.export_promotion": {
-   "x": 0.195568,
-   "stock": 14.5868,
+   "x": 0.196379,
+   "stock": 14.662,
    "mult": {
-    "coconut_coir": 1.015645,
-    "cashew": 1.015645,
-    "plantations": 1.005867
+    "coconut_coir": 1.01571,
+    "cashew": 1.01571,
+    "plantations": 1.005891
    },
    "premium": {
-    "tea": 0.005867,
-    "pepper": 0.005867
+    "tea": 0.005891,
+    "pepper": 0.005891
    },
    "spend_lakh": 1.6667
   },
   "government.recap": {
-   "label": "1955-07",
+   "label": "1956-07",
    "amount_lakh": 100.0,
-   "account_lakh": -143.899
+   "account_lakh": -67.995
   },
   "health.month": {
-   "month": "1956-01",
+   "month": "1956-09",
    "cases": {
     "cholera": {
-     "travancore": 7.296694851916371,
+     "travancore": 0.0,
      "cochin": 0.0,
      "malabar": 0.0,
-     "canara": 2.2389399871503
+     "canara": 0.0
     },
     "smallpox": {
      "travancore": 0.0,
      "cochin": 0.0,
-     "malabar": 1.653654767322442,
-     "canara": 6.710987083094148
+     "malabar": 0.0,
+     "canara": 0.0
     }
    },
    "deaths": {
     "cholera": {
-     "travancore": 3.0897077691741277,
+     "travancore": 0.0,
      "cochin": 0.0,
      "malabar": 0.0,
-     "canara": 1.9149833013876596
+     "canara": 0.0
     },
     "smallpox": {
      "travancore": 0.0,
      "cochin": 0.0,
-     "malabar": 0.4098524575454699,
-     "canara": 1.6736584671332129
+     "malabar": 0.0,
+     "canara": 0.0
     }
    },
    "malaria": {
     "r": {
-     "travancore": 0.09573176251512797,
-     "cochin": 0.09573176251512797,
-     "malabar": 0.09573176251512797,
-     "canara": 0.09573176251512797
+     "travancore": 0.0952530838190566,
+     "cochin": 0.0952530838190566,
+     "malabar": 0.0952530838190566,
+     "canara": 0.0952530838190566
     },
     "r0": {
      "travancore": 0.09999999999999998,
@@ -7937,12 +7914,12 @@
     }
    },
    "transmission": {
-    "rain_ratio": 0.413061224489796,
+    "rain_ratio": 0.7434630190759954,
     "cholera_beta": {
-     "travancore": 5.205856984087781,
-     "cochin": 5.205856984087781,
-     "malabar": 5.205856984087781,
-     "canara": 5.205856984087781
+     "travancore": 6.984168431644249,
+     "cochin": 6.984168431644249,
+     "malabar": 6.984168431644249,
+     "canara": 6.984168431644249
     }
    },
    "new_outbreaks": [],
@@ -7950,7 +7927,7 @@
    "clashes": []
   },
   "econ_m.inputs_applied": {
-   "label": "1956-01",
+   "label": "1956-09",
    "applied": {
     "power_modern_mfg": {
      "modern_mfg": 1.0
@@ -7974,56 +7951,56 @@
      "public_admin_edu_health": 1.0
     },
     "io_trade_transport_tourism": {
-     "trade_transport_tourism": 0.995725
+     "trade_transport_tourism": 0.994058
     },
     "io_modern_mfg": {
-     "modern_mfg": 0.992341
+     "modern_mfg": 0.988197
     },
     "io_forestry_mining": {
-     "forestry_mining": 0.990926
+     "forestry_mining": 0.987264
     },
     "io_finance_realestate": {
-     "finance_realestate": 0.994449
+     "finance_realestate": 0.992197
     },
     "io_coconut_coir": {
-     "coconut_coir": 0.999581
+     "coconut_coir": 1.0
     },
     "io_plantations": {
-     "plantations": 0.998482
+     "plantations": 0.997917
     },
     "io_cashew": {
-     "cashew": 0.99905
+     "cashew": 0.998731
     },
     "promo_coir": {
-     "coconut_coir": 1.015828
+     "coconut_coir": 1.014412
     },
     "promo_cashew": {
-     "cashew": 1.015828
+     "cashew": 1.014412
     },
     "promo_plantations": {
-     "plantations": 1.005935
+     "plantations": 1.005405
     },
     "user_cost": {
      "construction_utilities": 1.0,
      "modern_mfg": 1.0
     },
     "credit_supply": {
-     "trade_transport_tourism": 0.954113,
-     "modern_mfg": 0.954113,
-     "construction_utilities": 0.954113
+     "trade_transport_tourism": 0.937314,
+     "modern_mfg": 0.937314,
+     "construction_utilities": 0.937314
     },
     "india_growth": {
-     "modern_mfg": 0.995994,
-     "other_traditional": 0.995994,
-     "trade_transport_tourism": 0.995994
+     "modern_mfg": 1.005673,
+     "other_traditional": 1.005673,
+     "trade_transport_tourism": 1.005673
     },
     "crop_value_output": {
-     "rice_food": 1.001753,
+     "rice_food": 1.034215,
      "coconut_coir": 1.0,
      "cashew": 1.0
     },
     "plantation_output": {
-     "plantations": 1.045134
+     "plantations": 1.027126
     }
    },
    "events": []
@@ -8032,25 +8009,25 @@
    "paid_lakh": 0.0
   },
   "government.plan": {
-   "fulfilment": 0.56768,
-   "departure": 0.10808,
+   "fulfilment": 0.65325,
+   "departure": 0.08669,
    "shares": {
-    "social": 0.412224,
-    "industry": 0.223404,
-    "works": 0.364372
+    "social": 0.407689,
+    "industry": 0.219886,
+    "works": 0.372424
    },
-   "term": -0.0049391999999999995,
-   "outlay_lakh": 7990.47,
+   "term": 0.0001946999999999999,
+   "outlay_lakh": 7751.44,
    "outlay_by_sector_lakh": {
-    "social": 3293.86,
-    "industry": 1785.1,
-    "works": 2911.51
+    "social": 3160.18,
+    "industry": 1704.43,
+    "works": 2886.83
    }
   },
   "plantations.value": {
-   "rubber": 161.88355534736226,
-   "tea": 124.41243017142453,
-   "coffee": 28.211921680471274
+   "rubber": 110.973980006687,
+   "tea": 113.43000071818057,
+   "coffee": 24.8008358317918
   },
   "population.vitals": {
    "cbr": 43.38685777980743,
@@ -8155,12 +8132,12 @@
    ]
   },
   "development.irrigation": {
-   "irrigated_acres": 7326.9,
-   "protected_acres": 45138.9,
+   "irrigated_acres": 19050.1,
+   "protected_acres": 72916.7,
    "stabilised_acres": 0.0
   },
   "builds.plantings": {
-   "label": "1956-01",
+   "label": "1956-09",
    "ha": {
     "rubber": 376.35798000000005,
     "tea": 60.702900000000014,
@@ -8171,19 +8148,19 @@
    "invest_lakh": 21.0
   },
   "firms_agent.hurdle": {
-   "label": "1956-01",
-   "hurdle": 0.15359,
+   "label": "1956-09",
+   "hurdle": 0.13628,
    "by_sector": {
-    "modern_mfg": 0.15359,
-    "plantations": 0.15359,
-    "cashew": 0.15359,
-    "coconut_coir": 0.15359
+    "modern_mfg": 0.13672,
+    "plantations": 0.1361,
+    "cashew": 0.13606,
+    "coconut_coir": 0.13626
    },
    "risks": {
     "power": 0.0,
     "credit": 0.055,
     "policy": 0.0,
-    "riot": 0.26091
+    "riot": 0.11231
    },
    "strike_risk": {
     "modern_mfg": 0.0,
@@ -8193,92 +8170,92 @@
    }
   },
   "firms_agent.light": {
-   "label": "1956-01",
-   "units": 1234.0,
-   "jobs_k": 37.02,
-   "extra_jobs_k": 4.02,
-   "gap": -0.0036,
-   "hurdle": 0.15359,
-   "ret": 0.14999,
-   "income_index": 0.99988
+   "label": "1956-09",
+   "units": 1385.0,
+   "jobs_k": 41.55,
+   "extra_jobs_k": 8.55,
+   "gap": 0.01076,
+   "hurdle": 0.1375,
+   "ret": 0.14825,
+   "income_index": 0.98252
   },
   "exchanges.hedge": {
    "pepper": {
-    "damp": 0.02083,
+    "damp": 0.0625,
     "ref": 163.0
    },
    "rubber": {
-    "damp": 0.02083,
-    "ref": 119.97341
+    "damp": 0.0625,
+    "ref": 106.46099
    }
   },
   "exchanges.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "listings": 32,
-   "index": 100.0,
-   "cap_lakh": 2560.0,
-   "issues_12m": 0,
-   "hurdle_relief_large": 0.0,
-   "hurdle_relief_light": 0.0
+   "index": 111.952,
+   "cap_lakh": 2865.97,
+   "issues_12m": 1,
+   "hurdle_relief_large": 0.002,
+   "hurdle_relief_light": 0.0012
   },
   "phase4.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "live": false,
    "wage_factor": {},
    "extra_lakh": {},
-   "employed_k": 6839.643726657708,
+   "employed_k": 6635.134358673427,
    "labour_force_k": 6972.326172360118,
-   "unemployment_rate": 0.019029867855063,
+   "unemployment_rate": 0.048361451451223725,
    "growth": {
-    "worker": 0.0,
+    "worker": 5.340036226364475e-05,
     "middle": 0.0
    },
-   "nonfarm_share": 0.44961458635776913
+   "nonfarm_share": 0.4638866852358777
   },
   "rbk_policy.policy": {
-   "label": "1956-01",
+   "label": "1956-09",
    "peg_rate": 1.0,
    "peg_set": 1.0,
    "bank_rate_add": 0.0,
    "licence_cut": 0.0,
-   "cover_nonindia_months": null,
-   "price_ratio": 0.962809864666186,
+   "cover_nonindia_months": 11.5284,
+   "price_ratio": 0.9128307631951801,
    "decisions": [],
-   "sterilised_fund_lakh": 270.325285,
-   "reserves_lakh": 5177.285991,
-   "sterilised_share": 0.0522
+   "sterilised_fund_lakh": 281.73153,
+   "reserves_lakh": 5341.679851,
+   "sterilised_share": 0.0527
   },
   "econ_m.exports": {
-   "label": "1956-01",
-   "total_lakh": 920.2476,
+   "label": "1956-09",
+   "total_lakh": 892.9369,
    "lines": {
     "pepper": {
-     "lakh": 102.8036,
+     "lakh": 100.922,
      "by_partner": {
-      "india": 33.9252,
+      "india": 33.3043,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 68.8784
+      "rest_of_world": 67.6177
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "coconut_oil": {
-     "lakh": 49.8008,
+     "lakh": 55.5242,
      "by_partner": {
-      "india": 48.8048,
-      "ceylon": 0.996,
+      "india": 54.4137,
+      "ceylon": 1.1105,
       "gulf": 0.0,
       "rest_of_world": 0.0
      },
-     "price_factor": 0.926746,
+     "price_factor": 1.034261,
      "volume_factor": 1.0
     },
     "copra": {
-     "lakh": 11.5151,
+     "lakh": 11.5039,
      "by_partner": {
-      "india": 11.2848,
-      "ceylon": 0.2303,
+      "india": 11.2738,
+      "ceylon": 0.2301,
       "gulf": 0.0,
       "rest_of_world": 0.0
      },
@@ -8286,47 +8263,47 @@
      "volume_factor": 1.0
     },
     "coir": {
-     "lakh": 124.7473,
+     "lakh": 124.6256,
      "by_partner": {
-      "india": 18.7121,
+      "india": 18.6938,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 106.0352
+      "rest_of_world": 105.9318
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "rubber": {
-     "lakh": 112.7476,
+     "lakh": 83.8019,
      "by_partner": {
-      "india": 107.1102,
-      "ceylon": 2.255,
+      "india": 79.6118,
+      "ceylon": 1.676,
       "gulf": 0.0,
-      "rest_of_world": 3.3824
+      "rest_of_world": 2.5141
      },
-     "price_factor": 1.181528,
-     "volume_factor": 1.10736,
-     "tonnes": 1883.639
+     "price_factor": 0.923736,
+     "volume_factor": 1.072394,
+     "tonnes": 1787.275
     },
     "tea": {
-     "lakh": 145.1253,
+     "lakh": 144.2819,
      "by_partner": {
-      "india": 43.5376,
+      "india": 43.2846,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 101.5877
+      "rest_of_world": 100.9973
      },
      "price_factor": 1.0,
-     "volume_factor": 0.959939,
-     "tonnes": 2225.619
+     "volume_factor": 0.972154,
+     "tonnes": 2213.644
     },
     "cashew": {
-     "lakh": 147.4251,
+     "lakh": 147.1725,
      "by_partner": {
-      "india": 14.7425,
+      "india": 14.7173,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 132.6826
+      "rest_of_world": 132.4553
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
@@ -8343,44 +8320,44 @@
      "volume_factor": 1.0
     },
     "coffee": {
-     "lakh": 6.1946,
+     "lakh": 5.9485,
      "by_partner": {
-      "india": 5.5752,
+      "india": 5.3537,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 0.6195
+      "rest_of_world": 0.5949
      },
-     "price_factor": 1.018088,
-     "volume_factor": 1.00617,
-     "tonnes": 364.883
+     "price_factor": 0.991448,
+     "volume_factor": 1.010658,
+     "tonnes": 359.331
     },
     "cardamom": {
-     "lakh": 28.2206,
+     "lakh": 27.7041,
      "by_partner": {
-      "india": 8.4662,
-      "ceylon": 1.411,
-      "gulf": 1.411,
-      "rest_of_world": 16.9324
+      "india": 8.3112,
+      "ceylon": 1.3852,
+      "gulf": 1.3852,
+      "rest_of_world": 16.6224
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "spices_other": {
-     "lakh": 22.6773,
+     "lakh": 22.2622,
      "by_partner": {
-      "india": 14.7402,
-      "ceylon": 1.1339,
+      "india": 14.4704,
+      "ceylon": 1.1131,
       "gulf": 0.0,
-      "rest_of_world": 6.8032
+      "rest_of_world": 6.6787
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "coconut_other": {
-     "lakh": 92.1211,
+     "lakh": 92.0312,
      "by_partner": {
-      "india": 90.2787,
-      "ceylon": 1.8424,
+      "india": 90.1906,
+      "ceylon": 1.8406,
       "gulf": 0.0,
       "rest_of_world": 0.0
      },
@@ -8388,45 +8365,45 @@
      "volume_factor": 1.0
     },
     "timber": {
-     "lakh": 8.0545,
+     "lakh": 8.0247,
      "by_partner": {
-      "india": 6.4436,
-      "ceylon": 0.4027,
+      "india": 6.4198,
+      "ceylon": 0.4012,
       "gulf": 0.0,
-      "rest_of_world": 1.2082
+      "rest_of_world": 1.2037
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "mineral_sands": {
-     "lakh": 19.0175,
+     "lakh": 18.9473,
      "by_partner": {
-      "india": 1.9018,
+      "india": 1.8947,
       "ceylon": 0.0,
       "gulf": 0.0,
-      "rest_of_world": 17.1158
+      "rest_of_world": 17.0525
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "traditional_mfg": {
-     "lakh": 42.4991,
+     "lakh": 42.9121,
      "by_partner": {
-      "india": 25.4995,
-      "ceylon": 10.6248,
+      "india": 25.7473,
+      "ceylon": 10.728,
       "gulf": 0.0,
-      "rest_of_world": 6.3749
+      "rest_of_world": 6.4368
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
     },
     "manufactures": {
-     "lakh": 1.8991,
+     "lakh": 1.8759,
      "by_partner": {
-      "india": 1.2344,
-      "ceylon": 0.1899,
-      "gulf": 0.095,
-      "rest_of_world": 0.3798
+      "india": 1.2193,
+      "ceylon": 0.1876,
+      "gulf": 0.0938,
+      "rest_of_world": 0.3752
      },
      "price_factor": 1.0,
      "volume_factor": 1.0
@@ -8434,7 +8411,7 @@
    }
   },
   "phase3.month": {
-   "label": "1956-01",
+   "label": "1956-09",
    "live": false,
    "mult": {
     "trade_transport_tourism": 1.0,
@@ -8534,18 +8511,42 @@
  ],
  "queue": [
   {
-   "id": "ev-1956-02-money-0001",
+   "id": "ev-1956-10-government-0001",
+   "kind": "policy_adopted",
+   "date": {
+    "y": 1956,
+    "m": 10,
+    "day": 1
+   },
+   "source": "government",
+   "section": "government",
+   "importance": "notable",
+   "size": {
+    "budget_lakh": 20.0
+   },
+   "policy": "family.disaster_relief.relief",
+   "title": "Relief after a disaster",
+   "instrument": [],
+   "new_params": [],
+   "politics": null,
+   "ramp": 1.0,
+   "_served": [
+    "politics"
+   ]
+  },
+  {
+   "id": "ev-1956-10-money-0001",
    "kind": "bank_failed",
    "date": {
     "y": 1956,
-    "m": 2,
+    "m": 10,
     "day": 15
    },
    "source": "money",
    "section": "economy",
    "importance": "critical",
    "size": {
-    "liabilities_lakh": 2.05
+    "liabilities_lakh": 13.61
    },
    "_served": [
     "politics"

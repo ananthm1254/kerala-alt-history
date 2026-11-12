@@ -2,10 +2,10 @@ pid,name,community,sex,born,party,region,real,marker,status,first_elected,terms,
 P00001,Pattom A. Thanu Pillai,savarna,m,,kerala_state_congress,,True,R,active,1946,3,1946:Thiruvananthapuram;1951:Thiruvananthapuram;1956:Thiruvananthapuram,KSC leader 1946 (canon A-AI9)
 P00002,T. M. Varghese,christian,m,,kerala_state_congress,,True,R,active,1946,3,1946:Kunnathunad;1951:Kunnathunad;1956:Kunnathunad,KSC leader 1946 (canon A-AI9)
 P00003,C. Kesavan,avarna,m,,kerala_state_congress,,True,R,active,1946,3,1946:Eravipuram;1951:Eravipuram;1956:Eravipuram,KSC leader 1946 (canon A-AI9)
-P00004,K. P. Kesava Menon,savarna,m,,kerala_state_congress,,True,R,active,1946,2,1946:Tarur;1951:Tarur,KSC leader 1946 (canon A-AI9)
+P00004,K. P. Kesava Menon,savarna,m,,kerala_state_congress,,True,R,active,1946,2,1946:Tarur;1951:Tarur,KSC leader 1946 (canon A-AI9); senator for Malabar 1956-1962
 P00005,K. Kelappan,savarna,m,,kerala_state_congress,,True,R,active,1946,1,1946:Koyilandy,KSC leader 1946 (canon A-AI9)
 P00006,A. J. John,christian,m,,kerala_state_congress,,True,R,active,1946,3,1946:Vaikom;1951:Vaikom;1956:Vaikom,KSC leader 1946 (canon A-AI9)
-P00007,Panampilly Govinda Menon,savarna,m,,kerala_state_congress,,True,R,active,1946,1,1946:Chalakudy,KSC leader 1946 (canon A-AI9); senator for Cochin 1953-1959
+P00007,Panampilly Govinda Menon,savarna,m,,kerala_state_congress,,True,R,active,1946,1,1946:Chalakudy,KSC leader 1946 (canon A-AI9); senator for Cochin 1953-1959; senator for Cochin 1956-1962
 P00008,S. Ayisha Saheb,muslim,f,1903,kerala_state_congress,canara,False,◆,active,1946,1,1946:Kasaragod,senator for Canara 1953-1956
 P00009,G. Hassan Haji,muslim,m,1905,muslim_league,canara,False,◆,active,,0,,
 P00010,K. R. Varghese D'Souza,christian,m,1905,community_lists,canara,False,◆,active,1946,1,1946:Manjeshwaram,senator for Canara 1953-1956
@@ -18,7 +18,7 @@ P00016,E. K. Padmanabhan Kartha,savarna,m,1910,kerala_state_congress,,False,◆,
 P00017,S. Mathew Joseph,christian,m,1892,communist_party,,False,◆,active,,0,,
 P00018,A. K. Gopalan,savarna,m,1904,communist_party,,True,R,active,1946,3,1946:Payyanur;1951:Payyanur;1956:Payyanur,"Real (P-2): replaces the invented back-fill member for Payyanur (D11, user 2026-10-20); CPK leader in the Assembly"
 P00019,T. K. Chadayan,bonded,m,1890,kerala_state_congress,,False,◆,retired 1956,,0,,nominated senator 1953-1959
-P00020,M. Velayudhan Asan,avarna,m,1913,kerala_state_congress,,False,◆,active,1946,1,1946:Irikkur,
+P00020,M. Velayudhan Asan,avarna,m,1913,kerala_state_congress,,False,◆,active,1946,1,1946:Irikkur,nominated senator 1956-1962
 P00021,C. Govindan Panicker,savarna,m,1910,communist_party,,False,◆,active,,0,,
 P00022,O. R. Sreedharan Panicker,avarna,m,1914,kerala_state_congress,,False,◆,active,1946,2,1946:Kannur;1951:Kannur,
 P00023,O. Ahmed Moulavi,muslim,m,1895,communist_party,,False,◆,active,,0,,
@@ -69,20 +69,20 @@ P00067,O. G. Damodaran Kurup,savarna,m,1908,kerala_state_congress,,False,◆,act
 P00068,N. P. Abdulla Moulavi,muslim,m,1894,muslim_league,,False,◆,active,,0,,
 P00069,A. N. Mammu Sahib,muslim,m,1907,kerala_state_congress,,False,◆,active,1946,1,1946:Manjeri,senator for Malabar 1953-1959
 P00070,K. Usman Moulavi,muslim,m,1904,muslim_league,,False,◆,active,,0,,
-P00071,K. Abdul Khader Moulavi,muslim,m,1916,communist_party,,False,◆,active,1946,2,1946:Malappuram;1951:Malappuram,
+P00071,K. Abdul Khader Moulavi,muslim,m,1916,communist_party,,False,◆,active,1946,2,1946:Malappuram;1951:Malappuram,senator for Malabar 1956-1962
 P00072,V. Ibrahim Sahib,muslim,m,1916,muslim_league,,False,◆,active,,0,,
-P00073,N. P. Raman,bonded,m,1913,kerala_state_congress,,False,◆,active,1946,1,1946:Nilambur,nominated senator 1953-1956
+P00073,N. P. Raman,bonded,m,1913,kerala_state_congress,,False,◆,active,1946,1,1946:Nilambur,nominated senator 1953-1956; senator for Malabar 1956-1962
 P00074,G. O. Abdulla Musaliar,muslim,m,1914,communist_party,,False,◆,active,,0,,
 P00075,K. N. Kunhi Muhammad Sahib,muslim,m,1898,kerala_state_congress,,False,◆,died 1952,1946,1,1946:Wandoor,
 P00076,T. Koya Sahib,muslim,m,1910,communist_party,,False,◆,active,,0,,
-P00077,S. Seethi Moulavi,muslim,m,1892,muslim_league,,False,◆,active,1946,1,1946:Perinthalmanna,senator for Malabar 1953-1956
+P00077,S. Seethi Moulavi,muslim,m,1892,muslim_league,,False,◆,active,1946,1,1946:Perinthalmanna,senator for Malabar 1953-1956; senator for Malabar 1956-1962
 P00078,N. R. Mammu,muslim,m,1913,communist_party,,False,◆,active,,0,,
 P00079,E. M. S. Namboodiripad,savarna,m,1909,communist_party,,True,R,active,1946,1,1946:Mankada,"Real (P-2): replaces the invented back-fill member for Mankada (D11, user 2026-10-20); senator for Malabar 1953-1956"
 P00080,T. N. Moideen,muslim,m,1893,kerala_state_congress,,False,◆,active,,0,,
 P00081,T. Narayana Bhat,avarna,m,1889,community_lists,canara,False,◆,active,1946,2,1946:Mangalore City North;1951:Mangalore City North,
 P00082,N. Usman Byari,muslim,m,1891,muslim_league,canara,False,◆,active,,0,,
 P00083,V. Ouseph Lobo,christian,m,1891,kerala_state_congress,canara,False,◆,active,1946,3,1946:Mangalore City South;1951:Mangalore City South;1956:Mangalore City South,
-P00084,G. K. Annappa Poojary,bonded,m,1889,community_lists,canara,False,◆,active,,0,,
+P00084,G. K. Annappa Poojary,bonded,m,1889,community_lists,canara,False,◆,retired 1956,,0,,
 P00085,T. G. Shankara Alva,bonded,m,1913,kerala_state_congress,canara,False,◆,active,1946,3,1946:Mangalore;1951:Mangalore;1956:Mangalore,
 P00086,M. Ramanna Bhat,bonded,m,1904,community_lists,canara,False,◆,active,,0,,
 P00087,K. Shankara Pai,bonded,m,1891,kerala_state_congress,canara,False,◆,active,1946,1,1946:Moodabidri,
@@ -125,16 +125,16 @@ P00123,V. S. Kunhiraman,avarna,m,1911,communist_party,,False,◆,active,1946,3,1
 P00124,T. Radhakrishnan Kartha,savarna,m,1889,kerala_state_congress,,False,◆,active,,0,,
 P00125,O. R. Ramanna Bhat,savarna,m,1899,kerala_state_congress,canara,False,◆,active,1946,3,1946:Kundapura;1951:Kundapura;1956:Kundapura,
 P00126,N. Gopala Alva,avarna,m,1898,community_lists,canara,False,◆,active,,0,,
-P00127,E. R. Venkatesha Shetty,savarna,m,1896,kerala_state_congress,canara,False,◆,active,1946,1,1946:Karkal,
+P00127,E. R. Venkatesha Shetty,savarna,m,1896,kerala_state_congress,canara,False,◆,active,1946,1,1946:Karkal,senator for Canara 1956-1962
 P00128,O. V. Narayana Bhat,savarna,m,1912,community_lists,canara,False,◆,active,,0,,
 P00129,C. Raman,bonded,m,1896,kerala_state_congress,,False,◆,active,1946,1,1946:Palakkad,
 P00130,E. O. Thevan,bonded,m,1891,communist_party,,False,◆,active,,0,,
 P00131,K. Kunhiraman,avarna,m,1896,communist_party,,False,◆,active,1946,3,1946:Kongad;1951:Kongad;1956:Kongad,
-P00132,M. Radhakrishnan Nair,savarna,m,1906,kerala_state_congress,,False,◆,active,,0,,
+P00132,M. Radhakrishnan Nair,savarna,m,1906,kerala_state_congress,,False,◆,active,,0,,nominated senator 1956-1962
 P00133,T. E. Kunhan,bonded,m,1908,communist_party,,False,◆,active,1946,3,1946:Mannarkkad;1951:Mannarkkad;1956:Mannarkkad,
 P00134,N. P. Gopalakrishnan Unnithan,savarna,m,1896,kerala_state_congress,,False,◆,active,,0,,
 P00135,T. Padmanabhan Kartha,savarna,m,1913,communist_party,,False,◆,active,,0,,
-P00136,C. Chathu,avarna,m,1903,kerala_state_congress,,False,◆,active,1946,1,1946:Alathur,
+P00136,C. Chathu,avarna,m,1903,kerala_state_congress,,False,◆,active,1946,1,1946:Alathur,nominated senator 1956-1962
 P00137,K. O. Narayanan Nambiar,savarna,m,1916,communist_party,,False,◆,active,,0,,
 P00138,P. C. Ouseph Mathai,christian,m,1891,kerala_state_congress,,False,◆,active,1946,1,1946:Chittur,senator for Cochin 1953-1959
 P00139,P. R. Narayanan Kurup,savarna,m,1911,communist_party,,False,◆,active,,0,,
@@ -184,7 +184,7 @@ P00182,N. Antony Kurian,christian,m,1908,kerala_state_congress,,False,◆,active
 P00183,S. Mathew Pothen,christian,m,1902,community_lists,,False,◆,active,,0,,
 P00184,V. Chacko Mathew,christian,m,1897,kerala_state_congress,,False,◆,active,1946,3,1946:Paravur North;1951:Paravur North;1956:Paravur North,
 P00185,K. Ouseph Mathai,christian,m,1893,community_lists,,False,◆,active,,0,,
-P00186,M. George Pothen,christian,m,1910,kerala_state_congress,,False,◆,active,1946,1,1946:Vypin,nominated senator 1953-1956
+P00186,M. George Pothen,christian,m,1910,kerala_state_congress,,False,◆,active,1946,1,1946:Vypin,nominated senator 1953-1956; senator for Cochin 1956-1962
 P00187,E. V. Raghavan,avarna,m,1915,community_lists,,False,◆,active,,0,,
 P00188,S. Mani Joseph,christian,m,1891,kerala_state_congress,,False,◆,died 1955,1946,2,1946:Kochi;1951:Kochi,
 P00189,M. Philip Thomas,christian,m,1903,community_lists,,False,◆,active,,0,,
@@ -194,7 +194,7 @@ P00192,M. V. Bhaskaran Vaidyar,avarna,m,1904,kerala_state_congress,,False,◆,ac
 P00193,T. M. Antony Pothen,christian,m,1902,community_lists,,False,◆,active,,0,,
 P00194,N. G. Raman,bonded,m,1895,kerala_state_congress,,False,◆,active,1946,2,1946:Kothamangalam;1951:Kothamangalam,
 P00195,S. T. Philip Abraham,christian,m,1892,community_lists,,False,◆,active,,0,,
-P00196,A. Chathan,bonded,m,1898,kerala_state_congress,,False,◆,active,1946,2,1946:Devikulam;1951:Devikulam,
+P00196,A. Chathan,bonded,m,1898,kerala_state_congress,,False,◆,active,1946,2,1946:Devikulam;1951:Devikulam,senator for Travancore 1956-1962
 P00197,O. M. Kumaran,bonded,m,1907,communist_party,,False,◆,active,,0,,
 P00198,T. K. Joseph Chacko,christian,m,1891,kerala_state_congress,,False,◆,active,1946,3,1946:Udumbanchola;1951:Udumbanchola;1956:Udumbanchola,
 P00199,P. Madhavan Nair,savarna,m,1899,communist_party,,False,◆,active,,0,,
@@ -215,7 +215,7 @@ P00213,R. A. Philip Pothen,christian,m,1912,kerala_state_congress,,False,◆,act
 P00214,A. Gouri,avarna,f,1900,community_lists,,False,◆,active,,0,,
 P00215,A. Kumaran,bonded,m,1916,kerala_state_congress,,False,◆,active,1946,3,1946:Puthuppally;1951:Puthuppally;1956:Puthuppally,
 P00216,G. Chadayan,bonded,m,1909,community_lists,,False,◆,active,,0,,
-P00217,N. Raghavan Panicker,avarna,m,1896,kerala_state_congress,,False,◆,active,1946,3,1946:Changanassery;1951:Changanassery;1956:Changanassery,
+P00217,N. Raghavan Panicker,avarna,m,1896,kerala_state_congress,,False,◆,died 1956,1946,3,1946:Changanassery;1951:Changanassery;1956:Changanassery,
 P00218,K. N. Chacko Thomas,christian,m,1896,community_lists,,False,◆,active,,0,,
 P00219,V. Chathan,bonded,m,1903,kerala_state_congress,,False,◆,active,1946,3,1946:Kanjirappally;1951:Kanjirappally;1956:Kanjirappally,
 P00220,T. Kali Kannan,bonded,m,1912,community_lists,,False,◆,active,,0,,
@@ -235,7 +235,7 @@ P00233,A. Gopalan,avarna,m,1912,kerala_state_congress,,False,◆,active,1946,3,1
 P00234,V. A. Mani Varkey,christian,m,1901,communist_party,,False,◆,active,,0,,
 P00235,T. Gopalan Asan,avarna,m,1912,kerala_state_congress,,False,◆,active,1946,3,1946:Kayamkulam;1951:Kayamkulam;1956:Kayamkulam,
 P00236,S. N. Kannan,avarna,m,1897,communist_party,,False,◆,active,,0,,
-P00237,O. G. Kunjan,bonded,m,1900,kerala_state_congress,,False,◆,active,1946,1,1946:Mavelikara,
+P00237,O. G. Kunjan,bonded,m,1900,kerala_state_congress,,False,◆,active,1946,1,1946:Mavelikara,senator for Travancore 1956-1962
 P00238,T. Chathan,bonded,m,1904,community_lists,,False,◆,active,,0,,
 P00239,R. M. Seethi Moulavi,muslim,m,1889,kerala_state_congress,,False,◆,active,1946,3,1946:Chengannur;1951:Chengannur;1956:Chengannur,
 P00240,G. C. Joseph Mathew,christian,m,1906,communist_party,,False,◆,active,,0,,
@@ -301,9 +301,9 @@ P00299,P. Velayudhan,avarna,m,1895,kerala_state_congress,,False,◆,active,1946,
 P00300,G. Karunakaran Vaidyar,avarna,m,1893,community_lists,,False,◆,active,,0,,
 P00301,N. O. Mani Mathai,christian,m,1892,kerala_state_congress,,False,◆,active,1946,3,1946:Neyyattinkara North;1951:Neyyattinkara North;1956:Neyyattinkara North,
 P00302,C. S. Chadayan,bonded,m,1912,community_lists,,False,◆,died 1947,,0,,
-P00303,P. Murugan Chettiar,avarna,m,1905,kerala_state_congress,tamil,False,◆,active,1946,2,1946:Kanniyakumari;1951:Kanniyakumari,
+P00303,P. Murugan Chettiar,avarna,m,1905,kerala_state_congress,tamil,False,◆,active,1946,2,1946:Kanniyakumari;1951:Kanniyakumari,nominated senator 1956-1962
 P00304,M. A. Abraham Gnanamuthu,christian,m,1890,community_lists,tamil,False,◆,active,,0,,
-P00305,T. Thomas Gnanamuthu,christian,m,1901,kerala_state_congress,tamil,False,◆,active,1946,1,1946:Nagercoil,senator for Travancore 1953-1959
+P00305,T. Thomas Gnanamuthu,christian,m,1901,kerala_state_congress,tamil,False,◆,active,1946,1,1946:Nagercoil,senator for Travancore 1953-1959; senator for Travancore 1956-1962
 P00306,N. Paul Ponnappan,christian,m,1911,community_lists,tamil,False,◆,active,,0,,
 P00307,R. A. Murugan Pillai,savarna,m,1902,kerala_state_congress,tamil,False,◆,active,1946,2,1946:Agastheeswaram North;1951:Agastheeswaram North,
 P00308,N. M. Arumugam Chettiar,bonded,m,1912,community_lists,tamil,False,◆,active,,0,,
@@ -358,14 +358,14 @@ P00356,A. P. Abdul Khader Musaliar,muslim,m,1920,muslim_league,,False,◆,active
 P00357,C. Achuthan Unnithan,savarna,m,1910,kerala_state_congress,,False,◆,active,,0,,
 P00358,O. Kunhiraman Channar,avarna,m,1921,communist_party,,False,◆,died 1952,1951,1,1951:Nilambur,
 P00359,A. Seethi Moulavi,muslim,m,1912,communist_party,,False,◆,active,1951,2,1951:Wandoor;1956:Wandoor,
-P00360,S. M. Hassan,muslim,m,1899,communist_party,,False,◆,active,1951,1,1951:Perinthalmanna,
+P00360,S. M. Hassan,muslim,m,1899,communist_party,,False,◆,active,1951,1,1951:Perinthalmanna,senator for Malabar 1956-1962
 P00361,K. Sankaran,avarna,m,1921,kerala_state_congress,,False,◆,active,1951,1,1951:Mankada,
-P00362,K. R. Krishna Shetty,bonded,m,1904,kerala_state_congress,canara,False,◆,active,,0,,nominated senator 1953-1959
+P00362,K. R. Krishna Shetty,bonded,m,1904,kerala_state_congress,canara,False,◆,active,,0,,nominated senator 1953-1959; nominated senator 1956-1962
 P00363,P. Sanjeeva Rai,bonded,m,1901,community_lists,canara,False,◆,active,,0,,
 P00364,M. O. Chacko Fernandes,christian,m,1898,community_lists,canara,False,◆,active,,0,,
-P00365,K. Hassan Byari,muslim,m,1916,muslim_league,canara,False,◆,active,1951,1,1951:Moodabidri,
+P00365,K. Hassan Byari,muslim,m,1916,muslim_league,canara,False,◆,active,1951,1,1951:Moodabidri,senator for Canara 1956-1962
 P00366,C. Seethi Byari,muslim,m,1901,community_lists,canara,False,◆,active,,0,,
-P00367,A. V. Usman Haji,muslim,m,1896,communist_party,,False,◆,active,1951,1,1951:Tirurangadi,
+P00367,A. V. Usman Haji,muslim,m,1896,communist_party,,False,◆,active,1951,1,1951:Tirurangadi,senator for Malabar 1956-1962
 P00368,R. M. Damodaran Warrier,savarna,m,1903,communist_party,,False,◆,active,1951,2,1951:Vengara;1956:Vengara,
 P00369,A. R. Kesavan,avarna,m,1895,communist_party,,False,◆,active,1951,2,1951:Vallikkunnu;1956:Vallikkunnu,
 P00370,A. Kunhiraman,avarna,m,1915,communist_party,,False,◆,active,,0,,
@@ -415,7 +415,7 @@ P00413,E. S. Raghavan Channar,avarna,m,1918,community_lists,,False,◆,active,19
 P00414,G. R. Varghese Mathai,christian,m,1911,community_lists,,False,◆,active,,0,,
 P00415,T. O. Sankaran,avarna,m,1905,community_lists,,False,◆,died 1954,,0,,
 P00416,O. Gopalan Channar,avarna,m,1905,community_lists,,False,◆,active,,0,,
-P00417,N. R. Bhaskaran Channar,avarna,m,1908,community_lists,,False,◆,active,,0,,
+P00417,N. R. Bhaskaran Channar,avarna,m,1908,community_lists,,False,◆,died 1956,,0,,
 P00418,O. G. Thomas Chacko,christian,m,1904,community_lists,,False,◆,active,1951,1,1951:Ernakulam,
 P00419,V. K. Achuthan Kartha,savarna,m,1914,community_lists,,False,◆,active,,0,,
 P00420,N. A. Kunhan,bonded,m,1901,community_lists,,False,◆,active,,0,,
@@ -579,7 +579,7 @@ P00577,V. Sharada Alva,avarna,f,1914,kerala_state_congress,canara,False,◆,acti
 P00578,T. Narayana Pai,savarna,m,1916,communist_party,canara,False,◆,active,,0,,
 P00579,E. K. Narayana Pai,avarna,m,1917,communist_party,canara,False,◆,active,,0,,
 P00580,P. Kochukunju,bonded,m,1907,kerala_state_congress,,False,◆,active,,0,,
-P00581,A. Velayudhan Channar,avarna,m,1900,kerala_state_congress,,False,◆,active,,0,,
+P00581,A. Velayudhan Channar,avarna,m,1900,kerala_state_congress,,False,◆,active,,0,,nominated senator 1956-1962
 P00582,K. Chadayan,bonded,m,1901,communist_party,,False,◆,active,,0,,
 P00583,M. C. Madhavi,avarna,f,1910,kerala_state_congress,,False,◆,active,,0,,
 P00584,A. C. Manjunatha Rai,avarna,m,1902,communist_party,canara,False,◆,active,,0,,
@@ -594,7 +594,7 @@ P00592,R. Kumaran,bonded,m,1918,kerala_state_congress,,False,◆,active,,0,,
 P00593,P. K. Chadayan,bonded,m,1920,communist_party,,False,◆,active,,0,,
 P00594,C. O. Sukumaran Panicker,avarna,m,1911,communist_party,,False,◆,active,,0,,
 P00595,T. Thresia,christian,f,1902,communist_party,,False,◆,active,1956,1,1956:Kunnamkulam,
-P00596,G. Ouseph Chacko,christian,m,1916,kerala_state_congress,,False,◆,active,,0,,
+P00596,G. Ouseph Chacko,christian,m,1916,kerala_state_congress,,False,◆,active,,0,,nominated senator 1956-1962
 P00597,N. A. Kumaran,avarna,m,1924,communist_party,,False,◆,active,,0,,
 P00598,P. K. Paul Mathai,christian,m,1907,communist_party,,False,◆,active,,0,,
 P00599,A. Raghavan Asan,avarna,m,1905,kerala_state_congress,,False,◆,active,1956,1,1956:Manalur,
@@ -694,7 +694,7 @@ P00692,K. C. Ayyappan,bonded,m,1908,communist_party,,False,◆,active,,0,,
 P00693,V. S. Jacob Pothen,christian,m,1905,communist_party,,False,◆,active,,0,,
 P00694,K. Muhammad Musaliar,muslim,m,1905,ttnc,tamil,False,◆,active,1956,1,1956:Kanniyakumari,
 P00695,G. Natesan Pillai,avarna,m,1904,ttnc,tamil,False,◆,active,1956,1,1956:Nagercoil,
-P00696,V. Kurian Ponnappan,christian,m,1909,kerala_state_congress,tamil,False,◆,active,,0,,
+P00696,V. Kurian Ponnappan,christian,m,1909,kerala_state_congress,tamil,False,◆,died 1956,,0,,
 P00697,T. Mary Ponnappan,christian,f,1911,ttnc,tamil,False,◆,active,1956,1,1956:Agastheeswaram North,
 P00698,N. P. Ponnaiah Chettiar,savarna,m,1916,communist_party,tamil,False,◆,active,,0,,
 P00699,M. Ponnaiah Pillai,avarna,m,1899,ttnc,tamil,False,◆,active,1956,1,1956:Padmanabhapuram,
@@ -704,3 +704,8 @@ P00702,K. T. Thomas Ponnappan,christian,m,1916,ttnc,tamil,False,◆,active,1956,
 P00703,E. R. Chacko Selvaraj,christian,m,1924,kerala_state_congress,tamil,False,◆,active,,0,,
 P00704,P. John Devadoss,christian,m,1909,ttnc,tamil,False,◆,active,1956,1,1956:Colachel,
 P00705,N. Arumugam,savarna,m,1908,ttnc,tamil,False,◆,active,1956,1,1956:Shencottah,
+P00706,A. Jacob Mathai,christian,m,1907,communist_party,,False,◆,active,,0,,senator for Travancore 1956-1962
+P00707,V. K. Kandan,bonded,m,1912,communist_party,,False,◆,active,,0,,senator for Travancore 1956-1962
+P00708,C. K. Narayanan Kurup,savarna,m,1924,independents,,False,◆,active,,0,,senator for Travancore 1956-1962
+P00709,S. Raman,bonded,m,1904,loyalist,,False,◆,active,,0,,senator for Travancore 1956-1962
+P00710,V. S. Bhaskaran Vaidyar,avarna,m,1922,ttnc,,False,◆,active,,0,,senator for Travancore 1956-1962

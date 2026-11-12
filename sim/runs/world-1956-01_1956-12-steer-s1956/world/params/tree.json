@@ -300,6 +300,18 @@
     ],
     "note": "R-C-P2 row 7 [W]: 6.25% each side (later 8%)"
   },
+  "labour.plantations.da_indexed": {
+    "unit": "bool",
+    "default": null,
+    "changes": [
+      {
+        "from": "1956-07",
+        "value": true,
+        "by": "policy:labour.plantation_da_indexation"
+      }
+    ],
+    "note": "R-C-P2 row 2 [S]: DA indexed quarterly to the CPI (tea +1 paisa, rubber +2 paise per 5 points)"
+  },
   "labour.plantations.housing_share_per_year": {
     "unit": "share",
     "default": null,
@@ -359,6 +371,18 @@
       }
     ],
     "note": "R-C-P1 [!]: a flag only; the row's plot sizes and rent are not used"
+  },
+  "money.sfc.lending_rate": {
+    "unit": "share",
+    "default": null,
+    "changes": [
+      {
+        "from": "1956-06",
+        "value": 0.075,
+        "by": "policy:money.state_financial_corporation"
+      }
+    ],
+    "note": "R-C-X2 Part 4 row 3 [W]: 6.5-8.5%; midpoint"
   },
   "science.nuclear_programme": {
     "unit": "0 = none, 1 = an atomic energy board",

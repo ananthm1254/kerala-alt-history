@@ -127,3 +127,22 @@ Then the next year starts at phase 1.
   development engine, which then had Canada decline in 1953 (A-NG6). Check facts against draws.
 - Writers' meta phrasing ("the run records", "the digest", "the user's decision") and one hidden-actor mention in the
   pages.
+
+## Mechanics that cost time to rediscover (1956 cycle)
+- **Getting past an accepted mid-year stop.** A non-autonomous steering run halts at the election (and at splits and other
+  major draws). After the user accepts the result, add `accepted: "<run> rN: <result>"` to the steer's `elections."YYYY"`
+  entry (A-PO-E4), archive the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and run `world run YYYY` again: the same
+  seed reproduces the election and the run goes on to the next stop. Check the rerun's election table matches the accepted one.
+- **Other major draws don't halt.** Read `proposals.json` at every stop, not only the halt line (a covert-funding exposure
+  in September 1956 passed without a halt).
+- **The draft steer must be autonomous** (`autonomy: {autonomous: true}`) for the kickoff and preview, or every seed halts
+  at the election; set it back to false in the approved file.
+- **New calendar entries** (`sim/calendar/recurring.yaml`, e.g. a storyline) need a `from:` year, or they appear in the
+  1947–51 replay and break `test_canon_parity_B`.
+- **Menu news effects** (`params/negotiations/YYYY.yaml`) need `approval` or `grievance`; salience alone fails validation.
+  News targets accept community, class, division, language, seats, age, literate and kannada (A-RG20).
+- **Builder worktrees** may be cut from an older main. Brief builders to branch from current main
+  (`git checkout -b sn/T-NNNN main`), and expect line-ending churn in merges (`git diff -w --ignore-cr-at-eol` shows the real change).
+- **The fact-checker has no write tools**: apply its table of corrections to the research file yourself and set
+  `status: fact-checked`.
+- **Steering runs are never overwritten**: archive the old folder before any rerun, or `world run` refuses.

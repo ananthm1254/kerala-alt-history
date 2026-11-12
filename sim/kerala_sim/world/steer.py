@@ -32,7 +32,7 @@ TOP_KEYS = {
 }
 SEED_KEYS = {"canon", "ensemble"}
 AUTONOMY_KEYS = {"autonomous", "stop_at", "list_from"}
-ELECTION_KEYS = {"month", "system", "cutoff", "mmp_rule"}
+ELECTION_KEYS = {"month", "system", "cutoff", "mmp_rule", "accepted"}   # accepted: the user accepted this election's result at its stop (A-PO-E4)
 SYSTEMS = ("fptp", "mmp", "constitution")
 DIRECTIVE_KINDS = {"pin": {"pin", "outcome"}, "forbid": {"forbid", "until"}, "bias": {"bias", "logit"},
                    "set_param": {"set_param", "value", "from"}, "force": {"force", "month"}}

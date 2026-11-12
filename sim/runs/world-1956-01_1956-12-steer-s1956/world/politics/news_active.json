@@ -1,60 +1,16 @@
 [
   {
-    "source": "bus:bank_failed:ev-1955-10-money-0001",
+    "source": "bus:wage_settlement:ev-1956-10-labour-0001",
     "event": {
       "grievance": {
-        "prices": 0.015
-      },
-      "approval": -0.005
-    },
-    "left": 1,
-    "start": "carried"
-  },
-  {
-    "source": "dated:src_report_1955:1955-10",
-    "event": {
-      "grievance": {
-        "language": 0.08
-      },
-      "salience": {
-        "identity": 0.05
-      },
-      "target": {
-        "language": [
-          "other"
-        ],
-        "division": [
-          "travancore",
-          "canara"
-        ]
+        "wages": -0.03
       }
     },
     "left": 1,
-    "id": "src_report_1955",
-    "issue": "language",
-    "start": "carried"
+    "start": "1956-10"
   },
   {
-    "source": "bus:bank_failed:ev-1955-11-money-0001",
-    "event": {
-      "grievance": {
-        "prices": 0.015
-      },
-      "approval": -0.005
-    },
-    "left": 2,
-    "start": "carried"
-  },
-  {
-    "source": "hazard:epidemic:1955-11",
-    "event": {
-      "approval": -0.045
-    },
-    "left": 3,
-    "start": "carried"
-  },
-  {
-    "source": "bus:bank_failed:ev-1956-02-money-0001",
+    "source": "bus:bank_failed:ev-1956-10-money-0001",
     "event": {
       "grievance": {
         "prices": 0.015
@@ -62,6 +18,6 @@
       "approval": -0.005
     },
     "left": 5,
-    "start": "1956-02"
+    "start": "1956-10"
   }
 ]

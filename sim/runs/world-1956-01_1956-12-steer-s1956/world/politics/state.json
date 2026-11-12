@@ -1,5 +1,5 @@
 {
- "year": 1956.1666666666665,
+ "year": 1956.8333333333333,
  "P_overrides": {},
  "parties": [
   {
@@ -14,8 +14,8 @@
    "org": {
     "travancore": 1.0,
     "cochin": 1.0,
-    "malabar": 0.9457988716059482,
-    "canara": 0.8428694002614798
+    "malabar": 0.9678482735644567,
+    "canara": 0.8848757631877745
    },
    "leader": "Pattom A. Thanu Pillai",
    "leader_pop": 0.3,
@@ -24,7 +24,7 @@
    "front": null,
    "active": true,
    "years_out": 0,
-   "last_support": 0.3504382796919934,
+   "last_support": 0.3665037222351098,
    "color": "#1f77b4",
    "alpha": 0.060263133733738226,
    "alpha_div": {},
@@ -56,12 +56,12 @@
     }
    },
    "pos": [
-    0.2307,
-    0.2901,
-    0.3601,
-    0.1791,
-    0.097,
-    0.0491
+    0.2362,
+    0.2931,
+    0.3595,
+    0.1759,
+    0.0967,
+    0.0449
    ],
    "anchor": [
     0.2,
@@ -79,12 +79,12 @@
     -0.4561
    ],
    "last_move": [
-    -0.0015,
-    0.0023,
-    0.0015,
-    0.0002,
+    0.0016,
+    0.0007,
     0.0,
-    0.0009
+    -0.0007,
+    -0.0001,
+    -0.0008
    ]
   },
   {
@@ -97,10 +97,10 @@
     0.0
    ],
    "org": {
-    "travancore": 0.5681691308829371,
-    "cochin": 0.5166602242840769,
-    "malabar": 0.9312442236547723,
-    "canara": 0.301548900332743
+    "travancore": 0.5953836996675992,
+    "cochin": 0.5460844407943092,
+    "malabar": 0.9842177288432638,
+    "canara": 0.32038732529156516
    },
    "leader": "A. K. Gopalan",
    "leader_pop": 0.0,
@@ -109,7 +109,7 @@
    "front": null,
    "active": true,
    "years_out": 2,
-   "last_support": 0.305755936219424,
+   "last_support": 0.2961481294446341,
    "color": "#d62728",
    "alpha": 0.3681122321859382,
    "alpha_div": {
@@ -225,10 +225,10 @@
     0.0
    ],
    "org": {
-    "travancore": 0.5207631229182589,
-    "cochin": 0.47094647566733955,
-    "malabar": 0.23085040813269453,
-    "canara": 0.2806907360618023
+    "travancore": 0.5292074096202066,
+    "cochin": 0.48140397012381775,
+    "malabar": 0.23507142218413138,
+    "canara": 0.28955728848123574
    },
    "leader": "",
    "leader_pop": 0.0,
@@ -237,7 +237,7 @@
    "front": null,
    "active": true,
    "years_out": 2,
-   "last_support": 0.09703506825836507,
+   "last_support": 0.09472309457736376,
    "color": "#ff7f0e",
    "alpha": 0.025544554155619157,
    "alpha_div": {},
@@ -284,10 +284,10 @@
     0.0
    ],
    "org": {
-    "travancore": 0.08524426297288092,
-    "cochin": 0.09198310289515983,
-    "malabar": 0.5564522989792331,
-    "canara": 0.47726557579728046
+    "travancore": 0.08976024856270565,
+    "cochin": 0.0975239113425657,
+    "malabar": 0.6025092029434079,
+    "canara": 0.5627522718731713
    },
    "leader": "P. Ali Haji",
    "leader_pop": 0.0,
@@ -296,7 +296,7 @@
    "front": null,
    "active": true,
    "years_out": 2,
-   "last_support": 0.10118978958898725,
+   "last_support": 0.10343360451775725,
    "color": "#2ca02c",
    "alpha": -4.024,
    "alpha_div": {
@@ -376,11 +376,11 @@
    "pos": null,
    "anchor": null,
    "tie": [
-    -0.4316,
-    0.7245,
-    0.5145,
-    0.3828,
-    -1.1902
+    -0.3939,
+    0.6402,
+    0.4569,
+    0.3384,
+    -1.0415
    ],
    "last_move": [
     0.0,
@@ -401,7 +401,7 @@
     1.5
    ],
    "org": {
-    "travancore": 0.41884753523686985,
+    "travancore": 0.4257276884209829,
     "cochin": 0.02,
     "malabar": 0.02,
     "canara": 0.02
@@ -413,7 +413,7 @@
    "front": null,
    "active": true,
    "years_out": 1,
-   "last_support": 0.0414646203999192,
+   "last_support": 0.044759255222596335,
    "color": "#888888",
    "alpha": -0.415,
    "alpha_div": {
@@ -479,7 +479,7 @@
     "travancore": 0.02,
     "cochin": 0.02,
     "malabar": 0.02,
-    "canara": 0.40109545470424196
+    "canara": 0.4053727565172143
    },
    "leader": "",
    "leader_pop": 0.0,
@@ -488,7 +488,7 @@
    "front": null,
    "active": true,
    "years_out": 1,
-   "last_support": 0.006556247811905392,
+   "last_support": 0.006559935462857392,
    "color": "#888888",
    "alpha": -0.998,
    "alpha_div": {
@@ -584,8 +584,8 @@
     null,
     null
    ],
-   "radicalism": 0.4740127289531718,
-   "org": 0.18763100766090493,
+   "radicalism": 0.45485383414870867,
+   "org": 0.18658984282579638,
    "demand": "",
    "endorse": {
     "communist_party": 1.0
@@ -612,8 +612,8 @@
     null,
     -0.4
    ],
-   "radicalism": 0.220943334080634,
-   "org": 0.17394977720202331,
+   "radicalism": 0.20224140227832405,
+   "org": 0.1719368058645956,
    "demand": "",
    "endorse": {
     "communist_party": 1.0
@@ -640,15 +640,15 @@
     null,
     null
    ],
-   "radicalism": 0.2677259846687817,
-   "org": 0.3893226697442731,
+   "radicalism": 0.26476553788603385,
+   "org": 0.38575768092646184,
    "demand": "language_rights",
    "endorse": {
     "ttnc": 1.0
    },
    "status": "active",
    "founded": 1953,
-   "unmet_years": 3.166666666666668,
+   "unmet_years": 3.8333333333333357,
    "repression": 0.0,
    "conceded": false,
    "divisions": [
@@ -683,15 +683,15 @@
     null,
     null
    ],
-   "radicalism": 0.20990806236207377,
-   "org": 0.14147651368571315,
+   "radicalism": 0.22364280055638763,
+   "org": 0.13971180137806816,
    "demand": "language_rights",
    "endorse": {
     "kannada_janata_vedike": 1.0
    },
    "status": "active",
    "founded": 1953,
-   "unmet_years": 3.166666666666668,
+   "unmet_years": 3.8333333333333357,
    "repression": 0.0,
    "conceded": false,
    "divisions": [
@@ -714,8 +714,8 @@
     null,
     -0.4
    ],
-   "radicalism": 0.3271005504222035,
-   "org": 0.2036358120117951,
+   "radicalism": 0.28703152982507973,
+   "org": 0.20495318675761678,
    "demand": "",
    "endorse": {
     "communist_party": 1.0
@@ -743,15 +743,15 @@
     null,
     null
    ],
-   "radicalism": 0.25829114167362305,
-   "org": 0.1990456981449391,
+   "radicalism": 0.2366718360109682,
+   "org": 0.1983771688794772,
    "demand": "",
    "endorse": {
     "communist_party": 0.8
    },
    "status": "active",
    "founded": 1955,
-   "unmet_years": 0.75,
+   "unmet_years": 1.4166666666666663,
    "repression": 0.0,
    "conceded": false,
    "divisions": null
@@ -768,13 +768,13 @@
     -0.8,
     0.8
    ],
-   "radicalism": 0.18880396936292324,
-   "org": 0.19842965020538034,
+   "radicalism": 0.17955708828608266,
+   "org": 0.1959706657740563,
    "demand": "",
    "endorse": {},
    "status": "active",
    "founded": 1955,
-   "unmet_years": 0.41666666666666663,
+   "unmet_years": 1.0833333333333333,
    "repression": 0.0,
    "conceded": false,
    "divisions": [
@@ -797,7 +797,7 @@
   "house": 160,
   "hung": false
  },
- "years_in_power": 9.666666666666666,
+ "years_in_power": 10.333333333333337,
  "members": {
   "Kasaragod": {
    "pid": "P00492",
@@ -1774,6 +1774,45 @@
     "type": "byelection",
     "seat": "Kollam North"
    }
+  },
+  {
+   "id": "pol-byelection-1956-10",
+   "kind": "byelection",
+   "year": 1956,
+   "p": 1.0,
+   "text": "By-election in Changanassery: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1956-10",
+    "years": [
+     1956
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Changanassery: the sitting member died",
+    "type": "byelection",
+    "seat": "Changanassery"
+   }
+  },
+  {
+   "id": "pol-party_split-1956-11",
+   "kind": "party_split",
+   "year": 1956,
+   "p": 0.006,
+   "text": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
+   "shock": {
+    "id": "pol-party_split-1956-11",
+    "years": [
+     1957
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
+    "type": "party_split",
+    "party": "kerala_state_congress",
+    "wing": "socialist"
+   }
   }
  ],
  "history": [
@@ -1905,7 +1944,8 @@
   "tmk-rename",
   "kml-name",
   "lists-dissolve",
-  "kannada-janata-vedike"
+  "kannada-janata-vedike",
+  "gov-labour.plantation_da_indexation-1956-06"
  ],
  "seat_org": {
   "ttnc": [
@@ -2673,6 +2713,28 @@
    },
    "grievance": {},
    "approval": 0.02
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
   }
  ],
  "leaders": {
@@ -2689,7 +2751,7 @@
      "name": "E. M. S. Namboodiripad",
      "pid": "P00079",
      "born": 1909,
-     "charisma": 0.665,
+     "charisma": 0.6914,
      "role": "rival"
     }
    ],
@@ -2780,14 +2842,6 @@
  },
  "boom": {
   "retained": [
-   6.393749700842821,
-   7.243776222026041,
-   8.059106129753921,
-   8.443317363045479,
-   8.692559052453474,
-   8.816202785331686,
-   19.60000627450981,
-   20.722439385387286,
    27.65970333641691,
    31.493986516075978,
    32.8463610791577,
@@ -2803,17 +2857,17 @@
    10.580218438956981,
    9.19756514146288,
    7.879104170814809,
-   6.669680929367388
+   6.669680929367388,
+   14.65476008671952,
+   12.106512731640597,
+   9.617813831594606,
+   7.191951186324005,
+   4.825643791297751,
+   2.5191110750884547,
+   1.7515401506282844,
+   1.0926200176734668
   ],
   "wage": [
-   408.903,
-   409.186,
-   409.234,
-   409.77,
-   410.513,
-   411.262,
-   412.314,
-   412.82,
    414.668,
    416.258,
    418.667,
@@ -2829,7 +2883,15 @@
    439.707,
    438.364,
    437.09,
-   453.545
+   453.545,
+   452.439,
+   451.338,
+   450.231,
+   449.152,
+   448.082,
+   446.939,
+   445.912,
+   445.244
   ],
   "ration": [
    21.32,
@@ -2843,14 +2905,14 @@
    21.32,
    21.32,
    21.32,
-   21.32,
-   21.32,
-   21.32,
-   21.32,
-   21.32,
-   21.32,
-   21.32,
-   21.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
    20.32,
    20.32,
    20.32,
@@ -2861,92 +2923,44 @@
   "gap": 0.0,
   "bust": {
    "wage": [
-    921.693,
-    924.277,
-    961.79,
-    962.6560000000001,
-    959.7950000000001,
-    956.746,
-    952.602,
-    952.5840000000001,
     955.809,
     960.323,
     949.239,
     962.163,
     961.144,
     959.829,
-    1005.848
+    1005.848,
+    1004.667,
+    1003.528,
+    1002.359,
+    1001.2379999999999,
+    1000.071,
+    998.811,
+    997.6619999999999,
+    996.912
    ],
    "distress": 0.0
   }
  },
  "covert": {
   "us": {
-   "budget": 4.819065004032,
+   "budget": 4.394378491533276,
    "hist": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.48,
-    0.4616,
     0.444672,
     0.42909824,
     0.4147703808,
-    0.401588750336
+    0.401588750336,
+    0.38946165030912,
+    0.3783047182843904,
+    0.3680403408216391,
+    0.358597113555908,
+    0.34990934447143535,
+    0.3419165969137205,
+    0.35456326916062286,
+    0.366198207627773
    ],
-   "retreat": 6,
+   "retreat": 0,
    "split_hist": [
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.175,
-     "union": 0.125,
-     "press": 0.125,
-     "bodies": 0.075
-    },
-    {
-     "party": 0.16799999999999998,
-     "union": 0.12,
-     "press": 0.12,
-     "bodies": 0.072
-    },
-    {
-     "party": 0.16155999999999998,
-     "union": 0.1154,
-     "press": 0.1154,
-     "bodies": 0.06924
-    },
     {
      "party": 0.1556352,
      "union": 0.111168,
@@ -2970,67 +2984,75 @@
      "union": 0.100397187584,
      "press": 0.100397187584,
      "bodies": 0.0602383125504
+    },
+    {
+     "party": 0.13631157760819199,
+     "union": 0.09736541257728,
+     "press": 0.09736541257728,
+     "bodies": 0.058419247546368
+    },
+    {
+     "party": 0.1324066513995366,
+     "union": 0.0945761795710976,
+     "press": 0.0945761795710976,
+     "bodies": 0.05674570774265855
+    },
+    {
+     "party": 0.1288141192875737,
+     "union": 0.09201008520540978,
+     "press": 0.09201008520540978,
+     "bodies": 0.055206051123245864
+    },
+    {
+     "party": 0.12550898974456778,
+     "union": 0.089649278388977,
+     "press": 0.089649278388977,
+     "bodies": 0.0537895670333862
+    },
+    {
+     "party": 0.12246827056500237,
+     "union": 0.08747733611785884,
+     "press": 0.08747733611785884,
+     "bodies": 0.0524864016707153
+    },
+    {
+     "party": 0.11967080891980217,
+     "union": 0.08547914922843013,
+     "press": 0.08547914922843013,
+     "bodies": 0.05128748953705808
+    },
+    {
+     "party": 0.124097144206218,
+     "union": 0.08864081729015572,
+     "press": 0.08864081729015572,
+     "bodies": 0.05318449037409343
+    },
+    {
+     "party": 0.12816937266972053,
+     "union": 0.09154955190694325,
+     "press": 0.09154955190694325,
+     "bodies": 0.054929731144165946
     }
    ]
   },
   "ussr": {
-   "budget": 11.790191495061233,
+   "budget": 11.39116377542719,
    "hist": [
-    1.0061482701095175,
-    1.0028520453138825,
-    0.9996340864038609,
-    0.9966457873650958,
-    0.9939447387397347,
-    0.9912612574107503,
-    0.9890829436029,
-    0.9870030888476605,
     0.9848850709544147,
     0.9826366282568723,
     0.9826495877016374,
-    0.9825159579217694
+    0.9825159579217694,
+    0.982271078077284,
+    0.9818996002557815,
+    0.9814384103439747,
+    0.981067358833447,
+    0.9806031772813789,
+    0.9800323020578564,
+    0.9793638369435577,
+    0.9492636479522658
    ],
-   "retreat": 0,
+   "retreat": 11,
    "split_hist": [
-    {
-     "press": 0.4527667215492829,
-     "fronts": 0.3018444810328552,
-     "party": 0.25153706752737937
-    },
-    {
-     "press": 0.45128342039124714,
-     "fronts": 0.30085561359416474,
-     "party": 0.2507130113284706
-    },
-    {
-     "press": 0.4498353388817374,
-     "fronts": 0.29989022592115827,
-     "party": 0.24990852160096522
-    },
-    {
-     "press": 0.4484906043142931,
-     "fronts": 0.29899373620952874,
-     "party": 0.24916144684127395
-    },
-    {
-     "press": 0.4472751324328806,
-     "fronts": 0.2981834216219204,
-     "party": 0.24848618468493366
-    },
-    {
-     "press": 0.44606756583483764,
-     "fronts": 0.2973783772232251,
-     "party": 0.24781531435268758
-    },
-    {
-     "press": 0.445087324621305,
-     "fronts": 0.29672488308087,
-     "party": 0.247270735900725
-    },
-    {
-     "press": 0.44415138998144726,
-     "fronts": 0.29610092665429816,
-     "party": 0.24675077221191513
-    },
     {
      "press": 0.4431982819294866,
      "fronts": 0.2954655212863244,
@@ -3050,19 +3072,60 @@
      "press": 0.44213218106479624,
      "fronts": 0.2947547873765308,
      "party": 0.24562898948044234
+    },
+    {
+     "press": 0.4420219851347778,
+     "fronts": 0.2946813234231852,
+     "party": 0.245567769519321
+    },
+    {
+     "press": 0.4418548201151017,
+     "fronts": 0.29456988007673446,
+     "party": 0.24547490006394537
+    },
+    {
+     "press": 0.44164728465478864,
+     "fronts": 0.2944315231031924,
+     "party": 0.24535960258599368
+    },
+    {
+     "press": 0.4414803114750511,
+     "fronts": 0.2943202076500341,
+     "party": 0.24526683970836174
+    },
+    {
+     "press": 0.44127142977662054,
+     "fronts": 0.2941809531844137,
+     "party": 0.24515079432034473
+    },
+    {
+     "press": 0.4410145359260354,
+     "fronts": 0.29400969061735693,
+     "party": 0.2450080755144641
+    },
+    {
+     "press": 0.44071372662460095,
+     "fronts": 0.29380915108306727,
+     "party": 0.24484095923588942
+    },
+    {
+     "press": 0.42716864157851964,
+     "fronts": 0.2847790943856797,
+     "party": 0.23731591198806645
     }
    ]
   },
   "alpha": {
-   "kerala_state_congress": 0.008769853186699287,
-   "community_lists": 0.010077289471805596,
-   "communist_party": 0.029989599182539278
+   "kerala_state_congress": 0.007256158525689502,
+   "community_lists": 0.008329852080017602,
+   "communist_party": 0.029703933626606206
   },
   "scandal": {
-   "kerala_state_congress": -0.05518958248447999,
-   "community_lists": -0.05518958248447999
+   "kerala_state_congress": -0.03364185521358993,
+   "community_lists": -0.03364185521358993,
+   "communist_party": -0.0752
   },
-  "line": 0.31742130144505415,
+  "line": 0.26447902126841,
   "chance": 0.0,
   "log": [
    {
@@ -3086,7 +3149,7 @@
      "fronts": 0.131,
      "party": 0.109
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-02",
@@ -3109,7 +3172,7 @@
      "fronts": 0.16,
      "party": 0.133
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-03",
@@ -3132,7 +3195,7 @@
      "fronts": 0.187,
      "party": 0.156
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-04",
@@ -3155,7 +3218,7 @@
      "fronts": 0.212,
      "party": 0.177
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-05",
@@ -3178,7 +3241,7 @@
      "fronts": 0.236,
      "party": 0.197
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-06",
@@ -3201,7 +3264,7 @@
      "fronts": 0.258,
      "party": 0.215
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-07",
@@ -3224,7 +3287,7 @@
      "fronts": 0.279,
      "party": 0.233
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-08",
@@ -3247,7 +3310,7 @@
      "fronts": 0.299,
      "party": 0.249
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-09",
@@ -3270,7 +3333,7 @@
      "fronts": 0.317,
      "party": 0.264
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-10",
@@ -3293,7 +3356,7 @@
      "fronts": 0.334,
      "party": 0.278
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-11",
@@ -3316,7 +3379,7 @@
      "fronts": 0.35,
      "party": 0.292
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1952-12",
@@ -3339,7 +3402,7 @@
      "fronts": 0.365,
      "party": 0.304
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-01",
@@ -3362,7 +3425,7 @@
      "fronts": 0.361,
      "party": 0.301
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-02",
@@ -3385,7 +3448,7 @@
      "fronts": 0.357,
      "party": 0.298
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-03",
@@ -3408,7 +3471,7 @@
      "fronts": 0.353,
      "party": 0.295
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-04",
@@ -3431,7 +3494,7 @@
      "fronts": 0.35,
      "party": 0.292
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-05",
@@ -3454,7 +3517,7 @@
      "fronts": 0.347,
      "party": 0.289
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-06",
@@ -3477,7 +3540,7 @@
      "fronts": 0.343,
      "party": 0.286
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-07",
@@ -3500,7 +3563,7 @@
      "fronts": 0.34,
      "party": 0.284
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-08",
@@ -3523,7 +3586,7 @@
      "fronts": 0.337,
      "party": 0.281
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-09",
@@ -3546,7 +3609,7 @@
      "fronts": 0.335,
      "party": 0.279
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-10",
@@ -3569,7 +3632,7 @@
      "fronts": 0.332,
      "party": 0.277
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-11",
@@ -3592,7 +3655,7 @@
      "fronts": 0.33,
      "party": 0.275
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1953-12",
@@ -3615,7 +3678,7 @@
      "fronts": 0.327,
      "party": 0.273
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-01",
@@ -3638,7 +3701,7 @@
      "fronts": 0.325,
      "party": 0.271
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-02",
@@ -3661,7 +3724,7 @@
      "fronts": 0.323,
      "party": 0.269
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-03",
@@ -3684,7 +3747,7 @@
      "fronts": 0.321,
      "party": 0.267
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-04",
@@ -3707,7 +3770,7 @@
      "fronts": 0.319,
      "party": 0.265
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-05",
@@ -3730,7 +3793,7 @@
      "fronts": 0.317,
      "party": 0.264
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-06",
@@ -3753,7 +3816,7 @@
      "fronts": 0.315,
      "party": 0.262
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-07",
@@ -3776,7 +3839,7 @@
      "fronts": 0.313,
      "party": 0.261
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-08",
@@ -3799,7 +3862,7 @@
      "fronts": 0.311,
      "party": 0.26
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-09",
@@ -3822,7 +3885,7 @@
      "fronts": 0.31,
      "party": 0.258
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-10",
@@ -3845,7 +3908,7 @@
      "fronts": 0.308,
      "party": 0.257
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-11",
@@ -3868,7 +3931,7 @@
      "fronts": 0.307,
      "party": 0.256
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1954-12",
@@ -3891,7 +3954,7 @@
      "fronts": 0.306,
      "party": 0.255
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-01",
@@ -3914,7 +3977,7 @@
      "fronts": 0.304,
      "party": 0.253
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-02",
@@ -3937,7 +4000,7 @@
      "fronts": 0.303,
      "party": 0.252
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-03",
@@ -3960,7 +4023,7 @@
      "fronts": 0.302,
      "party": 0.252
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-04",
@@ -3983,7 +4046,7 @@
      "fronts": 0.301,
      "party": 0.251
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-05",
@@ -4006,7 +4069,7 @@
      "fronts": 0.3,
      "party": 0.25
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-06",
@@ -4029,7 +4092,7 @@
      "fronts": 0.299,
      "party": 0.249
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-07",
@@ -4052,7 +4115,7 @@
      "fronts": 0.298,
      "party": 0.248
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-08",
@@ -4075,7 +4138,7 @@
      "fronts": 0.297,
      "party": 0.248
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-09",
@@ -4098,7 +4161,7 @@
      "fronts": 0.297,
      "party": 0.247
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-10",
@@ -4121,7 +4184,7 @@
      "fronts": 0.296,
      "party": 0.247
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-11",
@@ -4144,7 +4207,7 @@
      "fronts": 0.295,
      "party": 0.246
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1955-12",
@@ -4167,7 +4230,7 @@
      "fronts": 0.295,
      "party": 0.246
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1956-01",
@@ -4190,7 +4253,7 @@
      "fronts": 0.295,
      "party": 0.246
     },
-    "visible": false
+    "visible": true
    },
    {
     "label": "1956-02",
@@ -4213,6 +4276,190 @@
      "fronts": 0.295,
      "party": 0.246
     },
+    "visible": true
+   },
+   {
+    "label": "1956-03",
+    "actor": "us",
+    "lakh": 0.389,
+    "split": {
+     "party": 0.136,
+     "union": 0.097,
+     "press": 0.097,
+     "bodies": 0.058
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-03",
+    "actor": "ussr",
+    "lakh": 0.982,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-04",
+    "actor": "us",
+    "lakh": 0.378,
+    "split": {
+     "party": 0.132,
+     "union": 0.095,
+     "press": 0.095,
+     "bodies": 0.057
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-04",
+    "actor": "ussr",
+    "lakh": 0.982,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-05",
+    "actor": "us",
+    "lakh": 0.368,
+    "split": {
+     "party": 0.129,
+     "union": 0.092,
+     "press": 0.092,
+     "bodies": 0.055
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-05",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-06",
+    "actor": "us",
+    "lakh": 0.359,
+    "split": {
+     "party": 0.126,
+     "union": 0.09,
+     "press": 0.09,
+     "bodies": 0.054
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-06",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-07",
+    "actor": "us",
+    "lakh": 0.35,
+    "split": {
+     "party": 0.122,
+     "union": 0.087,
+     "press": 0.087,
+     "bodies": 0.052
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-07",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-08",
+    "actor": "us",
+    "lakh": 0.342,
+    "split": {
+     "party": 0.12,
+     "union": 0.085,
+     "press": 0.085,
+     "bodies": 0.051
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-08",
+    "actor": "ussr",
+    "lakh": 0.98,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-09",
+    "actor": "us",
+    "lakh": 0.355,
+    "split": {
+     "party": 0.124,
+     "union": 0.089,
+     "press": 0.089,
+     "bodies": 0.053
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-09",
+    "actor": "ussr",
+    "lakh": 0.979,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-10",
+    "actor": "us",
+    "lakh": 0.366,
+    "split": {
+     "party": 0.128,
+     "union": 0.092,
+     "press": 0.092,
+     "bodies": 0.055
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-10",
+    "actor": "ussr",
+    "lakh": 0.949,
+    "split": {
+     "press": 0.427,
+     "fronts": 0.285,
+     "party": 0.237
+    },
     "visible": false
    }
   ],
@@ -4226,23 +4473,32 @@
      "community_lists"
     ],
     "annual_lakh": 6.0
+   },
+   {
+    "label": "1956-09",
+    "actor": "ussr",
+    "sponsor": "ussr",
+    "funded": [
+     "communist_party"
+    ],
+    "annual_lakh": 11.79
    }
   ],
-  "last_exposure": "1955-08",
-  "press_tone": -0.004923546394656185,
+  "last_exposure": "1956-09",
+  "press_tone": -0.005224375608818166,
   "labour": {
-   "density_mult": 0.9946685248791592,
-   "militancy_mult": 1.0187424165087933
+   "density_mult": 0.9956049262299282,
+   "militancy_mult": 1.0185344727714278
   }
  },
  "highrange": {
   "settled": {
-   "Devikulam": 1147.1698113207547,
-   "Peerumade": 1720.7547169811317
+   "Devikulam": 1630.1886792452822,
+   "Peerumade": 2445.283018867924
   },
   "adults": {
-   "Devikulam": 3154.7169811320773,
-   "Peerumade": 4732.075471698113
+   "Devikulam": 4483.018867924532,
+   "Peerumade": 6724.528301886795
   },
   "exposed": "1955-02",
   "liberation": {
@@ -4255,13 +4511,7 @@
     "firing": 0.0902
    }
   },
-  "removed_from": 7886.792452830192
- },
- "hazard_mult": {
-  "communist_party": [
-   2.0,
-   2
-  ]
+  "removed_from": 11207.547169811322
  },
  "wing_bump": {
   "community_lists": 1956.1666666666665,

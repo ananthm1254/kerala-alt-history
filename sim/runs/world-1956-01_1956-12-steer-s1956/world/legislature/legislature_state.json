@@ -299,7 +299,24 @@
   "kerala_district_boards_amendment_bill_1956",
   "kerala_land_tax_amendment_bill_1956",
   "kerala_entertainment_tax_second_amendment_bill_1956",
-  "kerala_appropriation_bill_1956"
+  "kerala_appropriation_bill_1956",
+  "kerala_public_health_second_amendment_bill_1956",
+  "kerala_forest_amendment_bill_1956",
+  "kerala_general_sales_tax_amendment_bill_1956",
+  "cat-foreign.foreign_contributions_law",
+  "cat-constitution.party_funding_disclosure_law",
+  "kerala_district_boards_second_amendment_bill_1956",
+  "kerala_general_sales_tax_second_amendment_bill_1956",
+  "kerala_motor_vehicles_taxation_amendment_bill_1956",
+  "kerala_ports_amendment_bill_1956",
+  "kerala_prisons_second_amendment_bill_1956",
+  "kerala_appropriation_no_2_bill_1956",
+  "kerala_finance_bill_1956",
+  "kerala_agricultural_workers_wages_bill_1956_kerala_state_congress_1956-08-03",
+  "kerala_tenants_fixity_of_tenure_bill_1956_communist_party_1956-08-17",
+  "kerala_beedi_workers_welfare_bill_1956_communist_party_1956-08-17",
+  "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
+  "kerala_weights_and_measures_bill_1956"
  ],
  "session": null,
  "sessions": [
@@ -3236,6 +3253,214 @@
     ]
    },
    "special": false
+  },
+  {
+   "id": "1956-budget",
+   "kind": "budget",
+   "name": "budget session, 1956",
+   "dates": [
+    "1956-07-04",
+    "1956-07-05",
+    "1956-07-06",
+    "1956-07-09",
+    "1956-07-10",
+    "1956-07-11",
+    "1956-07-12",
+    "1956-07-17",
+    "1956-07-18",
+    "1956-07-19",
+    "1956-07-20",
+    "1956-07-23",
+    "1956-07-24",
+    "1956-07-25",
+    "1956-07-26",
+    "1956-07-27",
+    "1956-07-31",
+    "1956-08-01",
+    "1956-08-02",
+    "1956-08-03",
+    "1956-08-06",
+    "1956-08-07",
+    "1956-08-08",
+    "1956-08-09",
+    "1956-08-10",
+    "1956-08-13",
+    "1956-08-14",
+    "1956-08-15",
+    "1956-08-16",
+    "1956-08-17",
+    "1956-08-20",
+    "1956-08-21",
+    "1956-08-23"
+   ],
+   "i": 33,
+   "year": 1956,
+   "address": false,
+   "reserved": {
+    "0": "budget",
+    "1": "general",
+    "2": "general",
+    "3": "general",
+    "4": "demands",
+    "5": "demands",
+    "6": "demands",
+    "7": "demands",
+    "8": "demands",
+    "9": "demands",
+    "10": "demands",
+    "11": "demands",
+    "12": "demands",
+    "13": "demands",
+    "14": "demands",
+    "15": "demands",
+    "16": "appropriation",
+    "17": "finance",
+    "18": "finance"
+   },
+   "budget": {
+    "label": "ME 1132",
+    "inputs": {
+     "label": "ME 1132",
+     "unit": "lakh",
+     "revenue": 3077,
+     "expenditure": 3393,
+     "heads": {
+      "external debt service: Development Fund projects (new)": 13,
+      "Development Fund projects: running costs (new)": 40,
+      "Commodity boards and export cess (new)": 9,
+      "High Range Colonisation Scheme (new)": 38,
+      "interest": 79,
+      "general administration and police": 1712,
+      "schools and the university": 533,
+      "institutions (health, research, KIRI)": 114,
+      "public works": 79,
+      "the Kerala Defence Force": 338,
+      "tenancy tribunals and the labour office": 9,
+      "food department (handling loss)": 350,
+      "foreign service, dues, Reserve Bank (8 missions)": 37,
+      "malaria control (new)": 18,
+      "the Korea medical team (new)": 2,
+      "smallpox and cholera drive (new)": 4,
+      "Ration subsidy (new)": -83,
+      "Development Fund industry recapitalisation (new)": 100,
+      "other heads (not itemised)": 1
+     },
+     "source": "government budget"
+    },
+    "demands": 30,
+    "discussed": 24,
+    "guillotined": 6,
+    "cuts": {
+     "moved": 227,
+     "withdrawn": 60,
+     "negatived": 167,
+     "divisions": 73,
+     "token": 140,
+     "economy": 38,
+     "policy": 49
+    },
+    "first_demand_day": 4,
+    "approp_key": "kerala_appropriation_no_2_bill_1956",
+    "finance_key": "kerala_finance_bill_1956",
+    "cut_divs": [
+     "lost 61–71 (rebels: M. R. Vijayan (KSC, aye))",
+     "lost 62–77 (rebels: K. Muhammad Musaliar (TMK, no))",
+     "lost 63–67 (1 abstention; rebels: N. Raghavan Panicker (KSC, aye); N. A. Chadayan (KSC, abstain))",
+     "lost 53–63 (2 abstentions; rebels: A. C. Hassan Musaliar (KML, abstain); T. Gopalan Asan (KSC, abstain))",
+     "lost 68–73 (rebels: V. Prabhakaran Channar (KSC, aye))",
+     "lost 54–74 (1 abstention; rebels: T. Gopalan Asan (KSC, abstain))",
+     "lost 62–67 (1 abstention; rebels: O. Usman Sahib (KML, abstain))",
+     "lost 55–70 (rebels: N. A. Sukumaran Channar (KSC, aye))",
+     "lost 57–73",
+     "lost 57–70 (1 abstention; rebels: C. K. Ibrahim Saheb (KML, abstain); K. Muhammad Musaliar (TMK, no))",
+     "lost 54–72",
+     "lost 56–70 (1 abstention; rebels: K. A. Kunhan (KSC, aye); R. P. Divakaran (KSC, abstain))",
+     "lost 60–72 (rebels: T. N. Chathu Vaidyar (KSC, aye))",
+     "lost 60–73",
+     "lost 53–68 (1 abstention; rebels: O. Usman Sahib (KML, abstain))",
+     "lost 60–65 (1 abstention; rebels: A. Chadayan (KSC, aye); N. O. Chathan (KSC, abstain))",
+     "lost 59–70",
+     "lost 64–75",
+     "lost 57–65 (1 abstention; rebels: M. R. Vijayan (KSC, aye); T. Mary Ponnappan (TMK, abstain))",
+     "lost 54–69 (1 abstention; rebels: G. Natesan Pillai (TMK, abstain))",
+     "lost 54–72 (2 abstentions; rebels: A. Gopalan (KSC, abstain); M. Ponnaiah Pillai (TMK, abstain))",
+     "lost 59–68",
+     "lost 61–66",
+     "lost 62–69",
+     "lost 65–74 (2 abstentions; rebels: K. Sukumaran Channar (KSC, aye); T. E. Muhammad Musaliar (KML, no); G. E. Divakaran (KSC, abstain); P. T. Madhavi (KSC, abstain))",
+     "lost 64–70 (rebels: R. V. Kumaran (KSC, aye); N. A. Sukumaran Channar (KSC, aye))",
+     "lost 52–65",
+     "lost 58–67",
+     "lost 56–67 (3 abstentions; rebels: M. R. Vijayan (KSC, abstain); R. P. Divakaran (KSC, aye); G. Natesan Pillai (TMK, abstain); P. John Devadoss (TMK, abstain))",
+     "lost 63–68 (rebels: A. O. Pathumma (KML, no))",
+     "lost 57–59 (3 abstentions; rebels: V. Sharada Alva (KSC, abstain); V. Chathan (KSC, abstain); A. Gopalan (KSC, abstain))",
+     "lost 53–66",
+     "lost 60–71",
+     "lost 56–63 (2 abstentions; rebels: T. K. Joseph Chacko (KSC, abstain); A. Kumaran (KSC, abstain))",
+     "lost 62–67 (rebels: G. E. Divakaran (KSC, aye))",
+     "lost 52–79 (1 abstention; rebels: A. Chadayan (KSC, abstain))",
+     "lost 53–74 (rebels: N. R. Achuthan Warrier (CPK, no))"
+    ]
+   },
+   "nc_sitting": -1,
+   "privilege_sitting": -1,
+   "stats": {
+    "walkouts": 1,
+    "disorder": 3,
+    "divisions": 54,
+    "adj_notices": 12,
+    "adj_admitted": 0,
+    "questions": 2400,
+    "oral": 283,
+    "topics": {
+     "land": 1110,
+     "wages": 203,
+     "prices": 123,
+     "jobs": 103,
+     "caste": 434,
+     "language": 13,
+     "religion": 113,
+     "corruption": 271,
+     "crown": 23,
+     "india": 7
+    },
+    "disorder_p": [
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0362,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361
+    ]
+   },
+   "special": false
   }
  ],
  "ordinances": [
@@ -3658,8 +3883,62 @@
    "no": "Ordinance 1 of 1956",
    "iso": "1956-01-20",
    "bill": "kerala_entertainment_tax_amendment_bill_1956",
-   "status": "in_force",
+   "status": "replaced",
    "lapse_iso": "1956-03-21",
+   "routine": true
+  },
+  {
+   "title": "Kerala Public Health (Second Amendment) Ordinance, 1956",
+   "no": "Ordinance 2 of 1956",
+   "iso": "1956-04-24",
+   "bill": "kerala_public_health_second_amendment_bill_1956",
+   "status": "replaced",
+   "lapse_iso": "1956-08-15",
+   "routine": true
+  },
+  {
+   "title": "Kerala Forest (Amendment) Ordinance, 1956",
+   "no": "Ordinance 3 of 1956",
+   "iso": "1956-04-24",
+   "bill": "kerala_forest_amendment_bill_1956",
+   "status": "replaced",
+   "lapse_iso": "1956-08-15",
+   "routine": true
+  },
+  {
+   "title": "Kerala General Sales Tax (Amendment) Ordinance, 1956",
+   "no": "Ordinance 4 of 1956",
+   "iso": "1956-05-10",
+   "bill": "kerala_general_sales_tax_amendment_bill_1956",
+   "status": "replaced",
+   "lapse_iso": "1956-08-15",
+   "routine": true
+  },
+  {
+   "title": "Kerala District Boards (Second Amendment) Ordinance, 1956",
+   "no": "Ordinance 5 of 1956",
+   "iso": "1956-06-05",
+   "bill": "kerala_district_boards_second_amendment_bill_1956",
+   "status": "replaced",
+   "lapse_iso": "1956-08-15",
+   "routine": true
+  },
+  {
+   "title": "Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956",
+   "no": "Ordinance 6 of 1956",
+   "iso": "1956-09-01",
+   "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
+   "status": "in_force",
+   "lapse_iso": "",
+   "routine": true
+  },
+  {
+   "title": "Kerala Weights and Measures Ordinance, 1956",
+   "no": "Ordinance 7 of 1956",
+   "iso": "1956-10-19",
+   "bill": "kerala_weights_and_measures_bill_1956",
+   "status": "in_force",
+   "lapse_iso": "",
    "routine": true
   }
  ],
@@ -5794,6 +6073,159 @@
    "bill": "kerala_appropriation_bill_1956",
    "routine": false,
    "kind": "appropriation"
+  },
+  {
+   "no": 2,
+   "year": 1956,
+   "title": "Kerala Entertainment Tax (Amendment) Act 1956",
+   "iso": "1956-03-03",
+   "bill": "kerala_entertainment_tax_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 3,
+   "year": 1956,
+   "title": "Kerala Finance Act 1956",
+   "iso": "1956-08-12",
+   "bill": "kerala_finance_bill_1956",
+   "routine": false,
+   "kind": "finance"
+  },
+  {
+   "no": 4,
+   "year": 1956,
+   "title": "Kerala Appropriation (No. 2) Act 1956",
+   "iso": "1956-08-13",
+   "bill": "kerala_appropriation_no_2_bill_1956",
+   "routine": false,
+   "kind": "appropriation"
+  },
+  {
+   "no": 5,
+   "year": 1956,
+   "title": "Kerala Public Health (Second Amendment) Act 1956",
+   "iso": "1956-08-14",
+   "bill": "kerala_public_health_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 6,
+   "year": 1956,
+   "title": "Kerala Prisons (Second Amendment) Act 1956",
+   "iso": "1956-08-18",
+   "bill": "kerala_prisons_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 7,
+   "year": 1956,
+   "title": "Kerala District Boards (Second Amendment) Act 1956",
+   "iso": "1956-08-20",
+   "bill": "kerala_district_boards_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 8,
+   "year": 1956,
+   "title": "Kerala Forest (Amendment) Act 1956",
+   "iso": "1956-08-23",
+   "bill": "kerala_forest_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 9,
+   "year": 1956,
+   "title": "Kerala General Sales Tax (Amendment) Act 1956",
+   "iso": "1956-08-25",
+   "bill": "kerala_general_sales_tax_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 10,
+   "year": 1956,
+   "title": "Kerala Prisons (Amendment) Act 1956",
+   "iso": "1956-08-26",
+   "bill": "kerala_prisons_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 11,
+   "year": 1956,
+   "title": "Kerala General Sales Tax (Second Amendment) Act 1956",
+   "iso": "1956-08-27",
+   "bill": "kerala_general_sales_tax_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 12,
+   "year": 1956,
+   "title": "Kerala Public Health (Amendment) Act 1956",
+   "iso": "1956-08-27",
+   "bill": "kerala_public_health_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 13,
+   "year": 1956,
+   "title": "Kerala Ports (Amendment) Act 1956",
+   "iso": "1956-08-29",
+   "bill": "kerala_ports_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 14,
+   "year": 1956,
+   "title": "Kerala Village Panchayats (Amendment) Act 1956",
+   "iso": "1956-08-30",
+   "bill": "kerala_village_panchayats_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 15,
+   "year": 1956,
+   "title": "Kerala Motor Vehicles Taxation (Amendment) Act 1956",
+   "iso": "1956-09-05",
+   "bill": "kerala_motor_vehicles_taxation_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 16,
+   "year": 1956,
+   "title": "Kerala District Boards (Amendment) Act 1956",
+   "iso": "1956-09-06",
+   "bill": "kerala_district_boards_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 17,
+   "year": 1956,
+   "title": "Kerala Land Tax (Amendment) Act 1956",
+   "iso": "1956-09-09",
+   "bill": "kerala_land_tax_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 18,
+   "year": 1956,
+   "title": "Kerala Entertainment Tax (Second Amendment) Act 1956",
+   "iso": "1956-09-10",
+   "bill": "kerala_entertainment_tax_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
   }
  ],
  "counters": {
@@ -5807,7 +6239,7 @@
    "1953": 29,
    "1954": 36,
    "1955": 31,
-   "1956": 1
+   "1956": 18
   },
   "ord": {
    "1947": 2,
@@ -5819,7 +6251,7 @@
    "1953": 4,
    "1954": 10,
    "1955": 7,
-   "1956": 1
+   "1956": 7
   }
  },
  "fiscal": {
@@ -6011,28 +6443,29 @@
    "label": "ME 1132",
    "unit": "lakh",
    "revenue": 3077,
-   "expenditure": 2777,
+   "expenditure": 3393,
    "heads": {
-    "general administration and police": 1572,
-    "schools and the university": 533,
-    "institutions (health, research, KIRI)": 114,
-    "public works": 59,
-    "the Kerala Defence Force": 338,
-    "tenancy tribunals and the labour office": 9,
-    "food department (handling loss)": 260,
-    "foreign service, dues, Reserve Bank (8 missions)": 37,
-    "malaria control (new)": 18,
-    "the Korea medical team (new)": 2,
-    "smallpox and cholera drive (new)": 4,
     "external debt service: Development Fund projects (new)": 13,
     "Development Fund projects: running costs (new)": 40,
     "Commodity boards and export cess (new)": 9,
     "High Range Colonisation Scheme (new)": 38,
+    "interest": 79,
+    "general administration and police": 1712,
+    "schools and the university": 533,
+    "institutions (health, research, KIRI)": 114,
+    "public works": 79,
+    "the Kerala Defence Force": 338,
+    "tenancy tribunals and the labour office": 9,
+    "food department (handling loss)": 350,
+    "foreign service, dues, Reserve Bank (8 missions)": 37,
+    "malaria control (new)": 18,
+    "the Korea medical team (new)": 2,
+    "smallpox and cholera drive (new)": 4,
+    "Ration subsidy (new)": -83,
     "Development Fund industry recapitalisation (new)": 100,
-    "Ration subsidy (new)": -449,
-    "interest": 79
+    "other heads (not itemised)": 1
    },
-   "source": "econ engine"
+   "source": "government budget"
   }
  },
  "constitution": {
@@ -6643,28 +7076,28 @@
    "resolutions": 6
   },
   "1956": {
-   "sittings": 6,
-   "bills_introduced": 2,
-   "bills_passed_assembly": 2,
-   "acts": 1,
-   "acts_major": 0,
-   "ordinances": 1,
+   "sittings": 39,
+   "bills_introduced": 15,
+   "bills_passed_assembly": 18,
+   "acts": 18,
+   "acts_major": 1,
+   "ordinances": 7,
    "ordinances_lapsed": 0,
-   "divisions": 3,
-   "walkouts": 0,
-   "adjournment_notices": 2,
+   "divisions": 57,
+   "walkouts": 1,
+   "adjournment_notices": 14,
    "adjournment_admitted": 0,
-   "questions_notices": 365,
-   "questions_oral": 44,
-   "calling_attention": 1,
+   "questions_notices": 2765,
+   "questions_oral": 327,
+   "calling_attention": 15,
    "no_confidence": 0,
-   "disorder": 0,
+   "disorder": 3,
    "suspensions": 0,
-   "amendments_moved": 2,
-   "amendments_adopted": 0,
-   "cut_motions": 0,
-   "pmb_introduced": 0,
-   "resolutions": 0
+   "amendments_moved": 40,
+   "amendments_adopted": 8,
+   "cut_motions": 227,
+   "pmb_introduced": 3,
+   "resolutions": 2
   }
  },
  "proposals": [
@@ -7186,13 +7619,26 @@
    "Kerala Tenants' Fixity of Tenure"
   ],
   "1956": [
+   "Kerala Agricultural Workers' Wages",
+   "Kerala Beedi Workers' Welfare",
    "Kerala District Boards (Amendment)",
+   "Kerala District Boards (Second Amendment)",
    "Kerala Entertainment Tax (Amendment)",
    "Kerala Entertainment Tax (Second Amendment)",
+   "Kerala Forest (Amendment)",
+   "Kerala General Sales Tax (Amendment)",
+   "Kerala General Sales Tax (Second Amendment)",
    "Kerala Land Tax (Amendment)",
+   "Kerala Motor Vehicles Taxation (Amendment)",
+   "Kerala Motor Vehicles Taxation (Second Amendment)",
+   "Kerala Ports (Amendment)",
    "Kerala Prisons (Amendment)",
+   "Kerala Prisons (Second Amendment)",
    "Kerala Public Health (Amendment)",
-   "Kerala Village Panchayats (Amendment)"
+   "Kerala Public Health (Second Amendment)",
+   "Kerala Tenants' Fixity of Tenure",
+   "Kerala Village Panchayats (Amendment)",
+   "Kerala Weights and Measures"
   ]
  },
  "closed_windows": [
@@ -7223,7 +7669,8 @@
   "1955-spring",
   "1955-budget",
   "1955-winter",
-  "1956-spring"
+  "1956-spring",
+  "1956-budget"
  ],
  "start_iso": "1947-08-16",
  "first_budget_year": 1948,
@@ -13256,6 +13703,353 @@
      "walkout": false
     }
    ]
+  },
+  {
+   "iso": "1956-07-04",
+   "session": "1956-budget",
+   "n": 1,
+   "business": "budget",
+   "items": []
+  },
+  {
+   "iso": "1956-07-05",
+   "session": "1956-budget",
+   "n": 2,
+   "business": "general",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-06",
+   "session": "1956-budget",
+   "n": 3,
+   "business": "general",
+   "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-09",
+   "session": "1956-budget",
+   "n": 4,
+   "business": "general",
+   "items": [
+    {
+     "adjournment_refused": "wages",
+     "party": "muslim_league",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-10",
+   "session": "1956-budget",
+   "n": 5,
+   "business": "demands",
+   "items": []
+  },
+  {
+   "iso": "1956-07-11",
+   "session": "1956-budget",
+   "n": 6,
+   "business": "demands",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-12",
+   "session": "1956-budget",
+   "n": 7,
+   "business": "demands",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "communist_party",
+     "walkout": false
+    },
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-17",
+   "session": "1956-budget",
+   "n": 8,
+   "business": "demands",
+   "items": []
+  },
+  {
+   "iso": "1956-07-18",
+   "session": "1956-budget",
+   "n": 9,
+   "business": "demands",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-19",
+   "session": "1956-budget",
+   "n": 10,
+   "business": "demands",
+   "items": []
+  },
+  {
+   "iso": "1956-07-20",
+   "session": "1956-budget",
+   "n": 11,
+   "business": "demands",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "communist_party",
+     "walkout": true
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-23",
+   "session": "1956-budget",
+   "n": 12,
+   "business": "demands",
+   "items": []
+  },
+  {
+   "iso": "1956-07-24",
+   "session": "1956-budget",
+   "n": 13,
+   "business": "demands",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-25",
+   "session": "1956-budget",
+   "n": 14,
+   "business": "demands",
+   "items": [
+    {
+     "adjournment_refused": "jobs",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-26",
+   "session": "1956-budget",
+   "n": 15,
+   "business": "demands",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-07-27",
+   "session": "1956-budget",
+   "n": 16,
+   "business": "demands",
+   "items": []
+  },
+  {
+   "iso": "1956-07-31",
+   "session": "1956-budget",
+   "n": 17,
+   "business": "appropriation",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-01",
+   "session": "1956-budget",
+   "n": 18,
+   "business": "finance",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-02",
+   "session": "1956-budget",
+   "n": 19,
+   "business": "finance",
+   "items": []
+  },
+  {
+   "iso": "1956-08-03",
+   "session": "1956-budget",
+   "n": 20,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-08-06",
+   "session": "1956-budget",
+   "n": 21,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-07",
+   "session": "1956-budget",
+   "n": 22,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-08",
+   "session": "1956-budget",
+   "n": 23,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    },
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-09",
+   "session": "1956-budget",
+   "n": 24,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "corruption",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-10",
+   "session": "1956-budget",
+   "n": 25,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-08-13",
+   "session": "1956-budget",
+   "n": 26,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "communist_party",
+     "walkout": false
+    },
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-14",
+   "session": "1956-budget",
+   "n": 27,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-08-15",
+   "session": "1956-budget",
+   "n": 28,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-08-16",
+   "session": "1956-budget",
+   "n": 29,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-17",
+   "session": "1956-budget",
+   "n": 30,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-08-20",
+   "session": "1956-budget",
+   "n": 31,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-21",
+   "session": "1956-budget",
+   "n": 32,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    },
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-08-23",
+   "session": "1956-budget",
+   "n": 33,
+   "business": "government",
+   "items": []
   }
  ],
  "address_done": [
@@ -13316,22 +14110,6 @@
     ],
     "division": "travancore",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00495",
-    "name": "T. P. Abraham Chacko"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00496",
     "name": "O. T. Ali"
@@ -13348,105 +14126,9 @@
     ],
     "division": "travancore",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00497",
-    "name": "M. Kunhan"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00498",
-    "name": "C. M. Jacob Kurian"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00499",
     "name": "T. Chathu Vaidyar"
-   },
-   {
-    "party": "independents",
-    "pos": [
-     0.2492,
-     0.1525,
-     0.1179,
-     0.1611,
-     -0.0118,
-     0.1001
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00500",
-    "name": "N. Sreekumar Nambisan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00231",
-    "name": "V. Thomas Pothen"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00299",
-    "name": "P. Velayudhan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00202",
-    "name": "O. Varghese Varkey"
    },
    {
     "party": "kerala_state_congress",
@@ -13481,22 +14163,6 @@
     "name": "P. Govindan Nair"
    },
    {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00269",
-    "name": "P. A. John Chacko"
-   },
-   {
     "party": "loyalist",
     "pos": [
      -0.6,
@@ -13527,38 +14193,6 @@
     "term_end": "1959-03",
     "pid": "P00502",
     "name": "A. K. Kumaran"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "cochin",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00503",
-    "name": "G. P. Kunjan"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "cochin",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00504",
-    "name": "O. S. Ouseph Joseph"
    },
    {
     "party": "kerala_state_congress",
@@ -13604,54 +14238,6 @@
     ],
     "division": "malabar",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00079",
-    "name": "E. M. S. Namboodiripad"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00505",
-    "name": "O. Narayanan Nair"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00506",
-    "name": "P. N. Vijayan Channar"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00507",
     "name": "A. George Chacko"
@@ -13671,38 +14257,6 @@
     "term_end": "1959-03",
     "pid": "P00508",
     "name": "O. Chathu"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00509",
-    "name": "S. Thomas Varkey"
-   },
-   {
-    "party": "independents",
-    "pos": [
-     0.2492,
-     0.1525,
-     0.1179,
-     0.1611,
-     -0.0118,
-     0.1001
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00510",
-    "name": "M. Balakrishnan Kartha"
    },
    {
     "party": "kerala_state_congress",
@@ -13753,38 +14307,6 @@
     "name": "C. R. Moideen Kutty"
    },
    {
-    "party": "muslim_league",
-    "pos": [
-     0.0,
-     -0.4,
-     -0.7,
-     0.2,
-     -0.2,
-     0.0
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00077",
-    "name": "S. Seethi Moulavi"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "canara",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00010",
-    "name": "K. R. Varghese D'Souza"
-   },
-   {
     "party": "kerala_state_congress",
     "pos": [
      0.1977,
@@ -13801,22 +14323,6 @@
     "name": "R. K. Krishna Bhat"
    },
    {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "canara",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00008",
-    "name": "S. Ayisha Saheb"
-   },
-   {
     "party": "muslim_league",
     "pos": [
      0.0,
@@ -13831,22 +14337,6 @@
     "term_end": "1959-03",
     "pid": "P00511",
     "name": "S. Muhammad Saheb"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00065",
-    "name": "P. R. Ahmed Sahib"
    },
    {
     "party": "kerala_state_congress",
@@ -13924,41 +14414,9 @@
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00042",
-    "name": "G. Bhaskaran Asan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
     "term_end": "1959-03",
     "pid": "P00057",
     "name": "E. Sukumaran"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00278",
-    "name": "G. Mammu Sahib"
    },
    {
     "party": "kerala_state_congress",
@@ -14004,73 +14462,409 @@
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00186",
-    "name": "M. George Pothen"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00489",
-    "name": "N. Abraham Devadoss"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
     "term_end": "1959-03",
     "pid": "P00112",
     "name": "R. Kali Kannan"
    },
    {
-    "party": "kerala_state_congress",
+    "party": "communist_party",
     "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
     ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00157",
-    "name": "S. Kunhan"
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00706",
+    "name": "A. Jacob Mathai"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00707",
+    "name": "V. K. Kandan"
+   },
+   {
+    "party": "independents",
+    "pos": [
+     0.2903,
+     0.1676,
+     0.0856,
+     0.1412,
+     -0.0119,
+     0.0765
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00708",
+    "name": "C. K. Narayanan Kurup"
    },
    {
     "party": "kerala_state_congress",
     "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00196",
+    "name": "A. Chathan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00237",
+    "name": "O. G. Kunjan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00305",
+    "name": "T. Thomas Gnanamuthu"
+   },
+   {
+    "party": "loyalist",
+    "pos": [
+     -0.6,
+     -0.3,
+     0.1,
+     0.9,
+     -0.1,
+     0.4
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00709",
+    "name": "S. Raman"
+   },
+   {
+    "party": "ttnc",
+    "pos": [
+     0.0,
+     0.0,
+     -0.7,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00710",
+    "name": "V. S. Bhaskaran Vaidyar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "cochin",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00007",
+    "name": "Panampilly Govinda Menon"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "cochin",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00186",
+    "name": "M. George Pothen"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00367",
+    "name": "A. V. Usman Haji"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00071",
+    "name": "K. Abdul Khader Moulavi"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00360",
+    "name": "S. M. Hassan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00004",
+    "name": "K. P. Kesava Menon"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00073",
+    "name": "N. P. Raman"
+   },
+   {
+    "party": "muslim_league",
+    "pos": [
+     0.0,
+     -0.4,
+     -0.7,
+     0.2,
+     -0.2,
+     0.0
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00077",
+    "name": "S. Seethi Moulavi"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "canara",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00127",
+    "name": "E. R. Venkatesha Shetty"
+   },
+   {
+    "party": "muslim_league",
+    "pos": [
+     0.0,
+     -0.4,
+     -0.7,
+     0.2,
+     -0.2,
+     0.0
+    ],
+    "division": "canara",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00365",
+    "name": "K. Hassan Byari"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00073",
-    "name": "N. P. Raman"
+    "term_end": "1962-03",
+    "pid": "P00596",
+    "name": "G. Ouseph Chacko"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00303",
+    "name": "P. Murugan Chettiar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00020",
+    "name": "M. Velayudhan Asan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00136",
+    "name": "C. Chathu"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00132",
+    "name": "M. Radhakrishnan Nair"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00581",
+    "name": "A. Velayudhan Channar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00362",
+    "name": "K. R. Krishna Shetty"
    }
   ],
   "history": [
@@ -14112,6 +14906,45 @@
      },
      "nominated": {
       "kerala_state_congress": 15
+     }
+    }
+   },
+   {
+    "iso": "1956-03-01",
+    "first": false,
+    "by_division": {
+     "travancore": {
+      "kerala_state_congress": 3,
+      "communist_party": 2,
+      "loyalist": 1,
+      "muslim_league": 0,
+      "independents": 1,
+      "ttnc": 1
+     },
+     "cochin": {
+      "kerala_state_congress": 2,
+      "communist_party": 0,
+      "loyalist": 0,
+      "muslim_league": 0,
+      "independents": 0
+     },
+     "malabar": {
+      "kerala_state_congress": 2,
+      "communist_party": 3,
+      "loyalist": 0,
+      "muslim_league": 1,
+      "independents": 0
+     },
+     "canara": {
+      "kerala_state_congress": 1,
+      "communist_party": 0,
+      "loyalist": 0,
+      "muslim_league": 1,
+      "independents": 0,
+      "kannada_janata_vedike": 0
+     },
+     "nominated": {
+      "kerala_state_congress": 7
      }
     }
    }
@@ -14230,8 +15063,8 @@
    "kerala_state_congress"
   ],
   "pm": "Pattom A. Thanu Pillai",
-  "approval": 0.32299999999999995,
-  "unrest": 0.0486,
+  "approval": 0.319,
+  "unrest": 0.0408,
   "grievance": {
    "land": 0.09672232723158126,
    "wages": 0.03311472883019734,
@@ -14332,22 +15165,6 @@
     ],
     "division": "travancore",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00495",
-    "name": "T. P. Abraham Chacko"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00496",
     "name": "O. T. Ali"
@@ -14364,105 +15181,9 @@
     ],
     "division": "travancore",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00497",
-    "name": "M. Kunhan"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00498",
-    "name": "C. M. Jacob Kurian"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "travancore",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00499",
     "name": "T. Chathu Vaidyar"
-   },
-   {
-    "party": "independents",
-    "pos": [
-     0.2492,
-     0.1525,
-     0.1179,
-     0.1611,
-     -0.0118,
-     0.1001
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00500",
-    "name": "N. Sreekumar Nambisan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00231",
-    "name": "V. Thomas Pothen"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00299",
-    "name": "P. Velayudhan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00202",
-    "name": "O. Varghese Varkey"
    },
    {
     "party": "kerala_state_congress",
@@ -14497,22 +15218,6 @@
     "name": "P. Govindan Nair"
    },
    {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "travancore",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00269",
-    "name": "P. A. John Chacko"
-   },
-   {
     "party": "loyalist",
     "pos": [
      -0.6,
@@ -14543,38 +15248,6 @@
     "term_end": "1959-03",
     "pid": "P00502",
     "name": "A. K. Kumaran"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "cochin",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00503",
-    "name": "G. P. Kunjan"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "cochin",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00504",
-    "name": "O. S. Ouseph Joseph"
    },
    {
     "party": "kerala_state_congress",
@@ -14620,54 +15293,6 @@
     ],
     "division": "malabar",
     "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00079",
-    "name": "E. M. S. Namboodiripad"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00505",
-    "name": "O. Narayanan Nair"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00506",
-    "name": "P. N. Vijayan Channar"
-   },
-   {
-    "party": "communist_party",
-    "pos": [
-     0.8,
-     0.7,
-     0.4,
-     -0.5,
-     0.0,
-     -0.7
-    ],
-    "division": "malabar",
-    "kind": "senator",
     "term_end": "1959-03",
     "pid": "P00507",
     "name": "A. George Chacko"
@@ -14687,38 +15312,6 @@
     "term_end": "1959-03",
     "pid": "P00508",
     "name": "O. Chathu"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00509",
-    "name": "S. Thomas Varkey"
-   },
-   {
-    "party": "independents",
-    "pos": [
-     0.2492,
-     0.1525,
-     0.1179,
-     0.1611,
-     -0.0118,
-     0.1001
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00510",
-    "name": "M. Balakrishnan Kartha"
    },
    {
     "party": "kerala_state_congress",
@@ -14769,38 +15362,6 @@
     "name": "C. R. Moideen Kutty"
    },
    {
-    "party": "muslim_league",
-    "pos": [
-     0.0,
-     -0.4,
-     -0.7,
-     0.2,
-     -0.2,
-     0.0
-    ],
-    "division": "malabar",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00077",
-    "name": "S. Seethi Moulavi"
-   },
-   {
-    "party": "community_lists",
-    "pos": [
-     0.0595,
-     -0.0458,
-     -0.3248,
-     0.2816,
-     -0.0059,
-     0.1649
-    ],
-    "division": "canara",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00010",
-    "name": "K. R. Varghese D'Souza"
-   },
-   {
     "party": "kerala_state_congress",
     "pos": [
      0.1977,
@@ -14817,22 +15378,6 @@
     "name": "R. K. Krishna Bhat"
    },
    {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "canara",
-    "kind": "senator",
-    "term_end": "1956-03",
-    "pid": "P00008",
-    "name": "S. Ayisha Saheb"
-   },
-   {
     "party": "muslim_league",
     "pos": [
      0.0,
@@ -14847,22 +15392,6 @@
     "term_end": "1959-03",
     "pid": "P00511",
     "name": "S. Muhammad Saheb"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00065",
-    "name": "P. R. Ahmed Sahib"
    },
    {
     "party": "kerala_state_congress",
@@ -14940,41 +15469,9 @@
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00042",
-    "name": "G. Bhaskaran Asan"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
     "term_end": "1959-03",
     "pid": "P00057",
     "name": "E. Sukumaran"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00278",
-    "name": "G. Mammu Sahib"
    },
    {
     "party": "kerala_state_congress",
@@ -15020,73 +15517,409 @@
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00186",
-    "name": "M. George Pothen"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00489",
-    "name": "N. Abraham Devadoss"
-   },
-   {
-    "party": "kerala_state_congress",
-    "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
-    ],
-    "division": "nominated",
-    "kind": "nominee",
     "term_end": "1959-03",
     "pid": "P00112",
     "name": "R. Kali Kannan"
    },
    {
-    "party": "kerala_state_congress",
+    "party": "communist_party",
     "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
     ],
-    "division": "nominated",
-    "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00157",
-    "name": "S. Kunhan"
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00706",
+    "name": "A. Jacob Mathai"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00707",
+    "name": "V. K. Kandan"
+   },
+   {
+    "party": "independents",
+    "pos": [
+     0.2903,
+     0.1676,
+     0.0856,
+     0.1412,
+     -0.0119,
+     0.0765
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00708",
+    "name": "C. K. Narayanan Kurup"
    },
    {
     "party": "kerala_state_congress",
     "pos": [
-     0.1977,
-     0.2789,
-     0.3779,
-     0.1948,
-     0.0986,
-     0.0669
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00196",
+    "name": "A. Chathan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00237",
+    "name": "O. G. Kunjan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00305",
+    "name": "T. Thomas Gnanamuthu"
+   },
+   {
+    "party": "loyalist",
+    "pos": [
+     -0.6,
+     -0.3,
+     0.1,
+     0.9,
+     -0.1,
+     0.4
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00709",
+    "name": "S. Raman"
+   },
+   {
+    "party": "ttnc",
+    "pos": [
+     0.0,
+     0.0,
+     -0.7,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "division": "travancore",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00710",
+    "name": "V. S. Bhaskaran Vaidyar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "cochin",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00007",
+    "name": "Panampilly Govinda Menon"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "cochin",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00186",
+    "name": "M. George Pothen"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00367",
+    "name": "A. V. Usman Haji"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00071",
+    "name": "K. Abdul Khader Moulavi"
+   },
+   {
+    "party": "communist_party",
+    "pos": [
+     0.8,
+     0.7,
+     0.4,
+     -0.5,
+     -0.2,
+     -0.7
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00360",
+    "name": "S. M. Hassan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00004",
+    "name": "K. P. Kesava Menon"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00073",
+    "name": "N. P. Raman"
+   },
+   {
+    "party": "muslim_league",
+    "pos": [
+     0.0,
+     -0.4,
+     -0.7,
+     0.2,
+     -0.2,
+     0.0
+    ],
+    "division": "malabar",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00077",
+    "name": "S. Seethi Moulavi"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "canara",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00127",
+    "name": "E. R. Venkatesha Shetty"
+   },
+   {
+    "party": "muslim_league",
+    "pos": [
+     0.0,
+     -0.4,
+     -0.7,
+     0.2,
+     -0.2,
+     0.0
+    ],
+    "division": "canara",
+    "kind": "senator",
+    "term_end": "1962-03",
+    "pid": "P00365",
+    "name": "K. Hassan Byari"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
     ],
     "division": "nominated",
     "kind": "nominee",
-    "term_end": "1956-03",
-    "pid": "P00073",
-    "name": "N. P. Raman"
+    "term_end": "1962-03",
+    "pid": "P00596",
+    "name": "G. Ouseph Chacko"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00303",
+    "name": "P. Murugan Chettiar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00020",
+    "name": "M. Velayudhan Asan"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00136",
+    "name": "C. Chathu"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00132",
+    "name": "M. Radhakrishnan Nair"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00581",
+    "name": "A. Velayudhan Channar"
+   },
+   {
+    "party": "kerala_state_congress",
+    "pos": [
+     0.2307,
+     0.2901,
+     0.3601,
+     0.1791,
+     0.097,
+     0.0491
+    ],
+    "division": "nominated",
+    "kind": "nominee",
+    "term_end": "1962-03",
+    "pid": "P00362",
+    "name": "K. R. Krishna Shetty"
    }
   ],
   "council_mode": "senate",
@@ -17358,7 +18191,7 @@
      0.0543
     ],
     "real": false,
-    "minister": "",
+    "minister": "Public Works",
     "speaker": false
    },
    {
@@ -17396,7 +18229,7 @@
      0.0469
     ],
     "real": false,
-    "minister": "",
+    "minister": "Revenue and Land",
     "speaker": false
    },
    {
@@ -17833,7 +18666,7 @@
      0.1101
     ],
     "real": false,
-    "minister": "",
+    "minister": "Food and Supply",
     "speaker": true
    },
    {
@@ -23417,7 +24250,7 @@
    "routine": false,
    "notes": "private member's bill (communist_party)",
    "stage": "introduced",
-   "status": "open",
+   "status": "withdrawn",
    "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
@@ -54953,8 +55786,8 @@
    "canon_session": "",
    "routine": true,
    "notes": "replaces the Kerala Entertainment Tax (Amendment) Ordinance, 1956",
-   "stage": "assent",
-   "status": "open",
+   "stage": "act",
+   "status": "act",
    "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
@@ -55060,6 +55893,11 @@
      "iso": "1956-02-16",
      "stage": "council",
      "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-03-03",
+     "stage": "act",
+     "text": "assented to (Act 2 of 1956)"
     }
    ],
    "dilution": 0.0,
@@ -55068,8 +55906,8 @@
    "council_due": 7,
    "council_delay_until": "",
    "assent_due": "1956-03-03",
-   "act_title": "",
-   "act_no": "",
+   "act_title": "Kerala Entertainment Tax (Amendment) Act 1956",
+   "act_no": "Act 2 of 1956",
    "introduced_iso": "1956-02-09",
    "passed_iso": "1956-02-15"
   },
@@ -55094,30 +55932,120 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 0,
+    "moved": 2,
     "adopted": 0,
-    "by": {},
-    "extension": 0
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 2,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 2,
+    "government": 0
    },
-   "divisions": [],
-   "history": [],
+   "divisions": [
+    {
+     "iso": "1956-08-20",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_village_panchayats_amendment_bill_1956",
+     "ayes": 82,
+     "noes": 19,
+     "abstentions": 47,
+     "absent": 11,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 47,
+       "absent": 5,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 82,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-17",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-20",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-20",
+     "stage": "clauses",
+     "text": "clause-by-clause: 2 amendments moved"
+    },
+    {
+     "iso": "1956-08-20",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 82–19 (47 abstentions))"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-30",
+     "stage": "act",
+     "text": "assented to (Act 14 of 1956)"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 32,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "",
-   "passed_iso": ""
+   "assent_due": "1956-08-30",
+   "act_title": "Kerala Village Panchayats (Amendment) Act 1956",
+   "act_no": "Act 14 of 1956",
+   "introduced_iso": "1956-08-17",
+   "passed_iso": "1956-08-20"
   },
   "kerala_prisons_amendment_bill_1956": {
    "key": "kerala_prisons_amendment_bill_1956",
@@ -55140,9 +56068,9 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "introduced",
-   "status": "open",
-   "hours_left": 0.9437352978140088,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -55150,7 +56078,8 @@
     "moved": 0,
     "adopted": 0,
     "by": {},
-    "extension": 0
+    "extension": 0,
+    "government": 0
    },
    "divisions": [],
    "history": [
@@ -55158,18 +56087,43 @@
      "iso": "1956-02-15",
      "stage": "introduced",
      "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-13",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-13",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-08-13",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-17",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-26",
+     "stage": "act",
+     "text": "assented to (Act 10 of 1956)"
     }
    ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 29,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
+   "assent_due": "1956-08-26",
+   "act_title": "Kerala Prisons (Amendment) Act 1956",
+   "act_no": "Act 10 of 1956",
    "introduced_iso": "1956-02-15",
-   "passed_iso": ""
+   "passed_iso": "1956-08-13"
   },
   "kerala_public_health_amendment_bill_1956": {
    "key": "kerala_public_health_amendment_bill_1956",
@@ -55192,30 +56146,67 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
    "amendments": {
-    "moved": 0,
+    "moved": 1,
     "adopted": 0,
-    "by": {},
-    "extension": 0
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 0,
+     "muslim_league": 1,
+     "ttnc": 0
+    },
+    "extension": 0,
+    "government": 0
    },
    "divisions": [],
-   "history": [],
+   "history": [
+    {
+     "iso": "1956-08-16",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-16",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-16",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-08-17",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-27",
+     "stage": "act",
+     "text": "assented to (Act 12 of 1956)"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 32,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "",
-   "passed_iso": ""
+   "assent_due": "1956-08-27",
+   "act_title": "Kerala Public Health (Amendment) Act 1956",
+   "act_no": "Act 12 of 1956",
+   "introduced_iso": "1956-08-16",
+   "passed_iso": "1956-08-17"
   },
   "kerala_district_boards_amendment_bill_1956": {
    "key": "kerala_district_boards_amendment_bill_1956",
@@ -55236,9 +56227,9 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -55246,20 +56237,52 @@
     "moved": 0,
     "adopted": 0,
     "by": {},
-    "extension": 0
+    "extension": 0,
+    "government": 0
    },
    "divisions": [],
-   "history": [],
+   "history": [
+    {
+     "iso": "1956-08-14",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-14",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-09-06",
+     "stage": "act",
+     "text": "assented to (Act 16 of 1956)"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 32,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "",
-   "passed_iso": ""
+   "assent_due": "1956-09-06",
+   "act_title": "Kerala District Boards (Amendment) Act 1956",
+   "act_no": "Act 16 of 1956",
+   "introduced_iso": "1956-08-14",
+   "passed_iso": "1956-08-15"
   },
   "kerala_land_tax_amendment_bill_1956": {
    "key": "kerala_land_tax_amendment_bill_1956",
@@ -55283,9 +56306,9 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -55293,20 +56316,105 @@
     "moved": 0,
     "adopted": 0,
     "by": {},
-    "extension": 0
+    "extension": 0,
+    "government": 0
    },
-   "divisions": [],
-   "history": [],
+   "divisions": [
+    {
+     "iso": "1956-08-21",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_land_tax_amendment_bill_1956",
+     "ayes": 83,
+     "noes": 18,
+     "abstentions": 49,
+     "absent": 9,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 49,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 83,
+       "no": 0,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-20",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-21",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-21",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-08-21",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 83–18 (49 abstentions))"
+    },
+    {
+     "iso": "1956-08-25",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-09-09",
+     "stage": "act",
+     "text": "assented to (Act 17 of 1956)"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 36,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "",
-   "passed_iso": ""
+   "assent_due": "1956-09-09",
+   "act_title": "Kerala Land Tax (Amendment) Act 1956",
+   "act_no": "Act 17 of 1956",
+   "introduced_iso": "1956-08-20",
+   "passed_iso": "1956-08-21"
   },
   "kerala_entertainment_tax_second_amendment_bill_1956": {
    "key": "kerala_entertainment_tax_second_amendment_bill_1956",
@@ -55327,9 +56435,9 @@
    "canon_session": "",
    "routine": true,
    "notes": "routine",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -55337,20 +56445,52 @@
     "moved": 0,
     "adopted": 0,
     "by": {},
-    "extension": 0
+    "extension": 0,
+    "government": 0
    },
    "divisions": [],
-   "history": [],
+   "history": [
+    {
+     "iso": "1956-08-13",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-14",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-14",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-08-14",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-09-10",
+     "stage": "act",
+     "text": "assented to (Act 18 of 1956)"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "",
-   "council_due": -1,
+   "council_due": 32,
    "council_delay_until": "",
-   "assent_due": "",
-   "act_title": "",
-   "act_no": "",
-   "introduced_iso": "",
-   "passed_iso": ""
+   "assent_due": "1956-09-10",
+   "act_title": "Kerala Entertainment Tax (Second Amendment) Act 1956",
+   "act_no": "Act 18 of 1956",
+   "introduced_iso": "1956-08-13",
+   "passed_iso": "1956-08-14"
   },
   "kerala_appropriation_bill_1956": {
    "key": "kerala_appropriation_bill_1956",
@@ -55413,6 +56553,1925 @@
    "act_no": "Act 1 of 1956",
    "introduced_iso": "1956-02-15",
    "passed_iso": "1956-02-15"
+  },
+  "kerala_public_health_second_amendment_bill_1956": {
+   "key": "kerala_public_health_second_amendment_bill_1956",
+   "title": "Kerala Public Health (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {
+    "social": 0.01
+   },
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.0026694194183120024,
+   "clauses": 6,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Public Health (Second Amendment) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Public Health (Second Amendment) Ordinance, 1956",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-03",
+     "question": "motion to take into consideration",
+     "bill": "kerala_public_health_second_amendment_bill_1956",
+     "ayes": 86,
+     "noes": 16,
+     "abstentions": 47,
+     "absent": 10,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 47,
+       "absent": 5,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 86,
+       "no": 0,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-08-06",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_public_health_second_amendment_bill_1956",
+     "ayes": 83,
+     "noes": 18,
+     "abstentions": 50,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00567",
+       "name": "T. E. Muhammad Musaliar",
+       "party": "muslim_league",
+       "seat": "Tirur",
+       "community": "muslim",
+       "vote": "aye",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 1,
+       "no": 8,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 50,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 82,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-03",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-03",
+     "stage": "considered",
+     "text": "taken into consideration (carried 86–16 (47 abstentions))"
+    },
+    {
+     "iso": "1956-08-03",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-08-06",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 83–18 (50 abstentions; rebels: T. E. Muhammad Musaliar (KML, aye)))"
+    },
+    {
+     "iso": "1956-08-08",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-14",
+     "stage": "act",
+     "text": "assented to (Act 5 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Public Health (Second Amendment) Ordinance, 1956",
+   "council_due": 22,
+   "council_delay_until": "",
+   "assent_due": "1956-08-14",
+   "act_title": "Kerala Public Health (Second Amendment) Act 1956",
+   "act_no": "Act 5 of 1956",
+   "introduced_iso": "1956-08-03",
+   "passed_iso": "1956-08-06"
+  },
+  "kerala_forest_amendment_bill_1956": {
+   "key": "kerala_forest_amendment_bill_1956",
+   "title": "Kerala Forest (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "land"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.14178556090876246,
+   "clauses": 6,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Forest (Amendment) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Forest (Amendment) Ordinance, 1956",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 3,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 0,
+     "muslim_league": 0,
+     "ttnc": 2
+    },
+    "extension": 0,
+    "government": 1
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-06",
+     "question": "motion to take into consideration",
+     "bill": "kerala_forest_amendment_bill_1956",
+     "ayes": 86,
+     "noes": 66,
+     "abstentions": 0,
+     "absent": 7,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 49,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 86,
+       "no": 0,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-08-07",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_forest_amendment_bill_1956",
+     "ayes": 81,
+     "noes": 66,
+     "abstentions": 0,
+     "absent": 12,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 47,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 81,
+       "no": 0,
+       "abstain": 0,
+       "absent": 6,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-06",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-06",
+     "stage": "considered",
+     "text": "taken into consideration (carried 86–66)"
+    },
+    {
+     "iso": "1956-08-06",
+     "stage": "clauses",
+     "text": "clause-by-clause: 3 amendments moved"
+    },
+    {
+     "iso": "1956-08-07",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 81–66)"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "act",
+     "text": "assented to (Act 8 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Forest (Amendment) Ordinance, 1956",
+   "council_due": 24,
+   "council_delay_until": "",
+   "assent_due": "1956-08-23",
+   "act_title": "Kerala Forest (Amendment) Act 1956",
+   "act_no": "Act 8 of 1956",
+   "introduced_iso": "1956-08-06",
+   "passed_iso": "1956-08-07"
+  },
+  "kerala_general_sales_tax_amendment_bill_1956": {
+   "key": "kerala_general_sales_tax_amendment_bill_1956",
+   "title": "Kerala General Sales Tax (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.01
+   },
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.12287501433032856,
+   "clauses": 13,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala General Sales Tax (Amendment) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala General Sales Tax (Amendment) Ordinance, 1956",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 3,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 2,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 2,
+    "government": 1
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-07",
+     "question": "motion to take into consideration",
+     "bill": "kerala_general_sales_tax_amendment_bill_1956",
+     "ayes": 84,
+     "noes": 19,
+     "abstentions": 50,
+     "absent": 6,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 50,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 84,
+       "no": 0,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-08-08",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_general_sales_tax_amendment_bill_1956",
+     "ayes": 82,
+     "noes": 18,
+     "abstentions": 51,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00251",
+       "name": "R. Parameswaran Warrier",
+       "party": "kerala_state_congress",
+       "seat": "Chavara",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 50,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 82,
+       "no": 0,
+       "abstain": 1,
+       "absent": 4,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-07",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-07",
+     "stage": "considered",
+     "text": "taken into consideration (carried 84–19 (50 abstentions))"
+    },
+    {
+     "iso": "1956-08-07",
+     "stage": "clauses",
+     "text": "clause-by-clause: 3 amendments moved"
+    },
+    {
+     "iso": "1956-08-08",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 82–18 (51 abstentions; rebels: R. Parameswaran Warrier (KSC, abstain)))"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-25",
+     "stage": "act",
+     "text": "assented to (Act 9 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala General Sales Tax (Amendment) Ordinance, 1956",
+   "council_due": 24,
+   "council_delay_until": "",
+   "assent_due": "1956-08-25",
+   "act_title": "Kerala General Sales Tax (Amendment) Act 1956",
+   "act_no": "Act 9 of 1956",
+   "introduced_iso": "1956-08-07",
+   "passed_iso": "1956-08-08"
+  },
+  "cat-foreign.foreign_contributions_law": {
+   "key": "cat-foreign.foreign_contributions_law",
+   "title": "Foreign Contributions Act: gifts to parties, unions and papers from abroad are barred or reported Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "foreign"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.3,
+   "controversy": 0.5,
+   "clauses": 2,
+   "sponsor": "",
+   "portfolio": "",
+   "link": "Foreign Contributions Act: gifts to parties, unions and papers from abroad are barred or reported Act 1956",
+   "earliest": "1956-12",
+   "canon_session": "",
+   "routine": false,
+   "notes": "catalogue:foreign.foreign_contributions_law",
+   "stage": "agenda",
+   "status": "open",
+   "hours_left": 0.1,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "",
+   "passed_iso": ""
+  },
+  "cat-constitution.party_funding_disclosure_law": {
+   "key": "cat-constitution.party_funding_disclosure_law",
+   "title": "Party-funding disclosure law: parties publish their donors and accounts Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "constitution"
+   ],
+   "shift": {},
+   "priority": 2,
+   "urgency": 0.3,
+   "controversy": 0.4,
+   "clauses": 2,
+   "sponsor": "",
+   "portfolio": "",
+   "link": "Party-funding disclosure law: parties publish their donors and accounts Act 1956",
+   "earliest": "1956-12",
+   "canon_session": "",
+   "routine": false,
+   "notes": "catalogue:constitution.party_funding_disclosure_law",
+   "stage": "agenda",
+   "status": "open",
+   "hours_left": 0.1,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "",
+   "passed_iso": ""
+  },
+  "kerala_district_boards_second_amendment_bill_1956": {
+   "key": "kerala_district_boards_second_amendment_bill_1956",
+   "title": "Kerala District Boards (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.17534560682205794,
+   "clauses": 12,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala District Boards (Second Amendment) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala District Boards (Second Amendment) Ordinance, 1956",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 2,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 0,
+    "government": 1
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-08",
+     "question": "motion to take into consideration",
+     "bill": "kerala_district_boards_second_amendment_bill_1956",
+     "ayes": 82,
+     "noes": 68,
+     "abstentions": 0,
+     "absent": 9,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00606",
+       "name": "G. M. Kesavan Kurup",
+       "party": "kerala_state_congress",
+       "seat": "Kaipamangalam",
+       "community": "savarna",
+       "vote": "no",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 48,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 82,
+       "no": 1,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-08",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-08",
+     "stage": "considered",
+     "text": "taken into consideration (carried 82–68 (rebels: G. M. Kesavan Kurup (KSC, no)))"
+    },
+    {
+     "iso": "1956-08-09",
+     "stage": "clauses",
+     "text": "clause-by-clause: 2 amendments moved"
+    },
+    {
+     "iso": "1956-08-09",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-20",
+     "stage": "act",
+     "text": "assented to (Act 7 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala District Boards (Second Amendment) Ordinance, 1956",
+   "council_due": 27,
+   "council_delay_until": "",
+   "assent_due": "1956-08-20",
+   "act_title": "Kerala District Boards (Second Amendment) Act 1956",
+   "act_no": "Act 7 of 1956",
+   "introduced_iso": "1956-08-08",
+   "passed_iso": "1956-08-09"
+  },
+  "kerala_general_sales_tax_second_amendment_bill_1956": {
+   "key": "kerala_general_sales_tax_second_amendment_bill_1956",
+   "title": "Kerala General Sales Tax (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.01
+   },
+   "priority": 3,
+   "urgency": 0.06347132058742891,
+   "controversy": 0.19945286258633022,
+   "clauses": 7,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala General Sales Tax (Second Amendment) Act 1956",
+   "earliest": "1956-07",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 5,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 1,
+     "communist_party": 2,
+     "muslim_league": 0,
+     "ttnc": 1
+    },
+    "extension": 3,
+    "government": 1
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-23",
+     "question": "motion to take into consideration",
+     "bill": "kerala_general_sales_tax_second_amendment_bill_1956",
+     "ayes": 79,
+     "noes": 18,
+     "abstentions": 39,
+     "absent": 23,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00174",
+       "name": "A. V. Thomas Thomas",
+       "party": "kerala_state_congress",
+       "seat": "Kalamassery",
+       "community": "christian",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 38,
+       "absent": 14,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 79,
+       "no": 0,
+       "abstain": 1,
+       "absent": 7,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-08-23",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_general_sales_tax_second_amendment_bill_1956",
+     "ayes": 81,
+     "noes": 19,
+     "abstentions": 50,
+     "absent": 9,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 50,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 81,
+       "no": 0,
+       "abstain": 0,
+       "absent": 6,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-21",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "considered",
+     "text": "taken into consideration (carried 79–18 (39 abstentions; rebels: A. V. Thomas Thomas (KSC, abstain)))"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "clauses",
+     "text": "clause-by-clause: 5 amendments moved"
+    },
+    {
+     "iso": "1956-08-23",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 81–19 (50 abstentions))"
+    },
+    {
+     "iso": "1956-08-24",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-27",
+     "stage": "act",
+     "text": "assented to (Act 11 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 35,
+   "council_delay_until": "",
+   "assent_due": "1956-08-27",
+   "act_title": "Kerala General Sales Tax (Second Amendment) Act 1956",
+   "act_no": "Act 11 of 1956",
+   "introduced_iso": "1956-08-21",
+   "passed_iso": "1956-08-23"
+  },
+  "kerala_motor_vehicles_taxation_amendment_bill_1956": {
+   "key": "kerala_motor_vehicles_taxation_amendment_bill_1956",
+   "title": "Kerala Motor Vehicles Taxation (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.3709740187503344,
+   "controversy": 0.07658214800454338,
+   "clauses": 6,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Motor Vehicles Taxation (Amendment) Act 1956",
+   "earliest": "1956-07",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 1,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-10",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_motor_vehicles_taxation_amendment_bill_1956",
+     "ayes": 80,
+     "noes": 69,
+     "abstentions": 1,
+     "absent": 9,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00619",
+       "name": "S. Chacko Chacko",
+       "party": "kerala_state_congress",
+       "seat": "Ernakulam",
+       "community": "christian",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 50,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 80,
+       "no": 0,
+       "abstain": 1,
+       "absent": 6,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-10",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 80–69 (1 abstention; rebels: S. Chacko Chacko (KSC, abstain)))"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-09-05",
+     "stage": "act",
+     "text": "assented to (Act 15 of 1956)"
+    }
+   ],
+   "dilution": 0.01,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 27,
+   "council_delay_until": "",
+   "assent_due": "1956-09-05",
+   "act_title": "Kerala Motor Vehicles Taxation (Amendment) Act 1956",
+   "act_no": "Act 15 of 1956",
+   "introduced_iso": "1956-08-10",
+   "passed_iso": "1956-08-10"
+  },
+  "kerala_ports_amendment_bill_1956": {
+   "key": "kerala_ports_amendment_bill_1956",
+   "title": "Kerala Ports (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.20399801404075724,
+   "controversy": 0.17281002856469302,
+   "clauses": 4,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Ports (Amendment) Act 1956",
+   "earliest": "1956-07",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 1,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-16",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_ports_amendment_bill_1956",
+     "ayes": 80,
+     "noes": 68,
+     "abstentions": 0,
+     "absent": 11,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 49,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 80,
+       "no": 0,
+       "abstain": 0,
+       "absent": 7,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-15",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-08-16",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 80–68)"
+    },
+    {
+     "iso": "1956-08-21",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-29",
+     "stage": "act",
+     "text": "assented to (Act 13 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 31,
+   "council_delay_until": "",
+   "assent_due": "1956-08-29",
+   "act_title": "Kerala Ports (Amendment) Act 1956",
+   "act_no": "Act 13 of 1956",
+   "introduced_iso": "1956-08-15",
+   "passed_iso": "1956-08-16"
+  },
+  "kerala_prisons_second_amendment_bill_1956": {
+   "key": "kerala_prisons_second_amendment_bill_1956",
+   "title": "Kerala Prisons (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {
+    "social": 0.01
+   },
+   "priority": 3,
+   "urgency": 0.39526364297049493,
+   "controversy": 0.016773814365045873,
+   "clauses": 14,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Prisons (Second Amendment) Act 1956",
+   "earliest": "1956-07",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 1,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "muslim_league": 0,
+     "ttnc": 0
+    },
+    "extension": 1,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-08-09",
+     "question": "motion to take into consideration",
+     "bill": "kerala_prisons_second_amendment_bill_1956",
+     "ayes": 72,
+     "noes": 14,
+     "abstentions": 42,
+     "absent": 31,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 42,
+       "absent": 10,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 72,
+       "no": 0,
+       "abstain": 0,
+       "absent": 15,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-08-10",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_prisons_second_amendment_bill_1956",
+     "ayes": 80,
+     "noes": 16,
+     "abstentions": 51,
+     "absent": 12,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 51,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 80,
+       "no": 0,
+       "abstain": 0,
+       "absent": 7,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-08-09",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-08-09",
+     "stage": "considered",
+     "text": "taken into consideration (carried 72–14 (42 abstentions))"
+    },
+    {
+     "iso": "1956-08-09",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-08-10",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 80–16 (51 abstentions))"
+    },
+    {
+     "iso": "1956-08-15",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-18",
+     "stage": "act",
+     "text": "assented to (Act 6 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 27,
+   "council_delay_until": "",
+   "assent_due": "1956-08-18",
+   "act_title": "Kerala Prisons (Second Amendment) Act 1956",
+   "act_no": "Act 6 of 1956",
+   "introduced_iso": "1956-08-09",
+   "passed_iso": "1956-08-10"
+  },
+  "kerala_appropriation_no_2_bill_1956": {
+   "key": "kerala_appropriation_no_2_bill_1956",
+   "title": "Kerala Appropriation (No. 2) Bill, 1956",
+   "kind": "appropriation",
+   "tags": [
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.0
+   },
+   "priority": 1,
+   "urgency": 1.0,
+   "controversy": 0.3,
+   "clauses": 4,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "Finance",
+   "link": "Kerala Appropriation (No. 2) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-07-31",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_appropriation_no_2_bill_1956",
+     "ayes": 83,
+     "noes": 67,
+     "abstentions": 2,
+     "absent": 7,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00018",
+       "name": "A. K. Gopalan",
+       "party": "communist_party",
+       "seat": "Payyanur",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "no"
+      },
+      {
+       "pid": "P00662",
+       "name": "T. A. Antony Mathai",
+       "party": "communist_party",
+       "seat": "Adoor North",
+       "community": "christian",
+       "vote": "abstain",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 48,
+       "abstain": 2,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 83,
+       "no": 0,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-07-31",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 83–67 (2 abstentions; rebels: A. K. Gopalan (CPK, abstain); T. A. Antony Mathai (CPK, abstain)))"
+    },
+    {
+     "iso": "1956-08-08",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-13",
+     "stage": "act",
+     "text": "assented to (Act 4 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 22,
+   "council_delay_until": "",
+   "assent_due": "1956-08-13",
+   "act_title": "Kerala Appropriation (No. 2) Act 1956",
+   "act_no": "Act 4 of 1956",
+   "introduced_iso": "1956-07-31",
+   "passed_iso": "1956-07-31"
+  },
+  "kerala_finance_bill_1956": {
+   "key": "kerala_finance_bill_1956",
+   "title": "Kerala Finance Bill, 1956",
+   "kind": "finance",
+   "tags": [
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.0
+   },
+   "priority": 1,
+   "urgency": 1.0,
+   "controversy": 0.3,
+   "clauses": 25,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "Finance",
+   "link": "Kerala Finance Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 19,
+    "adopted": 3,
+    "by": {
+     "kerala_state_congress": 1,
+     "communist_party": 6,
+     "muslim_league": 1,
+     "ttnc": 8
+    },
+    "extension": 0,
+    "government": 3
+   },
+   "divisions": [],
+   "history": [
+    {
+     "iso": "1956-08-02",
+     "stage": "clauses",
+     "text": "Clause-by-clause consideration of the [[Kerala Finance Act 1956|Kerala Finance Bill, 1956]]: 19 amendments moved (ministers 3; members: TMK 8, CPK 6, KSC 1, KML 1), 3 adopted; divisions on amendments: lost 0–69 (57 abstentions)"
+    },
+    {
+     "iso": "1956-08-02",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-08-07",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-08-12",
+     "stage": "act",
+     "text": "assented to (Act 3 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 21,
+   "council_delay_until": "",
+   "assent_due": "1956-08-12",
+   "act_title": "Kerala Finance Act 1956",
+   "act_no": "Act 3 of 1956",
+   "introduced_iso": "1956-08-01",
+   "passed_iso": "1956-08-02"
+  },
+  "kerala_agricultural_workers_wages_bill_1956_kerala_state_congress_1956-08-03": {
+   "key": "kerala_agricultural_workers_wages_bill_1956_kerala_state_congress_1956-08-03",
+   "title": "Kerala Agricultural Workers' Wages Bill, 1956",
+   "kind": "private",
+   "tags": [
+    "wages"
+   ],
+   "shift": {
+    "social": 0.036,
+    "identity": 0.051,
+    "india": 0.027,
+    "bloc": -0.016
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.3430356831621713,
+   "clauses": 7,
+   "sponsor": "A. G. Narayanan Kurup",
+   "portfolio": "",
+   "link": "Kerala Agricultural Workers' Wages Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (kerala_state_congress)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1956-08-03",
+   "passed_iso": ""
+  },
+  "kerala_tenants_fixity_of_tenure_bill_1956_communist_party_1956-08-17": {
+   "key": "kerala_tenants_fixity_of_tenure_bill_1956_communist_party_1956-08-17",
+   "title": "Kerala Tenants' Fixity of Tenure Bill, 1956",
+   "kind": "private",
+   "tags": [
+    "land"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "india": -0.047,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.44461746073308356,
+   "clauses": 9,
+   "sponsor": "N. Sankaran Nambisan",
+   "portfolio": "",
+   "link": "Kerala Tenants' Fixity of Tenure Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1956-08-17",
+   "passed_iso": ""
+  },
+  "kerala_beedi_workers_welfare_bill_1956_communist_party_1956-08-17": {
+   "key": "kerala_beedi_workers_welfare_bill_1956_communist_party_1956-08-17",
+   "title": "Kerala Beedi Workers' Welfare Bill, 1956",
+   "kind": "private",
+   "tags": [
+    "wages"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "india": -0.047,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.32520666409202725,
+   "clauses": 7,
+   "sponsor": "A. K. Gopalan",
+   "portfolio": "",
+   "link": "Kerala Beedi Workers' Welfare Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1956-08-17",
+   "passed_iso": ""
+  },
+  "kerala_motor_vehicles_taxation_second_amendment_bill_1956": {
+   "key": "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
+   "title": "Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "finance"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.08206146622252633,
+   "clauses": 3,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Motor Vehicles Taxation (Second Amendment) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956",
+   "stage": "agenda",
+   "status": "open",
+   "hours_left": 0.1,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "",
+   "passed_iso": ""
+  },
+  "kerala_weights_and_measures_bill_1956": {
+   "key": "kerala_weights_and_measures_bill_1956",
+   "title": "Kerala Weights and Measures Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "prices"
+   ],
+   "shift": {},
+   "priority": 1,
+   "urgency": 0.8,
+   "controversy": 0.04928819628054234,
+   "clauses": 12,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "",
+   "link": "Kerala Weights and Measures Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": true,
+   "notes": "replaces the Kerala Weights and Measures Ordinance, 1956",
+   "stage": "agenda",
+   "status": "open",
+   "hours_left": 0.1,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Weights and Measures Ordinance, 1956",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "",
+   "passed_iso": ""
   }
  }
 }

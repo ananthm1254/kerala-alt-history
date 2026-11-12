@@ -1,451 +1,229 @@
 {
-  "season": "1955\u201356",
-  "round_index": 9,
+  "season": "1956\u201357",
+  "round_index": 2,
   "clubs": {
-    "Thiruvananthapuram Police AC": 1331.26711630837,
-    "Kerala Defence Force XI": 1530.6461665559066,
-    "Titanium SC (Kochuveli)": 1361.0832714778003,
-    "FACT SC (Alwaye)": 1550.6721149845732,
-    "Kollam Cashew Workers' Club": 1551.0924382794228,
-    "Alappuzha Coir Mills SC": 1649.9616780281067,
-    "Kozhikode United": 1502.3696035481473,
-    "Mangalore Sporting": 1502.907610817673
+    "Thiruvananthapuram Police AC": 1335.4895973193222,
+    "Kerala Defence Force XI": 1541.9216776391352,
+    "Titanium SC (Kochuveli)": 1387.1157822890377,
+    "FACT SC (Alwaye)": 1629.764245362299,
+    "Kollam Cashew Workers' Club": 1500.3735506100809,
+    "Alappuzha Coir Mills SC": 1601.2466959555313,
+    "Kozhikode United": 1466.9538859703655,
+    "Mangalore Sporting": 1517.1345648542283
   },
   "table": {
     "Thiruvananthapuram Police AC": {
-      "P": 9,
+      "P": 2,
       "W": 0,
-      "D": 1,
-      "L": 8,
-      "GF": 5,
-      "GA": 21,
-      "Pts": 1
+      "D": 0,
+      "L": 2,
+      "GF": 1,
+      "GA": 3,
+      "Pts": 0
     },
     "Kerala Defence Force XI": {
-      "P": 9,
-      "W": 3,
-      "D": 3,
-      "L": 3,
-      "GF": 14,
-      "GA": 12,
-      "Pts": 9
+      "P": 2,
+      "W": 2,
+      "D": 0,
+      "L": 0,
+      "GF": 6,
+      "GA": 1,
+      "Pts": 4
     },
     "Titanium SC (Kochuveli)": {
-      "P": 9,
+      "P": 2,
       "W": 1,
-      "D": 4,
-      "L": 4,
-      "GF": 11,
-      "GA": 16,
-      "Pts": 6
+      "D": 0,
+      "L": 1,
+      "GF": 2,
+      "GA": 4,
+      "Pts": 2
     },
     "FACT SC (Alwaye)": {
-      "P": 9,
-      "W": 5,
-      "D": 3,
-      "L": 1,
-      "GF": 14,
-      "GA": 7,
-      "Pts": 13
+      "P": 2,
+      "W": 2,
+      "D": 0,
+      "L": 0,
+      "GF": 6,
+      "GA": 1,
+      "Pts": 4
     },
     "Kollam Cashew Workers' Club": {
-      "P": 9,
-      "W": 5,
-      "D": 3,
+      "P": 2,
+      "W": 0,
+      "D": 1,
       "L": 1,
-      "GF": 7,
-      "GA": 2,
-      "Pts": 13
+      "GF": 2,
+      "GA": 4,
+      "Pts": 1
     },
     "Alappuzha Coir Mills SC": {
-      "P": 9,
-      "W": 5,
-      "D": 3,
+      "P": 2,
+      "W": 0,
+      "D": 1,
       "L": 1,
-      "GF": 16,
-      "GA": 6,
-      "Pts": 13
+      "GF": 1,
+      "GA": 3,
+      "Pts": 1
     },
     "Kozhikode United": {
-      "P": 9,
-      "W": 3,
-      "D": 3,
-      "L": 3,
-      "GF": 10,
-      "GA": 12,
-      "Pts": 9
+      "P": 2,
+      "W": 0,
+      "D": 1,
+      "L": 1,
+      "GF": 2,
+      "GA": 5,
+      "Pts": 1
     },
     "Mangalore Sporting": {
-      "P": 9,
-      "W": 3,
-      "D": 2,
-      "L": 4,
-      "GF": 15,
-      "GA": 16,
-      "Pts": 8
+      "P": 2,
+      "W": 1,
+      "D": 1,
+      "L": 0,
+      "GF": 4,
+      "GA": 3,
+      "Pts": 3
     }
   },
   "results": [
     {
-      "date": "October 1955",
-      "home": "Kollam Cashew Workers' Club",
+      "date": "October 1956",
+      "home": "Titanium SC (Kochuveli)",
+      "away": "Thiruvananthapuram Police AC",
+      "score": "1\u20130"
+    },
+    {
+      "date": "October 1956",
+      "home": "Alappuzha Coir Mills SC",
       "away": "FACT SC (Alwaye)",
-      "score": "0\u20130"
-    },
-    {
-      "date": "October 1955",
-      "home": "Kerala Defence Force XI",
-      "away": "Titanium SC (Kochuveli)",
-      "score": "2\u20132"
-    },
-    {
-      "date": "October 1955",
-      "home": "Thiruvananthapuram Police AC",
-      "away": "Kozhikode United",
       "score": "0\u20132"
     },
     {
-      "date": "October 1955",
-      "home": "Mangalore Sporting",
-      "away": "Alappuzha Coir Mills SC",
-      "score": "1\u20131"
-    },
-    {
-      "date": "October 1955",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "Kollam Cashew Workers' Club",
-      "score": "1\u20130"
-    },
-    {
-      "date": "October 1955",
-      "home": "Kozhikode United",
-      "away": "FACT SC (Alwaye)",
-      "score": "0\u20130"
-    },
-    {
-      "date": "October 1955",
-      "home": "Alappuzha Coir Mills SC",
-      "away": "Kerala Defence Force XI",
-      "score": "1\u20131"
-    },
-    {
-      "date": "October 1955",
-      "home": "Mangalore Sporting",
-      "away": "Thiruvananthapuram Police AC",
-      "score": "3\u20131"
-    },
-    {
-      "date": "November 1955",
+      "date": "October 1956",
       "home": "Kollam Cashew Workers' Club",
+      "away": "Mangalore Sporting",
+      "score": "2\u20132"
+    },
+    {
+      "date": "October 1956",
+      "home": "Kerala Defence Force XI",
       "away": "Kozhikode United",
-      "score": "1\u20130"
+      "score": "4\u20131"
     },
     {
-      "date": "November 1955",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "Alappuzha Coir Mills SC",
-      "score": "1\u20131"
-    },
-    {
-      "date": "November 1955",
+      "date": "October 1956",
       "home": "FACT SC (Alwaye)",
-      "away": "Mangalore Sporting",
-      "score": "3\u20131"
-    },
-    {
-      "date": "November 1955",
-      "home": "Kerala Defence Force XI",
-      "away": "Thiruvananthapuram Police AC",
-      "score": "3\u20130"
-    },
-    {
-      "date": "November 1955",
-      "home": "Alappuzha Coir Mills SC",
-      "away": "Kollam Cashew Workers' Club",
-      "score": "0\u20131"
-    },
-    {
-      "date": "November 1955",
-      "home": "Mangalore Sporting",
-      "away": "Kozhikode United",
-      "score": "2\u20132"
-    },
-    {
-      "date": "November 1955",
-      "home": "Thiruvananthapuram Police AC",
       "away": "Titanium SC (Kochuveli)",
-      "score": "2\u20132"
+      "score": "4\u20131"
     },
     {
-      "date": "November 1955",
-      "home": "Kerala Defence Force XI",
-      "away": "FACT SC (Alwaye)",
-      "score": "1\u20132"
-    },
-    {
-      "date": "December 1955",
-      "home": "Kollam Cashew Workers' Club",
-      "away": "Mangalore Sporting",
-      "score": "1\u20130"
-    },
-    {
-      "date": "December 1955",
-      "home": "Alappuzha Coir Mills SC",
+      "date": "October 1956",
+      "home": "Mangalore Sporting",
       "away": "Thiruvananthapuram Police AC",
       "score": "2\u20131"
     },
     {
-      "date": "December 1955",
+      "date": "October 1956",
       "home": "Kozhikode United",
-      "away": "Kerala Defence Force XI",
-      "score": "1\u20130"
-    },
-    {
-      "date": "December 1955",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "FACT SC (Alwaye)",
-      "score": "1\u20132"
-    },
-    {
-      "date": "January 1956",
-      "home": "Thiruvananthapuram Police AC",
-      "away": "Kollam Cashew Workers' Club",
-      "score": "0\u20131"
-    },
-    {
-      "date": "January 1956",
-      "home": "Kerala Defence Force XI",
-      "away": "Mangalore Sporting",
-      "score": "4\u20132"
-    },
-    {
-      "date": "January 1956",
-      "home": "FACT SC (Alwaye)",
       "away": "Alappuzha Coir Mills SC",
-      "score": "1\u20133"
-    },
-    {
-      "date": "January 1956",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "Kozhikode United",
-      "score": "2\u20132"
-    },
-    {
-      "date": "January 1956",
-      "home": "Kollam Cashew Workers' Club",
-      "away": "Kerala Defence Force XI",
       "score": "1\u20131"
     },
     {
-      "date": "January 1956",
-      "home": "Thiruvananthapuram Police AC",
-      "away": "FACT SC (Alwaye)",
-      "score": "0\u20133"
-    },
-    {
-      "date": "January 1956",
-      "home": "Mangalore Sporting",
-      "away": "Titanium SC (Kochuveli)",
-      "score": "3\u20132"
-    },
-    {
-      "date": "January 1956",
-      "home": "Alappuzha Coir Mills SC",
-      "away": "Kozhikode United",
-      "score": "3\u20130"
-    },
-    {
-      "date": "February 1956",
-      "home": "FACT SC (Alwaye)",
-      "away": "Kollam Cashew Workers' Club",
-      "score": "0\u20130"
-    },
-    {
-      "date": "February 1956",
-      "home": "Titanium SC (Kochuveli)",
-      "away": "Kerala Defence Force XI",
-      "score": "0\u20132"
-    },
-    {
-      "date": "February 1956",
-      "home": "Kozhikode United",
-      "away": "Thiruvananthapuram Police AC",
-      "score": "2\u20131"
-    },
-    {
-      "date": "February 1956",
-      "home": "Alappuzha Coir Mills SC",
-      "away": "Mangalore Sporting",
-      "score": "2\u20130"
-    },
-    {
-      "date": "February 1956",
-      "home": "Kollam Cashew Workers' Club",
-      "away": "Titanium SC (Kochuveli)",
-      "score": "2\u20130"
-    },
-    {
-      "date": "February 1956",
-      "home": "FACT SC (Alwaye)",
-      "away": "Kozhikode United",
-      "score": "3\u20131"
-    },
-    {
-      "date": "February 1956",
+      "date": "October 1956",
       "home": "Kerala Defence Force XI",
-      "away": "Alappuzha Coir Mills SC",
-      "score": "0\u20133"
-    },
-    {
-      "date": "February 1956",
-      "home": "Thiruvananthapuram Police AC",
-      "away": "Mangalore Sporting",
-      "score": "0\u20133"
+      "away": "Kollam Cashew Workers' Club",
+      "score": "2\u20130"
     }
   ],
   "rounds": [
     [
       [
-        "Kollam Cashew Workers' Club",
-        "FACT SC (Alwaye)"
-      ],
-      [
-        "Kerala Defence Force XI",
-        "Titanium SC (Kochuveli)"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
-        "Kozhikode United"
-      ],
-      [
-        "Mangalore Sporting",
-        "Alappuzha Coir Mills SC"
-      ]
-    ],
-    [
-      [
         "Titanium SC (Kochuveli)",
-        "Kollam Cashew Workers' Club"
-      ],
-      [
-        "Kozhikode United",
-        "FACT SC (Alwaye)"
+        "Thiruvananthapuram Police AC"
       ],
       [
         "Alappuzha Coir Mills SC",
-        "Kerala Defence Force XI"
-      ],
-      [
-        "Mangalore Sporting",
-        "Thiruvananthapuram Police AC"
-      ]
-    ],
-    [
-      [
-        "Kollam Cashew Workers' Club",
-        "Kozhikode United"
-      ],
-      [
-        "Titanium SC (Kochuveli)",
-        "Alappuzha Coir Mills SC"
-      ],
-      [
-        "FACT SC (Alwaye)",
-        "Mangalore Sporting"
-      ],
-      [
-        "Kerala Defence Force XI",
-        "Thiruvananthapuram Police AC"
-      ]
-    ],
-    [
-      [
-        "Alappuzha Coir Mills SC",
-        "Kollam Cashew Workers' Club"
-      ],
-      [
-        "Mangalore Sporting",
-        "Kozhikode United"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
-        "Titanium SC (Kochuveli)"
-      ],
-      [
-        "Kerala Defence Force XI",
         "FACT SC (Alwaye)"
-      ]
-    ],
-    [
+      ],
       [
         "Kollam Cashew Workers' Club",
         "Mangalore Sporting"
       ],
       [
-        "Alappuzha Coir Mills SC",
-        "Thiruvananthapuram Police AC"
-      ],
-      [
-        "Kozhikode United",
-        "Kerala Defence Force XI"
-      ],
-      [
-        "Titanium SC (Kochuveli)",
-        "FACT SC (Alwaye)"
-      ]
-    ],
-    [
-      [
-        "Thiruvananthapuram Police AC",
-        "Kollam Cashew Workers' Club"
-      ],
-      [
         "Kerala Defence Force XI",
-        "Mangalore Sporting"
-      ],
-      [
-        "FACT SC (Alwaye)",
-        "Alappuzha Coir Mills SC"
-      ],
-      [
-        "Titanium SC (Kochuveli)",
-        "Kozhikode United"
-      ]
-    ],
-    [
-      [
-        "Kollam Cashew Workers' Club",
-        "Kerala Defence Force XI"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
-        "FACT SC (Alwaye)"
-      ],
-      [
-        "Mangalore Sporting",
-        "Titanium SC (Kochuveli)"
-      ],
-      [
-        "Alappuzha Coir Mills SC",
         "Kozhikode United"
       ]
     ],
     [
       [
         "FACT SC (Alwaye)",
-        "Kollam Cashew Workers' Club"
+        "Titanium SC (Kochuveli)"
       ],
+      [
+        "Mangalore Sporting",
+        "Thiruvananthapuram Police AC"
+      ],
+      [
+        "Kozhikode United",
+        "Alappuzha Coir Mills SC"
+      ],
+      [
+        "Kerala Defence Force XI",
+        "Kollam Cashew Workers' Club"
+      ]
+    ],
+    [
+      [
+        "Titanium SC (Kochuveli)",
+        "Mangalore Sporting"
+      ],
+      [
+        "FACT SC (Alwaye)",
+        "Kozhikode United"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        "Kerala Defence Force XI"
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        "Kollam Cashew Workers' Club"
+      ]
+    ],
+    [
+      [
+        "Kozhikode United",
+        "Titanium SC (Kochuveli)"
+      ],
+      [
+        "Kerala Defence Force XI",
+        "Mangalore Sporting"
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        "FACT SC (Alwaye)"
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        "Thiruvananthapuram Police AC"
+      ]
+    ],
+    [
       [
         "Titanium SC (Kochuveli)",
         "Kerala Defence Force XI"
       ],
       [
         "Kozhikode United",
-        "Thiruvananthapuram Police AC"
+        "Kollam Cashew Workers' Club"
       ],
       [
-        "Alappuzha Coir Mills SC",
-        "Mangalore Sporting"
+        "Mangalore Sporting",
+        "Alappuzha Coir Mills SC"
+      ],
+      [
+        "FACT SC (Alwaye)",
+        "Thiruvananthapuram Police AC"
       ]
     ],
     [
@@ -454,106 +232,160 @@
         "Titanium SC (Kochuveli)"
       ],
       [
-        "FACT SC (Alwaye)",
+        "Alappuzha Coir Mills SC",
+        "Kerala Defence Force XI"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
         "Kozhikode United"
       ],
       [
-        "Kerala Defence Force XI",
-        "Alappuzha Coir Mills SC"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
+        "FACT SC (Alwaye)",
         "Mangalore Sporting"
       ]
     ],
     [
-      [
-        "Kozhikode United",
-        "Kollam Cashew Workers' Club"
-      ],
-      [
-        "Alappuzha Coir Mills SC",
-        "Titanium SC (Kochuveli)"
-      ],
-      [
-        "Mangalore Sporting",
-        "FACT SC (Alwaye)"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
-        "Kerala Defence Force XI"
-      ]
-    ],
-    [
-      [
-        "Kollam Cashew Workers' Club",
-        "Alappuzha Coir Mills SC"
-      ],
-      [
-        "Kozhikode United",
-        "Mangalore Sporting"
-      ],
       [
         "Titanium SC (Kochuveli)",
-        "Thiruvananthapuram Police AC"
-      ],
-      [
-        "FACT SC (Alwaye)",
-        "Kerala Defence Force XI"
-      ]
-    ],
-    [
-      [
-        "Mangalore Sporting",
-        "Kollam Cashew Workers' Club"
-      ],
-      [
-        "Thiruvananthapuram Police AC",
         "Alappuzha Coir Mills SC"
       ],
-      [
-        "Kerala Defence Force XI",
-        "Kozhikode United"
-      ],
-      [
-        "FACT SC (Alwaye)",
-        "Titanium SC (Kochuveli)"
-      ]
-    ],
-    [
       [
         "Kollam Cashew Workers' Club",
         "Thiruvananthapuram Police AC"
       ],
       [
-        "Mangalore Sporting",
-        "Kerala Defence Force XI"
-      ],
-      [
-        "Alappuzha Coir Mills SC",
+        "Kerala Defence Force XI",
         "FACT SC (Alwaye)"
       ],
       [
         "Kozhikode United",
+        "Mangalore Sporting"
+      ]
+    ],
+    [
+      [
+        "Thiruvananthapuram Police AC",
         "Titanium SC (Kochuveli)"
+      ],
+      [
+        "FACT SC (Alwaye)",
+        "Alappuzha Coir Mills SC"
+      ],
+      [
+        "Mangalore Sporting",
+        "Kollam Cashew Workers' Club"
+      ],
+      [
+        "Kozhikode United",
+        "Kerala Defence Force XI"
+      ]
+    ],
+    [
+      [
+        "Titanium SC (Kochuveli)",
+        "FACT SC (Alwaye)"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        "Mangalore Sporting"
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        "Kozhikode United"
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        "Kerala Defence Force XI"
+      ]
+    ],
+    [
+      [
+        "Mangalore Sporting",
+        "Titanium SC (Kochuveli)"
+      ],
+      [
+        "Kozhikode United",
+        "FACT SC (Alwaye)"
+      ],
+      [
+        "Kerala Defence Force XI",
+        "Thiruvananthapuram Police AC"
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        "Alappuzha Coir Mills SC"
+      ]
+    ],
+    [
+      [
+        "Titanium SC (Kochuveli)",
+        "Kozhikode United"
+      ],
+      [
+        "Mangalore Sporting",
+        "Kerala Defence Force XI"
+      ],
+      [
+        "FACT SC (Alwaye)",
+        "Kollam Cashew Workers' Club"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        "Alappuzha Coir Mills SC"
       ]
     ],
     [
       [
         "Kerala Defence Force XI",
+        "Titanium SC (Kochuveli)"
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        "Kozhikode United"
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        "Mangalore Sporting"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        "FACT SC (Alwaye)"
+      ]
+    ],
+    [
+      [
+        "Titanium SC (Kochuveli)",
+        "Kollam Cashew Workers' Club"
+      ],
+      [
+        "Kerala Defence Force XI",
+        "Alappuzha Coir Mills SC"
+      ],
+      [
+        "Kozhikode United",
+        "Thiruvananthapuram Police AC"
+      ],
+      [
+        "Mangalore Sporting",
+        "FACT SC (Alwaye)"
+      ]
+    ],
+    [
+      [
+        "Alappuzha Coir Mills SC",
+        "Titanium SC (Kochuveli)"
+      ],
+      [
+        "Thiruvananthapuram Police AC",
         "Kollam Cashew Workers' Club"
       ],
       [
         "FACT SC (Alwaye)",
-        "Thiruvananthapuram Police AC"
+        "Kerala Defence Force XI"
       ],
       [
-        "Titanium SC (Kochuveli)",
-        "Mangalore Sporting"
-      ],
-      [
-        "Kozhikode United",
-        "Alappuzha Coir Mills SC"
+        "Mangalore Sporting",
+        "Kozhikode United"
       ]
     ]
   ],
@@ -4869,6 +4701,300 @@
           "Pts": 1
         }
       ]
+    ],
+    "1956-03": [
+      [
+        "FACT SC (Alwaye)",
+        {
+          "P": 11,
+          "W": 7,
+          "D": 3,
+          "L": 1,
+          "GF": 21,
+          "GA": 9,
+          "Pts": 17
+        }
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        {
+          "P": 11,
+          "W": 6,
+          "D": 4,
+          "L": 1,
+          "GF": 20,
+          "GA": 8,
+          "Pts": 16
+        }
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        {
+          "P": 11,
+          "W": 5,
+          "D": 4,
+          "L": 2,
+          "GF": 7,
+          "GA": 3,
+          "Pts": 14
+        }
+      ],
+      [
+        "Kozhikode United",
+        {
+          "P": 11,
+          "W": 5,
+          "D": 3,
+          "L": 3,
+          "GF": 12,
+          "GA": 12,
+          "Pts": 13
+        }
+      ],
+      [
+        "Kerala Defence Force XI",
+        {
+          "P": 11,
+          "W": 3,
+          "D": 4,
+          "L": 4,
+          "GF": 14,
+          "GA": 15,
+          "Pts": 10
+        }
+      ],
+      [
+        "Mangalore Sporting",
+        {
+          "P": 11,
+          "W": 3,
+          "D": 2,
+          "L": 6,
+          "GF": 17,
+          "GA": 21,
+          "Pts": 8
+        }
+      ],
+      [
+        "Titanium SC (Kochuveli)",
+        {
+          "P": 11,
+          "W": 1,
+          "D": 4,
+          "L": 6,
+          "GF": 14,
+          "GA": 22,
+          "Pts": 6
+        }
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        {
+          "P": 11,
+          "W": 1,
+          "D": 2,
+          "L": 8,
+          "GF": 7,
+          "GA": 22,
+          "Pts": 4
+        }
+      ]
+    ],
+    "1956-04": [
+      [
+        "FACT SC (Alwaye)",
+        {
+          "P": 14,
+          "W": 9,
+          "D": 3,
+          "L": 2,
+          "GF": 25,
+          "GA": 12,
+          "Pts": 21
+        }
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        {
+          "P": 14,
+          "W": 7,
+          "D": 5,
+          "L": 2,
+          "GF": 24,
+          "GA": 12,
+          "Pts": 19
+        }
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        {
+          "P": 14,
+          "W": 6,
+          "D": 5,
+          "L": 3,
+          "GF": 14,
+          "GA": 12,
+          "Pts": 17
+        }
+      ],
+      [
+        "Kozhikode United",
+        {
+          "P": 14,
+          "W": 5,
+          "D": 4,
+          "L": 5,
+          "GF": 15,
+          "GA": 18,
+          "Pts": 14
+        }
+      ],
+      [
+        "Mangalore Sporting",
+        {
+          "P": 14,
+          "W": 5,
+          "D": 3,
+          "L": 6,
+          "GF": 24,
+          "GA": 24,
+          "Pts": 13
+        }
+      ],
+      [
+        "Kerala Defence Force XI",
+        {
+          "P": 14,
+          "W": 4,
+          "D": 5,
+          "L": 5,
+          "GF": 19,
+          "GA": 20,
+          "Pts": 13
+        }
+      ],
+      [
+        "Titanium SC (Kochuveli)",
+        {
+          "P": 14,
+          "W": 3,
+          "D": 4,
+          "L": 7,
+          "GF": 19,
+          "GA": 25,
+          "Pts": 10
+        }
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        {
+          "P": 14,
+          "W": 1,
+          "D": 3,
+          "L": 10,
+          "GF": 12,
+          "GA": 29,
+          "Pts": 5
+        }
+      ]
+    ],
+    "1956-10": [
+      [
+        "FACT SC (Alwaye)",
+        {
+          "P": 2,
+          "W": 2,
+          "D": 0,
+          "L": 0,
+          "GF": 6,
+          "GA": 1,
+          "Pts": 4
+        }
+      ],
+      [
+        "Kerala Defence Force XI",
+        {
+          "P": 2,
+          "W": 2,
+          "D": 0,
+          "L": 0,
+          "GF": 6,
+          "GA": 1,
+          "Pts": 4
+        }
+      ],
+      [
+        "Mangalore Sporting",
+        {
+          "P": 2,
+          "W": 1,
+          "D": 1,
+          "L": 0,
+          "GF": 4,
+          "GA": 3,
+          "Pts": 3
+        }
+      ],
+      [
+        "Titanium SC (Kochuveli)",
+        {
+          "P": 2,
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "GF": 2,
+          "GA": 4,
+          "Pts": 2
+        }
+      ],
+      [
+        "Kollam Cashew Workers' Club",
+        {
+          "P": 2,
+          "W": 0,
+          "D": 1,
+          "L": 1,
+          "GF": 2,
+          "GA": 4,
+          "Pts": 1
+        }
+      ],
+      [
+        "Alappuzha Coir Mills SC",
+        {
+          "P": 2,
+          "W": 0,
+          "D": 1,
+          "L": 1,
+          "GF": 1,
+          "GA": 3,
+          "Pts": 1
+        }
+      ],
+      [
+        "Kozhikode United",
+        {
+          "P": 2,
+          "W": 0,
+          "D": 1,
+          "L": 1,
+          "GF": 2,
+          "GA": 5,
+          "Pts": 1
+        }
+      ],
+      [
+        "Thiruvananthapuram Police AC",
+        {
+          "P": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "GF": 1,
+          "GA": 3,
+          "Pts": 0
+        }
+      ]
     ]
   },
   "month_results": {
@@ -7070,6 +7196,180 @@
         "home": "Thiruvananthapuram Police AC",
         "away": "Mangalore Sporting",
         "score": "0\u20133"
+      }
+    ],
+    "1956-03": [
+      {
+        "date": "March 1956",
+        "home": "Kozhikode United",
+        "away": "Kollam Cashew Workers' Club",
+        "score": "1\u20130"
+      },
+      {
+        "date": "March 1956",
+        "home": "Alappuzha Coir Mills SC",
+        "away": "Titanium SC (Kochuveli)",
+        "score": "4\u20132"
+      },
+      {
+        "date": "March 1956",
+        "home": "Mangalore Sporting",
+        "away": "FACT SC (Alwaye)",
+        "score": "2\u20134"
+      },
+      {
+        "date": "March 1956",
+        "home": "Thiruvananthapuram Police AC",
+        "away": "Kerala Defence Force XI",
+        "score": "0\u20130"
+      },
+      {
+        "date": "March 1956",
+        "home": "Kollam Cashew Workers' Club",
+        "away": "Alappuzha Coir Mills SC",
+        "score": "0\u20130"
+      },
+      {
+        "date": "March 1956",
+        "home": "Kozhikode United",
+        "away": "Mangalore Sporting",
+        "score": "1\u20130"
+      },
+      {
+        "date": "March 1956",
+        "home": "Titanium SC (Kochuveli)",
+        "away": "Thiruvananthapuram Police AC",
+        "score": "1\u20132"
+      },
+      {
+        "date": "March 1956",
+        "home": "FACT SC (Alwaye)",
+        "away": "Kerala Defence Force XI",
+        "score": "3\u20130"
+      }
+    ],
+    "1956-04": [
+      {
+        "date": "April 1956",
+        "home": "Mangalore Sporting",
+        "away": "Kollam Cashew Workers' Club",
+        "score": "4\u20131"
+      },
+      {
+        "date": "April 1956",
+        "home": "Thiruvananthapuram Police AC",
+        "away": "Alappuzha Coir Mills SC",
+        "score": "1\u20132"
+      },
+      {
+        "date": "April 1956",
+        "home": "Kerala Defence Force XI",
+        "away": "Kozhikode United",
+        "score": "2\u20131"
+      },
+      {
+        "date": "April 1956",
+        "home": "FACT SC (Alwaye)",
+        "away": "Titanium SC (Kochuveli)",
+        "score": "0\u20131"
+      },
+      {
+        "date": "April 1956",
+        "home": "Kollam Cashew Workers' Club",
+        "away": "Thiruvananthapuram Police AC",
+        "score": "3\u20133"
+      },
+      {
+        "date": "April 1956",
+        "home": "Mangalore Sporting",
+        "away": "Kerala Defence Force XI",
+        "score": "1\u20131"
+      },
+      {
+        "date": "April 1956",
+        "home": "Alappuzha Coir Mills SC",
+        "away": "FACT SC (Alwaye)",
+        "score": "1\u20132"
+      },
+      {
+        "date": "April 1956",
+        "home": "Kozhikode United",
+        "away": "Titanium SC (Kochuveli)",
+        "score": "1\u20133"
+      },
+      {
+        "date": "April 1956",
+        "home": "Kerala Defence Force XI",
+        "away": "Kollam Cashew Workers' Club",
+        "score": "2\u20133"
+      },
+      {
+        "date": "April 1956",
+        "home": "FACT SC (Alwaye)",
+        "away": "Thiruvananthapuram Police AC",
+        "score": "2\u20131"
+      },
+      {
+        "date": "April 1956",
+        "home": "Titanium SC (Kochuveli)",
+        "away": "Mangalore Sporting",
+        "score": "1\u20132"
+      },
+      {
+        "date": "April 1956",
+        "home": "Kozhikode United",
+        "away": "Alappuzha Coir Mills SC",
+        "score": "1\u20131"
+      }
+    ],
+    "1956-10": [
+      {
+        "date": "October 1956",
+        "home": "Titanium SC (Kochuveli)",
+        "away": "Thiruvananthapuram Police AC",
+        "score": "1\u20130"
+      },
+      {
+        "date": "October 1956",
+        "home": "Alappuzha Coir Mills SC",
+        "away": "FACT SC (Alwaye)",
+        "score": "0\u20132"
+      },
+      {
+        "date": "October 1956",
+        "home": "Kollam Cashew Workers' Club",
+        "away": "Mangalore Sporting",
+        "score": "2\u20132"
+      },
+      {
+        "date": "October 1956",
+        "home": "Kerala Defence Force XI",
+        "away": "Kozhikode United",
+        "score": "4\u20131"
+      },
+      {
+        "date": "October 1956",
+        "home": "FACT SC (Alwaye)",
+        "away": "Titanium SC (Kochuveli)",
+        "score": "4\u20131"
+      },
+      {
+        "date": "October 1956",
+        "home": "Mangalore Sporting",
+        "away": "Thiruvananthapuram Police AC",
+        "score": "2\u20131"
+      },
+      {
+        "date": "October 1956",
+        "home": "Kozhikode United",
+        "away": "Alappuzha Coir Mills SC",
+        "score": "1\u20131"
+      },
+      {
+        "date": "October 1956",
+        "home": "Kerala Defence Force XI",
+        "away": "Kollam Cashew Workers' Club",
+        "score": "2\u20130"
       }
     ]
   }

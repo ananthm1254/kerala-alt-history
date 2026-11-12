@@ -14,7 +14,8 @@ engine_state: {}
 autonomy: {autonomous: false}   # B1 (a): the February election is a stop for the user; every drawn split is a stop (B7)
 elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
-  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+  # user 2026-11-12 at the stop: the result of run world-1956-01_1956-12-steer-s1956 (r2) accepted (KSC 88 of 160); the rerun runs on past it
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null, accepted: "world-1956-01_1956-12-steer-s1956 r2: KSC 88, CPK 52, KML 10, TMK 10"}
 directives: []
 shocks:
   # S2: the secret speech keeps the CPK's split hazard doubled to August (the 1955 S3 window ran to April)
