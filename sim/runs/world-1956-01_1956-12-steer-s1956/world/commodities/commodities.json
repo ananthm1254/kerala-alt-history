@@ -3,13 +3,13 @@
     "fund": {
       "rubber": 240.4524889484749,
       "pepper": 0.0,
-      "tea": 38.014400721713905,
+      "tea": 34.18415608948805,
       "coir": 0.0
     },
     "below_run": {
-      "rubber": 0,
-      "pepper": 51,
-      "tea": 10,
+      "rubber": 2,
+      "pepper": 53,
+      "tea": 12,
       "coir": 0
     },
     "released_any": {
@@ -3976,7 +3976,115 @@
         "coir"
       ],
       "first_release": []
+    },
+    "1956-11": {
+      "label": "1956-11",
+      "active": true,
+      "rel": {
+        "rubber": 0.9958516114400211,
+        "pepper": 0.812804876463297,
+        "tea": 0.9715259491230108
+      },
+      "export_value_lakh": {
+        "rubber": 83.0386,
+        "pepper": 100.8583,
+        "tea": 144.2878
+      },
+      "duty_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 2.114435626674467
+      },
+      "fund_lakh": {
+        "rubber": 240.4524889484749,
+        "pepper": 0.0,
+        "tea": 35.89996509503944
+      },
+      "transfer_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "interest_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "base_price": {
+        "rubber": 95.24166666666666,
+        "pepper": 201.69444444444446,
+        "tea": 2.391388888888889
+      },
+      "duty_total_lakh": 0.0,
+      "release_total_lakh": 2.114435626674467,
+      "fund_total_lakh": 276.35245404351434,
+      "transfer_total_lakh": 0.0,
+      "interest_total_lakh": 0.0,
+      "base_kind": "moving",
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
+    },
+    "1956-12": {
+      "label": "1956-12",
+      "active": true,
+      "rel": {
+        "rubber": 0.9812852510628148,
+        "pepper": 0.8377489781857759,
+        "tea": 0.9696965746309036
+      },
+      "export_value_lakh": {
+        "rubber": 81.4082,
+        "pepper": 77.7362,
+        "tea": 109.8103
+      },
+      "duty_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "release_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 1.715809005551391
+      },
+      "fund_lakh": {
+        "rubber": 240.4524889484749,
+        "pepper": 0.0,
+        "tea": 34.18415608948805
+      },
+      "transfer_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "interest_lakh": {
+        "rubber": 0.0,
+        "pepper": 0.0,
+        "tea": 0.0
+      },
+      "base_price": {
+        "rubber": 95.96111111111111,
+        "pepper": 195.67592592592592,
+        "tea": 2.3957407407407407
+      },
+      "duty_total_lakh": 0.0,
+      "release_total_lakh": 1.715809005551391,
+      "fund_total_lakh": 274.6366450379629,
+      "transfer_total_lakh": 0.0,
+      "interest_total_lakh": 0.0,
+      "base_kind": "moving",
+      "skipped": [
+        "coir"
+      ],
+      "first_release": []
     }
   },
-  "promo_stock": 14.451812653760875
+  "promo_stock": 14.040397600696547
 }

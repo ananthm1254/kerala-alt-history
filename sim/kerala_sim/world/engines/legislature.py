@@ -69,7 +69,7 @@ class LegislatureMonthly(BaseEngine):
         def ev(text):
             out.append({"date": f"1 {MN[tick.month]}", "iso": iso, "section": "politics", "marker": f"(S: {self.leg.run_id})",
                         "text": text, "run_id": self.leg.run_id, "importance": "high", "links": []})
-        if pw is not None and {s: v["pid"] for s, v in pw.members.items()} != {mb.seat: mb.pid for mb in house.members}:
+        if pw is not None and {s: (v["pid"], v.get("party")) for s, v in pw.members.items()} != {mb.seat: (mb.pid, mb.party) for mb in house.members}:   # A-PO-W4: a crossing counts
             before = {mb.name: mb.minister for mb in house.members if mb.minister}
             pm = house.pm
             house.refresh(pw, self.leg.P, rng)

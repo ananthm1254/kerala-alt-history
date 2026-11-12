@@ -335,9 +335,5 @@ inputs:
   - years: 1950-
     engines: '*'
     mode: native
-  halt:
-    label: 1956-10
-    engine: politics
-    reason: 'party_split drawn: Kerala State Congress splits (supporter spread 0.19,
-      0 years out of office); the socialist wing breaks away (a proposal for the user)'
+  halt: null
 shocks: []

@@ -463,6 +463,22 @@ class PoliticalWorld:
             new.org = {d: v * frac for d, v in old.org.items()}
             old.org = {d: v * (1 - frac) for d, v in old.org.items()}
             self._add_party(new, {old.key: frac})
+            n_mla = int(sh.get("mlas", 0) or 0)                   # A-PO-W4: sitting members who cross with the breakaway (the user's number)
+            if n_mla > 0:
+                idx = {nm: i for i, nm in enumerate(self.E.seats["name"])}
+                def lean(seat):                                   # the breakaway's share of party identification in the seat
+                    i = idx.get(seat)
+                    if i is None:
+                        return 0.0
+                    tot = sum(float(self.PID[k][i].sum()) for k in self.PID)
+                    return float(self.PID[new.key][i].sum()) / max(tot, 1e-9)
+                held = [s for s, m in self.members.items() if m.get("party") == old.key]
+                for seat in sorted(held, key=lean, reverse=True)[:n_mla]:
+                    self.members[seat]["party"] = new.key
+                if self.gov.get("parties"):
+                    gs = sum(1 for m in self.members.values() if m.get("party") in self.gov["parties"])
+                    house = int(self.gov.get("house") or len(self.members))
+                    self.gov = {**self.gov, "seats": gs, "hung": gs < house // 2 + 1}
         elif t == "party_merge":
             into = self.party(sh["into"])
             for k in sh["parties"]:

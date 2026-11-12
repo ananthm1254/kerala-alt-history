@@ -171,24 +171,41 @@
   }
  },
  {
-  "engine": "politics",
-  "id": "pol-party_split-1956-11",
-  "kind": "party_split",
-  "year": 1956,
-  "p": 0.006,
-  "text": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
+  "engine": "legislature",
+  "id": "leg-government_defeat-1956-11-05-13",
+  "kind": "government_defeat",
+  "iso": "1956-11-05",
+  "date": "5 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1956-01_1956-12-steer-s1956",
   "shock": {
-   "id": "pol-party_split-1956-11",
-   "years": [
-    1957
-   ],
-   "engine": "politics",
-   "kind": "alternate",
+   "id": "leg-government_defeat-1956-11-05-13",
+   "engine": "legislature",
    "approved": false,
-   "reason": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
-   "type": "party_split",
-   "party": "kerala_state_congress",
-   "wing": "socialist"
-  }
+   "reason": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1956-11-06-14",
+  "kind": "government_defeat",
+  "iso": "1956-11-06",
+  "date": "6 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1956-01_1956-12-steer-s1956",
+  "shock": {
+   "id": "leg-government_defeat-1956-11-06-14",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_weights_and_measures_bill_1956"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
  }
 ]

@@ -18,6 +18,11 @@ elections:
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null, accepted: "world-1956-01_1956-12-steer-s1956 r2: KSC 88, CPK 52, KML 10, TMK 10"}
 directives: []
 shocks:
+  # User 2026-11-12 at the October stop (run r3, draw pol-party_split-1956-11): a small breakaway. Congress's socialist wing leaves as the
+  # Kerala Socialist Party (working name) with 6 sitting members, so the Congress ministry keeps a majority of one (82 of 160); A-PO-W4.
+  - {id: ksc-socialist-split, item: R1, engine: politics, value: {type: party_split, label: "1956-10", party: kerala_state_congress, wing: socialist, key: kerala_socialist_party, name: "Kerala Socialist Party", short: KSP, mlas: 6}}
+  # ...and the new party becomes the CPK's ally before the next by-election or election: a pre-poll front from November (A-PO-W5)
+  - {id: left-front-1956, item: R1, engine: politics, value: {type: front_form, label: "1956-11", name: "Left Front", members: [communist_party, kerala_socialist_party]}}
   # S2: the secret speech keeps the CPK's split hazard doubled to August (the 1955 S3 window ran to April)
   - {id: S2-secret-speech-cpk, item: S2, engine: politics, value: {type: story, window: ["1956-03", "1956-03"], p: 1.0, months: 6, party_split_hazard_mult: {communist_party: 2.0}, lines: "de-Stalinisation; Gopalan's mass line against Namboodiripad's parliamentary line"}}
   # User 2026-11-12 ("build as recommended"): a Kannada-language party, the Kannada Janata Vedike (named by the user), founded in January 1956 after the States

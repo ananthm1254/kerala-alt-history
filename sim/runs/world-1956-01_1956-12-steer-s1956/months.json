@@ -22827,6 +22827,17 @@
    {
     "date": "1 October",
     "iso": "1956-10-01",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The new House takes its seats: 160 members.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [],
+    "period": "1956-10"
+   },
+   {
+    "date": "1 October",
+    "iso": "1956-10-01",
     "section": "draws",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
     "text": "Special sitting of the Assembly: p = 0.020, not drawn (A-LG-C4: 0 urgent item(s) waiting)",
@@ -23062,12 +23073,14 @@
     "value": false
    },
    {
-    "kind": "politics",
-    "p": 0.006,
+    "kind": "steer",
+    "p": 1.0,
     "outcome": "party_split",
-    "text": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
-    "id": "pol-party_split-1956-11",
-    "proposal": true
+    "text": "ksc-socialist-split: kerala_state_congress splits: Kerala Socialist Party (KSP) breaks away",
+    "id": "ksc-socialist-split",
+    "label": "1956-10",
+    "item": "R1",
+    "proposal": false
    }
   ],
   "indicators": {
@@ -23220,9 +23233,9 @@
    "phase4_unemployment_pct": 4.893,
    "identity_national_min": 0.28582,
    "identity_fired": 0,
-   "govt_approval_pct": 31.9,
-   "intention_ksc": 0.372,
-   "intention_cpk": 0.303,
+   "govt_approval_pct": 31.8,
+   "intention_ksc": 0.281,
+   "intention_cpk": 0.262,
    "unrest": 0.0408,
    "news_active": 2,
    "mov_tamil_taluk_sup": 0.0237,
@@ -23232,8 +23245,8 @@
    "mov_canara_rad": 0.224,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 4.39,
-   "covert_ussr_lakh": 11.39,
-   "cpk_line": 0.264,
+   "covert_ussr_lakh": 11.38,
+   "cpk_line": 0.28,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
@@ -23270,29 +23283,7 @@
    "acc_hh_balance_lakh": 160.86,
    "acc_bop_residual_lakh": 0.0
   },
-  "proposals": [
-   {
-    "engine": "politics",
-    "id": "pol-party_split-1956-11",
-    "kind": "party_split",
-    "year": 1956,
-    "p": 0.006,
-    "text": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
-    "shock": {
-     "id": "pol-party_split-1956-11",
-     "years": [
-      1957
-     ],
-     "engine": "politics",
-     "kind": "alternate",
-     "approved": false,
-     "reason": "Kerala State Congress splits (supporter spread 0.19, 0 years out of office); the socialist wing breaks away",
-     "type": "party_split",
-     "party": "kerala_state_congress",
-     "wing": "socialist"
-    }
-   }
-  ],
+  "proposals": [],
   "registry": [],
   "by_engine": {
    "canon": {
@@ -25250,6 +25241,4868 @@
     "size": {
      "liabilities_lakh": 13.61
     }
+   }
+  ]
+ },
+ "1956-11": {
+  "events": [
+   {
+    "date": "19 November",
+    "y": 1956,
+    "m": 11,
+    "day": 19,
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "Kannada-Tulu agitation in Canara: a protest at Mangalore.",
+    "importance": "low",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "engine": "hazards",
+    "hazard": "kannada",
+    "outcome": {
+     "day": 19,
+     "place": "Mangalore"
+    }
+   },
+   {
+    "date": "5 November",
+    "iso": "1956-11-05",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "No-confidence notice in the November\u2013December session, 1956: p = 0.224, drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [],
+    "probability": 0.2239,
+    "outcome": true,
+    "period": "1956-11"
+   },
+   {
+    "date": "5 November",
+    "iso": "1956-11-05",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The [[Popular Assembly of Kerala|Assembly]] meets for the November\u2013December session, 1956 (17 sittings planned, 5 November \u2013 27 November). Government of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]]: 82 of 160 seats.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "medium",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "5 November",
+    "iso": "1956-11-05",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "PROPOSAL (government_defeat): The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on? (p = 1.00; pending approval)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [],
+    "probability": 1.0,
+    "outcome": "proposal",
+    "period": "1956-11"
+   },
+   {
+    "date": "5 November",
+    "iso": "1956-11-05",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The [[Kerala Motor Vehicles Taxation (Second Amendment) Act 1956|Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956]] is defeated: motion that the bill be passed lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain)).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "Kerala Motor Vehicles Taxation (Second Amendment) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "6 November",
+    "iso": "1956-11-06",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "PROPOSAL (government_defeat): The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on? (p = 1.00; pending approval)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [],
+    "probability": 1.0,
+    "outcome": "proposal",
+    "period": "1956-11"
+   },
+   {
+    "date": "6 November",
+    "iso": "1956-11-06",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The [[Kerala Weights and Measures Act 1956|Kerala Weights and Measures Bill, 1956]] is defeated: motion to take into consideration lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain)).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "Kerala Weights and Measures Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "7 November",
+    "iso": "1956-11-07",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The [[Kerala Hindu Religious Endowments (Amendment) Act 1956|Kerala Hindu Religious Endowments (Amendment) Bill, 1956]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 7, CPK 5, KML 1, KSP 1, TMK 1), to report at the next session.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Hindu Religious Endowments (Amendment) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "12 November",
+    "iso": "1956-11-12",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The Assembly debates a motion of no confidence in the ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]], moved by [[A. K. Gopalan]] (CPK; supported by CPK, KML, TMK). After two days it is lost 71\u201374 (6 abstentions).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "A. K. Gopalan",
+     "Pattom A. Thanu Pillai"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "13 November",
+    "iso": "1956-11-13",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[T. M. Varghese]] presents supplementary demands for grants for ME 1132 (5 demands); they are voted the same day after a short discussion.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "T. M. Varghese"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "14 November",
+    "iso": "1956-11-14",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The Assembly passes the [[Kerala Appropriation (No. 3) Act 1956|Kerala Appropriation (No. 3) Bill, 1956]], carried 66\u201359 (1 abstention; rebels: P. Raghavan Kartha (CPK, abstain)).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "Kerala Appropriation (No. 3) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "16 November",
+    "iso": "1956-11-16",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "Private members' business: introduced, Kerala Hoarding Prevention Bill, 1956 ([[R. A. Kunhan]], CPK); [[C. Abdurahiman Moulavi]] (KML) moves a resolution urging a ban on processions in tense areas, which is negatived.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "C. Abdurahiman Moulavi"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "19 November",
+    "iso": "1956-11-19",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Second Amendment) Act 1956]] (Act 19 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Ports (Second Amendment) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "26 November",
+    "iso": "1956-11-26",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation (No. 3) Act 1956]] (Act 20 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "Kerala Appropriation (No. 3) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "27 November",
+    "iso": "1956-11-27",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The November\u2013December session, 1956 ends; the Assembly is prorogued after 17 sittings (1290 question notices, 145 oral answers; 8 adjournment notices, 0 admitted; 9 divisions; 0 walkouts); questions led by land (47%), caste (16%), corruption (13%). Pending into the next session: [[Kerala Hindu Religious Endowments (Amendment) Act 1956|Kerala Hindu Religious Endowments (Amendment) Bill, 1956]].",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Popular Assembly of Kerala"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "27 November",
+    "iso": "1956-11-27",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "Disorderly scenes, November\u2013December session, 1956 (17 sittings): p = 0.036, fired 0 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [],
+    "probability": 0.0361,
+    "outcome": 0,
+    "period": "1956-11"
+   }
+  ],
+  "draws": [
+   {
+    "engine": "government",
+    "label": "1956-11",
+    "what": "choice family.disaster_relief.relief",
+    "p": 0.999893,
+    "alternatives": [
+     {
+      "id": "industry.state_industrial_development_corporation",
+      "prob": 0.000107
+     }
+    ],
+    "value": "family.disaster_relief.relief"
+   },
+   {
+    "kind": "bank_failure",
+    "p": 0.002559,
+    "n_open": 121,
+    "n_fail": 0
+   },
+   {
+    "engine": "firms_agent",
+    "label": "1956-11",
+    "what": "light_mfg entry",
+    "p": 24.7547,
+    "value": 24
+   },
+   {
+    "engine": "community",
+    "label": "1956-11",
+    "what": "campaign org:nss",
+    "p": 0.00348,
+    "value": false
+   },
+   {
+    "engine": "community",
+    "label": "1956-11",
+    "what": "campaign org:church-syro-malabar",
+    "p": 0.000753,
+    "value": false
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "November 1956",
+    "p": 0.0037429775308289726,
+    "draw": 0.25714037520046973,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "November 1956",
+    "p": 0.005982035946064723,
+    "draw": 0.4005845783862262,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "November 1956",
+    "p": 0.010445067432100719,
+    "draw": 0.5007334923846691,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "November 1956",
+    "p": 0.011598875001476161,
+    "draw": 0.297321987717416,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "November 1956",
+    "p": 0.03921056084767682,
+    "draw": 0.7958873119585637,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "November 1956",
+    "p": 0.003992010656008516,
+    "draw": 0.9166654818868434,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "November 1956",
+    "p": 0.015052232038854307,
+    "draw": 0.6425067447933589,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "November 1956",
+    "p": 0.004365443628953969,
+    "draw": 0.002274568077535122,
+    "fired": true,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "November 1956",
+    "p": 0.012422199506118559,
+    "draw": 0.32334470479430755,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "November 1956",
+    "p": 0.0016652785490612887,
+    "draw": 0.5166810747252354,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "life",
+    "id": "person:v-balakrishnan-kartha",
+    "p": 0.00025,
+    "draw": 0.22937,
+    "age": 49
+   },
+   {
+    "engine": "identity",
+    "label": "1956-11",
+    "what": "separatist canara",
+    "p": 0.003243,
+    "value": false
+   },
+   {
+    "engine": "identity",
+    "label": "1956-11",
+    "what": "border canara",
+    "p": 0.004861,
+    "value": false
+   },
+   {
+    "engine": "identity",
+    "label": "1956-11",
+    "what": "border travancore",
+    "p": 0.000442,
+    "value": false
+   },
+   {
+    "kind": "steer",
+    "p": 1.0,
+    "outcome": "front_form",
+    "text": "left-front-1956: front formed: Left Front (communist_party, kerala_socialist_party)",
+    "id": "left-front-1956",
+    "label": "1956-11",
+    "item": "R1",
+    "proposal": false
+   }
+  ],
+  "indicators": {
+   "period": "1956-11",
+   "rain_mm": 178.2,
+   "rain_pct_normal": 97,
+   "labour_unemployment_pct": 4.35,
+   "agri_wage_index": 0.962,
+   "gov_adopted": 1,
+   "gov_bills_in": 0,
+   "gov_acts_passed": 0,
+   "gov_forks": 0,
+   "gov_in_force": 87,
+   "equalisation_account_lakh": 531.79,
+   "foreign_rel_mean": 0.18079,
+   "foreign_leverage_india": 0.63,
+   "w1e_acres_sold": 46667,
+   "w1e_proceeds_lakh": 93.3,
+   "pfc_drawn_lakh": 134.4,
+   "disasters_flood": 0,
+   "disasters_landslides": 0,
+   "population_m": 20.55,
+   "ration_sales_lakh": 314.066,
+   "ration_procurement_lakh": 307.177,
+   "rice_stock_months": 1.5,
+   "rice_imports_t": 361,
+   "rice_open_market_premium": 0.0,
+   "agri_food_stress": 0.0,
+   "ration_subsidy_lakh": 0.0,
+   "ration_margin_lakh": 5.914876,
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9635,
+   "health_mort_mult_mean": 0.93187,
+   "plantation_index": 1.025,
+   "rubber_output_t": 1776.9,
+   "tea_output_t": 2211.5,
+   "coffee_output_t": 358.1,
+   "demog_pop_m": 20.4563,
+   "demog_cbr_ann": 42.63,
+   "demog_cdr_ann": 16.46,
+   "urban_share_pct": 13.847,
+   "migrants_rural_town": 4010.0,
+   "migrants_town_city": 3528.0,
+   "cpi_1939_100": 377.5,
+   "wpi_india_1939_100": 415.0,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 49.9,
+   "cpi_q1_1939_100": 377.6,
+   "cpi_q5_1939_100": 377.5,
+   "bank_loans_lakh": 1875.8,
+   "bank_credit_index": 0.7731,
+   "bank_failures": 0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.046,
+   "firms_hurdle": 0.13415,
+   "firms_spend_lakh": 6.5833,
+   "firms_entries": 0,
+   "xc_refinance_lakh": 231.31,
+   "xc_demand_lakh": 2205.24,
+   "xc_scale": 0.1049,
+   "xc_ceiling_lakh": 231.31,
+   "xc_firms_using": 476.0,
+   "xc_exports_financed_lakh": 77.1,
+   "xc_takeup": 1.0,
+   "firms_light_units": 1430.0,
+   "firms_light_jobs": 42900.0,
+   "firms_light_entries": 24,
+   "windfall_duty_lakh": 0.0,
+   "fund_release_lakh": 2.11,
+   "stabilisation_fund_lakh": 276.4,
+   "export_price_rel_rubber": 0.996,
+   "export_price_rel_pepper": 0.813,
+   "export_price_rel_tea": 0.972,
+   "exch_listings": 32,
+   "exch_index": 117.6,
+   "exch_cap_lakh": 3010.5,
+   "exch_futures_oi_t": 2916.7,
+   "exch_crash": 0.0,
+   "econ_m_output_value_lakh": 4607.4,
+   "econ_m_wage_lakh": 2276.7,
+   "export_total_lakh": 753.75,
+   "export_row_lakh": 347.62,
+   "export_row_pepper_lakh": 52.083,
+   "export_row_coconut_oil_lakh": 0.0,
+   "export_row_copra_lakh": 0.0,
+   "export_row_coir_lakh": 75.351,
+   "export_row_rubber_lakh": 2.442,
+   "export_row_tea_lakh": 76.867,
+   "export_row_cashew_lakh": 91.976,
+   "export_row_fish_lakh": 0.0,
+   "export_row_coffee_lakh": 0.588,
+   "export_row_cardamom_lakh": 16.595,
+   "export_row_spices_other_lakh": 6.668,
+   "export_row_coconut_other_lakh": 0.0,
+   "export_row_timber_lakh": 1.204,
+   "export_row_mineral_sands_lakh": 17.05,
+   "export_row_traditional_mfg_lakh": 6.428,
+   "export_row_manufactures_lakh": 0.372,
+   "cap_state_mean": 1.15204,
+   "cap_state_corruption": 0.31099,
+   "dev_account_edu_health_lakh": 47.8,
+   "dev_account_industry_jv_lakh": -24.7,
+   "dev_account_private_credit_lakh": 107.0,
+   "dev_spent_lakh": 14.2,
+   "dev_running_cost_lakh": 62.0,
+   "dev_projects_open": 19,
+   "power_supply_mw": 86.5,
+   "power_factor": 1.0,
+   "dev_jobs": 2754,
+   "private_credit_capital_lakh": 150.4,
+   "dev_cdr_cut_per_1000": 1.2,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 155.6,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "cap_teachers": 27563.0,
+   "cap_beds": 7036.1,
+   "cap_dispensaries": 241.9,
+   "cap_roads": 8148.5,
+   "org_campaigns": 0,
+   "org_mobilisation_max": 0.3113,
+   "hazards_fired": 1,
+   "actors_entities": 740,
+   "actors_named_workers": 16504.6,
+   "actors_residual_min": 17070.2,
+   "hh_check_1": 0.0,
+   "hh_check_2": 0.0,
+   "hh_check_3": 0.0,
+   "hh_deprivation_wl": 0.02369,
+   "hh_deprived_k": 3458.01,
+   "hh_deprived_pct": 16.904,
+   "hh_unmet_lakh": 37.801,
+   "hh_gini": 0.3547,
+   "hh_food_share_pct": 55.41,
+   "hh_kappa": 1.0437,
+   "hh_deprivation_max": 0.0684,
+   "hh_poverty_pct": 51.726,
+   "hh_poverty_pct_12m": 50.317,
+   "hh_money_drift_lakh": 6.944,
+   "hh_money_lakh": 9869.9,
+   "hh_saving_lakh": 167.862,
+   "hh_cons_posted_lakh": 3722.9,
+   "imports_goods_lakh": 783.8,
+   "phase4_unemployment_pct": 4.902,
+   "identity_national_min": 0.28368,
+   "identity_fired": 0,
+   "govt_approval_pct": 31.9,
+   "intention_ksc": 0.282,
+   "intention_cpk": 0.26,
+   "unrest": 0.0401,
+   "news_active": 6,
+   "mov_tamil_taluk_sup": 0.0236,
+   "mov_tamil_taluk_rad": 0.265,
+   "mov_tamil_taluk_demand": "language_rights",
+   "mov_canara_sup": 0.0017,
+   "mov_canara_rad": 0.225,
+   "mov_canara_demand": "language_rights",
+   "covert_us_lakh": 4.52,
+   "covert_ussr_lakh": 11.03,
+   "cpk_line": 0.293,
+   "boom_gap": 0.0,
+   "bust_distress": 0.0,
+   "charisma_cpk": 0.8,
+   "politics_growth_per_head": -0.0127,
+   "leg_sittings": 17,
+   "leg_bills_introduced": 8,
+   "leg_bills_passed_assembly": 6,
+   "leg_acts": 2,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 0,
+   "leg_divisions": 9,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 8,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 1290,
+   "leg_questions_oral": 145,
+   "leg_calling_attention": 8,
+   "leg_no_confidence": 1,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 6,
+   "leg_amendments_adopted": 1,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 1,
+   "leg_resolutions": 1,
+   "rbk_cover_months": 6.937,
+   "ledger_gov_net_lending_lakh": -17.74,
+   "ledger_rbk_reserves_lakh": 5681.8,
+   "ledger_fund_lakh": 276.4,
+   "acc_trade_balance_lakh": -36.39,
+   "acc_current_account_lakh": 49.29,
+   "acc_gov_net_lending_lakh": -17.74,
+   "acc_hh_balance_lakh": 167.86,
+   "acc_bop_residual_lakh": 0.0
+  },
+  "proposals": [
+   {
+    "engine": "legislature",
+    "id": "leg-government_defeat-1956-11-05-13",
+    "kind": "government_defeat",
+    "iso": "1956-11-05",
+    "date": "5 November",
+    "p": 1.0,
+    "text": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "shock": {
+     "id": "leg-government_defeat-1956-11-05-13",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72\u201374 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+     "type": "government_defeat",
+     "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956"
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   },
+   {
+    "engine": "legislature",
+    "id": "leg-government_defeat-1956-11-06-14",
+    "kind": "government_defeat",
+    "iso": "1956-11-06",
+    "date": "6 November",
+    "p": 1.0,
+    "text": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "shock": {
+     "id": "leg-government_defeat-1956-11-06-14",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+     "type": "government_defeat",
+     "bill": "kerala_weights_and_measures_bill_1956"
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   }
+  ],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "ne-monsoon",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-1",
+     "A-LB-2",
+     "A-LB-3",
+     "A-LB-4",
+     "A-LB-5",
+     "A-LB-6",
+     "A-LB-7",
+     "A-LB-8",
+     "A-LB-9",
+     "A-LB-10"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "government": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-GV1",
+     "A-GV2",
+     "A-GV10",
+     "A-GV11",
+     "A-EQ1"
+    ],
+    "due": [
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "foreign": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FO1",
+     "A-FO2",
+     "A-FO3",
+     "A-NG10",
+     "A-NG11",
+     "A-NG12",
+     "A-NG13",
+     "A-NG14"
+    ],
+    "due": [
+     "world-feed",
+     "sl-memberships"
+    ]
+   },
+   "builds": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-WE1",
+     "A-WE2",
+     "A-WE3",
+     "A-WE4",
+     "A-WE5",
+     "A-WE6"
+    ],
+    "due": []
+   },
+   "disasters": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1",
+     "A-DS-2",
+     "A-DS-3",
+     "A-DS-4",
+     "A-DS-7",
+     "A-DS-9"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "rbk_policy": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-RB-2"
+    ],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture_v2": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MG-1",
+     "A-MG-2",
+     "A-MG-3"
+    ],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-BK-1",
+     "A-BK-3",
+     "A-BK-6",
+     "A-BK-6b",
+     "A-BK-7",
+     "A-BK-8",
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "firms_agent": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FI1",
+     "A-FI2",
+     "A-FI3",
+     "A-FI4",
+     "A-FI5",
+     "A-FI-L1",
+     "A-FI-L2",
+     "A-FI-L3",
+     "A-FI-L4",
+     "A-FI-L5",
+     "A-FI-L6",
+     "A-FI-L7",
+     "A-FI-L8",
+     "A-FI-L9"
+    ],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "exchanges": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EX1",
+     "A-EX2",
+     "A-EX3",
+     "A-EX4",
+     "A-EX5",
+     "A-EX6",
+     "A-EX7",
+     "A-EX8"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2b",
+     "A-EM3"
+    ],
+    "due": []
+   },
+   "capacity_state": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SC1",
+     "A-SC2",
+     "A-SC3",
+     "A-SC4",
+     "A-SC5",
+     "A-SC6"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FC-1",
+     "A-FC-2",
+     "A-FC-3",
+     "A-FC-4",
+     "A-EM-W02"
+    ],
+    "due": []
+   },
+   "transport": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "community": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-CO1",
+     "A-CO2",
+     "A-CO3"
+    ],
+    "due": [
+     "sabarimala"
+    ]
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "actors": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NE-C1",
+     "A-NE-L1",
+     "A-NE-S3",
+     "A-NE-F1"
+    ],
+    "due": []
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "households": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HH-1",
+     "A-HH-2",
+     "A-HH-3",
+     "A-HH-5",
+     "A-HH-7"
+    ],
+    "due": []
+   },
+   "imports": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-TR-3"
+    ],
+    "due": []
+   },
+   "phase3": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EC-P3-1",
+     "A-EC-P3-2",
+     "A-EC-P3-3",
+     "A-EC-P3-4"
+    ],
+    "due": []
+   },
+   "phase4": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-P4-1",
+     "A-LB-P4-2",
+     "A-LB-P4-3",
+     "A-LB-P4-5"
+    ],
+    "due": []
+   },
+   "identity": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-ID1",
+     "A-ID2",
+     "A-ID3",
+     "A-ID4",
+     "A-ID5",
+     "A-ID6"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1",
+     "A-RG1",
+     "A-J2a",
+     "A-J1a",
+     "A-J1e",
+     "A-PO-B1",
+     "A-PO-C1",
+     "A-PO-C2",
+     "A-PO-C5"
+    ],
+    "due": [
+     "cold-war-feed",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EC31"
+    ],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "accounts": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "interest:market_loans",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 5.626794,
+    "engine": "government"
+   },
+   {
+    "kind": "repay",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 14.066986,
+    "instrument": "gov_debt_dom",
+    "direction": "decrease",
+    "ref": "financing:market_amortisation",
+    "engine": "government"
+   },
+   {
+    "kind": "interest:ways_means",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 0.810615,
+    "engine": "government"
+   },
+   {
+    "kind": "interest:ways_means",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 0.215516,
+    "engine": "government"
+   },
+   {
+    "kind": "import",
+    "frm": "hh",
+    "to": "row",
+    "amount_lakh": 4.645368,
+    "ref": "financing:monetary_leak",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 64.104167,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:market",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 3.308333,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:ways_and_means",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 9.062554,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:monetised",
+    "engine": "government"
+   },
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 0.9280666476181775,
+    "good": "rice",
+    "partner": "rest_of_world",
+    "engine": "agriculture"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 0.7593272571421452,
+    "good": "rice",
+    "partner": "india",
+    "engine": "agriculture"
+   },
+   {
+    "kind": "sales:ration",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 314.066103,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "trade:ration_procurement",
+    "frm": "gov",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 307.177035,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "bank_credit",
+    "frm": "bank",
+    "to": "firm",
+    "amount_lakh": 15.860156732319183,
+    "instrument": "loans",
+    "direction": "increase",
+    "engine": "money"
+   },
+   {
+    "kind": "interest:bank_loans",
+    "frm": "firm",
+    "to": "bank",
+    "amount_lakh": 8.524791844993837,
+    "engine": "money"
+   },
+   {
+    "kind": "interest:bank_deposits",
+    "frm": "bank",
+    "to": "hh",
+    "amount_lakh": 7.54154416806858,
+    "engine": "money"
+   },
+   {
+    "kind": "wage:firms_agent",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 3.45,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "sales:firms_agent",
+    "frm": "hh",
+    "to": "firm",
+    "amount_lakh": 2.76,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "gov_purchase:firms_agent",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.833333,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "wage:firms_agent",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 5.775,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "sales:firms_agent",
+    "frm": "hh",
+    "to": "firm",
+    "amount_lakh": 4.62,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "fund_release",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 2.114435626674467,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "engine": "commodities"
+   },
+   {
+    "kind": "transfer:fund_release",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 2.114435626674467,
+    "engine": "commodities"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 441.8418261261678,
+    "sector": "rice_food",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 444.50425077237503,
+    "sector": "plantations",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 422.2741917804071,
+    "sector": "coconut_coir",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 130.0037112157392,
+    "sector": "cashew",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 17.996581356128296,
+    "sector": "fisheries",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 35.65953362723546,
+    "sector": "forestry_mining",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 214.27981330364298,
+    "sector": "other_traditional",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 31.92581515171814,
+    "sector": "modern_mfg",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 38.733169387318924,
+    "sector": "construction_utilities",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 443.2534750267446,
+    "sector": "trade_transport_tourism",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 56.1906413209459,
+    "sector": "finance_realestate",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 149.84519068309058,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 26.80566867121118,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 219.1008434334765,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 99.89679378872705,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:state_enterprises",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 6.673465353249158,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "services:foreign",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 3.083252236123481,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 25.65293797669771,
+    "sector": "plantations",
+    "good": "pepper",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 52.08323771026505,
+    "sector": "plantations",
+    "good": "pepper",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 56.3079923504399,
+    "sector": "coconut_coir",
+    "good": "coconut_oil",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.1491427010293858,
+    "sector": "coconut_coir",
+    "good": "coconut_oil",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 11.286237489403607,
+    "sector": "coconut_coir",
+    "good": "copra",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.2303313773347675,
+    "sector": "coconut_coir",
+    "good": "copra",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 13.297248883423357,
+    "sector": "coconut_coir",
+    "good": "coir",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 75.35107700606568,
+    "sector": "coconut_coir",
+    "good": "coir",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 77.3377697168461,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.6281635729862336,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 2.44224535947935,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 32.943095657339136,
+    "sector": "plantations",
+    "good": "tea",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 76.86722320045799,
+    "sector": "plantations",
+    "good": "tea",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 10.219568249252038,
+    "sector": "cashew",
+    "good": "cashew",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 91.97611424326834,
+    "sector": "cashew",
+    "good": "cashew",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 3.2393846441030925,
+    "sector": "fisheries",
+    "good": "fish",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 2.1595897627353953,
+    "sector": "fisheries",
+    "good": "fish",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 5.290325465962195,
+    "sector": "plantations",
+    "good": "coffee",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.5878139406624662,
+    "sector": "plantations",
+    "good": "coffee",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 8.297412681084332,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.3829021135140556,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.3829021135140556,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "gulf",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 16.594825362168663,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 14.446388150102191,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.1112606269309377,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.667563761585625,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 90.28989991522886,
+    "sector": "coconut_coir",
+    "good": "coconut_other",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.84265101867814,
+    "sector": "coconut_coir",
+    "good": "coconut_other",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.418716052902383,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.4011697533063989,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.203509259919197,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.8944127239468838,
+    "sector": "forestry_mining",
+    "good": "mineral_sands",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 17.049714515521952,
+    "sector": "forestry_mining",
+    "good": "mineral_sands",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 25.71357759643716,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 10.713990665182148,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.42839439910929,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.2105204911693126,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.1862339217183558,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.0931169608591779,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "gulf",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.3724678434367116,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:remittance",
+    "frm": "row",
+    "to": "hh",
+    "amount_lakh": 88.7572631076967,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 14.233981811976076,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 3.0626842192371173,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 3.0626842192371173,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 11.171297592738958,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 11.171297592738958,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:overdraft",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 0.05605324730884983,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:overdraft",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 0.05605324730884983,
+    "instrument": "deposits",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 1.2357419235877836,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.43250967325572426,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 1.6682515968435079,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 1.6682515968435079,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "development_fund"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.26015619443953336,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.26015619443953336,
+    "capital": true,
+    "engine": "development"
+   },
+   {
+    "kind": "consumption:rice",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 756.637307,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:rice",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 189.159327,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 446.790234,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "fisheries",
+    "amount_lakh": 167.546338,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "coconut_coir",
+    "amount_lakh": 167.546338,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "plantations",
+    "amount_lakh": 55.848779,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 279.243896,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "other_traditional",
+    "amount_lakh": 164.044053,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 98.426432,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 65.617621,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "forestry_mining",
+    "amount_lakh": 106.405125,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "construction_utilities",
+    "amount_lakh": 42.56205,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 21.281025,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 42.56205,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:housing_services",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "finance_realestate",
+    "amount_lakh": 379.24982,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:housing_services",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "construction_utilities",
+    "amount_lakh": 94.812455,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 322.583518,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 129.033407,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "other_traditional",
+    "amount_lakh": 129.033407,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "finance_realestate",
+    "amount_lakh": 64.516704,
+    "engine": "households"
+   },
+   {
+    "kind": "profit:drawings",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 1709.51231,
+    "engine": "households"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 49.7200459126635,
+    "good": "sugar",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 5.5244495458515,
+    "good": "sugar",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 127.85192959562097,
+    "good": "other_food",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 10.65432746630175,
+    "good": "other_food",
+    "partner": "ceylon",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 74.58029226411223,
+    "good": "other_food",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 99.1828717371936,
+    "good": "cloth",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 24.7957179342984,
+    "good": "cloth",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 9.434857309649999,
+    "good": "kerosene_fuel",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 22.014667055849998,
+    "good": "kerosene_fuel",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 11.502613100700001,
+    "good": "fuel_inputs",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 26.839430568300003,
+    "good": "fuel_inputs",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 72.13200862999999,
+    "good": "raw_cashew",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 35.278098399459644,
+    "good": "machinery",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 52.91714759918947,
+    "good": "machinery",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 32.1640257354,
+    "good": "intermediates",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 21.442683823600007,
+    "good": "intermediates",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 59.27456014074101,
+    "good": "other_consumer",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 48.49736738787901,
+    "good": "other_consumer",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   }
+  ],
+  "handled": [
+   {
+    "event": "ev-1956-10-government-0001",
+    "engine": "params"
+   },
+   {
+    "event": "ev-1956-10-money-0001",
+    "engine": "government"
+   },
+   {
+    "event": "ev-1956-10-government-0001",
+    "engine": "foreign"
+   },
+   {
+    "event": "ev-1956-10-money-0001",
+    "engine": "money"
+   },
+   {
+    "event": "ev-1956-11-labour-0001",
+    "engine": "politics"
+   },
+   {
+    "event": "ev-1956-11-government-0001",
+    "engine": "politics"
+   }
+  ],
+  "bus": [
+   {
+    "id": "ev-1956-11-labour-0001",
+    "kind": "wage_settlement",
+    "date": {
+     "y": 1956,
+     "m": 11,
+     "day": 18
+    },
+    "source": "labour",
+    "section": "economy",
+    "importance": "medium",
+    "size": {
+     "workers": 16700,
+     "pct_increase": 2.64
+    },
+    "sector": "ports (Cochin)",
+    "struck": false,
+    "unit": "ports",
+    "demand_pct": 3.43,
+    "offer_pct": 2.08,
+    "gap_pct": 1.35,
+    "p_fail": 0.1573,
+    "militancy": 0.4,
+    "price_rise_pct": 4.17,
+    "capacity": 0.996
+   },
+   {
+    "id": "ev-1956-11-government-0001",
+    "kind": "policy_adopted",
+    "date": {
+     "y": 1956,
+     "m": 11,
+     "day": 1
+    },
+    "source": "government",
+    "section": "government",
+    "importance": "notable",
+    "size": {
+     "budget_lakh": 20.0
+    },
+    "policy": "family.disaster_relief.relief",
+    "title": "Relief after a disaster",
+    "instrument": [],
+    "new_params": [],
+    "politics": null,
+    "ramp": 1.0
+   },
+   {
+    "id": "ev-1956-11-hazards-0001",
+    "kind": "protest",
+    "date": {
+     "y": 1956,
+     "m": 11,
+     "day": 19
+    },
+    "source": "hazards",
+    "section": "politics",
+    "importance": "minor",
+    "size": {
+     "attendees": null
+    },
+    "hazard": "kannada",
+    "place": "Mangalore"
+   }
+  ]
+ },
+ "1956-12": {
+  "events": [
+   {
+    "date": "2 December",
+    "iso": "1956-12-02",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Factories (Amendment) Act 1956]] (Act 21 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Factories (Amendment) Act 1956"
+    ],
+    "period": "1956-12"
+   },
+   {
+    "date": "2 December",
+    "iso": "1956-12-02",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Fisheries (Amendment) Act 1956]] (Act 22 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Fisheries (Amendment) Act 1956"
+    ],
+    "period": "1956-12"
+   },
+   {
+    "date": "5 December",
+    "iso": "1956-12-05",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1956]] (Act 23 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Irrigation (Amendment) Act 1956"
+    ],
+    "period": "1956-12"
+   },
+   {
+    "date": "9 December",
+    "iso": "1956-12-09",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Electricity Supply (Amendment) Act 1956]] (Act 24 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Electricity Supply (Amendment) Act 1956"
+    ],
+    "period": "1956-12"
+   },
+   {
+    "date": "17 December",
+    "iso": "1956-12-17",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "medium",
+    "links": [
+     "Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956"
+    ],
+    "period": "1956-12"
+   },
+   {
+    "date": "17 December",
+    "iso": "1956-12-17",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The Kerala Weights and Measures Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "medium",
+    "links": [
+     "Kerala Weights and Measures Ordinance, 1956"
+    ],
+    "period": "1956-12"
+   }
+  ],
+  "draws": [
+   {
+    "engine": "government",
+    "label": "1956-12",
+    "what": "choice family.disaster_relief.relief",
+    "p": 0.932504,
+    "alternatives": [
+     {
+      "id": "food.universal_ration_cards",
+      "prob": 0.067396
+     },
+     {
+      "id": "industry.state_industrial_development_corporation",
+      "prob": 0.0001
+     }
+    ],
+    "value": "family.disaster_relief.relief"
+   },
+   {
+    "engine": "government",
+    "label": "1956-12",
+    "what": "choice food.universal_ration_cards",
+    "p": 0.998518,
+    "alternatives": [
+     {
+      "id": "industry.state_industrial_development_corporation",
+      "prob": 0.001482
+     }
+    ],
+    "value": "food.universal_ration_cards"
+   },
+   {
+    "kind": "bank_failure",
+    "p": 0.002578,
+    "n_open": 121,
+    "n_fail": 0
+   },
+   {
+    "engine": "firms_agent",
+    "label": "1956-12",
+    "what": "light_mfg entry",
+    "p": 25.4908,
+    "value": 21
+   },
+   {
+    "engine": "community",
+    "label": "1956-12",
+    "what": "campaign org:nss",
+    "p": 0.003133,
+    "value": false
+   },
+   {
+    "engine": "community",
+    "label": "1956-12",
+    "what": "campaign org:church-syro-malabar",
+    "p": 0.000678,
+    "value": false
+   },
+   {
+    "kind": "hazard",
+    "hazard": "general_strike",
+    "title": "General strike",
+    "when": "December 1956",
+    "p": 0.0037429775308289726,
+    "draw": 0.047256949655585356,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.9,
+     "price squeeze": 1.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "firing",
+    "title": "Police firing with deaths",
+    "when": "December 1956",
+    "p": 0.005982035946064723,
+    "draw": 0.5331417684613172,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.8,
+     "strike this month": 1.0,
+     "police restraint (P3)": 0.6
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "land_clash",
+    "title": "Land-campaign clash in Malabar (Karshaka Sangham, jenmis, police)",
+    "when": "December 1956",
+    "p": 0.010445067432100719,
+    "draw": 0.6606701851567378,
+    "fired": false,
+    "mults": {
+     "CPK line": 0.7,
+     "Tenancy Act in force": 0.6
+    },
+    "base": 0.3
+   },
+   {
+    "kind": "hazard",
+    "hazard": "jenmi",
+    "title": "Jenmi protest or riot against the Tenancy Act",
+    "when": "December 1956",
+    "p": 0.011598875001476161,
+    "draw": 0.10590667508166185,
+    "fired": false,
+    "mults": {
+     "Tenancy Act stage": 0.7
+    },
+    "base": 0.2
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_minor",
+    "title": "Hindu-Muslim clash, no deaths",
+    "when": "December 1956",
+    "p": 0.03921056084767682,
+    "draw": 0.5300480038853351,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.6
+   },
+   {
+    "kind": "hazard",
+    "hazard": "communal_deadly",
+    "title": "Hindu-Muslim riot with deaths",
+    "when": "December 1956",
+    "p": 0.003992010656008516,
+    "draw": 0.008989800108770707,
+    "fired": false,
+    "mults": {
+     "Ayodhya (Dec)": 1.0,
+     "League line": 0.8
+    },
+    "base": 0.06
+   },
+   {
+    "kind": "hazard",
+    "hazard": "tamil",
+    "title": "Tamil-taluk agitation (merger with Madras)",
+    "when": "December 1956",
+    "p": 0.015052232038854307,
+    "draw": 0.7398448388029794,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7,
+     "DMK founded (Sep)": 1.3
+    },
+    "base": 0.4
+   },
+   {
+    "kind": "hazard",
+    "hazard": "kannada",
+    "title": "Kannada-Tulu agitation in Canara",
+    "when": "December 1956",
+    "p": 0.004365443628953969,
+    "draw": 0.04001169261869364,
+    "fired": false,
+    "mults": {
+     "minority-taluk languages (canon)": 0.5,
+     "JVP report (Apr)": 0.7
+    },
+    "base": 0.15
+   },
+   {
+    "kind": "hazard",
+    "hazard": "cyclone",
+    "title": "Cyclone on the coast",
+    "when": "December 1956",
+    "p": 0.012422199506118559,
+    "draw": 0.6727294103861124,
+    "fired": false,
+    "mults": {
+     "season": 3.0
+    },
+    "base": 0.05
+   },
+   {
+    "kind": "hazard",
+    "hazard": "crown",
+    "title": "Serious illness of the sovereign",
+    "when": "December 1956",
+    "p": 0.0016652785490612887,
+    "draw": 0.8113053173638743,
+    "fired": false,
+    "mults": {},
+    "base": 0.02
+   },
+   {
+    "kind": "life",
+    "id": "person:v-balakrishnan-kartha",
+    "p": 0.00025,
+    "draw": 0.42899,
+    "age": 49
+   },
+   {
+    "engine": "identity",
+    "label": "1956-12",
+    "what": "separatist canara",
+    "p": 0.003269,
+    "value": false
+   },
+   {
+    "engine": "identity",
+    "label": "1956-12",
+    "what": "border canara",
+    "p": 0.0049,
+    "value": false
+   },
+   {
+    "engine": "identity",
+    "label": "1956-12",
+    "what": "border travancore",
+    "p": 0.000442,
+    "value": false
+   }
+  ],
+  "indicators": {
+   "period": "1956-12",
+   "rain_mm": 9.1,
+   "rain_pct_normal": 19,
+   "labour_unemployment_pct": 4.341,
+   "agri_wage_index": 0.964,
+   "gov_adopted": 2,
+   "gov_bills_in": 0,
+   "gov_acts_passed": 0,
+   "gov_forks": 0,
+   "gov_in_force": 88,
+   "equalisation_account_lakh": 531.79,
+   "foreign_rel_mean": 0.18137,
+   "foreign_leverage_india": 0.63,
+   "w1e_acres_sold": 48333,
+   "w1e_proceeds_lakh": 96.7,
+   "pfc_drawn_lakh": 142.8,
+   "disasters_flood": 0,
+   "disasters_landslides": 0,
+   "population_m": 20.599,
+   "ration_sales_lakh": 314.717,
+   "ration_procurement_lakh": 282.774,
+   "rice_stock_months": 2.48,
+   "rice_imports_t": 9955,
+   "rice_open_market_premium": 0.005,
+   "agri_food_stress": 0.0,
+   "ration_subsidy_lakh": 0.0,
+   "ration_margin_lakh": 4.978839,
+   "health_epidemic_deaths": 0.0,
+   "health_malaria_r_mean": 0.9678,
+   "health_mort_mult_mean": 0.93183,
+   "plantation_index": 1.0241,
+   "rubber_output_t": 1772.5,
+   "tea_output_t": 2210.7,
+   "coffee_output_t": 357.6,
+   "demog_pop_m": 20.501,
+   "demog_cbr_ann": 42.62,
+   "demog_cdr_ann": 16.46,
+   "urban_share_pct": 13.87,
+   "migrants_rural_town": 4019.0,
+   "migrants_town_city": 3539.0,
+   "cpi_1939_100": 379.0,
+   "wpi_india_1939_100": 416.0,
+   "inr_per_krs": 1.0,
+   "usd_per_krs": 0.21,
+   "rbk_notes_crore": 50.8,
+   "cpi_q1_1939_100": 379.2,
+   "cpi_q5_1939_100": 378.8,
+   "bank_loans_lakh": 1906.9,
+   "bank_credit_index": 0.788,
+   "bank_failures": 0,
+   "krs_par_usd_cents": 21.0,
+   "rbk_reserves_inr_share": 0.5,
+   "rbk_reserves_gbp_share": 0.3,
+   "rbk_reserves_usd_share": 0.2,
+   "rbk_fx_valuation_crore": 0.0,
+   "cpi_yoy": 0.047,
+   "firms_hurdle": 0.13117,
+   "firms_spend_lakh": 6.5833,
+   "firms_entries": 0,
+   "xc_refinance_lakh": 221.96,
+   "xc_demand_lakh": 1828.01,
+   "xc_scale": 0.1214,
+   "xc_ceiling_lakh": 221.96,
+   "xc_firms_using": 482.0,
+   "xc_exports_financed_lakh": 73.99,
+   "xc_takeup": 1.0,
+   "firms_light_units": 1448.0,
+   "firms_light_jobs": 43440.0,
+   "firms_light_entries": 21,
+   "windfall_duty_lakh": 0.0,
+   "fund_release_lakh": 1.72,
+   "stabilisation_fund_lakh": 274.6,
+   "export_price_rel_rubber": 0.981,
+   "export_price_rel_pepper": 0.838,
+   "export_price_rel_tea": 0.97,
+   "exch_listings": 32,
+   "exch_index": 127.75,
+   "exch_cap_lakh": 3270.3,
+   "exch_futures_oi_t": 3125.0,
+   "exch_crash": 0.0,
+   "econ_m_output_value_lakh": 5209.8,
+   "econ_m_wage_lakh": 2578.0,
+   "econ_gdp_crore": 563.5565207163983,
+   "econ_growth_per_head": 0.03000403306969357,
+   "export_total_lakh": 888.03,
+   "export_row_lakh": 454.31,
+   "export_row_pepper_lakh": 66.89,
+   "export_row_coconut_oil_lakh": 0.0,
+   "export_row_copra_lakh": 0.0,
+   "export_row_coir_lakh": 104.948,
+   "export_row_rubber_lakh": 2.443,
+   "export_row_tea_lakh": 100.06,
+   "export_row_cashew_lakh": 131.13,
+   "export_row_fish_lakh": 0.0,
+   "export_row_coffee_lakh": 0.584,
+   "export_row_cardamom_lakh": 16.577,
+   "export_row_spices_other_lakh": 6.66,
+   "export_row_coconut_other_lakh": 0.0,
+   "export_row_timber_lakh": 1.202,
+   "export_row_mineral_sands_lakh": 17.031,
+   "export_row_traditional_mfg_lakh": 6.412,
+   "export_row_manufactures_lakh": 0.373,
+   "cap_state_mean": 1.15243,
+   "cap_state_corruption": 0.31095,
+   "dev_account_edu_health_lakh": 44.8,
+   "dev_account_industry_jv_lakh": -36.0,
+   "dev_account_private_credit_lakh": 106.2,
+   "dev_spent_lakh": 14.2,
+   "dev_running_cost_lakh": 62.0,
+   "dev_projects_open": 19,
+   "power_supply_mw": 86.5,
+   "power_factor": 1.0,
+   "dev_jobs": 2777,
+   "private_credit_capital_lakh": 152.7,
+   "dev_cdr_cut_per_1000": 1.2,
+   "dev_external_secured_lakh": 0.0,
+   "dev_debt_outstanding_lakh": 155.6,
+   "dev_reimbursed_lakh": 0.0,
+   "dev_plant_strikes": 0,
+   "cap_teachers": 27573.6,
+   "cap_beds": 7038.3,
+   "cap_dispensaries": 241.9,
+   "cap_roads": 8162.0,
+   "org_campaigns": 0,
+   "org_mobilisation_max": 0.2801,
+   "hazards_fired": 0,
+   "actors_entities": 740,
+   "actors_named_workers": 16504.6,
+   "actors_residual_min": 17070.2,
+   "hh_check_1": 0.0,
+   "hh_check_2": 0.0,
+   "hh_check_3": 0.0,
+   "hh_deprivation_wl": 0.02412,
+   "hh_deprived_k": 2519.17,
+   "hh_deprived_pct": 12.288,
+   "hh_unmet_lakh": 24.325,
+   "hh_gini": 0.3534,
+   "hh_food_share_pct": 54.14,
+   "hh_kappa": 1.0419,
+   "hh_deprivation_max": 0.0721,
+   "hh_poverty_pct": 44.315,
+   "hh_poverty_pct_12m": 49.817,
+   "hh_money_drift_lakh": 7.179,
+   "hh_money_lakh": 10089.7,
+   "hh_saving_lakh": 219.849,
+   "hh_cons_posted_lakh": 4250.825,
+   "imports_goods_lakh": 860.7,
+   "phase4_unemployment_pct": 4.594,
+   "identity_national_min": 0.28155,
+   "identity_fired": 0,
+   "govt_approval_pct": 32.0,
+   "intention_ksc": 0.283,
+   "intention_cpk": 0.26,
+   "unrest": 0.0393,
+   "news_active": 7,
+   "mov_tamil_taluk_sup": 0.0235,
+   "mov_tamil_taluk_rad": 0.265,
+   "mov_tamil_taluk_demand": "language_rights",
+   "mov_canara_sup": 0.0017,
+   "mov_canara_rad": 0.227,
+   "mov_canara_demand": "language_rights",
+   "covert_us_lakh": 4.64,
+   "covert_ussr_lakh": 10.7,
+   "cpk_line": 0.293,
+   "boom_gap": 0.0,
+   "bust_distress": 0.0,
+   "charisma_cpk": 0.8,
+   "politics_growth_per_head": 0.0009,
+   "leg_sittings": 0,
+   "leg_bills_introduced": 0,
+   "leg_bills_passed_assembly": 0,
+   "leg_acts": 4,
+   "leg_acts_major": 0,
+   "leg_ordinances": 0,
+   "leg_ordinances_lapsed": 2,
+   "leg_divisions": 0,
+   "leg_walkouts": 0,
+   "leg_adjournment_notices": 0,
+   "leg_adjournment_admitted": 0,
+   "leg_questions_notices": 0,
+   "leg_questions_oral": 0,
+   "leg_calling_attention": 0,
+   "leg_no_confidence": 0,
+   "leg_disorder": 0,
+   "leg_suspensions": 0,
+   "leg_amendments_moved": 0,
+   "leg_amendments_adopted": 0,
+   "leg_cut_motions": 0,
+   "leg_pmb_introduced": 0,
+   "leg_resolutions": 0,
+   "rbk_cover_months": 6.9161,
+   "ledger_gov_net_lending_lakh": -21.84,
+   "ledger_rbk_reserves_lakh": 5729.7,
+   "ledger_fund_lakh": 274.6,
+   "acc_trade_balance_lakh": -24.52,
+   "acc_current_account_lakh": 53.26,
+   "acc_gov_net_lending_lakh": -21.84,
+   "acc_hh_balance_lakh": 219.85,
+   "acc_bop_residual_lakh": -0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "by_engine": {
+   "canon": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "params": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "drivers": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DR1",
+     "A-DR2",
+     "A-DR3"
+    ],
+    "due": []
+   },
+   "climate": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "rain-month",
+     "ne-monsoon",
+     "hz-disaster"
+    ]
+   },
+   "festivals": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "labour": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-1",
+     "A-LB-2",
+     "A-LB-3",
+     "A-LB-4",
+     "A-LB-5",
+     "A-LB-6",
+     "A-LB-7",
+     "A-LB-8",
+     "A-LB-9",
+     "A-LB-10"
+    ],
+    "due": [
+     "hz-strike"
+    ]
+   },
+   "government": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-GV1",
+     "A-GV2",
+     "A-GV10",
+     "A-GV11",
+     "A-EQ1"
+    ],
+    "due": [
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "foreign": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FO1",
+     "A-FO2",
+     "A-FO3",
+     "A-NG10",
+     "A-NG11",
+     "A-NG12",
+     "A-NG13",
+     "A-NG14"
+    ],
+    "due": [
+     "world-feed",
+     "sl-memberships"
+    ]
+   },
+   "builds": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-WE1",
+     "A-WE2",
+     "A-WE3",
+     "A-WE4",
+     "A-WE5",
+     "A-WE6"
+    ],
+    "due": []
+   },
+   "disasters": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-DS-1",
+     "A-DS-2",
+     "A-DS-3",
+     "A-DS-4",
+     "A-DS-7",
+     "A-DS-9"
+    ],
+    "due": []
+   },
+   "negotiations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG1",
+     "A-NG2",
+     "A-NG4"
+    ],
+    "due": []
+   },
+   "effects": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NG5"
+    ],
+    "due": []
+   },
+   "econ_plan": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "rbk_policy": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-RB-2"
+    ],
+    "due": []
+   },
+   "population": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50a"
+    ],
+    "due": []
+   },
+   "society": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "agriculture": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "harvest-mundakan"
+    ]
+   },
+   "agriculture_v2": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "health": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HE-1",
+     "A-HE-2",
+     "A-HE-3"
+    ],
+    "due": [
+     "hz-epidemic"
+    ]
+   },
+   "plantations": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PL-1",
+     "A-PL-2",
+     "A-PL-3",
+     "A-PL-4",
+     "A-PL-5",
+     "A-PL-6",
+     "A-PL-7"
+    ],
+    "due": []
+   },
+   "demography": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "migration": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-MG-1",
+     "A-MG-2",
+     "A-MG-3"
+    ],
+    "due": []
+   },
+   "money": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-BK-1",
+     "A-BK-3",
+     "A-BK-6",
+     "A-BK-6b",
+     "A-BK-7",
+     "A-BK-8",
+     "A-MO6",
+     "A-MO7",
+     "A-MO8"
+    ],
+    "due": [
+     "money",
+     "prices",
+     "hz-bank"
+    ]
+   },
+   "money_v2": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "firms_agent": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FI1",
+     "A-FI2",
+     "A-FI3",
+     "A-FI4",
+     "A-FI5",
+     "A-FI-L1",
+     "A-FI-L2",
+     "A-FI-L3",
+     "A-FI-L4",
+     "A-FI-L5",
+     "A-FI-L6",
+     "A-FI-L7",
+     "A-FI-L8",
+     "A-FI-L9"
+    ],
+    "due": []
+   },
+   "commodities": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-M50d",
+     "A-CM1",
+     "A-CM2"
+    ],
+    "due": []
+   },
+   "exchanges": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EX1",
+     "A-EX2",
+     "A-EX3",
+     "A-EX4",
+     "A-EX5",
+     "A-EX6",
+     "A-EX7",
+     "A-EX8"
+    ],
+    "due": []
+   },
+   "econ_m": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EM2b",
+     "A-EM3"
+    ],
+    "due": []
+   },
+   "capacity_state": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SC1",
+     "A-SC2",
+     "A-SC3",
+     "A-SC4",
+     "A-SC5",
+     "A-SC6"
+    ],
+    "due": []
+   },
+   "development": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-51c",
+     "A-51d",
+     "A-51g"
+    ],
+    "due": []
+   },
+   "econ": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": [
+     "trade",
+     "gdp-flash",
+     "hz-founding",
+     "hz-strike"
+    ]
+   },
+   "capacity": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-FC-1",
+     "A-FC-2",
+     "A-FC-3",
+     "A-FC-4",
+     "A-EM-W02"
+    ],
+    "due": []
+   },
+   "transport": {
+    "mode": "native",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "community": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-CO1",
+     "A-CO2",
+     "A-CO3"
+    ],
+    "due": [
+     "sl-communal",
+     "christmas",
+     "sabarimala"
+    ]
+   },
+   "hazards": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HZ13",
+     "A-L13"
+    ],
+    "due": []
+   },
+   "sport": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-SP1",
+     "A-SP2",
+     "A-SP3",
+     "A-SP4"
+    ],
+    "due": []
+   },
+   "people": {
+    "mode": "off",
+    "stepped": false,
+    "assumptions": [],
+    "due": []
+   },
+   "actors": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-NE-C1",
+     "A-NE-L1",
+     "A-NE-S3",
+     "A-NE-F1"
+    ],
+    "due": []
+   },
+   "flows": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PF1"
+    ],
+    "due": []
+   },
+   "households": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-HH-1",
+     "A-HH-2",
+     "A-HH-3",
+     "A-HH-5",
+     "A-HH-7"
+    ],
+    "due": []
+   },
+   "imports": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-TR-3"
+    ],
+    "due": []
+   },
+   "phase3": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EC-P3-1",
+     "A-EC-P3-2",
+     "A-EC-P3-3",
+     "A-EC-P3-4"
+    ],
+    "due": []
+   },
+   "phase4": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-LB-P4-1",
+     "A-LB-P4-2",
+     "A-LB-P4-3",
+     "A-LB-P4-5"
+    ],
+    "due": []
+   },
+   "identity": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-ID1",
+     "A-ID2",
+     "A-ID3",
+     "A-ID4",
+     "A-ID5",
+     "A-ID6"
+    ],
+    "due": []
+   },
+   "politics": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-PO-N1",
+     "A-PO-N2",
+     "A-PO-N3",
+     "A-PO-E1",
+     "A-RG1",
+     "A-J2a",
+     "A-J1a",
+     "A-J1e",
+     "A-PO-B1",
+     "A-PO-C1",
+     "A-PO-C2",
+     "A-PO-C5"
+    ],
+    "due": [
+     "sl-cold-war",
+     "approval",
+     "hz-government",
+     "hz-party"
+    ]
+   },
+   "legislature": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": [
+     "sl-tenancy",
+     "sl-constitution",
+     "legislature-business"
+    ]
+   },
+   "rbk": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [
+     "A-EC31"
+    ],
+    "due": []
+   },
+   "ledger": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   },
+   "accounts": {
+    "mode": "native",
+    "stepped": true,
+    "assumptions": [],
+    "due": []
+   }
+  },
+  "posts": [
+   {
+    "kind": "interest:market_loans",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 5.793585,
+    "engine": "government"
+   },
+   {
+    "kind": "repay",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 14.483962,
+    "instrument": "gov_debt_dom",
+    "direction": "decrease",
+    "ref": "financing:market_amortisation",
+    "engine": "government"
+   },
+   {
+    "kind": "interest:ways_means",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 0.820264,
+    "engine": "government"
+   },
+   {
+    "kind": "interest:ways_means",
+    "frm": "gov",
+    "to": "rbk",
+    "amount_lakh": 0.223068,
+    "engine": "government"
+   },
+   {
+    "kind": "import",
+    "frm": "hh",
+    "to": "row",
+    "amount_lakh": 5.218296,
+    "ref": "financing:monetary_leak",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 64.104167,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:market",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 3.308333,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:ways_and_means",
+    "engine": "government"
+   },
+   {
+    "kind": "loan",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 9.062554,
+    "instrument": "gov_debt_dom",
+    "direction": "increase",
+    "ref": "financing:monetised",
+    "engine": "government"
+   },
+   {
+    "kind": "import",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 25.63824027432429,
+    "good": "rice",
+    "partner": "rest_of_world",
+    "engine": "agriculture"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 20.976742042628963,
+    "good": "rice",
+    "partner": "india",
+    "engine": "agriculture"
+   },
+   {
+    "kind": "sales:ration",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 314.716578,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "trade:ration_procurement",
+    "frm": "gov",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 282.773875,
+    "engine": "agriculture"
+   },
+   {
+    "kind": "bank_credit",
+    "frm": "bank",
+    "to": "firm",
+    "amount_lakh": 31.063618888215615,
+    "instrument": "loans",
+    "direction": "increase",
+    "engine": "money"
+   },
+   {
+    "kind": "interest:bank_loans",
+    "frm": "firm",
+    "to": "bank",
+    "amount_lakh": 8.597484230016967,
+    "engine": "money"
+   },
+   {
+    "kind": "interest:bank_deposits",
+    "frm": "bank",
+    "to": "hh",
+    "amount_lakh": 7.521996763722558,
+    "engine": "money"
+   },
+   {
+    "kind": "wage:firms_agent",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 3.45,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "sales:firms_agent",
+    "frm": "hh",
+    "to": "firm",
+    "amount_lakh": 2.76,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "gov_purchase:firms_agent",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.833333,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "wage:firms_agent",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 6.09,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "sales:firms_agent",
+    "frm": "hh",
+    "to": "firm",
+    "amount_lakh": 4.872,
+    "engine": "firms_agent"
+   },
+   {
+    "kind": "fund_release",
+    "frm": "rbk",
+    "to": "gov",
+    "amount_lakh": 1.715809005551391,
+    "sub": {
+     "frm_sub": "stabilisation_fund",
+     "to_sub": "stabilisation_fund"
+    },
+    "instrument": "fund",
+    "direction": "decrease",
+    "engine": "commodities"
+   },
+   {
+    "kind": "transfer:fund_release",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 1.715809005551391,
+    "engine": "commodities"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 743.4088384287396,
+    "sector": "rice_food",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 444.02096862844706,
+    "sector": "plantations",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 422.1993447257977,
+    "sector": "coconut_coir",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 129.96219324509624,
+    "sector": "cashew",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 17.996581356128296,
+    "sector": "fisheries",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 35.620852202833746,
+    "sector": "forestry_mining",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 213.7491547101252,
+    "sector": "other_traditional",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 31.966594843006842,
+    "sector": "modern_mfg",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 38.91827117100035,
+    "sector": "construction_utilities",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 444.02454672127016,
+    "sector": "trade_transport_tourism",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:private",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 56.14632549296391,
+    "sector": "finance_realestate",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "wage:public",
+    "frm": "gov",
+    "to": "hh",
+    "amount_lakh": 149.84519068309058,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:direct",
+    "frm": "hh",
+    "to": "gov",
+    "amount_lakh": 30.10167766831806,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:indirect",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 219.07996456973174,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:budget",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 99.89679378872705,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "tax:state_enterprises",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 6.673465353249158,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "services:foreign",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 3.083252236123481,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 32.94573779504243,
+    "sector": "plantations",
+    "good": "pepper",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 66.88983128084374,
+    "sector": "plantations",
+    "good": "pepper",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 57.215047502833784,
+    "sector": "coconut_coir",
+    "good": "coconut_oil",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.1676540306700771,
+    "sector": "coconut_coir",
+    "good": "coconut_oil",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 11.284237031762228,
+    "sector": "coconut_coir",
+    "good": "copra",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.23029055166861692,
+    "sector": "coconut_coir",
+    "good": "copra",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 18.52025402837976,
+    "sector": "coconut_coir",
+    "good": "coir",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 104.94810616081864,
+    "sector": "coconut_coir",
+    "good": "coir",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 77.37440154445764,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.628934769357003,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 2.4434021540355046,
+    "sector": "plantations",
+    "good": "rubber",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 42.882812189340605,
+    "sector": "plantations",
+    "good": "tea",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 100.0598951084614,
+    "sector": "plantations",
+    "good": "tea",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 14.569974843245575,
+    "sector": "cashew",
+    "good": "cashew",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 131.12977358921017,
+    "sector": "cashew",
+    "good": "cashew",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 3.2393846441030925,
+    "sector": "fisheries",
+    "good": "fish",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 2.1595897627353953,
+    "sector": "fisheries",
+    "good": "fish",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 5.257825492929228,
+    "sector": "plantations",
+    "good": "coffee",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.5842028325476919,
+    "sector": "plantations",
+    "good": "coffee",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 8.288391414397678,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.3813985690662798,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.3813985690662798,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "gulf",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 16.576782828795356,
+    "sector": "plantations",
+    "good": "cardamom",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 14.430681480424532,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.1100524215711178,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.660314529426706,
+    "sector": "plantations",
+    "good": "spices_other",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 90.27389625409782,
+    "sector": "coconut_coir",
+    "good": "coconut_other",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.8423244133489354,
+    "sector": "coconut_coir",
+    "good": "coconut_other",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.4117533965100755,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.4007345872818797,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.202203761845639,
+    "sector": "forestry_mining",
+    "good": "timber",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.8923577732755426,
+    "sector": "forestry_mining",
+    "good": "mineral_sands",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 17.031219959479884,
+    "sector": "forestry_mining",
+    "good": "mineral_sands",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 25.649898565215025,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 10.68745773550626,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 6.412474641303756,
+    "sector": "other_traditional",
+    "good": "traditional_mfg",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 1.2120667211306762,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "india",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.18647180325087326,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "ceylon",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.09323590162543663,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "gulf",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "export",
+    "frm": "row",
+    "to": "firm",
+    "amount_lakh": 0.3729436065017465,
+    "sector": "modern_mfg",
+    "good": "manufactures",
+    "partner": "rest_of_world",
+    "engine": "econ_m"
+   },
+   {
+    "kind": "transfer:remittance",
+    "frm": "row",
+    "to": "hh",
+    "amount_lakh": 88.7572631076967,
+    "engine": "econ_m"
+   },
+   {
+    "kind": "gov_purchase:development",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 14.233981811976076,
+    "engine": "development"
+   },
+   {
+    "kind": "interest:external_debt",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 7.892968510874604,
+    "engine": "development"
+   },
+   {
+    "kind": "repay",
+    "frm": "gov",
+    "to": "row",
+    "amount_lakh": 5.3704493192738525,
+    "instrument": "gov_debt_ext",
+    "direction": "decrease",
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 3.0626842192371173,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "edu_health",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 3.0626842192371173,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 11.171297592738958,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "industry_jv",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:spend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 11.171297592738958,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:overdraft",
+    "frm": "gov",
+    "to": "bank",
+    "amount_lakh": 0.10283387580904906,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:overdraft",
+    "frm": "bank",
+    "to": "gov",
+    "amount_lakh": 0.10283387580904906,
+    "instrument": "deposits",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "industry_jv"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "loan:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "loans",
+    "direction": "increase",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_lend_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 2.5,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "development_fund",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "repay:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 1.2476656334362093,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "interest:private_credit",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 0.43668297170267323,
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts",
+    "frm": "firm",
+    "to": "gov",
+    "amount_lakh": 1.6843486051388825,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "private_credit"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "dev_deposit:private_receipts_bank",
+    "frm": "bank",
+    "to": "bank",
+    "amount_lakh": 1.6843486051388825,
+    "instrument": "deposits",
+    "direction": "transfer",
+    "sub": {
+     "frm_sub": "main",
+     "to_sub": "development_fund"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.2626664491444651,
+    "instrument": "loans",
+    "direction": "decrease",
+    "sub": {
+     "frm_sub": "private_credit",
+     "to_sub": "main"
+    },
+    "engine": "development"
+   },
+   {
+    "kind": "default:private_credit",
+    "frm": "gov",
+    "to": "firm",
+    "amount_lakh": 0.2626664491444651,
+    "capital": true,
+    "engine": "development"
+   },
+   {
+    "kind": "consumption:rice",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 845.347493,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:rice",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 211.336873,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "rice_food",
+    "amount_lakh": 497.915954,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "fisheries",
+    "amount_lakh": 186.718483,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "coconut_coir",
+    "amount_lakh": 186.718483,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "plantations",
+    "amount_lakh": 62.239494,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other_food",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 311.197471,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "other_traditional",
+    "amount_lakh": 192.210656,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 115.326393,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:clothing",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 76.884262,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "forestry_mining",
+    "amount_lakh": 119.822124,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "construction_utilities",
+    "amount_lakh": 47.92885,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 23.964425,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:fuel_light",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 47.92885,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:housing_services",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "finance_realestate",
+    "amount_lakh": 444.780936,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:housing_services",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "construction_utilities",
+    "amount_lakh": 111.195234,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "trade_transport_tourism",
+    "amount_lakh": 384.654281,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "modern_mfg",
+    "amount_lakh": 153.861712,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "other_traditional",
+    "amount_lakh": 153.861712,
+    "engine": "households"
+   },
+   {
+    "kind": "consumption:other",
+    "frm": "hh",
+    "to": "firm",
+    "sector": "finance_realestate",
+    "amount_lakh": 76.930856,
+    "engine": "households"
+   },
+   {
+    "kind": "profit:drawings",
+    "frm": "firm",
+    "to": "hh",
+    "amount_lakh": 1992.94804,
+    "engine": "households"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 55.4094566299935,
+    "good": "sugar",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 6.1566062922215,
+    "good": "sugar",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 142.48188669080096,
+    "good": "other_food",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 11.873490557566749,
+    "good": "other_food",
+    "partner": "ceylon",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 83.11443390296724,
+    "good": "other_food",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 116.21271507464162,
+    "good": "cloth",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 29.053178768660405,
+    "good": "cloth",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 10.6245319217154,
+    "good": "kerosene_fuel",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 24.790574484002597,
+    "good": "kerosene_fuel",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 11.5226312613,
+    "good": "fuel_inputs",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 26.8861396097,
+    "good": "fuel_inputs",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 72.109121205,
+    "good": "raw_cashew",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 35.278098399459644,
+    "good": "machinery",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 52.91714759918947,
+    "good": "machinery",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 32.264681779200004,
+    "good": "intermediates",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 21.509787852800002,
+    "good": "intermediates",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 70.68003171473477,
+    "good": "other_consumer",
+    "partner": "india",
+    "engine": "imports"
+   },
+   {
+    "kind": "import",
+    "frm": "firm",
+    "to": "row",
+    "amount_lakh": 57.82911685751026,
+    "good": "other_consumer",
+    "partner": "rest_of_world",
+    "engine": "imports"
+   }
+  ],
+  "handled": [
+   {
+    "event": "ev-1956-11-government-0001",
+    "engine": "params"
+   },
+   {
+    "event": "ev-1956-11-government-0001",
+    "engine": "foreign"
+   },
+   {
+    "event": "ev-1956-11-hazards-0001",
+    "engine": "actors"
+   },
+   {
+    "event": "ev-1956-12-labour-0001",
+    "engine": "politics"
+   },
+   {
+    "event": "ev-1956-12-government-0001",
+    "engine": "politics"
+   }
+  ],
+  "bus": [
+   {
+    "id": "ev-1956-12-labour-0001",
+    "kind": "wage_settlement",
+    "date": {
+     "y": 1956,
+     "m": 12,
+     "day": 1
+    },
+    "source": "labour",
+    "section": "economy",
+    "importance": "medium",
+    "size": {
+     "workers": 475800,
+     "pct_increase": 2.84
+    },
+    "sector": "public service (Travancore-Cochin)",
+    "struck": false,
+    "unit": "public",
+    "demand_pct": 3.89,
+    "offer_pct": 2.4,
+    "gap_pct": 1.49,
+    "p_fail": 0.1282,
+    "militancy": 0.3,
+    "price_rise_pct": 4.78,
+    "capacity": 1.003
+   },
+   {
+    "id": "ev-1956-12-government-0001",
+    "kind": "policy_adopted",
+    "date": {
+     "y": 1956,
+     "m": 12,
+     "day": 1
+    },
+    "source": "government",
+    "section": "government",
+    "importance": "notable",
+    "size": {
+     "budget_lakh": 20.0
+    },
+    "policy": "family.disaster_relief.relief",
+    "title": "Relief after a disaster",
+    "instrument": [],
+    "new_params": [],
+    "politics": null,
+    "ramp": 1.0
    }
   ]
  }

@@ -316,7 +316,15 @@
   "kerala_tenants_fixity_of_tenure_bill_1956_communist_party_1956-08-17",
   "kerala_beedi_workers_welfare_bill_1956_communist_party_1956-08-17",
   "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
-  "kerala_weights_and_measures_bill_1956"
+  "kerala_weights_and_measures_bill_1956",
+  "kerala_fisheries_amendment_bill_1956",
+  "kerala_electricity_supply_amendment_bill_1956",
+  "kerala_factories_amendment_bill_1956",
+  "kerala_irrigation_amendment_bill_1956",
+  "kerala_hindu_religious_endowments_amendment_bill_1956",
+  "kerala_ports_second_amendment_bill_1956",
+  "kerala_appropriation_no_3_bill_1956",
+  "kerala_hoarding_prevention_bill_1956_communist_party_1956-11-16"
  ],
  "session": null,
  "sessions": [
@@ -3461,6 +3469,81 @@
     ]
    },
    "special": false
+  },
+  {
+   "id": "1956-winter",
+   "kind": "winter",
+   "name": "November–December session, 1956",
+   "dates": [
+    "1956-11-05",
+    "1956-11-06",
+    "1956-11-07",
+    "1956-11-08",
+    "1956-11-09",
+    "1956-11-12",
+    "1956-11-13",
+    "1956-11-14",
+    "1956-11-15",
+    "1956-11-16",
+    "1956-11-19",
+    "1956-11-20",
+    "1956-11-21",
+    "1956-11-22",
+    "1956-11-23",
+    "1956-11-26",
+    "1956-11-27"
+   ],
+   "i": 17,
+   "year": 1956,
+   "address": false,
+   "reserved": {
+    "6": "supplementary",
+    "7": "supp_appropriation"
+   },
+   "budget": null,
+   "nc_sitting": 5,
+   "privilege_sitting": -1,
+   "stats": {
+    "walkouts": 0,
+    "disorder": 0,
+    "divisions": 9,
+    "adj_notices": 8,
+    "adj_admitted": 0,
+    "questions": 1290,
+    "oral": 145,
+    "topics": {
+     "land": 608,
+     "wages": 112,
+     "prices": 68,
+     "jobs": 54,
+     "caste": 209,
+     "language": 3,
+     "religion": 53,
+     "corruption": 166,
+     "crown": 10,
+     "india": 7
+    },
+    "disorder_p": [
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361,
+     0.0361
+    ]
+   },
+   "special": false
   }
  ],
  "ordinances": [
@@ -3928,8 +4011,8 @@
    "no": "Ordinance 6 of 1956",
    "iso": "1956-09-01",
    "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
-   "status": "in_force",
-   "lapse_iso": "",
+   "status": "lapsed",
+   "lapse_iso": "1956-12-17",
    "routine": true
   },
   {
@@ -3937,8 +4020,8 @@
    "no": "Ordinance 7 of 1956",
    "iso": "1956-10-19",
    "bill": "kerala_weights_and_measures_bill_1956",
-   "status": "in_force",
-   "lapse_iso": "",
+   "status": "lapsed",
+   "lapse_iso": "1956-12-17",
    "routine": true
   }
  ],
@@ -6226,6 +6309,60 @@
    "bill": "kerala_entertainment_tax_second_amendment_bill_1956",
    "routine": true,
    "kind": "government"
+  },
+  {
+   "no": 19,
+   "year": 1956,
+   "title": "Kerala Ports (Second Amendment) Act 1956",
+   "iso": "1956-11-19",
+   "bill": "kerala_ports_second_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 20,
+   "year": 1956,
+   "title": "Kerala Appropriation (No. 3) Act 1956",
+   "iso": "1956-11-26",
+   "bill": "kerala_appropriation_no_3_bill_1956",
+   "routine": false,
+   "kind": "appropriation"
+  },
+  {
+   "no": 21,
+   "year": 1956,
+   "title": "Kerala Factories (Amendment) Act 1956",
+   "iso": "1956-12-02",
+   "bill": "kerala_factories_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 22,
+   "year": 1956,
+   "title": "Kerala Fisheries (Amendment) Act 1956",
+   "iso": "1956-12-02",
+   "bill": "kerala_fisheries_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 23,
+   "year": 1956,
+   "title": "Kerala Irrigation (Amendment) Act 1956",
+   "iso": "1956-12-05",
+   "bill": "kerala_irrigation_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
+  },
+  {
+   "no": 24,
+   "year": 1956,
+   "title": "Kerala Electricity Supply (Amendment) Act 1956",
+   "iso": "1956-12-09",
+   "bill": "kerala_electricity_supply_amendment_bill_1956",
+   "routine": true,
+   "kind": "government"
   }
  ],
  "counters": {
@@ -6239,7 +6376,7 @@
    "1953": 29,
    "1954": 36,
    "1955": 31,
-   "1956": 18
+   "1956": 24
   },
   "ord": {
    "1947": 2,
@@ -7076,28 +7213,28 @@
    "resolutions": 6
   },
   "1956": {
-   "sittings": 39,
-   "bills_introduced": 15,
-   "bills_passed_assembly": 18,
-   "acts": 18,
+   "sittings": 56,
+   "bills_introduced": 23,
+   "bills_passed_assembly": 24,
+   "acts": 24,
    "acts_major": 1,
    "ordinances": 7,
-   "ordinances_lapsed": 0,
-   "divisions": 57,
+   "ordinances_lapsed": 2,
+   "divisions": 66,
    "walkouts": 1,
-   "adjournment_notices": 14,
+   "adjournment_notices": 22,
    "adjournment_admitted": 0,
-   "questions_notices": 2765,
-   "questions_oral": 327,
-   "calling_attention": 15,
-   "no_confidence": 0,
+   "questions_notices": 4055,
+   "questions_oral": 472,
+   "calling_attention": 23,
+   "no_confidence": 1,
    "disorder": 3,
    "suspensions": 0,
-   "amendments_moved": 40,
-   "amendments_adopted": 8,
+   "amendments_moved": 46,
+   "amendments_adopted": 9,
    "cut_motions": 227,
-   "pmb_introduced": 3,
-   "resolutions": 2
+   "pmb_introduced": 4,
+   "resolutions": 3
   }
  },
  "proposals": [
@@ -7355,6 +7492,42 @@
     "value": {
      "lag_months": 2
     }
+   },
+   "note": "the run continues on the recommended branch, pending approval"
+  },
+  {
+   "id": "leg-government_defeat-1956-11-05-13",
+   "kind": "government_defeat",
+   "iso": "1956-11-05",
+   "date": "5 November",
+   "p": 1.0,
+   "text": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72–74 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "run_id": "world-run",
+   "shock": {
+    "id": "leg-government_defeat-1956-11-05-13",
+    "engine": "legislature",
+    "approved": false,
+    "reason": "The government is defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (lost 72–74 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "type": "government_defeat",
+    "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956"
+   },
+   "note": "the run continues on the recommended branch, pending approval"
+  },
+  {
+   "id": "leg-government_defeat-1956-11-06-14",
+   "kind": "government_defeat",
+   "iso": "1956-11-06",
+   "date": "6 November",
+   "p": 1.0,
+   "text": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74–76 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "run_id": "world-run",
+   "shock": {
+    "id": "leg-government_defeat-1956-11-06-14",
+    "engine": "legislature",
+    "approved": false,
+    "reason": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74–76 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "type": "government_defeat",
+    "bill": "kerala_weights_and_measures_bill_1956"
    },
    "note": "the run continues on the recommended branch, pending approval"
   }
@@ -7623,15 +7796,22 @@
    "Kerala Beedi Workers' Welfare",
    "Kerala District Boards (Amendment)",
    "Kerala District Boards (Second Amendment)",
+   "Kerala Electricity Supply (Amendment)",
    "Kerala Entertainment Tax (Amendment)",
    "Kerala Entertainment Tax (Second Amendment)",
+   "Kerala Factories (Amendment)",
+   "Kerala Fisheries (Amendment)",
    "Kerala Forest (Amendment)",
    "Kerala General Sales Tax (Amendment)",
    "Kerala General Sales Tax (Second Amendment)",
+   "Kerala Hindu Religious Endowments (Amendment)",
+   "Kerala Hoarding Prevention",
+   "Kerala Irrigation (Amendment)",
    "Kerala Land Tax (Amendment)",
    "Kerala Motor Vehicles Taxation (Amendment)",
    "Kerala Motor Vehicles Taxation (Second Amendment)",
    "Kerala Ports (Amendment)",
+   "Kerala Ports (Second Amendment)",
    "Kerala Prisons (Amendment)",
    "Kerala Prisons (Second Amendment)",
    "Kerala Public Health (Amendment)",
@@ -7670,7 +7850,8 @@
   "1955-budget",
   "1955-winter",
   "1956-spring",
-  "1956-budget"
+  "1956-budget",
+  "1956-winter"
  ],
  "start_iso": "1947-08-16",
  "first_budget_year": 1948,
@@ -14050,6 +14231,197 @@
    "n": 33,
    "business": "government",
    "items": []
+  },
+  {
+   "iso": "1956-11-05",
+   "session": "1956-winter",
+   "n": 1,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-11-06",
+   "session": "1956-winter",
+   "n": 2,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-07",
+   "session": "1956-winter",
+   "n": 3,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-08",
+   "session": "1956-winter",
+   "n": 4,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 2
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-09",
+   "session": "1956-winter",
+   "n": 5,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "ttnc",
+     "walkout": false
+    },
+    {
+     "adjournment_refused": "caste",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-12",
+   "session": "1956-winter",
+   "n": 6,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "corruption",
+     "party": "muslim_league",
+     "walkout": false
+    },
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-13",
+   "session": "1956-winter",
+   "n": 7,
+   "business": "supplementary",
+   "items": [
+    {
+     "adjournment_refused": "land",
+     "party": "kerala_socialist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-14",
+   "session": "1956-winter",
+   "n": 8,
+   "business": "supp_appropriation",
+   "items": []
+  },
+  {
+   "iso": "1956-11-15",
+   "session": "1956-winter",
+   "n": 9,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-11-16",
+   "session": "1956-winter",
+   "n": 10,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "caste",
+     "party": "kerala_socialist_party",
+     "walkout": false
+    },
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-19",
+   "session": "1956-winter",
+   "n": 11,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "corruption",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-20",
+   "session": "1956-winter",
+   "n": 12,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-21",
+   "session": "1956-winter",
+   "n": 13,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-11-22",
+   "session": "1956-winter",
+   "n": 14,
+   "business": "government",
+   "items": []
+  },
+  {
+   "iso": "1956-11-23",
+   "session": "1956-winter",
+   "n": 15,
+   "business": "government",
+   "items": [
+    {
+     "calling_attention": 1
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-26",
+   "session": "1956-winter",
+   "n": 16,
+   "business": "government",
+   "items": [
+    {
+     "adjournment_refused": "wages",
+     "party": "communist_party",
+     "walkout": false
+    },
+    {
+     "adjournment_refused": "land",
+     "party": "communist_party",
+     "walkout": false
+    }
+   ]
+  },
+  {
+   "iso": "1956-11-27",
+   "session": "1956-winter",
+   "n": 17,
+   "business": "government",
+   "items": []
   }
  ],
  "address_done": [
@@ -14951,20 +15323,20 @@
   ]
  },
  "house": {
-  "year": 1956.1666666666665,
+  "year": 1956.8333333333333,
   "parties": {
    "kerala_state_congress": {
     "name": "Kerala State Congress",
     "short": "KSC",
     "pos": [
-     0.2307,
-     0.2901,
-     0.3601,
-     0.1791,
-     0.097,
-     0.0491
+     0.2383,
+     0.2927,
+     0.3583,
+     0.1751,
+     0.0965,
+     0.0438
     ],
-    "seats": 88,
+    "seats": 82,
     "gov": true,
     "leader": "Pattom A. Thanu Pillai",
     "line": "parliamentary"
@@ -15057,25 +15429,41 @@
     "gov": false,
     "leader": "",
     "line": "parliamentary"
+   },
+   "kerala_socialist_party": {
+    "name": "Kerala Socialist Party",
+    "short": "KSP",
+    "pos": [
+     0.5141,
+     0.2837,
+     0.353,
+     0.1777,
+     0.0953,
+     0.0468
+    ],
+    "seats": 6,
+    "gov": false,
+    "leader": "",
+    "line": "parliamentary"
    }
   },
   "gov": [
    "kerala_state_congress"
   ],
   "pm": "Pattom A. Thanu Pillai",
-  "approval": 0.319,
-  "unrest": 0.0408,
+  "approval": 0.32,
+  "unrest": 0.0393,
   "grievance": {
-   "land": 0.09672232723158126,
-   "wages": 0.03311472883019734,
-   "prices": 0.042136906496069555,
-   "jobs": 0.05132539963888874,
+   "land": 0.09060529827760891,
+   "wages": 0.02818980976687867,
+   "prices": 0.03566325826136583,
+   "jobs": 0.05255376476665757,
    "caste": 0.08845231000415592,
-   "language": 0.004693939554189133,
-   "religion": 0.025427152706265912,
-   "corruption": 0.13554036235424424,
-   "crown": 0.013045804776529663,
-   "india": 0.0059131093736115165
+   "language": 0.003973351740543478,
+   "religion": 0.024593985584044735,
+   "corruption": 0.14533613479630006,
+   "crown": 0.013041511475532981,
+   "india": 0.005005349343540803
   },
   "agenda": [
    "corruption",
@@ -15085,38 +15473,38 @@
   ],
   "movements": {
    "land-1948": {
-    "support": 0.02292511590491786,
-    "radicalism": 0.4740127289531718,
+    "support": 0.02096934453438522,
+    "radicalism": 0.45495438088648915,
     "status": "active"
    },
    "wages-1948": {
-    "support": 0.004518448586032543,
-    "radicalism": 0.220943334080634,
+    "support": 0.0043380057439264715,
+    "radicalism": 0.20234194901610453,
     "status": "active"
    },
    "tamil_taluk": {
-    "support": 0.024538480258070185,
-    "radicalism": 0.2677259846687817,
+    "support": 0.023722564290645825,
+    "radicalism": 0.26476553788603385,
     "status": "active"
    },
    "canara": {
-    "support": 0.0016745425899266316,
-    "radicalism": 0.20990806236207377,
+    "support": 0.0016657435580800096,
+    "radicalism": 0.22364280055638763,
     "status": "active"
    },
    "agri-labour-1955": {
-    "support": 0.0674556770336688,
-    "radicalism": 0.3271005504222035,
+    "support": 0.055636286475491216,
+    "radicalism": 0.2871320765628602,
     "status": "active"
    },
    "students-1955": {
-    "support": 0.02838183743878114,
-    "radicalism": 0.25829114167362305,
+    "support": 0.030771820388096217,
+    "radicalism": 0.23677238274874868,
     "status": "active"
    },
    "raksha-1955": {
-    "support": 0.0023103922149580046,
-    "radicalism": 0.18880396936292324,
+    "support": 0.002795491476781978,
+    "radicalism": 0.17955708828608266,
     "status": "active"
    }
   },
@@ -15924,12 +16312,12 @@
   ],
   "council_mode": "senate",
   "electorate_mean": [
-   0.2903,
-   0.1676,
-   0.0856,
-   0.1412,
-   -0.0119,
-   0.0765
+   0.2965,
+   0.1724,
+   0.0846,
+   0.1363,
+   -0.0123,
+   0.0694
   ],
   "speaker_pid": "P00287",
   "members": [
@@ -15941,12 +16329,12 @@
     "community": "muslim",
     "division": "canara",
     "pos": [
-     0.0865,
-     -0.2942,
-     -0.5084,
-     0.1839,
-     -0.1511,
-     0.0157
+     0.0867,
+     -0.2922,
+     -0.5062,
+     0.1815,
+     -0.1533,
+     0.0147
     ],
     "real": false,
     "minister": "",
@@ -15960,12 +16348,12 @@
     "community": "muslim",
     "division": "canara",
     "pos": [
-     0.0795,
-     -0.3047,
-     -0.515,
-     0.1872,
-     -0.1565,
-     0.0284
+     0.0809,
+     -0.3011,
+     -0.5111,
+     0.1858,
+     -0.155,
+     0.0266
     ],
     "real": false,
     "minister": "",
@@ -15979,12 +16367,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6879,
-     0.5702,
-     0.3155,
-     -0.3093,
-     -0.1248,
-     -0.4722
+     0.6842,
+     0.5694,
+     0.3108,
+     -0.3134,
+     -0.1235,
+     -0.4759
     ],
     "real": false,
     "minister": "",
@@ -15998,12 +16386,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5468,
-     0.4861,
-     0.3335,
-     -0.2406,
-     -0.1236,
-     -0.4257
+     0.5526,
+     0.4903,
+     0.3304,
+     -0.2473,
+     -0.1272,
+     -0.4246
     ],
     "real": false,
     "minister": "",
@@ -16017,12 +16405,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5671,
-     0.4807,
-     0.3397,
-     -0.2382,
-     -0.1238,
-     -0.4174
+     0.5689,
+     0.4806,
+     0.3356,
+     -0.2431,
+     -0.1246,
+     -0.4222
     ],
     "real": false,
     "minister": "",
@@ -16036,12 +16424,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5643,
-     0.4731,
-     0.3181,
-     -0.2466,
-     -0.1238,
-     -0.4192
+     0.5668,
+     0.4755,
+     0.317,
+     -0.2508,
+     -0.1293,
+     -0.4228
     ],
     "real": true,
     "minister": "",
@@ -16055,12 +16443,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5748,
-     0.4814,
-     0.3263,
-     -0.2525,
-     -0.1134,
-     -0.42
+     0.5873,
+     0.4857,
+     0.3258,
+     -0.2587,
+     -0.1138,
+     -0.4252
     ],
     "real": false,
     "minister": "",
@@ -16074,12 +16462,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.548,
-     0.4804,
-     0.3354,
-     -0.2485,
-     -0.1178,
-     -0.4208
+     0.5602,
+     0.4824,
+     0.3302,
+     -0.2516,
+     -0.1224,
+     -0.4236
     ],
     "real": false,
     "minister": "",
@@ -16093,12 +16481,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.3084,
-     0.2804,
-     0.2955,
-     0.1507,
-     0.0567,
-     0.0196
+     0.3094,
+     0.2827,
+     0.2985,
+     0.148,
+     0.057,
+     0.0107
     ],
     "real": false,
     "minister": "",
@@ -16112,12 +16500,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6781,
-     0.5468,
-     0.3123,
-     -0.3119,
-     -0.1368,
-     -0.4578
+     0.6786,
+     0.5507,
+     0.3067,
+     -0.3164,
+     -0.1355,
+     -0.4568
     ],
     "real": false,
     "minister": "",
@@ -16131,12 +16519,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.198,
-     0.2195,
-     0.3147,
-     0.1986,
-     0.0794,
-     0.0694
+     0.2073,
+     0.2201,
+     0.3124,
+     0.1959,
+     0.0727,
+     0.0661
     ],
     "real": false,
     "minister": "",
@@ -16150,12 +16538,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5641,
-     0.4797,
-     0.3345,
-     -0.2419,
-     -0.1378,
-     -0.4302
+     0.5667,
+     0.4843,
+     0.3352,
+     -0.2457,
+     -0.1383,
+     -0.4333
     ],
     "real": false,
     "minister": "",
@@ -16169,12 +16557,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5742,
-     0.4872,
-     0.3355,
-     -0.2396,
-     -0.1248,
-     -0.4244
+     0.5831,
+     0.4886,
+     0.3354,
+     -0.2424,
+     -0.1249,
+     -0.424
     ],
     "real": false,
     "minister": "",
@@ -16188,12 +16576,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5658,
-     0.4807,
-     0.3269,
-     -0.2365,
-     -0.114,
-     -0.4157
+     0.5633,
+     0.4858,
+     0.328,
+     -0.2428,
+     -0.1148,
+     -0.4259
     ],
     "real": false,
     "minister": "",
@@ -16207,12 +16595,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6671,
-     0.4573,
-     0.2531,
-     -0.2914,
-     -0.1444,
-     -0.4521
+     0.6609,
+     0.4619,
+     0.2598,
+     -0.2946,
+     -0.1443,
+     -0.4489
     ],
     "real": false,
     "minister": "",
@@ -16226,12 +16614,12 @@
     "community": "christian",
     "division": "malabar",
     "pos": [
-     0.6324,
-     0.5162,
-     0.2928,
-     -0.2861,
-     -0.1335,
-     -0.3897
+     0.6349,
+     0.5181,
+     0.2923,
+     -0.2976,
+     -0.1405,
+     -0.4001
     ],
     "real": false,
     "minister": "",
@@ -16245,12 +16633,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.6113,
-     0.4748,
-     0.328,
-     -0.252,
-     -0.1145,
-     -0.4273
+     0.616,
+     0.4767,
+     0.3262,
+     -0.2584,
+     -0.1198,
+     -0.4356
     ],
     "real": false,
     "minister": "",
@@ -16264,12 +16652,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5487,
-     0.4968,
-     0.3359,
-     -0.2375,
-     -0.1183,
-     -0.4289
+     0.5548,
+     0.4974,
+     0.3342,
+     -0.2457,
+     -0.1201,
+     -0.4328
     ],
     "real": false,
     "minister": "",
@@ -16283,12 +16671,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6886,
-     0.5565,
-     0.294,
-     -0.2902,
-     -0.1257,
-     -0.4646
+     0.6894,
+     0.5626,
+     0.2929,
+     -0.2896,
+     -0.1261,
+     -0.4666
     ],
     "real": false,
     "minister": "",
@@ -16302,12 +16690,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6731,
-     0.5632,
-     0.3044,
-     -0.2967,
-     -0.1269,
-     -0.4592
+     0.6718,
+     0.5647,
+     0.3065,
+     -0.2991,
+     -0.1344,
+     -0.4607
     ],
     "real": false,
     "minister": "",
@@ -16321,12 +16709,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.7782,
-     0.5996,
-     0.2882,
-     -0.3268,
-     -0.1368,
-     -0.4835
+     0.7732,
+     0.6006,
+     0.291,
+     -0.3256,
+     -0.1397,
+     -0.4901
     ],
     "real": false,
     "minister": "",
@@ -16340,12 +16728,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6904,
-     0.5582,
+     0.6848,
+     0.5508,
      0.3091,
-     -0.3098,
-     -0.1392,
-     -0.465
+     -0.3034,
+     -0.1363,
+     -0.463
     ],
     "real": false,
     "minister": "",
@@ -16359,12 +16747,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6027,
-     0.4492,
-     0.2534,
-     -0.2859,
-     -0.1457,
-     -0.4445
+     0.6052,
+     0.4516,
+     0.2514,
+     -0.2866,
+     -0.1487,
+     -0.4471
     ],
     "real": false,
     "minister": "",
@@ -16378,12 +16766,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5578,
-     0.4867,
-     0.3325,
-     -0.2553,
-     -0.1376,
-     -0.4317
+     0.5646,
+     0.4878,
+     0.3271,
+     -0.2535,
+     -0.1408,
+     -0.4397
     ],
     "real": false,
     "minister": "",
@@ -16397,12 +16785,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5356,
-     0.4698,
-     0.3248,
-     -0.2314,
-     -0.1234,
-     -0.4195
+     0.5455,
+     0.4788,
+     0.3203,
+     -0.2363,
+     -0.1274,
+     -0.4141
     ],
     "real": false,
     "minister": "",
@@ -16416,12 +16804,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6512,
-     0.448,
-     0.2347,
-     -0.284,
-     -0.1506,
-     -0.4506
+     0.6499,
+     0.4607,
+     0.2385,
+     -0.2813,
+     -0.153,
+     -0.4528
     ],
     "real": false,
     "minister": "",
@@ -16435,12 +16823,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.163,
-     0.2027,
-     0.3146,
-     0.2054,
-     0.078,
-     0.0565
+     0.1719,
+     0.2142,
+     0.3137,
+     0.197,
+     0.0693,
+     0.0524
     ],
     "real": false,
     "minister": "",
@@ -16454,12 +16842,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.675,
-     0.5488,
-     0.305,
-     -0.3042,
-     -0.126,
-     -0.4623
+     0.6815,
+     0.5482,
+     0.3079,
+     -0.2943,
+     -0.1349,
+     -0.4593
     ],
     "real": false,
     "minister": "",
@@ -16473,12 +16861,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6763,
-     0.5452,
-     0.2873,
-     -0.3046,
-     -0.1196,
-     -0.4675
+     0.6792,
+     0.5468,
+     0.2875,
+     -0.3059,
+     -0.1228,
+     -0.4622
     ],
     "real": false,
     "minister": "",
@@ -16492,12 +16880,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.0892,
-     -0.2654,
-     -0.4862,
-     0.1657,
-     -0.1555,
-     0.0067
+     0.0893,
+     -0.2601,
+     -0.4793,
+     0.1642,
+     -0.1542,
+     -0.0009
     ],
     "real": false,
     "minister": "",
@@ -16511,12 +16899,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.0904,
-     -0.2866,
-     -0.492,
-     0.1648,
-     -0.1573,
-     0.0006
+     0.0869,
+     -0.2837,
+     -0.4946,
+     0.1697,
+     -0.1558,
+     -0.0014
     ],
     "real": false,
     "minister": "",
@@ -16530,12 +16918,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6062,
-     0.4322,
-     0.2269,
-     -0.2913,
-     -0.1428,
-     -0.4465
+     0.6094,
+     0.4352,
+     0.225,
+     -0.2915,
+     -0.1424,
+     -0.4498
     ],
     "real": false,
     "minister": "",
@@ -16549,12 +16937,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.0998,
-     -0.2849,
-     -0.4973,
-     0.169,
-     -0.1415,
-     0.0123
+     0.1062,
+     -0.2809,
+     -0.4888,
+     0.1699,
+     -0.1471,
+     0.008
     ],
     "real": false,
     "minister": "",
@@ -16568,12 +16956,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6353,
-     0.4471,
-     0.2377,
-     -0.2785,
-     -0.1374,
-     -0.4549
+     0.639,
+     0.4505,
+     0.2386,
+     -0.2812,
+     -0.1447,
+     -0.4528
     ],
     "real": false,
     "minister": "",
@@ -16587,12 +16975,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.5979,
-     0.4402,
-     0.2286,
-     -0.2795,
-     -0.1459,
-     -0.4511
+     0.5978,
+     0.4434,
+     0.235,
+     -0.2772,
+     -0.1516,
+     -0.4559
     ],
     "real": false,
     "minister": "",
@@ -16606,12 +16994,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.1174,
-     -0.2863,
-     -0.4944,
-     0.1684,
-     -0.1527,
-     0.0034
+     0.1208,
+     -0.2822,
+     -0.496,
+     0.1737,
+     -0.1513,
+     0.0026
     ],
     "real": false,
     "minister": "",
@@ -16625,12 +17013,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.6228,
-     0.4376,
-     0.2297,
-     -0.2835,
-     -0.1655,
-     -0.4519
+     0.6256,
+     0.4397,
+     0.2345,
+     -0.2843,
+     -0.1591,
+     -0.4505
     ],
     "real": false,
     "minister": "",
@@ -16644,12 +17032,12 @@
     "community": "bonded",
     "division": "canara",
     "pos": [
-     0.3939,
-     0.3193,
-     0.2159,
-     0.1081,
-     0.0548,
-     0.0256
+     0.4004,
+     0.3205,
+     0.2166,
+     0.1115,
+     0.0523,
+     0.0215
     ],
     "real": false,
     "minister": "",
@@ -16663,12 +17051,12 @@
     "community": "christian",
     "division": "canara",
     "pos": [
-     0.1813,
-     0.2241,
-     0.239,
-     0.1868,
-     0.042,
-     0.1103
+     0.1938,
+     0.2342,
+     0.2429,
+     0.1844,
+     0.0466,
+     0.1087
     ],
     "real": false,
     "minister": "",
@@ -16682,12 +17070,12 @@
     "community": "bonded",
     "division": "canara",
     "pos": [
-     0.4035,
-     0.3077,
-     0.2118,
-     0.1306,
-     0.0642,
-     0.0293
+     0.4041,
+     0.3155,
+     0.2101,
+     0.1266,
+     0.0609,
+     0.0204
     ],
     "real": false,
     "minister": "",
@@ -16701,12 +17089,12 @@
     "community": "muslim",
     "division": "canara",
     "pos": [
-     0.2259,
-     0.1671,
-     0.1623,
-     0.166,
-     0.0443,
-     0.0573
+     0.2262,
+     0.174,
+     0.1683,
+     0.1614,
+     0.0481,
+     0.0557
     ],
     "real": false,
     "minister": "",
@@ -16720,12 +17108,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.1109,
-     -0.2703,
-     -0.4807,
-     0.1674,
-     -0.1437,
-     0.0103
+     0.1116,
+     -0.2693,
+     -0.478,
+     0.1677,
+     -0.1417,
+     0.0053
     ],
     "real": false,
     "minister": "",
@@ -16739,12 +17127,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5261,
-     0.4726,
-     0.3116,
-     -0.2356,
-     -0.119,
-     -0.4201
+     0.5323,
+     0.4748,
+     0.3113,
+     -0.2399,
+     -0.1223,
+     -0.4253
     ],
     "real": false,
     "minister": "",
@@ -16758,12 +17146,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6758,
-     0.5478,
-     0.2917,
-     -0.2913,
-     -0.1376,
-     -0.4473
+     0.6708,
+     0.5477,
+     0.2926,
+     -0.2908,
+     -0.1363,
+     -0.4497
     ],
     "real": false,
     "minister": "",
@@ -16777,12 +17165,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.0899,
-     -0.2796,
-     -0.477,
-     0.1741,
-     -0.1378,
-     0.002
+     0.092,
+     -0.2735,
+     -0.4801,
+     0.1751,
+     -0.1383,
+     0.0046
     ],
     "real": false,
     "minister": "",
@@ -16796,12 +17184,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5312,
-     0.4606,
-     0.3293,
-     -0.2416,
-     -0.1222,
-     -0.4185
+     0.5422,
+     0.4639,
+     0.3219,
+     -0.2465,
+     -0.1247,
+     -0.4211
     ],
     "real": false,
     "minister": "",
@@ -16815,12 +17203,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.5382,
-     0.4565,
-     0.3075,
-     -0.2406,
-     -0.1212,
-     -0.4112
+     0.5419,
+     0.4628,
+     0.3039,
+     -0.2442,
+     -0.121,
+     -0.4147
     ],
     "real": false,
     "minister": "",
@@ -16834,12 +17222,12 @@
     "community": "muslim",
     "division": "malabar",
     "pos": [
-     0.0877,
-     -0.2835,
-     -0.4903,
-     0.171,
-     -0.1625,
-     0.0086
+     0.094,
+     -0.2769,
+     -0.4883,
+     0.1743,
+     -0.1576,
+     0.0089
     ],
     "real": false,
     "minister": "",
@@ -16853,12 +17241,12 @@
     "community": "muslim",
     "division": "canara",
     "pos": [
-     0.0746,
-     -0.2943,
-     -0.5474,
-     0.1803,
-     -0.1576,
-     0.0114
+     0.073,
+     -0.2898,
+     -0.5443,
+     0.1806,
+     -0.158,
+     0.0086
     ],
     "real": false,
     "minister": "",
@@ -16872,12 +17260,12 @@
     "community": "muslim",
     "division": "canara",
     "pos": [
-     0.218,
-     0.1577,
-     0.1534,
-     0.1647,
-     0.0359,
-     0.0522
+     0.2209,
+     0.1648,
+     0.1582,
+     0.1644,
+     0.0337,
+     0.0486
     ],
     "real": false,
     "minister": "Health",
@@ -16886,17 +17274,17 @@
    {
     "pid": "P00107",
     "name": "N. Venkatesha Pai",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Puttur",
     "community": "avarna",
     "division": "canara",
     "pos": [
-     0.2871,
-     0.2883,
-     0.2473,
-     0.1467,
-     0.0564,
-     0.0306
+     0.468,
+     0.2876,
+     0.2462,
+     0.147,
+     0.0589,
+     0.0291
     ],
     "real": false,
     "minister": "",
@@ -16910,12 +17298,12 @@
     "community": "bonded",
     "division": "canara",
     "pos": [
-     0.3944,
-     0.313,
-     0.2048,
-     0.1354,
-     0.0629,
-     0.0245
+     0.3997,
+     0.3197,
+     0.2049,
+     0.1315,
+     0.068,
+     0.0235
     ],
     "real": false,
     "minister": "",
@@ -16929,12 +17317,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.7641,
-     0.5815,
-     0.2791,
-     -0.3289,
-     -0.131,
-     -0.4829
+     0.7654,
+     0.5787,
+     0.2746,
+     -0.3259,
+     -0.132,
+     -0.4832
     ],
     "real": false,
     "minister": "",
@@ -16948,12 +17336,12 @@
     "community": "avarna",
     "division": "canara",
     "pos": [
-     0.3083,
-     0.2898,
-     0.2395,
-     0.1416,
-     0.0481,
-     0.0248
+     0.3081,
+     0.2943,
+     0.2391,
+     0.1392,
+     0.0454,
+     0.0208
     ],
     "real": false,
     "minister": "",
@@ -16967,12 +17355,12 @@
     "community": "christian",
     "division": "canara",
     "pos": [
-     0.1951,
-     0.2419,
-     0.2364,
-     0.1875,
-     0.0413,
-     0.0967
+     0.2084,
+     0.2435,
+     0.2403,
+     0.1867,
+     0.0475,
+     0.0882
     ],
     "real": false,
     "minister": "",
@@ -16986,12 +17374,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.8018,
-     0.5951,
-     0.2897,
-     -0.3288,
-     -0.1274,
-     -0.4811
+     0.793,
+     0.5955,
+     0.2886,
+     -0.3286,
+     -0.1325,
+     -0.4808
     ],
     "real": false,
     "minister": "",
@@ -17005,12 +17393,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.695,
-     0.5561,
-     0.2993,
-     -0.3144,
-     -0.1306,
-     -0.4661
+     0.6924,
+     0.5541,
+     0.2971,
+     -0.3175,
+     -0.134,
+     -0.4634
     ],
     "real": false,
     "minister": "",
@@ -17024,12 +17412,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.3102,
-     0.2798,
-     0.2816,
-     0.1332,
-     0.0717,
-     0.0293
+     0.3125,
+     0.2818,
+     0.2764,
+     0.1358,
+     0.0675,
+     0.0268
     ],
     "real": false,
     "minister": "",
@@ -17043,12 +17431,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.7073,
-     0.5664,
-     0.3078,
-     -0.3146,
-     -0.1348,
-     -0.4853
+     0.705,
+     0.5666,
+     0.3056,
+     -0.3157,
+     -0.1333,
+     -0.4842
     ],
     "real": false,
     "minister": "",
@@ -17062,12 +17450,12 @@
     "community": "savarna",
     "division": "canara",
     "pos": [
-     0.195,
-     0.21,
-     0.2622,
-     0.2073,
-     0.0742,
-     0.0687
+     0.1989,
+     0.215,
+     0.2644,
+     0.1987,
+     0.0725,
+     0.0615
     ],
     "real": false,
     "minister": "",
@@ -17081,12 +17469,12 @@
     "community": "savarna",
     "division": "canara",
     "pos": [
-     0.1621,
-     0.2176,
-     0.2631,
-     0.2063,
-     0.0671,
-     0.0653
+     0.1742,
+     0.2208,
+     0.2633,
+     0.2013,
+     0.0702,
+     0.0598
     ],
     "real": false,
     "minister": "",
@@ -17100,12 +17488,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.7881,
-     0.5967,
-     0.2827,
-     -0.3463,
-     -0.1209,
-     -0.4832
+     0.7835,
+     0.6014,
+     0.2796,
+     -0.3517,
+     -0.1241,
+     -0.4925
     ],
     "real": false,
     "minister": "",
@@ -17119,12 +17507,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6996,
-     0.5607,
-     0.2947,
-     -0.3094,
-     -0.1243,
-     -0.4712
+     0.6997,
+     0.5625,
+     0.2984,
+     -0.3126,
+     -0.1215,
+     -0.468
     ],
     "real": false,
     "minister": "",
@@ -17138,12 +17526,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.7866,
-     0.5874,
-     0.2717,
-     -0.3255,
-     -0.1476,
-     -0.4864
+     0.7795,
+     0.5901,
+     0.2772,
+     -0.332,
+     -0.1457,
+     -0.4814
     ],
     "real": false,
     "minister": "",
@@ -17157,12 +17545,12 @@
     "community": "savarna",
     "division": "malabar",
     "pos": [
-     0.6013,
-     0.4881,
-     0.3278,
-     -0.2504,
-     -0.1274,
-     -0.4384
+     0.6084,
+     0.4911,
+     0.3245,
+     -0.2587,
+     -0.127,
+     -0.4385
     ],
     "real": false,
     "minister": "",
@@ -17176,12 +17564,12 @@
     "community": "bonded",
     "division": "malabar",
     "pos": [
-     0.8053,
-     0.5814,
-     0.2795,
-     -0.3459,
-     -0.1342,
-     -0.5025
+     0.7975,
+     0.5754,
+     0.2822,
+     -0.3522,
+     -0.1352,
+     -0.4988
     ],
     "real": false,
     "minister": "",
@@ -17195,12 +17583,12 @@
     "community": "savarna",
     "division": "cochin",
     "pos": [
-     0.5588,
-     0.4917,
-     0.3391,
-     -0.2386,
-     -0.1227,
-     -0.4359
+     0.5629,
+     0.4999,
+     0.3322,
+     -0.2431,
+     -0.1249,
+     -0.4386
     ],
     "real": false,
     "minister": "",
@@ -17214,12 +17602,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.3267,
-     0.2892,
-     0.275,
-     0.1265,
-     0.0684,
-     0.0128
+     0.3303,
+     0.2886,
+     0.2699,
+     0.1273,
+     0.07,
+     0.0085
     ],
     "real": false,
     "minister": "",
@@ -17233,12 +17621,12 @@
     "community": "bonded",
     "division": "cochin",
     "pos": [
-     0.4476,
-     0.315,
-     0.259,
-     0.1218,
-     0.0712,
-     0.0162
+     0.4449,
+     0.3165,
+     0.2558,
+     0.1243,
+     0.0693,
+     0.0127
     ],
     "real": false,
     "minister": "",
@@ -17252,12 +17640,12 @@
     "community": "christian",
     "division": "cochin",
     "pos": [
-     0.528,
-     0.5072,
-     0.2866,
-     -0.2437,
-     -0.1361,
-     -0.3718
+     0.5455,
+     0.5099,
+     0.2856,
+     -0.2443,
+     -0.1385,
+     -0.3812
     ],
     "real": false,
     "minister": "",
@@ -17271,12 +17659,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.2985,
-     0.2911,
-     0.2869,
-     0.1489,
-     0.0614,
-     0.0381
+     0.3039,
+     0.2922,
+     0.2801,
+     0.1484,
+     0.0589,
+     0.0333
     ],
     "real": false,
     "minister": "",
@@ -17290,12 +17678,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.29,
-     0.2933,
-     0.2937,
-     0.1561,
-     0.0618,
-     0.0464
+     0.2953,
+     0.2939,
+     0.2934,
+     0.1531,
+     0.0583,
+     0.0418
     ],
     "real": false,
     "minister": "",
@@ -17309,12 +17697,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.2723,
-     0.285,
-     0.288,
-     0.1571,
-     0.0549,
-     0.0397
+     0.2813,
+     0.2903,
+     0.2918,
+     0.1486,
+     0.0536,
+     0.0358
     ],
     "real": false,
     "minister": "",
@@ -17328,12 +17716,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.297,
-     0.2978,
-     0.2859,
-     0.1594,
-     0.0617,
-     0.0446
+     0.2982,
+     0.3002,
+     0.2883,
+     0.1533,
+     0.0614,
+     0.0402
     ],
     "real": false,
     "minister": "",
@@ -17347,12 +17735,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6751,
-     0.565,
-     0.3221,
-     -0.3061,
-     -0.129,
-     -0.4622
+     0.678,
+     0.5625,
+     0.3151,
+     -0.3006,
+     -0.1286,
+     -0.4668
     ],
     "real": false,
     "minister": "",
@@ -17366,12 +17754,12 @@
     "community": "avarna",
     "division": "malabar",
     "pos": [
-     0.6852,
-     0.5608,
-     0.31,
-     -0.2854,
-     -0.1287,
-     -0.4505
+     0.684,
+     0.5543,
+     0.311,
+     -0.285,
+     -0.1267,
+     -0.4562
     ],
     "real": false,
     "minister": "",
@@ -17385,12 +17773,12 @@
     "community": "savarna",
     "division": "cochin",
     "pos": [
-     0.1617,
-     0.2116,
-     0.2948,
-     0.2148,
-     0.0803,
-     0.0816
+     0.1786,
+     0.2175,
+     0.2951,
+     0.2089,
+     0.079,
+     0.0681
     ],
     "real": false,
     "minister": "",
@@ -17404,12 +17792,12 @@
     "community": "savarna",
     "division": "cochin",
     "pos": [
-     0.1672,
-     0.2154,
-     0.3126,
-     0.2178,
-     0.0784,
-     0.0738
+     0.1786,
+     0.2216,
+     0.3106,
+     0.2101,
+     0.0747,
+     0.0653
     ],
     "real": false,
     "minister": "",
@@ -17423,12 +17811,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.2944,
-     0.2816,
+     0.2952,
      0.284,
-     0.1459,
-     0.064,
-     0.0416
+     0.2842,
+     0.142,
+     0.0611,
+     0.0419
     ],
     "real": false,
     "minister": "",
@@ -17442,12 +17830,12 @@
     "community": "bonded",
     "division": "cochin",
     "pos": [
-     0.4203,
-     0.3074,
-     0.2569,
-     0.1203,
-     0.0596,
-     0.0114
+     0.4275,
+     0.3031,
+     0.2529,
+     0.1127,
+     0.0562,
+     0.007
     ],
     "real": false,
     "minister": "",
@@ -17461,12 +17849,12 @@
     "community": "avarna",
     "division": "cochin",
     "pos": [
-     0.2789,
-     0.2944,
-     0.2813,
-     0.1552,
-     0.069,
-     0.0458
+     0.2836,
+     0.2963,
+     0.2776,
+     0.1504,
+     0.071,
+     0.0416
     ],
     "real": false,
     "minister": "",
@@ -17480,12 +17868,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.177,
-     0.2396,
-     0.2824,
-     0.1948,
-     0.0436,
-     0.1071
+     0.1891,
+     0.2417,
+     0.2843,
+     0.1879,
+     0.0449,
+     0.0956
     ],
     "real": true,
     "minister": "Finance",
@@ -17499,12 +17887,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1792,
-     0.233,
-     0.2804,
-     0.1947,
-     0.0552,
-     0.1207
+     0.1909,
+     0.2351,
+     0.2805,
+     0.1894,
+     0.0535,
+     0.1116
     ],
     "real": false,
     "minister": "",
@@ -17518,12 +17906,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.191,
-     0.251,
-     0.2882,
-     0.1896,
-     0.054,
-     0.1189
+     0.2009,
+     0.2528,
+     0.2877,
+     0.185,
+     0.0533,
+     0.1129
     ],
     "real": false,
     "minister": "",
@@ -17537,12 +17925,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.196,
+     0.2083,
      0.2318,
-     0.2603,
-     0.2034,
-     0.0562,
-     0.1302
+     0.2614,
+     0.1994,
+     0.0517,
+     0.1193
     ],
     "real": false,
     "minister": "Industries and Labour",
@@ -17551,17 +17939,17 @@
    {
     "pid": "P00174",
     "name": "A. V. Thomas Thomas",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Kalamassery",
     "community": "christian",
     "division": "cochin",
     "pos": [
-     0.1846,
-     0.2411,
-     0.2911,
-     0.1876,
-     0.0625,
-     0.1157
+     0.3727,
+     0.2424,
+     0.2835,
+     0.1809,
+     0.0662,
+     0.1152
     ],
     "real": false,
     "minister": "",
@@ -17575,12 +17963,12 @@
     "community": "bonded",
     "division": "cochin",
     "pos": [
-     0.3871,
-     0.3148,
-     0.2605,
-     0.1331,
-     0.0663,
-     0.0209
+     0.3899,
+     0.3208,
+     0.2578,
+     0.1315,
+     0.0637,
+     0.021
     ],
     "real": false,
     "minister": "",
@@ -17594,12 +17982,12 @@
     "community": "christian",
     "division": "cochin",
     "pos": [
-     0.1713,
-     0.2238,
-     0.2858,
-     0.2027,
-     0.0632,
-     0.1317
+     0.1805,
+     0.2277,
+     0.282,
+     0.2038,
+     0.0672,
+     0.1182
     ],
     "real": false,
     "minister": "",
@@ -17613,12 +18001,12 @@
     "community": "savarna",
     "division": "cochin",
     "pos": [
-     0.1581,
-     0.2176,
-     0.3136,
-     0.2149,
-     0.0694,
-     0.0824
+     0.1777,
+     0.2135,
+     0.31,
+     0.2147,
+     0.0666,
+     0.0765
     ],
     "real": false,
     "minister": "",
@@ -17632,12 +18020,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.176,
-     0.2405,
-     0.2891,
-     0.1969,
-     0.0578,
-     0.1184
+     0.1882,
+     0.2428,
+     0.2841,
+     0.1924,
+     0.06,
+     0.1104
     ],
     "real": false,
     "minister": "",
@@ -17651,12 +18039,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1806,
-     0.2346,
-     0.2784,
-     0.2072,
-     0.0533,
-     0.1223
+     0.1853,
+     0.2443,
+     0.277,
+     0.1975,
+     0.0522,
+     0.1067
     ],
     "real": false,
     "minister": "",
@@ -17670,12 +18058,12 @@
     "community": "christian",
     "division": "cochin",
     "pos": [
-     0.1872,
-     0.2394,
-     0.2809,
-     0.1867,
-     0.055,
-     0.1127
+     0.1972,
+     0.2399,
+     0.2797,
+     0.179,
+     0.0542,
+     0.1077
     ],
     "real": false,
     "minister": "",
@@ -17689,12 +18077,12 @@
     "community": "christian",
     "division": "cochin",
     "pos": [
-     0.1713,
-     0.2294,
-     0.2818,
-     0.2053,
-     0.0498,
-     0.1369
+     0.1853,
+     0.2285,
+     0.2788,
+     0.1966,
+     0.0569,
+     0.1273
     ],
     "real": false,
     "minister": "",
@@ -17708,12 +18096,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1736,
-     0.2439,
-     0.2883,
-     0.2028,
-     0.0603,
-     0.1198
+     0.1905,
+     0.245,
+     0.2862,
+     0.1931,
+     0.0618,
+     0.1059
     ],
     "real": false,
     "minister": "",
@@ -17727,12 +18115,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.8004,
-     0.5776,
-     0.2836,
-     -0.3311,
-     -0.1395,
-     -0.474
+     0.7999,
+     0.5814,
+     0.2759,
+     -0.3359,
+     -0.1447,
+     -0.4774
     ],
     "real": false,
     "minister": "",
@@ -17746,12 +18134,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.5834,
-     0.5028,
-     0.3008,
-     -0.2682,
-     -0.1403,
-     -0.3737
+     0.5891,
+     0.5138,
+     0.3088,
+     -0.2665,
+     -0.1428,
+     -0.3808
     ],
     "real": false,
     "minister": "",
@@ -17765,12 +18153,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.2728,
-     0.1289,
-     -0.4765,
-     -0.0064,
-     0.321,
-     -0.0132
+     0.2694,
+     0.1282,
+     -0.4822,
+     -0.0115,
+     0.3272,
+     -0.0173
     ],
     "real": false,
     "minister": "",
@@ -17779,17 +18167,17 @@
    {
     "pid": "P00198",
     "name": "T. K. Joseph Chacko",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Udumbanchola",
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.2211,
-     0.2463,
-     0.281,
-     0.181,
-     0.0513,
-     0.0861
+     0.402,
+     0.2415,
+     0.2739,
+     0.1771,
+     0.0481,
+     0.0766
     ],
     "real": false,
     "minister": "",
@@ -17803,12 +18191,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.224,
-     0.2506,
-     0.2908,
-     0.1716,
-     0.0438,
-     0.1083
+     0.2307,
+     0.2552,
+     0.2928,
+     0.1696,
+     0.0436,
+     0.0925
     ],
     "real": false,
     "minister": "",
@@ -17822,12 +18210,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.3071,
-     0.2797,
-     0.2805,
-     0.1484,
-     0.0639,
-     0.0317
+     0.3097,
+     0.2814,
+     0.2739,
+     0.1392,
+     0.0629,
+     0.0237
     ],
     "real": false,
     "minister": "",
@@ -17841,12 +18229,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4362,
-     0.3178,
-     0.2219,
-     0.1164,
-     0.0417,
-     0.032
+     0.4268,
+     0.324,
+     0.2228,
+     0.1118,
+     0.04,
+     0.024
     ],
     "real": false,
     "minister": "",
@@ -17860,12 +18248,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1854,
-     0.2193,
-     0.2833,
-     0.1824,
-     0.0514,
-     0.1176
+     0.1968,
+     0.2253,
+     0.286,
+     0.1775,
+     0.0502,
+     0.109
     ],
     "real": false,
     "minister": "",
@@ -17879,12 +18267,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1733,
-     0.2352,
-     0.2703,
-     0.2004,
-     0.0588,
-     0.1177
+     0.1908,
+     0.2374,
+     0.2692,
+     0.187,
+     0.0667,
+     0.1116
     ],
     "real": false,
     "minister": "",
@@ -17893,17 +18281,17 @@
    {
     "pid": "P00006",
     "name": "A. J. John",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Vaikom",
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1916,
-     0.2406,
-     0.287,
-     0.1847,
-     0.054,
-     0.1063
+     0.3876,
+     0.2365,
+     0.2838,
+     0.181,
+     0.0505,
+     0.1018
     ],
     "real": true,
     "minister": "Education",
@@ -17917,12 +18305,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1806,
-     0.2478,
-     0.2964,
-     0.1889,
-     0.0572,
-     0.1063
+     0.1932,
+     0.2533,
+     0.2948,
+     0.1845,
+     0.0557,
+     0.1016
     ],
     "real": false,
     "minister": "",
@@ -17936,12 +18324,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1618,
-     0.2326,
-     0.2764,
-     0.1964,
-     0.0635,
-     0.1159
+     0.179,
+     0.2393,
+     0.276,
+     0.194,
+     0.0574,
+     0.106
     ],
     "real": false,
     "minister": "",
@@ -17955,12 +18343,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4258,
-     0.3247,
-     0.2542,
-     0.1396,
-     0.0606,
-     0.0227
+     0.4213,
+     0.3243,
+     0.252,
+     0.1276,
+     0.0641,
+     0.0206
     ],
     "real": false,
     "minister": "",
@@ -17974,16 +18362,17 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2989,
-     0.2887,
-     0.2994,
-     0.1419,
-     0.0608,
-     0.0495
+     0.2975,
+     0.29,
+     0.2934,
+     0.1372,
+     0.0623,
+     0.0456
     ],
     "real": false,
     "minister": "",
-    "speaker": false
+    "speaker": false,
+    "dead": true
    },
    {
     "pid": "P00219",
@@ -17993,12 +18382,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4225,
-     0.313,
-     0.2491,
-     0.1146,
-     0.0644,
-     0.0174
+     0.4291,
+     0.3167,
+     0.2489,
+     0.1113,
+     0.0592,
+     0.0081
     ],
     "real": false,
     "minister": "",
@@ -18007,17 +18396,17 @@
    {
     "pid": "P00221",
     "name": "C. Chacko Mathew",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Kanjirappally North",
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1878,
-     0.2303,
-     0.2716,
-     0.1948,
-     0.0597,
-     0.1167
+     0.3819,
+     0.2314,
+     0.2662,
+     0.1882,
+     0.0545,
+     0.1097
     ],
     "real": false,
     "minister": "",
@@ -18031,12 +18420,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1739,
-     0.2398,
-     0.2871,
-     0.1942,
-     0.0513,
-     0.108
+     0.1826,
+     0.2421,
+     0.282,
+     0.1875,
+     0.0527,
+     0.1047
     ],
     "real": false,
     "minister": "",
@@ -18050,12 +18439,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.394,
-     0.3208,
-     0.2674,
-     0.1412,
-     0.0509,
-     0.0208
+     0.3978,
+     0.3224,
+     0.2659,
+     0.1342,
+     0.0479,
+     0.0147
     ],
     "real": false,
     "minister": "",
@@ -18069,12 +18458,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1816,
-     0.2374,
-     0.2934,
-     0.1896,
-     0.065,
-     0.1124
+     0.1949,
+     0.2418,
+     0.291,
+     0.1846,
+     0.0613,
+     0.1029
     ],
     "real": false,
     "minister": "",
@@ -18088,12 +18477,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2883,
-     0.2845,
-     0.2938,
-     0.155,
-     0.0616,
-     0.0462
+     0.2894,
+     0.2875,
+     0.2854,
+     0.1527,
+     0.0597,
+     0.0403
     ],
     "real": false,
     "minister": "",
@@ -18107,12 +18496,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1803,
-     0.2172,
-     0.3046,
-     0.1945,
-     0.0743,
-     0.0829
+     0.1933,
+     0.221,
+     0.3001,
+     0.1911,
+     0.0775,
+     0.072
     ],
     "real": false,
     "minister": "",
@@ -18126,12 +18515,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2915,
-     0.2977,
-     0.2904,
-     0.1518,
-     0.0598,
-     0.0266
+     0.2944,
+     0.2965,
+     0.2875,
+     0.1499,
+     0.0588,
+     0.0238
     ],
     "real": false,
     "minister": "",
@@ -18145,12 +18534,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.288,
-     0.2929,
-     0.2841,
-     0.1353,
-     0.0555,
-     0.0325
+     0.2916,
+     0.293,
+     0.2831,
+     0.1363,
+     0.054,
+     0.0279
     ],
     "real": false,
     "minister": "",
@@ -18164,12 +18553,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.781,
-     0.5954,
-     0.2875,
-     -0.3416,
-     -0.1375,
-     -0.464
+     0.7801,
+     0.599,
+     0.2897,
+     -0.3483,
+     -0.1332,
+     -0.4633
     ],
     "real": false,
     "minister": "",
@@ -18183,12 +18572,12 @@
     "community": "muslim",
     "division": "travancore",
     "pos": [
-     0.2129,
-     0.1577,
-     0.2194,
-     0.1689,
-     0.0518,
-     0.0543
+     0.2156,
+     0.1703,
+     0.2246,
+     0.1619,
+     0.0592,
+     0.0503
     ],
     "real": false,
     "minister": "Public Works",
@@ -18202,12 +18591,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.3072,
-     0.2957,
-     0.2839,
-     0.1548,
-     0.0483,
-     0.0423
+     0.3104,
+     0.2959,
+     0.2815,
+     0.1493,
+     0.0531,
+     0.0382
     ],
     "real": false,
     "minister": "",
@@ -18221,12 +18610,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.3005,
-     0.2856,
-     0.2915,
-     0.1474,
-     0.0631,
-     0.0469
+     0.3039,
+     0.2872,
+     0.2874,
+     0.144,
+     0.0638,
+     0.0481
     ],
     "real": false,
     "minister": "Revenue and Land",
@@ -18240,12 +18629,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2883,
-     0.2926,
-     0.2953,
-     0.1509,
-     0.0521,
-     0.0423
+     0.297,
+     0.2959,
+     0.2918,
+     0.1439,
+     0.0509,
+     0.0435
     ],
     "real": false,
     "minister": "",
@@ -18259,12 +18648,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.431,
-     0.3215,
-     0.2458,
-     0.1124,
-     0.0564,
-     0.0113
+     0.4347,
+     0.3119,
+     0.2512,
+     0.1131,
+     0.0597,
+     0.005
     ],
     "real": false,
     "minister": "",
@@ -18278,12 +18667,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.5512,
-     0.5043,
-     0.2948,
-     -0.2573,
-     -0.1385,
-     -0.3794
+     0.5561,
+     0.5057,
+     0.2946,
+     -0.2572,
+     -0.1474,
+     -0.3824
     ],
     "real": false,
     "minister": "",
@@ -18297,12 +18686,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1345,
-     0.22,
-     0.312,
-     0.2137,
-     0.0783,
-     0.0757
+     0.148,
+     0.2277,
+     0.3073,
+     0.2106,
+     0.0802,
+     0.075
     ],
     "real": false,
     "minister": "",
@@ -18316,12 +18705,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1319,
-     0.2036,
-     0.3136,
-     0.2119,
-     0.0676,
-     0.0727
+     0.1446,
+     0.2143,
+     0.3114,
+     0.2079,
+     0.0709,
+     0.0742
     ],
     "real": false,
     "minister": "",
@@ -18335,12 +18724,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1433,
-     0.2158,
-     0.2954,
-     0.2202,
-     0.0831,
-     0.0831
+     0.162,
+     0.2214,
+     0.2979,
+     0.2155,
+     0.0787,
+     0.0764
     ],
     "real": false,
     "minister": "",
@@ -18354,12 +18743,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.8013,
-     0.58,
-     0.2866,
-     -0.3161,
-     -0.1331,
-     -0.4789
+     0.8048,
+     0.5873,
+     0.2908,
+     -0.3188,
+     -0.1388,
+     -0.4915
     ],
     "real": false,
     "minister": "",
@@ -18373,12 +18762,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4555,
-     0.3228,
-     0.266,
-     0.1192,
-     0.0549,
-     0.0299
+     0.451,
+     0.3149,
+     0.2625,
+     0.1222,
+     0.0573,
+     0.0254
     ],
     "real": false,
     "minister": "",
@@ -18392,12 +18781,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.423,
-     0.324,
-     0.2563,
-     0.1303,
-     0.0684,
-     0.0241
+     0.424,
+     0.3236,
+     0.2539,
+     0.125,
+     0.074,
+     0.0202
     ],
     "real": false,
     "minister": "",
@@ -18411,12 +18800,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1611,
-     0.2218,
-     0.302,
-     0.2027,
-     0.0767,
-     0.0801
+     0.1749,
+     0.2245,
+     0.3012,
+     0.1947,
+     0.0707,
+     0.0719
     ],
     "real": false,
     "minister": "",
@@ -18430,12 +18819,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1597,
-     0.2146,
-     0.3097,
-     0.2017,
-     0.0784,
-     0.0746
+     0.1765,
+     0.2163,
+     0.309,
+     0.2008,
+     0.0739,
+     0.0759
     ],
     "real": false,
     "minister": "",
@@ -18449,12 +18838,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4027,
-     0.3185,
-     0.2581,
-     0.1141,
-     0.0677,
-     0.0163
+     0.4026,
+     0.3218,
+     0.2547,
+     0.1114,
+     0.0668,
+     0.0105
     ],
     "real": false,
     "minister": "",
@@ -18468,12 +18857,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2913,
-     0.2703,
-     0.2832,
-     0.1516,
-     0.0638,
-     0.0417
+     0.2955,
+     0.2737,
+     0.2818,
+     0.1459,
+     0.0617,
+     0.0454
     ],
     "real": false,
     "minister": "",
@@ -18487,12 +18876,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.282,
-     0.2991,
-     0.2908,
-     0.1484,
-     0.0643,
-     0.0408
+     0.2879,
+     0.3006,
+     0.2855,
+     0.144,
+     0.0567,
+     0.032
     ],
     "real": true,
     "minister": "Home",
@@ -18506,12 +18895,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1477,
-     0.2085,
-     0.3056,
-     0.2107,
-     0.0771,
-     0.0721
+     0.1631,
+     0.2117,
+     0.3031,
+     0.2067,
+     0.0798,
+     0.064
     ],
     "real": false,
     "minister": "",
@@ -18525,12 +18914,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.423,
-     0.326,
-     0.2615,
-     0.1134,
-     0.0599,
-     -0.0033
+     0.4248,
+     0.3215,
+     0.2581,
+     0.1164,
+     0.0641,
+     -0.0085
     ],
     "real": false,
     "minister": "",
@@ -18544,12 +18933,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2879,
-     0.2791,
-     0.294,
-     0.1457,
-     0.064,
-     0.0275
+     0.2947,
+     0.2874,
+     0.2895,
+     0.1426,
+     0.0639,
+     0.0193
     ],
     "real": false,
     "minister": "",
@@ -18563,12 +18952,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.4888,
-     0.4736,
-     0.3323,
-     -0.229,
-     -0.1106,
-     -0.427
+     0.5041,
+     0.4757,
+     0.3288,
+     -0.2368,
+     -0.1052,
+     -0.4213
     ],
     "real": false,
     "minister": "",
@@ -18582,12 +18971,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1525,
-     0.204,
-     0.2925,
-     0.2101,
-     0.0648,
-     0.0836
+     0.1655,
+     0.2104,
+     0.2911,
+     0.2071,
+     0.0638,
+     0.0704
     ],
     "real": false,
     "minister": "",
@@ -18596,17 +18985,17 @@
    {
     "pid": "P00282",
     "name": "R. P. Divakaran",
-    "party": "kerala_state_congress",
+    "party": "kerala_socialist_party",
     "seat": "Vamanapuram",
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2985,
-     0.2885,
-     0.2913,
-     0.1588,
-     0.065,
-     0.0227
+     0.4822,
+     0.2859,
+     0.2863,
+     0.1537,
+     0.0672,
+     0.0266
     ],
     "real": false,
     "minister": "",
@@ -18620,12 +19009,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.416,
-     0.3153,
-     0.2539,
-     0.1183,
-     0.0525,
-     0.0082
+     0.4187,
+     0.3195,
+     0.2575,
+     0.1201,
+     0.0571,
+     0.0009
     ],
     "real": false,
     "minister": "",
@@ -18639,12 +19028,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1567,
-     0.247,
-     0.3167,
-     0.2042,
-     0.0767,
-     0.0776
+     0.1666,
+     0.2499,
+     0.3119,
+     0.2029,
+     0.0768,
+     0.0705
     ],
     "real": true,
     "minister": "Prime Minister, Foreign Affairs and Defence",
@@ -18658,12 +19047,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.1543,
-     0.2281,
-     0.2934,
-     0.1894,
-     0.0631,
-     0.1101
+     0.1647,
+     0.2334,
+     0.2959,
+     0.1847,
+     0.0605,
+     0.1005
     ],
     "real": false,
     "minister": "Food and Supply",
@@ -18677,12 +19066,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2686,
-     0.2944,
-     0.287,
-     0.1525,
-     0.07,
-     0.051
+     0.2767,
+     0.2959,
+     0.286,
+     0.1428,
+     0.0673,
+     0.0471
     ],
     "real": false,
     "minister": "",
@@ -18696,12 +19085,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.1435,
-     0.2119,
-     0.2974,
-     0.2217,
-     0.0845,
-     0.0814
+     0.1524,
+     0.2156,
+     0.2924,
+     0.2219,
+     0.0795,
+     0.0676
     ],
     "real": false,
     "minister": "",
@@ -18715,12 +19104,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.3766,
-     0.3282,
-     0.2632,
-     0.1253,
-     0.0588,
-     0.0265
+     0.3817,
+     0.3254,
+     0.2664,
+     0.1237,
+     0.0617,
+     0.02
     ],
     "real": false,
     "minister": "",
@@ -18734,12 +19123,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.2944,
-     0.2983,
-     0.2893,
-     0.1493,
-     0.064,
-     0.0345
+     0.2973,
+     0.2991,
+     0.2902,
+     0.1432,
+     0.0659,
+     0.029
     ],
     "real": false,
     "minister": "",
@@ -18753,12 +19142,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.5667,
-     0.5119,
-     0.3063,
-     -0.2458,
-     -0.1471,
-     -0.3599
+     0.5649,
+     0.5095,
+     0.3143,
+     -0.246,
+     -0.1459,
+     -0.3637
     ],
     "real": false,
     "minister": "",
@@ -18772,12 +19161,12 @@
     "community": "bonded",
     "division": "travancore",
     "pos": [
-     0.4445,
-     0.3068,
-     0.2474,
-     0.1147,
-     0.0819,
-     0.0201
+     0.4476,
+     0.3132,
+     0.2451,
+     0.1213,
+     0.0727,
+     0.0163
     ],
     "real": false,
     "minister": "",
@@ -18791,12 +19180,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.167,
-     0.2588,
-     0.2782,
-     0.197,
-     0.0579,
-     0.1189
+     0.1866,
+     0.2622,
+     0.276,
+     0.1971,
+     0.0537,
+     0.1094
     ],
     "real": false,
     "minister": "",
@@ -18810,12 +19199,12 @@
     "community": "muslim",
     "division": "travancore",
     "pos": [
-     0.0955,
-     -0.0103,
-     -0.5243,
-     0.0402,
-     0.3158,
-     0.0273
+     0.0986,
+     0.0001,
+     -0.5256,
+     0.0378,
+     0.316,
+     0.0215
     ],
     "real": false,
     "minister": "",
@@ -18829,12 +19218,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.1487,
-     0.1037,
-     -0.4754,
-     0.038,
-     0.3178,
-     0.0127
+     0.1463,
+     0.0995,
+     -0.4817,
+     0.0381,
+     0.3196,
+     0.0154
     ],
     "real": false,
     "minister": "",
@@ -18848,12 +19237,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.0245,
-     0.0578,
-     -0.4837,
-     0.0831,
-     0.3205,
-     0.0846
+     0.0309,
+     0.0584,
+     -0.4826,
+     0.0797,
+     0.3238,
+     0.0815
     ],
     "real": false,
     "minister": "",
@@ -18867,12 +19256,12 @@
     "community": "avarna",
     "division": "travancore",
     "pos": [
-     0.1632,
-     0.0951,
-     -0.4704,
-     0.0255,
-     0.3178,
-     0.0159
+     0.1598,
+     0.0982,
+     -0.473,
+     0.0249,
+     0.3186,
+     0.0182
     ],
     "real": false,
     "minister": "",
@@ -18886,12 +19275,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.0424,
-     0.0619,
-     -0.4708,
-     0.07,
-     0.3132,
-     0.0778
+     0.0491,
+     0.0633,
+     -0.4727,
+     0.0637,
+     0.3177,
+     0.0731
     ],
     "real": false,
     "minister": "",
@@ -18905,12 +19294,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.0414,
-     0.0615,
-     -0.4604,
-     0.0753,
-     0.3114,
-     0.0968
+     0.046,
+     0.0628,
+     -0.4669,
+     0.075,
+     0.3145,
+     0.0917
     ],
     "real": false,
     "minister": "",
@@ -18924,12 +19313,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.0443,
-     0.059,
-     -0.4782,
-     0.0765,
-     0.3135,
-     0.0956
+     0.0519,
+     0.0642,
+     -0.4795,
+     0.07,
+     0.318,
+     0.0887
     ],
     "real": false,
     "minister": "",
@@ -18943,12 +19332,12 @@
     "community": "christian",
     "division": "travancore",
     "pos": [
-     0.0423,
-     0.0565,
-     -0.4641,
-     0.067,
-     0.319,
-     0.0776
+     0.0447,
+     0.0559,
+     -0.4632,
+     0.0671,
+     0.3177,
+     0.0729
     ],
     "real": false,
     "minister": "",
@@ -18962,12 +19351,12 @@
     "community": "savarna",
     "division": "travancore",
     "pos": [
-     0.0226,
-     0.0273,
-     -0.4591,
+     0.0284,
+     0.0354,
+     -0.4661,
      0.0816,
-     0.3285,
-     0.0362
+     0.3295,
+     0.0312
     ],
     "real": false,
     "minister": "",
@@ -58404,9 +58793,9 @@
    "canon_session": "",
    "routine": true,
    "notes": "replaces the Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956",
-   "stage": "agenda",
-   "status": "open",
-   "hours_left": 0.1,
+   "stage": "third",
+   "status": "defeated",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -58414,10 +58803,182 @@
     "moved": 0,
     "adopted": 0,
     "by": {},
-    "extension": 0
+    "extension": 0,
+    "government": 0
    },
-   "divisions": [],
-   "history": [],
+   "divisions": [
+    {
+     "iso": "1956-11-05",
+     "question": "motion to take into consideration",
+     "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
+     "ayes": 78,
+     "noes": 72,
+     "abstentions": 1,
+     "absent": 7,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00700",
+       "name": "V. S. Mani Gnanamuthu",
+       "party": "ttnc",
+       "seat": "Kalkulam North",
+       "community": "christian",
+       "vote": "abstain",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 49,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 78,
+       "no": 0,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 5,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 1,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    },
+    {
+     "iso": "1956-11-05",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_motor_vehicles_taxation_second_amendment_bill_1956",
+     "ayes": 72,
+     "noes": 74,
+     "abstentions": 2,
+     "absent": 10,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00529",
+       "name": "O. T. Narayanan Pillai",
+       "party": "communist_party",
+       "seat": "Kuthuparamba",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "no"
+      },
+      {
+       "pid": "P00158",
+       "name": "P. Achuthan Menon",
+       "party": "kerala_state_congress",
+       "seat": "Kodungallur",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": false,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 49,
+       "abstain": 1,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 72,
+       "no": 0,
+       "abstain": 1,
+       "absent": 7,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-05",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-05",
+     "stage": "considered",
+     "text": "taken into consideration (carried 78–72 (1 abstention; rebels: V. S. Mani Gnanamuthu (TMK, abstain)))"
+    },
+    {
+     "iso": "1956-11-05",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-11-05",
+     "stage": "defeated",
+     "text": "lost 72–74 (2 abstentions; rebels: O. T. Narayanan Pillai (CPK, abstain); P. Achuthan Menon (KSC, abstain))"
+    }
+   ],
    "dilution": 0.0,
    "guillotined": false,
    "ordinance": "Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956",
@@ -58426,7 +58987,7 @@
    "assent_due": "",
    "act_title": "",
    "act_no": "",
-   "introduced_iso": "",
+   "introduced_iso": "1956-11-05",
    "passed_iso": ""
   },
   "kerala_weights_and_measures_bill_1956": {
@@ -58448,9 +59009,991 @@
    "canon_session": "",
    "routine": true,
    "notes": "replaces the Kerala Weights and Measures Ordinance, 1956",
-   "stage": "agenda",
+   "stage": "introduced",
+   "status": "defeated",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-06",
+     "question": "motion to take into consideration",
+     "bill": "kerala_weights_and_measures_bill_1956",
+     "ayes": 74,
+     "noes": 76,
+     "abstentions": 1,
+     "absent": 7,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00219",
+       "name": "V. Chathan",
+       "party": "kerala_state_congress",
+       "seat": "Kanjirappally",
+       "community": "bonded",
+       "vote": "abstain",
+       "line": "aye"
+      }
+     ],
+     "carried": false,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 51,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 74,
+       "no": 0,
+       "abstain": 1,
+       "absent": 5,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-05",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-06",
+     "stage": "defeated",
+     "text": "lost 74–76 (1 abstention; rebels: V. Chathan (KSC, abstain))"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "Kerala Weights and Measures Ordinance, 1956",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1956-11-05",
+   "passed_iso": ""
+  },
+  "kerala_fisheries_amendment_bill_1956": {
+   "key": "kerala_fisheries_amendment_bill_1956",
+   "title": "Kerala Fisheries (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "jobs"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.10373027890606562,
+   "controversy": 0.07251141749932023,
+   "clauses": 14,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Fisheries (Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 4,
+    "adopted": 1,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 2,
+     "muslim_league": 0,
+     "ttnc": 1,
+     "kerala_socialist_party": 0
+    },
+    "extension": 0,
+    "government": 1
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-09",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_fisheries_amendment_bill_1956",
+     "ayes": 76,
+     "noes": 72,
+     "abstentions": 0,
+     "absent": 10,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 46,
+       "abstain": 0,
+       "absent": 6,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 76,
+       "no": 0,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-08",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-08",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-11-09",
+     "stage": "clauses",
+     "text": "clause-by-clause: 4 amendments moved"
+    },
+    {
+     "iso": "1956-11-09",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 76–72)"
+    },
+    {
+     "iso": "1956-11-13",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-12-02",
+     "stage": "act",
+     "text": "assented to (Act 22 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 6,
+   "council_delay_until": "",
+   "assent_due": "1956-12-02",
+   "act_title": "Kerala Fisheries (Amendment) Act 1956",
+   "act_no": "Act 22 of 1956",
+   "introduced_iso": "1956-11-08",
+   "passed_iso": "1956-11-09"
+  },
+  "kerala_electricity_supply_amendment_bill_1956": {
+   "key": "kerala_electricity_supply_amendment_bill_1956",
+   "title": "Kerala Electricity Supply (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.06988124916074122,
+   "controversy": 0.08559591421538515,
+   "clauses": 13,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Electricity Supply (Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-15",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_electricity_supply_amendment_bill_1956",
+     "ayes": 77,
+     "noes": 75,
+     "abstentions": 0,
+     "absent": 6,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00337",
+       "name": "O. M. Koya Haji",
+       "party": "communist_party",
+       "seat": "Mananthavady",
+       "community": "muslim",
+       "vote": "aye",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 1,
+       "no": 49,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 76,
+       "no": 0,
+       "abstain": 0,
+       "absent": 4,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-14",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-14",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-11-15",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-11-15",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 77–75 (rebels: O. M. Koya Haji (CPK, aye)))"
+    },
+    {
+     "iso": "1956-11-23",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-12-09",
+     "stage": "act",
+     "text": "assented to (Act 24 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 14,
+   "council_delay_until": "",
+   "assent_due": "1956-12-09",
+   "act_title": "Kerala Electricity Supply (Amendment) Act 1956",
+   "act_no": "Act 24 of 1956",
+   "introduced_iso": "1956-11-14",
+   "passed_iso": "1956-11-15"
+  },
+  "kerala_factories_amendment_bill_1956": {
+   "key": "kerala_factories_amendment_bill_1956",
+   "title": "Kerala Factories (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "wages"
+   ],
+   "shift": {
+    "econ": 0.02
+   },
+   "priority": 3,
+   "urgency": 0.3330534304116261,
+   "controversy": 0.05817887920041902,
+   "clauses": 13,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Factories (Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 1,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 1,
+     "communist_party": 0,
+     "muslim_league": 0,
+     "ttnc": 0,
+     "kerala_socialist_party": 0
+    },
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-07",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_factories_amendment_bill_1956",
+     "ayes": 75,
+     "noes": 19,
+     "abstentions": 56,
+     "absent": 8,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "abstain",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "abstain"
+     },
+     "rebels": [
+      {
+       "pid": "P00567",
+       "name": "T. E. Muhammad Musaliar",
+       "party": "muslim_league",
+       "seat": "Tirur",
+       "community": "muslim",
+       "vote": "abstain",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 1,
+       "absent": 0,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 50,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 75,
+       "no": 0,
+       "abstain": 0,
+       "absent": 5,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 0,
+       "abstain": 5,
+       "absent": 1,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-06",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-06",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-11-06",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-11-07",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 75–19 (56 abstentions; rebels: T. E. Muhammad Musaliar (KML, abstain)))"
+    },
+    {
+     "iso": "1956-11-14",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-12-02",
+     "stage": "act",
+     "text": "assented to (Act 21 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 7,
+   "council_delay_until": "",
+   "assent_due": "1956-12-02",
+   "act_title": "Kerala Factories (Amendment) Act 1956",
+   "act_no": "Act 21 of 1956",
+   "introduced_iso": "1956-11-06",
+   "passed_iso": "1956-11-07"
+  },
+  "kerala_irrigation_amendment_bill_1956": {
+   "key": "kerala_irrigation_amendment_bill_1956",
+   "title": "Kerala Irrigation (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "land"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.07213911895180779,
+   "controversy": 0.0,
+   "clauses": 11,
+   "sponsor": "C. Kumaran Panicker",
+   "portfolio": "",
+   "link": "Kerala Irrigation (Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 1,
+    "adopted": 0,
+    "by": {
+     "kerala_state_congress": 0,
+     "communist_party": 1,
+     "muslim_league": 0,
+     "ttnc": 0,
+     "kerala_socialist_party": 0
+    },
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-14",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_irrigation_amendment_bill_1956",
+     "ayes": 78,
+     "noes": 76,
+     "abstentions": 0,
+     "absent": 4,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 9,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 51,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 78,
+       "no": 0,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 6,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 10,
+       "abstain": 0,
+       "absent": 0,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-09",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-09",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-11-09",
+     "stage": "clauses",
+     "text": "clause-by-clause: 1 amendments moved"
+    },
+    {
+     "iso": "1956-11-14",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 78–76)"
+    },
+    {
+     "iso": "1956-11-19",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-12-05",
+     "stage": "act",
+     "text": "assented to (Act 23 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 10,
+   "council_delay_until": "",
+   "assent_due": "1956-12-05",
+   "act_title": "Kerala Irrigation (Amendment) Act 1956",
+   "act_no": "Act 23 of 1956",
+   "introduced_iso": "1956-11-09",
+   "passed_iso": "1956-11-14"
+  },
+  "kerala_hindu_religious_endowments_amendment_bill_1956": {
+   "key": "kerala_hindu_religious_endowments_amendment_bill_1956",
+   "title": "Kerala Hindu Religious Endowments (Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "religion"
+   ],
+   "shift": {
+    "social": 0.01
+   },
+   "priority": 3,
+   "urgency": 0.2591909679729772,
+   "controversy": 0.26798863797358125,
+   "clauses": 9,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Hindu Religious Endowments (Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "committee",
    "status": "open",
-   "hours_left": 0.1,
+   "hours_left": 0.0,
+   "select_committee": true,
+   "committee_report_sitting": -1,
+   "committee_next_session": true,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [],
+   "history": [
+    {
+     "iso": "1956-11-07",
+     "stage": "committee",
+     "text": "introduced and referred to a select committee (KSC 7, CPK 5, KML 1, KSP 1, TMK 1)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": -1,
+   "council_delay_until": "",
+   "assent_due": "",
+   "act_title": "",
+   "act_no": "",
+   "introduced_iso": "1956-11-07",
+   "passed_iso": ""
+  },
+  "kerala_ports_second_amendment_bill_1956": {
+   "key": "kerala_ports_second_amendment_bill_1956",
+   "title": "Kerala Ports (Second Amendment) Bill, 1956",
+   "kind": "government",
+   "tags": [
+    "general"
+   ],
+   "shift": {},
+   "priority": 3,
+   "urgency": 0.15147694461413896,
+   "controversy": 0.0,
+   "clauses": 12,
+   "sponsor": "C. Kesavan",
+   "portfolio": "",
+   "link": "Kerala Ports (Second Amendment) Act 1956",
+   "earliest": "1956-11",
+   "canon_session": "",
+   "routine": true,
+   "notes": "routine",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0,
+    "government": 0
+   },
+   "divisions": [],
+   "history": [
+    {
+     "iso": "1956-11-07",
+     "stage": "introduced",
+     "text": "introduced (first reading)"
+    },
+    {
+     "iso": "1956-11-07",
+     "stage": "considered",
+     "text": "taken into consideration"
+    },
+    {
+     "iso": "1956-11-07",
+     "stage": "clauses",
+     "text": "clause-by-clause: 0 amendments moved"
+    },
+    {
+     "iso": "1956-11-08",
+     "stage": "passed",
+     "text": "passed by the Assembly (voice vote)"
+    },
+    {
+     "iso": "1956-11-13",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-11-19",
+     "stage": "act",
+     "text": "assented to (Act 19 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 6,
+   "council_delay_until": "",
+   "assent_due": "1956-11-19",
+   "act_title": "Kerala Ports (Second Amendment) Act 1956",
+   "act_no": "Act 19 of 1956",
+   "introduced_iso": "1956-11-07",
+   "passed_iso": "1956-11-08"
+  },
+  "kerala_appropriation_no_3_bill_1956": {
+   "key": "kerala_appropriation_no_3_bill_1956",
+   "title": "Kerala Appropriation (No. 3) Bill, 1956",
+   "kind": "appropriation",
+   "tags": [
+    "finance"
+   ],
+   "shift": {
+    "econ": 0.0
+   },
+   "priority": 1,
+   "urgency": 1.0,
+   "controversy": 0.3,
+   "clauses": 4,
+   "sponsor": "T. M. Varghese",
+   "portfolio": "Finance",
+   "link": "Kerala Appropriation (No. 3) Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "",
+   "stage": "act",
+   "status": "act",
+   "hours_left": 0.0,
+   "select_committee": false,
+   "committee_report_sitting": -1,
+   "committee_next_session": false,
+   "amendments": {
+    "moved": 0,
+    "adopted": 0,
+    "by": {},
+    "extension": 0
+   },
+   "divisions": [
+    {
+     "iso": "1956-11-14",
+     "question": "motion that the bill be passed",
+     "bill": "kerala_appropriation_no_3_bill_1956",
+     "ayes": 66,
+     "noes": 59,
+     "abstentions": 1,
+     "absent": 32,
+     "walkout": 0,
+     "lines": {
+      "kerala_state_congress": "aye",
+      "communist_party": "no",
+      "loyalist": "no",
+      "muslim_league": "no",
+      "independents": "free",
+      "ttnc": "no",
+      "kannada_janata_vedike": "no",
+      "kerala_socialist_party": "no"
+     },
+     "rebels": [
+      {
+       "pid": "P00030",
+       "name": "P. Raghavan Kartha",
+       "party": "communist_party",
+       "seat": "Peravoor",
+       "community": "savarna",
+       "vote": "abstain",
+       "line": "no"
+      }
+     ],
+     "carried": true,
+     "casting_vote": false,
+     "by_party": {
+      "muslim_league": {
+       "aye": 0,
+       "no": 7,
+       "abstain": 0,
+       "absent": 3,
+       "walkout": 0
+      },
+      "communist_party": {
+       "aye": 0,
+       "no": 39,
+       "abstain": 1,
+       "absent": 12,
+       "walkout": 0
+      },
+      "kerala_state_congress": {
+       "aye": 66,
+       "no": 0,
+       "abstain": 0,
+       "absent": 14,
+       "walkout": 0
+      },
+      "kerala_socialist_party": {
+       "aye": 0,
+       "no": 5,
+       "abstain": 0,
+       "absent": 1,
+       "walkout": 0
+      },
+      "ttnc": {
+       "aye": 0,
+       "no": 8,
+       "abstain": 0,
+       "absent": 2,
+       "walkout": 0
+      }
+     }
+    }
+   ],
+   "history": [
+    {
+     "iso": "1956-11-14",
+     "stage": "passed",
+     "text": "passed by the Assembly (carried 66–59 (1 abstention; rebels: P. Raghavan Kartha (CPK, abstain)))"
+    },
+    {
+     "iso": "1956-11-21",
+     "stage": "council",
+     "text": "Senate: passed without a division"
+    },
+    {
+     "iso": "1956-11-26",
+     "stage": "act",
+     "text": "assented to (Act 20 of 1956)"
+    }
+   ],
+   "dilution": 0.0,
+   "guillotined": false,
+   "ordinance": "",
+   "council_due": 12,
+   "council_delay_until": "",
+   "assent_due": "1956-11-26",
+   "act_title": "Kerala Appropriation (No. 3) Act 1956",
+   "act_no": "Act 20 of 1956",
+   "introduced_iso": "1956-11-14",
+   "passed_iso": "1956-11-14"
+  },
+  "kerala_hoarding_prevention_bill_1956_communist_party_1956-11-16": {
+   "key": "kerala_hoarding_prevention_bill_1956_communist_party_1956-11-16",
+   "title": "Kerala Hoarding Prevention Bill, 1956",
+   "kind": "private",
+   "tags": [
+    "prices"
+   ],
+   "shift": {
+    "econ": 0.148,
+    "social": 0.138,
+    "identity": 0.061,
+    "crown": -0.169,
+    "india": -0.047,
+    "bloc": -0.203
+   },
+   "priority": 3,
+   "urgency": 0.1,
+   "controversy": 0.47940747445915616,
+   "clauses": 8,
+   "sponsor": "R. A. Kunhan",
+   "portfolio": "",
+   "link": "Kerala Hoarding Prevention Act 1956",
+   "earliest": "",
+   "canon_session": "",
+   "routine": false,
+   "notes": "private member's bill (communist_party)",
+   "stage": "introduced",
+   "status": "open",
+   "hours_left": 0.0,
    "select_committee": false,
    "committee_report_sitting": -1,
    "committee_next_session": false,
@@ -58464,13 +60007,13 @@
    "history": [],
    "dilution": 0.0,
    "guillotined": false,
-   "ordinance": "Kerala Weights and Measures Ordinance, 1956",
+   "ordinance": "",
    "council_due": -1,
    "council_delay_until": "",
    "assent_due": "",
    "act_title": "",
    "act_no": "",
-   "introduced_iso": "",
+   "introduced_iso": "1956-11-16",
    "passed_iso": ""
   }
  }

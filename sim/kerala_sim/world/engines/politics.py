@@ -341,13 +341,16 @@ class Politics(BaseEngine):
                         spec[k] = v[k]
                 self.pw.apply_shock(spec, tick.year, None, force=True)
                 out = f"{v['party']} dissolves into {v['into']} and the established parties ({self.pw.lists_dissolved['to_parties']:.0%} of its party ID to them)"
+            elif t == "front_form":                                # A-PO-W5: a pre-poll front the user approved (seat-sharing at by-elections and elections)
+                self.pw.apply_shock({**base, "type": "front_form", "name": v["name"], "members": list(v["members"]), "leader": v.get("leader")}, tick.year, None, force=True)
+                out = f"front formed: {v['name']} ({', '.join(v['members'])})"
             elif t == "party_rename":                              # T-0111 (A-PO-B4)
                 old = self.pw.party(v["party"]).name
                 self.pw.apply_shock({**base, "type": "party_rename", "party": v["party"], "name": v["name"], "short": v["short"]}, tick.year, None, force=True)
                 out = f"{old} renamed {v['name']} ({v['short']})"
             elif t == "party_split":                               # T-0111 (A-PO-B2): a split the user approved
                 spec = {**base, "type": "party_split", "party": v["party"]}
-                for k in ("wing", "key", "name", "short", "pos", "fraction", "leader"):
+                for k in ("wing", "key", "name", "short", "pos", "fraction", "leader", "mlas"):
                     if k in v:
                         spec[k] = v[k]
                 before = {q.key for q in self.pw.parties}
@@ -383,8 +386,21 @@ class Politics(BaseEngine):
                     if d.get("id") == p["id"]:
                         d["text"] += " (applied as an unapproved draw: autonomous run)"
                         d["applied_unapproved"] = True
+            elif self._steer_covers(world, tick, p):
+                p["superseded_by_steer"] = True                   # A-PO-W4: the user decided this draw; the steer's own shock applies it
             elif not world.halt:
                 world.halt = {"label": tick.label, "engine": self.key, "reason": f"{p['kind']} drawn: {p['text']} (a proposal for the user)"}
+
+    @staticmethod
+    def _steer_covers(world, tick: Tick, p: dict) -> bool:
+        """Whether the steering file carries a shock of the same kind for the same party in this month (the user's decision on this draw)."""
+        steer = getattr(world, "steer", None) or {}
+        party = (p.get("shock") or {}).get("party")
+        for sh in steer.get("shocks") or []:
+            v = sh.get("value") or {}
+            if v.get("type") == p["kind"] and v.get("party") == party and v.get("label") == tick.label:
+                return True
+        return False
 
     def _hazard_countdown(self) -> None:
         hm = getattr(self.pw, "hazard_mult", None)
