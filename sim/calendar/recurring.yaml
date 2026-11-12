@@ -148,6 +148,8 @@
    rule: {storyline: annual}, engine: defence, importance: medium, status: approved}
 - {id: sl-cold-war, title: "Storyline: the Cold War and the Communist Party of Kerala (user 2026-10-20)", section: politics, layer: L,
    rule: {storyline: quarterly}, until: 1991, engine: politics, importance: high, status: approved}
+- {id: sl-nationalist-right, title: "Storyline: the Loyalists as the seed of a future nationalist far-right party (user 2026-11-12); watch the Kerala Raksha Samithi and the Crown question", section: politics, layer: L,
+   rule: {storyline: annual}, engine: politics, importance: medium, status: approved}
 - {id: sl-india-relations, title: "Storyline: relations with India: friendship with sovereignty, a minor military (user 2026-10-20)", section: foreign, layer: L,
    rule: {storyline: annual}, engine: foreign, importance: high, status: approved}
 - {id: sl-trade-policy, title: "Storyline: outward policy: limited engagement through trade, not isolation (user 2026-10-20)", section: economy, layer: L,
