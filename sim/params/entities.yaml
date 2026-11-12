@@ -1,0 +1,12 @@
+# Named entities (T-0106, D14 4.4): tiers and their caps. Read by kerala_sim/world/entities.py only; no engine reads the
+# registry yet. The caps are D14's targets (A about 150, B about 2,000); a surplus is demoted one tier (smallest last by id
+# until entities carry sizes).
+version: 1
+values:
+  as_of: "1955-12"            # the date tier rules judge "alive" and "in office" against when an importer runs
+  house_from: 1951            # a person with a seat is tier B if the last seat year is this or later (sitting House)
+  cap_a: 150
+  cap_b: 2000
+  tier_a_offices: [head_of_state, prime_minister, minister, speaker, party_head, planning_board_chair]
+  tier_a_subtypes: [party, community body, religious body]     # parties and the main community bodies
+  tier_b_subtypes: [international body, university, newspaper, union]

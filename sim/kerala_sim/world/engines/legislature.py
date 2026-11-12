@@ -78,6 +78,12 @@ class LegislatureMonthly(BaseEngine):
             gone = [f"{n} ({p})" for n, p in before.items() if n not in after]
             ev(f"The new House takes its seats: {len(house.members)} members"
                + (f"; ministers who lost their seats leave the cabinet: {', '.join(gone)}" if gone else "") + ".")
+        actors = world.by_key.get("actors")                  # T-0110 / X4: a minister who resigned through a story outcome leaves the cabinet at once
+        for name in (actors.resigned() if actors is not None and hasattr(actors, "resigned") else []):
+            mb = next((x for x in house.members if x.name == name and x.minister), None)
+            if mb is not None:
+                ev(f"{mb.name} resigns as minister for {mb.minister}.")
+                mb.minister = ""
         cfg = yaml.safe_load(CABINET_PATH.read_text(encoding="utf-8")) if CABINET_PATH.is_file() else {}
         for a in (cfg or {}).get("appointments", []):
             if a["from"] > tick.label or any(mb.minister == a["portfolio"] for mb in house.members):
@@ -87,6 +93,16 @@ class LegislatureMonthly(BaseEngine):
                 mb.minister = a["portfolio"]
                 ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
                    f"minister for {a['portfolio']}.")
+        actors = world.by_key.get("actors")                  # T-0110 step 2: ministers chosen by the appointment rule (read by role id); inert before 1956-01
+        roles = actors.cabinet_roles(world, tick) if actors is not None and hasattr(actors, "cabinet_roles") else {}
+        for portfolio, name in sorted(roles.items()):
+            if any(mb.minister == portfolio for mb in house.members):
+                continue
+            mb = next((x for x in house.members if x.name == name and not x.minister), None)
+            if mb is not None:
+                mb.minister = portfolio
+                ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
+                   f"minister for {portfolio}.")
         return out
 
     def _senate_election(self, world, tick: Tick, rng) -> list[dict]:

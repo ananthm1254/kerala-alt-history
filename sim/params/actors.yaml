@@ -1,0 +1,31 @@
+# Named entities, behaviour (T-0110, D14 sections 5-6; assumptions A-NE*, all weak priors unless a source is given).
+# Casting from 1956-01 (user U2): nothing here acts before `active_from`; 1947-55 are back-filled by import only (step 1).
+version: 1
+values:
+  active_from: "1956-01"
+  # A-NE-C1 the appointment rule (D14 5.2): score = b_fit*fit + b_ab*ability + b_sen*seniority + b_link*link + b_bal*balance + Gumbel(noise)
+  appoint: {b_fit: 1.0, b_ab: 1.5, b_sen: 1.0, b_link: 0.5, b_bal: 1.0, noise: 0.6, top_n: 5}
+  # A-NE-C2 trait priors for entities cast or imported without them: Beta(a, b) in 0..1
+  traits: {a: 2.0, b: 2.0}
+  # A-NE-L1 life table for persons the politics roster does not own (generated union leaders, firm heads): Gompertz q = a*exp(b*(age-30)), as A-PO-C1
+  life: {a: 0.0006, b: 0.085, cap: 0.5, from_age: 30}
+  # A-NE-S1 sector worker totals (weak; SA60 1959 by industry and the Quilon and Alleppey gazetteers), scaled by firms_agent.stock n / n at activation
+  sector_workers: {modern_mfg: 30000, plantations: 120000, cashew: 100000, coconut_coir: 60000, light_mfg: 45000}
+  named_share_cap: 0.60               # A-NE-S2: named firms hold at most this share of a sector's workers (the rest is the residual)
+  gibrat: {sigma0: 0.20, size_ref: 500.0, slope: 0.5}      # A-NE-S3: g_i = g_sector + e_i, sd(e_i) = sigma0*(size_ref/size)^slope, bounded sigma0/3 .. 3*sigma0
+  zipf: {alpha: 0.85, min_workers: 10, max_workers: 3000}  # A-NE-S4: opening law for unnamed units (weak): alpha fitted so that P(size < 100) = 1,968 / 2,273 (Kerala factories 1959, firms_agent.yaml)
+  firm_exit_weight_power: 1.0         # A-NE-S5: an exiting unit is chosen with weight size^-power (small firms fail)
+  founding: {margin_years: 3, p_base: 0.25, p_slope: 0.25}    # A-NE-F1: a candidate within margin of its real year, when its sector has an entry, is cast with p
+  strike_union_trade: {cashew: Cashew, coconut_coir: Coir, plantations: Plantation, modern_mfg: Factory, light_mfg: Factory}
+  byelection: {lag_months: 4, art50_months: 6}     # A-NE-B1: held 4 months after the death (Kochi 1955: February to June); none inside Art. 50's six months
+  tier_a_exit_is_fork: true           # user U5: the failure of a tier-A body is a proposal, not an outcome
+  # Feedback channels (D14 5.5): all default OFF (user U3); `on` per channel; `bound` is D14's.
+  feedback:
+    from: "1956-01"
+    A-NE1: {enabled: false, bound: 0.20}   # minister and agency capability by domain -> capacity_state lead time and ramp
+    A-NE2: {enabled: false, bound: 0.01}   # firm heads' ability by sector mean -> firms_agent expected return, points
+    A-NE3: {enabled: false, bound: 0.25}   # org leader charisma and cohesion -> community campaign hazard; union militancy
+    A-NE4: {enabled: false, bound: 0.0}    # party head: already A-J1e; registry mirror only, no new number
+    A-NE5: {enabled: false, bound: 0.5}    # RBK governor stance -> months added to the cover the bank asks for (hawk +, dove -)
+    A-NE6: {enabled: false, bound: 0.05}   # agency budget requests -> utility bias for the agency domain: bound x (1 - capability)
+    A-NE7: {enabled: false, bound: 0.10}   # institution quality -> output per seat or bed

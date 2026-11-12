@@ -22,6 +22,9 @@ as a sceptical historian would. In 1953 the review found:
 - `python -m kerala_sim.world check RUN`.
 
 ## Hunt (a checklist; add to it when something new turns up)
+**Run `python -m kerala_sim.world check RUN` first** (T-0107; from `sim/`): it writes `review.md` beside `check.md` with the mechanical
+items (the dead in later events, December-to-January jumps, flat columns, the kickoff band, menu facts). Read it, then hunt the rest.
+
 1. **People.**
    - Is anyone named after their death? Grep the digests for every registry `status: died` name.
    - Is a real person dead before their real date, or alive after it?

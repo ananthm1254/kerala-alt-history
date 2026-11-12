@@ -41,6 +41,7 @@ budget: {group: state, section: finance, importance: critical, size_keys: [outla
 ministry_fell: {group: state, section: government, importance: critical, size_keys: [days_in_office], needs_actors: true}
 ministry_formed: {group: state, section: government, importance: critical, size_keys: [ministers_count], needs_actors: true}
 election: {group: state, section: elections, importance: critical, size_keys: [turnout_pct], needs_actors: false}
+vacancy: {group: state, section: government, importance: minor, size_keys: [], needs_actors: false}   # T-0110: an office whose holder left (actors)
 by_election: {group: state, section: elections, importance: notable, size_keys: [margin_votes], needs_actors: false}
 court_ruling: {group: state, section: judiciary, importance: major, size_keys: [bench_strength], needs_actors: false}
 crown_crisis: {group: state, section: crown, importance: critical, size_keys: [severity], needs_actors: true}

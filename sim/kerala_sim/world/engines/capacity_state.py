@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 
 
@@ -87,6 +88,9 @@ class CapacityState(BaseEngine):
             for dom in d["domains"]:
                 index_dom.setdefault(dom, []).append(eff[k])
         index = {dom: round(max(float(c["index_floor"]), min(1.5, sum(v) / len(v))), 5) for dom, v in index_dom.items()}
+        lt = entities.mod(world, "lead_time_mult", 1.0)          # A-NE1 (T-0110, default off): named ministers' capability shortens or lengthens lead times
+        if lt != 1.0:
+            index = {dom: round(max(float(c["index_floor"]), min(1.5, v / lt)), 5) for dom, v in index.items()}
         world.put("capacity_state.index", index, self.key)
         world.put("capacity_state.staff", {"label": tick.label, "stock": {k: round(v, 5) for k, v in self.stock.items()}, "corruption": {k: round(v, 5) for k, v in self.corr.items()}}, self.key)
         res.indicators = {"cap_state_mean": round(sum(index.values()) / len(index), 5), "cap_state_corruption": round(sum(self.corr.values()) / len(self.corr), 5)}

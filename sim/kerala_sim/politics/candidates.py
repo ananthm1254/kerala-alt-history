@@ -19,37 +19,7 @@ REG = STATE / "politicians.csv"
 COLS = ["pid", "name", "community", "sex", "born", "party", "region", "real", "marker", "status", "first_elected",
         "terms", "seats", "note"]
 INIT = list("KPCMTVEANRSOG")
-NAMES = {
-    "savarna": {"m": ["Raghavan", "Madhavan", "Gopalakrishnan", "Narayanan", "Kesavan", "Sankaran", "Parameswaran",
-                      "Balakrishnan", "Krishnan", "Vasudevan", "Padmanabhan", "Ramachandran", "Unnikrishnan", "Achuthan",
-                      "Govindan", "Damodaran", "Sreekumar", "Radhakrishnan"],
-                "f": ["Kalyanikutty Amma", "Lakshmikutty Amma", "Saraswathi Amma", "Devaki Amma", "Parvathi Amma",
-                      "Kamalam", "Sarojini", "Leela"],
-                "sur": ["Nair", "Pillai", "Menon", "Kurup", "Nambiar", "Warrier", "Panicker", "Unnithan", "Kartha", "Nambisan"]},
-    "avarna": {"m": ["Kesavan", "Kumaran", "Raghavan", "Gopalan", "Velayudhan", "Sankaran", "Kunhiraman", "Chathu",
-                     "Kannan", "Sreedharan", "Bhaskaran", "Prabhakaran", "Divakaran", "Sukumaran", "Karunakaran", "Vijayan"],
-               "f": ["Kalyani", "Janaki", "Madhavi", "Devaki", "Gouri", "Sarada", "Bharathi"],
-               "sur": ["", "", "", "Panicker", "Vaidyar", "Asan", "Channar"]},
-    "bonded": {"m": ["Chathan", "Kunjan", "Ayyappan", "Kandan", "Velayudhan", "Kunhan", "Chadayan", "Kochukunju",
-                     "Thevan", "Kumaran", "Raman", "Kali Kannan"],
-               "f": ["Kali", "Chirutha", "Neeli", "Kurumba", "Karthiayani", "Thankamma"], "sur": [""]},
-    "christian": {"m": ["Thomas", "Joseph", "George", "Mathew", "Varghese", "John", "Chacko", "Ouseph", "Kurian",
-                        "Philip", "Abraham", "Jacob", "Itty", "Mani", "Antony", "Paul"],
-                  "f": ["Mary", "Annamma", "Achamma", "Thresia", "Elizabeth", "Aleyamma", "Rosamma"],
-                  "sur": ["Kurian", "Chacko", "Mathai", "Varkey", "Thomas", "Joseph", "Abraham", "Mathew", "Pothen"]},
-    "muslim": {"m": ["Muhammad", "Abdul Khader", "Ahmed", "Moideen", "Kunhi Muhammad", "Ibrahim", "Hassan", "Abdulla",
-                     "Ali", "Usman", "Mammu", "Pocker", "Koya", "Abdurahiman", "Seethi"],
-               "f": ["Fathima", "Ayisha", "Khadeeja", "Beevi", "Pathumma", "Zainaba"],
-               "sur": ["Kutty", "Haji", "Koya", "Sahib", "Musaliar", "Moulavi", ""]},
-}
-CANARA = {"m": ["Ramanna", "Narayana", "Krishna", "Venkatesha", "Sanjeeva", "Shankara", "Manjunatha", "Annappa",
-                "Gopala", "Sadashiva"], "f": ["Sarojini", "Kamala", "Sharada", "Leelavathi"],
-          "sur": ["Shetty", "Rai", "Bhat", "Hegde", "Pai", "Poojary", "Alva", "Kamath", "Shenoy", "Ballal"],
-          "christian": ["Lobo", "D'Souza", "Pinto", "Fernandes", "Rodrigues", "Saldanha"],
-          "muslim": ["Byari", "Saheb", "Haji"]}
-TAMIL = {"m": ["Subramaniam", "Thanu", "Kumaraswamy", "Sivan", "Murugan", "Ponnaiah", "Arumugam", "Muthu", "Natesan"],
-         "f": ["Meenakshi", "Kamakshi", "Ponnammal"], "sur": ["Nadar", "Pillai", "Chettiar", "Asari", ""],
-         "christian": ["Gnanamuthu", "Devadoss", "Selvaraj", "Ponnappan"]}
+from ..names import NAMES, CANARA, TAMIL   # the lists live in kerala_sim/names.py (T-0110)
 WOMEN = {1947: 0.03, 1970: 0.05, 2000: 0.10, 2020: 0.16}
 
 

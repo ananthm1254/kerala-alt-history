@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 from ..catalogue import Catalogue
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 from ..events import make_event
 from ..kits import agent as ag
@@ -291,6 +292,9 @@ class Government(BaseEngine):
 
     def _score(self, ids: list[str], ctx) -> list[tuple[str, float]]:
         w = ag.weights_for(self.family, self.cfg)
+        ab = getattr(self, "_abias", None)                          # A-NE6 (T-0110, default off): agency budget requests bias the domain's entries
+        if ab:
+            return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0] + float(ab.get((self._cat().get(i) or {}).get("domain"), 0.0))) for i in ids]
         return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids]
 
     def _available(self, tick, kinds=None, exclude_kinds=None, when_ctx=None, gate=True) -> list[str]:
@@ -881,6 +885,7 @@ class Government(BaseEngine):
             return res
         if not self.in_force:
             self.in_force = sorted(self._cat().in_force(tick.label))
+        self._abias = dict(entities.mod_raw(world, "gov_bias", {}) or {})
         choices: list[dict] = []
         forks: list[dict] = []
         lab = self._get(world, "~labour.month", {}) or {}

@@ -17,6 +17,7 @@ import yaml
 
 from ... import paths
 from ..catalogue import Catalogue
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 from ..events import make_event
 
@@ -84,6 +85,7 @@ class Community(BaseEngine):
             strength = float(o["membership"]) * float(o["cohesion"])
             allied_out = any(o["ally"].lower() in n.lower() for n in opp)
             h = c["h0"] * strength * s * (1.0 + (c["allied_opposition_bonus"] if allied_out else 0.0))
+            h *= entities.mod(world, "campaign_hazard_mult", 1.0)        # A-NE3 (T-0110, default off): the named leader's charisma
             p = 1.0 - math.exp(-h)
             launched = bool(rng.random() < p) if s > 0 else False
             if s > 0:

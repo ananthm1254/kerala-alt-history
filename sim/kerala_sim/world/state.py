@@ -12,6 +12,7 @@ from .contract import BaseEngine, Tick, parse_label
 from .errors import OwnershipError, ShadowLeak, ParamError
 from .modes import Modes
 from .registry import check_ownership
+from .entities import Registry
 from .rng import Streams
 from .. import paths
 
@@ -138,6 +139,7 @@ class World:
         self.versions: dict = dict(versions) if versions is not None else load_versions()
         self._v2_handed: set[str] = set()    # engines whose shadow twin has handed over (D11 R2, T-0050 item 4)
         self.streams = Streams(seed)
+        self.entities = Registry()           # named entities (D14, T-0106): saved as entities/<kind>.jsonl; no engine reads it yet
 
     def v2(self, key: str, label) -> bool:
         """True from the engine's `v2_from` month on (params/engine_versions.yaml), for a month label "YYYY-MM"."""
@@ -338,6 +340,7 @@ class World:
             "v2_handed_over": sorted(self._v2_handed),
         }
         (folder / "world.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+        self.entities.save(folder)
         for engine in self.engines:
             engine.save(folder / engine.key)
 
@@ -379,6 +382,7 @@ class World:
         world._v2_handed = set(data.get("v2_handed_over", []))
         world.queue = data.get("queue", [])
         world.lag = dict(data.get("lag", {}))            # an old save has none
+        world.entities = Registry.load(folder)         # an old save has none
         for engine in world.engines:
             engine.load(folder / engine.key)
 

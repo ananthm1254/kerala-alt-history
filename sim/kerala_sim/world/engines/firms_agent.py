@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 from ..engines.community import _months_between
 
@@ -186,7 +187,7 @@ class FirmsAgent(BaseEngine):
         hurdle = sum(hurdles.values()) / len(hurdles)
         if tick.month == int(c["decision_month"]):
             for s, v in c["sectors"].items():
-                gap = float(v["ret"]) - hurdles[s]
+                gap = float(v["ret"]) - hurdles[s] + entities.mod(world, "firm_return_add", 0.0)      # A-NE2 (T-0110, default off)
                 p_inv = 1.0 / (1.0 + math.exp(-c["logistic_k"] * gap))
                 firms = int(round(self.n[s]))
                 inv = int(rng.binomial(firms, p_inv)) if firms > 0 else 0

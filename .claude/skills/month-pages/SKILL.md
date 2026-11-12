@@ -35,6 +35,8 @@ The writer adds prose, not facts. Models: `timeline/1952/07.md` and `11.md`, and
    - Reply format: the months written and the open points, in under 30 lines.
    - Every simulated item is cited `(S: RUN, Mon)`. Use `(R)` only for `[S]` lines in the real-world file.
 5. **Review** (Claude):
+   - **Run `python tools/page_lint.py YYYY` first** (T-0107): it does the mechanical greps below (meta phrases, hidden terms,
+     the dead, front matter, `(S: run, Mon)` figures, wikilinks) and only reports; read its findings, then do the judgement items.
    - **Meta phrasing** in the body: "the run", "the digest", "the engine", "the government agent", "the user". These
      belong only under Draws and decisions.
    - **Hidden items**: grep for covert, CIA, KGB, Soviet funds and similar.
