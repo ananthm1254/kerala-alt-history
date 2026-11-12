@@ -198,7 +198,7 @@ def salience(st, P: dict, events: list | None = None) -> np.ndarray:
             sal = sal + 0.5 * st.griev[i][..., None] * dd
     for src in events or []:
         for ax, size in src.get("salience", {}).items():
-            sal[..., AXES.index(ax)] += size * filt(st, src.get("target"))
+            sal[..., AXES.index(ax)] += size * src.get("mult", 1.0) * filt(st, src.get("target"))
     return sal / sal.sum(-1, keepdims=True)
 
 
@@ -226,7 +226,7 @@ def step(st, dt: float, inp: dict, P: dict, rng):
         tgt = tgt + float(inp["press_tone"])
     for src in list(inp.get("events", [])) + list(inp.get("policy_effects", [])):
         if "approval" in src:
-            tgt = tgt + src["approval"] * filt(st, src.get("target"))
+            tgt = tgt + src["approval"] * src.get("mult", 1.0) * filt(st, src.get("target"))   # T-0111 (A-PO-K2): campaign news counts mult times
     for m in st.movements:
         if m.active and m.repression > 0:
             tgt = tgt - 0.3 * m.repression * m.support

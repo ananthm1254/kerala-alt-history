@@ -69,9 +69,13 @@ def dated_corrections(pw, label: str, c: dict | None = None) -> list[str]:
         k_cfg = c["movements"]["canara"]
         mv = next((m for m in pw.movements if m.key == k_cfg["key"]), None)
         if mv is not None:
+            ks = float(k_cfg["kannada_share"])            # A-RG19: the movement is the Kannada speakers' only, a fraction of the other-language cell
+            mv.language_share = ks
+            if k_cfg.get("rename_1956"):
+                mv.name = k_cfg["rename_1956"]
             mask = mv.target_mask(pw) > 0
-            mv.support = np.where(mask, float(c["canara_reseed_support"]), mv.support)
-            done.append(f"{mv.name} re-seeded at {float(c['canara_reseed_support']):.2f} of its speakers")
+            mv.support = np.where(mask, float(c["canara_reseed_support"]) * ks, mv.support)
+            done.append(f"{mv.name} re-seeded at {float(c['canara_reseed_support']):.2f} of the Kannada speakers ({ks:.3f} of the other-language cell)")
     if "A-RG18:community" not in pw.applied_shocks:
         pw.applied_shocks.append("A-RG18:community")
         from .params import COMMUNITIES, DIVS
@@ -131,7 +135,10 @@ def fit_regional_alpha(pw, movement_key: str, target: float | None = None, label
     votes of the movement's target population (its seats and language cells) on this state, after the dated corrections of ``label`` and with the
     party founded as the shock would found it. Bisection on a copy; the state is not changed."""
     pc = party_cfg(movement_key)
-    target = float(pc["fit_target"] if target is None else target)
+    if target is None:                                  # share of the target cells' vote = the share of the movement's own people x their fraction of the cells
+        ks = float(next(m for m in cfg()["movements"].values() if m["key"] == movement_key).get("kannada_share", 1.0))
+        target = float(pc["fit_target_kannada"]) * ks
+    target = float(target)
 
     def share(alpha: float) -> float:
         w = pw.copy()

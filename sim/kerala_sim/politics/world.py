@@ -442,6 +442,9 @@ class PoliticalWorld:
                         mem["party"] = into.key
         elif t == "policy_repeal":
             self.policies_in_force = [p for p in self.policies_in_force if p["name"] != sh["policy"]]
+        elif t == "party_rename":          # T-0111 (A-PO-B4): only the name and short change; the key stays, so nothing keyed on it breaks
+            p = self.party(sh["party"])
+            p.name, p.short = sh["name"], sh["short"]
         elif t == "party_dissolve":
             self.party(sh["party"]).active = False
         elif t == "reposition":
@@ -509,6 +512,8 @@ class PoliticalWorld:
         cfgp = regional.party_cfg(mv.key)
         if cfgp:
             p = parties.make_regional({**cfgp, **{k: sh[k] for k in ("key", "name", "short") if k in sh}}, contested_seats=seats)
+            if mv.language_share:                                              # T-0111 (A-RG19): the language plank leans in only the movement's share of the cell
+                p.lang[1] = p.lang[1] * mv.language_share
             if alpha is not None:
                 p.alpha = alpha
         else:

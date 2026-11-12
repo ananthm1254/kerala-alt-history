@@ -7,7 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report, regional, highrange, wings, community
+from ...politics import covert, leaders, report, regional, highrange, wings, community, campaign
 from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
@@ -111,6 +111,7 @@ class Politics(BaseEngine):
         self._last_was_import = False
         self._mmp_proposed = False
         self.mmp_risk: dict[int, float] = {}
+        self._camp_prev: dict | None = None               # T-0111: last month's expected shares, inside a campaign window only
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record
@@ -129,9 +130,43 @@ class Politics(BaseEngine):
         self._last_was_import = True
         return Result()
 
-    def _active_news_tick(self) -> list[dict]:
-        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0."""
-        events = [item["event"] for item in self.news_active]
+    def _campaign_election(self, world, tick: Tick) -> str | None:
+        """T-0111 (A-PO-K1): the election month whose campaign window holds this month (from 1956), else None. The month comes from the steer's `elections`."""
+        if tick.year < campaign.cfg()["from_year"]:
+            return None
+        for yy in (tick.year, tick.year + 1):
+            month = self._election_cfg(yy, world)[0]
+            if month and campaign.window(tick.label, month):
+                return month
+        return None
+
+    def _tag_news_start(self, tick: Tick) -> None:
+        """T-0111 (A-PO-K2): from 1956 every news item carries the month it started. An item first seen in the first 1956 month whose source does not
+        carry that month came from the saved 1955 state and is marked 'carried' (never counted double)."""
+        first = tick.label == f"{campaign.cfg()['from_year']}-01"
+        for it in self.news_active:
+            if "start" not in it:
+                it["start"] = "carried" if first and not str(it.get("source", "")).endswith(tick.label) else tick.label
+
+    def _campaign_news(self, world, tick: Tick, camp_label: str | None, rng) -> list[dict]:
+        """Tag starts (from 1956) and, in the campaign window, draw the month's campaign events into the news (A-PO-K3). Returns the drawn events."""
+        if tick.year < campaign.cfg()["from_year"] or self.pw is None:
+            return []
+        self._tag_news_start(tick)
+        if camp_label is None:
+            return []
+        evs = campaign.draw_events(self.pw, tick.label, rng, self.pw.intention())
+        for n, e in enumerate(evs):
+            e["id"] = f"campaign-{tick.label}-{e['kind']}-{n + 1}"
+            self.news_active.append({"source": f"campaign:{e['kind']}:{tick.label}", "event": e["event"], "left": int(e["months"]), "start": tick.label})
+        return evs
+
+    def _active_news_tick(self, camp_label: str | None = None) -> list[dict]:
+        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0. News that started inside the campaign
+        window of the election in `camp_label` passes with ``mult`` = campaign_news_mult (A-PO-K2)."""
+        mult = float(campaign.cfg()["campaign_news_mult"])
+        events = [({**item["event"], "mult": mult} if camp_label and campaign.window(item.get("start", ""), camp_label) else item["event"])
+                  for item in self.news_active]
         for item in self.news_active:
             item["left"] -= 1
         self.news_active = [item for item in self.news_active if item["left"] > 0]
@@ -283,6 +318,10 @@ class Politics(BaseEngine):
                 self.pw.apply_shock(spec, tick.year, None, force=True)
                 new = [q for q in self.pw.parties if q.key not in before]
                 out = f"party founded: {new[0].name} ({new[0].short})" if new else "party_found: nothing founded (the party already exists)"
+            elif t == "party_rename":                              # T-0111 (A-PO-B4)
+                old = self.pw.party(v["party"]).name
+                self.pw.apply_shock({**base, "type": "party_rename", "party": v["party"], "name": v["name"], "short": v["short"]}, tick.year, None, force=True)
+                out = f"{old} renamed {v['name']} ({v['short']})"
             elif t == "party_split":                               # T-0111 (A-PO-B2): a split the user approved
                 spec = {**base, "type": "party_split", "party": v["party"]}
                 for k in ("wing", "key", "name", "short", "pos", "fraction", "leader"):
@@ -441,7 +480,9 @@ class Politics(BaseEngine):
             wings.seed_wings(self.pw, tick.label)
             community.seed(self.pw, tick.label)                    # T-0111 (A-PO-L1, A-PO-L3): the League's base community and its dated refit
         bridge_draws = self._bridge(world, tick)                # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
-        events = self._active_news_tick()
+        camp_label = self._campaign_election(world, tick)
+        camp_events = self._campaign_news(world, tick, camp_label, rng)         # T-0111 step 3 (A-PO-K1..K3): tag news starts, draw the window's events
+        events = self._active_news_tick(camp_label)
 
         inp = {
             "growth": growth,
@@ -473,6 +514,13 @@ class Politics(BaseEngine):
             inp["events"] = list(inp["events"]) + highrange.gap_events(tick.label)    # T-0087 item 6 (D4, A-RG14, hidden): inputs only, nothing is named
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
         self._hazard_countdown()                                  # T-0089 (S3): a story's split-hazard multiplier runs its months
+        if camp_label is not None:                                # T-0111 (A-PO-K4): late momentum = momentum_k x the change in each party's expected share over the month
+            now = self.pw.intention()
+            self.pw.momentum = campaign.momentum(self._camp_prev, now)
+            self._camp_prev = now
+        else:
+            self.pw.momentum = None
+            self._camp_prev = None
         j1_events += self._j1_post(tick, rng)
         j2_events = self._j2_post(world, tick, rng)
         hr = highrange.step(self.pw, tick, rng)                             # T-0087 items 4, 5, 7: the settlement, its exposure, the Liberation Day
@@ -673,6 +721,12 @@ class Politics(BaseEngine):
 
         res_draws.extend(hr["draws"])
         res_draws.extend(bridge_draws)
+        for e in camp_events:                                     # T-0111 (A-PO-K3): the window's drawn events, named for the year page
+            res_draws.append({"kind": "campaign", "p": e["p"], "outcome": e["kind"], "text": e["text"], "id": e["id"], "label": tick.label, "proposal": False})
+            res_proposals.append({"engine": "politics", "kind": "campaign_event", "id": e["id"], "p": e["p"], "text": e["text"], "party": e.get("party")})
+        if camp_label is not None:
+            indicators_extra["campaign_events"] = len(camp_events)
+            indicators_extra["campaign_window_of"] = camp_label
         if tick.year >= self._c()["bridge_from"]:
             assumptions.extend(["A-PO-B1", "A-PO-C1", "A-PO-C2", "A-PO-C5"])
         if hr["draws"]:
@@ -821,6 +875,8 @@ class Politics(BaseEngine):
             (folder / "u0.json").write_text(json.dumps({"u0": self._u0}), encoding="utf-8")
         if getattr(self, "_hh_applied", None) is not None:      # T-0084: no file before the household engine is native
             (folder / "hh_classes.json").write_text(json.dumps(self._hh_applied.tolist()), encoding="utf-8")
+        if self._camp_prev is not None:                         # T-0111: only inside a campaign window, so earlier saves are unchanged
+            (folder / "campaign_prev.json").write_text(json.dumps(self._camp_prev), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
@@ -849,6 +905,8 @@ class Politics(BaseEngine):
         if p_hh.is_file():
             import numpy as np
             self._hh_applied = np.array(json.loads(p_hh.read_text(encoding="utf-8")))
+        p_cp = folder / "campaign_prev.json"
+        self._camp_prev = json.loads(p_cp.read_text(encoding="utf-8")) if p_cp.is_file() else None
         p_mmp = folder / "mmp_trigger.json"
         if p_mmp.is_file():
             data = json.loads(p_mmp.read_text(encoding="utf-8"))

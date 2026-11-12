@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from . import campaign
 from . import candidates as cand
 from . import systems, vote
 from .params import COMMUNITIES, DIVS
@@ -26,9 +27,12 @@ from .params import COMMUNITIES, DIVS
 INCUMBENT_BONUS = 0.15       # A-PO-V7: personal vote of a sitting member (utility)
 
 
-def draw_errors(rng, S: int, NP: int, P: dict, scale: float = 1.0) -> dict:
+def draw_errors(rng, S: int, NP: int, P: dict, scale: float = 1.0, year: int | None = None) -> dict:
     C = len(COMMUNITIES)
-    return {"nat": rng.normal(0, P["sigma_nat"] * scale, NP), "div": rng.normal(0, P["sigma_div"] * scale, (len(DIVS), NP)),
+    s_nat, s_div = P["sigma_nat"], P["sigma_div"]
+    if year is not None and year >= campaign.cfg()["from_year"]:      # T-0111 (A-PO-K5): the campaign adds its own variance, so the fitted ones are reduced
+        s_nat, s_div = campaign.sigma_for(year, P)
+    return {"nat": rng.normal(0, s_nat * scale, NP), "div": rng.normal(0, s_div * scale, (len(DIVS), NP)),
             "comm": rng.normal(0, P["sigma_comm"] * scale, (C, NP)), "seat": rng.normal(0, P["sigma_seat"] * scale, (S, NP))}
 
 
@@ -187,7 +191,10 @@ def run(st, year: int, rng, system: str = "fptp", mc: int | None = None, rule: s
     seats_mc = np.zeros((mc, NP), int)
     wins_mc = np.zeros((S, NP))
     for i in range(mc + 1):
-        err = draw_errors(rng, S, NP, P)
+        err = draw_errors(rng, S, NP, P, year=year)
+        mom = getattr(st, "momentum", None)
+        if mom and year >= campaign.cfg()["from_year"]:                  # T-0111 (A-PO-K4): late momentum shifts each party's national error
+            err["nat"] = err["nat"] + np.array([mom.get(k, 0.0) for k in keys])
         if prior is not None:
             err["seat"] = rho * prior + np.sqrt(1 - rho ** 2) * err["seat"]
         out, seats, win, extra = one_draw(st, prep, err, system, rule, partner, threshold)

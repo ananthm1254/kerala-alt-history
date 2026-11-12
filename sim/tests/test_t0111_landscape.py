@@ -68,9 +68,9 @@ def test_found_canara_party_from_config(pw):
     seats = [s for s, d in zip(pw.E.seats["name"], pw.E.seats["division"]) if d == "canara"]
     pid_before = {k: v.sum() for k, v in pw.PID.items()}
     pw.apply_shock({"id": "t", "engine": "politics", "type": "party_found", "from_movement": "canara", "years": [1956]}, 1956, None, force=True)
-    p = pw.party("canara_nadu_congress")
-    assert p.short == "CNC" and sorted(p.contested_seats) == sorted(seats) and mv.endorse[p.key] == 1.0
-    assert p.org["canara"] > 0 and p.org["malabar"] == 0 and set(p.wings) == {"kannada_unification", "autonomy"}
+    p = pw.party("kannada_janata_vedike")
+    assert p.short == "KJV" and sorted(p.contested_seats) == sorted(seats) and mv.endorse[p.key] == 1.0
+    assert p.org["canara"] > 0 and p.org["malabar"] == 0 and set(p.wings) == {"language_rights", "unification"}
     assert abs(sum(w["share"] for w in p.wings.values()) - 1.0) < 1e-9
     assert pw.PID[p.key].sum() > 0 and all(pw.PID[k].sum() <= pid_before[k] + 1e-9 for k in pid_before)
     pw.apply_shock({"id": "t2", "engine": "politics", "type": "party_found", "from_movement": "canara", "years": [1956]}, 1956, None, force=True)
@@ -85,9 +85,9 @@ def test_canara_party_fit(pw):
     mv = next(m for m in w.movements if m.key == "canara")
     w.found_from_movement(mv, 1956)
     sh, voters = w.intention_cells()
-    j = [q.key for q in w.parties].index("canara_nadu_congress")
+    j = [q.key for q in w.parties].index("kannada_janata_vedike")
     m = mv.target_mask(w) > 0
-    assert abs((voters * sh[..., j])[m].sum() / voters[m].sum() - regional.party_cfg("canara")["fit_target"]) < 0.01
+    assert abs((voters * sh[..., j])[m].sum() / voters[m].sum() - regional.party_cfg("canara")["fit_target_kannada"] * 0.227) < 0.01
 
 
 def test_steer_bridges_found_and_split():

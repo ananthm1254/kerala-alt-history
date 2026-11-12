@@ -62,6 +62,7 @@ class Movement:
     divisions: list | None = None        # restrict to these divisions (index list); None = everywhere
     seats: list | None = None            # restrict to these seat indices; None = everywhere
     languages: list | None = None        # T-0081 r2: restrict to these language cells (index list); None = all languages
+    language_share: float | None = None  # T-0111 (A-RG19): the movement's people are only this fraction of its language cells (Kannada speakers within "other"); saved only when set
 
     def target_mask(self, st) -> np.ndarray:
         """(S, C, K, L) 0/1 mask of the movement's own target population (its seats or divisions, and its language cells)."""
@@ -78,7 +79,8 @@ class Movement:
     def own_support(self, st) -> float:
         """T-0081 r2: support among the movement's own target population (adult-weighted mean over its target cells)."""
         w = st.E.W * self.target_mask(st)
-        return float((self.support * w).sum() / max(w.sum(), 1e-9))
+        own = float((self.support * w).sum() / max(w.sum(), 1e-9))
+        return own / self.language_share if self.language_share else own        # cell support is a share of the cell: per head of its own people it is larger
 
     @property
     def active(self) -> bool:
@@ -97,6 +99,8 @@ class Movement:
             d["seats"] = list(self.seats)
         if self.languages is not None:
             d["languages"] = list(self.languages)
+        if self.language_share:
+            d["language_share"] = self.language_share
         return d
 
     @classmethod

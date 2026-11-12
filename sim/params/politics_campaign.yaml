@@ -1,0 +1,56 @@
+# T-0111 step 3 (A-PO-S1b, A-PO-K1..K5): the campaign period, from `from_year`. Every number is a placeholder (weak, Claude's judgement) unless noted.
+from_year: 1956
+
+campaign_months: 2        # A-PO-K1: the window is this many months before the election month, plus the election month
+campaign_news_mult: 2.0   # A-PO-K2: news that STARTS inside the window counts this many times in the approval part N of the sentiment step and in its salience effect
+                          # (grievance, a stock that relaxes slowly, is not multiplied)
+momentum_k: 4.0           # A-PO-K4: at the vote each party's national error shifts by this x the change in its expected national share over the last month (utility per unit share)
+
+# A-PO-K5: with the campaign's events and momentum added, the errors drawn at an election from `from_year` carry less national and division variance, so that the
+# total spread of party shares equals the old fitted one (sigma_nat 0.122, sigma_div 0.075, A-PO-V2). Measured by Monte Carlo (tools below); see ENGINES.md.
+sigma: {nat: 0.12197, div: 0.07490}   # measured: tools/measure_campaign_spread.py, 150 reps, election 1956-03: the campaign adds SD 0.0026 (national) and 0.0039 (division)
+
+# A-PO-K3: events drawn each window month, each with a monthly probability. `who`: gov = a governing party, opp = the largest opposition party, any = a party
+# with at least 5% expected support (chosen at random). The effect goes through the news path (approval, grievance, salience, target), so it is a news item
+# of `months` months. size is on the news scale of politics_news.yaml (approval -0.015 to -0.06, grievance 0.09 to 0.20).
+events:
+  scandal:
+    p: 0.10
+    who: any
+    size: 0.04
+    months: 4
+    text: "A corruption scandal hits {party}"
+  gaffe:
+    p: 0.15
+    who: any
+    size: 0.015
+    months: 2
+    text: "A gaffe by a {party} leader dominates the campaign"
+  communal_incident:
+    p: 0.08
+    size: 0.12
+    months: 3
+    communities: [muslim, savarna, christian]
+    text: "A communal incident in {division} inflames the campaign"
+  strike:
+    p: 0.10
+    size: 0.10
+    months: 3
+    text: "A strike of workers and labourers disrupts the campaign"
+  endorsement:             # a community body names its choice: approval of the government rises or falls among its community
+    p: 0.10                # per body per window month
+    size: 0.04
+    months: 3
+    bodies:
+      nss:        {name: "the Nair Service Society", community: [savarna], division: [travancore, cochin]}
+      sndp:       {name: "the SNDP Yogam", community: [avarna], division: [travancore, cochin]}
+      church:     {name: "the Church", community: [christian], division: [travancore, cochin]}
+      samastha:   {name: "the Samastha Kerala Jamiyyathul Ulama", community: [muslim], division: [malabar]}
+      ekikarana:  {name: "the Ekikarana bodies of Canara", community: [], division: [canara], language: [other], effect: language}
+    text: "{body} declares for {side}"
+  defection:
+    p: 0.08
+    who: any
+    size: 0.02
+    months: 3
+    text: "A notable of {party} defects on the eve of the vote"
