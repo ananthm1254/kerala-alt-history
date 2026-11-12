@@ -18,8 +18,8 @@ elections:
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
 directives: []
 shocks:
-  # User 2026-11-12 ("build as recommended"): the Canara Nadu Congress founded in January 1956 after the States Reorganisation
-  # report, contesting the February election with a weak organisation. Needs T-0111 (party_found bridged to the World).
-  - {id: canara-nadu-congress, item: P1, engine: politics, value: {type: party_found, label: "1956-01", from_movement: canara, key: canara_nadu_congress, name: "Canara Nadu Congress", short: CNC}, build: T-0111}
+  # User 2026-11-12 ("build as recommended"): a Kannada-language party, the Canara Kannada Congress, founded in January 1956 after the States
+  # Reorganisation report; revised the same day: Kannada speakers only, as Tulu and Konkani speakers lean to Kerala. Needs T-0111 (party_found bridged to the World).
+  - {id: canara-kannada-congress, item: P1, engine: politics, value: {type: party_found, label: "1956-01", from_movement: canara, key: canara_kannada_congress, name: "Canara Kannada Congress", short: CKC}, build: T-0111}
 proposals: []
 decisions: []

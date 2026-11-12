@@ -13,6 +13,9 @@ Real figures for steps 1–2 come from `research/real/politics-canara-league-195
 Build with the placeholder values below, marked `NEEDS-DATA (R-0111)`; Claude will send the researched targets by
 message, and you then refit (steps 1d and 2c).
 
+## Revision (user, 2026-11-12, later the same day)
+The Canara party is a **Kannada-language party only**, the Canara Kannada Congress (key `canara_kannada_congress`, short CKC), not a combined regional party; Tulu and Konkani speakers lean to Kerala. Its base is the Kannada fraction (0.227) of Canara's non-Malayalam speakers; movement re-seeded to 0.10 among Kannada speakers; CKC fitted to 0.35 of their vote; wings `language_rights` 0.6 and `unification` 0.4. This overrides 1c-1d below. Researched targets for 1e, 2c and 4 were sent to the worker (R-0111).
+
 ## Steps (commit after each; targeted tests per step; full suite at the end)
 **Full suite is always parallel: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup | tail -5` from `sim/`. Never single-core.**
 
