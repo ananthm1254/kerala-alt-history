@@ -30,7 +30,7 @@ class FirmsAgent(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     reads = ("~development.power", "~money.credit", "~community.tension")
-    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N")
+    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N", "~money.month", "~econ_m.sector_month")
     writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle", "firms_agent.light")
     handles = ("strike",)
     POST_LEDGER = True                   # False: the report of T-0069b compares the MISSING-FLOW with and without the L-1b posts
@@ -107,12 +107,35 @@ class FirmsAgent(BaseEngine):
 
     def _credit_for(self, sector: str, label: str, risks: dict, export_share: float) -> dict:
         """A-FI-X1 hook: the lending rate in the hurdle, cut for the exported share when the export-credit block is on (off by default)."""
+        xc = getattr(self, "_xc", None)
+        if xc and xc.get("active") and xc["by_sector"].get(sector):             # T-0112 C1 (A-FI-X2..X5): the RBK's concessional export refinance cuts the credit rate in the hurdle
+            risks = dict(risks)
+            risks["credit"] = max(0.0, risks["credit"] - xc["by_sector"][sector])
         ec = self.cfg.get("export_credit") or {}
         if ec.get("from") and label >= ec["from"] and sector in (ec.get("eligible_sectors") or []):
             r = dict(risks)
             r["credit"] = max(0.0, r["credit"] - float(ec["rate_discount"]) * float(export_share))
             return r
         return risks
+
+    def _export_credit(self, world, tick: Tick, risks: dict) -> dict:
+        """T-0112 C1: the month's export-credit cut by sector (kits/export_credit.py). Reads the bank rate (money.month), the lending rate (in `risks`) and last month's
+        exports by sector (econ_m.sector_month). Inactive before the scheme's month."""
+        from ..kits import export_credit as xcr
+        if tick.label < xcr.cfg()["from"]:
+            return {"active": False}
+        try:
+            bank = float((world.get("~money.month", self.key) or {}).get("bank_rate", 0.0))
+        except KeyError:
+            bank = 0.0
+        try:
+            sm = (world.get("~econ_m.sector_month", self.key) or {}).get("sectors") or {}
+        except KeyError:
+            sm = {}
+        shares = {s: float(v.get("export_share", 0.0)) for s, v in self.cfg["sectors"].items()}
+        shares["light_mfg"] = float(self.cfg["light_mfg"]["export_share"])
+        exports = {s: float((sm.get(s) or {}).get("export_lakh", 0.0)) for s in self.cfg["sectors"]}
+        return xcr.compute(tick.label, risks["credit"], bank, shares, exports)
 
     def _income_index(self, world) -> float | None:
         """A-FI-L5: income per head from the econ engine's published GDP over the working-age population, relative to its value at the first light_mfg month."""
@@ -176,6 +199,7 @@ class FirmsAgent(BaseEngine):
         if tick.label < c["active_from"]:
             return res
         risks = self.risks(world, tick)
+        self._xc = self._export_credit(world, tick, risks)          # T-0112 C1: nothing before 1956-07
         relief = 0.0
         if tick.label >= c["light_mfg"]["active_from"]:        # T-0089: new issues on the exchange lower the large sectors' hurdle (A-EX7); nothing before 1955
             try:
@@ -218,6 +242,13 @@ class FirmsAgent(BaseEngine):
         if state > 0 and self.POST_LEDGER:     # state enterprises' capital spending, bought by the treasury (the state's own spending)
             res.posts.append({"kind": "gov_purchase:firms_agent", "frm": "gov", "to": "firm", "amount_lakh": round(state / 12.0, 6)})
         res.indicators = {"firms_hurdle": round(hurdle, 5), "firms_spend_lakh": round(sum(spend.values()), 4), "firms_entries": entries}
+        xc = self._xc
+        if xc.get("active"):                                       # T-0112 C1: refinance outstanding, firms using it, exports financed
+            units = {**{s: float(n) for s, n in self.n.items()}, "light_mfg": float((self.light or {}).get("n", 0.0))}
+            res.indicators.update({"xc_refinance_lakh": round(xc["outstanding_lakh"], 2), "xc_demand_lakh": round(xc["demand_lakh"], 2), "xc_scale": round(xc["scale"], 4),
+                                   "xc_firms_using": round(sum(xc["takeup"].get(s, 0.0) * n for s, n in units.items()), 1),
+                                   "xc_exports_financed_lakh": round(xc["exports_financed_lakh"], 2), "xc_takeup": round(max(xc["takeup"].values(), default=0.0), 4)})
+            res.assumptions += ["A-FI-X2", "A-FI-X3", "A-FI-X4", "A-FI-X5"]
         res.assumptions = ["A-FI1", "A-FI2", "A-FI3", "A-FI4", "A-FI5"]
         self._light_step(world, tick, risks, self.strike_risk(c["light_mfg"]["strike_sector"], tick.label), res, rng)
         return res

@@ -35,6 +35,41 @@ def test_c3_suez_factor_starts_and_ends_on_its_labels():
     assert suez.factor("1956-12", "rice", eu)[0] == 1.0 and suez.factor("1956-12", "tea", 0.0)[0] == 1.0
 
 
+SHARES = {"modern_mfg": 0.10, "plantations": 0.80, "cashew": 0.85, "coconut_coir": 0.60}
+EXPORTS = {"modern_mfg": 30.0, "plantations": 80.0, "cashew": 40.0, "coconut_coir": 40.0}          # Rs lakh a month
+
+
+def test_c1_takeup_ramp_and_nothing_before_july_1956():
+    from kerala_sim.world.kits import export_credit as xc
+    assert xc.takeup("1956-06") == 0.0 and xc.takeup("1956-07") == 0.30 and xc.takeup("1957-06") == 0.30
+    assert 0.30 < xc.takeup("1958-07") < 0.60 and abs(xc.takeup("1959-07") - 0.60) < 1e-9 and xc.takeup("1962-01") == 0.60
+    r = xc.compute("1956-06", 0.08, 0.03, SHARES, EXPORTS)
+    assert not r["active"] and r["by_sector"] == {} and r["outstanding_lakh"] == 0.0
+
+
+def test_c1_cut_rises_with_export_share_and_the_ceiling_binds():
+    from kerala_sim.world.kits import export_credit as xc
+    r = xc.compute("1956-08", 0.08, 0.03, SHARES, EXPORTS)
+    assert r["by_sector"]["plantations"] > r["by_sector"]["modern_mfg"] > 0               # take-up and the exported share both rise with the export share
+    assert r["scale"] < 1.0 and abs(r["outstanding_lakh"] - 200.0) < 1e-6                 # demand exceeds Rs 2 crore: the ceiling binds
+    small = xc.compute("1956-08", 0.08, 0.03, SHARES, {k: v / 100 for k, v in EXPORTS.items()})
+    assert small["scale"] == 1.0 and small["outstanding_lakh"] < 200.0
+    assert small["by_sector"]["plantations"] > r["by_sector"]["plantations"]               # a binding ceiling thins every firm's financed share
+    assert xc.compute("1956-08", 0.03, 0.03, SHARES, EXPORTS)["by_sector"]["plantations"] == 0.0     # no gap, no subsidy
+
+
+def test_c1_hurdle_credit_falls_after_july_and_not_before():
+    from kerala_sim.world.engines.firms_agent import FirmsAgent
+    from kerala_sim.world.kits import export_credit as xc
+    f = FirmsAgent()
+    risks = {"power": 0.0, "credit": 0.08, "policy": 0.0, "riot": 0.0}
+    f._xc = xc.compute("1956-06", 0.08, 0.03, SHARES, EXPORTS)
+    assert f._credit_for("plantations", "1956-06", risks, 0.8)["credit"] == 0.08
+    f._xc = xc.compute("1956-08", 0.08, 0.03, SHARES, EXPORTS)
+    assert f._credit_for("plantations", "1956-08", risks, 0.8)["credit"] < 0.08
+    assert f.hurdle(f._credit_for("plantations", "1956-08", risks, 0.8)) < f.hurdle(risks)    # a lower hurdle means more investment: exports respond upward
+
+
 def test_c3_suez_delay_lost_then_caught_up():
     from kerala_sim.world.kits import suez
     eu = 0.4

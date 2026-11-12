@@ -1,0 +1,20 @@
+# T-0112 step 4 (C1): export-linked credit, from the Madras-style 1956 budget (ME 1132, July 1956). The RBK refinances bank loans that firms take against export orders at a
+# concessional rate, by rule, without picking firms. Read by kerala_sim/world/kits/export_credit.py and the firms engine (`firms_agent._credit_for`). Nothing before `from`.
+# Sources (R-0112, research/real/export-credit-and-suez-1956.md): Korea is the sourced model: a preferential export rate of 6.5% for 90 days against a commercial rate of
+# about 26% (1966); the Bank of Korea rediscounted export bills at 3.5-4.5% and commercial banks financed nearly all of it by rediscount; collateral the export letter of credit
+# at 100% or more of its value. Taiwan and Japan are unsourced. No exports-per-credit target exists, so the firms engine's response stands and is reported.
+from: "1956-07"
+# A-FI-X2: the concessional rate cuts this share of the gap between the commercial lending rate (the money engine's, in the firms' hurdle) and the RBK bank rate (money.month).
+gap_cut: 0.6667           # R-0112: about two thirds
+# A-FI-X3 (weak, R-0112 gives 0.9 as a Korean-model reading): share of the order value financed.
+financed_share: 0.9
+loan_months: 3            # 90-day loans (R-0112): the refinance outstanding is this many months of financed orders
+# A-FI-X4 (weak, Claude's): the ceiling on the RBK's refinance outstanding, Rs lakh (Rs 2 crore). Demand above it is not met: every firm's financed share is scaled down together.
+ceiling_lakh: 200.0
+# A-FI-X5 (weak, Claude's): take-up among eligible firms: 30% through the first twelve months, rising linearly to 60% at month 36. It also rises with the share of a sector's
+# output that is exported: take-up of a sector = take-up x (its export share / ref_export_share), at most 1.
+takeup_first: 0.30
+takeup_final: 0.60
+takeup_flat_months: 12
+takeup_ramp_end_months: 36
+ref_export_share: 0.15
