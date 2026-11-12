@@ -26,6 +26,6 @@ values:
     A-NE2: {enabled: false, bound: 0.01}   # firm heads' ability by sector mean -> firms_agent expected return, points
     A-NE3: {enabled: false, bound: 0.25}   # org leader charisma and cohesion -> community campaign hazard; union militancy
     A-NE4: {enabled: false, bound: 0.0}    # party head: already A-J1e; registry mirror only, no new number
-    A-NE5: {enabled: false, bound: 0.02}   # RBK governor stance -> reserve-cover target step
-    A-NE6: {enabled: false, bound: 0.05}   # agency budget requests -> government bias
+    A-NE5: {enabled: false, bound: 0.5}    # RBK governor stance -> months added to the cover the bank asks for (hawk +, dove -)
+    A-NE6: {enabled: false, bound: 0.05}   # agency budget requests -> utility bias for the agency domain: bound x (1 - capability)
     A-NE7: {enabled: false, bound: 0.10}   # institution quality -> output per seat or bed

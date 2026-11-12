@@ -66,7 +66,7 @@ def test_activation_and_sum_rule(year):
 
 @needs_run
 def test_appointment_rule_logged_and_read_by_the_legislature(year):
-    draws = [d for r in year.history.values() for d in r["draws"] if d.get("kind") == "appointment"]
+    draws = [d for r in year.history.values() for d in r["draws"] if d.get("kind") == "appointment" and d["office"].startswith("office:minister")]
     assert draws and all(len(d["top"]) <= 5 and d["winner"] == d["top"][0]["id"] for d in draws)
     house = year.by_key["legislature"].leg.house
     for d in draws:
@@ -194,3 +194,61 @@ def test_generated_views(year, tmp_path):
     n = mod.write(year.entities, tmp_path)
     assert n["firm"] == len(year.entities.by_kind("firm")) and (tmp_path / "agencies.csv").is_file()
     assert (tmp_path / "firms.csv").read_text(encoding="utf-8").count("\n") == n["firm"] + 1
+
+
+@needs_run
+def test_leaders_read_party_heads_by_role_id(year):
+    pw = year.by_key["politics"].pw
+    named = 0
+    for pkey in ("community_lists", "loyalist", "muslim_league"):                  # the three parties with no named head in leaders.yaml
+        head = pw.leaders[pkey]["head"]
+        if not head.get("pid"):                                                    # a party with no eligible sitting member stays unnamed
+            continue
+        named += 1
+        holder = year.entities.by_legacy(head["pid"])
+        assert holder is not None and any(l["to"] == f"office:party-head-{pkey.replace('_', '-')}" and not l.get("end") for l in holder.links)
+        assert head["charisma"] in (0.35, 0.30, 0.40)                            # names, not quantities: the party keeps its prior charisma
+    assert named >= 2
+
+
+def test_leaders_hook_is_inert_without_a_reader():
+    from kerala_sim.politics import leaders
+    class PW:
+        leaders = {}
+    assert leaders.step_month(PW(), 1952, None) == []
+
+
+@needs_run
+def test_channels_5_6_7_wired_neutral_when_off_and_bounded_when_on(year):
+    eng = year.by_key["actors"]
+    mod = year.state["actors"]["mod"]
+    assert mod["rbk_cover_step"] == 0.0 and mod["gov_bias"] == {} and mod["output_mult"] == 1.0
+    on = copy.deepcopy(A.cfg())
+    for k in ("A-NE5", "A-NE6", "A-NE7"):
+        on["feedback"][k]["enabled"] = True
+    for i in year.entities.by_kind("institution"):
+        i.state["quality"] = 1.0
+    m = eng.feedback(year, Tick(1956, 12), on)
+    assert 0 < abs(m["rbk_cover_step"]) <= 0.5 and m["gov_bias"] and all(0 <= v <= 0.05 for v in m["gov_bias"].values()) and 1.0 < m["output_mult"] <= 1.1
+    # the owners read them: government scores shift by the domain bias, rbk_policy shifts the cover, health scales the beds
+    from kerala_sim.world import entities as EN
+    year.state["actors"]["mod"] = m
+    assert EN.mod(year, "rbk_cover_step", 0.0) == m["rbk_cover_step"] and EN.mod_raw(year, "gov_bias", {}) == m["gov_bias"]
+
+
+@needs_run
+def test_story_outcome_resignation_goes_through_the_menu_effects(year):
+    """Review X4: a negotiation menu outcome with {kind: resign} makes the holder leave, raises a vacancy, and the rule fills it."""
+    from kerala_sim.world.contract import Result
+    eng = year.by_key["actors"]
+    year.state.setdefault("negotiations", {})["resolved"] = [{"key": "story_test", "outcome": "exposed", "label": "1956-12", "year": 1956,
+                                                               "effects": [{"kind": "resign", "role": "minister"}]}]
+    res, vac = Result(), []
+    eng._story_effects(year, Tick(1956, 12), np.random.default_rng(3), res, "test", vac)
+    assert vac and vac[0][1] == "resignation" and eng.resigned()
+    assert any(d.get("kind") == "story_target" for d in res.draws) and any("resigns" in e["text"] for e in res.events)
+    eng._fill(year, Tick(1956, 12), np.random.default_rng(4), res, A.cfg(), "test", vac[0][0], "resignation")
+    assert any(d.get("kind") == "appointment" and d["reason"] == "resignation" for d in res.draws)
+    year.state["negotiations"]["resolved"] = []
+    eng._story_effects(year, Tick(1956, 12), np.random.default_rng(3), Result(), "test", [])
+    assert eng.resigned() == []

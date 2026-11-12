@@ -173,6 +173,15 @@ class Actors(BaseEngine):
                                  canon="approved", tier=a.get("tier", "B"), start=str(a["founded"]) if a.get("founded") else None,
                                  traits={"mandate": [a["domain"]], "budget_head": None}))
             e.state.update({"staff": None, "budget": None, "capability": 0.5, "autonomy": 0.5, "backlog": 0.0})
+        if "office:rbk-governor" not in reg:                          # A-NE5: the Governor of the RBK, a generated person with a stance (hawk +1 to dove -1)
+            off = reg.add(E.Entity(id="office:rbk-governor", kind="office", name="Governor of the Reserve Bank of Kerala", subtype="governor",
+                                   parent="agency:rbk", tier="A"))
+            nm = self.book(world).person(rng, "savarna")
+            gov = reg.add(E.Entity(id=reg.unique_id("person", E.slugify(nm)), kind="person", name=nm, aka=[nm], source="engine", marker="◆",
+                                   canon="proposed", tier="A", start=str(tick.year - int(rng.integers(48, 60))), community="savarna",
+                                   traits={"sex": "m", "field": "finance", "stance": round(float(rng.uniform(-1.0, 1.0)), 3)}))
+            self._draw_traits(rng, gov, c)
+            reg.link(gov.id, "holds", off.id, tick.label, by="actors")
         units = self._units(world)
         tot0 = {}
         for s in SECTORS:
@@ -214,6 +223,8 @@ class Actors(BaseEngine):
         self._mirror_roster(world, tick, res, run)
         vac = self._mirror_cabinet(world, tick, res, run)
         self._mirror_heads(world, tick, run)
+        self._heads(world, tick, rng, res, c, run)
+        self._story_effects(world, tick, rng, res, run, vac)
         self._life(world, tick, rng, res, c, run, vac)
         for office_id, reason in vac:
             self._fill(world, tick, rng, res, c, run, office_id, reason)
@@ -308,6 +319,65 @@ class Actors(BaseEngine):
             reg.link(person.id, "holds", off.id, tick.label, by="leaders")
             reg.append_history(person.id, tick.label, "party head", f"{person.name} becomes head of {off.parent}", run)
 
+    def _score_person(self, p: E.Entity, tick: Tick, rng, ap: dict, bal: float = 0.0) -> float:
+        fe = p.traits.get("first_elected")
+        sen = min(1.0, max(0.0, (tick.year - int(fe)) / 20.0)) if fe else 0.25
+        ab = float(p.traits.get("ability") if p.traits.get("ability") is not None else 0.5)
+        return (float(ap["b_fit"]) + float(ap["b_ab"]) * ab + float(ap["b_sen"]) * sen + float(ap["b_link"]) + float(ap["b_bal"]) * bal
+                + float(ap["noise"]) * float(rng.gumbel()))
+
+    def _party_head_holder(self, world, off_id: str):
+        for p in world.entities.by_kind("person"):
+            for ln in p.links:
+                if ln["type"] == "holds" and ln["to"] == off_id and not ln.get("end") and ln.get("by") == "actors":
+                    return p
+        return None
+
+    def _heads(self, world, tick: Tick, rng, res: Result, c: dict, run: str) -> None:
+        """Party heads by role id (T-0110): `leaders` reads the holder of office:party-head-<party> from the registry when its own head is
+        missing or gone. Here the appointment rule names one for a party whose head is vacant (three parties have none) or gone."""
+        import re as _re
+        pw = getattr(world.by_key.get("politics"), "pw", None)
+        if pw is None or not getattr(pw, "leaders", None):
+            return
+        reg = world.entities
+
+        def reader(pkey: str):
+            p = self._party_head_holder(world, f"office:party-head-{E.slugify(pkey)}")
+            if p is None or not alive(p, world.tick.label if world.tick else tick.label):
+                return None
+            pid = next((k for k in p.aka if _re.fullmatch(r"P\d+", k)), None)
+            if pid is None:
+                return None
+            return {"name": p.name, "pid": pid, "born": int(str(p.start)[:4]) if p.start else None,
+                    "charisma": None, "role": "named by the registry"}
+        pw.role_reader = reader
+        ap = c["appoint"]
+        for pkey in sorted(pw.leaders):
+            off = reg.get(f"office:party-head-{E.slugify(pkey)}")
+            if off is None:
+                continue
+            head = pw.leaders[pkey]["head"]
+            hp = reg.by_legacy(head["pid"]) if head.get("pid") else None
+            if head.get("pid") and (hp is None or alive(hp, tick.label)):
+                continue
+            cur = self._party_head_holder(world, off.id)
+            if cur is not None and alive(cur, tick.label):
+                continue
+            party = f"org:party-{E.slugify(pkey)}"
+            cands = [p for p in reg.by_kind("person") if alive(p, tick.label) and p.tier in ("A", "B")
+                     and any(ln["type"] == "member_of" and ln["to"] == party for ln in p.links)
+                     and int(p.traits.get("last_seat_year") or 0) >= 1951 and any(_re.fullmatch(r"P\d+", k) for k in p.aka)]
+            if not cands:
+                continue
+            sc = sorted(((self._score_person(p, tick, rng, ap), p) for p in cands), key=lambda t: (-t[0], t[1].id))
+            top = [{"id": p.id, "score": round(s, 3)} for s, p in sc[: int(ap["top_n"])]]
+            win = sc[0][1]
+            res.draws.append({"kind": "appointment", "office": off.id, "reason": "vacant party head", "winner": win.id, "top": top})
+            reg.link(win.id, "holds", off.id, tick.label, by="actors", draw=top[0]["score"])
+            reg.append_history(win.id, tick.label, "appointment", f"{win.name} becomes head of {pkey}", run, draw=top[0]["score"])
+            res.events.append(self._ev(tick, f"{win.name} is chosen to lead the {reg.get(party).name if reg.get(party) else pkey}.", run, [win.id, off.id], "medium", "politics"))
+
     # ------------------------------------------------------------------ life events (5.2)
     def _life(self, world, tick: Tick, rng, res: Result, c: dict, run: str, vac: list) -> None:
         reg = world.entities
@@ -389,6 +459,47 @@ class Actors(BaseEngine):
         reg.link(win.id, "holds", office_id, tick.label, by="actors", draw=top[0]["score"])
         reg.append_history(win.id, tick.label, "appointment", f"{win.name} is appointed to {off.name}", run, draw=top[0]["score"])
         res.events.append(self._ev(tick, f"{win.name} is chosen as minister for {off.name} after the previous holder's {reason}.", run, [win.id, office_id], "medium", "politics"))
+
+    def _story_effects(self, world, tick: Tick, rng, res: Result, run: str, vac: list) -> None:
+        """Review X4 (T-0110): a story with an outcome is a negotiation menu; its resolved outcome may carry {kind: resign, office|person|role}.
+        The holder leaves, a `vacancy` is raised and the appointment rule fills it. Menus (probabilities) live in params/negotiations/YYYY.yaml,
+        so the draw is the engine's own, on its own stream; nothing is read from state/registries/stories.yaml for the numbers."""
+        reg = world.entities
+        resolved = (world.state.get("negotiations") or {}).get("resolved") or []
+        self.s["resigned"] = []
+        for item in resolved:
+            for e in item.get("effects") or []:
+                if e.get("kind") != "resign":
+                    continue
+                target = None
+                if e.get("person"):
+                    target = reg.by_legacy(e["person"]) or reg.get(e["person"])
+                    links = [ln for ln in (target.links if target else []) if ln["type"] == "holds" and not ln.get("end")]
+                elif e.get("office"):
+                    off = reg.get(e["office"])
+                    target = next((p for p in reg.by_kind("person") for ln in p.links if off and ln["type"] == "holds" and ln["to"] == off.id and not ln.get("end")), None)
+                    links = [ln for ln in (target.links if target else []) if ln["to"] == e["office"] and not ln.get("end")]
+                else:                                              # role: minister, drawn from the sitting cabinet (the S2 dock-contract minister of 1955)
+                    pool = sorted({(p.id, ln["to"]) for p in reg.by_kind("person") for ln in p.links
+                                   if ln["type"] == "holds" and not ln.get("end") and ln["to"].startswith("office:minister-")})
+                    if not pool:
+                        continue
+                    pid, oid = pool[int(rng.integers(len(pool)))]
+                    target = reg.get(pid)
+                    links = [ln for ln in target.links if ln["to"] == oid and not ln.get("end")]
+                    res.draws.append({"kind": "story_target", "menu": item["key"], "person": pid, "office": oid})
+                if target is None or not links:
+                    continue
+                for ln in links:
+                    ln["end"] = tick.label
+                    vac.append((ln["to"], "resignation"))
+                self.s["resigned"].append(target.name)
+                reg.append_history(target.id, tick.label, "resignation", f"{target.name} resigns ({item['key']}: {item['outcome']})", run)
+                res.events.append(self._ev(tick, f"{target.name} resigns.", run, [target.id], "high", "politics"))
+
+    def resigned(self) -> list[str]:
+        """Names of ministers who resigned this month through a story outcome (the legislature takes them out of the cabinet)."""
+        return list(self.s.get("resigned") or [])
 
     def cabinet_roles(self, world, tick: Tick) -> dict[str, str]:
         """{portfolio title: member name} for ministers the appointment rule chose and the House has not yet seated (the legislature reads this)."""
@@ -698,9 +809,18 @@ class Actors(BaseEngine):
         # A-NE4: the party head already enters through A-J1e: nothing new
         mod["party_head_extra"] = 0.0
         # A-NE5: RBK governor stance (hawk +, dove -); no governor is cast yet, so neutral
-        mod["rbk_cover_step"] = 0.0
+        gv = next((p for p in reg.by_kind("person") if any(l["to"] == "office:rbk-governor" and not l.get("end") for l in p.links)), None)
+        stance = float(gv.traits.get("stance") or 0.0) if gv is not None else 0.0
+        mod["rbk_cover_step"] = clip(stance * float(fb["A-NE5"]["bound"]), "A-NE5") if on and fb["A-NE5"]["enabled"] else 0.0
         # A-NE6: agency budget request bias
-        mod["gov_bias"] = clip(0.0, "A-NE6") if on and fb["A-NE6"]["enabled"] else 0.0
+        bias: dict = {}
+        if on and fb["A-NE6"]["enabled"]:
+            for a in reg.by_kind("agency"):
+                cap_a = a.state.get("capability")
+                for dom in a.traits.get("mandate") or []:
+                    bias.setdefault(dom, []).append(float(fb["A-NE6"]["bound"]) * (1.0 - float(cap_a if cap_a is not None else 0.5)))
+            bias = {d: round(sum(v) / len(v), 5) for d, v in sorted(bias.items())}
+        mod["gov_bias"] = bias
         # A-NE7: institution quality -> output multiplier
         q = mean([i.state.get("quality") for i in reg.by_kind("institution")], 0.5)
         mod["output_mult"] = 1.0 + clip((q - 0.5) * 0.2, "A-NE7") if on and fb["A-NE7"]["enabled"] else 1.0

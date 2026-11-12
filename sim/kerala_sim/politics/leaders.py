@@ -162,10 +162,22 @@ def step_month(pw, year: int, rng) -> list:
     if not pw.leaders:
         return out
     c = cfg()
+    reader = getattr(pw, "role_reader", None)         # T-0110: the entity registry's holder of the party-head office, read by role id (None before 1956-01)
     for key in sorted(pw.leaders):
         d = pw.leaders[key]
         head = d["head"]
         gone = _gone(pw, head)
+        holder = reader(key) if reader is not None else None
+        if holder and holder.get("pid") != head.get("pid") and (gone or not head.get("pid")):
+            new = dict(holder)
+            new["charisma"] = head["charisma"] if holder.get("charisma") is None else holder["charisma"]      # the registry names the head; the party keeps its charisma (names, not quantities)
+            d["head"], d["since"] = new, str(year)
+            ev = {"party": key, "year": year, "why": "named by the registry (appointment rule)", "old": head.get("name") or "(unnamed)",
+                  "new": new.get("name") or "(unnamed)", "charisma": [round(head["charisma"], 3), round(new["charisma"], 3)]}
+            d["log"].append(ev)
+            out.append(ev)
+            sync(pw)
+            continue
         if not gone and head.get("born"):
             r = _reg_row(pw, head.get("pid"))
             real = bool(head.get("real")) or (r is not None and str(r.real).strip().lower() in ("true", "1"))

@@ -216,6 +216,11 @@ def mod(world, key: str, neutral: float) -> float:
         return neutral
 
 
+def mod_raw(world, key: str, neutral):
+    """Like `mod` but returns the stored value as it is (a dict for the A-NE6 bias by domain), or `neutral`."""
+    return (((getattr(world, "state", None) or {}).get("actors") or {}).get("mod") or {}).get(key, neutral)
+
+
 # --- tiers (D14 4.4): rules, thresholds in params/entities.yaml
 def apply_tiers(reg: Registry, cfg: dict | None = None) -> dict:
     """Assign tiers by rule. A: kinds/subtypes in `tier_a`, plus anyone holding a tier-A office; B: living persons with a

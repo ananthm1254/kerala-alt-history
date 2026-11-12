@@ -21,6 +21,7 @@ import numpy as np
 import yaml
 
 from ... import paths
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 from ..errors import ShadowLeak
 from ..events import make_event
@@ -323,6 +324,9 @@ class Health(BaseEngine):
                 cap_now = cap * float(world.get("~capacity.index", self.key)["beds"])
             except KeyError:
                 pass
+        q_mult = entities.mod(world, "output_mult", 1.0)         # A-NE7 (T-0110, default off): named hospitals' quality scales the open beds' effect
+        if q_mult != 1.0:
+            cap_now = cap_now * q_mult
         other = dk.other_mult(cut, cfg["other_causes"]["cdr_ref_per_1000"], cap_now, cap, cfg["other_causes"]["capacity_elasticity"])
         mal_m = dk.malaria_mult(self._omega, self.r, self.r0)
         epi_m = dk.epidemic_mult(epi_deaths, n_band, mx_band)

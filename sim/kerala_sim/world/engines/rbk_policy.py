@@ -18,6 +18,7 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from .. import entities
 from ..contract import BaseEngine, Result, Tick
 
 
@@ -107,6 +108,9 @@ class RBKPolicy(BaseEngine):
             ratio = cpi / wpi
         except (KeyError, TypeError):
             pass
+        step = entities.mod(world, "rbk_cover_step", 0.0)                # A-NE5 (T-0110, default off): the Governor's stance moves the cover the bank asks for, in months
+        if step != 0.0 and cover is not None:
+            cover = cover - step
         decisions = self.decide(self.s, tick.label, cover, ratio, pol)
         self.s["decisions"].extend(decisions)
         fund = float((sheet or {}).get("fund_lakh") or 0.0)
