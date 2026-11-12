@@ -43,7 +43,7 @@ it, and update this file and its constituent skills when you do. Earlier eras us
 | Generated proposal section | `-m kerala_sim.world propose YYYY [--write]` |
 | The steering run | `-m kerala_sim.world run YYYY` → `runs/world-YYYY-01_YYYY-12-steer-sYYYY` |
 | Checks / diff / rollback | `-m kerala_sim.world check RUN`; `diff A B`; `rollback YYYY-MM --run RUN --with ID` |
-| By-elections | `periods/byelections_YYYY.py` (copy the 1953 one; one row per death the run drew) |
+| By-elections | Held inside the World from 1956 (actors engine, A-NE-B1); before that `periods/byelections_YYYY.py` (one row per death the run drew) |
 | Month digests | `python ../tools/month_digest.py RUN` → `collab/scratch/YYYY-months/` |
 | Annual table | `python ../tools/year_annual.py YYYY` |
 | Approve | `-m kerala_sim.world approve YYYY`, then `periods/seat_byelections.py YYYY` |
@@ -146,3 +146,13 @@ Then the next year starts at phase 1.
 - **The fact-checker has no write tools**: apply its table of corrections to the research file yourself and set
   `status: fact-checked`.
 - **Steering runs are never overwritten**: archive the old folder before any rerun, or `world run` refuses.
+- **January jumps that are by design** (1956 review): `ration_margin_lakh` resets to 0 each January (A-RT9b repricing);
+  `rice_stock_months` rises each January (60,000 t import months, as 1955); `firms_spend_lakh` steps in January (the yearly
+  investment decision, `decision_month: 1`); `rbk_cover_months` (G4); monthly `hh_poverty_pct` swings (publish the mean, G5).
+- **The Acts count is `leg_acts`** (sum the months). `gov_acts_passed` is a stale column that is always 0.
+- **Accounts revenue is gross**: `accounts.year` government revenue includes ration sales (about 3,700 lakh in 1956).
+  Quote taxes and the food account's net, not the total.
+- **By-elections need no script from 1956**: the actors engine mirrors a member's death (the month after) and holds the
+  by-election 4 months later inside the World (A-NE-B1). A death late in the year is held by the next year's run. The
+  government's seat count (`pw.gov`) does not drop for a vacancy; say "N of 159" on the pages.
+- **`month_digest.py` takes the run name**, not a `runs/` path; digests land in `collab/scratch/YYYY-months/`.

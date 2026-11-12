@@ -1313,8 +1313,10 @@ class Legislature:
                     continue
                 o["status"] = "lapsed"
                 self._month_stats["ordinances_lapsed"] += 1
+                why = ("its replacement bill having been defeated" if b is not None and b.status == "defeated"   # 1956 review
+                       else "its replacement bill not yet passed")
                 self._ev(o["lapse_iso"], SECTION_LAW, f"The {o['title']} lapses six weeks after the Assembly "
-                         f"reassembled, its replacement bill not yet passed.", "medium", [o["title"]])
+                         f"reassembled, {why}.", "medium", [o["title"]])
 
     # ================================================================================================ dissolution
     def _dissolve(self, iso):
