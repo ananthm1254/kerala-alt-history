@@ -66,7 +66,12 @@ partners_extra:
 # of it is an export to India. 5% kept for estate use and local works; Ceylon and overseas a small allowance (no observed
 # foreign export). The 0.15 above stays for 1948-55, so the approved years reproduce.
 late:
-  rubber: {from: 1956, export_share: 0.95, partners: [0.95, 0.02, 0.00, 0.03]}
+  # A-TR-7 (T-0108 step 1, weak): rubber's share of the plantations sector's value added falls from 0.30 to 0.09 from 1956. The sim's
+  # rubber output value was 6 times the real one (T-0103): 0.30 x 11,096 lakh = 3,329 lakh for 21,300 t, Rs 15,600 a tonne against about
+  # Rs 3,000 (6.5 crore for 21,384 t exported, research/real-kerala-india-trade-1950s.md). Real rubber exports were about 1.8 per cent of
+  # state income; 0.09 x 0.95 x the sector gives about 1.8 per cent of the sim's GDP (shares, not rupees: the sim's GDP is 1.5 times the
+  # real, A-MA8b). The sector's total value added is not touched (the error is the split); the 0.21 released is output not exported.
+  rubber: {from: 1956, sector_share: 0.09, export_share: 0.95, partners: [0.95, 0.02, 0.00, 0.03]}
   # A-TR-2 (T-0105 step 2, weak: shares, not values, are taken from the port tables of research/real-kerala-india-trade-1950s.md): coconuts, coconut oil,
   # copra and arecanut went only to Indian ports; pepper one-third to India. Export shares as in the rows above; only the partners move, from 1956.
   coconut_oil: {from: 1956, export_share: 0.35, partners: [0.98, 0.02, 0.00, 0.00]}

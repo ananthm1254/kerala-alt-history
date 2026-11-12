@@ -29,7 +29,7 @@ def test_mapped_export_splits_by_weights_and_conserves():
 
 def test_late_weight_from_1956():
     m = bal.month_balances([_exp("plantations", 100.0)], {}, SPEC, year=1956)
-    assert m["goods"]["rubber"]["exports"] == pytest.approx(100 * 0.285 / 0.5935) and m["goods"]["coffee"]["exports"] > 0
+    assert m["goods"]["rubber"]["exports"] == pytest.approx(100 * 0.0855 / (0.5935 - 0.285 + 0.0855)) and m["goods"]["coffee"]["exports"] > 0
 
 
 def test_rice_import_with_tonnes():

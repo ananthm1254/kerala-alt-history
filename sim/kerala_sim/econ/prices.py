@@ -36,8 +36,11 @@ def world_exposure(params: dict, year: int | None = None) -> dict:
         row, xs = ext["partners"][c], d["export_share"]
         if year is not None and c in late and year >= int(late[c]["from"]):              # T-0105 8d: the `late` rows (1956) once they are in force
             row, xs = late[c]["partners"], late[c]["export_share"]
-        num[s] = num.get(s, 0.0) + d["sector_share"] * xs * (1.0 - row[0])
-        den[s] = den.get(s, 0.0) + d["sector_share"]
+            ss = float(late[c].get("sector_share", d["sector_share"]))                     # A-TR-7: rubber's smaller share of the sector from 1956
+        else:
+            ss = d["sector_share"]
+        num[s] = num.get(s, 0.0) + ss * xs * (1.0 - row[0])
+        den[s] = den.get(s, 0.0) + ss
     if year is not None:
         for c, d in (ext.get("extra_commodities") or {}).items():                        # and the lines that start in 1956 (A-EC-G6)
             if year < int(d.get("active_from", 0)):

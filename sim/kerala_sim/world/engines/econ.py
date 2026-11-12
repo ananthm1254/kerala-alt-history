@@ -15,6 +15,11 @@ from ...econ.state import SECTORS
 from .agriculture import prev_label
 
 
+def _realised_all_from() -> int:
+    from ..phase34 import live_from
+    return live_from()
+
+
 def _load_adapters() -> dict:
     p = paths.SIM / "params" / "world_adapters.yaml"
     if p.is_file():
@@ -85,6 +90,7 @@ class EconAnnual(BaseEngine):
             self.model = Model.new(mode=mode, seed=seed, ledger=led, par=par)
             rf = cfg.get("realised_from")                      # A-EC-G5 (T-0091): 1956 in world_adapters.yaml; 9999 (the standalone default) leaves the plan
             self.model.pp["realised_from"] = 9999 if rf is None else int(rf)
+            self.model.pp["realised_all_from"] = _realised_all_from()      # A-EC-P3-5 (T-0109): all 13 sectors close on the realised months from here
             self.model.crop_ratio = self.crop_ratio             # A-EC-G5b: shared, so a close records and a rebuild replays
             self._replay_inputs(cfg, year)
             from ..kits import agent as _ag

@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light")
+    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light", "~phase4.month")
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -321,6 +321,14 @@ class Labour(BaseEngine):
         about 0.2 points a month and fell back each February (1952-54)."""
         if self.emp_sector is None:
             return 0.0, 0.0, 0.0
+        from .. import phase34
+        if label and phase34.live(int(label[:4])):             # T-0109 phase 4: employment is the jobs by sector phase 4 measures, the force is built from the population by age and sex
+            try:
+                p4 = world.get("~phase4.month", self.key)
+                if p4.get("labour_force_k") and p4.get("employed_k") is not None:
+                    return bg.unemployment_rate(float(p4["labour_force_k"]), float(p4["employed_k"])), float(p4["labour_force_k"]), float(p4["employed_k"])
+            except KeyError:
+                pass
         emp = float(np.sum(self.emp_sector)) / 1000.0
         try:        # T-0089 C1 (A-FI-L2): the jobs of the light-manufacturing units added since 1955-01 (thousand); the opening workforce is already in the plan's workers
             emp += max(0.0, float((world.get("~firms_agent.light", self.key) or {}).get("extra_jobs_k", 0.0)))

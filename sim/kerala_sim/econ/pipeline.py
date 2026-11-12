@@ -394,19 +394,21 @@ class Model:
         except (KeyError, TypeError, ValueError):
             return core, np.asarray(core.macro["Yn"], float)
         store = getattr(self, "crop_ratio", None)
+        secs = tuple(SECTORS) if year >= int(self.pp.get("realised_all_from", 9999)) else CROP_SECTORS     # A-EC-P3-5 (T-0109): all 13 sectors from realised_all_from
         if store is not None and year in store:            # a year replayed after a World load: its ratios as realised (A-EC-G5b)
             ratio = np.asarray(store[year], float)
+            secs = tuple(SECTORS) if ratio.shape[1] == len(SECTORS) else CROP_SECTORS
         else:
             if real.shape != Y.shape or int(np.asarray(realised.get("months", 12), float).max()) < 12:
                 return core, np.asarray(core.macro["Yn"], float)
-            ratio = np.ones((Y.shape[0], len(CROP_SECTORS)))
-            for k, s in enumerate(CROP_SECTORS):
+            ratio = np.ones((Y.shape[0], len(secs)))
+            for k, s in enumerate(secs):
                 j = IX[s]
                 ok = Y[:, j] > 0.0
                 ratio[ok, k] = np.maximum(real[ok, j], 0.0) / Y[ok, j]
             if store is not None:
                 store[year] = ratio.tolist()
-        for k, s in enumerate(CROP_SECTORS):
+        for k, s in enumerate(secs):
             Y[:, IX[s]] *= ratio[:, k]
         d = (core.P * (Y - core.Y)).sum(axis=1)
         if not np.any(d):

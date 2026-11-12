@@ -163,6 +163,11 @@ class Ledger:
             # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
             cash_payer = True
             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+        cash_firm = False                                           # A-FL-10 (T-0108 step 2): the treasury pays growers in notes too
+        if (cash == 0.0 and rule.get("cash_firm") and payer == "gov" and payee == "firm" and self._cash_via_rbk(label)
+                and (label or self.label_hint or "") >= str((self._legs or {}).get("cash_firm_from", "9999-99"))):
+            cash_firm = True
+            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
         dep = amount - cash
         legs: list[dict] = []
         out_leg, out_issuer = self._payer_leg(kind, payer, dep)
@@ -180,7 +185,7 @@ class Ledger:
                 legs.append(self._payee_leg(kind, "gov", cash)[0])
             elif (not cash_payer) and payer == "gov" and self._cash_via_rbk(label):
                 legs.append(self._payer_leg(kind, "gov", cash)[0])
-                legs.append(self._leg(kind, "hh", "rbk", cash, "currency", "increase"))
+                legs.append(self._leg(kind, "firm" if cash_firm else "hh", "rbk", cash, "currency", "increase"))
             else:
                 legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
                             else self._leg(kind, payer, "hh", cash, "currency", "transfer"))

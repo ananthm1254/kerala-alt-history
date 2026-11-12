@@ -126,7 +126,7 @@ def test_rubber_late_share_from_1956_only():
     k = COMMODITIES.index("rubber")
     va = np.ones((1, len(SECTORS)))
     r55, r56 = E.exports(cal, va, 1955)[0, k], E.exports(cal, va, 1956)[0, k]
-    assert r56 / r55 == pytest.approx(0.95 / 0.15)
+    assert r56 / r55 == pytest.approx((0.09 * 0.95) / (0.30 * 0.15))                  # A-TR-7 (T-0108): rubber's sector share 0.30 -> 0.09 from 1956
     assert E.partners_for(cal, 1955)[k, 0] == pytest.approx(0.85)
     assert E.partners_for(cal, 1956)[k, 0] == pytest.approx(0.95)
     moved = ("rubber", "coconut_oil", "copra", "pepper")                      # A-TR-2 (T-0105): the port tables move these partner rows from 1956

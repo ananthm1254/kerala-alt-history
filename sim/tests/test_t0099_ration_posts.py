@@ -85,7 +85,8 @@ def test_sale_and_procurement_close():
 def test_procurement_credits_firm_deposits():
     led = _ledger()
     led.apply([{"kind": "trade:ration_procurement", "frm": "gov", "to": "firm", "sector": "rice_food", "amount_lakh": 100.0}], "1956-01")
-    assert led.balance("firm", "deposits") == pytest.approx(100.0)
+    assert led.balance("firm", "deposits") == pytest.approx(100.0 * (1.0 - CASH))     # A-FL-10 (T-0108): the cash share is paid in notes from 1956-01
+    assert led.balance("firm", "currency") == pytest.approx(100.0 * CASH)
     assert led.missing_legs("1956-01") == {}
 
 

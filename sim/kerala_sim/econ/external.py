@@ -104,7 +104,7 @@ def calibrate(mode: str, par: dict | None = None) -> ExternalCal:
     assert np.allclose(partner.sum(axis=1), 1.0), "partner shares must sum to 1 for every commodity"
     late = par.get("late") or {}                       # A-EC-G6b: {commodity: {from, export_share, partners}}; old rows untouched
     late_from = np.array([int(late[k]["from"]) if k in late else 9999 for k in COMMODITIES])
-    share_late = np.array([c[k]["sector_share"] * float(late[k]["export_share"]) if k in late else share[i]
+    share_late = np.array([float(late[k].get("sector_share", c[k]["sector_share"])) * float(late[k]["export_share"]) if k in late else share[i]
                            for i, k in enumerate(COMMODITIES)])
     partner_late = np.array([late[k]["partners"] if k in late else partner[i] for i, k in enumerate(COMMODITIES)], dtype=float)
     assert np.allclose(partner_late.sum(axis=1), 1.0), "late partner shares must sum to 1"
