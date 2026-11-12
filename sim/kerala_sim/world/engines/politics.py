@@ -522,6 +522,9 @@ class Politics(BaseEngine):
             self.pw.momentum = None
             self._camp_prev = None
         j1_events += self._j1_post(tick, rng)
+        for ev in j1_events:                                      # T-0111 (A-PO-W4): a leader loss bumps that party's wing-tension split hazard
+            if tick.year >= 1956 and any(q.key == ev["party"] for q in self.pw.parties):
+                self.pw.note_bump(ev["party"])
         j2_events = self._j2_post(world, tick, rng)
         hr = highrange.step(self.pw, tick, rng)                             # T-0087 items 4, 5, 7: the settlement, its exposure, the Liberation Day
         self.news_active += hr["news"]

@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 from . import candidates as cand
-from . import community
+from . import community, wings
 from . import election, electorate, geography, government, movements, parties, sentiment, systems, vote
 from .params import AXES, CLASSES, COMMUNITIES, DIVS, ISSUES, load, load_policies
 
@@ -69,6 +69,7 @@ class PoliticalWorld:
         self.policies_in_force: list = []
         self.seat_err: dict = {}
         self.early_due = False
+        self.wing_bump: dict | None = None
         self.leaders: dict | None = None       # T-0079 J1: party heads and rivals (None before 1952-01)
         self.boom: dict | None = None          # T-0079 J1: the boom-gap histories
         self.covert: dict | None = None        # T-0079 J2: the hidden actors' state (None before 1952-01)
@@ -179,13 +180,18 @@ class PoliticalWorld:
                 continue
             spread, s_ = r
             hz = parties.split_hazard(p, spread, P)
+            wing = None
+            if y >= FOUND_REGIONAL_FROM and p.wings:           # T-0111 (A-PO-W4): wing tension and the bump after a defeat or a leader loss
+                hz = min(0.5, hz + wings.hazard(self, p))
+                wing = wings.breakaway(p)
             mult = (getattr(self, "hazard_mult", None) or {}).get(p.key)
             if mult:                                           # T-0089 item 1 (S3): a story multiplies one party's split hazard for some months
                 hz = min(hz * float(mult[0]), 0.999)
             h = 1 - (1 - hz) ** dt
             if rng.random() < h:
                 self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
-                             f"{p.years_out} years out of office)", {"type": "party_split", "party": p.key})
+                             f"{p.years_out} years out of office)" + (f"; the {p.wings[wing]['label']} breaks away" if wing else ""),
+                             {"type": "party_split", "party": p.key, **({"wing": wing} if wing else {})})
         if y >= 1956:                                          # T-0111 (A-PO-L2): community-based parties grow their organisation toward a ceiling
             community.grow_org(self, dt, sh, voters)
         drift = float(getattr(self, "pid_drift", 0.0) or 0.0)
@@ -304,6 +310,12 @@ class PoliticalWorld:
             seats.loc[order[:int(n)], "reserved"] = "SC"
             out[d] = [str(seats.at[i, "name"]) for i in order[:int(n)]]
         return out
+
+    def note_bump(self, party_key: str) -> None:
+        """T-0111 (A-PO-W4): record a defeat or a leader loss of a party now; its wing-tension split hazard is raised for `bump_months` after."""
+        if getattr(self, "wing_bump", None) is None:
+            self.wing_bump = {}
+        self.wing_bump[party_key] = float(self.year)
 
     def due(self, year: int) -> bool:
         return self.last_election is not None and year >= self.last_election + self.term_years
@@ -587,6 +599,10 @@ class PoliticalWorld:
                 self.reg.at[i, "first_elected"] = str(year)
             prev = str(self.reg.at[i, "seats"] or "")
             self.reg.at[i, "seats"] = (prev + ";" if prev else "") + f"{year}:{r['name']}"
+        before = next((h_.get("seats", {}) for h_ in reversed(self.history) if h_.get("kind") == "election"), {})
+        for k, n in {k: v["seats"] for k, v in res["parties"].items()}.items():       # T-0111 (A-PO-W4): a defeat (seats lost) bumps the wing-tension hazard for a year
+            if year >= FOUND_REGIONAL_FROM and before and n < before.get(k, 0):
+                self.note_bump(k)
         self.last_election = year
         self.early_due = False
         self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
@@ -683,7 +699,7 @@ class PoliticalWorld:
                "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
                "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
                "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
-        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
+        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult", "wing_bump"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
             if getattr(self, k, None) is not None:
                 doc[k] = getattr(self, k)
         (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
@@ -722,6 +738,7 @@ class PoliticalWorld:
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
         w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
+        w.wing_bump = doc.get("wing_bump")                   # T-0111: {party: year of the last defeat or leader loss} (None until one is noted)
         w.hazard_mult = doc.get("hazard_mult")                # T-0089: {party: [multiplier, months left]} (None until a story sets one)
         rp = registry_path or (folder / "politicians.csv")
         w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()

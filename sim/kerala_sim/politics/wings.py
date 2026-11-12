@@ -49,3 +49,41 @@ def seed_wings(pw, label: str) -> list[str]:
         p.wings = out
         done.append(pk)
     return done
+
+
+def tension(pw, p) -> float:
+    """A-PO-W4: the tension between a party's wings = the largest, over pairs of wings, of sqrt(sum over axes of salience x (position difference)^2);
+    salience is the electorate's adult-weighted mean axis salience."""
+    if not p.wings or len(p.wings) < 2:
+        return 0.0
+    W = pw.E.W
+    sal = (pw.sal * W[..., None]).sum((0, 1, 2, 3)) / W.sum()
+    ws = list(p.wings.values())
+    best = 0.0
+    for i in range(len(ws)):
+        for j in range(i + 1, len(ws)):
+            d = np.asarray(ws[i]["pos"], float) - np.asarray(ws[j]["pos"], float)
+            best = max(best, float(np.sqrt((sal * d * d).sum())))
+    return best
+
+
+def bump(pw, p) -> float:
+    """1.0 for `bump_months` after the party's last noted defeat or leader loss, else 0."""
+    t = (getattr(pw, "wing_bump", None) or {}).get(p.key)
+    return 1.0 if t is not None and 0.0 <= float(pw.year) - float(t) <= cfg()["bump_months"] / 12.0 else 0.0
+
+
+def hazard(pw, p) -> float:
+    """Yearly split hazard added by wing tension: wing_h0 x tension x (1 + bump_mult x bump)."""
+    c = cfg()
+    if int(pw.year) < int(c["from_year"]) or not p.wings:
+        return 0.0
+    return float(c["wing_h0"]) * tension(pw, p) * (1.0 + float(c["bump_mult"]) * bump(pw, p))
+
+
+def breakaway(p) -> str | None:
+    """The wing that breaks away in a split: the smallest by share, never the party's own mainstream when another wing exists."""
+    if not p.wings:
+        return None
+    cand = {n: w for n, w in p.wings.items() if n != "mainstream"} or p.wings
+    return min(cand, key=lambda n: cand[n]["share"])
