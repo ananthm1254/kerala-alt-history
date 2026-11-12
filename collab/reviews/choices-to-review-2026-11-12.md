@@ -1,5 +1,7 @@
 # Choices taken for the user to review (2026-11-12, Claude)
 
+**Reviewed 2026-11-12: the user accepted all 19 as taken** (`state/decisions.md`).
+
 The user asked for D14, D15's open items, phases 3-4 and a multi-year backtest to be completed autonomously, taking the
 recommended path on open decisions and listing them here for review. None of this is canon; all of it is engine
 behaviour from 1956-01 (phases 3-4 from 1957-01). 1947-55 replay unchanged. Each line: what was taken, the alternative,
