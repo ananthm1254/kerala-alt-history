@@ -41,13 +41,77 @@ def keys(c: dict | None = None) -> tuple[str, str]:
     return c["movements"]["tamil_taluk"]["key"], c["movements"]["canara"]["key"]
 
 
-def correct_languages(pw, c: dict | None = None) -> list[str]:
+def party_cfg(movement_key: str, c: dict | None = None) -> dict | None:
+    """T-0111: the party config (a dict) of the regional movement with this key in regional_movements.yaml, or None."""
+    c = c or cfg()
+    for m in c["movements"].values():
+        if m["key"] == movement_key and isinstance(m.get("party"), dict):
+            return m["party"]
+    return None
+
+
+def dated_corrections(pw, label: str, c: dict | None = None) -> list[str]:
+    """T-0111 (A-RG16..A-RG18): from `corrections_from` (1956-01) three dated corrections, each applied once (recorded in pw.applied_shocks):
+    (a) Kasaragod and Manjeshwaram language shares (`language_corrections_1956`); (b) the Canara movement is re-seeded at `canara_reseed_support`
+    in its target cells; (c) the Canara division's Muslim and Christian shares are set to the 1951 census (`community_corrections`; adults kept per
+    seat, the Hindu communities take the difference in proportion to their cells). Earlier states are untouched. Returns what was done."""
+    c = c or cfg()
+    if label < c.get("corrections_from", "1956-01"):
+        return []
+    done = []
+    if "A-RG18:language" not in pw.applied_shocks:
+        pw.applied_shocks.append("A-RG18:language")
+        got = correct_languages(pw, c, "language_corrections_1956")
+        if got:
+            done.append(f"language shares corrected in {', '.join(got)}")
+    if "A-RG16:reseed" not in pw.applied_shocks:
+        pw.applied_shocks.append("A-RG16:reseed")
+        k_cfg = c["movements"]["canara"]
+        mv = next((m for m in pw.movements if m.key == k_cfg["key"]), None)
+        if mv is not None:
+            ks = float(k_cfg["kannada_share"])            # A-RG19: the movement is the Kannada speakers' only, a fraction of the other-language cell
+            mv.language_share = ks
+            if k_cfg.get("rename_1956"):
+                mv.name = k_cfg["rename_1956"]
+            mask = mv.target_mask(pw) > 0
+            mv.support = np.where(mask, float(c["canara_reseed_support"]) * ks, mv.support)
+            done.append(f"{mv.name} re-seeded at {float(c['canara_reseed_support']):.2f} of the Kannada speakers ({ks:.3f} of the other-language cell)")
+    if "A-RG18:community" not in pw.applied_shocks:
+        pw.applied_shocks.append("A-RG18:community")
+        from .params import COMMUNITIES, DIVS
+        settled = (getattr(pw, "highrange", None) or {}).get("settled") or {}
+        names = pw.E.seats["name"].to_numpy()
+        ci = {k: i for i, k in enumerate(COMMUNITIES)}
+        hindu = [ci["savarna"], ci["avarna"], ci["bonded"]]
+        for d, tgt in (c.get("community_corrections") or {}).items():
+            idx = [s for s in np.where(pw.E.div == DIVS.index(d))[0] if names[s] not in settled]
+            if not idx:
+                continue
+            W = pw.E.W
+            seat_tot = W[idx].sum(axis=(1, 2, 3, 4)) if W.ndim == 5 else W[idx].sum(axis=(1, 2, 3))
+            tot = seat_tot.sum()
+            for comm, share in tgt.items():                 # scale the named communities' cells so the division total matches
+                cur = W[idx][:, ci[comm]].sum() / tot
+                for s in idx:
+                    W[s, ci[comm]] *= share / cur
+            for n, s in enumerate(idx):                     # the Hindu communities take what is left of the seat, in proportion to their cells
+                named = sum(W[s, ci[k]].sum() for k in tgt)
+                hin = sum(W[s, h].sum() for h in hindu)
+                need = max(seat_tot[n] - named, 0.0)
+                for h in hindu:
+                    W[s, h] *= need / max(hin, 1e-12)
+                pw.E.comm_share[s] = W[s].sum(axis=(1, 2)) / max(W[s].sum(), 1e-12)
+            done.append(f"{d} community mix set to the 1951 census ({', '.join(f'{k} {v:.2%}' for k, v in tgt.items())})")
+    return done
+
+
+def correct_languages(pw, c: dict | None = None, key: str = "language_corrections") -> list[str]:
     """A-RG13 (2026-11-03): a dated correction of the seats' language shares from 1953-01, where the base table (A-PO-G3) fell back
     to 98% Malayalam (the high ranges). Each seat in `language_corrections` gets its sourced Malayalam share and second language; its
     electorate cells are re-split between the Malayalam and the other-language cell, adults per cell kept. Applied once (the seat
     table records it), so 1947-52 replays are untouched. Returns the seats corrected."""
     c = c or cfg()
-    fix = c.get("language_corrections") or {}
+    fix = c.get(key) or {}
     seats = pw.E.seats
     done = []
     for s, name in enumerate(seats["name"]):
@@ -63,6 +127,36 @@ def correct_languages(pw, c: dict | None = None) -> list[str]:
         seats.at[s, "other_language"] = f["other_language"]
         done.append(name)
     return done
+
+
+def fit_regional_alpha(pw, movement_key: str, target: float | None = None, label: str = "1956-01", lo: float = -6.0, hi: float = 3.0,
+                       iters: int = 30) -> float:
+    """T-0111 (A-RG17, the method of A-RG8): the valence intercept at which the movement's party takes ``target`` (default its `fit_target`) of the
+    votes of the movement's target population (its seats and language cells) on this state, after the dated corrections of ``label`` and with the
+    party founded as the shock would found it. Bisection on a copy; the state is not changed."""
+    pc = party_cfg(movement_key)
+    if target is None:                                  # share of the target cells' vote = the share of the movement's own people x their fraction of the cells
+        ks = float(next(m for m in cfg()["movements"].values() if m["key"] == movement_key).get("kannada_share", 1.0))
+        target = float(pc["fit_target_kannada"]) * ks
+    target = float(target)
+
+    def share(alpha: float) -> float:
+        w = pw.copy()
+        dated_corrections(w, label)
+        mv = next(m for m in w.movements if m.key == movement_key)
+        p = w.found_from_movement(mv, int(label[:4]), alpha=alpha)
+        sh, voters = w.intention_cells()
+        j = [q.key for q in w.parties].index(p.key)
+        m = mv.target_mask(w) > 0
+        return float((voters * sh[..., j])[m].sum() / voters[m].sum())
+
+    for _ in range(iters):
+        mid = (lo + hi) / 2
+        if share(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    return round((lo + hi) / 2, 3)
 
 
 def ensure_seeded(pw, year: int, c: dict | None = None) -> None:

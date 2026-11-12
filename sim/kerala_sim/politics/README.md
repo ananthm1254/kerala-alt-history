@@ -103,6 +103,17 @@ Each record has `id`, `years`, `kind` and `reason`, plus `approved`. Types:
   - `franchise`: `adult_share`;
   - `params`: `values`.
 
+## T-0111: the landscape before the 1956 election (all from 1956; earlier states unchanged)
+- **Foundings and splits reach the World** (`party_found`, `party_split`, `party_rename`, `lists_dissolve` are steer bridge types; `world/steer.py`). A regional movement is tested for founding on its own people
+  (`found_theta_regional`). A drawn founding or split is applied as an unapproved draw in an autonomous run, and halts a run that is not autonomous (`_apply_drawn_foundings`).
+- **Regional parties** come from a config (`parties.make_regional`; `regional_movements.yaml`, `movements.canara.party`: the Kannada Janata Vedike). `regional.dated_corrections` applies, once at 1956-01, the Kasaragod
+  language shares, the Canara movement re-seed and the 1951 Canara community mix. `regional.fit_regional_alpha` refits a regional party's intercept.
+- **Wings** (`wings.py`, `params/politics_wings.yaml`): a party may carry wings; wing tension and the defeat or leader-loss bump add to the split hazard; a split names the breakaway wing.
+- **Community parties** (`community.py`, `params/politics_org.yaml`): organisation growth toward a ceiling; the League's intercept refit at 1956-01.
+- **Campaign** (`campaign.py`, `params/politics_campaign.yaml`): the window, x2 news that starts in it, drawn events, late momentum, and the held variance (`tools/measure_campaign_spread.py`).
+- **Lists dissolve** (`lists_dissolve`): the community lists stop standing; their party ID goes half to the established parties by each cell's own second preferences and half to independents, who take over their
+  ties, field community candidates and drift toward the established parties each year (`_drift_independents`). Independents are in no coalition from 1956 (`government.form(exclude_independents=True)`).
+
 ## Geography change log (`data/politics/geography/changes.yaml`)
 
 Edits are `{id, year, op, ..., kind, reason, approved}` and are replayed by `geography.at(year)`. The ops:

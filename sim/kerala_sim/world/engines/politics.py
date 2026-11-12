@@ -8,7 +8,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick, labels
 from ..errors import ModeError, ShadowLeak
-from ...politics import covert, leaders, report, regional, highrange
+from ...politics import covert, leaders, report, regional, highrange, wings, community, campaign
 from ...politics.params import CLASSES, COMMUNITIES
 from ..events import make_event
 from ...politics.world import PoliticalWorld
@@ -112,6 +112,7 @@ class Politics(BaseEngine):
         self._last_was_import = False
         self._mmp_proposed = False
         self.mmp_risk: dict[int, float] = {}
+        self._camp_prev: dict | None = None               # T-0111: last month's expected shares, inside a campaign window only
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         rec = canon.month(tick.label).record
@@ -130,14 +131,46 @@ class Politics(BaseEngine):
         self._last_was_import = True
         return Result()
 
-    def _active_news_tick(self) -> list[dict]:
-        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0."""
+    def _campaign_election(self, world, tick: Tick) -> str | None:
+        """T-0111 (A-PO-K1): the election month whose campaign window holds this month (from 1956), else None. The month comes from the steer's `elections`."""
+        for yy in (tick.year, tick.year + 1):
+            month = self._election_cfg(yy, world)[0]
+            if month and campaign.window(tick.label, month):
+                return month
+        return None
+
+    def _tag_news_start(self, tick: Tick) -> None:
+        """T-0111 (A-PO-K2): from 1956 every news item carries the month it started. An item first seen in the first 1956 month whose source does not
+        carry that month came from the saved 1955 state and is marked 'carried' (never counted double)."""
+        first = tick.label == f"{campaign.cfg()['from_year']}-01"
+        for it in self.news_active:
+            if "start" not in it:
+                it["start"] = "carried" if first and not str(it.get("source", "")).endswith(tick.label) else tick.label
+
+    def _campaign_news(self, world, tick: Tick, camp_label: str | None, rng) -> list[dict]:
+        """Tag starts (from 1956) and, in the campaign window, draw the month's campaign events into the news (A-PO-K3). Returns the drawn events."""
+        if self.pw is None or (tick.year < campaign.cfg()["from_year"] and camp_label is None):
+            return []
+        self._tag_news_start(tick)
+        if camp_label is None:
+            return []
+        evs = campaign.draw_events(self.pw, tick.label, rng, self.pw.intention())
+        for n, e in enumerate(evs):
+            e["id"] = f"campaign-{tick.label}-{e['kind']}-{n + 1}"
+            self.news_active.append({"source": f"campaign:{e['kind']}:{tick.label}", "event": e["event"], "left": int(e["months"]), "start": tick.label})
+            campaign.kick(self.pw, e["event"], float(campaign.cfg()["campaign_news_mult"]))      # A-PO-K6: the event also lands at once as a transient shift of approval
+        return evs
+
+    def _active_news_tick(self, camp_label: str | None = None) -> list[dict]:
+        """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0. News that started inside the campaign
+        window of the election in `camp_label` passes with ``mult`` = campaign_news_mult (T-0111, A-PO-K2)."""
         # A-PO-S1c (weak): on the direct path (A-PO-S1b) a hazard's approval is scaled back, since its size was tripled in
         # 1950 to move the slow target; stories, dated and steering news keep their size
         # News that began before news_direct_from stays on the slow target (no jump at the switch)
         PP = self.pw.P if self.pw is not None else {}
         sc = float(PP.get("news_direct_hazard_scale", 1.0))
         cut = int(PP.get("news_direct_from", 9999))
+        mult = float(campaign.cfg()["campaign_news_mult"])
         events = []
         for item in self.news_active:
             ev, src = item["event"], str(item.get("source", ""))
@@ -147,6 +180,8 @@ class Politics(BaseEngine):
                     ev = dict(ev, legacy=True)
                 elif src.startswith("hazard:"):
                     ev = dict(ev, direct_scale=sc)
+            if camp_label and campaign.window(item.get("start", ""), camp_label):
+                ev = {**ev, "mult": mult}
             events.append(ev)
         for item in self.news_active:
             item["left"] -= 1
@@ -290,6 +325,35 @@ class Politics(BaseEngine):
                     ev["target"] = dict(v["target"])
                 self.news_active.append({"source": f"steer:{sid}:{tick.label}", "event": ev, "left": int(v["months"])})
                 out = f"opinion event for {int(v['months'])} months: {json.dumps({k: x for k, x in ev.items() if k != 'target'})}"
+            elif t == "party_found":                               # T-0111 (A-PO-B2): a founding the user approved
+                spec = {**base, "type": "party_found"}
+                for k in ("from_movement", "party", "key", "name", "short", "pid_from"):
+                    if k in v:
+                        spec[k] = v[k]
+                before = {q.key for q in self.pw.parties}
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                new = [q for q in self.pw.parties if q.key not in before]
+                out = f"party founded: {new[0].name} ({new[0].short})" if new else "party_found: nothing founded (the party already exists)"
+            elif t == "lists_dissolve":                            # T-0111 step 6 (A-PO-D1)
+                spec = {**base, "type": "lists_dissolve", "party": v["party"], "into": v["into"]}
+                for k in ("to_parties", "drift"):
+                    if k in v:
+                        spec[k] = v[k]
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                out = f"{v['party']} dissolves into {v['into']} and the established parties ({self.pw.lists_dissolved['to_parties']:.0%} of its party ID to them)"
+            elif t == "party_rename":                              # T-0111 (A-PO-B4)
+                old = self.pw.party(v["party"]).name
+                self.pw.apply_shock({**base, "type": "party_rename", "party": v["party"], "name": v["name"], "short": v["short"]}, tick.year, None, force=True)
+                out = f"{old} renamed {v['name']} ({v['short']})"
+            elif t == "party_split":                               # T-0111 (A-PO-B2): a split the user approved
+                spec = {**base, "type": "party_split", "party": v["party"]}
+                for k in ("wing", "key", "name", "short", "pos", "fraction", "leader"):
+                    if k in v:
+                        spec[k] = v[k]
+                before = {q.key for q in self.pw.parties}
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                new = [q for q in self.pw.parties if q.key not in before]
+                out = f"{v['party']} splits: {new[0].name} ({new[0].short}) breaks away" if new else "party_split: nothing split"
             else:                                                  # story with a party_split_hazard_mult (S3)
                 if getattr(self.pw, "hazard_mult", None) is None:
                     self.pw.hazard_mult = {}
@@ -298,6 +362,29 @@ class Politics(BaseEngine):
                 out = f"split hazard of {', '.join(v['party_split_hazard_mult'])} multiplied by {', '.join(str(x) for x in v['party_split_hazard_mult'].values())} for {int(v['months'])} months"
             draws.append({"kind": "steer", "p": 1.0, "outcome": t, "text": f"{sid}: {out}", "id": sid, "label": tick.label, "item": sh.get("item"), "proposal": False})
         return draws
+
+    FOUND_SPLIT_FROM = 1956
+
+    def _apply_drawn_foundings(self, world, tick: Tick, new_props: list, res_draws: list) -> None:
+        """T-0111 (A-PO-B3): a drawn `party_found` or `party_split` (from 1956) is, in an autonomous run, applied at once as an unapproved draw (so
+        ensembles show its effect; the draw record says so); in a run that is not autonomous the run halts for the user, like the other major draws,
+        and the proposal stays unapplied."""
+        if tick.year < self.FOUND_SPLIT_FROM:
+            return
+        major = [p for p in new_props if p["kind"] in ("party_found", "party_split")]
+        if not major:
+            return
+        autonomous = self._election_cfg(tick.year, world)[2]
+        for p in major:
+            if autonomous:
+                self.pw.apply_shock({**p["shock"], "years": [tick.year]}, tick.year, None, force=True)
+                p["applied_unapproved"] = True
+                for d in res_draws:
+                    if d.get("id") == p["id"]:
+                        d["text"] += " (applied as an unapproved draw: autonomous run)"
+                        d["applied_unapproved"] = True
+            elif not world.halt:
+                world.halt = {"label": tick.label, "engine": self.key, "reason": f"{p['kind']} drawn: {p['text']} (a proposal for the user)"}
 
     def _hazard_countdown(self) -> None:
         hm = getattr(self.pw, "hazard_mult", None)
@@ -411,8 +498,14 @@ class Politics(BaseEngine):
         except KeyError:
             effects_news = []
         self.news_active += effects_news
-        bridge_draws = self._bridge(world, tick)                  # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
-        events = self._active_news_tick()
+        if tick.label >= "1956-01":                                # T-0111 (A-RG16..18, A-PO-W2): the dated corrections and the seeded wings, once each
+            regional.dated_corrections(self.pw, tick.label)
+            wings.seed_wings(self.pw, tick.label)
+            community.seed(self.pw, tick.label)                    # T-0111 (A-PO-L1, A-PO-L3): the League's base community and its dated refit
+        bridge_draws = self._bridge(world, tick)                # T-0089 item 1 (A-PO-B1): the steering file's politics shocks, from 1955
+        camp_label = self._campaign_election(world, tick)
+        camp_events = self._campaign_news(world, tick, camp_label, rng)         # T-0111 step 3 (A-PO-K1..K3): tag news starts, draw the window's events
+        events = self._active_news_tick(camp_label)
 
         inp = {
             "growth": growth,
@@ -443,8 +536,19 @@ class Politics(BaseEngine):
         if tick.label >= highrange.cfg()["active_from"]:
             inp["events"] = list(inp["events"]) + highrange.gap_events(tick.label)    # T-0087 item 6 (D4, A-RG14, hidden): inputs only, nothing is named
         self.pw.step(1 / 12, inp, rng, auto=True, legitimacy=self.pw.legitimacy())
+        campaign.decay(self.pw, 1 / 12)                           # A-PO-K6: the transient fades
         self._hazard_countdown()                                  # T-0089 (S3): a story's split-hazard multiplier runs its months
+        if camp_label is not None:                                # T-0111 (A-PO-K4): late momentum = momentum_k x the change in each party's expected share over the month
+            now = self.pw.intention()
+            self.pw.momentum = campaign.momentum(self._camp_prev, now)
+            self._camp_prev = now
+        else:
+            self.pw.momentum = None
+            self._camp_prev = None
         j1_events += self._j1_post(tick, rng)
+        for ev in j1_events:                                      # T-0111 (A-PO-W4): a leader loss bumps that party's wing-tension split hazard
+            if tick.year >= 1956 and any(q.key == ev["party"] for q in self.pw.parties):
+                self.pw.note_bump(ev["party"])
         j2_events = self._j2_post(world, tick, rng)
         hr = highrange.step(self.pw, tick, rng)                             # T-0087 items 4, 5, 7: the settlement, its exposure, the Liberation Day
         self.news_active += hr["news"]
@@ -466,6 +570,7 @@ class Politics(BaseEngine):
                 "proposal": True,
             })
         world.put("politics.proposals_seen", len(self.pw.proposals), self.key)
+        self._apply_drawn_foundings(world, tick, new_props, res_draws)             # T-0111 (A-PO-B3): drawn foundings and splits, from 1956
 
         indicators_extra = {}
         assumptions = ["A-PO-N1", "A-PO-N2", "A-PO-N3", "A-PO-E1"]
@@ -643,6 +748,12 @@ class Politics(BaseEngine):
 
         res_draws.extend(hr["draws"])
         res_draws.extend(bridge_draws)
+        for e in camp_events:                                     # T-0111 (A-PO-K3): the window's drawn events, named for the year page
+            res_draws.append({"kind": "campaign", "p": e["p"], "outcome": e["kind"], "text": e["text"], "id": e["id"], "label": tick.label, "proposal": False})
+            res_proposals.append({"engine": "politics", "kind": "campaign_event", "id": e["id"], "p": e["p"], "text": e["text"], "party": e.get("party")})
+        if camp_label is not None:
+            indicators_extra["campaign_events"] = len(camp_events)
+            indicators_extra["campaign_window_of"] = camp_label
         if tick.year >= self._c()["bridge_from"]:
             assumptions.extend(["A-PO-B1", "A-PO-C1", "A-PO-C2", "A-PO-C5"])
         if hr["draws"]:
@@ -791,6 +902,8 @@ class Politics(BaseEngine):
             (folder / "u0.json").write_text(json.dumps({"u0": self._u0}), encoding="utf-8")
         if getattr(self, "_hh_applied", None) is not None:      # T-0084: no file before the household engine is native
             (folder / "hh_classes.json").write_text(json.dumps(self._hh_applied.tolist()), encoding="utf-8")
+        if self._camp_prev is not None:                         # T-0111: only inside a campaign window, so earlier saves are unchanged
+            (folder / "campaign_prev.json").write_text(json.dumps(self._camp_prev), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
@@ -819,6 +932,8 @@ class Politics(BaseEngine):
         if p_hh.is_file():
             import numpy as np
             self._hh_applied = np.array(json.loads(p_hh.read_text(encoding="utf-8")))
+        p_cp = folder / "campaign_prev.json"
+        self._camp_prev = json.loads(p_cp.read_text(encoding="utf-8")) if p_cp.is_file() else None
         p_mmp = folder / "mmp_trigger.json"
         if p_mmp.is_file():
             data = json.loads(p_mmp.read_text(encoding="utf-8"))

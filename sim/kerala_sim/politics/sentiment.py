@@ -198,7 +198,7 @@ def salience(st, P: dict, events: list | None = None) -> np.ndarray:
             sal = sal + 0.5 * st.griev[i][..., None] * dd
     for src in events or []:
         for ax, size in src.get("salience", {}).items():
-            sal[..., AXES.index(ax)] += size * filt(st, src.get("target"))
+            sal[..., AXES.index(ax)] += size * src.get("mult", 1.0) * filt(st, src.get("target"))
     return sal / sal.sum(-1, keepdims=True)
 
 
@@ -229,9 +229,9 @@ def step(st, dt: float, inp: dict, P: dict, rng):
     for src in inp.get("events", []):
         if "approval" in src:
             if direct and not src.get("legacy"):
-                news = news + src["approval"] * src.get("direct_scale", 1.0) * filt(st, src.get("target"))
+                news = news + src["approval"] * src.get("direct_scale", 1.0) * src.get("mult", 1.0) * filt(st, src.get("target"))   # T-0111 (A-PO-K2): campaign news counts mult times
             else:
-                tgt = tgt + src["approval"] * filt(st, src.get("target"))
+                tgt = tgt + src["approval"] * src.get("mult", 1.0) * filt(st, src.get("target"))
     for src in inp.get("policy_effects", []):
         if "approval" in src:
             tgt = tgt + src["approval"] * filt(st, src.get("target"))

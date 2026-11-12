@@ -1,0 +1,22 @@
+# T-0111 step 4 (A-PO-W1..W4): party wings and the wing-tension split hazard. All act from `from_year`; earlier states are untouched.
+from_year: 1956
+
+# A-PO-W4: yearly split hazard added for a party with wings = h0 x tension x (1 + bump_mult x bump); tension = sqrt(sum_axes salience x (pos_a - pos_b)^2)
+# over the two wings that differ most; bump = 1 for twelve months after a defeat (seats lost at a general election) or a leader loss. Placeholders, weak.
+wing_h0: 0.08
+# A-PO-W5: the base split rate A-PO-P4 (`split_h0`, 0.01 in the fitted-era default) from `from_year`. Real Kerala had about 4 splits in 1950-65 (R-0111), so the summed yearly
+# hazard across parties should be about 0.2 (it was 0.04 base, 0.065 with the wing terms). Set so that the sum on the 1955-12 state with all T-0111 shocks is 0.2.
+split_h0: 0.053
+bump_mult: 2.0
+bump_months: 12
+
+# Wings seeded on parties that exist at 1956-01 (the Canara party's come with its config, regional_movements.yaml). A wing's `pos` is {axis: value},
+# or `between: [party_a, party_b]` with `axes` and `t` (0 = party_a, 1 = party_b) for a position between two parties on those axes.
+seed:
+  kerala_state_congress:
+    socialist:
+      label: "socialist wing"
+      share: 0.20            # NEEDS-DATA (R-0111): the Kerala State Congress's socialist wing since 1934 (user, 2026-11-12); share a placeholder
+      between: [kerala_state_congress, communist_party]
+      axes: [econ]
+      t: 0.5

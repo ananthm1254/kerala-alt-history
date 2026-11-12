@@ -32,11 +32,13 @@ import numpy as np
 import pandas as pd
 
 from . import candidates as cand
+from . import community, wings
 from . import election, electorate, geography, government, movements, parties, sentiment, systems, vote
 from .params import AXES, CLASSES, COMMUNITIES, DIVS, ISSUES, load, load_policies
 
 LEGIT_K = (0.4, 0.5)      # A-PO-G7: legitimacy multiplier = 1 + 0.4 (approval - 0.5) - 0.5 unrest, clipped 0.7-1.3
-LANG_OFFSET = [0.0, 0.0, -0.25, 0.0, -0.05, 0.0]   # A-PO-I6: Kannada/Tulu/Tamil speakers lean to community identity
+FOUND_REGIONAL_FROM = 1956  # T-0111 (A-PO-F1): the first year a regional movement is tested on its own people; wings (A-PO-W1) act from the same year
+LANG_OFFSET =[0.0, 0.0, -0.25, 0.0, -0.05, 0.0]   # A-PO-I6: Kannada/Tulu/Tamil speakers lean to community identity
 
 
 class PoliticalWorld:
@@ -67,6 +69,9 @@ class PoliticalWorld:
         self.policies_in_force: list = []
         self.seat_err: dict = {}
         self.early_due = False
+        self.wing_bump: dict | None = None
+        self.camp_G = None                              # T-0111 (A-PO-K6): the campaign's transient approval kick, (S,C,K,L) or None
+        self.lists_dissolved: dict | None = None        # T-0111 step 6 (A-PO-D1): {party, into, to_parties, drift, year} once the community lists have dissolved
         self.leaders: dict | None = None       # T-0079 J1: party heads and rivals (None before 1952-01)
         self.boom: dict | None = None          # T-0079 J1: the boom-gap histories
         self.covert: dict | None = None        # T-0079 J2: the hidden actors' state (None before 1952-01)
@@ -177,14 +182,23 @@ class PoliticalWorld:
             if r is None:
                 continue
             spread, s_ = r
-            hz = parties.split_hazard(p, spread, P)
+            hz = parties.split_hazard(p, spread, P, h0=wings.cfg()["split_h0"] if y >= FOUND_REGIONAL_FROM else None)     # T-0111 (A-PO-W5): a higher base rate from 1956
+            wing = None
+            if y >= FOUND_REGIONAL_FROM and p.wings:           # T-0111 (A-PO-W4): wing tension and the bump after a defeat or a leader loss
+                hz = min(0.5, hz + wings.hazard(self, p))
+                wing = wings.breakaway(p)
             mult = (getattr(self, "hazard_mult", None) or {}).get(p.key)
             if mult:                                           # T-0089 item 1 (S3): a story multiplies one party's split hazard for some months
                 hz = min(hz * float(mult[0]), 0.999)
             h = 1 - (1 - hz) ** dt
             if rng.random() < h:
                 self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
-                             f"{p.years_out} years out of office)", {"type": "party_split", "party": p.key})
+                             f"{p.years_out} years out of office)" + (f"; the {p.wings[wing]['label']} breaks away" if wing else ""),
+                             {"type": "party_split", "party": p.key, **({"wing": wing} if wing else {})})
+        if self.lists_dissolved:                               # T-0111 (A-PO-D2): the independents' ties and party ID drift toward the established parties
+            self._drift_independents(dt, sh, voters)
+        if y >= 1956:                                          # T-0111 (A-PO-L2): community-based parties grow their organisation toward a ceiling
+            community.grow_org(self, dt, sh, voters)
         drift = float(getattr(self, "pid_drift", 0.0) or 0.0)
         if drift:                                              # T-0089 item 4 (A-PO-C2): party identification drifts toward the current vote intention
             for j, k in enumerate(self.keys()):
@@ -210,11 +224,17 @@ class PoliticalWorld:
                              f"{m.national(W):.1%}, radicalism {m.radicalism:.2f})",
                              {"type": "event", "movement": m.key})
             rep = max((m.endorse.get(p.key, 0) for p in self.parties if p.active), default=0)
-            if rep < 0.3 and m.national(W) > P["found_theta"]:
-                h = 1 - np.exp(-P["found_h0"] * (m.national(W) - P["found_theta"]) / P["found_theta"] * dt)
+            regional = y >= FOUND_REGIONAL_FROM and (m.seats is not None or m.divisions is not None or m.languages is not None)
+            if regional:                      # T-0111 (A-PO-F1): a regional movement is tested on its own target population, against a regional threshold
+                sup_m, theta = m.own_support(self), P.get("found_theta_regional", 0.10)
+            else:
+                sup_m, theta = m.national(W), P["found_theta"]
+            if rep < 0.3 and sup_m > theta:
+                h = 1 - np.exp(-P["found_h0"] * (sup_m - theta) / theta * dt)
                 if rng.random() < h:
-                    self.propose("party_found", y, h, f"{m.name} founds a party (support {m.national(W):.1%}, "
-                                 "no party represents it)", {"type": "party_found", "from_movement": m.key})
+                    self.propose("party_found", y, h, f"{m.name} founds a party (support {sup_m:.1%}"
+                                 f"{' of its own people' if regional else ''}, no party represents it)",
+                                 {"type": "party_found", "from_movement": m.key})
         # government
         if self.gov.get("parties"):
             h = 1 - (1 - government.fall_hazard(self.gov, self.approval(), self.unrest(), self.parties, P)) ** dt
@@ -295,6 +315,31 @@ class PoliticalWorld:
             seats.loc[order[:int(n)], "reserved"] = "SC"
             out[d] = [str(seats.at[i, "name"]) for i in order[:int(n)]]
         return out
+
+    def _drift_independents(self, dt: float, sh, voters) -> None:
+        """T-0111 (A-PO-D2): each step the independents that took over the dissolved lists move a share ``drift`` x dt of their party ID to the established
+        parties, by the cell's own second-preference split, and their community ties toward the established parties' vote-weighted mean tie."""
+        d = self.lists_dissolved
+        ind = self.party(d["into"])
+        est = [q for q in self.parties if q.active and q.pos is not None and q.key not in (d["party"], d["into"])]
+        idx = [self.keys().index(q.key) for q in est]
+        w = sh[..., idx]
+        w = w / np.maximum(w.sum(-1, keepdims=True), 1e-12)
+        wn = (voters[..., None] * sh[..., idx]).sum((0, 1, 2, 3))
+        wn = wn / max(wn.sum(), 1e-12)
+        tie_bar = sum(wn[n] * q.tie for n, q in enumerate(est))
+        f = min(1.0, float(d["drift"]) * dt)
+        ind.tie = ind.tie + f * (tie_bar - ind.tie)
+        moved = f * self.PID[ind.key]
+        self.PID[ind.key] = self.PID[ind.key] - moved
+        for n, q in enumerate(est):
+            self.PID[q.key] = self.PID[q.key] + moved * w[..., n]
+
+    def note_bump(self, party_key: str) -> None:
+        """T-0111 (A-PO-W4): record a defeat or a leader loss of a party now; its wing-tension split hazard is raised for `bump_months` after."""
+        if getattr(self, "wing_bump", None) is None:
+            self.wing_bump = {}
+        self.wing_bump[party_key] = float(self.year)
 
     def due(self, year: int) -> bool:
         return self.last_election is not None and year >= self.last_election + self.term_years
@@ -379,6 +424,9 @@ class PoliticalWorld:
             p = parties.Party.from_dict(sh["party"]) if isinstance(sh.get("party"), dict) else None
             if p is None:
                 mv = next(m for m in self.movements if m.key == sh["from_movement"])
+                if year >= FOUND_REGIONAL_FROM and (mv.seats is not None or mv.divisions is not None or mv.languages is not None):
+                    self.found_from_movement(mv, year, sh)           # T-0111 (A-PO-F2): a regional movement's party, on its own seats
+                    return
                 pos = np.where(np.isnan(mv.pos), 0.0, mv.pos)
                 p = parties.Party(key=sh.get("key", mv.key + "_party"), name=sh.get("name", mv.name + " party"),
                                   short=sh.get("short", mv.key[:4].upper()), pos=pos, anchor=pos.copy(), founded=year,
@@ -389,16 +437,29 @@ class PoliticalWorld:
         elif t == "party_split":
             old = self.party(sh["party"])
             new = copy.deepcopy(old)
-            new.key = sh.get("key", old.key + "_split")
-            new.name = sh.get("name", old.name + " (dissidents)")
-            new.short = sh.get("short", old.short + "-D")
+            wing = sh.get("wing") if old.wings and sh.get("wing") in (old.wings or {}) else None     # T-0111 (A-PO-W3): a named wing breaks away
+            suffix = "_" + wing if wing else "_split"
+            default_key = old.key + suffix
+            while any(q.key == default_key for q in self.parties):                 # a second split of the same party
+                default_key += "2"
+            new.key = sh.get("key", default_key)
+            lab = old.wings[wing]["label"] if wing else None
+            new.name = sh.get("name", f"{old.name} ({lab})" if wing else old.name + " (dissidents)")
+            new.short = sh.get("short", f"{old.short}-{lab.split()[0][:1].upper()}" if wing else old.short + "-D")
+            new.wings = None
+            frac = sh.get("fraction", old.wings[wing]["share"] if wing else 0.3)
+            if wing:
+                new.pos = np.array(old.wings[wing]["pos"], float)
+                new.anchor = new.pos.copy()
+                rest = {k: dict(v) for k, v in old.wings.items() if k != wing}
+                tot = sum(v["share"] for v in rest.values())
+                old.wings = ({k: {**v, "share": v["share"] / tot} for k, v in rest.items()} if len(rest) > 1 else None)
             if "pos" in sh:
                 new.pos = np.array(sh["pos"], float)
                 new.anchor = new.pos.copy()
             new.founded = year
             new.in_gov = sh.get("in_gov", False)
             new.leader = sh.get("leader", "")
-            frac = sh.get("fraction", 0.3)
             new.org = {d: v * frac for d, v in old.org.items()}
             old.org = {d: v * (1 - frac) for d, v in old.org.items()}
             self._add_party(new, {old.key: frac})
@@ -417,6 +478,29 @@ class PoliticalWorld:
                         mem["party"] = into.key
         elif t == "policy_repeal":
             self.policies_in_force = [p for p in self.policies_in_force if p["name"] != sh["policy"]]
+        elif t == "party_rename":          # T-0111 (A-PO-B4): only the name and short change; the key stays, so nothing keyed on it breaks
+            p = self.party(sh["party"])
+            p.name, p.short = sh["name"], sh["short"]
+        elif t == "lists_dissolve":        # T-0111 step 6 (A-PO-D1): the community lists dissolve into independents and the established parties
+            from . import election as _el
+            lists, ind = self.party(sh["party"]), self.party(sh["into"])
+            stood = _el.contest(self)[:, self.keys().index(lists.key)]
+            lists.active = False
+            to_parties = float(sh.get("to_parties", 0.5))
+            est = [q for q in self.parties if q.active and q.pos is not None and q.key not in (lists.key, ind.key)]
+            sh_cell, _ = self.intention_cells()
+            idx = [self.keys().index(q.key) for q in est]
+            w = sh_cell[..., idx]
+            w = w / np.maximum(w.sum(-1, keepdims=True), 1e-12)          # the cell's own second preferences among the established parties
+            moved = self.PID[lists.key]
+            self.PID[lists.key] = np.zeros_like(moved)
+            for n, q in enumerate(est):
+                self.PID[q.key] = self.PID[q.key] + to_parties * moved * w[..., n]
+            self.PID[ind.key] = self.PID[ind.key] + (1.0 - to_parties) * moved
+            ind.tie = np.array(lists.tie, float).copy()
+            ind.org = dict(lists.org)
+            self.seat_org[ind.key] = stood.astype(float)                  # one non-party candidate in each seat where the lists stood
+            self.lists_dissolved = {"party": lists.key, "into": ind.key, "to_parties": to_parties, "drift": float(sh.get("drift", 0.15)), "year": year}
         elif t == "party_dissolve":
             self.party(sh["party"]).active = False
         elif t == "reposition":
@@ -463,6 +547,44 @@ class PoliticalWorld:
             self.early_due = True
         else:
             raise ValueError(f"unknown politics shock type {t!r} ({sh['id']})")
+
+    def movement_seat_names(self, mv) -> list[str] | None:
+        """Names of the seats a movement lives in: its seats, else the seats of its divisions; None when it is not seat-bound."""
+        names = self.E.seats["name"].to_numpy()
+        if mv.seats is not None:
+            return [str(names[i]) for i in mv.seats]
+        if mv.divisions is not None:
+            return [str(n) for n in names[np.isin(self.E.div, mv.divisions)]]
+        return None
+
+    def found_from_movement(self, mv, year: int, sh: dict | None = None, alpha: float | None = None):
+        """T-0111 (A-PO-F2): found a party from a regional movement (seats, divisions or languages). Its organisation and its contest are
+        limited to the movement's seats; the movement endorses it at 1.0; party identification moves from every party in proportion to the
+        movement's support in the cell (the share of that party's identifiers who back the movement), unless the shock gives ``pid_from``.
+        A movement with a party config in regional_movements.yaml (`movements.<m>.party`) gets that party (`regional.party_cfg`)."""
+        from . import regional
+        sh = sh or {}
+        seats = self.movement_seat_names(mv)
+        cfgp = regional.party_cfg(mv.key)
+        if cfgp:
+            p = parties.make_regional({**cfgp, **{k: sh[k] for k in ("key", "name", "short") if k in sh}}, contested_seats=seats)
+            if mv.language_share:                                              # T-0111 (A-RG19): the language plank leans in only the movement's share of the cell
+                p.lang[1] = p.lang[1] * mv.language_share
+            if alpha is not None:
+                p.alpha = alpha
+        else:
+            pos = np.where(np.isnan(mv.pos), 0.0, mv.pos)
+            divs = sorted({DIVS[d] for d in (mv.divisions if mv.divisions is not None else np.unique(self.E.div[[self.E.seats["name"].tolist().index(n) for n in seats]]))}) if seats else list(DIVS)
+            p = parties.Party(key=sh.get("key", mv.key + "_party"), name=sh.get("name", mv.name + " party"),
+                              short=sh.get("short", mv.key[:4].upper()), pos=pos, anchor=pos.copy(), rule="sticker",
+                              org={d: (0.1 if d in divs else 0.0) for d in DIVS}, contested_seats=seats)
+        if any(q.key == p.key for q in self.parties):
+            return None
+        p.founded = year
+        mv.endorse[p.key] = 1.0
+        pid_from = sh.get("pid_from") or {q.key: mv.support for q in self.parties if q.active and q.key in self.PID}
+        self._add_party(p, pid_from)
+        return p
 
     def _add_party(self, p: parties.Party, pid_from: dict):
         self.parties.append(p)
@@ -521,13 +643,18 @@ class PoliticalWorld:
                 self.reg.at[i, "first_elected"] = str(year)
             prev = str(self.reg.at[i, "seats"] or "")
             self.reg.at[i, "seats"] = (prev + ";" if prev else "") + f"{year}:{r['name']}"
+        before = next((h_.get("seats", {}) for h_ in reversed(self.history) if h_.get("kind") == "election"), {})
+        for k, n in {k: v["seats"] for k, v in res["parties"].items()}.items():       # T-0111 (A-PO-W4): a defeat (seats lost) bumps the wing-tension hazard for a year
+            if year >= FOUND_REGIONAL_FROM and before and n < before.get(k, 0):
+                self.note_bump(k)
         self.last_election = year
         self.early_due = False
         self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
         seats = {k: v["seats"] for k, v in res["parties"].items()}
         if form_government:
             g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"],
-                                vetoes=self.P.get("coalition_vetoes") if int(year) >= int(self.P.get("coalition_vetoes_from", 9999)) else None)
+                                vetoes=self.P.get("coalition_vetoes") if int(year) >= int(self.P.get("coalition_vetoes_from", 9999)) else None,
+                                exclude_independents=year >= FOUND_REGIONAL_FROM)       # T-0111 (A-PO-D3): independents are no coalition bloc, from 1956
             self._set_government(g, year)
             res["government"] = g
             if g.get("hung"):
@@ -612,6 +739,8 @@ class PoliticalWorld:
         arr.update({f"griev__{k}": v for k, v in self.griev.items()})
         arr.update({f"mov__{m.key}": m.support for m in self.movements})
         arr.update({f"seaterr__{k}": v for k, v in (getattr(self, "seat_err", None) or {}).items()})
+        if getattr(self, "camp_G", None) is not None:
+            arr["campG"] = self.camp_G
         arr.update({f"candcomm__{k}": np.asarray(v) for k, v in (self.cand_comm or {}).items()})   # T-0054: the last contest's candidates
         np.savez_compressed(folder / "state_arrays.npz", **arr)
         self.E.seats.to_csv(folder / "seats.csv", index=False)
@@ -622,7 +751,7 @@ class PoliticalWorld:
                "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
                "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
                "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
-        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
+        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult", "wing_bump", "lists_dissolved"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
             if getattr(self, k, None) is not None:
                 doc[k] = getattr(self, k)
         (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
@@ -662,6 +791,9 @@ class PoliticalWorld:
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
         w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
+        w.camp_G = arr["campG"] if "campG" in arr.files else None
+        w.lists_dissolved = doc.get("lists_dissolved")      # T-0111 step 6
+        w.wing_bump = doc.get("wing_bump")                   # T-0111: {party: year of the last defeat or leader loss} (None until one is noted)
         w.hazard_mult = doc.get("hazard_mult")                # T-0089: {party: [multiplier, months left]} (None until a story sets one)
         rp = registry_path or (folder / "politicians.csv")
         w.reg = cand.load(Path(rp)) if Path(rp).exists() else cand.load()

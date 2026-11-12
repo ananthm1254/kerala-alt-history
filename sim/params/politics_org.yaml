@@ -1,0 +1,28 @@
+# T-0111 step 2 (A-PO-L1..L3): organisation growth of community-based parties, and the dated refit of the Muslim League's intercept. From `from_year`.
+from_year: 1956
+
+# A-PO-L2: a party with a base community grows its organisation, in each division where it already has at least `min_org`, toward `ceiling`:
+#   d org / dt = rate x min(cap, G / griev_ref) x S x (ceiling - org)
+# G = the base community's religion grievance in the division, S = the party's support among that community there (intention). Placeholders, weak.
+ceiling: 0.75           # NEEDS-DATA (R-0111): the League's attainable organisation
+rate: 0.5               # per year at G = griev_ref and S = 1
+griev_ref: 0.045        # the Muslim religion grievance in Malabar and Canara on the 1955-12 state (0.046 and 0.045)
+griev_cap: 3.0
+min_org: 0.15
+base_community:         # party key -> community
+  muslim_league: muslim
+
+# A-PO-L4: from 1956 the League stands only in Malabar and Canara seats whose Muslim adult share is at least `min_share` (the real League stood in 13 seats in 1952 and 19 in 1957, all
+# with high Muslim shares). 0.36 gives 21 seats on the 1955-12 state (0.35 gives 21, 0.40 gives 18, 0.30 gives 24).
+contest:
+  muslim_league: {community: muslim, divisions: [malabar, canara], min_share: 0.36}
+
+# A-PO-L3: dated refit at 1956-01 of a party's intercept `alpha` to a share of one community in one division (once)
+refit:
+  muslim_league:
+    community: muslim
+    scope: contested    # the share of the community's voters in the seats the party contests (was: of Malabar's Muslims, target 0.35)
+    # Derivation (user, 2026-11-12): 1957 Kerala, the League took 4.72% of the statewide vote from 19 of 126 seats. If those 19 seats hold about 15% of the votes, it took about
+    # 0.0472 / 0.15 = 31% of all votes there, i.e. about 0.31 / 0.57 = 0.55 of the Muslim vote in the seats it contests (Muslims about 57% of adults there). R-0111: 1952 Madras 5 of 13; 1957 8 of 19; 1960 11 of 12.
+    target: 0.55
+    from: "1956-01"

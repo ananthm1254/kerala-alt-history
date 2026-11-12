@@ -44,7 +44,8 @@ def utilities(st, parties: list, stand: np.ndarray, err: dict | None = None, can
         u = u + P["beta_pid"] * st.PID.get(p.key, 0.0)
         u = u + P["beta_tie"] * p.tie[None, :, None, None]
         if p.in_gov:
-            u = u + P["beta_inc"] * (st.G - 0.5)
+            cg = getattr(st, "camp_G", None)               # T-0111 (A-PO-K6): the campaign's transient approval kick
+            u = u + P["beta_inc"] * ((st.G if cg is None else st.G + cg) - 0.5)
         u = u + P["beta_lead"] * p.leader_pop
         if getattr(st, "covert", None):           # T-0079 J2: sponsored resources, scandal, and the CPK line among the propertied classes
             from .covert import alpha, line_penalty

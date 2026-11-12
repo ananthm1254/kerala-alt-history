@@ -87,6 +87,7 @@ DEFAULTS = {
     "party_anchor": 0.5,              # A-PO-P3: weight of activists' anchor in the Aggregator target
     "org_growth": 0.06, "org_decay": 0.03,
     "split_h0": 0.01, "split_k": 4.0, "found_h0": 0.15, "found_theta": 0.08,   # A-PO-P4
+    "found_theta_regional": 0.15,   # T-0111 (A-PO-F1): from 1956 a regional movement founds a party above this support among its own people: it must grow beyond its 0.10 seed (user)
     # ---------------------------------------------------------------- government (A-PO-G*)
     # A-PO-G3 (weak, 2026-11-12): pairs that never govern together, from 1956. Congress and the communists: Cold War
     # hostility (real Kerala: Congress refused the CPI in 1957 and fought it with the PSP and the League in 1960)
