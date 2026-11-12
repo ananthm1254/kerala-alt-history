@@ -73,7 +73,7 @@ def run_arm(tag: str, gov: float = 0.0, live_from: int | None = None, last: str 
 def test_1956_is_unchanged_whatever_the_switch():
     a = run_arm("base")
     assert a["mon"]["1956-12"]["gdp"] == pytest.approx(563.5565207163983, rel=1e-12)              # the numbers on this branch before T-0109 (seed 1956)
-    assert a["mon"]["1956-12"]["dep"] == pytest.approx(4652.735986481402, rel=1e-12)
+    assert a["mon"]["1956-12"]["dep"] == pytest.approx(4513.198058233535, rel=1e-12)       # T-0112: was 4652.735986481402; the Suez closure from 1956-11 delays Europe-bound receipts (-139 lakh of deposits), C1 acts from 1956-07
     assert a["mon"]["1956-06"]["dep"] == pytest.approx(4216.226084366028, rel=1e-12)
     b = run_arm("off", live_from=9999)
     assert all(a["mon"][f"1956-{m:02d}"] == b["mon"][f"1956-{m:02d}"] for m in range(1, 13))
