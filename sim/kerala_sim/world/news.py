@@ -44,6 +44,10 @@ def _validate_spec(spec: dict, is_dated: bool = False) -> None:
                 allowed = ("malayalam", "other")
             elif k == "age":                       # T-0089 item 2 (A-PO-C5): cells carry no age; a weight by the young share
                 allowed = ("young", "old")
+            elif k == "kannada":                   # 1956 E2 (user: Kannada speakers only): a weight by Canara's Kannada share of the other-language cell (A-RG19)
+                if not isinstance(v, bool):
+                    raise ValueError(f"Target 'kannada' must be true or false, got {v!r}")
+                continue
             elif k == "literate":                  # weight by the cell's literacy (true) or its complement (false)
                 if not isinstance(v, bool):
                     raise ValueError(f"Target 'literate' must be true or false, got {v!r}")

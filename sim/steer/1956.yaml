@@ -1,23 +1,24 @@
-# 1956 steering file. DRAFT (status quo) for the kickoff and preview ensembles; the proposal part 1 (timeline/1956/_year.md)
-# goes to the user before anything here is approved.
-# Carried from earlier years by their own parameters (not restated): the First Plan works and land sales
-# (params/first_plan_builds.yaml), the hidden high-range items D3/D3x/D4, the movements and stories still live in the World.
-# New engine behaviour from 1956-01 (not canon, user-accepted 2026-11-12): D14 actors (appointment rule; feedback
-# channels A-NE1..7 off), D15 phases 0-2 live, phases 3-4 in shadow (params/phase34.yaml).
+# 1956 steering file. Proposal part 1 (revised after T-0111) approved by the user 2026-11-12 ("Approve as recommended";
+# timeline/1956/_year.md). Items marked build act only once their build is merged (collab/tasks/T-0112-1956-builds.md).
+# Carried by their own parameters (not restated): the First Plan works and land sales (params/first_plan_builds.yaml), the hidden
+# high-range items D3/D3x/D4, the movements and stories still live in the World. Engine behaviour new in 1956 (method, accepted
+# 2026-11-12): D14 actors, D15 phases 0-2 live and 3-4 in shadow, T-0090 news on approval, T-0111 politics landscape.
 year: 1956
-status: draft
+status: approved
 seeds: {canon: 1956, ensemble: 30}
 start_from: world-1955-01_1955-12-steer-s1955/world_approved   # the approved 1955 batch (user 2026-11-04)
 reseed: true
 clear_halt: true
 redraw_menus: []
 engine_state: {}
-autonomy: {autonomous: true}   # DRAFT only: the ensembles run through the February election; set false (halt for the user) in the approved file
+autonomy: {autonomous: false}   # B1 (a): the February election is a stop for the user; every drawn split is a stop (B7)
 elections:
   # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
   "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
 directives: []
 shocks:
+  # S2: the secret speech keeps the CPK's split hazard doubled to August (the 1955 S3 window ran to April)
+  - {id: S2-secret-speech-cpk, item: S2, engine: politics, value: {type: story, window: ["1956-03", "1956-03"], p: 1.0, months: 6, party_split_hazard_mult: {communist_party: 2.0}, lines: "de-Stalinisation; Gopalan's mass line against Namboodiripad's parliamentary line"}}
   # User 2026-11-12 ("build as recommended"): a Kannada-language party, the Kannada Janata Vedike (named by the user), founded in January 1956 after the States
   # Reorganisation report; revised the same day: Kannada speakers only, as Tulu and Konkani speakers lean to Kerala. Needs T-0111 (party_found bridged to the World).
   # User 2026-11-12: the Travancore Tamil Nadu Congress (real, 1945) renames itself the Tamizh Makkal Katchi at a January 1956
@@ -29,5 +30,34 @@ shocks:
   # independents (non-party), and their voters drift toward the established parties. Shares are logged assumptions (A-PO-*).
   - {id: lists-dissolve, item: P4, engine: politics, value: {type: lists_dissolve, label: "1956-01", party: community_lists, into: independents, to_parties: 0.5, drift: 0.15}, build: T-0111}
   - {id: kannada-janata-vedike, item: P1, engine: politics, value: {type: party_found, label: "1956-01", from_movement: canara, key: kannada_janata_vedike, name: "Kannada Janata Vedike", short: KJV}, build: T-0111}
-proposals: []
+proposals:
+  # B: politics
+  - {id: election-1956, item: B1, value: "run by the engines on the 1955 map, FPTP; the result is a stop for the user"}
+  - {id: coalition-vetoes, item: B2, value: "Congress and the CPK never govern together (A-PO-G3); nothing else barred"}
+  - {id: no-pre-poll-front, item: B3, value: none}
+  - {id: cpk-growth-1956, item: B4, value: "accept the engines' level; revisit at the batch"}
+  - {id: cpk-cold-war-1956, item: B5, value: "stories S2, S3, S5"}
+  - {id: mmp-1956, item: B6, value: "the new ministry's platform decides 1956 or 1957; any vote is a stop"}
+  - {id: splits-stop, item: B7, value: "every drawn split is a stop for the user in the canon run"}
+  - {id: kasaragod-seats, item: B8, value: "1955 map kept; flagged for the delimitation after the 1961 census"}
+  # C: economy
+  - {id: export-credit, item: C1, value: "research (Taiwan, Korea rules, rates, take-up), then a build; from the ME 1132 budget in July; RBK refinance of bank loans against export orders, by rule"}
+  - {id: plan-review-1956, item: C2, value: "review in the July budget: re-phase lagging schemes to 1958, no new ones; Second Plan preparation from August 1958"}
+  - {id: suez-1956, item: C3, value: "freight and export shock, Canal closed early Nov 1956 to Mar 1957; sizes from researched freight and price series"}
+  # D: food and money
+  - {id: agent-forks-1956, item: D1, value: government_choice}
+  - {id: rbk-rule-1956, item: D2, value: "as built"}
+  # E: language and the border (news in params/news_1956.yaml; menu E3)
+  - {id: states-reorganisation, item: E1, value: "news, Tamil grievance, renewed offer of language talks"}
+  - {id: mysore-state, item: E2, value: "news, grievance among Kannada speakers only"}
+  - {id: highrange-report, item: E3, value: "menu highrange_committee_1956"}
+  # F: foreign and sport (menus in params/negotiations/1956.yaml)
+  - {id: menus-1956, item: F1-F2-F6, value: "ceylon_sinhala_only_1956, soviet_trade_offer_1956, afc_application_1956"}
+  - {id: un-votes-1956, item: F3, value: "for the Suez cease-fire and withdrawal resolutions and for the Hungary resolution"}
+  - {id: mahe-1956, item: F4, value: "no new menu; the protest stands"}
+  - {id: melbourne-1956, item: F5, value: "a small team (athletics, hockey, swimming), results drawn; football only if qualified"}
+  # G: method
+  - {id: hazard-news-third, item: G2, value: "keep hazard news at a third on the direct path"}
+  - {id: poverty-annual-mean, item: G5, value: "publish the 12-month mean as the 1956 poverty figure, with the series break stated"}
+  - {id: story-slate-1956, item: S, value: "S1-S7 (state/registries/stories.yaml)"}
 decisions: []

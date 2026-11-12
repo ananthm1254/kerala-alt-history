@@ -60,6 +60,10 @@ def filt(st, target: dict | None) -> np.ndarray:
         m *= np.isin(np.array(["malayalam", "other"]), target["language"])[None, None, None, :]
     if target.get("seats"):
         m *= np.isin(st.E.seats.name.to_numpy(), target["seats"])[:, None, None, None]
+    if target.get("kannada"):                                      # 1956 E2: Kannada speakers only, a fraction of Canara's other-language cell (A-RG19)
+        from . import regional
+        ks = float(regional.cfg()["movements"]["canara"].get("kannada_share", 1.0))
+        m = m * np.where(np.arange(L) == 1, ks, 0.0)[None, None, None, :]
     if target.get("age") or "literate" in target:                  # T-0089 item 2 (A-PO-C5): cells carry no age, so a weight, not a 0/1 mask
         m = m * age_literacy_weight(st, target)
     return m

@@ -1,0 +1,79 @@
+# K7 menus for 1956. The menus of timeline/1956/_year.md sections E3, F1, F2, F6 and the drawn story S7, approved by the user
+# 2026-11-12 ("Approve as recommended"). Base weights are Claude's (A-NG3, weak); the foreign engine scales the foreign ones.
+# Drawn once at the first native month of 1956, in this order (A-NG1); each outcome comes back to the user as a proposal.
+# The certain stories (S2, S3, S5) and the E1/E2 news are dated items in params/news_1956.yaml. Stories: state/registries/stories.yaml.
+year: "1956"
+seed_offset: 6
+menus:
+  - key: highrange_committee_1956
+    title: "E3: the High Range committee of the House reports (sat through 1955)"
+    options:
+      "the scheme is open to all, with small fixes to the allotment rules": 0.55
+      "the allotment rules are changed; the Tamizh Makkal Katchi claims a win": 0.45
+    month: "1956-05"
+    effects:
+      "the scheme is open to all, with small fixes to the allotment rules":
+        - {kind: fact, name: highrange_committee_1956, value: "reported: open to all, small fixes"}
+        - {kind: news, months: 4, grievance: {language: 0.03}, target: {language: [other], division: [travancore]}}
+      "the allotment rules are changed; the Tamizh Makkal Katchi claims a win":
+        - {kind: fact, name: highrange_committee_1956, value: "reported: allotment rules changed"}
+        - {kind: news, months: 4, grievance: {language: -0.05}, target: {language: [other], division: [travancore]}}
+
+  - key: ceylon_sinhala_only_1956
+    title: "F1: Ceylon's Official Language Act (Sinhala Only) and the riots: the talks on Kerala nationals"
+    options:
+      "the talks go on, with a note of concern": 0.45
+      "the talks stall; some nationals come home": 0.35
+      "an agreement on registration": 0.20
+    month: "1956-07"
+    effects:
+      "the talks go on, with a note of concern":
+        - {kind: fact, name: ceylon_nationals_1956, value: "talks continue; note of concern"}
+      "the talks stall; some nationals come home":
+        - {kind: fact, name: ceylon_nationals_1956, value: "talks stalled; some nationals return (S4)"}
+        - {kind: news, months: 3, approval: -0.002}
+      "an agreement on registration":
+        - {kind: fact, name: ceylon_nationals_1956, value: "registration agreement"}
+        - {kind: news, months: 2, approval: 0.003}
+
+  - key: soviet_trade_offer_1956
+    title: "F2: the Soviet trade offer from the November 1955 visit"
+    options:
+      "a small barter of rubber, pepper and cashew for machinery": 0.35
+      "declined under armed neutrality": 0.30
+      "a trade agreement without credit": 0.35
+    month: "1956-04"
+    effects:
+      "a small barter of rubber, pepper and cashew for machinery":
+        - {kind: fact, name: soviet_trade_1956, value: "barter agreement (rubber, pepper, cashew for machinery)"}
+        - {kind: news, months: 3, approval: 0.001, salience: {bloc: 0.02}}
+      "declined under armed neutrality":
+        - {kind: fact, name: soviet_trade_1956, value: "declined"}
+      "a trade agreement without credit":
+        - {kind: fact, name: soviet_trade_1956, value: "trade agreement, no credit"}
+        - {kind: news, months: 3, approval: 0.001, salience: {bloc: 0.02}}
+
+  - key: afc_application_1956
+    title: "F6: Kerala applies to join the Asian Football Confederation"
+    options:
+      "admitted at the next congress": 0.55
+      "deferred": 0.45
+    month: "1956-06"
+    effects:
+      "admitted at the next congress":
+        - {kind: fact, name: afc_1956, value: "admitted (too late for the 1956 Asian Cup)"}
+      "deferred":
+        - {kind: fact, name: afc_1956, value: "application deferred"}
+
+  - key: story_contract_affair_1956
+    title: "S7: a contract affair in the new ministry (a minister drawn from the cabinet roster)"
+    options:
+      "exposed": 0.20
+      "nothing comes out": 0.80
+    month: "1956-08"
+    effects:
+      "exposed":
+        - {kind: fact, name: story_contract_affair_1956, value: "exposed; the minister is drawn from the cabinet roster; resignation drawn at 40%"}
+        - {kind: news, months: 6, approval: -0.015, grievance: {corruption: 0.15}}
+      "nothing comes out":
+        - {kind: fact, name: story_contract_affair_1956, value: "not exposed"}

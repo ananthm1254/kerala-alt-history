@@ -1,0 +1,51 @@
+# Scheduled news for 1956 (timeline/1956/_year.md, approved 2026-11-12). Same pattern as news_1955.yaml (A-NW2, weak). The certain
+# stories S3 (the Palghat congress; the split itself is drawn by the engine) and S5 are here, with E1 and E2. S2 (the CPK's split
+# hazard) is a steer story; the drawn ones (S7) and E3, F1, F2, F6 are menus in params/negotiations/1956.yaml. C3 (Suez) is a build.
+dated:
+  - id: S2_secret_speech
+    label: "1956-03"
+    title: "The secret speech reaches Kerala: the CPK's leaders divide over de-Stalinisation (S2)"
+    issue: bloc
+    months: 3
+    salience:
+      bloc: 0.02
+
+  - id: S3_palghat_congress
+    label: "1956-04"
+    title: "The CPK congress at Palghat: the party line is fought out (S3; any split is the engine's draw)"
+    issue: econ
+    months: 2
+    salience:
+      econ: 0.01
+
+  - id: E1_states_reorganisation
+    label: "1956-11"
+    title: "India's States Reorganisation Act in force: Madras unites the Tamil districts next door; the ministry renews its offer of language talks (E1)"
+    issue: language
+    months: 6
+    target: {language: [other], division: [travancore]}
+    salience:
+      identity: 0.04
+    grievance:
+      language: 0.06
+
+  - id: E2_mysore_state
+    label: "1956-11"
+    title: "Mysore becomes the Kannada state on Canara's border (E2); the grievance falls on Kannada speakers only"
+    issue: language
+    months: 6
+    target: {language: [other], division: [canara], kannada: true}
+    salience:
+      identity: 0.03
+    grievance:
+      language: 0.06
+
+  - id: S5_hungary
+    label: "1956-11"
+    title: "Hungary: the CPK defends the Soviet action; the Church holds protest meetings in Kottayam (S5; F3 votes against the Soviet action)"
+    issue: bloc
+    months: 3
+    approval: 0.005
+    target: {community: [christian]}
+    salience:
+      bloc: 0.04

@@ -12,7 +12,7 @@ months: [1956/01, 1956/02, 1956/03, 1956/04, 1956/05, 1956/06, 1956/07, 1956/08,
 the close. The month files hold the detail; this page summarises and links them. -->
 
 ## Year proposal 1956, part 1 (for the user)
-*Written 2026-11-12 by Claude. **Not yet approved.** Settings go to `sim/steer/1956.yaml`; builds to `collab/tasks/`. Real-world facts are from
+*Written 2026-11-12 by Claude; revised the same day after T-0111. **Approved by the user 2026-11-12 as recommended.** Settings go to `sim/steer/1956.yaml`; builds to `collab/tasks/`. Real-world facts are from
 `research/real/1956.md` (researched, **pending the fact-check**).*
 
 **The shape of the year.** 1956 opens with the **general election in February**, the first on the 1955 map with 14 Scheduled Caste
