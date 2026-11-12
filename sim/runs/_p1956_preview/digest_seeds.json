@@ -2,14 +2,14 @@
  {
   "seed": 1956,
   "mmp_trigger_january": {
-   "1956": 0.59
+   "1956": 0.14
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.24
+   "1956-01": 0.31,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -36,7 +36,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0339,
+  "ttnc_share_1956": 0.0376,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -99,9 +99,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 9.49,
-    "exposures_to_date": 3,
-    "cpk_line": 0.331,
+    "ussr_budget_lakh": 11.72,
+    "exposures_to_date": 1,
+    "cpk_line": 0.316,
     "cpk_chance": 0.0
    }
   },
@@ -159,16 +159,16 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407707,
-     "industry": 0.219867,
-     "works": 0.372426
+     "social": 0.407686,
+     "industry": 0.21989,
+     "works": 0.372424
     },
-    "fulfilment": 0.65329,
-    "departure": 0.08668,
+    "fulfilment": 0.65324,
+    "departure": 0.08669,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.32,
-     "industry": 1704.29,
+     "social": 3160.15,
+     "industry": 1704.46,
      "works": 2886.83
     }
    }
@@ -184,8 +184,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -319,14 +319,14 @@
  {
   "seed": 1957,
   "mmp_trigger_january": {
-   "1956": 0.68
+   "1956": 0.08
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.272
+   "1956-01": 0.308,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -352,8 +352,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0348,
+  "ttnc_seats_1956": 8,
+  "ttnc_share_1956": 0.0352,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -415,10 +415,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 3.79,
-    "ussr_budget_lakh": 11.51,
-    "exposures_to_date": 2,
-    "cpk_line": 0.25,
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 11.71,
+    "exposures_to_date": 1,
+    "cpk_line": 0.313,
     "cpk_chance": 0.0
    }
   },
@@ -476,17 +476,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406191,
-     "industry": 0.222268,
-     "works": 0.371541
+     "social": 0.406031,
+     "industry": 0.222509,
+     "works": 0.371459
     },
-    "fulfilment": 0.65195,
-    "departure": 0.08701,
+    "fulfilment": 0.65177,
+    "departure": 0.08706,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.57,
-     "industry": 1722.9,
-     "works": 2879.97
+     "social": 3147.32,
+     "industry": 1724.77,
+     "works": 2879.35
     }
    }
   },
@@ -501,8 +501,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -636,14 +636,14 @@
  {
   "seed": 1958,
   "mmp_trigger_january": {
-   "1956": 0.69
+   "1956": 0.11
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.253
+   "1956-01": 0.312,
+   "1956-12": 0.304
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -670,7 +670,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0374,
+  "ttnc_share_1956": 0.0398,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -733,9 +733,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 8.87,
+    "ussr_budget_lakh": 10.16,
     "exposures_to_date": 2,
-    "cpk_line": 0.298,
+    "cpk_line": 0.291,
     "cpk_chance": 0.0
    }
   },
@@ -793,17 +793,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407705,
-     "industry": 0.219865,
-     "works": 0.37243
+     "social": 0.407542,
+     "industry": 0.220113,
+     "works": 0.372345
     },
-    "fulfilment": 0.65327,
-    "departure": 0.08668,
+    "fulfilment": 0.6531,
+    "departure": 0.08672,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.3,
-     "industry": 1704.27,
-     "works": 2886.87
+     "social": 3159.04,
+     "industry": 1706.19,
+     "works": 2886.21
     }
    }
   },
@@ -818,8 +818,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -953,14 +953,14 @@
  {
   "seed": 1959,
   "mmp_trigger_january": {
-   "1956": 0.68
+   "1956": 0.08
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.282
+   "1956-01": 0.309,
+   "1956-12": 0.307
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -987,7 +987,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.036,
+  "ttnc_share_1956": 0.0426,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -1050,9 +1050,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.55,
-    "exposures_to_date": 1,
-    "cpk_line": 0.237,
+    "ussr_budget_lakh": 9.9,
+    "exposures_to_date": 2,
+    "cpk_line": 0.325,
     "cpk_chance": 0.0
    }
   },
@@ -1110,17 +1110,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.404963,
-     "industry": 0.224212,
-     "works": 0.370825
+     "social": 0.404934,
+     "industry": 0.224243,
+     "works": 0.370823
     },
-    "fulfilment": 0.65085,
-    "departure": 0.08729,
+    "fulfilment": 0.65078,
+    "departure": 0.0873,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3139.05,
-     "industry": 1737.97,
-     "works": 2874.42
+     "social": 3138.82,
+     "industry": 1738.21,
+     "works": 2874.41
     }
    }
   },
@@ -1135,8 +1135,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -1270,14 +1270,14 @@
  {
   "seed": 1960,
   "mmp_trigger_january": {
-   "1956": 0.61
+   "1956": 0.095
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.264
+   "1956-01": 0.316,
+   "1956-12": 0.313
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -1303,8 +1303,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 9,
-  "ttnc_share_1956": 0.0298,
+  "ttnc_seats_1956": 10,
+  "ttnc_share_1956": 0.0402,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -1367,9 +1367,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.47,
+    "ussr_budget_lakh": 11.69,
     "exposures_to_date": 1,
-    "cpk_line": 0.283,
+    "cpk_line": 0.268,
     "cpk_chance": 0.0
    }
   },
@@ -1427,17 +1427,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.405861,
-     "industry": 0.222497,
-     "works": 0.371643
+     "social": 0.405833,
+     "industry": 0.222527,
+     "works": 0.37164
     },
-    "fulfilment": 0.65086,
-    "departure": 0.08728,
+    "fulfilment": 0.6508,
+    "departure": 0.0873,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3146.01,
-     "industry": 1724.67,
-     "works": 2880.76
+     "social": 3145.79,
+     "industry": 1724.9,
+     "works": 2880.75
     }
    }
   },
@@ -1452,8 +1452,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -1587,14 +1587,14 @@
  {
   "seed": 1961,
   "mmp_trigger_january": {
-   "1956": 0.67
+   "1956": 0.05
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.277
+   "1956-01": 0.309,
+   "1956-12": 0.32
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -1620,8 +1620,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0314,
+  "ttnc_seats_1956": 11,
+  "ttnc_share_1956": 0.0397,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -1684,9 +1684,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.54,
+    "ussr_budget_lakh": 11.74,
     "exposures_to_date": 1,
-    "cpk_line": 0.294,
+    "cpk_line": 0.328,
     "cpk_chance": 0.0
    }
   },
@@ -1744,17 +1744,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407718,
-     "industry": 0.219856,
-     "works": 0.372425
+     "social": 0.407544,
+     "industry": 0.220115,
+     "works": 0.372341
     },
-    "fulfilment": 0.65332,
-    "departure": 0.08667,
+    "fulfilment": 0.65312,
+    "departure": 0.08672,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.4,
-     "industry": 1704.2,
-     "works": 2886.84
+     "social": 3159.05,
+     "industry": 1706.21,
+     "works": 2886.18
     }
    }
   },
@@ -1769,8 +1769,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -1904,14 +1904,14 @@
  {
   "seed": 1962,
   "mmp_trigger_january": {
-   "1956": 0.73
+   "1956": 0.21
   },
   "cpk_chance_january": {
-   "1956": 0.0
+   "1956": 0.033333333333333326
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.277
+   "1956-01": 0.315,
+   "1956-12": 0.26
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -1938,27 +1938,27 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0291,
+  "ttnc_share_1956": 0.0428,
   "deficits": {
    "1956": {
-    "deficit_lakh": 316.45,
+    "deficit_lakh": 456.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 106.644
+     "monetised": 246.644
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 106.64413,
+     "monetised": 246.64413,
      "unfunded": 0.0,
-     "buffer_lakh": 282.7875,
+     "buffer_lakh": 294.454167,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 915.5941,
+     "need_lakh": 1055.5941,
      "posted": true
     },
     "ration": {
@@ -1994,17 +1994,17 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5240.273403,
-    "cover_months": 6.1905
+    "reserves_lakh": 5240.258754,
+    "cover_months": 6.1904
    }
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.53,
+    "us_budget_lakh": 5.03,
+    "ussr_budget_lakh": 11.46,
     "exposures_to_date": 1,
-    "cpk_line": 0.321,
-    "cpk_chance": 0.0
+    "cpk_line": 0.275,
+    "cpk_chance": 0.033333333333333326
    }
   },
   "leaders": {
@@ -2014,40 +2014,40 @@
      0.8
     ],
     "kerala_state_congress": [
-     "Pattom A. Thanu Pillai",
-     0.5
+     "T. Narayanan Kartha",
+     0.358
     ]
    }
   },
   "econ_poverty_pct": {
-   "1956": 43.604
+   "1956": 43.606
   },
   "econ_gini": {
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.59
+   "1956": 44.587
   },
   "hh_gini": {
    "1956": 0.3538
   },
   "hh_deprived_k": {
-   "1956": 2516.4
+   "1956": 2516.26
   },
   "hh_deprived_pct": {
-   "1956": 12.275
+   "1956": 12.274
   },
   "hh_food_share_pct": {
    "1956": 54.19
   },
   "hh_unmet_lakh": {
-   "1956": 24.282
+   "1956": 24.283
   },
   "hh_kappa": {
-   "1956": 1.0356
+   "1956": 1.0357
   },
   "hh_deprivation_wl": {
-   "1956": 0.02371
+   "1956": 0.02374
   },
   "boom_gap": {
    "1956": 0.0
@@ -2061,17 +2061,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.401699,
-     "industry": 0.229379,
-     "works": 0.368922
+     "social": 0.409331,
+     "industry": 0.217807,
+     "works": 0.372862
     },
-    "fulfilment": 0.64791,
-    "departure": 0.08802,
-    "outlay_lakh": 7751.44,
+    "fulfilment": 0.50415,
+    "departure": 0.12396,
+    "outlay_lakh": 9159.68,
     "outlay_by_sector_lakh": {
-     "social": 3113.75,
-     "industry": 1778.02,
-     "works": 2859.67
+     "social": 3749.34,
+     "industry": 1995.04,
+     "works": 3415.3
     }
    }
   },
@@ -2086,8 +2086,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -2221,14 +2221,14 @@
  {
   "seed": 1963,
   "mmp_trigger_january": {
-   "1956": 0.68
+   "1956": 0.02
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.268
+   "1956-01": 0.302,
+   "1956-12": 0.318
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -2254,8 +2254,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0356,
+  "ttnc_seats_1956": 9,
+  "ttnc_share_1956": 0.0368,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -2318,9 +2318,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 10.58,
-    "exposures_to_date": 2,
-    "cpk_line": 0.314,
+    "ussr_budget_lakh": 11.71,
+    "exposures_to_date": 1,
+    "cpk_line": 0.343,
     "cpk_chance": 0.0
    }
   },
@@ -2378,17 +2378,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407708,
-     "industry": 0.219862,
-     "works": 0.37243
+     "social": 0.407686,
+     "industry": 0.219887,
+     "works": 0.372428
     },
-    "fulfilment": 0.65328,
-    "departure": 0.08668,
+    "fulfilment": 0.65323,
+    "departure": 0.08669,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.32,
-     "industry": 1704.25,
-     "works": 2886.87
+     "social": 3160.15,
+     "industry": 1704.44,
+     "works": 2886.85
     }
    }
   },
@@ -2403,8 +2403,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -2538,14 +2538,14 @@
  {
   "seed": 1964,
   "mmp_trigger_january": {
-   "1956": 0.665
+   "1956": 0.215
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.278
+   "1956-01": 0.319,
+   "1956-12": 0.328
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -2571,8 +2571,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 11,
-  "ttnc_share_1956": 0.0361,
+  "ttnc_seats_1956": 10,
+  "ttnc_share_1956": 0.0431,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -2634,10 +2634,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.53,
-    "exposures_to_date": 1,
-    "cpk_line": 0.305,
+    "us_budget_lakh": 3.79,
+    "ussr_budget_lakh": 11.78,
+    "exposures_to_date": 2,
+    "cpk_line": 0.287,
     "cpk_chance": 0.0
    }
   },
@@ -2695,17 +2695,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.402998,
-     "industry": 0.227279,
-     "works": 0.369723
+     "social": 0.402987,
+     "industry": 0.227293,
+     "works": 0.369721
     },
-    "fulfilment": 0.64897,
+    "fulfilment": 0.64894,
     "departure": 0.08776,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3123.81,
-     "industry": 1761.74,
-     "works": 2865.89
+     "social": 3123.73,
+     "industry": 1761.85,
+     "works": 2865.86
     }
    }
   },
@@ -2720,8 +2720,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -2855,14 +2855,14 @@
  {
   "seed": 1965,
   "mmp_trigger_january": {
-   "1956": 0.67
+   "1956": 0.195
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.255
+   "1956-01": 0.316,
+   "1956-12": 0.276
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -2889,7 +2889,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0328,
+  "ttnc_share_1956": 0.0407,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -2951,10 +2951,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 9.28,
-    "exposures_to_date": 2,
-    "cpk_line": 0.314,
+    "us_budget_lakh": 3.79,
+    "ussr_budget_lakh": 10.19,
+    "exposures_to_date": 4,
+    "cpk_line": 0.297,
     "cpk_chance": 0.0
    }
   },
@@ -3012,17 +3012,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406189,
-     "industry": 0.222271,
-     "works": 0.37154
+     "social": 0.406168,
+     "industry": 0.222295,
+     "works": 0.371537
     },
-    "fulfilment": 0.65194,
-    "departure": 0.08701,
+    "fulfilment": 0.6519,
+    "departure": 0.08702,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.55,
-     "industry": 1722.92,
-     "works": 2879.97
+     "social": 3148.39,
+     "industry": 1723.11,
+     "works": 2879.94
     }
    }
   },
@@ -3037,8 +3037,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -3172,14 +3172,14 @@
  {
   "seed": 1966,
   "mmp_trigger_january": {
-   "1956": 0.64
+   "1956": 0.08
   },
   "cpk_chance_january": {
-   "1956": 0.0
+   "1956": 0.06666666666666665
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.23
+   "1956-01": 0.309,
+   "1956-12": 0.226
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -3206,27 +3206,27 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0365,
+  "ttnc_share_1956": 0.0436,
   "deficits": {
    "1956": {
-    "deficit_lakh": 456.45,
+    "deficit_lakh": 316.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 244.344
+     "monetised": 103.506
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 244.343564,
+     "monetised": 103.506056,
      "unfunded": 0.0,
-     "buffer_lakh": 294.454167,
+     "buffer_lakh": 282.7875,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 1053.2936,
+     "need_lakh": 912.4561,
      "posted": true
     },
     "ration": {
@@ -3242,7 +3242,7 @@
      "ration_share": 0.45
     },
     "service_lines": {
-     "overdraft_lakh": 270.1947,
+     "overdraft_lakh": 269.3572,
      "market_interest_lakh": 61.4156,
      "ways_means_interest_lakh": 9.38,
      "market_amortisation_lakh": 153.539
@@ -3262,17 +3262,17 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5239.994797,
-    "cover_months": 6.1955
+    "reserves_lakh": 5240.337747,
+    "cover_months": 6.1915
    }
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.33,
-    "exposures_to_date": 1,
-    "cpk_line": 0.266,
-    "cpk_chance": 0.0
+    "us_budget_lakh": 4.33,
+    "ussr_budget_lakh": 11.53,
+    "exposures_to_date": 3,
+    "cpk_line": 0.323,
+    "cpk_chance": 0.06666666666666665
    }
   },
   "leaders": {
@@ -3288,34 +3288,34 @@
    }
   },
   "econ_poverty_pct": {
-   "1956": 43.624
+   "1956": 43.617
   },
   "econ_gini": {
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.28
+   "1956": 44.283
   },
   "hh_gini": {
    "1956": 0.3534
   },
   "hh_deprived_k": {
-   "1956": 2512.08
+   "1956": 2511.05
   },
   "hh_deprived_pct": {
-   "1956": 12.253
+   "1956": 12.248
   },
   "hh_food_share_pct": {
-   "1956": 54.13
+   "1956": 54.14
   },
   "hh_unmet_lakh": {
-   "1956": 24.209
+   "1956": 24.193
   },
   "hh_kappa": {
-   "1956": 1.0414
+   "1956": 1.0411
   },
   "hh_deprivation_wl": {
-   "1956": 0.02382
+   "1956": 0.02363
   },
   "boom_gap": {
    "1956": 0.0
@@ -3329,17 +3329,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.408307,
-     "industry": 0.219332,
-     "works": 0.372361
+     "social": 0.406161,
+     "industry": 0.222301,
+     "works": 0.371538
     },
-    "fulfilment": 0.50299,
-    "departure": 0.12425,
-    "outlay_lakh": 9159.68,
+    "fulfilment": 0.65188,
+    "departure": 0.08703,
+    "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3739.96,
-     "industry": 2009.01,
-     "works": 3410.71
+     "social": 3148.33,
+     "industry": 1723.15,
+     "works": 2879.96
     }
    }
   },
@@ -3348,16 +3348,16 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.232,
-    "demand": "regional_autonomy"
+    "radicalism": 0.265,
+    "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.228,
+    "radicalism": 0.227,
     "demand": "language_rights"
    }
   },
@@ -3489,14 +3489,14 @@
  {
   "seed": 1967,
   "mmp_trigger_january": {
-   "1956": 0.63
+   "1956": 0.13
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.271
+   "1956-01": 0.311,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -3523,7 +3523,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.031,
+  "ttnc_share_1956": 0.0402,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -3586,9 +3586,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 9.78,
-    "exposures_to_date": 2,
-    "cpk_line": 0.239,
+    "ussr_budget_lakh": 11.72,
+    "exposures_to_date": 1,
+    "cpk_line": 0.284,
     "cpk_chance": 0.0
    }
   },
@@ -3646,17 +3646,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406192,
-     "industry": 0.222274,
-     "works": 0.371533
+     "social": 0.406163,
+     "industry": 0.222308,
+     "works": 0.37153
     },
-    "fulfilment": 0.65197,
-    "departure": 0.08701,
+    "fulfilment": 0.65191,
+    "departure": 0.08702,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.57,
-     "industry": 1722.94,
-     "works": 2879.93
+     "social": 3148.35,
+     "industry": 1723.21,
+     "works": 2879.88
     }
    }
   },
@@ -3671,11 +3671,11 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.227,
-    "demand": "language_rights"
+    "radicalism": 0.21,
+    "demand": "regional_autonomy"
    }
   },
   "negotiations": {
@@ -3806,14 +3806,14 @@
  {
   "seed": 1968,
   "mmp_trigger_january": {
-   "1956": 0.67
+   "1956": 0.705
   },
   "cpk_chance_january": {
-   "1956": 0.033333333333333326
+   "1956": 0.4666666666666667
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.276
+   "1956-01": 0.345,
+   "1956-12": 0.299
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -3840,7 +3840,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0361,
+  "ttnc_share_1956": 0.0443,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -3902,11 +3902,11 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 5.03,
-    "ussr_budget_lakh": 11.53,
-    "exposures_to_date": 1,
-    "cpk_line": 0.33,
-    "cpk_chance": 0.033333333333333326
+    "us_budget_lakh": 10.14,
+    "ussr_budget_lakh": 9.02,
+    "exposures_to_date": 3,
+    "cpk_line": 0.332,
+    "cpk_chance": 0.4666666666666667
    }
   },
   "leaders": {
@@ -3963,17 +3963,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.40493,
-     "industry": 0.224264,
-     "works": 0.370806
+     "social": 0.404888,
+     "industry": 0.224309,
+     "works": 0.370802
     },
-    "fulfilment": 0.65082,
-    "departure": 0.0873,
+    "fulfilment": 0.65073,
+    "departure": 0.08732,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3138.79,
-     "industry": 1738.37,
-     "works": 2874.28
+     "social": 3138.47,
+     "industry": 1738.72,
+     "works": 2874.25
     }
    }
   },
@@ -3982,16 +3982,16 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.265,
+    "radicalism": 0.264,
     "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.227,
+    "radicalism": 0.226,
     "demand": "language_rights"
    }
   },
@@ -4123,14 +4123,14 @@
  {
   "seed": 1969,
   "mmp_trigger_january": {
-   "1956": 0.72
+   "1956": 0.075
   },
   "cpk_chance_january": {
-   "1956": 0.033333333333333326
+   "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.28
+   "1956-01": 0.31,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -4157,7 +4157,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0318,
+  "ttnc_share_1956": 0.0384,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -4219,11 +4219,11 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 5.03,
-    "ussr_budget_lakh": 11.55,
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 11.73,
     "exposures_to_date": 1,
-    "cpk_line": 0.275,
-    "cpk_chance": 0.033333333333333326
+    "cpk_line": 0.302,
+    "cpk_chance": 0.0
    }
   },
   "leaders": {
@@ -4280,17 +4280,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.404529,
-     "industry": 0.224613,
-     "works": 0.370857
+     "social": 0.404629,
+     "industry": 0.224527,
+     "works": 0.370844
     },
-    "fulfilment": 0.64969,
-    "departure": 0.08758,
+    "fulfilment": 0.64998,
+    "departure": 0.08751,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3135.68,
-     "industry": 1741.07,
-     "works": 2874.69
+     "social": 3136.46,
+     "industry": 1740.41,
+     "works": 2874.57
     }
    }
   },
@@ -4299,14 +4299,14 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.233,
-    "demand": "regional_autonomy"
+    "radicalism": 0.265,
+    "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -4440,14 +4440,14 @@
  {
   "seed": 1970,
   "mmp_trigger_january": {
-   "1956": 0.64
+   "1956": 0.095
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.251
+   "1956-01": 0.31,
+   "1956-12": 0.309
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -4474,7 +4474,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0383,
+  "ttnc_share_1956": 0.0399,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -4537,9 +4537,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 9.49,
+    "ussr_budget_lakh": 10.75,
     "exposures_to_date": 2,
-    "cpk_line": 0.333,
+    "cpk_line": 0.242,
     "cpk_chance": 0.0
    }
   },
@@ -4597,17 +4597,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407714,
-     "industry": 0.219857,
-     "works": 0.372429
+     "social": 0.407569,
+     "industry": 0.220073,
+     "works": 0.372358
     },
-    "fulfilment": 0.6533,
-    "departure": 0.08668,
+    "fulfilment": 0.65313,
+    "departure": 0.08672,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.37,
-     "industry": 1704.21,
-     "works": 2886.86
+     "social": 3159.25,
+     "industry": 1705.88,
+     "works": 2886.31
     }
    }
   },
@@ -4622,8 +4622,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -4757,14 +4757,14 @@
  {
   "seed": 1971,
   "mmp_trigger_january": {
-   "1956": 0.705
+   "1956": 0.11
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.226
+   "1956-01": 0.314,
+   "1956-12": 0.264
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -4791,7 +4791,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.033,
+  "ttnc_share_1956": 0.0401,
   "deficits": {
    "1956": {
     "deficit_lakh": 456.45,
@@ -4853,10 +4853,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.3,
-    "exposures_to_date": 1,
-    "cpk_line": 0.246,
+    "us_budget_lakh": 3.79,
+    "ussr_budget_lakh": 11.44,
+    "exposures_to_date": 2,
+    "cpk_line": 0.229,
     "cpk_chance": 0.0
    }
   },
@@ -4867,8 +4867,8 @@
      0.8
     ],
     "kerala_state_congress": [
-     "Pattom A. Thanu Pillai",
-     0.5
+     "O. K. Ramachandran Nair",
+     0.181
     ]
    }
   },
@@ -4914,17 +4914,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.405193,
-     "industry": 0.223956,
-     "works": 0.370851
+     "social": 0.405035,
+     "industry": 0.224195,
+     "works": 0.370771
     },
-    "fulfilment": 0.4994,
-    "departure": 0.12515,
+    "fulfilment": 0.49923,
+    "departure": 0.12519,
     "outlay_lakh": 9159.68,
     "outlay_by_sector_lakh": {
-     "social": 3711.44,
-     "industry": 2051.37,
-     "works": 3396.87
+     "social": 3709.99,
+     "industry": 2053.55,
+     "works": 3396.14
     }
    }
   },
@@ -4933,16 +4933,16 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.265,
+    "radicalism": 0.264,
     "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.227,
+    "radicalism": 0.226,
     "demand": "language_rights"
    }
   },
@@ -5074,14 +5074,14 @@
  {
   "seed": 1972,
   "mmp_trigger_january": {
-   "1956": 0.73
+   "1956": 0.105
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.258
+   "1956-01": 0.31,
+   "1956-12": 0.322
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -5107,8 +5107,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 9,
-  "ttnc_share_1956": 0.0293,
+  "ttnc_seats_1956": 10,
+  "ttnc_share_1956": 0.0436,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -5171,9 +5171,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 9.54,
-    "exposures_to_date": 3,
-    "cpk_line": 0.306,
+    "ussr_budget_lakh": 11.75,
+    "exposures_to_date": 1,
+    "cpk_line": 0.264,
     "cpk_chance": 0.0
    }
   },
@@ -5231,17 +5231,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.403024,
-     "industry": 0.227285,
-     "works": 0.369691
+     "social": 0.402993,
+     "industry": 0.22732,
+     "works": 0.369688
     },
-    "fulfilment": 0.64912,
-    "departure": 0.08772,
+    "fulfilment": 0.64905,
+    "departure": 0.08774,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3124.02,
-     "industry": 1761.79,
-     "works": 2865.63
+     "social": 3123.78,
+     "industry": 1762.06,
+     "works": 2865.6
     }
    }
   },
@@ -5250,14 +5250,14 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.265,
-    "demand": "language_rights"
+    "radicalism": 0.252,
+    "demand": "regional_autonomy"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -5391,14 +5391,14 @@
  {
   "seed": 1973,
   "mmp_trigger_january": {
-   "1956": 0.645
+   "1956": 0.005
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.262
+   "1956-01": 0.299,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -5424,8 +5424,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0354,
+  "ttnc_seats_1956": 9,
+  "ttnc_share_1956": 0.0344,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -5487,10 +5487,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 3.79,
-    "ussr_budget_lakh": 9.32,
-    "exposures_to_date": 4,
-    "cpk_line": 0.333,
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 11.71,
+    "exposures_to_date": 1,
+    "cpk_line": 0.299,
     "cpk_chance": 0.0
    }
   },
@@ -5548,17 +5548,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406186,
-     "industry": 0.222276,
-     "works": 0.371538
+     "social": 0.406002,
+     "industry": 0.222555,
+     "works": 0.371443
     },
-    "fulfilment": 0.65194,
-    "departure": 0.08701,
+    "fulfilment": 0.65175,
+    "departure": 0.08706,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.53,
-     "industry": 1722.96,
-     "works": 2879.95
+     "social": 3147.1,
+     "industry": 1725.12,
+     "works": 2879.22
     }
    }
   },
@@ -5573,8 +5573,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -5708,14 +5708,14 @@
  {
   "seed": 1974,
   "mmp_trigger_january": {
-   "1956": 0.595
+   "1956": 0.09
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.251,
-   "1956-12": 0.258
+   "1956-01": 0.309,
+   "1956-12": 0.318
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -5741,8 +5741,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 9,
-  "ttnc_share_1956": 0.028,
+  "ttnc_seats_1956": 8,
+  "ttnc_share_1956": 0.0293,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -5805,9 +5805,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 8.72,
-    "exposures_to_date": 3,
-    "cpk_line": 0.299,
+    "ussr_budget_lakh": 11.72,
+    "exposures_to_date": 1,
+    "cpk_line": 0.312,
     "cpk_chance": 0.0
    }
   },
@@ -5865,17 +5865,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406188,
-     "industry": 0.222278,
-     "works": 0.371534
+     "social": 0.406163,
+     "industry": 0.222306,
+     "works": 0.371531
     },
-    "fulfilment": 0.65196,
-    "departure": 0.08701,
+    "fulfilment": 0.6519,
+    "departure": 0.08702,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.54,
-     "industry": 1722.97,
-     "works": 2879.93
+     "social": 3148.35,
+     "industry": 1723.19,
+     "works": 2879.9
     }
    }
   },
@@ -5890,8 +5890,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -6025,14 +6025,14 @@
  {
   "seed": 1975,
   "mmp_trigger_january": {
-   "1956": 0.685
+   "1956": 0.24
   },
   "cpk_chance_january": {
-   "1956": 0.0
+   "1956": 0.033333333333333326
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.287
+   "1956-01": 0.316,
+   "1956-12": 0.255
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -6058,28 +6058,28 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0362,
+  "ttnc_seats_1956": 11,
+  "ttnc_share_1956": 0.042,
   "deficits": {
    "1956": {
-    "deficit_lakh": 316.45,
+    "deficit_lakh": 456.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 110.903
+     "monetised": 250.903
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 110.903219,
+     "monetised": 250.903219,
      "unfunded": 0.0,
-     "buffer_lakh": 282.7875,
+     "buffer_lakh": 294.454167,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 919.8532,
+     "need_lakh": 1059.8532,
      "posted": true
     },
     "ration": {
@@ -6115,17 +6115,17 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5254.59289,
+    "reserves_lakh": 5254.578246,
     "cover_months": 6.2284
    }
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 3.79,
-    "ussr_budget_lakh": 11.57,
-    "exposures_to_date": 2,
-    "cpk_line": 0.247,
-    "cpk_chance": 0.0
+    "us_budget_lakh": 5.03,
+    "ussr_budget_lakh": 11.42,
+    "exposures_to_date": 1,
+    "cpk_line": 0.212,
+    "cpk_chance": 0.033333333333333326
    }
   },
   "leaders": {
@@ -6135,8 +6135,8 @@
      0.8
     ],
     "kerala_state_congress": [
-     "Pattom A. Thanu Pillai",
-     0.5
+     "P. T. Sreekumar Nair",
+     0.452
     ]
    }
   },
@@ -6147,28 +6147,28 @@
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.523
+   "1956": 44.519
   },
   "hh_gini": {
    "1956": 0.3535
   },
   "hh_deprived_k": {
-   "1956": 2539.72
+   "1956": 2540.86
   },
   "hh_deprived_pct": {
-   "1956": 12.388
+   "1956": 12.394
   },
   "hh_food_share_pct": {
-   "1956": 54.19
+   "1956": 54.18
   },
   "hh_unmet_lakh": {
-   "1956": 24.565
+   "1956": 24.582
   },
   "hh_kappa": {
-   "1956": 1.0406
+   "1956": 1.041
   },
   "hh_deprivation_wl": {
-   "1956": 0.02432
+   "1956": 0.02445
   },
   "boom_gap": {
    "1956": 0.0
@@ -6182,17 +6182,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407716,
-     "industry": 0.219861,
-     "works": 0.372422
+     "social": 0.411335,
+     "industry": 0.21478,
+     "works": 0.373885
     },
-    "fulfilment": 0.65332,
-    "departure": 0.08667,
-    "outlay_lakh": 7751.44,
+    "fulfilment": 0.50629,
+    "departure": 0.12343,
+    "outlay_lakh": 9159.68,
     "outlay_by_sector_lakh": {
-     "social": 3160.39,
-     "industry": 1704.24,
-     "works": 2886.81
+     "social": 3767.7,
+     "industry": 1967.32,
+     "works": 3424.66
     }
    }
   },
@@ -6201,14 +6201,14 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.265,
+    "radicalism": 0.264,
     "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -6342,14 +6342,14 @@
  {
   "seed": 1976,
   "mmp_trigger_january": {
-   "1956": 0.645
+   "1956": 0.095
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.277
+   "1956-01": 0.31,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -6376,7 +6376,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0365,
+  "ttnc_share_1956": 0.0432,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -6439,9 +6439,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.54,
+    "ussr_budget_lakh": 11.73,
     "exposures_to_date": 1,
-    "cpk_line": 0.278,
+    "cpk_line": 0.293,
     "cpk_chance": 0.0
    }
   },
@@ -6499,17 +6499,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406196,
-     "industry": 0.222265,
-     "works": 0.371538
+     "social": 0.406169,
+     "industry": 0.222295,
+     "works": 0.371536
     },
-    "fulfilment": 0.65197,
-    "departure": 0.08701,
+    "fulfilment": 0.65191,
+    "departure": 0.08702,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.6,
-     "industry": 1722.87,
-     "works": 2879.97
+     "social": 3148.39,
+     "industry": 1723.11,
+     "works": 2879.94
     }
    }
   },
@@ -6524,8 +6524,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -6659,14 +6659,14 @@
  {
   "seed": 1977,
   "mmp_trigger_january": {
-   "1956": 0.67
+   "1956": 0.095
   },
   "cpk_chance_january": {
    "1956": 0.033333333333333326
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.225
+   "1956-01": 0.31,
+   "1956-12": 0.257
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -6692,28 +6692,28 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 11,
-  "ttnc_share_1956": 0.0362,
+  "ttnc_seats_1956": 10,
+  "ttnc_share_1956": 0.0388,
   "deficits": {
    "1956": {
-    "deficit_lakh": 316.45,
+    "deficit_lakh": 456.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 102.58
+     "monetised": 242.58
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 102.580098,
+     "monetised": 242.580098,
      "unfunded": 0.0,
-     "buffer_lakh": 282.7875,
+     "buffer_lakh": 294.454167,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 911.5301,
+     "need_lakh": 1051.5301,
      "posted": true
     },
     "ration": {
@@ -6749,16 +6749,16 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5239.468109,
-    "cover_months": 6.1896
+    "reserves_lakh": 5239.445091,
+    "cover_months": 6.1895
    }
   },
   "covert": {
    "1956": {
     "us_budget_lakh": 5.03,
-    "ussr_budget_lakh": 10.81,
-    "exposures_to_date": 4,
-    "cpk_line": 0.275,
+    "ussr_budget_lakh": 11.46,
+    "exposures_to_date": 1,
+    "cpk_line": 0.31,
     "cpk_chance": 0.033333333333333326
    }
   },
@@ -6775,34 +6775,34 @@
    }
   },
   "econ_poverty_pct": {
-   "1956": 43.603
+   "1956": 43.607
   },
   "econ_gini": {
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.297
+   "1956": 44.293
   },
   "hh_gini": {
    "1956": 0.3534
   },
   "hh_deprived_k": {
-   "1956": 2514.8
+   "1956": 2515.79
   },
   "hh_deprived_pct": {
-   "1956": 12.267
+   "1956": 12.272
   },
   "hh_food_share_pct": {
    "1956": 54.14
   },
   "hh_unmet_lakh": {
-   "1956": 24.247
+   "1956": 24.266
   },
   "hh_kappa": {
-   "1956": 1.0415
+   "1956": 1.0419
   },
   "hh_deprivation_wl": {
-   "1956": 0.02348
+   "1956": 0.02369
   },
   "boom_gap": {
    "1956": 0.0
@@ -6816,17 +6816,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407715,
-     "industry": 0.219854,
-     "works": 0.37243
+     "social": 0.411508,
+     "industry": 0.214697,
+     "works": 0.373795
     },
-    "fulfilment": 0.6533,
-    "departure": 0.08668,
-    "outlay_lakh": 7751.44,
+    "fulfilment": 0.50695,
+    "departure": 0.12326,
+    "outlay_lakh": 9159.68,
     "outlay_by_sector_lakh": {
-     "social": 3160.38,
-     "industry": 1704.19,
-     "works": 2886.87
+     "social": 3769.28,
+     "industry": 1966.56,
+     "works": 3423.84
     }
    }
   },
@@ -6841,10 +6841,10 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.227,
+    "radicalism": 0.228,
     "demand": "language_rights"
    }
   },
@@ -6976,14 +6976,14 @@
  {
   "seed": 1978,
   "mmp_trigger_january": {
-   "1956": 0.655
+   "1956": 0.27
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.265
+   "1956-01": 0.324,
+   "1956-12": 0.317
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -7010,7 +7010,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0313,
+  "ttnc_share_1956": 0.0359,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -7072,10 +7072,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 3.79,
-    "ussr_budget_lakh": 10.55,
-    "exposures_to_date": 4,
-    "cpk_line": 0.287,
+    "us_budget_lakh": 4.64,
+    "ussr_budget_lakh": 11.73,
+    "exposures_to_date": 1,
+    "cpk_line": 0.278,
     "cpk_chance": 0.0
    }
   },
@@ -7133,16 +7133,16 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407722,
-     "industry": 0.219857,
-     "works": 0.372422
+     "social": 0.407689,
+     "industry": 0.21989,
+     "works": 0.37242
     },
-    "fulfilment": 0.65334,
-    "departure": 0.08667,
+    "fulfilment": 0.65326,
+    "departure": 0.08668,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3160.43,
-     "industry": 1704.21,
+     "social": 3160.18,
+     "industry": 1704.46,
      "works": 2886.8
     }
    }
@@ -7158,8 +7158,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -7293,14 +7293,14 @@
  {
   "seed": 1979,
   "mmp_trigger_january": {
-   "1956": 0.7
+   "1956": 0.09
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.264,
-   "1956-12": 0.265
+   "1956-01": 0.309,
+   "1956-12": 0.318
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -7327,7 +7327,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0349,
+  "ttnc_share_1956": 0.046,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -7390,9 +7390,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.47,
+    "ussr_budget_lakh": 11.72,
     "exposures_to_date": 1,
-    "cpk_line": 0.278,
+    "cpk_line": 0.304,
     "cpk_chance": 0.0
    }
   },
@@ -7450,17 +7450,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406012,
-     "industry": 0.222469,
-     "works": 0.371519
+     "social": 0.40595,
+     "industry": 0.222638,
+     "works": 0.371412
     },
-    "fulfilment": 0.65157,
-    "departure": 0.08711,
+    "fulfilment": 0.6517,
+    "departure": 0.08707,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3147.18,
-     "industry": 1724.46,
-     "works": 2879.8
+     "social": 3146.7,
+     "industry": 1725.77,
+     "works": 2878.97
     }
    }
   },
@@ -7469,14 +7469,14 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.232,
-    "demand": "regional_autonomy"
+    "radicalism": 0.265,
+    "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -7610,14 +7610,14 @@
  {
   "seed": 1980,
   "mmp_trigger_january": {
-   "1956": 0.585
+   "1956": 0.1
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.277
+   "1956-01": 0.31,
+   "1956-12": 0.324
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -7643,8 +7643,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0314,
+  "ttnc_seats_1956": 8,
+  "ttnc_share_1956": 0.0305,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -7706,10 +7706,10 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.53,
-    "exposures_to_date": 1,
-    "cpk_line": 0.323,
+    "us_budget_lakh": 3.79,
+    "ussr_budget_lakh": 11.73,
+    "exposures_to_date": 2,
+    "cpk_line": 0.298,
     "cpk_chance": 0.0
    }
   },
@@ -7767,17 +7767,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406183,
-     "industry": 0.222279,
-     "works": 0.371538
+     "social": 0.406163,
+     "industry": 0.222301,
+     "works": 0.371536
     },
-    "fulfilment": 0.65194,
-    "departure": 0.08702,
+    "fulfilment": 0.65189,
+    "departure": 0.08703,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.5,
-     "industry": 1722.98,
-     "works": 2879.96
+     "social": 3148.35,
+     "industry": 1723.15,
+     "works": 2879.94
     }
    }
   },
@@ -7792,8 +7792,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -7927,14 +7927,14 @@
  {
   "seed": 1981,
   "mmp_trigger_january": {
-   "1956": 0.665
+   "1956": 0.115
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.224
+   "1956-01": 0.311,
+   "1956-12": 0.325
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -7961,27 +7961,27 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0329,
+  "ttnc_share_1956": 0.0389,
   "deficits": {
    "1956": {
-    "deficit_lakh": 456.45,
+    "deficit_lakh": 316.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 246.852
+     "monetised": 106.852
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 246.85228,
+     "monetised": 106.85228,
      "unfunded": 0.0,
-     "buffer_lakh": 294.454167,
+     "buffer_lakh": 282.7875,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 1055.8023,
+     "need_lakh": 915.8023,
      "posted": true
     },
     "ration": {
@@ -8017,16 +8017,16 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5242.352024,
+    "reserves_lakh": 5242.37504,
     "cover_months": 6.1974
    }
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.3,
-    "exposures_to_date": 1,
-    "cpk_line": 0.276,
+    "us_budget_lakh": 3.79,
+    "ussr_budget_lakh": 11.76,
+    "exposures_to_date": 2,
+    "cpk_line": 0.251,
     "cpk_chance": 0.0
    }
   },
@@ -8043,34 +8043,34 @@
    }
   },
   "econ_poverty_pct": {
-   "1956": 43.605
+   "1956": 43.604
   },
   "econ_gini": {
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.425
+   "1956": 44.429
   },
   "hh_gini": {
-   "1956": 0.3534
+   "1956": 0.3535
   },
   "hh_deprived_k": {
-   "1956": 2531.84
+   "1956": 2530.52
   },
   "hh_deprived_pct": {
-   "1956": 12.35
+   "1956": 12.343
   },
   "hh_food_share_pct": {
-   "1956": 54.16
+   "1956": 54.17
   },
   "hh_unmet_lakh": {
-   "1956": 24.47
+   "1956": 24.447
   },
   "hh_kappa": {
-   "1956": 1.0416
+   "1956": 1.0411
   },
   "hh_deprivation_wl": {
-   "1956": 0.02449
+   "1956": 0.02425
   },
   "boom_gap": {
    "1956": 0.0
@@ -8084,17 +8084,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.411521,
-     "industry": 0.214691,
-     "works": 0.373789
+     "social": 0.40618,
+     "industry": 0.22228,
+     "works": 0.37154
     },
-    "fulfilment": 0.50699,
-    "departure": 0.12325,
-    "outlay_lakh": 9159.68,
+    "fulfilment": 0.65192,
+    "departure": 0.08702,
+    "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3769.4,
-     "industry": 1966.5,
-     "works": 3423.78
+     "social": 3148.48,
+     "industry": 1722.99,
+     "works": 2879.97
     }
    }
   },
@@ -8109,8 +8109,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -8244,14 +8244,14 @@
  {
   "seed": 1982,
   "mmp_trigger_january": {
-   "1956": 0.615
+   "1956": 0.115
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.264
+   "1956-01": 0.314,
+   "1956-12": 0.316
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -8277,8 +8277,8 @@
     "families": 4377
    }
   },
-  "ttnc_seats_1956": 9,
-  "ttnc_share_1956": 0.0328,
+  "ttnc_seats_1956": 10,
+  "ttnc_share_1956": 0.0411,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -8341,9 +8341,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.48,
+    "ussr_budget_lakh": 11.74,
     "exposures_to_date": 1,
-    "cpk_line": 0.272,
+    "cpk_line": 0.277,
     "cpk_chance": 0.0
    }
   },
@@ -8401,17 +8401,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.407481,
-     "industry": 0.220063,
-     "works": 0.372457
+     "social": 0.407195,
+     "industry": 0.220503,
+     "works": 0.372302
     },
-    "fulfilment": 0.65265,
-    "departure": 0.08684,
+    "fulfilment": 0.65237,
+    "departure": 0.08691,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3158.56,
-     "industry": 1705.81,
-     "works": 2887.07
+     "social": 3156.35,
+     "industry": 1709.22,
+     "works": 2885.87
     }
    }
   },
@@ -8426,8 +8426,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -8561,14 +8561,14 @@
  {
   "seed": 1983,
   "mmp_trigger_january": {
-   "1956": 0.665
+   "1956": 0.12
   },
   "cpk_chance_january": {
-   "1956": 0.0
+   "1956": 0.033333333333333326
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.258
+   "1956-01": 0.311,
+   "1956-12": 0.3
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -8595,7 +8595,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0313,
+  "ttnc_share_1956": 0.0391,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -8657,11 +8657,11 @@
   },
   "covert": {
    "1956": {
-    "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.45,
-    "exposures_to_date": 1,
-    "cpk_line": 0.275,
-    "cpk_chance": 0.0
+    "us_budget_lakh": 5.03,
+    "ussr_budget_lakh": 11.72,
+    "exposures_to_date": 2,
+    "cpk_line": 0.309,
+    "cpk_chance": 0.033333333333333326
    }
   },
   "leaders": {
@@ -8718,17 +8718,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.406195,
-     "industry": 0.22227,
-     "works": 0.371535
+     "social": 0.406157,
+     "industry": 0.222313,
+     "works": 0.37153
     },
-    "fulfilment": 0.65197,
-    "departure": 0.08701,
+    "fulfilment": 0.65189,
+    "departure": 0.08703,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3148.6,
-     "industry": 1722.91,
-     "works": 2879.93
+     "social": 3148.3,
+     "industry": 1723.25,
+     "works": 2879.89
     }
    }
   },
@@ -8743,8 +8743,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"
@@ -8878,14 +8878,14 @@
  {
   "seed": 1984,
   "mmp_trigger_january": {
-   "1956": 0.69
+   "1956": 0.115
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.266,
-   "1956-12": 0.226
+   "1956-01": 0.31,
+   "1956-12": 0.304
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -8912,27 +8912,27 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0326,
+  "ttnc_share_1956": 0.0398,
   "deficits": {
    "1956": {
-    "deficit_lakh": 456.45,
+    "deficit_lakh": 316.45,
     "revenue_lakh": 3077.0,
     "financing_primary": "market",
     "financing_mix": {
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 248.768
+     "monetised": 108.768
     },
     "waterfall": {
      "deposits": 0.0,
      "market": 769.25,
      "ways_and_means": 39.7,
-     "monetised": 248.767898,
+     "monetised": 108.767898,
      "unfunded": 0.0,
-     "buffer_lakh": 294.454167,
+     "buffer_lakh": 282.7875,
      "wm_room_lakh": 39.7,
      "deposit_draw_open": true,
-     "need_lakh": 1057.7179,
+     "need_lakh": 917.7179,
      "posted": true
     },
     "ration": {
@@ -8968,16 +8968,16 @@
   },
   "rbk": {
    "1956": {
-    "reserves_lakh": 5249.136487,
-    "cover_months": 6.2207
+    "reserves_lakh": 5249.165776,
+    "cover_months": 6.2208
    }
   },
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.3,
-    "exposures_to_date": 1,
-    "cpk_line": 0.295,
+    "ussr_budget_lakh": 10.73,
+    "exposures_to_date": 2,
+    "cpk_line": 0.292,
     "cpk_chance": 0.0
    }
   },
@@ -9000,28 +9000,28 @@
    "1956": 0.3031
   },
   "hh_poverty_pct": {
-   "1956": 44.375
+   "1956": 44.381
   },
   "hh_gini": {
-   "1956": 0.3534
+   "1956": 0.3535
   },
   "hh_deprived_k": {
-   "1956": 2523.5
+   "1956": 2521.82
   },
   "hh_deprived_pct": {
-   "1956": 12.309
+   "1956": 12.301
   },
   "hh_food_share_pct": {
    "1956": 54.16
   },
   "hh_unmet_lakh": {
-   "1956": 24.365
+   "1956": 24.337
   },
   "hh_kappa": {
-   "1956": 1.0412
+   "1956": 1.0406
   },
   "hh_deprivation_wl": {
-   "1956": 0.02395
+   "1956": 0.02376
   },
   "boom_gap": {
    "1956": 0.0
@@ -9035,17 +9035,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.409629,
-     "industry": 0.217357,
-     "works": 0.373014
+     "social": 0.406174,
+     "industry": 0.22229,
+     "works": 0.371536
     },
-    "fulfilment": 0.50447,
-    "departure": 0.12388,
-    "outlay_lakh": 9159.68,
+    "fulfilment": 0.65192,
+    "departure": 0.08702,
+    "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3752.07,
-     "industry": 1990.92,
-     "works": 3416.69
+     "social": 3148.43,
+     "industry": 1723.07,
+     "works": 2879.94
     }
    }
   },
@@ -9054,16 +9054,16 @@
     "support": 0.0235,
     "own_support": 0.3937,
     "org": 0.385,
-    "radicalism": 0.266,
+    "radicalism": 0.265,
     "demand": "language_rights"
    }
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
-    "radicalism": 0.228,
+    "radicalism": 0.227,
     "demand": "language_rights"
    }
   },
@@ -9195,14 +9195,14 @@
  {
   "seed": 1985,
   "mmp_trigger_january": {
-   "1956": 0.625
+   "1956": 0.065
   },
   "cpk_chance_january": {
    "1956": 0.0
   },
   "cpk_intention": {
-   "1956-01": 0.265,
-   "1956-12": 0.267
+   "1956-01": 0.31,
+   "1956-12": 0.325
   },
   "rice_output_t": {
    "1956": 1164767.531694653
@@ -9229,7 +9229,7 @@
    }
   },
   "ttnc_seats_1956": 10,
-  "ttnc_share_1956": 0.0329,
+  "ttnc_share_1956": 0.0373,
   "deficits": {
    "1956": {
     "deficit_lakh": 316.45,
@@ -9292,9 +9292,9 @@
   "covert": {
    "1956": {
     "us_budget_lakh": 4.64,
-    "ussr_budget_lakh": 11.48,
+    "ussr_budget_lakh": 11.76,
     "exposures_to_date": 1,
-    "cpk_line": 0.282,
+    "cpk_line": 0.299,
     "cpk_chance": 0.0
    }
   },
@@ -9352,17 +9352,17 @@
   "plan": {
    "1956": {
     "shares": {
-     "social": 0.403015,
-     "industry": 0.227294,
-     "works": 0.369691
+     "social": 0.402991,
+     "industry": 0.227322,
+     "works": 0.369687
     },
-    "fulfilment": 0.64909,
-    "departure": 0.08773,
+    "fulfilment": 0.64905,
+    "departure": 0.08774,
     "outlay_lakh": 7751.44,
     "outlay_by_sector_lakh": {
-     "social": 3123.95,
-     "industry": 1761.86,
-     "works": 2865.63
+     "social": 3123.76,
+     "industry": 1762.07,
+     "works": 2865.61
     }
    }
   },
@@ -9377,8 +9377,8 @@
   },
   "mov_canara": {
    "1956": {
-    "support": 0.0022,
-    "own_support": 0.0289,
+    "support": 0.0017,
+    "own_support": 0.0992,
     "org": 0.139,
     "radicalism": 0.227,
     "demand": "language_rights"

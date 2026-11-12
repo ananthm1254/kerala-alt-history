@@ -34,8 +34,8 @@ seats, and the Kingdom's second under the Constitution.
 **Where the evidence comes from.**
 - **Two 30-seed ensembles** from the approved end-1955 World (`world-1955-01_1955-12-steer-s1955/world_approved`), under the draft
   steer `sim/steer/1956.yaml` (the status quo, with no menus, pins or shocks; the draft runs the election through instead of stopping).
-  - `sim/runs/kickoff-1956-s1956`: the 1956 bands.
-  - `sim/runs/_p1956_preview`: the government agent's choices, the budget and the election.
+  - `sim/runs/kickoff-1956-s1956`: the 1956 bands (rerun 2026-11-12 after T-0111; the first pass is `_archive_kickoff-1956-s1956-pre_T0111`).
+  - `sim/runs/_p1956_preview`: the government agent's choices, the budget and the election (rerun after T-0111; the first pass is `_archive_p1956_preview_pre_T0111`).
   - Two earlier passes are archived (`sim/runs/_archive_1956_prefix_r1`, `_r2`), because they showed the faults in G1–G3.
 - **Real world:** `research/real/1956.md`. It is weak on Kerala itself: no 1956 rice prices, harvests or strikes were found, and the
   Ceylon comparators come only from a search summary.
@@ -46,25 +46,23 @@ seats, and the Kingdom's second under the Constitution.
 
 ### A. What the ensembles show (not canon)
 
-**The February election (first past the post, not canon)**
-- **Congress governs in 26 of 30 seeds:** alone in 12 and with the community lists in 14. **The CPK and the community lists govern
-  in 4.**
+**The February election (first past the post, not canon; revised 2026-11-12 after T-0111)**
+- **Congress governs in 26 of 30 seeds:** alone with a majority in 22, with the Tamizh Makkal Katchi in 3 and with the Kerala Muslim
+  League in 1. **The CPK wins a majority in 4** (about 13%; it was 0.3% before the changes).
 - **Mean seats:**
-  - Congress 73 (37–103);
-  - CPK 50 (20–80);
-  - community lists 23 (5–51);
-  - TTNC 10 (9–11);
-  - League 4.
-- **The CPK's chance of a majority** is about 0.3%.
-- **Vote intention:**
-  - in January, Congress 29.3% and the CPK 26.5%;
-  - in December, Congress 31.2% (28.5–39.3) and the CPK 26.4% (22.4–28.7).
-- **Approval** is 33.0% in January and 31.6% in December (29.3–35.5).
+  - Congress 83 (26–115);
+  - CPK 59 (23–117);
+  - Tamizh Makkal Katchi 10 (8–11);
+  - Kerala Muslim League 8 (4–17), standing in 21 seats;
+  - independents 0.2 (0–5), Loyalists 0.1, Kannada Janata Vedike 0.
+- **Why the range widened:** with the community lists gone the contest is close to two-sided, so a few points of swing turn many seats,
+  and the campaign window now adds swings of about 2 points (the total election uncertainty is held at the fitted level).
+- **Vote intention:** in January, Congress 35.4% and the CPK 31.2%; in December, Congress 37.4% (34.2–45.1) and the CPK 30.4% (25.6–32.5).
+- **Approval** is 32.6% in January and 31.4% in December.
 
 **The rest of the year**
-- **The House:** about 24 Acts (17–39), 1–4 of them major; 0–2 no-confidence motions. The ministry falls in 3 seeds (Congress on
-  82–84 of 160) and in 1 seed of the CPK–lists ministry. Each fall is a stop for you.
-- **The Tamil Taluks Movement** escalates its demand to regional autonomy in 3 seeds; its support is about 2.4%.
+- **The House:** about 24 Acts (17–39), 1–4 of them major; 0–2 no-confidence motions. The ministry falls in 5 seeds (all Congress-led, on 81–115 of 160). Each fall is a stop for you.
+- **Language movements:** the Tamil Taluks Movement and the Kannada Janata movement each escalate to a demand for regional autonomy in 1 seed.
 - **The agent's forks** (all rare):
   - state control in an Education Act (3 of 30 seeds, chosen in 13% of them);
   - universal ration cards (2 seeds, 87%);
@@ -96,12 +94,22 @@ seats, and the Kingdom's second under the Constitution.
 
 | # | Question | Options | Recommended |
 |---|---|---|---|
-| B1 | **The February election** | (a) **run by the engines** on the 1955 map under FPTP. The result is a **stop for you** before the new ministry is canon: a hung House, the coalition and the Maharaja's reserve powers if they come into it. (b) Pin a Congress majority | **(a)**. It is the year's main draw |
-| B2 | **Who will not govern with whom** (new rule A-PO-G3, G3) | (a) **Congress and the CPK never govern together**. That is the Cold War line: Congress refused the CPI in 1957 and fought it with the PSP and the League in 1960 (pending the fact-check). (b) Also bar the CPK and the community lists. The NSS and Christian lists were anti-communist, but the SNDP lists less so; in the 4 seeds where they govern together, this option gives Congress the formation. (c) No bars (the old rule: Congress and the CPK governed together in 13 of 30 seeds) | **(a)**. Whether the lists would join the CPK is better decided at the election stop, from the actual seats |
-| B3 | **A pre-poll front** | (a) **none**. Congress fights alone, as the dominant party (140 seats in 1946, 97 in 1951). (b) A Congress and community-lists seat pact. Real precedent: the anti-communist front of 1960, formed only after a communist win | **(a)** |
-| B4 | **The CPK's growth** (your 1955 decision 7: revisit in 1956) | (a) **accept the engines' level** (about 26–27% intention, 50 seats on average). The year's events move it: the secret speech and Hungary hurt it, and land and wages help it. Revisit at the batch. (b) Strengthen a channel now (A-PO-C1, educated jobless), which would need a rerun. The real left's 35% of 1957 is a guide, not a target | **(a)** |
-| B5 | **The CPK and the Cold War** (scheduled, user 2026-10-20) | (a) **story items S2, S3 and S5**: the secret speech extends the CPK's doubled split hazard (now to May) to August; a party congress at Palghat in April (the real CPI met there, pending the fact-check) settles the party line by the split draw; Hungary costs the CPK among Christian and literate voters. (b) News only | **(a)** |
-| B6 | **MMP** (your 2026-11-03 decision: the bill comes after the 1956 election, for 1961) | (a) **the new ministry's platform decides** whether the Art. 200 amendment is brought in 1956 or 1957. Passage needs two-thirds, and any vote is a stop for you. (b) Pin its introduction in the first session | **(a)** |
+| B1 | **The February election** | (a) **run by the engines** on the 1955 map under FPTP, with the T-0111 changes you approved (P1–P5 below). The result is a **stop for you** before the new ministry is canon: a hung House, the coalition and the Maharaja's reserve powers if they come into it. (b) Pin a Congress majority | **(a)**. It is the year's main draw; a CPK majority is now a real chance (4 of 30) |
+| B2 | **Who will not govern with whom** (A-PO-G3) | (a) **Congress and the CPK never govern together** (the Cold War line; real Congress refused the CPI in 1957, pending the fact-check). (b) Also bar the CPK and the Kerala Muslim League. (c) No bars | **(a)**. The community lists are gone, so the old question of a CPK–lists ministry no longer arises; a CPK–League deal is left to the election stop |
+| B3 | **A pre-poll front** | (a) **none**. Congress fights alone. (b) A Congress–League seat pact in Malabar (real precedent: the 1960 front, formed only after a communist win) | **(a)** |
+| B4 | **The CPK's growth** (your 1955 decision 7) | (a) **accept the engines' level** (about 30–31% intention, 59 seats on average, a majority in 4 of 30). Revisit at the batch. (b) Strengthen or weaken a channel now, which needs a rerun | **(a)** |
+| B5 | **The CPK and the Cold War** | (a) **story items S2, S3 and S5**: the secret speech extends the CPK's doubled split hazard to August; a party congress at Palghat in April settles the line by the split draw; Hungary costs the CPK among Christian and literate voters. (b) News only | **(a)**. Splits now act in the World as unapproved draws in drafts and as stops in the canon run (T-0111) |
+| B6 | **MMP** (your 2026-11-03 decision) | (a) **the new ministry's platform decides** whether the amendment comes in 1956 or 1957 (two-thirds; any vote is a stop for you). (b) Pin its introduction | **(a)** |
+| B7 | **Splits in the year** (new, T-0111) | The ensemble drew 5 splits in 30 seed-years, about one every six years across all parties, near the real rate (R-0111): Congress's socialist wing, the CPK, the Loyalists, the Tamizh Makkal Katchi, and the Kannada Janata Vedike's unification wing. (a) **Every drawn split is a stop for you** in the canon run. (b) Splits only in later years | **(a)** |
+| B8 | **Kasaragod's seats** (new, R-0111) | Kasaragod taluk was about 72% Malayalam and roughly a third of South Canara's people in 1951, but it has 2 of Canara's 14 seats. (a) **Leave the 1955 map for this election**; flag it for the next delimitation after the 1961 census. (b) A delimitation bill in 1956 | **(a)** |
+
+**Already decided before this revision (user, 2026-11-12; built as T-0111; `state/decisions.md`)**
+- **P1** the **Kannada Janata Vedike** (KJV), a Kannada-only party, founded in January 1956 after the States Reorganisation report; it gets about 0.8% of the vote and no seat (no seats added, by your direction). Its wings: language rights within Kerala (0.6) and unification with Mysore (0.4).
+- **P2** the TTNC renames itself the **Tamizh Makkal Katchi** at a January convention; earlier pages keep the old name.
+- **P3** the League is styled the **Kerala Muslim League**; it stands in 21 seats with high Muslim shares, fitted to its real 1957 result. It keeps its Beary vote in Canara (your choice), a departure from the real record.
+- **P4** the **community lists dissolve**: their candidates stand as independents (about 9% of the vote, almost no seats), half their voters' loyalty moves to the established parties at once (about 80% of their seats go to Congress) and the rest drifts at 15% a year. Independents are in no coalition. The 10 list senators serve out their terms.
+- **P5** a **campaign window** (December–February): news starting in it counts double, campaign events are drawn (scandals, gaffes, communal incidents, strikes, endorsements, defections) with late momentum.
+- **Long storylines:** the Loyalists as the seed of a later Hindu nationalist party; the Kerala Raksha Samithi as a separate Malayali nativist movement.
 
 ---
 
@@ -129,8 +137,8 @@ seats, and the Kingdom's second under the Constitution.
 | # | Question | Options | Recommended |
 |---|---|---|---|
 | E1 | **India's States Reorganisation Act** (in force 1 November). In our history the four Kanyakumari taluks and part of Shenkottah went to Madras; **here they are the Kingdom's, and India's Act cannot touch them** | (a) **news, a Tamil grievance shock in the southern taluks and the high ranges** (Madras now unites all the Tamil districts next door), and a **renewed offer of language talks** by the new ministry. Real precedent: Nesamony's merger agitation (pending the fact-check). (b) News only | **(a)** |
-| E2 | **Mysore becomes the Kannada state** (1 November) | (a) **news, and a small language grievance among Canara's Kannada and Tulu speakers**. The Canara movement (support 0.2%) may stir. (b) News only | **(a)** |
-| E3 | **The High Range committee** (sat through 1955 without reporting) | (a) **it reports in 1956, with the content drawn**: (i) the scheme is open to all, with small fixes to the allotment rules; (ii) the allotment rules are changed, and the TTNC claims a win. The hidden aim stays hidden unless the exposure draw fires again. (b) It sits on into 1957 | **(a)** |
+| E2 | **Mysore becomes the Kannada state** (1 November) | (a) **news, and a language grievance among Canara's Kannada speakers only** (Tulu and Konkani speakers lean to Kerala, your direction). It feeds the Kannada Janata movement (re-seeded at 10% of Kannada speakers) and the KJV's unification wing. (b) News only | **(a)** |
+| E3 | **The High Range committee** (sat through 1955 without reporting) | (a) **it reports in 1956, with the content drawn**: (i) the scheme is open to all, with small fixes to the allotment rules; (ii) the allotment rules are changed, and the Tamizh Makkal Katchi claims a win. The hidden aim stays hidden unless the exposure draw fires again. (b) It sits on into 1957 | **(a)** |
 
 *Not questions:* India's new "Kerala" state and the Laccadives Union Territory are **void**. All Malayalam Travancore, Cochin and
 Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India has no state or territory to form under those names.
@@ -154,7 +162,7 @@ Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India 
 
 | # | When | Story | Draw | Effect (into the engines) |
 |---|---|---|---|---|
-| S1 | Jan–Feb | **The campaign**: Pattom's "the Plan and neutrality" against the CPK's "land to the tiller" (its 1955 manifesto) | certain | none beyond the campaign's existing salience |
+| S1 | Jan–Feb | **The campaign**: Pattom's "the Plan and neutrality" against the CPK's "land to the tiller" (its 1955 manifesto); the lists' old notables stand as independents; the KJV's first campaign in Canara | certain | the campaign window (P5): its drawn events (scandals, gaffes, communal incidents, strikes, endorsements by the NSS, SNDP, the Church or Samastha, defections) are named on the pages |
 | S2 | Mar | **The secret speech reaches Kerala**: the CPK's leaders divide over de-Stalinisation | certain | the CPK's split hazard stays ×2 to August |
 | S3 | Apr | **The CPK congress at Palghat**: the line is decided by the split draw (Gopalan's mass line or Namboodiripad's parliamentary line) | certain; the split is drawn | none beyond the split |
 | S4 | Jun–Jul | **Kerala nationals leave Ceylon** after the riots (with F1) | from F1 | news only |
