@@ -1,0 +1,82 @@
+[
+ {
+  "seed": 1956,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Sulthan Bathery: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aruvikkara: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalkulam North: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 0.01,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.27)",
+  "id": "pol-regional_demand-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thrithala: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manjeri: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Varkala: the sitting member died",
+  "id": "pol-byelection-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Alappuzha: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ }
+]

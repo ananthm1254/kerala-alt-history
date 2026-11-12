@@ -1,0 +1,212 @@
+[
+ {
+  "seed": 1956,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Sulthan Bathery: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aruvikkara: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1956-07",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kothamangalam: the sitting member died",
+  "id": "pol-byelection-1956-12",
+  "proposal": true
+ },
+ {
+  "seed": 1958,
+  "month": "1956-12",
+  "kind": "politics",
+  "p": 0.011,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.26)",
+  "id": "pol-regional_demand-1956-13",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1956-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthukkad: the sitting member died",
+  "id": "pol-byelection-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1956-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Peravoor: the sitting member died",
+  "id": "pol-byelection-1956-12",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1956-10",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 30%, majority 97/160)",
+  "id": "pol-government_fall-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1956-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aluva: the sitting member died",
+  "id": "pol-byelection-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kalkulam North: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1956-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kothamangalam: the sitting member died",
+  "id": "pol-byelection-1956-12",
+  "proposal": true
+ },
+ {
+  "seed": 1963,
+  "month": "1956-03",
+  "kind": "politics",
+  "p": 0.01,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.27)",
+  "id": "pol-regional_demand-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1956-07",
+  "kind": "politics",
+  "p": 0.016,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress/community_lists government falls (approval 31%, majority 86/160)",
+  "id": "pol-government_fall-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 0.01,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.27)",
+  "id": "pol-regional_demand-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thrithala: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manjeri: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1956-01",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Varkala: the sitting member died",
+  "id": "pol-byelection-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1956-04",
+  "kind": "politics",
+  "p": 0.031,
+  "outcome": "government_fall",
+  "text": "The communist_party/community_lists government falls (approval 31%, majority 88/160)",
+  "id": "pol-government_fall-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1956-10",
+  "kind": "politics",
+  "p": 0.0,
+  "outcome": "party_split",
+  "text": "Muslim League splits (supporter spread 0.18, 2 years out of office)",
+  "id": "pol-party_split-1956-11",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1956-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Alappuzha: the sitting member died",
+  "id": "pol-byelection-1956-10",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1956-10",
+  "kind": "politics",
+  "p": 0.01,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.26)",
+  "id": "pol-regional_demand-1956-12",
+  "proposal": true
+ },
+ {
+  "seed": 1983,
+  "month": "1956-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manalur: the sitting member died",
+  "id": "pol-byelection-1956-11",
+  "proposal": true
+ }
+]

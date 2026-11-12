@@ -75,6 +75,7 @@ class PoliticalWorld:
         self.X = np.clip(self.prior() + rng.normal(0, 0.05, self.prior().shape), -1, 1)
         self.sal = np.broadcast_to(np.array(self.P["salience0"], float) / sum(self.P["salience0"]), self.X.shape).copy()
         self.G = np.full(E.W.shape, 0.5)
+        self.N = None                          # A-PO-S1b: the news part of approval (None before news_direct_from)
         self.PID = {p.key: np.zeros(E.W.shape) for p in party_list}
         self.griev = {i: np.zeros(E.W.shape) for i in ISSUES}
 
@@ -525,7 +526,8 @@ class PoliticalWorld:
         self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
         seats = {k: v["seats"] for k, v in res["parties"].items()}
         if form_government:
-            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"])
+            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"],
+                                vetoes=self.P.get("coalition_vetoes") if int(year) >= int(self.P.get("coalition_vetoes_from", 9999)) else None)
             self._set_government(g, year)
             res["government"] = g
             if g.get("hung"):
@@ -582,6 +584,8 @@ class PoliticalWorld:
         self.X = mapc(self.X)
         self.sal = mapc(self.sal)
         self.G = mapc(self.G)
+        if getattr(self, "N", None) is not None:
+            self.N = mapc(self.N)
         self.PID = {k: mapc(v) for k, v in self.PID.items()}
         self.griev = {k: mapc(v) for k, v in self.griev.items()}
         for m in self.movements:
@@ -602,6 +606,8 @@ class PoliticalWorld:
         folder.mkdir(parents=True, exist_ok=True)
         arr = {"X": self.X, "sal": self.sal, "G": self.G, "W": self.E.W, "lit": self.E.lit,
                "comm_share": self.E.comm_share, "class_share": self.E.class_share}
+        if getattr(self, "N", None) is not None:      # A-PO-S1b: only once set, so earlier approved files do not change
+            arr["N"] = self.N
         arr.update({f"PID__{k}": v for k, v in self.PID.items()})
         arr.update({f"griev__{k}": v for k, v in self.griev.items()})
         arr.update({f"mov__{m.key}": m.support for m in self.movements})
@@ -643,6 +649,7 @@ class PoliticalWorld:
         w.P.update(w.P_over)
         w.year, w.E, w.map, w.parties = doc["year"], E, None, pl
         w.X, w.sal, w.G = arr["X"], arr["sal"], arr["G"]
+        w.N = arr["N"] if "N" in arr.files else None
         w.PID = {p.key: arr[f"PID__{p.key}"] for p in pl}
         w.griev = {i: arr[f"griev__{i}"] for i in ISSUES}
         w.movements = [movements.Movement.from_dict(d, arr[f"mov__{d['key']}"]) for d in doc["movements"]]

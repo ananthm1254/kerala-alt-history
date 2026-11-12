@@ -1,0 +1,79 @@
+{
+ "seeds": 30,
+ "executive_per_year_overall": 16.23,
+ "bills_per_year_overall": 3.07,
+ "forks": {
+  "education.education_act_state_control": {
+   "seeds_flagged": 12,
+   "share_of_seeds": 0.4,
+   "mean_prob": 0.58,
+   "share_chosen": 0.533,
+   "modal_share": 0.533
+  },
+  "food.universal_ration_cards": {
+   "seeds_flagged": 3,
+   "share_of_seeds": 0.1,
+   "mean_prob": 0.834,
+   "share_chosen": 0.833,
+   "modal_share": 0.833
+  },
+  "labour.cashew_corporation": {
+   "seeds_flagged": 5,
+   "share_of_seeds": 0.167,
+   "mean_prob": 0.68,
+   "share_chosen": 0.433,
+   "modal_share": 0.567
+  }
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "communist_party+kerala_state_congress": 13,
+   "community_lists+kerala_state_congress": 12,
+   "kerala_state_congress": 5
+  },
+  "gov_type": {
+   "coalition": 25,
+   "majority": 5
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    57.8,
+    13,
+    101
+   ],
+   "communist_party": [
+    55.1,
+    40,
+    77
+   ],
+   "community_lists": [
+    33.2,
+    6,
+    57
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    4.1,
+    2,
+    7
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ],
+   "ttnc": [
+    9.8,
+    6,
+    11
+   ]
+  }
+ },
+ "halts": {}
+}
+PREVIEW_DONE 0

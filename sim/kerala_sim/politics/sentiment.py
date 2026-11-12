@@ -224,14 +224,35 @@ def step(st, dt: float, inp: dict, P: dict, rng):
         tgt = tgt + float(inp["plan_term"])
     if inp.get("press_tone"):                                  # T-0079 J2: friendly and hostile papers (zero before 1952)
         tgt = tgt + float(inp["press_tone"])
-    for src in list(inp.get("events", [])) + list(inp.get("policy_effects", [])):
+    direct = int(year) >= int(P.get("news_direct_from", 9999))       # A-PO-S1b
+    news = np.zeros_like(st.G)
+    for src in inp.get("events", []):
+        if "approval" in src:
+            if direct and not src.get("legacy"):
+                news = news + src["approval"] * src.get("direct_scale", 1.0) * filt(st, src.get("target"))
+            else:
+                tgt = tgt + src["approval"] * filt(st, src.get("target"))
+    for src in inp.get("policy_effects", []):
         if "approval" in src:
             tgt = tgt + src["approval"] * filt(st, src.get("target"))
     for m in st.movements:
         if m.active and m.repression > 0:
             tgt = tgt - 0.3 * m.repression * m.support
     tgt = np.clip(tgt, 0.02, 0.98)
-    st.G = st.G + (tgt - st.G) * (1 - P["approval_rho"] ** dt)
+    N = getattr(st, "N", None)
+    if direct or N is not None:
+        N = np.zeros_like(st.G) if N is None else N
+        months = dt * 12.0
+        rise = 1 - (1 - P["news_rate_m"]) ** months
+        fade = 1 - 0.5 ** (months / P["news_halflife_m"])
+        live = (news != 0) & (np.abs(news) >= np.abs(N) * (np.sign(news) == np.sign(N)))
+        N_new = N + (news - N) * np.where(live, rise, fade)
+        base = st.G - N
+        base = base + (tgt - base) * (1 - P["approval_rho"] ** dt)
+        st.G = np.clip(base + N_new, 0.0, 1.0)
+        st.N = N_new
+    else:
+        st.G = st.G + (tgt - st.G) * (1 - P["approval_rho"] ** dt)
     # 3. salience
     st.sal = salience(st, P, inp.get("events", []))
     # 4. ideology

@@ -59,6 +59,12 @@ DEFAULTS = {
     # ---------------------------------------------------------------- sentiment (A-PO-S*)
     "approval_rho": 0.75,             # A-PO-S1: yearly persistence of approval
     "approval_base": 0.52,
+    # A-PO-S1b (weak, T-0090, user 2026-11-04): from this year, news `approval` effects act on approval directly (a jump that
+    # decays) instead of shifting the slow target. The news part closes this share of its gap to the live news each month,
+    # and fades with this half-life (months) once the news is over. Policies stay in the slow target.
+    "news_direct_from": 1956, "news_rate_m": 0.6, "news_halflife_m": 4.0,
+    # A-PO-S1c (weak): hazard news (params/politics_news.yaml, sizes tripled in 1950 for the slow channel) at a third on the direct path
+    "news_direct_hazard_scale": 0.3333,
     "econ_growth_w": 2.5, "inflation_w": 1.5, "food_w": 1.0, "jobs_w": 1.5,   # A-PO-S2: economic voting weights
     "cost_of_ruling": 0.022,          # A-PO-S3: approval lost per year in office (calibrated, B3)
     "griev_decay": 0.25,              # A-PO-S4: grievance decay per year (society A-S9 form)
@@ -82,6 +88,9 @@ DEFAULTS = {
     "org_growth": 0.06, "org_decay": 0.03,
     "split_h0": 0.01, "split_k": 4.0, "found_h0": 0.15, "found_theta": 0.08,   # A-PO-P4
     # ---------------------------------------------------------------- government (A-PO-G*)
+    # A-PO-G3 (weak, 2026-11-12): pairs that never govern together, from 1956. Congress and the communists: Cold War
+    # hostility (real Kerala: Congress refused the CPI in 1957 and fought it with the PSP and the League in 1960)
+    "coalition_vetoes": [["kerala_state_congress", "communist_party"]], "coalition_vetoes_from": 1956,
     "fall_h0": 0.03, "fall_margin": 2.0, "fall_range": 1.5, "fall_approval": 2.0, "fall_unrest": 3.0,   # A-PO-G1
     "term_years": 5,                  # A-PO-G5: Assembly term; read from state/registries/offices.yaml when present
     "byelection_rate": 0.012,         # A-PO-G6: vacancies per seat per year (deaths, resignations)

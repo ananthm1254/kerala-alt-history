@@ -1,0 +1,22 @@
+# 1956 steering file. DRAFT (status quo) for the kickoff and preview ensembles; the proposal part 1 (timeline/1956/_year.md)
+# goes to the user before anything here is approved.
+# Carried from earlier years by their own parameters (not restated): the First Plan works and land sales
+# (params/first_plan_builds.yaml), the hidden high-range items D3/D3x/D4, the movements and stories still live in the World.
+# New engine behaviour from 1956-01 (not canon, user-accepted 2026-11-12): D14 actors (appointment rule; feedback
+# channels A-NE1..7 off), D15 phases 0-2 live, phases 3-4 in shadow (params/phase34.yaml).
+year: 1956
+status: draft
+seeds: {canon: 1956, ensemble: 30}
+start_from: world-1955-01_1955-12-steer-s1955/world_approved   # the approved 1955 batch (user 2026-11-04)
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: true}   # DRAFT only: the ensembles run through the February election; set false (halt for the user) in the approved file
+elections:
+  # carried from 1952 (B1 a, B2 a, approved 2026-10-31): February 1956 under the law in force at the December 1955 cutoff
+  "1956": {month: "1956-02", system: constitution, cutoff: "1955-12", mmp_rule: null}
+directives: []
+shocks: []
+proposals: []
+decisions: []

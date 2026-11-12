@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import yaml
 
@@ -131,7 +132,22 @@ class Politics(BaseEngine):
 
     def _active_news_tick(self) -> list[dict]:
         """Events to pass this month: the event of every active item; then decrement `left` and drop items at 0."""
-        events = [item["event"] for item in self.news_active]
+        # A-PO-S1c (weak): on the direct path (A-PO-S1b) a hazard's approval is scaled back, since its size was tripled in
+        # 1950 to move the slow target; stories, dated and steering news keep their size
+        # News that began before news_direct_from stays on the slow target (no jump at the switch)
+        PP = self.pw.P if self.pw is not None else {}
+        sc = float(PP.get("news_direct_hazard_scale", 1.0))
+        cut = int(PP.get("news_direct_from", 9999))
+        events = []
+        for item in self.news_active:
+            ev, src = item["event"], str(item.get("source", ""))
+            if "approval" in ev:
+                m = re.search(r"(1[89]\d\d|20\d\d)-\d\d", src)
+                if m and int(m.group(1)) < cut:
+                    ev = dict(ev, legacy=True)
+                elif src.startswith("hazard:"):
+                    ev = dict(ev, direct_scale=sc)
+            events.append(ev)
         for item in self.news_active:
             item["left"] -= 1
         self.news_active = [item for item in self.news_active if item["left"] > 0]
