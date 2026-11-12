@@ -22,11 +22,13 @@ import itertools
 import numpy as np
 
 
-def form(seats: dict, parties: list, fronts: list | None = None, house: int | None = None) -> dict:
+def form(seats: dict, parties: list, fronts: list | None = None, house: int | None = None, exclude_independents: bool = False) -> dict:
+    """``exclude_independents`` (T-0111 A-PO-D3): non-party members (pos None) are in the house but belong to no majority, coalition or front: they are left out
+    of the combinations (no confidence-and-supply is modelled)."""
     house = house or sum(seats.values())
     maj = house // 2 + 1
     pos = {p.key: p for p in parties}
-    have = {k: v for k, v in seats.items() if v > 0}
+    have = {k: v for k, v in seats.items() if v > 0 and not (exclude_independents and pos.get(k) is not None and pos[k].pos is None)}
     if not have:
         return {"parties": [], "type": "none", "seats": 0, "house": house, "hung": True}
     big = max(have, key=have.get)

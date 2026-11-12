@@ -70,6 +70,7 @@ class PoliticalWorld:
         self.seat_err: dict = {}
         self.early_due = False
         self.wing_bump: dict | None = None
+        self.lists_dissolved: dict | None = None        # T-0111 step 6 (A-PO-D1): {party, into, to_parties, drift, year} once the community lists have dissolved
         self.leaders: dict | None = None       # T-0079 J1: party heads and rivals (None before 1952-01)
         self.boom: dict | None = None          # T-0079 J1: the boom-gap histories
         self.covert: dict | None = None        # T-0079 J2: the hidden actors' state (None before 1952-01)
@@ -192,6 +193,8 @@ class PoliticalWorld:
                 self.propose("party_split", y, h, f"{p.name} splits (supporter spread {spread:.2f}, "
                              f"{p.years_out} years out of office)" + (f"; the {p.wings[wing]['label']} breaks away" if wing else ""),
                              {"type": "party_split", "party": p.key, **({"wing": wing} if wing else {})})
+        if self.lists_dissolved:                               # T-0111 (A-PO-D2): the independents' ties and party ID drift toward the established parties
+            self._drift_independents(dt, sh, voters)
         if y >= 1956:                                          # T-0111 (A-PO-L2): community-based parties grow their organisation toward a ceiling
             community.grow_org(self, dt, sh, voters)
         drift = float(getattr(self, "pid_drift", 0.0) or 0.0)
@@ -310,6 +313,25 @@ class PoliticalWorld:
             seats.loc[order[:int(n)], "reserved"] = "SC"
             out[d] = [str(seats.at[i, "name"]) for i in order[:int(n)]]
         return out
+
+    def _drift_independents(self, dt: float, sh, voters) -> None:
+        """T-0111 (A-PO-D2): each step the independents that took over the dissolved lists move a share ``drift`` x dt of their party ID to the established
+        parties, by the cell's own second-preference split, and their community ties toward the established parties' vote-weighted mean tie."""
+        d = self.lists_dissolved
+        ind = self.party(d["into"])
+        est = [q for q in self.parties if q.active and q.pos is not None and q.key not in (d["party"], d["into"])]
+        idx = [self.keys().index(q.key) for q in est]
+        w = sh[..., idx]
+        w = w / np.maximum(w.sum(-1, keepdims=True), 1e-12)
+        wn = (voters[..., None] * sh[..., idx]).sum((0, 1, 2, 3))
+        wn = wn / max(wn.sum(), 1e-12)
+        tie_bar = sum(wn[n] * q.tie for n, q in enumerate(est))
+        f = min(1.0, float(d["drift"]) * dt)
+        ind.tie = ind.tie + f * (tie_bar - ind.tie)
+        moved = f * self.PID[ind.key]
+        self.PID[ind.key] = self.PID[ind.key] - moved
+        for n, q in enumerate(est):
+            self.PID[q.key] = self.PID[q.key] + moved * w[..., n]
 
     def note_bump(self, party_key: str) -> None:
         """T-0111 (A-PO-W4): record a defeat or a leader loss of a party now; its wing-tension split hazard is raised for `bump_months` after."""
@@ -457,6 +479,26 @@ class PoliticalWorld:
         elif t == "party_rename":          # T-0111 (A-PO-B4): only the name and short change; the key stays, so nothing keyed on it breaks
             p = self.party(sh["party"])
             p.name, p.short = sh["name"], sh["short"]
+        elif t == "lists_dissolve":        # T-0111 step 6 (A-PO-D1): the community lists dissolve into independents and the established parties
+            from . import election as _el
+            lists, ind = self.party(sh["party"]), self.party(sh["into"])
+            stood = _el.contest(self)[:, self.keys().index(lists.key)]
+            lists.active = False
+            to_parties = float(sh.get("to_parties", 0.5))
+            est = [q for q in self.parties if q.active and q.pos is not None and q.key not in (lists.key, ind.key)]
+            sh_cell, _ = self.intention_cells()
+            idx = [self.keys().index(q.key) for q in est]
+            w = sh_cell[..., idx]
+            w = w / np.maximum(w.sum(-1, keepdims=True), 1e-12)          # the cell's own second preferences among the established parties
+            moved = self.PID[lists.key]
+            self.PID[lists.key] = np.zeros_like(moved)
+            for n, q in enumerate(est):
+                self.PID[q.key] = self.PID[q.key] + to_parties * moved * w[..., n]
+            self.PID[ind.key] = self.PID[ind.key] + (1.0 - to_parties) * moved
+            ind.tie = np.array(lists.tie, float).copy()
+            ind.org = dict(lists.org)
+            self.seat_org[ind.key] = stood.astype(float)                  # one non-party candidate in each seat where the lists stood
+            self.lists_dissolved = {"party": lists.key, "into": ind.key, "to_parties": to_parties, "drift": float(sh.get("drift", 0.15)), "year": year}
         elif t == "party_dissolve":
             self.party(sh["party"]).active = False
         elif t == "reposition":
@@ -608,7 +650,8 @@ class PoliticalWorld:
         self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
         seats = {k: v["seats"] for k, v in res["parties"].items()}
         if form_government:
-            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"])
+            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"],
+                                exclude_independents=year >= FOUND_REGIONAL_FROM)       # T-0111 (A-PO-D3): independents are no coalition bloc, from 1956
             self._set_government(g, year)
             res["government"] = g
             if g.get("hung"):
@@ -699,7 +742,7 @@ class PoliticalWorld:
                "seat_org": {k: np.asarray(v).tolist() for k, v in self.seat_org.items()},
                "last_election": self.last_election, "term_years": self.term_years, "system": self.system,
                "mmp_rule": self.mmp_rule, "policies_in_force": self.policies_in_force}
-        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult", "wing_bump"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
+        for k in ("leaders", "boom", "covert", "highrange", "hazard_mult", "wing_bump", "lists_dissolved"):             # T-0079 J1: only once set, so the approved 1947-51 files do not change
             if getattr(self, k, None) is not None:
                 doc[k] = getattr(self, k)
         (folder / "state.json").write_text(json.dumps(_plain(doc), indent=1, ensure_ascii=False), encoding="utf-8")
@@ -738,6 +781,7 @@ class PoliticalWorld:
         w.early_due = False
         w.leaders, w.boom, w.covert = doc.get("leaders"), doc.get("boom"), doc.get("covert")
         w.highrange = doc.get("highrange")                    # T-0087: the hidden high-range items (None before 1954-01)
+        w.lists_dissolved = doc.get("lists_dissolved")      # T-0111 step 6
         w.wing_bump = doc.get("wing_bump")                   # T-0111: {party: year of the last defeat or leader loss} (None until one is noted)
         w.hazard_mult = doc.get("hazard_mult")                # T-0089: {party: [multiplier, months left]} (None until a story sets one)
         rp = registry_path or (folder / "politicians.csv")

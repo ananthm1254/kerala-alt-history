@@ -318,6 +318,13 @@ class Politics(BaseEngine):
                 self.pw.apply_shock(spec, tick.year, None, force=True)
                 new = [q for q in self.pw.parties if q.key not in before]
                 out = f"party founded: {new[0].name} ({new[0].short})" if new else "party_found: nothing founded (the party already exists)"
+            elif t == "lists_dissolve":                            # T-0111 step 6 (A-PO-D1)
+                spec = {**base, "type": "lists_dissolve", "party": v["party"], "into": v["into"]}
+                for k in ("to_parties", "drift"):
+                    if k in v:
+                        spec[k] = v[k]
+                self.pw.apply_shock(spec, tick.year, None, force=True)
+                out = f"{v['party']} dissolves into {v['into']} and the established parties ({self.pw.lists_dissolved['to_parties']:.0%} of its party ID to them)"
             elif t == "party_rename":                              # T-0111 (A-PO-B4)
                 old = self.pw.party(v["party"]).name
                 self.pw.apply_shock({**base, "type": "party_rename", "party": v["party"], "name": v["name"], "short": v["short"]}, tick.year, None, force=True)

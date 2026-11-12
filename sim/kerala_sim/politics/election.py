@@ -73,7 +73,8 @@ def contest(st, rng=None) -> np.ndarray:
         if not p.active or p.key in in_front:
             continue
         if p.pos is None:
-            stand[:, j] = True
+            ld = getattr(st, "lists_dissolved", None)
+            stand[:, j] = (np.asarray(st.seat_org[p.key]) > 0) if (ld and ld["into"] == p.key and p.key in st.seat_org) else True    # T-0111 (A-PO-D1)
             continue
         org = p.org_seat(st)
         stand[:, j] = (seat_sh[:, j] >= 0.03) | (org >= 0.15)
@@ -93,7 +94,8 @@ def choose_candidates(st, stand: np.ndarray, rng, year: int) -> tuple[dict, np.n
     for s in range(S):
         mem = st.members.get(names[s])
         for j, p in enumerate(st.parties):
-            if not stand[s, j] or p.pos is None:
+            ld = getattr(st, "lists_dissolved", None)
+            if not stand[s, j] or (p.pos is None and not (ld and ld["into"] == p.key)):      # T-0111 (A-PO-D1): the lists' successors field community candidates
                 continue
             if mem and mem.get("party") == p.key and mem.get("pid") in alive:
                 cc[p.key][s] = COMMUNITIES.index(mem["community"])

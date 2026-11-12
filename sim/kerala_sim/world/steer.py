@@ -158,7 +158,7 @@ def validate(data, year: int | None = None) -> dict:
 
 # ---------------------------------------------------------------------------------------------- the shock bridge (T-0089 item 1, A-PO-B1)
 BRIDGE_FROM = 1955                     # A-PO-B1: the first year whose politics and legislature shocks the World applies (params/politics_1955.yaml)
-BRIDGE_TYPES = ("reposition", "movement_spawn", "event", "story", "pinned_bill", "party_found", "party_split", "party_rename")   # T-0111: foundings and splits (A-PO-B2)
+BRIDGE_TYPES = ("reposition", "movement_spawn", "event", "story", "pinned_bill", "party_found", "party_split", "party_rename", "lists_dissolve")   # T-0111: foundings and splits (A-PO-B2)
 BRIDGE_ENGINES = ("politics", "legislature")
 
 
@@ -200,7 +200,7 @@ def _validate_bridged(sh: dict) -> None:
     if not _is_label(lab):
         raise SteerError(f"{where}: needs a YYYY-MM label ({'introduce' if t == 'pinned_bill' else 'label, or a story window'})")
     need = {"reposition": ("party", "pos"), "movement_spawn": ("key", "issue"), "event": ("months",), "story": ("months", "party_split_hazard_mult"),
-            "pinned_bill": ("title", "pass_by", "effect"), "party_found": (), "party_split": ("party",), "party_rename": ("party", "name", "short")}[t]
+            "pinned_bill": ("title", "pass_by", "effect"), "party_found": (), "party_split": ("party",), "party_rename": ("party", "name", "short"), "lists_dissolve": ("party", "into")}[t]
     for k in need:
         if k not in v:
             raise SteerError(f"{where}: {t} needs '{k}'")
