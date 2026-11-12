@@ -174,8 +174,9 @@ def _head_flows(plan, model) -> dict[str, np.ndarray]:
 
 def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = None, release: np.ndarray | None = None,
                  rice_import_lakh: float = 0.0, flows: dict | None = None, overrides: dict | None = None,
-                 export_factor: np.ndarray | None = None) -> dict:
-    """One month (1..12) of the planned year, by sector. `mult` maps a multiplier name (power, labour_days, damage,
+                 export_factor: np.ndarray | None = None, extra_value: dict | None = None, wage_factor: np.ndarray | None = None) -> dict:
+    """One month (1..12) of the planned year, by sector. `extra_value` {sector index: Rs crore} adds output of firms the plan does not hold (T-0109 phase 4);
+    `wage_factor` (S,) scales the sector's wage bill to employment x wage over beta x value (phase 4). `mult` maps a multiplier name (power, labour_days, damage,
     demand) to a scalar or an (S,) array. Returns arrays (D, S) 'utilisation', 'output', 'value', 'wage' and the flows
     (D,) 'wage_public', 'tax_direct', 'tax_indirect', 'gov_purchase', 'transfer', 'export', 'import_other', 'remittance'
     in Rs crore, 'export_by_commodity' (D, C), and 'output_value' (D,)."""
@@ -191,10 +192,13 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
     for j, v in (overrides or {}).items():                  # T-0053 item 5 (A02, the output_from form): the month's value of a sector
         output[:, j] = np.where(core.P[:, j] > 0, float(v) / np.maximum(core.P[:, j], 1e-300), 0.0)
         value[:, j] = core.P[:, j] * output[:, j]
+    for j, v in (extra_value or {}).items():                 # T-0109 phase 4: light units and large firms added since the opening count
+        output[:, j] = output[:, j] + np.where(core.P[:, j] > 0, float(v) / np.maximum(core.P[:, j], 1e-300), 0.0)
+        value[:, j] = core.P[:, j] * output[:, j]
     private = np.ones(len(SECTORS))
     private[PUBLIC] = 0.0
     out = {"month": m, "utilisation": util, "output": output, "value": value, "output_value": value.sum(axis=1)}
-    out["wage_s"] = cal.beta * value * private                                    # (D, S)
+    out["wage_s"] = cal.beta * value * private * (1.0 if wage_factor is None else np.asarray(wage_factor, float)[None, :])                                    # (D, S)
     out["wage"] = out["wage_s"].sum(axis=1)                                         # (D,), the annual_flows key
     # taxes on their own bases
     fpar = model.fcal.par

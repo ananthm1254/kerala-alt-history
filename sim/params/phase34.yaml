@@ -1,0 +1,42 @@
+# D15 phases 3 and 4 (T-0109): demand-led months, realised years; wages and jobs. Section 10 of sim/design/D15-econ-integration.md.
+# Both blocks are computed and published from `shadow_from` (channels phase3.shadow / phase4.shadow, read by nobody) and drive the economy from `live_from`.
+# Setting live_from to 9999 puts both in shadow for good (every number then equals main's). Change a number here, never an output.
+shadow_from: 1956
+live_from: 1957
+
+phase3:
+  # A-EC-P3-1 (weak): the sectors whose month output follows demand. The crop, plantation, coir, cashew, fishing and forest sectors follow the physical engines and the
+  # export lines; public administration follows the budget.
+  nontraded: [trade_transport_tourism, construction_utilities, finance_realestate, other_traditional, modern_mfg]
+  # A-EC-P3-2 (weak): who buys the government's purchases (gov_purchase:budget, gov to firm) and the investment of the plan (I), by sector. The firms' own capex is in I.
+  gov_purchase_shares: {construction_utilities: 0.40, trade_transport_tourism: 0.20, modern_mfg: 0.10, other_traditional: 0.10, public_admin_edu_health: 0.20}
+  invest_shares: {construction_utilities: 0.70, modern_mfg: 0.15, trade_transport_tourism: 0.15}
+  # A-EC-P3-3 (weak): the hand-set io_demand multipliers are replaced by the explicit input-output links for the sectors above; credit and India's growth stay.
+  drop_io_multipliers: true
+  # A-EC-P3-4 (weak): the demand above normal (the shadow year's same month, scaled by the plan's growth of the sector), in units of the sector's plan month, passes into the
+  # next month's output at this rate, inside [floor, capacity_ceiling] (the plan is capacity: output cannot run above the ceiling times the plan). 1.0 = rupee for rupee of gross demand.
+  pass_through: 1.0
+  floor: 0.80
+  capacity_ceiling: 1.15
+  # A-EC-P3-5: the year closes on the realised months for all 13 sectors (A-EC-G5 extended) from live_from (econ.py sets pp realised_all_from)
+  # target band for the saving rate (% of GDP): India's domestic saving 4.98 (1950-51) to 9.72 (1955-56 plan target), research/real-trade-targets-1950s.md section 7
+  saving_band: [3.0, 10.0]
+
+phase4:
+  # A-LB-P4-1 (weak): employment elasticity to output by sector (employment follows output less productivity); farm work moves less than output.
+  employment_elasticity: {default: 0.6, rice_food: 0.3, plantations: 0.4, coconut_coir: 0.4, cashew: 0.5, fisheries: 0.3, public_admin_edu_health: 0.0}
+  # A-LB-P4-2: the wage index that moves each sector's wage: the labour engine's sector_wage_index (union W for the organised share, the CPI for the rest);
+  # the farm wage index for field labour; minimum wages are floors inside the labour engine's units already.
+  farm_wage_sectors: [rice_food]
+  # A-LB-P4-3 (weak): participation rates by sex and age band (share of the population in the labour force), shape only; the level is scaled to the handover force.
+  participation:
+    bands: [[15, 25], [25, 45], [45, 60]]
+    male: [0.80, 0.95, 0.90]
+    female: [0.25, 0.30, 0.25]
+  # A-LB-P4-4: class transitions. The households' January transition (labourers to workers, to the middle class) already reads the growth of the worker and white-collar sectors'
+  # jobs from the plan (params/households.yaml transitions); from live_from it reads the growth of the jobs phase 4 measures, since the last January.
+  # A-LB-P4-5 (weak): the output of firms added since the opening count. Light units: Rs per job a year (700 earnings over a labour share of 0.5); large firms: output over capex.
+  light_output_rs_per_job: 1400.0
+  large_output_over_capex: 0.7
+  # A-LB-P4-6: the wage share of agriculture and allied activities in 1957-58: Rs 31.8 crore of a net product of 195.1 (R-B-X part 2, Kerala 1960: An Economic Review Tables 1.5, 2.2)
+  agri_wage_share_band: [0.10, 0.25]

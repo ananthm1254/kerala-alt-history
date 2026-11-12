@@ -164,9 +164,18 @@ def year_rows(res: dict) -> dict:
         r["peg_rate"] = dec.get("pol.peg_rate")
         r["policy_actions"] = sum(v[l].get("pol.n_decisions") or 0 for l in labs)
         r["policy_kinds"] = ",".join(k for l in labs for k in (v[l].get("pol.kinds") or "").split(",") if k)
-        for k in dec:                                                      # T-0109 blocks: December values and annual sums of the published series
-            if k.startswith(("phase3.", "phase4.")):
-                r[k] = dec[k]
+        # T-0109 phases 3 and 4 (shadow in 1956, live from 1957): annual figures of the published series
+        ub = dec.get("phase4.shadow.unemployment_rate")
+        r["p4_unemp"] = None if ub is None else ub * 100
+        oldb = sm("phase4.shadow.old_wage_bill_lakh")
+        r["bill_ratio"] = sm("phase4.shadow.wage_bill_lakh") / oldb if oldb else None
+        ag = [v[l].get("phase4.shadow.agri_wage_share") for l in labs if v[l].get("phase4.shadow.agri_wage_share") is not None]
+        r["agri_wage_share"] = sum(ag) / len(ag) * 100 if ag else None
+        ix = [sum(x for k, x in v[l].items() if k.startswith("phase3.shadow.index.")) / 5 for l in labs if any(k.startswith("phase3.shadow.index.") for k in v[l])]
+        r["p3_index"] = sum(ix) / len(ix) if ix else None
+        sf = [v[l].get("phase3.shadow.saving_rate_pct") for l in labs if v[l].get("phase3.shadow.saving_rate_pct") is not None]
+        r["p3_saving_pct"] = sum(sf) / len(sf) if sf else None
+        r["p4_extra_lakh"] = sm("phase4.shadow.extra_lakh.modern_mfg") + sm("phase4.shadow.extra_lakh.plantations") + sm("phase4.shadow.extra_lakh.cashew") + sm("phase4.shadow.extra_lakh.coconut_coir")
         out[y] = r
     return out
 
@@ -193,7 +202,9 @@ COLS = [("gdp_crore", "GDP cr", 7, 0), ("real_growth_pct", "real g%", 7, 2), ("n
         ("money_gdp", "money/GDP", 9, 1), ("deposits_lakh", "deposits", 8, 0), ("dep_swing_pct", "dep swing%", 10, 1), ("cover_dec", "cover", 6, 1),
         ("cover_ni_dec", "cov-nonIN", 9, 1), ("cover_ni_min", "cov-min", 7, 1), ("reserves_lakh", "reserves", 8, 0), ("notes_lakh", "notes", 8, 0),
         ("gov_net_lending_gdp", "netlend%", 8, 2), ("debt_gdp", "debt/GDP", 8, 1), ("poverty_pct", "poverty", 7, 1), ("unemployment_pct", "unemp", 6, 2),
-        ("wage_share", "wage sh", 7, 1), ("saving_rate", "save%", 6, 1), ("peg_rate", "peg", 6, 3), ("policy_actions", "rbk acts", 8, 1)]
+        ("wage_share", "wage sh", 7, 1), ("saving_rate", "save%", 6, 1), ("peg_rate", "peg", 6, 3), ("policy_actions", "rbk acts", 8, 1),
+        ("p3_index", "dem idx", 7, 3), ("p3_saving_pct", "p3 sav%", 7, 1), ("p4_unemp", "p4 unemp", 8, 2), ("bill_ratio", "bill n/o", 8, 3), ("agri_wage_share", "agri wsh", 8, 1),
+        ("p4_extra_lakh", "extra out", 9, 0)]
 
 
 def fmt(tab: dict, extra: list[str] | None = None) -> str:
@@ -209,7 +220,7 @@ def fmt(tab: dict, extra: list[str] | None = None) -> str:
 
 
 def extra_keys(tab: dict) -> list[str]:
-    return sorted({k for r in tab.values() for k in r if k.startswith(("phase3.", "phase4."))})
+    return []
 
 
 def _save(res: list[dict], out: Path, tag: str) -> Path:

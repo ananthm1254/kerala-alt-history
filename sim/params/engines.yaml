@@ -52,3 +52,5 @@
 - {key: toylag,    module: kerala_sim.world.engines.toy, class: ToyLag,    enabled: false}
 - {key: toyannual, module: kerala_sim.world.engines.toy, class: ToyAnnual, enabled: false}
 - {key: toycanon,  module: kerala_sim.world.engines.toy, class: ToyCanon,  enabled: false}
+- {key: phase3,      module: kerala_sim.world.engines.phase3,      class: Phase3,             enabled: true, phase: social}   # T-0109: D15 phase 3, demand-led months (shadow 1956, live 1957)
+- {key: phase4,      module: kerala_sim.world.engines.phase4,      class: Phase4,             enabled: true, phase: social}   # T-0109: D15 phase 4, wages and jobs (shadow 1956, live 1957)

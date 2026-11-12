@@ -120,7 +120,7 @@ class Households(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture")
-    reads = ("econ_m.sector_month", "money.month", "agriculture.food")
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month")
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
     posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
@@ -376,6 +376,12 @@ class Households(BaseEngine):
         c_econ = self._econ_consumption(world, year, sum(value.values()))
         prot = sp_["protected"] * Pf / 1e5
         disc = sp_["disc"] * Pf / 1e5
+        from .. import phase34
+        shadow_free = None
+        if native and phase34.shadow(year):                  # T-0109 phase 3 (A-EC-P3-5): what the cells spend of their own, with no scaling to the plan's consumption
+            shadow_free = {"cons_free_lakh": float(prot.sum() + disc.sum()), "saving_free_lakh": float(income.sum() - prot.sum() - disc.sum()), "income_lakh": float(income.sum())}
+            if phase34.live(year):                           # live: kappa goes; saving is income less the cells' spending and feeds the deposits
+                c_econ = None
         kappa, clipped = 1.0, False
         if c_econ is not None:
             if disc.sum() > 0:
@@ -463,7 +469,7 @@ class Households(BaseEngine):
         world.put("households.deprivation", deprivation[:4].tolist(), self.key)
         world.put("households.econ_view", view.tolist(), self.key)
         month = {
-            "label": tick.label, "active": True, "checks": checks, "persons": float(Pf.sum()), "deprived_persons": deprived,
+            "label": tick.label, "active": True, "checks": checks, "shadow_free": shadow_free, "persons": float(Pf.sum()), "deprived_persons": deprived,
             "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
             "subsistence_rs_head": float(s_u[0]), "income_lakh": float(Y.sum()), "consumption_lakh": float(cons.sum()),
             "deprived_by_division_pct": [100 * float((Fshare.reshape(P.shape) * P)[d].sum() / max(P[d].sum(), 1e-9)) for d in range(D)],
@@ -557,6 +563,14 @@ class Households(BaseEngine):
                 g_m = m1 / m0 - 1.0 if m0 > 0 else 0.0
         except Exception:
             g_w = g_m = 0.0
+        from .. import phase34
+        if phase34.live(tick.year):                           # T-0109 phase 4 (A-LB-P4-4): class transitions follow the jobs by sector that phase 4 measures
+            try:
+                gr = world.get("~phase4.month", self.key).get("growth") or {}
+                g_w, g_m = float(gr.get("worker", g_w)), float(gr.get("middle", g_m))
+                world.by_key["phase4"].class_shift_applied()
+            except (KeyError, AttributeError):
+                pass
         cs = self.cs
         moved = {"labourer_to_worker": 0.0, "to_middle": 0.0, "distress_sales": 0.0}
         for d in range(D):
