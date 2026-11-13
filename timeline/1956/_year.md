@@ -252,6 +252,14 @@ Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India 
 ## The year in brief
 <!-- At the close: one paragraph per domain that moved, with links to the months. -->
 
+**Economy and society.** Real growth recovers to **3.0%** (1.6% in 1955), so with population growing 2.85% real income per head is
+about flat (**+0.1%**). Income per head is **Rs 277** at current prices, now only 1% above India's (1.18 times in 1955), because India's prices
+rose about 14%. The rice harvest is 2.9% smaller in a drier year (1.16 Mt). The ME 1132 budget runs a deficit of **Rs 316 lakh**
+([[July 1956]]), and the Plan's mid-term review re-phases it at Rs 7,751 lakh. Export credit starts in July, and Suez turns the trade
+balance to deficit in November ([[November 1956]]). Reserves are Rs 57.3 crore in December (6.9 months' cover). Poverty, published on the
+new household measure from 1956, averages **49.8%** over the year (a series break; the old measure gives 43.6% against 43.2%).
+Population reaches **20.6 million**; adult literacy is 63.3%, and the death rate falls to 14.3 per 1,000.
+
 ## Months
 - [[January 1956]]: timeline/1956/01.md
 - [[February 1956]]: timeline/1956/02.md
@@ -267,15 +275,99 @@ Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India 
 - [[December 1956]]: timeline/1956/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: `world-1956-01_1956-12-steer-s1956` against `world-1955-01_1955-12-steer-s1955` (`tools/year_annual.py 1956`)
+
+| Engine | 1955 | 1956 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 20.02 | **20.60** | mean for the year 20.33 M |
+| Birth rate / death rate, per 1,000 | 43.4 / 15.3 | **43.4 / 14.3** | births 870,499, deaths 286,739 |
+| Adult literacy | 63.1% | **63.3%** | Canara 54.3%, Cochin 65.0%, Malabar 60.5%, Travancore 66.6% |
+| Urban share | 13.6% | **13.9%** | |
+| GDP, current prices (Rs crore) | 540.9 | **563.6** | econ price level 0.982 to 0.998 |
+| Real growth (total, chained) | 1.60% | **3.00%** | |
+| Real income per head | −1.2% | **+0.1%** | population growth 2.85% |
+| Income per head, current prices (Rs) | 274 | **277** | GDP over mean population |
+| Poverty headcount (econ) | 43.2% | **43.6%** | the published 1956 figure is the households' 12-month mean, **49.8%** (series break; see below) |
+| Workers (thousand) | 6,502 | **6,660** | |
+| Tax / GDP | 5.34% | **5.32%** | |
+| Overall budget balance / GDP | -0.49% | **0.15%** | general government with the Development Fund's works (econ); the ledger has −0.3%. The ME 1132 budget's own account shows a deficit of Rs 316 lakh ([[July 1956]]); debt 4.1% of GDP (econ), 5.4% (ledger, published) |
+| Exports / imports, % of GDP | 13.2 / 15.2 | **18.8 / 20.0** | series break: the fuller trade coverage from January 1956 (D15 phase 2); current account 0.50% |
+| Plantations, % of GDP | 20.5 | **20.4** | |
+| Rice harvest (t) | 1,190,177 | **1,156,061** | virippu 459,205, mundakan 537,420, puncha 159,436 |
+| Rubber / tea / coffee output (t, December) | 1,803 / 2,224 / 356 | **1,773 / 2,211 / 358** | |
+| Teachers / hospital beds / road miles | 27,438 / 7,016 / 8,008 | **27,574 / 7,038 / 8,162** | pipeline: teachers 1,238, beds 637, dispensaries 8, roads 979 |
+| Development projects open / jobs | 17 / 2,507 | **19 / 2,777** | Calicut Medical College and the Neriamangalam investigation ([[October 1956]]) |
+
+**National accounts** (Rs lakh; 1956 from the World's `accounts.year`; 1955 rebuilt from the month posts, flows only, so the two years
+are not comparable line by line)
+
+| Account | 1955 | 1956 | Note |
+|---|---:|---:|---|
+| Exports | 7,373 | **10,671** | 18.9% of GDP |
+| Imports | 8,308 | **11,134** | 19.8% of GDP |
+| Trade balance | -935 | **-462** | in surplus to October; Suez turns it to deficit in November–December ([[November 1956]]) |
+| Remittances | 1,000 | **1,065** | |
+| Current account | 57 | **558** | econ: 0.50% of GDP; accounts: 1.0% of GDP |
+| Capital account | -5 | **-5** | |
+| Change in reserves | 49 | **702** | from the second month the accounts cover |
+| Government revenue | 3,018 | **6,851** | 12.2% of GDP |
+| Government spending | 4,822 | **6,994** | 12.4% of GDP |
+| Government net lending | -1,804 | **-143** | econ overall balance 0.15% of GDP; accounts: −0.3% of GDP |
+| Household balance (receipts less payments posted) | 29,495 | **1,996** | not saving: consumption is not posted yet (D15 phase 1) |
+| RBK reserves, December | 5,177 | **5,730** | econ: 2,794. The pages use the ledger (cover 6.9 months in December) |
+| Public debt, domestic | — | **2,883** | |
+| Public debt, external | — | **150** | total 5.4% of GDP; econ: 4.1% of GDP |
+| Bank deposits / loans | — | **8,077** | loans 1,907 |
+| Poverty, households (12-month mean, %) | — | **49.8** | December 44.3; econ: 43.6 |
+| Gini, households (December) | — | **0.353** | econ: 0.303 |
+| Unemployment, labour engine (year mean, %) | — | **4.4** | econ: 5.3; the pages use the labour engine (4.43% in January to 4.34% in December) |
+
+Sport (state at December): the 1955–56 league won by **FACT SC (Alwaye)** with 21 points ([[April 1956]]); the inter-division final
+Travancore 0–1 **Cochin** at Thrissur ([[May 1956]]); the 1956–57 league led by FACT SC. The first Olympic team went to Melbourne;
+its results are not yet drawn ([[November 1956]]).
+
+*Series notes (January 1956).* As decided on 2026-11-10, **poverty, the Gini and public debt are published from the new sources from
+1956** (the households' cells and the ledger), so each series breaks at January 1956:
+- **Poverty:** the published 1956 figure is the **12-month mean, 49.8%**, because the household measure swings with the lean months
+  (40.7% in January, 59.8% in June, 44.3% in December; G5). The old series gives 43.6% against 43.2% in 1955; the rise to 49.8% is the
+  new measure, not a fall in living standards.
+- **Gini:** 0.353 on the new measure (0.303 on the old).
+- **Public debt:** 5.4% of GDP on the ledger (4.1% on the old).
+- **Trade:** exports and imports rise from about 13–15% to 19–20% of GDP because the trade accounts now cover the flows that were missing
+  (D15 phase 2, checked against Ceylon's range), not because trade jumped.
+- **Prices and reserve cover:** the consumer index steps up 1.9% in January and reserve cover moves from 7.5 to 6.0 months, both from the
+  switch to the new accounts (G4; accepted in the run review as by design).
+
+*Reading the table:* real growth is total real GDP growth (chained); real income per head is that less population growth (A-EC-G1).
+Growth recovers from 1.6% to **3.0%**, from the econ engine's new TFP frontier (India's centred trend from 1956, A-EC-G4; fields
+`econ_gdp_crore`, the real growth column), although the rice harvest is **2.9% smaller** (1.19 to 1.16 Mt; the year's rain was 2,798 mm
+against 3,135 mm in 1955, R). With population growing 2.85%, **real income per head is about flat (+0.1%)**, after falls in 1953,
+1954 and 1955. Population growth above the real 2.2% is still the open question A-DM-G1, left as is by the user. Unemployment
+eases slightly (4.4% on the year), and private light manufacturing adds about 214 units (1,234 to 1,448; 43,440 jobs). The death rate falls
+from 15.3 to 14.3 per 1,000, after the 1955 cholera outbreaks ended in January.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1956 (current Rs) | 277 (1956; GDP over mean population) | 273.6 (1956–57, NNP at factor cost per head) | Rs 557 (1956), −9.6% on 1955 (*unchecked*: a search summary of a scanned report; it conflicts with the 1955 report's GNP) | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81); Central Bank of Ceylon, Annual Report 1956 |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18**, 1956 **1.01** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1, 273.6 (1950–51 to 1956–57) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1956 | +0.1% | +3.4% (1956–57; constant prices 1,228.7 to 1,270.7) | not found | S; same table |
+| Literacy | 63.3% (adults) | 18.3% (all ages, 1951 census; no 1956 figure) | not found for 1956 | S; definitions differ |
+| Death rate, per 1,000 | 14.3 | 22.8 for the decade 1951–60 (centred on 1956; *unchecked*, search snippet); no 1956 figure | not found for 1956 | S; Economic Survey 1996–97, Table 10.2; research/real/1956.md |
+| Infant mortality | not modelled yet | not found for 1956 (146 in the 1951 and 1961 decade rows, *unchecked*) | not found | — |
+
+*Why the ratio falls from 1.18 to 1.01:* the fall is mostly prices.
+- **India:** its income per head at current prices rose **17.4%** (Rs 233.1 to 273.6). Its wholesale prices rose about 14% in
+  1956–57 (92.4 to 105.3, base 1952–53; an RBI table seen only in a search snippet, unchecked), after the two falling years of good
+  harvests. India's year also runs to March 1957, so it takes in the first months of the Suez closure.
+- **Kerala:** income per head at current prices rose only **1.1%**. The econ engine's price level rose 1.6% (0.982 to 0.998), and real
+  income per head was flat.
+- **Real income per head:** India gains about 3.3 points on Kerala (+3.4% against +0.1%), more than in 1953–55. That is the open model
+  question of Kerala's growth trend below its population growth (A-EC-G2, A-DM-G1), not a 1956 event.
+- **A question to raise:** Kerala's consumer index rose 4.7% over the year (December on December) while the econ price level, which sets
+  nominal GDP, rose 1.6%. They measure different things (consumer prices against the whole output's price), but with India's prices up
+  14% the gap may mean Kerala's nominal income is held down by the price level rather than by history. Logged for the batch, not changed.
+- **Ceylon:** its 1956 figure is unchecked. If it holds, Ceylon's income per head fell about 10%; its tea exports were 3.9% smaller by quantity (also unchecked).
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
