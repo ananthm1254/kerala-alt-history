@@ -158,12 +158,24 @@ def test_reader_functions_return_data():
         pytest.skip("ignored tables not built")
 
 
-def test_tradhist_unit_is_us_dollars():
+def test_tradhist_unit_is_pounds():
+    """TRADHIST flows are current British pounds (CEPII's page), not US$. India's summed exports times the dollar rate
+    of the pound track the IMF's US$ figure in every year; read as US$ they would be far too low when the pound was
+    high (Claude's review of T-0117, 2026-11-13: the first version of this test used 1985 only, when the two units
+    nearly coincide)."""
     t = _load("trade_year")
     p = PROC / "imf_dots.csv"
     if not p.exists():
         pytest.skip("processed/econ not built")
     i = pd.read_csv(p)
     i = i[(i.region == "IND") & (i.series == "exports_fob_to_WORLD") & i.month.isna()].set_index("year").value
-    mine = t[(t.exporter == "IND") & (t.year == 1985)].value.sum()
-    assert 0.8 < mine / i[1985] < 1.3  # plain US$, not millions
+    usd_per_gbp = {1960: 2.80, 1970: 2.40, 1980: 2.33, 1990: 1.78, 2000: 1.52, 2010: 1.55}  # annual averages, rounded
+    th = t[(t.exporter == "IND") & t.source.str.startswith("CEPII TRADHIST")]
+    assert set(th.unit) == {"current GBP"}
+    for year, rate in usd_per_gbp.items():
+        if year not in i.index:
+            continue
+        mine = th[th.year == year].value.sum()
+        assert 0.9 < mine * rate / i[year] < 1.4, year
+    if 1960 in i.index:
+        assert th[th.year == 1960].value.sum() / i[1960] < 0.6  # as US$ it would be less than half

@@ -10,8 +10,12 @@ The 1.1 GB ``TRADHIST_v4.dta`` is not downloaded (over the 300 MB rule); the xls
 Columns: iso_o (exporter), iso_d (importer), year, FLOW (bilateral flow; blank where there is no observation),
 SOURCE_TF (the source of the flow). Years before 1948 are dropped (the world record starts in 1950). For 2015 on only India's and Ceylon's exports
 to 16 partners are added from ``processed/econ/imf_dots.csv`` (IMF data portal, free with attribution).
-Unit: current US$ (not millions): India's summed exports to the listed partners are 1.03 times the IMF figure to the
-world in 1985 and 0.4-0.75 in other years, since not every partner is listed; the test file repeats the check.
+Unit: TRADHIST flows are in **current British pounds** (CEPII: "nominal values were all converted to the British pound
+sterling"), not US$ and not millions. Checked by Claude at review (2026-11-13): India's summed exports, times the
+dollar rate of the pound, are 1.05 to 1.22 times India's known US$ exports in 1956, 1960, 1970, 1980, 1985, 1990, 2000 and
+2010 (importer-reported values run above exporter totals); read as US$ the ratio swings from 0.38 to 0.94 with the
+exchange rate. The worker's 1985 check passed only because the pound was near 1.30 dollars that year. The IMF rows
+after 2014 are in current US$: the `unit` column tells the two apart, and a reader must convert before joining them.
 Output is above 10 MB, so it is git-ignored and rebuilt by this script.
 """
 from __future__ import annotations
@@ -53,7 +57,7 @@ def main() -> None:
     d = pd.concat(parts, ignore_index=True)
     d = d.rename(columns={"iso_o": "exporter", "iso_d": "importer", "FLOW": "value", "SOURCE_TF": "source"})
     d["source"] = "CEPII TRADHIST (" + d["source"].fillna("").astype(str) + ")"
-    d["unit"] = "current US$"
+    d["unit"] = "current GBP"
     d["year"] = d["year"].astype(int)
     d = d[["exporter", "importer", "year", "value", "unit", "source"]]
     d = pd.concat([d, _imf_after_tradhist(int(d.year.max()))], ignore_index=True).sort_values(["year", "exporter", "importer"])
